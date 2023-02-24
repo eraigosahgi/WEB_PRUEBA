@@ -13,11 +13,6 @@
 	var txt_hgi_Observaciones = false;
 	var combotablaGenerico;
 
-
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Informes Liquidación");
-	$('#lblRutaPagina').text("Informes");
-
 	$('#Lista_Informes').dxSelectBox({
 		placeholder: "",
 	});

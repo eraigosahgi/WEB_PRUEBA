@@ -19,10 +19,6 @@ var Proceso = "";
 //Controlador de consulta de Comprobantes
 app.controller('ComprobantesConsultaController', function ComprobantesConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvComprobantes) {
 
-	$('#lbltituloPagina').text("Maestro de Comprobantes");
-	$('#lblRutaPagina').text("Maestro de Comprobantes");
-
-
 	$rootScope.ObtenerTodoslosComprobantes = function () {
 		ObtenerComprobantes();
 	};

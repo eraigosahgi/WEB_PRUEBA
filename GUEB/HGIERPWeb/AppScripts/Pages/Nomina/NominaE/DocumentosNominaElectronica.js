@@ -11,10 +11,6 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 		permitir_enviar = false;		
 	});
 
-
-	$('#lbltituloPagina').text("Envío Nomina Electrónica");
-	$('#lblRutaPagina').text("Envío Nomina Electrónica");
-
 	var txtDocumento_Electronico_RutaFE = "";
 	var fecha_inicio = new Date().toDateString();
 	var fecha_fin = new Date().toDateString();

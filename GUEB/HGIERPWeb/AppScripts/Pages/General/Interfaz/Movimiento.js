@@ -13,13 +13,6 @@ app.controller('MovimientoController', function MovimientoController($scope, $ro
 
     var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
-
-    //Se definen titulos para la pagina y su ubicación
-    $('#lbltituloPagina').text("Movimiento");
-    $('#lblRutaPagina').text("InterfazMovimiento");
-
-
-
     var ValidarGestionMovimiento = "ValidarGestionMovimiento";
     $("#summary_Movimiento").dxValidationSummary(
 	{

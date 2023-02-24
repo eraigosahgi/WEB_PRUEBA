@@ -9,586 +9,596 @@ using System.Threading.Tasks;
 
 namespace HGICtrlGeneral
 {
-    public class Ctrl_Empresas : BaseObject<TblEmpresas>
-    {
-        #region Constructores 
-        public Ctrl_Empresas(ModeloAutenticacion autenticacion) : base(autenticacion) { }
-        #endregion
+	public class Ctrl_Empresas : BaseObject<TblEmpresas>
+	{
+		#region Constructores 
+		public Ctrl_Empresas(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+		#endregion
 
-        /// <summary>
-        /// Crear
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblEmpresas Insertar(TblEmpresas objeto, int numero_empresa_licencia)
-        {
+		/// <summary>
+		/// Crear
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblEmpresas Insertar(TblEmpresas objeto, int numero_empresa_licencia)
+		{
 
-            List<TblEmpresas> empresas = Consultar();
+			List<TblEmpresas> empresas = Consultar();
 
-            int empresa_disponibles = empresas.Where(e => e.IntApl1.Equals(1)).Count();
+			int empresa_disponibles = empresas.Where(e => e.IntApl1.Equals(1)).Count();
 
-            if ((empresa_disponibles + 1) > numero_empresa_licencia)
-                throw new ApplicationException("Cantidad de Empresas no soportada por la licencia");
+			if ((empresa_disponibles + 1) > numero_empresa_licencia)
+				throw new ApplicationException("Cantidad de Empresas no soportada por la licencia");
 
-            TblEmpresas objeto_retorno = null;
+			TblEmpresas objeto_retorno = null;
 
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-                objeto = Completar(objeto);
+				objeto = Completar(objeto);
 
-                objeto_retorno = this.Add(objeto);
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
+				objeto_retorno = this.Add(objeto);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdEmpresa);
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdEmpresa);
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
 
-            return objeto_retorno;
-        }
-
-
-        /// <summary>
-        /// Actualizar
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <param name="codigo">código actual</param>
-        /// <returns>objeto</returns>
-        public TblEmpresas Actualizar(TblEmpresas objeto)
-        {
-            TblEmpresas objeto_retorno = null;
-
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
+			return objeto_retorno;
+		}
 
 
+		/// <summary>
+		/// Actualizar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <param name="codigo">código actual</param>
+		/// <returns>objeto</returns>
+		public TblEmpresas Actualizar(TblEmpresas objeto)
+		{
+			TblEmpresas objeto_retorno = null;
 
-                objeto_retorno = Consultar(objeto.IntIdEmpresa);
-                if (objeto_retorno == null)
-                    throw new ApplicationException("Registro No encontrado.");
-
-
-                objeto_retorno.IntApl1 = objeto.IntApl1;
-                objeto_retorno.IntApl2 = objeto.IntApl2;
-                objeto_retorno.IntApl3 = objeto_retorno.IntApl3;
-                objeto_retorno.IntApl4 = objeto_retorno.IntApl4;
-                objeto_retorno.IntAutoRetenedor = objeto.IntAutoRetenedor;
-                objeto_retorno.IntGranContribuyente = objeto.IntGranContribuyente;
-                objeto_retorno.IntRegimen = objeto.IntRegimen;
-                objeto_retorno.IntResp05 = objeto.IntResp05;
-                objeto_retorno.IntResp07 = objeto.IntResp07;
-                objeto_retorno.IntResp09 = objeto.IntResp09;
-                objeto_retorno.IntResp35 = objeto.IntResp35;
-                objeto_retorno.IntTipoPersona = objeto.IntTipoPersona;
-                objeto_retorno.StrActividad = objeto.StrActividad;
-                objeto_retorno.StrCiudad = objeto.StrCiudad;
-                objeto_retorno.StrDireccion = objeto.StrDireccion;
-                objeto_retorno.StrDV = objeto.StrDV;
-                objeto_retorno.StrEan = objeto.StrEan;
-                objeto_retorno.StrEmpresa = objeto.StrEmpresa;
-                objeto_retorno.StrFax = objeto.StrFax;
-                objeto_retorno.StrMail = objeto.StrMail;
-                objeto_retorno.StrNit = objeto.StrNit;
-                objeto_retorno.StrSerialCloudServices = objeto.StrSerialCloudServices;
-                objeto_retorno.StrSerialFacturaE = objeto.StrSerialFacturaE;
-                objeto_retorno.StrTelefono = objeto.StrTelefono;
-                objeto_retorno.StrTipoId = objeto.StrTipoId;
-                objeto_retorno.StrWeb = objeto.StrWeb;
-                objeto_retorno.strResolContri = objeto.strResolContri;
-
-                objeto_retorno = this.Edit(objeto_retorno);
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
-
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdEmpresa);
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
-
-            return objeto_retorno;
-        }
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
 
-        /// <summary>
-        /// Actualizar
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <param name="codigo">código actual</param>
-        /// <returns>objeto</returns>
-        public TblEmpresas ActualizarLogo(int id_empresa, byte[] imagen)
-        {
 
-            var objeto_retorno = Consultar(id_empresa);
-
-            objeto_retorno.Logo = imagen;
-            this.Edit(objeto_retorno);
-
-            return objeto_retorno;
-        }
+				objeto_retorno = Consultar(objeto.IntIdEmpresa);
+				if (objeto_retorno == null)
+					throw new ApplicationException("Registro No encontrado.");
 
 
-        /// <summary>
-        /// Eliminar
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblEmpresas Eliminar(TblEmpresas objeto)
-        {
-            TblEmpresas objeto_retorno = null;
+				objeto_retorno.IntApl1 = objeto.IntApl1;
+				objeto_retorno.IntApl2 = objeto.IntApl2;
+				objeto_retorno.IntApl3 = objeto_retorno.IntApl3;
+				objeto_retorno.IntApl4 = objeto_retorno.IntApl4;
+				objeto_retorno.IntAutoRetenedor = objeto.IntAutoRetenedor;
+				objeto_retorno.IntGranContribuyente = objeto.IntGranContribuyente;
+				objeto_retorno.IntRegimen = objeto.IntRegimen;
+				objeto_retorno.IntResp05 = objeto.IntResp05;
+				objeto_retorno.IntResp07 = objeto.IntResp07;
+				objeto_retorno.IntResp09 = objeto.IntResp09;
+				objeto_retorno.IntResp35 = objeto.IntResp35;
+				objeto_retorno.IntTipoPersona = objeto.IntTipoPersona;
+				objeto_retorno.StrActividad = objeto.StrActividad;
+				objeto_retorno.StrCiudad = objeto.StrCiudad;
+				objeto_retorno.StrDireccion = objeto.StrDireccion;
+				objeto_retorno.StrDV = objeto.StrDV;
+				objeto_retorno.StrEan = objeto.StrEan;
+				objeto_retorno.StrEmpresa = objeto.StrEmpresa;
+				objeto_retorno.StrFax = objeto.StrFax;
+				objeto_retorno.StrMail = objeto.StrMail;
+				objeto_retorno.StrNit = objeto.StrNit;
+				objeto_retorno.StrSerialCloudServices = objeto.StrSerialCloudServices;
+				objeto_retorno.StrSerialFacturaE = objeto.StrSerialFacturaE;
+				objeto_retorno.StrTelefono = objeto.StrTelefono;
+				objeto_retorno.StrTipoId = objeto.StrTipoId;
+				objeto_retorno.StrWeb = objeto.StrWeb;
+				objeto_retorno.strResolContri = objeto.strResolContri;
 
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
+				objeto_retorno = this.Edit(objeto_retorno);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-                this.Delete(objeto);
-                objeto_retorno = objeto;
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdEmpresa);
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdEmpresa);
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
-
-            return objeto_retorno;
-        }
-
-
-        #region Consultar
-
-        /// <summary>
-        /// Obtiene la lista de empresas.
-        /// </summary>
-        /// <returns></returns>
-        public List<TblEmpresas> Consultar()
-        {
-            try
-            {
-                var datos_empresas = (from item in context.TblEmpresas
-                                      select item).ToList();
-
-                return datos_empresas;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-
-        /// <summary>
-        /// Obtiene los datos de la compañía por código
-        /// </summary>
-        /// <param name="StrNit">identificación de la empresa</param>
-        /// <returns></returns>
-        public TblEmpresas Consultar(int IntIdEmpresa)
-        {
-            try
-            {
-                var datos_empresas = (from item in context.TblEmpresas
-                                      where item.IntIdEmpresa == IntIdEmpresa
-                                      select item).FirstOrDefault();
-
-                return datos_empresas;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-        #endregion
+			return objeto_retorno;
+		}
 
 
-        #region Completar 
+		/// <summary>
+		/// Actualizar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <param name="codigo">código actual</param>
+		/// <returns>objeto</returns>
+		public TblEmpresas ActualizarLogo(int id_empresa, byte[] imagen)
+		{
 
-        public static TblEmpresas Completar(TblEmpresas objeto)
-        {
-            try
-            {
-                objeto.IntTiempoTareas = 60;
-                objeto.IntDiasCopia = 5;
-                objeto.LogoEnInformes = 1;
-                objeto.IntPlantillaDefault = 1;
-                objeto.IntPlantillaEcomerce = 1;
-                objeto.BitAutoGuardar = true;
-                objeto.IntProcesosAdm = 1;
-                objeto.BitEdadXFDoc = false;
-                objeto.IntFechaActualDoc = 0;
-                objeto.IntInfColumna1_1 = 30;
-                objeto.IntInfColumna2 = 30;
-                objeto.IntInfColumna2_1 = 60;
-                objeto.IntInfColumna3 = 60;
-                objeto.IntInfColumna3_1 = 90;
-                objeto.IntInfColumna4 = 90;
-                objeto.IntInfColumna4_1 = 120;
-                objeto.IntInfColumna5 = 120;
-                objeto.IntInfColumna5_1 = 180;
-                objeto.IntInfColumna6 = 180;
-                objeto.StrDescSerie = "Serie";
-                objeto.StrDescSerie1 = "Serie1";
-                objeto.StrDescSerie2 = "Serie2";
-                objeto.StrDescSerie3 = "Serie2";
-                objeto.StrDesAutoRetencion = "Aut. Rete Fte";
-                objeto.StrNombreLote = "Lote";
-                objeto.StrInvDesTalla = "Talla";
-                objeto.StrInvDesColor = "Color";
-                objeto.IntCasoAuto = 1;
-                objeto.StrIvaGeneral = "1";
-                objeto.IntPCajon = 1;
-                objeto.IntPCajonBS = 9600;
-                objeto.IntPCajonBDatos = 8;
-                objeto.IntPBalanzaBParada = 1;
-                objeto.IntPBalanzaFactor = 1;
-                objeto.StrPBalanzaComPesa = "S11";
-                objeto.StrPBalanzaComLector = "S08F";
-                objeto.StrConceptoComision = "01";
-                //objeto.StrFormatoValor = "n";
-                //objeto.StrFormatoValorD = "n";
-                //objeto.StrFormatoPorcentaje = "p";
-                objeto.StrFormatoValorContable = "n";
-                //objeto.StrFormatoValorN = "n";
-                //objeto.StrFormatoCantidad = "n";
-                //objeto.StrFormatoCantidadN = "n";
-                //objeto.StrFormatoPrecio = "n";
-                //objeto.IntDecimalesCan = 2;
-                //objeto.IntDecimalesPrecio = 2;
-                //objeto.IntDecimalesPorcentaje = 2;
-                objeto.StrNombreActParametro1 = "Aula";
-                objeto.IntBloqueoDocumentoInterfaz = 1;
-                objeto.StrRepLegal = "0";
-                objeto.StrContador = "0";
-                objeto.StrRevisorFiscal = "0";
-                objeto.IntPedidosSoloTercero = 1;
-                //objeto.IntPeriodosNom = 24;
-                objeto.StrNovedadProducto = "0";
-                //objeto.StrConceptoBasico = "0";
-                //objeto.StrConceptoBasicoTurno = "0";
-                //objeto.StrConceptoCesantias = "0";
-                //objeto.StrConceptoIntCesantias = "0";
-                //objeto.StrConceptoPrima = "0";
-                //objeto.StrConceptoVacaciones = "0";
-                objeto.StrConceptoVacacionesDef = "0";
-                //objeto.StrConceptoVacacionesCom = "0";
-                objeto.StrConceptoVacacionesAnt = "0";
-                objeto.StrConceptoVacaAnticipada = "0";
-                objeto.StrConceptoIndemnizacion = "0";
-                objeto.StrConceptoEG = "0";
-                objeto.StrConceptoEGFinal = "0";
-                objeto.IntDiasEGInicial = 2;
-                objeto.StrConceptoLM = "0";
-                objeto.StrConceptoLNR = "0";
-                objeto.StrConceptoAUS = "0";
-                objeto.StrConceptoAT = "0";
-                objeto.StrConceptoPriVac = "0";
-                objeto.IntPrimaAuxTte = 1;
-                objeto.IntCesantiasAuxTte = 1;
-                objeto.IntTipoAportante = 1;
-                objeto.IntFormulasLiqDef = 1;
-                objeto.IntVlrFondoSolidaridad = 1;
-                objeto.StrEmpleadoParametro1 = "Parametro 1";
-                objeto.IntFestivosVacComp = 1;
-                objeto.IntVacAnticipadas = 1;
-                objeto.IntVacacionesNomina = 1;
-                objeto.IntRecargoNovedad = 1;
-                objeto.IntDeduccionRteFte = 1;
-                objeto.TblActividadDef = "0";
-                //objeto.TblBarriosDef = "0";
-                objeto.TblBancosDef = "0";
-                objeto.TblBodegasDef = "0";
-                //objeto.TblCCostoDef = "0";
-                objeto.TblCausasDef = "0";
-                //objeto.TblCiudadesDef = "0";
-                objeto.TblClasesDef = "0";
-                objeto.TblConceptosPagoDef = "0";
-                objeto.TblConceptosPagoDef = "0";
-                objeto.TblConceptoPagoMVPDef = "0";
-                objeto.TblCptoCambioMoneda = "0";
-                objeto.TblDiagnosticosDef = "0";
-                //objeto.TblEntidadesDef = "0";
-                objeto.TblEstadosDef = "0";
-                objeto.TblEstadosCierre = "0";
-                objeto.TblFormasDePAgoDef = "0";
-                objeto.TblFormaDefPagoPSE = "0";
-                objeto.TblFormaDefPagoTaCredito = "0";
-                objeto.TblFPAnticipoDef = "0";
-                //objeto.TblGruposDef = "0";
-                objeto.TblImpuesto1Def = "0";
-                //objeto.TblIvasDef = "0";
-                //objeto.TblLineasDef = "0";
-                objeto.TblMonedasDef = "0";
-                objeto.TblNivelEventoDef = "0";
-                objeto.TblProdParametro1Def = "0";
-                objeto.TblProdParametro2Def = "0";
-                objeto.TblProductosDef = "0";
-                objeto.TblReferenciasDef = "0";
-                objeto.TblRegimenLabDef = "0";
-                objeto.TblRetencionFteDef = "0";
-                //objeto.TblSectoresDef = "0";
-                //objeto.TblSubCCostoDef = "0";
-                //objeto.TblSucursalesDef = "0";
-                objeto.TblTercerosDef = "0";
-                objeto.TblTerParametro1Def = "0";
-                objeto.TblTerParametro2Def = "0";
-                //objeto.TblTiposDef = "0";
-                objeto.TblTiposEventoDef = "0";
-                objeto.TblTiposTerceroDef = "0";
-                objeto.TblTransportadoresDef = "0";
-                //objeto.TblUnidadesDef = "0";
-                //objeto.TblVendedoresDef = "0";
-                objeto.IntTipoPersonaDef = 1;
-                objeto.IntRegimenDef = 1;
-                objeto.TblTiposDocDef = "01";
-                objeto.IntPermiteDatoCero = 1;
-                objeto.IntPermiteDatoCeroTbl = 1;
-                objeto.CausacionImpuestos = true;
-                objeto.FotoAgenda = true;
-                objeto.StrFuenteNombre = "Arial";
-                objeto.StrFuenteTamano = 6.75000M;
-                objeto.StrFuenteDocNom = "Tahoma";
-                objeto.StrFuenteDocTam = 8.25000M;
-                objeto.StrFuenteNombrePOS = "Tahoma";
-                objeto.StrFuenteTamanoPOS = 28.00000M;
-                objeto.IntMargenSup = 25;
-                objeto.IntMargenInf = 25;
-                objeto.IntMargenDer = 25;
-                objeto.IntMargenIzq = 25;
-                objeto.IntGridAltoTit = 30;
-                objeto.IntGridAltoFila = 20;
-                objeto.IntGridAltoAnchar = true;
-                //objeto.StrFormatoIValor = "#,###";
-                //objeto.StrFormatoICantidad = "#,###";
-                //objeto.StrFormatoIPrecio = "#,###";
-                objeto.StrDocParametro1 = "Parametro 1";
-                objeto.StrProductoParametro1 = "Parametro 1";
-                objeto.StrProductoParametro2 = "Parametro2";
-                objeto.StrProductoParametro3 = "Parametro3";
-                objeto.StrProductoParametro4 = "Parametro4";
-                objeto.StrProductoParametro5 = "Parametro5";
-                objeto.StrProductoParametro6 = "Parametro6";
-                objeto.StrTerceroParametro1 = "Parametro1";
-                objeto.StrTerceroParametro2 = "Parametro2";
-                objeto.StrTerceroParametro3 = "Parametro3";
-                objeto.StrTerceroParametro4 = "Parametro4";
-                objeto.StrTerceroParametro5 = "Parametro5";
-                objeto.StrCrmParametro1 = "Parametro1";
-                objeto.StrCrmParametro2 = "Parametro2";
-                objeto.StrCrmParametro3 = "Parametro1";
-                objeto.IntFecha1 = 1;
-                objeto.IntFecha2 = 1;
-                objeto.StrDesFecha1 = "FechaPr";
-                objeto.StrDesFecha2 = "Fecha2";
-                objeto.StrDesFecha3 = "Fecha3";
-                objeto.StrDesFecha4 = "Fecha4";
-                objeto.StrNombreContactoTecnico1 = "Tecnico 1";
-                objeto.StrNombreContactoTecnico2 = "Tecnico 2";
-                objeto.StrNombreContactoTecnico3 = "Tecnico 3";
-                objeto.StrNombreContactoTecnico4 = "Tecnico 4";
-                objeto.StrNombreContactoTecnico5 = "Tecnico 5";
-                objeto.StrTerceroDian = "Nit de La dian";
-                objeto.IntConcatenaNombreTercero = 1;
-                objeto.PhFacturaxInmueble = 1;
-                objeto.IntPhTiempoAsamblea = 30;
-                objeto.TblIncentivoProducto = "0";
-                objeto.IntEdiDocPedido = 1;
-                objeto.IntEdiCambiaPrecio = 1;
-                objeto.IntEdiCantidadPedido = 2;
-                objeto.StrTitulo1 = "AUTENTICACIÓN";
-                objeto.StrBoton = "INGRESAR";
-                objeto.IntMovilCampo1 = 0;
-                objeto.IntMovilCampo2 = 0;
-                objeto.IntMovilCampo3 = 0;
-                objeto.IntMovilCampo4 = 0;
-                objeto.IntMostrarSaldoCero = 1;
-                objeto.IntPedidosEnCupoCartera = 0;
-                objeto.IntInformacionXempresa = 1;
-                objeto.IntMaestrosXempresa = 0;
-                objeto.StrCargoCartera = "0";
-                objeto.StrDetCarteraCtaDeterioro = "0";
-                objeto.StrDetCarteraCtaGasto = "0";
-                objeto.StrIvaGeneral = "0";
-                objeto.StrPBalanzaComPesa = "";
-                objeto.StrPBalanzaComLector = "";
-                objeto.StrNombreActParametro1 = "";
-                objeto.StrTitulo1 = "";
-                objeto.StrBoton = string.Empty;
+			var objeto_retorno = Consultar(id_empresa);
 
-                return objeto;
-            }
-            catch (Exception)
-            {
+			objeto_retorno.Logo = imagen;
+			this.Edit(objeto_retorno);
 
-                throw;
-            }
-        }
-
-        #endregion
+			return objeto_retorno;
+		}
 
 
-        #region ParametrosGenerales
+		/// <summary>
+		/// Eliminar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblEmpresas Eliminar(TblEmpresas objeto)
+		{
+			TblEmpresas objeto_retorno = null;
 
-        public TblEmpresas ActualizarParametros(TblEmpresas objeto)
-        {
-            TblEmpresas objeto_retorno = null;
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				this.Delete(objeto);
+				objeto_retorno = objeto;
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdEmpresa);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
 
 
-            objeto = Completar(objeto);
+		#region Consultar
 
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
+		/// <summary>
+		/// Obtiene la lista de empresas.
+		/// </summary>
+		/// <returns></returns>
+		public List<TblEmpresas> Consultar()
+		{
+			try
+			{
+				var datos_empresas = (from item in context.TblEmpresas
+									  select item).ToList();
 
-                objeto_retorno = Consultar(objeto.IntIdEmpresa);
-                if (objeto_retorno == null)
-                    throw new ApplicationException("Registro No encontrado.");
+				return datos_empresas;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
 
-                //Campos pestaña General
-                objeto_retorno.IntModoGral = objeto.IntModoGral;
+		/// <summary>
+		/// Obtiene los datos de la compañía por código
+		/// </summary>
+		/// <param name="StrNit">identificación de la empresa</param>
+		/// <returns></returns>
+		public TblEmpresas Consultar(int IntIdEmpresa)
+		{
+			try
+			{
+				var datos_empresas = (from item in context.TblEmpresas
+									  where item.IntIdEmpresa == IntIdEmpresa
+									  select item).FirstOrDefault();
+
+				return datos_empresas;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+		#endregion
+
+
+		#region Completar 
+
+		public static TblEmpresas Completar(TblEmpresas objeto)
+		{
+			try
+			{
+				objeto.IntTiempoTareas = 60;
+				objeto.IntDiasCopia = 5;
+				objeto.LogoEnInformes = 1;
+				objeto.IntPlantillaDefault = 1;
+				objeto.IntPlantillaEcomerce = 1;
+				objeto.BitAutoGuardar = true;
+				objeto.IntProcesosAdm = 1;
+				objeto.BitEdadXFDoc = false;
+				objeto.IntFechaActualDoc = 0;
+				objeto.IntInfColumna1_1 = 30;
+				objeto.IntInfColumna2 = 30;
+				objeto.IntInfColumna2_1 = 60;
+				objeto.IntInfColumna3 = 60;
+				objeto.IntInfColumna3_1 = 90;
+				objeto.IntInfColumna4 = 90;
+				objeto.IntInfColumna4_1 = 120;
+				objeto.IntInfColumna5 = 120;
+				objeto.IntInfColumna5_1 = 180;
+				objeto.IntInfColumna6 = 180;
+				objeto.StrDescSerie = "Serie";
+				objeto.StrDescSerie1 = "Serie1";
+				objeto.StrDescSerie2 = "Serie2";
+				objeto.StrDescSerie3 = "Serie2";
+				objeto.StrDesAutoRetencion = "Aut. Rete Fte";
+				objeto.StrNombreLote = "Lote";
+				objeto.StrInvDesTalla = "Talla";
+				objeto.StrInvDesColor = "Color";
+				objeto.IntCasoAuto = 1;
+				objeto.StrIvaGeneral = "1";
+				objeto.IntPCajon = 1;
+				objeto.IntPCajonBS = 9600;
+				objeto.IntPCajonBDatos = 8;
+				objeto.IntPBalanzaBParada = 1;
+				objeto.IntPBalanzaFactor = 1;
+				objeto.StrPBalanzaComPesa = "S11";
+				objeto.StrPBalanzaComLector = "S08F";
+				objeto.StrConceptoComision = "01";
+				//objeto.StrFormatoValor = "n";
+				//objeto.StrFormatoValorD = "n";
+				//objeto.StrFormatoPorcentaje = "p";
+				objeto.StrFormatoValorContable = "n";
+				//objeto.StrFormatoValorN = "n";
+				//objeto.StrFormatoCantidad = "n";
+				//objeto.StrFormatoCantidadN = "n";
+				//objeto.StrFormatoPrecio = "n";
+				//objeto.IntDecimalesCan = 2;
+				//objeto.IntDecimalesPrecio = 2;
+				//objeto.IntDecimalesPorcentaje = 2;
+				objeto.StrNombreActParametro1 = "Aula";
+				objeto.IntBloqueoDocumentoInterfaz = 1;
+				objeto.StrRepLegal = "0";
+				objeto.StrContador = "0";
+				objeto.StrRevisorFiscal = "0";
+				objeto.IntPedidosSoloTercero = 1;
+				//objeto.IntPeriodosNom = 24;
+				objeto.StrNovedadProducto = "0";
+				//objeto.StrConceptoBasico = "0";
+				//objeto.StrConceptoBasicoTurno = "0";
+				//objeto.StrConceptoCesantias = "0";
+				//objeto.StrConceptoIntCesantias = "0";
+				//objeto.StrConceptoPrima = "0";
+				//objeto.StrConceptoVacaciones = "0";
+				objeto.StrConceptoVacacionesDef = "0";
+				//objeto.StrConceptoVacacionesCom = "0";
+				objeto.StrConceptoVacacionesAnt = "0";
+				objeto.StrConceptoVacaAnticipada = "0";
+				objeto.StrConceptoIndemnizacion = "0";
+				objeto.StrConceptoEG = "0";
+				objeto.StrConceptoEGFinal = "0";
+				objeto.IntDiasEGInicial = 2;
+				objeto.StrConceptoLM = "0";
+				objeto.StrConceptoLNR = "0";
+				objeto.StrConceptoAUS = "0";
+				objeto.StrConceptoAT = "0";
+				objeto.StrConceptoPriVac = "0";
+				objeto.IntPrimaAuxTte = 1;
+				objeto.IntCesantiasAuxTte = 1;
+				objeto.IntTipoAportante = 1;
+				objeto.IntFormulasLiqDef = 1;
+				objeto.IntVlrFondoSolidaridad = 1;
+				objeto.StrEmpleadoParametro1 = "Parametro 1";
+				objeto.IntFestivosVacComp = 1;
+				objeto.IntVacAnticipadas = 1;
+				objeto.IntVacacionesNomina = 1;
+				objeto.IntRecargoNovedad = 1;
+				objeto.IntDeduccionRteFte = 1;
+				objeto.TblActividadDef = "0";
+				//objeto.TblBarriosDef = "0";
+				objeto.TblBancosDef = "0";
+				objeto.TblBodegasDef = "0";
+				//objeto.TblCCostoDef = "0";
+				objeto.TblCausasDef = "0";
+				//objeto.TblCiudadesDef = "0";
+				objeto.TblClasesDef = "0";
+				objeto.TblConceptosPagoDef = "0";
+				objeto.TblConceptosPagoDef = "0";
+				objeto.TblConceptoPagoMVPDef = "0";
+				objeto.TblCptoCambioMoneda = "0";
+				objeto.TblDiagnosticosDef = "0";
+				//objeto.TblEntidadesDef = "0";
+				objeto.TblEstadosDef = "0";
+				objeto.TblEstadosCierre = "0";
+				objeto.TblFormasDePAgoDef = "0";
+				objeto.TblFormaDefPagoPSE = "0";
+				objeto.TblFormaDefPagoTaCredito = "0";
+				objeto.TblFPAnticipoDef = "0";
+				//objeto.TblGruposDef = "0";
+				objeto.TblImpuesto1Def = "0";
+				//objeto.TblIvasDef = "0";
+				//objeto.TblLineasDef = "0";
+				objeto.TblMonedasDef = "0";
+				objeto.TblNivelEventoDef = "0";
+				objeto.TblProdParametro1Def = "0";
+				objeto.TblProdParametro2Def = "0";
+				objeto.TblProductosDef = "0";
+				objeto.TblReferenciasDef = "0";
+				objeto.TblRegimenLabDef = "0";
+				objeto.TblRetencionFteDef = "0";
+				//objeto.TblSectoresDef = "0";
+				//objeto.TblSubCCostoDef = "0";
+				//objeto.TblSucursalesDef = "0";
+				objeto.TblTercerosDef = "0";
+				objeto.TblTerParametro1Def = "0";
+				objeto.TblTerParametro2Def = "0";
+				//objeto.TblTiposDef = "0";
+				objeto.TblTiposEventoDef = "0";
+				objeto.TblTiposTerceroDef = "0";
+				objeto.TblTransportadoresDef = "0";
+				//objeto.TblUnidadesDef = "0";
+				//objeto.TblVendedoresDef = "0";
+				objeto.IntTipoPersonaDef = 1;
+				objeto.IntRegimenDef = 1;
+				objeto.TblTiposDocDef = "01";
+				objeto.IntPermiteDatoCero = 1;
+				objeto.IntPermiteDatoCeroTbl = 1;
+				objeto.CausacionImpuestos = true;
+				objeto.FotoAgenda = true;
+				objeto.StrFuenteNombre = "Arial";
+				objeto.StrFuenteTamano = 6.75000M;
+				objeto.StrFuenteDocNom = "Tahoma";
+				objeto.StrFuenteDocTam = 8.25000M;
+				objeto.StrFuenteNombrePOS = "Tahoma";
+				objeto.StrFuenteTamanoPOS = 28.00000M;
+				objeto.IntMargenSup = 25;
+				objeto.IntMargenInf = 25;
+				objeto.IntMargenDer = 25;
+				objeto.IntMargenIzq = 25;
+				objeto.IntGridAltoTit = 30;
+				objeto.IntGridAltoFila = 20;
+				objeto.IntGridAltoAnchar = true;
+				//objeto.StrFormatoIValor = "#,###";
+				//objeto.StrFormatoICantidad = "#,###";
+				//objeto.StrFormatoIPrecio = "#,###";
+				objeto.StrDocParametro1 = "Parametro 1";
+				objeto.StrProductoParametro1 = "Parametro 1";
+				objeto.StrProductoParametro2 = "Parametro2";
+				objeto.StrProductoParametro3 = "Parametro3";
+				objeto.StrProductoParametro4 = "Parametro4";
+				objeto.StrProductoParametro5 = "Parametro5";
+				objeto.StrProductoParametro6 = "Parametro6";
+				objeto.StrTerceroParametro1 = "Parametro1";
+				objeto.StrTerceroParametro2 = "Parametro2";
+				objeto.StrTerceroParametro3 = "Parametro3";
+				objeto.StrTerceroParametro4 = "Parametro4";
+				objeto.StrTerceroParametro5 = "Parametro5";
+				objeto.StrCrmParametro1 = "Parametro1";
+				objeto.StrCrmParametro2 = "Parametro2";
+				objeto.StrCrmParametro3 = "Parametro1";
+				objeto.IntFecha1 = 1;
+				objeto.IntFecha2 = 1;
+				objeto.StrDesFecha1 = "FechaPr";
+				objeto.StrDesFecha2 = "Fecha2";
+				objeto.StrDesFecha3 = "Fecha3";
+				objeto.StrDesFecha4 = "Fecha4";
+				objeto.StrNombreContactoTecnico1 = "Tecnico 1";
+				objeto.StrNombreContactoTecnico2 = "Tecnico 2";
+				objeto.StrNombreContactoTecnico3 = "Tecnico 3";
+				objeto.StrNombreContactoTecnico4 = "Tecnico 4";
+				objeto.StrNombreContactoTecnico5 = "Tecnico 5";
+				objeto.StrTerceroDian = "Nit de La dian";
+				objeto.IntConcatenaNombreTercero = 1;
+				objeto.PhFacturaxInmueble = 1;
+				objeto.IntPhTiempoAsamblea = 30;
+				objeto.TblIncentivoProducto = "0";
+				objeto.IntEdiDocPedido = 1;
+				objeto.IntEdiCambiaPrecio = 1;
+				objeto.IntEdiCantidadPedido = 2;
+				objeto.StrTitulo1 = "AUTENTICACIÓN";
+				objeto.StrBoton = "INGRESAR";
+				objeto.IntMovilCampo1 = 0;
+				objeto.IntMovilCampo2 = 0;
+				objeto.IntMovilCampo3 = 0;
+				objeto.IntMovilCampo4 = 0;
+				objeto.IntMostrarSaldoCero = 1;
+				objeto.IntPedidosEnCupoCartera = 0;
+				objeto.IntInformacionXempresa = 1;
+				objeto.IntMaestrosXempresa = 0;
+				objeto.StrCargoCartera = "0";
+				objeto.StrDetCarteraCtaDeterioro = "0";
+				objeto.StrDetCarteraCtaGasto = "0";
+				objeto.StrIvaGeneral = "0";
+				objeto.StrPBalanzaComPesa = "";
+				objeto.StrPBalanzaComLector = "";
+				objeto.StrNombreActParametro1 = "";
+				objeto.StrTitulo1 = "";
+				objeto.StrBoton = string.Empty;
+
+				objeto.StrTransaccionDocEcommerce = string.Empty;
+				objeto.StrTerceroDocEcommerce = string.Empty;
+				objeto.StrVendedorDocEcommerce = string.Empty;
+				objeto.StrBodegaDocEcommerce = string.Empty;
+				objeto.StrTransaccionDocCRM = string.Empty;
+				objeto.StrPOSParametro1 = string.Empty;
+				objeto.StrPOSParametro2 = string.Empty;
+				objeto.StrPerfilCrmUsuarioExterno = string.Empty;
+				objeto.StrUrlCrm = string.Empty;
+
+				return objeto;
+			}
+			catch (Exception)
+			{
+
+				throw;
+			}
+		}
+
+		#endregion
+
+
+		#region ParametrosGenerales
+
+		public TblEmpresas ActualizarParametros(TblEmpresas objeto)
+		{
+			TblEmpresas objeto_retorno = null;
+
+
+			objeto = Completar(objeto);
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto_retorno = Consultar(objeto.IntIdEmpresa);
+				if (objeto_retorno == null)
+					throw new ApplicationException("Registro No encontrado.");
+
+				//Campos pestaña General
+				objeto_retorno.IntModoGral = objeto.IntModoGral;
 				objeto_retorno.StrFormatoIValor = objeto.StrFormatoIValor;
 				objeto_retorno.StrFormatoICantidad = objeto.StrFormatoICantidad;
 				objeto_retorno.StrFormatoIPrecio = objeto.StrFormatoIPrecio;
 
 				if (this.autenticacion.App_Codigo == 23)
-                {
-                    //Campos pestaña Admin/General
-                    objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;
-                    objeto_retorno.StrFormatoValorD = objeto.StrFormatoValorD;
-                    objeto_retorno.StrFormatoPrecio = objeto.StrFormatoPrecio;
-                    objeto_retorno.StrFormatoCantidad = objeto.StrFormatoCantidad;
-                    objeto_retorno.StrFormatoPorcentaje = objeto.StrFormatoPorcentaje;
-                    objeto_retorno.IntDecimalesAdm = objeto.IntDecimalesAdm;
-                    objeto_retorno.IntDecimalesAdmD = objeto.IntDecimalesAdmD;
-                    objeto_retorno.IntDecimalesPrecio = objeto.IntDecimalesPrecio;
-                    objeto_retorno.IntDecimalesCan = objeto.IntDecimalesCan;
-                    objeto_retorno.IntDecimalesPorcentaje = objeto.IntDecimalesPorcentaje;
+				{
+					//Campos pestaña Admin/General
+					objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;
+					objeto_retorno.StrFormatoValorD = objeto.StrFormatoValorD;
+					objeto_retorno.StrFormatoPrecio = objeto.StrFormatoPrecio;
+					objeto_retorno.StrFormatoCantidad = objeto.StrFormatoCantidad;
+					objeto_retorno.StrFormatoPorcentaje = objeto.StrFormatoPorcentaje;
+					objeto_retorno.IntDecimalesAdm = objeto.IntDecimalesAdm;
+					objeto_retorno.IntDecimalesAdmD = objeto.IntDecimalesAdmD;
+					objeto_retorno.IntDecimalesPrecio = objeto.IntDecimalesPrecio;
+					objeto_retorno.IntDecimalesCan = objeto.IntDecimalesCan;
+					objeto_retorno.IntDecimalesPorcentaje = objeto.IntDecimalesPorcentaje;
 
-                    //Campos pestaña Defecto
-                    objeto_retorno.TblTiposDef = objeto.TblTiposDef;
-                    objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
-                    objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
-                    objeto_retorno.TblSectoresDef = objeto.TblSectoresDef;
-                    objeto_retorno.TblBarriosDef = objeto.TblBarriosDef;
-                    objeto_retorno.TblEntidadesDef = objeto.TblEntidadesDef;
-                    objeto_retorno.TblSucursalesDef = objeto.TblSucursalesDef;
-                    objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
-                    objeto_retorno.TblSubCCostoDef = objeto.TblSubCCostoDef;
-                    objeto_retorno.TblLineasDef = objeto.TblLineasDef;
-                    objeto_retorno.TblGruposDef = objeto.TblGruposDef;
-                    objeto_retorno.TblUnidadesDef = objeto.TblUnidadesDef;
-                    objeto_retorno.TblIvasDef = objeto.TblIvasDef;
+					//Campos pestaña Defecto
+					objeto_retorno.TblTiposDef = objeto.TblTiposDef;
+					objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
+					objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
+					objeto_retorno.TblSectoresDef = objeto.TblSectoresDef;
+					objeto_retorno.TblBarriosDef = objeto.TblBarriosDef;
+					objeto_retorno.TblEntidadesDef = objeto.TblEntidadesDef;
+					objeto_retorno.TblSucursalesDef = objeto.TblSucursalesDef;
+					objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
+					objeto_retorno.TblSubCCostoDef = objeto.TblSubCCostoDef;
+					objeto_retorno.TblLineasDef = objeto.TblLineasDef;
+					objeto_retorno.TblGruposDef = objeto.TblGruposDef;
+					objeto_retorno.TblUnidadesDef = objeto.TblUnidadesDef;
+					objeto_retorno.TblIvasDef = objeto.TblIvasDef;
 
 
-                    #region Happgi Plus
+					#region Happgi Plus
 
-                    if (autenticacion.App_Edicion_Codigo >= 1)
-                    {
+					if (autenticacion.App_Edicion_Codigo >= 1)
+					{
 
-                        objeto_retorno.KardexDef = objeto.KardexDef;
-                        objeto_retorno.IntProcesaPEntradas = objeto.IntProcesaPEntradas;
-                        objeto_retorno.IntSaldoCero = objeto.IntSaldoCero;
-                        objeto_retorno.IntValidaCosteoSalidas = objeto.IntValidaCosteoSalidas;
-                        objeto_retorno.IntValuacionInventario = objeto.IntValuacionInventario;
-                        objeto_retorno.IntKardexAut = objeto.IntKardexAut;
-                        objeto_retorno.IntIncluyeDescuentoEnCosto = objeto.IntIncluyeDescuentoEnCosto;
-                        objeto_retorno.IntFormaCosteo = objeto.IntFormaCosteo;
-                        objeto_retorno.IntPorUtilidadSobreVenta = objeto.IntPorUtilidadSobreVenta;
-                        objeto_retorno.IntActualizaConPrecio1 = objeto.IntActualizaConPrecio1;
-                        objeto_retorno.IntActualizaPrecioAuto = objeto.IntActualizaPrecioAuto;
-                        objeto_retorno.IntReordenar = objeto.IntReordenar;
+						objeto_retorno.KardexDef = objeto.KardexDef;
+						objeto_retorno.IntProcesaPEntradas = objeto.IntProcesaPEntradas;
+						objeto_retorno.IntSaldoCero = objeto.IntSaldoCero;
+						objeto_retorno.IntValidaCosteoSalidas = objeto.IntValidaCosteoSalidas;
+						objeto_retorno.IntValuacionInventario = objeto.IntValuacionInventario;
+						objeto_retorno.IntKardexAut = objeto.IntKardexAut;
+						objeto_retorno.IntIncluyeDescuentoEnCosto = objeto.IntIncluyeDescuentoEnCosto;
+						objeto_retorno.IntFormaCosteo = objeto.IntFormaCosteo;
+						objeto_retorno.IntPorUtilidadSobreVenta = objeto.IntPorUtilidadSobreVenta;
+						objeto_retorno.IntActualizaConPrecio1 = objeto.IntActualizaConPrecio1;
+						objeto_retorno.IntActualizaPrecioAuto = objeto.IntActualizaPrecioAuto;
+						objeto_retorno.IntReordenar = objeto.IntReordenar;
 						objeto_retorno.IntMostrarBanco = objeto.IntMostrarBanco;
-                    }
+					}
 
-                    #endregion
-
-
-                }
-                else if (this.autenticacion.App_Codigo == 24)
-                {
-                    //Campos pestaña Contable
-                    objeto_retorno.IntInterfazLinea = objeto.IntInterfazLinea;
-                    objeto_retorno.IntConCuadra = objeto.IntConCuadra;
-                    objeto_retorno.IntDescuadreInterfaz = objeto.IntDescuadreInterfaz;
-                    objeto_retorno.IntDecimalesCon = objeto.IntDecimalesCon;
-                    objeto_retorno.StrFormatoValorContable = objeto.StrFormatoValorContable;
-                    objeto_retorno.IntFormatoDocumentoCon = objeto.IntFormatoDocumentoCon;
-
-                    //Campos pestaña Defecto
-                    objeto_retorno.TblTiposDef = objeto.TblTiposDef;
-                    objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
-                    objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
-                    objeto_retorno.TblSectoresDef = objeto.TblSectoresDef;
-                    objeto_retorno.TblBarriosDef = objeto.TblBarriosDef;
-                    objeto_retorno.TblEntidadesDef = objeto.TblEntidadesDef;
-                    objeto_retorno.TblSucursalesDef = objeto.TblSucursalesDef;
-                    objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
-                    objeto_retorno.TblSubCCostoDef = objeto.TblSubCCostoDef;
-                    objeto_retorno.TblLineasDef = objeto.TblLineasDef;
-                    objeto_retorno.TblGruposDef = objeto.TblGruposDef;
-                    objeto_retorno.TblUnidadesDef = objeto.TblUnidadesDef;
-                    objeto_retorno.TblIvasDef = objeto.TblIvasDef;
+					#endregion
 
 
-                }
-                else if (this.autenticacion.App_Codigo == 25)
-                {
-                    //Campos Pestaña Nómina/General
-                    objeto_retorno.IntInTerValo = objeto.IntInTerValo;
-                    objeto_retorno.IntPeriodosNom = objeto.IntPeriodosNom;
-                    objeto_retorno.StrFormatoCantidadN = objeto.StrFormatoCantidadN;
-                    objeto_retorno.StrFormatoValorN = objeto.StrFormatoValorN;
-                    objeto_retorno.IntDecimalesNom = objeto.IntDecimalesNom;
-                    objeto_retorno.IntFormatoDocumentoNom = objeto.IntFormatoDocumentoNom;
+				}
+				else if (this.autenticacion.App_Codigo == 24)
+				{
+					//Campos pestaña Contable
+					objeto_retorno.IntInterfazLinea = objeto.IntInterfazLinea;
+					objeto_retorno.IntConCuadra = objeto.IntConCuadra;
+					objeto_retorno.IntDescuadreInterfaz = objeto.IntDescuadreInterfaz;
+					objeto_retorno.IntDecimalesCon = objeto.IntDecimalesCon;
+					objeto_retorno.StrFormatoValorContable = objeto.StrFormatoValorContable;
+					objeto_retorno.IntFormatoDocumentoCon = objeto.IntFormatoDocumentoCon;
 
-                    //Campos Pestaña Nómina/Conceptos
-                    objeto_retorno.StrConceptoBasico = objeto.StrConceptoBasico;
-                    objeto_retorno.StrConceptoBasicoTurno = objeto.StrConceptoBasicoTurno;
-                    objeto_retorno.StrCHorasOd = objeto.StrCHorasOd;
-                    objeto_retorno.StrCHorasON = objeto.StrCHorasON;
-                    objeto_retorno.StrCHorasFD = objeto.StrCHorasFD;
-                    objeto_retorno.StrCHorasFN = objeto.StrCHorasFN;
-                    objeto_retorno.StrCHorasED = objeto.StrCHorasED;
-                    objeto_retorno.StrCHorasEN = objeto.StrCHorasEN;
-                    objeto_retorno.StrCHorasEFD = objeto.StrCHorasEFD;
-                    objeto_retorno.StrCHorasEFN = objeto.StrCHorasEFN;
-                    objeto_retorno.StrConceptoCesantias = objeto.StrConceptoCesantias;
-                    objeto_retorno.StrConceptoIntCesantias = objeto.StrConceptoIntCesantias;
-                    objeto_retorno.StrConceptoPrima = objeto.StrConceptoPrima;
-                    objeto_retorno.StrConceptoVacaciones = objeto.StrConceptoVacaciones;
-                    objeto_retorno.StrConceptoVacacionesCom = objeto.StrConceptoVacacionesCom;
-                    objeto_retorno.StrConceptoApoyoSostenimiento = objeto.StrConceptoApoyoSostenimiento;
-                }
+					//Campos pestaña Defecto
+					objeto_retorno.TblTiposDef = objeto.TblTiposDef;
+					objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
+					objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
+					objeto_retorno.TblSectoresDef = objeto.TblSectoresDef;
+					objeto_retorno.TblBarriosDef = objeto.TblBarriosDef;
+					objeto_retorno.TblEntidadesDef = objeto.TblEntidadesDef;
+					objeto_retorno.TblSucursalesDef = objeto.TblSucursalesDef;
+					objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
+					objeto_retorno.TblSubCCostoDef = objeto.TblSubCCostoDef;
+					objeto_retorno.TblLineasDef = objeto.TblLineasDef;
+					objeto_retorno.TblGruposDef = objeto.TblGruposDef;
+					objeto_retorno.TblUnidadesDef = objeto.TblUnidadesDef;
+					objeto_retorno.TblIvasDef = objeto.TblIvasDef;
 
-                objeto_retorno = this.Edit(objeto_retorno);
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdEmpresa);
+				}
+				else if (this.autenticacion.App_Codigo == 25)
+				{
+					//Campos Pestaña Nómina/General
+					objeto_retorno.IntInTerValo = objeto.IntInTerValo;
+					objeto_retorno.IntPeriodosNom = objeto.IntPeriodosNom;
+					objeto_retorno.StrFormatoCantidadN = objeto.StrFormatoCantidadN;
+					objeto_retorno.StrFormatoValorN = objeto.StrFormatoValorN;
+					objeto_retorno.IntDecimalesNom = objeto.IntDecimalesNom;
+					objeto_retorno.IntFormatoDocumentoNom = objeto.IntFormatoDocumentoNom;
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+					//Campos Pestaña Nómina/Conceptos
+					objeto_retorno.StrConceptoBasico = objeto.StrConceptoBasico;
+					objeto_retorno.StrConceptoBasicoTurno = objeto.StrConceptoBasicoTurno;
+					objeto_retorno.StrCHorasOd = objeto.StrCHorasOd;
+					objeto_retorno.StrCHorasON = objeto.StrCHorasON;
+					objeto_retorno.StrCHorasFD = objeto.StrCHorasFD;
+					objeto_retorno.StrCHorasFN = objeto.StrCHorasFN;
+					objeto_retorno.StrCHorasED = objeto.StrCHorasED;
+					objeto_retorno.StrCHorasEN = objeto.StrCHorasEN;
+					objeto_retorno.StrCHorasEFD = objeto.StrCHorasEFD;
+					objeto_retorno.StrCHorasEFN = objeto.StrCHorasEFN;
+					objeto_retorno.StrConceptoCesantias = objeto.StrConceptoCesantias;
+					objeto_retorno.StrConceptoIntCesantias = objeto.StrConceptoIntCesantias;
+					objeto_retorno.StrConceptoPrima = objeto.StrConceptoPrima;
+					objeto_retorno.StrConceptoVacaciones = objeto.StrConceptoVacaciones;
+					objeto_retorno.StrConceptoVacacionesCom = objeto.StrConceptoVacacionesCom;
+					objeto_retorno.StrConceptoApoyoSostenimiento = objeto.StrConceptoApoyoSostenimiento;
+				}
 
-            return objeto_retorno;
-        }
+				objeto_retorno = this.Edit(objeto_retorno);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-        #endregion
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdEmpresa);
 
-    }
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+
+		#endregion
+
+	}
 }

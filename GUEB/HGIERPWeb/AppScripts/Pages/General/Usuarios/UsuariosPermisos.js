@@ -19,9 +19,6 @@ var txt_hgi_UsuariosPermisos_Usuario;
 var loadPanel;
 app.controller('UsuariosPermisosController', function UsuariosPermisosController($scope, $rootScope, $location, SrvComboTabla, SrvUsuarios, SrvOpcionesPorUsuario) {
 
-	$('#lbltituloPagina').text("Permisos X Usuario");
-	$('#lblRutaPagina').text("Permisos X Usuario");
-
 	var ValidarGestionPermisos = "ValidarGestionPermisos";
 	$("#summary_permisos_usuarios").dxValidationSummary({
 		validationGroup: ValidarGestionPermisos

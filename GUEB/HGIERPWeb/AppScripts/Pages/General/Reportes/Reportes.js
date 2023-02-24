@@ -37,11 +37,6 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 	var txt_hgi_Expresado_En = "Pesos";
 	var combotablaGenerico;
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Reportes");
-	$('#lblRutaPagina').text("Reportes");
-
-
 	$('#Lista_Reportes').dxSelectBox({
 		placeholder: "",
 	});

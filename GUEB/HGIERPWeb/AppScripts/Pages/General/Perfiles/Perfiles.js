@@ -7,10 +7,6 @@ AlmacenPerfiles = new DevExpress.data.ArrayStore({
 //Cotrolador de Consulta de Grid
 app.controller('ConsultaPerfilesController', function ConsultaPerfilesController($scope, $rootScope, $location, SrvPerfiles) {
 
-    //Se definen titulos para la pagina y su ubicación
-    $('#lbltituloPagina').text("Maestro de Perfiles");
-    $('#lblRutaPagina').text("Perfiles");
-
     ObtenerPerfiles();
 
     function ObtenerPerfiles() {

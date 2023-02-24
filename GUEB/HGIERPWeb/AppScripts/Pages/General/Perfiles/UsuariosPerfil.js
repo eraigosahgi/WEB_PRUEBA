@@ -12,10 +12,6 @@ Datos_UsuariosPerfil_Perfil_Usuarios;
 
 app.controller('UsuariosPerfilController', function UsuariosPerfilController($scope, $rootScope, $location, SrvComboTabla, SrvUsuariosPerfil, SrvUsuarios, SrvPerfiles) {
 
-    //Se definen titulos para la pagina y su ubicación
-    $('#lbltituloPagina').text("Usuarios X Perfil");
-    $('#lblRutaPagina').text("UsuariosPerfil");
-
     var GrupoValidarUsuariosPerfil = "ValidarGestionUsuariosPerfil";
     $("#summary_UsuariosPerfil").dxValidationSummary(
 	{

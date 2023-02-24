@@ -7,10 +7,6 @@ AlmacenConceptosPago = new DevExpress.data.ArrayStore({
 //Controlador de Consulta de Grid
 app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPagoController($scope, $rootScope, $location, SrvConceptosPago, SrvComboTabla) {
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Maestro de Conceptos de Pago");
-	$('#lblRutaPagina').text("ConceptosPago");
-
 	ObtenerConceptosPago();
 
 	function ObtenerConceptosPago() {
@@ -23,14 +19,18 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
 			Editar = response.Editar
 			AlmacenConceptosPago = new DevExpress.data.ArrayStore({
 				key: "StrIdConceptoPago",
-				data: response.Datos
+				data: response.Datos,
+				onPush: function (changes) {
+					$("#gridConceptosPago").dxDataGrid("instance").refresh();
+				},
 			});
 
 			//Cargar Grid gridConceptosPago
 			$("#gridConceptosPago").dxDataGrid({
 				dataSource: {
 					store: AlmacenConceptosPago,
-					reshapeOnPush: true
+					reshapeOnPush: true,
+					pushAggregationTimeout: 100,
 				},
 				"export": {
 					enabled: true,
@@ -43,7 +43,7 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
 				showColumnLines: true,
 				showBorders: true,
 				focusedRowEnabled: true,
-				keyExpr: "StrIdConceptoPago",
+				key: ["StrIdConceptoPago"],
 				filterRow: {
 					visible: true,
 					applyFilter: "auto"
@@ -52,17 +52,17 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
 					visible: true
 				},
 				paging: {
-					pageSize: 10
+					pageSize: 20
 				},
 				pager: {
 					showPageSizeSelector: true,
-					allowedPageSizes: [10, 15, 20],
+					allowedPageSizes: [15, 20, 25],
 					showInfo: true
 				},
 				columnChooser: {
 					enabled: true,
 					mode: "select",
-					title: "Selector de Columnas"
+					title: "Selector de columnas"
 				},
 				onContentReady: function (e) {
 					$("#gridConceptosPago").dxDataGrid({
@@ -97,7 +97,6 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
 					var dataGrid = e.component;
 
 					e.toolbarOptions.items.unshift({
-
 						location: "after",
 						widget: "dxButton",
 						options: {
@@ -133,8 +132,6 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
                 	width: "auto",
                 	cellTemplate: function (container, options) {
 
-                		//Agregar = options.data.Ingresar;
-
                 		Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                 		Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
@@ -144,22 +141,20 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
                                 	elementAttr: { title: "Editar" },
                                 	onClick: function () {
                                 		ConceptosPagoIrAGestion();
-                                		var data =
-                                        {
-                                        	StrIdConceptoPago: options.data.StrIdConceptoPago,
-                                        	StrDescripcion: options.data.StrDescripcion,
-                                        	IntTipoConcepto: options.data.IntTipoConcepto,
-                                        	StrCuentaNIIF: options.data.StrCuentaNIIF,
-                                        	StrCuentaPCGA: options.data.StrCuentaPCGA,
-                                        	IntValor: options.data.IntValor,
-                                        	IntCartera: options.data.IntCartera,
-                                        	IntActualizaValor: options.data.IntActualizaValor,
-                                        	IntValidasaldocartera: options.data.IntValidasaldocartera,
-                                        	IntOperacion: options.data.IntOperacion,
-                                        	IntComision: options.data.IntComision,
-                                        	IdSeguridad: options.data.IdSeguridad
-
-                                        };
+                                		var data = {
+                                			StrIdConceptoPago: options.data.StrIdConceptoPago,
+                                			StrDescripcion: options.data.StrDescripcion,
+                                			IntTipoConcepto: options.data.IntTipoConcepto,
+                                			StrCuentaNIIF: options.data.StrCuentaNIIF,
+                                			StrCuentaPCGA: options.data.StrCuentaPCGA,
+                                			IntValor: options.data.IntValor,
+                                			IntCartera: options.data.IntCartera,
+                                			IntActualizaValor: options.data.IntActualizaValor,
+                                			IntValidasaldocartera: options.data.IntValidasaldocartera,
+                                			IntOperacion: options.data.IntOperacion,
+                                			IntComision: options.data.IntComision,
+                                			IdSeguridad: options.data.IdSeguridad
+                                		};
                                 		$rootScope.editarConceptosPago(data);
                                 	}
                                 }).removeClass("dx-button dx-button-normal dx-widget")
@@ -171,15 +166,12 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
                                 		LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdConceptoPago + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarConceptosPago, options.data.StrIdConceptoPago);
                                 	}
                                 }).removeClass("dx-button dx-button-normal dx-widget")
-                        )
-                            .append($(""))
-                            .appendTo(container);
+                        ).append($("")).appendTo(container);
                 	}
                 },
-
                 {
+                	caption: "Código",
                 	dataField: "StrIdConceptoPago",
-                	caption: "Codigo",
                 	dataType: "string",
                 	width: "20%",
                 },
@@ -199,14 +191,9 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
                 	dataField: "IntValor",
                 	dataType: "int"
                 }
-
 				]
-
 			});
-
-
 		});
-
 	}
 
 	function CargarConceptosPago(data) {
@@ -217,9 +204,6 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
 			});
 		}
 	}
-	////**************************************************************************
-
-
 
 	$scope.CodigoConceptosPago;
 	//Consultar ConceptosPago
@@ -242,8 +226,6 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
 				type: "remove",
 				key: ConceptosPago
 			}]);
-
-			$("#gridConceptosPago").dxDataGrid("instance").refresh();
 		});
 	}
 
@@ -285,11 +267,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 
 
 	var ValidarGestionConceptosPago = "ValidarGestionConceptosPago";
-	$("#summary_ConceptosPago").dxValidationSummary(
-	{
-		validationGroup: ValidarGestionConceptosPago
-	});
-
+	$("#summary_ConceptosPago").dxValidationSummary({ validationGroup: ValidarGestionConceptosPago });
 
 	/*Campos del maestro con sus validaciones*/
 	$("#txtStrIdConceptoPago").dxTextBox({
@@ -298,13 +276,11 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		accessKey: "StrIdConceptoPago",
 		onValueChanged: function (data) {
 			Datos_ConceptoPago_StrIdConceptoPago = data.value;
-		}
-		, onFocusOut: function (data) {
+		}, onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenConceptosPago, "StrIdConceptoPago", "StrDescripcion", data.component._changedValue);
 			}
 		}
-
 	}).dxValidator({
 		validationGroup: ValidarGestionConceptosPago,
 		validationRules: [{
@@ -512,7 +488,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		text: "Cerrar",
 		type: "normal",
 		onClick: function (e) {
-			$("#PnlgridConceptosPago").show();
+			ConceptosPagoIrAConsulta();
 			$("#PnlGestionConceptosPago").hide();
 		}
 	});
@@ -539,33 +515,26 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 			});
 
 			SrvConceptosPago.Guardar(ObjConceptosPago).then(function (data) {
+				var nuevoConceptosPago = [{
+					StrIdConceptoPago: Datos_ConceptoPago_StrIdConceptoPago,
+					StrDescripcion: Datos_ConceptoPago_StrDescripcion,
+					IntTipoConcepto: Datos_ConceptoPago_IntTipoConcepto,
+					StrCuentaNIIF: txt_hgi_txtMaestroConceptosPago_CuentaNIIF,
+					StrCuentaPCGA: txt_hgi_txtMaestroConceptosPago_CuentaPCGA,
+					IntValor: Datos_ConceptoPago_IntValor,
+					IntCartera: Datos_ConceptoPago_IntCartera,
+					IntActualizaValor: Datos_ConceptoPago_IntActualizaValor,
+					IntValidasaldocartera: Datos_ConceptoPago_IntValidasaldocartera,
+					IntOperacion: Datos_ConceptoPago_IntOperacion,
+					IntComision: Datos_ConceptoPago_IntComision,
+					IdSeguridad: Datos_ConceptoPago_IdSeguridad
+				}];
 
-
-				var nuevoConceptosPago = [
-                                {
-                                	StrIdConceptoPago: Datos_ConceptoPago_StrIdConceptoPago,
-                                	StrDescripcion: Datos_ConceptoPago_StrDescripcion,
-                                	IntTipoConcepto: Datos_ConceptoPago_IntTipoConcepto,
-                                	StrCuentaNIIF: txt_hgi_txtMaestroConceptosPago_CuentaNIIF,
-                                	StrCuentaPCGA: txt_hgi_txtMaestroConceptosPago_CuentaPCGA,
-                                	IntValor: Datos_ConceptoPago_IntValor,
-                                	IntCartera: Datos_ConceptoPago_IntCartera,
-                                	IntActualizaValor: Datos_ConceptoPago_IntActualizaValor,
-                                	IntValidasaldocartera: Datos_ConceptoPago_IntValidasaldocartera,
-                                	IntOperacion: Datos_ConceptoPago_IntOperacion,
-                                	IntComision: Datos_ConceptoPago_IntComision,
-                                	IdSeguridad: Datos_ConceptoPago_IdSeguridad
-
-                                }];
 				CodigoConceptosPagoGlobal = data.Datos.StrIdConceptoPago;
 				$rootScope.cargarConceptosPago(nuevoConceptosPago);
 				FocoRegistro(data.Datos.StrIdConceptoPago);
-				$("#gridConceptosPago").dxDataGrid("instance").refresh();
-				$("#gridConceptosPago").dxDataGrid("instance").focus();
 
-				//Cierro la vista modal
-				//cerrarModal('modal_ConceptosPago');
-				$("#PnlgridConceptosPago").show();
+				ConceptosPagoIrAConsulta();
 				$("#PnlGestionConceptosPago").hide();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 			}, function (response) {
@@ -576,7 +545,6 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		if (Proceso == "Editar") {
 
 			var ObjConceptosPago = ({
-
 				StrIdConceptoPago: Datos_ConceptoPago_StrIdConceptoPago,
 				StrDescripcion: Datos_ConceptoPago_StrDescripcion,
 				IntTipoConcepto: Datos_ConceptoPago_IntTipoConcepto,
@@ -589,30 +557,24 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 				IntOperacion: Datos_ConceptoPago_IntOperacion,
 				IntComision: Datos_ConceptoPago_IntComision,
 				IdSeguridad: Datos_ConceptoPago_IdSeguridad
-
 			});
 
 			SrvConceptosPago.Editar(ObjConceptosPago, CodigoConceptosPagoGlobal).then(function (data) {
 
-				var ConceptosPagoActualizado =
-
-
-                                {
-                                	StrIdConceptoPago: Datos_ConceptoPago_StrIdConceptoPago,
-                                	StrDescripcion: Datos_ConceptoPago_StrDescripcion,
-                                	IntTipoConcepto: Datos_ConceptoPago_IntTipoConcepto,
-                                	StrCuentaNIIF: txt_hgi_txtMaestroConceptosPago_CuentaNIIF,
-                                	StrCuentaPCGA: txt_hgi_txtMaestroConceptosPago_CuentaPCGA,
-                                	IntValor: Datos_ConceptoPago_IntValor,
-                                	IntCartera: Datos_ConceptoPago_IntCartera,
-                                	IntActualizaValor: Datos_ConceptoPago_IntActualizaValor,
-                                	IntValidasaldocartera: Datos_ConceptoPago_IntValidasaldocartera,
-                                	IntOperacion: Datos_ConceptoPago_IntOperacion,
-                                	IntComision: Datos_ConceptoPago_IntComision,
-                                	IdSeguridad: Datos_ConceptoPago_IdSeguridad
-                                }
-
-
+				var ConceptosPagoActualizado = {
+					StrIdConceptoPago: Datos_ConceptoPago_StrIdConceptoPago,
+					StrDescripcion: Datos_ConceptoPago_StrDescripcion,
+					IntTipoConcepto: Datos_ConceptoPago_IntTipoConcepto,
+					StrCuentaNIIF: txt_hgi_txtMaestroConceptosPago_CuentaNIIF,
+					StrCuentaPCGA: txt_hgi_txtMaestroConceptosPago_CuentaPCGA,
+					IntValor: Datos_ConceptoPago_IntValor,
+					IntCartera: Datos_ConceptoPago_IntCartera,
+					IntActualizaValor: Datos_ConceptoPago_IntActualizaValor,
+					IntValidasaldocartera: Datos_ConceptoPago_IntValidasaldocartera,
+					IntOperacion: Datos_ConceptoPago_IntOperacion,
+					IntComision: Datos_ConceptoPago_IntComision,
+					IdSeguridad: Datos_ConceptoPago_IdSeguridad
+				};
 
 				//Si solo cambio datos del ConceptosPago, entonces solo hacemos update
 				AlmacenConceptosPago.push([{
@@ -623,11 +585,8 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 
 				LimpiarConceptosPago();
 				FocoRegistro(data.Datos.StrIdConceptoPago);
-				$("#gridConceptosPago").dxDataGrid("instance").refresh();
-				$("#gridConceptosPago").dxDataGrid("instance").focus();
-				//Cierro la vista modal				
-				//cerrarModal('modal_ConceptosPago');
-				$("#PnlgridConceptosPago").show();
+
+				ConceptosPagoIrAConsulta();
 				$("#PnlGestionConceptosPago").hide();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 			}, function (response) {
@@ -714,20 +673,14 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 			if (CodigoConceptosPagoGlobal != undefined && CodigoConceptosPagoGlobal != "") {
 				AlmacenConceptosPago.byKey(CodigoConceptosPagoGlobal)
                     .done(function (data) {
-                    	//abrirModal('modal_ConceptosPago');
-                    	$("#PnlgridConceptosPago").hide();
-                    	$("#PnlGestionConceptosPago").show();
+                    	ConceptosPagoIrAGestion();
                     	$rootScope.editarConceptosPago(data);
-                    })
-                    .fail(function (error) {
+                    }).fail(function (error) {
                     	console.log(error);
                     });
 			}
 		}
-
 	});
-
-
 
 });
 

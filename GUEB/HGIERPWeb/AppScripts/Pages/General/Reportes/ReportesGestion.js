@@ -14,10 +14,6 @@ AlmacenReportesColumnas = new DevExpress.data.ArrayStore({
 //Cotrolador de Consulta de Grid
 app.controller('ConsultaReportesController', function ConsultaReportesController($scope, $rootScope, $location, SrvReportes) {
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Maestro de Reportes ");
-	$('#lblRutaPagina').text("Reportes ");
-
 	ObtenerReportes();
 
 	function ObtenerReportes() {

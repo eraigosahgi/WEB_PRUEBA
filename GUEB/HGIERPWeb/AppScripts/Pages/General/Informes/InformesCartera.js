@@ -19,10 +19,6 @@ app.controller('InformesCarteraController', function InformesCarteraController($
 	var txt_hgi_diasF = 0;
 	var combotablaGenerico;
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Informes de Cartera");
-	$('#lblRutaPagina').text("Informes");
-
 	$('#Lista_Informes').dxSelectBox({
 		placeholder: "",
 	});

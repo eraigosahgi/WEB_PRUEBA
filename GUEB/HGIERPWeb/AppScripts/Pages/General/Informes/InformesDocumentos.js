@@ -17,11 +17,6 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 	var txt_hgi_Expresado_En = "Pesos";
 	var combotablaGenerico;
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Informes de Documentos");
-	$('#lblRutaPagina').text("Informes");
-
-
 	$('#Lista_Informes').dxSelectBox({
 		placeholder: "",
 	});

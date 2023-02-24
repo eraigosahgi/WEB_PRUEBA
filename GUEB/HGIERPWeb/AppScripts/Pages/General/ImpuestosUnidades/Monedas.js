@@ -19,27 +19,24 @@ AlmacenCambiosMoneda = new DevExpress.data.ArrayStore({
 	data: CambiosMoneda_Storage
 });
 
-
 var CambioMonedas_NuevaMoneda = {
 	"StrMoneda": "0",
 	"DatFecha": "",
 	"IntCambio": ""
 }
 
-
 var CambioMoneda_Indice = 100;
 app.controller('ConsultaMonedasController', function ConsultaMonedasController($scope, $rootScope, $location, SrvComboTabla, SrvMonedas) {
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Maestro de Monedas");
-	$('#lblRutaPagina').text("Monedas");
-
-
 	$rootScope.Maestro_Monedas_Obtener = function () {
+		$("#gridMonedas").dxDataGrid({});
 		Monedas_Storage = [];
 		AlmacenMonedas = new DevExpress.data.ArrayStore({
 			key: "StrIdMoneda",
-			data: Monedas_Storage
+			data: Monedas_Storage,
+			onPush: function (changes) {
+				$("#gridMonedas").dxDataGrid("instance").refresh();
+			},
 		});
 		SrvMonedas.Obtener().then(function (response) {
 			$rootScope.consultarMonedas(response);
@@ -62,20 +59,21 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 		$("#gridMonedas").dxDataGrid({
 			dataSource: {
 				store: AlmacenMonedas,
-				reshapeOnPush: true
+				reshapeOnPush: true,
+				pushAggregationTimeout: 100,
 			},
 			"export": {
 				enabled: true,
 				fileName: "Monedas",
 				id: "BtnExportar",
-				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
 			showColumnLines: true,
 			showBorders: true,
 			focusedRowEnabled: true,
-			keyExpr: "StrIdMoneda",
+			key: ["StrIdMoneda"],
 			filterRow: {
 				visible: true,
 				applyFilter: "auto"
@@ -84,26 +82,23 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 				visible: true
 			},
 			paging: {
-				pageSize: 10
+				pageSize: 20
 			},
 			pager: {
 				showPageSizeSelector: true,
-				allowedPageSizes: [10, 15, 20],
+				allowedPageSizes: [15, 20, 25],
 				showInfo: true
 			},
 			columnChooser: {
 				enabled: true,
 				mode: "select",
-				title: "Selector de Columnas"
+				title: "Selector de columnas"
 			},
-			onContentReady: function (e) {
-
-			},
+			onContentReady: function (e) { },
 			onToolbarPreparing: function (e) {
 				var dataGrid = e.component;
 
 				e.toolbarOptions.items.unshift({
-
 					location: "after",
 					widget: "dxButton",
 					options: {
@@ -120,7 +115,7 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 					options: {
 						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
-							abrirModal('modal_Monedas');
+							MonedasIrAGestion();
 							$rootScope.nuevaMoneda();
 						}
 					}
@@ -153,16 +148,15 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					//Agregar = options.data.Permiso.Ingresar;
-
 					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
+							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								elementAttr: { title: "Editar" },
 								onClick: function () {
-									abrirModal('modal_Monedas');
+									MonedasIrAGestion();
 
 									try {
 										if (txt_Error_hgi_MonedasISO != "") {
@@ -186,21 +180,19 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdMoneda + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarMoneda, options.data.StrIdMoneda);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-						.append($(""))
-						.appendTo(container);
+					).append($("")).appendTo(container);
 				}
 			},
-
 			{
-				dataField: "StrIdMoneda",
 				caption: "Moneda",
+				dataField: "StrIdMoneda",
 				dataType: "string"
 			}, {
 				caption: "Descripción",
@@ -219,14 +211,10 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 			},
 			{
 				caption: "Valor",
-				dataField: "IntCambioMoneda",				
+				dataField: "IntCambioMoneda",
 			}]
 		});
-		$("#gridMonedas").dxDataGrid("instance").refresh();
-
 	}
-
-
 
 	//Eliminar Moneda
 	$rootScope.EliminarMoneda = function (codigo) {
@@ -235,10 +223,9 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 				type: "remove",
 				key: codigo
 			}]);
-
-			$("#gridMonedas").dxDataGrid("instance").refresh();
 		});
 	}
+
 	//Boton actualizar
 	$("#BtnActualizarMoneda").dxButton({
 		icon: "refresh", elementAttr: { title: "Actualizar" },
@@ -246,6 +233,7 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 			Maestro_Monedas_Obtener();
 		}
 	});
+
 	//Carga los Datos al array
 	$rootScope.cargarMonedas = function (data) {
 		if (data != "") {
@@ -274,13 +262,12 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 	});
 
 	$("#txtMoneda_Id").dxTextBox({
-	    tabIndex: 23101450,
-        name: "controlCodigo",
+		tabIndex: 23101450,
+		name: "controlCodigo",
 		accessKey: "StrIdMoneda",
 		onValueChanged: function (data) {
 			Datos_Moneda_StrIdMoneda = data.value;
-		}
-		, onFocusOut: function (data) {
+		}, onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenMonedas, "StrIdMoneda", "StrDescripcion", data.component._changedValue);
 			}
@@ -299,7 +286,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 	});
 
 	$("#txtMoneda_Descripcion").dxTextBox({
-	    tabIndex: 23101451,
+		tabIndex: 23101451,
 		onValueChanged: function (data) {
 			Datos_Moneda_StrDescripcion = data.value;
 		}
@@ -332,7 +319,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 
 	//Botón guardar
 	$("#BtnGuardarMoneda").dxButton({
-	    tabIndex: 23101453,
+		tabIndex: 23101453,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -367,11 +354,9 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 				CodigoMonedaGlobal = data.StrIdMoneda;
 				$rootScope.cargarMonedas(NuevaMoneda);
 				FocoRegistro(data.StrIdMoneda);
-				$("#gridMonedas").dxDataGrid("instance").refresh();
-				$("#gridMonedas").dxDataGrid("instance").focus();
+
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-				//Cierro la vista modal
-				cerrarModal('modal_Monedas');
+				MonedasIrAConsulta();
 			}, function (response) {
 				$('#txtStrIdMoneda').focus();
 			});
@@ -414,11 +399,9 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 				CodigoMonedaGlobal = data.StrIdMoneda;
 				limpiarMoneda();
 				FocoRegistro(data.StrIdMoneda);
-				$("#gridMonedas").dxDataGrid("instance").refresh();
-				$("#gridMonedas").dxDataGrid("instance").focus();
+
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-				//Cierro la vista modal				
-				cerrarModal('modal_Monedas');
+				MonedasIrAConsulta();
 			}, function (response) {
 				$('#txtStrIdMoneda').focus();
 			});
@@ -454,15 +437,11 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 		Set_MonedasISO(data.StrCodigoMonedaIso);
 		Proceso = "Editar";
 		$('input[accesskey="StrIdMoneda"]').attr('id', 'txtStrIdMoneda');
-		//setTimeout(function () {
-		//	$('#txtStrIdMoneda').focus();
-	    //}, 100);
 
 		setTimeout(function () {
-		    //Enviamos el foco a la descripción del registro
-		    $('input[name="controlCodigo"]').focus();
+			//Enviamos el foco a la descripción del registro
+			$('input[name="controlCodigo"]').focus();
 		}, 500);
-
 	}
 
 	limpiarMoneda = function () {
@@ -487,33 +466,31 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 		if (evt.key == 'F2' && Editar == "visibility") {
 			//Validamos si la clave primaria del maestro esta llena
 			if (CodigoMonedaGlobal != undefined && CodigoMonedaGlobal != "") {
-				AlmacenMonedas.byKey(CodigoMonedaGlobal)
-					.done(function (data) {
-						abrirModal('modal_Monedas');
-						
-						try {
-							if (txt_Error_hgi_MonedasISO != "") {
-								$("#lbl_MonedasISO_Error_Serial_Factura").text(txt_Error_hgi_MonedasISO);
-							}
-						} catch (e) {
+				AlmacenMonedas.byKey(CodigoMonedaGlobal).done(function (data) {
+					MonedasIrAGestion();
+
+					try {
+						if (txt_Error_hgi_MonedasISO != "") {
 							$("#lbl_MonedasISO_Error_Serial_Factura").text(txt_Error_hgi_MonedasISO);
 						}
+					} catch (e) {
+						$("#lbl_MonedasISO_Error_Serial_Factura").text(txt_Error_hgi_MonedasISO);
+					}
 
-						$rootScope.editarMoneda(data);
-						$rootScope.CargarCambiosMoneda(data.CambiosMoneda);
-						CambioMonedas_NuevaMoneda.StrMoneda = data.StrIdMoneda;
-						AlmacenCambiosMoneda.push([{ type: "insert", data: CambioMonedas_NuevaMoneda }]);
-						$("#tabs_CambioMonedas_Cambio").removeClass("active");
-						$("#tabs_CambioMonedas_content_Cambio").removeClass("active");
+					$rootScope.editarMoneda(data);
+					$rootScope.CargarCambiosMoneda(data.CambiosMoneda);
+					CambioMonedas_NuevaMoneda.StrMoneda = data.StrIdMoneda;
+					AlmacenCambiosMoneda.push([{ type: "insert", data: CambioMonedas_NuevaMoneda }]);
+					$("#tabs_CambioMonedas_Cambio").removeClass("active");
+					$("#tabs_CambioMonedas_content_Cambio").removeClass("active");
 
-						$("#tabs_CambioMonedas_General").addClass("active");
-						$("#tabs_CambioMonedas_content_General").addClass("active");
-						$('#tabs_CambioMonedas_General').click();
+					$("#tabs_CambioMonedas_General").addClass("active");
+					$("#tabs_CambioMonedas_content_General").addClass("active");
+					$('#tabs_CambioMonedas_General').click();
 
-					})
-					.fail(function (error) {
-						console.log(error);
-					});
+				}).fail(function (error) {
+					console.log(error);
+				});
 			}
 		}
 	});
@@ -542,7 +519,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 
 			scrolling: {
 				mode: "virtual"
-			},			
+			},
 			onContentReady: function (e) {
 
 				$("input[type=text]").focus(function () {
@@ -821,6 +798,16 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 
 });
 
+//Gestionar consulta y edición
+function MonedasIrAConsulta() {
+	$("#PnlGridMonedas").show();
+	$("#PnlGestionMonedas").hide();
+}
+
+function MonedasIrAGestion() {
+	$("#PnlGridMonedas").hide();
+	$("#PnlGestionMonedas").show();
+}
 
 function Cambio_Moneda_Pendiente_Por_Actualizar(index) {
 	$("#txtCambio_Moneda_Boton_" + index).show();

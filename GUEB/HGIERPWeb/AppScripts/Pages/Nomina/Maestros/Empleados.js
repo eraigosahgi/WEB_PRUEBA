@@ -48,10 +48,6 @@ Proceso = "Nuevo";
 //Cotrolador de Consulta de Grid
 app.controller('ConsultaEmpleadosController', function ConsultaEmpleadosController($scope, $rootScope, $location, SrvEmpleados) {
 
-    //Se definen titulos para la pagina y su ubicación
-    $('#lbltituloPagina').text("Maestro de Empleados");
-    $('#lblRutaPagina').text("Empleados");
-
     ObtenerEmpleados();
 
     function ObtenerEmpleados() {

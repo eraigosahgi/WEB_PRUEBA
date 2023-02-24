@@ -13,10 +13,6 @@ AlmacenGruposContables = new DevExpress.data.ArrayStore({
 
 app.controller('ConsultaGrupoContableController', function ConsultaGrupoContableController($scope, $rootScope, $location, SrvGruposContables) {
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Maestro Grupos Contables");
-	$('#lblRutaPagina').text("GruposContables");
-
 	Maestro_GruposContables_Obtener();
 
 	function Maestro_GruposContables_Obtener() {

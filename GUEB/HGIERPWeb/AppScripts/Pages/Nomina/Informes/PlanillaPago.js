@@ -3,10 +3,6 @@ var Datos_CampoGeneral = true, Datos_CampoVacaciones = false, Datos_CampoRetirad
 
 app.controller('InfoPlanillaPagoController', function InfoPlanillaPagoController($scope, $rootScope, $location, SrvComboTabla, SrvInformes) {
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lblRutaPagina').text("Informes Nómina");
-	$('#lbltituloPagina').text("Planilla Pago");
-
 	SrvComboTabla.ObtenerFiltro({
 		Nombre: 'IPlanillaPagoEmpleado',
 		Titulo: 'Empleado',

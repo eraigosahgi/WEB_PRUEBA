@@ -2,10 +2,6 @@
 //Controlador de consulta de documentos
 app.controller('DocumentosElectronicosConsultaController', function DocumentosElectronicosConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvDocumentosElectronicos, SrvPSConfiguraciones) {
 
-
-	$('#lbltituloPagina').text("Facturación Electrónica");
-	$('#lblRutaPagina').text("Facturación Electrónica");
-
 	var txtDocumento_Electronico_RutaFE = "";
 	var fecha_inicio = new Date().toDateString();
 	var fecha_fin = new Date().toDateString();

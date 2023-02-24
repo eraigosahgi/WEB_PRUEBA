@@ -38,10 +38,6 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 	//	}
 	//});
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Formatos");
-	$('#lblRutaPagina').text("Formatos");
-
 	Maestro_Formatos_Obtener();
 
 	function Maestro_Formatos_Obtener() {

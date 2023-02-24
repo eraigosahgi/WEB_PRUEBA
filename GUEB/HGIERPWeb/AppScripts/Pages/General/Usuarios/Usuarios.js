@@ -24,10 +24,6 @@ var txt_hgi_usuario_id,
 
 app.controller('ConsultaUsuariosController', function ConsultaUsuariosController($scope, $rootScope, $location, SrvUsuarios, SrvComboTabla) {
 
-    //Se definen titulos para la pagina y su ubicación
-    $('#lbltituloPagina').text("Maestro de Usuarios");
-    $('#lblRutaPagina').text("Usuarios");
-
     obtener();
 
     function obtener() {

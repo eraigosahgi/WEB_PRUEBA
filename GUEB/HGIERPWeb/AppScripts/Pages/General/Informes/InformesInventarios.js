@@ -16,10 +16,6 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 	var txt_hgi_RgTipo1;
 	var combotablaGenerico;
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Informes de Inventarios");
-	$('#lblRutaPagina').text("Informes");
-
 	$('#Lista_Informes').dxSelectBox({
 		placeholder: "",
 	});

@@ -7,10 +7,6 @@ AlmacenGrupos = new DevExpress.data.ArrayStore({
 //Cotrolador de Consulta de Grid
 app.controller('ConsultaGruposController', function ConsultaGruposController($scope, $rootScope, $location, SrvGrupos) {
 
-    //Se definen titulos para la pagina y su ubicación
-    $('#lbltituloPagina').text("Maestro de Grupos de Productos");
-    $('#lblRutaPagina').text("Grupos de Productos");
-
     ObtenerGrupos();
 
     function ObtenerGrupos() {
@@ -56,12 +52,12 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
                     visible: true
                 },
                 paging: {
-                    pageSize: 10
+                	pageSize: 20
                 },
                 pager: {
-                    showPageSizeSelector: true,
-                    allowedPageSizes: [10, 15, 20],
-                    showInfo: true
+                	showPageSizeSelector: true,
+                	allowedPageSizes: [15, 20, 25],
+                	showInfo: true
                 },
                 columnChooser: {
                     enabled: true,
@@ -199,8 +195,8 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
     function CargarGrupos(data) {
         if (data != "") {
             data.forEach(function (d) {
-                Documentos = d;
-                AlmacenGrupos.push([{ type: "insert", data: Documentos }]);
+                Grupos = d;
+                AlmacenGrupos.push([{ type: "insert", data: Grupos }]);
             });
         }
     }

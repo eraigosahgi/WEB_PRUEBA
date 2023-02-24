@@ -34,10 +34,6 @@ var Datos_ParametrosAno_IntIdAno = 0,
 //Controlador de Consulta de Grid
 app.controller('ConsultaParametrosAnoController', function ConsultaParametrosAnoController($scope, $rootScope, $location, SrvParametrosAno) {
 
-    //Se definen titulos para la pagina y su ubicación
-    $('#lbltituloPagina').text("Parámetros Año");
-    $('#lblRutaPagina').text("Parametros Año");
-
     ObtenerParametrosAno();
 
     function ObtenerParametrosAno() {

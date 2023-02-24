@@ -14,13 +14,6 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
     var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
-
-    //Se definen titulos para la pagina y su ubicación
-    $('#lbltituloPagina').text("Interfaz");
-    $('#lblRutaPagina').text("Interfaz");
-
-
-
     var ValidarGestionArchivos = "ValidarGestionArchivos";
     $("#summary_Archivos").dxValidationSummary(
 	{

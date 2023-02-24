@@ -33,7 +33,7 @@ namespace HGICtrlGeneral.Configuracion
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				if(objeto.DatFechaInicial.HasValue)
+				if (objeto.DatFechaInicial.HasValue)
 					objeto.DatFechaInicial = objeto.DatFechaInicial.Value.Date;
 
 				if (objeto.DatFechaFinal.HasValue)
@@ -77,7 +77,7 @@ namespace HGICtrlGeneral.Configuracion
 
 				if (periodo == null)
 					periodo = objeto.IntPeriodo;
-					
+
 				if (objeto.DatFechaInicial.HasValue)
 					objeto.DatFechaInicial = objeto.DatFechaInicial.Value.Date;
 
@@ -132,9 +132,8 @@ namespace HGICtrlGeneral.Configuracion
 					throw new ApplicationException("No se encontraron datos.");
 
 				Ctrl_Usuarios usuarios = new Ctrl_Usuarios(autenticacion);
-				int list_usuarios = usuarios.Consultar().Where(x => x.IntPeriodoAd == objeto.IntPeriodo && x.IntPeriodoCo == objeto.IntPeriodo).Count();
+				int list_usuarios = usuarios.Consultar(objeto.IntAno, objeto.IntPeriodo).Count();
 
-				
 				if (list_usuarios > 0)
 					throw new ApplicationException("No es posible eliminar el registro, se encontraron usuarios en este periodo. Por favor valide e intente de nuevo");
 
@@ -217,8 +216,8 @@ namespace HGICtrlGeneral.Configuracion
 			bool respuesta = false;
 
 			var datos = (from item in context.TblDiasSinIva
-				where item.DatFecha == fecha
-				select item).FirstOrDefault();
+						 where item.DatFecha == fecha
+						 select item).FirstOrDefault();
 
 			if (datos != null)
 				respuesta = true;

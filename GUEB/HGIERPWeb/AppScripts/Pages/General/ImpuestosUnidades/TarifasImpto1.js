@@ -15,17 +15,17 @@ AlmacenTarifasImpto1 = new DevExpress.data.ArrayStore({
 
 app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1Controller($scope, $rootScope, $location, SrvTarifasImpto1) {
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Maestro de Tarifas de Impuestos 1");
-	$('#lblRutaPagina').text("Tarifas de Impuestos 1");
-
 	Maestro_TarifasImpto1_Obtener();
 
 	function Maestro_TarifasImpto1_Obtener() {
+		$("#gridTarifasImpto1").dxDataGrid({});
 		TarifasImpto1_Storage = [];
 		AlmacenTarifasImpto1 = new DevExpress.data.ArrayStore({
 			key: "IntIdCodigo",
-			data: TarifasImpto1_Storage
+			data: TarifasImpto1_Storage,
+			onPush: function (changes) {
+				$("#gridTarifasImpto1").dxDataGrid("instance").refresh();
+			},
 		});
 		SrvTarifasImpto1.Obtener().then(function (response) {
 			$rootScope.consultarTarifasImpto1(response);
@@ -44,20 +44,21 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 		$("#gridTarifasImpto1").dxDataGrid({
 			dataSource: {
 				store: AlmacenTarifasImpto1,
-				reshapeOnPush: true
+				reshapeOnPush: true,
+				pushAggregationTimeout: 100,
 			},
 			"export": {
 				enabled: true,
 				fileName: "TarifasImpto1",
 				id: "BtnExportar",
-				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
 			showColumnLines: true,
 			showBorders: true,
 			focusedRowEnabled: true,
-			keyExpr: "IntIdCodigo",
+			key: ["IntIdCodigo"],
 			filterRow: {
 				visible: true,
 				applyFilter: "auto"
@@ -66,25 +67,23 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 				visible: true
 			},
 			paging: {
-				pageSize: 10
+				pageSize: 20
 			},
 			pager: {
 				showPageSizeSelector: true,
-				allowedPageSizes: [10, 15, 20],
+				allowedPageSizes: [15, 20, 25],
 				showInfo: true
 			},
 			columnChooser: {
 				enabled: true,
 				mode: "select",
-				title: "Selector de Columnas"
+				title: "Selector de columnas"
 			},
-			onContentReady: function (e) {
-			},
+			onContentReady: function (e) { },
 			onToolbarPreparing: function (e) {
 				var dataGrid = e.component;
 
 				e.toolbarOptions.items.unshift({
-
 					location: "after",
 					widget: "dxButton",
 					options: {
@@ -101,7 +100,7 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 					options: {
 						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
-							abrirModal('modal_TarifasImpto1');
+							TarifasImpto1IrAGestion();
 							$rootScope.nuevaTarifaImpto1();
 						}
 					}
@@ -120,36 +119,33 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					//Agregar = options.data.Permiso.Ingresar;
-
 					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
+							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								elementAttr: { title: "Editar" },
 								onClick: function () {
-									abrirModal('modal_TarifasImpto1');
+									TarifasImpto1IrAGestion();
 									$rootScope.editarTarifaImpto1(options.data.IntIdCodigo, options.data.StrDescripcion, options.data.intValor);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdCodigo + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTarifaImpto1, options.data.IntIdCodigo);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-						.append($(""))
-						.appendTo(container);
+					).append($("")).appendTo(container);
 				}
 			},
-
 			{
-				dataField: "IntIdCodigo",
 				caption: "Código",
+				dataField: "IntIdCodigo",
 				dataType: "string"
 			}, {
 				caption: "Descripción",
@@ -164,8 +160,6 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 				},
 			}]
 		});
-		$("#gridTarifasImpto1").dxDataGrid("instance").refresh();
-
 	}
 
 	//Eliminar
@@ -175,8 +169,6 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 				type: "remove",
 				key: objeto
 			}]);
-
-			$("#gridTarifasImpto1").dxDataGrid("instance").refresh();
 		});
 	}
 
@@ -203,18 +195,14 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 		Proceso = "Nuevo";
 
 	var ValidarGestionTarifasImpto1 = "ValidarGestionTarifasImpto1";
-	$("#summary_TarifasImpto1").dxValidationSummary(
-	{
-		validationGroup: ValidarGestionTarifasImpto1
-	});
+	$("#summary_TarifasImpto1").dxValidationSummary({ validationGroup: ValidarGestionTarifasImpto1 });
 
 	$("#txtTarifaImpto1_Id").dxTextBox({
-	    tabIndex: 231014910,
+		tabIndex: 231014910,
 		accessKey: "IntIdCodigo",
 		onValueChanged: function (data) {
 			Datos_TarifaImpuesto_IntIdCodigo = data.value;
-		}
-		, onFocusOut: function (data) {
+		}, onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenTarifasImpto1, "IntIdCodigo", "StrDescripcion", data.component._changedValue);
 			}
@@ -233,8 +221,8 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 	});
 
 	$("#txtTarifaImpto1_Descripcion").dxTextBox({
-	    tabIndex: 231014911,
-		
+		tabIndex: 231014911,
+
 		onValueChanged: function (data) {
 			Datos_TarifaImpuesto_StrDescripcion = data.value;
 		}
@@ -252,7 +240,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 	});
 
 	$("#txtTarifaImpto1_Porcentaje").dxNumberBox({
-	    tabIndex: 231014912,
+		tabIndex: 231014912,
 		value: 0,
 		max: 100,
 		min: 0,
@@ -267,7 +255,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 
 	//Botoón guardar
 	$("#BtnGuardarTarifaImpto1").dxButton({
-	    tabIndex: 231014913,
+		tabIndex: 231014913,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -303,12 +291,8 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 				$rootScope.cargarTarifasImpto1(NuevaTarifaImpto1);
 				FocoRegistro(data.IntIdCodigo);
 
-				$("#gridTarifasImpto1").dxDataGrid("instance").refresh();
-				$("#gridTarifasImpto1").dxDataGrid("instance").focus();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-
-				//Cierro la vista modal
-				cerrarModal('modal_TarifasImpto1');
+				TarifasImpto1IrAConsulta();
 			}, function (response) {
 				$('#txtIntIdCodigo').focus();
 			});
@@ -352,17 +336,12 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 				limpiarTarifaImpto1();
 				FocoRegistro(data.IntIdCodigo);
 
-				$("#gridTarifasImpto1").dxDataGrid("instance").refresh();
-				$("#gridTarifasImpto1").dxDataGrid("instance").focus();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-
-				//Cierro la vista modal				
-				cerrarModal('modal_TarifasImpto1');
+				TarifasImpto1IrAConsulta();
 			}, function (response) {
 				$('#txtIntIdCodigo').focus();
 			});
 		}
-
 	}
 
 	function FocoRegistro(registro) {
@@ -370,8 +349,6 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 			$("#gridTarifasImpto1").dxDataGrid({ focusedRowKey: registro });
 		}, 500);
 	}
-
-
 
 	//Nuevo
 	$rootScope.nuevaTarifaImpto1 = function () {
@@ -425,7 +402,7 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 			if (CodigoTarifaImpto1Global != undefined && CodigoTarifaImpto1Global != "") {
 				AlmacenTarifasImpto1.byKey(CodigoTarifaImpto1Global)
 					.done(function (data) {
-						abrirModal('modal_TarifasImpto1');
+						TarifasImpto1IrAGestion();
 						$rootScope.editarTarifaImpto1(CodigoTarifaImpto1Global, data.StrDescripcion, data.intValor);
 					})
 					.fail(function (error) {
@@ -433,18 +410,17 @@ app.controller('GestionTarifasImpto1Controller', function GestionTarifasImpto1Co
 					});
 			}
 		}
-
-		////Validamos tecla Delete para eliminar
-		//if (evt.key == 'Delete' && Eliminar == "visibility") {
-		//	if (CodigoTarifaImpto1Global != undefined && CodigoTarifaImpto1Global != "") {
-		//		var r = confirm("Desea eliminar la unidad '" + CodigoTarifaImpto1Global + "' ?");
-		//		if (r == true) {
-		//			$rootScope.EliminarTarifaImpto1(CodigoTarifaImpto1Global);
-		//		}
-		//	}
-		//}
 	});
 
-
-
 });
+
+//Gestionar consulta y edición
+function TarifasImpto1IrAConsulta() {
+	$("#PnlGridTarifasImpto1").show();
+	$("#PnlGestionTarifasImpto1").hide();
+}
+
+function TarifasImpto1IrAGestion() {
+	$("#PnlGridTarifasImpto1").hide();
+	$("#PnlGestionTarifasImpto1").show();
+}

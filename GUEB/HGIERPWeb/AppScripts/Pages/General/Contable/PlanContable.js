@@ -32,10 +32,6 @@ AlmacenPlanContable = new DevExpress.data.ArrayStore({
 
 app.controller('PlanContableConsultaController', function PlanContableConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvPlanContable) {
 
-	$('#lbltituloPagina').text("Plan Contable");
-	$('#lblRutaPagina').text("PlanContable");
-
-
 	$rootScope.obtenerPlanContable = function () {
 		PlanContable_Storage = [];
 		AlmacenPlanContable = new DevExpress.data.ArrayStore({

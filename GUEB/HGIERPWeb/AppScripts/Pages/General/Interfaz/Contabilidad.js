@@ -10,10 +10,6 @@ Datos_Contabilidad_Hgi
 
 app.controller('ContabilidadController', function ContabilidadControllers($scope, $rootScope, $location, SrvContabilidad, SrvComboTabla, SrvTransacciones) {
 
-    //Se definen titulos para la pagina y su ubicación
-    $('#lbltituloPagina').text("Interfaz Contable");
-    $('#lblRutaPagina').text("InterfazContable");
-
     var ValidarGestionContabilidad = "ValidarGestionContabilidad";
     $("#summary_Contabilidad").dxValidationSummary(
 	{

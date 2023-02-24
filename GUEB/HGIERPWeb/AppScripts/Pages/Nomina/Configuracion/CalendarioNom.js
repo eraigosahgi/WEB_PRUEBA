@@ -34,10 +34,6 @@ app.controller('ConsultaCalendarioNomController', function ConsultaCalendarioNom
 
     var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
-    //Se definen titulos para la pagina y su ubicación
-    $('#lbltituloPagina').text("Calendario " + datos_usuario[0].IntAnoAd);
-    $('#lblRutaPagina').text("Calendario Nómina");
-
     ObtenerCalendarioNom();
 
     function ObtenerCalendarioNom() {

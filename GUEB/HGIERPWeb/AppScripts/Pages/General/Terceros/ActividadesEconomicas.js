@@ -15,24 +15,25 @@ AlmacenActividadesEconomicas = new DevExpress.data.ArrayStore({
 
 app.controller('ConsultaActividadesEconomicasController', function ConsultaActividadesEconomicasController($scope, $rootScope, $location, SrvActividadesEconomicas) {
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Maestro de Actividades Económicas");
-	$('#lblRutaPagina').text("Actividades Económicas");
-
 	Maestro_ActividadesEconomicas_Obtener();
 
 	function Maestro_ActividadesEconomicas_Obtener() {
+
+		$("#gridActividadesEconomicas").dxDataGrid({});
 		ActividadesEconomicas_Storage = [];
 		AlmacenActividadesEconomicas = new DevExpress.data.ArrayStore({
 			key: "StrIdActividadEco",
-			data: ActividadesEconomicas_Storage
+			data: ActividadesEconomicas_Storage,
+			onPush: function (changes) {
+				$("#gridActividadesEconomicas").dxDataGrid("instance").refresh();
+			},
 		});
 		SrvActividadesEconomicas.Obtener().then(function (response) {
 			$rootScope.consultarActividadesEconomicas(response);
 		});
 	}
-	$scope.CodigoActividadEconomica;
 
+	$scope.CodigoActividadEconomica;
 	//Consultar ActividadesEconomicas
 	$rootScope.consultarActividadesEconomicas = function (data) {
 
@@ -46,20 +47,21 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 		$("#gridActividadesEconomicas").dxDataGrid({
 			dataSource: {
 				store: AlmacenActividadesEconomicas,
-				reshapeOnPush: true
+				reshapeOnPush: true,
+				pushAggregationTimeout: 100,
 			},
 			"export": {
 				enabled: true,
 				fileName: "ActividadesEconomicas",
 				id: "BtnExportar",
-				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
 			showColumnLines: true,
 			showBorders: true,
 			focusedRowEnabled: true,
-			keyExpr: "StrIdActividadEco",
+			key: ["StrIdActividadEco"],
 			filterRow: {
 				visible: true,
 				applyFilter: "auto"
@@ -68,17 +70,17 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 				visible: true
 			},
 			paging: {
-				pageSize: 10
+				pageSize: 20
 			},
 			pager: {
 				showPageSizeSelector: true,
-				allowedPageSizes: [10, 15, 20],
+				allowedPageSizes: [15, 20, 25],
 				showInfo: true
 			},
 			columnChooser: {
 				enabled: true,
 				mode: "select",
-				title: "Selector de Columnas"
+				title: "Selector de columnas"
 			},
 			onContentReady: function (e) {
 
@@ -87,7 +89,6 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 				var dataGrid = e.component;
 
 				e.toolbarOptions.items.unshift({
-
 					location: "after",
 					widget: "dxButton",
 					options: {
@@ -104,7 +105,7 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 					options: {
 						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
-							abrirModal('modal_ActividadesEconomicas');
+							ActividadEcoIrAGestion();
 							$rootScope.nuevaActividadEconomica();
 						}
 					}
@@ -123,23 +124,22 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					//Agregar = options.data.Permiso.Ingresar;
-
 					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
 					$("<div>")
 						.append(
 							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-								elementAttr: { title: "Editar" },								
+								elementAttr: { title: "Editar" },
 								onClick: function () {
-									abrirModal('modal_ActividadesEconomicas');
+									ActividadEcoIrAGestion();
 									$rootScope.editarActividadEconomica(options.data);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								elementAttr: { title: "Eliminar" },
 								elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
@@ -151,10 +151,9 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 						.appendTo(container);
 				}
 			},
-
 			{
+				caption: "Actividad Económica",
 				dataField: "StrIdActividadEco",
-				caption: "ActividadEconomica",
 				dataType: "string"
 			}, {
 				caption: "Descripción",
@@ -162,9 +161,8 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 				dataType: "string"
 			}]
 		});
-		$("#gridActividadesEconomicas").dxDataGrid("instance").refresh();
-
 	}
+
 	//Eliminar ActividadEconomica
 	$rootScope.EliminarActividadEconomica = function (ActividadEconomica) {
 		SrvActividadesEconomicas.Eliminar(ActividadEconomica).then(function (data) {
@@ -172,8 +170,6 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 				type: "remove",
 				key: ActividadEconomica
 			}]);
-
-			$("#gridActividadesEconomicas").dxDataGrid("instance").refresh();
 		});
 	}
 	//Boton actualizar
@@ -191,6 +187,7 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 				AlmacenActividadesEconomicas.push([{ type: "insert", data: ActividadesEconomicas_Storage }]);
 			});
 		}
+		//$("#gridActividadesEconomicas").dxDataGrid("instance").refresh();
 	}
 
 });
@@ -214,8 +211,7 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 		accessKey: "StrIdActividadEco",
 		onValueChanged: function (data) {
 			Datos_ActividadEconomica_StrIdActividadEco = data.value;
-		}
-		, onFocusOut: function (data) {
+		}, onFocusOut: function (data) {
 
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenActividadesEconomicas, "StrIdActividadEco", "StrDescripcion", data.component._changedValue);
@@ -225,7 +221,7 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 		validationGroup: ValidarGestionActividadesEconomicas,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar el código."
+			message: "Debe indicar el código."
 		}, {
 			type: "stringLength",
 			max: 50,
@@ -291,11 +287,11 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 				CodigoActividadEconomicaGlobal = data.StrIdActividadEco;
 				$rootScope.cargarActividadesEconomicas(NuevaActividadEconomica);
 				FocoRegistro(data.StrIdActividadEco);
-				$("#gridActividadesEconomicas").dxDataGrid("instance").refresh();
-				$("#gridActividadesEconomicas").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-				//Cierro la vista modal
-				cerrarModal('modal_ActividadesEconomicas');
+				//$("#gridActividadesEconomicas").dxDataGrid("instance").refresh();
+				//$("#gridActividadesEconomicas").dxDataGrid("instance").focus();
+
+				ActividadEcoIrAConsulta();
+				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');			
 			}, function (response) {
 				$('#txtStrIdActividadEco').focus();
 			});
@@ -327,13 +323,11 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 				CodigoActividadEconomicaGlobal = data.StrIdActividadEco;
 				limpiarActividadEconomica();
 				FocoRegistro(data.StrIdActividadEco);
-
-				$("#gridActividadesEconomicas").dxDataGrid("instance").refresh();
-				$("#gridActividadesEconomicas").dxDataGrid("instance").focus();
+				//$("#gridActividadesEconomicas").dxDataGrid("instance").refresh();
+				//$("#gridActividadesEconomicas").dxDataGrid("instance").focus();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
-				//Cierro la vista modal				
-				cerrarModal('modal_ActividadesEconomicas');
+				ActividadEcoIrAConsulta();
 			}, function (response) {
 				$('#txtStrIdActividadEco').focus();
 			});
@@ -371,7 +365,7 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 		//$('input[accesskey="controltxtActividadEconomica_Descripcion"]').attr('id', 'txtStrIdActividadEco');
 
 		setTimeout(function () {
-		    $('input[name="controltxtActividadEconomica_Descripcion"]').focus();
+			$('input[name="controltxtActividadEconomica_Descripcion"]').focus();
 		}, 1000);
 	}
 
@@ -399,17 +393,26 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 		if (evt.key == 'F2' && Editar == "visibility") {
 			//Validamos si la clave primaria del maestro esta llena
 			if (CodigoActividadEconomicaGlobal != undefined && CodigoActividadEconomicaGlobal != "") {
-				AlmacenActividadesEconomicas.byKey(CodigoActividadEconomicaGlobal)
-					.done(function (data) {
-						abrirModal('modal_ActividadesEconomicas');
-						$rootScope.editarActividadEconomica(data);
-					})
-					.fail(function (error) {
-						console.log(error);
-					});
+				AlmacenActividadesEconomicas.byKey(CodigoActividadEconomicaGlobal).done(function (data) {
+					ActividadEcoIrAGestion();
+					$rootScope.editarActividadEconomica(data);
+				}).fail(function (error) {
+					console.log(error);
+				});
 			}
 		}
 	});
 
 
 });
+
+//Gestionar consulta y edición
+function ActividadEcoIrAConsulta() {
+	$("#PnlGridActividadesEconomicas").show();
+	$("#PnlGestionActividadesEconomicas").hide();
+}
+
+function ActividadEcoIrAGestion() {
+	$("#PnlGridActividadesEconomicas").hide();
+	$("#PnlGestionActividadesEconomicas").show();
+}

@@ -43,8 +43,6 @@ AlmacenConDocumentosGeneral = new DevExpress.data.ArrayStore({
 //Controlador de consulta y gestión de ConDocumentos Contables
 app.controller('ConDocumentosConsultaController', function ConDocumentosConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvConDocumentos, SrvComprobantes) {
 
-	$('#lbltituloPagina').text("Consulta de Documentos Contables");
-	$('#lblRutaPagina').text("Consulta de Documentos Contables");
 	var txtConDocumento_Lista_Comprobantes = "";
 	var txtConDocumento_Numero_ConDocumento = "";
 	var fecha_inicio = new Date().toDateString();

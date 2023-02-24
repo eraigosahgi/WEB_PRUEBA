@@ -12,11 +12,6 @@ Proceso = "Liquidar";
 //Controlador de gestión del LiquidarPeriodo
 app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPeriodoController($scope, $rootScope, $location, SrvComboTabla, SrvLiquidarPeriodo) {
 
-    //Se definen titulos para la pagina y su ubicación
-    $('#lbltituloPagina').text("Proceso de Liquidación de Nómina");
-    $('#lblRutaPagina').text("Liquidación");
-
-
     var GrupoValidarLiquidarPeriodoGestion = "ValidarGestionLiquidarPeriodo";
     $("#summary_LiquidarPeriodo").dxValidationSummary(
 	{

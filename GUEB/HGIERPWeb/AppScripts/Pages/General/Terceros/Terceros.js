@@ -67,14 +67,9 @@ Proceso = "Nuevo";
 app.controller('ConsultaTercerosController', function ConsultaTercerosController($scope, $rootScope, $location, SrvComboTabla, SrvTerceros, SrvCiudades) {
 
 	TotalRegistros = 10000;
-	$('#lbltituloPagina').text("Maestro de Terceros");
-	$('#lblRutaPagina').text("Terceros");
-
 	var Lista_Ciudades = [];
 
 	Maestro_Terceros_Obtener();
-
-
 
 	function Maestro_Terceros_Obtener() {
 		Terceros_Storage = [];

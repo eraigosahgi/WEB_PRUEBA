@@ -85,10 +85,6 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
 		if (document.location.hash) $('a[href="' + document.location.hash + '"]').addClass('select');
 	});
 
-
-	$('#lbltituloPagina').text("Consulta de Pagos");
-	$('#lblRutaPagina').text("Consulta de Pagos");
-
 	var txtDocumento_Lista_Transacciones = "";
 	var txtDocumento_Numero_Documento = "";
 	var fecha_inicio = new Date().toDateString();

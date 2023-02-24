@@ -17,10 +17,6 @@ var Datos_Turnos_IntIdTurno = 0,
 //Controlador de Consulta de Grid
 app.controller('ConsultaTurnosController', function ConsultaTurnosController($scope, $rootScope, $location, SrvTurnos) {
 
-    //Se definen titulos para la pagina y su ubicación
-    $('#lbltituloPagina').text("Maestro de Turnos");
-    $('#lblRutaPagina').text("Turnos");
-
     ObtenerTurnos();
 
     function ObtenerTurnos() {

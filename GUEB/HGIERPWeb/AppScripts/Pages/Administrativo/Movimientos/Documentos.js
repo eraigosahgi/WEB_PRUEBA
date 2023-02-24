@@ -170,10 +170,6 @@ var detalle_en_blanco = {
 //Controlador de consulta de documentos
 app.controller('DocumentosConsultaController', function DocumentosConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos) {
 
-
-	$('#lbltituloPagina').text("Consulta de Documentos");
-	$('#lblRutaPagina').text("Consulta de Documentos");
-
 	var txtDocumento_Lista_Transacciones = "";
 	var txtDocumento_Numero_Documento = "";
 	var fecha_inicio = new Date().toDateString();
@@ -847,8 +843,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	var url_pdf = '';
 	var url_xml = '';
 	var url_auditoria = '';
-	$('#lbltituloPagina').text("Documentos");
-	$('#lblRutaPagina').text("Documentos");
 
 	var ValidarGestionDocumento = "ValidarGestionDocumento";
 	$("#summary_documento").dxValidationSummary({

@@ -23,9 +23,6 @@ loadPanel;
 
 app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvPermisosPerfil) {
 
-    $('#lbltituloPagina').text("Permisos X Perfil");
-    $('#lblRutaPagina').text("Permisos X Perfil");
-
     var ValidarGestionPermisosPerfil = "ValidarGestionPermisosPerfil";
     $("#summary_permisos_Perfil").dxValidationSummary({
         validationGroup: ValidarGestionPermisosPerfil

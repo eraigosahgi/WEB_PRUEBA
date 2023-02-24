@@ -70,7 +70,6 @@
 	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.3.1/jspdf.umd.min.js"></script>
 	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.14/jspdf.plugin.autotable.min.js"></script>
 
-
 	<!--<script src="../../Scripts/dx.all.js"></script>-->
 	<script src="https://unpkg.com/devextreme-quill@1.5.16/dist/dx-quill.min.js"></script>
 	<script src="https://cdn3.devexpress.com/jslib/22.1.5/js/dx.all.js"></script>
@@ -308,6 +307,10 @@
         .dx-texteditor.dx-editor-outlined, .dx-button {
             border-radius: 4px;
         }
+
+		.dx-tab {
+			padding: 10px !important;
+		}
 	</style>
 
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-8Q9FGDP5NN"></script>
@@ -399,7 +402,7 @@
 						<span style="margin-left:5%"><i class="icon-user" style="margin-right:5%"></i><span id="LblUsuarioCodigo"></span></span><br />
 						<span style="margin-left:5%"><i class="icon-envelop" style="margin-right:5%"></i><span id="LblUsuarioMail"></span></span>
 						<div class="dropdown-divider"></div>
-						<a class="dropdown-item" href="Master.html#!/CambioPeriodo"><i class="icon-calendar2"></i>Cambiar Periodo</a>
+						<a class="dropdown-item" data-ng-click="ListaTabsMenu('2310524','Cambio Periodo','CambioPeriodo',false)"><i class="icon-calendar2"></i>Cambiar Periodo</a>
 						<!--<a class="dropdown-item"><i class="icon-cog2"></i>Perfil</a>-->
 						<div class="dropdown-divider"></div>
 						<a class="dropdown-item" ng-click="CerrarSession();"><i class="icon-switch2"></i> Cerrar</a>
@@ -454,8 +457,8 @@
 
 		<div class="page-header">
 			<div class="page-header-content header-elements-md-inline">
-				<div style="height:40px; margin-top:20px;">
-					<label id="lbltituloPagina" style="font-size:20px;"></label>
+				<div style="height:40px; margin-top:10px;">
+					<label id="lbltituloPagina" style="font-size:16px;"></label>
 				</div>
 				<div class="header-elements d-none py-0 mb-3 mb-md-0">
 					<div class="breadcrumb">
@@ -468,7 +471,11 @@
 
 		<!--Contenido de las paginas-->
 		<div class="content">
-			<div ng-view></div>
+			<div id="TabsMenu"></div>
+			<div id="FondoIndex">
+				<img src="../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%; opacity: 0.1;" />
+			</div>
+			<!--<div ng-view></div>-->
 		</div>
 
 		<div id="panelfondo" style="opacity: 0.4; "></div>

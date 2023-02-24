@@ -1,11 +1,5 @@
 ﻿app.controller('DocAyudaController', function DocAyudaController($scope, $rootScope, $location) {
 
-	$('#lbltituloPagina').text("Documentación de happgi");
-	$('#lblRutaPagina').text("happgi");
-
-
-
-
 	const Documentacion = [
 	{
 		ID: 1,

@@ -1,8 +1,5 @@
 ﻿app.controller('DocumentosElectronicosAdquirienteController', function DocumentosElectronicosAdquirienteController($scope, $rootScope, $location, SrvComboTabla, SrvDatosFijos, SrvDocumentos, SrvTransacciones, SrvDocumentosElectronicos, SrvPSConfiguraciones) {
 
-	$('#lbltituloPagina').text("Consulta de Documentos por Adquiriente");
-	$('#lblRutaPagina').text("Consulta de Documentos por Adquiriente");
-
 	var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 	var anyo = datos_usuario[0].IntAnoAd, periodo = datos_usuario[0].IntPeriodoAd;
 	var fecha_inicial_periodo = new Date(anyo, periodo - 1, 1).toDateString(), fecha_final_periodo = new Date(anyo, periodo, 0).toDateString();

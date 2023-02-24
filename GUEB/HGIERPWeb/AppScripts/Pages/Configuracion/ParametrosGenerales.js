@@ -723,9 +723,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             //Campos Pestaña Administrativo
             if (sessionStorage.getItem("AplicacionCodigo") == 23) {
 
-                $('#lbltituloPagina').text("Parámetros Generales");
-                $('#lblRutaPagina').text("Administración");
-
                 $("#tabs_parametros_Admin").show();
 
                 $("#TxtPrm_AdminGeneral_StrFormatoValor").dxTextBox({
@@ -1365,10 +1362,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             //Campos Pestaña Contable
             if (sessionStorage.getItem("AplicacionCodigo") == 24) {
 
-                $('#lbltituloPagina').text("Parámetros Generales");
-                $('#lblRutaPagina').text("Contabilidad");
-
-
                 $("#tabs_parametros_Contable").show();
 
                 $("#TxtPrm_Contable_IntInterfazLinea").dxCheckBox({
@@ -1579,9 +1572,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
             //Campos Pestaña Nómina
             if (sessionStorage.getItem("AplicacionCodigo") == 25) {
-
-                $('#lbltituloPagina').text("Parámetros Generales");
-                $('#lblRutaPagina').text("Nómina");
 
                 $("#tabs_parametros_Nomina").show();
                 $("#tabs_parametros_Defecto").hide();

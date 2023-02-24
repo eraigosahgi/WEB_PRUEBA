@@ -18,10 +18,6 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 	var txt_hgi_Filtro1 = false;
 	var combotablaGenerico;
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Informes de Costos");
-	$('#lblRutaPagina').text("Informes");
-
 	$('#Lista_Informes').dxSelectBox({
 		placeholder: "",
 	});

@@ -6,10 +6,6 @@ AlmacenLineas = new DevExpress.data.ArrayStore({
 //Cotrolador de Consulta de Grid
 app.controller('ConsultaLineasController', function ConsultaLineasController($scope, $rootScope, $location, SrvLineas) {
 
-    //Se definen titulos para la pagina y su ubicación
-    $('#lbltituloPagina').text("Maestro de Líneas");
-    $('#lblRutaPagina').text("Lineas");
-
     ObtenerLineas();
 
     function ObtenerLineas() {
@@ -21,7 +17,7 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
             Agregar = response.Ingresar;
             Editar = response.Editar
             AlmacenLineas = new DevExpress.data.ArrayStore({
-                key: "StrIdLinea",
+            	key: "StrIdLinea",
                 data: response.Datos,
                 onPush: function (changes) {                 
                     $("#gridLineas").dxDataGrid("instance").refresh();
@@ -55,12 +51,12 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                     visible: true
                 },
                 paging: {
-                    pageSize: 10
+                	pageSize: 20
                 },
                 pager: {
-                    showPageSizeSelector: true,
-                    allowedPageSizes: [10, 15, 20],
-                    showInfo: true
+                	showPageSizeSelector: true,
+                	allowedPageSizes: [15, 20, 25],
+                	showInfo: true
                 },
                 columnChooser: {
                     enabled: true,
@@ -184,8 +180,8 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
     function CargarLineas(data) {
         if (data != "") {
             data.forEach(function (d) {
-                Documentos = d;
-                AlmacenLineas.push([{ type: "insert", data: Documentos }]);
+            	Lineas = d;
+            	AlmacenLineas.push([{ type: "insert", data: Lineas }]);
             });
         }
     }

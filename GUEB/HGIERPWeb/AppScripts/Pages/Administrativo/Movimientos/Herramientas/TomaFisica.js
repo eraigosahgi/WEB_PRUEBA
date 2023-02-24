@@ -33,11 +33,6 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 
     var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
-
-    $('#lbltituloPagina').text("Toma Fisica");
-    $('#lblRutaPagina').text("TomaFisica");
-
-
     var ValidarGestionTomaFisica = "ValidarGestionTomaFisica";
     $("#summary_Toma_Fisica").dxValidationSummary(
 	{

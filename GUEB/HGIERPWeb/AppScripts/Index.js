@@ -17,397 +17,494 @@ UsuariosConectados_Storage = [];
 
 var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvListaGenerica", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago", "AppSrvFEResolucion", "AppSrvPSConfiguraciones", "AppSrvCalendario", "AppSrvDocumentosElectronicos", "AppSrvCiudades", "AppSrvActividadesEconomicas", "AppSrvAyuda", "AppSrvFormatosNet", "AppSrvComprobantes", "AppSrvLicenciamiento", "AppSrvConceptosPago", "AppSrvTiposTerceros", "AppSrvEntidadesFinancieras", "AppSrvTarifasCree", "AppSrvBancos", "AppSrvVendedores", "AppSrvTurnos", "AppSrvEmpleadosContratos", "AppSrvNetos", "AppSrvCalendarioNom", "AppSrvFestivos"]);
 
-//Configuración de posibles rutas de la aplicación
-app.config(function ($routeProvider) {
-	$routeProvider
-
-
-
-	.when("/Productos", {
-		templateUrl: "/Views/Pages/Administrativo/Productos/ProductosConsulta.html"
-	})
-	.when("/Tipos", {
-		templateUrl: "/Views/Pages/Administrativo/Productos/TiposConsulta.html"
-	})
-
-    .when("/Lineas", {
-    	templateUrl: "/Views/Pages/Administrativo/Productos/LineasConsulta.html"
-    })
-
-     .when("/Clases", {
-     	templateUrl: "/Views/Pages/Administrativo/Productos/ClasesConsulta.html"
-     })
-
-    .when("/Grupos", {
-    	templateUrl: "/Views/Pages/Administrativo/Productos/GruposConsulta.html"
-    })
-    .when("/ProductosParametro1", {
-    	templateUrl: "/Views/Pages/Administrativo/Productos/ProdParametro1Consulta.html"
-    })
-	.when("/ProductosGestion", {
-		templateUrl: "/Views/Pages/Administrativo/Productos/ProductosGestion.html"
-	})
-	.when("/CambioPeriodo", {
-		templateUrl: "/Views/Pages/Administracion/CambioPeriodo.html"
-	})
-
-	.when("/Demo", {
-		templateUrl: "/Views/Pages/Demo/Demo.html"
-	})
-	.when("/Documentacion", {
-		templateUrl: "/Views/Pages/Documentacion/Documentacion.html"
-	})
-	.when("/", {
-		template: '<img src="../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%; opacity: 0.1;" />',
-		controller: 'homeController'
-	})
-
-	/*IMPUESTOS Y UNIDADES*/
-	.when("/Monedas", {
-		templateUrl: "/Views/Pages/General/ImpuestosUnidades/MonedasConsulta.html"
-	})
-	.when("/Unidades", {
-		templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesConsulta.html"
-	})
-	.when("/Unidades_Consulta.html", {
-		templateUrl: "/Views/Pages/General/ImpuestosUnidades/UnidadesGestion.html"
-	})
-	.when("/TarifasIva", {
-		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasIvaConsulta.html"
-	})
-	.when("/TarifasRtFte", {
-		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasRetencionesConsulta.html"
-	})
-	.when("/TarifasImpuesto1", {
-		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasImpto1Consulta.html"
-	})
-	.when("/FormasPago", {
-		templateUrl: "/Views/Pages/General/ImpuestosUnidades/FormasPagoConsulta.html"
-	})
-
-	.when("/ConceptosPago", {
-		templateUrl: "/Views/Pages/General/ImpuestosUnidades/ConceptosPagoConsulta.html"
-	})
-
- 	.when("/EntidadesFinancieras", {
- 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/EntidadesFinancierasConsulta.html"
- 	})
-
- 	.when("/TarifasCree", {
- 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/TarifasCreeConsulta.html"
- 	})
-
- 	.when("/Bancos", {
- 		templateUrl: "/Views/Pages/General/ImpuestosUnidades/BancosConsulta.html"
- 	})
-
-	/*DOCUMENTOS*/
-	.when("/Documentos", {
-		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosConsulta.html'
-	})
-	.when("/DocumentosGestion/:IdSeguridad", {
-		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
-	})
-	.when("/DocumentosGestion", {
-		templateUrl: '/Views/Pages/Administrativo/Documentos/DocumentosGestion.html'
-	})
-	.when("/FacturaE", {
-		templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosElectronicosConsulta.html'
-	})
-	.when("/AdquirienteFE", {
-		templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosElectronicosAdquiriente.html'
-	})
-	.when("/DocumentosPago", {
-		templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosPagoConsulta.html'
-	})
-	.when("/Causaciones", {
-		templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosCausacionesConsulta.html'
-	})
-	.when("/DocumentosCausacionesGestion/:IdSeguridad", {
-		templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosCausacionesGestion.html'
-	})
-	.when("/DocumentosCausacionesGestion", {
-		templateUrl: '/Views/Pages/Administrativo/Movimientos/DocumentosCausacionesGestion.html'
-	})
-
-
-   /*MOVIMIENTOS*/
-        /*HERRAMIENTAS*/
-
-.when("/TomaFisica", {
-	templateUrl: '/Views/Pages/Administrativo/Movimientos/Herramientas/TomaFisicaConsulta.html'
-})
-
-
-    /*UTILITARIOS*/
-
-	.when("/Activar", {
-		templateUrl: '/Views/Pages/General/Utilitarios/ActivarDocumentos.html'
-	})
-	.when("/UtilidadesGenerales", {
-		templateUrl: '/Views/Pages/General/Utilitarios/UtilidadesGenerales.html'
-	})
-
-	/*TRANSACCIONES*/
-	.when("/Transacciones", {
-		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesConsulta.html'
-	})
-	.when("/TransaccionesGestion/:IdSeguridad", {
-		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesGestion.html'
-	})
-	.when("/TransaccionesGestion", {
-		templateUrl: '/Views/Pages/General/Transacciones/TransaccionesGestion.html'
-	})
-
-	/*CONFIGURACIÓN*/
-	.when("/Empresas", {
-		templateUrl: '/Views/Pages/General/Configuracion/EmpresasConsulta.html'
-	})
-	.when("/Calendario", {
-		templateUrl: '/Views/Pages/General/Configuracion/CalendarioConsulta.html'
-	})
-	.when("/Formatos", {
-		templateUrl: "/Views/Pages/Administracion/FormatosConsulta.html"
-	}).when("/ParametrosGenerales", {
-		templateUrl: '/Views/Pages/General/Configuracion/ParametrosGenerales.html'
-	})
-
-
-	/*USUARIOS Y PERMISOS*/
-	.when("/Usuarios", {
-		templateUrl: '/Views/Pages/General/Usuarios/UsuariosConsulta.html'
-	})
-
-	.when("/UsuariosPermisos", {
-		templateUrl: '/Views/Pages/General/Usuarios/UsuariosPermisos.html'
-	})
-
-	/*PERFILES*/
-	.when("/Perfiles", {
-		templateUrl: '/Views/Pages/General/Perfiles/PerfilesConsulta.html'
-	})
-
-	.when("/PermisosPerfil", {
-		templateUrl: '/Views/Pages/General/Perfiles/PermisosPerfilConsulta.html'
-	})
-
-	.when("/UsuariosPerfil", {
-		templateUrl: '/Views/Pages/General/Perfiles/UsuariosPerfil.html'
-	})
-
-   /*INTERFAZ*/
-
-	.when("/Contabilidad", {
-		templateUrl: '/Views/Pages/General/Interfaz/Contabilidad.html'
-	})
-
-	.when("/Archivos", {
-		templateUrl: '/Views/Pages/General/Interfaz/Archivos.html'
-	})
-
-	.when("/Movimiento", {
-		templateUrl: '/Views/Pages/General/Interfaz/Movimiento.html'
-	})
-
-	/*LOCALIZACIÓN*/
-	.when("/Ciudades", {
-		templateUrl: '/Views/Pages/General/Localizacion/CiudadesConsulta.html'
-	})
-
-   .when("/CentrosCostos", {
-   	templateUrl: '/Views/Pages/General/Localizacion/CentrosCostosConsulta.html'
-   })
-
-   .when("/SubCentrosCostos", {
-   	templateUrl: '/Views/Pages/General/Localizacion/SubCentrosCostosConsulta.html'
-   })
-
-   .when("/Bodegas", {
-   	templateUrl: '/Views/Pages/General/Localizacion/BodegasConsulta.html'
-   })
-
-	/*TERCEROS*/
-	.when("/Terceros", {
-		templateUrl: '/Views/Pages/General/Terceros/TercerosConsulta.html'
-	})
-	.when("/ActividadesEconomicas", {
-		templateUrl: '/Views/Pages/General/Terceros/ActividadesEconomicasConsulta.html'
-	})
-	.when("/TiposTercero", {
-		templateUrl: '/Views/Pages/General/Terceros/TiposTercerosConsulta.html'
-	})
-
-    .when("/Vendedores", {
-    	templateUrl: '/Views/Pages/General/Terceros/VendedoresConsulta.html'
-    })
-
-	/*INFORMES ADMINISTRATIVO*/
-	.when("/InformesDeDocumentos", {
-		templateUrl: '/Views/Pages/General/Informes/InformesDocumentos.html'
-	})
-	.when("/InformesInventario", {
-		templateUrl: '/Views/Pages/General/Informes/InformesInventarios.html'
-	})
-	.when("/InformesCostos", {
-		templateUrl: '/Views/Pages/General/Informes/InformesCostos.html'
-	})
-	.when("/InformesCartera", {
-		templateUrl: '/Views/Pages/General/Informes/InformesCartera.html'
-	})
-	.when("/InformesTesoreria", {
-		templateUrl: '/Views/Pages/General/Informes/InformesTesoreria.html'
-	})
-	.when("/InformesPedidos", {
-		templateUrl: '/Views/Pages/General/Informes/InformesPedidos.html'
-	})
-
-	/*CONTABILIDAD*/
-	.when("/ConDocumentos", {
-		templateUrl: '/Views/Pages/Contable/Movimientos/ConDocumentosConsulta.html'
-	})
-	.when("/Comprobantes", {
-		templateUrl: '/Views/Pages/Contable/Comprobantes/ComprobantesConsulta.html'
-	})
-	.when("/PlanContable", {
-		templateUrl: '/Views/Pages/General/Contable/PlanContableConsulta.html'
-	})
-	.when("/GruposContables", {
-		templateUrl: '/Views/Pages/Contable/Procesos/GruposContablesConsulta.html'
-	})
-	.when("/CierreAnual", {
-		templateUrl: '/Views/Pages/Contable/Procesos/CierreAnualGestion.html'
-	})
-	.when("/ActualizaMovimiento", {
-		templateUrl: '/Views/Pages/Contable/Procesos/ActualizaMovimiento.html'
-	})
-
-	/*INFORMES CONTABLES*/
-	.when("/InformesContables", {
-		templateUrl: '/Views/Pages/Contable/Informes/InformesContables.html'
-	})
-	.when("/InformesTributarios", {
-		templateUrl: '/Views/Pages/Contable/Informes/InformesTributarios.html'
-	})
-
-
-	.when("/Ciudades", {
-		templateUrl: '/Views/Pages/General/Localizacion/CiudadesConsulta.html'
-	})
-	 .when("/Barrios", {
-	 	templateUrl: '/Views/Pages/General/Localizacion/BarriosConsulta.html'
-	 })
-
-    .when("/Sucursales", {
-    	templateUrl: '/Views/Pages/General/Localizacion/SucursalesConsulta.html'
-    })
-
-   .when("/Zonas", {
-   	templateUrl: '/Views/Pages/General/Localizacion/ZonasConsulta.html'
-   })
-
-   .when("/Sectores", {
-   	templateUrl: '/Views/Pages/General/Localizacion/SectoresConsulta.html'
-   })
-
-     /* NOMINA */
-	 .when("/ConceptosNomina", {
-	 	templateUrl: '/Views/Pages/Nomina/Configuracion/ConceptosNomConsulta.html'
-	 })
-
-	 /* NOVEDADES NÓMINA */
-   .when("/Novedades/:Tipo", {
-   	templateUrl: '/Views/Pages/Nomina/Novedades/NovedadesConsulta.html',
-   })
-
-    /* MAESTROS NÓMINA*/
-   .when("/Turnos", {
-   	templateUrl: '/Views/Pages/Nomina/Maestros/TurnosConsulta.html'
-   })
-   .when("/Empleados", {
-   	templateUrl: '/Views/Pages/Nomina/Maestros/EmpleadosConsulta.html'
-   })
-
-    /* CONFIGURACIÓN NÓMINA */
-    .when("/CalendarioNomina", {
-    	templateUrl: '/Views/Pages/Nomina/Configuracion/CalendarioNomConsulta.html'
-    })
-	.when("/ConceptosNomina", {
-		templateUrl: '/Views/Pages/Nomina/Configuracion/ConceptosNomConsulta.html'
-	})
-
-    /* PROCESOS NÓMINA */
-	.when("/LiquidacionPeriodo", {
-		templateUrl: '/Views/Pages/Nomina/Procesos/LiquidarPeriodoGestion.html'
-	})
-
-	/* INFORMES NÓMINA */
-	.when("/PlanillaPago", {
-		templateUrl: '/Views/Pages/Nomina/Informes/PlanillaPago.html'
-	})
-	.when("/InformesNomina", {
-		templateUrl: '/Views/Pages/Nomina/Informes/InformeLiquidacion.html'
-	})
-
-	/* UTILIDADES/REGISTRO */
-	.when("/Registro", {
-		templateUrl: '/Views/Pages/Utilitarios/Hgi/Registro.html'
-	})
-
-    /* HERRAMIENTAS */
-
-        //ADMINISTRACIÓN
-
-	.when("/NominaE", {
-		templateUrl: '/Views/Pages/Nomina/NominaE/DocumentosNominaElectronicaConsulta.html'
-	})
-
-	.when("/ParametrosAño", {
-		templateUrl: '/Views/Pages/Nomina/Herramientas/Administracion/ParametrosAnoConsulta.html'
-	})
-	.when("/Procesos/:Proceso", {
-		templateUrl: '/Views/Pages/General/ProcesosGenerales.html'
-	})
-	.when("/Procesos/:Proceso", {
-		templateUrl: '/Views/Pages/General/ProcesosGenerales.html'
-	})
-
-	.when("/Cartera", {
-		templateUrl: '/Views/Pages/General/ProcesosCartera.html'
-	})
-
-	.when("/Pedidos", {
-		templateUrl: '/Views/Pages/General/ProcesosPedidos.html'
-	})
-
-	//REPORTES
-	.when("/Reportes", {
-		templateUrl: '/Views/Pages/General/Reportes/Reportes.html'
-	})
-	.when("/ReportesConsulta", {
-		templateUrl: '/Views/Pages/General/Reportes/ReportesConsulta.html'
-	})
-
-	//DocAyuda
-
-	.when("/DocAyuda", {
-		templateUrl: '/Views/Pages/Documentacion/DocAyuda.html'
-	})
-	.when("/LiquidacionNom", {
-		templateUrl: '/Views/Pages/Nomina/Movimientos/LiquidacionNom.html'
-	})
-
-	.otherwise({
-		templateUrl: '/Views'
-	});
-
-
-
-});
-
 //Controlador principal del route
-app.controller("indexController", function ($scope, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales) {
+app.controller("indexController", function ($scope, $compile, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales) {
+
+	const TabsMenu = $('#TabsMenu').dxTabPanel({
+		itemTitleTemplate: titleTemplate,
+		itemTemplate,
+
+		deferRendering: false,
+		showNavButtons: true,
+		repaintChangesOnly: true,
+		onSelectionChanged(e) {
+
+			if (e.addedItems.length > 0) {
+				var info_pagina = GetRutaUrl(e.addedItems[0].Ruta);
+				$('#lbltituloPagina').text(info_pagina.tituloPagina);
+				$('#lblRutaPagina').text(info_pagina.rutaPagina);
+			}
+
+		},
+	}).dxTabPanel('instance');
+	$('#TabsMenu').hide();
+
+	//$('#TabsMenu').dxSortable({
+	//	moveItemOnDrop: true,
+	//	filter: '.dx-tab',
+	//	itemOrientation: 'horizontal',
+	//	dragDirection: 'horizontal',
+	//	onReorder(e) {
+	//		const tabPanelItems = TabsMenu.option('dataSource');
+	//		const itemData = tabPanelItems.splice(e.fromIndex, 1)[0];
+	//		tabPanelItems.splice(e.toIndex, 0, itemData);
+	//		TabsMenu.option('dataSource', tabPanelItems);
+	//		TabsMenu.option('selectedIndex', e.toIndex);
+	//		sessionStorage.setItem("TabsMenu", JSON.stringify(tabPanelItems));
+	//	},
+	//});
+
+	$rootScope.ListaTabsMenu = function (permiso, titulo, ruta, elimina) {
+
+		var lista_tabs = sessionStorage.getItem("TabsMenu"), agrega_item = true;
+		lista_tabs = JSON.parse(lista_tabs);
+
+		if (elimina) {
+			for (var i = 0; i < lista_tabs.length; i++) {
+				if (lista_tabs[i].Permiso == permiso) {
+					lista_tabs.splice(i, 1);
+
+					const index = TabsMenu.option('dataSource').indexOf(lista_tabs[i]);
+
+					TabsMenu.option('dataSource', lista_tabs)
+					if (index >= lista_tabs.length && index > 0)
+						TabsMenu.option('selectedIndex', index - 1);
+
+					break;
+				}
+			}
+		} else {
+			var item = { Permiso: permiso, Ruta: ruta, Titulo: titulo };
+
+			if (lista_tabs == null || lista_tabs == undefined || lista_tabs == '') {
+				lista_tabs = [];
+				agrega_item = true;
+			}
+			else {
+				for (var i = 0; i < lista_tabs.length; i++) {
+					if (lista_tabs[i].Permiso == permiso) {
+						agrega_item = false;
+
+						TabsMenu.option('selectedIndex', i);
+						break;
+					}
+				}
+			}
+
+			if (agrega_item) {
+				lista_tabs.push(item);
+
+				var tabPanelItems = TabsMenu.option('dataSource');
+
+				if (tabPanelItems == null) {
+					tabPanelItems = [];
+				}
+
+				tabPanelItems.push(item);
+				TabsMenu.option('dataSource', tabPanelItems);
+				TabsMenu.option('selectedIndex', tabPanelItems.length - 1);
+			}
+		}
+
+		if (lista_tabs.length == 0) {
+			$('#lbltituloPagina').text("");
+			$('#lblRutaPagina').text("Inicio");
+
+			$('#FondoIndex').show();
+			$('#TabsMenu').hide();
+			sessionStorage.removeItem("TabsMenu");
+		} else {
+			$('#FondoIndex').hide();
+			$('#TabsMenu').show();
+			sessionStorage.setItem("TabsMenu", JSON.stringify(lista_tabs));
+		}
+	};
+
+	$rootScope.CargarTabs = function () {
+		var lista_tabs = sessionStorage.getItem("TabsMenu"), agrega_item = true;
+		lista_tabs = JSON.parse(lista_tabs);
+
+		if (lista_tabs == null || lista_tabs.length == 0) {
+			$('#FondoIndex').show();
+			$('#TabsMenu').hide();
+		}
+		else {
+			$('#FondoIndex').hide();
+			$('#TabsMenu').show();
+			TabsMenu.option('dataSource', lista_tabs);
+			TabsMenu.option('selectedIndex', 0);
+		}
+	};
+
+	function itemTemplate(itemData, itemIndex, itemElement) {
+		var info_pagina = GetRutaUrl(itemData.Ruta);
+		var ruta = "'" + info_pagina.templateUrl + "'";
+
+		//$('<div>').append($compile('<div ng-include="\'"' + ruta + '"\'"></div>')).appendTo(itemElement);
+		//$('<div>').append($('<b>Position: ' + itemData.Titulo + '</b></br><ng-include src="' + ruta + '"></ng-include>')).appendTo(itemElement);
+
+		$('<div id="TabC' + itemData.Permiso + '">').append($compile('<ng-include id="Include' + itemData.Permiso + '" src="' + ruta + '"></ng-include>')($scope)).appendTo(itemElement);
+	}
+
+	function titleTemplate(itemData, itemIndex, itemElement) {
+		itemElement
+		  .append($('<span>').text(`${itemData.Titulo}`));
+		if (!itemData.isLast) {
+			itemElement
+			  .append(
+				$('<i style="margin-left:8% !important; font-size:14px !important; color: red !important">').addClass('dx-icon').addClass('dx-icon-close').click(() => {
+					$rootScope.ListaTabsMenu(itemData.Permiso, itemData.Ruta, itemData.Titulo, true);
+				}));
+		}
+	};
+
+	function GetRutaUrl(pagina) {
+		var PageInfo = {};
+		var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+
+		switch (pagina) {
+
+			case "Productos":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/ProductosConsulta.html", tituloPagina: "Maestro de Productos", rutaPagina: "", rutaPagina: "Productos" };
+				break;
+			case "Tipos":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/TiposConsulta.html", tituloPagina: "Maestro de Tipos", rutaPagina: "Tipos" };
+				break;
+			case "Lineas":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/LineasConsulta.html", tituloPagina: "Maestro de Líneas", rutaPagina: "Líneas" };
+				break;
+			case "Clases":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/ClasesConsulta.html", tituloPagina: "Maestro de Clases", rutaPagina: "Clases" };
+				break;
+			case "Grupos":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/GruposConsulta.html", tituloPagina: "Maestro de Grupos de Productos", rutaPagina: "Grupos de Productos" };
+				break;
+			case "ProductosParametro1":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/ProdParametro1Consulta.html", tituloPagina: "Maestro de Producto Parametro1", rutaPagina: "Producto Parametro1" };
+				break;
+			case "ProductosGestion":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/ProductosGestion.html", tituloPagina: "", rutaPagina: "" };
+				break;
+			case "CambioPeriodo":
+				PageInfo = { templateUrl: "../Pages/Administracion/CambioPeriodo.html", tituloPagina: "Cambio Periodo", rutaPagina: "Cambio Periodo" };
+				break;
+			case "Demo":
+				PageInfo = { templateUrl: "../Pages/Demo/Demo.html", tituloPagina: "", rutaPagina: "" };
+				break;
+			case "Documentacion":
+				PageInfo = { templateUrl: "../Pages/Documentacion/Documentacion.html", tituloPagina: "Documentación de Happgi", rutaPagina: "Happgi" };
+				break;
+
+				/*IMPUESTOS Y UNIDADES*/
+			case "Monedas":
+				PageInfo = { templateUrl: "../Pages/General/ImpuestosUnidades/MonedasConsulta.html", tituloPagina: "Maestro de Monedas", rutaPagina: "Monedas" };
+				break;
+			case "Unidades":
+				PageInfo = { templateUrl: "../Pages/General/ImpuestosUnidades/UnidadesConsulta.html", tituloPagina: "Maestro de Unidades", rutaPagina: "Unidades" };
+				break;
+			case "Unidades_Consulta.html":
+				PageInfo = { templateUrl: "../Pages/General/ImpuestosUnidades/UnidadesGestion.html", tituloPagina: "", rutaPagina: "" };
+				break;
+			case "TarifasIva":
+				PageInfo = { templateUrl: "../Pages/General/ImpuestosUnidades/TarifasIvaConsulta.html", tituloPagina: "Maestro de Tarifas de IVA", rutaPagina: "Tarifas de IVA" };
+				break;
+			case "TarifasRtFte":
+				PageInfo = { templateUrl: "../Pages/General/ImpuestosUnidades/TarifasRetencionesConsulta.html", tituloPagina: "Maestro de Retenciones", rutaPagina: "Retenciones" };
+				break;
+			case "TarifasImpuesto1":
+				PageInfo = { templateUrl: "../Pages/General/ImpuestosUnidades/TarifasImpto1Consulta.html", tituloPagina: "Maestro de Tarifas de Impuestos 1", rutaPagina: "Tarifas de Impuestos 1" };
+				break;
+			case "FormasPago":
+				PageInfo = { templateUrl: "../Pages/General/ImpuestosUnidades/FormasPagoConsulta.html", tituloPagina: "Maestro Formas de Pago", rutaPagina: "Formas Pago" };
+				break;
+			case "ConceptosPago":
+				PageInfo = { templateUrl: "../Pages/General/ImpuestosUnidades/ConceptosPagoConsulta.html", tituloPagina: "Maestro de Conceptos de Pago", rutaPagina: "Conceptos Pago" };
+				break;
+			case "EntidadesFinancieras":
+				PageInfo = { templateUrl: "../Pages/General/ImpuestosUnidades/EntidadesFinancierasConsulta.html", tituloPagina: "Maestro de Entidades Financieras", rutaPagina: "Entidades Financieras" };
+				break;
+			case "TarifasCree":
+				PageInfo = { templateUrl: "../Pages/General/ImpuestosUnidades/TarifasCreeConsulta.html", tituloPagina: "Maestro de Tarifas Cree", rutaPagina: "Tarifas Cree" };
+				break;
+			case "Bancos":
+				PageInfo = { templateUrl: "../Pages/General/ImpuestosUnidades/BancosConsulta.html", tituloPagina: "Maestro de Bancos", rutaPagina: "Bancos" };
+				break;
+
+				/*DOCUMENTOS*/
+			case "Documentos":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Documentos/DocumentosConsulta.html", tituloPagina: "Consulta de Documentos", rutaPagina: "Consulta de Documentos" };
+				break;
+			case "DocumentosGestion/:IdSeguridad":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Documentos/DocumentosGestion.html", tituloPagina: "Documentos", rutaPagina: "Documentos" }; //REVISAR REDIRECCIÓN
+				break;
+			case "DocumentosGestion":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Documentos/DocumentosGestion.html", tituloPagina: "Documentos", rutaPagina: "Documentos" }; //REVISAR REDIRECCIÓN
+				break;
+			case "FacturaE":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Movimientos/DocumentosElectronicosConsulta.html", tituloPagina: "Facturación Electrónica", rutaPagina: "Facturación Electrónica" };
+				break;
+			case "AdquirienteFE":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Movimientos/DocumentosElectronicosAdquiriente.html", tituloPagina: "Consulta de Documentos por Adquiriente", rutaPagina: "Consulta de Documentos por Adquiriente" };
+				break;
+			case "DocumentosPago":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Movimientos/DocumentosPagoConsulta.html", tituloPagina: "Consulta de Pagos", rutaPagina: "Consulta de Pagos" };
+				break;
+			case "Causaciones":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Movimientos/DocumentosCausacionesConsulta.html", tituloPagina: "Consulta de Causaciones", rutaPagina: "Consulta de Causaciones" };
+				break;
+			case "DocumentosCausacionesGestion/:IdSeguridad":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Movimientos/DocumentosCausacionesGestion.html", tituloPagina: "Causaciones", rutaPagina: "Causaciones" }; //REVISAR REDIRECCIÓN
+				break;
+			case "DocumentosCausacionesGestion":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Movimientos/DocumentosCausacionesGestion.html", tituloPagina: "Causaciones", rutaPagina: "Causaciones" }; //REVISAR REDIRECCIÓN
+				break;
+
+				/*MOVIMIENTOS*/
+				/*HERRAMIENTAS*/
+			case "TomaFisica":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Movimientos/Herramientas/TomaFisicaConsulta.html", tituloPagina: "Toma Fisica", rutaPagina: "Toma Fisica" };
+				break;
+
+				/*UTILITARIOS*/
+			case "Activar":
+				PageInfo = { templateUrl: "../Pages/General/Utilitarios/ActivarDocumentos.html", tituloPagina: "Activación de Documentos", rutaPagina: "Activar" };
+				break;
+
+				/*TRANSACCIONES*/
+			case "Transacciones":
+				PageInfo = { templateUrl: "../Pages/General/Transacciones/TransaccionesConsulta.html", tituloPagina: "Maestro de Transacciones", rutaPagina: "Transacciones" };
+				break;
+			case "TransaccionesGestion/:IdSeguridad":
+				PageInfo = { templateUrl: "../Pages/General/Transacciones/TransaccionesGestion.html", tituloPagina: "Maestro de Transacciones", rutaPagina: "Transacciones" };
+				break;
+			case "TransaccionesGestion":
+				PageInfo = { templateUrl: "../Pages/General/Transacciones/TransaccionesGestion.html", tituloPagina: "Maestro de Transacciones", rutaPagina: "Transacciones" };
+				break;
+
+				/*CONFIGURACIÓN*/
+			case "Empresas":
+				PageInfo = { templateUrl: "../Pages/General/Configuracion/EmpresasConsulta.html", tituloPagina: "Maestro de Empresas", rutaPagina: "Empresas" };
+				break;
+			case "Calendario":
+				PageInfo = { templateUrl: "../Pages/General/Configuracion/CalendarioConsulta.html", tituloPagina: "Calendario " + datos_usuario[0].IntAnoAd, rutaPagina: "Calendario" };
+				break;
+			case "Formatos":
+				PageInfo = { templateUrl: "../Pages/Administracion/FormatosConsulta.html", tituloPagina: "Formatos", rutaPagina: "Formatos" };
+				break;
+			case "ParametrosGenerales":
+
+				var ruta_prm = (sessionStorage.getItem("AplicacionCodigo") == 23) ? "Administración"
+				: (sessionStorage.getItem("AplicacionCodigo") == 24) ? "Contabilidad"
+				: (sessionStorage.getItem("AplicacionCodigo") == 25) ? "Nómina"
+				: "ParametrosGenerales";
+
+				PageInfo = { templateUrl: "../Pages/General/Configuracion/ParametrosGenerales.html", tituloPagina: "Parámetros Generales", rutaPagina: ruta_prm };
+				break;
+
+				/*USUARIOS Y PERMISOS*/
+			case "Usuarios":
+				PageInfo = { templateUrl: "../Pages/General/Usuarios/UsuariosConsulta.html", tituloPagina: "Maestro de Usuarios", rutaPagina: "Usuarios" };
+				break;
+			case "UsuariosPermisos":
+				PageInfo = { templateUrl: "../Pages/General/Usuarios/UsuariosPermisos.html", tituloPagina: "Permisos X Usuario", rutaPagina: "Permisos X Usuario" };
+				break;
+
+				/*PERFILES*/
+			case "Perfiles":
+				PageInfo = { templateUrl: "../Pages/General/Perfiles/PerfilesConsulta.html", tituloPagina: "Maestro de Perfiles", rutaPagina: "Perfiles" };
+				break;
+			case "PermisosPerfil":
+				PageInfo = { templateUrl: "../Pages/General/Perfiles/PermisosPerfilConsulta.html", tituloPagina: "Permisos X Perfil", rutaPagina: "Permisos X Perfil" };
+				break;
+			case "UsuariosPerfil":
+				PageInfo = { templateUrl: "../Pages/General/Perfiles/UsuariosPerfil.html", tituloPagina: "Usuarios X Perfil", rutaPagina: "Usuarios Perfil" };
+				break;
+
+				/*INTERFAZ*/
+			case "Contabilidad":
+				PageInfo = { templateUrl: "../Pages/General/Interfaz/Contabilidad.html", tituloPagina: "Interfaz Contable", rutaPagina: "Interfaz Contable" };
+				break;
+			case "Archivos":
+				PageInfo = { templateUrl: "../Pages/General/Interfaz/Archivos.html", tituloPagina: "Interfaz", rutaPagina: "Interfaz" };
+				break;
+			case "Movimiento":
+				PageInfo = { templateUrl: "../Pages/General/Interfaz/Movimiento.html", tituloPagina: "Movimiento", rutaPagina: "Interfaz Movimiento" };
+				break;
+
+				/*LOCALIZACIÓN*/
+			case "Barrios":
+				PageInfo = { templateUrl: "../Pages/General/Localizacion/BarriosConsulta.html", tituloPagina: "Maestro de Barrios", rutaPagina: "Barrios" };
+				break;
+			case "Bodegas":
+				PageInfo = { templateUrl: "../Pages/General/Localizacion/BodegasConsulta.html", tituloPagina: "Maestro de Bodegas", rutaPagina: "Bodegas" };
+				break;
+			case "CentrosCostos":
+				PageInfo = { templateUrl: "../Pages/General/Localizacion/CentrosCostosConsulta.html", tituloPagina: "Maestro de Centros de Costos", rutaPagina: "Centros Costos" };
+				break;
+			case "Ciudades":
+				PageInfo = { templateUrl: "../Pages/General/Localizacion/CiudadesConsulta.html", tituloPagina: "Maestro de Ciudades", rutaPagina: "Ciudades" };
+				break;
+			case "Sectores":
+				PageInfo = { templateUrl: "../Pages/General/Localizacion/SectoresConsulta.html", tituloPagina: "Maestro de Sectores", rutaPagina: "Sectores" };
+				break;
+			case "SubCentrosCostos":
+				PageInfo = { templateUrl: "../Pages/General/Localizacion/SubCentrosCostosConsulta.html", tituloPagina: "Maestro de SubCentros de Costos", rutaPagina: "SubCentros Costos" };
+				break;
+			case "Sucursales":
+				PageInfo = { templateUrl: "../Pages/General/Localizacion/SucursalesConsulta.html", tituloPagina: "Maestro de Sucursales", rutaPagina: "Sucursales" };
+				break;
+			case "Zonas":
+				PageInfo = { templateUrl: "../Pages/General/Localizacion/ZonasConsulta.html", tituloPagina: "Maestro de Zonas", rutaPagina: "Zonas" };
+				break;
 
 
+				/*TERCEROS*/
+			case "ActividadesEconomicas":
+				PageInfo = { templateUrl: "../Pages/General/Terceros/ActividadesEconomicasConsulta.html", tituloPagina: "Maestro de Actividades Económicas", rutaPagina: "Actividades Económicas" };
+				break;
+			case "Terceros":
+				PageInfo = { templateUrl: "../Pages/General/Terceros/TercerosConsulta.html", tituloPagina: "Maestro de Terceros", rutaPagina: "Terceros" };
+				break;
+			case "TiposTercero":
+				PageInfo = { templateUrl: "../Pages/General/Terceros/TiposTercerosConsulta.html", tituloPagina: "Maestro de Tipos de Terceros", rutaPagina: "Tipos Terceros" };
+				break;
+			case "Vendedores":
+				PageInfo = { templateUrl: "../Pages/General/Terceros/VendedoresConsulta.html", tituloPagina: "Maestro de Vendedores", rutaPagina: "Vendedores" };
+				break;
+
+				/*INFORMES ADMINISTRATIVO*/
+			case "InformesCartera":
+				PageInfo = { templateUrl: "../Pages/General/Informes/InformesCartera.html", tituloPagina: "Informes de Cartera", rutaPagina: "Informes" };
+				break;
+			case "InformesCostos":
+				PageInfo = { templateUrl: "../Pages/General/Informes/InformesCostos.html", tituloPagina: "Informes de Costos", rutaPagina: "Informes" };
+				break;
+			case "InformesDeDocumentos":
+				PageInfo = { templateUrl: "../Pages/General/Informes/InformesDocumentos.html", tituloPagina: "Informes de Documentos", rutaPagina: "Informes" };
+				break;
+			case "InformesInventario":
+				PageInfo = { templateUrl: "../Pages/General/Informes/InformesInventarios.html", tituloPagina: "Informes de Inventarios", rutaPagina: "Informes" };
+				break;
+			case "InformesPedidos":
+				PageInfo = { templateUrl: "../Pages/General/Informes/InformesPedidos.html", tituloPagina: "Informes de Pedidos", rutaPagina: "Informes" };
+				break;
+			case "InformesTesoreria":
+				PageInfo = { templateUrl: "../Pages/General/Informes/InformesTesoreria.html", tituloPagina: "Informes de Tesorería", rutaPagina: "Informes" };
+				break;
+
+				/*CONTABILIDAD*/
+			case "ConDocumentos":
+				PageInfo = { templateUrl: "../Pages/Contable/Movimientos/ConDocumentosConsulta.html", tituloPagina: "Consulta de Documentos Contables", rutaPagina: "Consulta de Documentos Contables" };
+				break;
+			case "Comprobantes":
+				PageInfo = { templateUrl: "../Pages/Contable/Comprobantes/ComprobantesConsulta.html", tituloPagina: "Maestro de Comprobantes", rutaPagina: "Maestro de Comprobantes" };
+				break;
+			case "PlanContable":
+				PageInfo = { templateUrl: "../Pages/General/Contable/PlanContableConsulta.html", tituloPagina: "Plan Contable", rutaPagina: "Plan Contable" };
+				break;
+			case "GruposContables":
+				PageInfo = { templateUrl: "../Pages/Contable/Procesos/GruposContablesConsulta.html", tituloPagina: "Maestro Grupos Contables", rutaPagina: "Grupos Contables" };
+				break;
+			case "CierreAnual":
+				PageInfo = { templateUrl: "../Pages/Contable/Procesos/CierreAnualGestion.html", tituloPagina: "Cierre Anual", rutaPagina: "Cierre Anual" }; //REVISAR REDIRECCIÓN
+				break;
+			case "ActualizaMovimiento":
+				PageInfo = { templateUrl: "../Pages/Contable/Procesos/ActualizaMovimiento.html", tituloPagina: "", rutaPagina: "" }; //REVISAR REDIRECCIÓN
+				break;
+
+				/*INFORMES CONTABLES*/
+			case "InformesContables":
+				PageInfo = { templateUrl: "../Pages/Contable/Informes/InformesContables.html", tituloPagina: "Informes Contables", rutaPagina: "Informes" };
+				break;
+			case "InformesTributarios":
+				PageInfo = { templateUrl: "../Pages/Contable/Informes/InformesTributarios.html", tituloPagina: "Informes Tributarios", rutaPagina: "Informes" };
+				break;
+
+				/* NOMINA */
+			case "ConceptosNomina":
+				PageInfo = { templateUrl: "../Pages/Nomina/Configuracion/ConceptosNomConsulta.html", tituloPagina: "Maestro de Conceptos", rutaPagina: "Conceptos Nómina" };
+				break;
+
+				/* NOVEDADES NÓMINA */
+			case "Novedades/:Tipo":
+				PageInfo = { templateUrl: "../Pages/Nomina/Novedades/NovedadesConsulta.html", tituloPagina: "", rutaPagina: "" }; //REVISAR REDIRECCIÓN
+				break;
+
+				/* MAESTROS NÓMINA*/
+			case "Empleados":
+				PageInfo = { templateUrl: "../Pages/Nomina/Maestros/EmpleadosConsulta.html", tituloPagina: "Maestro de Empleados", rutaPagina: "Empleados" };
+				break;
+			case "Turnos":
+				PageInfo = { templateUrl: "../Pages/Nomina/Maestros/TurnosConsulta.html", tituloPagina: "Maestro de Turnos", rutaPagina: "Turnos" };
+				break;
+
+				/* CONFIGURACIÓN NÓMINA */
+			case "CalendarioNomina":
+				PageInfo = { templateUrl: "../Pages/Nomina/Configuracion/CalendarioNomConsulta.html", tituloPagina: "Calendario " + datos_usuario[0].IntAnoAd, rutaPagina: "Calendario Nómina" };
+				break;
+
+				/* PROCESOS NÓMINA */
+			case "LiquidacionPeriodo":
+				PageInfo = { templateUrl: "../Pages/Nomina/Procesos/LiquidarPeriodoGestion.html", tituloPagina: "Proceso de Liquidación de Nómina", rutaPagina: "Liquidación" };
+				break;
+
+				/* INFORMES NÓMINA */
+			case "PlanillaPago":
+				PageInfo = { templateUrl: "../Pages/Nomina/Informes/PlanillaPago.html", tituloPagina: "Informes Nómina", rutaPagina: "Planilla Pago" };
+				break;
+			case "InformesNomina":
+				PageInfo = { templateUrl: "../Pages/Nomina/Informes/InformeLiquidacion.html", tituloPagina: "Informes Liquidación", rutaPagina: "Informes" };
+				break;
+
+				/* UTILIDADES/REGISTRO */
+			case "Registro":
+				PageInfo = { templateUrl: "../Pages/Utilitarios/Hgi/Registro.html", tituloPagina: "Registro de Aplicativos", rutaPagina: "Registro" };
+				break;
+
+				/* HERRAMIENTAS */
+				//ADMINISTRACIÓN
+			case "NominaE":
+				PageInfo = { templateUrl: "../Pages/Nomina/NominaE/DocumentosNominaElectronicaConsulta.html", tituloPagina: "Envío Nomina Electrónica", rutaPagina: "Envío Nomina Electrónica" };
+				break;
+			case "ParametrosAño":
+				PageInfo = { templateUrl: "../Pages/Nomina/Herramientas/Administracion/ParametrosAnoConsulta.html", tituloPagina: "Parámetros Año", rutaPagina: "Parámetros Año" };
+				break;
+			case "Procesos/:Proceso":
+				PageInfo = { templateUrl: "../Pages/General/ProcesosGenerales.html", tituloPagina: "", rutaPagina: "" }; //REVISAR REDIRECCIÓN
+				break;
+			case "Cartera":
+				PageInfo = { templateUrl: "../Pages/General/ProcesosCartera.html", tituloPagina: "", rutaPagina: "" };
+				break;
+			case "Pedidos":
+				PageInfo = { templateUrl: "../Pages/General/ProcesosPedidos.html", tituloPagina: "", rutaPagina: "" };
+				break;
+
+				//REPORTES
+			case "Reportes":
+				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
+				break;
+			case "ReportesConsulta":
+				PageInfo = { templateUrl: "../Pages/General/Reportes/ReportesConsulta.html", tituloPagina: "Maestro de Reportes", rutaPagina: "Reportes" };
+				break;
+
+				//DocAyuda
+			case "DocAyuda":
+				PageInfo = { templateUrl: "../Pages/Documentacion/DocAyuda.html", tituloPagina: "Documentación de Happgi", rutaPagina: "Happgi" };
+				break;
+			case "LiquidacionNom":
+				PageInfo = { templateUrl: "../Pages/Nomina/Movimientos/LiquidacionNom.html", tituloPagina: "Liquidación por empleado", rutaPagina: "Liquidación Empleado" };
+				break;
+
+			default:
+				window.location.assign("Master.html");
+				break;
+
+		}
+
+		return PageInfo;
+	};
+
+	$rootScope.CargarTabs();
 
 	//************************************************
 	var GoogleAnalytics = 'G-8Q9FGDP5NN';
@@ -431,9 +528,6 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 		console.log('error GoogleAnalytics: ', e);
 	}
 	//************************************************
-
-
-
 
 	$('#lblRutaPagina').text("Inicio");
 
@@ -467,7 +561,6 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 
 		});
 	});
-
 
 	$scope.CambiarEmpresa = function CambiarEmpresa(datos_empresa) {
 
@@ -555,7 +648,8 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 						}
 						else {
 							if (response.JwtToken != null && response.JwtToken != "") {
-								sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo)
+								sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo);
+								sessionStorage.removeItem("TabsMenu");
 								SessionStorageToken(response);
 								//#!/Master.html
 								window.location.assign('Master.html');
@@ -579,7 +673,6 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 				});
 			});
 	};
-
 
 	var AlmacenUsuariosConectados = new DevExpress.data.ArrayStore({
 		key: "Codigo"
@@ -641,7 +734,6 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 		});
 	}
 
-
 	/* FESTIVOS */
 	ObtenerUsuariosConectados(true)
 	// Obtener información
@@ -699,8 +791,6 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 		});
 
 	}
-
-
 
 	function CargarDatosMaster() {
 
@@ -796,7 +886,24 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 	function CargarAlertaNofificacion() {
 		if (sessionStorage.getItem("CargaAlerta") == 1) {
 			if (sessionStorage.getItem("TipoAlerta") == 7) {
-				LoadSwalRedirect('warning', 'Notificación', sessionStorage.getItem("MensajeCargaAlerta") + "<br />¿Desea Actualizar la Información?", 'btn btn-warning', 'Aceptar', 'Master.html#!/CambioPeriodo');
+
+				swal.fire({
+					type: 'warning',
+					title: 'Notificación',
+					html: sessionStorage.getItem("MensajeCargaAlerta") + "<br />¿Desea Actualizar la Información?",
+					buttonsStyling: false,
+					confirmButtonClass: 'btn btn-warning',
+					confirmButtonText: 'Aceptar',
+					showCancelButton: false,
+				}).then(function (result) {
+					if (result.value) {
+
+						$compile($rootScope.ListaTabsMenu('2310524', 'Cambio Periodo', 'CambioPeriodo', false))($scope);
+
+						
+					}
+				});
+
 			} else if (sessionStorage.getItem("TipoAlerta") == 8)
 				LoadSwalBasic('warning', 'Notificación', sessionStorage.getItem("MensajeCargaAlerta") + "<br />Seleccione una empresa en el menú superior para continuar.", 'btn btn-warning', 'Aceptar');
 
@@ -814,10 +921,7 @@ app.controller("indexController", function ($scope, $location, $route, $rootScop
 		});
 	}
 
-
 	var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
-
-
 
 	SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
 		Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado, datos_usuario[0].IntModoCo);

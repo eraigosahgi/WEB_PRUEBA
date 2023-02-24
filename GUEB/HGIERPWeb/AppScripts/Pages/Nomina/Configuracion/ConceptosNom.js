@@ -53,10 +53,6 @@ var lista_conceptos_destino = [], lista_conceptos_origen = [], lista_seleccion_d
 
 app.controller('ConsultaConceptosNomController', function ConsultaConceptosNomController($scope, $rootScope, $location, SrvComboTabla, SrvConceptosNom, SrvEmpleados) {
 
-    //Se definen titulos para la pagina y su ubicación
-    $('#lbltituloPagina').text("Maestro de Conceptos");
-    $('#lblRutaPagina').text("Conceptos Nómina");
-
     Maestro_ConceptosNom_Obtener();
 
     function Maestro_ConceptosNom_Obtener() {

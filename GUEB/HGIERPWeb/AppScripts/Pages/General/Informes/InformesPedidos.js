@@ -19,10 +19,6 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 	var txt_hgi_diasF = 0;
 	var combotablaGenerico;
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Informes de Pedidos");
-	$('#lblRutaPagina').text("Informes");
-
 	$('#Lista_Informes').dxSelectBox({
 		placeholder: "",
 	});

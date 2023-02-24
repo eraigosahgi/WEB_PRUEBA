@@ -106,73 +106,74 @@
 			else
 				$scope.TextoPrm1 = "Parámetro 1";
 
-			//Dirección Empresa - FOOTER
-			if (response.StrDireccion != null && response.StrDireccion != "") {
-				$('#DivDireccionEmpresa').show();
-				$('#LblDireccionEmpresa').text(response.StrDireccion);
-			} else {
-				$('#DivDireccionEmpresa').hide();
-			}
+			////Dirección Empresa - FOOTER
+			//if (response.StrDireccion != null && response.StrDireccion != "") {
+			//	$('#DivDireccionEmpresa').show();
+			//	$('#LblDireccionEmpresa').text(response.StrDireccion);
+			//} else {
+			//	$('#DivDireccionEmpresa').hide();
+			//}
 
-			//Email Empresa - FOOTER
-			if (response.StrMail != null && response.StrMail != "") {
-				$('#DivEmailEmpresa').show();
-				$('#LblEmailEmpresa').text(response.StrMail);
-			} else {
-				$('#DivEmailEmpresa').hide();
-			}
+			////Email Empresa - FOOTER
+			//if (response.StrMail != null && response.StrMail != "") {
+			//	$('#DivEmailEmpresa').show();
+			//	$('#LblEmailEmpresa').text(response.StrMail);
+			//} else {
+			//	$('#DivEmailEmpresa').hide();
+			//}
 
-			//Telefono Empresa - FOOTER
-			if (response.StrTelefono != null && response.StrTelefono != "") {
-				$('#DivTelefonoEmpresa').show();
-				$('#LblTelefonoEmpresa').text(response.StrTelefono);
-			} else {
-				$('#DivTelefonoEmpresa').hide();
-			}
+			////Telefono Empresa - FOOTER
+			//if (response.StrTelefono != null && response.StrTelefono != "") {
+			//	$('#DivTelefonoEmpresa').show();
+			//	$('#LblTelefonoEmpresa').text(response.StrTelefono);
+			//} else {
+			//	$('#DivTelefonoEmpresa').hide();
+			//}
 
-			//Web Empresa - FOOTER
-			if (response.StrWeb != null && response.StrWeb != "") {
-				$('#DivWebEmpresa').show();
-				$('#LblWebEmpresa').text(response.StrWeb);
-				document.getElementById('LinkWebEmpresa').setAttribute('href', response.StrWeb);
-			} else {
-				$('#DivWebEmpresa').hide();
-			}
+			////Web Empresa - FOOTER
+			//if (response.StrWeb != null && response.StrWeb != "") {
+			//	$('#DivWebEmpresa').show();
+			//	$('#LblWebEmpresa').text(response.StrWeb);
+			//	document.getElementById('LinkWebEmpresa').setAttribute('href', response.StrWeb);
+			//} else {
+			//	$('#DivWebEmpresa').hide();
+			//}
 
-			var carga_aviso_privacidad = (response.StrAvisoPrivacidadEcommerce != null && response.StrAvisoPrivacidadEcommerce != "") ? true : false;
-			var carga_terminos = (response.StrTerminosEcommerce != null && response.StrTerminosEcommerce != "") ? true : false;
-			var carga_guia_uso = (response.StrGuiaUsoEcomerce != null && response.StrGuiaUsoEcomerce != "") ? true : false;
+			//var carga_aviso_privacidad = (response.StrAvisoPrivacidadEcommerce != null && response.StrAvisoPrivacidadEcommerce != "") ? true : false;
+			//var carga_terminos = (response.StrTerminosEcommerce != null && response.StrTerminosEcommerce != "") ? true : false;
+			//var carga_guia_uso = (response.StrGuiaUsoEcomerce != null && response.StrGuiaUsoEcomerce != "") ? true : false;
 
-			if (carga_aviso_privacidad || carga_terminos || carga_guia_uso)
-				$('#DivTerminosFooter').show();
-			else
-				$('#DivTerminosFooter').hide();
+			//if (carga_aviso_privacidad || carga_terminos || carga_guia_uso)
+			//	$('#DivTerminosFooter').show();
+			//else
+			//	$('#DivTerminosFooter').hide();
 
-			//Aviso Privacidad
-			if (carga_aviso_privacidad) {
-				$('#DivAvisoPrivacidad').show();
-				var link_aviso_privacidad = document.getElementById("LinkAvisoPrivacidad");
-				link_aviso_privacidad.href = response.StrAvisoPrivacidadEcommerce;
-			} else {
-				$('#DivAvisoPrivacidad').hide();
-			}
+			////Aviso Privacidad
+			//if (carga_aviso_privacidad) {
+			//	$('#DivAvisoPrivacidad').show();
+			//	var link_aviso_privacidad = document.getElementById("LinkAvisoPrivacidad");
+			//	link_aviso_privacidad.href = response.StrAvisoPrivacidadEcommerce;
+			//} else {
+			//	$('#DivAvisoPrivacidad').hide();
+			//}
 
-			//Aviso Privacidad
-			if (carga_aviso_privacidad) {
-				$('#DivTerminosCondiciones').show();
-				var link_terminos_condiciones = document.getElementById("LinkTerminosCondiciones");
-				link_terminos_condiciones.href = response.StrTerminosEcommerce;
-			} else {
-				$('#DivTerminosCondiciones').hide();
-			}
+			////Aviso Privacidad
+			//if (carga_aviso_privacidad) {
+			//	$('#DivTerminosCondiciones').show();
+			//	var link_terminos_condiciones = document.getElementById("LinkTerminosCondiciones");
+			//	link_terminos_condiciones.href = response.StrTerminosEcommerce;
+			//} else {
+			//	$('#DivTerminosCondiciones').hide();
+			//}
 
-			if (carga_guia_uso) {
-				$('#DivGuiaUso').show();
-				var link_terminos_condiciones = document.getElementById("LinkGuiaUso");
-				link_terminos_condiciones.href = response.StrGuiaUsoEcomerce;
-			} else {
-				$('#DivGuiaUso').hide();
-			}
+			////Guía de Uso
+			//if (carga_guia_uso) {
+			//	$('#DivGuiaUso').show();
+			//	var link_terminos_condiciones = document.getElementById("LinkGuiaUso");
+			//	link_terminos_condiciones.href = response.StrGuiaUsoEcomerce;
+			//} else {
+			//	$('#DivGuiaUso').hide();
+			//}
 
 			var carga_whatsapp = (response.StrWhatsapp != null && response.StrWhatsapp != "") ? true : false;
 			//var carga_facebook = (response.StrFacebook != null && response.StrFacebook != "") ? true : false;

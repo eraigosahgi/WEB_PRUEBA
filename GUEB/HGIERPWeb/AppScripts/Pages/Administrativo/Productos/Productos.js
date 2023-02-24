@@ -31,17 +31,16 @@ var ConsecutivoProductoProveedor = 0, Producto_Proveedor_Indice = 100;
 //Cotrolador de Consulta de Grid
 app.controller('ConsultaProductosController', function ConsultaProductosController($scope, $rootScope, $location, SrvProductos) {
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Maestro de Productos");
-	$('#lblRutaPagina').text("Productos");
-
 	ObtenerProductos();
 
 	function ObtenerProductos() {
 		Productos_Storage = [];
 		AlmacenProductos = new DevExpress.data.ArrayStore({
 			key: "StrIdProducto",
-			data: Productos_Storage
+			data: Productos_Storage,
+			onPush: function (changes) {
+				$("#gridProductos").dxDataGrid("instance").refresh();
+			},
 		});
 
 		SrvProductos.ObtenerConPaginacion(Desde, Hasta).then(function (response) {
@@ -84,7 +83,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 		showColumnLines: true,
 		showBorders: true,
 		focusedRowEnabled: true,
-		keyExpr: "StrIdProducto",
+		key: ["StrIdProducto"],
 		filterRow: {
 			visible: true,
 			applyFilter: "auto"
@@ -93,17 +92,17 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			visible: true
 		},
 		paging: {
-			pageSize: 10
+			pageSize: 20
 		},
 		pager: {
 			showPageSizeSelector: true,
-			allowedPageSizes: [10, 15, 20],
+			allowedPageSizes: [15, 20, 25],
 			showInfo: true
 		},
 		columnChooser: {
 			enabled: true,
 			mode: "select",
-			title: "Selector de Columnas"
+			title: "Selector de columnas"
 		},
 		onCellPrepared: function (options) {
 			var fieldData = options.value,
@@ -118,13 +117,11 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 				}
 			} catch (err) {
 			}
-
 		},
 		onContentReady: function (e) {
 			$("#gridProductos").dxDataGrid({
 				onToolbarPreparing: function (e) {
 					e.toolbarOptions.items.unshift({
-
 						location: "after",
 						widget: "dxButton",
 						options: {
@@ -133,19 +130,18 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 								ObtenerProductos();
 							}
 						}
-					},
-						{
-							location: "after",
-							widget: "dxButton",
-							visible: Agregar,
-							options: {
-								icon: "add", elementAttr: { title: "Nuevo" },
-								onClick: function () {
-									ProductosIrAGestion();
-									$rootScope.nuevoProducto();
-								}
+					}, {
+						location: "after",
+						widget: "dxButton",
+						visible: Agregar,
+						options: {
+							icon: "add", elementAttr: { title: "Nuevo" },
+							onClick: function () {
+								ProductosIrAGestion();
+								$rootScope.nuevoProducto();
 							}
-						})
+						}
+					})
 				}
 			});
 		},
@@ -153,7 +149,6 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			var dataGrid = e.component;
 
 			e.toolbarOptions.items.unshift({
-
 				location: "after",
 				widget: "dxButton",
 				options: {
@@ -189,8 +184,6 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			width: "auto",
 			cellTemplate: function (container, options) {
 
-				//Agregar = options.data.Ingresar;
-
 				Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 				Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
@@ -218,10 +211,9 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 					.appendTo(container);
 			}
 		},
-
 		{
-			dataField: "StrIdProducto",
 			caption: "Producto",
+			dataField: "StrIdProducto",
 			dataType: "string"
 		}, {
 			width: "30%",
@@ -252,8 +244,6 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 
 	});
 
-
-
 	function CargarProductos(data) {
 		if (data != "") {
 			data.forEach(function (d) {
@@ -271,9 +261,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 		if (data != "") {
 			try {
 				AlmacenProductos.push([{ type: "insert", data: data }]);
-			} catch (e) {
-
-			}
+			} catch (e) { }
 		}
 	}
 	////**************************************************************************
@@ -286,11 +274,11 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 		$("#gridProductos").dxDataGrid({
 			dataSource: {
 				store: AlmacenProductos,
-				reshapeOnPush: true
+				reshapeOnPush: true,
+				pushAggregationTimeout: 100,
 			}
 		});
 		$("#gridProductos").dxDataGrid("instance").refresh();
-
 	}
 	//Eliminar Producto
 	$rootScope.EliminarProducto = function (Producto) {
@@ -299,8 +287,6 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 				type: "remove",
 				key: Producto
 			}]);
-
-			$("#gridProductos").dxDataGrid("instance").refresh();
 		});
 	}
 	//Boton actualizar
@@ -319,9 +305,6 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			});
 		}
 	}
-
-
-
 
 });
 
@@ -468,7 +451,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	}
 
-	
+
 
 	/////Campos nuevos edición Plus
 
@@ -478,8 +461,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		onValueChanged: function (data) {
 			Datos_Producto_StrIdProducto = data.value;// .replace(/ /g, "");
 			//$("#txtIdProducto").dxTextBox({ value: Datos_Producto_StrIdProducto });
-		},
-		onFocusOut: function (data) {
+		}, onFocusOut: function (data) {
 
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenProductos, "StrIdProducto", "StrDescripcion", data.component._changedValue);
@@ -492,14 +474,6 @@ app.controller('GestionProductosController', function GestionProductosController
 				LoadSwalBasic('error', 'Notificación', "El codigo del producto no puede contener caracteres especiales, solo debe incluir numero y letras", 'btn btn-danger', 'Aceptar');
 			}
 		},
-		//onKeyDown: function (data) {
-		//	if (NoEsCaracterEspecial(data.event.key)) {
-		//		$("#txtIdProducto").dxTextBox({ value: '' });
-		//	}
-		//},
-
-
-
 	}).dxValidator({
 		validationGroup: ValidarGestionProductos,
 		validationRules: [{
@@ -978,11 +952,7 @@ app.controller('GestionProductosController', function GestionProductosController
 				CodigoProductoGlobal = data.Datos.StrIdProducto;
 				$rootScope.CargarProducto(NuevoProducto);
 				FocoRegistro(data.Datos.StrIdProducto);
-				$("#gridProductos").dxDataGrid("instance").refresh();
-				$("#gridProductos").dxDataGrid("instance").focus();
 
-				//Cierro la vista modal
-				//cerrarModal('modal_Productos');
 				$("#PnlGridProducctos").show();
 				$("#PnlGestionProducctos").hide();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
@@ -1008,10 +978,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 				limpiarProducto();
 				FocoRegistro(data.Datos.StrIdProducto);
-				$("#gridProductos").dxDataGrid("instance").refresh();
-				$("#gridProductos").dxDataGrid("instance").focus();
-				//Cierro la vista modal				
-				//cerrarModal('modal_Productos');
+
 				$("#PnlGridProducctos").show();
 				$("#PnlGestionProducctos").hide();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
@@ -1019,7 +986,6 @@ app.controller('GestionProductosController', function GestionProductosController
 				$('#txtStrIdProducto').focus();
 			});
 		}
-
 	}
 
 	function FocoRegistro(registro) {
@@ -1202,12 +1168,10 @@ app.controller('GestionProductosController', function GestionProductosController
 			if (CodigoProductoGlobal != undefined && CodigoProductoGlobal != "") {
 				AlmacenProductos.byKey(CodigoProductoGlobal)
 					.done(function (data) {
-						//abrirModal('modal_Productos');
 						$("#PnlGridProducctos").hide();
 						$("#PnlGestionProducctos").show();
 						$rootScope.editarProducto(data);
-					})
-					.fail(function (error) {
+					}).fail(function (error) {
 						console.log(error);
 					});
 			}

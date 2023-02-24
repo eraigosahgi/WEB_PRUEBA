@@ -2,9 +2,6 @@
 var editor;
 app.controller('DocumentacionController', function DocumentacionController($scope, $rootScope, $location) {
 
-	$('#lbltituloPagina').text("Documentación de Happgi");
-	$('#lblRutaPagina').text("Happgi");
-
 	$(() => {
 		$('#gridContainer').dxDataGrid({
 			dataSource: DevExpress.data.AspNet.createStore({

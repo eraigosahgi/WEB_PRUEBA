@@ -2,10 +2,6 @@
 
 app.controller('RegistroHgiController', function RegistroHgiController($scope, $rootScope, $location, SrvComboTabla, SrvLicenciamiento) {
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Registro de Aplicativos");
-	$('#lblRutaPagina').text("Registro");
-
 	var ValidarUtilitariosRegistro = "ValidarGestionFormatos";
 	$("#summary_RegistroHgi").dxValidationSummary({ validationGroup: ValidarUtilitariosRegistro });
 

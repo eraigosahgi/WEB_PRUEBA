@@ -3,9 +3,6 @@
 app.controller('CambioPeriodoController', function CambioPeriodoController($scope, $rootScope, $location, SrvComboTabla, SrvUsuarios, SrvCalendario, SrvCalendarioNom) {
 
 	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Cambio Periodo");
-	$('#lblRutaPagina').text("Cambio Periodo");
-
 	var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
 	var fecha_nueva = new Date(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, 01);
@@ -223,7 +220,21 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 
 						} else {
 							cerrarModal('modal_CambioPeriodo');
-							LoadSwalRedirect('success', 'Notificación', 'Cambio de periodo éxitoso.', 'btn btn-success', 'Aceptar', 'Master.html');
+
+							swal.fire({
+								type: 'success',
+								title: 'Notificación',
+								html: 'Cambio de periodo éxitoso.',
+								buttonsStyling: false,
+								confirmButtonClass: 'btn btn-success',
+								confirmButtonText: 'Aceptar',
+								showCancelButton: false,
+							}).then(function (result) {
+								if (result.value) {
+									$rootScope.ListaTabsMenu('2310524', 'Cambio Periodo', 'CambioPeriodo', true);
+								}
+							});
+
 						}
 
 					} else {

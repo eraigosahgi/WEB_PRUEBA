@@ -90,6 +90,46 @@ namespace HGICtrlGeneral.Usuarios
 		}
 
 		/// <summary>
+		/// Obtiene los usuarios de un periodo y año especifico, según el modulo autenticado
+		/// </summary>
+		/// <param name="anyo"></param>
+		/// <param name="periodo"></param>
+		/// <returns></returns>
+		public List<TblUsuarios> Consultar(short anyo, short periodo)
+		{
+			try
+			{
+				//23: Admin - 24: Contable - 25: Nómina
+				List<TblUsuarios> lista_usuarios = null;
+
+				if (this.autenticacion.App_Codigo == 23)
+				{
+					lista_usuarios = (from item in context.TblUsuarios
+									  where item.IntAnoAd == anyo && item.IntPeriodoAd == periodo
+									  select item).ToList();
+				}
+				else if (this.autenticacion.App_Codigo == 24)
+				{
+					lista_usuarios = (from item in context.TblUsuarios
+									  where item.IntAnoCo == anyo && item.IntPeriodoCo == periodo
+									  select item).ToList();
+				}
+				else if (this.autenticacion.App_Codigo == 25)
+				{
+					lista_usuarios = (from item in context.TblUsuarios
+									  where item.IntAnoNo == anyo && item.IntPeriodoNo == periodo
+									  select item).ToList();
+				}
+
+				return lista_usuarios;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
 		/// Crea la configuracion Inicial del usuario
 		/// </summary>
 		/// <returns></returns>

@@ -15,26 +15,26 @@ AlmacenTarifasRetenciones = new DevExpress.data.ArrayStore({
 var
 Datos_TarifaRetencion_IntIdRetencion,
 Datos_TarifaRetencion_StrDescripcion,
-Datos_TarifaRetencion_IntBase=0,
-Datos_TarifaRetencion_IntPorcentaje=0,
-Datos_TarifaRetencion_IntPorcentajePn=0,
-Datos_TarifaRetencion_IntBaseIca=0,
-Datos_TarifaRetencion_IntPorcentajeIca=0,
+Datos_TarifaRetencion_IntBase = 0,
+Datos_TarifaRetencion_IntPorcentaje = 0,
+Datos_TarifaRetencion_IntPorcentajePn = 0,
+Datos_TarifaRetencion_IntBaseIca = 0,
+Datos_TarifaRetencion_IntPorcentajeIca = 0,
 Proceso = "Nuevo";
 
 app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasRetencionesController($scope, $rootScope, $location, SrvTarifasRetenciones) {
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Maestro de Retenciones");
-	$('#lblRutaPagina').text("Retenciones");
-
 	Maestro_TarifasRetenciones_Obtener();
 
 	function Maestro_TarifasRetenciones_Obtener() {
+		$("#gridTarifasRetenciones").dxDataGrid({});
 		TarifasRetenciones_Storage = [];
 		AlmacenTarifasRetenciones = new DevExpress.data.ArrayStore({
 			key: "IntIdRetencion",
-			data: TarifasRetenciones_Storage
+			data: TarifasRetenciones_Storage,
+			onPush: function (changes) {
+				$("#gridTarifasRetenciones").dxDataGrid("instance").refresh();
+			},
 		});
 		SrvTarifasRetenciones.Obtener().then(function (response) {
 			$rootScope.consultarTarifasRetenciones(response);
@@ -56,20 +56,21 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 		$("#gridTarifasRetenciones").dxDataGrid({
 			dataSource: {
 				store: AlmacenTarifasRetenciones,
-				reshapeOnPush: true
+				reshapeOnPush: true,
+				pushAggregationTimeout: 100,
 			},
 			"export": {
 				enabled: true,
 				fileName: "TarifasRetenciones",
 				id: "BtnExportar",
-				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
 			showColumnLines: true,
 			showBorders: true,
 			focusedRowEnabled: true,
-			keyExpr: "IntIdRetencion",
+			key: ["IntIdRetencion"],
 			filterRow: {
 				visible: true,
 				applyFilter: "auto"
@@ -78,21 +79,19 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 				visible: true
 			},
 			paging: {
-				pageSize: 10
+				pageSize: 20
 			},
 			pager: {
 				showPageSizeSelector: true,
-				allowedPageSizes: [10, 15, 20],
+				allowedPageSizes: [15, 20, 25],
 				showInfo: true
 			},
 			columnChooser: {
 				enabled: true,
 				mode: "select",
-				title: "Selector de Columnas"
+				title: "Selector de columnas"
 			},
-			onContentReady: function (e) {
-
-			},
+			onContentReady: function (e) { },
 			onCellPrepared: function (options) {
 				var fieldData = options.value,
 					fieldHtml = "";
@@ -105,13 +104,11 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 					}
 				} catch (err) {
 				}
-
 			},
 			onToolbarPreparing: function (e) {
 				var dataGrid = e.component;
 
 				e.toolbarOptions.items.unshift({
-
 					location: "after",
 					widget: "dxButton",
 					options: {
@@ -128,7 +125,7 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 					options: {
 						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
-							abrirModal('modal_TarifasRetenciones');
+							TarifasRetencionesIrAGestion();
 							$rootScope.nuevaTarifasRetencion();
 						}
 					}
@@ -147,35 +144,32 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					//Agregar = options.data.Permiso.Ingresar;
-
 					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
+							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								elementAttr: { title: "Editar" },
 								onClick: function () {
-									abrirModal('modal_TarifasRetenciones');
+									TarifasRetencionesIrAGestion();
 									$rootScope.editarTarifasRetencion(options.data);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-					.append(
-							$("<a style='display: inline-block; text-decoration: none;  text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
+					).append(
+							$("<a style='display: inline-block; text-decoration: none;  text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdRetencion + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTarifasRetencion, options.data.IntIdRetencion);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-						.append($(""))
-						.appendTo(container);
+					).append($("")).appendTo(container);
 				}
 			},
 			{
+				caption: "Tarifa Retención",
 				dataField: "IntIdRetencion",
-				caption: "TarifasRetencion",
 				dataType: "string"
 			},
 			{
@@ -199,26 +193,8 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 					precision: ptro_gen_porcentaje_decimales,
 				},
 			},
-			//{
-			//	caption: "Base RteFuente",
-			//	dataField: "IntBaseIca",
-			//	format: {
-			//		type: "fixedPoint",
-			//		precision: ptro_gen_valor_decimales
-			//	},
-			//},
-			//{
-			//	caption: "Porcentaje Decl",
-			//	dataField: "IntPorcentaje",
-			//	format: {
-			//		type: "percent",
-			//		precision: ptro_gen_porcentaje_decimales,
-			//	},
-			//}
 			]
 		});
-		$("#gridTarifasRetenciones").dxDataGrid("instance").refresh();
-
 	}
 
 	//Eliminar TarifasRetencion
@@ -228,8 +204,6 @@ app.controller('ConsultaTarifasRetencionesController', function ConsultaTarifasR
 				type: "remove",
 				key: TarifasRetencion
 			}]);
-
-			$("#gridTarifasRetenciones").dxDataGrid("instance").refresh();
 		});
 	}
 
@@ -260,14 +234,13 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 	var ValidarGestionTarifasRetenciones = "ValidarGestionTarifasRetenciones";
 	$("#summary_TarifasRetenciones").dxValidationSummary({ validationGroup: ValidarGestionTarifasRetenciones });
 
-    $("#txtTarifasRetencion_Id").dxTextBox({
-        name: "controlCodigo",
+	$("#txtTarifasRetencion_Id").dxTextBox({
+		name: "controlCodigo",
 		tabIndex: 23101420,
 		accessKey: "IntIdRetencion",
 		onValueChanged: function (data) {
 			Datos_TarifaRetencion_IntIdRetencion = data.value;
-		}
-		, onFocusOut: function (data) {
+		}, onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenTarifasRetenciones, "IntIdRetencion", "StrDescripcion", data.component._changedValue);
 			}
@@ -285,8 +258,8 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		}]
 	});
 
-    $("#txtTarifasRetencion_Descripcion").dxTextBox({
-        name: "controlDescripcion",
+	$("#txtTarifasRetencion_Descripcion").dxTextBox({
+		name: "controlDescripcion",
 		tabIndex: 23101421,
 		onValueChanged: function (data) {
 			Datos_TarifaRetencion_StrDescripcion = data.value;
@@ -384,12 +357,11 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 				GuardarTarifasRetencion();
 			}
 		}
-
 	});
 
 	//Botoón cancelar
 	$("#BtnCancelarTarifasRetencion").dxButton({
-	    tabIndex: 23101428,
+		tabIndex: 23101428,
 		icon: "close",
 		text: "Cerrar",
 		type: "normal",
@@ -427,13 +399,9 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 				CodigoTarifasRetencionGlobal = data.IntIdRetencion;
 				$rootScope.cargarTarifasRetenciones(NuevaTarifasRetencion);
 				FocoRegistro(data.IntIdRetencion);
-
-				$("#gridTarifasRetenciones").dxDataGrid("instance").refresh();
-				$("#gridTarifasRetenciones").dxDataGrid("instance").focus();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
-				//Cierro la vista modal
-				cerrarModal('modal_TarifasRetenciones');
+				TarifasRetencionesIrAConsulta();
 			}, function (response) {
 				$('#txtIntIdRetencion').focus();
 			});
@@ -484,12 +452,9 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 				CodigoTarifasRetencionGlobal = data.IntIdRetencion;
 				limpiarTarifasRetencion();
 				FocoRegistro(data.IntIdRetencion);
-				$("#gridTarifasRetenciones").dxDataGrid("instance").refresh();
-				$("#gridTarifasRetenciones").dxDataGrid("instance").focus();
 
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-				//Cierro la vista modal				
-				cerrarModal('modal_TarifasRetenciones');
+				TarifasRetencionesIrAConsulta();
 			}, function (response) {
 				$('#txtIntIdRetencion').focus();
 			});
@@ -531,11 +496,11 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 
 		//setTimeout(function () {
 		//	$('#txtIntIdRetencion').focus();
-	    //}, 100);
+		//}, 100);
 
 		setTimeout(function () {
-		    //Enviamos el foco a la descripción del registro
-		    $('input[name="controlCodigo"]').focus();
+			//Enviamos el foco a la descripción del registro
+			$('input[name="controlCodigo"]').focus();
 		}, 500);
 
 	}
@@ -543,7 +508,7 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 	//Limpiar formulario
 	limpiarTarifasRetencion = function () {
 
-	    $("#txtTarifasRetencion_Id").dxTextBox({ value: "" });
+		$("#txtTarifasRetencion_Id").dxTextBox({ value: "" });
 		$("#txtTarifasRetencion_Descripcion").dxTextBox({ value: "" });
 		$("#txtTarifasRetencion_BaseRteFte").dxNumberBox({ value: 0 });
 		$("#txtTarifasRetencion_PorcentajeND").dxNumberBox({ value: 0 });
@@ -552,8 +517,8 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 		$("#txtTarifasRetencion_Porcentaje").dxNumberBox({ value: 0 });
 
 		setTimeout(function () {
-		    //Enviamos el foco a la descripción del registro
-		    $('input[name="controlCodigo"]').focus();
+			//Enviamos el foco a la descripción del registro
+			$('input[name="controlCodigo"]').focus();
 		}, 500);
 
 		Proceso = "Nuevo";
@@ -567,10 +532,9 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 			if (CodigoTarifasRetencionGlobal != undefined && CodigoTarifasRetencionGlobal != "") {
 				AlmacenTarifasRetenciones.byKey(CodigoTarifasRetencionGlobal)
 					.done(function (data) {
-						abrirModal('modal_TarifasRetenciones');
+						TarifasRetencionesIrAGestion();
 						$rootScope.editarTarifasRetencion(data);
-					})
-					.fail(function (error) {
+					}).fail(function (error) {
 						console.log(error);
 					});
 			}
@@ -578,3 +542,14 @@ app.controller('GestionTarifasRetencionesController', function GestionTarifasRet
 	});
 
 });
+
+//Gestionar consulta y edición
+function TarifasRetencionesIrAConsulta() {
+	$("#PnlGridTarifasRetenciones").show();
+	$("#PnlGestionTarifasRetenciones").hide();
+}
+
+function TarifasRetencionesIrAGestion() {
+	$("#PnlGridTarifasRetenciones").hide();
+	$("#PnlGestionTarifasRetenciones").show();
+}

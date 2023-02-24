@@ -249,10 +249,6 @@ var NuevoImpuesto = {
 
 app.controller('TransaccionesConsultaController', function TransaccionesConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvTransacciones, SrvDatosFijos, SrvFormatosNet) {
 
-    $('#lbltituloPagina').text("Maestro de Transacciones");
-    $('#lblRutaPagina').text("Transacciones");
-
-
     $rootScope.obtenerTransacciones = function () {
         Transacciones_Storage = [];
         AlmacenTransacciones = new DevExpress.data.ArrayStore({
@@ -380,7 +376,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a text='Copiar' style='display: inline-block; text-decoration: none; margin-right:10px; visibility:true;' class='dx-link dx-link-delete dx-icon-columnchooser'></a>&nbsp;&nbsp;").dxButton({
+							$("<a text='Copiar' style='display: inline-block; text-decoration: none; margin-right:10px; visibility:true;' class='dx-link dx-link-delete dx-icon-columnchooser'></a>").dxButton({
 							    elementAttr: { title: "Duplicar" },
 							    onClick: function () {
 

@@ -15,17 +15,17 @@ AlmacenFormasPago = new DevExpress.data.ArrayStore({
 
 app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoController($scope, $rootScope, $location, SrvFormasPago) {
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Maestro Formas de Pago");
-	$('#lblRutaPagina').text("FormasPago");
-
 	Maestro_FormasPago_Obtener();
 
 	function Maestro_FormasPago_Obtener() {
+		$("#gridFormasPago").dxDataGrid({});
 		FormasPago_Storage = [];
 		AlmacenFormasPago = new DevExpress.data.ArrayStore({
 			key: "IntIdFormaPago",
-			data: FormasPago_Storage
+			data: FormasPago_Storage,
+			onPush: function (changes) {
+				$("#gridFormasPago").dxDataGrid("instance").refresh();
+			},
 		});
 		SrvFormasPago.Obtener().then(function (response) {
 			$rootScope.consultarFormasPago(response);
@@ -47,20 +47,21 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 		$("#gridFormasPago").dxDataGrid({
 			dataSource: {
 				store: AlmacenFormasPago,
-				reshapeOnPush: true
+				reshapeOnPush: true,
+				pushAggregationTimeout: 100,
 			},
 			"export": {
 				enabled: true,
 				fileName: "FormasPago",
 				id: "BtnExportar",
-				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
 			showColumnLines: true,
 			showBorders: true,
 			focusedRowEnabled: true,
-			keyExpr: "IntIdFormaPago",
+			key: ["IntIdFormaPago"],
 			filterRow: {
 				visible: true,
 				applyFilter: "auto"
@@ -69,17 +70,17 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 				visible: true
 			},
 			paging: {
-				pageSize: 10
+				pageSize: 20
 			},
 			pager: {
 				showPageSizeSelector: true,
-				allowedPageSizes: [10, 15, 20],
+				allowedPageSizes: [15, 20, 25],
 				showInfo: true
 			},
 			columnChooser: {
 				enabled: true,
 				mode: "select",
-				title: "Selector de Columnas"
+				title: "Selector de columnas"
 			},
 			onContentReady: function (e) {
 
@@ -88,7 +89,6 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 				var dataGrid = e.component;
 
 				e.toolbarOptions.items.unshift({
-
 					location: "after",
 					widget: "dxButton",
 					options: {
@@ -105,7 +105,7 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 					options: {
 						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
-							abrirModal('modal_FormasPago');
+							FormasPagoIrAGestion();
 							$rootScope.nuevaFormaPago();
 						}
 					}
@@ -124,22 +124,22 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					//Agregar = options.data.Permiso.Ingresar;
-
 					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block; text-decoration: none;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
+							$("<a style='display: inline-block; text-decoration: none;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								elementAttr: { title: "Editar" },
 								onClick: function () {
-									abrirModal('modal_FormasPago');
+									FormasPagoIrAGestion();
 									$rootScope.editarFormaPago(options.data);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdFormaPago + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarFormaPago, options.data.IntIdFormaPago);
@@ -174,8 +174,6 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 				},
 			}]
 		});
-		$("#gridFormasPago").dxDataGrid("instance").refresh();
-
 	}
 
 	//Eliminar FormaPago
@@ -185,8 +183,6 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 				type: "remove",
 				key: FormaPago
 			}]);
-
-			$("#gridFormasPago").dxDataGrid("instance").refresh();
 		});
 	}
 
@@ -229,14 +225,13 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 	var ValidarGestionFormasPago = "ValidarGestionFormasPago";
 	$("#summary_FormasPago").dxValidationSummary({ validationGroup: ValidarGestionFormasPago });
 
-    $("#txtFormaPago_Id").dxTextBox({
-        name: "controlCodigo",
+	$("#txtFormaPago_Id").dxTextBox({
+		name: "controlCodigo",
 		tabIndex: 23101430,
 		accessKey: "IntIdFormaPago",
 		onValueChanged: function (data) {
 			Datos_FormaPago_IntIdFormaPago = parseInt(data.value);
-		}
-		, onFocusOut: function (data) {
+		}, onFocusOut: function (data) {
 
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenFormasPago, "IntIdFormaPago", "StrDescripcion", data.component._changedValue);
@@ -390,6 +385,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 				IntRetencion: Datos_FormaPago_IntRetencion,
 				StrCodigoDIAN: txt_hgi_FormaPagoFPagoDian,
 				StrDescripcion: Datos_FormaPago_StrDescripcion,
+				StrIdBancoFPago: '0',
 			});
 
 			SrvFormasPago.Guardar(ObjFormasPago).then(function (data) {
@@ -405,18 +401,15 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 					IntRetencion: data.IntRetencion,
 					StrCodigoDIAN: data.StrCodigoDIAN,
 					StrDescripcion: data.StrDescripcion,
+					StrIdBancoFPago: '0',
 				}];
 
 				CodigoFormaPagoGlobal = data.IntIdFormaPago;
 				$rootScope.cargarFormasPago(NuevaFormaPago);
 				FocoRegistro(data.IntIdFormaPago);
 
-				$("#gridFormasPago").dxDataGrid("instance").refresh();
-				$("#gridFormasPago").dxDataGrid("instance").focus();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-
-				//Cierro la vista modal
-				cerrarModal('modal_FormasPago');
+				FormasPagoIrAConsulta();
 			}, function (response) {
 				$('#txtStrIdFormaPago').focus();
 			});
@@ -435,6 +428,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 				IntRetencion: Datos_FormaPago_IntRetencion,
 				StrCodigoDIAN: txt_hgi_FormaPagoFPagoDian,
 				StrDescripcion: Datos_FormaPago_StrDescripcion,
+				StrIdBancoFPago: '0',
 			});
 
 			SrvFormasPago.Editar(ObjFormasPago, CodigoFormaPagoGlobal).then(function (data) {
@@ -450,6 +444,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 					IntRetencion: data.IntRetencion,
 					StrCodigoDIAN: data.StrCodigoDIAN,
 					StrDescripcion: data.StrDescripcion,
+					StrIdBancoFPago: '0',
 				};
 
 				//Validamos si cambio la clave primaria del Maestro
@@ -474,12 +469,8 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 				limpiarFormaPago();
 				FocoRegistro(data.IntIdFormaPago);
 
-				$("#gridFormasPago").dxDataGrid("instance").refresh();
-				$("#gridFormasPago").dxDataGrid("instance").focus();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-
-				//Cierro la vista modal				
-				cerrarModal('modal_FormasPago');
+				FormasPagoIrAConsulta();
 			}, function (response) {
 				$('#txtStrIdFormaPago').focus();
 			});
@@ -534,13 +525,10 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 
 		Proceso = "Editar";
 		$('input[accesskey="IntIdFormaPago"]').attr('id', 'txtIntIdFormaPago');
-		//setTimeout(function () {
-		//	$('#txtIntIdFormaPago').focus();
-		//}, 100);
 
 		setTimeout(function () {
-		    //Enviamos el foco a la descripción del registro
-		    $('input[name="controlCodigo"]').focus();
+			//Enviamos el foco a la descripción del registro
+			$('input[name="controlCodigo"]').focus();
 		}, 500);
 
 	}
@@ -562,7 +550,6 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		$("#txtFormaPago_PosTactil").dxCheckBox({ value: false, disabled: true });
 
 		Set_FormaPagoFPagoDian(1);
-		//Bloquear_FormaPagoFPagoDian();
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
@@ -584,10 +571,9 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 			if (CodigoFormaPagoGlobal != undefined && CodigoFormaPagoGlobal != "") {
 				AlmacenFormasPago.byKey(CodigoFormaPagoGlobal)
 					.done(function (data) {
-						abrirModal('modal_FormasPago');
+						FormasPagoIrAGestion();
 						$rootScope.editarFormaPago(CodigoFormaPagoGlobal, data.StrDescripcion, data.StrCodigoDIAN);
-					})
-					.fail(function (error) {
+					}).fail(function (error) {
 						console.log(error);
 					});
 			}
@@ -595,3 +581,14 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 	});
 
 });
+
+//Gestionar consulta y edición
+function FormasPagoIrAConsulta() {
+	$("#PnlGridFormasPago").show();
+	$("#PnlGestionFormasPago").hide();
+}
+
+function FormasPagoIrAGestion() {
+	$("#PnlGridFormasPago").hide();
+	$("#PnlGestionFormasPago").show();
+}

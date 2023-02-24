@@ -16,17 +16,17 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 
 	var Datos_Calendario_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Calendario " + Datos_Calendario_usuario[0].IntAnoAd);
-	$('#lblRutaPagina').text("Calendario");
-
 	Maestro_Calendario_Obtener();
 
 	function Maestro_Calendario_Obtener() {
+		$("#gridCalendario").dxDataGrid({});
 		Calendario_Storage = [];
 		AlmacenCalendario = new DevExpress.data.ArrayStore({
 			key: "IdCalendario",
-			data: Calendario_Storage
+			data: Calendario_Storage,
+			onPush: function (changes) {
+				$("#gridCalendario").dxDataGrid("instance").refresh();
+			},
 		});
 		SrvCalendario.Consultar(Datos_Calendario_usuario[0].IntAnoAd).then(function (response) {
 			$rootScope.consultarCalendario(response);
@@ -48,20 +48,21 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 		$("#gridCalendario").dxDataGrid({
 			dataSource: {
 				store: AlmacenCalendario,
-				reshapeOnPush: true
+				reshapeOnPush: true,
+				pushAggregationTimeout: 100,
 			},
 			"export": {
 				enabled: true,
 				fileName: "Calendario",
 				id: "BtnExportar",
-				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
+				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
 			showColumnLines: true,
 			showBorders: true,
 			focusedRowEnabled: true,
-			keyExpr: "IdCalendario",
+			key: ["IdCalendario"],
 			filterRow: {
 				visible: true,
 				applyFilter: "auto"
@@ -70,21 +71,19 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 				visible: true
 			},
 			paging: {
-				pageSize: 10
+				pageSize: 20
 			},
 			pager: {
 				showPageSizeSelector: true,
-				allowedPageSizes: [10, 15, 20],
+				allowedPageSizes: [15, 20, 25],
 				showInfo: true
 			},
 			columnChooser: {
 				enabled: true,
 				mode: "select",
-				title: "Selector de Columnas"
+				title: "Selector de columnas"
 			},
-			onContentReady: function (e) {
-
-			},
+			onContentReady: function (e) { },
 			onCellPrepared: function (options) {
 				var fieldData = options.value,
 					fieldHtml = "";
@@ -110,7 +109,7 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 					options: {
 						icon: "add", elementAttr: { title: "Nuevo" },
 						onClick: function () {
-							abrirModal('modal_Calendario');
+							CalendarioIrAGestion();
 							$rootScope.nuevaCalendario();
 						}
 					}
@@ -129,30 +128,28 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 				width: "auto",
 				cellTemplate: function (container, options) {
 
-					//Agregar = options.data.Permiso.Ingresar;
-
 					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
 					$("<div>")
 						.append(
-							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
+							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								elementAttr: { title: "Editar" },
 								onClick: function () {
-									abrirModal('modal_Calendario');
+									CalendarioIrAGestion();
 									$rootScope.editarCalendario(options.data);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								elementAttr: { title: "Eliminar" },
 								onClick: function () {
 									//Eliminar
 									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IdCalendario + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarCalendario, options.data.IdCalendario);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-						.append($(""))
-						.appendTo(container);
+					).append($("")).appendTo(container);
 				}
 			},
 			{
@@ -178,8 +175,6 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 				format: "yyyy-MM-dd",
 			}]
 		});
-		$("#gridCalendario").dxDataGrid("instance").refresh();
-
 	}
 
 	//Eliminar Calendario
@@ -192,8 +187,6 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 				type: "remove",
 				key: Calendario
 			}]);
-
-			$("#gridCalendario").dxDataGrid("instance").refresh();
 		});
 	}
 
@@ -241,7 +234,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 		validationGroup: ValidarGestionCalendario,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar el código."
+			message: "Debe indicar el código."
 		}]
 	});
 
@@ -329,12 +322,11 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 				GuardarCalendario();
 			}
 		}
-
 	});
 
 	//Botoón cancelar
 	$("#BtnCancelarCalendario").dxButton({
-	    tabIndex: 23101526,
+		tabIndex: 23101526,
 		icon: "close",
 		text: "Cerrar",
 		type: "normal",
@@ -374,12 +366,8 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 				$rootScope.cargarCalendario(NuevaCalendario);
 				FocoRegistro(data.IdCalendario);
 
-				$("#gridCalendario").dxDataGrid("instance").refresh();
-				$("#gridCalendario").dxDataGrid("instance").focus();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-
-				//Cierro la vista modal
-				cerrarModal('modal_Calendario');
+				CalendarioIrAConsulta();
 			}, function (response) {
 				$('#txtIdCalendario').focus();
 			});
@@ -421,12 +409,9 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 				CodigoCalendarioGlobal = data.IdCalendario;
 				limpiarCalendario();
 				FocoRegistro(data.IdCalendario);
-				$("#gridCalendario").dxDataGrid("instance").refresh();
-				$("#gridCalendario").dxDataGrid("instance").focus();
 
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-				//Cierro la vista modal				
-				cerrarModal('modal_Calendario');
+				CalendarioIrAConsulta();
 			}, function (response) {
 				$('#txtIdCalendario').focus();
 			});
@@ -494,10 +479,9 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 			if (CodigoCalendarioGlobal != undefined && CodigoCalendarioGlobal != "") {
 				AlmacenCalendario.byKey(CodigoCalendarioGlobal)
 					.done(function (data) {
-						abrirModal('modal_Calendario');
+						CalendarioIrAGestion();
 						$rootScope.editarCalendario(data);
-					})
-					.fail(function (error) {
+					}).fail(function (error) {
 						console.log(error);
 					});
 			}
@@ -505,3 +489,14 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 	});
 
 });
+
+//Gestionar consulta y edición
+function CalendarioIrAConsulta() {
+	$("#PnlGridCalendario").show();
+	$("#PnlGestionCalendario").hide();
+}
+
+function CalendarioIrAGestion() {
+	$("#PnlGridCalendario").hide();
+	$("#PnlGestionCalendario").show();
+}

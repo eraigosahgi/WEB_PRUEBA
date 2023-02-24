@@ -135,9 +135,6 @@ var detalle_causacion_en_blanco = {
 //Controlador de consulta de DocumentosCausaciones
 app.controller('DocumentosCausacionesConsultaController', function DocumentosCausacionesConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentosCausaciones, SrvTransacciones) {
 
-	$('#lbltituloPagina').text("Consulta de Causaciones");
-	$('#lblRutaPagina').text("Consulta de Causaciones");
-
 	var txtDocumentoCausacion_Lista_Transacciones = "";
 	var txtDocumentoCausacion_Numero_Documento = "";
 	var fecha_inicio = new Date().toDateString();

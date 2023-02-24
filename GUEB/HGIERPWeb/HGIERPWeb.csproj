@@ -400,6 +400,7 @@
     <Content Include="assets\css\colors.min.css" />
     <Content Include="assets\css\components.css" />
     <Content Include="assets\css\components.min.css" />
+    <Content Include="assets\css\dx.happgi.orange.light.compact.css" />
     <Content Include="assets\css\dx_happgi.css" />
     <Content Include="assets\css\layout.css" />
     <Content Include="assets\css\layout.min.css" />
@@ -3561,7 +3562,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53330/</IISUrl>
+          <IISUrl>http://localhost:53325/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

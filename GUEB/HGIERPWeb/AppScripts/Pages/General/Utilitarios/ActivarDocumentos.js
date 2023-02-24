@@ -13,10 +13,6 @@ Datos_ActivarDocumentos_DocumentoF;
 
 //Controlador de gestión del Activar Documentos
 app.controller('ActivarDocumentosController', function ActivarDocumentosController($scope, $rootScope, $location, SrvComboTabla, SrvActivarDocumentos) {
-    //Se definen titulos para la pagina y su ubicación
-    $('#lbltituloPagina').text("Activación de Documentos");
-    $('#lblRutaPagina').text("Activar");
-
 
     var GrupoValidarActivarDocumentos = "ValidarGestionActivarDocumentos";
     $("#summary_ActivarDocumentos").dxValidationSummary(

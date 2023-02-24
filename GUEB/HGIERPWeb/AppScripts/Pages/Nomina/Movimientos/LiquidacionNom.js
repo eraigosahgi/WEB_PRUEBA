@@ -22,10 +22,6 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
     var Tecla_Enter_Empleado = true;
     var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
-    //Se definen titulos para la pagina y su ubicación
-    $('#lbltituloPagina').text("Liquidación por empleado");
-    $('#lblRutaPagina').text("LiquidacionEmpleado")
-
     var ValidarGestionLiquidacion = "ValidarGestionBancos";
     $("#summary_Liquidacion").dxValidationSummary(
 	{
