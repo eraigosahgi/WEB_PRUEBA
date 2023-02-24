@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.ImpuestosUnidades;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.ImpuestosUnidades;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -113,8 +114,43 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 			}
 		}
 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Bancos/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _banco = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);
+                var resultado = _banco.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
 
-		[JwtAuthentication]
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Bancos/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos _banco = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_Bancos(auth);
+                var resultado = _banco.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Bancos/ConsultarPorCodigo")]
 		public HttpResponseMessage ConsultarPorCodigo(string codigo, bool valida_permiso = false)
@@ -181,8 +217,6 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 
 		}
-
-
 
 		//GET: api/BancosApi
 		[JwtAuthentication]

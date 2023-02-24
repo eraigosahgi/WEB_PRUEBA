@@ -324,7 +324,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 
     // Concepto
     SrvListaGenerica.ObtenerFiltro({
-		Titulo: "Concepto",
+		Titulo: "Conceptos",
 		Nombre: 'txtMaestroClases_Concepto',
 		urlapi: '/api/ConceptosPago/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
@@ -340,7 +340,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 
     // Cuenta
     SrvListaGenerica.ObtenerFiltro({
-		Titulo: "Cuenta",
+		Titulo: "Cuentas",
 		Nombre: 'txtMaestroClases_Cuenta',
 		urlapi: '/api/PlanContable/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
@@ -354,16 +354,17 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		$scope.txtMaestroClases_Cuenta = Datos;
 	});
 
-
-
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: "Banco",
+    // Banco
+    SrvListaGenerica.ObtenerFiltro({
+		Titulo: "Bancos",
 		Nombre: 'txtMaestroClases_Banco',
-		urlapi: 'api/Bancos/Consultar?valida_permiso=false',
+		urlapi: 'api/Bancos/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101134,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "StrIdBanco",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: "ValidarGestionClases"
 	}).then(function (Datos) {
 		$scope.txtMaestroClases_Banco = Datos;
