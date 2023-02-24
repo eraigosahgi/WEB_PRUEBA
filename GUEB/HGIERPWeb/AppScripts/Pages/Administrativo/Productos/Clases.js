@@ -370,14 +370,17 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		$scope.txtMaestroClases_Banco = Datos;
 	});
 
-	SrvComboTabla.ObtenerFiltro({
+    // Banco TCredito
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Banco TCredito",
 		Nombre: 'txtMaestroClases_BancoTCredito',
-		urlapi: '/api/Bancos/Consultar?valida_permiso=false',
+		urlapi: '/api/Bancos/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101135,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "StrIdBanco",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: "ValidarGestionClases"
 	}).then(function (Datos) {
 		$scope.txtMaestroClases_BancoTCredito = Datos;
