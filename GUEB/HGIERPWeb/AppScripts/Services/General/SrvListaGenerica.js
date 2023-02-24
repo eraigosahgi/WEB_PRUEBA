@@ -477,9 +477,11 @@ function Set_hgi_datos_Lista(Valor, Datos_hgi, txt_hgi, nombre_hgi, txt_IdSeguri
 
 function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index) {
 
+
+
 	$('#txt_lista_' + Nombre).dxLookup({
 		tabIndex: index,
-	
+
 		//*****************************************************************
 		dataSource: DevExpress.data.AspNet.createStore({
 			key: codigo,
@@ -503,13 +505,10 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index) {
 		useNativeScrolling: true,
 		cancelButtonText: "Cancelar",
 		showClearButton: true,
-		onClosed: function (e,w) {
-			setTimeout(function () {
-				console.log(e.component);
-				//d.option().tabIndex
-				//$('#txt_lista_Linea').dxLookup("instance").options
-				envia_foco_al_siguiente_campo(e.component._options.tabIndex);
-			}, 300);
+		onClosed: function (e) {
+			////setTimeout(function () {
+				envia_foco_al_siguiente_campo(console.log(e.component._options._optionManager._options.tabIndex));
+			//}, 300);
 		},
 		fieldTemplate: function (datos) {
 			try {
