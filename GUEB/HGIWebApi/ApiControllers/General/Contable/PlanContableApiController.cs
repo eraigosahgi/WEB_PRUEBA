@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.Contable;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Contable;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIData.Objetos;
@@ -38,7 +39,6 @@ namespace HGIWebApi.ApiControllers.General.Contable
 
 
 		#region Consultar
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/PlanContable/ConsultarPCGA")]
@@ -272,7 +272,44 @@ namespace HGIWebApi.ApiControllers.General.Contable
 			}
 		}
 
-		[JwtAuthentication]
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/PlanContable/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_PlanContable _planContable = new Ctrl_PlanContable(auth);
+                //List<PlanContable> plan = _planContable.Consultar(auth.App_Parametros.UsuarioModoContable, false);
+                var resultado = _planContable.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/PlanContable/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_PlanContable _planContable = new Ctrl_PlanContable(auth);
+                var resultado = _planContable.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/PlanContable/ConsultarPorCodigo")]
 		public HttpResponseMessage ConsultarPorCodigo(bool ModoActual = true, string codigo = "0")
@@ -428,9 +465,10 @@ namespace HGIWebApi.ApiControllers.General.Contable
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-		#endregion
+        #endregion
 
-		[JwtAuthentication]
+        #region Insertar
+        [JwtAuthentication]
 		[HttpPost]
 		[Route("api/PlanContable/Insertar")]
 		public HttpResponseMessage Insertar(PlanContable PlanContable)
@@ -490,11 +528,11 @@ namespace HGIWebApi.ApiControllers.General.Contable
 			}
 
 		}
+        #endregion Insertar
 
+        #region Actualizar
 
-		#region Actualizar
-
-		[JwtAuthentication]
+        [JwtAuthentication]
 		[HttpPut]
 		[Route("api/PlanContable/Actualizar")]
 		public HttpResponseMessage Actualizar(PlanContable PlanContable)

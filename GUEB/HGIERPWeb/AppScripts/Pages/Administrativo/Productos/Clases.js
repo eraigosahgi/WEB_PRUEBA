@@ -339,18 +339,22 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 	});
 
     // Cuenta
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Cuenta",
 		Nombre: 'txtMaestroClases_Cuenta',
-		urlapi: '/api/PlanContable/Consultar?valida_permiso=false',
+		urlapi: '/api/PlanContable/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101133,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "StrIdCuenta",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: "ValidarGestionClases"
 	}).then(function (Datos) {
 		$scope.txtMaestroClases_Cuenta = Datos;
 	});
+
+
 
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Banco",

@@ -7,6 +7,10 @@ using System.Threading.Tasks;
 using HGIData.Modelo;
 using HGICtrlUtilidades;
 using HGIData.Objetos;
+using DevExtreme.AspNet.Mvc;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Data;
+using Newtonsoft.Json.Linq;
 
 namespace HGICtrlGeneral.Contable
 {
@@ -108,15 +112,52 @@ namespace HGICtrlGeneral.Contable
 			return respuesta;
 		}
 
-
-
-		/// <summary>
-		/// Obtiene todos los datos
+        /// <summary>
+		/// Consulta Generica por devexpress de filtros y paginacion
 		/// </summary>
-		/// <param name="codigo_cuenta"></param>
-		/// <param name="modo_contable">Modo contable: 0 - PCGA, 1 - NIIF</param>
-		/// <returns>objetos</returns>
-		public PlanContable Consultar(string codigo_cuenta, int modo_contable)
+		/// <param name="loadOptions"></param>
+		/// <returns></returns>
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                // Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
+                var internalFilter = new JArray(loadOptions.Filter);
+                JArray customFilter = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
+                JArray combinedFilter = new JArray();
+                if (loadOptions.Filter != null)
+                {
+                    combinedFilter.Add(internalFilter);
+                    combinedFilter.Add("and");
+                }
+                combinedFilter.Add(customFilter);
+                loadOptions.Filter = combinedFilter;
+
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblPlanContablePCGA, loadOptions);
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <param name="codigo_cuenta"></param>
+        /// <param name="modo_contable">Modo contable: 0 - PCGA, 1 - NIIF</param>
+        /// <returns>objetos</returns>
+        public PlanContable Consultar(string codigo_cuenta, int modo_contable)
 		{
 
 			PlanContable respuesta = new PlanContable();
