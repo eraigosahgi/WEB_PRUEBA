@@ -263,7 +263,7 @@ app.controller('ConsultaClasesController', function ConsultaClasesController($sc
 });
 
 //Controlador de gestión del Clase
-app.controller('GestionClasesController', function GestionClasesController($scope, $rootScope, $location, SrvClases, SrvComboTabla, SrvDatosFijos) {
+app.controller('GestionClasesController', function GestionClasesController($scope, $rootScope, $location, SrvClases, SrvComboTabla, SrvListaGenerica, SrvDatosFijos) {
 	var Datos_Clase_StrIdClase = "";
 	var Datos_Clase_StrDescripcion = "";
 	var Datos_Clase_StrConcepto = "";
@@ -322,7 +322,8 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		}]
 	});
 
-	SrvComboTabla.ObtenerFiltro({
+    // Concepto
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Concepto",
 		Nombre: 'txtMaestroClases_Concepto',
 		urlapi: '/api/ConceptosPago/Consultar?valida_permiso=false',
@@ -335,6 +336,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		$scope.txtMaestroClases_Concepto = Datos;
 	});
 
+    // Cuenta
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Cuenta",
 		Nombre: 'txtMaestroClases_Cuenta',
