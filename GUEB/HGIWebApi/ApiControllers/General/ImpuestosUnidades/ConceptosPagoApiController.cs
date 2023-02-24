@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.ImpuestosUnidades;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.ImpuestosUnidades;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -86,7 +87,43 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 			}
 		}
 
-		[JwtAuthentication]
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ConceptosPago/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);                
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago _conceptoPago = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago(auth);
+                var resultado = _conceptoPago.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ConceptosPago/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago _conceptoPago = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_ConceptosPago(auth);
+                var resultado = _conceptoPago.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/ConceptosPago/ConsultarPorCodigo")]
 		public HttpResponseMessage ConsultarPorCodigo(string codigo)

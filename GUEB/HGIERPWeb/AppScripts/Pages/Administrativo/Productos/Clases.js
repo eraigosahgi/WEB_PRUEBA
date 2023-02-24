@@ -326,11 +326,13 @@ app.controller('GestionClasesController', function GestionClasesController($scop
     SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Concepto",
 		Nombre: 'txtMaestroClases_Concepto',
-		urlapi: '/api/ConceptosPago/Consultar?valida_permiso=false',
+		urlapi: '/api/ConceptosPago/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101132,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "StrIdConceptoPago",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: "ValidarGestionClases"
 	}).then(function (Datos) {
 		$scope.txtMaestroClases_Concepto = Datos;
