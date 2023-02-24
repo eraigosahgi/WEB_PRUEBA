@@ -229,7 +229,7 @@ app.controller('ConsultaTiposController', function ConsultaTiposController($scop
 });
 
 //Controlador de gestión del Tipo
-app.controller('GestionTiposController', function GestionTiposController($scope, $rootScope, $location, SrvTipos, SrvComboTabla) {
+app.controller('GestionTiposController', function GestionTiposController($scope, $rootScope, $location, SrvTipos, SrvComboTabla, SrvListaGenerica) {
 	var Datos_Tipo_StrIdTipo;
 	var Datos_Tipo_StrDescripcion;
 	var Datos_Tipo_StrConcepto;
@@ -285,28 +285,33 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 		}]
 	});
 
-
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: "Concepto",
+    // Concepto
+    SrvListaGenerica.ObtenerFiltro({
+		Titulo: "Conceptos",
 		Nombre: 'txtMaestroTipo_Concepto',
-		urlapi: '/api/ConceptosPago/Consultar?valida_permiso=false',
+		urlapi: '/api/ConceptosPago/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101142,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "StrIdConceptoPago",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: "ValidarGestionTipo"
 	}).then(function (Datos) {
 		$scope.txtMaestroTipo_Concepto = Datos;
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: "Concepto Aux",
+    // "Concepto Aux
+    SrvListaGenerica.ObtenerFiltro({
+		Titulo: "Concepto auxiliar",
 		Nombre: 'txtMaestroTipo_ConceptoAux',
-		urlapi: '/api/ConceptosPago/Consultar?valida_permiso=false',
+		urlapi: '/api/ConceptosPago/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101143,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "StrIdConceptoPago",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: "ValidarGestionTipo"
 	}).then(function (Datos) {
 		$scope.txtMaestroTipo_ConceptoAux = Datos;
