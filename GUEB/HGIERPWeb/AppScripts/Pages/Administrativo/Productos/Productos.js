@@ -49,7 +49,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			Agregar = response.Ingresar;
 			Editar = response.Editar
 			$rootScope.Edicion = response.Edicion;
-			//$rootScope.ValidaEdicionAplicativoProducto($rootScope.Edicion);  // REVISAR
+			$rootScope.ValidaEdicionAplicativoProducto($rootScope.Edicion);  
 			//*************************************************************************				
 			CantRegCargados = AlmacenProductos._array.length;
 			CargarAsyn();
@@ -511,11 +511,13 @@ app.controller('GestionProductosController', function GestionProductosController
 	//SrvComboTabla.ObtenerFiltro({
     SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'Linea',
-		urlapi: '/api/Lineas/Consultar?valida_permiso=false',
+		urlapi: '/api/Lineas/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 100,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdLinea",
+		Campo_Descripcion: "StrDescripcion",
 		//Grupo_Validacion: "ValidarGestionProductos"
 	}).then(function (Datos) {
 		$scope.txtMaestroProductos_Linea = Datos;

@@ -1,4 +1,7 @@
-﻿using HGICtrlUtilidades;
+﻿using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
@@ -11,156 +14,182 @@ using System.Threading.Tasks;
 
 namespace HGICtrlAdministrativo.Productos
 {
-    public class Ctrl_ProductosLinea : BaseObject<TblLineas>
-    {
+	public class Ctrl_ProductosLinea : BaseObject<TblLineas>
+	{
 
-        #region Constructores 
+		#region Constructores 
 
-        public Ctrl_ProductosLinea(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+		public Ctrl_ProductosLinea(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-        #endregion
+		#endregion
 
-        #region Insertar
-        
-        /// <summary>
-        /// Crear
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblLineas Insertar(TblLineas objeto)
-        {
-            TblLineas objeto_retorno = null;
+		#region Insertar
 
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
+		/// <summary>
+		/// Crear
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblLineas Insertar(TblLineas objeto)
+		{
+			TblLineas objeto_retorno = null;
 
-                objeto_retorno = this.Add(objeto);
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdLinea);
+				objeto_retorno = this.Add(objeto);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdLinea);
 
-            return objeto_retorno;
-        }
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
 
-        #endregion Insertar
+			return objeto_retorno;
+		}
 
-        #region Actualizar
-        
+		#endregion Insertar
 
-        /// <summary>
-        /// Actualizar
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <param name="codigo">código actual</param>
-        /// <returns>objeto</returns>
-        public TblLineas Actualizar(TblLineas objeto)
-        {
-            TblLineas objeto_retorno = null;
+		#region Actualizar
 
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
 
-                objeto_retorno = Consultar(objeto.StrIdLinea);
-                if (objeto_retorno == null)
-                    throw new ApplicationException("Registro No encontrado.");
+		/// <summary>
+		/// Actualizar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <param name="codigo">código actual</param>
+		/// <returns>objeto</returns>
+		public TblLineas Actualizar(TblLineas objeto)
+		{
+			TblLineas objeto_retorno = null;
 
-                objeto_retorno.StrDescripcion = objeto.StrDescripcion;
-                objeto_retorno.IntUVT = objeto.IntUVT;
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-                objeto_retorno = this.Edit(objeto_retorno); 
+				objeto_retorno = Consultar(objeto.StrIdLinea);
+				if (objeto_retorno == null)
+					throw new ApplicationException("Registro No encontrado.");
 
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
+				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+				objeto_retorno.IntUVT = objeto.IntUVT;
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdLinea);
+				objeto_retorno = this.Edit(objeto_retorno);
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-            return objeto_retorno;
-        }
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdLinea);
 
-        #endregion Actualizar
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
 
-        #region Eliminar
-        /// <summary>
-        /// Eliminar
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblLineas Eliminar(TblLineas objeto)
-        {
-            TblLineas objeto_retorno = null;
+			return objeto_retorno;
+		}
 
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
+		#endregion Actualizar
 
-                this.Delete(objeto);
-                objeto_retorno = objeto;
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
+		#region Eliminar
+		/// <summary>
+		/// Eliminar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblLineas Eliminar(TblLineas objeto)
+		{
+			TblLineas objeto_retorno = null;
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdLinea);
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+				this.Delete(objeto);
+				objeto_retorno = objeto;
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-            return objeto_retorno;
-        }
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdLinea);
 
-        #endregion Eliminar
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
 
-        #region Consultar
+			return objeto_retorno;
+		}
 
-        /// <summary>
-        /// Obtiene todos los datos
-        /// </summary>
-        /// <returns>objetos</returns>
-        public List<TblLineas> Consultar()
-        {
-            var datos = (from item in context.TblLineas
-                         select item).ToList();
+		#endregion Eliminar
 
-            return datos;
-        }
+		#region Consultar
 
-        /// <summary>
-        /// Obtiene datos por código
-        /// </summary>
-        /// <param name="codigo">código</param>
-        /// <returns>objeto</returns>
-        public TblLineas Consultar(string codigo)
-        {
-            if (string.IsNullOrEmpty(codigo))
-                throw new ApplicationException("No se encontró el código.");
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public List<TblLineas> Consultar()
+		{
+			var datos = (from item in context.TblLineas
+						 select item).ToList();
 
-            var datos = (from item in context.TblLineas
-                         where item.StrIdLinea.Equals(codigo)
-                         select item).FirstOrDefault();
+			return datos;
+		}
 
-            return datos;
-        }
+		/// <summary>
+		/// Obtiene datos por código
+		/// </summary>
+		/// <param name="codigo">código</param>
+		/// <returns>objeto</returns>
+		public TblLineas Consultar(string codigo)
+		{
+			if (string.IsNullOrEmpty(codigo))
+				throw new ApplicationException("No se encontró el código.");
 
-        #endregion Consular
+			var datos = (from item in context.TblLineas
+						 where item.StrIdLinea.Equals(codigo)
+						 select item).FirstOrDefault();
 
-    }
+			return datos;
+		}
+
+		/// <summary>
+		/// Consulta Generica por devexpress de filtros y paginacion
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <returns></returns>
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				LoadResult resultado = new LoadResult();
+				context.Configuration.LazyLoadingEnabled = false;
+				try
+				{
+					resultado = DataSourceLoader.Load(context.TblLineas, loadOptions);
+					return resultado;
+				}
+				catch (Exception ex)
+				{
+					throw new ApplicationException(ex.Message);
+				}
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+		#endregion Consular
+
+	}
 }

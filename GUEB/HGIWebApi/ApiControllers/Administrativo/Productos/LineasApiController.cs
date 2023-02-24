@@ -1,4 +1,5 @@
-﻿using HGICtrlAdministrativo.Productos;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlAdministrativo.Productos;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -221,13 +222,46 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
-
-
         }
 
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Lineas/ConsultarNew")]
+		public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+		{
+			try
+			{				
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				Ctrl_ProductosLinea _productoLinea = new Ctrl_ProductosLinea(auth);
+				var resultado = _productoLinea.Obtener(loadOptions);
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
-        // GET: api/LineaApi
-        [JwtAuthentication]
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Lineas/ConsultarNew")]
+		public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+		{
+			try
+			{				
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				Ctrl_ProductosLinea _productoLinea = new Ctrl_ProductosLinea(auth);
+				var resultado = _productoLinea.Obtener(loadOptions);
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+		// GET: api/LineaApi
+		[JwtAuthentication]
         [HttpGet]
         [Route("api/Lineas/ConsultarPorCodigo")]
         public HttpResponseMessage ConsultarPorCodigo(string codigo_linea)
