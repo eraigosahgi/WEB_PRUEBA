@@ -90,7 +90,7 @@ var AppSrvListaGenerica = angular.module('AppSrvListaGenerica', ['dx'])
 
 		//var carga_de_grid_desde_inicio = (urlapi != "") ? "  $.ajax({url: '" + sessionStorage.getItem("RutaServicios") + urlapi + "',headers: {'Authorization': 'Bearer  " + sessionStorage.getItem("Token") + "'}, success: function(result){    Actualiza_Maestro_" + Nombre + "(result);  },error: function (resultadoerror) { txt_Error_hgi_" + Nombre + " = resultadoerror.responseText;}})" : "";
 
-		var carga_de_grid_desde_inicio = " CargarListaLookup('" + urlapi + "','" + Nombre + "','" + Titulo + "','" + Campo_Codigo + "','" + Campo_Descripcion + "'," + index + ");";
+		var carga_de_grid_desde_inicio = " CargarListaLookupGen('" + urlapi + "','" + Nombre + "','" + Titulo + "','" + Campo_Codigo + "','" + Campo_Descripcion + "'," + index + ");";
 
 		var json = "<script>  " + codigo_busqueda + carga_de_grid_desde_inicio + "     </script>";
 
@@ -474,7 +474,7 @@ function Set_hgi_datos_Lista(Valor, Datos_hgi, txt_hgi, nombre_hgi, txt_IdSeguri
     $('#txt_lista_' + datos.Nombre).dxLookup({ value: Valor });
 }
 
-function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
+function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index) {
 
 	// 'IntIdentificacion';
 	//'StrNombre';
@@ -535,10 +535,10 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 
 }
 
-function Set_Documento_Bodega(Valor) {
-    Set_hgi_datos_Lista(Valor, Datos_hgi_Documento_Bodega, txt_hgi_Documento_Bodega, 'Documento_Bodega', txt_IdSeguridad_Documento_Bodega, tecla_enter_hgi_Documento_Bodega, Datos_hgi_full_Documento_Bodega, TeclaEnterDocumentoBodega);
-	txt_hgi_Documento_Bodega = Valor;
-}
+//function Set_Documento_Bodega(Valor) {
+//    Set_hgi_datos_Lista(Valor, Datos_hgi_Documento_Bodega, txt_hgi_Documento_Bodega, 'Documento_Bodega', txt_IdSeguridad_Documento_Bodega, tecla_enter_hgi_Documento_Bodega, Datos_hgi_full_Documento_Bodega, TeclaEnterDocumentoBodega);
+//	txt_hgi_Documento_Bodega = Valor;
+//}
 
 // Probar métodos
 /*

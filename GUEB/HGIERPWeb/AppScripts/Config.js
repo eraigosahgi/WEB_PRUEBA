@@ -688,9 +688,10 @@ function CargarPlantillaFiltros(datos_plantilla) {
 
 //Para validar caracteres espeaciales
 function EsCaracterEspecial(key) {
-
-	if (key.includes('#') || key.includes('&') || key.includes('%') || key.includes('^') || key.includes('$') || key.includes('@') || key.includes(',') || key.includes('.') || key.includes(')') || key.includes('(') || key.includes('!') || key.includes('~') || key.includes('/') || key.includes('?') || key.includes(':') || key.includes(';') || key.includes('<') || key.includes('>') || key.includes('[') || key.includes(']') || key.includes('{') || key.includes('}') || key.includes('=') || key.includes('+') || key.includes('-') || key.includes('*') || key.includes('_')) {
-		return true;
+	if (key != undefined) {
+		if (key.includes('#') || key.includes('&') || key.includes('%') || key.includes('^') || key.includes('$') || key.includes('@') || key.includes(',') || key.includes('.') || key.includes(')') || key.includes('(') || key.includes('!') || key.includes('~') || key.includes('/') || key.includes('?') || key.includes(':') || key.includes(';') || key.includes('<') || key.includes('>') || key.includes('[') || key.includes(']') || key.includes('{') || key.includes('}') || key.includes('=') || key.includes('+') || key.includes('-') || key.includes('*') || key.includes('_')) {
+			return true;
+		}
 	}
 	return false;
 }
