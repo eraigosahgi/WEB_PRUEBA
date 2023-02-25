@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Objects;
@@ -79,6 +80,42 @@ namespace HGIWebApi.ApiControllers
             }
 
 
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Cargos/ObtenerLista")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.Terceros.Ctrl_Cargos _objeto = new HGICtrlGeneral.Terceros.Ctrl_Cargos(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Cargos/ObtenerLista")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.Terceros.Ctrl_Cargos _objeto = new HGICtrlGeneral.Terceros.Ctrl_Cargos(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
         }
         #endregion
 

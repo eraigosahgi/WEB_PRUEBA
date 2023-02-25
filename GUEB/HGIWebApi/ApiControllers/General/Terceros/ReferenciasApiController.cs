@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Objects;
@@ -100,8 +101,49 @@ namespace HGIWebApi.ApiControllers
 
 
         }
+
+        /// <summary>
+        /// Métodos para obtener listas
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Referencias/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.Terceros.Ctrl_Referencias _objeto = new HGICtrlGeneral.Terceros.Ctrl_Referencias(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Referencias/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.Terceros.Ctrl_Referencias _objeto = new HGICtrlGeneral.Terceros.Ctrl_Referencias(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
         #endregion
-
-
     }
 }

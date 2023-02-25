@@ -229,7 +229,7 @@ app.controller('ConsultaVendedoresController', function ConsultaVendedoresContro
 });
 
 //Controlador de gestión del Vendedor
-app.controller('GestionVendedoresController', function GestionVendedoresController($scope, $rootScope, $location, SrvVendedores, SrvComboTabla) {
+app.controller('GestionVendedoresController', function GestionVendedoresController($scope, $rootScope, $location, SrvVendedores, SrvComboTabla, SrvListaGenerica) {
 	var
 
     Datos_Vendedor_StrIdVendedor = "",
@@ -279,7 +279,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 		}]
 	});
 
-
+    // Nombre
 	$("#txtVendedores_Nombre").dxTextBox({
 		tabIndex: 23101231,
 		name: "controlNombre",
@@ -300,36 +300,42 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 	});
 
 
-	//General//
-
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: "Cargo",
+    /**
+     * Pestaña General
+     */
+    // Cargo
+    SrvListaGenerica.ObtenerFiltro({
+		Titulo: "Cargos",
 		Nombre: 'txtMaestroVendedores_Cargo',
-		urlapi: 'api/Cargos/Consultar?cuenta_movimiento=true&valida_permiso=false',
+		urlapi: 'api/Cargos/ObtenerLista?cuenta_movimiento=true&valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101232,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "StrIdCargo",
+		Campo_Descripcion: "StrNombre",
 		Grupo_Validacion: "ValidarGestionVendedores"
 	}).then(function (Datos) {
 		$scope.txtMaestroVendedores_Cargo = Datos;
 	});
 
-
-	SrvComboTabla.ObtenerFiltro({
+    // ReporteA
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "ReporteA",
 		Nombre: 'txtMaestroVendedores_ReporteA',
-		urlapi: 'api/Vendedores/Consultar?cuenta_movimiento=true&valida_permiso=false',
+		urlapi: 'api/Vendedores/ObtenerLista?cuenta_movimiento=true&valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101233,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "StrIdVendedor",
+		Campo_Descripcion: "StrNombre",
 		Grupo_Validacion: "ValidarGestionVendedores"
 	}).then(function (Datos) {
 		$scope.txtMaestroVendedores_ReporteA = Datos;
 	});
 
-
+    // Lista Precios
 	$("#txtVendedores_ListaPr").dxNumberBox({
 		tabIndex: 23101234,
 		name: "Lista Precios",
@@ -346,20 +352,23 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 		}]
 	});
 
-
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: "Referencia",
+    // Referencia
+    SrvListaGenerica.ObtenerFiltro({
+		Titulo: "Referencias",
 		Nombre: 'txtMaestroVendedores_Referencia',
-		urlapi: 'api/Referencias/Consultar?cuenta_movimiento=true&valida_permiso=false',
+		urlapi: 'api/Referencias/ObtenerLista?cuenta_movimiento=true&valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101235,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "StrIdReferencia",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: "ValidarGestionVendedores"
 	}).then(function (Datos) {
 		$scope.txtMaestroVendedores_Referencia = Datos;
 	});
 
+    // Dato
 	$("#txtVendedores_Dato").dxTextBox({
 		tabIndex: 23101236,
 		name: "Dato",
@@ -376,21 +385,23 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 		}]
 	});
 
-
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: "Sucursal",
+    // Sucursal
+    SrvListaGenerica.ObtenerFiltro({
+	    Titulo: "Sucursales",
 		Nombre: 'txtMaestroVendedores_Sucursal',
-		urlapi: 'api/Sucursales/Consultar?cuenta_movimiento=true&valida_permiso=false',
+		urlapi: 'api/Sucursales/ObtenerLista?cuenta_movimiento=true&valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101237,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "StrIdSucursal",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: "ValidarGestionVendedores"
 	}).then(function (Datos) {
 		$scope.txtMaestroVendedores_Sucursal = Datos;
 	});
 
-
+    // Clave
 	$("#txtVendedores_Clave").dxTextBox({
 		tabIndex: 23101238,
 		name: "Clave",
@@ -407,7 +418,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 		}]
 	});
 
-
+    // Estado
 	$("#txtVendedores_Activo").dxCheckBox({
 		tabIndex: 23101239,
 		value: false,
@@ -418,7 +429,6 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 
 		}
 	});
-
 
 	//Botón guardar
 	$("#BtnActualizarVendedor").dxButton({
