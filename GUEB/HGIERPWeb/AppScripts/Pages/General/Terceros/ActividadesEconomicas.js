@@ -193,7 +193,7 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 });
 
 //Controlador de gestión de la ActividadEconomica
-app.controller('GestionActividadesEconomicasController', function GestionActividadesEconomicasController($scope, $rootScope, $location, SrvComboTabla, SrvActividadesEconomicas) {
+app.controller('GestionActividadesEconomicasController', function GestionActividadesEconomicasController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvActividadesEconomicas) {
 
 	var Datos_ActividadEconomica_IntTarifaCree,
 		Datos_ActividadEconomica_StrIdActividadEco,
@@ -238,14 +238,17 @@ app.controller('GestionActividadesEconomicasController', function GestionActivid
 		}
 	});
 
-	SrvComboTabla.ObtenerFiltro({
+    // Tarifa Cree
+    SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'ActividadEcoTarifaCree',
 		Titulo: 'Tarifa Cree',
-		urlapi: '/api/TarifasCree/Consultar?valida_permiso=false',
+		urlapi: '/api/TarifasCree/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101272,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "IntIdTarifaCree",
+		Campo_Descripcion: "StrDescripcion",
 	}).then(function (Datos) {
 		$scope.txtActividadEconomica_TarifaCree = Datos;
 	});
