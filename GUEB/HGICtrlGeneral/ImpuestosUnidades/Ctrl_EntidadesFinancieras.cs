@@ -1,4 +1,7 @@
-﻿using HGICtrlUtilidades;
+﻿using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
@@ -31,6 +34,33 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                          select item).ToList();
 
             return datos;
+        }
+
+        /// <summary>
+        /// Obtiene la lista de las Entidades Financieras.
+        /// </summary>
+        /// <returns></returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblEntidades, loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
         }
 
         /// <summary>

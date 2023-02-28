@@ -438,82 +438,49 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		//Funciones de Carga de maestros 
 		//Sector
 		function CargarSector(index) {
-			SrvSectores.ObtenerSinPermiso().then(function (data) {
-				Actualiza_Maestro_Sector(data);
-				Campo_Requerido_Sector("ValidarGestionTerceros");
-				Actualiza_TabIndex_Sector(index);
-			});
+			Campo_Requerido_Sector("ValidarGestionTerceros");
+			Actualiza_TabIndex_Sector(index);
 		}
 		//TipoTercero
 		function CargarTipoTercero(index) {
-			SrvTiposTerceros.ObtenerSinPermiso().then(function (data) {
-				//Actualiza_Maestro_TipoTercero(data);
-				Campo_Requerido_TipoTercero("ValidarGestionTerceros");
-				Actualiza_TabIndex_TipoTercero(index);
-			});
+			Campo_Requerido_TipoTercero("ValidarGestionTerceros");
+			Actualiza_TabIndex_TipoTercero(index);
 		}
 		//Sucursal
 		function CargarSucursal(index) {
-			SrvSucursales.ObtenerSinPermiso().then(function (data) {
-				Actualiza_Maestro_Sucursal(data);
-				Campo_Requerido_Sucursal("ValidarGestionTerceros");
-				Actualiza_TabIndex_Sucursal(index);
-			});
+			Campo_Requerido_Sucursal("ValidarGestionTerceros");
+			Actualiza_TabIndex_Sucursal(index);
 		}
 		//Barrio
 		function CargarBarrio(index) {
-			SrvBarrios.ObtenerSinPermiso().then(function (data) {
-				Actualiza_Maestro_Barrio(data);
-				Campo_Requerido_Barrio("ValidarGestionTerceros");
-				Actualiza_TabIndex_Barrio(index);
-			});
+			Campo_Requerido_Barrio("ValidarGestionTerceros");
+			Actualiza_TabIndex_Barrio(index);
 		}
-
 		//Vendedor
 		function CargarVendedor(index) {
-			SrvVendedores.ObtenerSinPermiso().then(function (data) {
-				Actualiza_Maestro_Vendedor(data);
-				Campo_Requerido_Vendedor("ValidarGestionTerceros");
-				Actualiza_TabIndex_Vendedor(index);
-			});
+			Campo_Requerido_Vendedor("ValidarGestionTerceros");
+			Actualiza_TabIndex_Vendedor(index);
 		}
-
-
 		//CargarCiudadBanco
 		function CargarCiudadBanco(index) {
-			SrvCiudades.ObtenerSinPermiso().then(function (data) {
-				Actualiza_Maestro_CiudadBanco(data);
-				Campo_Requerido_CiudadBanco("ValidarGestionTerceros");
-				Actualiza_TabIndex_CiudadBanco(index);
-			});
+			Campo_Requerido_CiudadBanco("ValidarGestionTerceros");
+			Actualiza_TabIndex_CiudadBanco(index);
 		}
-
 		//Entidad Financiera
 		function CargarEntidad(index) {
-			SrvEntidadesFinancieras.ObtenerSinPermiso().then(function (data) {
-				Actualiza_Maestro_EntidadFinanciera(data);
-				Campo_Requerido_EntidadFinanciera("ValidarGestionTerceros");
-				Actualiza_TabIndex_EntidadFinanciera(index);
-			});
+			Campo_Requerido_EntidadFinanciera("ValidarGestionTerceros");
+			Actualiza_TabIndex_EntidadFinanciera(index);
 		}
 
 		//Causa Codigo Postal DIAN
 		function CargarPostalCodigoDIAN(index) {
-			//SrvEntidadesFinancieras.ObtenerSinPermiso().then(function (data) {
-			//Actualiza_Maestro_PostalCodigoDIAN(data);
 			Campo_Requerido_PostalCodigoDIAN("ValidarGestionTerceros");
 			Actualiza_TabIndex_PostalCodigoDIAN(index);
-			//});
 		}
-
-
 		//Causa Retiro
 		function CargarCausaRetiro(index) {
-			SrvCausas.ObtenerSinPermiso().then(function (data) {
-				Actualiza_Maestro_CausaRetiro(data);
-				Campo_Requerido_CausaRetiro("ValidarGestionTerceros");
-				Actualiza_TabIndex_CausaRetiro(index);
-			});
+			Campo_Requerido_CausaRetiro("ValidarGestionTerceros");
+			Actualiza_TabIndex_CausaRetiro(index);
 		}
 	}
 
@@ -576,7 +543,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     // Tipo de identificación
     SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Tipos de identificación',
+        Titulo: 'Tipo de identificación',
         Nombre: 'TipoId',
 		urlapi: 'api/DatosFijos/TipoIdentificacionNew/',
 		ValidarVacio: true,
@@ -869,7 +836,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
     // Ciudad
     SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Ciudades',
+        Titulo: 'Ciudad',
 		Nombre: 'Ciudad',
 		urlapi: '/api/Ciudades/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
@@ -901,62 +868,68 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	});
 
 	//Campo Sector Edición Plus
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: 'Sector',
 		Nombre: 'Sector',
-		//urlapi: 'api/Sectores/Consultar?valida_permiso=false',
+		urlapi: 'api/Sectores/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 100,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdSector",
+		Campo_Descripcion: "StrDescripcion",
 		//Grupo_Validacion: GrupoValidarTerceroGestion
 	}).then(function (Datos) {
 		$scope.txtTercero_Sector = Datos;
 	});
 
 	//Campo Sucursal Edición Plus
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: 'Sucursal',
 		Nombre: 'Sucursal',
-		//urlapi: 'api/Sucursales/Consultar?valida_permiso=false',
+		urlapi: 'api/Sucursales/ObtenerLista?valida_permiso=false',
 		ValidarVacio: true,
 		index: 100,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdSucursal",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
 	}).then(function (Datos) {
 		$scope.txtTercero_Sucursal = Datos;
 	});
 
-
 	//Campo Barrio Edición Plus
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: 'Barrio',
 		Nombre: 'Barrio',
-		//urlapi: 'api/Barrios/Consultar?valida_permiso=false',
+		urlapi: 'api/Barrios/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 100,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdBarrio",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
 	}).then(function (Datos) {
 		$scope.txtTercero_Barrio = Datos;
 	});
 
 	//Campo Vendedor Edición Plus
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: 'Vendedor',
 		Nombre: 'Vendedor',
-		//urlapi: 'api/Vendedores/Consultar?valida_permiso=false',
+		urlapi: 'api/Vendedores/ObtenerLista?valida_permiso=false',
 		ValidarVacio: true,
 		index: 100,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdVendedor",
+		Campo_Descripcion: "StrNombre",
 		Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
 	}).then(function (Datos) {
 		$scope.txtTercero_Vendedor = Datos;
 	});
-
 
 	//Campo Cuenta Edición Plus
 	$("#txtTercero_Cuenta").dxTextBox({
@@ -976,7 +949,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
-
 	//Campo Tipo Edición Plus
 	SrvDatosFijos.TipoTercero().then(function (Datos) {
 		$("#txtTipo").dxSelectBox({
@@ -993,39 +965,39 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		});
 	});
 
-
 	//Campo Entidad Edición Plus
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: 'Entidad Financiera',
 		Nombre: 'EntidadFinanciera',
-		//urlapi: 'api/EntidadesFinancieras/Consultar?valida_permiso=false',
+		urlapi: 'api/EntidadesFinancieras/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 100,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdEntidad",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
 	}).then(function (Datos) {
 		$scope.txtTercero_Entidad = Datos;
 	});
 
 	//Campo Ciudad Movimiento Edición Plus
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: 'Ciudad Banco',
 		Nombre: 'CiudadBanco',
-		//urlapi: '/api/Ciudades/Consultar?valida_permiso=false',
+		urlapi: '/api/Ciudades/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 100,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdCiudad",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
 	}).then(function (Datos) {
 		$scope.txtTercero_CiudadBanco = Datos;
 	});
 
-
-
-
-	//Campo  CodigoBanco Edición Plus
+	//Campo CodigoBanco Edición Plus
 	$("#txtTercero_CodigoBanco").dxTextBox({
 		tabIndex: 100,
 		name: "controltxtTercero_CodigoBanco",
@@ -1042,7 +1014,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 		}]
 	});
-
 
 	$("#txtTercero_LineaNegocio").dxTextBox({
 		tabIndex: 18,
@@ -1064,8 +1035,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
-
-	//Campo  Descuento Edición Plus
+	//Campo Descuento Edición Plus
 	$("#txtTercero_Descuento").dxNumberBox({
 		tabIndex: 100,
 		value: 0,
@@ -1089,8 +1059,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
-
-	//Campo  Documento Auxiliar Edición Plus
+	//Campo Documento Auxiliar Edición Plus
 	$("#txtTercero_DocumentoAuxiliar").dxNumberBox({
 		tabIndex: 100,
 		value: 0,
@@ -1114,21 +1083,21 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
-
 	//Campo Causa retiro Edición  1 Happgi Plus
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: 'Causa Retiro',
+    SrvListaGenerica.ObtenerFiltro({
+		Titulo: 'Causas de retiro',
 		Nombre: 'CausaRetiro',
-		urlapi: '/api/Causas/Consultar?valida_permiso=false',
+		urlapi: '/api/Causas/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 32,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdCausa",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarTerceroGestion : ""
 	}).then(function (Datos) {
 		$scope.txtTercero_CausaRetiro = Datos;
 	});
-
 
 	//Campo Dirección Alternativa Edición Plus
 	$("#txtTercero_Direccion2").dxTextBox({
@@ -1145,56 +1114,52 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			min: 0,
 			message: "La dirección alternativa no puede ser mayor a los 80 caracteres."
 		}]
-
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: 'Estado',
+    // Estado
+    SrvListaGenerica.ObtenerFiltro({
+		Titulo: 'Estados',
 		Nombre: 'Estado',
-		urlapi: 'api/EstadoTerceros/Consultar',
+		urlapi: 'api/EstadoTerceros/ConsultarNew',
 		ValidarVacio: true,
 		index: 20,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "IntIdEstado",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: GrupoValidarTerceroGestion,
 	}).then(function (Datos) {
 		$scope.txtTercero_Estado = Datos;
 	});
 
-
 	//Campo Fecha Retiro Edición Plus
-
 	$("#txtTercero_FechaRetiro").dxDateBox({
 		value: txt_hgi_txtTercero_FechaRe,
 		dataType: "date",
 		accessKey: "txtTercero_FechaRetiro",
 		displayFormat: "yyyy-MM-dd",
-		tabIndex: 100
-    , onValueChanged: function (data) {
-    	if (data.value == "") {
-    		txt_hgi_txtTercero_FechaRe = "";
-    	} else {
-    		txt_hgi_txtTercero_FechaRe = new Date(data.value).toDateString();
-    	}
-    }, onContentReady: function (e) {
+		tabIndex: 100, 
+        onValueChanged: function (data) {
+    	    if (data.value == "") {
+    		    txt_hgi_txtTercero_FechaRe = "";
+    	    } else {
+    		    txt_hgi_txtTercero_FechaRe = new Date(data.value).toDateString();
+    	    }
+        },
+        onContentReady: function (e) {
+    	    $('#txtTercero_FechaRetiro').keydown(function (data) {
+    		    if (data.keyCode == 13 || data.keyCode == 113) {
+    			    CambiarTabTerceros("Tributaria");
+    			    setTimeout(function (e) {
+    				    $("#txt_filtro_RegimenVentas").focus();
+    			    }, 400);
 
-    	$('#txtTercero_FechaRetiro').keydown(function (data) {
-    		if (data.keyCode == 13 || data.keyCode == 113) {
-    			CambiarTabTerceros("Tributaria");
-    			setTimeout(function (e) {
-    				$("#txt_filtro_RegimenVentas").focus();
-    			}, 400);
-
-    		}
-    	});
-
-    }
+    		    }
+    	    });
+        }
 	});
 
-
-
 	//Campo  Marcado Edición Plus
-
 	//$("#txtTercero_Marcado").dxCheckBox({
 	//    tabIndex: 100,
 	//    value: false,
@@ -1204,9 +1169,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	//    }
 	//});
 
-
 	////Campo  Actualiza Nombre Edición Plus
-
 	//$("#txtTercero_ActualizaNombre").dxCheckBox({
 	//    tabIndex: 100,
 	//    value: false,
@@ -1216,11 +1179,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	//    }
 	//});
 
-
-
 	//Habeas Data
 	//Campo SMS para la edición 1 de Happgi PLus 
-
 	$("#txtTercero_SMS").dxCheckBox({
 		tabIndex: 100,
 		value: false,
@@ -1270,23 +1230,22 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}
 	});
 
-
-
-	// Tab Información Administrativa
-
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: 'Regimen Ventas',
+    /// Tab Información Administrativa
+    // Régimen de Ventas
+    SrvListaGenerica.ObtenerFiltro({
+	    Titulo: 'Régimen de Ventas',
 		Nombre: 'RegimenVentas',
-		urlapi: 'api/RegimenVentas/Consultar?valida_permiso=false',
+		urlapi: 'api/RegimenVentas/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 20,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "IntIdRegimen",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: GrupoValidarTerceroGestion
 	}).then(function (Datos) {
 		$scope.txtTercero_Regimen_Ventas = Datos;
 	});
-
 
 	//Campo Regimen Fiscal Edición 1 Happgi Plus
 	//SrvDatosFijos.RegimenFiscal().then(function (Datos) {
@@ -1299,11 +1258,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	//        searchEnabled: true,
 	//        onValueChanged: function (data) {
 	//            Datos_Tercero_RegimenFiscal = data.value;
-
 	//        }
 	//    });
 	//});
-
 
 	$("#txtTercero_Resp05").dxCheckBox({
 		tabIndex: 21,
@@ -1359,7 +1316,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}
 	});
 
-
 	$("#TxtTerceros_Observaciones").dxTextArea({
 		tabIndex: 20,
 		name: "control_Observaciones",
@@ -1368,13 +1324,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		},
 	});
 
-
-
-
-
 	// Campos Edición 1 Happgi Plus
 	// Otros
-
 	$("#txtTercero_RetenedorIca").dxCheckBox({
 		tabIndex: 100,
 		value: false,
@@ -1383,7 +1334,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			Datos_Tercero_RetenedorIca = (data.value) ? 1 : 0;
 		}
 	});
-
 
 	$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({
 		tabIndex: 100,
@@ -1412,21 +1362,21 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}
 	});
 
-
-	SrvComboTabla.ObtenerFiltro({
+    // Actividad Económica
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: 'Actividad Económica',
 		Nombre: 'ActividadEconomica',
-		urlapi: '/api/ActividadesEconomicas/Consultar?valida_permiso=false',
+		urlapi: '/api/ActividadesEconomicas/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 27,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdActividadEco",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: GrupoValidarTerceroGestion
 	}).then(function (Datos) {
 		$scope.txtTercero_Actividad_Economica = Datos;
 	});
-
-
 
 	//Botoón guardar
 	$("#BtnGuardarTercero").dxButton({
@@ -1960,7 +1910,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		$("#txtTercero_EmailFE").dxTextBox({ value: "" });
 		Set_ActividadEconomica("01");
 		Set_PostalCodigoDIAN("");
-		Set_RegimenVentas("0");
+		Set_RegimenVentas(0);
 		$("#txtTercero_Resp05").dxCheckBox({ value: "" });
 		$("#txtTercero_Resp07").dxCheckBox({ value: "" });
 		$("#txtTercero_Resp09").dxCheckBox({ value: "" });

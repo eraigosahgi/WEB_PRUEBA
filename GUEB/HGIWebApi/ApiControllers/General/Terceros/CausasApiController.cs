@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Objects;
@@ -15,7 +16,6 @@ namespace HGIWebApi.ApiControllers
 {
     public class CausasApiController : ApiController
     {
-
         private string CodigoOpcion = CodigosPermisos.Causas;
 
         #region Consultar
@@ -84,6 +84,52 @@ namespace HGIWebApi.ApiControllers
             }
 
 
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Causas de Retiros con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Causas/ConsultarNew")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.Terceros.Ctrl_Causas _objeto = new HGICtrlGeneral.Terceros.Ctrl_Causas(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Causas de Retiros sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Causas/ConsultarNew")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                HGICtrlGeneral.Terceros.Ctrl_Causas _objeto = new HGICtrlGeneral.Terceros.Ctrl_Causas(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
         }
         #endregion
 

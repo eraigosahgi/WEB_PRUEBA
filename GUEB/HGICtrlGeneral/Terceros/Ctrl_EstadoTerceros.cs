@@ -1,4 +1,7 @@
-﻿using HGIData.ControllerSql;
+﻿using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -21,7 +24,6 @@ namespace HGICtrlGeneral.Terceros
 
 
 		#region Consultar
-
 		/// <summary>
 		/// Obtiene la lista de empresas.
 		/// </summary>
@@ -41,12 +43,39 @@ namespace HGICtrlGeneral.Terceros
 			}
 		}
 
-		/// <summary>
-		/// Obtiene los datos de la compañía por código
-		/// </summary>
-		/// <param name="StrNit">identificación de la empresa</param>
-		/// <returns></returns>
-		public TblEstados Consultar(short IntIdEstado)
+        /// <summary>
+        /// Obtiene la lista de Estados de Terceros.
+        /// </summary>
+        /// <returns></returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblEstados, loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Obtiene los datos de la compañía por código
+        /// </summary>
+        /// <param name="StrNit">identificación de la empresa</param>
+        /// <returns></returns>
+        public TblEstados Consultar(short IntIdEstado)
 		{
 			try
 			{

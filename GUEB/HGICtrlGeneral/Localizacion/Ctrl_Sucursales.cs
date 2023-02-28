@@ -179,7 +179,7 @@ namespace HGICtrlGeneral.Localizacion
 		}
 
         /// <summary>
-        /// Obtener lista Sucursales
+        /// Obtiene la lista de Sucursales.
         /// </summary>
         /// <returns></returns>
         public LoadResult Obtener(DataSourceLoadOptions loadOptions)

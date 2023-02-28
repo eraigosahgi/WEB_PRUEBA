@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.Terceros;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -17,7 +18,6 @@ namespace HGIWebApi.ApiControllers
 	public class ActividadesEconomicasApiController : ApiController
 	{
 		private string CodigoOpcion = CodigosPermisos.ActividadesEco;
-
 
 		#region Consultar
 		// GET: api/ActividadesEconomicasApi
@@ -81,9 +81,54 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
+        /// <summary>
+        /// Método para obtener la lista de las Actividades Económicas con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ActividadesEconomicas/ConsultarNew")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_ActividadesEconomicas _actividadEco = new Ctrl_ActividadesEconomicas(auth);
+                var resultado = _actividadEco.Obtener(loadOptions);
 
-		// GET: api/ActividadesEconomicasApi
-		[JwtAuthentication]
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de las Actividades Económicas sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ActividadesEconomicas/ConsultarNew")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_ActividadesEconomicas _actividadEco = new Ctrl_ActividadesEconomicas(auth);
+                var resultado = _actividadEco.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        // GET: api/ActividadesEconomicasApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/ActividadesEconomicas/ConsultarPorCodigo")]
 		public HttpResponseMessage ConsultarPorCodigo(string codigo_ActividadEco)
@@ -269,8 +314,6 @@ namespace HGIWebApi.ApiControllers
 
 		}
 		#endregion
-
-
 
 	}
 }

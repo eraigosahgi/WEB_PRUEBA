@@ -103,8 +103,61 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
 		}
 
-		// GET: api/SucursalesApi
-		[JwtAuthentication]
+        /// <summary>
+        /// Método para obtener la lista de Sucursales con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Sucursales/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                // Validar permisos
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                // Instanciar objeto sucursal
+                Ctrl_Sucursales _sucursal = new Ctrl_Sucursales(auth);
+
+                // Obtener sucursales
+                var resultado = _sucursal.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Sucursales sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Sucursales/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_Sucursales _sucursal = new Ctrl_Sucursales(auth);
+
+                var resultado = _sucursal.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        // GET: api/SucursalesApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Sucursales/ConsultarPorCodigo")]
 		public HttpResponseMessage ConsultarPorCodigo(bool valida_permiso, string codigo_objeto)
@@ -160,56 +213,6 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-
-        /// <summary>
-        /// Metodos para obtener listas
-        /// </summary>
-        /// <returns></returns>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/Sucursales/ObtenerLista")]
-        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
-        {
-            try
-            {
-                // Validar permisos
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-
-                // Instanciar objeto sucursal
-                Ctrl_Sucursales _sucursal = new Ctrl_Sucursales(auth);
-
-                // Obtener sucursales
-                var resultado = _sucursal.Obtener(loadOptions);
-
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
-
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/Sucursales/ObtenerLista")]
-        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
-
-                Ctrl_Sucursales _sucursal = new Ctrl_Sucursales(auth);
-
-                var resultado = _sucursal.Obtener(loadOptions);
-
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
-
         #endregion
 
         #region Insertar

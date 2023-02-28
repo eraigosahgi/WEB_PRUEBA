@@ -5,6 +5,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using HGIData.Modelo;
+using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
 
 namespace HGICtrlGeneral.Terceros
 {
@@ -19,9 +22,7 @@ namespace HGICtrlGeneral.Terceros
 
 		#endregion
 
-
 		#region Consultar
-
 		/// <summary>
 		/// Obtiene la lista de empresas.
 		/// </summary>
@@ -41,8 +42,33 @@ namespace HGICtrlGeneral.Terceros
 			}
 		}
 
-		#endregion
+        /// <summary>
+        /// Obtiene la lista de los Regímenes de Venta.
+        /// </summary>
+        /// <returns></returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblRegimenTrib, loadOptions);
 
-	}
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        #endregion
 
+    }
 }

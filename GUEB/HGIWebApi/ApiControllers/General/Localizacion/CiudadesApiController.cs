@@ -228,7 +228,7 @@ namespace HGIWebApi.ApiControllers
 		}
 
         /// <summary>
-        /// Método para obtener la lista de Ciudades de forma paginada.
+        /// Método para obtener la lista de Ciudades con paginación.
         /// </summary>
         /// <returns></returns>
         [JwtAuthentication]
@@ -251,7 +251,7 @@ namespace HGIWebApi.ApiControllers
         }
 
         /// <summary>
-        /// Método para obtener la lista de todas las Ciudades.
+        /// Método para obtener la lista de Ciudades sin paginación.
         /// </summary>
         /// <returns></returns>
         [JwtAuthentication]

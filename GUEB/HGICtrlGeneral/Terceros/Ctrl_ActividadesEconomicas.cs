@@ -6,6 +6,9 @@ using System.Text;
 using System.Threading.Tasks;
 using HGIData.Modelo;
 using HGICtrlUtilidades;
+using DevExtreme.AspNet.Mvc;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Data;
 
 namespace HGICtrlGeneral.Terceros
 {
@@ -123,9 +126,7 @@ namespace HGICtrlGeneral.Terceros
 			return objeto_retorno;
 		}
 
-
 		#region Consultar
-
 		/// <summary>
 		/// Obtiene la lista de empresas.
 		/// </summary>
@@ -145,12 +146,39 @@ namespace HGICtrlGeneral.Terceros
 			}
 		}
 
-		/// <summary>
-		/// Obtiene los datos de la compañía por código
-		/// </summary>
-		/// <param name="StrNit">identificación de la empresa</param>
-		/// <returns></returns>
-		public TblActividadEco Consultar(string StrIdActividadEco)
+        /// <summary>
+        /// Obtiene la lista de las Actividades Económicas.
+        /// </summary>
+        /// <returns></returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblActividadEco, loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Obtiene los datos de la compañía por código
+        /// </summary>
+        /// <param name="StrNit">identificación de la empresa</param>
+        /// <returns></returns>
+        public TblActividadEco Consultar(string StrIdActividadEco)
 		{
 			try
 			{
@@ -165,7 +193,6 @@ namespace HGICtrlGeneral.Terceros
 				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
 			}
 		}
-
 		#endregion
 
 	}

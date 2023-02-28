@@ -6,6 +6,9 @@ using System.Text;
 using System.Threading.Tasks;
 using HGIData.Modelo;
 using HGICtrlUtilidades;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using DevExtreme.AspNet.Data;
 
 namespace HGICtrlGeneral.Localizacion
 {
@@ -136,6 +139,34 @@ namespace HGICtrlGeneral.Localizacion
                              select item).ToList();
 
                 return datos;
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Obtiene la lista de Barrios.
+        /// </summary>
+        /// <returns></returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    // Cargar sucursales
+                    resultado = DataSourceLoader.Load(context.TblBarrios, loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
             }
             catch (Exception excepcion)
             {

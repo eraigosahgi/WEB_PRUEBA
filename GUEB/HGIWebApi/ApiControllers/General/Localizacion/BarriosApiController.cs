@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.Localizacion;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Localizacion;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -16,7 +17,6 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
     public class BarriosApiController : ApiController
     {
         private string CodigoOpcion = CodigosPermisos.Barrios;
-
 
         #region Consultar
         // GET: api/BarriosApi
@@ -75,6 +75,52 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
             }
 
 
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Barrios con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Barrios/ConsultarNew")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Barrios _barrio = new Ctrl_Barrios(auth);
+                var resultado = _barrio.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Barrios sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Barrios/ConsultarNew")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_Barrios _barrio = new Ctrl_Barrios(auth);
+                var resultado = _barrio.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
         }
         #endregion
 

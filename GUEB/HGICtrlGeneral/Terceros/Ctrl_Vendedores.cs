@@ -189,7 +189,7 @@ namespace HGICtrlGeneral.Terceros
         }
 
         /// <summary>
-        /// Obtener lista Vendedores
+        /// Obtiene la lista de los Vendedores.
         /// </summary>
         /// <returns></returns>
         public LoadResult Obtener(DataSourceLoadOptions loadOptions)

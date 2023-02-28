@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -15,7 +16,6 @@ namespace HGIWebApi.ApiControllers.General.Terceros
 {
 	public class RegimenVentasApiController : ApiController
 	{
-
 		#region Consultar
 		// GET: api/RegimenVentasApi
 		[JwtAuthentication]
@@ -57,6 +57,52 @@ namespace HGIWebApi.ApiControllers.General.Terceros
 
 
 		}
-		#endregion
-	}
+
+        /// <summary>
+        /// Método para obtener la lista de los Régimenes de Venta con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/RegimenVentas/ConsultarNew")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.Terceros.Ctrl_RegimenVentas _regimenVenta = new HGICtrlGeneral.Terceros.Ctrl_RegimenVentas(auth);
+                var resultado = _regimenVenta.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de los Régimenes de Venta sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/RegimenVentas/ConsultarNew")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+                HGICtrlGeneral.Terceros.Ctrl_RegimenVentas _regimenVenta = new HGICtrlGeneral.Terceros.Ctrl_RegimenVentas(auth);
+                var resultado = _regimenVenta.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+        #endregion
+    }
 }

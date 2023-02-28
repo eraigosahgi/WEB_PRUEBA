@@ -90,7 +90,7 @@ namespace HGIWebApi.ApiControllers
         }
 
         /// <summary>
-		/// Metodos para obtener listas
+		/// Método para obtener la lista de los Vendedores con paginación.
 		/// </summary>
 		/// <returns></returns>
 		[JwtAuthentication]
@@ -100,11 +100,8 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
-
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-
                 HGICtrlGeneral.Terceros.Ctrl_Vendedores _vendedor = new HGICtrlGeneral.Terceros.Ctrl_Vendedores(auth);
-
                 var resultado = _vendedor.Obtener(loadOptions);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -115,6 +112,10 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
+        /// <summary>
+		/// Método para obtener la lista de los Vendedores sin paginación.
+		/// </summary>
+		/// <returns></returns>
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Vendedores/ObtenerLista")]
@@ -122,11 +123,8 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
-
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
-
                 HGICtrlGeneral.Terceros.Ctrl_Vendedores _vendedor = new HGICtrlGeneral.Terceros.Ctrl_Vendedores(auth);
-
                 var resultado = _vendedor.Obtener(loadOptions);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);

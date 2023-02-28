@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.Terceros;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -17,7 +18,6 @@ namespace HGIWebApi.ApiControllers
 	public class EstadoTercerosApiController : ApiController
 	{
 		private string CodigoOpcion = CodigosPermisos.Terceros;
-
 
 		#region Consultar
 		// GET: api/EstadoTerceros
@@ -59,9 +59,54 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
+        /// <summary>
+        /// Método para obtener la lista de Estados de Terceros con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/EstadoTerceros/ConsultarNew")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_EstadoTerceros _estadoTercero = new Ctrl_EstadoTerceros(auth);
+                var resultado = _estadoTercero.Obtener(loadOptions);
 
-		// GET: api/EstadoTerceros
-		[JwtAuthentication]
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Estados de Terceros sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/EstadoTerceros/ConsultarNew")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_EstadoTerceros _estadoTercero = new Ctrl_EstadoTerceros(auth);
+                var resultado = _estadoTercero.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        // GET: api/EstadoTerceros
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/EstadoTerceros/ConsultarPorCodigo")]
 		public HttpResponseMessage ConsultarPorCodigo(short codigo_Estado)
