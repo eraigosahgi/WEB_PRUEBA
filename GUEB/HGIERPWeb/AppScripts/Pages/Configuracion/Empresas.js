@@ -249,7 +249,7 @@ var Datos_Empresa_Codigo,
 
 
 
-app.controller('GestionEmpresasController', function GestionEmpresasController($scope, $rootScope, $location, SrvComboTabla, SrvEmpresas, SrvTerceros) {
+app.controller('GestionEmpresasController', function GestionEmpresasController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvEmpresas, SrvTerceros) {
 
 	$scope.IdEmpresa = "";
 
@@ -287,6 +287,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		}
 	}
 
+    // Código 
 	$("#txtEmpresa_Id").dxTextBox({
 		tabIndex: 23101511,
 		name: "controlTxtEmpresa_Codigo",
@@ -304,9 +305,9 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 			pattern: "^[0-9]+$",
 			message: "El código no debe contener letras ni caracteres especiales."
 		}]
-
 	});
 
+    // Descripción
 	$("#txtEmpresa_Descripcion").dxTextBox({
 		tabIndex: 23101512,
 		name: "controlDescripcion",
@@ -315,19 +316,22 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		}
 	});
 
-	SrvComboTabla.ObtenerFiltro({
+    // Tipo de identificación
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Tipo de identificación',
 		Nombre: 'TipoId',
-		urlapi: 'api/DatosFijos/TipoIdentificacion/',
+		urlapi: 'api/DatosFijos/TipoIdentificacionNew/',
 		ValidarVacio: true,
 		index: 23101513,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "Codigo",
+		Campo_Descripcion: "Descripcion",
 	}).then(function (Datos) {
 		$scope.txtEmpresa_Tipo_Id = Datos;
 	});
-
-
-
+    
+    // Número de identificación
 	$("#txtEmpresa_Identificacion").dxTextBox({
 		tabIndex: 23101514,
 		name: "controltxtEmpresa_Identificacion",
@@ -339,6 +343,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		}
 	});
 
+    // DV
 	$("#txtEmpresa_Dv").dxTextBox({
 		//tabIndex: 23101515,
 		disabled: true,
@@ -348,6 +353,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		}
 	});
 
+    // Dirección
 	$("#txtEmpresa_Direccion").dxTextBox({
 		tabIndex: 23101515,
 		name: "controltxtEmpresa_Direccion",
@@ -356,7 +362,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		}
 	});
 
-
+    // Teléfono
 	$("#txtEmpresa_Telefono").dxTextBox({
 		tabIndex: 23101516,
 		name: "controltxtEmpresa_Telefono",
@@ -365,18 +371,22 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		}
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: 'Tipo de Persona',
+    // Tipo de Persona
+    SrvListaGenerica.ObtenerFiltro({
+		Titulo: 'Tipo de persona',
 		Nombre: 'TipoPersona',
-		urlapi: '/api/DatosFijos/TipoPersona/',
+		urlapi: '/api/DatosFijos/TipoPersonaNew/',
 		ValidarVacio: true,
 		index: 23101517,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "Codigo",
+		Campo_Descripcion: "Descripcion",
 	}).then(function (Datos) {
 		$scope.txtEmpresa_Tipo_Persona = Datos;
 	});
 
+    // Fax
 	$("#txtEmpresa_Fax").dxTextBox({
 		tabIndex: 23101518,
 		name: "controltxtEmpresa_Fax",
@@ -385,8 +395,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		}
 	});
 
-
-
+    // Sitio web
 	$("#txtEmpresa_Web").dxTextBox({
 		tabIndex: 23101519,
 		name: "controltxtEmpresa_Web",
@@ -395,18 +404,23 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		}
 	});
 
-	SrvComboTabla.ObtenerFiltro({
+    // Ciudad
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Ciudad',
 		Nombre: 'Ciudades',
-		urlapi: '/api/Ciudades/Consultar?valida_permiso=false',
+		urlapi: '/api/Ciudades/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 231015120,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdCiudad",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: GrupoValidarEmpresaGestion
 	}).then(function (Datos) {
 		$scope.txtEmpresa_Ciudad = Datos;
 	});
 
+    // 
 	$("#txtEmpresa_Email").dxTextBox({
 		tabIndex: 231015121,
 		name: "controltxtEmpresa_Email",
@@ -417,10 +431,11 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		validationGroup: GrupoValidarEmpresaGestion,
 		validationRules: [{
 			type: "required",
-			message: "El Email es requerido."
+			message: "El correo electrónico es requerido."
 		}]
 	});
 
+    // 
 	$("#txtEmpresa_Ean").dxTextBox({
 		tabIndex: 231015112,
 		name: "controltxtEmpresa_Ean",
@@ -429,21 +444,23 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		}
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: 'Actividad Económica',
+    // Actividad económica
+    SrvListaGenerica.ObtenerFiltro({
+		Titulo: 'Actividad económica',
 		Nombre: 'ActividadEconomica',
-		urlapi: '/api/ActividadesEconomicas/Consultar?valida_permiso=false',
+		urlapi: '/api/ActividadesEconomicas/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 231015113,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdActividadEco",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: GrupoValidarEmpresaGestion
 	}).then(function (Datos) {
 		$scope.txtEmpresa_Actividad_Economica = Datos;
 	});
 
-
-
+    // Serial Factura Electrónica
 	$("#txtEmpresa_Serial").dxTextBox({
 		tabIndex: 231015114,
 		name: "controltxtEmpresa_Serial",
@@ -452,6 +469,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		}
 	});
 
+    // Serial Cloud
 	$("#txtEmpresa_Serial_Cloud").dxTextBox({
 		tabIndex: 231015115,
 		name: "controltxtEmpresa_Serial_Cloud",
@@ -460,14 +478,17 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		}
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: 'Regimen Ventas',
+    // Régimen de Ventas
+    SrvListaGenerica.ObtenerFiltro({
+	    Titulo: 'Régimen de venta',
 		Nombre: 'RegimenVentas',
-		urlapi: 'api/RegimenVentas/Consultar?valida_permiso=false',
+		urlapi: 'api/RegimenVentas/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 231015116,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "IntIdRegimen",
+		Campo_Descripcion: "StrDescripcion",
 	}).then(function (Datos) {
 		$scope.txtEmpresa_Regimen_Ventas = Datos;
 	});
@@ -825,7 +846,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 		$("#txtEmpresa_Dv").dxTextBox({ value: data.StrDV });
 		$("#txtEmpresa_Direccion").dxTextBox({ value: data.StrDireccion });
 		$("#txtEmpresa_Telefono").dxTextBox({ value: data.StrTelefono });
-		Set_TipoPersona(data.IntTipoPersona);
+		Set_TipoPersona((data.IntTipoPersona != null) ? data.IntTipoPersona.toString() : "");
 		$("#txtEmpresa_Fax").dxTextBox({ value: data.StrFax });
 		$("#txtEmpresa_Web").dxTextBox({ value: data.StrWeb });
 		Set_Ciudades(data.StrCiudad);
