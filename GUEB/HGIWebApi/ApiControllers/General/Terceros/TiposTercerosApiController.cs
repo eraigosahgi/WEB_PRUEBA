@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Objects;
@@ -18,8 +19,9 @@ namespace HGIWebApi.ApiControllers
 
 		private string CodigoOpcion = CodigosPermisos.TiposTerceros;
 
-		// GET: api/TiposTercerosApi
-		[JwtAuthentication]
+        #region Consultar
+        // GET: api/TiposTercerosApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/TiposTerceros/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
@@ -80,8 +82,54 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
-		// GET: api/TiposTercerosApi
-		[JwtAuthentication]
+        /// <summary>
+        /// Método para obtener la lista de tipos de terceros de forma paginada.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/TiposTerceros/ConsultarNew")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de todos los tipos de terceros.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/TiposTerceros/ConsultarNew")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        // GET: api/TiposTercerosApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/TiposTerceros/ConsultarPorCodigo")]
 		public HttpResponseMessage ConsultarPorCodigo(string codigo_objeto)
@@ -126,8 +174,9 @@ namespace HGIWebApi.ApiControllers
 
 
 		}
+        #endregion
 
-		[JwtAuthentication]
+        [JwtAuthentication]
 		[HttpPost]
 		[Route("api/TiposTerceros/Insertar")]
 		public HttpResponseMessage Insertar(TblTiposTercero TblUnidad)

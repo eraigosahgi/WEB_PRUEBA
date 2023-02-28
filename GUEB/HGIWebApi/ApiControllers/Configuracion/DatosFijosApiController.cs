@@ -1,4 +1,7 @@
 ﻿using DevExpress.DataProcessing;
+using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Enumerables.DatosFijos;
 using HGIWebApi.Objects;
@@ -264,7 +267,96 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-		[JwtAuthentication]
+        /// <summary>
+        /// Método para obtener lista de los Tipos de Identificación de forma paginada.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/TipoIdentificacionNew")]
+        public HttpResponseMessage ObtenerTipoID(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> tipoIdentificacion = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoIdentificacion)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoIdentificacion>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = value.ToString();//datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    tipoIdentificacion.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, tipoIdentificacion);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de todos los Tipos de Identificación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/TipoIdentificacionNew")]
+        public HttpResponseMessage ObtenerTipoID(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> tipoIdentificacion = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoIdentificacion)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoIdentificacion>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = value.ToString();//datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    tipoIdentificacion.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, tipoIdentificacion);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, List<ObjDatosFijos> datos)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+
+                try
+                {
+                    resultado = DataSourceLoader.Load(datos, loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/TipoPersona")]
 		public HttpResponseMessage ConsultarTipoPersona()
@@ -298,7 +390,75 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-		[JwtAuthentication]
+        /// <summary>
+        /// Metodo para obtener los Tipos de Persona de forma paginada.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/TipoPersonaNew")]
+        public HttpResponseMessage ObtenerTipoPersona(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> tipoPersona = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoPersona)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoPersona>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    //item.Codigo = value.ToString();//datos_enum[0].ToString();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    tipoPersona.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, tipoPersona);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Metodo para obtener la lista de todos los Tipos de Persona.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/TipoPersonaNew")]
+        public HttpResponseMessage ObtenerTipoPersona(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> tipoIdentificacion = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoPersona)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoPersona>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    //item.Codigo = value.ToString();//datos_enum[0].ToString();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    tipoIdentificacion.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, tipoIdentificacion);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/AIU")]
 		public HttpResponseMessage ConsultarAIU()

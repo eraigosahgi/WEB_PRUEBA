@@ -317,7 +317,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 
 var txt_hgi_Tercero_FechaIng = new Date().toDateString();
 
-app.controller('GestionTercerosController', function GestionTercerosController($scope, $rootScope, $location, SrvTerceros, SrvComboTabla, SrvDatosFijos, SrvSectores, SrvTiposTerceros, SrvSucursales, SrvBarrios, SrvVendedores, SrvEntidadesFinancieras, SrvCiudades, SrvCausas) {
+app.controller('GestionTercerosController', function GestionTercerosController($scope, $rootScope, $location, SrvTerceros, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvSectores, SrvTiposTerceros, SrvSucursales, SrvBarrios, SrvVendedores, SrvEntidadesFinancieras, SrvCiudades, SrvCausas) {
 
 
 	$("#summary_Terceros").dxValidationSummary(
@@ -447,7 +447,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		//TipoTercero
 		function CargarTipoTercero(index) {
 			SrvTiposTerceros.ObtenerSinPermiso().then(function (data) {
-				Actualiza_Maestro_TipoTercero(data);
+				//Actualiza_Maestro_TipoTercero(data);
 				Campo_Requerido_TipoTercero("ValidarGestionTerceros");
 				Actualiza_TabIndex_TipoTercero(index);
 			});
@@ -574,33 +574,40 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'TipoId',
-		urlapi: 'api/DatosFijos/TipoIdentificacion/',
+    // Tipo de identificación
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Tipos de identificación',
+        Nombre: 'TipoId',
+		urlapi: 'api/DatosFijos/TipoIdentificacionNew/',
 		ValidarVacio: true,
 		index: 1,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "Codigo",
+		Campo_Descripcion: "Descripcion",
 		Grupo_Validacion: GrupoValidarTerceroGestion,
 	}).then(function (Datos) {
 		$scope.txtTercero_Tipo_Id = Datos;
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: 'Tipo de Persona',
+    // Tipo de Persona
+    SrvListaGenerica.ObtenerFiltro({
+		Titulo: 'Tipo de persona',
 		Nombre: 'TipoPersona',
-		urlapi: '/api/DatosFijos/TipoPersona/',
+		urlapi: '/api/DatosFijos/TipoPersonaNew/',
 		ValidarVacio: true,
 		index: 2,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "Codigo",
+		Campo_Descripcion: "Descripcion",
 		Grupo_Validacion: GrupoValidarTerceroGestion,
 		Nombre_Function: "TeclaEnterTerceroTipoPersona();",
 	}).then(function (Datos) {
 		$scope.txtTercero_Tipo_Persona = Datos;
 	});
 
-
+    // Primer apellido
 	$("#txtTercero_PApellido").dxTextBox({
 		tabIndex: 3,
 		name: "controltxtTercero_Tercero_PApellido",
@@ -623,7 +630,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
-
+    // Segundo apellido
 	$("#txtTercero_SApellido").dxTextBox({
 		tabIndex: 4,
 		name: "controltxtTercero_Tercero_SApellido",
@@ -663,7 +670,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
-
 	$("#txtTercero_SNombre").dxTextBox({
 		tabIndex: 6,
 		name: "controltxtTercero_Tercero_SNombre",
@@ -682,7 +688,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
-
 	$("#txtTercero_NombreComercial").dxTextBox({
 		tabIndex: 7,
 		name: "controltxtTercero_Tercero_NombreComercial",
@@ -700,7 +705,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
-
 	$("#txtTercero_FechaIng").dxDateBox({
 		value: txt_hgi_Tercero_FechaIng,
 		dataType: "date",
@@ -712,8 +716,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			txt_hgi_Tercero_FechaIng = new Date(data.value).toDateString();
 		}
 	});
-
-
 
 	$("#txtTercero_Direccion").dxTextBox({
 		tabIndex: 9,
@@ -736,7 +738,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 	});
 
-
 	$("#txtTercero_Celular").dxNumberBox({
 		tabIndex: 10,
 		name: "controltxtTercero_Celular",
@@ -753,8 +754,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 		}]
 	});
-
-
 
 	$("#txtTercero_Email").dxTextBox({
 		tabIndex: 11,
@@ -794,7 +793,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			message: "El teléfono no puede ser mayor a los 80 caracteres."
 		}]
 	});
-
 
 	$("#txtTercero_Fax").dxTextBox({
 		tabIndex: 13,
@@ -853,44 +851,49 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
-
-
-
-	SrvComboTabla.ObtenerFiltro({
+    // Tipo Tercero
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: 'Tipo Tercero',
 		Nombre: 'TipoTercero',
-		urlapi: '/api/TiposTerceros/Consultar?valida_permiso=false',
+		urlapi: '/api/TiposTerceros/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 16,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "IntIdTipoTercero",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: GrupoValidarTerceroGestion
 	}).then(function (Datos) {
 		$scope.txtTercero_TipoTercero = Datos;
 	});
 
-
-	SrvComboTabla.ObtenerFiltro({
+    // Ciudad
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Ciudades',
 		Nombre: 'Ciudad',
-		urlapi: '/api/Ciudades/Consultar?valida_permiso=false',
+		urlapi: '/api/Ciudades/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 17,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdCiudad",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: GrupoValidarTerceroGestion
 	}).then(function (Datos) {
 		$scope.txtTercero_Ciudad = Datos;
 	});
 
 	//Códigos Postales DIAN
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: 'Códigos Postales DIAN',
 		Nombre: 'PostalCodigoDIAN',
-		urlapi: '/api/FEListasApi/Consultar?codigo_lista=1',
+		urlapi: '/api/FEListasApi/ConsultarListaNew?codigo_lista=1',
 		ValidarVacio: true,
 		index: 19,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "CodigoItem",
+		Campo_Descripcion: "DescripcionItem",
 		//Grupo_Validacion: GrupoValidarTerceroGestion
 	}
 	).then(function (Datos) {
@@ -1864,20 +1867,20 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		$("#txtTercero_SNombre").dxTextBox({ value: data.StrNombre2 });
 		$("#txtTercero_NombreComercial").dxTextBox({ value: data.StrNombreComercial });
 		Set_TipoId(data.StrTipoId);
-		Set_TipoTercero(data.IntTipoTercero);
+		Set_TipoTercero(data.IntTipoTercero.toString());
 		$("#txtTercero_Dv").dxTextBox({ value: data.IntDv });
 		$("#txtTercero_Direccion").dxTextBox({ value: data.StrDireccion });
 		$("#txtTercero_Telefono").dxTextBox({ value: data.StrTelefono });
 		$("#txtTercero_Celular").dxNumberBox({ value: data.StrCelular });
 		$("#txtTercero_FechaIng").dxDateBox({ value: data.DatFechaIngreso });
-		Set_TipoPersona(data.IntTipoPersona);
+		Set_TipoPersona(data.IntTipoPersona.toString());
 		$("#txtTercero_Fax").dxTextBox({ value: data.StrFax });
 		$("#txtTercero_Web").dxTextBox({ value: data.StrWeb });
 		Set_Ciudad(data.StrCiudad);
 		$("#txtTercero_Email").dxTextBox({ value: data.StrMail });
 		$("#txtTercero_EmailFE").dxTextBox({ value: data.StrMailFE });
 		Set_ActividadEconomica(data.StrActividadEco);
-		Set_PostalCodigoDIAN(data.StrCodPostal);
+		Set_PostalCodigoDIAN((data.StrCodPostal != null) ? data.StrCodPostal.toString() : "");
 		Set_RegimenVentas((data.IntRegimen == 0) ? "0" : data.IntRegimen);
 		$("#txtTercero_Resp05").dxCheckBox({ value: data.IntResp05 });
 		$("#txtTercero_Resp07").dxCheckBox({ value: data.IntResp07 });

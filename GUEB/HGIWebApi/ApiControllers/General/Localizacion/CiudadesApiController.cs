@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.Localizacion;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Localizacion;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -224,13 +225,56 @@ namespace HGIWebApi.ApiControllers
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-
-
 		}
 
+        /// <summary>
+        /// Método para obtener la lista de Ciudades de forma paginada.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Ciudades/ConsultarNew")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.Localizacion.Ctrl_Ciudades _objeto = new HGICtrlGeneral.Localizacion.Ctrl_Ciudades(auth);
+                var resultado = _objeto.Obtener(loadOptions);
 
-		// GET: api/CiudadesApi
-		[JwtAuthentication]
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de todas las Ciudades.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Ciudades/ConsultarNew")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                HGICtrlGeneral.Localizacion.Ctrl_Ciudades _objeto = new HGICtrlGeneral.Localizacion.Ctrl_Ciudades(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        // GET: api/CiudadesApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Ciudades/ConsultarPorCodigo")]
 		public HttpResponseMessage ConsultarPorCodigo(string codigo_ciudad)
@@ -275,8 +319,6 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
-
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Ciudades/ConsultarDivisionesPoliticas")]
@@ -311,7 +353,6 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Ciudades/ConsultarDepartamentos")]
@@ -345,8 +386,6 @@ namespace HGIWebApi.ApiControllers
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-
-
 
 		[JwtAuthentication]
 		[HttpGet]
