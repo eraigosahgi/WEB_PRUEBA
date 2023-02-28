@@ -229,11 +229,6 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 			//visible: false
 		}, {
 			dataField: "StrIdTercero",
-			caption: "Número Identificación",
-			dataType: "string",
-			visible: false
-		}, {
-			dataField: "StrIdTercero",
 			caption: "Identificación",
 			dataType: "string"
 		}, {
@@ -258,12 +253,6 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 				valueExpr: "Codigo",
 				displayExpr: "Descripcion"
 			}
-		},
-		{
-			caption: "Código Ciudad",
-			dataField: "StrCiudad",
-			dataType: "string",
-			visible: false
 		}, {
 			caption: "Email Fac. E",
 			dataField: "StrMailFE",
