@@ -166,14 +166,18 @@ var detalle_en_blanco = {
 		"StrSubCCosto": "0"
 	}]
 };
+var txtDocumento_Lista_Transacciones = "";
+var txtDocumento_Numero_Documento = "";
+var fecha_inicio = new Date().toDateString();
+var fecha_fin = new Date().toDateString();
 
 //Controlador de consulta de documentos
 app.controller('DocumentosConsultaController', function DocumentosConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos) {
 
-	var txtDocumento_Lista_Transacciones = "";
-	var txtDocumento_Numero_Documento = "";
-	var fecha_inicio = new Date().toDateString();
-	var fecha_fin = new Date().toDateString();
+	txtDocumento_Lista_Transacciones = "";
+	txtDocumento_Numero_Documento = "";
+	fecha_inicio = new Date().toDateString();
+	fecha_fin = new Date().toDateString();
 
 	var now = new Date().toDateString();
 	sessionStorage.removeItem("DocEdit");
@@ -329,7 +333,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 		type: 'default',
 		tabIndex: 5,
 		onClick: function (e) {
-			ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
+			$rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
 
 			var filtros = {
 				transacciones: (txtDocumento_Lista_Transacciones == undefined || txtDocumento_Lista_Transacciones == "") ? "" : txtDocumento_Lista_Transacciones,
@@ -367,7 +371,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 
 	//Obtener lista de documentos
-	function ObtenerDocumentos(Transacciones, f_inicio, f_fin, Documento, Tercero) {
+	$rootScope.ObtenerDocumentos = function (Transacciones, f_inicio, f_fin, Documento, Tercero) {
 		SrvDocumentos.ObtenerGeneral(Transacciones, f_inicio, f_fin, Documento, Tercero).then(function (Documentos) {
 			Eliminar = Documentos.Eliminar;
 			Editar = Documentos.Editar;
@@ -418,7 +422,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						options: {
 							icon: "refresh", elementAttr: { title: "Actualizar" },
 							onClick: function () {
-								ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
+								$rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
 							}
 						}
 					},
@@ -498,7 +502,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 								$("<a style=' display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 									elementAttr: { title: "Editar" },
 									onClick: function () {
-										sessionStorage.setItem("DocEdit", options.data.IdSeguridad);										
+										sessionStorage.setItem("DocEdit", options.data.IdSeguridad);
 										$rootScope.EditarDocumento();
 									}
 								}).removeClass("dx-button dx-button-normal dx-widget")
@@ -779,7 +783,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 	if (sessionStorage.getItem("Filtro_Documentos") != undefined) {
 		//Consulta la información guarda en cache
 		var datos = JSON.parse(sessionStorage.getItem("Filtro_Documentos"));
-		ObtenerDocumentos(datos.transacciones, datos.fecha_inicio, datos.fecha_fin, datos.documento, datos.tercero);
+		$rootScope.ObtenerDocumentos(datos.transacciones, datos.fecha_inicio, datos.fecha_fin, datos.documento, datos.tercero);
 
 		setTimeout(function () {
 
@@ -798,7 +802,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 		}, 1000);
 	} else {
 		//Consultar con la fecha actual por defecto
-		ObtenerDocumentos("", new Date().toDateString(), new Date().toDateString(), "", "");
+		$rootScope.ObtenerDocumentos("", new Date().toDateString(), new Date().toDateString(), "", "");
 	}
 
 
@@ -814,7 +818,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 			} catch (e) {
 				//Se coloca esta validación ya que no siempre llega esta propiedad
 			}
-			ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
+			$rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
 		});
 	}
 
@@ -854,8 +858,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$("#summary_documento_Pedido").dxValidationSummary({
 		validationGroup: ValidarGestionDocumentoPedido
 	});
-
-
 
 	$("#summary_documento_detalle").dxValidationSummary({
 		validationGroup: ValidarGestionDocumentoDetalle,
@@ -1794,8 +1796,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			} else {
 				txt_hgi_Documento_fecha1 = new Date(data.value).toDateString();
 			}
-		}
-		, onKeyDown: function (data) {
+		}, onKeyDown: function (data) {
 			if (data.event.key == "Enter") {
 				TeclaEnterDocumento("txtDocumento_Fecha1");
 			}
@@ -1861,7 +1862,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 		}
 	});
-
 
 	//Ubicación******************************************************************************************
 
@@ -3371,6 +3371,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				//Se coloca esta validación ya que no siempre llega esta propiedad
 			}
 			DocumentosIrAConsulta();
+			$rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
 		});
 	}
 
@@ -3380,6 +3381,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		type: "default",
 		onClick: function (e) {
 			DocumentosIrAConsulta();
+			$rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
 		}
 	});
 
@@ -3388,12 +3390,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		text: "Nuevo",
 		//type: "default",
 		onClick: function (e) {
-			var id_doc_edit = sessionStorage.getItem("DocEdit");
-			if (id_doc_edit != undefined && id_doc_edit != '') {
-				DocumentosIrAGestion();				
-			} else {
-				location.reload();
-			}
+
+			LimpiarDocumento();
+
 		}
 	});
 
@@ -6727,7 +6726,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		if (id_doc_edit != undefined && id_doc_edit != '') {
 			SrvDocumentos.ObtenerPorIdSeguridad(id_doc_edit).then(function (doc) {
-				
+
 				CargarConfiguracionTransaccion(doc).then(function (documento) {
 					//Edición del formulario desde la lista de documentos
 					if (documento != "" && documento != undefined) {
@@ -6756,7 +6755,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				});
 			});
 		}
-	
+
 	};
 
 	function CargarConfiguracionTransaccion(documento) {
