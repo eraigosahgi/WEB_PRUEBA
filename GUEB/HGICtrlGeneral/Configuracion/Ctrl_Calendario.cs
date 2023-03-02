@@ -132,7 +132,7 @@ namespace HGICtrlGeneral.Configuracion
 					throw new ApplicationException("No se encontraron datos.");
 
 				Ctrl_Usuarios usuarios = new Ctrl_Usuarios(autenticacion);
-				int list_usuarios = usuarios.Consultar(objeto.IntAno, objeto.IntPeriodo).Count();
+				int list_usuarios = usuarios.ConsultarPorCalendario(objeto.IntAno, objeto.IntPeriodo).Count();
 
 				if (list_usuarios > 0)
 					throw new ApplicationException("No es posible eliminar el registro, se encontraron usuarios en este periodo. Por favor valide e intente de nuevo");

@@ -95,32 +95,17 @@ namespace HGICtrlGeneral.Usuarios
 		/// <param name="anyo"></param>
 		/// <param name="periodo"></param>
 		/// <returns></returns>
-		public List<TblUsuarios> Consultar(short anyo, short periodo)
+		public List<TblUsuarios> ConsultarPorCalendario(short anyo, short periodo)
 		{
 			try
 			{
 				//23: Admin - 24: Contable - 25: Nómina
-				List<TblUsuarios> lista_usuarios = null;
-
-				if (this.autenticacion.App_Codigo == 23)
-				{
-					lista_usuarios = (from item in context.TblUsuarios
-									  where item.IntAnoAd == anyo && item.IntPeriodoAd == periodo
-									  select item).ToList();
-				}
-				else if (this.autenticacion.App_Codigo == 24)
-				{
-					lista_usuarios = (from item in context.TblUsuarios
-									  where item.IntAnoCo == anyo && item.IntPeriodoCo == periodo
-									  select item).ToList();
-				}
-				else if (this.autenticacion.App_Codigo == 25)
-				{
-					lista_usuarios = (from item in context.TblUsuarios
-									  where item.IntAnoNo == anyo && item.IntPeriodoNo == periodo
-									  select item).ToList();
-				}
-
+				List<TblUsuarios> lista_usuarios = (from item in context.TblUsuarios
+													where (this.autenticacion.App_Codigo == 23) ? item.IntAnoAd == anyo && item.IntPeriodoAd == periodo
+													: (this.autenticacion.App_Codigo == 24) ? item.IntAnoCo == anyo && item.IntPeriodoCo == periodo
+													: (this.autenticacion.App_Codigo == 25) ? item.IntAnoNo == anyo && item.IntPeriodoNo == periodo
+													: item.StrIdUsuario != null
+													select item).ToList();
 				return lista_usuarios;
 			}
 			catch (Exception exception)
