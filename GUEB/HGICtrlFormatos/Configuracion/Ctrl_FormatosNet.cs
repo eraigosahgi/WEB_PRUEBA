@@ -1,4 +1,7 @@
 ﻿using DevExpress.XtraReports.UI;
+using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
 using HGICtrlContable.Movimientos;
 using HGICtrlUtilidades;
 using HGIData.ControllerSql;
@@ -229,12 +232,39 @@ namespace HGICtrlFormatos
 			}
 		}
 
-		/// <summary>
-		/// Obtiene los datos del formato por código.
-		/// </summary>
-		/// <param name="codigo"></param>
-		/// <returns></returns>
-		public TblFormatosNet Consultar(int codigo)
+        /// <summary>
+        /// Obtiene la lista de los Formatos.
+        /// </summary>
+        /// <returns></returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblFormatosNet, loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Obtiene los datos del formato por código.
+        /// </summary>
+        /// <param name="codigo"></param>
+        /// <returns></returns>
+        public TblFormatosNet Consultar(int codigo)
 		{
 			try
 			{

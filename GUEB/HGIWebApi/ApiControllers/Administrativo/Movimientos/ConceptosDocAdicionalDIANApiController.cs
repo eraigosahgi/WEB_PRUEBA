@@ -61,20 +61,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		}
 
         /// <summary>
-        /// Metodos para obtener listas
+        /// Método para obtener la lista de Conceptos de documento adicional DIAN con paginación.
         /// </summary>
         /// <returns></returns>
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/ConceptosDocAdicionalDIAN/ObtenerLista")]
-        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        [Route("api/ConceptosDocAdicionalDIAN/ConsultarNew")]
+        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
         {
             try
             {
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-
                 HGICtrlAdministrativo.Movimientos.Ctrl_ConceptosDocAdicionalDIAN _conceptos = new HGICtrlAdministrativo.Movimientos.Ctrl_ConceptosDocAdicionalDIAN(auth);
-
                 var resultado = _conceptos.Obtener(loadOptions);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -85,17 +83,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// Método para obtener la lista de Conceptos de documento adicional DIAN sin paginación.
+        /// </summary>
+        /// <returns></returns>
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/ConceptosDocAdicionalDIAN/ObtenerLista")]
-        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        [Route("api/ConceptosDocAdicionalDIAN/ConsultarNew")]
+        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions)
         {
             try
             {
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
-
                 HGICtrlAdministrativo.Movimientos.Ctrl_ConceptosDocAdicionalDIAN _conceptos = new HGICtrlAdministrativo.Movimientos.Ctrl_ConceptosDocAdicionalDIAN(auth);
-
                 var resultado = _conceptos.Obtener(loadOptions);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);

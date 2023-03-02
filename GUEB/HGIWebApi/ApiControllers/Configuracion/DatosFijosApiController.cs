@@ -96,8 +96,73 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+        /// <summary>
+        /// Método para obtener la lista de los Tipos de Documentos Electrónico con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarTipoDocumentoElectronicoNew")]
+        public HttpResponseMessage ConsultarTipoDocumentoElectronico(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> tipoDocumento = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
 
-		[JwtAuthentication]
+                foreach (var value in Enum.GetValues(typeof(TipoDocumentoElectronico)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoDocumentoElectronico>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    tipoDocumento.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, tipoDocumento);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de los Tipos de Documentos Electrónico sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarTipoDocumentoElectronicoNew")]
+        public HttpResponseMessage ConsultarTipoDocumentoElectronico(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> tipoDocumento = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoDocumentoElectronico)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoDocumentoElectronico>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    tipoDocumento.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, tipoDocumento);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarTipoIva")]
 		public HttpResponseMessage ConsultarTipoIva()
@@ -131,8 +196,73 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+        /// <summary>
+        /// Método para obtener la lista de los Tipos de IVA con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarTipoIvaNew")]
+        public HttpResponseMessage ConsultarTipoIva(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> tipoIva = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
 
-		[JwtAuthentication]
+                foreach (var value in Enum.GetValues(typeof(TipoIva)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoIva>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    tipoIva.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, tipoIva);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de los Tipos de IVA sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarTipoIvaNew")]
+        public HttpResponseMessage ConsultarTipoIva(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> tipoIva = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoIva)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoIva>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    tipoIva.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, tipoIva);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarFactura")]
 		public HttpResponseMessage ConsultarFactura()
@@ -166,7 +296,73 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-		[JwtAuthentication]
+        /// <summary>
+        /// Método para obtener la lista de Facturas con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarFacturaNew")]
+        public HttpResponseMessage ConsultarFactura(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> factura = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(Factura)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Factura>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    factura.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, factura);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Facturas sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarFacturaNew")]
+        public HttpResponseMessage ConsultarFactura(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> factura = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(Factura)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Factura>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    factura.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, factura);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarFacturacionElectronica")]
 		public HttpResponseMessage ConsultarFacturacionElectronica()
@@ -233,7 +429,129 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-		[JwtAuthentication]
+        /// <summary>
+        /// Método para obtener la lista de Ambientes de Facturación Electrónica (DIAN) con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarFacturacionElectronicaNew")]
+        public HttpResponseMessage ConsultarFacturacionElectronica(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> ambienteFE = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                TokenApiController clase = new TokenApiController();
+                var identity = User?.Identity as ClaimsIdentity;
+
+                ObjAuth datos_token = new ObjAuth();
+                datos_token = clase.ObtenerClaims(identity);
+
+                string tipo_ambiente = string.Empty;
+
+                if (datos_token.IdentificacionEmpresa.Equals("811021438"))
+                    tipo_ambiente = "*";
+                else tipo_ambiente = "publico";
+
+                foreach (var value in Enum.GetValues(typeof(FacturacionElectronica)))
+                {
+                    FieldInfo fi = value.GetType().GetField(value.ToString());
+                    AmbientValueAttribute[] ambiente = (AmbientValueAttribute[])fi.GetCustomAttributes(typeof(AmbientValueAttribute), false);
+                    if (tipo_ambiente != "*")
+                    {
+                        if (ambiente[0].Value.ToString() == tipo_ambiente)
+                        {
+                            string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<FacturacionElectronica>((int)value)))).Split(',');
+                            item = new ObjDatosFijos();
+                            item.Codigo = datos_enum[0].ToString();
+                            item.Descripcion = datos_enum[1].ToString();
+                            ambienteFE.Add(item);
+                        }
+                    }
+                    else
+                    {
+                        string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<FacturacionElectronica>((int)value)))).Split(',');
+                        item = new ObjDatosFijos();
+                        item.Codigo = datos_enum[0].ToString();
+                        item.Descripcion = datos_enum[1].ToString();
+                        ambienteFE.Add(item);
+                    }
+                }
+
+                var resultado = Obtener(loadOptions, ambienteFE);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Ambientes de Facturación Electrónica (DIAN) sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarFacturacionElectronicaNew")]
+        public HttpResponseMessage ConsultarFacturacionElectronica(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> ambienteFE = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                TokenApiController clase = new TokenApiController();
+                var identity = User?.Identity as ClaimsIdentity;
+
+                ObjAuth datos_token = new ObjAuth();
+                datos_token = clase.ObtenerClaims(identity);
+
+                string tipo_ambiente = string.Empty;
+
+                if (datos_token.IdentificacionEmpresa.Equals("811021438"))
+                    tipo_ambiente = "*";
+                else tipo_ambiente = "publico";
+
+                foreach (var value in Enum.GetValues(typeof(FacturacionElectronica)))
+                {
+                    FieldInfo fi = value.GetType().GetField(value.ToString());
+                    AmbientValueAttribute[] ambiente = (AmbientValueAttribute[])fi.GetCustomAttributes(typeof(AmbientValueAttribute), false);
+                    if (tipo_ambiente != "*")
+                    {
+                        if (ambiente[0].Value.ToString() == tipo_ambiente)
+                        {
+                            string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<FacturacionElectronica>((int)value)))).Split(',');
+                            item = new ObjDatosFijos();
+                            item.Codigo = datos_enum[0].ToString();
+                            item.Descripcion = datos_enum[1].ToString();
+                            ambienteFE.Add(item);
+                        }
+                    }
+                    else
+                    {
+                        string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<FacturacionElectronica>((int)value)))).Split(',');
+                        item = new ObjDatosFijos();
+                        item.Codigo = datos_enum[0].ToString();
+                        item.Descripcion = datos_enum[1].ToString();
+                        ambienteFE.Add(item);
+                    }
+                }
+
+                var resultado = Obtener(loadOptions, ambienteFE);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/TipoIdentificacion")]
 		public HttpResponseMessage ConsultarTipoId()
@@ -268,7 +586,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		}
 
         /// <summary>
-        /// Método para obtener lista de los Tipos de Identificación de forma paginada.
+        /// Método para obtener la lista de los Tipos de Identificación con paginación.
         /// </summary>
         /// <returns></returns>
         [JwtAuthentication]
@@ -301,7 +619,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
         }
 
         /// <summary>
-        /// Método para obtener la lista de todos los Tipos de Identificación.
+        /// Método para obtener la lista de los Tipos de Identificación sin paginación.
         /// </summary>
         /// <returns></returns>
         [JwtAuthentication]
@@ -330,29 +648,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
             catch (Exception ex)
             {
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
-
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions, List<ObjDatosFijos> datos)
-        {
-            try
-            {
-                LoadResult resultado = new LoadResult();
-
-                try
-                {
-                    resultado = DataSourceLoader.Load(datos, loadOptions);
-
-                    return resultado;
-                }
-                catch (Exception ex)
-                {
-                    throw new ApplicationException(ex.Message);
-                }
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
 
@@ -391,7 +686,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 		}
 
         /// <summary>
-        /// Metodo para obtener los Tipos de Persona de forma paginada.
+        /// Método para obtener los Tipos de Persona con paginación.
         /// </summary>
         /// <returns></returns>
         [JwtAuthentication]
@@ -425,7 +720,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
         }
 
         /// <summary>
-        /// Metodo para obtener la lista de todos los Tipos de Persona.
+        /// Método para obtener los Tipos de Persona sin paginación.
         /// </summary>
         /// <returns></returns>
         [JwtAuthentication]
@@ -628,9 +923,73 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+        /// <summary>
+        /// Método para obtener la lista de Operaciones con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarOperacionesNew")]
+        public HttpResponseMessage ConsultarOperaciones(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> operacion = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
 
+                foreach (var value in Enum.GetValues(typeof(Operaciones)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Operaciones>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    operacion.Add(item);
+                }
 
-		[JwtAuthentication]
+                var resultado = Obtener(loadOptions, operacion);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Operaciones sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarOperacionesNew")]
+        public HttpResponseMessage ConsultarOperaciones(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> operacion = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(Operaciones)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Operaciones>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    operacion.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, operacion);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarFormaPago")]
 		public HttpResponseMessage ConsultarFormaPago()
@@ -697,8 +1056,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-
-
 
 		[JwtAuthentication]
 		[HttpGet]
@@ -768,8 +1125,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/TipoFormato")]
@@ -804,9 +1159,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-
-
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/InterfazAdmTrValor")]
@@ -840,8 +1192,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-
-
 
 		[JwtAuthentication]
 		[HttpGet]
@@ -986,7 +1336,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/InterfazBase")]
@@ -1021,8 +1370,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/InterfazDetalle")]
@@ -1056,6 +1403,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+
 
 		[JwtAuthentication]
 		[HttpGet]
@@ -1096,7 +1444,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-
 
 
 		[JwtAuthentication]
@@ -1168,8 +1515,73 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+        /// <summary>
+        /// Método para obtener la lista de Documentos de Referencia (DIAN) con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/DocRefDianNew")]
+        public HttpResponseMessage DocRefDian(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> documentoRef = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
 
-		[JwtAuthentication]
+                foreach (var value in Enum.GetValues(typeof(DocRefDian)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<DocRefDian>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    documentoRef.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, documentoRef);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Documentos de Referencia (DIAN) sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/DocRefDianNew")]
+        public HttpResponseMessage DocRefDian(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> documentoRef = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(DocRefDian)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<DocRefDian>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    documentoRef.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, documentoRef);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarTipoClase")]
 		public HttpResponseMessage ConsultarTipoClase()
@@ -2238,7 +2650,31 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+        /// <summary>
+        /// Método para usar datos fijos con el cargador de datos de DevExpress en las listas.
+        /// </summary>
+        /// <returns></returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, List<ObjDatosFijos> datos)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
 
+                try
+                {
+                    resultado = DataSourceLoader.Load(datos, loadOptions);
 
-	}
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+    }
 }

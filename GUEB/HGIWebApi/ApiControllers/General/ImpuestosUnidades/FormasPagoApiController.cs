@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -37,10 +38,11 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 					break;
 			}
 		}
-		#endregion
+        #endregion
 
-		// GET: api/FormasPagoApi
-		[JwtAuthentication]
+        #region Consultar
+        // GET: api/FormasPagoApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/FormasPago/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
@@ -104,10 +106,58 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 			}
 		}
 
-
-
-		// GET: api/FormasPagoApi
+        /// <summary>
+		/// Método para obtener la lista de Formas de Pago con paginación.
+		/// </summary>
+		/// <returns></returns>
 		[JwtAuthentication]
+        [HttpGet]
+        [Route("api/FormasPago/ConsultarNew")]
+        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago _formaPago = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago(auth);
+                var resultado = _formaPago.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+		/// Método para obtener la lista de Formas de Pago sin paginación.
+		/// </summary>
+		/// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/FormasPago/ConsultarNew")]
+        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago _formaPago = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago(auth);
+                var resultado = _formaPago.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        // GET: api/FormasPagoApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/FormasPago/ConsultarPorCodigo")]
 		public HttpResponseMessage ConsultarPorCodigo(short codigo_objeto)
@@ -157,9 +207,10 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 			}
 		}
 
+        #endregion
 
-
-		[JwtAuthentication]
+        #region Insertar
+        [JwtAuthentication]
 		[HttpPost]
 		[Route("api/FormasPago/Insertar")]
 		public HttpResponseMessage Insertar(TblFormasdePago TblFormasdePago)
@@ -210,8 +261,10 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 			}
 		}
 
+        #endregion
 
-		[JwtAuthentication]
+        #region Actualizar
+        [JwtAuthentication]
 		[HttpPut]
 		[Route("api/FormasPago/Actualizar")]
 		public HttpResponseMessage Actualizar(TblFormasdePago TblFormasdePago, short FormaPago)
@@ -259,9 +312,10 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+        #endregion
 
-
-		[JwtAuthentication]
+        #region Eliminar
+        [JwtAuthentication]
 		[HttpDelete]
 		[Route("api/FormasPago/Eliminar")]
 		public HttpResponseMessage Eliminar(short IntIdFormaPago)
@@ -312,7 +366,6 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 			}
 
 		}
-
-
-	}
+        #endregion
+    }
 }

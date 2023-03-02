@@ -33,7 +33,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		}
 
         /// <summary>
-        /// Obtener lista Conceptos Adicionales Notas DIAN
+        /// Obtiene la lista de los Conceptos Adicionales Notas DIAN
         /// </summary>
         /// <returns></returns>
         public LoadResult Obtener(DataSourceLoadOptions loadOptions)

@@ -1,4 +1,5 @@
-﻿using HGICtrlFormatos;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlFormatos;
 using HGICtrlGeneral;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
@@ -120,9 +121,60 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 			}
 		}
 
-
-		// GET: api/FormatosNetApi
+        /// <summary>
+		/// Método para obtener la lista de Formatos con paginación.
+		/// </summary>
+		/// <returns></returns>
 		[JwtAuthentication]
+        [HttpGet]
+        [Route("api/FormatosNet/ConsultarTodoNew")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
+                var resultado = _formatosNet.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+		/// Método para obtener la lista de Formatos sin paginación.
+		/// </summary>
+		/// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/FormatosNet/ConsultarTodoNew")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
+                var resultado = _formatosNet.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        // GET: api/FormatosNetApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/FormatosNet/Consultar")]
 		public HttpResponseMessage Consultar(string codigo, string tipo, bool valida_permiso = true)

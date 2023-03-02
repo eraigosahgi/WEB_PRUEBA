@@ -797,10 +797,9 @@ var impuestos_en_blanco = [{
 
 
 
-app.controller('TransaccionesGestionController', function TransaccionesGestionController($scope, $rootScope, $routeParams, $location, SrvComboTabla, SrvTransacciones, SrvRegimenTrib, SrvFEResolucion, SrvDatosFijos, SrvTiposTerceros, SrvTerceros, SrvClases, SrvFormasPago, SrvBodegas, SrvSucursales, SrvCentrosCostos, SrvSubCentrosCostos, SrvConceptosDocAdicionalDIAN, SrvFormatosNet, SrvConceptosPago) {
+app.controller('TransaccionesGestionController', function TransaccionesGestionController($scope, $rootScope, $routeParams, $location, SrvComboTabla, SrvListaGenerica, SrvTransacciones, SrvRegimenTrib, SrvFEResolucion, SrvDatosFijos, SrvTiposTerceros, SrvTerceros, SrvClases, SrvFormasPago, SrvBodegas, SrvSucursales, SrvCentrosCostos, SrvSubCentrosCostos, SrvConceptosDocAdicionalDIAN, SrvFormatosNet, SrvConceptosPago) {
 
     $("#summary_transaccion").dxValidationSummary({ validationGroup: GrupoValidarTransaccionGestion });
-
 
     $scope.Edicion;
 
@@ -1273,53 +1272,37 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             default:
         }
 
-
-        //Funciones de Carga de maestros 
-
+        /**
+         * Funciones para cargar maestros
+         **/
         //Formato
         function CargarFormato(index) {
-            SrvFormatosNet.ConsultarTodo().then(function (data) {
-                //Actualiza_Maestro_Formato(data);
-                Actualiza_TabIndex_Formato(index);
-            });
+            Actualiza_TabIndex_Formato(index);
         }
 
         //Cuadre
         function CargarCuadre(index) {
-            SrvDatosFijos.ConsultarOperaciones().then(function (data) {
-                //Campo_Requerido_Cuadre("GrupoValidarTransaccionGestion");
-                Actualiza_TabIndex_Cuadre(index);
-            });
+            Actualiza_TabIndex_Cuadre(index);
         }
 
         //Operacion Doc
         function CargarOperacionDoc(index) {
-            SrvDatosFijos.ConsultarOperaciones().then(function (data) {
-                //Campo_Requerido_OperacionDoc("GrupoValidarTransaccionGestion");
-                Actualiza_TabIndex_OperacionDoc(index);
-            });
+            Actualiza_TabIndex_OperacionDoc(index);
         }
 
         //Tipo Documento Formulario
         function CargarTipoDocumentoElectronico(index) {
-            SrvDatosFijos.ConsultarOperaciones().then(function (data) {
-                //Campo_Requerido_TipoDocumentoElectronico("GrupoValidarTransaccionGestion");
-                Actualiza_TabIndex_TipoDocElectronico(index);
-            });
+            Actualiza_TabIndex_TipoDocElectronico(index);
         }
 
-        //Iva
+        //IVA
         function CargarIva(index) {
-            SrvDatosFijos.ConsultarTipoIva().then(function (data) {
-                Actualiza_TabIndex_TributariosIva(index);
-            })
+            Actualiza_TabIndex_TributariosIva(index);
         }
 
         //Factura
         function CargarFactura(index) {
-            SrvDatosFijos.ConsultarFactura().then(function (data) {
-                Actualiza_TabIndex_TributariosFactura(index);
-            })
+            Actualiza_TabIndex_TributariosFactura(index);
         }
 
         //Transacción
@@ -1331,26 +1314,14 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         //    });
         //}
 
-
-
         //Transacción
-
         function CargarTransaccionPedidos(index) {
-            SrvTransacciones.ObtenerSinPermiso().then(function (data) {
-                Actualiza_Maestro_TxtTransaccion_TransaccionPedidos(data);
-                Actualiza_TabIndex_TxtTransaccion_TransaccionPedidos(index);
-            });
+            Actualiza_TabIndex_TxtTransaccion_TransaccionPedidos(index);
         }
 
-
-
         //DianAmbiente
-
         function CargarDianAmbiente(index) {
-            SrvDatosFijos.ConsultarFacturacionElectronica().then(function (data) {
-                //Actualiza_Maestro_TxtTransaccion_TransaccionPedidos(data);
-                Actualiza_TabIndex_DianAmbiente(index);
-            });
+            Actualiza_TabIndex_DianAmbiente(index);
         }
 
         //function CargarDianOrderReference(index) {
@@ -1360,14 +1331,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         //    });
         //}
 
-
-
-
-
-
-
-
-
         //Tipo Tercero
         //function CargarTipoTercero(index) {
         //    SrvTiposTerceros.ObtenerSinPermiso().then(function (data) {
@@ -1376,17 +1339,12 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         //    });
         //}
 
-
         //Dian
 
-        //Tercero Def
+        // Tercero Def
         function CargarTerceroDef(index) {
-            SrvTerceros.ObtenerSinPermiso().then(function (data) {
-                Actualiza_Maestro_TerceroDef(data);
-                Actualiza_TabIndex_TerceroDef(index);
-            });
+            Actualiza_TabIndex_TerceroDef(index);
         }
-
 
         //Clase Def
         //function CargarClaseDef(index) {
@@ -1396,105 +1354,69 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         //    });
         //}
 
-
         //Fp Anticipos
         function CargarFPAnticipos(index) {
-            SrvFormasPago.ObtenerSinPermiso().then(function (data) {
-                Actualiza_Maestro_FPAnticipos(data);
-                Actualiza_TabIndex_FPAnticipos(index);
-            });
+            Actualiza_TabIndex_FPAnticipos(index);
         }
 
         //Bodegas Def
         function CargarBodegaDef(index) {
-            SrvBodegas.ObtenerSinPermiso().then(function (data) {
-                Actualiza_Maestro_BodegaDef(data);
-                Actualiza_TabIndex_BodegaDef(index);
-            });
+            Actualiza_TabIndex_BodegaDef(index);
         }
 
         //Bodegas Aux Def
         function CargarBodegaAuxDef(index) {
-            SrvBodegas.ObtenerSinPermiso().then(function (data) {
-                Actualiza_Maestro_BodegaAuxDef(data);
-                Actualiza_TabIndex_BodegaAuxDef(index);
-            });
+            Actualiza_TabIndex_BodegaAuxDef(index);
         }
 
         //Sucursal Def
         function CargarSucursalDef(index) {
-            SrvSucursales.ObtenerSinPermiso().then(function (data) {
-                Actualiza_Maestro_SucursalDef(data);
-                Actualiza_TabIndex_SucursalDef(index);
-            });
+            Actualiza_TabIndex_SucursalDef(index);
         }
 
         //CentroCosto Def
         function CargarCentroCostoDef(index) {
-            SrvCentrosCostos.ObtenerSinPermiso().then(function (data) {
-                Actualiza_Maestro_CentroCostoDef(data);
-                Actualiza_TabIndex_CentroCostoDef(index);
-            });
+            Actualiza_TabIndex_CentroCostoDef(index);
         }
 
-        ////SubCentroCosto Def
+        //SubCentroCosto Def
         function CargarSubCentroCostoDef(index) {
-            SrvSubCentrosCostos.ObtenerSinPermiso().then(function (data) {
-                Actualiza_Maestro_SubCentroCostoDef(data);
-                Actualiza_TabIndex_SubCentroCostoDef(index);
-            });
+            Actualiza_TabIndex_SubCentroCostoDef(index);
         }
 
         //Transaccion Def
         function CargarTransaccionDef(index) {
-            SrvTransacciones.ObtenerSinPermiso().then(function (data) {
-                Actualiza_Maestro_TransaccionDef(data);
-                Actualiza_TabIndex_TransaccionDef(index);
-            });
+            Actualiza_TabIndex_TransaccionDef(index);
         }
 
-        //Transaccion Def
+        //Forma de pago Def
         function CargarFPagoDef(index) {
-            SrvFormasPago.ObtenerSinPermiso().then(function (data) {
-                Actualiza_Maestro_FPagoDef(data);
-                Actualiza_TabIndex_FPagoDef(index);
-            });
+            Actualiza_TabIndex_FPagoDef(index);
         }
 
-
-        //Concepto Doc Adicional
-
+        // Concepto Doc Adicional
         function CargarCptoDocAdicional(index) {
-            SrvConceptosDocAdicionalDIAN.Obtener().then(function (data) {
-                Actualiza_Maestro_TxtTransaccion_CboCptoDocAdicional(data);
-                Actualiza_TabIndex_TxtTransaccion_CboCptoDocAdicional(index);
-            });
+            Actualiza_TabIndex_TxtTransaccion_CboCptoDocAdicional(index);
         }
 
-
+        // 
         function CargarConcepto(index) {
-            SrvConceptosPago.ObtenerSinPermiso().then(function (data) {
-                Actualiza_Maestro_TxtTransaccion_Pagos_Concepto(data);
-                Actualiza_TabIndex_TxtTransaccion_Pagos_Concepto(index);
-            });
+            Actualiza_TabIndex_TxtTransaccion_Pagos_Concepto(index);
         }
-
-
     }
 
-
-
-
-
-    //Campos del formulario
+    /**
+     * Campos del formulario
+     **/
+    // Código
     $("#TxtTransaccion_Codigo").dxTextBox({
         tabIndex: 0,
         name: "controlTxtTransaccion_Codigo",
         accessKey: "IntIdTransaccion",
         onValueChanged: function (data) {
             Datos_Codigo = data.value;
-        }
-		, onFocusOut: function (data) {
+        },
+        onFocusOut: function (data) {
 		    if (Proceso == "Nuevo") {
 		        MaestroExiste(AlmacenTransacciones, "IntIdTransaccion", "StrDescripcion", data.component._changedValue);
 		    }
@@ -1512,6 +1434,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }]
     });
 
+    // Descripción
     $("#TxtTransaccion_Descripcion").dxTextBox({
         tabIndex: 1,
         name: "controlTxtTransaccion_Descripcion",
@@ -1537,11 +1460,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }]
     });
 
-
-    /*PESTAÑA GENERAL*/
-
-    /// Campos Happgi plus
-
+    /**
+     * Pestaña General
+     * Campos Happgi plus
+     **/
+    // Tipo transacción
     SrvDatosFijos.ConsultarTipoCausacion().then(function (Datos) {
         Lista_Datos_Tipo_Causacion = Datos;
         $("#txtTransaccion_Tipo").dxSelectBox({
@@ -1564,13 +1487,12 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                         Bloquear_TxtTransaccion_Pagos_Concepto();
                     }
                 }
-
-
             }
         });
         $("#txtTransaccion_Tipo").dxSelectBox({ value: Lista_Datos_Tipo_Causacion[SeleccionarItem(Lista_Datos_Tipo_Causacion, 1)].Codigo });
     });
 
+    // Punto Venta
     $("#TxtTransaccion_PuntoVenta").dxCheckBox({
         //tabIndex: 100,
         text: 'Punto Venta',
@@ -1579,24 +1501,25 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-    SrvDatosFijos.ConsultarValidacionF3().then(function (Datos) {
-        Lista_Datos_Validacion_F3 = Datos;
-        $("#TxtTransaccion_ValidacionF3").dxSelectBox({
-            //tabIndex: 100,
-            dataSource: Datos,
-            visible: false,
-            displayExpr: "Descripcion",
-            valueExpr: "Codigo",
-            value: 0,
-            searchEnabled: true,
-            onValueChanged: function (data) {
-                Datos_Validacion_F3 = data.value;
-            }
-        });
-        $("#TxtTransaccion_ValidacionF3").dxSelectBox({ value: Lista_Datos_Validacion_F3[SeleccionarItem(Lista_Datos_Validacion_F3, 0)].Codigo });
-    });
+    // No se están usando en el HTML
+    //SrvDatosFijos.ConsultarValidacionF3().then(function (Datos) {
+    //    Lista_Datos_Validacion_F3 = Datos;
+    //    $("#TxtTransaccion_ValidacionF3").dxSelectBox({
+    //        //tabIndex: 100,
+    //        dataSource: Datos,
+    //        visible: false,
+    //        displayExpr: "Descripcion",
+    //        valueExpr: "Codigo",
+    //        value: 0,
+    //        searchEnabled: true,
+    //        onValueChanged: function (data) {
+    //            Datos_Validacion_F3 = data.value;
+    //        }
+    //    });
+    //    $("#TxtTransaccion_ValidacionF3").dxSelectBox({ value: Lista_Datos_Validacion_F3[SeleccionarItem(Lista_Datos_Validacion_F3, 0)].Codigo });
+    //});
 
-
+    // Precio Unitario
     SrvDatosFijos.ConsultarTipoPrecioUnitario().then(function (Datos) {
         Lista_Datos_Tipo_Precio_Unitario = Datos;
         $("#TxtTransaccion_Precio_Unitario").dxSelectBox({
@@ -1613,9 +1536,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Precio_Unitario").dxSelectBox({ value: Lista_Datos_Tipo_Precio_Unitario[SeleccionarItem(Lista_Datos_Tipo_Precio_Unitario, 0)].Codigo });
     });
 
-
-
-
+    // Estado transacción
     $("#TxtTransaccion_Activa").dxCheckBox({
         tabIndex: 2,
         text: 'Activa',
@@ -1628,21 +1549,25 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
-
-    // Formato para edición Happgi Plus y Happgi Lite
-    //Happgi Plus
-    SrvComboTabla.ObtenerFiltro({
+    /**
+     * Formato para edición Happgi Plus y Happgi Lite
+     * Happgi Plus
+     **/
+    // Formato
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'Formato',
         Titulo: 'Formato',
-        urlapi: '/api/FormatosNet/ConsultarTodo?valida_permiso=false',
+        urlapi: '/api/FormatosNet/ConsultarTodoNew?valida_permiso=false',
         //index: 3,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IntIdFormato",
+        Campo_Descripcion: "StrNombre",
     }).then(function (Datos) {
         $scope.TxtTransaccion_Formato = Datos;
     });
 
+    // ?
     $("#TxtTransaccion_Formato").dxNumberBox({
         //tabIndex: 4,
         onValueChanged: function (data) {
@@ -1650,9 +1575,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
-    //Formato para Happgi Lite
-
+    /**
+     * Formato para Happgi Lite
+     **/
+    // Formato
     $("#TxtTransaccion_Doc_Formato_Factura").dxNumberBox({
         tabIndex: 38,
         onValueChanged: function (data) {
@@ -1668,43 +1594,52 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
-    SrvComboTabla.ObtenerFiltro({
+    // Cuadre
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'Cuadre',
-        urlapi: '/api/DatosFijos/ConsultarOperaciones/',
+        urlapi: '/api/DatosFijos/ConsultarOperacionesNew/',
         ValidarVacio: true,
         index: 3,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
     }).then(function (Datos) {
         $scope.TxtTransaccion_Cuadre = Datos;
     });
 
-    SrvComboTabla.ObtenerFiltro({
-        Nombre: 'OperacionDoc',
+    // Operación Documento
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Operación Documento',
-        urlapi: '/api/DatosFijos/ConsultarOperaciones/',
+        Nombre: 'OperacionDoc',
+        urlapi: '/api/DatosFijos/ConsultarOperacionesNew/',
         ValidarVacio: true,
         index: 4,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
     }).then(function (Datos) {
         $scope.TxtTransaccion_OperacionDoc = Datos;
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Tipo Documento Electrónico
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Tipo de documento electrónico',
         Nombre: 'TipoDocElectronico',
-        Titulo: 'Tipo Documento Electrónico',
-        urlapi: '/api/DatosFijos/ConsultarTipoDocumentoElectronico/',
+        urlapi: '/api/DatosFijos/ConsultarTipoDocumentoElectronicoNew/',
         Nombre_Function: "TeclaEnterTransacciones_TipoDocElectronico();",
         ValidarVacio: true,
         index: 5,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
     }).then(function (Datos) {
         $scope.TxtTransaccion_TipoDocElectronico = Datos;
     });
 
+    // Control Consecutivo
     $("#TxtTransaccion_ControlConsecutivo").dxCheckBox({
         tabIndex: 6,
         text: 'Control Consecutivo',
@@ -1884,10 +1819,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-    /*PESTAÑA DOCUMENTOS*/
-
-    // Happgi plus
-
+    /**
+     * Pestaña Documentos
+     * Happgi plus
+     **/
+    // Sucursal
     $("#TxtTransaccion_Sucursal").dxCheckBox({
         //tabIndex: 1007,
         text: 'Sucursal',
@@ -1900,10 +1836,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
+    // Centro de costo
     $("#TxtTransaccion_CCosto").dxCheckBox({
         //tabIndex: 1007,
-        text: 'Centro. Costo',
+        text: 'Centro de costo',
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -1913,9 +1849,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
+    // Subcentro de costo
     $("#TxtTransaccion_SubCCosto").dxCheckBox({
         //tabIndex: 1007,
-        text: 'SubCentro. Costo',
+        text: 'Subcentro de costo',
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2114,7 +2051,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     //Campos Detalle
 
     // Happgi plus
-
+    // Sucursal
     $("#TxtTransaccion_Detalle_Sucursal").dxCheckBox({
         //tabIndex: 1007,
         text: 'Sucursal',
@@ -2127,9 +2064,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
+    // Centro de costo
     $("#TxtTransaccion_Detalle_CCosto").dxCheckBox({
         // tabIndex: 1007,
-        text: 'Centro. Costo',
+        text: 'Centro de costo',
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2139,9 +2077,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
+    // Subcentro de costo
     $("#TxtTransaccion_Detalle_SubCCosto").dxCheckBox({
         // tabIndex: 1007,
-        text: 'SubCentro. Costo',
+        text: 'Subcentro de costo',
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2255,26 +2194,32 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: 'Iva',
+    // IVA
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'IVA',
         Nombre: 'TributariosIva',
-        urlapi: '/api/DatosFijos/ConsultarTipoIva/',
+        urlapi: '/api/DatosFijos/ConsultarTipoIvaNew/',
         ValidarVacio: true,
         index: 12,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
     }).then(function (Datos) {
         $scope.TxtTransaccion_Doc_Tributarios_Iva = Datos;
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Factura
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Factura',
         Nombre: 'TributariosFactura',
-        urlapi: '/api/DatosFijos/ConsultarFactura/',
+        urlapi: '/api/DatosFijos/ConsultarFacturaNew/',
         ValidarVacio: true,
         index: 13,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
     }).then(function (Datos) {
         $scope.TxtTransaccion_Doc_Tributarios_Factura = Datos;
     });
@@ -2565,35 +2510,35 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     });
 
+    // No se están usando en el HTML
+    //SrvComboTabla.ObtenerFiltro({
+    //    Titulo: "Transacción",
+    //    visible: false,
+    //    Nombre: 'TxtTransaccion_Cartera_Transaccion',
+    //    urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+    //    ValidarVacio: true,
+    //    //  index: 9,
+    //    LargoCodigo: 3,
+    //    LargoTexto: 9,
+    //    //Grupo_Validacion: GrupoValidarTransaccionGestion
+    //}).then(function (Datos) {
+    //    $scope.TxtTransaccion_Cartera_Transaccion = Datos;
+    //});
 
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Transacción",
-        visible: false,
-        Nombre: 'TxtTransaccion_Cartera_Transaccion',
-        urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
-        ValidarVacio: true,
-        //  index: 9,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        //Grupo_Validacion: GrupoValidarTransaccionGestion
-    }).then(function (Datos) {
-        $scope.TxtTransaccion_Cartera_Transaccion = Datos;
-    });
+    // No se están usando en el HTML
+    //$("#TxtTransaccion_Cartera_CapturaValorT").dxCheckBox({
+    //    //  tabIndex: 1015,
+    //    text: 'Captura valor Total',
+    //    visible: false,
+    //    onValueChanged: function (data) {
+    //        if (data.value == true)
+    //            data.value = 1;
+    //        else
+    //            data.value = 0;
 
-
-    $("#TxtTransaccion_Cartera_CapturaValorT").dxCheckBox({
-        //  tabIndex: 1015,
-        text: 'Captura valor Total',
-        visible: false,
-        onValueChanged: function (data) {
-            if (data.value == true)
-                data.value = 1;
-            else
-                data.value = 0;
-
-            Datos_Cartera_CapturaValorT = data.value;
-        }
-    });
+    //        Datos_Cartera_CapturaValorT = data.value;
+    //    }
+    //});
 
     $("#TxtTransaccion_Cartera_TotalManual").dxCheckBox({
         //tabIndex: 1015,
@@ -2669,53 +2614,65 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     //Happgi plus
 
-    SrvComboTabla.ObtenerFiltro({
+    // DespatchDocumentReference
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'DespatchDocumentReference',
         Nombre: 'DespatchDocumentReference',
-        urlapi: '/api/DatosFijos/DocRefDian/',
+        urlapi: '/api/DatosFijos/DocRefDianNew/',
         ValidarVacio: true,
         index: 1038,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
         Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarConsultaDian : ""
     }).then(function (Datos) {
         $scope.TxtTransaccion_Dian_DespatchDocumentReference = Datos;
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // ReceiptDocumentReference
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'ReceiptDocumentReference',
         Nombre: 'ReceiptDocumentReference',
-        urlapi: '/api/DatosFijos/DocRefDian/',
+        urlapi: '/api/DatosFijos/DocRefDianNew/',
         ValidarVacio: true,
         index: 1039,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
         Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarConsultaDian : ""
     }).then(function (Datos) {
         $scope.TxtTransaccion_Dian_ReceiptDocumentReference = Datos;
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // AdditionalDocumentReference
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'AdditionalDocumentReference',
         Nombre: 'AdditionalDocumentReference',
-        urlapi: '/api/DatosFijos/DocRefDian/',
+        urlapi: '/api/DatosFijos/DocRefDianNew/',
         ValidarVacio: true,
         index: 1040,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
         Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarConsultaDian : ""
     }).then(function (Datos) {
         $scope.TxtTransaccion_Dian_AdditionalDocumentReference = Datos;
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // FechaAdditionalDocument
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'FechaAdditionalDocument',
         Nombre: 'FechaAdditionalDocument',
-        urlapi: '/api/DatosFijos/DocRefDian/',
+        urlapi: '/api/DatosFijos/DocRefDianNew/',
         ValidarVacio: true,
         index: 1041,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
         Grupo_Validacion: ($rootScope.Edicion >= 1) ? GrupoValidarConsultaDian : ""
     }).then(function (Datos) {
         $scope.TxtTransaccion_Dian_Fecha_AdditionalDocument = Datos;
@@ -3032,10 +2989,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         },
     });
 
-
-    /*PESTAÑA PEDIDOS*/
-
-
+    /**
+     * Pestaña Pedidos
+     **/
+    // Maneja pedido
     $("#TxtTransaccion_ManejaPedido").dxCheckBox({
         tabIndex: 1040,
         text: 'Maneja Pedido',
@@ -3046,20 +3003,20 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             } else {
                 Bloquear_TxtTransaccion_Transaccion();
             }
-
         },
-
     });
 
-
-    SrvComboTabla.ObtenerFiltro({
+    // Transacción
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: "Transacción",
         Nombre: 'TxtTransaccion_Transaccion',
-        urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+        urlapi: '/api/Transacciones/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
         index: 9,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IntIdTransaccion",
+        Campo_Descripcion: "StrDescripcion",
         //Grupo_Validacion: GrupoValidarTransaccionGestion
     }).then(function (Datos) {
         $scope.TxtTransaccion_Transaccion = Datos;
@@ -3149,15 +3106,17 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
-    SrvComboTabla.ObtenerFiltro({
+    // Documento Auxiliar > Transacción
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: "Transacción",
         Nombre: 'TxtTransaccion_TransaccionPedidos',
-        urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+        urlapi: '/api/Transacciones/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
         index: 9,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IntIdTransaccion",
+        Campo_Descripcion: "StrDescripcion",
         //Grupo_Validacion: GrupoValidarTransaccionGestion
     }).then(function (Datos) {
         $scope.TxtTransaccion_TransaccionPedidos = Datos;
@@ -3177,8 +3136,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 
 
-    /*PESTAÑA DIAN*/
-
+    /**
+     * Pestaña DIAN
+     **/
+    // Resolución
     $("#TxtTransaccion_Dian_NroResolucion").dxTextBox({
         tabIndex: 24,
         name: "controlDian_NroResolucion",
@@ -3267,33 +3228,39 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: 'Ambiente',
+    // Ambiente
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Ambiente de facturación',
         Nombre: 'DianAmbiente',
-        urlapi: '/api/DatosFijos/ConsultarFacturacionElectronica/',
+        urlapi: '/api/DatosFijos/ConsultarFacturacionElectronicaNew/',
         ValidarVacio: true,
         index: 34,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
         Grupo_Validacion: GrupoValidarConsultaDian
     }).then(function (Datos) {
         $scope.TxtTransaccion_Dian_Ambiente = Datos;
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // OrderReference
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'OrderReference',
         Nombre: 'DianOrderReference',
-        urlapi: '/api/DatosFijos/DocRefDian/',
+        urlapi: '/api/DatosFijos/DocRefDianNew/',
         ValidarVacio: true,
         index: 35,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
         Grupo_Validacion: GrupoValidarConsultaDian,
     }).then(function (Datos) {
         $scope.TxtTransaccion_Dian_OrderReference = Datos;
-
     });
 
+    // ID SET DIAN
     $("#TxtTransaccion_Dian_IdSetDian").dxTextBox({
         tabIndex: 36,
         name: "controlDian_IdSetDian",
@@ -3302,6 +3269,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
+    // Diseñador Formato Resolución
     $("#TxtTransaccion_Dian_FormatoResolucion").dxTextBox({
         tabIndex: 37,
         name: "controlDian_FormatoResolucion",
@@ -3319,8 +3287,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     });
 
-
-
     //Happgi PLus
     $("#TxtTransaccion_Dian_ControlRangos").dxCheckBox({
         //tabIndex: 1040,
@@ -3333,7 +3299,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Dian_ControlRangos = data.value;
         }
     });
-
 
     $("#TxtTransaccion_Dian_ManejaAnexos").dxCheckBox({
         // tabIndex: 1040,
@@ -3371,7 +3336,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Dian_AgrupaDetalle").dxCheckBox({
         tabIndex: 1040,
         text: 'Agrupa detalle ',
@@ -3383,10 +3347,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Dian_AgrupaDetalle = data.value;
         }
     });
-
-
-
-
 
     $("#BtnTransaccion_Dian_Consultar").dxButton({
         icon: 'search',
@@ -3400,8 +3360,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             }
         }
     });
-
-
 
     $("#TxtTransaccion_Parametros_Referencia1").dxCheckBox({
         tabIndex: 39,
@@ -3422,7 +3380,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 
     //// Texto de Referencia1
-
     $("#TxtTransaccion_Texto1").dxTextBox({
         tabIndex: 40,
         name: "ParametroTexto1",
@@ -3870,14 +3827,16 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         },
     });
 
-
-    SrvComboTabla.ObtenerFiltro({
+    // Concepto
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: "Concepto",
         Nombre: 'TxtTransaccion_Pagos_Concepto',
-        urlapi: '/api/ConceptosPago/Consultar?valida_permiso=false',
+        urlapi: '/api/ConceptosPago/ConsultarNew?valida_permiso=false',
         index: 9,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdConceptoPago",
+        Campo_Descripcion: "StrDescripcion",
         //Grupo_Validacion: GrupoValidarTransaccionGestion
     }).then(function (Datos) {
         $scope.TxtTransaccion_Pagos_Concepto = Datos;
@@ -4021,14 +3980,17 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     //Happgi plus
 
-    SrvComboTabla.ObtenerFiltro({
+    // Tercero Def
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: "Tercero Def",
         Nombre: 'TerceroDef',
-        urlapi: '/api/Terceros/Consultar?valida_permiso=false',
+        urlapi: '/api/Terceros/Obtener?valida_permiso=false',
         ValidarVacio: true,
         index: 9,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdTercero",
+        Campo_Descripcion: "StrNombre",
         //Grupo_Validacion: GrupoValidarTransaccionGestion
     }).then(function (Datos) {
         $scope.TxtTransaccion_TerceroDef = Datos;
@@ -4047,128 +4009,146 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     //    $scope.TxtTransaccion_ClaseDef = Datos;
     //});
 
-
-    SrvComboTabla.ObtenerFiltro({
+    // FP Anticipos
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: "FP Anticipos",
         Nombre: 'FPAnticipos',
-        urlapi: '/api/FormasPago/Consultar?valida_permiso=false',
+        urlapi: '/api/FormasPago/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
         index: 9,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IntIdFormaPago",
+        Campo_Descripcion: "StrDescripcion",
         //Grupo_Validacion: GrupoValidarTransaccionGestion
     }).then(function (Datos) {
         $scope.TxtTransaccion_FP_Anticipos = Datos;
     });
 
-
-    SrvComboTabla.ObtenerFiltro({
+    // Bodega Def
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: "Bodega Def",
         Nombre: 'BodegaDef',
-        urlapi: '/api/Bodegas/Consultar?valida_permiso=false',
+        urlapi: '/api/Bodegas/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
         index: 9,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IntIdBodega",
+        Campo_Descripcion: "StrBodega",
         //Grupo_Validacion: GrupoValidarTransaccionGestion
     }).then(function (Datos) {
         $scope.TxtTransaccion_BodegaDef = Datos;
     });
 
-
-    SrvComboTabla.ObtenerFiltro({
+    // Bodega Aux Def
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: "Bodega Aux Def",
         Nombre: 'BodegaAuxDef',
-        urlapi: '/api/Bodegas/Consultar?valida_permiso=false',
+        urlapi: '/api/Bodegas/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
         index: 9,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IntIdBodega",
+        Campo_Descripcion: "StrBodega",
         //Grupo_Validacion: GrupoValidarTransaccionGestion
     }).then(function (Datos) {
         $scope.TxtTransaccion_BodegaAuxDef = Datos;
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Sucursal
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: "Sucursal",
         Nombre: 'SucursalDef',
-        urlapi: '/api/Sucursales/Consultar?valida_permiso=false',
+        urlapi: '/api/Sucursales/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
         index: 9,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdSucursal",
+        Campo_Descripcion: "StrDescripcion",
         // Grupo_Validacion: GrupoValidarTransaccionGestion
     }).then(function (Datos) {
         $scope.TxtTransaccion_Sucursal = Datos;
     });
 
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Centro. Costo",
+    // Centro de costo
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: "Centro de costo",
         Nombre: 'CentroCostoDef',
-        urlapi: '/api/CentrosCostos/Consultar?valida_permiso=false',
+        urlapi: '/api/CentrosCostos/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
         index: 9,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdCCosto",
+        Campo_Descripcion: "StrDescripcion",
         //Grupo_Validacion: GrupoValidarTransaccionGestion
     }).then(function (Datos) {
         $scope.TxtTransaccion_CCosto = Datos;
     });
 
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "SubCentro. Costo",
+    // Subcentro de costo
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: "Subcentro de costo",
         Nombre: 'SubCentroCostoDef',
-        urlapi: '/api/SubCentrosCostos/Consultar?valida_permiso=false',
+        urlapi: '/api/SubCentrosCostos/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
         index: 100,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdSubCCosto",
+        Campo_Descripcion: "StrDescripcion",
         //Grupo_Validacion: GrupoValidarTransaccionGestion
     }).then(function (Datos) {
         $scope.TxtTransaccion_SubCCosto = Datos;
     });
 
-
-    SrvComboTabla.ObtenerFiltro({
+    // Transacción
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: "Transacción",
         Nombre: 'TransaccionDef',
-        urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+        urlapi: '/api/Transacciones/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
         index: 101,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IntIdTransaccion",
+        Campo_Descripcion: "StrDescripcion",
         //Grupo_Validacion: GrupoValidarTransaccionGestion
     }).then(function (Datos) {
         $scope.TxtTransaccion_TransaccionDef = Datos;
     });
 
-
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "F. Pago",
+    // Forma de Pago
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: "Forma de Pago",
         Nombre: 'FPagoDef',
-        urlapi: '/api/FormasPago/Consultar?valida_permiso=false',
+        urlapi: '/api/FormasPago/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
         index: 9,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IntIdFormaPago",
+        Campo_Descripcion: "StrDescripcion",
         //Grupo_Validacion: GrupoValidarTransaccionGestion
     }).then(function (Datos) {
         $scope.TxtTransaccion_FPagoDef = Datos;
     });
 
-
-
-
-    //
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Concepto Documento Adicional",
+    // Concepto de documento adicional
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: "Concepto de documento adicional",
         Nombre: 'TxtTransaccion_CboCptoDocAdicional',
-        urlapi: '/api/ConceptosDocAdicionalDIAN/Consultar',
+        urlapi: '/api/ConceptosDocAdicionalDIAN/ConsultarNew',
         ValidarVacio: true,
         index: 45,
         Nombre_Function: "TeclaEnterTransaccionDocAdicional();",
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdCodigo",
+        Campo_Descripcion: "StrDescripcion",
         // Grupo_Validacion: GrupoValidarTransaccionGestion
     }).then(function (Datos) {
         $scope.TxtTransaccion_CboCptoDocAdicional = Datos;
@@ -5004,10 +4984,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_Dian_AgrupaDetalle").dxCheckBox({ value: data.IntAgrupaDetalle });
 
             //--Doc Ref XML
-            Set_DespatchDocumentReference((data.InDespatchReference == 0) ? "0" : data.InDespatchReference);
-            Set_ReceiptDocumentReference((data.IntReceiptDocument == 0) ? "0" : data.IntReceiptDocument);
-            Set_AdditionalDocumentReference((data.IntAdditionalReference == 0) ? "0" : data.IntAdditionalReference);
-            Set_FechaAdditionalDocument((data.IntFechaAdditionalReference == 0) ? "0" : data.IntFechaAdditionalReference);
+            Set_DespatchDocumentReference((data.InDespatchReference == 0) ? "0" : data.InDespatchReference.toString());
+            Set_ReceiptDocumentReference((data.IntReceiptDocument == 0) ? "0" : data.IntReceiptDocument.toString());
+            Set_AdditionalDocumentReference((data.IntAdditionalReference == 0) ? "0" : data.IntAdditionalReference.toString());
+            Set_FechaAdditionalDocument((data.IntFechaAdditionalReference == 0) ? "0" : data.IntFechaAdditionalReference.toString());
 
             //Parametros
 
@@ -5062,19 +5042,17 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //$("#TxtTransaccion_Pagos_FormaPago").dxCheckBox({ value: data.IntFormaPagoCap });
 
 
-            //Defecto
+            // Pestaña Defecto
             Set_TerceroDef((data.StrTerceroDef == 0) ? "0" : data.StrTerceroDef);
             //Set_ClaseDef(data.StrClaseDef);
-            Set_FPAnticipos((data.StrFPAnticiposDef == 0) ? "0" : data.StrFPAnticiposDef);
+            Set_FPAnticipos((data.StrFPAnticiposDef == 0) ? 0 : parseInt(data.StrFPAnticiposDef));
             Set_BodegaDef((data.StrBodegaDef == 0) ? "0" : data.StrBodegaDef);
             Set_BodegaAuxDef((data.StrBodegaDDef == 0) ? "0" : data.StrBodegaDDef);
             Set_SucursalDef((data.StrSucursalesDef == 0) ? "0" : data.StrSucursalesDef);
             Set_CentroCostoDef((data.StrCCostoDef == 0) ? "0" : data.StrCCostoDef);
             Set_SubCentroCostoDef((data.StrSubCCostoDef == 0) ? "0" : data.StrSubCCostoDef);
             Set_TransaccionDef((data.StrTransaccionDef == 0) ? "0" : data.StrTransaccionDef);
-            Set_FPagoDef((data.StrFormaDePagoDef == 0) ? "0" : data.StrFormaDePagoDef);
-
-
+            Set_FPagoDef((data.StrFormaDePagoDef == 0) ? "0" : parseInt(data.StrFormaDePagoDef));
         }
 
 
@@ -5090,9 +5068,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
         //$("#TxtTransaccion_Cuadre").dxRadioGroup({ value: datos_operaciones[SeleccionarItem(datos_operaciones, data.IntCuadre)].Codigo });
         //$("#TxtTransaccion_OperacionDoc").dxRadioGroup({ value: datos_operaciones[SeleccionarItem(datos_operaciones, data.IntOperacionDoc)].Codigo });
-        Set_Cuadre((data.IntCuadre == 0) ? "0" : data.IntCuadre);
-        Set_OperacionDoc((data.IntOperacionDoc == 0) ? "0" : data.IntOperacionDoc);
-        Set_TipoDocElectronico((data.IntTipoDocumentoElectronico == 0) ? "0" : data.IntTipoDocumentoElectronico);
+        Set_Cuadre((data.IntCuadre == 0) ? "0" : data.IntCuadre.toString());
+        Set_OperacionDoc((data.IntOperacionDoc == 0) ? "0" : data.IntOperacionDoc.toString());
+        Set_TipoDocElectronico((data.IntTipoDocumentoElectronico == 0) ? "0" : data.IntTipoDocumentoElectronico.toString());
         txt_hgi_TipoDocElectronico = (data.IntTipoDocumentoElectronico == 0) ? "0" : data.IntTipoDocumentoElectronico;
         $("#TxtTransaccion_Activa").dxCheckBox({ value: data.IntEstado });
         $("#TxtTransaccion_ControlConsecutivo").dxCheckBox({ value: data.IntManConsecutivo });
@@ -5109,8 +5087,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Doc_IntIvaIncluido").dxCheckBox({ value: data.IntIvaIncluido });
         $("#TxtTransaccion_Doc_IntManImpuesto1").dxCheckBox({ value: data.IntManImpuesto1 });
 
-        Set_TributariosIva((data.IntIva == 0) ? "0" : data.IntIva);
-        Set_TributariosFactura((data.IntFactura == 0) ? "0" : data.IntFactura);
+        Set_TributariosIva((data.IntIva == 0) ? "0" : data.IntIva.toString());
+        Set_TributariosFactura((data.IntFactura == 0) ? "0" : data.IntFactura.toString());
         $("#TxtTransaccion_Doc_Decimales_Detalle").dxNumberBox({ value: data.IntDecimalesDet });
         $("#TxtTransaccion_Doc_Decimales_Cartera").dxNumberBox({ value: data.IntDecimalesCartera });
         $("#TxtTransaccion_Doc_Decimales_Totales").dxNumberBox({ value: data.IntDecimalesTotales });
@@ -5135,7 +5113,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Dian_ClaveTecnica").dxTextBox({ value: data.StrClaveTecnicaDIAN });
         $("#TxtTransaccion_Dian_AvisoRango").dxNumberBox({ value: data.IntAvisoRango });
         $("#TxtTransaccion_Dian_AvisoDias").dxNumberBox({ value: data.IntAvisoRangoDias });
-        Set_DianAmbiente((data.IntEstadoFacturaE == 0) ? "0" : data.IntEstadoFacturaE);
+        Set_DianAmbiente((data.IntEstadoFacturaE == 0) ? "0" : data.IntEstadoFacturaE.toString());
         $("#TxtTransaccion_Dian_IdSetDian").dxTextBox({ value: data.StrIdSetDian });
         $("#TxtTransaccion_Dian_FormatoResolucion").dxTextBox({ value: data.StrResolucion });
 
@@ -5318,7 +5296,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_DocAuxCartera").dxCheckBox({ value: "" });
             Set_TxtTransaccion_TransaccionPedidos("03A");
             $("#TxtTransaccion_Porcentaje").dxNumberBox({ value: 0 });
-            Set_TxtTransaccion_Pagos_Concepto("0"),
+            Set_TxtTransaccion_Pagos_Concepto("0");
             //Set_TxtTransaccion_Pagos_TCarteraDife("0"),
 
             //Dian
@@ -5385,14 +5363,14 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //Defecto
             Set_TerceroDef("0");
             //Set_ClaseDef("0");
-            Set_FPAnticipos("0");
+            Set_FPAnticipos(0);
             Set_BodegaDef("0");
             Set_BodegaAuxDef("0");
             Set_SucursalDef("0");
             Set_CentroCostoDef("0");
             Set_SubCentroCostoDef("0");
             Set_TransaccionDef("0");
-            Set_FPagoDef("0");
+            Set_FPagoDef(0);
         }
 
         CargarGridImpuestos("");
@@ -5405,8 +5383,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
         //$("#TxtTransaccion_Cuadre").dxRadioGroup({ value: datos_operaciones[0].Codigo });
         //$("#TxtTransaccion_OperacionDoc").dxRadioGroup({ value: datos_operaciones[0].Codigo });
-        Set_Cuadre(1);
-        Set_OperacionDoc(1);
+        Set_Cuadre("1");
+        Set_OperacionDoc("1");
         Set_TipoDocElectronico("0");
         $("#TxtTransaccion_Activa").dxCheckBox({ value: "" });
         $("#TxtTransaccion_ControlConsecutivo").dxCheckBox({ value: "" });
@@ -5421,7 +5399,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Doc_IntIvaIncluido").dxCheckBox({ value: 0 });
         $("#TxtTransaccion_Doc_IntManImpuesto1").dxCheckBox({ value: 0 });
 
-        Set_TributariosIva(1);
+        Set_TributariosIva("1");
         Set_TributariosFactura("0");
         $("#TxtTransaccion_Doc_Decimales_Detalle").dxNumberBox({ value: 0 });
         $("#TxtTransaccion_Doc_Decimales_Cartera").dxNumberBox({ value: 0 });
