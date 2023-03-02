@@ -262,7 +262,6 @@
     <Content Include="AppScripts\Pages\General\Reportes\ReportesGestion.js" />
     <Content Include="AppScripts\Pages\General\Terceros\ActividadesEconomicas.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Terceros.js" />
-    <Content Include="AppScripts\Pages\General\Terceros\Terceros2.js" />
     <Content Include="AppScripts\Pages\General\Terceros\TiposTerceros.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Vendedores.js" />
     <Content Include="AppScripts\Pages\General\Transacciones\Transacciones.js" />
@@ -3562,7 +3561,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53325/</IISUrl>
+          <IISUrl>http://localhost:53330/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

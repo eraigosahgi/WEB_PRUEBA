@@ -48,22 +48,20 @@
 
                         <div class="tab-content">
 
-                            <!--General-->
+                            <!-- Pestaña General-->
                             <div class="tab-pane p-0 active" id="tabs_transaccion_content_General">
-
                                 <div class="row">
-
-                                    <div class="col-md-7">
-
-                                        <div style="margin-bottom: 10px;" ng-show="Edicion>=1">
+                                    <div class="col-md-6">
+                                        
+                                        <div ng-show="Edicion>=1">
                                             <div class="dx-field">
                                                 <div class="dx-field-label">Tipo</div>
                                                 <div class="dx-field-value">
                                                     <div id="txtTransaccion_Tipo"></div>
                                                 </div>
                                             </div>
-                                            <br />
-                                            <div class="col-md-4" style="padding-right:90px">
+                                            
+                                            <div class="dx-field">
                                                 <div id="TxtTransaccion_PuntoVenta"></div>
                                             </div>
 
@@ -86,10 +84,10 @@
                                              </div>-->
                                         </div>
 
-                                        <br />
-                                        <div class="dx-field" style="margin-left:10px">
+                                        <div class="dx-field">
                                             <div id="TxtTransaccion_Activa"></div>
                                         </div>
+
                                         <div ng-show="Edicion>=1">
                                             <div class="dx-field">
                                                 <div class="dx-field-label">Precio Unitario</div>
@@ -100,8 +98,8 @@
                                         </div>
 
                                         <!--Campo formato para Happgi Plus y Happgi Lite-->
-                                        <div ng-show="Edicion>=1" style="margin-top: 10px">
-                                            <div class="dx-field" id="PnlFormatos">
+                                        <div ng-show="Edicion>=1">
+                                            <div id="PnlFormatos">
                                                 <div class="dx-field">
                                                     <div class="dx-field-label">Formato</div>
                                                     <div class="dx-field-value">
@@ -111,18 +109,12 @@
                                             </div>
 
                                             <div class="dx-field" id="PnlFormatosTXT">
-                                                <br />
 												<div class="dx-field-label">Formato</div>
                                                 <div class="dx-field-value">
                                                     <div id="TxtTransaccion_Formato"></div>
                                                 </div>
                                             </div>
-
                                         </div>
-
-
-
-                                        <br />
 
                                         <div class="dx-field">
                                             <div class="dx-field-label">Cuadre</div>
@@ -144,19 +136,17 @@
                                                 <div data-hgi-combo="TxtTransaccion_TipoDocElectronico"></div>
                                             </div>
                                         </div>
-
                                     </div>
 
-
-                                    <div class="col-md-4">
+                                    <div class="col-md-6">
                                         <label class="font-weight-semibold">Control</label>
-                                        <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
                                         <div class="dx-field">
                                             <div id="TxtTransaccion_ControlConsecutivo"></div>
                                         </div>
 
-                                        <div ng-show="Edicion>=1" style="margin-top:-2%">
+                                        <div ng-show="Edicion>=1">
 
                                             <div class="dx-field">
                                                 <div id="TxtTransaccion_ControlFecha"></div>
@@ -181,7 +171,6 @@
                                             <!--<div class="dx-field">
                                                 <div id="TxtTransaccion_ControlCambios"></div>
                                             </div>-->
-
                                         </div>
 
                                         <div class="dx-field">
@@ -209,21 +198,17 @@
                                         </div>-->
 
                                     </div>
-
                                 </div>
-
                             </div>
 
-                            <!--Documentos-->
+                            <!-- Pestaña Documentos-->
                             <div class="tab-pane p-0" id="tabs_transaccion_content_Documentos">
-
                                 <div class="row">
-
                                     <div class="col-md-2">
                                         <label class="font-weight-semibold">Campos Encabezado</label>
-                                        <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
-                                        <div ng-show="Edicion>=1" style="margin-top:-2%">
+                                        <div ng-show="Edicion>=1">
 
                                             <div class="dx-field">
                                                 <div id="TxtTransaccion_Sucursal"></div>
@@ -270,7 +255,7 @@
                                             <div id="TxtTransaccion_Doc_ManejaMoneda"></div>
                                         </div>
 
-                                        <div ng-show="Edicion>=1" style="margin-top:-2%">
+                                        <div ng-show="Edicion>=1">
 
                                             <!--<div class="dx-field">
                                                 <div id="TxtTransaccion_Doc_Pagos"></div>
@@ -286,8 +271,7 @@
                                             <div id="TxtTransaccion_Doc_Cpto_Doc_Adicional"></div>
                                         </div>
 
-
-                                        <div ng-show="Edicion>=1" style="margin-top:-2%">
+                                        <div ng-show="Edicion>=1">
 
                                             <div class="dx-field">
                                                 <div id="TxtTransaccion_Doc_Bodega"></div>
@@ -300,17 +284,13 @@
                                             <!--<div class="dx-field">
                                                 <div id="TxtTransaccion_Doc_Tipo_Evento"></div>
                                             </div>-->
-
-
                                         </div>
-
-
                                     </div>
 
                                     <div class="col-md-2">
                                         <label class="font-weight-semibold">Campos Detalle</label>
-                                        <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
-                                        <div ng-show="Edicion>=1" style="margin-top:-2%">
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                        <div ng-show="Edicion>=1">
 
                                             <div class="dx-field">
                                                 <div id="TxtTransaccion_Detalle_Sucursal"></div>
@@ -353,15 +333,17 @@
                                             </div>-->
 
                                         </div>
+
                                         <div class="dx-field">
                                             <div id="TxtTransaccion_Doc_Producto_Gratis"></div>
                                         </div>
+
                                         <hr>
                                     </div>
 
                                     <div class="col-md-5">
                                         <label class="font-weight-semibold">Tributarios</label>
-                                        <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
                                         <div class="dx-field">
                                             <div class="dx-field-label">IVA</div>
@@ -369,7 +351,6 @@
                                                 <div data-hgi-combo="TxtTransaccion_Doc_Tributarios_Iva"></div>
                                             </div>
                                         </div>
-
 
                                         <div class="dx-field">
                                             <div class="dx-field-label">Factura</div>
@@ -381,11 +362,12 @@
                                         <div class="dx-field">
                                             <div id="TxtTransaccion_Doc_IntIvaIncluido"></div>
                                         </div>
+
                                         <div class="dx-field">
                                             <div id="TxtTransaccion_Doc_IntManImpuesto1"></div>
                                         </div>
 
-                                        <div ng-show="Edicion>=1" style="margin-top:-2%">
+                                        <div ng-show="Edicion>=1">
 
                                             <div class="dx-field">
                                                 <div id="TxtTransaccion_Tribu_Actualiza_Iva_Incluido"></div>
@@ -403,16 +385,12 @@
                                             <div class="dx-field">
                                                 <div id="TxtTransaccion_Tribu_FormatoFecha_Corta_Larga"></div>
                                             </div>
-
-
                                         </div>
-
-
                                     </div>
 
                                     <div class="col-md-3">
                                         <label class="font-weight-semibold">Decimales</label>
-                                        <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
                                         <div class="dx-field">
                                             <div class="dx-field-label">Detalle</div>
@@ -436,21 +414,28 @@
                                         </div>
 
                                     </div>
-
                                 </div>
 
-                                <div class="row" style="margin-top:3%">
-
+                                <div class="row" style="margin-top: 2%">
                                     <div class="col-md-3">
                                         <label class="font-weight-semibold">Plazo</label>
-                                        <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
                                         <div id="TxtTransaccion_Doc_Plazo"></div>
                                     </div>
 
                                     <div class="col-md-3">
                                         <label class="font-weight-semibold">Margen</label>
-                                        <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
                                         <div id="TxtTransaccion_Doc_Margen"></div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div ng-show="Edicion>=1">
+                                            <div class="dx-field">
+                                                <div id="TxtTransaccion_Observacion_Tercero"></div>
+                                            </div>
+                                        </div>
+                                        <div style="height:100px; width: auto;" id="TxtTransaccion_Doc_Observaciones"></div>
                                     </div>
 
                                     <!--<div ng-show="Edicion>=1">
@@ -461,29 +446,15 @@
                                         </div>
                                     </div>-->
                                 </div>
-                                <div class="row" style="margin-top:3%">
-                                    <div class="col-md-6">
-                                        <div ng-show="Edicion>=1" style="margin-top:5%">
-                                            <div class="dx-field">
-                                                <div id="TxtTransaccion_Observacion_Tercero"></div>
-                                            </div>
-                                        </div>
-                                        <br />
-                                        <div style="height:100px; width:400px;" id="TxtTransaccion_Doc_Observaciones"></div>
-                                    </div>
-                                </div>
-
-
                             </div>
 
-                            <!--Cartera-->
+                            <!-- Pestaña Cartera -->
                             <div class="tab-pane p-0" id="tabs_transaccion_content_Cartera">
-
                                 <div class="row">
-                                    <div class="col-md-4">
-                                        <div ng-show="Edicion>=1" style="margin-top:5%">
+                                    <div class="col-md-3">
+                                        <div ng-show="Edicion>=1">
                                             <label class="font-weight-semibold">Cartera</label>
-                                            <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
                                             <div class="dx-field">
                                                 <div id="TxtTransaccion_Cartera_CuentaCobrar"></div>
@@ -500,15 +471,16 @@
                                             <!--<div class="dx-field">
                                                 <div id="TxtTransaccion_Cartera_CapturaCarteraOtroPeriodo"></div>
                                             </div>-->
+
                                             <div class="dx-field">
                                                 <div id="TxtTransaccion_Cartera_CarteraPredeterm"></div>
                                             </div>
 
-                                            <div id="TxtTransaccion_Cartera_TotalNeto"></div>
-                                            <br />
+                                            <div class="dx-field">
+                                                <div id="TxtTransaccion_Cartera_TotalNeto"></div>
+                                            </div>
 
-
-                                            <br />
+                                            <br /><br />
 
                                             <!--<div class="dx-field">
                                                 <div id="TxtTransaccion_Cartera_PermitePago"></div>
@@ -522,46 +494,19 @@
                                             </div>-->
 
                                         </div>
-
-                                        <label class="font-weight-semibold">Descuentos</label>
-                                        <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
-                                        <div class="dx-field">
-                                            <div class="dx-field-label">Maneja Descuento</div>
-                                            <div class="dx-field-value">
-                                                <div id="TxtTransaccion_Cartera_Maneja_Descuento"></div>
-                                            </div>
-                                        </div>
-
-                                        <div class="dx-field">
-                                            <div class="dx-field-label">Captura % Descuento</div>
-                                            <div class="dx-field-value">
-                                                <div id="TxtTransaccion_Cartera_Captura_Porcentaje_Descuento"></div>
-                                            </div>
-                                        </div>
-
-                                        <div class="dx-field">
-
-                                            <div id="TxtTransaccion_Cartera_Captura_Descuento"></div>
-
-                                        </div>
-
-                                        <div class="dx-field">
-                                            <div id="TxtTransaccion_Cartera"></div>
-                                        </div>
-
-
                                     </div>
+
                                     <div class="col-md-5">
-                                        <div ng-show="Edicion>=1" style="margin-top:5%">
+                                        <div ng-show="Edicion>=1">
                                             <label class="font-weight-semibold">Reglas</label>
-                                            <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
                                             <div class="row">
-                                                <div class="col-md-4">
+                                                <div class="col-md-6">
 
                                                     <div class="dx-field">
                                                         <div id="TxtTransaccion_Cartera_TotalManual"></div>
                                                     </div>
-                                                    <br />
+
                                                     <!--<div class="dx-field">
                                                         <div id="TxtTransaccion_Cartera_CapturaValorT"></div>
                                                     </div>
@@ -571,7 +516,8 @@
                                                     </div>-->
 
                                                 </div>
-                                                <div class="col-md-4">
+
+                                                <div class="col-md-6">
                                                     <!--<div class="dx-field">
                                                         <div id="TxtTransaccion_Cartera_Fletes"></div>
                                                     </div>
@@ -587,7 +533,7 @@
                                             </div>
 
                                             <div class="dx-field">
-                                                <div class="dx-field-label">Asume Cantidad</div>
+                                                <div class="dx-field-label">Asume cantidad</div>
                                                 <div class="dx-field-value">
                                                     <div id="TxtTransaccion_Cartera_AsumeCantidad"></div>
                                                 </div>
@@ -617,17 +563,38 @@
                                             </div>-->
 
                                         </div>
-
                                     </div>
+                                
+                                    <div class="col-md-4">
+                                        <label class="font-weight-semibold">Descuentos</label>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Maneja Descuento</div>
+                                            <div class="dx-field-value">
+                                                <div id="TxtTransaccion_Cartera_Maneja_Descuento"></div>
+                                            </div>
+                                        </div>
 
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Captura % Descuento</div>
+                                            <div class="dx-field-value">
+                                                <div id="TxtTransaccion_Cartera_Captura_Porcentaje_Descuento"></div>
+                                            </div>
+                                        </div>
 
+                                        <div class="dx-field">
+                                            <div id="TxtTransaccion_Cartera_Captura_Descuento"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div id="TxtTransaccion_Cartera"></div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
-                            <!-- Happgi plus tab Inventarios-->
-
+                            <!-- Happgi plus > Pestaña Inventarios -->
                             <div class="tab-pane p-0" id="tabs_transaccion_content_Inventarios">
-
                                 <div class="row">
 
                                     <div class="col-md-4">
@@ -646,16 +613,16 @@
                                             </div>
                                         </div>
 
-
+                                        <br>
 
                                         <div class="row">
                                             <div class="col-md-4">
                                                 <label class="font-weight-semibold">Control Existencias</label>
-                                                <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+                                                <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
                                                 <div id="TxtTransaccion_Control_Existencias"></div>
                                             </div>
+
                                             <div class="col-md-8">
-                                                <br />
                                                 <div class="dx-field">
                                                     <div id="TxtTransaccion_PermiteAjuste"></div>
                                                 </div>
@@ -674,16 +641,13 @@
                                                 <div class="dx-field">
                                                     <div id="TxtTransaccion_Regraba_Doc"></div>
                                                 </div>
-
                                             </div>
                                         </div>
-
-
                                     </div>
 
-                                    <div class="col-md-3">
+                                    <div class="col-md-4">
                                         <label class="font-weight-semibold">Costo</label>
-                                        <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
                                         <div class="dx-field">
                                             <div id="TxtTransaccion_MuestraCosto"></div>
@@ -698,31 +662,25 @@
                                         </div>-->
                                     </div>
 
-                                    <div class="col-md-2">
+                                    <div class="col-md-4">
                                         <label class="font-weight-semibold">Valida Costo</label>
-                                        <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
                                         <div id="TxtTransaccion_Valida_Costo"></div>
                                     </div>
-
-
                                 </div>
-
-
-
                             </div>
 
-                            <!-- Happgi plus tab Pedidos-->
-
+                            <!-- Happgi plus > Pestaña Pedidos -->
                             <div class="tab-pane p-0" id="tabs_transaccion_content_Pedidos">
-
                                 <div class="row">
-
-                                    <div class="col-md-4">
+                                    <div class="col-md-6">
                                         <div class="row">
-                                            <div class="col-md-4">
-                                                <div id="TxtTransaccion_ManejaPedido"></div>
+                                            <div class="col-md-3">
+                                                <div class="dx-field">
+                                                    <div id="TxtTransaccion_ManejaPedido"></div>
+                                                </div>
                                             </div>
-                                            <div class="col-md-8">
+                                            <div class="col-md-9" style="padding-left: 35px;">
                                                 <div class="dx-field">
                                                     <div class="dx-field-label">Transacción</div>
                                                     <div class="dx-field-value">
@@ -731,7 +689,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <br />
+
                                         <div class="dx-field">
                                             <div class="dx-field-label">Pedido</div>
                                             <div class="dx-field-value">
@@ -739,45 +697,40 @@
                                             </div>
                                         </div>
 
-
                                         <div class="dx-field">
                                             <div id="TxtTransaccion_GestionPedidos"></div>
                                         </div>
-
                                     </div>
 
-
-
-                                    <div class="col-md-4">
+                                    <div class="col-md-6">
 
                                         <label class="font-weight-semibold">Documento Auxiliar</label>
-                                        <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
-                                        <div class="row">
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
-                                            <div class="col-md-4">
+                                        <div class="row">
+                                            <div class="col-md-3">
                                                 <div class="dx-field">
                                                     <div id="TxtTransaccion_GeneraDocAux"></div>
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-4">
+                                            <div class="col-md-3">
                                                 <div class="dx-field">
                                                     <div id="TxtTransaccion_BodegaAux"></div>
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-4">
+                                            <div class="col-md-3">
                                                 <div class="dx-field">
                                                     <div id="TxtTransaccion_TerceroAux"></div>
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-4">
+                                            <div class="col-md-3">
                                                 <div class="dx-field">
                                                     <div id="TxtTransaccion_DocAuxCartera"></div>
                                                 </div>
                                             </div>
-
                                         </div>
 
                                         <div class="dx-field">
@@ -787,8 +740,7 @@
                                             </div>
                                         </div>
 
-
-                                        <div class="col-md-5">
+                                        <div class="dx-field">
                                             <div class="dx-field">
                                                 <div class="dx-field-label">Porcentaje</div>
                                                 <div class="dx-field-value">
@@ -798,24 +750,15 @@
                                         </div>
 
                                     </div>
-
-
-
-
-
-
                                 </div>
                             </div>
 
-
-
-                            <!--DIAN-->
+                            <!-- Pestaña DIAN -->
                             <div class="tab-pane p-0" id="tabs_transaccion_content_Dian">
-
 
                                 <div class="row">
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-6">
 
                                         <div class="dx-field">
                                             <div class="dx-field-label"># Resolución</div>
@@ -892,51 +835,50 @@
                                             <div class="dx-field-value">
                                                 <div data-hgi-combo="TxtTransaccion_Dian_Ambiente"></div>
                                             </div>
+                                        </div>
 
-                                            <div style="margin-bottom: 10px;" ng-show="Edicion>=1">
-                                                <div class="col-md-4">
+                                        <br>
 
-                                                    <div class="dx-field">
-                                                        <div id="TxtTransaccion_Dian_ControlRangos"></div>
-                                                    </div>
+                                        <div ng-show="Edicion>=1" class="row">
+                                            <div class="col-md-6">
 
-                                                    <div class="dx-field">
-                                                        <div id="TxtTransaccion_Dian_ManejaAnexos"></div>
-                                                    </div>
-
-                                                    <div class="dx-field">
-                                                        <div id="TxtTransaccion_Dian_EnviaEmailDependencia"></div>
-                                                    </div>
-                                                    <br />
+                                                <div class="dx-field">
+                                                    <div id="TxtTransaccion_Dian_ControlRangos"></div>
                                                 </div>
 
-                                                <div class="col-md-4">
-
-                                                    <div class="dx-field">
-                                                        <div id="TxtTransaccion_Dian_Mandatario"></div>
-                                                    </div>
-
-                                                    <div class="dx-field">
-                                                        <div id="TxtTransaccion_Dian_AgrupaDetalle"></div>
-                                                    </div>
-
-                                                    <div class="dx-field">
-                                                        <div id="TxtTransaccion_Cartera_FleteXCiudad"></div>
-                                                    </div>
-
+                                                <div class="dx-field">
+                                                    <div id="TxtTransaccion_Dian_ManejaAnexos"></div>
                                                 </div>
 
+                                                <div class="dx-field">
+                                                    <div id="TxtTransaccion_Dian_EnviaEmailDependencia"></div>
+                                                </div>
 
                                             </div>
 
+                                            <div class="col-md-6">
+
+                                                <div class="dx-field">
+                                                    <div id="TxtTransaccion_Dian_Mandatario"></div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div id="TxtTransaccion_Dian_AgrupaDetalle"></div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div id="TxtTransaccion_Cartera_FleteXCiudad"></div>
+                                                </div>
+
+                                            </div>
                                         </div>
 
                                     </div>
 
-                                    <div class="col-md-5">
+                                    <div class="col-md-6">
 
                                         <label class="font-weight-semibold">Doc Ref XML</label>
-                                        <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
                                         <div class="dx-field">
                                             <div class="dx-field-label">OrderReference</div>
@@ -944,7 +886,8 @@
                                                 <div data-hgi-combo="TxtTransaccion_Dian_OrderReference"></div>
                                             </div>
                                         </div>
-                                        <div ng-show="Edicion>=1" style="margin-top:5%">
+
+                                        <div ng-show="Edicion>=1">
                                             <div class="dx-field">
                                                 <div class="dx-field-label">DespatchDocumentReference</div>
                                                 <div class="dx-field-value">
@@ -973,7 +916,8 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="dropdown-divider mb-2" style="margin-top:3%; margin-bottom:3%"></div>
+                                        
+                                        <hr>
 
                                         <div class="dx-field">
                                             <div class="dx-field-label">ID SET DIAN</div>
@@ -988,7 +932,6 @@
                                                 <div id="TxtTransaccion_Dian_FormatoResolucion"></div>
                                             </div>
                                         </div>
-
 
                                         <div ng-show="Edicion==-1">
                                             <div class="dx-field">
@@ -1008,8 +951,7 @@
                                 </div>
                             </div>
 
-
-                            <!--Parámetros-->
+                            <!-- Pestaña Parámetros -->
                             <div class="tab-pane p-0" id="tabs_transaccion_content_Parametros">
 
                                 <div class="row">
@@ -1017,8 +959,11 @@
 
                                         <div class="row">
                                             <div class="col-md-4">
-                                                <div id="TxtTransaccion_Parametros_Referencia1"></div>
+                                                <div class="dx-field">
+                                                    <div id="TxtTransaccion_Parametros_Referencia1"></div>
+                                                </div>
                                             </div>
+
                                             <div class="col-md-4">
                                                 <div class="dx-field">
                                                     <div class="dx-field-value">
@@ -1026,11 +971,13 @@
                                                     </div>
                                                 </div>
                                             </div>
+
                                             <div class="col-md-4">
                                                 <div class="dx-field">
                                                     <div id="TxtTransaccion_Parametros_AlfaRef1"></div>
                                                 </div>
                                             </div>
+
                                             <!--<div class="col-md-4">
                                                 <div id="TxtTransaccion_Parametros_Referencia2"></div>
                                             </div>
@@ -1065,12 +1012,10 @@
                                         <!--<hr />-->
                                     </div>
                                     <div ng-show="Edicion>=1">
-                                        <div class="col-md-5">
-                                            <div class="col-md-4">
-                                                <div id="TxtTransaccion_Parametros_Fechas"></div>
-                                            </div>
+                                        <div class="dx-field">
+                                            <div id="TxtTransaccion_Parametros_Fechas"></div>
                                         </div>
-                                        <br />
+                                        
                                         <div class="dx-field">
                                             <div class="dx-field-label">Fecha 1</div>
                                             <div class="dx-field-value">
@@ -1150,15 +1095,15 @@
                                 </div>
                             </div>
 
+                            <!-- Pestaña Pagos -->
                             <div class="tab-pane p-0" id="tabs_transaccion_content_Pagos">
-
 
                                 <div class="row">
 
                                     <div class="col-md-4">
-                                        <div class="col-md-4">
+                                        <div class="dx-field">
                                             <label class="font-weight-semibold">Aplica A</label>
-                                            <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
                                             <div id="TxtTransaccion_Pagos_AplicaA"></div>
                                         </div>
                                         <br />
@@ -1212,13 +1157,17 @@
                                         <div class="dx-field">
 
                                             <label class="font-weight-semibold">Acción</label>
-                                            <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
                                             <div id="TxtTransaccion_Pagos_Accion"></div>
                                             <br />
+                                        </div>
 
+                                        <div class="dx-field">
                                             <div id="TxtTransaccion_Pagos_ReversaCartera"></div>
+                                        </div>
 
-                                            <div class="card-body" id="PnlComboTabla_ReservaCartera">
+                                        <div class="dx-field">
+                                            <!--<div class="card-body" id="PnlComboTabla_ReservaCartera">-->
                                                 <div class="dx-field">
                                                     <div class="dx-field-label">Concepto</div>
                                                     <div class="dx-field-value">
@@ -1232,7 +1181,7 @@
                                                         <div data-hgi-combo="TxtTransaccion_Pagos_TCarteraDife"></div>
                                                     </div>
                                                 </div>-->
-                                            </div>
+                                            <!--</div>-->
                                         </div>
 
                                         <!--<div class="dx-field">
@@ -1242,7 +1191,6 @@
                                             </div>
                                         </div>
 
-
                                         <div class="dx-field">
                                             <div class="dx-field-label">Doc. Ref. F9</div>
                                             <div class="dx-field-value">
@@ -1250,37 +1198,21 @@
                                             </div>
                                         </div>-->
 
-
                                     </div>
 
-                                    <div class="col-md-2">
-                                        <!--<div class="dx-field">
+                             <!--   <div class="col-md-2">
+                                        <div class="dx-field">
                                             <div id="TxtTransaccion_Pagos_Abrev"></div>
                                         </div>
                                         <div class="dx-field">
                                             <div id="TxtTransaccion_Pagos_FormaPago"></div>
-                                        </div>-->
-
-
-                                    </div>
-
-
-
-
+                                        </div>
+                                    </div> -->
                                 </div>
                             </div>
 
-
-
-
-
-
-
-
-                            <!--Impuestos-->
+                            <!-- Pestaña Impuestos -->
                             <div class="tab-pane p-0" id="tabs_transaccion_content_Impuestos">
-
-
                                 <div id="gridTransaccionesImpuestos"></div>
 
                                 <br />
@@ -1296,8 +1228,6 @@
                                 <div class="dx-field">
                                     <div id="TxtTransaccion_Impto_ReteCreeProducto"></div>
                                 </div>
-
-
                             </div>
 
                             <!--Opciones-->
@@ -1309,13 +1239,12 @@
 
                             </div>-->
 
+                            <!-- Pestaña Defecto -->
                             <div class="tab-pane p-0" id="tabs_transaccion_content_Defecto">
-
                                 <div class="row">
-
                                     <div class="col-md-6">
 
-                                        <div ng-show="Edicion>=1" style="margin-top:10px">
+                                        <div ng-show="Edicion>=1">
                                             <div class="dx-field">
                                                 <div class="dx-field-label">Tercero Def</div>
                                                 <div class="dx-field-value">
@@ -1385,11 +1314,7 @@
                                                     <div data-hgi-combo="TxtTransaccion_FPagoDef"></div>
                                                 </div>
                                             </div>
-
-
-                                            <br />
                                         </div>
-
 
                                         <div class="dx-field">
                                             <div class="dx-field-label">Concepto de documento adicional</div>
@@ -1402,13 +1327,10 @@
                             </div>
 
                         </div>
-
-
-
                     </div>
 
-
                     <div id="summary_transaccion"></div>
+
                     <!--Panel de botones-->
                     <div class="dx-field">
                         <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
@@ -1423,9 +1345,6 @@
                 <hr />
 
             </div>
-
-
         </div>
-
     </form>
 </div>
