@@ -623,7 +623,6 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 
 		if (datos_app.Notificacion)
 
-
 			SrvUsuarios.CambioModulo(datos_app.AplicacionCodigo).then(function (response) {
 
 				try {
@@ -633,6 +632,7 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 							if (response.Notificacion.Codigo == 7 || response.Notificacion.Codigo == 8) {
 								sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo)
 								SessionStorageToken(response);
+								sessionStorage.removeItem("TabsMenu");
 								sessionStorage.setItem("TipoAlerta", response.Notificacion.Codigo);
 								sessionStorage.setItem("CargaAlerta", 1);
 								sessionStorage.setItem("MensajeCargaAlerta", response.Notificacion.Mensaje);
@@ -898,9 +898,11 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 				}).then(function (result) {
 					if (result.value) {
 
-						$compile($rootScope.ListaTabsMenu('2310524', 'Cambio Periodo', 'CambioPeriodo', false))($scope);
+						$rootScope.ListaTabsMenu('2310524', 'Cambio Periodo', 'CambioPeriodo', false);
 
-						
+						if (!$scope.$$phase)
+							$scope.$apply();
+
 					}
 				});
 

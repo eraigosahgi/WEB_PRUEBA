@@ -203,8 +203,6 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 			try {
 				if (data != null) {
 
-
-
 					if (data.JwtToken != null && data.JwtToken != "") {
 						SessionStorageToken(data);
 						//Actualiza el periodo en el MasterPage
@@ -218,9 +216,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 							lista_validaciones_inventario = datos;
 							LoadSwalMensajeValidaciones(lista_validaciones_inventario[index_validaciones_inventario]["Mensaje"]);
 
-						} else {
-							cerrarModal('modal_CambioPeriodo');
-
+						} else {							
 							swal.fire({
 								type: 'success',
 								title: 'Notificación',
