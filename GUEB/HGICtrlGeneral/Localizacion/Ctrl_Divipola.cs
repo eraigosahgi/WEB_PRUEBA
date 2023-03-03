@@ -1,4 +1,7 @@
-﻿using HGIData.ControllerSql;
+﻿using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -33,12 +36,39 @@ namespace HGICtrlGeneral.Localizacion
 			}
 		}
 
-		/// <summary>
-		/// 
-		/// </summary>
-		/// <param name="StrIdCodigo"></param>
-		/// <returns></returns>
-		public TblDivipola Consultar(string StrIdCodigo)
+        /// <summary>
+        /// Obtiene la lista de Divisiones Politicas con/sin paginación para DevExpress.
+        /// </summary>
+        /// <returns></returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblDivipola, loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="StrIdCodigo"></param>
+        /// <returns></returns>
+        public TblDivipola Consultar(string StrIdCodigo)
 		{
 			try
 			{

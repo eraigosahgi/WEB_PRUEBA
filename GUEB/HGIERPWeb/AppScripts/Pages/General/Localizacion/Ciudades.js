@@ -199,7 +199,7 @@ app.controller('ConsultaCiudadesController', function ConsultaCiudadesController
 
 
 //Controlador de gestión de la Ciudad
-app.controller('GestionCiudadesController', function GestionCiudadesController($scope, $rootScope, $location, SrvComboTabla, SrvCiudades) {
+app.controller('GestionCiudadesController', function GestionCiudadesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvCiudades) {
 
 	var Datos_Ciudad_StrIdCiudad = "",
 		Datos_Ciudad_StrDescripcion = "",
@@ -210,17 +210,17 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 		Datos_Ciudad_StrPais = "",
 		Datos_Ciudad_StrZona = "";
 
-
 	var ValidarGestionCiudades = "ValidarGestionCiudades";
 	$("#summary_Ciudades").dxValidationSummary({ validationGroup: ValidarGestionCiudades });
 
+    // ID Ciudad
 	$("#txtCiudad_Id").dxTextBox({
 		tabIndex: 23101330,
 		accessKey: "StrIdCiudad",
 		onValueChanged: function (data) {
 			Datos_Ciudad_StrIdCiudad = data.value;
-		}		, onFocusOut: function (data) {
-
+		},
+		onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenCiudades, "StrIdCiudad", "StrDescripcion", data.component._changedValue);
 			}
@@ -238,6 +238,7 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 		}]
 	});
 
+    // Descripción
 	$("#txtCiudad_Descripcion").dxTextBox({
 		tabIndex: 23101331,
 		name: "controltxtCiudad_Descripcion",
@@ -257,32 +258,38 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 		}]
 	});
 
-	SrvComboTabla.ObtenerFiltro({
+    // Zonas
+    SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'Zonas',
 		Titulo: 'Zonas',
-		urlapi: '/api/Zonas/Consultar?valida_permiso=false',
+		urlapi: '/api/Zonas/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101332,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdZona",
+		Campo_Descripcion: "StrDescripcion",
 	}).then(function (Datos) {
 		$scope.txtCiudad_Zonas = Datos;
 	});
 
-
-	SrvComboTabla.ObtenerFiltro({
+    // Ciudad
+    SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'CiudadDane',
 		Titulo: 'Ciudad Dane',
-		urlapi: '/api/Ciudades/ConsultarDivisionesPoliticas/',
+		urlapi: '/api/Ciudades/ConsultarDivisionesPoliticasNew/',
 		ValidarVacio: true,
 		index: 23101333,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdCodigo",
+		Campo_Descripcion: "StrDescripcion",
 		Nombre_Function: "CargarInfoDane();",
 	}).then(function (Datos) {
 		$scope.txtCiudad_Dane_Ciudad = Datos;
 	});
 
+    // Código Dane
 	$("#txtCiudad_Dane_Codigo").dxTextBox({
 		tabIndex: 23101334,
 		onValueChanged: function (data) {
@@ -290,18 +297,22 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 		}
 	});
 
-	SrvComboTabla.ObtenerFiltro({
+    // Departamento
+    SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'DepartamentoDane',
 		Titulo: 'Departamento',
-		urlapi: 'api/Ciudades/ConsultarDepartamentos',
+		urlapi: 'api/Ciudades/ConsultarDepartamentosNew',
 		ValidarVacio: true,
 		index: opcion_permiso + 1007,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdCodigo",
+		Campo_Descripcion: "StrDescripcion",
 	}).then(function (Datos) {
 		$scope.txtCiudad_Dane_Departamento = Datos;
 	});
 
+    // País
 	$("#txtCiudad_Dane_Pais").dxTextBox({
 		tabIndex: 23101335,
 		onValueChanged: function (data) {
@@ -309,19 +320,20 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 		}
 	});
 
-
-	SrvComboTabla.ObtenerFiltro({
+    // País Dane
+    SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'PaisIsoDane',
 		Titulo: 'País Dane',
-		urlapi: '/api/FEListasApi/Consultar?codigo_lista=3',
+		urlapi: '/api/FEListasApi/ConsultarListaNew?codigo_lista=3',
 		ValidarVacio: true,
 		index: 23101336,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "CodigoItem",
+		Campo_Descripcion: "DescripcionItem",
 	}).then(function (Datos) {
 		$scope.txtCiudad_Dane_PaisIso = Datos;
 	});
-
 
 	//Botón guardar
 	$("#BtnGuardarCiudad").dxButton({

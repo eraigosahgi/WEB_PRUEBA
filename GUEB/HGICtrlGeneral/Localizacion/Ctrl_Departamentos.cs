@@ -1,4 +1,7 @@
-﻿using HGIData.ControllerSql;
+﻿using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -36,12 +39,39 @@ namespace HGICtrlGeneral.Localizacion
 			}
 		}
 
-		/// <summary>
-		/// Obtiene la información del departamento
-		/// </summary>
-		/// <param name="StrIdCodigo"></param>
-		/// <returns></returns>
-		public TblDepartamento Consultar(string StrIdCodigo)
+        /// <summary>
+        /// Obtiene la lista de Departamentos con/sin paginación para DevExpress.
+        /// </summary>
+        /// <returns></returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblDepartamento, loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Obtiene la información del departamento
+        /// </summary>
+        /// <param name="StrIdCodigo"></param>
+        /// <returns></returns>
+        public TblDepartamento Consultar(string StrIdCodigo)
 		{
 			try
 			{

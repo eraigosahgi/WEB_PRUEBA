@@ -19,7 +19,6 @@ namespace HGIWebApi.ApiControllers
 	{
 		private string CodigoOpcion = CodigosPermisos.Ciudades;
 
-
 		#region ActualizarPermisoAplicacion
 		/// <summary>
 		/// actualiza el permiso según la aplicación actual del Token
@@ -353,7 +352,54 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
-		[JwtAuthentication]
+        /// <summary>
+        /// Método para obtener la lista de Ciudades con Divisiones Políticas con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Ciudades/ConsultarDivisionesPoliticasNew")]
+        public HttpResponseMessage ConsultarDivisionesPoliticas(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Divipola _objeto = new Ctrl_Divipola(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Ciudades con Divisiones Políticas sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Ciudades/ConsultarDivisionesPoliticasNew")]
+        public HttpResponseMessage ConsultarDivisionesPoliticas(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_Divipola _objeto = new Ctrl_Divipola(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Ciudades/ConsultarDepartamentos")]
 		public HttpResponseMessage ConsultarDepartamentos()
@@ -387,7 +433,53 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
-		[JwtAuthentication]
+        /// <summary>
+        /// Método para obtener la lista de Departamentos con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Ciudades/ConsultarDepartamentosNew")]
+        public HttpResponseMessage ConsultarDepartamentos(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Departamentos _objeto = new Ctrl_Departamentos(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Departamentos sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Ciudades/ConsultarDepartamentosNew")]
+        public HttpResponseMessage ConsultarDepartamentos(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_Departamentos _objeto = new Ctrl_Departamentos(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Ciudades/ConsultarDivipolaPorCodigo")]
 		public HttpResponseMessage ConsultarDivipolaPorCodigo(string codigo_ciudad)
