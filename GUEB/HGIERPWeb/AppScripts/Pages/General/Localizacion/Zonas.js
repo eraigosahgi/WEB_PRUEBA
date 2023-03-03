@@ -162,7 +162,7 @@ app.controller('ConsultaZonasController', function ConsultaZonasController($scop
                 	}
                 },
                 {
-                	caption: "CÓdigo",
+                	caption: "Código",
                 	dataField: "StrIdZona",
                 	dataType: "string",
                 	width: "20%",

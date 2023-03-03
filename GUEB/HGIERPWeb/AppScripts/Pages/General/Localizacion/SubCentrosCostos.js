@@ -161,7 +161,7 @@ app.controller('ConsultaSubCentrosCostosController', function ConsultaSubCentros
                 	}
                 },
                 {
-                	caption: "CÓdigo",
+                    caption: "Código",
                 	dataField: "StrIdSubCCosto",
                 	dataType: "string",
                 	width: "50%",
