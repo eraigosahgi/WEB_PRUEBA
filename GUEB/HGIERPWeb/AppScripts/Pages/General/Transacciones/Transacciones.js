@@ -5041,7 +5041,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //$("#TxtTransaccion_Pagos_Abrev").dxCheckBox({ value: data.StrPagoAbr });
             //$("#TxtTransaccion_Pagos_FormaPago").dxCheckBox({ value: data.IntFormaPagoCap });
 
-
             // Pestaña Defecto
             Set_TerceroDef((data.StrTerceroDef == 0) ? "0" : data.StrTerceroDef);
             //Set_ClaseDef(data.StrClaseDef);
@@ -5052,9 +5051,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Set_CentroCostoDef((data.StrCCostoDef == 0) ? "0" : data.StrCCostoDef);
             Set_SubCentroCostoDef((data.StrSubCCostoDef == 0) ? "0" : data.StrSubCCostoDef);
             Set_TransaccionDef((data.StrTransaccionDef == 0) ? "0" : data.StrTransaccionDef);
-            Set_FPagoDef((data.StrFormaDePagoDef == 0) ? "0" : parseInt(data.StrFormaDePagoDef));
+            Set_FPagoDef((data.StrFormaDePagoDef == null) ? 0 : parseInt(data.StrFormaDePagoDef));
         }
-
 
         $("#TxtTransaccion_Doc_Formato_Factura").dxNumberBox({
             value: data.IntFormatoFactura
