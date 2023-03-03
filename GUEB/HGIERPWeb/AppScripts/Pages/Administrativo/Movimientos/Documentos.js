@@ -1763,7 +1763,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	// Cargar lista Conceptos documento adicional
 	//var listaLookupCptoDocAdicional = CargarListaLookup("api/ConceptosDocAdicionalDIAN/Consultar", "Documento_Cpto_Doc_Adicional", "Conceptos documento adicional", "Codigo", "Descripcion", 11);
-	var listaLookupCptoDocAdicional = CargarListaLookup("api/ConceptosDocAdicionalDIAN/ObtenerLista", "Documento_Cpto_Doc_Adicional", "Conceptos documento adicional", "StrIdCodigo", "StrDescripcion", 11);
+	var listaLookupCptoDocAdicional = CargarListaLookup("api/ConceptosDocAdicionalDIAN/ConsultarNew", "Documento_Cpto_Doc_Adicional", "Conceptos documento adicional", "StrIdCodigo", "StrDescripcion", 11);
 	var listaDocumentoCptoDocAdicional = $("#Documento_Cpto_Doc_Adicional").dxLookup({
 		tabIndex: 11,
 		onValueChanged: function (e) {
@@ -4550,8 +4550,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				popup: {
 					title: 'Detalles del archivo anexo',
 					showTitle: true,
-					width: 850,
-					height: 390,
+					width: 750,
+					height: 300,
 				},
 				useIcons: true,
 				texts: {
