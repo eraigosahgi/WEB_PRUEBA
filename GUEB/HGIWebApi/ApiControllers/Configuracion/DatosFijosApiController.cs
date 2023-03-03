@@ -1023,7 +1023,73 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-		[JwtAuthentication]
+        /// <summary>
+        /// Método para obtener la lista de Formas de Pago con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarFormaPagoNew")]
+        public HttpResponseMessage ConsultarFormaPago(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> formaPago = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(FormaPago)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<FormaPago>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    formaPago.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, formaPago);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Formas de Pago sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarFormaPagoNew")]
+        public HttpResponseMessage ConsultarFormaPago(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> formaPago = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(FormaPago)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<FormaPago>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    formaPago.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, formaPago);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarFormaPagoPColombia")]
 		public HttpResponseMessage ConsultarFormaPagoPColombia()
@@ -1057,7 +1123,73 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-		[JwtAuthentication]
+        /// <summary>
+        /// Método para obtener la lista de Formas de Pago Puntos Colombia con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarFormaPagoPColombiaNew")]
+        public HttpResponseMessage ConsultarFormaPagoPColombia(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> formaPagoPC = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(FormaPagoPColombia)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<FormaPagoPColombia>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    formaPagoPC.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, formaPagoPC);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Formas de Pago Puntos Colombia sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarFormaPagoPColombiaNew")]
+        public HttpResponseMessage ConsultarFormaPagoPColombia(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> formaPagoPC = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(FormaPagoPColombia)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<FormaPagoPColombia>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    formaPagoPC.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, formaPagoPC);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ManejaDescuento")]
 		public HttpResponseMessage ManejaDescuento()
