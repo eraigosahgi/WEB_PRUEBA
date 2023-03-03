@@ -33,6 +33,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="ConexionDatosHGInet">
+      <HintPath>..\Documentacion\Librerias\ConexionDatosHGInet.dll</HintPath>
+    </Reference>
     <Reference Include="DevExpress.Printing.v18.2.Core, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DevExtreme.AspNet.Data, Version=2.8.6.0, Culture=neutral, PublicKeyToken=982f5dab1439d0f7, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -50,9 +53,12 @@
       <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="FworkHgi, Version=2022.2.1.1, Culture=neutral, processorArchitecture=x86">
+    <Reference Include="FworkHgi, Version=2023.1.1.1, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\FworkHgi.dll</HintPath>
+    </Reference>
+    <Reference Include="HgiCrmPuntos">
+      <HintPath>..\Documentacion\Librerias\HgiCrmPuntos.dll</HintPath>
     </Reference>
     <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>

@@ -507,8 +507,11 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index) {
 		showClearButton: true,
 		onClosed: function (e) {
 			////setTimeout(function () {
-				envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
+			envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
 			//}, 300);
+		},
+		onValueChanged: function (e) {
+			window["txt_hgi_" + Nombre] = e.value;
 		},
 		fieldTemplate: function (datos) {
 			try {
