@@ -170,7 +170,7 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
 
                 {
                     dataField: "StrIdGrupo",
-                    caption: "Codigo",
+                    caption: "Código",
                     dataType: "string",
                     width: "20%",
                 },

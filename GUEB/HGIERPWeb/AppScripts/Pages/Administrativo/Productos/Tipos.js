@@ -161,7 +161,7 @@ app.controller('ConsultaTiposController', function ConsultaTiposController($scop
                 	}
                 },
                 {
-                	caption: "CÓdigo",
+                	caption: "Código",
                 	dataField: "StrIdTipo",
                 	dataType: "string",
                 	width: "20%",
