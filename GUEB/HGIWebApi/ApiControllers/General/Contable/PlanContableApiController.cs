@@ -1,4 +1,6 @@
-﻿using DevExtreme.AspNet.Mvc;
+﻿using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
 using HGICtrlGeneral.Contable;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
@@ -117,7 +119,61 @@ namespace HGIWebApi.ApiControllers.General.Contable
 			}
 		}
 
-		[JwtAuthentication]
+        /// <summary>
+        /// Método para obtener la lista de Planes Contable (PCGA) con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/PlanContable/ConsultarPCGANew")]
+        public HttpResponseMessage ConsultarPCGA(DataSourceLoadOptions loadOptions, int skip, int take, bool cuenta_movimiento, bool valida_permiso = false)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_PlanContable _planContable = new Ctrl_PlanContable(auth);
+                List<PlanContable> plan = _planContable.Consultar(ModoCon.PCGA.GetHashCode(), cuenta_movimiento);
+
+                var resultado = Obtener(loadOptions, plan);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Planes Contable (PCGA) sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/PlanContable/ConsultarPCGANew")]
+        public HttpResponseMessage ConsultarPCGA(DataSourceLoadOptions loadOptions, bool cuenta_movimiento)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_PlanContable _planContable = new Ctrl_PlanContable(auth);
+                List<PlanContable> plan = _planContable.Consultar(ModoCon.PCGA.GetHashCode(), cuenta_movimiento);
+
+                var resultado = Obtener(loadOptions, plan);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/PlanContable/ConsultarNIIF")]
 		public HttpResponseMessage ConsultarNIIF(bool cuenta_movimiento = false, bool valida_permiso = true)
@@ -194,8 +250,62 @@ namespace HGIWebApi.ApiControllers.General.Contable
 			}
 		}
 
-		// GET: api/PlanContable
-		[JwtAuthentication]
+        /// <summary>
+        /// Método para obtener la lista de Planes Contable (NIIF) con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/PlanContable/ConsultarNIIFNew")]
+        public HttpResponseMessage ConsultarNIIF(DataSourceLoadOptions loadOptions, int skip, int take, bool cuenta_movimiento, bool valida_permiso = false)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_PlanContable _planContable = new Ctrl_PlanContable(auth);
+                List<PlanContable> plan = _planContable.Consultar(ModoCon.NIIF.GetHashCode(), cuenta_movimiento);
+
+                var resultado = Obtener(loadOptions, plan);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Planes Contable (NIIF) sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/PlanContable/ConsultarNIIFNew")]
+        public HttpResponseMessage ConsultarNIIF(DataSourceLoadOptions loadOptions, bool cuenta_movimiento)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_PlanContable _planContable = new Ctrl_PlanContable(auth);
+                List<PlanContable> plan = _planContable.Consultar(ModoCon.NIIF.GetHashCode(), cuenta_movimiento);
+
+                var resultado = Obtener(loadOptions, plan);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        // GET: api/PlanContable
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/PlanContable/Consultar")]
 		public HttpResponseMessage Consultar(bool cuenta_movimiento = false, bool valida_permiso = true)
@@ -465,6 +575,33 @@ namespace HGIWebApi.ApiControllers.General.Contable
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+
+        /// <summary>
+        /// Método que permite obtener datos de servicios externos y usarlos en la lista filtrable de DevExpress.
+        /// </summary>
+        /// <returns></returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, List<PlanContable> datos)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+
+                try
+                {
+                    resultado = DataSourceLoader.Load(datos, loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
         #endregion
 
         #region Insertar

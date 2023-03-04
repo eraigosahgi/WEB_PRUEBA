@@ -113,7 +113,7 @@ namespace HGICtrlGeneral.Contable
 		}
 
         /// <summary>
-		/// Consulta Generica por devexpress de filtros y paginacion
+		/// Obtiene la lista de Cuentas PCGA para DevExpress.
 		/// </summary>
 		/// <param name="loadOptions"></param>
 		/// <returns></returns>

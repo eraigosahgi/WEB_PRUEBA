@@ -250,7 +250,7 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
 });
 
 //Controlador de gestión del ConceptosPago
-app.controller('GestionConceptosPagoController', function GestionConceptosPagoController($scope, $rootScope, $location, SrvConceptosPago, SrvComboTabla, SrvDatosFijos) {
+app.controller('GestionConceptosPagoController', function GestionConceptosPagoController($scope, $rootScope, $location, SrvConceptosPago, SrvComboTabla, SrvListaGenerica, SrvDatosFijos) {
 	var
         Datos_ConceptoPago_StrIdConceptoPago = "",
         Datos_ConceptoPago_StrDescripcion = "",
@@ -294,7 +294,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		}]
 	});
 
-
+    // Descripción
 	$("#txtConceptoPago_Descripcion").dxTextBox({
 		tabIndex: 23101441,
 		//index: 101431001,
@@ -315,7 +315,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		}]
 	});
 
-
+    // Tipo
 	SrvDatosFijos.ConsultarTipoConceptoPago().then(function (Datos) {
 		Datos_ConceptoPago_IntTipoConcepto = Datos;
 		$("#txtConceptoPago_Tipo").dxSelectBox({
@@ -328,13 +328,11 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 			searchEnabled: true,
 			onValueChanged: function (data) {
 				Datos_ConceptoPago_IntTipoConcepto = data.value;
-
 			}
 		});
-
 	});
 
-
+    // Valor
 	$("#txtConceptoPago_Valor").dxNumberBox({
 		tabIndex: 23101443,
 		//index: 101431003,
@@ -350,27 +348,33 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		}
 	});
 
-	SrvComboTabla.ObtenerFiltro({
+    // Cuenta PCGA
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Cuenta PCGA",
 		Nombre: 'txtMaestroConceptosPago_CuentaPCGA',
-		urlapi: '/api/PlanContable/ConsultarPCGA?cuenta_movimiento=true&valida_permiso=false',
+		urlapi: '/api/PlanContable/ConsultarPCGANew?cuenta_movimiento=true&valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101444,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "IdCuenta",
+		Campo_Descripcion: "Descripcion",
 		Grupo_Validacion: "ValidarGestionConceptosPago"
 	}).then(function (Datos) {
 		$scope.txtMaestroConceptosPago_CuentaPCGA = Datos;
 	});
 
-	SrvComboTabla.ObtenerFiltro({
+    // Cuenta NIIF
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Cuenta NIIF",
 		Nombre: 'txtMaestroConceptosPago_CuentaNIIF',
-		urlapi: '/api/PlanContable/ConsultarNIIF?cuenta_movimiento=true&valida_permiso=false',
+		urlapi: '/api/PlanContable/ConsultarNIIFNew?cuenta_movimiento=true&valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101445,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "IdCuenta",
+		Campo_Descripcion: "Descripcion",
 		Grupo_Validacion: "ValidarGestionConceptosPago"
 	}).then(function (Datos) {
 		$scope.txtMaestroConceptosPago_CuentaNIIF = Datos;
@@ -414,9 +418,6 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 			Datos_ConceptoPago_IntValidasaldocartera = data.value;
 		}
 	});
-
-
-
 
 	$("#txtConceptoPago_Comision").dxRadioGroup({
 		tabIndex: 23101449,
@@ -463,7 +464,6 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 			});
 		}
 	});
-
 
 	//Botón guardar
 	$("#BtnActualizarConceptosPago").dxButton({
