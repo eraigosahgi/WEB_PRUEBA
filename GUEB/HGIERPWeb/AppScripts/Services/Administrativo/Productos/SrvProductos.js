@@ -4,6 +4,15 @@
 })
 .service('SrvProductos', function ($http, $location, $q) {
 
+	//Metodos para obtener permisos del usuario autenticado
+	this.ObtenerPermisos = function () {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ObtenerPermisos').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
 	//Obtener 
 	this.ObtenerPorId = function (codigo_producto) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarPorId?codigo_producto=' + codigo_producto).then(function (response) {

@@ -1,4 +1,5 @@
-﻿using HGICtrlAdministrativo.Informes;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlAdministrativo.Informes;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlAdministrativo.Movimientos.Herramientas;
 using HGICtrlAdministrativo.Productos;
@@ -676,6 +677,75 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+
+		/// <summary>
+		/// Metodos para obtener listas
+		/// </summary>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Productos/Obtener")]
+		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+		{
+			try
+			{				
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_Productos _objeto = new Ctrl_Productos(auth);
+
+				var resultado = _objeto.Obtener(loadOptions);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Productos/Obtener")]
+		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+		{
+			try
+			{			
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_Productos _objeto = new Ctrl_Productos(auth);
+
+				var resultado = _objeto.Obtener(loadOptions);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Productos/ObtenerPermisos")]
+		public HttpResponseMessage ObtenerPermisos()
+		{
+			try
+			{
+				
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				Ctrl_Permisos ctrl = new Ctrl_Permisos(auth);
+
+				var resultado = ctrl.ConsultarPorUsuario(auth.App_Usuario, CodigoOpcion);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
 			}
 		}
 

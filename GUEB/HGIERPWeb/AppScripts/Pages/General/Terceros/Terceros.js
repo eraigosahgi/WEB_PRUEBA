@@ -73,7 +73,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 
 
 	SrvTerceros.ObtenerPermisos().then(function (permisos) {
-		console.log(permisos);
+		
 		Permisos_Usuario = permisos[0];
 		if (Permisos_Usuario.Activado) {
 			SrvCiudades.Obtener(false).then(function (ciudades) {

@@ -505,10 +505,8 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index) {
 		useNativeScrolling: true,
 		cancelButtonText: "Cancelar",
 		showClearButton: true,
-		onClosed: function (e) {
-			////setTimeout(function () {
-			envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
-			//}, 300);
+		onClosed: function (e) {			
+			envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);			
 		},
 		onValueChanged: function (e) {
 			window["txt_hgi_" + Nombre] = e.value;

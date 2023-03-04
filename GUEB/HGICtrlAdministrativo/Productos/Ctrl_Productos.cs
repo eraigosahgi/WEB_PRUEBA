@@ -21,6 +21,9 @@ using static HGICtrlAdministrativo.Ecommerce.Ctrl_EcommerceDoc;
 using System.Text.RegularExpressions;
 using HGICtrlGeneral.ImpuestosUnidades;
 using System.Net;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using DevExtreme.AspNet.Data;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -122,6 +125,31 @@ namespace HGICtrlAdministrativo.Productos
 
 
 		#region Consultar
+
+
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				LoadResult resultado = new LoadResult();
+				context.Configuration.LazyLoadingEnabled = false;
+				try
+				{
+					resultado = DataSourceLoader.Load(context.TblProductos, loadOptions);
+					
+					return resultado;
+				}
+				catch (Exception ex)
+				{
+					throw new ApplicationException(ex.Message);
+				}
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
 
 		/// <summary>
 		/// Obtiene todos los datos
