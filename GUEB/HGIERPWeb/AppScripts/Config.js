@@ -172,7 +172,7 @@ function abrirModalComboTabla(ventana) {
 	$('#' + ventana + '').removeAttr('style');
 	$('#' + ventana + '').attr("style", "display:block; padding-right: 17px;");
 	$('#' + ventana + '').addClass("modal fade in show");
-	$('#panelfondoComboTabla').addClass("modal-backdrop fade in");
+	//$('#panelfondoComboTabla').addClass("modal-backdrop fade in");
 }
 
 //Cierra ventanas modal

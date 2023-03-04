@@ -75,7 +75,7 @@ var AppSrvComboTabla = angular.module('AppSrvComboTabla', ['dx'])
 		var mensaje_corto = (Campo_es_Filtro) ? "*" : (data.Mensaje_Validacion == undefined) ? "Debe indicar " + Titulo : data.Mensaje_Validacion;
 
 		//Se agrega alto de pantalla para que la ventana modal, no pueda ser mas grande que el alto de la pantalla del navegador.
-		var alto_pantalla = $(window).height() - 150;
+		var alto_pantalla = $(window).height() - 200;
 
 
 		//Html de vista modal        		
