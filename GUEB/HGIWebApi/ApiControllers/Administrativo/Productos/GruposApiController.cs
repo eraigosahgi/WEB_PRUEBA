@@ -1,4 +1,5 @@
-﻿using HGICtrlAdministrativo.Productos;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlAdministrativo.Productos;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -273,7 +274,55 @@ namespace HGIWebApi.ApiControllers.Administrativo.Grupos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
         }
-        #endregion
 
-    }
+
+		/// <summary>
+		/// Metodos para obtener listas
+		/// </summary>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Grupos/Obtener")]
+		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_ProductosGrupos _productoGrupos = new Ctrl_ProductosGrupos(auth);
+
+				var resultado = _productoGrupos.Obtener(loadOptions);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Grupos/Obtener")]
+		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_ProductosGrupos _productoGrupos = new Ctrl_ProductosGrupos(auth);
+
+				var resultado = _productoGrupos.Obtener(loadOptions);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+		#endregion
+
+	}
 }

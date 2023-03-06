@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -18,6 +19,48 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 		private string CodigoOpcion = CodigosPermisos.TarifasdeImpuesto1;
 
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/TarifasImpto1/ObtenerLista")]
+		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1 _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1(auth);
+
+				var resultado = _objeto.Obtener(loadOptions);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/TarifasImpto1/ObtenerLista")]
+		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1 _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1(auth);
+
+				var resultado = _objeto.Obtener(loadOptions);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
 		// GET
 		[JwtAuthentication]

@@ -1,4 +1,7 @@
-﻿using HGICtrlUtilidades;
+﻿using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
@@ -130,15 +133,38 @@ namespace HGICtrlAdministrativo.Productos
             return objeto_retorno;
         }
 
-        #endregion Eliminar
+		#endregion Eliminar
 
-        #region Consultar
+		#region Consultar
 
-        /// <summary>
-        /// Obtiene todos los datos
-        /// </summary>
-        /// <returns>objetos</returns>
-        public List<TblTipos> Consultar()
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				LoadResult resultado = new LoadResult();
+				context.Configuration.LazyLoadingEnabled = false;
+				try
+				{
+					resultado = DataSourceLoader.Load(context.TblTipos, loadOptions);
+
+					return resultado;
+				}
+				catch (Exception ex)
+				{
+					throw new ApplicationException(ex.Message);
+				}
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public List<TblTipos> Consultar()
         {
             var datos = (from item in context.TblTipos
                          select item).ToList();

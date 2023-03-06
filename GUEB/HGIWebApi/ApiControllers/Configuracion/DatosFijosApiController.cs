@@ -753,14 +753,14 @@ namespace HGIWebApi.ApiControllers.Configuracion
             }
         }
 
-        [JwtAuthentication]
+		[JwtAuthentication]
 		[HttpGet]
-		[Route("api/DatosFijos/AIU")]
-		public HttpResponseMessage ConsultarAIU()
+		[Route("api/DatosFijos/AIUNew")]
+		public HttpResponseMessage AIUNew(DataSourceLoadOptions loadOptions, int skip, int take)
 		{
 			try
 			{
-				List<ObjDatosFijos> resultado = new List<ObjDatosFijos>();
+				List<ObjDatosFijos> AIU = new List<ObjDatosFijos>();
 				ObjDatosFijos item = new ObjDatosFijos();
 
 				foreach (var value in Enum.GetValues(typeof(AIU)))
@@ -769,11 +769,47 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					item = new ObjDatosFijos();
 					item.Codigo = datos_enum[0].ToString();//value.ToString();//
 					item.Descripcion = datos_enum[1].ToString();
-					resultado.Add(item);
+					AIU.Add(item);
 				}
+
+				var resultado = Obtener(loadOptions, AIU);
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/AIU")]
+		public HttpResponseMessage ConsultarAIU()
+		{
+			try
+			{
+				List<ObjDatosFijos> AIU = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
+
+				foreach (var value in Enum.GetValues(typeof(AIU)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<AIU>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();//value.ToString();//
+					item.Descripcion = datos_enum[1].ToString();
+					AIU.Add(item);
+				}				
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, AIU);
 			}
 			catch (ExcepcionHgi e)
 			{

@@ -35,6 +35,20 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 
 	SrvProductos.ObtenerPermisos().then(function (permisos) {
 		Permisos_Usuario = permisos[0];
+
+		var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+		if (lista_modulos != undefined || lista_modulos != null) {
+
+			for (var i = 0; i < lista_modulos.length; i++) {
+				if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
+					$rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
+					break;
+				}
+			}
+
+		}
+		
+		$rootScope.ValidaEdicionAplicativoProducto($rootScope.Edicion);
 		if (Permisos_Usuario.Activado) {
 			//Cargar Grid
 			$("#gridProductos").dxDataGrid({
@@ -300,15 +314,15 @@ app.controller('GestionProductosController', function GestionProductosController
 					CargarUnidades(23101157);
 					Actualiza_TabIndex_TarifaIva(23101158);
 					Actualiza_TabIndex_TarifasRteFte(23101159);
-					CargarMonedas(231011510);
-					CargarProveedor(231011511);
-					Actualiza_TabIndex_TarifaImpto1(231011512);
-					$("#txtMaestroProductos_EAN").dxTextBox({ tabIndex: 231011513 });
-					CargarProductoPrincipal(231011516);
-					$("#txtMaestroProductos_PrecioVenta").dxNumberBox({ tabIndex: 231011517 });
-					$("#txtMaestroProductos_ImpConsumo").dxNumberBox({ tabIndex: 231011525 });
-					Actualiza_TabIndex_AIU(231011528);
-					$("#BtnGuardarProducto").dxButton({ tabIndex: 231011540 });
+					CargarMonedas(23101160);
+					CargarProveedor(23101161);
+					Actualiza_TabIndex_TarifaImpto1(23101162);
+					$("#txtMaestroProductos_EAN").dxTextBox({ tabIndex: 23101163 });
+					CargarProductoPrincipal(23101166);
+					$("#txtMaestroProductos_PrecioVenta").dxNumberBox({ tabIndex: 23101167 });
+					$("#txtMaestroProductos_ImpConsumo").dxNumberBox({ tabIndex: 23101175 });
+					Actualiza_TabIndex_AIU(23101178);
+					$("#BtnGuardarProducto").dxButton({ tabIndex: 23101190 });
 
 
 
@@ -323,53 +337,53 @@ app.controller('GestionProductosController', function GestionProductosController
 		//Funciones de Carga de maestros 
 		//Lineas
 		function CargarLineas(index) {
-			SrvLineas.ObtenerSinPermiso().then(function (data) {
-				Actualiza_Maestro_Linea(data);
+			//SrvLineas.ObtenerSinPermiso().then(function (data) {
+			//	Actualiza_Maestro_Linea(data);
 				Campo_Requerido_Linea("ValidarGestionProductos");
 				Actualiza_TabIndex_Linea(index);
-			});
+			//});
 		}
 		//Grupos
 		function CargarGrupos(index) {
-			SrvGrupos.ObtenerSinPermiso().then(function (data) {
-				Actualiza_Maestro_Grupo(data);
+			//SrvGrupos.ObtenerSinPermiso().then(function (data) {
+			//	Actualiza_Maestro_Grupo(data);
 				Campo_Requerido_Grupo("ValidarGestionProductos");
 				Actualiza_TabIndex_Grupo(index);
-			});
+			//});
 		}
 		//Clases
 		function CargarClases(index) {
-			SrvClases.ObtenerSinPermiso().then(function (data) {
-				Actualiza_Maestro_Clase(data);
+			//SrvClases.ObtenerSinPermiso().then(function (data) {
+			//	Actualiza_Maestro_Clase(data);
 				Campo_Requerido_Clase("ValidarGestionProductos");
 				Actualiza_TabIndex_Clase(index);
-			});
+			//});
 		}
 		//Tipos
 		function CargarTipos(index) {
-			SrvTipos.ObtenerSinPermiso().then(function (data) {
-				Actualiza_Maestro_Tipo(data);
+			//SrvTipos.ObtenerSinPermiso().then(function (data) {
+			//	Actualiza_Maestro_Tipo(data);
 				Campo_Requerido_Tipo("ValidarGestionProductos");
 				Actualiza_TabIndex_Tipo(index);
-			});
+			//});
 		}
 
 		//Unidad Compra
 		function CargarUnidades(index) {
-			SrvUnidades.ObtenerSinPermiso().then(function (data) {
-				Actualiza_Maestro_Unidad_Compra(data);
+			//SrvUnidades.ObtenerSinPermiso().then(function (data) {
+			//	Actualiza_Maestro_Unidad_Compra(data);
 				Campo_Requerido_Unidad_Compra("ValidarGestionProductos");
 				Actualiza_TabIndex_Unidad_Compra(index);
-			});
+			//});
 		}
 
 		//Moneda
 		function CargarMonedas(index) {
-			SrvMonedas.ObtenerSinPermiso().then(function (data) {
-				Actualiza_Maestro_Moneda(data);
+			//SrvMonedas.ObtenerSinPermiso().then(function (data) {
+			//	Actualiza_Maestro_Moneda(data);
 				Campo_Requerido_Moneda("ValidarGestionProductos");
 				Actualiza_TabIndex_Moneda(index);
-			});
+			//});
 		}
 
 		//Proveedor
@@ -482,133 +496,146 @@ app.controller('GestionProductosController', function GestionProductosController
 	});
 
 	//Grupo
-	SrvComboTabla.ObtenerFiltro({
+	SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'Grupo',
-		//urlapi: '/api/Grupos/Consultar?valida_permiso=false',
+		urlapi: '/api/Grupos/Obtener?valida_permiso=false',
 		ValidarVacio: true,
 		index: 100,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		//Grupo_Validacion: "ValidarGestionProductos"
+		Campo_Codigo: "StrIdGrupo",
+		Campo_Descripcion: "StrDescripcion",
 	}).then(function (Datos) {
 		$scope.txtMaestroProductos_Grupo = Datos;
 	});
 
 	//Clases
-	SrvComboTabla.ObtenerFiltro({
+	SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'Clase',
-		//urlapi: '/api/Clases/Consultar?valida_permiso=false',
+		urlapi: '/api/Clases/ObtenerLista?valida_permiso=false',
 		ValidarVacio: true,
 		index: 100,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		//Grupo_Validacion: "ValidarGestionProductos"
+		Campo_Codigo: "StrIdClase",
+		Campo_Descripcion: "StrDescripcion",
 	}).then(function (Datos) {
 		$scope.txtMaestroProductos_Clase = Datos;
 	});
 
 	//Tipos
-	SrvComboTabla.ObtenerFiltro({
+	SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'Tipo',
-		//urlapi: '/api/Tipos/Consultar?valida_permiso=false',
+		urlapi: '/api/Tipos/ObtenerLista?valida_permiso=false',
 		ValidarVacio: true,
 		index: 100,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		//Grupo_Validacion: "ValidarGestionProductos"
+		Campo_Codigo: "StrIdTipo",
+		Campo_Descripcion: "StrDescripcion",
 	}).then(function (Datos) {
 		$scope.txtMaestroProductos_Tipo = Datos;
 	});
 
 	//Unidades
-	SrvComboTabla.ObtenerFiltro({
+	SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'Unidad',
-		urlapi: '/api/Unidades/Consultar?valida_permiso=false',
+		urlapi: '/api/Unidades/ObtenerLista?valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101152,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Grupo_Validacion: "ValidarGestionProductos"
+		Grupo_Validacion: "ValidarGestionProductos",
+		Campo_Codigo: "StrIdUnidad",
+		Campo_Descripcion: "StrDescripcion",
 	}).then(function (Datos) {
 		$scope.txtMaestroProductos_Unidad = Datos;
 	});
 
 	//Unidades
-	SrvComboTabla.ObtenerFiltro({
+	SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'Unidad_Compra',
-		//urlapi: '/api/Unidades/Consultar?valida_permiso=false',
+		urlapi: '/api/Unidades/ObtenerLista?valida_permiso=false',
 		ValidarVacio: true,
 		index: 100,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		//Grupo_Validacion: "ValidarGestionProductos"
+		Campo_Codigo: "StrIdUnidad",
+		Campo_Descripcion: "StrDescripcion",
 	}).then(function (Datos) {
 		$scope.txtMaestroProductos_UnidadCompra = Datos;
 	});
 
 	//Tarifas Iva
-	SrvComboTabla.ObtenerFiltro({
+	SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'TarifaIva',
-		urlapi: '/api/TarifasIva/Consultar?valida_permiso=false',
+		urlapi: '/api/TarifasIva/ObtenerLista?valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101153,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Grupo_Validacion: "ValidarGestionProductos"
+		Grupo_Validacion: "ValidarGestionProductos",
+		Campo_Codigo: "IntIdIva",
+		Campo_Descripcion: "StrDescripcion",
 	}).then(function (Datos) {
 		$scope.txtMaestroProductos_TarifaIva = Datos;
 	});
 
 	//TarifasRteFte
-	SrvComboTabla.ObtenerFiltro({
+	SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'TarifasRteFte',
-		urlapi: '/api/TarifasRetencion/Consultar?valida_permiso=false',
+		urlapi: '/api/TarifasRetencion/ObtenerLista?valida_permiso=false',
 		Nombre_Function: "TeclaEnterProductos_TarifasRteFte();",
 		ValidarVacio: true,
 		index: 23101154,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Grupo_Validacion: "ValidarGestionProductos"
+		Grupo_Validacion: "ValidarGestionProductos",
+		Campo_Codigo: "IntIdRetencion",
+		Campo_Descripcion: "StrDescripcion",
 	}).then(function (Datos) {
 		$scope.txtMaestroProductos_TarifasRteFte = Datos;
 	});
 
 	//Moneda
-	SrvComboTabla.ObtenerFiltro({
+	SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'Moneda',
-		urlapi: '/api/Monedas/Consultar?valida_permiso=false',
+		urlapi: '/api/Monedas/ObtenerLista?valida_permiso=false',
 		ValidarVacio: true,
 		index: 100,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		//Grupo_Validacion: "ValidarGestionProductos"
+		Campo_Codigo: "StrIdMoneda",
+		Campo_Descripcion: "StrDescripcion",
 	}).then(function (Datos) {
 		$scope.txtMaestroProductos_Moneda = Datos;
 	});
 
 	//Proveedor
-	SrvComboTabla.ObtenerFiltro({
+	SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'Proveedor',
-		urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
-		urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
+		urlapi: '/api/Terceros/Obtener?valida_permiso=false',
 		ValidarVacio: true,
 		index: 100,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		//Grupo_Validacion: "ValidarGestionProductos"
+		Campo_Codigo: "StrIdTercero",
+		Campo_Descripcion: "StrNombre",
 	}).then(function (Datos) {
 		$scope.txtMaestroProductos_Proveedor = Datos;
 	});
 
 	//Tarifas Impuesto1
-	SrvComboTabla.ObtenerFiltro({
+	SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'TarifaImpto1',
-		urlapi: '/api/TarifasImpto1/Consultar?valida_permiso=false',
+		urlapi: '/api/TarifasImpto1/ObtenerLista?valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101155,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		Grupo_Validacion: "ValidarGestionProductos"
+		Grupo_Validacion: "ValidarGestionProductos",
+		Campo_Codigo: "IntIdCodigo",
+		Campo_Descripcion: "StrDescripcion",
 	}).then(function (Datos) {
 		$scope.txtMaestroProductos_TarifasImpuesto1 = Datos;
 	});
@@ -621,23 +648,23 @@ app.controller('GestionProductosController', function GestionProductosController
 	});
 
 	$("#txtMaestroProductos_CodigoAlterno").dxTextBox({
-		tabIndex: 231011514,
+		tabIndex: 23101164,
 	});
 
 	$("#txtMaestroProductos_Orden").dxTextBox({
-		tabIndex: 231011515,
+		tabIndex: 23101165,
 	});
 
 	//Prducto Principal
-	SrvComboTabla.ObtenerFiltro({
+	SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'Producto_Principal',
-		urlapi2: '/api/Productos/Consultar?valida_permiso=false',
-		urlapi3: '/api/Productos/ConsultarPorCodigo?codigo_producto=',
+		urlapi: '/api/Productos/Obtener?valida_permiso=false',
 		ValidarVacio: true,
 		index: 100,
 		LargoCodigo: 3,
 		LargoTexto: 9,
-		//Grupo_Validacion: "ValidarGestionProductos"
+		Campo_Codigo: "StrIdProducto",
+		Campo_Descripcion: "StrDescripcion",
 	}).then(function (Datos) {
 		$scope.txtMaestroProductos_ProductoPrincipal = Datos;
 	});
@@ -666,7 +693,7 @@ app.controller('GestionProductosController', function GestionProductosController
 	//Edición plus
 	$("#txtMaestroProductos_PrecioVenta2").dxNumberBox({
 		value: 0,
-		tabIndex: 231011518,
+		tabIndex: 23101168,
 		format: {
 			type: "fixedPoint",
 			precision: ptro_gen_valor_decimales
@@ -678,7 +705,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	$("#txtMaestroProductos_PrecioVenta3").dxNumberBox({
 		value: 0,
-		tabIndex: 231011519,
+		tabIndex: 23101169,
 		format: {
 			type: "fixedPoint",
 			precision: ptro_gen_valor_decimales
@@ -690,7 +717,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	$("#txtMaestroProductos_PrecioVenta4").dxNumberBox({
 		value: 0,
-		tabIndex: 231011520,
+		tabIndex: 23101170,
 		format: {
 			type: "fixedPoint",
 			precision: ptro_gen_valor_decimales
@@ -702,7 +729,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	$("#txtMaestroProductos_PrecioVenta5").dxNumberBox({
 		value: 0,
-		tabIndex: 231011521,
+		tabIndex: 23101171,
 		format: {
 			type: "fixedPoint",
 			precision: ptro_gen_valor_decimales
@@ -714,7 +741,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	$("#txtMaestroProductos_PrecioVenta6").dxNumberBox({
 		value: 0,
-		tabIndex: 231011522,
+		tabIndex: 23101172,
 		format: {
 			type: "fixedPoint",
 			precision: ptro_gen_valor_decimales
@@ -726,7 +753,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	$("#txtMaestroProductos_PrecioVenta7").dxNumberBox({
 		value: 0,
-		tabIndex: 231011523,
+		tabIndex: 23101173,
 		format: {
 			type: "fixedPoint",
 			precision: ptro_gen_valor_decimales
@@ -738,7 +765,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	$("#txtMaestroProductos_PrecioVenta8").dxNumberBox({
 		value: 0,
-		tabIndex: 231011524,
+		tabIndex: 23101174,
 		format: {
 			type: "fixedPoint",
 			precision: ptro_gen_valor_decimales
@@ -765,7 +792,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	$("#txtMaestroProductos_PrecioCompra").dxNumberBox({
 		value: 0,
-		tabIndex: 231011526,
+		tabIndex: 23101176,
 		format: {
 			type: "fixedPoint",
 			precision: ptro_gen_valor_decimales
@@ -776,7 +803,7 @@ app.controller('GestionProductosController', function GestionProductosController
 	});
 
 	$("#txtMaestroProductos_Captura").dxSelectBox({
-		tabIndex: 231011527,
+		tabIndex: 23101177,
 		dataSource: new DevExpress.data.ArrayStore({
 			data: _captura_productos,
 			key: "ID"
@@ -785,13 +812,13 @@ app.controller('GestionProductosController', function GestionProductosController
 		valueExpr: "ID",
 	});
 
-	SrvComboTabla.ObtenerFiltro({
+	SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'AIU',
-		urlapi: 'api/DatosFijos/AIU/',
+		urlapi: 'api/DatosFijos/AIUNew/',
 		ValidarVacio: true,
-		index: 231011528,
+		index: 23101178,
 		LargoCodigo: 3,
-		LargoTexto: 9,
+		LargoTexto: 9,		
 	}).then(function (Datos) {
 		$scope.txtMaestroProductos_AIU = Datos;
 		txt_hgi_AIU = "0";
@@ -800,77 +827,70 @@ app.controller('GestionProductosController', function GestionProductosController
 	$("#txtMaestroProductos_Kardex").dxCheckBox({
 		value: false,
 		text: "Kardex",
-		tabIndex: 231011529,
+		tabIndex: 23101179,
 	});
 
 	$("#txtMaestroProductos_Movil").dxCheckBox({
 		value: false,
 		text: "Movil",
-		tabIndex: 231011530,
+		tabIndex: 23101180,
 	});
 
 	$("#txtMaestroProductos_Marcado").dxCheckBox({
 		value: false,
 		text: "Marcado",
-		tabIndex: 231011531,
+		tabIndex: 23101181,
 	});
 
 	$("#txtMaestroProductos_AcumulaPuntos").dxCheckBox({
 		value: false,
 		text: "Acumula Puntos",
-		tabIndex: 231011532
+		tabIndex: 23101182
 	});
 
 	$("#txtMaestroProductos_ReteIca").dxCheckBox({
 		value: false,
 		text: "ReteIca",
-		tabIndex: 231011533
+		tabIndex: 23101183
 	});
 
 
 	/////txtMaestroProductos_Vigentes es para Happgi Lite.
 
-	$("#txtMaestroProductos_Vigentes").dxCheckBox({
-		value: false,
-		text: "Vigente",
-		tabIndex: 231011510,
-		//tabIndex: 34
-	});
-
-
+	
 
 	$("#txtMaestroProductos_Vigente").dxCheckBox({
 		value: false,
 		text: "Vigente",
-		tabIndex: 231011534
+		tabIndex: 23101184
 	});
 
 	$("#txtMaestroProductos_ManejaLote").dxCheckBox({
 		value: false,
 		text: "Maneja Lote",
-		tabIndex: 231011535
+		tabIndex: 23101185
 	});
 
 	$("#txtMaestroProductos_IvaMonofasico").dxCheckBox({
 		value: false,
 		text: "Iva Monofásico",
-		tabIndex: 231011536
+		tabIndex: 23101186
 	});
 
 	$("#txtMaestroProductos_ActualizaPrecio").dxCheckBox({
 		value: false,
 		text: "Actualiza Precio",
-		tabIndex: 231011537
+		tabIndex: 23101187
 	});
 
 	$("#txtMaestroProductos_ListaChequeo").dxCheckBox({
 		value: false,
 		text: "Lista de Chequeo",
-		tabIndex: 231011538
+		tabIndex: 23101188
 	});
 
 	$("#txtMaestroProductos_Descuento").dxNumberBox({
-		tabIndex: 231011539,
+		tabIndex: 23101189,
 		value: 0,
 		max: 100,
 		min: 0,
@@ -885,7 +905,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	//Botoón guardar
 	$("#BtnGuardarProducto").dxButton({
-		tabIndex: 231011540,
+		tabIndex: 23101190,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
