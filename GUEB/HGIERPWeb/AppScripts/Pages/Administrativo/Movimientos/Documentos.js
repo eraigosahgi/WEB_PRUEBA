@@ -172,7 +172,7 @@ var fecha_inicio = new Date().toDateString();
 var fecha_fin = new Date().toDateString();
 
 //Controlador de consulta de documentos
-app.controller('DocumentosConsultaController', function DocumentosConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos) {
+app.controller('DocumentosConsultaController', function DocumentosConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos) {
 
 	txtDocumento_Lista_Transacciones = "";
 	txtDocumento_Numero_Documento = "";
@@ -182,26 +182,25 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 	var now = new Date().toDateString();
 	sessionStorage.removeItem("DocEdit");
 	//Tercero
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Tercero",
 		Nombre: 'Filtro_Documento_Tercero',
-		//urlapi: '/api/Terceros/Consultar?valida_permiso=false',
-		urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
-		urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
+		urlapi: '/api/Terceros/Obtener?valida_permiso=false',
+		//urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
+		//urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
 		ValidarVacio: true,
 		index: 4,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "StrIdTercero",
+		Campo_Descripcion: "StrNombre",
 		Campo_Seguridad: "IdSeguridad",
 		EsFiltro: true
-	}
-	).then(function (Datos) {
+	}).then(function (Datos) {
 		$scope.Filtro_Documento_Tercero = Datos;
 	});
 
-
-
-
+    // Fecha Inicial
 	$("#Documento_Consulta_FechaInicial").dxDateBox({
 		value: now,
 		width: '100%',
@@ -213,6 +212,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 	});
 
+    // Fecha Final
 	$("#Documento_Consulta_FechaFinal").dxDateBox({
 		value: now,
 		width: '100%',
@@ -482,10 +482,10 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 
 						//var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
-						var linkPDF = '<a style="margin-top:-15px; margin-left:10px; display: inline-block; cursor:pointer;" title="Imprimir" class="icon-file-pdf" title="ver PDF"></a>';
+						var linkPDF = '<a style="margin-left:10px; display: inline-block; cursor:pointer;" title="Imprimir" class="icon-file-pdf" title="ver PDF"></a>';
 
 						//var linkXML = (options.data.facturae.StrRutaXML != null && options.data.facturae.StrRutaXML != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaXML + '" target="_blank"; class="icon-file-xml" title="ver XML"></a>' : ""
-						var linkXML = (options.data.facturae.StrRutaXML != null && options.data.facturae.StrRutaXML != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block; cursor:pointer;"    class="icon-file-xml" title="ver XML"></a>' : ""
+						var linkXML = (options.data.facturae.StrRutaXML != null && options.data.facturae.StrRutaXML != "") ? '<a style="margin-left:10px; display: inline-block; cursor:pointer;"    class="icon-file-xml" title="ver XML"></a>' : ""
 
 						try {
 							Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
