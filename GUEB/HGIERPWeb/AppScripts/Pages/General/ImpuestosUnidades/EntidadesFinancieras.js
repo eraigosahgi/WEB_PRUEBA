@@ -295,7 +295,7 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 
 	$("#txtEntidadFinanciera_CodigoAch").dxTextBox({
 		tabIndex: 23101482,
-		name: "Ach Cenit",
+		name: "ACH CENIT",
 		onValueChanged: function (data) {
 			Datos_EntidadFinanciera_StrCodigoAch = data.value;
 		}
@@ -311,7 +311,7 @@ app.controller('GestionEntidadesFinancierasController', function GestionEntidade
 
 	$("#txtEntidadFinanciera_CodigoAch1").dxTextBox({
 		tabIndex: 23101483,
-		name: "Ach Colombia",
+		name: "ACH Colombia",
 		onValueChanged: function (data) {
 			Datos_EntidadFinanciera_StrCodigoAch1 = data.value;
 		}
