@@ -247,7 +247,7 @@ app.controller('ConsultaMonedasController', function ConsultaMonedasController($
 });
 
 //Controlador de gestión
-app.controller('GestionMonedasController', function GestionMonedasController($scope, $rootScope, $location, SrvComboTabla, SrvMonedas) {
+app.controller('GestionMonedasController', function GestionMonedasController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvMonedas) {
 
 
 	var Datos_Moneda_StrIdMoneda,
@@ -261,6 +261,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 		validationGroup: ValidarGestionMonedas
 	});
 
+    // Código
 	$("#txtMoneda_Id").dxTextBox({
 		tabIndex: 23101450,
 		name: "controlCodigo",
@@ -285,6 +286,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 		}]
 	});
 
+    // Descripción
 	$("#txtMoneda_Descripcion").dxTextBox({
 		tabIndex: 23101451,
 		onValueChanged: function (data) {
@@ -304,13 +306,16 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 	});
 
 	//Monedas ISO
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'MonedasISO',
-		urlapi: '/api/FEListasApi/Consultar?codigo_lista=7',
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: "Monedas",
+        Nombre: 'MonedasISO',
+		urlapi: '/api/FEListasApi/ConsultarListaNew?codigo_lista=7',
 		ValidarVacio: true,
 		index: 23101452,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "CodigoItem",
+		Campo_Descripcion: "DescripcionItem",
 		Grupo_Validacion: "ValidarGestionMonedas"
 	}
 	).then(function (Datos) {
