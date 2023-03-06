@@ -293,13 +293,14 @@ app.controller('ConsultaBancosController', function ConsultaBancosController($sc
 });
 
 //Controlador de gestión del banco
-app.controller('GestionBancosController', function GestionBancosController($scope, $rootScope, $location, SrvBancos, SrvComboTabla, SrvDatosFijos, SrvEntidadesFinancieras) {
+app.controller('GestionBancosController', function GestionBancosController($scope, $rootScope, $location, SrvBancos, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvEntidadesFinancieras) {
 
 	var ValidarGestionBancos = "ValidarGestionBancos";
 	$("#summary_Bancos").dxValidationSummary({ validationGroup: ValidarGestionBancos });
 
 
-	/*Campos del maestro con sus validaciones*/
+    /*Campos del maestro con sus validaciones*/
+    // Código
 	$("#txtBancos_Codigo").dxTextBox({
 		tabIndex: 23101490,
 		accessKey: "StrIdBanco",
@@ -323,7 +324,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 		}]
 	});
 
-
+    // Descripción
 	$("#txtBancos_Descripcion").dxTextBox({
 		tabIndex: 23101491,
 		name: "controlDescripcion",
@@ -341,7 +342,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 	});
 
 	/////////////// Bancos //////////////////
-
+    // Consecutivo
 	$("#txtBancos_Consecutivo").dxNumberBox({
 		tabIndex: 23101492,
 		name: "Consecutivo",
@@ -358,7 +359,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 		}]
 	});
 
-
+    // Autoincremento
 	$("#txtBancos_AutoIncremento").dxCheckBox({
 		tabIndex: 23101493,
 		text: 'AutoIncremento',
@@ -371,31 +372,39 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 		}
 	});
 
-
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'CuentaPCGA',
-		urlapi: '/api/PlanContable/ConsultarPCGA?cuenta_movimiento=true&valida_permiso=false',
+    // Cuenta PCGA
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: "Cuenta PCGA",
+        Nombre: 'CuentaPCGA',
+		urlapi: '/api/PlanContable/ConsultarPCGANew?cuenta_movimiento=true&valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101494,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+        Campo_Codigo: "IdCuenta",
+		Campo_Descripcion: "Descripcion",
 		Grupo_Validacion: ValidarGestionBancos,
 	}).then(function (Datos) {
 		$scope.txtMaestroBancos_CuentaPCGA = Datos;
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'CuentaNIIF',
-		urlapi: '/api/PlanContable/ConsultarNIIF?cuenta_movimiento=true&valida_permiso=false',
+    // Cuenta NIIF
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: "Cuenta NIIF",
+        Nombre: 'CuentaNIIF',
+		urlapi: '/api/PlanContable/ConsultarNIIFNew?cuenta_movimiento=true&valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101495,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "IdCuenta",
+		Campo_Descripcion: "Descripcion",
 		Grupo_Validacion: ValidarGestionBancos,
 	}).then(function (Datos) {
 		$scope.txtMaestroBancos_CuentaNIIF = Datos;
 	});
 
+    // Tipo
 	SrvDatosFijos.ConsultarTipoBancos().then(function (Datos) {
 		$("#txtBancos_Tipo").dxSelectBox({
 			tabIndex: 23101496,
@@ -411,6 +420,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 		});
 	});
 
+    // Número Cuenta
 	$("#txtBancos_NroCuenta").dxNumberBox({
 		tabIndex: 23101497,
 		name: "Número Cuenta",
@@ -427,33 +437,40 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 		}]
 	});
 
-	SrvComboTabla.ObtenerFiltro({
+    // Entidad Financiera
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Entidad Financiera",
 		Nombre: 'txtMaestroBancos_EntidadFin',
-		urlapi: 'api/EntidadesFinancieras/Consultar?cuenta_movimiento=true&valida_permiso=false',
+		urlapi: 'api/EntidadesFinancieras/ConsultarNew?cuenta_movimiento=true&valida_permiso=false',
 		ValidarVacio: true,
 		index: 23101498,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "StrIdEntidad",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: "ValidarGestionBancos"
 	}).then(function (Datos) {
 		$scope.txtMaestroBancos_EntidadFin = Datos;
 	});
 
-	SrvComboTabla.ObtenerFiltro({
+    // Tercero
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Tercero",
 		Nombre: 'txtMaestroBancos_Tercero',
-		urlapi: 'api/Terceros/Consultar?cuenta_movimiento=true&valida_permiso=false',
+		urlapi: 'api/Terceros/Obtener?cuenta_movimiento=true&valida_permiso=false',
 		Nombre_Function: "TeclaEnterBancos_Tercero();",
 		ValidarVacio: true,
 		index: 23101499,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "StrIdTercero",
+		Campo_Descripcion: "StrNombre",
 		Grupo_Validacion: "ValidarGestionBancos"
 	}).then(function (Datos) {
 		$scope.txtMaestroBancos_Tercero = Datos;
 	});
 
+    // Formato
 	SrvDatosFijos.ConsultarTiposBancos().then(function (Datos) {
 		$("#txtBancos_Formato").dxSelectBox({
 			tabIndex: 231014910,
@@ -469,19 +486,21 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 		});
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: "C.Costo",
+    // Centro de costo
+    SrvListaGenerica.ObtenerFiltro({
+	    Titulo: "Centro de costo",
 		Nombre: 'txtMaestroBancos_CCosto',
-		urlapi: 'api/CentrosCostos/Consultar?cuenta_movimiento=true&valida_permiso=false',
+		urlapi: 'api/CentrosCostos/ObtenerLista?cuenta_movimiento=true&valida_permiso=false',
 		ValidarVacio: true,
 		index: 231014911,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "StrIdCCosto",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: "ValidarGestionBancos"
 	}).then(function (Datos) {
 		$scope.txtMaestroBancos_CCosto = Datos;
 	});
-
 
 	//// RED
 	$("#txtBancos_Red").dxRadioGroup({
@@ -938,8 +957,8 @@ function TeclaEnterBancos_Tercero() {
 }
 
 var datos_bancos_IntAch = [
-{ Codigo: 0, Descripcion: 'AchCenit', },
-{ Codigo: 1, Descripcion: 'AchColombia', },
+{ Codigo: 0, Descripcion: 'ACH CENIT', },
+{ Codigo: 1, Descripcion: 'ACH Colombia', },
 ];
 
 
