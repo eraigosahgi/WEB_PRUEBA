@@ -47,7 +47,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			}
 
 		}
-		
+
 		$rootScope.ValidaEdicionAplicativoProducto($rootScope.Edicion);
 		if (Permisos_Usuario.Activado) {
 			//Cargar Grid
@@ -111,7 +111,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 						}
 					} catch (err) {
 					}
-				},				
+				},
 				onToolbarPreparing: function (e) {
 					var dataGrid = e.component;
 
@@ -190,16 +190,72 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 				}, {
 					caption: "Unidad",
 					dataField: "StrUnidad",
-					dataType: "string"
+					dataType: "string",
+					lookup: {
+						dataSource: DevExpress.data.AspNet.createStore({
+							key: 'StrIdUnidad',
+							loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Unidades/ObtenerLista?valida_permiso=false',
+							loadParams: { select: "['StrIdUnidad','StrDescripcion']" },
+							onBeforeSend: function (method, ajaxOptions) {
+								ajaxOptions.headers = {
+									'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+								};
+							}
+						})
+                    , valueExpr: 'StrIdUnidad'
+                    , displayExpr: 'StrDescripcion'
+					}
 				}, {
 					caption: "Tarifa Iva",
-					dataField: "IntIva"
+					dataField: "IntIva",
+					lookup: {
+						dataSource: DevExpress.data.AspNet.createStore({
+							key: 'IntIdIva',
+							loadUrl: sessionStorage.getItem("RutaServicios") + '/api/TarifasIva/ObtenerLista?valida_permiso=false',
+							loadParams: { select: "['IntIdIva','StrDescripcion']" },
+							onBeforeSend: function (method, ajaxOptions) {
+								ajaxOptions.headers = {
+									'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+								};
+							}
+						})
+                    , valueExpr: 'IntIdIva'
+                    , displayExpr: 'StrDescripcion'
+					}
 				}, {
 					caption: "Tarifa Rte Fte",
 					dataField: "IntRetencion",
+					lookup: {
+						dataSource: DevExpress.data.AspNet.createStore({
+							key: 'IntIdRetencion',
+							loadUrl: sessionStorage.getItem("RutaServicios") + '/api/TarifasRetencion/ObtenerLista?valida_permiso=false',
+							loadParams: { select: "['IntIdRetencion','StrDescripcion']" },
+							onBeforeSend: function (method, ajaxOptions) {
+								ajaxOptions.headers = {
+									'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+								};
+							}
+						})
+                    , valueExpr: 'IntIdRetencion'
+                    , displayExpr: 'StrDescripcion'
+					}
 				}, {
 					caption: "Tarifa Impuesto1",
 					dataField: "IntImpuesto1",
+					lookup: {
+						dataSource: DevExpress.data.AspNet.createStore({
+							key: 'IntIdCodigo',
+							loadUrl: sessionStorage.getItem("RutaServicios") + '/api/TarifasImpto1/ObtenerLista?valida_permiso=false',
+							loadParams: { select: "['IntIdCodigo','StrDescripcion']" },
+							onBeforeSend: function (method, ajaxOptions) {
+								ajaxOptions.headers = {
+									'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+								};
+							}
+						})
+                    , valueExpr: 'IntIdCodigo'
+                    , displayExpr: 'StrDescripcion'
+					}
 				}, {
 					caption: "EAN",
 					dataField: "Strauxiliar",
@@ -339,32 +395,32 @@ app.controller('GestionProductosController', function GestionProductosController
 		function CargarLineas(index) {
 			//SrvLineas.ObtenerSinPermiso().then(function (data) {
 			//	Actualiza_Maestro_Linea(data);
-				Campo_Requerido_Linea("ValidarGestionProductos");
-				Actualiza_TabIndex_Linea(index);
+			Campo_Requerido_Linea("ValidarGestionProductos");
+			Actualiza_TabIndex_Linea(index);
 			//});
 		}
 		//Grupos
 		function CargarGrupos(index) {
 			//SrvGrupos.ObtenerSinPermiso().then(function (data) {
 			//	Actualiza_Maestro_Grupo(data);
-				Campo_Requerido_Grupo("ValidarGestionProductos");
-				Actualiza_TabIndex_Grupo(index);
+			Campo_Requerido_Grupo("ValidarGestionProductos");
+			Actualiza_TabIndex_Grupo(index);
 			//});
 		}
 		//Clases
 		function CargarClases(index) {
 			//SrvClases.ObtenerSinPermiso().then(function (data) {
 			//	Actualiza_Maestro_Clase(data);
-				Campo_Requerido_Clase("ValidarGestionProductos");
-				Actualiza_TabIndex_Clase(index);
+			Campo_Requerido_Clase("ValidarGestionProductos");
+			Actualiza_TabIndex_Clase(index);
 			//});
 		}
 		//Tipos
 		function CargarTipos(index) {
 			//SrvTipos.ObtenerSinPermiso().then(function (data) {
 			//	Actualiza_Maestro_Tipo(data);
-				Campo_Requerido_Tipo("ValidarGestionProductos");
-				Actualiza_TabIndex_Tipo(index);
+			Campo_Requerido_Tipo("ValidarGestionProductos");
+			Actualiza_TabIndex_Tipo(index);
 			//});
 		}
 
@@ -372,8 +428,8 @@ app.controller('GestionProductosController', function GestionProductosController
 		function CargarUnidades(index) {
 			//SrvUnidades.ObtenerSinPermiso().then(function (data) {
 			//	Actualiza_Maestro_Unidad_Compra(data);
-				Campo_Requerido_Unidad_Compra("ValidarGestionProductos");
-				Actualiza_TabIndex_Unidad_Compra(index);
+			Campo_Requerido_Unidad_Compra("ValidarGestionProductos");
+			Actualiza_TabIndex_Unidad_Compra(index);
 			//});
 		}
 
@@ -381,8 +437,8 @@ app.controller('GestionProductosController', function GestionProductosController
 		function CargarMonedas(index) {
 			//SrvMonedas.ObtenerSinPermiso().then(function (data) {
 			//	Actualiza_Maestro_Moneda(data);
-				Campo_Requerido_Moneda("ValidarGestionProductos");
-				Actualiza_TabIndex_Moneda(index);
+			Campo_Requerido_Moneda("ValidarGestionProductos");
+			Actualiza_TabIndex_Moneda(index);
 			//});
 		}
 
@@ -818,7 +874,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		ValidarVacio: true,
 		index: 23101178,
 		LargoCodigo: 3,
-		LargoTexto: 9,		
+		LargoTexto: 9,
 	}).then(function (Datos) {
 		$scope.txtMaestroProductos_AIU = Datos;
 		txt_hgi_AIU = "0";
@@ -857,7 +913,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	/////txtMaestroProductos_Vigentes es para Happgi Lite.
 
-	
+
 
 	$("#txtMaestroProductos_Vigente").dxCheckBox({
 		value: false,
