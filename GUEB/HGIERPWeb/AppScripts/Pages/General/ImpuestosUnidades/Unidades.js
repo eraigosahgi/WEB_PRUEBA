@@ -191,7 +191,7 @@ app.controller('ConsultaUnidadesController', function ConsultaUnidadesController
 });
 
 //Controlador de gestión de la unidad
-app.controller('GestionUnidadesController', function GestionUnidadesController($scope, $rootScope, $location, SrvComboTabla, SrvUnidades) {
+app.controller('GestionUnidadesController', function GestionUnidadesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvUnidades) {
 
 
 	var Datos_Unidad_StrIdUnidad,
@@ -202,6 +202,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 	var ValidarGestionUnidades = "ValidarGestionUnidades";
 	$("#summary_unidades").dxValidationSummary({ validationGroup: ValidarGestionUnidades });
 
+    // Código
 	$("#txtUnidad_Id").dxTextBox({
 		tabIndex: 23101470,
 		name: "controlCodigo",
@@ -227,6 +228,7 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		}]
 	});
 
+    // Descripción
 	$("#txtUnidad_Descripcion").dxTextBox({
 		tabIndex: 23101471,
 		name: "txtUnidad_Descripcion",
@@ -246,16 +248,17 @@ app.controller('GestionUnidadesController', function GestionUnidadesController($
 		}]
 	});
 
-
 	//Unidades de Medida DIAN
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: 'Unidades de Medida DIAN',
 		Nombre: 'UnidadCodigoDIAN',
-		urlapi: '/api/FEListasApi/Consultar?codigo_lista=8',
+		urlapi: '/api/FEListasApi/ConsultarListaNew?codigo_lista=8',
 		ValidarVacio: true,
 		index: 23101472,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "CodigoItem",
+		Campo_Descripcion: "DescripcionItem",
 		Grupo_Validacion: ValidarGestionUnidades
 	}
 	).then(function (Datos) {
