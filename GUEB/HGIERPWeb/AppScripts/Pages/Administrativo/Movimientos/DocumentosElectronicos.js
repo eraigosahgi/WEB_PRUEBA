@@ -1,6 +1,6 @@
 ﻿
 //Controlador de consulta de documentos
-app.controller('DocumentosElectronicosConsultaController', function DocumentosElectronicosConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvDocumentosElectronicos, SrvPSConfiguraciones) {
+app.controller('DocumentosElectronicosConsultaController', function DocumentosElectronicosConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvDocumentos, SrvTransacciones, SrvDocumentosElectronicos, SrvPSConfiguraciones) {
 
 	var txtDocumento_Electronico_RutaFE = "";
 	var fecha_inicio = new Date().toDateString();
@@ -19,15 +19,16 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 		$("#lbl_documento_electronico_mensajeFE").text(data.Strmensaje);
 	}
 
-
-	///Transacción
-	SrvComboTabla.ObtenerFiltro({
+	// Transacción
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Transacción",
 		Nombre: 'Documentos_Electronicos_Transaccion',
-		urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+		urlapi: '/api/Transacciones/ObtenerLista?valida_permiso=false',
 		index: 0,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "IntIdTransaccion",
+		Campo_Descripcion: "StrDescripcion",
 		Nombre_Function: "TeclaEnterDocumentoElectronicoTransacciones();",
 	}
 	).then(function (Datos) {
