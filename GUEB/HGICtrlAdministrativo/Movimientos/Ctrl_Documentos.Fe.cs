@@ -444,6 +444,10 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				//Consultar documento Auxiliar para obtener CUFE y Fecha de generacion
 				TblDocumentos doc_factura = ConsultarPorCodigo(documento.IntTranAux, Convert.ToInt32(documento.IntDocRef));
+				if (doc_factura == null)
+				{
+					throw new ApplicationException(string.Format("No se encontro documento Referencia -  Transaccion: {0} , Documento {1}", documento.IntTranAux, documento.IntDocRef));
+				}
 				documento_obj.CufeFactura = doc_factura.StrFacturaECufe;
 				documento_obj.DocumentoRef = documento.IntDocRef.ToString();
 				documento_obj.FechaFactura = doc_factura.DatFecha;

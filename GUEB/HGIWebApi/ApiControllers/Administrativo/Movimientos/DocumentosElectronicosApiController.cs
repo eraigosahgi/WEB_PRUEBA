@@ -464,6 +464,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				try
 				{
+					if (obj.url_archivo.Contains("mifacturaenlinea"))
+					{
+						throw new ApplicationException("Ir a actualizar HGIDocs");
+					}
+
 					HttpWebRequest request = (HttpWebRequest)HttpWebRequest.Create(string.Format(obj.url_archivo));
 
 					request.Method = "GET";
