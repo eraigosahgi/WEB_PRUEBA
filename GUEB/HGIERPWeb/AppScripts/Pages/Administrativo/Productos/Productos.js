@@ -206,7 +206,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
                     , displayExpr: 'StrDescripcion'
 					}
 				}, {
-					caption: "Tarifa Iva",
+					caption: "Tarifa IVA",
 					dataField: "IntIva",
 					lookup: {
 						dataSource: DevExpress.data.AspNet.createStore({
@@ -223,7 +223,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
                     , displayExpr: 'StrDescripcion'
 					}
 				}, {
-					caption: "Tarifa Rte Fte",
+					caption: "Tarifa RTE FTE",
 					dataField: "IntRetencion",
 					lookup: {
 						dataSource: DevExpress.data.AspNet.createStore({
@@ -538,7 +538,8 @@ app.controller('GestionProductosController', function GestionProductosController
 	//Lineas
 	//SrvComboTabla.ObtenerFiltro({
 	SrvListaGenerica.ObtenerFiltro({
-		Nombre: 'Linea',
+	    Titulo: 'Línea',
+	    Nombre: 'Linea',
 		urlapi: '/api/Lineas/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 100,
@@ -552,7 +553,8 @@ app.controller('GestionProductosController', function GestionProductosController
 	});
 
 	//Grupo
-	SrvListaGenerica.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Grupo',
 		Nombre: 'Grupo',
 		urlapi: '/api/Grupos/Obtener?valida_permiso=false',
 		ValidarVacio: true,
@@ -594,7 +596,8 @@ app.controller('GestionProductosController', function GestionProductosController
 	});
 
 	//Unidades
-	SrvListaGenerica.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Unidad de inventario',
 		Nombre: 'Unidad',
 		urlapi: '/api/Unidades/ObtenerLista?valida_permiso=false',
 		ValidarVacio: true,
@@ -609,7 +612,8 @@ app.controller('GestionProductosController', function GestionProductosController
 	});
 
 	//Unidades
-	SrvListaGenerica.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Unidad de compra',
 		Nombre: 'Unidad_Compra',
 		urlapi: '/api/Unidades/ObtenerLista?valida_permiso=false',
 		ValidarVacio: true,
@@ -623,7 +627,8 @@ app.controller('GestionProductosController', function GestionProductosController
 	});
 
 	//Tarifas Iva
-	SrvListaGenerica.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Tarifa IVA',
 		Nombre: 'TarifaIva',
 		urlapi: '/api/TarifasIva/ObtenerLista?valida_permiso=false',
 		ValidarVacio: true,
@@ -638,7 +643,8 @@ app.controller('GestionProductosController', function GestionProductosController
 	});
 
 	//TarifasRteFte
-	SrvListaGenerica.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Tarifa de retención en la fuente',
 		Nombre: 'TarifasRteFte',
 		urlapi: '/api/TarifasRetencion/ObtenerLista?valida_permiso=false',
 		Nombre_Function: "TeclaEnterProductos_TarifasRteFte();",
@@ -682,7 +688,8 @@ app.controller('GestionProductosController', function GestionProductosController
 	});
 
 	//Tarifas Impuesto1
-	SrvListaGenerica.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Tarifa impuesto1',
 		Nombre: 'TarifaImpto1',
 		urlapi: '/api/TarifasImpto1/ObtenerLista?valida_permiso=false',
 		ValidarVacio: true,
@@ -696,6 +703,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		$scope.txtMaestroProductos_TarifasImpuesto1 = Datos;
 	});
 
+    // EAN
 	$("#txtMaestroProductos_EAN").dxTextBox({
 		tabIndex: 23101156,
 		onValueChanged: function (data) {
@@ -713,7 +721,8 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	//Prducto Principal
 	SrvListaGenerica.ObtenerFiltro({
-		Nombre: 'Producto_Principal',
+	    Titulo: 'Producto principal',
+	    Nombre: 'Producto_Principal',
 		urlapi: '/api/Productos/Obtener?valida_permiso=false',
 		ValidarVacio: true,
 		index: 100,
@@ -888,7 +897,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	$("#txtMaestroProductos_Movil").dxCheckBox({
 		value: false,
-		text: "Movil",
+		text: "Móvil",
 		tabIndex: 23101180,
 	});
 
@@ -900,7 +909,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	$("#txtMaestroProductos_AcumulaPuntos").dxCheckBox({
 		value: false,
-		text: "Acumula Puntos",
+		text: "Acumula puntos",
 		tabIndex: 23101182
 	});
 
@@ -910,10 +919,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		tabIndex: 23101183
 	});
 
-
 	/////txtMaestroProductos_Vigentes es para Happgi Lite.
-
-
 
 	$("#txtMaestroProductos_Vigente").dxCheckBox({
 		value: false,
@@ -923,25 +929,25 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	$("#txtMaestroProductos_ManejaLote").dxCheckBox({
 		value: false,
-		text: "Maneja Lote",
+		text: "Maneja lote",
 		tabIndex: 23101185
 	});
 
 	$("#txtMaestroProductos_IvaMonofasico").dxCheckBox({
 		value: false,
-		text: "Iva Monofásico",
+		text: "IVA monofásico",
 		tabIndex: 23101186
 	});
 
 	$("#txtMaestroProductos_ActualizaPrecio").dxCheckBox({
 		value: false,
-		text: "Actualiza Precio",
+		text: "Actualiza precio",
 		tabIndex: 23101187
 	});
 
 	$("#txtMaestroProductos_ListaChequeo").dxCheckBox({
 		value: false,
-		text: "Lista de Chequeo",
+		text: "Lista de chequeo",
 		tabIndex: 23101188
 	});
 
