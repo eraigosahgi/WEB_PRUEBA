@@ -62,6 +62,72 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+		/// <summary>
+		/// Método para obtener la lista de modos contables con paginación.
+		/// </summary>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarModoConNew")]
+		public HttpResponseMessage ConsultarModoCon(DataSourceLoadOptions loadOptions, int skip, int take)
+		{
+			try
+			{
+				List<ObjDatosFijos> modoCon = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
+
+				foreach (var value in Enum.GetValues(typeof(ModoCon)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<ModoCon>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					modoCon.Add(item);
+				}
+
+				var resultado = Obtener(loadOptions, modoCon);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+		/// <summary>
+		/// Método para obtener la lista de modos contables sin paginación.
+		/// </summary>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ConsultarModoConNew")]
+		public HttpResponseMessage ConsultarModoCon(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				List<ObjDatosFijos> modoCon = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
+
+				foreach (var value in Enum.GetValues(typeof(ModoCon)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<ModoCon>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					modoCon.Add(item);
+				}
+
+				var resultado = Obtener(loadOptions, modoCon);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarTipoDocumentoElectronico")]

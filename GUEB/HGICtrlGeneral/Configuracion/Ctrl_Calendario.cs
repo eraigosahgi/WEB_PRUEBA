@@ -1,7 +1,11 @@
-﻿using HGICtrlGeneral.Usuarios;
+﻿using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -223,6 +227,79 @@ namespace HGICtrlGeneral.Configuracion
 				respuesta = true;
 
 			return respuesta;
+		}
+
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				loadOptions.Select = new[] { "IntAno" };
+
+				if (loadOptions.Filter != null) {
+					loadOptions.Filter[0] = "IntAno";
+				}
+
+				loadOptions.Group = new[] {
+					new GroupingInfo {
+						Selector = "IntAno", IsExpanded = false
+					}
+				};
+
+				LoadResult resultado = new LoadResult();
+				context.Configuration.LazyLoadingEnabled = false;
+
+				try
+				{
+					resultado = DataSourceLoader.Load(context.TblCalendarioAdm, loadOptions);
+
+					return resultado;
+				}
+				catch (Exception ex)
+				{
+					throw new ApplicationException(ex.Message);
+				}
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions, int anyo)
+		{
+			try
+			{
+				var internalFilter = new JArray(loadOptions.Filter);
+				JArray customFilter = new JArray(new object[] { "IntAno", "=", anyo });
+				JArray combinedFilter = new JArray();
+				if (loadOptions.Filter != null)
+				{
+					combinedFilter.Add(internalFilter);
+					combinedFilter.Add("and");
+				}
+				combinedFilter.Add(customFilter);
+				loadOptions.Filter = combinedFilter;
+
+				loadOptions.Select = new[] { "IntPeriodo" };
+
+				LoadResult resultado = new LoadResult();
+				context.Configuration.LazyLoadingEnabled = false;
+
+				try
+				{
+					resultado = DataSourceLoader.Load(context.TblCalendarioAdm, loadOptions);
+
+					return resultado;
+				}
+				catch (Exception ex)
+				{
+					throw new ApplicationException(ex.Message);
+				}
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
 		}
 
 		#endregion

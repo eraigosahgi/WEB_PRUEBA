@@ -6813,9 +6813,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		});
 	}
 
-
-
-
 	$rootScope.ActualizarCantidadMaxima = function (index, cantidad) {
 		if (configuracion_transaccion_documento.control_existencias > 0 && configuracion_transaccion_documento.det_valida_cantidad) { //Bloquea y Alerta
 			if (cantidad != undefined) {
@@ -6855,8 +6852,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 		}
 	}
-
-
 
 	$rootScope.validaExistencia = function (Producto, index) {
 		if (configuracion_transaccion_documento.existencia || configuracion_transaccion_documento.det_valida_cantidad) {

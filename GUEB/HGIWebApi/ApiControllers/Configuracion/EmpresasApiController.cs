@@ -1,4 +1,6 @@
-﻿using HGICtrlGeneral.Configuracion;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -1138,6 +1140,53 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+
+		/// <summary>
+		/// Método para obtener la lista de Ciudades con paginación.
+		/// </summary>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Empresas/ConsultarNew")]
+		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+				Ctrl_Empresas _objeto = new Ctrl_Empresas(auth);
+				var resultado = _objeto.Obtener(loadOptions);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+		/// <summary>
+		/// Método para obtener la lista de Ciudades sin paginación.
+		/// </summary>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Empresas/ConsultarNew")]
+		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+				Ctrl_Empresas _objeto = new Ctrl_Empresas(auth);
+				var resultado = _objeto.Obtener(loadOptions);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
 		#endregion
 
 	}

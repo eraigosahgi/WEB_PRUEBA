@@ -107,7 +107,7 @@ var AppSrvListaGenerica = angular.module('AppSrvListaGenerica', ['dx'])
 		var LimpiarCampo = "<script> function Limpiar_" + Nombre + "() { txt_hgi_" + Nombre + "='';  $('#txt_filtro_" + Nombre + "').val('');  $('#txt_lista_" + Nombre + "').dxLookup({ value:''});    } </script>";
 
 		//Asignar valor		
-		var AsignarValorCampo = "<script> function Set_" + Nombre + "(Valor) { console.log('Linea: ', Valor);  txt_hgi_" + Nombre + "= Valor ;   Set_hgi_datos_Lista(Valor,'',txt_hgi_" + Nombre + ",'" + Nombre + "', txt_IdSeguridad_" + Nombre + ", tecla_enter_hgi_" + Nombre + ",Datos_hgi_full_" + Nombre + "," + Nombre_Function + ");  }   </script>";
+		var AsignarValorCampo = "<script> function Set_" + Nombre + "(Valor) { txt_hgi_" + Nombre + "= Valor ;   Set_hgi_datos_Lista(Valor,'',txt_hgi_" + Nombre + ",'" + Nombre + "', txt_IdSeguridad_" + Nombre + ", tecla_enter_hgi_" + Nombre + ",Datos_hgi_full_" + Nombre + "," + Nombre_Function + ");  }   </script>";
 
 		//Campo Valido e Invalido				
 		var ValidarCampo = '';//"<script> function Campo_Invalido_" + Nombre + " () {	Campo_Invalido(Valor,Datos_hgi_" + Nombre + ",txt_hgi_" + Nombre + ", " + Nombre + ", txt_IdSeguridad_" + Nombre + ", tecla_enter_hgi_" + Nombre + ",Datos_hgi_full_" + Nombre + ");	 }; function Campo_Valido_" + Nombre + " () {  Campo_Valido(Datos_hgi_full_" + Nombre + ",txt_hgi_" + Nombre + "," + Nombre_Function + "); txt_hgi_" + Nombre + "= Datos_hgi_full_" + Nombre + ".Valor;  };  </script>";

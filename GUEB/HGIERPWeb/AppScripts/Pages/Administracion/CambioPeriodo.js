@@ -1,31 +1,29 @@
 ﻿
 
-app.controller('CambioPeriodoController', function CambioPeriodoController($scope, $rootScope, $location, SrvComboTabla, SrvUsuarios, SrvCalendario, SrvCalendarioNom) {
+app.controller('CambioPeriodoController', function CambioPeriodoController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvUsuarios, SrvCalendario, SrvCalendarioNom) {
 
 	//Se definen titulos para la pagina y su ubicación
 	var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
 	var fecha_nueva = new Date(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, 01);
 
-	var Datos_StrMoneda;
+	var Datos_StrMoneda, Datos_Estado, txt_hgi_Anyo = datos_usuario[0].IntAnoAd, txt_hgi_Periodo = datos_usuario[0].IntPeriodoAd;
 	var Proceso = "Nuevo";
 	var GrupoValidarCambioPeriodo = "GrupoValidarCambioPeriodo";
 
 	$("#summaryCambioPeriodo").dxValidationSummary({ validationGroup: GrupoValidarCambioPeriodo });
 
 	$rootScope.cambiarPeriodo = function () {
-		Set_Anyo(datos_usuario[0].IntAnoAd);
-		Set_Periodo(datos_usuario[0].IntPeriodoAd);
+		$("#TxtCambioPeriodo_Anyo").dxLookup({ value: datos_usuario[0].IntAnoAd });
+		$("#TxtCambioPeriodo_Periodo").dxLookup({ value: datos_usuario[0].IntPeriodoAd });
 		Set_Empresa(datos_usuario[0].IntEmpresaAd);
 		Set_Modo(String(datos_usuario[0].IntModoCo));
 		$("#TxtCambioPeriodo_ValorLetras").dxTextBox({ value: (datos_usuario[0].StrMoneda == undefined || datos_usuario[0].StrMoneda == "undefined") ? "" : datos_usuario[0].StrMoneda });
 
-
 		SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
 
-			//Actualiza_Maestro_Periodo(Datos_hgi_Periodo);
 			try {
-				//$("#txtCalendario_Estado").dxSwitch({ value: data.Datos.IntCerrado, disabled: !data.Activado });				
+				Datos_Estado = (!data.Datos.IntCerrado == true) ? 0 : 1;
 				$("#txtCalendario_Estado").dxSwitch({
 					value: !data.Datos.IntCerrado,
 					disabled: !data.Activado,
@@ -33,13 +31,13 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 					switchedOffText: "Cerrado",
 					switchedOnText: "Abierto",
 					onValueChanged: function (data) {
-
+						Datos_Estado = (data.value == true) ? 0 : 1;
 						var TblCalendarioEstado = ({
 							IntEmpresa: datos_usuario[0].IntEmpresaAd,
 							IntAno: datos_usuario[0].IntAnoAd,
 							IntPeriodo: datos_usuario[0].IntPeriodoAd,
 							IntAplicativo: 1,
-							IntCerrado: (data.value == true) ? 0 : 1,
+							IntCerrado: Datos_Estado,
 						});
 
 						SrvCalendario.CerrarCalendario(TblCalendarioEstado).then(function (data) {
@@ -49,10 +47,8 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 							$('#wait').hide();
 							LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
 						});
-
 					}
 				});
-
 
 			} catch (e) {
 				$('#wait').hide();
@@ -63,43 +59,12 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 			$('#wait').hide();
 			LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
 		});
-
-
 	}
 
 	$scope.TeclaEnterAnyoCtrl = function (Codigo) {
-
 		var cod_app = sessionStorage.getItem("AplicacionCodigo");
-
-		if (cod_app == 25) {
-			SrvCalendarioNom.ConsultarSinPermiso(Codigo).then(function (data) {
-
-				try {
-					LlenarFiltroPeriodo(data, Codigo);
-				} catch (e) {
-					$('#wait').hide();
-					LoadSwalBasic('warning', 'Notificación', e.message, 'btn btn-warning', 'Aceptar');
-				}
-
-			}, function errorCallback(response) {
-				$('#wait').hide();
-				LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
-			});
-		} else {
-			SrvCalendario.ConsultarSinPermiso(Codigo).then(function (data) {
-
-				try {
-					LlenarFiltroPeriodo(data, Codigo);
-				} catch (e) {
-					$('#wait').hide();
-					LoadSwalBasic('warning', 'Notificación', e.message, 'btn btn-warning', 'Aceptar');
-				}
-
-			}, function errorCallback(response) {
-				$('#wait').hide();
-				LoadSwalBasic('warning', 'Notificación', response, 'btn btn-warning', 'Aceptar');
-			});
-		}
+		var url = (sessionStorage.getItem("AplicacionCodigo") == "25") ? '/api/CalendarioNom/ObtenerPeriodos?anyo=' + Codigo + '&valida_permiso=false' : '/api/CalendarioAdmin/ObtenerPeriodos?anyo=' + Codigo + '&valida_permiso=false';
+		CargarListaLookup(url, "TxtCambioPeriodo_Periodo", "Periodo", "IntPeriodo", "IntPeriodo", 2310524001);
 	};
 
 	function LlenarFiltroPeriodo(data, Codigo) {
@@ -119,66 +84,86 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		}
 	}
 
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Anyo',
-		Titulo: 'Año',
-		//urlapi: '/api/ParametrosAnyo/Consultar?valida_permiso=false',
-		urlapi: (sessionStorage.getItem("AplicacionCodigo") == "25") ? '/api/CalendarioNom/ConsultarAnyo?valida_permiso=false' : '/api/CalendarioAdmin/ConsultarAnyo?valida_permiso=false',
-		ValidarVacio: true,
-		index: 1,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Nombre_Function: "CargarListaPeriodo();",
-		Mensaje_Validacion: "Debe seleccionar el Año",
-		Grupo_Validacion: GrupoValidarCambioPeriodo
-	}).then(function (Datos) {
-		$scope.TxtCambioPeriodo_Anyo = Datos;
+	var url = (sessionStorage.getItem("AplicacionCodigo") == "25") ? '/api/CalendarioNom/ObtenerLista?valida_permiso=false' : '/api/CalendarioAdmin/ObtenerLista?valida_permiso=false';
+	CargarListaLookup(url, "TxtCambioPeriodo_Anyo", "Año", "key", "key", 2310524000);
+	$("#TxtCambioPeriodo_Anyo").dxLookup({
+		tabIndex: 2310524000,
+		itemTemplate: function (datos) {
+			try {
+				return datos.key;
+			} catch (e) { }
+		},
+		onValueChanged: function (e) {
+			txt_hgi_Anyo = e.value;$scope.TeclaEnterAnyoCtrl(txt_hgi_Anyo);			
+		}, onClosed: function (e) {
+			var indexT = $("#TxtCambioPeriodo_Anyo").dxLookup("instance").option().tabIndex;
+			envia_foco_al_siguiente_campo(indexT);
+		},
+	}).dxValidator({
+		validationGroup: GrupoValidarCambioPeriodo,
+		validationRules: [{
+			type: "required",
+			message: "Debe seleccionar el Año"
+		}]
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Periodo',
-		//urlapi: '/api/CalendarioAdmin/Consultar?anyo=' + datos_usuario[0].IntAnoAd + '&valida_permiso=false',
+	$("#TxtCambioPeriodo_Periodo").dxLookup({
+		tabIndex: 2310524001,
+		itemTemplate: function (datos) {
+			try {
+				return datos["IntPeriodo"];
+			} catch (e) { }
+		},
+		onValueChanged: function (e) {
+			txt_hgi_Periodo = e.value;			
+		},
+		onClosed: function (e) {
+			var indexT = $("#TxtCambioPeriodo_Periodo").dxLookup("instance").option().tabIndex;
+			envia_foco_al_siguiente_campo(indexT);
+		},
+	}).dxValidator({
+		validationGroup: GrupoValidarCambioPeriodo,
+		validationRules: [{
+			type: "required",
+			message: "Debe seleccionar el Periodo"
+		}]
+	});
+
+	SrvListaGenerica.ObtenerFiltro({
+		Nombre: 'Empresa',
+		urlapi: '/api/Empresas/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
-		index: 2,
+		index: 2310524002,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Mensaje_Validacion: "Debe seleccionar la Empresa",
 		Grupo_Validacion: GrupoValidarCambioPeriodo,
-		Mensaje_Validacion: "Debe seleccionar el Periodo"
+		Campo_Codigo: "IntIdEmpresa",
+		Campo_Descripcion: "StrEmpresa",
 	}).then(function (Datos) {
-		$scope.TxtCambioPeriodo_Periodo = Datos;
+		$scope.TxtCambioPeriodo_Empresa = Datos;
 		setTimeout(function () {
 			$rootScope.cambiarPeriodo();
 		}, 1000);
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Empresa',
-		urlapi: '/api/Empresas/Consultar?valida_permiso=false',
-		ValidarVacio: true,
-		index: 3,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Mensaje_Validacion: "Debe seleccionar la empresa",
-		Grupo_Validacion: GrupoValidarCambioPeriodo
-	}).then(function (Datos) {
-		$scope.TxtCambioPeriodo_Empresa = Datos;
-	});
-
-	SrvComboTabla.ObtenerFiltro({
+	SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'Modo',
-		urlapi: '/api/DatosFijos/ConsultarModoCon/',
+		urlapi: '/api/DatosFijos/ConsultarModoConNew/',
 		ValidarVacio: true,
-		index: 4,
+		index: 2310524003,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Mensaje_Validacion: "Debe seleccionar el Modo",
-		Grupo_Validacion: GrupoValidarCambioPeriodo
+		Grupo_Validacion: GrupoValidarCambioPeriodo,
+		Campo_Codigo: "Codigo",
+		Campo_Descripcion: "Descripcion",
 	}).then(function (Datos) {
 		$scope.TxtCambioPeriodo_ModoCon = Datos;
 	});
 
 	$("#TxtCambioPeriodo_ValorLetras").dxTextBox({
-		tabIndex: 5,
+		tabIndex: 2310524004,
 		name: "controlValorLetras",
 		onValueChanged: function (data) {
 			Datos_StrMoneda = data.value;
@@ -205,6 +190,8 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 
 					if (data.JwtToken != null && data.JwtToken != "") {
 						SessionStorageToken(data);
+						$rootScope.ListaTabsMenu('2310524', 'Cambio Periodo', 'CambioPeriodo', true);
+
 						//Actualiza el periodo en el MasterPage
 						SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
 							Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado, datos_usuario[0].IntModoCo);
@@ -215,8 +202,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 							var datos = JSON.parse(data.Notificacion.Mensaje);
 							lista_validaciones_inventario = datos;
 							LoadSwalMensajeValidaciones(lista_validaciones_inventario[index_validaciones_inventario]["Mensaje"]);
-
-						} else {							
+						} else {
 							swal.fire({
 								type: 'success',
 								title: 'Notificación',
@@ -227,10 +213,9 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 								showCancelButton: false,
 							}).then(function (result) {
 								if (result.value) {
-									$rootScope.ListaTabsMenu('2310524', 'Cambio Periodo', 'CambioPeriodo', true);
+									Actualizar_Periodo_Master_Page(txt_hgi_Periodo, txt_hgi_Anyo, Datos_Estado, txt_hgi_Modo);									
 								}
 							});
-
 						}
 
 					} else {
@@ -255,13 +240,13 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 
 	}
 
-	$("#BtnCerrarModal").dxButton({
-		tabIndex: 6,
+	$("#BtnCerrarCambioPeriodo").dxButton({
+		tabIndex: 2310524005,
 		icon: "close",
 		text: "Cancelar",
 		type: "normal",
 		onClick: function (e) {
-			window.location.assign('Master.html');
+			$rootScope.ListaTabsMenu('2310524', 'Cambio Periodo', 'CambioPeriodo', true);
 		}
 	});
 
@@ -279,16 +264,4 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		}
 	});
 
-
-
-	//setTimeout(function () {
-	//	$rootScope.cambiarPeriodo();
-	//}, 500);
-
 });
-
-
-function CargarListaPeriodo() {
-	console.log("Ingresamos");
-	angular.element('#CambioPeriodoController').scope().TeclaEnterAnyoCtrl(txt_hgi_Anyo);
-}

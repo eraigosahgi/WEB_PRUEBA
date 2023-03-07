@@ -1,4 +1,5 @@
-﻿using HGICtrlNomina.Configuracion;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlNomina.Configuracion;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -274,6 +275,87 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 			}
 			#endregion
 
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/CalendarioNom/ObtenerLista")]
+		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_CalendarioNom ctrl_calendario = new Ctrl_CalendarioNom(auth);
+				var resultado = ctrl_calendario.Obtener(loadOptions);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/CalendarioNom/ObtenerLista")]
+		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				Ctrl_CalendarioNom ctrl_calendario = new Ctrl_CalendarioNom(auth);
+				var resultado = ctrl_calendario.Obtener(loadOptions);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/CalendarioNom/ObtenerPeriodos")]
+		public HttpResponseMessage ObtenerPeriodos(DataSourceLoadOptions loadOptions, int skip, int take, int anyo, bool valida_permiso = false)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_CalendarioNom ctrl_calendario = new Ctrl_CalendarioNom(auth);
+				var resultado = ctrl_calendario.Obtener(loadOptions, anyo);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/CalendarioNom/ObtenerPeriodos")]
+		public HttpResponseMessage ObtenerPeriodos(DataSourceLoadOptions loadOptions, int anyo)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				Ctrl_CalendarioNom ctrl_calendario = new Ctrl_CalendarioNom(auth);
+				var resultado = ctrl_calendario.Obtener(loadOptions, anyo);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
 		}
 
 		#endregion

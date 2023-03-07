@@ -451,7 +451,7 @@ function CerrarMensajeValidaciones() {
 		LoadSwalMensajeValidaciones(lista_validaciones_inventario[index_validaciones_inventario]["Mensaje"]);
 	} catch (e) {
 		$('#ModalValidaciones').modal('hide');
-		cerrarModal('modal_CambioPeriodo');
+		//cerrarModal('modal_CambioPeriodo');
 		window.location.assign('Master.html');
 	}
 }
