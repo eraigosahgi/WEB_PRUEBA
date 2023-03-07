@@ -964,11 +964,11 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			if (options.name === "Suma") {
 				if (options.summaryProcess === "start") {
 					options.totalValue = 0;
-					$('#Total').text("");
+					$('#Total').text("Total: " + 0);
 				}
 				if (options.summaryProcess === "calculate") {
 					options.totalValue = options.totalValue + options.value.Valor;
-					$('#Total').text("Total:  " + FormatoHgi.monto(options.totalValue).replace("$-", "-$"));
+					$('#Total').text("Total: $" + FormatoHgi.monto(options.totalValue).replace("$-", "-$"));
 				}
 			}
 		}
@@ -1048,10 +1048,11 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 	//Consulta de Documento
 	$rootScope.ConsultarDocumentoPago = function (documento, transaccion) {
 
+        // Limpiar documento pago
+	    $rootScope.LimpiarDocumentoPago();
+
 		txt_hgi_DocumentosPago_Transaccion = transaccion;
 		$scope.TeclaEnterDocumentoPagosTransaccionesCtrl();
-
-		$rootScope.LimpiarDocumentoPago();
 
 		if (transaccion == undefined || transaccion == "") {
 			DevExpress.ui.notify("Debe seleccionar la transaccion", 'error', 3000);
@@ -1070,7 +1071,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 	}
 
 	function LlenarEncabezado_DocumentoPago(doc) {
-		$rootScope.LimpiarDocumentoPago();
+		//$rootScope.LimpiarDocumentoPago();
 		Documento_Pago_Indice = 100;
 		Documento_Banco_Pago_Indice = 2000;
 		consecutivoBancoPago = 0;
@@ -1084,10 +1085,10 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 		$("#TxtDocumentosPago_Documento").dxNumberBox({ value: doc.IntRecibo });
 		$("#TxtDocumentosPago_Diferencia").dxNumberBox({ value: doc.IntDiferencia });
 		$("#TxtDocumentosPago_Pago").dxNumberBox({ value: doc.IntPago });
-		$('#TotalDetalle').text("Total:  " + FormatoHgi.monto(doc.IntPago).replace("$-", "-$"));
+		$('#TotalDetalle').text("Total: $" + FormatoHgi.monto(doc.IntPago).replace("$-", "-$"));
 		$("#TxtDocumentosPago_Observaciones").dxTextArea({ value: doc.StrObservaciones });
 		$("#TxtDocumentosPago_Banco").dxNumberBox({ value: doc.IntBanco });
-		$('#TotalBanco').text("Total:  " + FormatoHgi.monto(doc.IntBanco).replace("$-", "-$"));
+		$('#TotalBanco').text("Total: $" + FormatoHgi.monto(doc.IntBanco).replace("$-", "-$"));
 
 		LlenarCartera_Documento(doc.cartera);
 		LlenarDetalle_Documento(doc);
@@ -1116,6 +1117,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 		ConsultarDocumentosBancoPago(documento);
 	}
 
+    // Función para limpiar datos del documento de pago
 	$rootScope.LimpiarDocumentoPago = function () {
 		txt_hgi_Documento_pago_idSeguridad = "";
 		Set_DocumentosPago_Transaccion("");
@@ -1138,8 +1140,15 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 		$("#gridCartera").dxDataGrid({ dataSource: "" });
 		$("#gridDocumentos_DetallePago").dxDataGrid({ dataSource: "" });
 		$("#gridMovimiento_Bancario").dxDataGrid({ dataSource: "" });
+
+        // Último documento
+		$("#lbl_documento_pago_ultimo_documento").text("");
 		consecutivo_transaccion = "";
 
+	    // Totales
+		$('#Total').text("Total: $" + 0);
+		$('#TotalDetalle').text("Total: $" + 0);
+		$('#TotalBanco').text("Total: $" + 0);
 	}
 
 
