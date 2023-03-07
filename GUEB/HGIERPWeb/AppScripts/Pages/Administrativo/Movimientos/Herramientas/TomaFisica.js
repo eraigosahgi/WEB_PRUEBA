@@ -29,7 +29,7 @@ var detalle_toma_fisica_en_blanco = {
     }]
 };
 
-app.controller('TomaFisicaController', function TomaFisicaController($scope, $rootScope, $location, SrvComboTabla, SrvTomaFisica, SrvBodegas, SrvProductos) {
+app.controller('TomaFisicaController', function TomaFisicaController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvTomaFisica, SrvBodegas, SrvProductos) {
 
     var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
@@ -39,17 +39,18 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
 	    validationGroup: ValidarGestionTomaFisica
 	});
 
-
-    //Campos
-    SrvComboTabla.ObtenerFiltro({
+    // Bodega
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: "Bodega",
         Nombre: 'TomaFisica_Bodega',
-        urlapi: '/api/Bodegas/Consultar?valida_permiso=false',
+        urlapi: '/api/Bodegas/ObtenerLista?valida_permiso=false',
         //Nombre_Function: "TeclaEnterTomaFisico_Bodegas();",
         ValidarVacio: true,
         index: 0,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IntIdBodega",
+        Campo_Descripcion: "StrBodega",
         Grupo_Validacion: ValidarGestionTomaFisica
     }).then(function (Datos) {
         $scope.TxtTomaFisica_Bodega = Datos;
