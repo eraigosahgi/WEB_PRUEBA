@@ -59,6 +59,12 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 		var lista_tabs = [], agrega_item = true;
 
 		var cod_app = sessionStorage.getItem("AplicacionCodigo");
+
+		if (cod_app == null) {
+			var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+			cod_app = datos_usuario[0].Aplicacion;
+		}
+
 		switch (cod_app) {
 			case "23":
 				//Administración
@@ -163,16 +169,19 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 					sessionStorage.setItem("TabsNom", JSON.stringify(lista_tabs));
 					break;
 			}
-
-
 		}
 	};
 
 	$rootScope.CargarTabs = function () {
 		var lista_tabs = [];
 
-
 		var cod_app = sessionStorage.getItem("AplicacionCodigo");
+
+		if (cod_app == null) {
+			var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+			cod_app = datos_usuario[0].Aplicacion;
+		}
+
 		switch (cod_app) {
 			case "23":
 				//Administración
@@ -206,18 +215,14 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 		var info_pagina = GetRutaUrl(itemData.Ruta);
 		var ruta = "'" + info_pagina.templateUrl + "'";
 
-		//$('<div>').append($compile('<div ng-include="\'"' + ruta + '"\'"></div>')).appendTo(itemElement);
-		//$('<div>').append($('<b>Position: ' + itemData.Titulo + '</b></br><ng-include src="' + ruta + '"></ng-include>')).appendTo(itemElement);
-
 		$('<div id="TabC' + itemData.Permiso + '">').append($compile('<ng-include id="Include' + itemData.Permiso + '" src="' + ruta + '"></ng-include>')($scope)).appendTo(itemElement);
 	}
 
 	function titleTemplate(itemData, itemIndex, itemElement) {
-		itemElement
-		  .append($('<span>').text(`${itemData.Titulo}`));
+
+		itemElement.append($('<span>').text(`${itemData.Titulo}`));
 		if (!itemData.isLast) {
-			itemElement
-			  .append(
+			itemElement.append(
 				$('<i style="margin-left:8% !important; font-size:14px !important; color: red !important">').addClass('dx-icon').addClass('dx-icon-close').click(() => {
 					$rootScope.ListaTabsMenu(itemData.Permiso, itemData.Ruta, itemData.Titulo, true);
 				}));
@@ -692,7 +697,7 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 						if (response.Notificacion != null) {
 							if (response.Notificacion.Codigo == 7 || response.Notificacion.Codigo == 8) {
 								sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo)
-								SessionStorageToken(response);								
+								SessionStorageToken(response);
 								sessionStorage.setItem("TipoAlerta", response.Notificacion.Codigo);
 								sessionStorage.setItem("CargaAlerta", 1);
 								sessionStorage.setItem("MensajeCargaAlerta", response.Notificacion.Mensaje);
