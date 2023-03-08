@@ -346,7 +346,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		}
 
 		function ConstruirFiltros() {
-			
+
 			if (dataGrid._options.dataSource[0].TieneMaestro) {
 				dataGrid._options.dataSource[0].Texto = $('input:text[name=txt_filtro_Lista_Filtro_1]').val();
 			}
@@ -417,19 +417,16 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 					dataField: "ID",
 					width: 0,
 					visible: false
-
 				},
-
 				{
 					dataField: "Muestra",
 					caption: "Muestra",
 					width: "5%",
 					cellTemplate: function (container, options) {
-						$('<div id=Muestra_"' + options.data.ID + 'style=" margin-top: 20%; "></div>').dxCheckBox({
+						$('<div id="Muestra_' + options.data.ID + '" style="margin-top: 20%;"></div>').dxCheckBox({
 							value: options.data.Muestra,
 							onValueChanged: function (data) {
 								options.data.Muestra = data.value;
-
 							},
 						}).appendTo(container);
 					}
@@ -476,10 +473,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 							}
 						}).appendTo(container);
 					}
-
 				},
-
-
 				{
 					dataField: "Texto",
 					caption: "Texto",
@@ -514,16 +508,14 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 							}, 4000);
 
 						});
-
 					}
-
 				},
 				{
 					dataField: "Sp",
 					caption: "Salto de Página",
 					width: 50,
 					cellTemplate: function (container, options) {
-						$('<div id="ChkSp_"' + options.data.ID + '></div>').dxCheckBox({
+						$('<div id="ChkSp_' + options.data.ID + '"></div>').dxCheckBox({
 							value: options.data.Sp,
 							onValueChanged: function (data) {
 								options.data.Sp = data.value;
@@ -531,14 +523,13 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 							},
 						}).appendTo(container);
 					}
-
 				},
 				{
 					dataField: "Repite",
 					caption: "Repetición por Página",
 					width: "5%",
 					cellTemplate: function (container, options) {
-						$('<div id="ChkRepeticion_"' + options.data.ID + '></div>').dxCheckBox({
+						$('<div id="ChkRepeticion_' + options.data.ID + '"></div>').dxCheckBox({
 							value: options.data.Repite,
 							onValueChanged: function (data) {
 								options.data.Repite = data.value;
@@ -546,14 +537,13 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 							},
 						}).appendTo(container);
 					}
-
 				},
 				{
 					dataField: "Alto",
 					caption: "Alto de Pagina",
 					width: "5%",
 					cellTemplate: function (container, options) {
-						$("<div id='Alto_Pagina_'" + options.data.ID + "></div>").dxNumberBox({
+						$('<div id="Alto_Pagina_' + options.data.ID + '"></div>').dxNumberBox({
 							value: options.data.Alto,
 							onValueChanged: function (data) {
 								options.data.Alto = data.value;
@@ -561,13 +551,12 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 						}).appendTo(container);
 					}
 				},
-
 				{
 					dataField: "Borde",
 					caption: "Borde",
 					width: "10%",
 					cellTemplate: function (container, options) {
-						$('<div id="Borde_"' + options.data.ID + '></div>').dxSelectBox({
+						$('<div id="Borde_' + options.data.ID + '"></div>').dxSelectBox({
 							dataSource: new DevExpress.data.ArrayStore({
 								data: data_bordes,
 								key: "ID"
@@ -580,14 +569,13 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 							}
 						}).appendTo(container);
 					}
-
 				},
 				{
 					dataField: "OrdenC",
 					caption: "Campo Orden",
 					width: "10%",
 					cellTemplate: function (container, options) {
-						$('<div id="OrdenC_"' + options.data.ID + '></div>').dxSelectBox({
+						$('<div id="OrdenC_' + options.data.ID + '"></div>').dxSelectBox({
 							dataSource: new DevExpress.data.ArrayStore({
 								data: Lista_Campo_Orden,
 								key: "ID"
@@ -600,15 +588,13 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 							}
 						}).appendTo(container);
 					}
-
 				},
-
 				{
 					dataField: "OrdenAsc",
 					caption: "Orden",
 					width: "10%",
 					cellTemplate: function (container, options) {
-						$('<div id="OrdenAZ_"' + options.data.ID + '></div>').dxSelectBox({
+						$('<div id="OrdenAZ_' + options.data.ID + '"></div>').dxSelectBox({
 							dataSource: new DevExpress.data.ArrayStore({
 								data: Lista_Orden_AZ,
 								key: "ID"
@@ -621,18 +607,8 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 							}
 						}).appendTo(container);
 					}
-
 				},
-
 				],
-
-				//onFocusedRowChanged: function (e) {
-				//	const taskItem = getTaskDataItem(e.row);
-				//	const focusedRowKey = e.component.option("focusedRowKey");
-				//	seleccion = e.row.data;
-				//	IdSeleccionado = e.row.data.ID;
-				//	indexSeleccionado = e.rowIndex;
-				//}
 			}).dxDataGrid("instance");
 		}
 
@@ -906,10 +882,6 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		}
 
 	});
-
-
-
-
 
 	data_campos = [
 	{
