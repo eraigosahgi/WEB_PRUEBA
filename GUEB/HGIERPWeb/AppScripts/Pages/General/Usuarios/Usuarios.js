@@ -213,16 +213,14 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
 });
 
 //Controlador de gestión de la Usuario
-app.controller('GestionUsuariosController', function GestionUsuariosController($scope, $rootScope, $location, SrvUsuarios, SrvComboTabla) {
-
-
+app.controller('GestionUsuariosController', function GestionUsuariosController($scope, $rootScope, $location, SrvUsuarios, SrvComboTabla, SrvListaGenerica) {
 
     var ValidarGestionUsuarios = "ValidarGestionUsuarios";
-    $("#summary_Usuarios").dxValidationSummary(
-	{
+    $("#summary_Usuarios").dxValidationSummary({
 	    validationGroup: ValidarGestionUsuarios
 	});
 
+    // Código
     $("#txtUsuario_Id").dxTextBox({
         tabIndex: 10511000,
         accesskey: "IdSeguridad",
@@ -245,6 +243,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         }]
     });
 
+    // Nombre
     $("#txtGestion_Usuario_Nombre").dxTextBox({
         tabIndex: 10511001,
         accessKey: "StrNombre",
@@ -267,21 +266,23 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         }]
     });
 
-
-    SrvComboTabla.ObtenerFiltro({
+    // Vendedor
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: "Vendedor",
         Nombre: 'Vendedor',
-        urlapi: '/api/Vendedores/Consultar?valida_permiso=false',
+        urlapi: '/api/Vendedores/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
         index: 10511002,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdVendedor",
+        Campo_Descripcion: "StrNombre",
         //Grupo_Validacion: GrupoValidarTransaccionGestion
     }).then(function (Datos) {
         $scope.TxtUsuarios_Vendedor = Datos;
     });
 
-
+    // Correo
     $("#txtUsuario_Correo").dxTextBox({
         tabIndex: 10511003,
         onValueChanged: function (data) {
@@ -305,6 +306,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 		}]
     });
 
+    // Clave
     $("#txtUsuario_Clave").dxTextBox({
         tabIndex: 10511004,
         mode: "password",
@@ -341,6 +343,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 		}]
     });
 
+    // Activo
     $("#txtUsuario_Activo").dxCheckBox({
         tabIndex: 10511005,
         onValueChanged: function (data) {
@@ -348,8 +351,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         }
     });
 
-
-    //Botoón guardar
+    //Botón guardar
     $("#BtnGuardarUsuario").dxButton({
         tabIndex: 10511006,
         icon: 'save',
