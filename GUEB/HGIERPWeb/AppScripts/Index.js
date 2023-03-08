@@ -56,7 +56,24 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 
 	$rootScope.ListaTabsMenu = function (permiso, titulo, ruta, elimina) {
 
-		var lista_tabs = sessionStorage.getItem("TabsMenu"), agrega_item = true;
+		var lista_tabs = [], agrega_item = true;
+
+		var cod_app = sessionStorage.getItem("AplicacionCodigo");
+		switch (cod_app) {
+			case "23":
+				//Administración
+				lista_tabs = sessionStorage.getItem("TabsAdm");
+				break;
+			case "24":
+				//Contabilidad
+				lista_tabs = sessionStorage.getItem("TabsCon");
+				break;
+			case "25":
+				//Nómina
+				lista_tabs = sessionStorage.getItem("TabsNom");
+				break;
+		}
+
 		lista_tabs = JSON.parse(lista_tabs);
 
 		if (elimina) {
@@ -112,16 +129,65 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 
 			$('#FondoIndex').show();
 			$('#TabsMenu').hide();
-			sessionStorage.removeItem("TabsMenu");
+
+			switch (cod_app) {
+				case "23":
+					//Administración
+					sessionStorage.removeItem("TabsAdm"), agrega_item = true;
+					break;
+				case "24":
+					//Contabilidad
+					sessionStorage.removeItem("TabsCon"), agrega_item = true;
+					break;
+				case "25":
+					//Nómina
+					sessionStorage.removeItem("TabsNom"), agrega_item = true;
+					break;
+			}
+
 		} else {
 			$('#FondoIndex').hide();
 			$('#TabsMenu').show();
-			sessionStorage.setItem("TabsMenu", JSON.stringify(lista_tabs));
+
+			switch (cod_app) {
+				case "23":
+					//Administración
+					sessionStorage.setItem("TabsAdm", JSON.stringify(lista_tabs));
+					break;
+				case "24":
+					//Contabilidad
+					sessionStorage.setItem("TabsCon", JSON.stringify(lista_tabs));
+					break;
+				case "25":
+					//Nómina
+					sessionStorage.setItem("TabsNom", JSON.stringify(lista_tabs));
+					break;
+			}
+
+
 		}
 	};
 
 	$rootScope.CargarTabs = function () {
-		var lista_tabs = sessionStorage.getItem("TabsMenu"), agrega_item = true;
+		var lista_tabs = [];
+
+
+		var cod_app = sessionStorage.getItem("AplicacionCodigo");
+		switch (cod_app) {
+			case "23":
+				//Administración
+				lista_tabs = sessionStorage.getItem("TabsAdm");
+				break;
+			case "24":
+				//Contabilidad
+				lista_tabs = sessionStorage.getItem("TabsCon");
+				break;
+			case "25":
+				//Nómina
+				lista_tabs = sessionStorage.getItem("TabsNom");
+				break;
+		}
+
 		lista_tabs = JSON.parse(lista_tabs);
 
 		if (lista_tabs == null || lista_tabs.length == 0) {
@@ -524,9 +590,8 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 
 		gtag('send', 'event', 'Pagina Vista', 'index', 'Desarrollo');
 
-	} catch (e) {
-		console.log('error GoogleAnalytics: ', e);
-	}
+	} catch (e) { }
+
 	//************************************************
 
 	$('#lblRutaPagina').text("Inicio");
@@ -551,13 +616,9 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 				pageSize: 10000
 			});
 
-
-
 			try {
 				CargarManualApp(sessionStorage.getItem("AplicacionCodigo"));
-			} catch (e) {
-
-			}
+			} catch (e) { }
 
 		});
 	});
@@ -631,8 +692,7 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 						if (response.Notificacion != null) {
 							if (response.Notificacion.Codigo == 7 || response.Notificacion.Codigo == 8) {
 								sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo)
-								SessionStorageToken(response);
-								sessionStorage.removeItem("TabsMenu");
+								SessionStorageToken(response);								
 								sessionStorage.setItem("TipoAlerta", response.Notificacion.Codigo);
 								sessionStorage.setItem("CargaAlerta", 1);
 								sessionStorage.setItem("MensajeCargaAlerta", response.Notificacion.Mensaje);
@@ -649,7 +709,6 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 						else {
 							if (response.JwtToken != null && response.JwtToken != "") {
 								sessionStorage.setItem("AplicacionCodigo", datos_app.AplicacionCodigo);
-								sessionStorage.removeItem("TabsMenu");
 								SessionStorageToken(response);
 								//#!/Master.html
 								window.location.assign('Master.html');
@@ -773,18 +832,18 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 				},
 				columns: [
 
-                    {
-                    	caption: "Modulo",
-                    	dataField: "Modulo",
-                    	dataType: "string",
+				{
+					caption: "Modulo",
+					dataField: "Modulo",
+					dataType: "string",
 
-                    },
-                 {
-                 	caption: "Usuario",
-                 	dataField: "Usuario",
-                 	dataType: "string",
+				},
+				{
+					caption: "Usuario",
+					dataField: "Usuario",
+					dataType: "string",
 
-                 }]
+				}]
 			});
 
 
