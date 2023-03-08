@@ -1,4 +1,4 @@
-﻿app.controller('DocumentosElectronicosAdquirienteController', function DocumentosElectronicosAdquirienteController($scope, $rootScope, $location, SrvComboTabla, SrvDatosFijos, SrvDocumentos, SrvTransacciones, SrvDocumentosElectronicos, SrvPSConfiguraciones) {
+﻿app.controller('DocumentosElectronicosAdquirienteController', function DocumentosElectronicosAdquirienteController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvDocumentos, SrvTransacciones, SrvDocumentosElectronicos, SrvPSConfiguraciones) {
 
 	var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 	var anyo = datos_usuario[0].IntAnoAd, periodo = datos_usuario[0].IntPeriodoAd;
@@ -13,13 +13,15 @@
 	$("#summary_DocsProcesadosAdquirienteFE").dxValidationSummary({ validationGroup: GrupoValidarCargaProcesadosAdquiriente });
 
 	//Tipo Documento Electrónico
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: 'Tipo Documento',
+    SrvListaGenerica.ObtenerFiltro({
+		Titulo: 'Tipo de documento electrónico',
 		Nombre: 'Documentos_Adquiriente_Tipo_Documento',
-		urlapi: '/api/DatosFijos/ConsultarTipoDocumentoElectronico/',
+		urlapi: '/api/DatosFijos/ConsultarTipoDocumentoElectronicoNew/',
 		index: 1,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "Codigo",
+		Campo_Descripcion: "Descripcion",
 		Nombre_Function: "ConsultarDocumentosPorGestionar();",
 	}).then(function (Datos) {
 		$scope.Documentos_Adquiriente_Tipo_Documento = Datos;
@@ -29,13 +31,15 @@
 	});
 
 	//Transacción
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Transacción",
 		Nombre: 'Documentos_Adquiriente_Transaccion',
-		urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+		urlapi: '/api/Transacciones/ObtenerLista?valida_permiso=false',
 		index: 2,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "IntIdTransaccion",
+		Campo_Descripcion: "StrDescripcion",
 	}).then(function (Datos) {
 		$scope.Documentos_Adquiriente_Transaccion = Datos;
 	});
