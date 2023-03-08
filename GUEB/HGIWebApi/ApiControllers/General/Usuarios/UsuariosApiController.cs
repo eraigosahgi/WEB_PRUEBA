@@ -397,7 +397,7 @@ namespace HGIWebApi.ApiControllers
         /// <returns></returns>
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/Clases/ConsultarNew")]
+        [Route("api/Usuarios/ConsultarNew")]
         public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions)
         {
             try

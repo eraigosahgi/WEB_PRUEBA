@@ -514,6 +514,9 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index) {
 		    if (Nombre == "UsuariosPermisos_Usuario") {
 		        TeclaEnterPermisosUsuario();
 		    }
+		    if (Nombre == "Permisos_Perfil") {
+		        TeclaEnterPermisosPerfil();
+		    }
 		},
 		fieldTemplate: function (datos) {
 			try {

@@ -21,7 +21,7 @@ CodigoPermisosPerfilGlobal,
 txt_hgi_Permisos_Perfil,
 loadPanel;
 
-app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvPermisosPerfil) {
+app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvPermisosPerfil) {
 
     var ValidarGestionPermisosPerfil = "ValidarGestionPermisosPerfil";
     $("#summary_permisos_Perfil").dxValidationSummary({
@@ -30,14 +30,16 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
 
     //Carga inicial General******************************************************************************************
     ///Transacción
-    SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: "Perfil",
         Nombre: 'Permisos_Perfil',
-        urlapi: '/api/Perfiles/Consultar?valida_permiso=false',
+        urlapi: '/api/Perfiles/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
         index: 0,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IdPerfil",
+        Campo_Descripcion: "Descripcion",
         Nombre_Function: "TeclaEnterPermisosPerfil();",
         Grupo_Validacion: "ValidarGestionPermisosPerfil"
     }).then(function (Datos) {
@@ -62,10 +64,9 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
     }
 
 
-
     loadPanel = $(".loadpanel").dxLoadPanel({
         //shadingColor: "rgba(0,0,0,0.4)",
-        position: { of: "#treeListOpcionesPermisos" },
+        position: { of: "#treeListOpcionesPermisosPerfil" },
         visible: false,
         message: (txt_hgi_Permisos_Perfil == "") ? "Seleccione un Perfil" : "Actualizando Permisos ",
         showIndicator: true,
@@ -74,14 +75,10 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
         closeOnOutsideClick: false,
     }).dxLoadPanel("instance");
 
-
-
-
-
     //Construye el TreeList
     function GenerarTreeList() {
 
-        $("#treeListOpcionesPermisos").dxTreeList({
+        $("#treeListOpcionesPermisosPerfil").dxTreeList({
             dataSource: {
                 store: AlmacenPermisosPerfil,
                 reshapeOnPush: true
