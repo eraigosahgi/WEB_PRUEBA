@@ -1,4 +1,5 @@
-﻿using HGICtrlGeneral.Administrativo;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Administrativo;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
@@ -363,6 +364,56 @@ namespace HGIWebApi.ApiControllers
             }
 
 
+        }
+
+        /// <summary>
+        /// Método para obtener lista de Usuarios con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Usuarios/ConsultarNew")]
+        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
+                var resultado = _usuario.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener lista de Usuarios sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Clases/ConsultarNew")]
+        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
+                var resultado = _usuario.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
         }
 
         // GET: api/UsuariosApi

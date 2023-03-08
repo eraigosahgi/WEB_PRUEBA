@@ -1,4 +1,7 @@
-﻿using HGICtrlGeneral.Administrativo;
+﻿using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Administrativo;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Correos;
 using HGICtrlUtilidades;
@@ -44,13 +47,39 @@ namespace HGICtrlGeneral.Usuarios
 			}
 		}
 
+        /// <summary>
+        /// Obtiene la lista de Usuarios registrados.
+        /// </summary>
+        /// <returns></returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblUsuarios, loadOptions);
 
-		/// <summary>
-		/// Obtiene la información del usuario por código
-		/// </summary>
-		/// <param name="StrIdUsuario"></param>
-		/// <returns></returns>
-		public TblUsuarios Consultar(string StrIdUsuario)
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Obtiene la información del usuario por código
+        /// </summary>
+        /// <param name="StrIdUsuario"></param>
+        /// <returns></returns>
+        public TblUsuarios Consultar(string StrIdUsuario)
 		{
 			try
 			{

@@ -506,10 +506,14 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index) {
 		cancelButtonText: "Cancelar",
 		showClearButton: true,
 		onClosed: function (e) {			
-			envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);			
+		    envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
 		},
 		onValueChanged: function (e) {
-			window["txt_hgi_" + Nombre] = e.value;
+		    window["txt_hgi_" + Nombre] = e.value;
+
+		    if (Nombre == "UsuariosPermisos_Usuario") {
+		        TeclaEnterPermisosUsuario();
+		    }
 		},
 		fieldTemplate: function (datos) {
 			try {

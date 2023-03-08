@@ -17,7 +17,7 @@ AlmacenPermisosActualizados = new DevExpress.data.ArrayStore({
 
 var txt_hgi_UsuariosPermisos_Usuario;
 var loadPanel;
-app.controller('UsuariosPermisosController', function UsuariosPermisosController($scope, $rootScope, $location, SrvComboTabla, SrvUsuarios, SrvOpcionesPorUsuario) {
+app.controller('UsuariosPermisosController', function UsuariosPermisosController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvUsuarios, SrvOpcionesPorUsuario) {
 
 	var ValidarGestionPermisos = "ValidarGestionPermisos";
 	$("#summary_permisos_usuarios").dxValidationSummary({
@@ -26,14 +26,16 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 
 	//Carga inicial General******************************************************************************************
 	///Transacción
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Usuario",
 		Nombre: 'UsuariosPermisos_Usuario',
-		urlapi: '/api/Usuarios/Consultar?valida_permiso=false',
+		urlapi: '/api/Usuarios/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 0,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdUsuario",
+		Campo_Descripcion: "StrNombre",
 		Nombre_Function: "TeclaEnterPermisosUsuario();",
 		Grupo_Validacion: "ValidarGestionPermisos"
 	}).then(function (Datos) {
@@ -58,7 +60,6 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 	}
 
 
-
 	loadPanel = $(".loadpanel").dxLoadPanel({
 		//shadingColor: "rgba(0,0,0,0.4)",
 		position: { of: "#treeListOpcionesPermisos" },
@@ -69,9 +70,6 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 		shading: false,
 		closeOnOutsideClick: false,
 	}).dxLoadPanel("instance");
-
-
-
 
 
 	//Construye el TreeList
@@ -459,7 +457,6 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 		ConsultarPermisos(usuario);
 	}
 
-
 	//Botoón guardar
 	$("#BtnGuardarPermisosUsuario").dxButton({
 		tabIndex: 1,
@@ -511,7 +508,6 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
 	});
 
 });
-
 
 function TeclaEnterPermisosUsuario() {
 	console.log(txt_hgi_UsuariosPermisos_Usuario);
