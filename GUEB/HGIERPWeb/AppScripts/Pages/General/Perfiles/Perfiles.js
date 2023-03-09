@@ -124,66 +124,59 @@ app.controller('ConsultaPerfilesController', function ConsultaPerfilesController
                     }
                 },
                 columns: [
-                {
-                    caption: "Gestión",
-                    width: "auto",
-                    cellTemplate: function (container, options) {
+                    {
+                        caption: "Gestión",
+                        width: "auto",
+                        cellTemplate: function (container, options) {
 
 
 
-                        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-                        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+                            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+                            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-                        $("<div>")
+                            $("<div>")
+                                .append(
+                                    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Editar" },
+                                        onClick: function () {
+                                            PerfilesIrAGestion();
+                                            var data =
+                                            {
+                                                IdPerfil: options.data.IdPerfil,
+                                                Descripcion: options.data.Descripcion,
+                                            };
+                                            $rootScope.editarPerfil(data);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
                             .append(
-                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-                                    elementAttr: { title: "Editar" },
-                                    onClick: function () {
-                                        PerfilesIrAGestion();
-                                        var data =
-                                        {
-                                            IdPerfil: options.data.IdPerfil,
-                                            Descripcion: options.data.Descripcion,
-                                        };
-                                        $rootScope.editarPerfil(data);
-                                    }
-                                }).removeClass("dx-button dx-button-normal dx-widget")
-                        )
-                        .append(
-                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-                                    elementAttr: { title: "Eliminar" },
-                                    onClick: function () {
-                                        LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.IdPerfil + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarPerfil, options.data.IdPerfil);
-                                    }
-                                }).removeClass("dx-button dx-button-normal dx-widget")
-                        )
-                            .append($(""))
-                            .appendTo(container);
+                                    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                        elementAttr: { title: "Eliminar" },
+                                        onClick: function () {
+                                            LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.IdPerfil + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarPerfil, options.data.IdPerfil);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
+                                .append($(""))
+                                .appendTo(container);
+                        }
+                    },
+
+                    {
+                        dataField: "IdPerfil",
+                        caption: "Código",
+                        dataType: "string",
+                        width: "50%",
+                    },
+                    {
+                        caption: "Descripción",
+                        dataField: "Descripcion",
+                        dataType: "string"
                     }
-                },
-
-                {
-                    dataField: "IdPerfil",
-                    caption: "Codigo",
-                    dataType: "string",
-                    width: "50%",
-                },
-                {
-                    caption: "Descripción",
-                    dataField: "Descripcion",
-                    dataType: "string"
-                }
                 ]
-
-
-
             });
 
-
         });
-
-
-
     }
 
     function CargarPerfiles(data) {
