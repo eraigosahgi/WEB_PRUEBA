@@ -19,7 +19,7 @@ var GrupoValidarParametrosGenerales = "GrupoValidarParametrosGenerales";
 var opcion_permiso = 2310532, funcion_formulario = "Consultar";
 
 
-app.controller('ParametrosGeneralesController', function ParametrosGeneralesController($scope, $rootScope, $location, SrvComboTabla, SrvParametrosGenerales, SrvFormatosNet, SrvCorreos, SrvConceptosNom, SrvPlantillasCorreo, SrvDatosFijos) {
+app.controller('ParametrosGeneralesController', function ParametrosGeneralesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvParametrosGenerales, SrvFormatosNet, SrvCorreos, SrvConceptosNom, SrvPlantillasCorreo, SrvDatosFijos) {
 
     //Campos Pestaña General
     var Datos_IntModoGral, Datos_StrFormatoIValor, Datos_StrFormatoICantidad, Datos_StrFormatoIPrecio;
@@ -27,7 +27,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
     //Campos Pestaña Administrativo
     var Datos_StrFormatoValor, Datos_StrFormatoValorD, Datos_StrFormatoPrecio, Datos_StrFormatoCantidad, Datos_StrFormatoPorcentaje, Datos_IntDecimalesAdm, Datos_IntDecimalesAdmD,
 	Datos_IntDecimalesPrecio, Datos_IntDecimalesCan, Datos_IntDecimalesPorcentaje;
-
 
     //Campos Pestaña Administrativo Happgi Plus
     var
@@ -48,9 +47,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
     Datos_StrCampo2,
 	Datos_IntMostrarBanco
 
-
-
-
     //Campos Pestaña Contable
     var Datos_IntInterfazLinea, Datos_IntConCuadra, Datos_IntDescuadreInterfaz, Datos_IntDecimalesCon, Datos_StrFormatoValorContable;
 
@@ -65,10 +61,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }
     }
 
-
     $scope.Edicion;
-
-
 
     //Validar Edición
     $rootScope.ValidaEdicionAplicativoParametrosGenerales = function (edicion) {
@@ -78,7 +71,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         switch (edicion) {
             case -1: //Happgi Factura
                 break;
-
 
             case 1://Happgi Plus
                 setTimeout(function () {
@@ -102,10 +94,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                         }
                     });
-
-
-
-
                 }, 500);
                 break;
             case 3:
@@ -125,7 +113,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 
     }
-
 
     //Oculta los Tabs de Admin, Contable, Nómina, Pos
     $("#tabs_parametros_Admin").hide();
@@ -391,14 +378,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 
     //Campos pestaña Defecto
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: 'Tipo Tercero',
+    // Tipo tercero
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Tipo tercero',
         Nombre: 'TipoTercero',
-        urlapi: 'api/TiposTerceros/Consultar?valida_permiso=false',
+        urlapi: 'api/TiposTerceros/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
         index: 231053200017,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IntIdTipoTercero",
+        Campo_Descripcion: "StrDescripcion",
     }).then(function (Datos) {
         $scope.txtTercero_TipoTercero = Datos;
         setTimeout(function () {
@@ -406,14 +396,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1000);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Vendedor
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Vendedor',
         Nombre: 'Vendedor',
-        urlapi: 'api/Vendedores/Consultar?valida_permiso=false',
+        urlapi: 'api/Vendedores/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
         index: 231053200018,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdVendedor",
+        Campo_Descripcion: "StrNombre",
     }).then(function (Datos) {
         $scope.txtTercero_Vendedor = Datos;
         setTimeout(function () {
@@ -421,14 +414,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1000);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Ciudad
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Ciudad',
         Nombre: 'Ciudad',
-        urlapi: 'api/Ciudades/Consultar?valida_permiso=false',
+        urlapi: 'api/Ciudades/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
         index: 231053200019,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdCiudad",
+        Campo_Descripcion: "StrDescripcion",
     }).then(function (Datos) {
         $scope.txtTercero_Ciudad = Datos;
         setTimeout(function () {
@@ -436,14 +432,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1000);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Sector
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Sector',
         Nombre: 'Sector',
-        urlapi: 'api/Sectores/Consultar?valida_permiso=false',
+        urlapi: 'api/Sectores/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
         index: 231053200020,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdSector",
+        Campo_Descripcion: "StrDescripcion",
     }).then(function (Datos) {
         $scope.txtTercero_Sector = Datos;
         setTimeout(function () {
@@ -451,14 +450,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1000);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Barrio
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Barrio',
         Nombre: 'Barrio',
-        urlapi: 'api/Barrios/Consultar?valida_permiso=false',
+        urlapi: 'api/Barrios/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
         index: 231053200021,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdBarrio",
+        Campo_Descripcion: "StrDescripcion",
     }).then(function (Datos) {
         $scope.txtTercero_Barrio = Datos;
         setTimeout(function () {
@@ -466,14 +468,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1000);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Entidad
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Entidad',
         Nombre: 'Entidad',
-        urlapi: 'api/EntidadesFinancieras/Consultar?valida_permiso=false',
+        urlapi: 'api/EntidadesFinancieras/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
         index: 231053200022,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdEntidad",
+        Campo_Descripcion: "StrDescripcion",
     }).then(function (Datos) {
         $scope.txtTercero_Entidad = Datos;
         setTimeout(function () {
@@ -481,14 +486,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1000);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Sucursal
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Sucursal',
         Nombre: 'Sucursal',
-        urlapi: 'api/Sucursales/Consultar?valida_permiso=false',
+        urlapi: 'api/Sucursales/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
         index: 231053200023,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdSucursal",
+        Campo_Descripcion: "StrDescripcion",
     }).then(function (Datos) {
         $scope.txtTercero_Sucursal = Datos;
         setTimeout(function () {
@@ -496,14 +504,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1000);
     });
 
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: 'CCosto',
+    // Centro de costo
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Centro de costo',
         Nombre: 'CCosto',
-        urlapi: 'api/CentrosCostos/Consultar?valida_permiso=false',
+        urlapi: 'api/CentrosCostos/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
         index: 231053200024,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdCCosto",
+        Campo_Descripcion: "StrDescripcion",
     }).then(function (Datos) {
         $scope.txtTercero_CCosto = Datos;
         setTimeout(function () {
@@ -511,14 +522,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1000);
     });
 
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: 'SubCCosto',
+    // Subcentro de costo
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Subcentro de costo',
         Nombre: 'SubCCosto',
-        urlapi: 'api/SubCentrosCostos/Consultar?valida_permiso=false',
+        urlapi: 'api/SubCentrosCostos/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
         index: 231053200025,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdSubCCosto",
+        Campo_Descripcion: "StrDescripcion",
     }).then(function (Datos) {
         $scope.txtTercero_SubCCosto = Datos;
         setTimeout(function () {
@@ -526,14 +540,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1000);
     });
 
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: 'Linea',
+    // Línea
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Línea',
         Nombre: 'Linea',
-        urlapi: 'api/Lineas/Consultar?valida_permiso=false',
+        urlapi: 'api/Lineas/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
         index: 231053200026,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdLinea",
+        Campo_Descripcion: "StrDescripcion",
     }).then(function (Datos) {
         $scope.txtTercero_Lineas = Datos;
         setTimeout(function () {
@@ -541,14 +558,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1000);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Grupo
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Grupo',
         Nombre: 'Grupo',
-        urlapi: 'api/Grupos/Consultar?valida_permiso=false',
+        urlapi: 'api/Grupos/Obtener?valida_permiso=false',
         ValidarVacio: true,
         index: 231053200027,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdGrupo",
+        Campo_Descripcion: "StrDescripcion",
     }).then(function (Datos) {
         $scope.txtTercero_Grupo = Datos;
         setTimeout(function () {
@@ -556,14 +576,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1000)
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Unidad
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Unidad',
         Nombre: 'Unidad',
-        urlapi: 'api/Unidades/Consultar?valida_permiso=false',
+        urlapi: 'api/Unidades/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
         index: 231053200028,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdUnidad",
+        Campo_Descripcion: "StrDescripcion",
     }).then(function (Datos) {
         $scope.txtTercero_Unidad = Datos;
         setTimeout(function () {
@@ -571,14 +594,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1000)
     });
 
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: 'Tarifa',
+    // Tarifa IVA
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Tarifa IVA',
         Nombre: 'Tarifa',
-        urlapi: '/api/TarifasCree/Consultar?true&valida_permiso=false',
+        urlapi: '/api/TarifasCree/ConsultarNew?true&valida_permiso=false',
         ValidarVacio: true,
         index: 231053200029,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IntIdTarifaCree",
+        Campo_Descripcion: "StrDescripcion",
     }).then(function (Datos) {
         $scope.txtTercero_TarifaIva = Datos;
         setTimeout(function () {
@@ -1351,7 +1377,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 
                 Bloquear_Tarifa();
-                Set_Tarifa(datos.TblIvasDef);
+                Set_Tarifa( parseInt(datos.TblIvasDef) );
                 setTimeout(function () {
                     Bloquear_Tarifa();
                 }, 1400);
@@ -1562,7 +1588,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 
                 Bloquear_Tarifa();
-                Set_Tarifa(datos.TblIvasDef);
+                Set_Tarifa(parseInt(datos.TblIvasDef));
                 setTimeout(function () {
                     Bloquear_Tarifa();
                 }, 1400);
