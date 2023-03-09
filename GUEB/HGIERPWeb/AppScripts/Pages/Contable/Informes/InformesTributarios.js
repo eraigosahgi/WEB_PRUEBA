@@ -419,19 +419,16 @@ app.controller('InformesTributariosController', function InformesTributariosCont
 					dataField: "ID",
 					width: 0,
 					visible: false
-
 				},
-
 				{
 					dataField: "Muestra",
 					caption: "Muestra",
 					width: "5%",
 					cellTemplate: function (container, options) {
-						$('<div id=Muestra_"' + options.data.ID + 'style=" margin-top: 20%; "></div>').dxCheckBox({
+						$('<div id="Muestra_' + options.data.ID + '" style="margin-top: 20%;"></div>').dxCheckBox({
 							value: options.data.Muestra,
 							onValueChanged: function (data) {
 								options.data.Muestra = data.value;
-
 							},
 						}).appendTo(container);
 					}
@@ -456,11 +453,13 @@ app.controller('InformesTributariosController', function InformesTributariosCont
 							onValueChanged: function (data) {
 
 								options.data.Campo = data.value;
+
 								if (data.value == null) {
 									LimpiarFiltro(options.data.ID);
 								} else {
 									cargarComboTabla(options.data.Campo, options.data.ID, Lista_Campos);
 								}
+
 							}, onSelectionChanged: function () {
 								if (options.data.CargaDefecto) {
 									setTimeout(function (e) {
@@ -476,10 +475,7 @@ app.controller('InformesTributariosController', function InformesTributariosCont
 							}
 						}).appendTo(container);
 					}
-
 				},
-
-
 				{
 					dataField: "Texto",
 					caption: "Texto",
@@ -514,16 +510,14 @@ app.controller('InformesTributariosController', function InformesTributariosCont
 							}, 4000);
 
 						});
-
 					}
-
 				},
 				{
 					dataField: "Sp",
 					caption: "Salto de Página",
 					width: 50,
 					cellTemplate: function (container, options) {
-						$('<div id="ChkSp_"' + options.data.ID + '></div>').dxCheckBox({
+						$('<div id="ChkSp_' + options.data.ID + '"></div>').dxCheckBox({
 							value: options.data.Sp,
 							onValueChanged: function (data) {
 								options.data.Sp = data.value;
@@ -531,14 +525,13 @@ app.controller('InformesTributariosController', function InformesTributariosCont
 							},
 						}).appendTo(container);
 					}
-
 				},
 				{
 					dataField: "Repite",
 					caption: "Repetición por Página",
 					width: "5%",
 					cellTemplate: function (container, options) {
-						$('<div id="ChkRepeticion_"' + options.data.ID + '></div>').dxCheckBox({
+						$('<div id="ChkRepeticion_' + options.data.ID + '"></div>').dxCheckBox({
 							value: options.data.Repite,
 							onValueChanged: function (data) {
 								options.data.Repite = data.value;
@@ -546,14 +539,13 @@ app.controller('InformesTributariosController', function InformesTributariosCont
 							},
 						}).appendTo(container);
 					}
-
 				},
 				{
 					dataField: "Alto",
 					caption: "Alto de Pagina",
 					width: "5%",
 					cellTemplate: function (container, options) {
-						$("<div id='Alto_Pagina_'" + options.data.ID + "></div>").dxNumberBox({
+						$('<div id="Alto_Pagina_' + options.data.ID + '"></div>').dxNumberBox({
 							value: options.data.Alto,
 							onValueChanged: function (data) {
 								options.data.Alto = data.value;
@@ -561,13 +553,12 @@ app.controller('InformesTributariosController', function InformesTributariosCont
 						}).appendTo(container);
 					}
 				},
-
 				{
 					dataField: "Borde",
 					caption: "Borde",
 					width: "10%",
 					cellTemplate: function (container, options) {
-						$('<div id="Borde_"' + options.data.ID + '></div>').dxSelectBox({
+						$('<div id="Borde_' + options.data.ID + '"></div>').dxSelectBox({
 							dataSource: new DevExpress.data.ArrayStore({
 								data: data_bordes,
 								key: "ID"
@@ -580,14 +571,13 @@ app.controller('InformesTributariosController', function InformesTributariosCont
 							}
 						}).appendTo(container);
 					}
-
 				},
 				{
 					dataField: "OrdenC",
 					caption: "Campo Orden",
 					width: "10%",
 					cellTemplate: function (container, options) {
-						$('<div id="OrdenC_"' + options.data.ID + '></div>').dxSelectBox({
+						$('<div id="OrdenC_' + options.data.ID + '"></div>').dxSelectBox({
 							dataSource: new DevExpress.data.ArrayStore({
 								data: Lista_Campo_Orden,
 								key: "ID"
@@ -600,15 +590,13 @@ app.controller('InformesTributariosController', function InformesTributariosCont
 							}
 						}).appendTo(container);
 					}
-
 				},
-
 				{
 					dataField: "OrdenAsc",
 					caption: "Orden",
 					width: "10%",
 					cellTemplate: function (container, options) {
-						$('<div id="OrdenAZ_"' + options.data.ID + '></div>').dxSelectBox({
+						$('<div id="OrdenAZ_' + options.data.ID + '"></div>').dxSelectBox({
 							dataSource: new DevExpress.data.ArrayStore({
 								data: Lista_Orden_AZ,
 								key: "ID"
@@ -621,11 +609,8 @@ app.controller('InformesTributariosController', function InformesTributariosCont
 							}
 						}).appendTo(container);
 					}
-
 				},
-
 				],
-
 			}).dxDataGrid("instance");
 		}
 

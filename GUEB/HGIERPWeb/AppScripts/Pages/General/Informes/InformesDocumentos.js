@@ -17,11 +17,11 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 	var txt_hgi_Expresado_En = "Pesos";
 	var combotablaGenerico;
 
-	$('#Lista_Informes').dxSelectBox({
+	$('#Lista_Informes_IDocumentos').dxSelectBox({
 		placeholder: "",
 	});
 
-	$('#Lista_Plantillas').dxSelectBox({
+	$('#Lista_Plantillas_IDocumentos').dxSelectBox({
 		placeholder: "Seleccione una Plantilla",
 	});
 
@@ -34,10 +34,10 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		LargoCodigo: 3,
 		LargoTexto: 9,
 	}).then(function (Datos) {
-		$scope.txtPlantillaFiltros_Usuario = Datos;
+		$scope.txtPlantillaFiltros_Usuario_IDocumentos = Datos;
 	});
 
-	$("#BtnCancelarCopiaPlantillaFiltros").dxButton({
+	$("#BtnCancelarCopiaPlantillaFiltros_IDocumentos").dxButton({
 		icon: "close",
 		text: "Cerrar",
 		type: "normal",
@@ -46,7 +46,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		}
 	});
 
-	$("#BtnGuardarCopiaPlantillaFiltros").dxButton({
+	$("#BtnGuardarCopiaPlantillaFiltros_IDocumentos").dxButton({
 		icon: "copy",
 		text: "Copiar",
 		type: "default",
@@ -58,7 +58,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		}
 	});
 
-	$("#txtInformeTitulo").dxTextBox({
+	$("#txtInformeTitulo_IDocumentos").dxTextBox({
 		value: "",
 		showClearButton: true,
 		placeholder: "Título del Informe",
@@ -70,7 +70,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 	//Consultar lista de informes a los que tiene permiso	
 	SrvInformes.ObtenerInformes("2310411").then(function (result) {
 
-		$('#Lista_Informes').dxSelectBox({
+		$('#Lista_Informes_IDocumentos').dxSelectBox({
 			placeholder: "Seleccione el Informe",
 			dataSource: new DevExpress.data.ArrayStore({
 				data: result,
@@ -88,7 +88,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 
 				titulo_informe_defecto = datos_item.Descripcion;
 
-				$("#txtInformeTitulo").dxTextBox({
+				$("#txtInformeTitulo_IDocumentos").dxTextBox({
 					value: titulo_informe_defecto,
 				});
 
@@ -101,7 +101,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		CargarFiltros();
 		dataGrid.option({ disabled: true });
 
-		$("#BtnGuardarPlantillaInforme").dxButton({
+		$("#BtnGuardarPlantillaInforme_IDocumentos").dxButton({
 			icon: "save",
 			hint: "Guardar Plantilla",
 			onClick: function (e) {
@@ -118,7 +118,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 			}
 		});
 
-		$("#BtnEliminarPlantillaInforme").dxButton({
+		$("#BtnEliminarPlantillaInforme_IDocumentos").dxButton({
 			icon: "clear",
 			hint: "Eliminar Plantilla",
 			onClick: function (e) {
@@ -134,7 +134,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 			}
 		});
 
-		$("#BtnCopiarPlantillaInforme").dxButton({
+		$("#BtnCopiarPlantillaInforme_IDocumentos").dxButton({
 			icon: "copy",
 			hint: "Copiar Plantilla",
 			onClick: function (e) {
@@ -150,7 +150,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 			}
 		});
 
-		$("#BtnCargarPlantillaDefectoInforme").dxButton({
+		$("#BtnCargarPlantillaDefectoInforme_IDocumentos").dxButton({
 			icon: "refresh",
 			hint: "Cargar Plantilla Defecto",
 			onClick: function (e) {
@@ -164,7 +164,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 			}
 		});
 
-		$("#BtnGenerar").dxButton({
+		$("#BtnGenerar_IDocumentos").dxButton({
 			stylingMode: "contained",
 			text: "Generar",
 			type: "success",
@@ -219,31 +219,31 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 
 		var data_fechas = ["Periodo", "Rango", "Fecha"];
 
-		$("#RBFechas").dxRadioGroup({
+		$("#RBFechas_IDocumentos").dxRadioGroup({
 			items: data_fechas,
 			value: data_fechas[0],
 			layout: "horizontal",
 			onValueChanged: function (data) {
 				txt_hgi_Tipo_Fecha_Informe_Documentos = data.value;
 				if (data.value == "Periodo") {
-					$("#FechaDesde").dxDateBox({ visible: false });
-					$("#FechaHasta").dxDateBox({ visible: false });
+					$("#FechaDesde_IDocumentos").dxDateBox({ visible: false });
+					$("#FechaHasta_IDocumentos").dxDateBox({ visible: false });
 				}
 
 				if (data.value == "Rango") {
-					$("#FechaDesde").dxDateBox({ visible: true });
-					$("#FechaHasta").dxDateBox({ visible: true });
+					$("#FechaDesde_IDocumentos").dxDateBox({ visible: true });
+					$("#FechaHasta_IDocumentos").dxDateBox({ visible: true });
 				}
 
 				if (data.value == "Fecha") {
-					$("#FechaDesde").dxDateBox({ visible: true });
-					$("#FechaHasta").dxDateBox({ visible: false });
+					$("#FechaDesde_IDocumentos").dxDateBox({ visible: true });
+					$("#FechaHasta_IDocumentos").dxDateBox({ visible: false });
 				}
 
 			}
 		});
 
-		$("#FechaDesde").dxDateBox({
+		$("#FechaDesde_IDocumentos").dxDateBox({
 			type: "date",
 			visible: false,
 			value: new Date().toDateString(),
@@ -254,14 +254,10 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 				} else {
 					txt_hgi_Fecha_Desde_Informe_Documentos = new Date(data.value).toDateString();
 				}
-			}
-			, onKeyDown: function (data) {
-
-			}
-
+			}, onKeyDown: function (data) { }
 		});
 
-		$("#FechaHasta").dxDateBox({
+		$("#FechaHasta_IDocumentos").dxDateBox({
 			type: "date",
 			visible: false,
 			value: new Date().toDateString(),
@@ -272,14 +268,12 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 				} else {
 					txt_hgi_Fecha_Hasta_Informe_Documentos = new Date(data.value).toDateString();
 				}
-			}
-			, onKeyDown: function (data) {
+			}, onKeyDown: function (data) {
 
 			}
-
 		});
 
-		$("#TxtExpresadoEn").dxSelectBox({
+		$("#TxtExpresadoEn_IDocumentos").dxSelectBox({
 			items: data_expresado_en,
 			value: data_expresado_en[0],
 			onValueChanged: function (data) {
@@ -291,14 +285,14 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 			if (txt_hgi_Informe_Documentos) {
 
 				SrvInformes.ObtenerCampos(txt_hgi_Informe_Documentos).then(function (result) {
-					$("#txtInformeTitulo").dxTextBox({
+					$("#txtInformeTitulo_IDocumentos").dxTextBox({
 						value: titulo_informe_defecto,
 					});
 
 					CargarFiltros(result);
 					dataGrid.option({ disabled: false });
 
-					$('#Lista_Plantillas').dxSelectBox({ value: null });
+					$('#Lista_Plantillas_IDocumentos').dxSelectBox({ value: null });
 					CargarPlantillasInforme();
 				});
 			}
@@ -307,11 +301,11 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		function CargarPlantillasInforme() {
 			SrvPlantillas.ObtenerPlantillasInforme(txt_hgi_Informe_Documentos).then(function (result) {
 
-				$("#BtnGuardarPlantillaInforme").dxButton({ disabled: (Editar) ? false : true });
-				$("#BtnEliminarPlantillaInforme").dxButton({ disabled: (Eliminar) ? false : true });
-				$("#BtnCopiarPlantillaInforme").dxButton({ disabled: (Editar) ? false : true });
+				$("#BtnGuardarPlantillaInforme_IDocumentos").dxButton({ disabled: (Editar) ? false : true });
+				$("#BtnEliminarPlantillaInforme_IDocumentos").dxButton({ disabled: (Eliminar) ? false : true });
+				$("#BtnCopiarPlantillaInforme_IDocumentos").dxButton({ disabled: (Editar) ? false : true });
 
-				$('#Lista_Plantillas').dxSelectBox({
+				$('#Lista_Plantillas_IDocumentos').dxSelectBox({
 					placeholder: "Seleccione una Plantilla",
 					dataSource: new DevExpress.data.ArrayStore({
 						data: result,
@@ -325,7 +319,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 						id: "SlbListaPlantillas",
 					},
 					onFocusOut: function (data) {
-						$('#Lista_Plantillas').dxSelectBox({ placeholder: "" });
+						$('#Lista_Plantillas_IDocumentos').dxSelectBox({ placeholder: "" });
 						$('#SlbListaPlantillas').val(txt_hgi_Plantilla_Filtros);
 					},
 					onKeyUp: function (data) {
@@ -404,14 +398,14 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 
 			MostrarFiltros();
 
-			dataGrid = $("#Informes").dxDataGrid({
+			dataGrid = $("#Informes_IDocumentos").dxDataGrid({
 				height: 310,
 				dataSource: ProcesarCamposDefecto(Lista_Campos_Defecto),
 				keyExpr: "ID",
 				//focusedRowEnabled: true,
 				showBorders: true,
 				onContentReady: function (e) {
-					$('#Informes .dx-row.dx-data-row.dx-column-lines').removeClass("dx-row dx-data-row dx-column-lines")
+					$('#Informes_IDocumentos .dx-row.dx-data-row.dx-column-lines').removeClass("dx-row dx-data-row dx-column-lines")
 				},
 				columns: [{
 					dataField: "ID",
@@ -678,13 +672,11 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		}
 
 		function MostrarFiltros() {
-
 			if (txt_hgi_Informe_Documentos == "23104117") {
-				$("#RBFechas").dxRadioGroup({
+				$("#RBFechas_IDocumentos").dxRadioGroup({
 					value: data_fechas[1],
 				});
 			}
-
 		}
 
 		function LimpiarFiltro(id) {
@@ -1010,23 +1002,9 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 	},
 	];
 
-	var Lista_Orden_AZ = [
-	{ ID: true, Descripcion: "A-Z" },
-	{
-		ID: false, Descripcion: "Z-A"
-	}
-	];
+	var Lista_Orden_AZ = [{ ID: true, Descripcion: "A-Z" }, { ID: false, Descripcion: "Z-A" }];
 
-
-
-	Lista_Campo_Orden = [
-	{
-		Campo: "Código",
-		ID: "Codigo",
-	}, {
-		Campo: "Descripción",
-		ID: "Descripcion",
-	}]
+	Lista_Campo_Orden = [{ Campo: "Código", ID: "Codigo", }, { Campo: "Descripción", ID: "Descripcion", }];
 
 });
 
