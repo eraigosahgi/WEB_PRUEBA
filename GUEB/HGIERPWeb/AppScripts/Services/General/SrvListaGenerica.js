@@ -517,6 +517,9 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index) {
 		    if (Nombre == "Permisos_Perfil") {
 		        TeclaEnterPermisosPerfil();
 		    }
+		    //if (Nombre == "Perfil") { Cannot read properties of undefined (reading 'TeclaEnterPerfilCTRL')
+		    //    TeclaEnterPerfil();
+		    //}
 		},
 		fieldTemplate: function (datos) {
 			try {

@@ -10,7 +10,7 @@ CodigoUsuariosPerfilGlobal,
 Datos_UsuariosPerfil_Perfil_Usuarios;
 
 
-app.controller('UsuariosPerfilController', function UsuariosPerfilController($scope, $rootScope, $location, SrvComboTabla, SrvUsuariosPerfil, SrvUsuarios, SrvPerfiles) {
+app.controller('UsuariosPerfilController', function UsuariosPerfilController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvUsuariosPerfil, SrvUsuarios, SrvPerfiles) {
 
     var GrupoValidarUsuariosPerfil = "ValidarGestionUsuariosPerfil";
     $("#summary_UsuariosPerfil").dxValidationSummary(
@@ -53,16 +53,18 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 
 
     ////////////Campo Perfil para la informaicón de Perfiles ///////
-
-    SrvComboTabla.ObtenerFiltro({
+    // Perfil
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Perfil',
         Nombre: 'Perfil',
-        urlapi: '/api/Perfiles/Consultar?valida_permiso=false',
+        urlapi: '/api/Perfiles/ConsultarNew?valida_permiso=false',
         Nombre_Function: "TeclaEnterPerfil();",
         ValidarVacio: true,
         index: 1,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IdPerfil",
+        Campo_Descripcion: "Descripcion",
         Grupo_Validacion: GrupoValidarUsuariosPerfil,
     }).then(function (Datos) {
         $scope.txtUsuariosPerfil_Perfil = Datos;
@@ -71,17 +73,19 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
         }, 100);
     });
 
-
     ///////////Campo Perfil para la informaicón de Usuarios ///////
-    SrvComboTabla.ObtenerFiltro({
+    // Usuario
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Usuario',
         Nombre: 'Usuario',
-        urlapi: '/api/Usuarios/Consultar?valida_permiso=false',
+        urlapi: '/api/Usuarios/ConsultarNew?valida_permiso=false',
         Nombre_Function: "TeclaEnterPerfil();",
         ValidarVacio: true,
         index: 1,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdUsuario",
+        Campo_Descripcion: "StrNombre",
         Grupo_Validacion: GrupoValidarUsuariosPerfil,
     }).then(function (Datos) {
         $scope.txtUsuariosPerfil_Perfil_Usuario = Datos;
@@ -89,8 +93,6 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
             $("#txt_filtro_Perfil").focus();
         }, 100);
     });
-
-
 
 
     function LimpiarUsuariosPerfil() {
