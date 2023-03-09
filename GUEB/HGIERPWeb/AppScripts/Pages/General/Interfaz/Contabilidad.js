@@ -8,24 +8,24 @@ var
 Datos_Contabilidad_Grupo,
 Datos_Contabilidad_Hgi
 
-app.controller('ContabilidadController', function ContabilidadControllers($scope, $rootScope, $location, SrvContabilidad, SrvComboTabla, SrvTransacciones) {
+app.controller('ContabilidadController', function ContabilidadControllers($scope, $rootScope, $location, SrvContabilidad, SrvComboTabla, SrvListaGenerica, SrvTransacciones) {
 
     var ValidarGestionContabilidad = "ValidarGestionContabilidad";
-    $("#summary_Contabilidad").dxValidationSummary(
-	{
+    $("#summary_Contabilidad").dxValidationSummary({
 	    validationGroup: ValidarGestionContabilidad
 	});
 
-
-
-    SrvComboTabla.ObtenerFiltro({
+    // Transacción
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'Contabilidad_Transaccion',
         Titulo: 'Transacción',
-        urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+        urlapi: '/api/Transacciones/ObtenerLista?valida_permiso=false',
         index: 1,
         //Grupo_Validacion: ValidarGestionContabilidad,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IntIdTransaccion",
+        Campo_Descripcion: "StrDescripcion",
         EsFiltro: true
     }).then(function (Datos) {
         $scope.TxtContabilidad_Transaccion = Datos;
@@ -34,8 +34,7 @@ app.controller('ContabilidadController', function ContabilidadControllers($scope
         }, 1000);
     });
 
-
-
+    // Grupo
     $("#txtContabilidad_Grupo").dxNumberBox({
         tabIndex: 2,
         value: 1,
