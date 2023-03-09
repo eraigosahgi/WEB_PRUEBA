@@ -1,5 +1,5 @@
 ﻿
-var dataGrid;
+var dataGrid_ICostos;
 
 var seleccion;
 var indexSeleccionado = 0;
@@ -100,7 +100,7 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 		})
 
 		CargarFiltros();
-		dataGrid.option({ disabled: true });
+		dataGrid_ICostos.option({ disabled: true });
 
 		$("#BtnGuardarPlantillaInforme").dxButton({
 			icon: "save",
@@ -292,7 +292,7 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 					});
 
 					CargarFiltros(result);
-					dataGrid.option({ disabled: false });
+					dataGrid_ICostos.option({ disabled: false });
 
 					$('#Lista_Plantillas').dxSelectBox({ value: null });
 					CargarPlantillasInforme();
@@ -352,32 +352,32 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 
 		function ConstruirFiltros() {
 			
-			if (dataGrid._options.dataSource[0].TieneMaestro) {
-				dataGrid._options.dataSource[0].Texto = $('input:text[name=txt_filtro_Lista_Filtro_1]').val();
+			if (dataGrid_ICostos.getDataSource()._items[0].TieneMaestro) {
+				dataGrid_ICostos.getDataSource()._items[0].Texto = $('input:text[name=txt_filtro_Lista_Filtro_1]').val();
 			}
 
-			if (dataGrid._options.dataSource[1].TieneMaestro) {
-				dataGrid._options.dataSource[1].Texto = $('input:text[name=txt_filtro_Lista_Filtro_2]').val();
+			if (dataGrid_ICostos.getDataSource()._items[1].TieneMaestro) {
+				dataGrid_ICostos.getDataSource()._items[1].Texto = $('input:text[name=txt_filtro_Lista_Filtro_2]').val();
 			}
 
-			if (dataGrid._options.dataSource[2].TieneMaestro) {
-				dataGrid._options.dataSource[2].Texto = $('input:text[name=txt_filtro_Lista_Filtro_3]').val();
+			if (dataGrid_ICostos.getDataSource()._items[2].TieneMaestro) {
+				dataGrid_ICostos.getDataSource()._items[2].Texto = $('input:text[name=txt_filtro_Lista_Filtro_3]').val();
 			}
 
-			if (dataGrid._options.dataSource[3].TieneMaestro) {
-				dataGrid._options.dataSource[3].Texto = $('input:text[name=txt_filtro_Lista_Filtro_4]').val();
+			if (dataGrid_ICostos.getDataSource()._items[3].TieneMaestro) {
+				dataGrid_ICostos.getDataSource()._items[3].Texto = $('input:text[name=txt_filtro_Lista_Filtro_4]').val();
 			}
 
-			if (dataGrid._options.dataSource[4].TieneMaestro) {
-				dataGrid._options.dataSource[4].Texto = $('input:text[name=txt_filtro_Lista_Filtro_5]').val();
+			if (dataGrid_ICostos.getDataSource()._items[4].TieneMaestro) {
+				dataGrid_ICostos.getDataSource()._items[4].Texto = $('input:text[name=txt_filtro_Lista_Filtro_5]').val();
 			}
 
-			if (dataGrid._options.dataSource[5].TieneMaestro) {
-				dataGrid._options.dataSource[5].Texto = $('input:text[name=txt_filtro_Lista_Filtro_6]').val();
+			if (dataGrid_ICostos.getDataSource()._items[5].TieneMaestro) {
+				dataGrid_ICostos.getDataSource()._items[5].Texto = $('input:text[name=txt_filtro_Lista_Filtro_6]').val();
 			}
 
-			if (dataGrid._options.dataSource[6].TieneMaestro) {
-				dataGrid._options.dataSource[6].Texto = $('input:text[name=txt_filtro_Lista_Filtro_7]').val();
+			if (dataGrid_ICostos.getDataSource()._items[6].TieneMaestro) {
+				dataGrid_ICostos.getDataSource()._items[6].Texto = $('input:text[name=txt_filtro_Lista_Filtro_7]').val();
 			}
 
 			if (txt_hgi_Tipo_Fecha_Informe_Costos == "Fecha")
@@ -391,7 +391,7 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 				Filtro1: txt_hgi_Filtro1,
 				Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Costos,
 				Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Costos,
-				AGrupoRep: dataGrid._options.dataSource,
+				AGrupoRep: dataGrid_ICostos.getDataSource()._items,
 				TblPlantilla_Plantilla: txt_hgi_Plantilla_Filtros,
 				Titulo_Informe: txt_hgi_Titulo_Informe,
 			}
@@ -410,7 +410,7 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 
 			MostrarFiltros();
 
-			dataGrid = $("#Informes").dxDataGrid({
+			dataGrid_ICostos = $("#Informes").dxDataGrid({
 				height: 310,
 				dataSource: ProcesarCamposDefecto(Lista_Campos_Defecto),
 				keyExpr: "ID",
@@ -695,7 +695,7 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 
 			$('#ComboTabla_Lista_Filtro_' + id).show();
 			$('#Texto_Filtro_' + id).dxTextBox({ visible: false });
-			dataGrid._options.dataSource[id - 1].Texto = "";
+			dataGrid_ICostos.getDataSource()._items[id - 1].Texto = "";
 			switch (id) {
 				case 1:
 					Bloquear_Lista_Filtro_1();
@@ -741,9 +741,9 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 			lista_campos.forEach(function (d) {
 				var datos_servicio;
 				if (campo == d.Campo) {
-					dataGrid._options.dataSource[id - 1].Texto = "*";
+					dataGrid_ICostos.getDataSource()._items[id - 1].Texto = "*";
 					if (d.ruta_servicio != "") {
-						dataGrid._options.dataSource[id - 1].TieneMaestro = true;
+						dataGrid_ICostos.getDataSource()._items[id - 1].TieneMaestro = true;
 						//*******************
 						$.ajax({
 							url: sessionStorage.getItem("RutaServicios") + d.ruta_servicio + "?valida_permiso=false", type: 'GET',
@@ -803,7 +803,7 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 						$('#ComboTabla_Lista_Filtro_' + id).show();
 						$('#Texto_Filtro_' + id).dxTextBox({ visible: false });
 					} else {
-						dataGrid._options.dataSource[id - 1].TieneMaestro = false;
+						dataGrid_ICostos.getDataSource()._items[id - 1].TieneMaestro = false;
 						$('#ComboTabla_Lista_Filtro_' + id).hide();
 						$('#Texto_Filtro_' + id).dxTextBox({ visible: true });
 					}
@@ -813,49 +813,49 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 		}
 
 		$scope.TeclaEnterInformeCostos_1Ctrl = function (valor) {
-			dataGrid._options.dataSource[0].Texto = valor;
+			dataGrid_ICostos.getDataSource()._items[0].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_2').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformeCostos_2Ctrl = function (valor) {
-			dataGrid._options.dataSource[1].Texto = valor;
+			dataGrid_ICostos.getDataSource()._items[1].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_3').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformeCostos_3Ctrl = function (valor) {
-			dataGrid._options.dataSource[2].Texto = valor;
+			dataGrid_ICostos.getDataSource()._items[2].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_4').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformeCostos_4Ctrl = function (valor) {
-			dataGrid._options.dataSource[3].Texto = valor;
+			dataGrid_ICostos.getDataSource()._items[3].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_5').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformeCostos_5Ctrl = function (valor) {
-			dataGrid._options.dataSource[4].Texto = valor;
+			dataGrid_ICostos.getDataSource()._items[4].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_6').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformeCostos_6Ctrl = function (valor) {
-			dataGrid._options.dataSource[5].Texto = valor;
+			dataGrid_ICostos.getDataSource()._items[5].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_7').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformeCostos_7Ctrl = function (valor) {
-			dataGrid._options.dataSource[6].Texto = valor;
+			dataGrid_ICostos.getDataSource()._items[6].Texto = valor;
 		}
 
 		function asignarValorComboTabla(ID, Valor) {

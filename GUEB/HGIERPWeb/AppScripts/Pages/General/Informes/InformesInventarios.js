@@ -1,4 +1,5 @@
-﻿
+﻿var dataGrid_IInventarios;
+
 app.controller('InformesInventariosController', function InformesInventariosController($scope, $rootScope, $location, SrvComboTabla, SrvInformes, SrvEmpresas, SrvPlantillas) {
 
 	var txt_hgi_Fecha_Desde_Informe_Inventario = new Date().toDateString();
@@ -99,7 +100,7 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 		})
 
 		CargarFiltros();
-		dataGrid.option({ disabled: true });
+		dataGrid_IInventarios.option({ disabled: true });
 
 		$("#BtnGuardarPlantillaInforme").dxButton({
 			icon: "save",
@@ -363,7 +364,7 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 					});
 
 					CargarFiltros(result);
-					dataGrid.option({ disabled: false });
+					dataGrid_IInventarios.option({ disabled: false });
 
 					$('#Lista_Plantillas').dxSelectBox({ value: null });
 					CargarPlantillasInforme();
@@ -461,33 +462,33 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 		}
 
 		function ConstruirFiltros() {
-			
-			if (dataGrid._options.dataSource[0].TieneMaestro) {
-				dataGrid._options.dataSource[0].Texto = $('input:text[name=txt_filtro_Lista_Filtro_1]').val();
+
+			if (dataGrid_IInventarios.getDataSource()._items[0].TieneMaestro) {
+				dataGrid_IInventarios.getDataSource()._items[0].Texto = $('input:text[name=txt_filtro_Lista_Filtro_1]').val();
 			}
 
-			if (dataGrid._options.dataSource[1].TieneMaestro) {
-				dataGrid._options.dataSource[1].Texto = $('input:text[name=txt_filtro_Lista_Filtro_2]').val();
+			if (dataGrid_IInventarios.getDataSource()._items[1].TieneMaestro) {
+				dataGrid_IInventarios.getDataSource()._items[1].Texto = $('input:text[name=txt_filtro_Lista_Filtro_2]').val();
 			}
 
-			if (dataGrid._options.dataSource[2].TieneMaestro) {
-				dataGrid._options.dataSource[2].Texto = $('input:text[name=txt_filtro_Lista_Filtro_3]').val();
+			if (dataGrid_IInventarios.getDataSource()._items[2].TieneMaestro) {
+				dataGrid_IInventarios.getDataSource()._items[2].Texto = $('input:text[name=txt_filtro_Lista_Filtro_3]').val();
 			}
 
-			if (dataGrid._options.dataSource[3].TieneMaestro) {
-				dataGrid._options.dataSource[3].Texto = $('input:text[name=txt_filtro_Lista_Filtro_4]').val();
+			if (dataGrid_IInventarios.getDataSource()._items[3].TieneMaestro) {
+				dataGrid_IInventarios.getDataSource()._items[3].Texto = $('input:text[name=txt_filtro_Lista_Filtro_4]').val();
 			}
 
-			if (dataGrid._options.dataSource[4].TieneMaestro) {
-				dataGrid._options.dataSource[4].Texto = $('input:text[name=txt_filtro_Lista_Filtro_5]').val();
+			if (dataGrid_IInventarios.getDataSource()._items[4].TieneMaestro) {
+				dataGrid_IInventarios.getDataSource()._items[4].Texto = $('input:text[name=txt_filtro_Lista_Filtro_5]').val();
 			}
 
-			if (dataGrid._options.dataSource[5].TieneMaestro) {
-				dataGrid._options.dataSource[5].Texto = $('input:text[name=txt_filtro_Lista_Filtro_6]').val();
+			if (dataGrid_IInventarios.getDataSource()._items[5].TieneMaestro) {
+				dataGrid_IInventarios.getDataSource()._items[5].Texto = $('input:text[name=txt_filtro_Lista_Filtro_6]').val();
 			}
 
-			if (dataGrid._options.dataSource[6].TieneMaestro) {
-				dataGrid._options.dataSource[6].Texto = $('input:text[name=txt_filtro_Lista_Filtro_7]').val();
+			if (dataGrid_IInventarios.getDataSource()._items[6].TieneMaestro) {
+				dataGrid_IInventarios.getDataSource()._items[6].Texto = $('input:text[name=txt_filtro_Lista_Filtro_7]').val();
 			}
 
 			if (txt_hgi_Tipo_Fecha_Informe_Inventario == "Fecha")
@@ -510,7 +511,7 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 				Texto1: txt_hgi_Texto1,
 				Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Inventario,
 				Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Inventario,
-				AGrupoRep: dataGrid._options.dataSource,
+				AGrupoRep: dataGrid_IInventarios.getDataSource()._items,
 				TblPlantilla_Plantilla: txt_hgi_Plantilla_Filtros,
 				Titulo_Informe: txt_hgi_Titulo_Informe,
 			}
@@ -529,7 +530,7 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 
 			MostrarFiltros();
 
-			dataGrid = $("#Informes").dxDataGrid({
+			dataGrid_IInventarios = $("#Informes").dxDataGrid({
 				height: 310,
 				dataSource: ProcesarCamposDefecto(Lista_Campos_Defecto),
 				keyExpr: "ID",
@@ -862,7 +863,7 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 
 			$('#ComboTabla_Lista_Filtro_' + id).show();
 			$('#Texto_Filtro_' + id).dxTextBox({ visible: false });
-			dataGrid._options.dataSource[id - 1].Texto = "";
+			dataGrid_IInventarios.getDataSource()._items[id - 1].Texto = "";
 			switch (id) {
 				case 1:
 					Bloquear_Lista_Filtro_1();
@@ -908,9 +909,9 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 			lista_campos.forEach(function (d) {
 				var datos_servicio;
 				if (campo == d.Campo) {
-					dataGrid._options.dataSource[id - 1].Texto = "*";
+					dataGrid_IInventarios.getDataSource()._items[id - 1].Texto = "*";
 					if (d.ruta_servicio != "") {
-						dataGrid._options.dataSource[id - 1].TieneMaestro = true;
+						dataGrid_IInventarios.getDataSource()._items[id - 1].TieneMaestro = true;
 						//*******************
 						$.ajax({
 							url: sessionStorage.getItem("RutaServicios") + d.ruta_servicio + "?valida_permiso=false", type: 'GET',
@@ -970,7 +971,7 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 						$('#ComboTabla_Lista_Filtro_' + id).show();
 						$('#Texto_Filtro_' + id).dxTextBox({ visible: false });
 					} else {
-						dataGrid._options.dataSource[id - 1].TieneMaestro = false;
+						dataGrid_IInventarios.getDataSource()._items[id - 1].TieneMaestro = false;
 						$('#ComboTabla_Lista_Filtro_' + id).hide();
 						$('#Texto_Filtro_' + id).dxTextBox({ visible: true });
 					}
@@ -980,49 +981,49 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 		}
 
 		$scope.TeclaEnterInformeInventario_1Ctrl = function (valor) {
-			dataGrid._options.dataSource[0].Texto = valor;
+			dataGrid_IInventarios.getDataSource()._items[0].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_2').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformeInventario_2Ctrl = function (valor) {
-			dataGrid._options.dataSource[1].Texto = valor;
+			dataGrid_IInventarios.getDataSource()._items[1].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_3').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformeInventario_3Ctrl = function (valor) {
-			dataGrid._options.dataSource[2].Texto = valor;
+			dataGrid_IInventarios.getDataSource()._items[2].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_4').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformeInventario_4Ctrl = function (valor) {
-			dataGrid._options.dataSource[3].Texto = valor;
+			dataGrid_IInventarios.getDataSource()._items[3].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_5').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformeInventario_5Ctrl = function (valor) {
-			dataGrid._options.dataSource[4].Texto = valor;
+			dataGrid_IInventarios.getDataSource()._items[4].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_6').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformeInventario_6Ctrl = function (valor) {
-			dataGrid._options.dataSource[5].Texto = valor;
+			dataGrid_IInventarios.getDataSource()._items[5].Texto = valor;
 			setTimeout(function (e) {
 				$('#txtCampo_7').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformeInventario_7Ctrl = function (valor) {
-			dataGrid._options.dataSource[6].Texto = valor;
+			dataGrid_IInventarios.getDataSource()._items[6].Texto = valor;
 		}
 
 		function asignarValorComboTabla(ID, Valor) {
