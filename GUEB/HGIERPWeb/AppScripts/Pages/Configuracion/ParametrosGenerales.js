@@ -693,7 +693,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 name: "TxtPrm_General_StrFormatoIValor",
                 accessKey: "TxtPrm_General_StrFormatoIValor",
                 mode: "text",
-                width: "40%",
+                //width: "40%",
                 disabled: true,
                 value: datos.StrFormatoIValor,
                 onValueChanged: function (data) {
@@ -712,7 +712,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 name: "TxtPrm_General_StrFormatoICantidad",
                 accessKey: "TxtPrm_General_StrFormatoICantidad",
                 mode: "text",
-                width: "40%",
+                //width: "40%",
                 disabled: true,
                 value: datos.StrFormatoICantidad,
                 onValueChanged: function (data) {
@@ -731,7 +731,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 name: "TxtPrm_General_StrFormatoIPrecio",
                 accessKey: "TxtPrm_General_StrFormatoIPrecio",
                 mode: "text",
-                width: "40%",
+                //width: "40%",
                 disabled: true,
                 value: datos.StrFormatoIPrecio,
                 onValueChanged: function (data) {
@@ -755,7 +755,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     name: "TxtPrm_AdminGeneral_StrFormatoValor",
                     accessKey: "TxtPrm_AdminGeneral_StrFormatoValor",
                     mode: "text",
-                    width: "70%",
+                    //width: "70%",
                     disabled: true,
                     value: datos.StrFormatoValor,
                     onValueChanged: function (data) {
@@ -774,7 +774,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     name: "TxtPrm_AdminGeneral_StrFormatoValorD",
                     accessKey: "TxtPrm_AdminGeneral_StrFormatoValorD",
                     mode: "text",
-                    width: "70%",
+                    //width: "70%",
                     disabled: true,
                     value: datos.StrFormatoValorD,
                     onValueChanged: function (data) {
@@ -793,7 +793,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     name: "TxtPrm_AdminGeneral_StrFormatoPrecio",
                     accessKey: "TxtPrm_AdminGeneral_StrFormatoPrecio",
                     mode: "text",
-                    width: "70%",
+                    //width: "70%",
                     disabled: true,
                     value: datos.StrFormatoPrecio,
                     onValueChanged: function (data) {
@@ -812,7 +812,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     name: "TxtPrm_AdminGeneral_StrFormatoCantidad",
                     accessKey: "TxtPrm_AdminGeneral_StrFormatoCantidad",
                     mode: "text",
-                    width: "70%",
+                    //width: "70%",
                     disabled: true,
                     value: datos.StrFormatoCantidad,
                     onValueChanged: function (data) {
@@ -831,7 +831,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     name: "TxtPrm_AdminGeneral_StrFormatoPorcentaje",
                     accessKey: "TxtPrm_AdminGeneral_StrFormatoPorcentaje",
                     mode: "text",
-                    width: "70%",
+                    //width: "70%",
                     disabled: true,
                     value: datos.StrFormatoPorcentaje,
                     onValueChanged: function (data) {
@@ -850,7 +850,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     name: "TxtPrm_AdminGeneral_IntDecimalesAdm",
                     accessKey: "TxtPrm_AdminGeneral_IntDecimalesAdm",
                     showSpinButtons: true,
-                    width: "70%",
+                    //width: "70%",
                     disabled: true,
                     value: datos.IntDecimalesAdm,
                     onValueChanged: function (data) {
@@ -869,7 +869,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     name: "TxtPrm_AdminGeneral_IntDecimalesAdmD",
                     accessKey: "TxtPrm_AdminGeneral_IntDecimalesAdmD",
                     showSpinButtons: true,
-                    width: "70%",
+                    //width: "70%",
                     disabled: true,
                     value: datos.IntDecimalesAdmD,
                     onValueChanged: function (data) {
@@ -888,7 +888,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     name: "TxtPrm_AdminGeneral_IntDecimalesPrecio",
                     accessKey: "TxtPrm_AdminGeneral_IntDecimalesPrecio",
                     showSpinButtons: true,
-                    width: "70%",
+                    //width: "70%",
                     disabled: true,
                     value: datos.IntDecimalesPrecio,
                     onValueChanged: function (data) {
@@ -907,7 +907,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     name: "TxtPrm_AdminGeneral_IntDecimalesCan",
                     accessKey: "TxtPrm_AdminGeneral_IntDecimalesCan",
                     showSpinButtons: true,
-                    width: "70%",
+                    //width: "70%",
                     disabled: true,
                     value: datos.IntDecimalesCan,
                     onValueChanged: function (data) {
@@ -926,7 +926,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     name: "TxtPrm_AdminGeneral_IntDecimalesPorcentaje",
                     accessKey: "TxtPrm_AdminGeneral_IntDecimalesPorcentaje",
                     //showSpinButtons: true,
-                    width: "70%",
+                    //width: "70%",
                     disabled: true,
                     value: datos.IntDecimalesPorcentaje,
                     onValueChanged: function (data) {
@@ -1232,7 +1232,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     name: "TxtPrm_AdminFormato_StrCampo1",
                     accessKey: "TxtPrm_AdminFormato_StrCampo1",
                     mode: "text",
-                    width: "70%",
+                    //width: "70%",
                     disabled: true,
                     value: datos.StrCampo1,
                     onValueChanged: function (data) {
@@ -1251,7 +1251,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     name: "TxtPrm_AdminFormato_StrCampo2",
                     accessKey: "TxtPrm_AdminFormato_StrCampo2",
                     mode: "text",
-                    width: "70%",
+                    //width: "70%",
                     disabled: true,
                     value: datos.StrCampo2,
                     onValueChanged: function (data) {
@@ -3200,13 +3200,10 @@ var datos_intervalo_nomina = [
 
 ///HAPPGI PLUS
 
-
-
 var datos_valuacion = [
-{ Codigo: 0, Descripcion: 'Promedio Ponderado', },
-{ Codigo: 1, Descripcion: 'Ultimo Costo', },
+{ Codigo: 0, Descripcion: 'Promedio ponderado', },
+{ Codigo: 1, Descripcion: 'Último costo', },
 ];
-
 
 var datos_costeo = [
 { Codigo: 0, Descripcion: 'Desactivo', },
