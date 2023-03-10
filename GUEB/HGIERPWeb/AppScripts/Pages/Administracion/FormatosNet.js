@@ -579,7 +579,7 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 
 		$("#txtFormato_Id").dxTextBox({ value: data.IntIdFormato, disabled: true });
 		$("#txtFormato_Descripcion").dxTextBox({ value: data.StrNombre });
-		Set_TipoFormato(data.IntTipo);
+		Set_TipoFormato(data.IntTipo != null ? data.IntTipo.toString() : null);
 		$("#txtFormatosNet_ImprimeAnexo").dxCheckBox({ value: data.BitImprimeCartera });
 
 		if (data.BitImprimeCartera == true) {
