@@ -12,15 +12,14 @@ Datos_ActivarDocumentos_DocumentoI,
 Datos_ActivarDocumentos_DocumentoF;
 
 //Controlador de gestión del Activar Documentos
-app.controller('ActivarDocumentosController', function ActivarDocumentosController($scope, $rootScope, $location, SrvComboTabla, SrvActivarDocumentos) {
+app.controller('ActivarDocumentosController', function ActivarDocumentosController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvActivarDocumentos) {
 
     var GrupoValidarActivarDocumentos = "ValidarGestionActivarDocumentos";
-    $("#summary_ActivarDocumentos").dxValidationSummary(
-	{
+    $("#summary_ActivarDocumentos").dxValidationSummary({
 	    validationGroup: GrupoValidarActivarDocumentos
 	});
 
-
+    // Documentos / Pagos
     $("#txtActivarDocumentos_Documentos_Pagos").dxRadioGroup({
         tabIndex: 0,
         items: documentos_pagos,
@@ -41,19 +40,23 @@ app.controller('ActivarDocumentosController', function ActivarDocumentosControll
         }
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Transacción
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Transacción',
         Nombre: 'Transaccion',
-        urlapi: 'api/Transacciones/Consultar?valida_permiso=false',
+        urlapi: 'api/Transacciones/ObtenerLista?valida_permiso=false',
         ValidarVacio: true,
         index: 1,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IntIdTransaccion",
+        Campo_Descripcion: "StrDescripcion",
         Grupo_Validacion: GrupoValidarActivarDocumentos,
     }).then(function (Datos) {
         $scope.txtActivarDocumentos_Transaccion = Datos;
     });
 
+    // Documento I.
     $("#txtActivarDocumentos_DocumentoI").dxTextBox({
         tabIndex: 2,
         Nombre: "Documento_I",
@@ -63,6 +66,7 @@ app.controller('ActivarDocumentosController', function ActivarDocumentosControll
         }
     });
 
+    // Documento F.
     $("#txtActivarDocumentos_DocumentoF").dxTextBox({
         tabIndex: 3,
         name: "documentoF",
@@ -74,7 +78,6 @@ app.controller('ActivarDocumentosController', function ActivarDocumentosControll
         },
 
     });
-
 
     //Botón guardar
     $("#BtnActivarDocumentos_Aceptar").dxButton({
@@ -95,7 +98,6 @@ app.controller('ActivarDocumentosController', function ActivarDocumentosControll
     Proceso = "Activar";
     $('.validation-summary-errors').remove();
 
-
     function ActivarDocumento() {
         //Nuevo
         if (Proceso == "Activar") {
@@ -108,7 +110,6 @@ app.controller('ActivarDocumentosController', function ActivarDocumentosControll
         }
 
     }
-
 
 });
 
