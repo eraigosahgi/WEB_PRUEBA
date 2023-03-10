@@ -3,9 +3,9 @@
         <div class="card-body">
             <div class="row">
 
-                <div class="col-md-10">
-                    <div class="col-md-10">
-                        <div class="dx-fieldset">
+                <div class="col-md-12">
+                    <div class="row" style="margin-top: 3%">
+                        <div class="col-md-8">
                             <div class="dx-field">
                                 <div class="dx-field-label">Tabla</div>
                                 <div class="dx-field-value">
@@ -13,59 +13,49 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <br />
-                    <div class="row" style="margin-top:3%">
+
                         <div class="col-md-4">
+                            <div id="summary_Archivos"></div>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-top: 3%">
+                        <div class="col-md-3">
                             <label class="font-weight-semibold">Operación</label>
-                            <div class="dropdown-divider mb-2" style="margin-top:-2%"></div>
+                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
                             <div id="TxtArchivos_Operacion"></div>
                         </div>
 
-
-                        <div class="col-md-2">
+                        <div class="col-md-3" style="margin-top: 35px;">
                             <div id="TxtArchivos_Actualizar"></div>
                         </div>
 
-                        <div class="col-md-3">
+                        <div class="col-md-3" style="margin-top: 25px;">
                             <input id="InputImportarRuta" type="file" accept="text/xls" name="InputImportarRuta" style="display: none;" />
                             <div id="BtnRuta1"></div>
                         </div>
-                        <br />
 
+                        <div class="col-md-3 text-right" style="z-index: 9;margin-top: 31px;">
+                            <!--<div><a title="Descargar la estructura del archivo"   ><i id="BtnDescargar_Estructura" style="margin-left:70px;  margin-top:10px; font-weight: normal; font-size: 14px; font-family: 'Helvetica Neue', 'Segoe UI', 'Helvetica',"></i></a></div>-->
+                            <span class="d-inline-block" tabindex="0" data-toggle="tooltip" title="Descargar la estructura del archivo">
+                                <a href="#" target="_blank" title="Descargar la estructura del archivo" id="BtnDescargar_Estructura"></a>
+                            </span>
 
-                        <div id="summary_Archivos"></div>
+                            <style>
+                                #BtnDescargar_Estructura {
+                                    cursor: pointer;
+                                    margin-bottom: -2px;
+                                    margin-right: 10px;
+                                }
 
-                        <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-                            <div class="col-md-12 text-right" style="z-index: 9; margin-right:50px; margin-top:50px;">
-                                <!--<div><a title="Descargar la estructura del archivo"   ><i id="BtnDescargar_Estructura" style="margin-left:70px;  margin-top:10px; font-weight: normal; font-size: 14px; font-family: 'Helvetica Neue', 'Segoe UI', 'Helvetica',"></i></a></div>-->
-                                <span class="d-inline-block" tabindex="0" data-toggle="tooltip" title="Descargar la estructura del archivo">
-                                    <a href="#" target="_blank" title="Descargar la estructura del archivo" id="BtnDescargar_Estructura"></a>
-
-                                </span>
-
-
-                                <style>
-                                    #BtnDescargar_Estructura {
-                                        cursor: pointer;
-                                        margin-bottom: -2px;
-                                        margin-right: 10px;
+                                    #BtnDescargar_Estructura :hover {
+                                        color: black;
                                     }
+                            </style>
 
-                                        #BtnDescargar_Estructura :hover {
-                                            color: black;
-                                        }
-                                </style>
-
-
-                                <div id="BtnArchivos_Generar"></div>
-                            </div>
-
-
-                            <br />
+                            <div id="BtnArchivos_Generar"></div>
                         </div>
-
-
 
                         <!--<div class="col-md-5 text-right" style="z-index: 9; margin-top:20px;">
                             <div class="col-md-8 text-right" style="z-index: 9; margin-right:50px; margin-top:50px;">
@@ -101,7 +91,6 @@
                     </div>-->
 
                 </div>
-
             </div>
 
             <!--<div class="col-md-4">
@@ -111,7 +100,5 @@
             </div>-->
 
         </div>
-
     </form>
-
 </div>
