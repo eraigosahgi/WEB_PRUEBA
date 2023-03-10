@@ -2,9 +2,10 @@
     <form id="frmParametrosAno">
         <div class="card">
             <div class="dx-fieldset">
-                <!--Primera columna-->
+                <!-- Primera fila -->
                 <div class="row">
-                    <div class="col-md-6">
+                    <!-- Primera columna -->
+                    <div class="col-md-5">
                         <div class="dx-field">
                             <div class="dx-field-label">Año</div>
                             <div class="dx-field-value">
@@ -12,34 +13,33 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6" style="margin-left:10%">
+
+                    <!-- Segunda columna -->
+                    <div class="col-md-5">
                         <div class="dx-field">
-                            <div class="dx-field-value">
-                                <div id="BtnCargarParametrosAno" href="https://cloudservices.hginet.co/Api/ParametrosHGI/ObtenerPrmAnyo?"></div>
+                            <div class="dx-field-value" style="float: left;">
+                                <div id="BtnCargarParametrosAno" style="float: left;" href="https://cloudservices.hginet.co/Api/ParametrosHGI/ObtenerPrmAnyo?"></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!--Segunda columna-->
-                <div class="row">
-                    <!-- Primera fila-->
+                <!-- Segunda fila -->
+                <div class="row" style="margin-top: 25px;">
+                    <!-- Primera columna -->
                     <div class="col-md-4">
                         <label class="font-weight-semibold">Periodos Año</label>
-                        <hr />
+                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
                         <div class="dx-field">
-                            <div class="dx-field-label">
-                                Administrativo
-                            </div>
+                            <div class="dx-field-label">Administrativo</div>
                             <div class="dx-field-value">
                                 <div id="txtParametrosAno_Adm"></div>
                             </div>
                         </div>
 
                         <div class="dx-field">
-                            <div class="dx-field-label">
-                                Contable
-                            </div>
+                            <div class="dx-field-label">Contable</div>
                             <div class="dx-field-value">
                                 <div id="txtParametrosAno_Con"></div>
                             </div>
@@ -47,22 +47,19 @@
                         <hr />
                     </div>
 
-                    <!-- Segunda fila-->
-                    <div class="col-md-4" style="margin-top:30px;">
-                        <hr />
+                    <!-- Segunda columna -->
+                    <div class="col-md-4" style="margin-top: 24px;">
+                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
                         <div class="dx-field">
-                            <div class="dx-field-label">
-                                Salario Mínimo
-                            </div>
+                            <div class="dx-field-label">Salario mínimo</div>
                             <div class="dx-field-value">
                                 <div id="txtParametrosAno_SalaMini"></div>
                             </div>
                         </div>
 
                         <div class="dx-field">
-                            <div class="dx-field-label">
-                                Auxiliar Transporte
-                            </div>
+                            <div class="dx-field-label">Auxilio de transporte</div>
                             <div class="dx-field-value">
                                 <div id="txtParametrosAno_AuxTransporte"></div>
                             </div>
@@ -70,58 +67,50 @@
                         <hr />
                     </div>
 
-                    <!--Tercera fila-->
-                    <div class="col-md-2" style="margin-top:2.5%;">
-                        <hr />
-                        <div class="dx-field">
-                            <div class="dx-field-label">
-                                Valor UVT
-                            </div>
-                            <div class="dx-field-value">
-                                <div id="txtParametrosAno_ValorUVT"></div>
-                                <br />
-                                <br />
-                            </div>
+                    <!-- Tercera columna -->
+                    <div class="col-md-4" style="margin-top: 24px;">
+                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
+                        <div class="dx-field">
+                            <div class="dx-field-label">Valor UVT</div>
+                            <div class="dx-field-value">
+                                <div id="txtParametrosAno_ValorUVT" style="margin-bottom: 29px;"></div>
+                            </div>
                         </div>
                         <hr />
                     </div>
                 </div>
-                <br />
-                <!--Tercera columna-->
-                <div class="row">
-                    <!--Primera fila-->
+
+                <!-- Tercera fila -->
+                <div class="row" style="margin-top: 25px;">
+                    <!-- Primera columna -->
                     <div class="col-md-4">
-                        <label class="font-weight-semibold">Tarifas Seguridad Social</label>
-                        <hr />
+                        <label class="font-weight-semibold">Tarifas de Seguridad Social</label>
+                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
                         <div class="dx-field">
-                            <div class="dx-field-label">
-                                Pensión
-                            </div>
+                            <div class="dx-field-label">Pensión</div>
                             <div class="dx-field-value">
                                 <div id="txtParametrosAno_Pension"></div>
                             </div>
                         </div>
+
                         <div class="dx-field">
-                            <div class="dx-field-label">
-                                Salud
-                            </div>
+                            <div class="dx-field-label">Salud</div>
                             <div class="dx-field-value">
                                 <div id="txtParametrosAno_Salud"></div>
                             </div>
                         </div>
+
                         <div class="dx-field">
-                            <div class="dx-field-label">
-                                Ccf
-                            </div>
+                            <div class="dx-field-label" title="CCF - Caja de Compensación Familiar">CCF</div>
                             <div class="dx-field-value">
                                 <div id="txtParametrosAno_Ccf"></div>
                             </div>
                         </div>
+
                         <div class="dx-field">
-                            <div class="dx-field-label">
-                                Icbf
-                            </div>
+                            <div class="dx-field-label" title="ICBF - Instituto Colombiano de Bienestar Familiar">ICBF</div>
                             <div class="dx-field-value">
                                 <div id="txtParametrosAno_Ibcf"></div>
                             </div>
@@ -130,65 +119,52 @@
                     </div>
 
                     <!--Segunda fila-->
-                    <div class="col-md-4" style="margin-top:30px;">
-                        <hr />
+                    <div class="col-md-4" style="margin-top: 24px;">
+                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
                         <div class="dx-field">
-                            <div class="dx-field-label">
-                                Sena
-                            </div>
+                            <div class="dx-field-label">Sena</div>
                             <div class="dx-field-value">
                                 <div id="txtParametrosAno_Sena"></div>
                             </div>
                         </div>
+
                         <div class="dx-field">
-                            <div class="dx-field-label">
-                                Esap
-                            </div>
+                            <div class="dx-field-label" title="ESAP - Escuela Superior de Administración Pública">ESAP</div>
                             <div class="dx-field-value">
                                 <div id="txtParametrosAno_Esap"></div>
                             </div>
                         </div>
-                        <div class="dx-field">
-                            <div class="dx-field-label">
-                                Min.Edu
-                            </div>
-                            <div class="dx-field-value">
-                                <div id="txtParametrosAno_MinEdu"></div>
-                                <br />
-                                <br />
-                            </div>
 
+                        <div class="dx-field">
+                            <div class="dx-field-label">Ministerio de Educación</div>
+                            <div class="dx-field-value">
+                                <div id="txtParametrosAno_MinEdu" style="margin-bottom: 29px;"></div>
+                            </div>
                         </div>
                         <hr />
                     </div>
 
                     <!--Tercera fila-->
-                    <div class="col-md-2" style="margin-top:0.5%;">
+                    <div class="col-md-4">
                         <label class="font-weight-semibold">Empleado</label>
-                        <hr />
+                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
                         <div class="dx-field">
-                            <div class="dx-field-label">
-                                Pensión
-                            </div>
+                            <div class="dx-field-label">Pensión</div>
                             <div class="dx-field-value">
                                 <div id="txtParametrosAno_PensionE"></div>
                             </div>
                         </div>
+
                         <div class="dx-field">
-                            <div class="dx-field-label">
-                                Salud
-                            </div>
+                            <div class="dx-field-label">Salud</div>
                             <div class="dx-field-value">
-                                <div id="txtParametrosAno_SaludE"></div>
-                                <br />
-                                <br />
-                                <br />
-                                <br />
+                                <div id="txtParametrosAno_SaludE" style="margin-bottom: 58px;"></div>
                             </div>
                         </div>
                         <hr />
                     </div>
-
                 </div>
 
                 <div id="summary_ParametrosAno"></div>
