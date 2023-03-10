@@ -520,6 +520,9 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index) {
 		    //if (Nombre == "Perfil") { Cannot read properties of undefined (reading 'TeclaEnterPerfilCTRL')
 		    //    TeclaEnterPerfil();
 		    //}
+		    if (Nombre == "TipoFormato") {
+		        CargarCamposPrueba();
+		    }
 		},
 		fieldTemplate: function (datos) {
 			try {

@@ -228,8 +228,7 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 
 });
 
-
-app.controller('GestionFormatosController', function GestionFormatosController($scope, $rootScope, $location, SrvComboTabla, SrvFormatosNet, SrvTransacciones, SrvComprobantes, SrvEmpleados) {
+app.controller('GestionFormatosController', function GestionFormatosController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvFormatosNet, SrvTransacciones, SrvComprobantes, SrvEmpleados) {
 
 	var Datos_IntIdFormato,
 	Datos_StrNombre,
@@ -240,7 +239,7 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 	var ValidarGestionFormatos = "ValidarGestionFormatos";
 	$("#summary_Formatos").dxValidationSummary({ validationGroup: ValidarGestionFormatos });
 
-
+    // Código
 	$("#txtFormato_Id").dxTextBox({
 		tabIndex: 1,
 		accessKey: "IntIdFormato",
@@ -266,20 +265,24 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 		}]
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: 'Tipo Formato',
+    // Tipo de formato
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Tipo de formato',
 		Nombre: 'TipoFormato',
-		urlapi: '/api/DatosFijos/TipoFormato/',
+		urlapi: '/api/DatosFijos/TipoFormatoNew/',
 		ValidarVacio: true,
 		index: 2,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "Codigo",
+		Campo_Descripcion: "Descripcion",
 		Nombre_Function: "CargarCamposPrueba();",
 		Grupo_Validacion: "ValidarGestionFormatos"
 	}).then(function (Datos) {
 		$scope.TxtFormato_TipoFormato = Datos;
 	});
 
+    // Descripción
 	$("#txtFormato_Descripcion").dxTextBox({
 		tabIndex: 3,
 		onValueChanged: function (data) {
@@ -298,9 +301,10 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 		}]
 	});
 
+    // Imprime anexo
 	$("#txtFormatosNet_ImprimeAnexo").dxCheckBox({
 		tabIndex: 4,
-		text: 'Imprime Anexo',
+		text: 'Imprime anexo',
 		value: false,
 		visible: false,
 		onValueChanged: function (data) {
@@ -316,19 +320,23 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 		}
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: 'Tipo Anexo',
+    // Tipo de anexo
+    SrvListaGenerica.ObtenerFiltro({
+		Titulo: 'Tipo de anexo',
 		Nombre: 'TipoAnexoFormato',
-		urlapi: '/api/DatosFijos/TipoAnexoFormato/',
+		urlapi: '/api/DatosFijos/TipoAnexoFormatoNew/',
 		ValidarVacio: true,
 		index: 5,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "Codigo",
+		Campo_Descripcion: "Descripcion",
 	}).then(function (Datos) {
 		$scope.txtFormatosNet_TipoAnexo = Datos;
 		$("#DivTipoAnexoFormato").hide();
 	});
 
+    // 
 	SrvComboTabla.ObtenerFiltro({
 		index: 6,
 		Nombre: 'DatoPrueba',
@@ -392,7 +400,7 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 	});
 
 	$("#BtnImportarFormato").dxButton({
-		icon: "arrowdown",
+	    icon: "arrowup",
 		text: "Importar",
 		type: "normal",
 		onClick: function (e) {
@@ -401,7 +409,7 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 	});
 
 	$("#BtnExportarFormato").dxButton({
-		icon: "arrowup",
+	    icon: "arrowdown",
 		text: "Exportar",
 		type: "normal",
 		onClick: function (e) {
@@ -636,7 +644,7 @@ app.controller('GestionFormatosController', function GestionFormatosController($
 			$("#PnlFormato_TransaccionPrueba").show();
 			$("#PnlFormato_DocumentoPrueba").show();
 
-			$scope.Formato_LblTransaccionPrueba = "Transaccion";
+			$scope.Formato_LblTransaccionPrueba = "Transacción";
 			$scope.Formato_LblDocumentoPrueba = "Documento";
 
 			SrvTransacciones.ObtenerSinPermiso().then(function (data) {

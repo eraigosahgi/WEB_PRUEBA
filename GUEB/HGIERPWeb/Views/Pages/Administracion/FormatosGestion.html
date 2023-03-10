@@ -1,5 +1,4 @@
 ﻿
-
 <style>
 	input[type="file"] {
 		display: none;
@@ -12,8 +11,6 @@
 		<div class="card">
 			<div class="dx-fieldset">
 
-
-
 				<div class="row">
 					<div class="col-md-9">
 
@@ -25,7 +22,7 @@
 						</div>
 
 						<div class="dx-field">
-							<div class="dx-field-label">Tipo</div>
+							<div class="dx-field-label">Tipo de formato</div>
 							<div class="dx-field-value">
 								<div data-hgi-combo="TxtFormato_TipoFormato"></div>
 							</div>
@@ -38,12 +35,12 @@
 							</div>
 						</div>
 
-
-						<div id="txtFormatosNet_ImprimeAnexo"></div>
-
+                        <div class="dx-field">
+                            <div id="txtFormatosNet_ImprimeAnexo"></div>
+                        </div>
 
 						<div class="dx-field" id="DivTipoAnexoFormato">
-							<div class="dx-field-label">Tipo Anexo</div>
+							<div class="dx-field-label">Tipo de anexo</div>
 							<div class="dx-field-value">
 								<div data-hgi-combo="txtFormatosNet_TipoAnexo"></div>
 							</div>
@@ -52,7 +49,7 @@
 						<br /><br />
 
 						<label class="font-weight-semibold">Datos para prueba</label>
-						<div class="dropdown-divider mb-2"></div>
+                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
 						<div class="dx-field" id="PnlFormato_TransaccionPrueba">
 							<div class="dx-field-label">{{Formato_LblTransaccionPrueba}}</div>
@@ -67,9 +64,7 @@
 								<div id="txtFormato_DocumentoPrueba"></div>
 							</div>
 						</div>
-
 					</div>
-
 
 					<div class="col-md-3 text-right">
 						<input id="InputImportarFormato" type="file" accept="text/xml" name="InputImportarFormato" style="display: none;" />
@@ -80,14 +75,8 @@
 						<a href="" id="BtnEliminarFormatoImportado" style="margin-bottom:6%" class="text-danger-600" data-ng-click="">
 							<i class="icon-cancel-circle2"></i> Eliminar formato importado.
 						</a><br />
-
 					</div>
-
 				</div>
-
-
-
-
 
 				<div id="summary_Formatos"></div>
 				<div class="dx-field">
