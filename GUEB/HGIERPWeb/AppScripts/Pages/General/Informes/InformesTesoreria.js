@@ -6,17 +6,17 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 	var txt_hgi_Fecha_Desde_Informe_Tesoreria = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_Tesoreria = new Date().toDateString();
 	var txt_hgi_Informe_Tesoreria;
-	var txt_hgi_Plantilla_Filtros;
-	var txt_hgi_Titulo_Informe;
-	var Ingresar, Editar, Eliminar, titulo_informe_defecto;
+	var txt_hgi_Plantilla_Filtros_ITesoreria;
+	var txt_hgi_Titulo_Informe_ITesoreria;
+	var Ingresar, Editar, Eliminar, titulo_informe_defecto_ITesoreria;
 	var txt_hgi_Tipo_Fecha_Informe_Tesoreria = "Periodo";
-	var txt_hgi_Expresado_En = "Pesos";
-	var txt_hgi_post_fechado = "Incluye";
-	var txt_hgi_tipo_Cartera = "CxC";
-	var txt_hgi_Filtro1 = false;
+	var txt_hgi_Expresado_En_ITesoreria = "Pesos";
+	var txt_hgi_post_fechado_ITesoreria = "Incluye";
+	var txt_hgi_tipo_Cartera_ITesoreria = "CxC";
+	var txt_hgi_Filtro1_ITesoreria = false;
 	var combotablaGenerico;
 
-	$('#Lista_Informes').dxSelectBox({
+	$('#Lista_Informes_ITesoreria').dxSelectBox({
 		placeholder: "",
 	});
 
@@ -27,7 +27,7 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 	txt_hgi_Fecha_Desde_Informe_Tesoreria = new Date(anyo, periodo - 1, 1).toDateString();
 	txt_hgi_Fecha_Hasta_Informe_Tesoreria = new Date(anyo, periodo - 1, fecha_base.getDate()).toDateString();
 
-	$('#Lista_Plantillas').dxSelectBox({
+	$('#Lista_Plantillas_ITesoreria').dxSelectBox({
 		placeholder: "Seleccione una Plantilla",
 	});
 
@@ -40,43 +40,43 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 		LargoCodigo: 3,
 		LargoTexto: 9,
 	}).then(function (Datos) {
-		$scope.txtPlantillaFiltros_Usuario = Datos;
+		$scope.txtPlantillaFiltros_Usuario_ITesoreria = Datos;
 	});
 
-	$("#BtnCancelarCopiaPlantillaFiltros").dxButton({
+	$("#BtnCancelarCopiaPlantillaFiltros_ITesoreria").dxButton({
 		icon: "close",
 		text: "Cerrar",
 		type: "normal",
 		onClick: function (e) {
-			cerrarModal('modal_CopiaPlantillaFiltros');
+			cerrarModal('modal_CopiaPlantillaFiltros_ITesoreria');
 		}
 	});
 
-	$("#BtnGuardarCopiaPlantillaFiltros").dxButton({
+	$("#BtnGuardarCopiaPlantillaFiltros_ITesoreria").dxButton({
 		icon: "copy",
 		text: "Copiar",
 		type: "default",
 		onClick: function (e) {
-			cerrarModal('modal_CopiaPlantillaFiltros');
-			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Tesoreria, txt_hgi_Plantilla_Filtros, txt_hgi_Usuario).then(function (result) {
+			cerrarModal('modal_CopiaPlantillaFiltros_ITesoreria');
+			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Tesoreria, txt_hgi_Plantilla_Filtros_ITesoreria, txt_hgi_Usuario).then(function (result) {
 				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Usuario, 'btn btn-success', 'Aceptar');
 			});
 		}
 	});
 
-	$("#txtInformeTitulo").dxTextBox({
+	$("#txtInformeTitulo_ITesoreria").dxTextBox({
 		value: "",
 		showClearButton: true,
 		placeholder: "Título del Informe",
 		onValueChanged: function (data) {
-			txt_hgi_Titulo_Informe = data.value;
+			txt_hgi_Titulo_Informe_ITesoreria = data.value;
 		}
 	});
 
 	//Consultar lista de informes a los que tiene permiso	
 	SrvInformes.ObtenerInformes("2310415").then(function (result) {
 
-		$('#Lista_Informes').dxSelectBox({
+		$('#Lista_Informes_ITesoreria').dxSelectBox({
 			placeholder: "Seleccione el Informe",
 			dataSource: new DevExpress.data.ArrayStore({
 				data: result,
@@ -93,10 +93,10 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 				Editar = datos_item.Editar;
 				Eliminar = datos_item.Eliminar;
 
-				titulo_informe_defecto = datos_item.Descripcion;
+				titulo_informe_defecto_ITesoreria = datos_item.Descripcion;
 
-				$("#txtInformeTitulo").dxTextBox({
-					value: titulo_informe_defecto,
+				$("#txtInformeTitulo_ITesoreria").dxTextBox({
+					value: titulo_informe_defecto_ITesoreria,
 				});
 
 				//*******************
@@ -108,13 +108,13 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 		CargarFiltros();
 		dataGrid_ITesoreria.option({ disabled: true });
 
-		$("#BtnGuardarPlantillaInforme").dxButton({
+		$("#BtnGuardarPlantillaInforme_ITesoreria").dxButton({
 			icon: "save",
 			hint: "Guardar Plantilla",
 			onClick: function (e) {
 				if (!txt_hgi_Informe_Tesoreria)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
-				else if (!txt_hgi_Plantilla_Filtros)
+				else if (!txt_hgi_Plantilla_Filtros_ITesoreria)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar o digitar el nombre de plantilla para continuar.", 'btn btn-danger', 'Aceptar');
 				else {
 					var filtros = ConstruirFiltros();
@@ -125,39 +125,39 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 			}
 		});
 
-		$("#BtnEliminarPlantillaInforme").dxButton({
+		$("#BtnEliminarPlantillaInforme_ITesoreria").dxButton({
 			icon: "clear",
 			hint: "Eliminar Plantilla",
 			onClick: function (e) {
 				if (!txt_hgi_Informe_Tesoreria)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para eliminar la plantilla.", 'btn btn-danger', 'Aceptar');
-				else if (!txt_hgi_Plantilla_Filtros)
+				else if (!txt_hgi_Plantilla_Filtros_ITesoreria)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
 				else {
-					SrvPlantillas.Eliminar(txt_hgi_Informe_Tesoreria, txt_hgi_Plantilla_Filtros).then(function (result) {
+					SrvPlantillas.Eliminar(txt_hgi_Informe_Tesoreria, txt_hgi_Plantilla_Filtros_ITesoreria).then(function (result) {
 						Evento_Lista_Informes();
 					});
 				}
 			}
 		});
 
-		$("#BtnCopiarPlantillaInforme").dxButton({
+		$("#BtnCopiarPlantillaInforme_ITesoreria").dxButton({
 			icon: "copy",
 			hint: "Copiar Plantilla",
 			onClick: function (e) {
 
 				if (!txt_hgi_Informe_Tesoreria)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
-				else if (!txt_hgi_Plantilla_Filtros)
+				else if (!txt_hgi_Plantilla_Filtros_ITesoreria)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
 				else {
-					abrirModal("modal_CopiaPlantillaFiltros");
+					abrirModal("modal_CopiaPlantillaFiltros_ITesoreria");
 				}
 
 			}
 		});
 
-		$("#BtnCargarPlantillaDefectoInforme").dxButton({
+		$("#BtnCargarPlantillaDefectoInforme_ITesoreria").dxButton({
 			icon: "refresh",
 			hint: "Cargar Plantilla Defecto",
 			onClick: function (e) {
@@ -172,7 +172,7 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 			}
 		});
 
-		$("#BtnGenerar").dxButton({
+		$("#BtnGenerar_ITesoreria").dxButton({
 			stylingMode: "contained",
 			text: "Generar",
 			type: "success",
@@ -199,7 +199,7 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 			}
 		});
 
-		$("#RBFechas").dxRadioGroup({
+		$("#RBFechas_ITesoreria").dxRadioGroup({
 			items: data_fechas,
 			value: data_fechas[0],
 			layout: "horizontal",
@@ -217,30 +217,30 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 					txt_hgi_Fecha_Desde_Informe_Tesoreria = new Date(anyo, periodo, 1).toDateString();
 					txt_hgi_Fecha_Hasta_Informe_Tesoreria = new Date(anyo, periodo + 1, 1).toDateString();
 
-					$("#FechaDesde").dxDateBox({ visible: false, value: txt_hgi_Fecha_Desde_Informe_Tesoreria });
-					$("#FechaHasta").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_Tesoreria });
+					$("#FechaDesde_ITesoreria").dxDateBox({ visible: false, value: txt_hgi_Fecha_Desde_Informe_Tesoreria });
+					$("#FechaHasta_ITesoreria").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_Tesoreria });
 				}
 
 				if (data.value == "Rango") {
 					txt_hgi_Fecha_Desde_Informe_Tesoreria = new Date(anyo, periodo - 1, 1).toDateString();
 					txt_hgi_Fecha_Hasta_Informe_Tesoreria = new Date(anyo, periodo - 1, fecha_base.getDate()).toDateString();
 
-					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Tesoreria });
-					$("#FechaHasta").dxDateBox({ visible: true, value: txt_hgi_Fecha_Hasta_Informe_Tesoreria });
+					$("#FechaDesde_ITesoreria").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Tesoreria });
+					$("#FechaHasta_ITesoreria").dxDateBox({ visible: true, value: txt_hgi_Fecha_Hasta_Informe_Tesoreria });
 				}
 
 				if (data.value == "Fecha") {
 					txt_hgi_Fecha_Desde_Informe_Tesoreria = new Date(fecha_base).toDateString();
 					txt_hgi_Fecha_Hasta_Informe_Tesoreria = new Date(fecha_base).toDateString();
 
-					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Tesoreria });
-					$("#FechaHasta").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_Tesoreria });
+					$("#FechaDesde_ITesoreria").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Tesoreria });
+					$("#FechaHasta_ITesoreria").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_Tesoreria });
 				}
 
 			}
 		});
 
-		$("#FechaDesde").dxDateBox({
+		$("#FechaDesde_ITesoreria").dxDateBox({
 			type: "date",
 			visible: false,
 			value: new Date().toDateString(),
@@ -251,14 +251,10 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 				} else {
 					txt_hgi_Fecha_Desde_Informe_Tesoreria = new Date(data.value).toDateString();
 				}
-			}
-			, onKeyDown: function (data) {
-
-			}
-
+			}, onKeyDown: function (data) { }
 		});
 
-		$("#FechaHasta").dxDateBox({
+		$("#FechaHasta_ITesoreria").dxDateBox({
 			type: "date",
 			visible: false,
 			value: new Date().toDateString(),
@@ -269,42 +265,38 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 				} else {
 					txt_hgi_Fecha_Hasta_Informe_Tesoreria = new Date(data.value).toDateString();
 				}
-			}
-			, onKeyDown: function (data) {
-
-			}
-
+			}, onKeyDown: function (data) { }
 		});
 
-		$("#TxtExpresadoEn").dxSelectBox({
+		$("#TxtExpresadoEn_ITesoreria").dxSelectBox({
 			items: data_expresado_en,
 			value: data_expresado_en[0],
 			onValueChanged: function (data) {
-				txt_hgi_Expresado_En = data.value;
+				txt_hgi_Expresado_En_ITesoreria = data.value;
 			}
 		});
 
-		$("#TxtPostFechados1").dxSelectBox({
+		$("#TxtPostFechados1_ITesoreria").dxSelectBox({
 			items: data_post_fechado,
 			value: data_post_fechado[0],
 			onValueChanged: function (data) {
-				txt_hgi_post_fechado = data.value;
+				txt_hgi_post_fechado_ITesoreria = data.value;
 			}
 		});
 
-		$("#ChkFiltro1").dxCheckBox({
+		$("#ChkFiltro1_ITesoreria").dxCheckBox({
 			value: false,
 			onValueChanged: function (data) {
-				txt_hgi_Filtro1 = data.value;
+				txt_hgi_Filtro1_ITesoreria = data.value;
 			}
 		});
 
-		$("#RgTipoCartera").dxRadioGroup({
+		$("#RgTipoCartera_ITesoreria").dxRadioGroup({
 			layout: "horizontal",
 			items: data_tipo_Tesoreria,
 			value: data_tipo_Tesoreria[0],
 			onValueChanged: function (data) {
-				txt_hgi_tipo_Cartera = data.value;
+				txt_hgi_tipo_Cartera_ITesoreria = data.value;
 			},
 		});
 
@@ -312,14 +304,14 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 			if (txt_hgi_Informe_Tesoreria) {
 
 				SrvInformes.ObtenerCamposTesoreria(txt_hgi_Informe_Tesoreria).then(function (result) {
-					$("#txtInformeTitulo").dxTextBox({
-						value: titulo_informe_defecto,
+					$("#txtInformeTitulo_ITesoreria").dxTextBox({
+						value: titulo_informe_defecto_ITesoreria,
 					});
 
 					CargarFiltros(result);
 					dataGrid_ITesoreria.option({ disabled: false });
 
-					$('#Lista_Plantillas').dxSelectBox({ value: null });
+					$('#Lista_Plantillas_ITesoreria').dxSelectBox({ value: null });
 					CargarPlantillasInforme();
 				});
 			}
@@ -328,11 +320,11 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 		function CargarPlantillasInforme() {
 			SrvPlantillas.ObtenerPlantillasInforme(txt_hgi_Informe_Tesoreria).then(function (result) {
 
-				$("#BtnGuardarPlantillaInforme").dxButton({ disabled: (Editar) ? false : true });
-				$("#BtnEliminarPlantillaInforme").dxButton({ disabled: (Eliminar) ? false : true });
-				$("#BtnCopiarPlantillaInforme").dxButton({ disabled: (Editar) ? false : true });
+				$("#BtnGuardarPlantillaInforme_ITesoreria").dxButton({ disabled: (Editar) ? false : true });
+				$("#BtnEliminarPlantillaInforme_ITesoreria").dxButton({ disabled: (Eliminar) ? false : true });
+				$("#BtnCopiarPlantillaInforme_ITesoreria").dxButton({ disabled: (Editar) ? false : true });
 
-				$('#Lista_Plantillas').dxSelectBox({
+				$('#Lista_Plantillas_ITesoreria').dxSelectBox({
 					placeholder: "Seleccione una Plantilla",
 					dataSource: new DevExpress.data.ArrayStore({
 						data: result,
@@ -343,24 +335,24 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 					acceptCustomValue: true,
 					searchEnabled: true,
 					inputAttr: {
-						id: "SlbListaPlantillas",
+						id: "SlbListaPlantillas_ITesoreria",
 					},
 					onFocusOut: function (data) {
-						$('#Lista_Plantillas').dxSelectBox({ placeholder: "" });
-						$('#SlbListaPlantillas').val(txt_hgi_Plantilla_Filtros);
+						$('#Lista_Plantillas_ITesoreria').dxSelectBox({ placeholder: "" });
+						$('#SlbListaPlantillas_ITesoreria').val(txt_hgi_Plantilla_Filtros_ITesoreria);
 					},
 					onKeyUp: function (data) {
-						txt_hgi_Plantilla_Filtros = $('#SlbListaPlantillas').val();
+						txt_hgi_Plantilla_Filtros_ITesoreria = $('#SlbListaPlantillas_ITesoreria').val();
 					},
 					onValueChanged: function (data) {
 
 						if (data.value != undefined) {
 							var datos_item = data.component.option('selectedItem');
-							txt_hgi_Plantilla_Filtros = datos_item.Plantilla;
+							txt_hgi_Plantilla_Filtros_ITesoreria = datos_item.Plantilla;
 							CargarPlantillaFiltros(datos_item);
 							CargarFiltrosPorInforme(datos_item);
 						} else
-							txt_hgi_Plantilla_Filtros = data.component.option('selectedItem');
+							txt_hgi_Plantilla_Filtros_ITesoreria = data.component.option('selectedItem');
 					}
 				});
 			});
@@ -369,40 +361,40 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 		function CargarFiltrosPorInforme(datos_item) {
 
 			if (txt_hgi_Informe_Tesoreria == "23104152") {
-				$("#ChkFiltro1").dxCheckBox({
+				$("#ChkFiltro1_ITesoreria").dxCheckBox({
 					value: datos_item.IntChk1,
 				});
 			}
 		}
 
 		function ConstruirFiltros() {
-			
+
 			if (dataGrid_ITesoreria.getDataSource()._items[0].TieneMaestro) {
-				dataGrid_ITesoreria.getDataSource()._items[0].Texto = $('input:text[name=txt_filtro_Lista_Filtro_1]').val();
+				dataGrid_ITesoreria.getDataSource()._items[0].Texto = $('input:text[name=txt_filtro_Lista_Filtro_ITesoreria_1]').val();
 			}
 
 			if (dataGrid_ITesoreria.getDataSource()._items[1].TieneMaestro) {
-				dataGrid_ITesoreria.getDataSource()._items[1].Texto = $('input:text[name=txt_filtro_Lista_Filtro_2]').val();
+				dataGrid_ITesoreria.getDataSource()._items[1].Texto = $('input:text[name=txt_filtro_Lista_Filtro_ITesoreria_2]').val();
 			}
 
 			if (dataGrid_ITesoreria.getDataSource()._items[2].TieneMaestro) {
-				dataGrid_ITesoreria.getDataSource()._items[2].Texto = $('input:text[name=txt_filtro_Lista_Filtro_3]').val();
+				dataGrid_ITesoreria.getDataSource()._items[2].Texto = $('input:text[name=txt_filtro_Lista_Filtro_ITesoreria_3]').val();
 			}
 
 			if (dataGrid_ITesoreria.getDataSource()._items[3].TieneMaestro) {
-				dataGrid_ITesoreria.getDataSource()._items[3].Texto = $('input:text[name=txt_filtro_Lista_Filtro_4]').val();
+				dataGrid_ITesoreria.getDataSource()._items[3].Texto = $('input:text[name=txt_filtro_Lista_Filtro_ITesoreria_4]').val();
 			}
 
 			if (dataGrid_ITesoreria.getDataSource()._items[4].TieneMaestro) {
-				dataGrid_ITesoreria.getDataSource()._items[4].Texto = $('input:text[name=txt_filtro_Lista_Filtro_5]').val();
+				dataGrid_ITesoreria.getDataSource()._items[4].Texto = $('input:text[name=txt_filtro_Lista_Filtro_ITesoreria_5]').val();
 			}
 
 			if (dataGrid_ITesoreria.getDataSource()._items[5].TieneMaestro) {
-				dataGrid_ITesoreria.getDataSource()._items[5].Texto = $('input:text[name=txt_filtro_Lista_Filtro_6]').val();
+				dataGrid_ITesoreria.getDataSource()._items[5].Texto = $('input:text[name=txt_filtro_Lista_Filtro_ITesoreria_6]').val();
 			}
 
 			if (dataGrid_ITesoreria.getDataSource()._items[6].TieneMaestro) {
-				dataGrid_ITesoreria.getDataSource()._items[6].Texto = $('input:text[name=txt_filtro_Lista_Filtro_7]').val();
+				dataGrid_ITesoreria.getDataSource()._items[6].Texto = $('input:text[name=txt_filtro_Lista_Filtro_ITesoreria_7]').val();
 			}
 
 			if (txt_hgi_Tipo_Fecha_Informe_Tesoreria == "Fecha")
@@ -411,16 +403,16 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 			var reporte = {
 				InformePadre: "2310415",
 				Informe: txt_hgi_Informe_Tesoreria,
-				ExpresadoEn: txt_hgi_Expresado_En,
-				PostFechado: txt_hgi_post_fechado,
-				RgTipoCartera: txt_hgi_tipo_Cartera,
+				ExpresadoEn: txt_hgi_Expresado_En_ITesoreria,
+				PostFechado: txt_hgi_post_fechado_ITesoreria,
+				RgTipoCartera: txt_hgi_tipo_Cartera_ITesoreria,
 				OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Tesoreria,
-				Filtro1: txt_hgi_Filtro1,
+				Filtro1: txt_hgi_Filtro1_ITesoreria,
 				Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Tesoreria,
 				Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Tesoreria,
 				AGrupoRep: dataGrid_ITesoreria.getDataSource()._items,
-				TblPlantilla_Plantilla: txt_hgi_Plantilla_Filtros,
-				Titulo_Informe: txt_hgi_Titulo_Informe,
+				TblPlantilla_Plantilla: txt_hgi_Plantilla_Filtros_ITesoreria,
+				Titulo_Informe: txt_hgi_Titulo_Informe_ITesoreria,
 			}
 
 			return reporte;
@@ -437,14 +429,14 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 
 			MostrarFiltros();
 
-			dataGrid_ITesoreria = $("#Informes").dxDataGrid({
+			dataGrid_ITesoreria = $("#Informes_ITesoreria").dxDataGrid({
 				height: 310,
 				dataSource: ProcesarCamposDefecto(Lista_Campos_Defecto),
 				keyExpr: "ID",
 				//focusedRowEnabled: true,
 				showBorders: true,
 				onContentReady: function (e) {
-					$('#Informes .dx-row.dx-data-row.dx-column-lines').removeClass("dx-row dx-data-row dx-column-lines")
+					$('#Informes_ITesoreria .dx-row.dx-data-row.dx-column-lines').removeClass("dx-row dx-data-row dx-column-lines")
 				},
 				columns: [{
 					dataField: "ID",
@@ -456,7 +448,7 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 					caption: "Muestra",
 					width: "5%",
 					cellTemplate: function (container, options) {
-						$('<div id="Muestra_' + options.data.ID + '" style="margin-top: 20%;"></div>').dxCheckBox({
+						$('<div id="Muestra_ITesoreria_' + options.data.ID + '" style="margin-top: 20%;"></div>').dxCheckBox({
 							value: options.data.Muestra,
 							onValueChanged: function (data) {
 								options.data.Muestra = data.value;
@@ -468,14 +460,14 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 					dataField: "Campo",
 					width: "15%",
 					cellTemplate: function (container, options) {
-						$('<div id="tCampo_' + options.data.ID + '"></div>').dxSelectBox({
+						$('<div id="tCampo_ITesoreria_' + options.data.ID + '"></div>').dxSelectBox({
 							placeholder: "Seleccione el Campo",
 							dataSource: new DevExpress.data.ArrayStore({
 								data: Lista_Campos,
 								key: "Campo"
 							}),
 							inputAttr: {
-								id: "txtCampo_" + options.data.ID,
+								id: "txtCampo_ITesoreria_" + options.data.ID,
 							},
 							searchEnabled: true,
 							displayExpr: "Campo",
@@ -500,8 +492,8 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 							},
 							onKeyDown: function (data) {
 								if (data.event.key == "Enter") {
-									$("#txt_filtro_Lista_Filtro_" + options.data.ID).focus();
-									$("#tCampo_" + options.data.ID).dxSelectBox("instance").close();
+									$("#txt_filtro_Lista_Filtro_ITesoreria_" + options.data.ID).focus();
+									$("#tCampo_ITesoreria_" + options.data.ID).dxSelectBox("instance").close();
 								}
 							}
 						}).appendTo(container);
@@ -513,7 +505,7 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 					width: "30%",
 					cellTemplate: function (container, options) {
 
-						$('<div id="Texto_Filtro_' + options.data.ID + '"></div>').dxTextBox({
+						$('<div id="Texto_Filtro_ITesoreria_' + options.data.ID + '"></div>').dxTextBox({
 							value: (options.data.Texto == "") ? "*" : options.data.Texto,
 							placeholder: "*",
 							inputAttr: {
@@ -527,7 +519,7 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 
 						SrvComboTabla.ObtenerFiltro({
 							Titulo: "Datos",
-							Nombre: "Lista_Filtro_" + options.data.ID,
+							Nombre: "Lista_Filtro_ITesoreria_" + options.data.ID,
 							ValidarVacio: true,
 							LargoCodigo: 3,
 							LargoTexto: 9,
@@ -548,11 +540,10 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 					caption: "Salto de Página",
 					width: 50,
 					cellTemplate: function (container, options) {
-						$('<div id="ChkSp_' + options.data.ID + '"></div>').dxCheckBox({
+						$('<div id="ChkSp_ITesoreria_' + options.data.ID + '"></div>').dxCheckBox({
 							value: options.data.Sp,
 							onValueChanged: function (data) {
 								options.data.Sp = data.value;
-
 							},
 						}).appendTo(container);
 					}
@@ -562,7 +553,7 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 					caption: "Repetición por Página",
 					width: "5%",
 					cellTemplate: function (container, options) {
-						$('<div id="ChkRepeticion_' + options.data.ID + '"></div>').dxCheckBox({
+						$('<div id="ChkRepeticion_ITesoreria_' + options.data.ID + '"></div>').dxCheckBox({
 							value: options.data.Repite,
 							onValueChanged: function (data) {
 								options.data.Repite = data.value;
@@ -576,7 +567,7 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 					caption: "Alto de Pagina",
 					width: "5%",
 					cellTemplate: function (container, options) {
-						$('<div id="Alto_Pagina_' + options.data.ID + '"></div>').dxNumberBox({
+						$('<div id="Alto_Pagina_ITesoreria_' + options.data.ID + '"></div>').dxNumberBox({
 							value: options.data.Alto,
 							onValueChanged: function (data) {
 								options.data.Alto = data.value;
@@ -589,7 +580,7 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 					caption: "Borde",
 					width: "10%",
 					cellTemplate: function (container, options) {
-						$('<div id="Borde_' + options.data.ID + '"></div>').dxSelectBox({
+						$('<div id="Borde_ITesoreria_' + options.data.ID + '"></div>').dxSelectBox({
 							dataSource: new DevExpress.data.ArrayStore({
 								data: data_bordes,
 								key: "ID"
@@ -608,7 +599,7 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 					caption: "Campo Orden",
 					width: "10%",
 					cellTemplate: function (container, options) {
-						$('<div id="OrdenC_' + options.data.ID + '"></div>').dxSelectBox({
+						$('<div id="OrdenC_ITesoreria_' + options.data.ID + '"></div>').dxSelectBox({
 							dataSource: new DevExpress.data.ArrayStore({
 								data: Lista_Campo_Orden,
 								key: "ID"
@@ -627,7 +618,7 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 					caption: "Orden",
 					width: "10%",
 					cellTemplate: function (container, options) {
-						$('<div id="OrdenAZ_' + options.data.ID + '"></div>').dxSelectBox({
+						$('<div id="OrdenAZ_ITesoreria_' + options.data.ID + '"></div>').dxSelectBox({
 							dataSource: new DevExpress.data.ArrayStore({
 								data: Lista_Orden_AZ,
 								key: "ID"
@@ -711,59 +702,59 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 		}
 
 		function MostrarFiltros() {
-			$("#RgTipoCartera").dxRadioGroup({ visible: false });
-			$("#ChkFiltro1").dxCheckBox({ visible: false, text: '' });
+			$("#RgTipoCartera_ITesoreria").dxRadioGroup({ visible: false });
+			$("#ChkFiltro1_ITesoreria").dxCheckBox({ visible: false, text: '' });
 
 			//Bancos
 			if (txt_hgi_Informe_Tesoreria == "23104151") {
-				$("#RgTipoCartera").dxRadioGroup({ visible: true, items: data_tipo_Tesoreria, value: data_tipo_Tesoreria[0] });
+				$("#RgTipoCartera_ITesoreria").dxRadioGroup({ visible: true, items: data_tipo_Tesoreria, value: data_tipo_Tesoreria[0] });
 			}
 			//Pagos Banco
 			if (txt_hgi_Informe_Tesoreria == "23104152") {
-				$("#ChkFiltro1").dxCheckBox({ visible: true, text: 'Mostrar Pie', value: false });
+				$("#ChkFiltro1_ITesoreria").dxCheckBox({ visible: true, text: 'Mostrar Pie', value: false });
 			}
 		}
 
 		function LimpiarFiltro(id) {
 
-			$('#ComboTabla_Lista_Filtro_' + id).show();
-			$('#Texto_Filtro_' + id).dxTextBox({ visible: false });
+			$('#ComboTabla_Lista_Filtro_ITesoreria_' + id).show();
+			$('#Texto_Filtro_ITesoreria_' + id).dxTextBox({ visible: false });
 			dataGrid_ITesoreria.getDataSource()._items[id - 1].Texto = "";
 			switch (id) {
 				case 1:
-					Bloquear_Lista_Filtro_1();
-					Set_Lista_Filtro_1("");
-					$('#ComboTabla_Lista_Filtro_1').focus();
+					Bloquear_Lista_Filtro_ITesoreria_1();
+					Set_Lista_Filtro_ITesoreria_1("");
+					$('#ComboTabla_Lista_Filtro_ITesoreria_1').focus();
 					break;
 				case 2:
-					Bloquear_Lista_Filtro_2();
-					Set_Lista_Filtro_2("");
-					$('#ComboTabla_Lista_Filtro_2').focus();
+					Bloquear_Lista_Filtro_ITesoreria_2();
+					Set_Lista_Filtro_ITesoreria_2("");
+					$('#ComboTabla_Lista_Filtro_ITesoreria_2').focus();
 					break;
 				case 3:
-					Bloquear_Lista_Filtro_3();
-					Set_Lista_Filtro_3("");
-					$('#ComboTabla_Lista_Filtro_3').focus();
+					Bloquear_Lista_Filtro_ITesoreria_3();
+					Set_Lista_Filtro_ITesoreria_3("");
+					$('#ComboTabla_Lista_Filtro_ITesoreria_3').focus();
 					break;
 				case 4:
-					Bloquear_Lista_Filtro_4();
-					Set_Lista_Filtro_4("");
-					$('#ComboTabla_Lista_Filtro_4').focus();
+					Bloquear_Lista_Filtro_ITesoreria_4();
+					Set_Lista_Filtro_ITesoreria_4("");
+					$('#ComboTabla_Lista_Filtro_ITesoreria_4').focus();
 					break;
 				case 5:
-					Bloquear_Lista_Filtro_5();
-					Set_Lista_Filtro_5("");
-					$('#ComboTabla_Lista_Filtro_5').focus();
+					Bloquear_Lista_Filtro_ITesoreria_5();
+					Set_Lista_Filtro_ITesoreria_5("");
+					$('#ComboTabla_Lista_Filtro_ITesoreria_5').focus();
 					break;
 				case 6:
-					Bloquear_Lista_Filtro_6();
-					Set_Lista_Filtro_6("");
-					$('#ComboTabla_Lista_Filtro_6').focus();
+					Bloquear_Lista_Filtro_ITesoreria_6();
+					Set_Lista_Filtro_ITesoreria_6("");
+					$('#ComboTabla_Lista_Filtro_ITesoreria_6').focus();
 					break;
 				case 7:
-					Bloquear_Lista_Filtro_7();
-					Set_Lista_Filtro_7("");
-					$('#ComboTabla_Lista_Filtro_7').focus();
+					Bloquear_Lista_Filtro_ITesoreria_7();
+					Set_Lista_Filtro_ITesoreria_7("");
+					$('#ComboTabla_Lista_Filtro_ITesoreria_7').focus();
 					break;
 			}
 
@@ -788,57 +779,57 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 								datos_servicio = result;
 								switch (id) {
 									case 1:
-										Actualiza_Maestro_Lista_Filtro_1(datos_servicio);
-										Desbloquear_Lista_Filtro_1();
-										Set_Lista_Filtro_1("");
-										$('#ComboTabla_Lista_Filtro_1').focus();
+										Actualiza_Maestro_Lista_Filtro_ITesoreria_1(datos_servicio);
+										Desbloquear_Lista_Filtro_ITesoreria_1();
+										Set_Lista_Filtro_ITesoreria_1("");
+										$('#ComboTabla_Lista_Filtro_ITesoreria_1').focus();
 										break;
 									case 2:
-										Actualiza_Maestro_Lista_Filtro_2(datos_servicio);
-										Desbloquear_Lista_Filtro_2();
-										Set_Lista_Filtro_2("");
-										$('#ComboTabla_Lista_Filtro_2').focus();
+										Actualiza_Maestro_Lista_Filtro_ITesoreria_2(datos_servicio);
+										Desbloquear_Lista_Filtro_ITesoreria_2();
+										Set_Lista_Filtro_ITesoreria_2("");
+										$('#ComboTabla_Lista_Filtro_ITesoreria_2').focus();
 										break;
 									case 3:
-										Actualiza_Maestro_Lista_Filtro_3(datos_servicio);
-										Desbloquear_Lista_Filtro_3();
-										Set_Lista_Filtro_3("");
-										$('#ComboTabla_Lista_Filtro_3').focus();
+										Actualiza_Maestro_Lista_Filtro_ITesoreria_3(datos_servicio);
+										Desbloquear_Lista_Filtro_ITesoreria_3();
+										Set_Lista_Filtro_ITesoreria_3("");
+										$('#ComboTabla_Lista_Filtro_ITesoreria_3').focus();
 										break;
 									case 4:
-										Actualiza_Maestro_Lista_Filtro_4(datos_servicio);
-										Desbloquear_Lista_Filtro_4();
-										Set_Lista_Filtro_4("");
-										$('#ComboTabla_Lista_Filtro_4').focus();
+										Actualiza_Maestro_Lista_Filtro_ITesoreria_4(datos_servicio);
+										Desbloquear_Lista_Filtro_ITesoreria_4();
+										Set_Lista_Filtro_ITesoreria_4("");
+										$('#ComboTabla_Lista_Filtro_ITesoreria_4').focus();
 										break;
 									case 5:
-										Actualiza_Maestro_Lista_Filtro_5(datos_servicio);
-										Desbloquear_Lista_Filtro_5();
-										Set_Lista_Filtro_5("");
-										$('#ComboTabla_Lista_Filtro_5').focus();
+										Actualiza_Maestro_Lista_Filtro_ITesoreria_5(datos_servicio);
+										Desbloquear_Lista_Filtro_ITesoreria_5();
+										Set_Lista_Filtro_ITesoreria_5("");
+										$('#ComboTabla_Lista_Filtro_ITesoreria_5').focus();
 										break;
 									case 6:
-										Actualiza_Maestro_Lista_Filtro_6(datos_servicio);
-										Desbloquear_Lista_Filtro_6();
-										Set_Lista_Filtro_6("");
-										$('#ComboTabla_Lista_Filtro_6').focus();
+										Actualiza_Maestro_Lista_Filtro_ITesoreria_6(datos_servicio);
+										Desbloquear_Lista_Filtro_ITesoreria_6();
+										Set_Lista_Filtro_ITesoreria_6("");
+										$('#ComboTabla_Lista_Filtro_ITesoreria_6').focus();
 										break;
 									case 7:
-										Actualiza_Maestro_Lista_Filtro_7(datos_servicio);
-										Desbloquear_Lista_Filtro_7();
-										Set_Lista_Filtro_7("");
-										$('#ComboTabla_Lista_Filtro_7').focus();
+										Actualiza_Maestro_Lista_Filtro_ITesoreria_7(datos_servicio);
+										Desbloquear_Lista_Filtro_ITesoreria_7();
+										Set_Lista_Filtro_ITesoreria_7("");
+										$('#ComboTabla_Lista_Filtro_ITesoreria_7').focus();
 										break;
 								}
 							}
 						});
 
-						$('#ComboTabla_Lista_Filtro_' + id).show();
-						$('#Texto_Filtro_' + id).dxTextBox({ visible: false });
+						$('#ComboTabla_Lista_Filtro_ITesoreria_' + id).show();
+						$('#Texto_Filtro_ITesoreria_' + id).dxTextBox({ visible: false });
 					} else {
 						dataGrid_ITesoreria.getDataSource()._items[id - 1].TieneMaestro = false;
-						$('#ComboTabla_Lista_Filtro_' + id).hide();
-						$('#Texto_Filtro_' + id).dxTextBox({ visible: true });
+						$('#ComboTabla_Lista_Filtro_ITesoreria_' + id).hide();
+						$('#Texto_Filtro_ITesoreria_' + id).dxTextBox({ visible: true });
 					}
 				}
 			});
@@ -848,42 +839,42 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 		$scope.TeclaEnterInformeTesoreria_1Ctrl = function (valor) {
 			dataGrid_ITesoreria.getDataSource()._items[0].Texto = valor;
 			setTimeout(function (e) {
-				$('#txtCampo_2').focus();
+				$('#txtCampo_ITesoreria_2').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformeTesoreria_2Ctrl = function (valor) {
 			dataGrid_ITesoreria.getDataSource()._items[1].Texto = valor;
 			setTimeout(function (e) {
-				$('#txtCampo_3').focus();
+				$('#txtCampo_ITesoreria_3').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformeTesoreria_3Ctrl = function (valor) {
 			dataGrid_ITesoreria.getDataSource()._items[2].Texto = valor;
 			setTimeout(function (e) {
-				$('#txtCampo_4').focus();
+				$('#txtCampo_ITesoreria_4').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformeTesoreria_4Ctrl = function (valor) {
 			dataGrid_ITesoreria.getDataSource()._items[3].Texto = valor;
 			setTimeout(function (e) {
-				$('#txtCampo_5').focus();
+				$('#txtCampo_ITesoreria_5').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformeTesoreria_5Ctrl = function (valor) {
 			dataGrid_ITesoreria.getDataSource()._items[4].Texto = valor;
 			setTimeout(function (e) {
-				$('#txtCampo_6').focus();
+				$('#txtCampo_ITesoreria_6').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformeTesoreria_6Ctrl = function (valor) {
 			dataGrid_ITesoreria.getDataSource()._items[5].Texto = valor;
 			setTimeout(function (e) {
-				$('#txtCampo_7').focus();
+				$('#txtCampo_ITesoreria_7').focus();
 			}, 1000);
 		}
 
@@ -895,25 +886,25 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 
 			switch (ID) {
 				case 1:
-					Set_Lista_Filtro_1(Valor);
+					Set_Lista_Filtro_ITesoreria_1(Valor);
 					break;
 				case 2:
-					Set_Lista_Filtro_2(Valor);
+					Set_Lista_Filtro_ITesoreria_2(Valor);
 					break;
 				case 3:
-					Set_Lista_Filtro_3(Valor);
+					Set_Lista_Filtro_ITesoreria_3(Valor);
 					break;
 				case 4:
-					Set_Lista_Filtro_4(Valor);
+					Set_Lista_Filtro_ITesoreria_4(Valor);
 					break;
 				case 5:
-					Set_Lista_Filtro_5(Valor);
+					Set_Lista_Filtro_ITesoreria_5(Valor);
 					break;
 				case 6:
-					Set_Lista_Filtro_6(Valor);
+					Set_Lista_Filtro_ITesoreria_6(Valor);
 					break;
 				case 7:
-					Set_Lista_Filtro_7(Valor);
+					Set_Lista_Filtro_ITesoreria_7(Valor);
 					break;
 			}
 		}
@@ -1076,10 +1067,10 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 
 
 
-function TeclaEnterInformeTesoreria_1() { angular.element('#InformesTesoreriaController').scope().TeclaEnterInformeTesoreria_1Ctrl(txt_hgi_Lista_Filtro_1); }
-function TeclaEnterInformeTesoreria_2() { angular.element('#InformesTesoreriaController').scope().TeclaEnterInformeTesoreria_2Ctrl(txt_hgi_Lista_Filtro_2); }
-function TeclaEnterInformeTesoreria_3() { angular.element('#InformesTesoreriaController').scope().TeclaEnterInformeTesoreria_3Ctrl(txt_hgi_Lista_Filtro_3); }
-function TeclaEnterInformeTesoreria_4() { angular.element('#InformesTesoreriaController').scope().TeclaEnterInformeTesoreria_4Ctrl(txt_hgi_Lista_Filtro_4); }
-function TeclaEnterInformeTesoreria_5() { angular.element('#InformesTesoreriaController').scope().TeclaEnterInformeTesoreria_5Ctrl(txt_hgi_Lista_Filtro_5); }
-function TeclaEnterInformeTesoreria_6() { angular.element('#InformesTesoreriaController').scope().TeclaEnterInformeTesoreria_6Ctrl(txt_hgi_Lista_Filtro_6); }
-function TeclaEnterInformeTesoreria_7() { angular.element('#InformesTesoreriaController').scope().TeclaEnterInformeTesoreria_7Ctrl(txt_hgi_Lista_Filtro_7); }
+function TeclaEnterInformeTesoreria_1() { angular.element('#InformesTesoreriaController').scope().TeclaEnterInformeTesoreria_1Ctrl(txt_hgi_Lista_Filtro_ITesoreria_1); }
+function TeclaEnterInformeTesoreria_2() { angular.element('#InformesTesoreriaController').scope().TeclaEnterInformeTesoreria_2Ctrl(txt_hgi_Lista_Filtro_ITesoreria_2); }
+function TeclaEnterInformeTesoreria_3() { angular.element('#InformesTesoreriaController').scope().TeclaEnterInformeTesoreria_3Ctrl(txt_hgi_Lista_Filtro_ITesoreria_3); }
+function TeclaEnterInformeTesoreria_4() { angular.element('#InformesTesoreriaController').scope().TeclaEnterInformeTesoreria_4Ctrl(txt_hgi_Lista_Filtro_ITesoreria_4); }
+function TeclaEnterInformeTesoreria_5() { angular.element('#InformesTesoreriaController').scope().TeclaEnterInformeTesoreria_5Ctrl(txt_hgi_Lista_Filtro_ITesoreria_5); }
+function TeclaEnterInformeTesoreria_6() { angular.element('#InformesTesoreriaController').scope().TeclaEnterInformeTesoreria_6Ctrl(txt_hgi_Lista_Filtro_ITesoreria_6); }
+function TeclaEnterInformeTesoreria_7() { angular.element('#InformesTesoreriaController').scope().TeclaEnterInformeTesoreria_7Ctrl(txt_hgi_Lista_Filtro_ITesoreria_7); }

@@ -1,30 +1,30 @@
 ﻿var dataGrid_IPedidos;
 
-app.controller('InformesPedidosController', function InformesPedidosController($scope, $rootScope, $location, SrvComboTabla, SrvInformes, SrvEmpresas, SrvPlantillas) {
+app.controller('InformesPedidosController', function InfoFiltrosrmesPedidosController($scope, $rootScope, $location, SrvComboTabla, SrvInformes, SrvEmpresas, SrvPlantillas) {
 
 	var txt_hgi_Fecha_Desde_Informe_Pedidos = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_Pedidos = new Date().toDateString();
 	var txt_hgi_Informe_Pedidos;
-	var txt_hgi_Plantilla_Filtros;
-	var txt_hgi_Titulo_Informe;
-	var Ingresar, Editar, Eliminar, titulo_informe_defecto;
+	var txt_hgi_Plantilla_Filtros_IPedidos;
+	var txt_hgi_Titulo_Informe_IPedidos;
+	var Ingresar, Editar, Eliminar, titulo_informe_defecto_IPedidos;
 	var txt_hgi_Tipo_Fecha_Informe_Pedidos = "Periodo";
-	var txt_hgi_Expresado_En = "Pesos";
-	var txt_hgi_post_fechado = "Incluye";
-	var txt_hgi_tipo_Pedidos = "CxC";
-	var txt_hgi_Filtro1 = false, txt_hgi_Filtro2 = false, txt_hgi_Filtro3 = false, txt_hgi_Filtro4 = false;
-	var txt_hgi_Columna1 = "";
-	var txt_hgi_Texto1 = 0;
-	var txt_hgi_RgTipo1;
-	var txt_hgi_diasI = 0;
-	var txt_hgi_diasF = 0;
+	var txt_hgi_Expresado_En_IPedidos = "Pesos";
+	var txt_hgi_post_fechado_IPedidos = "Incluye";
+	var txt_hgi_tipo_Pedidos_IPedidos = "CxC";
+	var txt_hgi_Filtro1_IPedidos = false, txt_hgi_Filtro2_IPedidos = false, txt_hgi_Filtro3_IPedidos = false, txt_hgi_Filtro4_IPedidos = false;
+	var txt_hgi_Columna1_IPedidos = "";
+	var txt_hgi_Texto1_IPedidos = 0;
+	var txt_hgi_RgTipo1_IPedidos;
+	var txt_hgi_diasI_IPedidos = 0;
+	var txt_hgi_diasF_IPedidos = 0;
 	var combotablaGenerico;
 
-	$('#Lista_Informes').dxSelectBox({
+	$('#Lista_Informes_IPedidos').dxSelectBox({
 		placeholder: "",
 	});
 
-	$('#Lista_Plantillas').dxSelectBox({
+	$('#Lista_Plantillas_IPedidos').dxSelectBox({
 		placeholder: "Seleccione una Plantilla",
 	});
 
@@ -37,43 +37,43 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 		LargoCodigo: 3,
 		LargoTexto: 9,
 	}).then(function (Datos) {
-		$scope.txtPlantillaFiltros_Usuario = Datos;
+		$scope.txtPlantillaFiltros_Usuario_IPedidos = Datos;
 	});
 
-	$("#BtnCancelarCopiaPlantillaFiltros").dxButton({
+	$("#BtnCancelarCopiaPlantillaFiltros_IPedidos").dxButton({
 		icon: "close",
 		text: "Cerrar",
 		type: "normal",
 		onClick: function (e) {
-			cerrarModal('modal_CopiaPlantillaFiltros');
+			cerrarModal('modal_CopiaPlantillaFiltros_IPedidos');
 		}
 	});
 
-	$("#BtnGuardarCopiaPlantillaFiltros").dxButton({
+	$("#BtnGuardarCopiaPlantillaFiltros_IPedidos").dxButton({
 		icon: "copy",
 		text: "Copiar",
 		type: "default",
 		onClick: function (e) {
-			cerrarModal('modal_CopiaPlantillaFiltros');
-			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Pedidos, txt_hgi_Plantilla_Filtros, txt_hgi_Usuario).then(function (result) {
+			cerrarModal('modal_CopiaPlantillaFiltros_IPedidos');
+			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Pedidos, txt_hgi_Plantilla_Filtros_IPedidos, txt_hgi_Usuario).then(function (result) {
 				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Usuario, 'btn btn-success', 'Aceptar');
 			});
 		}
 	});
 
-	$("#txtInformeTitulo").dxTextBox({
+	$("#txtInformeTitulo_IPedidos").dxTextBox({
 		value: "",
 		showClearButton: true,
 		placeholder: "Título del Informe",
 		onValueChanged: function (data) {
-			txt_hgi_Titulo_Informe = data.value;
+			txt_hgi_Titulo_Informe_IPedidos = data.value;
 		}
 	});
 
 	//Consultar lista de informes a los que tiene permiso	
 	SrvInformes.ObtenerInformes("2310414").then(function (result) {
 
-		$('#Lista_Informes').dxSelectBox({
+		$('#Lista_Informes_IPedidos').dxSelectBox({
 			placeholder: "Seleccione el Informe",
 			dataSource: new DevExpress.data.ArrayStore({
 				data: result,
@@ -90,10 +90,10 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 				Editar = datos_item.Editar;
 				Eliminar = datos_item.Eliminar;
 
-				titulo_informe_defecto = datos_item.Descripcion;
+				titulo_informe_defecto_IPedidos = datos_item.Descripcion;
 
-				$("#txtInformeTitulo").dxTextBox({
-					value: titulo_informe_defecto,
+				$("#txtInformeTitulo_IPedidos").dxTextBox({
+					value: titulo_informe_defecto_IPedidos,
 				});
 
 				//*******************
@@ -105,13 +105,13 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 		CargarFiltros();
 		dataGrid_IPedidos.option({ disabled: true });
 
-		$("#BtnGuardarPlantillaInforme").dxButton({
+		$("#BtnGuardarPlantillaInforme_IPedidos").dxButton({
 			icon: "save",
 			hint: "Guardar Plantilla",
 			onClick: function (e) {
 				if (!txt_hgi_Informe_Pedidos)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
-				else if (!txt_hgi_Plantilla_Filtros)
+				else if (!txt_hgi_Plantilla_Filtros_IPedidos)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar o digitar el nombre de plantilla para continuar.", 'btn btn-danger', 'Aceptar');
 				else {
 					var filtros = ConstruirFiltros();
@@ -122,39 +122,39 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 			}
 		});
 
-		$("#BtnEliminarPlantillaInforme").dxButton({
+		$("#BtnEliminarPlantillaInforme_IPedidos").dxButton({
 			icon: "clear",
 			hint: "Eliminar Plantilla",
 			onClick: function (e) {
 				if (!txt_hgi_Informe_Pedidos)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para eliminar la plantilla.", 'btn btn-danger', 'Aceptar');
-				else if (!txt_hgi_Plantilla_Filtros)
+				else if (!txt_hgi_Plantilla_Filtros_IPedidos)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
 				else {
-					SrvPlantillas.Eliminar(txt_hgi_Informe_Pedidos, txt_hgi_Plantilla_Filtros).then(function (result) {
+					SrvPlantillas.Eliminar(txt_hgi_Informe_Pedidos, txt_hgi_Plantilla_Filtros_IPedidos).then(function (result) {
 						Evento_Lista_Informes();
 					});
 				}
 			}
 		});
 
-		$("#BtnCopiarPlantillaInforme").dxButton({
+		$("#BtnCopiarPlantillaInforme_IPedidos").dxButton({
 			icon: "copy",
 			hint: "Copiar Plantilla",
 			onClick: function (e) {
 
 				if (!txt_hgi_Informe_Pedidos)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar un informe para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
-				else if (!txt_hgi_Plantilla_Filtros)
+				else if (!txt_hgi_Plantilla_Filtros_IPedidos)
 					LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
 				else {
-					abrirModal("modal_CopiaPlantillaFiltros");
+					abrirModal("modal_CopiaPlantillaFiltros_IPedidos");
 				}
 
 			}
 		});
 
-		$("#BtnCargarPlantillaDefectoInforme").dxButton({
+		$("#BtnCargarPlantillaDefectoInforme_IPedidos").dxButton({
 			icon: "refresh",
 			hint: "Cargar Plantilla Defecto",
 			onClick: function (e) {
@@ -169,7 +169,7 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 			}
 		});
 
-		$("#BtnGenerar").dxButton({
+		$("#BtnGenerar_IPedidos").dxButton({
 			stylingMode: "contained",
 			text: "Generar",
 			type: "success",
@@ -196,7 +196,7 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 			}
 		});
 
-		$("#RBFechas").dxRadioGroup({
+		$("#RBFechas_IPedidos").dxRadioGroup({
 			items: data_fechas,
 			value: data_fechas[0],
 			layout: "horizontal",
@@ -214,30 +214,30 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 					txt_hgi_Fecha_Desde_Informe_Pedidos = new Date(anyo, periodo, 1).toDateString();
 					txt_hgi_Fecha_Hasta_Informe_Pedidos = new Date(anyo, periodo + 1, 1).toDateString();
 
-					$("#FechaDesde").dxDateBox({ visible: false, value: txt_hgi_Fecha_Desde_Informe_Pedidos });
-					$("#FechaHasta").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_Pedidos });
+					$("#FechaDesde_IPedidos").dxDateBox({ visible: false, value: txt_hgi_Fecha_Desde_Informe_Pedidos });
+					$("#FechaHasta_IPedidos").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_Pedidos });
 				}
 
 				if (data.value == "Rango") {
 					txt_hgi_Fecha_Desde_Informe_Pedidos = new Date(anyo, periodo - 1, 1).toDateString();
 					txt_hgi_Fecha_Hasta_Informe_Pedidos = new Date(anyo, periodo - 1, fecha_base.getDate()).toDateString();
 
-					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Pedidos });
-					$("#FechaHasta").dxDateBox({ visible: true, value: txt_hgi_Fecha_Hasta_Informe_Pedidos });
+					$("#FechaDesde_IPedidos").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Pedidos });
+					$("#FechaHasta_IPedidos").dxDateBox({ visible: true, value: txt_hgi_Fecha_Hasta_Informe_Pedidos });
 				}
 
 				if (data.value == "Fecha") {
 					txt_hgi_Fecha_Desde_Informe_Pedidos = new Date(fecha_base).toDateString();
 					txt_hgi_Fecha_Hasta_Informe_Pedidos = new Date(fecha_base).toDateString();
 
-					$("#FechaDesde").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Pedidos });
-					$("#FechaHasta").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_Pedidos });
+					$("#FechaDesde_IPedidos").dxDateBox({ visible: true, value: txt_hgi_Fecha_Desde_Informe_Pedidos });
+					$("#FechaHasta_IPedidos").dxDateBox({ visible: false, value: txt_hgi_Fecha_Hasta_Informe_Pedidos });
 				}
 
 			}
 		});
 
-		$("#FechaDesde").dxDateBox({
+		$("#FechaDesde_IPedidos").dxDateBox({
 			type: "date",
 			visible: false,
 			value: new Date().toDateString(),
@@ -255,7 +255,7 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 
 		});
 
-		$("#FechaHasta").dxDateBox({
+		$("#FechaHasta_IPedidos").dxDateBox({
 			type: "date",
 			visible: false,
 			value: new Date().toDateString(),
@@ -273,39 +273,39 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 
 		});
 
-		$("#TxtExpresadoEn").dxSelectBox({
+		$("#TxtExpresadoEn_IPedidos").dxSelectBox({
 			items: data_expresado_en,
 			value: data_expresado_en[0],
 			onValueChanged: function (data) {
-				txt_hgi_Expresado_En = data.value;
+				txt_hgi_Expresado_En_IPedidos = data.value;
 			}
 		});
 
-		$("#ChkFiltro1").dxCheckBox({
+		$("#ChkFiltro1_IPedidos").dxCheckBox({
 			value: false,
 			onValueChanged: function (data) {
-				txt_hgi_Filtro1 = data.value;
+				txt_hgi_Filtro1_IPedidos = data.value;
 			}
 		});
 
-		$("#ChkFiltro2").dxCheckBox({
+		$("#ChkFiltro2_IPedidos").dxCheckBox({
 			value: false,
 			onValueChanged: function (data) {
-				txt_hgi_Filtro2 = data.value;
+				txt_hgi_Filtro2_IPedidos = data.value;
 			}
 		});
 
-		$("#ChkFiltro3").dxCheckBox({
+		$("#ChkFiltro3_IPedidos").dxCheckBox({
 			value: false,
 			onValueChanged: function (data) {
-				txt_hgi_Filtro3 = data.value;
+				txt_hgi_Filtro3_IPedidos = data.value;
 			}
 		});
 
-		$("#ChkFiltro4").dxCheckBox({
+		$("#ChkFiltro4_IPedidos").dxCheckBox({
 			value: false,
 			onValueChanged: function (data) {
-				txt_hgi_Filtro4 = data.value;
+				txt_hgi_Filtro4_IPedidos = data.value;
 			}
 		});
 
@@ -313,7 +313,7 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 		//	width: '60%',
 		//	placeholder: "",
 		//	onValueChanged: function (data) {
-		//		txt_hgi_Columna1 = data.value;
+		//		txt_hgi_Columna1_IPedidos = data.value;
 		//	}
 		//});
 
@@ -321,14 +321,14 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 			if (txt_hgi_Informe_Pedidos) {
 
 				SrvInformes.ObtenerCamposPedidos(txt_hgi_Informe_Pedidos).then(function (result) {
-					$("#txtInformeTitulo").dxTextBox({
-						value: titulo_informe_defecto,
+					$("#txtInformeTitulo_IPedidos").dxTextBox({
+						value: titulo_informe_defecto_IPedidos,
 					});
 
 					CargarFiltros(result);
 					dataGrid_IPedidos.option({ disabled: false });
 
-					$('#Lista_Plantillas').dxSelectBox({ value: null });
+					$('#Lista_Plantillas_IPedidos').dxSelectBox({ value: null });
 					CargarPlantillasInforme();
 				});
 			}
@@ -337,11 +337,11 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 		function CargarPlantillasInforme() {
 			SrvPlantillas.ObtenerPlantillasInforme(txt_hgi_Informe_Pedidos).then(function (result) {
 
-				$("#BtnGuardarPlantillaInforme").dxButton({ disabled: (Editar) ? false : true });
-				$("#BtnEliminarPlantillaInforme").dxButton({ disabled: (Eliminar) ? false : true });
-				$("#BtnCopiarPlantillaInforme").dxButton({ disabled: (Editar) ? false : true });
+				$("#BtnGuardarPlantillaInforme_IPedidos").dxButton({ disabled: (Editar) ? false : true });
+				$("#BtnEliminarPlantillaInforme_IPedidos").dxButton({ disabled: (Eliminar) ? false : true });
+				$("#BtnCopiarPlantillaInforme_IPedidos").dxButton({ disabled: (Editar) ? false : true });
 
-				$('#Lista_Plantillas').dxSelectBox({
+				$('#Lista_Plantillas_IPedidos').dxSelectBox({
 					placeholder: "Seleccione una Plantilla",
 					dataSource: new DevExpress.data.ArrayStore({
 						data: result,
@@ -352,24 +352,24 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 					acceptCustomValue: true,
 					searchEnabled: true,
 					inputAttr: {
-						id: "SlbListaPlantillas",
+						id: "SlbListaPlantillas_IPedidos",
 					},
 					onFocusOut: function (data) {
-						$('#Lista_Plantillas').dxSelectBox({ placeholder: "" });
-						$('#SlbListaPlantillas').val(txt_hgi_Plantilla_Filtros);
+						$('#Lista_Plantillas_IPedidos').dxSelectBox({ placeholder: "" });
+						$('#SlbListaPlantillas_IPedidos').val(txt_hgi_Plantilla_Filtros_IPedidos);
 					},
 					onKeyUp: function (data) {
-						txt_hgi_Plantilla_Filtros = $('#SlbListaPlantillas').val();
+						txt_hgi_Plantilla_Filtros_IPedidos = $('#SlbListaPlantillas_IPedidos').val();
 					},
 					onValueChanged: function (data) {
 
 						if (data.value != undefined) {
 							var datos_item = data.component.option('selectedItem');
-							txt_hgi_Plantilla_Filtros = datos_item.Plantilla;
+							txt_hgi_Plantilla_Filtros_IPedidos = datos_item.Plantilla;
 							CargarPlantillaFiltros(datos_item);
 							CargarFiltrosPorInforme(datos_item);			
 						} else
-							txt_hgi_Plantilla_Filtros = data.component.option('selectedItem');
+							txt_hgi_Plantilla_Filtros_IPedidos = data.component.option('selectedItem');
 					}
 				});
 			});
@@ -378,15 +378,15 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 		function CargarFiltrosPorInforme(datos_item) {
 			if (txt_hgi_Informe_Pedidos == "23104141") {
 				
-				$("#ChkFiltro2").dxCheckBox({
+				$("#ChkFiltro2_IPedidos").dxCheckBox({
 					value: datos_item.IntChk2,
 				});
 
-				$("#ChkFiltro3").dxCheckBox({
+				$("#ChkFiltro3_IPedidos").dxCheckBox({
 					value: datos_item.IntChk3,
 				});
 
-				$("#ChkFiltro4").dxCheckBox({
+				$("#ChkFiltro4_IPedidos").dxCheckBox({
 					value: datos_item.IntChk4,
 				});
 			}
@@ -395,31 +395,31 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 		function ConstruirFiltros() {
 
 			if (dataGrid_IPedidos.getDataSource()._items[0].TieneMaestro) {
-				dataGrid_IPedidos.getDataSource()._items[0].Texto = $('input:text[name=txt_filtro_Lista_Filtro_1]').val();
+				dataGrid_IPedidos.getDataSource()._items[0].Texto = $('input:text[name=txt_filtro_Lista_Filtro_IPedidos_1]').val();
 			}
 
 			if (dataGrid_IPedidos.getDataSource()._items[1].TieneMaestro) {
-				dataGrid_IPedidos.getDataSource()._items[1].Texto = $('input:text[name=txt_filtro_Lista_Filtro_2]').val();
+				dataGrid_IPedidos.getDataSource()._items[1].Texto = $('input:text[name=txt_filtro_Lista_Filtro_IPedidos_2]').val();
 			}
 
 			if (dataGrid_IPedidos.getDataSource()._items[2].TieneMaestro) {
-				dataGrid_IPedidos.getDataSource()._items[2].Texto = $('input:text[name=txt_filtro_Lista_Filtro_3]').val();
+				dataGrid_IPedidos.getDataSource()._items[2].Texto = $('input:text[name=txt_filtro_Lista_Filtro_IPedidos_3]').val();
 			}
 
 			if (dataGrid_IPedidos.getDataSource()._items[3].TieneMaestro) {
-				dataGrid_IPedidos.getDataSource()._items[3].Texto = $('input:text[name=txt_filtro_Lista_Filtro_4]').val();
+				dataGrid_IPedidos.getDataSource()._items[3].Texto = $('input:text[name=txt_filtro_Lista_Filtro_IPedidos_4]').val();
 			}
 
 			if (dataGrid_IPedidos.getDataSource()._items[4].TieneMaestro) {
-				dataGrid_IPedidos.getDataSource()._items[4].Texto = $('input:text[name=txt_filtro_Lista_Filtro_5]').val();
+				dataGrid_IPedidos.getDataSource()._items[4].Texto = $('input:text[name=txt_filtro_Lista_Filtro_IPedidos_5]').val();
 			}
 
 			if (dataGrid_IPedidos.getDataSource()._items[5].TieneMaestro) {
-				dataGrid_IPedidos.getDataSource()._items[5].Texto = $('input:text[name=txt_filtro_Lista_Filtro_6]').val();
+				dataGrid_IPedidos.getDataSource()._items[5].Texto = $('input:text[name=txt_filtro_Lista_Filtro_IPedidos_6]').val();
 			}
 
 			if (dataGrid_IPedidos.getDataSource()._items[6].TieneMaestro) {
-				dataGrid_IPedidos.getDataSource()._items[6].Texto = $('input:text[name=txt_filtro_Lista_Filtro_7]').val();
+				dataGrid_IPedidos.getDataSource()._items[6].Texto = $('input:text[name=txt_filtro_Lista_Filtro_IPedidos_7]').val();
 			}
 
 			if (txt_hgi_Tipo_Fecha_Informe_Pedidos == "Fecha")
@@ -428,22 +428,22 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 			var reporte = {
 				InformePadre: "2310414",
 				Informe: txt_hgi_Informe_Pedidos,
-				ExpresadoEn: txt_hgi_Expresado_En,
-				PostFechado: txt_hgi_post_fechado,
-				RgTipoPedidos: txt_hgi_tipo_Pedidos,
+				ExpresadoEn: txt_hgi_Expresado_En_IPedidos,
+				PostFechado: txt_hgi_post_fechado_IPedidos,
+				RgTipoPedidos: txt_hgi_tipo_Pedidos_IPedidos,
 				OptIntervalo: txt_hgi_Tipo_Fecha_Informe_Pedidos,
-				Filtro1: txt_hgi_Filtro1,
-				Filtro2: txt_hgi_Filtro2,
-				Filtro3: txt_hgi_Filtro3,
-				Filtro4: txt_hgi_Filtro4,
-				Combo1: txt_hgi_Columna1,
-				DiasI: txt_hgi_diasI,
-				DiasF: txt_hgi_diasF,
+				Filtro1: txt_hgi_Filtro1_IPedidos,
+				Filtro2: txt_hgi_Filtro2_IPedidos,
+				Filtro3: txt_hgi_Filtro3_IPedidos,
+				Filtro4: txt_hgi_Filtro4_IPedidos,
+				Combo1: txt_hgi_Columna1_IPedidos,
+				DiasI: txt_hgi_diasI_IPedidos,
+				DiasF: txt_hgi_diasF_IPedidos,
 				Fecha_Desde: txt_hgi_Fecha_Desde_Informe_Pedidos,
 				Fecha_Hasta: txt_hgi_Fecha_Hasta_Informe_Pedidos,
 				AGrupoRep: dataGrid_IPedidos.getDataSource()._items,
-				TblPlantilla_Plantilla: txt_hgi_Plantilla_Filtros,
-				Titulo_Informe: txt_hgi_Titulo_Informe,
+				TblPlantilla_Plantilla: txt_hgi_Plantilla_Filtros_IPedidos,
+				Titulo_Informe: txt_hgi_Titulo_Informe_IPedidos,
 			}
 
 			return reporte;
@@ -479,7 +479,7 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 					caption: "Muestra",
 					width: "5%",
 					cellTemplate: function (container, options) {
-						$('<div id="Muestra_' + options.data.ID + '" style="margin-top: 20%;"></div>').dxCheckBox({
+						$('<div id="Muestra_IPedidos_' + options.data.ID + '" style="margin-top: 20%;"></div>').dxCheckBox({
 							value: options.data.Muestra,
 							onValueChanged: function (data) {
 								options.data.Muestra = data.value;
@@ -491,14 +491,14 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 					dataField: "Campo",
 					width: "15%",
 					cellTemplate: function (container, options) {
-						$('<div id="tCampo_' + options.data.ID + '"></div>').dxSelectBox({
+						$('<div id="tCampo_IPedidos_' + options.data.ID + '"></div>').dxSelectBox({
 							placeholder: "Seleccione el Campo",
 							dataSource: new DevExpress.data.ArrayStore({
 								data: Lista_Campos,
 								key: "Campo"
 							}),
 							inputAttr: {
-								id: "txtCampo_" + options.data.ID,
+								id: "txtCampo_IPedidos_IPedidos_" + options.data.ID,
 							},
 							searchEnabled: true,
 							displayExpr: "Campo",
@@ -523,8 +523,8 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 							},
 							onKeyDown: function (data) {
 								if (data.event.key == "Enter") {
-									$("#txt_filtro_Lista_Filtro_" + options.data.ID).focus();
-									$("#tCampo_" + options.data.ID).dxSelectBox("instance").close();
+									$("#txt_filtro_Lista_Filtro_IPedidos_" + options.data.ID).focus();
+									$("#tCampo_IPedidos_" + options.data.ID).dxSelectBox("instance").close();
 								}
 							}
 						}).appendTo(container);
@@ -536,7 +536,7 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 					width: "30%",
 					cellTemplate: function (container, options) {
 
-						$('<div id="Texto_Filtro_' + options.data.ID + '"></div>').dxTextBox({
+						$('<div id="Texto_Filtro_IPedidos_' + options.data.ID + '"></div>').dxTextBox({
 							value: (options.data.Texto == "") ? "*" : options.data.Texto,
 							placeholder: "*",
 							inputAttr: {
@@ -550,7 +550,7 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 
 						SrvComboTabla.ObtenerFiltro({
 							Titulo: "Datos",
-							Nombre: "Lista_Filtro_" + options.data.ID,
+							Nombre: "Lista_Filtro_IPedidos_" + options.data.ID,
 							ValidarVacio: true,
 							LargoCodigo: 3,
 							LargoTexto: 9,
@@ -571,7 +571,7 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 					caption: "Salto de Página",
 					width: 50,
 					cellTemplate: function (container, options) {
-						$('<div id="ChkSp_' + options.data.ID + '"></div>').dxCheckBox({
+						$('<div id="ChkSp_IPedidos_' + options.data.ID + '"></div>').dxCheckBox({
 							value: options.data.Sp,
 							onValueChanged: function (data) {
 								options.data.Sp = data.value;
@@ -585,7 +585,7 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 					caption: "Repetición por Página",
 					width: "5%",
 					cellTemplate: function (container, options) {
-						$('<div id="ChkRepeticion_' + options.data.ID + '"></div>').dxCheckBox({
+						$('<div id="ChkRepeticion_IPedidos_' + options.data.ID + '"></div>').dxCheckBox({
 							value: options.data.Repite,
 							onValueChanged: function (data) {
 								options.data.Repite = data.value;
@@ -599,7 +599,7 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 					caption: "Alto de Pagina",
 					width: "5%",
 					cellTemplate: function (container, options) {
-						$('<div id="Alto_Pagina_' + options.data.ID + '"></div>').dxNumberBox({
+						$('<div id="Alto_Pagina_IPedidos_' + options.data.ID + '"></div>').dxNumberBox({
 							value: options.data.Alto,
 							onValueChanged: function (data) {
 								options.data.Alto = data.value;
@@ -612,7 +612,7 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 					caption: "Borde",
 					width: "10%",
 					cellTemplate: function (container, options) {
-						$('<div id="Borde_' + options.data.ID + '"></div>').dxSelectBox({
+						$('<div id="Borde_IPedidos_' + options.data.ID + '"></div>').dxSelectBox({
 							dataSource: new DevExpress.data.ArrayStore({
 								data: data_bordes,
 								key: "ID"
@@ -631,7 +631,7 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 					caption: "Campo Orden",
 					width: "10%",
 					cellTemplate: function (container, options) {
-						$('<div id="OrdenC_' + options.data.ID + '"></div>').dxSelectBox({
+						$('<div id="OrdenC_IPedidos_' + options.data.ID + '"></div>').dxSelectBox({
 							dataSource: new DevExpress.data.ArrayStore({
 								data: Lista_Campo_Orden,
 								key: "ID"
@@ -650,7 +650,7 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 					caption: "Orden",
 					width: "10%",
 					cellTemplate: function (container, options) {
-						$('<div id="OrdenAZ_' + options.data.ID + '"></div>').dxSelectBox({
+						$('<div id="OrdenAZ_IPedidos_' + options.data.ID + '"></div>').dxSelectBox({
 							dataSource: new DevExpress.data.ArrayStore({
 								data: Lista_Orden_AZ,
 								key: "ID"
@@ -734,60 +734,60 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 		}
 
 		function MostrarFiltros() {
-			$("#ChkFiltro1").dxCheckBox({ visible: false, text: '' });
-			$("#ChkFiltro2").dxCheckBox({ visible: true, text: 'Detalle' });
-			$("#ChkFiltro3").dxCheckBox({ visible: true, text: 'Observaciones' });
-			$("#ChkFiltro4").dxCheckBox({ visible: true, text: 'Mostrar Cantidad Doc.' });
+			$("#ChkFiltro1_IPedidos").dxCheckBox({ visible: false, text: '' });
+			$("#ChkFiltro2_IPedidos").dxCheckBox({ visible: true, text: 'Detalle' });
+			$("#ChkFiltro3_IPedidos").dxCheckBox({ visible: true, text: 'Observaciones' });
+			$("#ChkFiltro4_IPedidos").dxCheckBox({ visible: true, text: 'Mostrar Cantidad Doc.' });
 
 			//Pendientes
 			if (txt_hgi_Informe_Pedidos == "23104141") {
-				$("#RBFechas").dxRadioGroup({ disabled: false, value: data_fechas[2] });
-				$("#ChkFiltro2").dxCheckBox({ visible: true, text: 'Detalle', value: false });
-				$("#ChkFiltro3").dxCheckBox({ visible: true, text: 'Observaciones', value: false });
-				$("#ChkFiltro4").dxCheckBox({ visible: true, text: 'Mostrar Cantidad Doc.', value: false });
+				$("#RBFechas_IPedidos").dxRadioGroup({ disabled: false, value: data_fechas[2] });
+				$("#ChkFiltro2_IPedidos").dxCheckBox({ visible: true, text: 'Detalle', value: false });
+				$("#ChkFiltro3_IPedidos").dxCheckBox({ visible: true, text: 'Observaciones', value: false });
+				$("#ChkFiltro4_IPedidos").dxCheckBox({ visible: true, text: 'Mostrar Cantidad Doc.', value: false });
 			}
 		}
 
 		function LimpiarFiltro(id) {
 
-			$('#ComboTabla_Lista_Filtro_' + id).show();
-			$('#Texto_Filtro_' + id).dxTextBox({ visible: false });
+			$('#ComboTabla_Lista_Filtro_IPedidos_' + id).show();
+			$('#Texto_Filtro_IPedidos_' + id).dxTextBox({ visible: false });
 			dataGrid_IPedidos.getDataSource()._items[id - 1].Texto = "";
 			switch (id) {
 				case 1:
-					Bloquear_Lista_Filtro_1();
-					Set_Lista_Filtro_1("");
-					$('#ComboTabla_Lista_Filtro_1').focus();
+					Bloquear_Lista_Filtro_IPedidos_1();
+					Set_Lista_Filtro_IPedidos_1("");
+					$('#ComboTabla_Lista_Filtro_IPedidos_1').focus();
 					break;
 				case 2:
-					Bloquear_Lista_Filtro_2();
-					Set_Lista_Filtro_2("");
-					$('#ComboTabla_Lista_Filtro_2').focus();
+					Bloquear_Lista_Filtro_IPedidos_2();
+					Set_Lista_Filtro_IPedidos_2("");
+					$('#ComboTabla_Lista_Filtro_IPedidos_2').focus();
 					break;
 				case 3:
-					Bloquear_Lista_Filtro_3();
-					Set_Lista_Filtro_3("");
-					$('#ComboTabla_Lista_Filtro_3').focus();
+					Bloquear_Lista_Filtro_IPedidos_3();
+					Set_Lista_Filtro_IPedidos_3("");
+					$('#ComboTabla_Lista_Filtro_IPedidos_3').focus();
 					break;
 				case 4:
-					Bloquear_Lista_Filtro_4();
-					Set_Lista_Filtro_4("");
-					$('#ComboTabla_Lista_Filtro_4').focus();
+					Bloquear_Lista_Filtro_IPedidos_4();
+					Set_Lista_Filtro_IPedidos_4("");
+					$('#ComboTabla_Lista_Filtro_IPedidos_4').focus();
 					break;
 				case 5:
-					Bloquear_Lista_Filtro_5();
-					Set_Lista_Filtro_5("");
-					$('#ComboTabla_Lista_Filtro_5').focus();
+					Bloquear_Lista_Filtro_IPedidos_5();
+					Set_Lista_Filtro_IPedidos_5("");
+					$('#ComboTabla_Lista_Filtro_IPedidos_5').focus();
 					break;
 				case 6:
-					Bloquear_Lista_Filtro_6();
-					Set_Lista_Filtro_6("");
-					$('#ComboTabla_Lista_Filtro_6').focus();
+					Bloquear_Lista_Filtro_IPedidos_6();
+					Set_Lista_Filtro_IPedidos_6("");
+					$('#ComboTabla_Lista_Filtro_IPedidos_6').focus();
 					break;
 				case 7:
-					Bloquear_Lista_Filtro_7();
-					Set_Lista_Filtro_7("");
-					$('#ComboTabla_Lista_Filtro_7').focus();
+					Bloquear_Lista_Filtro_IPedidos_7();
+					Set_Lista_Filtro_IPedidos_7("");
+					$('#ComboTabla_Lista_Filtro_IPedidos_7').focus();
 					break;
 			}
 
@@ -812,57 +812,57 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 								datos_servicio = result;
 								switch (id) {
 									case 1:
-										Actualiza_Maestro_Lista_Filtro_1(datos_servicio);
-										Desbloquear_Lista_Filtro_1();
-										Set_Lista_Filtro_1("");
-										$('#ComboTabla_Lista_Filtro_1').focus();
+										Actualiza_Maestro_Lista_Filtro_IPedidos_1(datos_servicio);
+										Desbloquear_Lista_Filtro_IPedidos_1();
+										Set_Lista_Filtro_IPedidos_1("");
+										$('#ComboTabla_Lista_Filtro_IPedidos_1').focus();
 										break;
 									case 2:
-										Actualiza_Maestro_Lista_Filtro_2(datos_servicio);
-										Desbloquear_Lista_Filtro_2();
-										Set_Lista_Filtro_2("");
-										$('#ComboTabla_Lista_Filtro_2').focus();
+										Actualiza_Maestro_Lista_Filtro_IPedidos_2(datos_servicio);
+										Desbloquear_Lista_Filtro_IPedidos_2();
+										Set_Lista_Filtro_IPedidos_2("");
+										$('#ComboTabla_Lista_Filtro_IPedidos_2').focus();
 										break;
 									case 3:
-										Actualiza_Maestro_Lista_Filtro_3(datos_servicio);
-										Desbloquear_Lista_Filtro_3();
-										Set_Lista_Filtro_3("");
-										$('#ComboTabla_Lista_Filtro_3').focus();
+										Actualiza_Maestro_Lista_Filtro_IPedidos_3(datos_servicio);
+										Desbloquear_Lista_Filtro_IPedidos_3();
+										Set_Lista_Filtro_IPedidos_3("");
+										$('#ComboTabla_Lista_Filtro_IPedidos_3').focus();
 										break;
 									case 4:
-										Actualiza_Maestro_Lista_Filtro_4(datos_servicio);
-										Desbloquear_Lista_Filtro_4();
-										Set_Lista_Filtro_4("");
-										$('#ComboTabla_Lista_Filtro_4').focus();
+										Actualiza_Maestro_Lista_Filtro_IPedidos_4(datos_servicio);
+										Desbloquear_Lista_Filtro_IPedidos_4();
+										Set_Lista_Filtro_IPedidos_4("");
+										$('#ComboTabla_Lista_Filtro_IPedidos_4').focus();
 										break;
 									case 5:
-										Actualiza_Maestro_Lista_Filtro_5(datos_servicio);
-										Desbloquear_Lista_Filtro_5();
-										Set_Lista_Filtro_5("");
-										$('#ComboTabla_Lista_Filtro_5').focus();
+										Actualiza_Maestro_Lista_Filtro_IPedidos_5(datos_servicio);
+										Desbloquear_Lista_Filtro_IPedidos_5();
+										Set_Lista_Filtro_IPedidos_5("");
+										$('#ComboTabla_Lista_Filtro_IPedidos_5').focus();
 										break;
 									case 6:
-										Actualiza_Maestro_Lista_Filtro_6(datos_servicio);
-										Desbloquear_Lista_Filtro_6();
-										Set_Lista_Filtro_6("");
-										$('#ComboTabla_Lista_Filtro_6').focus();
+										Actualiza_Maestro_Lista_Filtro_IPedidos_6(datos_servicio);
+										Desbloquear_Lista_Filtro_IPedidos_6();
+										Set_Lista_Filtro_IPedidos_6("");
+										$('#ComboTabla_Lista_Filtro_IPedidos_6').focus();
 										break;
 									case 7:
-										Actualiza_Maestro_Lista_Filtro_7(datos_servicio);
-										Desbloquear_Lista_Filtro_7();
-										Set_Lista_Filtro_7("");
-										$('#ComboTabla_Lista_Filtro_7').focus();
+										Actualiza_Maestro_Lista_Filtro_IPedidos_7(datos_servicio);
+										Desbloquear_Lista_Filtro_IPedidos_7();
+										Set_Lista_Filtro_IPedidos_7("");
+										$('#ComboTabla_Lista_Filtro_IPedidos_7').focus();
 										break;
 								}
 							}
 						});
 
-						$('#ComboTabla_Lista_Filtro_' + id).show();
-						$('#Texto_Filtro_' + id).dxTextBox({ visible: false });
+						$('#ComboTabla_Lista_Filtro_IPedidos_' + id).show();
+						$('#Texto_Filtro_IPedidos_' + id).dxTextBox({ visible: false });
 					} else {
 						dataGrid_IPedidos.getDataSource()._items[id - 1].TieneMaestro = false;
-						$('#ComboTabla_Lista_Filtro_' + id).hide();
-						$('#Texto_Filtro_' + id).dxTextBox({ visible: true });
+						$('#ComboTabla_Lista_Filtro_IPedidos_' + id).hide();
+						$('#Texto_Filtro_IPedidos_' + id).dxTextBox({ visible: true });
 					}
 				}
 			});
@@ -872,42 +872,42 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 		$scope.TeclaEnterInformePedidos_1Ctrl = function (valor) {
 			dataGrid_IPedidos.getDataSource()._items[0].Texto = valor;
 			setTimeout(function (e) {
-				$('#txtCampo_2').focus();
+				$('#txtCampo_IPedidos_2').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformePedidos_2Ctrl = function (valor) {
 			dataGrid_IPedidos.getDataSource()._items[1].Texto = valor;
 			setTimeout(function (e) {
-				$('#txtCampo_3').focus();
+				$('#txtCampo_IPedidos_3').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformePedidos_3Ctrl = function (valor) {
 			dataGrid_IPedidos.getDataSource()._items[2].Texto = valor;
 			setTimeout(function (e) {
-				$('#txtCampo_4').focus();
+				$('#txtCampo_IPedidos_4').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformePedidos_4Ctrl = function (valor) {
 			dataGrid_IPedidos.getDataSource()._items[3].Texto = valor;
 			setTimeout(function (e) {
-				$('#txtCampo_5').focus();
+				$('#txtCampo_IPedidos_5').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformePedidos_5Ctrl = function (valor) {
 			dataGrid_IPedidos.getDataSource()._items[4].Texto = valor;
 			setTimeout(function (e) {
-				$('#txtCampo_6').focus();
+				$('#txtCampo_IPedidos_6').focus();
 			}, 1000);
 		}
 
 		$scope.TeclaEnterInformePedidos_6Ctrl = function (valor) {
 			dataGrid_IPedidos.getDataSource()._items[5].Texto = valor;
 			setTimeout(function (e) {
-				$('#txtCampo_7').focus();
+				$('#txtCampo_IPedidos_7').focus();
 			}, 1000);
 		}
 
@@ -919,25 +919,25 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 
 			switch (ID) {
 				case 1:
-					Set_Lista_Filtro_1(Valor);
+					Set_Lista_Filtro_IPedidos_1(Valor);
 					break;
 				case 2:
-					Set_Lista_Filtro_2(Valor);
+					Set_Lista_Filtro_IPedidos_2(Valor);
 					break;
 				case 3:
-					Set_Lista_Filtro_3(Valor);
+					Set_Lista_Filtro_IPedidos_3(Valor);
 					break;
 				case 4:
-					Set_Lista_Filtro_4(Valor);
+					Set_Lista_Filtro_IPedidos_4(Valor);
 					break;
 				case 5:
-					Set_Lista_Filtro_5(Valor);
+					Set_Lista_Filtro_IPedidos_5(Valor);
 					break;
 				case 6:
-					Set_Lista_Filtro_6(Valor);
+					Set_Lista_Filtro_IPedidos_6(Valor);
 					break;
 				case 7:
-					Set_Lista_Filtro_7(Valor);
+					Set_Lista_Filtro_IPedidos_7(Valor);
 					break;
 			}
 		}
@@ -1092,10 +1092,10 @@ app.controller('InformesPedidosController', function InformesPedidosController($
 
 });
 
-function TeclaEnterInformePedidos_1() { angular.element('#InformesPedidosController').scope().TeclaEnterInformePedidos_1Ctrl(txt_hgi_Lista_Filtro_1); }
-function TeclaEnterInformePedidos_2() { angular.element('#InformesPedidosController').scope().TeclaEnterInformePedidos_2Ctrl(txt_hgi_Lista_Filtro_2); }
-function TeclaEnterInformePedidos_3() { angular.element('#InformesPedidosController').scope().TeclaEnterInformePedidos_3Ctrl(txt_hgi_Lista_Filtro_3); }
-function TeclaEnterInformePedidos_4() { angular.element('#InformesPedidosController').scope().TeclaEnterInformePedidos_4Ctrl(txt_hgi_Lista_Filtro_4); }
-function TeclaEnterInformePedidos_5() { angular.element('#InformesPedidosController').scope().TeclaEnterInformePedidos_5Ctrl(txt_hgi_Lista_Filtro_5); }
-function TeclaEnterInformePedidos_6() { angular.element('#InformesPedidosController').scope().TeclaEnterInformePedidos_6Ctrl(txt_hgi_Lista_Filtro_6); }
-function TeclaEnterInformePedidos_7() { angular.element('#InformesPedidosController').scope().TeclaEnterInformePedidos_7Ctrl(txt_hgi_Lista_Filtro_7); }
+function TeclaEnterInformePedidos_1() { angular.element('#InformesPedidosController').scope().TeclaEnterInformePedidos_1Ctrl(txt_hgi_Lista_Filtro_IPedidos_1); }
+function TeclaEnterInformePedidos_2() { angular.element('#InformesPedidosController').scope().TeclaEnterInformePedidos_2Ctrl(txt_hgi_Lista_Filtro_IPedidos_2); }
+function TeclaEnterInformePedidos_3() { angular.element('#InformesPedidosController').scope().TeclaEnterInformePedidos_3Ctrl(txt_hgi_Lista_Filtro_IPedidos_3); }
+function TeclaEnterInformePedidos_4() { angular.element('#InformesPedidosController').scope().TeclaEnterInformePedidos_4Ctrl(txt_hgi_Lista_Filtro_IPedidos_4); }
+function TeclaEnterInformePedidos_5() { angular.element('#InformesPedidosController').scope().TeclaEnterInformePedidos_5Ctrl(txt_hgi_Lista_Filtro_IPedidos_5); }
+function TeclaEnterInformePedidos_6() { angular.element('#InformesPedidosController').scope().TeclaEnterInformePedidos_6Ctrl(txt_hgi_Lista_Filtro_IPedidos_6); }
+function TeclaEnterInformePedidos_7() { angular.element('#InformesPedidosController').scope().TeclaEnterInformePedidos_7Ctrl(txt_hgi_Lista_Filtro_IPedidos_7); }
