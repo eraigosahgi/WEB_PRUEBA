@@ -9,14 +9,11 @@ var modo_contable = 0;
 var CodigoPlanContableGlobal;
 var GrupoValidarPlanContableGestion = "GrupoValidarPlanContableGestion";
 
-
-
 PlanContable_Storage = [];
 AlmacenPlanContable = new DevExpress.data.ArrayStore({
 	key: "IdCuenta",
 	data: PlanContable_Storage
 });
-
 
 //var
 //	Datos_IdCuenta = "",
@@ -28,7 +25,6 @@ AlmacenPlanContable = new DevExpress.data.ArrayStore({
 //	Datos_Base = 0,
 //	Datos_Porcentaje = 0,
 //	Datos_Activa = 0
-
 
 app.controller('PlanContableConsultaController', function PlanContableConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvPlanContable) {
 
@@ -277,7 +273,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 					}
 				},
 				{
-					caption: "Procentaje Base",
+					caption: "Porcentaje Base",
 					dataField: "Porcentaje",
 					format: {
 						type: "percent",
@@ -328,8 +324,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 
 });
 
-
-app.controller('PlanContableGestionController', function PlanContableGestionController($scope, $rootScope, $routeParams, $location, SrvComboTabla, SrvPlanContable) {
+app.controller('PlanContableGestionController', function PlanContableGestionController($scope, $rootScope, $routeParams, $location, SrvComboTabla, SrvListaGenerica, SrvPlanContable) {
 
 	var Datos_IdCuenta,
 		Datos_Descripcion,
@@ -345,13 +340,13 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		Proceso = "Nuevo";
 
 	var ValidarGestionPlanContable = "ValidarGestionPlanContable";
-	$("#summary_PlanContable").dxValidationSummary(
-		{
-			validationGroup: ValidarGestionPlanContable
-		});
+	$("#summary_PlanContable").dxValidationSummary({
+		validationGroup: ValidarGestionPlanContable
+	});
 
 	$("#summary_PlanContable").dxValidationSummary({ validationGroup: GrupoValidarPlanContableGestion });
 
+    // Código
 	$("#TxtPlanContable_Codigo").dxTextBox({
 		tabIndex: opcion_permiso + 999,
 		name: "controlTxtPlanContable_Codigo",
@@ -398,6 +393,7 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		]
 	});
 
+    // Descripción
 	$("#TxtPlanContable_Descripcion").dxTextBox({
 		tabIndex: opcion_permiso + 1000,
 		name: "controlTxtPlanContable_Descripcion",
@@ -409,7 +405,6 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 				CambiarTab("General");
 			}
 		},
-
 	}).dxValidator({
 		validationGroup: GrupoValidarPlanContableGestion,
 		validationRules: [
@@ -425,9 +420,8 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		]
 	});
 
-
 	/*PESTAÑA GENERAL*/
-
+    // Tercero
 	$("#TxtPlancontable_Tercero").dxCheckBox({
 		tabIndex: opcion_permiso + 1001,
 		text: 'Tercero',
@@ -485,9 +479,10 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 		}
 	});
 
+    // Estado
 	$("#TxtPlancontable_Estado").dxCheckBox({
 		tabIndex: opcion_permiso + 1007,
-		text: 'Cuenta Activa',
+		text: 'Cuenta activa',
 		onValueChanged: function (data) {
 			if (data.value == true)
 				data.value = 1;
@@ -496,14 +491,18 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 			Datos_CuentaActiva = data.value;
 		}
 	});
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: 'Cuenta Equivalente',
+
+    // Cuenta equivalente
+    SrvListaGenerica.ObtenerFiltro({
+		Titulo: 'Cuenta equivalente',
 		Nombre: 'TxtPlancontable_CuentaEQ',
-		urlapi: 'api/PlanContable/ConsultarCuentaEquivalente?cuenta_movimiento=false&valida_permiso=false',
+		urlapi: 'api/PlanContable/ConsultarCuentaEquivalenteNew?cuenta_movimiento=false&valida_permiso=false',
 		ValidarVacio: true,
 		index: opcion_permiso + 1008,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "IdCuenta",
+		Campo_Descripcion: "Descripcion",
 	}).then(function (Datos) {
 		$scope.TxtPlancontable_CuentaEQ = Datos;
 	});
@@ -649,8 +648,6 @@ app.controller('PlanContableGestionController', function PlanContableGestionCont
 			$("#gridPlanContable").dxDataGrid({ focusedRowKey: registro });
 		}, 500);
 	}
-
-
 
 	//Nuevo
 	$rootScope.NuevaCuenta = function () {

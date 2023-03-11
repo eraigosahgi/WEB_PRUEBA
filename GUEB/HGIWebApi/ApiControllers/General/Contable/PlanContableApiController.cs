@@ -577,6 +577,61 @@ namespace HGIWebApi.ApiControllers.General.Contable
 		}
 
         /// <summary>
+        /// Método para obtener la lista de Cuentas Equivalentes con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/PlanContable/ConsultarCuentaEquivalenteNew")]
+        public HttpResponseMessage ConsultarCuentaEquivalente(DataSourceLoadOptions loadOptions, int skip, int take, bool cuenta_movimiento, bool valida_permiso = false)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_PlanContable _cuentaEquivalente = new Ctrl_PlanContable(auth);
+                List<PlanContable> cuentaEquivalente = _cuentaEquivalente.Consultar(((auth.App_Parametros.UsuarioModoContable == 1) ? 0 : 1), cuenta_movimiento);
+
+                var resultado = Obtener(loadOptions, cuentaEquivalente);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Cuentas Equivalentes sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/PlanContable/ConsultarCuentaEquivalenteNew")]
+        public HttpResponseMessage ConsultarCuentaEquivalente(DataSourceLoadOptions loadOptions, bool cuenta_movimiento)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_PlanContable _cuentaEquivalente = new Ctrl_PlanContable(auth);
+                List<PlanContable> cuentaEquivalente = _cuentaEquivalente.Consultar(((auth.App_Parametros.UsuarioModoContable == 1) ? 0 : 1), cuenta_movimiento);
+
+                var resultado = Obtener(loadOptions, cuentaEquivalente);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
+        /// <summary>
         /// Método que permite obtener datos de servicios externos y usarlos en la lista filtrable de DevExpress.
         /// </summary>
         /// <returns></returns>
