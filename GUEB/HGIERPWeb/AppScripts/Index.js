@@ -179,7 +179,14 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 
 		if (cod_app == null) {
 			var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
-			cod_app = datos_usuario[0].Aplicacion;
+
+            // Validar si usuario inició sesión
+			if (datos_usuario != null) {
+			    cod_app = datos_usuario[0].Aplicacion;
+			} else {                
+			    // Regirecionar usuario al login
+			    location.href = "/";
+			}			
 		}
 
 		switch (cod_app) {
