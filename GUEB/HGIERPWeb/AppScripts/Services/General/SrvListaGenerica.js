@@ -90,7 +90,7 @@ var AppSrvListaGenerica = angular.module('AppSrvListaGenerica', ['dx'])
 
 		//var carga_de_grid_desde_inicio = (urlapi != "") ? "  $.ajax({url: '" + sessionStorage.getItem("RutaServicios") + urlapi + "',headers: {'Authorization': 'Bearer  " + sessionStorage.getItem("Token") + "'}, success: function(result){    Actualiza_Maestro_" + Nombre + "(result);  },error: function (resultadoerror) { txt_Error_hgi_" + Nombre + " = resultadoerror.responseText;}})" : "";
 
-		var carga_de_grid_desde_inicio = " CargarListaLookupGen('" + urlapi + "','" + Nombre + "','" + Titulo + "','" + Campo_Codigo + "','" + Campo_Descripcion + "'," + index + ");";
+		var carga_de_grid_desde_inicio = " CargarListaLookupGen('" + urlapi + "','" + Nombre + "','" + Titulo + "','" + Campo_Codigo + "','" + Campo_Descripcion + "'," + index + "," + Nombre_Function + ");";
 
 		var json = "<script>  " + codigo_busqueda + carga_de_grid_desde_inicio + "     </script>";
 
@@ -475,7 +475,7 @@ function Set_hgi_datos_Lista(Valor, Datos_hgi, txt_hgi, nombre_hgi, txt_IdSeguri
 
 }
 
-function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index) {
+function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, Nombre_Function) {
 
 
 
@@ -505,24 +505,15 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index) {
 		useNativeScrolling: true,
 		cancelButtonText: "Cancelar",
 		showClearButton: true,
-		onClosed: function (e) {			
-		    envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
+		onClosed: function (e) {
+			envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
 		},
 		onValueChanged: function (e) {
-		    window["txt_hgi_" + Nombre] = e.value;
+			window["txt_hgi_" + Nombre] = e.value;	
 
-		    if (Nombre == "UsuariosPermisos_Usuario") {
-		        TeclaEnterPermisosUsuario();
-		    }
-		    if (Nombre == "Permisos_Perfil") {
-		        TeclaEnterPermisosPerfil();
-		    }
-		    //if (Nombre == "Perfil") { Cannot read properties of undefined (reading 'TeclaEnterPerfilCTRL')
-		    //    TeclaEnterPerfil();
-		    //}
-		    if (Nombre == "TipoFormato") {
-		        CargarCamposPrueba();
-		    }
+			if (Nombre_Function != "" && Nombre_Function != undefined) {				
+				Nombre_Function();
+			}
 		},
 		fieldTemplate: function (datos) {
 			try {
