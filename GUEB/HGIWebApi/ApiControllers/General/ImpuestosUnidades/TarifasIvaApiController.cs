@@ -79,8 +79,51 @@ namespace HGIWebApi.ApiControllers
 
 		}
 
-		// GET: api/UnidadesApi
-		[JwtAuthentication]
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/TarifasIva/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasIva _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasIva(auth);
+
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/TarifasIva/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasIva _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasIva(auth);
+
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        // GET: api/UnidadesApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/TarifasIva/ConsultarPorCodigo")]
 		public HttpResponseMessage ConsultarPorCodigo(string codigo)
@@ -124,50 +167,7 @@ namespace HGIWebApi.ApiControllers
 
 
 		}
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/TarifasIva/ObtenerLista")]
-		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-
-				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasIva _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasIva(auth);
-
-				var resultado = _objeto.Obtener(loadOptions);
-
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception ex)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-			}
-		}
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/TarifasIva/ObtenerLista")]
-		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
-		{
-			try
-			{
-
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
-
-				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasIva _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasIva(auth);
-
-				var resultado = _objeto.Obtener(loadOptions);
-
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception ex)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-			}
-		}
-
+		
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/TarifasIva/Insertar")]
@@ -256,7 +256,6 @@ namespace HGIWebApi.ApiControllers
 			}
 
 		}
-
 
 		[JwtAuthentication]
 		[HttpDelete]

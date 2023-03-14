@@ -234,7 +234,7 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 					dataType: "string",
 				},
 				{
-					caption: "Descripcion",
+					caption: "Descripción",
 					dataField: "StrDescripcion",
 					dataType: "string",
 				},
@@ -247,18 +247,10 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 				}
 
 				],
-
-
-
-
 			});
-
-
-
 		});
 	}
 	//Consultar Comprobantes
-
 
 	//Eliminar Comprobante
 	function EliminarComprobante(IdSeguridad) {
@@ -272,11 +264,10 @@ app.controller('ComprobantesConsultaController', function ComprobantesConsultaCo
 		});
 	}
 
-
 });
 
 //Controlador de gestion de Comprobantes
-app.controller('ComprobantesGestionController', function ComprobantesGestionController($scope, $rootScope, $location, SrvComboTabla, SrvComprobantes) {
+app.controller('ComprobantesGestionController', function ComprobantesGestionController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvComprobantes) {
 
 	var
 	Datos_Codigo = "",
@@ -288,6 +279,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 
 	var GrupoValidarComprobanteGestion = "GrupoValidarComprobanteGestion";
 
+    // Código
 	$("#txtMaestroComprobante_Codigo").dxTextBox({
 		tabIndex: opcion_permiso + 999,
 		name: "controltxtMaestroComprobante_Codigo",
@@ -297,13 +289,13 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 		},
 		onValueChanged: function (data) {
 			Datos_Codigo = data.value;
-		}
-			, onFocusOut: function (data) {
-				if (ProcesoComprobante == "Nuevo") {
-					MaestroExiste(AlmacenComprobantesGestionEncabezadoGeneral, "StrIdComprobante", "StrDescripcion", data.component._changedValue);
+		},
+		onFocusOut: function (data) {
+		    if (ProcesoComprobante == "Nuevo") {
+			    MaestroExiste(AlmacenComprobantesGestionEncabezadoGeneral, "StrIdComprobante", "StrDescripcion", data.component._changedValue);
 
-				}
-			}
+		    }
+		}
 	}).dxValidator({
 		validationGroup: GrupoValidarComprobanteGestion,
 		validationRules: [{
@@ -317,6 +309,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 		}]
 	});
 
+    // Descripción
 	$("#txtMaestroComprobante_Descripcion").dxTextBox({
 		tabIndex: opcion_permiso + 1000,
 		name: "controltxtMaestroComprobante_Descripcion",
@@ -328,7 +321,6 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 				CambiarTab("General");
 			}
 		},
-
 	}).dxValidator({
 		validationGroup: GrupoValidarComprobanteGestion,
 		validationRules: [{
@@ -342,9 +334,7 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 		}]
 	});
 
-
-
-
+    // Maneja consecutivo
 	$("#txtMaestroComprobante_ControlConsecutivo").dxCheckBox({
 		tabIndex: opcion_permiso + 1001,
 		text: '',
@@ -360,22 +350,21 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 		}
 	});
 
-
-	SrvComboTabla.ObtenerFiltro({
+    // Transacción
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Transacción",
 		Nombre: 'Comprobante_Transaccion',
-		urlapi: '/api/Transacciones/ConsultarMestro',
+		urlapi: '/api/Transacciones/ConsultarMestroNew',
 		ValidarVacio: true,
 		index: opcion_permiso + 1002,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "IntIdTransaccion",
+		Campo_Descripcion: "StrDescripcion",
 		Nombre_Function: "TeclaEnterComprobanteTransacciones();",
 	}).then(function (Datos) {
 		$scope.Documento_Transaccion = Datos;
 	});
-
-
-
 
 	/*BOTONES FORMULARIO*/
 	$("#BtnGuardarComprobante").dxButton({
@@ -402,23 +391,26 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 		}
 	});
 
-	//TEcla Enter Transacción
+	//Tecla Enter Transacción
 	$scope.TeclaEnterComprobanteTransaccionesCtrl = function (transaccion) {
-		console.log("transaccion: ", transaccion);
-		SrvComprobantes.ObtenerParametrosContabilidadAdm(transaccion, 1).then(function (data) {
+
+        // Valida si transacción está vacía
+	    if (transaccion == null || transaccion == "") {
+	        return;
+	    }
+
+	    SrvComprobantes.ObtenerParametrosContabilidadAdm(transaccion, 1).then(function (data) {
 			ConsultarComprobantesDetalle(data);
-		});
+	    });
 
-		SrvComprobantes.ObtenerParametrosContabilidadAdm(transaccion, 0).then(function (data) {
-			ConsultarComprobantesDetalleDetalle(data);
-		});
+	    SrvComprobantes.ObtenerParametrosContabilidadAdm(transaccion, 0).then(function (data) {
+	        ConsultarComprobantesDetalleDetalle(data);
+	    });
 
-		setTimeout(function () {
-			$("#BtnGuardarComprobante").focus();
-		}, 500);
+	    setTimeout(function () {
+	        $("#BtnGuardarComprobante").focus();
+	    }, 500);   
 	}
-
-
 
 	datos_naturaleza = [
 	{
@@ -511,230 +503,218 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 				enabled: true
 			},
 			allowColumnResizing: true,
-			columns: [{
-				caption: "Gestión",
-				width: "50px",
-				fixed: true,
-				cellTemplate: function (container, options) {
+			columns: [
+                {
+				    caption: "Gestión",
+				    width: "55px",
+				    fixed: true,
+				    cellTemplate: function (container, options) {
+
+					    //var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
+					    var linkPDF;
+
+					    Editar = true;
+					    Eliminar = true;
+
+					    try {
+						    Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+					    } catch (e) { }
 
 
-					//var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
-					var linkPDF;
+					    try {
+						    Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+					    } catch (e) { }
 
+					    $("<div>")
+						    .append(
+							    $("<a style=' display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								    onClick: function () {
+									    $rootScope.LLenarDetalleComprobantes(options.data);
+									    ComprobantesMaestroIrAGestionFormulario();
+								    }
+							    }).removeClass("dx-button dx-button-normal dx-widget")
+					    ).append(
+							    $("<a style=' display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								    onClick: function () {
 
-					Editar = true;
-					Eliminar = true;
+									    //LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Registro: ' + options.data.Comprobante + ' Número: ' + options.data.IntDocumento + " ?", 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarParametroContable, options.data.IdSeguridad);
+									    LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarParametroContable, options.data.IdSeguridad);
+								    }
+							    }).removeClass("dx-button dx-button-normal dx-widget")
+					    ).append(
+						    $(linkPDF).dxButton({
+							    onClick: function () {
+								    //imprimir comprobante
+								    if (options.data.IdSeguridad == null) {
+									    LoadSwalBasic('error', 'Proceso', "Documento sin Id de Seguridad", 'btn btn-danger', 'Aceptar');
+								    } else {
+									    $.ajax({
+										    url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+										    headers:
+										    {
+											    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+										    },
+										    success: function (datos) {
 
-					try {
-						Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-					} catch (e) { }
-
-
-					try {
-						Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
-					} catch (e) { }
-
-
-					$("<div>")
-						.append(
-							$("<a style=' display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-								onClick: function () {
-									$rootScope.LLenarDetalleComprobantes(options.data);
-									ComprobantesMaestroIrAGestionFormulario();
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-					.append(
-							$("<a style=' display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-								onClick: function () {
-
-									//LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Registro: ' + options.data.Comprobante + ' Número: ' + options.data.IntDocumento + " ?", 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarParametroContable, options.data.IdSeguridad);
-									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarParametroContable, options.data.IdSeguridad);
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					).append(
-							$(linkPDF).dxButton({
-								onClick: function () {
-									//imprimir comprobante
-									if (options.data.IdSeguridad == null) {
-										LoadSwalBasic('error', 'Proceso', "Documento sin Id de Seguridad", 'btn btn-danger', 'Aceptar');
-									} else {
-										$.ajax({
-											url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
-											headers:
-											{
-												'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-											},
-											success: function (datos) {
-
-												OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
-													auth: JSON.stringify(datos),
-													id_seguridad: options.data.IdSeguridad,
-													tipo_documento: 4
-												});
-
-											}
-										});
-
-									}
-
-
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					).append()
-
-						.append($(""))
-						.appendTo(container);
-				}
-			},
-
-			//Id de Seguridad
-			{
-				allowColumnResizing: false,
-				width: "0%",
-				caption: "",
-				dataField: "IdSeguridad",
-				visible: true,
-			},
-			//Valor			
-			{
-				caption: "Valor",
-				dataField: "IntValor",
-				visible: true,
-				width: "150px",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Resp05			
-			{
-				caption: "Resp05",
-				dataField: "IntResp05",
-				visible: true,
-				width: "150px",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//RegimenTercero			
-			{
-				caption: "RegimenTercero",
-				dataField: "IntRegimenTercero",
-				visible: true,
-				width: "150px",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			{
-				caption: "Clase",
-				dataField: "StrLinea",
-				visible: true,
-				width: "150px",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Naturaleza			
-			{
-				caption: "Naturaleza",
-				dataField: "StrNaturaleza",
-				width: "150px",
-				visible: true,
-				allowFiltering: false,
-				allowSorting: false,
-				lookup: {
-					dataSource: datos_naturaleza,
-					displayExpr: "TEXTO",
-					valueExpr: "ID"
-				}
-			},
-			//Porcentaje			
-			{
-				caption: "Porcentaje",
-				dataField: "IntPorcentaje",
-				width: "150px",
-				visible: true,
-				allowFiltering: false,
-				allowSorting: false,
-				inputAttr: {
-					style: "text-align: right;",
-				},
-				format: {
-					type: "percent",
-					precision: ptro_gen_porcentaje_decimales,
-				},
-			},
-			//Cuenta 
-			{
-				caption: "Cuenta",
-				dataField: (data.modo_contable_usuario == "0") ? "StrCuentaPCGA" : "StrCuentaNIIF",
-				width: "200",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Cuenta EQ
-			{
-				caption: (data.modo_contable_usuario == "0") ? "Cuenta NIIF" : "Cuenta PCGA",
-				dataField: (data.modo_contable_usuario == "0") ? "StrCuentaNIIF" : "StrCuentaPCGA",
-				width: "200px",
-				visible: (data.modo_contable_empresa == "2") ? true : false,
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Documento			
-			{
-				caption: "Documento",
-				dataField: "StrDocumento",
-				width: "150px",
-				visible: true,
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//DocRef			
-			{
-				caption: "DocRef",
-				dataField: "StrDocRef",
-				width: "150px",
-				visible: true,
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Tercero
-			{
-				caption: "Tercero",
-				dataField: "StrNit",
-				width: "150px",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Base
-			{
-				caption: "Base",
-				dataField: "IntBase",
-				width: "150px",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Detalle
-			{
-				caption: "Detalle",
-				dataField: "StrDetalle",
-				visible: true,
-				width: "300px",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Agrupar			
-			{
-				caption: "Agrupar",
-				dataField: "StrAgrupar",
-				width: "150px",
-				visible: true,
-				allowFiltering: false,
-				allowSorting: false,
-			},
-
+											    OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
+												    auth: JSON.stringify(datos),
+												    id_seguridad: options.data.IdSeguridad,
+												    tipo_documento: 4
+											    });
+										    }
+									    });
+								    }
+							    }
+						    }).removeClass("dx-button dx-button-normal dx-widget")
+					    ).append()
+						    .append($(""))
+						    .appendTo(container);
+				    }
+			    },
+			    //Id de Seguridad
+			    {
+				    allowColumnResizing: false,
+				    width: "0%",
+				    caption: "",
+				    dataField: "IdSeguridad",
+				    visible: true,
+			    },
+			    //Valor			
+			    {
+				    caption: "Valor",
+				    dataField: "IntValor",
+				    visible: true,
+				    width: "150px",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Resp05			
+			    {
+				    caption: "Resp05",
+				    dataField: "IntResp05",
+				    visible: true,
+				    width: "150px",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //RegimenTercero			
+			    {
+			        caption: "Régimen tercero",
+				    dataField: "IntRegimenTercero",
+				    visible: true,
+				    width: "150px",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    {
+				    caption: "Clase",
+				    dataField: "StrLinea",
+				    visible: true,
+				    width: "150px",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Naturaleza			
+			    {
+				    caption: "Naturaleza de la cuenta",
+				    dataField: "StrNaturaleza",
+				    width: "150px",
+				    visible: true,
+				    allowFiltering: false,
+				    allowSorting: false,
+				    lookup: {
+					    dataSource: datos_naturaleza,
+					    displayExpr: "TEXTO",
+					    valueExpr: "ID"
+				    }
+			    },
+			    //Porcentaje			
+			    {
+				    caption: "Porcentaje",
+				    dataField: "IntPorcentaje",
+				    width: "150px",
+				    visible: true,
+				    allowFiltering: false,
+				    allowSorting: false,
+				    inputAttr: {
+					    style: "text-align: right;",
+				    },
+				    format: {
+					    type: "percent",
+					    precision: ptro_gen_porcentaje_decimales,
+				    },
+			    },
+			    //Cuenta 
+			    {
+				    caption: "Cuenta",
+				    dataField: (data.modo_contable_usuario == "0") ? "StrCuentaPCGA" : "StrCuentaNIIF",
+				    width: "200",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Cuenta EQ
+			    {
+				    caption: (data.modo_contable_usuario == "0") ? "Cuenta NIIF" : "Cuenta PCGA",
+				    dataField: (data.modo_contable_usuario == "0") ? "StrCuentaNIIF" : "StrCuentaPCGA",
+				    width: "200px",
+				    visible: (data.modo_contable_empresa == "2") ? true : false,
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Documento			
+			    {
+				    caption: "Documento",
+				    dataField: "StrDocumento",
+				    width: "150px",
+				    visible: true,
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //DocRef			
+			    {
+				    caption: "DocRef",
+				    dataField: "StrDocRef",
+				    width: "150px",
+				    visible: true,
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Tercero
+			    {
+				    caption: "Tercero",
+				    dataField: "StrNit",
+				    width: "150px",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Base
+			    {
+				    caption: "Base",
+				    dataField: "IntBase",
+				    width: "150px",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Detalle
+			    {
+				    caption: "Detalle",
+				    dataField: "StrDetalle",
+				    visible: true,
+				    width: "300px",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Agrupar			
+			    {
+				    caption: "Agrupar",
+				    dataField: "StrAgrupar",
+				    width: "150px",
+				    visible: true,
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
 			]
-
 		});
-
 
 		//Eliminar 
 		$rootScope.EliminarParametroContable = function (IdSeguridad) {
@@ -821,233 +801,226 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 				enabled: true
 			},
 			allowColumnResizing: true,
-			columns: [{
-				caption: "Gestión",
-				width: "50px",
-				fixed: true,
-				cellTemplate: function (container, options) {
+			columns: [
+                {
+				    caption: "Gestión",
+				    width: "55px",
+				    fixed: true,
+				    cellTemplate: function (container, options) {
 
+					    //var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
+					    var linkPDF;
 
-					//var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
-					var linkPDF;
+					    Editar = true;
+					    Eliminar = true;
 
+					    try {
+						    Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+					    } catch (e) { }
 
-					Editar = true;
-					Eliminar = true;
+					    try {
+						    Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+					    } catch (e) { }
 
-					try {
-						Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-					} catch (e) { }
+					    $("<div>")
+						    .append(
+							    $("<a style=' display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								    onClick: function () {
+									    $rootScope.LLenarDetalleComprobantes(options.data);
+									    ComprobantesMaestroIrAGestionFormulario();
+								    }
+							    }).removeClass("dx-button dx-button-normal dx-widget")
+					    )
+					    .append(
+							    $("<a style=' display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								    onClick: function () {
 
+									    //LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Registro: ' + options.data.Comprobante + ' Número: ' + options.data.IntDocumento + " ?", 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarParametroContable, options.data.IdSeguridad);
+									    LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarParametroContable, options.data.IdSeguridad);
+								    }
+							    }).removeClass("dx-button dx-button-normal dx-widget")
+					    ).append()
 
-					try {
-						Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
-					} catch (e) { }
-
-
-					$("<div>")
-						.append(
-							$("<a style=' display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-								onClick: function () {
-									$rootScope.LLenarDetalleComprobantes(options.data);
-									ComprobantesMaestroIrAGestionFormulario();
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-					.append(
-							$("<a style=' display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-								onClick: function () {
-
-									//LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Registro: ' + options.data.Comprobante + ' Número: ' + options.data.IntDocumento + " ?", 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarParametroContable, options.data.IdSeguridad);
-									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el Registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarParametroContable, options.data.IdSeguridad);
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					).append()
-
-						.append($(""))
-						.appendTo(container);
-				}
-			},
-
-			//Id de Seguridad
-			{
-				caption: "",
-				dataField: "IdSeguridad",
-				width: "0%",
-				visible: true,
-				allowColumnResizing: false,
-				cellTemplate: function (container, options) {
-					$('<hidden>')
-						.append($('<hidden  id="txtIdSeguridad_' + consecutivoMaestroComprobante + '">' + options.data.IdSeguridad + '</hidden>'))
-						.appendTo(container);
-				},
-			},
-			//Valor			
-			{
-				caption: "Valor",
-				dataField: "IntValor",
-				visible: true,
-				width: "150px",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Resp05			
-			{
-				caption: "Resp05",
-				dataField: "IntResp05",
-				visible: true,
-				width: "150px",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//RegimenTercero			
-			{
-				caption: "RegimenTercero",
-				dataField: "IntRegimenTercero",
-				visible: true,
-				width: "150px",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			{
-				caption: "Clase",
-				dataField: "StrLinea",
-				visible: true,
-				width: "150px",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Iva			
-			{
-				caption: "Iva",
-				dataField: "StrIva",
-				visible: camposvisibles,
-				width: "150px",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Impuesto1			
-			{
-				caption: "Impuesto",
-				dataField: "StrImpuesto1",
-				visible: camposvisibles,
-				width: "150px",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//RetFte			
-			{
-				caption: "RetFte",
-				dataField: "StrIRetFte",
-				visible: camposvisibles,
-				width: "150px",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Naturaleza			
-			{
-				caption: "Naturaleza",
-				dataField: "StrNaturaleza",
-				width: "150px",
-				visible: true,
-				allowFiltering: false,
-				allowSorting: false,
-				lookup: {
-					dataSource: datos_naturaleza,
-					displayExpr: "TEXTO",
-					valueExpr: "ID"
-				}
-			},
-			//Porcentaje			
-			{
-				caption: "Porcentaje",
-				dataField: "IntPorcentaje",
-				width: "150px",
-				visible: true,
-				allowFiltering: false,
-				allowSorting: false,
-				inputAttr: {
-					style: "text-align: right;",
-				},
-				format: {
-					type: "percent",
-					precision: ptro_gen_porcentaje_decimales,
-				},
-			},
-			//Cuenta 
-			{
-				caption: "Cuenta",
-				dataField: (data.modo_contable_usuario == "0") ? "StrCuentaPCGA" : "StrCuentaNIIF",
-				width: "200",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Cuenta EQ
-			{
-				caption: (data.modo_contable_usuario == "0") ? "Cuenta NIIF" : "Cuenta PCGA",
-				dataField: (data.modo_contable_usuario == "0") ? "StrCuentaNIIF" : "StrCuentaPCGA",
-				width: "200px",
-				visible: (data.modo_contable_empresa == "2") ? true : false,
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Documento			
-			{
-				caption: "Documento",
-				dataField: "StrDocumento",
-				width: "150px",
-				visible: true,
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//DocRef			
-			{
-				caption: "DocRef",
-				dataField: "StrDocRef",
-				width: "150px",
-				visible: true,
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Tercero
-			{
-				caption: "Tercero",
-				dataField: "StrNit",
-				width: "150px",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Base
-			{
-				caption: "Base",
-				dataField: "IntBase",
-				width: "150px",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Detalle
-			{
-				caption: "Detalle",
-				dataField: "StrDetalle",
-				visible: true,
-				width: "300px",
-				allowFiltering: false,
-				allowSorting: false,
-			},
-			//Agrupar			
-			{
-				caption: "Agrupar",
-				dataField: "StrAgrupar",
-				width: "150px",
-				visible: true,
-				allowFiltering: false,
-				allowSorting: false,
-			},
-
+						    .append($(""))
+						    .appendTo(container);
+				    }
+			    },
+			    //Id de Seguridad
+			    {
+				    caption: "",
+				    dataField: "IdSeguridad",
+				    width: "0%",
+				    visible: true,
+				    allowColumnResizing: false,
+				    cellTemplate: function (container, options) {
+					    $('<hidden>')
+						    .append($('<hidden  id="txtIdSeguridad_' + consecutivoMaestroComprobante + '">' + options.data.IdSeguridad + '</hidden>'))
+						    .appendTo(container);
+				    },
+			    },
+			    //Valor			
+			    {
+				    caption: "Valor",
+				    dataField: "IntValor",
+				    visible: true,
+				    width: "150px",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Resp05			
+			    {
+				    caption: "Resp05",
+				    dataField: "IntResp05",
+				    visible: true,
+				    width: "150px",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //RegimenTercero			
+			    {
+			        caption: "Régimen tercero",
+				    dataField: "IntRegimenTercero",
+				    visible: true,
+				    width: "150px",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    {
+				    caption: "Clase",
+				    dataField: "StrLinea",
+				    visible: true,
+				    width: "150px",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Iva			
+			    {
+				    caption: "IVA",
+				    dataField: "StrIva",
+				    visible: camposvisibles,
+				    width: "150px",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Impuesto1			
+			    {
+				    caption: "Impuesto",
+				    dataField: "StrImpuesto1",
+				    visible: camposvisibles,
+				    width: "150px",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //RetFte			
+			    {
+				    caption: "RET FTE",
+				    dataField: "StrIRetFte",
+				    visible: camposvisibles,
+				    width: "150px",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Naturaleza			
+			    {
+				    caption: "Naturaleza de la cuenta",
+				    dataField: "StrNaturaleza",
+				    width: "150px",
+				    visible: true,
+				    allowFiltering: false,
+				    allowSorting: false,
+				    lookup: {
+					    dataSource: datos_naturaleza,
+					    displayExpr: "TEXTO",
+					    valueExpr: "ID"
+				    }
+			    },
+			    //Porcentaje			
+			    {
+				    caption: "Porcentaje",
+				    dataField: "IntPorcentaje",
+				    width: "150px",
+				    visible: true,
+				    allowFiltering: false,
+				    allowSorting: false,
+				    inputAttr: {
+					    style: "text-align: right;",
+				    },
+				    format: {
+					    type: "percent",
+					    precision: ptro_gen_porcentaje_decimales,
+				    },
+			    },
+			    //Cuenta 
+			    {
+				    caption: "Cuenta",
+				    dataField: (data.modo_contable_usuario == "0") ? "StrCuentaPCGA" : "StrCuentaNIIF",
+				    width: "200",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Cuenta EQ
+			    {
+				    caption: (data.modo_contable_usuario == "0") ? "Cuenta NIIF" : "Cuenta PCGA",
+				    dataField: (data.modo_contable_usuario == "0") ? "StrCuentaNIIF" : "StrCuentaPCGA",
+				    width: "200px",
+				    visible: (data.modo_contable_empresa == "2") ? true : false,
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Documento			
+			    {
+				    caption: "Documento",
+				    dataField: "StrDocumento",
+				    width: "150px",
+				    visible: true,
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //DocRef			
+			    {
+				    caption: "DocRef",
+				    dataField: "StrDocRef",
+				    width: "150px",
+				    visible: true,
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Tercero
+			    {
+				    caption: "Tercero",
+				    dataField: "StrNit",
+				    width: "150px",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Base
+			    {
+				    caption: "Base",
+				    dataField: "IntBase",
+				    width: "150px",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Detalle
+			    {
+				    caption: "Detalle",
+				    dataField: "StrDetalle",
+				    visible: true,
+				    width: "300px",
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
+			    //Agrupar			
+			    {
+				    caption: "Agrupar",
+				    dataField: "StrAgrupar",
+				    width: "150px",
+				    visible: true,
+				    allowFiltering: false,
+				    allowSorting: false,
+			    },
 			]
-
 		});
-
 
 		//Eliminar parametro
 		$rootScope.EliminarParametroContable = function (IdSeguridad) {
@@ -1076,7 +1049,6 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 		//CrearNuevoConDetalle(detalle_comprobante_encabezado_en_blanco.detalles);
 	}
 
-
 	//Consultar Comprobante
 	ConsultarComprobante = function (data) {
 		ProcesoComprobante = "Editar";
@@ -1099,9 +1071,6 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 		$("#gridParametrosComprobantesEncabezado").dxDataGrid({ dataSource: "", visible: false });
 		$("#gridParametrosComprobantesDetalle").dxDataGrid({ dataSource: "", visible: false });
 	}
-
-
-
 
 	//Guardar 
 	function GuardarComprobante() {
@@ -1183,14 +1152,10 @@ app.controller('ComprobantesGestionController', function ComprobantesGestionCont
 			$("#ListagridComprobantes").dxDataGrid({ focusedRowKey: registro });
 		}, 500);
 	}
-
-
-
-
 });
 
 //Controlador de gestion de parametros
-app.controller('ComprobantesGestionFormularioController', function ComprobantesGestionFormularioController($scope, $rootScope, $location, SrvComboTabla, SrvComprobantes) {
+app.controller('ComprobantesGestionFormularioController', function ComprobantesGestionFormularioController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvComprobantes) {
 
 	var IdSeguridad;
 	var Datos_Resp05;
@@ -1205,15 +1170,17 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		validationGroup: GrupoValidarComprobanteGestionFormulario
 	});
 
-	//Valor
-	SrvComboTabla.ObtenerFiltro({
+	//Valor documento
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Valor",
 		Nombre: 'txtMaestroGestionFormulario_Valor',
-		urlapi: '/api/DatosFijos/InterfazAdmTrValor',
+		urlapi: '/api/DatosFijos/InterfazAdmTrValorNew',
 		ValidarVacio: true,
 		index: opcion_permiso + 3000,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "Codigo",
+		Campo_Descripcion: "Descripcion",
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
 		Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
 	}).then(function (Datos) {
@@ -1246,9 +1213,9 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		}]
 	});
 
-	//Regimen Tercero
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: "Regimen Tercero",
+    //Régimen Tercero
+    SrvComboTabla.ObtenerFiltro({
+		Titulo: "Régimen tercero",
 		Nombre: 'txtMaestroGestionFormulario_RegimenTercero',
 		urlapi: "api/RegimenVentas/Consultar",
 		ValidarVacio: true,
@@ -1270,15 +1237,17 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		}
 	}
 
-	//Iva
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: "Iva",
+    //IVA
+    SrvListaGenerica.ObtenerFiltro({
+		Titulo: "IVA",
 		Nombre: 'txtMaestroGestionFormulario_iva',
-		urlapi: "/api/TarifasIva/Consultar?valida_permiso=false",
+		urlapi: "/api/TarifasIva/ObtenerLista?valida_permiso=false",
 		ValidarVacio: true,
 		index: opcion_permiso + 3003,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "IntIdIva",
+		Campo_Descripcion: "StrDescripcion",
 		EsFiltro: true
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
 		//Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
@@ -1287,14 +1256,16 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 	});
 
 	//Impuesto1
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Impuesto 1",
 		Nombre: 'txtMaestroGestionFormulario_impuesto1',
-		urlapi: "/api/TarifasImpto1/Consultar?valida_permiso=false",
+		urlapi: "/api/TarifasImpto1/ObtenerLista?valida_permiso=false",
 		ValidarVacio: true,
 		index: opcion_permiso + 3004,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "IntIdCodigo",
+		Campo_Descripcion: "StrDescripcion",
 		EsFiltro: true
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
 		//Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
@@ -1302,15 +1273,17 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		$scope.txtMaestroGestionFormulario_impuesto1 = Datos;
 	});
 
-	//Rtefte
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: "Ret Fte",
+    //RTE FTE
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: "Retención en la Fuente (RTE FTE)",
 		Nombre: 'txtMaestroGestionFormulario_retfte',
-		urlapi: "/api/TarifasRetencion/Consultar?valida_permiso=false",
+		urlapi: "/api/TarifasRetencion/ObtenerLista?valida_permiso=false",
 		ValidarVacio: true,
 		index: opcion_permiso + 3005,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "IntIdRetencion",
+		Campo_Descripcion: "StrDescripcion",
 		EsFiltro: true
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
 		//Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
@@ -1334,14 +1307,16 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 	});
 
 	//Naturaleza
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: "Naturaleza",
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: "Naturaleza de la cuenta",
 		Nombre: 'txtMaestroGestionFormulario_Naturaleza',
-		urlapi: '/api/DatosFijos/Naturaleza',
+		urlapi: '/api/DatosFijos/NaturalezaNew',
 		ValidarVacio: true,
 		index: opcion_permiso + 3006,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "Codigo",
+		Campo_Descripcion: "Descripcion",
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
 		Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
 	}).then(function (Datos) {
@@ -1381,7 +1356,6 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 			message: "El Porcentaje no puede ser mayor a 10 caracteres."
 		}]
 	});
-
 
 	//Cuenta
 	SrvComboTabla.ObtenerFiltro({
@@ -1489,16 +1463,17 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 		}
 	}
 
-
 	//Documento
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Documento",
 		Nombre: 'txtMaestroGestionFormulario_Documento',
-		urlapi: '/api/DatosFijos/InterfazDocumento',
+		urlapi: '/api/DatosFijos/InterfazDocumentoNew',
 		ValidarVacio: true,
 		index: opcion_permiso + 3010,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "Codigo",
+		Campo_Descripcion: "Descripcion",
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
 		Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
 	}).then(function (Datos) {
@@ -1506,30 +1481,33 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 	});
 
 	//Documento Referencia
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Documento Referencia",
 		Nombre: 'txtMaestroGestionFormulario_DocRef',
-		urlapi: '/api/DatosFijos/InterfazDocumento',
+		urlapi: '/api/DatosFijos/InterfazDocumentoNew',
 		ValidarVacio: true,
 		index: opcion_permiso + 3011,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "Codigo",
+		Campo_Descripcion: "Descripcion",
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
 		Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
 	}).then(function (Datos) {
 		$scope.txtMaestroGestionFormulario_DocRef = Datos;
 	});
 
-
 	//Tercero
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Tercero",
 		Nombre: 'txtMaestroGestionFormulario_Tercero',
-		urlapi: '/api/DatosFijos/InterfazAdmTercero',
+		urlapi: '/api/DatosFijos/InterfazAdmTerceroNew',
 		ValidarVacio: true,
 		index: opcion_permiso + 3012,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "Codigo",
+		Campo_Descripcion: "Descripcion",
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
 		Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
 	}).then(function (Datos) {
@@ -1537,14 +1515,16 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 	});
 
 	//Base
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Base",
 		Nombre: 'txtMaestroGestionFormulario_Base',
-		urlapi: '/api/DatosFijos/InterfazBase',
+		urlapi: '/api/DatosFijos/InterfazBaseNew',
 		ValidarVacio: true,
 		index: opcion_permiso + 3013,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "Codigo",
+		Campo_Descripcion: "Descripcion",
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
 		//Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
 	}).then(function (Datos) {
@@ -1568,20 +1548,21 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 	});
 
 	//Agrupar
-	SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Agrupar por",
 		Nombre: 'txtMaestroGestionFormulario_Agrupar',
-		urlapi: '/api/DatosFijos/InterfazAgrupar',
+		urlapi: '/api/DatosFijos/InterfazAgruparNew',
 		ValidarVacio: true,
 		index: opcion_permiso + 3015,
 		LargoCodigo: 4,
 		LargoTexto: 8,
+		Campo_Codigo: "Codigo",
+		Campo_Descripcion: "Descripcion",
 		//Nombre_Function: "TeclaEnterComprobanteTransacciones();",
 		Grupo_Validacion: "GrupoValidarComprobanteGestionFormulario"
 	}).then(function (Datos) {
 		$scope.txtMaestroGestionFormulario_Agrupar = Datos;
 	});
-
 
 	/*BOTONES FORMULARIO*/
 	$("#BtnGuardarComprobanteFormulario").dxButton({
@@ -1607,7 +1588,6 @@ app.controller('ComprobantesGestionFormularioController', function ComprobantesG
 			ComprobantesMaestroIrAGestion();
 		}
 	});
-
 
 	//llenar el formulario detalle de parametrizacion
 	$rootScope.LLenarDetalleComprobantes = function (data) {

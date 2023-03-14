@@ -21,30 +21,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 
 		public Ctrl_TarifasIva(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-		#endregion
-
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
-		{
-			try
-			{
-				LoadResult resultado = new LoadResult();
-				context.Configuration.LazyLoadingEnabled = false;
-				try
-				{
-					resultado = DataSourceLoader.Load(context.TblIvas, loadOptions);
-
-					return resultado;
-				}
-				catch (Exception ex)
-				{
-					throw new ApplicationException(ex.Message);
-				}
-			}
-			catch (Exception excepcion)
-			{
-				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-			}
-		}
+        #endregion
 
 		/// <summary>
 		/// Crear
@@ -157,11 +134,12 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 			return objeto_retorno;
 		}
 
-		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public List<TblIvas> Consultar()
+        #region Consultar
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public List<TblIvas> Consultar()
 		{
 			var datos = (from item in context.TblIvas
 						 select item).ToList();
@@ -169,12 +147,39 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 			return datos;
 		}
 
-		/// <summary>
-		/// Obtiene datos por código
-		/// </summary>
-		/// <param name="codigo">código</param>
-		/// <returns>objeto</returns>
-		public TblIvas Consultar(string codigo)
+        /// <summary>
+        /// Obtiene lista de Tarifas IVA para el control de DevExpress.
+        /// </summary>
+        /// <returns></returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblIvas, loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <returns>objeto</returns>
+        public TblIvas Consultar(string codigo)
 		{
 			if (string.IsNullOrEmpty(codigo))
 				throw new ApplicationException("No se encontró el código.");
@@ -194,6 +199,6 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 
 			return datos;
 		}
-
-	}
+        #endregion
+    }
 }

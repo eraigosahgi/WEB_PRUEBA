@@ -617,6 +617,53 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
+        /// <summary>
+        /// Método para obtener lista de Transacciones filtradas por empresa con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Transacciones/ConsultarMestroNew")]
+        public HttpResponseMessage ConsultarMestro(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+                List<TblTransacciones> transacciones = _transaccion.ConsultarMaestro();
+                var resultado = Obtener(loadOptions, transacciones);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener lista de Transacciones filtradas por empresa sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Transacciones/ConsultarMestroNew")]
+        public HttpResponseMessage ConsultarMestro(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+                List<TblTransacciones> transacciones = _transaccion.ConsultarMaestro();
+                var resultado = Obtener(loadOptions, transacciones);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
 
         // GET: api/TransaccionesApi
         [JwtAuthentication]
@@ -927,8 +974,6 @@ namespace HGIWebApi.ApiControllers
 
         }
 
-
-
         // GET: api/TransaccionesApi
         [JwtAuthentication]
         [HttpGet]
@@ -1137,9 +1182,6 @@ namespace HGIWebApi.ApiControllers
 
 
         }
-
-
-
 
         [JwtAuthentication]
         [HttpGet]

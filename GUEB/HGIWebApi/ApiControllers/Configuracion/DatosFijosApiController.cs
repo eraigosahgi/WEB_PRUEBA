@@ -1529,7 +1529,73 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+        /// <summary>
+		/// Método para obtener la lista de Valores Contables con paginación.
+		/// </summary>
+		/// <returns></returns>
 		[JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/InterfazAdmTrValorNew")]
+        public HttpResponseMessage InterfazAdmTrValor(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> valorContable = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(InterfazAdmTrValor)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAdmTrValor>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    valorContable.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, valorContable);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Valores Contables sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/InterfazAdmTrValorNew")]
+        public HttpResponseMessage InterfazAdmTrValor(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> valorContable = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(InterfazAdmTrValor)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAdmTrValor>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    valorContable.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, valorContable);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/Naturaleza")]
 		public HttpResponseMessage Naturaleza()
@@ -1563,7 +1629,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+        /// <summary>
+        /// Método para obtener la lista de la Naturaleza de las Cuentas con paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <returns></returns>
 		[JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/NaturalezaNew")]
+        public HttpResponseMessage Naturaleza(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> naturaleza = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(Naturaleza)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Naturaleza>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    naturaleza.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, naturaleza);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de la Naturaleza de las Cuentas sin paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/NaturalezaNew")]
+        public HttpResponseMessage Naturaleza(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> naturaleza = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(Naturaleza)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Naturaleza>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    naturaleza.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, naturaleza);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/NaturalezaPorCodigo")]
 		public HttpResponseMessage NaturalezaPorCodigo(string codigo)
@@ -1638,7 +1774,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+        /// <summary>
+        /// Método para obtener la lista de Documentos con paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <returns></returns>
 		[JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/InterfazDocumentoNew")]
+        public HttpResponseMessage InterfazDocumento(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> documento = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(InterfazDocumento)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazDocumento>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    documento.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, documento);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Documentos sin paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/InterfazDocumentoNew")]
+        public HttpResponseMessage InterfazDocumento(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> documento = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(InterfazDocumento)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazDocumento>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    documento.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, documento);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/InterfazAdmTercero")]
 		public HttpResponseMessage InterfazAdmTercero()
@@ -1672,7 +1878,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+        /// <summary>
+        /// Método para obtener la lista de Terceros con paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <returns></returns>
 		[JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/InterfazAdmTerceroNew")]
+        public HttpResponseMessage InterfazAdmTercero(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> tercero = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(InterfazAdmTercero)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAdmTercero>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    tercero.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, tercero);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Terceros sin paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/InterfazAdmTerceroNew")]
+        public HttpResponseMessage InterfazAdmTercero(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> tercero = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(InterfazAdmTercero)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAdmTercero>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    tercero.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, tercero);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/InterfazBase")]
 		public HttpResponseMessage InterfazBase()
@@ -1706,7 +1982,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+        /// <summary>
+        /// Método para obtener la lista de Bases con paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <returns></returns>
 		[JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/InterfazBaseNew")]
+        public HttpResponseMessage InterfazBase(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> _base = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(InterfazBase)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazBase>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    _base.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, _base);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Bases sin paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/InterfazBaseNew")]
+        public HttpResponseMessage InterfazBase(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> _base = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(InterfazBase)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazBase>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    _base.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, _base);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/InterfazDetalle")]
 		public HttpResponseMessage InterfazDetalle()
@@ -1739,7 +2085,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-
 
 		[JwtAuthentication]
 		[HttpGet]
@@ -1781,7 +2126,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/InterfazAgrupar")]
@@ -1816,8 +2160,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-
+        /// <summary>
+        /// Método para obtener la lista de Agrupaciones con paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <returns></returns>
 		[JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/InterfazAgruparNew")]
+        public HttpResponseMessage InterfazAgrupar(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> _agrupacion = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(InterfazAgrupar)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAgrupar>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    _agrupacion.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, _agrupacion);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Agrupaciones sin paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/InterfazAgruparNew")]
+        public HttpResponseMessage InterfazAgrupar(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> _agrupacion = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(InterfazAgrupar)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<InterfazAgrupar>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    _agrupacion.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, _agrupacion);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/DocRefDian")]
 		public HttpResponseMessage DocRefDian()

@@ -19,49 +19,6 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 		private string CodigoOpcion = CodigosPermisos.TarifasdeImpuesto1;
 
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/TarifasImpto1/ObtenerLista")]
-		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-
-				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1 _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1(auth);
-
-				var resultado = _objeto.Obtener(loadOptions);
-
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception ex)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-			}
-		}
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/TarifasImpto1/ObtenerLista")]
-		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
-		{
-			try
-			{
-
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
-
-				HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1 _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1(auth);
-
-				var resultado = _objeto.Obtener(loadOptions);
-
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception ex)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-			}
-		}
-
 		// GET
 		[JwtAuthentication]
 		[HttpGet]
@@ -121,8 +78,64 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 		}
 
-		// GET: api/TarifasImpto1Api
-		[JwtAuthentication]
+        /// <summary>
+        /// Método para obtener lista de Impuestos 1 con paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <param name="valida_permiso"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/TarifasImpto1/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1 _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1(auth);
+
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener lista de Impuestos 1 sin paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/TarifasImpto1/ObtenerLista")]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1 _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_TarifasImpto1(auth);
+
+                var resultado = _objeto.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        // GET: api/TarifasImpto1Api
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/TarifasImpto1/ConsultarPorCodigo")]
 		public HttpResponseMessage ConsultarPorCodigo(string codigo)
