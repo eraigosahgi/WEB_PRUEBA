@@ -23,7 +23,6 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 	const TabsMenu = $('#TabsMenu').dxTabPanel({
 		itemTitleTemplate: titleTemplate,
 		itemTemplate,
-
 		deferRendering: false,
 		showNavButtons: true,
 		repaintChangesOnly: true,
@@ -170,6 +169,7 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 					break;
 			}
 		}
+
 	};
 
 	$rootScope.CargarTabs = function () {
@@ -180,13 +180,13 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 		if (cod_app == null) {
 			var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
-            // Validar si usuario inició sesión
+			// Validar si usuario inició sesión
 			if (datos_usuario != null) {
-			    cod_app = datos_usuario[0].Aplicacion;
-			} else {                
-			    // Regirecionar usuario al login
-			    location.href = "/";
-			}			
+				cod_app = datos_usuario[0].Aplicacion;
+			} else {
+				// Regirecionar usuario al login
+				location.href = "/";
+			}
 		}
 
 		switch (cod_app) {
@@ -547,14 +547,19 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 			case "ParametrosAño":
 				PageInfo = { templateUrl: "../Pages/Nomina/Herramientas/Administracion/ParametrosAnoConsulta.html", tituloPagina: "Parámetros Año", rutaPagina: "Parámetros Año" };
 				break;
-			case "Procesos/:Proceso":
-				PageInfo = { templateUrl: "../Pages/General/ProcesosGenerales.html", tituloPagina: "", rutaPagina: "" }; //REVISAR REDIRECCIÓN
+			case "Procesos/Inventario":
+				PageInfo = { templateUrl: "../Pages/General/ProcesosGenerales.html", tituloPagina: "Inventario", rutaPagina: "ProcesosGenerales" }; //REVISAR REDIRECCIÓN
+				sessionStorage.setItem("ProcesosGenerales", 0);
+				break;
+			case "Procesos/Inventarioconsaldoinicial":
+				PageInfo = { templateUrl: "../Pages/General/ProcesosGenerales.html", tituloPagina: "Inventario Saldo Inicial", rutaPagina: "ProcesosGenerales" }; //REVISAR REDIRECCIÓN
+				sessionStorage.setItem("ProcesosGenerales", 1);
 				break;
 			case "Cartera":
-				PageInfo = { templateUrl: "../Pages/General/ProcesosCartera.html", tituloPagina: "", rutaPagina: "" };
+				PageInfo = { templateUrl: "../Pages/General/ProcesosCartera.html", tituloPagina: "Procesos Cartera", rutaPagina: "ProcesosCartera" };
 				break;
 			case "Pedidos":
-				PageInfo = { templateUrl: "../Pages/General/ProcesosPedidos.html", tituloPagina: "", rutaPagina: "" };
+				PageInfo = { templateUrl: "../Pages/General/ProcesosPedidos.html", tituloPagina: "Procesos Pedidos", rutaPagina: "ProcesosPedidos" };
 				break;
 
 				//REPORTES
@@ -574,9 +579,8 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 				break;
 
 			default:
-				window.location.assign("Master.html");
+				//window.location.assign("Master.html");
 				break;
-
 		}
 
 		return PageInfo;
@@ -1038,12 +1042,21 @@ app.controller("homeController", function ($scope, $location, $route) {
 });
 
 //controlador para procesos generales
-app.controller('ProcesosGeneralesController', function ProcesosGeneralesController($scope, $location, $routeParams, SrvProcesosGenerales) {
+app.controller('ProcesosGeneralesController', function ProcesosGeneralesController($rootScope, $scope, $location, SrvProcesosGenerales) {
 
-	if ($routeParams.Proceso == "Inventario" || $routeParams.Proceso == "Inventarioconsaldoinicial") {
+	var tipo_proceso = sessionStorage.getItem("ProcesosGenerales");
 
-		var tipo = ($routeParams.Proceso == "Inventario") ? 0 : 1;
-		SrvProcesosGenerales.ProcesarInvetario(tipo).then(function (data) {
+	if (tipo_proceso != undefined && tipo_proceso != null) {
+
+		SrvProcesosGenerales.ProcesarInvetario(tipo_proceso).then(function (data) {
+
+			sessionStorage.removeItem("ProcesosGenerales");
+
+			if (tipo_proceso == 0)
+				$rootScope.ListaTabsMenu('2310311', 'Inventario', 'Procesos/Inventario', true);
+			else
+				$rootScope.ListaTabsMenu('23103111', 'Inventario con saldo inicial', 'Procesos/Inventarioconsaldoinicial', true);
+
 			if (data != "Proceso Realizado con Existo") {
 				index_validaciones_inventario = 0;
 				var datos = JSON.parse(data);
@@ -1060,22 +1073,19 @@ app.controller('ProcesosGeneralesController', function ProcesosGeneralesControll
 });
 
 //controlador para procesos cartera
-app.controller('ProcesosCarteraController', function ProcesosCarteraController($scope, $location, $routeParams, SrvProcesosCartera) {
-
+app.controller('ProcesosCarteraController', function ProcesosCarteraController($rootScope, $scope, $location, $routeParams, SrvProcesosCartera) {
 
 	SrvProcesosCartera.ProcesarCartera().then(function (data) {
-
+		$rootScope.ListaTabsMenu('2310312', 'Cartera', 'Cartera', true);
 	});
 
 });
 
-
 //controlador para procesos pedidos
-app.controller('ProcesosPedidosController', function ProcesosCarteraController($scope, $location, $routeParams, SrvProcesosPedidos) {
-
+app.controller('ProcesosPedidosController', function ProcesosCarteraController($rootScope, $scope, $location, $routeParams, SrvProcesosPedidos) {
 
 	SrvProcesosPedidos.ProcesarPedidos().then(function (data) {
-
+		$rootScope.ListaTabsMenu('2310313', 'Pedidos', 'Pedidos', true);
 	});
 
 });
