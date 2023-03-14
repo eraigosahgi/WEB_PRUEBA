@@ -487,7 +487,7 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 				PageInfo = { templateUrl: "../Pages/Contable/Procesos/CierreAnualGestion.html", tituloPagina: "Cierre Anual", rutaPagina: "Cierre Anual" }; //REVISAR REDIRECCIÓN
 				break;
 			case "ActualizaMovimiento":
-				PageInfo = { templateUrl: "../Pages/Contable/Procesos/ActualizaMovimiento.html", tituloPagina: "", rutaPagina: "" }; //REVISAR REDIRECCIÓN
+				PageInfo = { templateUrl: "../Pages/Contable/Procesos/ActualizaMovimiento.html", tituloPagina: "Actualiza Movimiento", rutaPagina: "ActualizaMovimiento" }; //REVISAR REDIRECCIÓN
 				break;
 
 				/*INFORMES CONTABLES*/
@@ -504,8 +504,11 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 				break;
 
 				/* NOVEDADES NÓMINA */
-			case "Novedades/:Tipo":
-				PageInfo = { templateUrl: "../Pages/Nomina/Novedades/NovedadesConsulta.html", tituloPagina: "", rutaPagina: "" }; //REVISAR REDIRECCIÓN
+			case "Novedades/Empleados":
+				PageInfo = { templateUrl: "../Pages/Nomina/Novedades/NovedadesConsulta.html", tituloPagina: "", rutaPagina: "" };
+				break;
+			case "Novedades/Conceptos":
+				PageInfo = { templateUrl: "../Pages/Nomina/Novedades/NovedadesConsulta.html", tituloPagina: "", rutaPagina: "" };
 				break;
 
 				/* MAESTROS NÓMINA*/
@@ -1091,11 +1094,10 @@ app.controller('ProcesosPedidosController', function ProcesosCarteraController($
 });
 
 //controlador para Actualizar Movimiento Contable
-app.controller('ActualizaMovimientoController', function ActualizaMovimientoController($scope, $location, $routeParams, SrvActualizaMovimiento) {
-
+app.controller('ActualizaMovimientoController', function ActualizaMovimientoController($rootScope, $scope, $location, $routeParams, SrvActualizaMovimiento) {
 
 	SrvActualizaMovimiento.Actualizar().then(function (data) {
-
+		$rootScope.ListaTabsMenu('2420311', 'Actualiza Movimiento', 'ActualizaMovimiento', true);
 	});
 
 });
