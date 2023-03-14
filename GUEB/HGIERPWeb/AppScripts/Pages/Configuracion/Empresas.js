@@ -319,7 +319,7 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
     // Tipo de identificación
     SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Tipo de identificación',
-		Nombre: 'TipoId',
+        Nombre: 'txtEmpresa_Tipo_Id',
 		urlapi: 'api/DatosFijos/TipoIdentificacionNew/',
 		ValidarVacio: true,
 		index: 23101513,
