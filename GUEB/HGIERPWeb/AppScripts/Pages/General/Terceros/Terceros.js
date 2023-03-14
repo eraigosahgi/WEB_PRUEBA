@@ -66,11 +66,7 @@ Proceso = "Nuevo";
 
 app.controller('ConsultaTercerosController', function ConsultaTercerosController($scope, $rootScope, $location, SrvComboTabla, SrvTerceros, SrvCiudades) {
 
-
 	var Permisos_Usuario;
-
-
-
 
 	SrvTerceros.ObtenerPermisos().then(function (permisos) {
 		
@@ -308,11 +304,9 @@ var txt_hgi_Tercero_FechaIng = new Date().toDateString();
 
 app.controller('GestionTercerosController', function GestionTercerosController($scope, $rootScope, $location, SrvTerceros, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvSectores, SrvTiposTerceros, SrvSucursales, SrvBarrios, SrvVendedores, SrvEntidadesFinancieras, SrvCiudades, SrvCausas) {
 
-
-	$("#summary_Terceros").dxValidationSummary(
-		{
-			validationGroup: GrupoValidarTerceroGestion
-		});
+	$("#summary_Terceros").dxValidationSummary({
+		validationGroup: GrupoValidarTerceroGestion
+	});
 
 	$scope.Edicion;
 
@@ -474,7 +468,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	}
 
 	//***********************************************
-
+    // Identificación
 	$("#txtTercero_Id").dxTextBox({
 		tabIndex: 0,
 		name: "controltxtTercero_Id",
@@ -509,9 +503,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			min: 6,
 			message: "El número de identificación no puede ser mayor a 50 digitos ni menor a 6"
 		}]
-
 	});
 
+    // Digito de verificación
 	$("#txtTercero_Dv").dxTextBox({
 		//tabIndex: 1,
 		disabled: true,
@@ -521,6 +515,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}
 	});
 
+    // Nombre
 	$("#txtTercero_Nombre").dxTextBox({
 		//tabIndex: 2,
 		readOnly: true,
@@ -577,7 +572,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			type: "required",
 			message: "El primer Apellido es requerido."
 
-		}, {
+		},
+        {
 			type: "stringLength",
 			max: 150,
 			min: 0,
@@ -605,6 +601,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
+    // Primer nombre
 	$("#txtTercero_PNombre").dxTextBox({
 		tabIndex: 5,
 		name: "controltxtTercero_Tercero_PNombre",
@@ -626,6 +623,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
+    // Segundo nombre
 	$("#txtTercero_SNombre").dxTextBox({
 		tabIndex: 6,
 		name: "controltxtTercero_Tercero_SNombre",
@@ -640,10 +638,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			max: 50,
 			min: 0,
 			message: "El segundo nombre no puede ser mayor a los 50 caracteres"
-
 		}]
 	});
 
+    // Nombre comercial
 	$("#txtTercero_NombreComercial").dxTextBox({
 		tabIndex: 7,
 		name: "controltxtTercero_Tercero_NombreComercial",
@@ -657,10 +655,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			max: 150,
 			min: 0,
 			message: "El nombre comercial no puede ser mayor a los 150 caracteres"
-
 		}]
 	});
 
+    // Fecha de ingreso
 	$("#txtTercero_FechaIng").dxDateBox({
 		value: txt_hgi_Tercero_FechaIng,
 		dataType: "date",
@@ -673,6 +671,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}
 	});
 
+    // Dirección
 	$("#txtTercero_Direccion").dxTextBox({
 		tabIndex: 9,
 		name: "controltxtTercero_Direccion",
@@ -685,15 +684,16 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 			type: "required",
 			message: "La dirección es requerida."
-		}, {
+		},
+        {
 			type: "stringLength",
 			max: 80,
 			min: 5,
 			message: "La dirección no puede ser mayor a los 80 caracteres."
 		}]
-
 	});
 
+    // Celular
 	$("#txtTercero_Celular").dxNumberBox({
 		tabIndex: 10,
 		name: "controltxtTercero_Celular",
@@ -707,10 +707,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			max: 50,
 			min: 0,
 			message: "El celular no puede ser mayor a los 50 digitos"
-
 		}]
 	});
 
+    // Correo electrónico
 	$("#txtTercero_Email").dxTextBox({
 		tabIndex: 11,
 		name: "controltxtTercero_Email",
@@ -722,7 +722,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		validationRules: [{
 			type: "email",
 			message: "El  Email no tiene el formato correcto"
-		}, {
+		},
+        {
 			type: "stringLength",
 			max: 50,
 			min: 0,
@@ -730,6 +731,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
+    // Teléfono
 	$("#txtTercero_Telefono").dxTextBox({
 		tabIndex: 12,
 		name: "controltxtTercero_Telefono",
@@ -741,7 +743,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		validationRules: [{
 			type: "required",
 			message: "El Teléfono es requerido."
-		}, {
+		},
+        {
 
 			type: "stringLength",
 			max: 80,
@@ -750,6 +753,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
+    // Fax
 	$("#txtTercero_Fax").dxTextBox({
 		tabIndex: 13,
 		name: "controltxtTercero_Fax",
@@ -763,10 +767,10 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			max: 50,
 			min: 0,
 			message: "El fax no puede ser mayor a los 50 caracteres."
-
 		}]
 	});
 
+    // Correo Facturación Electrónica
 	$("#txtTercero_EmailFE").dxTextBox({
 		tabIndex: 14,
 		name: "controltxtTercero_EmailFE",
@@ -790,8 +794,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
+    // Sitio web
 	$("#txtTercero_Web").dxTextBox({
-		tabIndex: 15,
+	    tabIndex: 15,
+	    placeholder: "www.misitioweb.com",
+	    elementAttr: { title: "Ingrese la dirección de su sitio web. Por ejemplo: www.misitioweb.com" },
 		name: "controltxtTercero_Web",
 		onValueChanged: function (data) {
 			Datos_Tercero_Web = data.value;
@@ -802,14 +809,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			type: "stringLength",
 			max: 200,
 			min: 0,
-			message: "La página web no puede ser mayor a los 200 caracteres."
-
+			message: "La dirección del sitio web no puede ser mayor a los 200 caracteres."
 		}]
 	});
 
-    // Tipo Tercero
+    // Tipo de tercero
     SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Tipo Tercero',
+        Titulo: 'Tipo de tercero',
 		Nombre: 'TipoTercero',
 		urlapi: '/api/TiposTerceros/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
@@ -956,7 +962,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 	//Campo Entidad Edición Plus
     SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Entidad Financiera',
+		Titulo: 'Entidad financiera',
 		Nombre: 'EntidadFinanciera',
 		urlapi: 'api/EntidadesFinancieras/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
@@ -972,7 +978,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 	//Campo Ciudad Movimiento Edición Plus
     SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Ciudad Banco',
+		Titulo: 'Ciudad del banco',
 		Nombre: 'CiudadBanco',
 		urlapi: '/api/Ciudades/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
@@ -1019,8 +1025,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			type: "stringLength",
 			max: 50,
 			min: 0,
-			message: "La linea de negocio no puede ser mayor a los 50 caracteres."
-
+			message: "La línea de negocio no puede ser mayor a los 50 caracteres."
 		}]
 	});
 
@@ -1044,7 +1049,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			max: 9,
 			min: 0,
 			message: "El descuento no puede tener más de 9 digitos."
-
 		}]
 	});
 
@@ -1068,13 +1072,12 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			max: 9,
 			min: 0,
 			message: "El documento auxiliar no puede tener más de 9 digitos."
-
 		}]
 	});
 
 	//Campo Causa retiro Edición  1 Happgi Plus
     SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Causas de retiro',
+		Titulo: 'Causa de retiro',
 		Nombre: 'CausaRetiro',
 		urlapi: '/api/Causas/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
@@ -1314,46 +1317,53 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	});
 
 	// Campos Edición 1 Happgi Plus
-	// Otros
+    /**
+     * Pestaña Otros
+     */
+    // Retención ICA
 	$("#txtTercero_RetenedorIca").dxCheckBox({
 		tabIndex: 100,
 		value: false,
-		text: 'Retención Ica',
+		text: 'Retención ICA',
+		//elementAttr: { title: "Retención del Impuesto de Industria y Comercio (ReteICA)" },
 		onValueChanged: function (data) {
 			Datos_Tercero_RetenedorIca = (data.value) ? 1 : 0;
 		}
 	});
 
+    // No maneja base ReteIVA
 	$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({
 		tabIndex: 100,
 		value: false,
-		text: 'No Maneja Base Rete Iva',
+		text: 'No maneja base ReteIVA',
 		onValueChanged: function (data) {
 			Datos_Tercero_NoManejaBaseReteIva = (data.value) ? 1 : 0;
 		}
 	});
 
+    // No maneja base ReteFTE
 	$("#txtTercero_NoManejaBaseReteFte").dxCheckBox({
 		tabIndex: 100,
 		value: false,
-		text: 'No Maneja Base Rete Fte',
+		text: 'No maneja base ReteFTE',
 		onValueChanged: function (data) {
 			Datos_Tercero_NoManejaBaseReteFte = (data.value) ? 1 : 0;
 		}
 	});
 
+    // Contrato de Estabilidad Jurídica
 	$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({
 		tabIndex: 100,
 		value: false,
-		text: 'Contrato Estabilidad Jurídica',
+		text: 'Contrato de estabilidad jurídica',
 		onValueChanged: function (data) {
 			Datos_Tercero_ContratoEstabilidadJuridica = (data.value) ? 1 : 0;
 		}
 	});
 
-    // Actividad Económica
+    // Actividad económica
     SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Actividad Económica',
+		Titulo: 'Actividad económica',
 		Nombre: 'ActividadEconomica',
 		urlapi: '/api/ActividadesEconomicas/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,

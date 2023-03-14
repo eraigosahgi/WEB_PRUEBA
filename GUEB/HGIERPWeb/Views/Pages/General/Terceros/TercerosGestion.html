@@ -1,30 +1,26 @@
 ﻿<div class="demo-container" ng-app="app" id="GestionTercerosController" ng-controller="GestionTercerosController">
-
 	<form id="frmTercero">
 		<div class="card-body">
 			<!--Panel de selección de transacción-->
 			<div class="row">
 				<div class="col-md-12">
 					<div class="dx-field">
-						<div class="dx-field-label">
-							Identificación
-							<span class="text-danger" style="margin-left:1%">*</span>
-						</div>
+						<div class="dx-field-label">Identificación<span class="text-danger" style="margin-left: 5px">*</span></div>
 						<div class="dx-field-value">
 							<div id="txtTercero_Id"></div>
 						</div>
 					</div>
 				</div>
-				<br /><br />
+
 				<div class="col-md-12">
 					<div class="dx-field">
-						<div class="dx-field-label">Digito Verificación</div>
+						<div class="dx-field-label">Digito de verificación</div>
 						<div class="dx-field-value">
 							<div id="txtTercero_Dv"></div>
 						</div>
 					</div>
 				</div>
-				<br /><br />
+
 				<div class="col-md-12">
 					<div class="dx-field">
 						<div class="dx-field-label">Nombre</div>
@@ -34,12 +30,13 @@
 					</div>
 				</div>
 			</div>
+
 			<hr />
+
 			<div class="row">
-				<div class="col-md-11">
+				<div class="col-md-12">
 					<!--Panel Encabezado del tercero-->
 					<div class="menu dropdown-content wmin-xl- show">
-
 						<ul class="nav nav-tabs ">
 							<li class="nav-item"><a href="!#tabs_tercero_content_General" id="tabs_tercero_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> Datos Generales</a></li>
 							<li class="nav-item"><a href="!#tabs_tercero_content_Tributaria" id="tabs_tercero_Tributaria" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Información Tributaria</a></li>
@@ -53,119 +50,92 @@
 								<div class="row">
 									<div class="col-md-6">
 										<div class="dx-field">
-											<div class="dx-field-label">
-												Tipo Identificación.
-												<span class="text-danger" style="margin-left:1%">*</span>
-											</div>
+											<div class="dx-field-label">Tipo de identificación<span class="text-danger" style="margin-left: 5px">*</span></div>
 											<div class="dx-field-value">
 												<div data-hgi-combo="txtTercero_Tipo_Id"></div>
 											</div>
 										</div>
+
 										<div class="dx-field">
-											<div class="dx-field-label">
-												Primer Apellido/RS
-												<span class="text-danger" style="margin-left:1%">*</span>
-											</div>
+											<div class="dx-field-label">Primer apellido/RS<span class="text-danger" style="margin-left: 5px">*</span></div>
 											<div class="dx-field-value">
 												<div id="txtTercero_PApellido"></div>
 											</div>
 										</div>
-										<div class="dx-field">
-											<div class="dx-field-label">
-												Primer Nombre
-												<span class="text-danger" style="margin-left:1%">*</span>
-											</div>
+										
+                                        <div class="dx-field">
+											<div class="dx-field-label">Primer nombre<span class="text-danger" style="margin-left: 5px">*</span></div>
 											<div class="dx-field-value">
 												<div id="txtTercero_PNombre"></div>
 											</div>
 										</div>
+
 										<div class="dx-field">
-											<div class="dx-field-label">Nombre Comercial</div>
+											<div class="dx-field-label">Nombre comercial</div>
 											<div class="dx-field-value">
 												<div id="txtTercero_NombreComercial"></div>
 											</div>
 										</div>
+
 										<div class="dx-field">
-											<div class="dx-field-label">
-												Dirección
-												<span class="text-danger" style="margin-left:1%">*</span>
-											</div>
+											<div class="dx-field-label">Dirección<span class="text-danger" style="margin-left: 5px">*</span></div>
 											<div class="dx-field-value">
 												<div id="txtTercero_Direccion"></div>
 											</div>
 										</div>
 
 										<div class="dx-field">
-											<div class="dx-field-label">
-												Email Principal
-											</div>
+											<div class="dx-field-label">Correo electrónico principal</div>
 											<div class="dx-field-value">
 												<div id="txtTercero_Email"></div>
 											</div>
 										</div>
 
 										<div class="dx-field">
-											<div class="dx-field-label">
-												Email Fac. E
-												<span class="text-danger" style="margin-left:1%">*</span>
-											</div>
+											<div class="dx-field-label">Correo Facturación Electrónica<span class="text-danger" style="margin-left: 5px">*</span></div>
 											<div class="dx-field-value">
 												<div id="txtTercero_EmailFE"></div>
 											</div>
 										</div>
 
 										<div class="dx-field">
-											<div class="dx-field-label">
-												Tipo Tercero
-											</div>
+											<div class="dx-field-label">Tipo de tercero</div>
 											<div class="dx-field-value">
 												<div data-hgi-combo="txtTercero_TipoTercero"></div>
 											</div>
 										</div>
 
 										<div class="dx-field">
-											<div class="dx-field-label">
-												Ciudad
-												<span class="text-danger" style="margin-left:1%">*</span>
-											</div>
+											<div class="dx-field-label">Ciudad<span class="text-danger" style="margin-left: 5px">*</span></div>
 											<div class="dx-field-value">
 												<div data-hgi-combo="txtTercero_Ciudad"></div>
 											</div>
 										</div>
 
-										<div style="margin-bottom: 10px;" ng-show="Edicion>=1">
+										<div ng-show="Edicion>=1">
 											<div class="dx-field">
-												<div class="dx-field-label">
-													Sector
-													<span class="text-danger" style="margin-left:1%">*</span>
-												</div>
+												<div class="dx-field-label">Sector<span class="text-danger" style="margin-left: 5px">*</span></div>
 												<div class="dx-field-value">
 													<div data-hgi-combo="txtTercero_Sector"></div>
 												</div>
 											</div>
+
 											<div class="dx-field">
-												<div class="dx-field-label">
-													Sucursal
-													<span class="text-danger" style="margin-left:1%">*</span>
-												</div>
+												<div class="dx-field-label">Sucursal<span class="text-danger" style="margin-left: 5px">*</span></div>
 												<div class="dx-field-value">
 													<div data-hgi-combo="txtTercero_Sucursal"></div>
 												</div>
 											</div>
+
 											<div class="dx-field">
-												<div class="dx-field-label">
-													Barrio
-													<span class="text-danger" style="margin-left:1%">*</span>
-												</div>
+												<div class="dx-field-label">Barrio<span class="text-danger" style="margin-left: 5px">*</span></div>
 												<div class="dx-field-value">
 													<div data-hgi-combo="txtTercero_Barrio"></div>
 												</div>
 											</div>
+
 											<div class="dx-field">
-												<div class="dx-field-label">
-													Vendedor
-													<span class="text-danger" style="margin-left:1%">*</span>
-												</div>
+												<div class="dx-field-label">Vendedor<span class="text-danger" style="margin-left: 5px">*</span></div>
 												<div class="dx-field-value">
 													<div data-hgi-combo="txtTercero_Vendedor"></div>
 												</div>
@@ -191,68 +161,59 @@
 											</div>
 
 											<div class="dx-field">
-												<div class="dx-field-label">
-													Entidad
-													<span class="text-danger" style="margin-left:1%">*</span>
-												</div>
+												<div class="dx-field-label">Entidad financiera<span class="text-danger" style="margin-left: 5px">*</span></div>
 												<div class="dx-field-value">
 													<div data-hgi-combo="txtTercero_Entidad"></div>
 												</div>
 											</div>
+
 											<div class="dx-field">
-												<div class="dx-field-label">
-													Ciudad Banco
-												</div>
+												<div class="dx-field-label">Ciudad del banco</div>
 												<div class="dx-field-value">
 													<div data-hgi-combo="txtTercero_CiudadBanco"></div>
 												</div>
 											</div>
+
 											<div class="dx-field">
-												<div class="dx-field-label">Código Banco</div>
+												<div class="dx-field-label">Código del banco</div>
 												<div class="dx-field-value">
 													<div id="txtTercero_CodigoBanco"></div>
 												</div>
 											</div>
-
 										</div>
 
 										<div class="dx-field">
-											<div class="dx-field-label">Linea de Negocio</div>
+											<div class="dx-field-label">Línea de negocio</div>
 											<div class="dx-field-value">
 												<div id="txtTercero_LineaNegocio"></div>
 											</div>
 										</div>
-
 									</div>
 
-									<!--Panel 2-->
 									<div class="col-md-6">
-
 										<div class="dx-field">
-											<div class="dx-field-label">
-												Tipo Persona
-												<span class="text-danger" style="margin-left:1%">*</span>
-											</div>
+											<div class="dx-field-label">Tipo de persona<span class="text-danger" style="margin-left: 5px">*</span></div>
 											<div class="dx-field-value">
 												<div data-hgi-combo="txtTercero_Tipo_Persona"></div>
 											</div>
 										</div>
+
 										<div class="dx-field">
-											<div class="dx-field-label">Segundo Apellido</div>
+											<div class="dx-field-label">Segundo apellido</div>
 											<div class="dx-field-value">
 												<div id="txtTercero_SApellido"></div>
 											</div>
 										</div>
+
 										<div class="dx-field">
-											<div class="dx-field-label">Segundo Nombre</div>
+											<div class="dx-field-label">Segundo nombre</div>
 											<div class="dx-field-value">
 												<div id="txtTercero_SNombre"></div>
 											</div>
 										</div>
 
-
 										<div class="dx-field">
-											<div class="dx-field-label">Fecha Ingreso</div>
+											<div class="dx-field-label">Fecha de ingreso</div>
 											<div class="dx-field-value">
 												<div id="txtTercero_FechaIng"></div>
 											</div>
@@ -265,9 +226,8 @@
 											</div>
 										</div>
 
-
 										<div class="dx-field">
-											<div class="dx-field-label">Teléfono<span class="text-danger" style="margin-left:1%">*</span></div>
+											<div class="dx-field-label">Teléfono<span class="text-danger" style="margin-left: 5px">*</span></div>
 											<div class="dx-field-value">
 												<div class="row">
 													<div class="col-md-4">
@@ -275,7 +235,6 @@
 													</div>
 													<div class="col-md-8">
 														<div class="dx-field">
-
 															<div class="dx-field-label">Fax</div>
 															<div class="dx-field-value">
 																<div id="txtTercero_Fax"></div>
@@ -285,43 +244,46 @@
 												</div>
 											</div>
 										</div>
-										<div class="dx-field">
-											<div class="dx-field-label">Página Web</div>
+										
+                                        <div class="dx-field">
+											<div class="dx-field-label">Sitio web</div>
 											<div class="dx-field-value">
 												<div id="txtTercero_Web"></div>
 											</div>
 										</div>
+
 										<br />
-										<div style="margin-bottom: 10px;" ng-show="Edicion>=1">
-											<label class="font-weight-semibold">Condiciones Comerciales</label>
-											<div class="dropdown-divider mb-2"></div>
+
+										<div ng-show="Edicion>=1">
+											<label class="font-weight-semibold">Condiciones comerciales</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
 											<div class="dx-field">
-												<div class="dx-field-label">Descuento</div>
+												<div class="dx-field-label" title="Porcentaje de descuento (porcentual) permanente que se le van a realizar a las transacciones relacionadas con el Tercero.">Descuento</div>
 												<div class="dx-field-value">
 													<div id="txtTercero_Descuento"></div>
 												</div>
 											</div>
+
 											<div class="dx-field">
-												<div class="dx-field-label">% Documento Auxiliar</div>
+												<div class="dx-field-label">Porcentaje documento auxiliar</div>
 												<div class="dx-field-value">
 													<div id="txtTercero_DocumentoAuxiliar"></div>
 												</div>
 											</div>
 										</div>
+
 										<div class="dx-field">
-											<div class="dx-field-label">
-												Código Postal
-												<span class="text-danger" style="margin-left:1%">*</span>
-											</div>
+											<div class="dx-field-label">Código postal<span class="text-danger" style="margin-left: 5px">*</span></div>
 											<div class="dx-field-value">
 												<div data-hgi-combo="txtTercero_CodigoPostalDIAN"></div>
 											</div>
-
 											<label id="lbl_Terceros_Error_Serial_Factura" style="margin:10px"></label>
 										</div>
-										<div style="margin-bottom: 10px;" ng-show="Edicion>=1">
+
+										<div ng-show="Edicion>=1">
 											<div class="dx-field">
-												<div class="dx-field-label">Dirección Alternativa</div>
+												<div class="dx-field-label">Dirección alternativa</div>
 												<div class="dx-field-value">
 													<div id="txtTercero_Direccion2"></div>
 												</div>
@@ -329,34 +291,26 @@
 										</div>
 
 										<div class="dx-field">
-											<div class="dx-field-label">
-												Estado
-												<span class="text-danger" style="margin-left:1%">*</span>
-											</div>
+											<div class="dx-field-label">Estado<span class="text-danger" style="margin-left: 5px">*</span></div>
 											<div class="dx-field-value">
 												<div data-hgi-combo="txtTercero_Estado"></div>
 											</div>
 										</div>
-										<div style="margin-bottom: 10px;" ng-show="Edicion>=1">
+
+										<div ng-show="Edicion>=1">
 											<div class="dx-field">
-												<div class="dx-field-label">
-													Causa Retiro
-													<span class="text-danger" style="margin-left:1%">*</span>
-												</div>
+												<div class="dx-field-label">Causa de retiro<span class="text-danger" style="margin-left: 5px">*</span></div>
 												<div class="dx-field-value">
 													<div data-hgi-combo="txtTercero_CausaRetiro"></div>
 												</div>
 											</div>
 
 											<div class="dx-field">
-												<div class="dx-field-label">
-													Fecha Retiro
-												</div>
+												<div class="dx-field-label">Fecha de retiro</div>
 												<div class="dx-field-value">
 													<div id="txtTercero_FechaRetiro"></div>
 												</div>
 											</div>
-
 
 											<!--<div class="dx-field">
 												<div id="txtTercero_Marcado"></div>
@@ -366,7 +320,6 @@
 												<div id="txtTercero_ActualizaNombre"></div>
 											</div>-->
 										</div>
-
 									</div>
 
 									<!--<div ng-class="(Edicion>=1)?'col-md-5':'col-md-6', " margin-bottom 160px; float right;">
@@ -402,27 +355,22 @@
 											<div id="txtTercero_DireccionHabeasData"></div>
 										</div>
 									</div>-->
-
 								</div>
 							</div>
 
 							<!--terceros-->
 							<div class="tab-pane" id="tabs_tercero_content_Tributaria">
-
 								<div class="row">
-
 									<div class="col-md-6">
+                                        <label class="font-weight-semibold">Responsabilidades</label>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
 										<div class="dx-field">
-											<div class="dx-field-label">
-												Régimen Ventas
-												<span class="text-danger" style="margin-left:1%">*</span>
-											</div>
+											<div class="dx-field-label">Régimen de ventas<span class="text-danger" style="margin-left: 5px">*</span></div>
 											<div class="dx-field-value">
 												<div data-hgi-combo="txtTercero_Regimen_Ventas"></div>
 											</div>
-											<br />
-											<br />
+
 											<!--<div style="margin-bottom: 10px;" ng-show="Edicion>=1">
 												<div class="dx-field">
 													<br />
@@ -434,68 +382,73 @@
 											</div>-->
 										</div>
 
-										<br />
-										<div id="txtTercero_Resp05"></div>
-										<br />
-										<div id="txtTercero_Resp07"></div>
-										<br />
-										<div id="txtTercero_Resp09"></div>
-										<br />
-										<div id="txtTercero_Resp13"></div>
-										<br />
-										<div id="txtTercero_Resp15"></div>
-										<br />
-										<div id="txtTercero_Resp35"></div>
-										<br />
-										<br />
+										<div class="dx-field">
+										    <div id="txtTercero_Resp05"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div id="txtTercero_Resp07"></div>
+                                        </div>
+										
+                                        <div class="dx-field">
+                                            <div id="txtTercero_Resp09"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div id="txtTercero_Resp13"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div id="txtTercero_Resp15"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div id="txtTercero_Resp35"></div>
+                                        </div>
 									</div>
 
 									<div class="col-md-6">
+                                        <label class="font-weight-semibold">Otros</label>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
-										<div style="margin-bottom: 10px;">
-											<label>Otros</label>
-											<hr style="margin: 5px !important;" />
-											<div id="txtTercero_RetenedorIca"></div>
-											<br />
-											<div ng-show="Edicion>=1">
-												<div id="txtTercero_NoManejaBaseReteIva"></div>
-												<br />
-												<div id="txtTercero_NoManejaBaseReteFte"></div>
-												<br />
-												<div id="txtTercero_ContratoEstabilidadJuridica"></div>
-											</div>
+                                        <div class="dx-field">
+                                            <div id="txtTercero_RetenedorIca"></div>
+                                        </div>
+                                        
+                                        <div ng-show="Edicion>=1">
+                                            <div class="dx-field">
+                                                <div id="txtTercero_NoManejaBaseReteIva"></div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div id="txtTercero_NoManejaBaseReteFte"></div>
+                                            </div>
+											
+                                            <div class="dx-field">
+                                                <div id="txtTercero_ContratoEstabilidadJuridica"></div>
+                                            </div>
 										</div>
 
 										<div class="dx-field">
-											<div class="dx-field-label">
-												Actividad Económica
-												<span class="text-danger" style="margin-left:1%">*</span>
-											</div>
+											<div class="dx-field-label">Actividad económica<span class="text-danger" style="margin-left: 5px">*</span></div>
 											<div class="dx-field-value">
 												<div data-hgi-combo="txtTercero_Actividad_Economica"></div>
 											</div>
 										</div>
-
 									</div>
-
-
 								</div>
-
 							</div>
 
 							<!--Parametros-->
 							<div class="tab-pane p-0" id="tabs_tercero_content_Parametros">
-								<center>
-									<div class="row">
-										<div class="col-md-12">
-											<br />
-											<br />
-											<center><p><b>Observaciones</b></p></center>
-											<div style="height:200px; width:500px;" id="TxtTerceros_Observaciones"></div>
-										</div>
+								<div class="row">
+									<div class="col-md-6">
+                                        <label class="font-weight-semibold">Observaciones</label>
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
+										<div id="TxtTerceros_Observaciones" style="height:150px;"></div>
 									</div>
-								</center>
+								</div>
 							</div>
 
 							<!--Mvto-->
@@ -554,11 +507,8 @@
 
 								</div>
 							</div>
-
-
 						</div>
 						<!--Cierre de los tabs-->
-
 					</div>
 
 					<hr />
@@ -566,7 +516,7 @@
 				<!--Panel de botones-->
 				<div id="summary_Terceros"></div>
 
-				<div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+				<div class="col-md-12 text-right" style="z-index: 9;">
 					<div id="BtnCancelarTercero"></div>
 					<div id="BtnGuardarTercero"></div>
 				</div>
