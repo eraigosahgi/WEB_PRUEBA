@@ -324,13 +324,14 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 		}
 	});
 
-	//Botoón cancelar
+	//Botón cancelar
 	$("#BtnCancelarCalendario").dxButton({
 		tabIndex: 23101526,
 		icon: "close",
 		text: "Cerrar",
 		type: "normal",
 		onClick: function (e) {
+		    CalendarioIrAConsulta();
 		}
 	});
 
