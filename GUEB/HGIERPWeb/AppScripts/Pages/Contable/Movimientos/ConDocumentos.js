@@ -219,8 +219,6 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
 		$("#ConDocumento_Consulta_FechaFinal").dxDateBox({ value: new Date().toDateString() });
 	});
 
-
-
 	//Obtener lista de ConDocumentos
 	function ObtenerConDocumentos(Comprobantes, f_inicio, f_fin, ConDocumento) {
 		SrvConDocumentos.ObtenerGeneral(Comprobantes, f_inicio, f_fin, ConDocumento).then(function (ConDocumentos) {
@@ -299,7 +297,7 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
 							icon: "add", elementAttr: { title: "Nuevo" },
 							onClick: function () {
 								ConDocumentosIrAGestion();
-								$("#txt_filtro_ConDocumento_Gestion_Comprobante").focus();
+								$("#txt_lista_ConDocumento_Gestion_Comprobante").dxLookup("instance").focus();
 								Set_ConDocumento_Gestion_Comprobante("");
 								LimpiarConDocumento();
 							}
@@ -354,18 +352,16 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
 						var linkPDF;
 
 						if (Imprimir) {
-							linkPDF = '<a style="margin-top:-15px; margin-left:10px; display: inline-block; cursor:pointer;" title="Imprimir" class="icon-file-pdf" title="ver PDF"></a>';
+						    linkPDF = '<a style="margin-left:10px; cursor:pointer;" title="Imprimir" class="icon-file-pdf" title="Ver PDF"></a>';
 						}
 
 						try {
 							Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 						} catch (e) { }
 
-
 						try {
 							Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 						} catch (e) { }
-
 
 						$("<div>")
 							.append(
@@ -416,27 +412,20 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
 														id_seguridad: options.data.IdSeguridad,
 														tipo_documento: 4
 													});
-
 												}
 											});
-
 										}
-
-
 									}
 								}).removeClass("dx-button dx-button-normal dx-widget")
 						).append()
-
 							.append($(""))
 							.appendTo(container);
 					}
 				},
-
 				{
 					dataField: "IdSeguridad",
 					visible: false
 				},
-
 				{
 					caption: "Fecha",
 					dataField: "DatFecha",
@@ -444,7 +433,6 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
 					format: "yyyy-MM-dd",
 					width: '100px'
 				},
-
 				{
 					caption: "Comprobante",
 					dataField: "Comprobante",
@@ -569,33 +557,34 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
 
 });
 
-app.controller('ConDocumentosGestionController', function ConDocumentosGestionController($scope, $rootScope, $location, SrvComboTabla, SrvConDocumentos, SrvComprobantes) {
+app.controller('ConDocumentosGestionController', function ConDocumentosGestionController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvConDocumentos, SrvComprobantes) {
 
-
-
-	//******************************Duplicar Comprobante
+	// Botón Duplicar comprobante
 	$scope.ButtonOptionsDuplicarConDocumento = {
-		icon: "repeat",
+	    icon: "repeat",
+	    text: "Duplicar",
 		tabIndex: 6,
 		onClick: function (e) {
 			AbrirModalDuplicarComprobante();
 		},
 		onInitialized: function (e) {
 			setTimeout(function () {
-				$('div[data-dx-button="ButtonOptionsDuplicarConDocumento"]').prop('title', 'Duplicar Comprobante');
+				$('div[data-dx-button="ButtonOptionsDuplicarConDocumento"]').prop('title', 'Duplicar comprobante');
 			}, 1000);
 		}
 	};
 
-
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: "Comprobante .",
+    // Lista Comprobantes
+    SrvListaGenerica.ObtenerFiltro({
+		Titulo: "Comprobante",
 		Nombre: 'Duplicar_ConDocumento_Gestion_Comprobante',
-		urlapi: '/api/Comprobantes/Consultar?valida_permiso=false',
+		urlapi: '/api/Comprobantes/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 90000,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdComprobante",
+		Campo_Descripcion: "StrDescripcion",
 		//Grupo_Validacion: "ValidarGestionDuplicarConDocumento"
 	}).then(function (Datos) {
 		$scope.Duplicar_ConDocumento_Gestion_Comprobante = Datos;
@@ -604,8 +593,6 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 	$("#Duplicar_ConDocumento_Gestion_Documento").keydown(function (data) {
 
 	});
-
-
 
 	$("#BtnGuardarConDocumento_Duplicar_Comprobante").dxButton({
 		tabIndex: 90002,
@@ -616,7 +603,7 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			if (txt_hgi_Duplicar_ConDocumento_Gestion_Comprobante) {
 				if ($("#Duplicar_ConDocumento_Gestion_Documento").val()) {
 					SrvConDocumentos.DuplicarComprobante(txt_hgi_ConDocumento_Gestion_Comprobante, $("#txtConDocumentoGestion").val(), txt_hgi_Duplicar_ConDocumento_Gestion_Comprobante, $("#Duplicar_ConDocumento_Gestion_Documento").val()).then(function (data) {
-						DevExpress.ui.notify("Documento duplicado con exito", 'success', 3000);
+						DevExpress.ui.notify("Documento duplicado con éxito.", 'success', 3000);
 						$("#txtConDocumentoGestion").val(data.IntDocumento);
 						txt_hgi_ConDocumento = data.IntDocumento;
 						txt_hgi_ConDocumento_idSeguridad = data.IdSeguridad;
@@ -624,8 +611,7 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 						LlenarEncabezado_ConDocumento(data);
 						setTimeout(function () {
 							$('input[accesskey="codigo_Cuenta"]:last').focus();
-						}
-							, 500);
+						}, 500);
 
 						//Actualiza el grid de lista de documentos
 						AlmacenConDocumentosGeneral.push([{
@@ -649,7 +635,6 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 
 	});
 
-
 	$("#BtnCancelarConDocumento_Duplicar_Comprobante").dxButton({
 		tabIndex: 503,
 		icon: "close",
@@ -658,8 +643,6 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 		onClick: function (e) {
 		}
 	});
-
-
 
 	function AbrirModalDuplicarComprobante() {
 
@@ -671,23 +654,20 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 					abrirModal('modal_ConDocumento_Duplicar_Comprobante');
 					$("#txt_filtro_Duplicar_ConDocumento_Gestion_Comprobante").focus();
 				} else {
-					DevExpress.ui.notify("Para duplicar un comprobante, debe crear el encabezado del documento", 'error', 3000);
+					DevExpress.ui.notify("Para duplicar el comprobante, debe crear el encabezado del documento.", 'error', 3000);
 				}
 			} else {
-				DevExpress.ui.notify("Para duplicar un comprobante, debe crear el encabezado del documento", 'error', 3000);
+				DevExpress.ui.notify("Para duplicar el comprobante, debe crear el encabezado del documento.", 'error', 3000);
 			}
 
 		} else {
-			DevExpress.ui.notify("Para duplicar un comprobante, debe crear el encabezado del documento", 'error', 3000);
+			DevExpress.ui.notify("Para duplicar el comprobante, debe crear el encabezado del documento.", 'error', 3000);
 		}
 
 
 	}
 
 	//***************************************Duplicar Comprobante
-
-
-
 	//Eliminar ConDocumento
 	function EliminarConDocumento(IdSeguridad) {
 		SrvConDocumentos.Eliminar(IdSeguridad).then(function (data) {
@@ -758,7 +738,6 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 
 	}
 
-
 	var ValidarGestionConDocumento = "ValidarGestionConDocumento";
 	$("#summary_condocumento").dxValidationSummary({
 		validationGroup: ValidarGestionConDocumento
@@ -773,8 +752,6 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 	$('#lbltituloPagina').text("Documentos Contables");
 	$('#lblRutaPagina').text("Documentos Contables");
 
-
-
 	$("#txtConDocumentoDescripcionCredito").dxNumberBox({
 		readOnly: true,
 		value: 0,
@@ -782,6 +759,7 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			style: "text-align:right;",
 		}
 	});
+
 	$("#txtConDocumentoDescripcionDebito").dxNumberBox({
 		readOnly: true,
 		value: 0,
@@ -789,6 +767,7 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			style: "text-align:right;",
 		}
 	});
+
 	$("#txtConDocumentoDescripcionDiferencia").dxNumberBox({
 		readOnly: true,
 		value: 0,
@@ -797,28 +776,29 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 		}
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: "Comprobante",
-		Nombre: 'ConDocumento_Gestion_Comprobante',
-		urlapi: '/api/Comprobantes/Consultar?valida_permiso=false',
-		ValidarVacio: true,
-		index: 0,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Nombre_Function: "TeclaEnterConDocumentoComprobantes();",
-		Grupo_Validacion: "ValidarGestionConDocumento"
-	}
-		).then(function (Datos) {
-			$scope.ConDocumento_Gestion_Comprobante = Datos;
-			//setTimeout(function () {
-			//	if ($routeParams.IdSeguridad == undefined || $routeParams.IdSeguridad == '') {
-			//		$("#txt_filtro_ConDocumento_Gestion_Comprobante").focus();
-			//	} else {
-			//		//Se puede configurar el foco de algún control para la edición
-			//	}
-			//}, 1000);
-
-		});
+    // Comprobante
+	SrvListaGenerica.ObtenerFiltro({
+	    Titulo: "Comprobante",
+	    Nombre: 'ConDocumento_Gestion_Comprobante',
+	    urlapi: '/api/Comprobantes/ConsultarNew?valida_permiso=false',
+	    ValidarVacio: true,
+	    index: 0,
+	    LargoCodigo: 3,
+	    LargoTexto: 9,
+	    Campo_Codigo: "StrIdComprobante",
+	    Campo_Descripcion: "StrDescripcion",
+	    Nombre_Function: "TeclaEnterConDocumentoComprobantes();",
+	    Grupo_Validacion: "ValidarGestionConDocumento"
+	}).then(function (Datos) {
+	    $scope.ConDocumento_Gestion_Comprobante = Datos;
+	    //setTimeout(function () {
+	    //	if ($routeParams.IdSeguridad == undefined || $routeParams.IdSeguridad == '') {
+	    //		$("#txt_filtro_ConDocumento_Gestion_Comprobante").focus();
+	    //	} else {
+	    //		//Se puede configurar el foco de algún control para la edición
+	    //	}
+	    //}, 1000);
+	});
 
 	$("#txtConDocumentoGestion").keydown(function (data) {
 
@@ -842,32 +822,30 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 	var now = new Date().toDateString();
 
 	$("#Fecha_ConDocumento_Gestion_Comprobante").dxDateBox({
-		value: now,
-		width: '30%',
-		displayFormat: "yyyy-MM-dd",
-		tabIndex: 2,
-		inputAttr: {
-			id: "Fecha_ConDocumento_Gestion_Comprobante_cursor",
-		},
-		onValueChanged: function (data) {
-			txt_hgi_ConDocumento_fecha = new Date(data.value).toDateString();
-		},
-		onKeyDown: function (data) {
-			if (data.event.key == "Enter") {
-				$("#BtnGuardarConDocumento").focus();
-			}
-		},
+	    value: now,
+	    width: '30%',
+	    displayFormat: "yyyy-MM-dd",
+	    tabIndex: 2,
+	    inputAttr: {
+	        id: "Fecha_ConDocumento_Gestion_Comprobante_cursor",
+	    },
+	    onValueChanged: function (data) {
+	        txt_hgi_ConDocumento_fecha = new Date(data.value).toDateString();
+	    },
+	    onKeyDown: function (data) {
+	        if (data.event.key == "Enter") {
+	            $("#BtnGuardarConDocumento").focus();
+	        }
+	    },
 	}).dxValidator({
-		validationGroup: "ValidarGestionConDocumento",
-		validationRules: [
+	    validationGroup: "ValidarGestionConDocumento",
+	    validationRules: [
 		{
-			type: "required",
-			message: "La fecha es requerida para crear o actualizar el documento"
+		    type: "required",
+		    message: "La fecha es requerida para crear o actualizar el documento"
 		},
-		]
-	})
-
-
+	    ]
+	});
 
 	//Botoón guardar
 	$("#BtnGuardarConDocumento").dxButton({
@@ -1694,17 +1672,12 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 		CrearNuevoConDetalle(detalle_comprobante_en_blanco.detalles);
 	}
 
-
-
-
 	//Limpia el formulario 
 	LimpiarConDocumento = function () {
 
 		$("#BtnImprimirConDocumento").dxButton({ visible: false });
 
 		$("#BtnEliminarConDocumento").dxButton({ visible: false });
-
-		txt_hgi_ConDocumento_fecha = new Date().toDateString();
 
 		if (!EditandoDocumentoContable) {
 			txt_hgi_ConDocumento = "";
@@ -1713,9 +1686,11 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 
 		txt_hgi_ConDocumento_idSeguridad = "";
 
-		$("#lbl_ConDocumento_ultimo_ConDocumento").text("")
+		$("#lbl_ConDocumento_ultimo_ConDocumento").text("");
 
-		$("#Fecha_ConDocumento_Gestion_Comprobante").dxDateBox({ value: txt_hgi_ConDocumento_fecha });
+		txt_hgi_ConDocumento_fecha = new Date().toDateString();
+		$("#Fecha_ConDocumento_Gestion_Comprobante").dxDateBox({ value: txt_hgi_ConDocumento_fecha, disabled: false });
+
 		//Detalle condocumento
 		ConsultarConDocumentosDetalle("");
 
@@ -1729,6 +1704,7 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			},
 			value: 0
 		});
+
 		$("#txtConDocumentoDescripcionDebito").dxNumberBox({
 			format: {
 				type: "fixedPoint",
@@ -1736,6 +1712,7 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			},
 			value: 0
 		});
+
 		$("#txtConDocumentoDescripcionDiferencia").dxNumberBox({
 			format: {
 				type: "fixedPoint",
@@ -1750,11 +1727,8 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 		$("#gridConDocumentos").dxDataGrid({ disabled: false });
 	}
 
-
-
 	//Guarda Encabezado del documento
 	GuardarEncabezadoConDocumento = function () {
-
 
 		if (condocumento_maneja_consecutivo == false) {
 			txt_hgi_ConDocumento = $("#txtConDocumentoGestion").val();
@@ -1823,12 +1797,8 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 		}
 	}
 
-
 	//Guardar Detalle del documento
 	$scope.GuardarDetalleConDocumentoCtrl = function (detalle, index) {
-
-
-
 
 		if (detalle.IntCredito > 0 && detalle.IntDebito > 0) {
 			DevExpress.ui.notify("Débito y crédito contienen valores", 'error', 3000);
@@ -1901,8 +1871,6 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 
 	}
 
-
-
 	//Eliminar Detalle Documento Contable
 	function EliminarConDetalle(IdSeguridad) {
 		SrvConDocumentos.EliminarDetalle(IdSeguridad).then(function (data) {
@@ -1920,8 +1888,6 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 		});
 	}
 
-
-
 	//Actualizar Grid
 	function ActualizarGrid_DocumentoContable(index) {
 		var fLen = condocumento_detalle_pendiente.length;
@@ -1934,7 +1900,6 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			}
 		}
 	}
-
 
 	//Consultar ConDocumento
 	ConsultarConDocumento = function (Codigo) {
@@ -1953,19 +1918,18 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			LimpiarConDocumento();
 
 			$("#txtConDocumentoGestion").val(data.IntDocumento);
+			$("#lbl_ConDocumento_ultimo_ConDocumento").text(data.IntDocumento);
+
 			try {
 				ConsultarConDocumentosDetalle(data);
-
 			} catch (e) { }
 
 			try {
 				LlenarEncabezado_ConDocumento(data);
-
 			} catch (e) { }
 		});
 
 	}
-
 
 	//LLenar Encabezado ConDocumento
 	function LlenarEncabezado_ConDocumento(data) {
@@ -2016,7 +1980,6 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 			});
 		}
 
-
 		$("#Fecha_ConDocumento_Gestion_Comprobante").dxDateBox({
 			type: "date",
 			displayFormat: "yyyy-MM-dd",
@@ -2025,82 +1988,75 @@ app.controller('ConDocumentosGestionController', function ConDocumentosGestionCo
 		});
 	}
 
-
-
 	$scope.AsignarUltimoConDocumento = function () {
 		$("#txtConDocumentoGestion").val(configuracion_comprobante_condocumento.ultimo_consecutivo);
 		$("#txtConDocumentoGestion").focus();
 	}
+
 	//Tecla Enter Comprobante
 	$scope.TeclaEnterConDocumentoComprobantesCtrl = function (codigo_comprobante) {
 		//Validamos que el comprobante no este vacio para ir a buscar la configuración
-		if (codigo_comprobante != undefined && codigo_comprobante != "") {
+	    if (codigo_comprobante != undefined && codigo_comprobante != "") {
 
-			LimpiarConDocumento();
+	        LimpiarConDocumento();
 
-			SrvComprobantes.ConsultarConfiguracion(codigo_comprobante).then(function (datos) {
+	        SrvComprobantes.ConsultarConfiguracion(codigo_comprobante).then(function (datos) {
 
-				$("#lbl_ConDocumento_ultimo_ConDocumento").text(datos.ultimo_consecutivo);
-				configuracion_comprobante_condocumento.ultimo_consecutivo = datos.ultimo_consecutivo;
-				//Se valida si manesa control de consecutivo
-				condocumento_maneja_consecutivo = datos.maneja_consecutivo;
+	            $("#lbl_ConDocumento_ultimo_ConDocumento").text(datos.ultimo_consecutivo);
+	            configuracion_comprobante_condocumento.ultimo_consecutivo = datos.ultimo_consecutivo;
+	            //Se valida si manesa control de consecutivo
+	            condocumento_maneja_consecutivo = datos.maneja_consecutivo;
 
+	            configuracion_comprobante_condocumento = datos;
 
+	            ConsultarConDocumentosDetalle(detalle_en_blanco);
 
-				configuracion_comprobante_condocumento = datos;
+	            if (EditandoDocumentoContable) {
+	                try {
+	                    txt_hgi_ConDocumento = $('#txtConDocumentoGestion').val();
+	                    ConsultarConDocumento(txt_hgi_ConDocumento);
+	                    EditandoDocumentoContable = false;
+	                } catch (e) {
+	                    EditandoDocumentoContable = false;
+	                }
+	            } else {
+	                $('#txtConDocumentoGestion').val("");
+	                txt_hgi_ConDocumento = "";
 
-				ConsultarConDocumentosDetalle(detalle_en_blanco);
+	            }
 
-				if (EditandoDocumentoContable) {
-					try {
-						txt_hgi_ConDocumento = $('#txtConDocumentoGestion').val();
-						ConsultarConDocumento(txt_hgi_ConDocumento);
-						EditandoDocumentoContable = false;
-					} catch (e) {
-						EditandoDocumentoContable = false;
-					}
-				} else {
-					$('#txtConDocumentoGestion').val("");
-					txt_hgi_ConDocumento = "";
+	            ////Edición del formulario desde la lista de documentos
+	            //if (documento != "" && documento != undefined) {
+	            //	txt_hgi_ConDocumento_idSeguridad = documento.IdSeguridad;
+	            //	txt_hgi_ConDocumento = documento.IntDocumento;
 
-				}
+	            //	$("#txtConDocumentoGestion").val(documento.IntDocumento);
+	            //	try {
+	            //		ConsultarConDocumentosDetalle(documento);
+	            //	} catch (e) { }
+	            //	try {
+	            //		LlenarEncabezado_ConDocumento(documento);
+	            //	} catch (e) { }
 
+	            //	setTimeout(function () {
+	            //		//Si aun no cargo el tercero, entonces la ejecucón no fue secuencial
+	            //		if ($("#txt_filtro_Documento_Tercero").val() == "" || $("#txt_filtro_Documento_Tercero").val() == undefined) {
+	            //			//Creamos recursividad para que carge nuevamente los datos del documento.
+	            //			$scope.TeclaEnterDocumentoTransaccionesCtrl(codigo_comprobante, documento);
+	            //		}
+	            //	}, 200);
 
-				////Edición del formulario desde la lista de documentos
-				//if (documento != "" && documento != undefined) {
-				//	txt_hgi_ConDocumento_idSeguridad = documento.IdSeguridad;
-				//	txt_hgi_ConDocumento = documento.IntDocumento;
+	            //}
+	        });
 
+	        setTimeout(function () { $('#txtConDocumentoGestion').focus(); }, 1000);
+	    } else {
 
-				//	$("#txtConDocumentoGestion").val(documento.IntDocumento);
-				//	try {
-				//		ConsultarConDocumentosDetalle(documento);
-				//	} catch (e) { }
-				//	try {
-				//		LlenarEncabezado_ConDocumento(documento);
-				//	} catch (e) { }
-
-				//	setTimeout(function () {
-				//		//Si aun no cargo el tercero, entonces la ejecucón no fue secuencial
-				//		if ($("#txt_filtro_Documento_Tercero").val() == "" || $("#txt_filtro_Documento_Tercero").val() == undefined) {
-				//			//Creamos recursividad para que carge nuevamente los datos del documento.
-				//			$scope.TeclaEnterDocumentoTransaccionesCtrl(codigo_comprobante, documento);
-				//		}
-				//	}, 200);
-
-
-				//}
-
-			});
-
-
-
-			setTimeout(function () { $('#txtConDocumentoGestion').focus(); }, 1000);
-		}
-
-
+	        LimpiarConDocumento();
+	        //envia_foco_al_siguiente_campo(-1);
+	        //$("#txt_lista_ConDocumento_Gestion_Comprobante").dxLookup("instance").focus();
+	    }
 	}
-
 });
 
 

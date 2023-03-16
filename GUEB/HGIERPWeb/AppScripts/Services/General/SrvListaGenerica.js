@@ -477,8 +477,6 @@ function Set_hgi_datos_Lista(Valor, Datos_hgi, txt_hgi, nombre_hgi, txt_IdSeguri
 
 function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, Nombre_Function) {
 
-
-
 	$('#txt_lista_' + Nombre).dxLookup({
 		tabIndex: index,
 
@@ -500,7 +498,7 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 		valueExpr: codigo,
 		displayExpr: descripcion,
 		showPopupTitle: false,
-		placeholder: "Seleccione  " + titulo,
+		placeholder: "Seleccionar " + titulo,
 		//value: "Seleccionar",
 		useNativeScrolling: true,
 		cancelButtonText: "Cancelar",
@@ -531,9 +529,4 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 		},
 
 	});
-
-
-
-
-
 }

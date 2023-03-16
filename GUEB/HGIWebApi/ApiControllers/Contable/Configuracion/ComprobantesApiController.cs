@@ -1,4 +1,5 @@
-﻿using HGICtrlContable.Movimientos;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlContable.Movimientos;
 using HGICtrlGeneral;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
@@ -94,8 +95,59 @@ namespace HGIWebApi.ApiControllers.Contable.Configuracion
 			}
 		}
 
-		// GET: api/ComprobantesApi
-		[JwtAuthentication]
+        /// <summary>
+        /// Método para obtener la lista de Comprobantes con paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <param name="valida_permiso"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Comprobantes/ConsultarNew")]
+        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Comprobantes _comprobantes = new Ctrl_Comprobantes(auth);
+                var resultado = _comprobantes.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Comprobantes sin paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Comprobantes/ConsultarNew")]
+        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_Comprobantes _comprobantes = new Ctrl_Comprobantes(auth);
+                var resultado = _comprobantes.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        // GET: api/ComprobantesApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Comprobantes/ConsultarPorCodigo")]
 		public HttpResponseMessage ConsultarPorCodigo(string codigo_comprobante)

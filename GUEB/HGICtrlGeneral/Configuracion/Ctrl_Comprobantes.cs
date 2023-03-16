@@ -6,6 +6,10 @@ using System.Text;
 using System.Threading.Tasks;
 using HGIData.Modelo;
 using HGICtrlUtilidades;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using DevExtreme.AspNet.Data;
+using Newtonsoft.Json.Linq;
 
 namespace HGICtrlGeneral.Configuracion
 {
@@ -167,12 +171,53 @@ namespace HGICtrlGeneral.Configuracion
 			return datos;
 		}
 
-		/// <summary>
-		/// Obtiene datos por código
+        /// <summary>
+		/// Obtiene la lista de Comprobantes para el control de DevExpress dxLookup.
 		/// </summary>
-		/// <param name="codigo">código</param>
-		/// <returns>objeto</returns>
-		public TblComprobantes Consultar(string codigo)
+		/// <param name="loadOptions"></param>
+		/// <returns></returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                // Agregar filtro empresa
+                var internalFilter = new JArray(loadOptions.Filter);
+                JArray customFilter = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
+                JArray combinedFilter = new JArray();
+                if (loadOptions.Filter != null)
+                {
+                    combinedFilter.Add(internalFilter);
+                    combinedFilter.Add("and");
+                }
+                combinedFilter.Add(customFilter);
+                loadOptions.Filter = combinedFilter;
+
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    // Consultar datos
+                    resultado = DataSourceLoader.Load(context.TblComprobantes, loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <returns>objeto</returns>
+        public TblComprobantes Consultar(string codigo)
 		{
 			if (string.IsNullOrEmpty(codigo))
 				throw new ApplicationException("No se encontró el código.");
