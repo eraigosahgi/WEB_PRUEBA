@@ -1,4 +1,8 @@
-﻿using HGICtrlUtilidades;
+﻿using DevExpress.DataAccess.Native.Json;
+using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -129,7 +133,7 @@ namespace HGICtrlContable.Procesos
 
 
 		/// <summary>
-		/// Obtiene la lista de Ciudades.
+		/// Obtiene la lista de Grupos.
 		/// </summary>
 		/// <returns></returns>
 		public List<TblConGrupos> Consultar()
@@ -147,13 +151,42 @@ namespace HGICtrlContable.Procesos
 			}
 		}
 
-		/// <summary>
-		///  Obtiene los datos del grupo contable por empresa y código
+        /// <summary>
+		/// Obtiene la lista de Grupos para el control de DevExpress dxLookup.
 		/// </summary>
-		/// <param name="IntIdConGrupo">Código del grupo</param>
-		/// <param name="IntEmpresa">Código de la empresa</param>
+		/// <param name="loadOptions"></param>
 		/// <returns></returns>
-		public TblConGrupos Consultar(short IntIdConGrupo)
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    // Consultar datos
+                    resultado = DataSourceLoader.Load(context.TblConGrupos, loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        ///  Obtiene los datos del grupo contable por empresa y código
+        /// </summary>
+        /// <param name="IntIdConGrupo">Código del grupo</param>
+        /// <param name="IntEmpresa">Código de la empresa</param>
+        /// <returns></returns>
+        public TblConGrupos Consultar(short IntIdConGrupo)
 		{
 			try
 			{

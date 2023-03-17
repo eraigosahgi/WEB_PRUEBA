@@ -1,4 +1,5 @@
-﻿using HGICtrlContable.Procesos;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlContable.Procesos;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -77,8 +78,58 @@ namespace HGIWebApi.ApiControllers.Contable.Procesos
 			}
 		}
 
+        /// <summary>
+        /// Método para obtener la lista de Grupos con paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <param name="valida_permiso"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/GruposContables/ConsultarNew")]
+        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_GruposContables _grupos = new Ctrl_GruposContables(auth);
+                var resultado = _grupos.Obtener(loadOptions);
 
-		[JwtAuthentication]
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Grupos sin paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/GruposContables/ConsultarNew")]
+        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_GruposContables _grupos = new Ctrl_GruposContables(auth);
+                var resultado = _grupos.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/GruposContables/ConsultarPorCodigo")]
 		public HttpResponseMessage ConsultarPorCodigo(short codigo_objeto)

@@ -1,6 +1,4 @@
-﻿
-
-var columnaCierreAunalActiva = 1;
+﻿var columnaCierreAunalActiva = 1;
 var CierreAnual_idControlidCuenta = 1;
 var Datos_F4_PlanContableCierreAnual;
 var detalle_cierreanual_en_blanco = [{
@@ -15,7 +13,8 @@ var detalle_cierreanual_en_blanco = [{
 	IntVisible: 1,
 	IntGrupo: "",
 }];
-app.controller('CierreAnualGestionController', function CierreAnualGestionController($scope, $rootScope, $location, SrvComboTabla, SrvCierreAnual, SrvComprobantes) {
+
+app.controller('CierreAnualGestionController', function CierreAnualGestionController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvCierreAnual, SrvComprobantes) {
 
 	var guardando_cierreanual_en_proceso = false;
 	var CierreAnual_Indice = 2000;
@@ -29,14 +28,17 @@ app.controller('CierreAnualGestionController', function CierreAnualGestionContro
 		validationGroup: ValidarGestionCierreAnual
 	});
 
-	SrvComboTabla.ObtenerFiltro({
+    // Grupo
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Grupo",
 		Nombre: 'CierreAnualGrupo',
-		urlapi: '/api/GruposContables/Consultar?valida_permiso=false',
+		urlapi: '/api/GruposContables/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 90000,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "IntIdConGrupo",
+		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: "ValidarGestionCierreAnual",
 		Nombre_Function: "TeclaEnterCierreAnualGrupo();"
 	}).then(function (Datos) {
@@ -46,21 +48,22 @@ app.controller('CierreAnualGestionController', function CierreAnualGestionContro
 		}, 500);
 	});
 
-
 	//Tecla Enter Grupo
 	$scope.TeclaEnterCierreAnualGrupoCtrl = function (codigo_grupo) {
 		ActualizarParametrosCierreAnual(txt_hgi_CierreAnualGrupo);
 	}
 
-
-	SrvComboTabla.ObtenerFiltro({
+    // Comprobante
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Comprobante",
 		Nombre: 'CierreAnualComprobante',
-		urlapi: '/api/Comprobantes/Consultar?valida_permiso=false',
+		urlapi: '/api/Comprobantes/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 90001,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdComprobante",
+		Campo_Descripcion: "StrDescripcion",
 		Nombre_Function: "TeclaEnterCierreAnualComprobante();",
 		Grupo_Validacion: "ValidarGestionCierreAnual"
 	}).then(function (Datos) {
@@ -68,7 +71,6 @@ app.controller('CierreAnualGestionController', function CierreAnualGestionContro
 		setTimeout(function () {
 			LimpiarCierreAnual();
 		}, 500);
-
 	});
 
 	//Tecla Enter Comprobante
@@ -79,19 +81,19 @@ app.controller('CierreAnualGestionController', function CierreAnualGestionContro
 		});
 	}
 
-
+    // Documento
 	$("#txtCierreAnual_Documento").dxNumberBox({
 		tabIndex: 90002,
 		onValueChanged: function (data) {
 			txt_hgi_CierreAnual_Documento = data.value;
 		}
-
 	}).dxValidator({
 		validationGroup: ValidarGestionCierreAnual,
 		validationRules: [{
 			type: "required",
 			message: "Debe Indicar el Documento"
-		}, {
+		},
+        {
 			type: "stringLength",
 			max: 50,
 			min: 1,
@@ -99,6 +101,7 @@ app.controller('CierreAnualGestionController', function CierreAnualGestionContro
 		}]
 	});
 
+    // Fecha
 	$("#txtCierreAnual_Fecha").dxDateBox({
 		value: txt_hgi_CierreAnual_fecha,
 		dataType: "date",
@@ -111,10 +114,11 @@ app.controller('CierreAnualGestionController', function CierreAnualGestionContro
 		validationGroup: ValidarGestionCierreAnual,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar la Fecha"
+			message: "Debe indicar la Fecha"
 		}]
 	});
 
+    // Detalle
 	$("#chkCierreAnual_Detalle").dxCheckBox({
 		value: 0,
 		tabIndex: 90004,
@@ -124,34 +128,35 @@ app.controller('CierreAnualGestionController', function CierreAnualGestionContro
 		}
 	});
 
-
-	SrvComboTabla.ObtenerFiltro({
+    // Terceros
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Terceros",
 		Nombre: 'CierreAnualTercero',
-		urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
-		urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
+		urlapi: '/api/Terceros/Obtener?valida_permiso=false',
+		//urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
+		//urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
 		ValidarVacio: true,
 		index: 90005,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdTercero",
+		Campo_Descripcion: "StrNombre",
 		Grupo_Validacion: "ValidarGestionCierreAnual"
 	}).then(function (Datos) {
 		$scope.CierreAnualTercero = Datos;
-
 	});
 
-
+    // Detalle
 	$("#txtCierreAnual_Detalle").dxTextBox({
 		tabIndex: 90006,
 		onValueChanged: function (data) {
 			txt_hgi_CierreAnual_Detalle = data.value;
 		}
-
 	}).dxValidator({
 		validationGroup: ValidarGestionCierreAnual,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar el Detalle"
+			message: "Debe indicar el Detalle"
 		}, {
 			type: "stringLength",
 			max: 256,
@@ -160,9 +165,7 @@ app.controller('CierreAnualGestionController', function CierreAnualGestionContro
 		}]
 	});
 
-
-
-	//Botoón Generar
+	// Botón Generar
 	$("#BtnGenerarCierreAnual").dxButton({
 		tabIndex: 90007,
 		icon: 'save',
@@ -175,27 +178,32 @@ app.controller('CierreAnualGestionController', function CierreAnualGestionContro
 				SrvCierreAnual.CierreAnual(txt_hgi_CierreAnualGrupo, txt_hgi_CierreAnualComprobante, txt_hgi_CierreAnual_Documento, txt_hgi_CierreAnual_fecha, txt_hgi_CierreAnual_chkDetalle, txt_hgi_CierreAnualTercero, txt_hgi_CierreAnual_Detalle).then(function (result) {
 					DevExpress.ui.notify(result, 'success', 3000);
 				});
-
 			}
 		}
-
 	});
 
-
+    // Limpiar formulario gestión y grid
 	function LimpiarCierreAnual() {
 
 		try {
-
+            // Campos formulario
 			Set_CierreAnualComprobante("");
 			$("#txtCierreAnual_Documento").dxNumberBox({ value: "" });
 			$("#txtCierreAnual_Detalle").dxTextBox({ value: "" });
 			Set_CierreAnualTercero("");
+			$("#chkCierreAnual_Detalle").dxCheckBox({ value: 0 });
 
+            // Variables
 			txt_hgi_CierreAnual_Documento = "";
 			txt_hgi_CierreAnual_Detalle = "";
 			txt_hgi_CierreAnual_fecha = new Date().toDateString();
 			txt_hgi_CierreAnual_chkDetalle;
 
+            // Grid
+			var gridCierreAnual = $('#gridCierreAnual').dxDataGrid('instance');
+			gridCierreAnual.option('dataSource', []);
+			gridCierreAnual.refresh();
+			$("#gridCierreAnual").dxDataGrid({ disabled: true });
 		} catch (e) {
 
 		}
@@ -682,7 +690,6 @@ app.controller('CierreAnualGestionController', function CierreAnualGestionContro
 	}
 	];
 
-
 	//Eliminar Cierre Anual Detalle 
 	function EliminarCierreAnualDetalle(IdSeguridad) {
 		SrvCierreAnual.Eliminar(IdSeguridad).then(function (data) {
@@ -697,9 +704,6 @@ app.controller('CierreAnualGestionController', function CierreAnualGestionContro
 			$("#gridCierreAnual").dxDataGrid("instance").refresh();
 		});
 	}
-
-
-
 
 	GuardarCierreAnualDetalle = function (detalle, index) {
 		detalle.IntGrupo = txt_hgi_CierreAnualGrupo;
@@ -741,25 +745,27 @@ app.controller('CierreAnualGestionController', function CierreAnualGestionContro
 
 	}
 
-
-
+    // Cargar datos Cierre anual
 	function ActualizarParametrosCierreAnual(grupo) {
-		//Se actualizan los datos del grid
-		SrvCierreAnual.ObtenerPorGrupo(grupo).then(function (data) {
-			ConsultarCierreAnualDetalle(data.Datos);
-			setTimeout(function () {
-				$('input[accesskey="codigo_StrCInicial"]:last').focus();
-			}, 1000);
-		});
+
+        // Validar si código del grupo viene vacío
+	    if (grupo === "" || grupo === undefined || grupo === null) {
+	        LimpiarCierreAnual();
+	    } else {
+	        // Actualizar datos del grid
+	        SrvCierreAnual.ObtenerPorGrupo(grupo).then(function (data) {
+	            ConsultarCierreAnualDetalle(data.Datos);
+	            setTimeout(function () {
+	                $('input[accesskey="codigo_StrCInicial"]:last').focus();
+	            }, 1000);
+	        });
+	    }
 	}
-
 });
-
 
 function ValidarCierreAnualPlanContable(valor) {
 	Obtener_F4_PlanContableCierreAnual(valor);
 }
-
 
 app.controller('F4PlanContableCierreAnualController', function F4PlanContableCierreAnualController($scope, $rootScope, $location, SrvPlanContable) {
 
@@ -1018,7 +1024,6 @@ function AbrirModalCierreAnualDetallePlanContable(control, tipo, columnaActiva) 
 	}
 }
 
-
 //Tecla Enter Grupo
 function TeclaEnterCierreAnualGrupo() {
 	angular.element('#CierreAnualGestionController').scope().TeclaEnterCierreAnualGrupoCtrl(txt_hgi_CierreAnualGrupo);
@@ -1028,7 +1033,6 @@ function TeclaEnterCierreAnualGrupo() {
 function TeclaEnterCierreAnualComprobante() {
 	angular.element('#CierreAnualGestionController').scope().TeclaEnterCierreAnualComprobanteCtrl(txt_hgi_CierreAnualComprobante);
 }
-
 
 function cierrenanual_detalle_pendiente_Por_Actualizar(index) {
 	$("#txtcierrenanual_detalle_Boton_" + index).show();
