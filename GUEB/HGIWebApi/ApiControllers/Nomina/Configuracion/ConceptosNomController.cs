@@ -1,4 +1,5 @@
-﻿using HGICtrlNomina.Configuracion;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlNomina.Configuracion;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -186,6 +187,47 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/ConceptosNom/ConsultarNew")]
+		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+				Ctrl_Conceptos ctrl_conceptos = new Ctrl_Conceptos(auth);
+				var resultado = ctrl_conceptos.Obtener(loadOptions);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/ConceptosNom/ConsultarNew")]
+		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				Ctrl_Conceptos ctrl_conceptos = new Ctrl_Conceptos(auth);
+				var resultado = ctrl_conceptos.Obtener(loadOptions);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
 
 		#endregion
 

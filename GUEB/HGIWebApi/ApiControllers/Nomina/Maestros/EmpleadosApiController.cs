@@ -1,4 +1,5 @@
-﻿using HGICtrlNomina.Maestros;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlNomina.Maestros;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -284,7 +285,45 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 		}
 		#endregion
 
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Empleados/ConsultarNew")]
+		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
+				Ctrl_Empleados ctrl_empleados = new Ctrl_Empleados(auth);
+				var resultado = ctrl_empleados.Obtener(loadOptions);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Empleados/ConsultarNew")]
+		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				Ctrl_Empleados ctrl_empleados = new Ctrl_Empleados(auth);
+				var resultado = ctrl_empleados.Obtener(loadOptions);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
 
 		#endregion
 

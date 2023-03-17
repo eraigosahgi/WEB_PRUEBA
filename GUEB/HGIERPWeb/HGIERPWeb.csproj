@@ -282,6 +282,7 @@
     <Content Include="AppScripts\Pages\Nomina\Movimientos\LiquidacionNom.js" />
     <Content Include="AppScripts\Pages\Nomina\NominaE\DocumentosNominaElectronica.js" />
     <Content Include="AppScripts\Pages\Nomina\Novedades\Novedades.js" />
+    <Content Include="AppScripts\Pages\Nomina\Novedades\NovedadesConceptos.js" />
     <Content Include="AppScripts\Pages\Nomina\Procesos\LiquidarPeriodo.js" />
     <Content Include="AppScripts\Pages\PagosElectronicos\PagoExterno.js" />
     <Content Include="AppScripts\Pages\Utilitarios\Hgi\Registro.js" />
@@ -3439,6 +3440,8 @@
     <Content Include="Views\Pages\Nomina\Maestros\TurnosGestion.html" />
     <Content Include="Views\Pages\Nomina\Movimientos\LiquidacionNom.html" />
     <Content Include="Views\Pages\Nomina\NominaE\DocumentosNominaElectronicaConsulta.html" />
+    <Content Include="Views\Pages\Nomina\Novedades\NovedadesConceptosConsulta.html" />
+    <Content Include="Views\Pages\Nomina\Novedades\NovedadesConceptosGestion.html" />
     <Content Include="Views\Pages\Nomina\Novedades\NovedadesConsulta.html" />
     <Content Include="Views\Pages\Nomina\Novedades\NovedadesGestion.html" />
     <Content Include="Views\Pages\Nomina\Procesos\LiquidarPeriodoGestion.html" />

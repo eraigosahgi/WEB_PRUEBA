@@ -10,81 +10,36 @@ AlmacenNovedades = new DevExpress.data.ArrayStore({
 });
 
 //Controlador de Consulta de Grid
-app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $location, $routeParams, SrvNovedadesP, SrvComboTabla, SrvConceptosNom, SrvEmpleados) {
-
-
-	//Se definen titulos para la pagina y su ubicación
-	$('#lbltituloPagina').text("Captura de Novedades por " + $routeParams.Tipo);
-	$('#lblRutaPagina').text("Novedades por " + $routeParams.Tipo);
-
-	$rootScope.Empleados = ($routeParams.Tipo == "Empleados") ? true : false;
+app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $location, $routeParams, SrvNovedadesP, SrvListaGenerica, SrvComboTabla, SrvConceptosNom, SrvEmpleados) {
 
 	var Datos_Novedades_Tipo = 0;
 	var Lista_Conceptos = [];
-	var Lista_Empleados = [];
 
 	SrvConceptosNom.Obtener().then(function (response) {
 		Lista_Conceptos = response.Datos;
-	});
-
-	SrvEmpleados.Obtener().then(function (response) {
-		Lista_Empleados = response.Datos;
 	});
 
 	$scope.TeclaEnterNovedadesPorEmpleadoCtrl = function () {
 		Maestro_Novedades_Obtener();
 	}
 
-	$scope.TeclaEnterNovedadesPorConceptoCtrl = function () {
-		Maestro_Novedades_Obtener();
-	}
+	SrvListaGenerica.ObtenerFiltro({
+		Titulo: "Empleado",
+		Nombre: 'Novedades_Empleados',
+		urlapi: '/api/Empleados/ConsultarNew?valida_permiso=false',
+		Nombre_Function: "TeclaEnterNovedadesPorEmpleado();",
+		ValidarVacio: true,
+		index: 4,
+		LargoCodigo: 4,
+		LargoTexto: 8,
+		Campo_Seguridad: "IdSeguridad",
+		Campo_Codigo: "StrIdEmpleado",
+		Campo_Descripcion: "StrNombre",
+	}).then(function (Datos) {
+		$scope.TxtNovedades_Empleados = Datos;
+	});
 
-
-
-
-	//Si es novedades por empleado, entonces cargamos lista de empleados
-	if ($rootScope.Empleados) {
-		SrvComboTabla.ObtenerFiltro({
-			Titulo: "Empleado",
-			Nombre: 'Novedades_Empleados',
-			//urlapi: '/api/Terceros/Consultar?valida_permiso=false',
-			urlapi2: '/api/Empleados/Consultar?valida_permiso=false',
-			urlapi3: '/api/Empleados/ConsultarPorCodigo?codigo_Empleado=',
-			Nombre_Function: "TeclaEnterNovedadesPorEmpleado();",
-			ValidarVacio: true,
-			index: 4,
-			LargoCodigo: 4,
-			LargoTexto: 8,
-			Campo_Seguridad: "IdSeguridad",
-		}
-		).then(function (Datos) {
-			$scope.TxtNovedades_Empleados = Datos;
-		});
-	}
-	//Si es novedades por concepto, entonces cargamos lista de conceptos
-	if (!$rootScope.Empleados) {
-		SrvComboTabla.ObtenerFiltro({
-			Titulo: "Conceptos",
-			Nombre: 'Novedades_Conceptos',
-			urlapi: '/api/ConceptosNom/Consultar?valida_permiso=false',
-			Grupo_Validacion: "ValidarGestionNovedades",
-			Nombre_Function: "TeclaEnterNovedadesPorConcepto();",
-			ValidarVacio: true,
-			index: 100,
-			LargoCodigo: 3,
-			LargoTexto: 9,
-		}
-		).then(function (Datos) {
-			$scope.TxtNovedades_Conceptos = Datos;
-		});
-	}
-
-	var Novedades_tipo = [
-		{ Codigo: 0, Descripcion: 'Del Periodo', },
-		{ Codigo: 1, Descripcion: 'General', },
-
-	];
-
+	var Novedades_tipo = [{ Codigo: 0, Descripcion: 'Del Periodo', }, { Codigo: 1, Descripcion: 'General', }, ];
 
 	$("#RBNovedadesTipo").dxRadioGroup({
 		//tabIndex: opcion_permiso + 1019,
@@ -101,23 +56,22 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 
 	function Maestro_Novedades_Obtener() {
 		Novedades_Storage = [];
+		$("#gridNovedades").dxDataGrid({});
 		AlmacenNovedades = new DevExpress.data.ArrayStore({
 			key: "IdSeguridad",
-			data: Novedades_Storage
+			data: Novedades_Storage,
+			onPush: function (changes) {
+				$("#gridNovedades").dxDataGrid("instance").refresh();
+			},
 		});
 
-		if ($rootScope.Empleados) {//Consulta por empleado
-			SrvNovedadesP.ObtenerPorEmpleado(txt_hgi_Novedades_Empleados, Datos_Novedades_Tipo).then(function (response) {
-				$rootScope.consultarNovedades(response);
-			});
-		}
-		if (!$rootScope.Empleados) {//Consulta por concepto
-			SrvNovedadesP.ObtenerPorConcepto(txt_hgi_Novedades_Conceptos, Datos_Novedades_Tipo).then(function (response) {
-				$rootScope.consultarNovedades(response);
-			});
-		}
+		SrvNovedadesP.ObtenerPorEmpleado(txt_hgi_Novedades_Empleados, Datos_Novedades_Tipo).then(function (response) {
+			$rootScope.consultarNovedades(response);
+		});
 	}
-	$scope.CodigoUnidad;
+
+	$scope.CodigoNovedadE;
+
 	//Consultar Novedades
 	$rootScope.consultarNovedades = function (data) {
 
@@ -128,10 +82,12 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 		data = data.Datos;
 		Novedades = data;
 		$rootScope.cargarNovedades(Novedades);
+
 		$("#gridNovedades").dxDataGrid({
 			dataSource: {
 				store: AlmacenNovedades,
-				reshapeOnPush: true
+				reshapeOnPush: true,
+				pushAggregationTimeout: 100,
 			},
 			"export": {
 				enabled: true,
@@ -144,7 +100,7 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 			showColumnLines: true,
 			showBorders: true,
 			focusedRowEnabled: true,
-			keyExpr: "IdSeguridad",
+			key: ["IdSeguridad"],
 			filterRow: {
 				visible: true,
 				applyFilter: "auto"
@@ -153,26 +109,23 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 				visible: true
 			},
 			paging: {
-				pageSize: 10
+				pageSize: 20
 			},
 			pager: {
 				showPageSizeSelector: true,
-				allowedPageSizes: [10, 15, 20],
+				allowedPageSizes: [15, 20, 25],
 				showInfo: true
 			},
 			columnChooser: {
 				enabled: true,
 				mode: "select",
-				title: "Selector de Columnas"
+				title: "Selector de columnas"
 			},
-			onContentReady: function (e) {
-
-			},
+			onContentReady: function (e) { },
 			onToolbarPreparing: function (e) {
 				var dataGrid = e.component;
 
 				e.toolbarOptions.items.unshift({
-
 					location: "after",
 					widget: "dxButton",
 					title: "Actualizar",
@@ -182,8 +135,7 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 							Maestro_Novedades_Obtener();
 						}
 					}
-				},
-				{
+				}, {
 					location: "after",
 					widget: "dxButton",
 					visible: Agregar,
@@ -199,7 +151,7 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 			},
 			onFocusedRowChanged: function (e) {
 				try {
-					CodigoUnidadGlobal = e.row.key;
+					CodigoNovedadEGlobal = e.row.key;
 				} catch (e) {
 					$("#gridNovedades").dxDataGrid("instance").refresh();
 				}
@@ -215,17 +167,13 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 							options.cellElement.html(resultado);
 						}
 					}
-				} catch (err) {
-				}
-
+				} catch (err) { }
 			},
 			columns: [
 			{
 				caption: "Gestión",
 				width: "auto",
 				cellTemplate: function (container, options) {
-
-					//Agregar = options.data.Ingresar;
 
 					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
@@ -241,76 +189,48 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 									$rootScope.editarNovedad(data);
 								}
 							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-								elementAttr: { title: "Eliminar" },
-								onClick: function () {
-									LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.IdSeguridad + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarNovedad, options.data.IdSeguridad);
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-						.append($(""))
-						.appendTo(container);
+					).append($("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+						elementAttr: { title: "Eliminar" },
+						onClick: function () {
+							LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.IdSeguridad + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarNovedad, options.data.IdSeguridad);
+						}
+					}).removeClass("dx-button dx-button-normal dx-widget")
+					).append($("")).appendTo(container);
 				}
 			},
 			{
-				dataField: "StrConcepto",
 				caption: "Concepto",
-				dataType: "string",
-				visible: ($rootScope.Empleados) ? true : false
-			},
-			{
-				caption: "Descripción",
 				dataField: "StrConcepto",
-				visible: ($rootScope.Empleados) ? true : false,
 				lookup: {
 					dataSource: Lista_Conceptos,
 					valueExpr: "StrIdConcepto",
 					displayExpr: "StrDescripcion"
 				},
 			},
-
 			{
-				dataField: "StrEmpleado",
-				caption: "Empleado",
-				dataType: "string",
-				visible: (!$rootScope.Empleados) ? true : false
-			},
-			{
-				caption: "Nombres",
-				dataField: "StrEmpleado",
-				visible: (!$rootScope.Empleados) ? true : false,
-				lookup: {
-					dataSource: Lista_Empleados,
-					valueExpr: "StrIdEmpleado",
-					displayExpr: "StrNombre"
-				},
-			},
-			{
-				dataField: "IntContrato",
 				caption: "Contrato",
+				dataField: "IntContrato",
 				inputAttr: {
 					style: "width: 100%; text-align:right;",
 				},
 			},
 			{
-				dataField: "IntDocumento",
 				caption: "Documento",
+				dataField: "IntDocumento",
 				inputAttr: {
 					style: "width: 100%; text-align:right;",
 				},
 			},
 			{
-				dataField: "IntHoras",
 				caption: "Cantidad",
+				dataField: "IntHoras",
 				inputAttr: {
 					style: "width: 100%; text-align:right;",
 				},
 			},
 			{
-				dataField: "IntValor",
 				caption: "Valor",
+				dataField: "IntValor",
 				format: {
 					type: "fixedPoint",
 					precision: ptro_gen_IntDecimalesNom
@@ -320,21 +240,18 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 				},
 			},
 			{
-				dataField: "DatFechaInicial",
 				caption: "Fecha Inicial",
+				dataField: "DatFechaInicial",
 				dataType: "date",
 				format: "yyyy-MM-dd",
 			},
 			{
-				dataField: "DatFechaFinal",
 				caption: "Fecha Final",
+				dataField: "DatFechaFinal",
 				dataType: "date",
 				format: "yyyy-MM-dd",
-			},
-			]
+			}]
 		});
-		$("#gridNovedades").dxDataGrid("instance").refresh();
-
 	}
 
 	//Carga los Datos al array
@@ -347,69 +264,35 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 		}
 	}
 
-
-	if ($rootScope.Empleados) {
-		setTimeout(function () {
-			$('#txt_filtro_Novedades_Empleados').focus();
-		}, 500);
-	}
-
-	if (!$rootScope.Empleados) {
-		setTimeout(function () {
-			$('#txt_filtro_Novedades_Conceptos').focus();
-		}, 500);
-	}
+	setTimeout(function () {
+		$('#txt_filtro_Novedades_Empleados').focus();
+	}, 500);
 
 });
 
-
 //Controlador de gestión 
-app.controller('GestionNovedadesController', function ($scope, $rootScope, $location, SrvComboTabla, SrvNovedadesP, SrvEmpleados) {
+app.controller('GestionNovedadesController', function ($scope, $rootScope, $location, SrvListaGenerica, SrvComboTabla, SrvNovedadesP, SrvEmpleados) {
 
-
-	if ($rootScope.Empleados) {
-		SrvComboTabla.ObtenerFiltro({
-			Titulo: "Concepto",
-			Nombre: 'Novedades_Concepto',
-			urlapi: '/api/ConceptosNom/Consultar?valida_permiso=false',
-			Grupo_Validacion: "ValidarGestionNovedades",
-			Nombre_Function: "TeclaEnterNovedadesConcepto();",
-			ValidarVacio: true,
-			index: 100,
-			LargoCodigo: 3,
-			LargoTexto: 9,
-		}
-		).then(function (Datos) {
-			$scope.TxtNovedades_Concepto = Datos;
-		});
-	}
-
-	if (!$rootScope.Empleados) {
-		SrvComboTabla.ObtenerFiltro({
-			Titulo: "Empleado",
-			Nombre: 'Novedades_Empleado',
-			//urlapi: '/api/Terceros/Consultar?valida_permiso=false',
-			urlapi2: '/api/Empleados/Consultar?valida_permiso=false',
-			urlapi3: '/api/Empleados/ConsultarPorCodigo?codigo_Empleado=',
-			Nombre_Function: "TeclaEnterNovedadesEmpleado();",
-			ValidarVacio: true,
-			index: 100,
-			LargoCodigo: 4,
-			LargoTexto: 8,
-			Campo_Seguridad: "IdSeguridad",
-		}
-		).then(function (Datos) {
-			$scope.TxtNovedades_Empleado = Datos;
-		});
-	}
+	SrvListaGenerica.ObtenerFiltro({
+		Titulo: "Concepto",
+		Nombre: 'Novedades_Concepto',
+		urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
+		Grupo_Validacion: "ValidarGestionNovedades",
+		Nombre_Function: "TeclaEnterNovedadesConcepto();",
+		ValidarVacio: true,
+		index: 100,
+		LargoCodigo: 3,
+		LargoTexto: 9,
+		Campo_Codigo: "StrIdConcepto",
+		Campo_Descripcion: "StrDescripcion",
+	}).then(function (Datos) {
+		$scope.TxtNovedades_Concepto = Datos;
+	});
 
 	var Proceso = "Nuevo";
 
 	var ValidarGestionNovedades = "ValidarGestionNovedades";
-	$("#summary_Novedades").dxValidationSummary(
-	{
-		validationGroup: ValidarGestionNovedades
-	});
+	$("#summary_Novedades").dxValidationSummary({ validationGroup: ValidarGestionNovedades });
 
 	$("#txtNovedades_Contrato").dxNumberBox({
 		tabIndex: 101,
@@ -466,7 +349,7 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 
 	$("#txtNovedades_Valor").dxNumberBox({
 		tabIndex: 104,
-		value:0,
+		value: 0,
 		format: {
 			type: "fixedPoint",
 			precision: ptro_gen_IntDecimalesNom
@@ -513,13 +396,11 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 				Nuevo = $rootScope.convertir_novedades_a_formulario(data.Datos[0]);
 				$rootScope.CargarNovedad(Nuevo);
 				FocoRegistro(Nuevo.IdSeguridad);
-				$("#gridNovedades").dxDataGrid("instance").refresh();
-				$("#gridNovedades").dxDataGrid("instance").focus();
 
 				NovedadesIrAConsulta();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 			}, function (response) {
-				$('#txtStrIdProducto').focus();
+				//$('#txtStrIdProducto').focus();
 			});
 		}
 		//Editar
@@ -539,8 +420,7 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 
 				limpiarNovedad();
 				FocoRegistro(Registro.IdSeguridad);
-				$("#gridNovedades").dxDataGrid("instance").refresh();
-				$("#gridNovedades").dxDataGrid("instance").focus();
+
 				NovedadesIrAConsulta();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 			}, function (response) {
@@ -550,56 +430,32 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 
 	}
 
-
 	function FocoRegistro(registro) {
 		setTimeout(function () {
 			$("#gridNovedades").dxDataGrid({ focusedRowKey: registro });
 		}, 500);
 	}
 
-
-
 	//Nuevo
 	$rootScope.nuevaNovedad = function () {
 		limpiarNovedad();
 		Proceso = "Nuevo";
-		if ($rootScope.Empleados) {
-			setTimeout(function () {
-				$('#txt_filtro_Novedades_Concepto').focus();
-			}, 500);
-		}
-
-		if (!$rootScope.Empleados) {
-			setTimeout(function () {
-				$('#txt_filtro_Novedades_Empleado').focus();
-			}, 500);
-		}
+		setTimeout(function () {
+			$('#txt_filtro_Novedades_Concepto').focus();
+		}, 500);
 	}
 
 	//Editar
 	$rootScope.editarNovedad = function (data) {
 		Proceso = "Editar";
 
-		//Se debe validar si es empleado o concepto
-		if ($rootScope.Empleados) {
-			try {
-				Set_Novedades_Concepto(data.StrConcepto);
-			} catch (e) {
-			}
-			setTimeout(function () {
-				$('#txt_filtro_Novedades_Concepto').focus();
-			}, 500);
+		try {
+			Set_Novedades_Concepto(data.StrConcepto);
+		} catch (e) {
 		}
-
-		if (!$rootScope.Empleados) {
-			try {
-				Set_Novedades_Empleado(data.StrEmpleado);
-			} catch (e) {
-			}
-			setTimeout(function () {
-				$('#txt_filtro_Novedades_Empleado').focus();
-			}, 500);
-		}
+		setTimeout(function () {
+			$('#txt_filtro_Novedades_Concepto').focus();
+		}, 500);
 
 		$("#txtNovedades_Contrato").dxNumberBox({ value: data.IntContrato });
 		$("#txtNovedades_Documento").dxNumberBox({ value: data.IntDocumento });
@@ -624,31 +480,25 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 			Set_Novedades_Concepto("");
 		} catch (e) {
 		}
-		try {
-			Set_Novedades_Empleado("");
-		} catch (e) {
-		}
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
 	}
 
-
 	///Convertir a Formulario
 	$rootScope.convertir_novedades_a_formulario = function (data) {
 
-		var datos =
-			{
-				IdSeguridad: data.IdSeguridad,
-				StrConcepto: data.StrConcepto,
-				StrEmpleado: data.StrEmpleado,
-				IntContrato: data.IntContrato,
-				IntDocumento: data.IntDocumento,
-				IntValor: data.IntValor,
-				IntHoras: data.IntHoras,
-				DatFechaInicial: data.DatFechaInicial,
-				DatFechaFinal: data.DatFechaFinal,
-				StrObservaciones: data.StrObservaciones
-			};
+		var datos = {
+			IdSeguridad: data.IdSeguridad,
+			StrConcepto: data.StrConcepto,
+			StrEmpleado: data.StrEmpleado,
+			IntContrato: data.IntContrato,
+			IntDocumento: data.IntDocumento,
+			IntValor: data.IntValor,
+			IntHoras: data.IntHoras,
+			DatFechaInicial: data.DatFechaInicial,
+			DatFechaFinal: data.DatFechaFinal,
+			StrObservaciones: data.StrObservaciones
+		};
 		return datos;
 	}
 
@@ -656,8 +506,8 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 	$rootScope.convertir_novedades_a_Servicio = function (data) {
 
 		var Obj = ({
-			StrEmpleado: ($rootScope.Empleados) ? txt_hgi_Novedades_Empleados : txt_hgi_Novedades_Empleado,
-			StrConcepto: ($rootScope.Empleados) ? txt_hgi_Novedades_Concepto : txt_hgi_Novedades_Conceptos,
+			StrEmpleado: txt_hgi_Novedades_Empleados,
+			StrConcepto: txt_hgi_Novedades_Concepto,
 			IntContrato: $("#txtNovedades_Contrato").dxNumberBox("instance").option().value,
 			IntDocumento: $("#txtNovedades_Documento").dxNumberBox("instance").option().value,
 			IntValor: $("#txtNovedades_Valor").dxNumberBox("instance").option().value,
@@ -677,8 +527,6 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 				type: "remove",
 				key: id
 			}]);
-
-			$("#gridNovedades").dxDataGrid("instance").refresh();
 		});
 	}
 
@@ -712,21 +560,11 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 		if (data != "") {
 			try {
 				AlmacenNovedades.push([{ type: "insert", data: data }]);
-			} catch (e) {
-
-			}
+			} catch (e) { }
 		}
 	}
 
-	$scope.TeclaEnterNovedadesEmpleadoCtrl = function () {
-		if (txt_hgi_Novedades_Empleado != undefined && txt_hgi_Novedades_Empleado != "") {
-			SrvEmpleados.ObtenerPorEmpleado(txt_hgi_Novedades_Empleado).then(function (response) {
-				$("#txtNovedades_Contrato").dxNumberBox({ value: response.Contrato });
-			});
-		}
-	}
-
-	$scope.TeclaEnterNovedadesConceptoCtrl = function () {		
+	$scope.TeclaEnterNovedadesConceptoCtrl = function () {
 		if (txt_hgi_Novedades_Empleados != undefined && txt_hgi_Novedades_Empleados != "") {
 			SrvEmpleados.ObtenerPorEmpleado(txt_hgi_Novedades_Empleados).then(function (response) {
 				$("#txtNovedades_Contrato").dxNumberBox({ value: response.Contrato });
@@ -736,18 +574,8 @@ app.controller('GestionNovedadesController', function ($scope, $rootScope, $loca
 
 });
 
-
 function TeclaEnterNovedadesPorEmpleado() {
 	angular.element('#ConsultaNovedadesController').scope().TeclaEnterNovedadesPorEmpleadoCtrl();
-}
-
-function TeclaEnterNovedadesPorConcepto() {
-	angular.element('#ConsultaNovedadesController').scope().TeclaEnterNovedadesPorConceptoCtrl();
-}
-
-
-function TeclaEnterNovedadesEmpleado() {
-	angular.element('#GestionNovedadesController').scope().TeclaEnterNovedadesEmpleadoCtrl();
 }
 
 function TeclaEnterNovedadesConcepto() {

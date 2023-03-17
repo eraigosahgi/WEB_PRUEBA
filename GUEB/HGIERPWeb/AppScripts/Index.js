@@ -505,10 +505,10 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 
 				/* NOVEDADES NÓMINA */
 			case "Novedades/Empleados":
-				PageInfo = { templateUrl: "../Pages/Nomina/Novedades/NovedadesConsulta.html", tituloPagina: "", rutaPagina: "" };
+				PageInfo = { templateUrl: "../Pages/Nomina/Novedades/NovedadesConsulta.html", tituloPagina: "Novedades Empleados", rutaPagina: "" };
 				break;
 			case "Novedades/Conceptos":
-				PageInfo = { templateUrl: "../Pages/Nomina/Novedades/NovedadesConsulta.html", tituloPagina: "", rutaPagina: "" };
+				PageInfo = { templateUrl: "../Pages/Nomina/Novedades/NovedadesConceptosConsulta.html", tituloPagina: "Novedades Conceptos", rutaPagina: "" };
 				break;
 
 				/* MAESTROS NÓMINA*/
