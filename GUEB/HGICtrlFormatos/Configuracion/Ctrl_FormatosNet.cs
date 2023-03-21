@@ -7,6 +7,7 @@ using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using HGIData.Objetos;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -212,7 +213,6 @@ namespace HGICtrlFormatos
 
 
 		#region Consultar
-
 		/// <summary>
 		/// Obtiene la lista de formatos.
 		/// </summary>
@@ -342,20 +342,75 @@ namespace HGICtrlFormatos
 			}
 		}
 
+        /// <summary>
+        /// Obtiene la lista de los Formatos por código y tipo.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="codigo"></param>
+        /// <param name="tipo"></param>
+        /// <returns></returns>
+        public LoadResult Consultar(DataSourceLoadOptions loadOptions, string codigo, string tipo)
+        {
+            try
+            {
+                // Agregar filtro
+                ////var internalFilter = new JArray(loadOptions.Filter);
+                ////JArray customFilter = new JArray(new object[] { "IntIdFormato", "=", codigo });
+                ////JArray combinedFilter = new JArray();
+                ////if (loadOptions.Filter != null)
+                ////{
+                ////    combinedFilter.Add(internalFilter);
+                ////    combinedFilter.Add("and");
+                ////}
+                ////combinedFilter.Add(customFilter);
+                ////loadOptions.Filter = combinedFilter;
 
+                var internalFilter = new JArray(loadOptions.Filter);
+                JArray customFilter = new JArray(new object[] { "IntIdFormato", "=", codigo });
+                JArray customFilterTipo = new JArray(new object[] { "IntTipo", "=", tipo });
 
-		#endregion
+                JArray combinedFilter = new JArray();
+                if (loadOptions.Filter != null)
+                {
+                    combinedFilter.Add(internalFilter);
+                    combinedFilter.Add("and");
+                }
 
+                combinedFilter.Add(customFilter);
+                combinedFilter.Add(customFilterTipo);
+                loadOptions.Filter = combinedFilter;
 
-		#region FormatoCompleto
+                //loadOptions.Select = new[] { "IntIdFormato" };
 
-		/// <summary>
-		/// Construye el reporte completo (Diseño y Datos)
-		/// </summary>
-		/// <param name="IdSeguridad"></param>
-		/// <param name="TipoDocumento"></param>
-		/// <returns></returns>
-		public XtraReport ObtenerFormato(Guid IdSeguridad, int TipoDocumento, string codigo_transaccion, int numero_documento)
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblFormatosNet, loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        #endregion
+
+        #region FormatoCompleto
+
+        /// <summary>
+        /// Construye el reporte completo (Diseño y Datos)
+        /// </summary>
+        /// <param name="IdSeguridad"></param>
+        /// <param name="TipoDocumento"></param>
+        /// <returns></returns>
+        public XtraReport ObtenerFormato(Guid IdSeguridad, int TipoDocumento, string codigo_transaccion, int numero_documento)
 		{
 			XtraReport report = new XtraReport();
 			try
@@ -488,7 +543,6 @@ namespace HGICtrlFormatos
 		}
 
 		#endregion
-
 
 		#region Formato
 

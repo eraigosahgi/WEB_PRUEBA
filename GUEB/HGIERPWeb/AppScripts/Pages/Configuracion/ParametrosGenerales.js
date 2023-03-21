@@ -14,10 +14,8 @@ AlmacenPlantillasCorreo = new DevExpress.data.ArrayStore({
     data: PlantillasCorreo_Storage
 });
 
-
 var GrupoValidarParametrosGenerales = "GrupoValidarParametrosGenerales";
 var opcion_permiso = 2310532, funcion_formulario = "Consultar";
-
 
 app.controller('ParametrosGeneralesController', function ParametrosGeneralesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvParametrosGenerales, SrvFormatosNet, SrvCorreos, SrvConceptosNom, SrvPlantillasCorreo, SrvDatosFijos) {
 
@@ -120,13 +118,15 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
     $("#tabs_parametros_Nomina").hide();
 
     //Campos Pestaña Contable
-    SrvComboTabla.ObtenerFiltro({
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'ContableIntFormatoDocumentoCon',
-        Titulo: 'Formato Docs',
-        //urlapi: '/api/FormatosNet/Consultar?codigo=*&tipo=4&valida_permiso=false',
+        Titulo: 'Formato de impresión',
+        urlapi: '/api/FormatosNet/ConsultarNew?codigo=*&tipo=4&valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IntIdFormato",
+        Campo_Descripcion: "StrNombre",
         Nombre_Function: "TeclaEnterContableIntFormatoDocumentoCon();",
     }).then(function (Datos) {
         $scope.TxtPrm_Contable_IntFormatoDocumentoCon = Datos;
@@ -1492,7 +1492,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 });
 
                 SrvFormatosNet.ConsultarSinPermiso("*", "4").then(function (data) {
-                    Actualiza_Maestro_ContableIntFormatoDocumentoCon(data);
+                    //Actualiza_Maestro_ContableIntFormatoDocumentoCon(data);
                     Bloquear_ContableIntFormatoDocumentoCon();
                     Set_ContableIntFormatoDocumentoCon(datos.IntFormatoDocumentoCon);
 

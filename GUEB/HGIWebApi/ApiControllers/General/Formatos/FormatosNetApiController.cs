@@ -41,7 +41,6 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		}
 
 		#region Consultar
-
 		// GET: api/FormatosNetApi
 		[JwtAuthentication]
 		[HttpGet]
@@ -128,7 +127,7 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		[JwtAuthentication]
         [HttpGet]
         [Route("api/FormatosNet/ConsultarTodoNew")]
-        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        public HttpResponseMessage ConsultarTodo(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
         {
             try
             {
@@ -154,7 +153,7 @@ namespace HGIWebApi.ApiControllers.General.Formatos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/FormatosNet/ConsultarTodoNew")]
-        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        public HttpResponseMessage ConsultarTodo(DataSourceLoadOptions loadOptions)
         {
             try
             {
@@ -252,9 +251,60 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 			}
 		}
 
-
-		// GET: api/FormatosNetApi
+        /// <summary>
+		/// Método para obtener la lista de Formatos con paginación.
+		/// </summary>
+		/// <returns></returns>
 		[JwtAuthentication]
+        [HttpGet]
+        [Route("api/FormatosNet/ConsultarNew")]
+        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions, int skip, int take, string codigo, string tipo, bool valida_permiso = false)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
+                var resultado = _formatosNet.Consultar(loadOptions, codigo, tipo);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+		/// Método para obtener la lista de Formatos sin paginación.
+		/// </summary>
+		/// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/FormatosNet/ConsultarNew")]
+        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions, string codigo, string tipo)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
+                var resultado = _formatosNet.Consultar(loadOptions, codigo, tipo);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        // GET: api/FormatosNetApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/FormatosNet/ConsultarPorCodigo")]
 		public HttpResponseMessage ConsultarPorCodigo(int codigo)
@@ -317,7 +367,6 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-
 
 		// GET: api/FormatosNetApi
 		[JwtAuthentication]
@@ -384,7 +433,6 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 			}
 		}
 
-
 		// GET: api/FormatosNetApi
 		[JwtAuthentication]
 		[HttpGet]
@@ -417,10 +465,7 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 			}
 		}
 
-
-
 		#endregion
-
 
 		#region Insertar
 
@@ -492,7 +537,6 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 
 		#endregion
 
-
 		#region Actualizar
 
 		// Put: api/FormatosNetApi
@@ -562,7 +606,6 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 
 		#endregion
 
-
 		#region Eliminar
 
 		// DELETE: api/FormatosNetApi
@@ -631,7 +674,6 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 		}
 
 		#endregion
-
 
 	}
 }
