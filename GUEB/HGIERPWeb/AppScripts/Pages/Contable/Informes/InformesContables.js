@@ -1,12 +1,12 @@
 ﻿
 var dataGrid_IContables;
 
-app.controller('InformesContablesController', function InformesContablesController($scope, $rootScope, $location, SrvComboTabla, SrvInformes, SrvPlantillas) {
+app.controller('InformesContablesController', function InformesContablesController($scope, $rootScope, $location, SrvListaGenerica, SrvComboTabla, SrvInformes, SrvPlantillas) {
 
 	var txt_hgi_Fecha_Desde_Informe_contable = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_contable = new Date().toDateString();
 	var txt_hgi_Informe_contable;
-	var txt_hgi_Plantilla_Filtros_IContables;
+	var txt_hgi_Plantilla_Filtros_IContables, txt_hgi_Plantilla_Guid_IContables;
 	var txt_hgi_Titulo_Informe_IContables;
 	var Ingresar, Editar, Eliminar, titulo_informe_defecto_IContables;
 	var txt_hgi_Tipo_Fecha_Informe_contable = "Periodo";
@@ -22,14 +22,16 @@ app.controller('InformesContablesController', function InformesContablesControll
 		placeholder: "Seleccione una Plantilla",
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Usuario',
+	SrvListaGenerica.ObtenerFiltro({
+		Nombre: 'Usuario_IContables',
 		Titulo: 'Usuario',
-		urlapi: '/api/Usuarios/Consultar?valida_permiso=false',
+		urlapi: '/api/Usuarios/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 1,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdUsuario",
+		Campo_Descripcion: "StrNombre",
 	}).then(function (Datos) {
 		$scope.txtPlantillaFiltros_Usuario_IContables = Datos;
 	});
@@ -49,8 +51,8 @@ app.controller('InformesContablesController', function InformesContablesControll
 		type: "default",
 		onClick: function (e) {
 			cerrarModal('modal_CopiaPlantillaFiltros_IContables');
-			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_contable, txt_hgi_Plantilla_Filtros_IContables, txt_hgi_Usuario).then(function (result) {
-				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Usuario, 'btn btn-success', 'Aceptar');
+			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_contable, txt_hgi_Plantilla_Guid_IContables, txt_hgi_Usuario_IContables).then(function (result) {
+				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + result.Usuario, 'btn btn-success', 'Aceptar');
 			});
 		}
 	});
@@ -326,6 +328,8 @@ app.controller('InformesContablesController', function InformesContablesControll
 						if (data.value != undefined) {
 							var datos_item = data.component.option('selectedItem');
 							txt_hgi_Plantilla_Filtros_IContables = datos_item.Plantilla;
+							txt_hgi_Plantilla_Guid_IContables = datos_item.IdSeguridad;
+
 							CargarPlantillaFiltros(datos_item);
 							CargarFiltrosPorInforme(datos_item);
 						} else

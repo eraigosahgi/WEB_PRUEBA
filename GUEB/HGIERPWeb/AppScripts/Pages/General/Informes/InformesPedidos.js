@@ -1,11 +1,11 @@
 ﻿var dataGrid_IPedidos;
 
-app.controller('InformesPedidosController', function InfoFiltrosrmesPedidosController($scope, $rootScope, $location, SrvComboTabla, SrvInformes, SrvEmpresas, SrvPlantillas) {
+app.controller('InformesPedidosController', function InfoFiltrosrmesPedidosController($scope, $rootScope, $location, SrvListaGenerica, SrvComboTabla, SrvInformes, SrvEmpresas, SrvPlantillas) {
 
 	var txt_hgi_Fecha_Desde_Informe_Pedidos = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_Pedidos = new Date().toDateString();
 	var txt_hgi_Informe_Pedidos;
-	var txt_hgi_Plantilla_Filtros_IPedidos;
+	var txt_hgi_Plantilla_Filtros_IPedidos, txt_hgi_Plantilla_Guid_IPedidos;
 	var txt_hgi_Titulo_Informe_IPedidos;
 	var Ingresar, Editar, Eliminar, titulo_informe_defecto_IPedidos;
 	var txt_hgi_Tipo_Fecha_Informe_Pedidos = "Periodo";
@@ -28,14 +28,16 @@ app.controller('InformesPedidosController', function InfoFiltrosrmesPedidosContr
 		placeholder: "Seleccione una Plantilla",
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Usuario',
+	SrvListaGenerica.ObtenerFiltro({
+		Nombre: 'Usuario_IPedidos',
 		Titulo: 'Usuario',
-		urlapi: '/api/Usuarios/Consultar?valida_permiso=false',
+		urlapi: '/api/Usuarios/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 1,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdUsuario",
+		Campo_Descripcion: "StrNombre",
 	}).then(function (Datos) {
 		$scope.txtPlantillaFiltros_Usuario_IPedidos = Datos;
 	});
@@ -55,8 +57,8 @@ app.controller('InformesPedidosController', function InfoFiltrosrmesPedidosContr
 		type: "default",
 		onClick: function (e) {
 			cerrarModal('modal_CopiaPlantillaFiltros_IPedidos');
-			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Pedidos, txt_hgi_Plantilla_Filtros_IPedidos, txt_hgi_Usuario).then(function (result) {
-				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Usuario, 'btn btn-success', 'Aceptar');
+			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Pedidos, txt_hgi_Plantilla_Guid_IPedidos, txt_hgi_Usuario_IPedidos).then(function (result) {
+				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + result.Usuario, 'btn btn-success', 'Aceptar');
 			});
 		}
 	});
@@ -366,8 +368,10 @@ app.controller('InformesPedidosController', function InfoFiltrosrmesPedidosContr
 						if (data.value != undefined) {
 							var datos_item = data.component.option('selectedItem');
 							txt_hgi_Plantilla_Filtros_IPedidos = datos_item.Plantilla;
+							txt_hgi_Plantilla_Guid_IPedidos = datos_item.IdSeguridad;
+
 							CargarPlantillaFiltros(datos_item);
-							CargarFiltrosPorInforme(datos_item);			
+							CargarFiltrosPorInforme(datos_item);
 						} else
 							txt_hgi_Plantilla_Filtros_IPedidos = data.component.option('selectedItem');
 					}
@@ -377,7 +381,7 @@ app.controller('InformesPedidosController', function InfoFiltrosrmesPedidosContr
 
 		function CargarFiltrosPorInforme(datos_item) {
 			if (txt_hgi_Informe_Pedidos == "23104141") {
-				
+
 				$("#ChkFiltro2_IPedidos").dxCheckBox({
 					value: datos_item.IntChk2,
 				});
@@ -460,7 +464,7 @@ app.controller('InformesPedidosController', function InfoFiltrosrmesPedidosContr
 
 			MostrarFiltros();
 
-			dataGrid_IPedidos =  $("#Informes").dxDataGrid({
+			dataGrid_IPedidos = $("#Informes").dxDataGrid({
 				height: 310,
 				dataSource: ProcesarCamposDefecto(Lista_Campos_Defecto),
 				keyExpr: "ID",

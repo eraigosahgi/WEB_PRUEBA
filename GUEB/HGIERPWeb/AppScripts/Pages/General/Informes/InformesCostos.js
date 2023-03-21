@@ -5,12 +5,12 @@ var seleccion;
 var indexSeleccionado = 0;
 var IdSeleccionado;
 
-app.controller('InformesCostosController', function InformesCostosController($scope, $rootScope, $location, SrvComboTabla, SrvInformes, SrvPlantillas) {
+app.controller('InformesCostosController', function InformesCostosController($scope, $rootScope, $location, SrvListaGenerica, SrvComboTabla, SrvInformes, SrvPlantillas) {
 
 	var txt_hgi_Fecha_Desde_Informe_Costos = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_Costos = new Date().toDateString();
 	var txt_hgi_Informe_Costos;
-	var txt_hgi_Plantilla_Filtros_ICostos;
+	var txt_hgi_Plantilla_Filtros_ICostos, txt_hgi_Plantilla_Guid_ICostos;
 	var txt_hgi_Titulo_Informe_ICostos;
 	var Ingresar, Editar, Eliminar, titulo_informe_defecto_ICostos;
 	var txt_hgi_Tipo_Fecha_Informe_Costos = "Periodo";
@@ -26,14 +26,16 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 		placeholder: "Seleccione una Plantilla",
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Usuario',
+	SrvListaGenerica.ObtenerFiltro({
+		Nombre: 'Usuario_ICostos',
 		Titulo: 'Usuario',
-		urlapi: '/api/Usuarios/Consultar?valida_permiso=false',
+		urlapi: '/api/Usuarios/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 1,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdUsuario",
+		Campo_Descripcion: "StrNombre",
 	}).then(function (Datos) {
 		$scope.txtPlantillaFiltros_Usuario_ICostos = Datos;
 	});
@@ -53,8 +55,8 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 		type: "default",
 		onClick: function (e) {
 			cerrarModal('modal_CopiaPlantillaFiltros_ICostos');
-			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Costos, txt_hgi_Plantilla_Filtros_ICostos, txt_hgi_Usuario).then(function (result) {
-				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Usuario, 'btn btn-success', 'Aceptar');
+			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Costos, txt_hgi_Plantilla_Guid_ICostos, txt_hgi_Usuario_ICostos).then(function (result) {
+				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + result.Usuario, 'btn btn-success', 'Aceptar');
 			});
 		}
 	});
@@ -327,6 +329,8 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 						if (data.value != undefined) {
 							var datos_item = data.component.option('selectedItem');
 							txt_hgi_Plantilla_Filtros_ICostos = datos_item.Plantilla;
+							txt_hgi_Plantilla_Guid_ICostos = datos_item.IdSeguridad;
+
 							CargarPlantillaFiltros(datos_item);
 							CargarFiltrosPorInforme(datos_item);
 						} else

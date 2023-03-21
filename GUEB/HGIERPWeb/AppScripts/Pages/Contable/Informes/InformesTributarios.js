@@ -1,12 +1,12 @@
 ﻿
 var dataGrid_ITributarios;
 
-app.controller('InformesTributariosController', function InformesTributariosController($scope, $rootScope, $location, SrvComboTabla, SrvInformes, SrvPlantillas) {
+app.controller('InformesTributariosController', function InformesTributariosController($scope, $rootScope, $location, SrvListaGenerica,SrvComboTabla, SrvInformes, SrvPlantillas) {
 
 	var txt_hgi_Fecha_Desde_Informe_Tributario = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_Tributario = new Date().toDateString();
 	var txt_hgi_Informe_Tributario;
-	var txt_hgi_Plantilla_Filtros_ITributarios;
+	var txt_hgi_Plantilla_Filtros_ITributarios, txt_hgi_Plantilla_Guid_ITributarios;
 	var txt_hgi_Titulo_Informe_ITributarios;
 	var Ingresar, Editar, Eliminar, titulo_informe_defecto_ITributarios;
 	var txt_hgi_Tipo_Fecha_Informe_Tributario = "Periodo";
@@ -22,14 +22,16 @@ app.controller('InformesTributariosController', function InformesTributariosCont
 		placeholder: "Seleccione una Plantilla",
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Usuario',
+	SrvListaGenerica.ObtenerFiltro({
+		Nombre: 'Usuario_ITributarios',
 		Titulo: 'Usuario',
-		urlapi: '/api/Usuarios/Consultar?valida_permiso=false',
+		urlapi: '/api/Usuarios/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 1,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdUsuario",
+		Campo_Descripcion: "StrNombre",
 	}).then(function (Datos) {
 		$scope.txtPlantillaFiltros_Usuario_ITributarios = Datos;
 	});
@@ -49,8 +51,8 @@ app.controller('InformesTributariosController', function InformesTributariosCont
 		type: "default",
 		onClick: function (e) {
 			cerrarModal('modal_CopiaPlantillaFiltros_ITributarios');
-			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Tributario, txt_hgi_Plantilla_Filtros_ITributarios, txt_hgi_Usuario).then(function (result) {
-				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Usuario, 'btn btn-success', 'Aceptar');
+			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Tributario, txt_hgi_Plantilla_Guid_ITributarios, txt_hgi_Usuario_ITributarios).then(function (result) {
+				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + result.Usuario, 'btn btn-success', 'Aceptar');
 			});
 		}
 	});
@@ -322,6 +324,8 @@ app.controller('InformesTributariosController', function InformesTributariosCont
 						if (data.value != undefined) {
 							var datos_item = data.component.option('selectedItem');
 							txt_hgi_Plantilla_Filtros_ITributarios = datos_item.Plantilla;
+							txt_hgi_Plantilla_Guid_ITributarios = datos_item.IdSeguridad;
+
 							CargarPlantillaFiltros(datos_item);
 							CargarFiltrosPorInforme(datos_item);
 						} else

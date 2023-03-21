@@ -5,12 +5,12 @@ var seleccion;
 var indexSeleccionado = 0;
 var IdSeleccionado;
 
-app.controller('InformesDocumentosController', function InformesDocumentosController($scope, $rootScope, $location, SrvComboTabla, SrvInformes, SrvPlantillas) {
+app.controller('InformesDocumentosController', function InformesDocumentosController($scope, $rootScope, $location, SrvListaGenerica, SrvComboTabla, SrvInformes, SrvPlantillas) {
 
 	var txt_hgi_Fecha_Desde_Informe_Documentos = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_Documentos = new Date().toDateString();
 	var txt_hgi_Informe_Documentos;
-	var txt_hgi_Plantilla_Filtros_IDocumentos;
+	var txt_hgi_Plantilla_Filtros_IDocumentos, txt_hgi_Plantilla_Guid_IDocumentos;
 	var txt_hgi_Titulo_Informe_IDocumentos;
 	var Ingresar, Editar, Eliminar, titulo_informe_defecto_IDocumentos;
 	var txt_hgi_Tipo_Fecha_Informe_Documentos = "Periodo";
@@ -25,14 +25,16 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		placeholder: "Seleccione una Plantilla",
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Usuario',
+	SrvListaGenerica.ObtenerFiltro({
+		Nombre: 'Usuario_IDocumentos',
 		Titulo: 'Usuario',
-		urlapi: '/api/Usuarios/Consultar?valida_permiso=false',
+		urlapi: '/api/Usuarios/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 1,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdUsuario",
+		Campo_Descripcion: "StrNombre",
 	}).then(function (Datos) {
 		$scope.txtPlantillaFiltros_Usuario_IDocumentos = Datos;
 	});
@@ -51,9 +53,9 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		text: "Copiar",
 		type: "default",
 		onClick: function (e) {
-			cerrarModal('modal_CopiaPlantillaFiltros_IDocumentos');
-			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Documentos, txt_hgi_Plantilla_Filtros_IDocumentos, txt_hgi_Usuario).then(function (result) {
-				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Usuario, 'btn btn-success', 'Aceptar');
+			cerrarModal('modal_CopiaPlantillaFiltros_IDocumentos');		
+			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Documentos, txt_hgi_Plantilla_Guid_IDocumentos, txt_hgi_Usuario_IDocumentos).then(function (result) {
+				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + result.Usuario, 'btn btn-success', 'Aceptar');
 			});
 		}
 	});
@@ -186,7 +188,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 						});
 
 					}
-				}); 
+				});
 			}
 		});
 
@@ -318,8 +320,9 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 					onValueChanged: function (data) {
 
 						if (data.value != undefined) {
-							var datos_item = data.component.option('selectedItem');
+							var datos_item = data.component.option('selectedItem');							
 							txt_hgi_Plantilla_Filtros_IDocumentos = datos_item.Plantilla;
+							txt_hgi_Plantilla_Guid_IDocumentos = datos_item.IdSeguridad;
 
 							CargarPlantillaFiltros(datos_item);
 						} else

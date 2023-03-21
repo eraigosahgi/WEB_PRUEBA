@@ -1,11 +1,11 @@
 ﻿var dataGrid_ICartera;
 
-app.controller('InformesCarteraController', function InformesCarteraController($scope, $rootScope, $location, SrvComboTabla, SrvInformes, SrvEmpresas, SrvPlantillas) {
+app.controller('InformesCarteraController', function InformesCarteraController($scope, $rootScope, $location, SrvListaGenerica, SrvComboTabla, SrvInformes, SrvEmpresas, SrvPlantillas) {
 
 	var txt_hgi_Fecha_Desde_Informe_Cartera = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_Cartera = new Date().toDateString();
 	var txt_hgi_Informe_Cartera;
-	var txt_hgi_Plantilla_Filtros_ICartera;
+	var txt_hgi_Plantilla_Filtros_ICartera, txt_hgi_Plantilla_Guid_ICartera;
 	var txt_hgi_Titulo_Informe_ICartera;
 	var Ingresar, Editar, Eliminar, titulo_informe_defecto_ICartera;
 	var txt_hgi_Tipo_Fecha_Informe_Cartera = "Periodo";
@@ -28,14 +28,16 @@ app.controller('InformesCarteraController', function InformesCarteraController($
 		placeholder: "Seleccione una Plantilla",
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Usuario',
+	SrvListaGenerica.ObtenerFiltro({
+		Nombre: 'Usuario_ICartera',
 		Titulo: 'Usuario',
-		urlapi: '/api/Usuarios/Consultar?valida_permiso=false',
+		urlapi: '/api/Usuarios/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 1,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdUsuario",
+		Campo_Descripcion: "StrNombre",
 	}).then(function (Datos) {
 		$scope.txtPlantillaFiltros_Usuario_ICartera = Datos;
 	});
@@ -55,8 +57,8 @@ app.controller('InformesCarteraController', function InformesCarteraController($
 		type: "default",
 		onClick: function (e) {
 			cerrarModal('modal_CopiaPlantillaFiltros_ICartera');
-			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Cartera, txt_hgi_Plantilla_Filtros_ICartera, txt_hgi_Usuario).then(function (result) {
-				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Usuario, 'btn btn-success', 'Aceptar');
+			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Cartera, txt_hgi_Plantilla_Guid_ICartera, txt_hgi_Usuario_ICartera).then(function (result) {
+				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + result.Usuario, 'btn btn-success', 'Aceptar');
 			});
 		}
 	});
@@ -401,6 +403,8 @@ app.controller('InformesCarteraController', function InformesCarteraController($
 						if (data.value != undefined) {
 							var datos_item = data.component.option('selectedItem');
 							txt_hgi_Plantilla_Filtros_ICartera = datos_item.Plantilla;
+							txt_hgi_Plantilla_Guid_ICartera = datos_item.IdSeguridad;
+
 							CargarPlantillaFiltros(datos_item);
 							CargarFiltrosPorInforme(datos_item);
 						} else

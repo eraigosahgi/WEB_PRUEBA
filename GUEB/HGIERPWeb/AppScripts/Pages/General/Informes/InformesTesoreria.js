@@ -1,12 +1,12 @@
 ﻿
 var dataGrid_ITesoreria;
 
-app.controller('InformesTesoreriaController', function InformesTesoreriaController($scope, $rootScope, $location, SrvComboTabla, SrvInformes, SrvEmpresas, SrvPlantillas) {
+app.controller('InformesTesoreriaController', function InformesTesoreriaController($scope, $rootScope, $location, SrvListaGenerica, SrvComboTabla, SrvInformes, SrvEmpresas, SrvPlantillas) {
 
 	var txt_hgi_Fecha_Desde_Informe_Tesoreria = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_Tesoreria = new Date().toDateString();
 	var txt_hgi_Informe_Tesoreria;
-	var txt_hgi_Plantilla_Filtros_ITesoreria;
+	var txt_hgi_Plantilla_Filtros_ITesoreria, txt_hgi_Plantilla_Guid_ITesoreria;
 	var txt_hgi_Titulo_Informe_ITesoreria;
 	var Ingresar, Editar, Eliminar, titulo_informe_defecto_ITesoreria;
 	var txt_hgi_Tipo_Fecha_Informe_Tesoreria = "Periodo";
@@ -31,14 +31,16 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 		placeholder: "Seleccione una Plantilla",
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Nombre: 'Usuario',
+	SrvListaGenerica.ObtenerFiltro({
+		Nombre: 'Usuario_ITesoreria',
 		Titulo: 'Usuario',
-		urlapi: '/api/Usuarios/Consultar?valida_permiso=false',
+		urlapi: '/api/Usuarios/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
 		index: 1,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "StrIdUsuario",
+		Campo_Descripcion: "StrNombre",
 	}).then(function (Datos) {
 		$scope.txtPlantillaFiltros_Usuario_ITesoreria = Datos;
 	});
@@ -58,8 +60,8 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 		type: "default",
 		onClick: function (e) {
 			cerrarModal('modal_CopiaPlantillaFiltros_ITesoreria');
-			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Tesoreria, txt_hgi_Plantilla_Filtros_ITesoreria, txt_hgi_Usuario).then(function (result) {
-				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Usuario, 'btn btn-success', 'Aceptar');
+			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Tesoreria, txt_hgi_Plantilla_Guid_ITesoreria, txt_hgi_Usuario_ITesoreria).then(function (result) {
+				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + result.Usuario, 'btn btn-success', 'Aceptar');
 			});
 		}
 	});
@@ -349,6 +351,8 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 						if (data.value != undefined) {
 							var datos_item = data.component.option('selectedItem');
 							txt_hgi_Plantilla_Filtros_ITesoreria = datos_item.Plantilla;
+							txt_hgi_Plantilla_Guid_ITesoreria = datos_item.IdSeguridad;
+
 							CargarPlantillaFiltros(datos_item);
 							CargarFiltrosPorInforme(datos_item);
 						} else
