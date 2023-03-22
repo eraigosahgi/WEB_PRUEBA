@@ -19,8 +19,6 @@ AlmacenNoLiquidables = new DevExpress.data.ArrayStore({
     data: NoLiquidables_Storage
 });
 
-
-
 //CAMPOS PESTAÑA GENERAL
 var
 Datos_StrIdConcepto = "",
@@ -46,10 +44,6 @@ Datos_IntRecargo = 0;
 var Datos_IntOperacion = 0;
 
 var lista_conceptos_destino = [], lista_conceptos_origen = [], lista_seleccion_destino = [], lista_seleccion_origen = [];
-
-
-
-
 
 app.controller('ConsultaConceptosNomController', function ConsultaConceptosNomController($scope, $rootScope, $location, SrvComboTabla, SrvConceptosNom, SrvEmpleados) {
 
@@ -201,7 +195,6 @@ app.controller('ConsultaConceptosNomController', function ConsultaConceptosNomCo
 						.appendTo(container);
 			    }
 			},
-
 			{
 			    dataField: "StrIdConcepto",
 			    caption: "Código",
@@ -213,7 +206,7 @@ app.controller('ConsultaConceptosNomController', function ConsultaConceptosNomCo
 			    dataType: "string"
 			},
 			{
-			    caption: "Tipo Liquida",
+			    caption: "Tipo de liquidación",
 			    dataField: "IntFormaLiquidaDescripcion",
 			    dataType: "string"
 			},
@@ -250,11 +243,9 @@ app.controller('ConsultaConceptosNomController', function ConsultaConceptosNomCo
             });
         }
     }
-
-
 });
 
-app.controller('GestionConceptosNomController', function GestionConceptosNomController($scope, $rootScope, $location, SrvComboTabla, SrvDatosFijos, SrvConceptosNom, SrvConceptosNomDIAN, SrvNoLiquidables, SrvEmpleados) {
+app.controller('GestionConceptosNomController', function GestionConceptosNomController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvConceptosNom, SrvConceptosNomDIAN, SrvNoLiquidables, SrvEmpleados) {
 
     $("#summary_ConceptosNom").dxValidationSummary({ validationGroup: GrupoValidarConceptoNomGestion });
 
@@ -283,6 +274,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
     /*** BOTONES ***/
 
     /*** PESTAÑA GENERAL ***/
+    // Código
     $("#txtConceptosNom_StrIdConcepto").dxTextBox({
         name: "txtConceptosNom_StrIdConcepto",
         accessKey: "txtConceptosNom_StrIdConcepto",
@@ -307,10 +299,11 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
             type: "stringLength",
             max: 50,
             min: 0,
-            message: "La descripción del Concepto no puede ser mayor a 50 caracteres."
+            message: "El código del Concepto no puede ser mayor a 50 caracteres."
         }]
     });
 
+    // Descripción
     $("#txtConceptosNom_StrDescripcion").dxTextBox({
         name: "txtConceptosNom_StrDescripcion",
         accessKey: "txtConceptosNom_StrDescripcion",
@@ -335,12 +328,17 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         }]
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Concepto DIAN
+     SrvListaGenerica.ObtenerFiltro({
         Nombre: 'ConceptoNomDIAN',
         Titulo: 'Concepto Nómina DIAN',
+        //urlapi: '/api/ConceptosNomDIAN/Consultar?operacion=' + txt_hgi_ConceptosNomTipoConcepto + '&valida_permiso=false',
+        urlapi: '/api/ConceptosNomDIAN/ConsultarNew?operacion=1&valida_permiso=false',
         ValidarVacio: true,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdCodigoDian",
+        Campo_Descripcion: "StrDescripcion",
         index: 253013500003,
         Nombre_Function: "TeclaEnterConceptosNomConceptoNomDIAN();",
         Grupo_Validacion: "GrupoValidarConceptoNomGestion"
@@ -348,32 +346,39 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         $scope.txtConceptosNom_StrCodigoDian = Datos;
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Tipo de liquidación
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'ConceptosNomTipoLiquida',
-        Titulo: 'Tipo Liquida',
-        urlapi: '/api/DatosFijos/ConsultarTipoLiquidacion/',
+        Titulo: 'Tipo de liquidación',
+        urlapi: '/api/DatosFijos/ConsultarTipoLiquidacionNew/',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
         index: 253013500004,
         Nombre_Function: "TeclaEnterConceptosNomTipoLiquida();",
     }).then(function (Datos) {
         $scope.txtConceptosNom_IntFormaLiquida = Datos;
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Tipo de concepto
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'ConceptosNomTipoConcepto',
-        Titulo: 'Tipo',
-        urlapi: '/api/DatosFijos/ConsultarTipoConcepto/',
+        Titulo: 'Tipo de concepto',
+        urlapi: '/api/DatosFijos/ConsultarTipoConceptoNew/',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
         index: 253013500005,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
         Nombre_Function: "TeclaEnterConceptosNomTipoConcepto();",
     }).then(function (Datos) {
         $scope.txtConceptosNom_IntTipoConcepto = Datos;
     });
 
+    // Porcentaje
     $("#txtConceptosNom_IntRecargo").dxNumberBox({
         format: "#0.## %",
         accessKey: "txtConceptosNom_IntRecargo",
@@ -387,6 +392,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         }
     });
 
+    // Valor
     $("#txtConceptosNom_IntValor").dxNumberBox({
         accessKey: "txtConceptosNom_IntValor",
         tabIndex: 253013500007,
@@ -399,6 +405,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         }
     });
 
+    // Base
     $("#txtConceptosNom_IntBase").dxNumberBox({
         accessKey: "txtConceptosNom_IntBase",
         tabIndex: 253013500008,
@@ -411,6 +418,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         }
     });
 
+    // En periodo
     $("#txtConceptosNom_IntPeriodicidad").dxNumberBox({
         accessKey: "txtConceptosNom_IntPeriodicidad",
         tabIndex: 253013500009,
@@ -423,6 +431,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         }
     });
 
+    // Estado
     $("#txtConceptosNom_IntEstado").dxCheckBox({
         text: 'Estado',
         accessKey: "txtConceptosNom_IntEstado",
@@ -442,19 +451,23 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         }
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Valor Base
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'ConceptosNomValorBase',
         Titulo: 'Valor Base',
-        urlapi: 'api/DatosFijos/ConsultarValorBaseConceptoNom',
+        urlapi: 'api/DatosFijos/ConsultarValorBaseConceptoNomNew',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
         index: 253013500011,
         Nombre_Function: "TeclaEnterConceptosNomValorBase();",
     }).then(function (Datos) {
         $scope.txtConceptosNom_IntValorBase = Datos;
     });
 
+    // Prioridad
     $("#txtConceptosNom_IntPrioridad").dxNumberBox({
         accessKey: "txtConceptosNom_IntPrioridad",
         showSpinButtons: true,
@@ -468,6 +481,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         }
     });
 
+    // Horas
     $("#txtConceptosNom_IntOperacionHoras").dxRadioGroup({
         items: datos_operaciones,
         layout: "horizontal",
@@ -485,6 +499,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         }
     });
 
+    // Resta horas bas
     $("#txtConceptosNom_IntRestaHorasBase").dxCheckBox({
         text: 'Resta horas base',
         accessKey: "txtConceptosNom_IntRestaHorasBase",
@@ -503,45 +518,55 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         }
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Periodicidad
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'ConceptosNomPeriodicidad',
         Titulo: 'Periodicidad',
-        urlapi: '/api/DatosFijos/ConsultarPeriodicidad/',
+        urlapi: '/api/DatosFijos/ConsultarPeriodicidadNew/',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
         index: 253013500015,
         Nombre_Function: "TeclaEnterConceptosNomPeriodicidad();",
     }).then(function (Datos) {
         $scope.txtConceptosNom_StrPeriodicidad = Datos;
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Grupo
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'ConceptosNomGrupoLiquidacion',
         Titulo: 'Grupo',
-        urlapi: '/api/DatosFijos/ConsultarGrupoLiquidacion/',
+        urlapi: '/api/DatosFijos/ConsultarGrupoLiquidacionNew/',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
         index: 253013500016,
         Nombre_Function: "TeclaEnterConceptosNomGrupoLiquidacion();",
     }).then(function (Datos) {
         $scope.txtConceptosNom_IntGrupo = Datos;
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Ausentismo
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'ConceptosNomAusentismo',
         Titulo: 'Ausentismo',
-        urlapi: '/api/DatosFijos/ConsultarTipoAusentismo/',
+        urlapi: '/api/DatosFijos/ConsultarTipoAusentismoNew/',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "Codigo",
+        Campo_Descripcion: "Descripcion",
         index: 253013500017,
         Nombre_Function: "TeclaEnterConceptosNomAusentismo();",
     }).then(function (Datos) {
         $scope.txtConceptosNom_IntTipoAusentismo = Datos;
     });
 
+    // 
     $("#txtConceptosNom_IntPorcentajeBase").dxNumberBox({
         format: "#0.## %",
         accessKey: "txtConceptosNom_IntPorcentajeBase",
@@ -586,10 +611,10 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
                 break;
 
             case "txtConceptosNom_StrDescripcion":
-                setTimeout(function () { $('#txt_filtro_ConceptoNomDIAN').focus(); }, intervalo_cambio);
+                setTimeout(function () { $('#txt_lista_ConceptoNomDIAN').focus(); }, intervalo_cambio);
                 break;
 
-            case "txt_filtro_ConceptoNomDIAN":
+            case "txt_lista_ConceptoNomDIAN":
                 setTimeout(function () { $('#txt_filtro_ConceptosNomTipoLiquida').focus(); }, intervalo_cambio);
                 break;
 
@@ -669,10 +694,10 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
                 break;
 
             case "txtConceptosNom_IntRestaHorasBase":
-                setTimeout(function () { $('#txt_filtro_ConceptosNomPeriodicidad').focus(); }, intervalo_cambio);
+                setTimeout(function () { $('#txt_lista_ConceptosNomPeriodicidad').focus(); }, intervalo_cambio);
                 break;
 
-            case "txt_filtro_ConceptosNomPeriodicidad":
+            case "txt_lista_ConceptosNomPeriodicidad":
                 setTimeout(function () { $('#txt_filtro_ConceptosNomGrupoLiquidacion').focus(); }, intervalo_cambio);
                 break;
 
@@ -827,18 +852,18 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         $("#txtConceptosNom_StrIdConcepto").dxTextBox({ value: data.StrIdConcepto, disabled: true });
         $("#txtConceptosNom_StrDescripcion").dxTextBox({ value: data.StrDescripcion });
         CodigoConceptoNomDIAN = data.StrCodigoDian;
-        Set_ConceptosNomTipoLiquida(data.IntFormaLiquida);
+        Set_ConceptosNomTipoLiquida(data.IntFormaLiquida == "" || data.IntFormaLiquida == undefined ? "" : data.IntFormaLiquida.toString());
         $("#txtConceptosNom_IntRecargo").dxNumberBox({ value: data.IntRecargo });
         $("#txtConceptosNom_IntValor").dxNumberBox({ value: data.IntValor });
         $("#txtConceptosNom_IntBase").dxNumberBox({ value: data.IntBase });
-        Set_ConceptosNomTipoConcepto(data.IntTipoConcepto);
+        Set_ConceptosNomTipoConcepto(data.IntTipoConcepto == "" || data.IntTipoConcepto == undefined ? "" : data.IntTipoConcepto.toString());
         $("#txtConceptosNom_IntPeriodicidad").dxNumberBox({ value: data.IntPeriodicidad });
         $("#txtConceptosNom_IntEstado").dxCheckBox({ value: data.IntEstado });
         $("#txtConceptosNom_IntPrioridad").dxNumberBox({ value: data.IntPrioridad });
         $("#txtConceptosNom_IntOperacionHoras").dxRadioGroup({ value: data.IntOperacionHoras });
         Set_ConceptosNomValorBase(data.IntValorBase);
-        Set_ConceptosNomPeriodicidad(data.StrPeriodicidad);
-        Set_ConceptosNomGrupoLiquidacion(data.IntGrupo);
+        Set_ConceptosNomPeriodicidad(data.StrPeriodicidad == "" || data.StrPeriodicidad == undefined ? "" : data.StrPeriodicidad.toString());
+        Set_ConceptosNomGrupoLiquidacion(data.IntGrupo == "" || data.IntGrupo == undefined ? "" : data.IntGrupo.toString());
         Set_ConceptosNomAusentismo(data.IntTipoAusentismo);
         $("#txtConceptosNom_IntPorcentajeBase").dxNumberBox({ value: data.IntPorcentajeBase });
         $("#txtConceptosNom_IntRestaHorasBase").dxCheckBox({ value: data.IntRestaHorasBase });
@@ -851,10 +876,6 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
             $('input[name="txtConceptosNom_StrDescripcion"]').focus();
             CambiarTabConceptos("General");
         }, 500);
-
-
-
-
     }
 
     function HabilitarCampos(tipo_liquidacion) {
@@ -1114,7 +1135,6 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
                 ClickBtnConceptosNom_RemoveAll();
             }
         });
-
     }
 
     function ClickBtnConceptosNom_AddItem() {
@@ -1135,11 +1155,9 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
             dataSource: lista_conceptos_origen
         });
 
-
         $("#gridConceptosNom_Destino").dxDataGrid({
             dataSource: lista_conceptos_destino
         });
-
     }
 
     function ClickBtnConceptosNom_AddAll() {
@@ -1155,7 +1173,6 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         $("#gridConceptosNom_Origen").dxDataGrid({
             dataSource: lista_conceptos_origen
         });
-
 
         $("#gridConceptosNom_Destino").dxDataGrid({
             dataSource: lista_conceptos_destino
@@ -1183,8 +1200,6 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         $("#gridConceptosNom_Destino").dxDataGrid({
             dataSource: lista_conceptos_destino
         });
-
-
     }
 
     function ClickBtnConceptosNom_RemoveAll() {
@@ -1207,7 +1222,6 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
     }
 
     ObtenerNoLiquidablesConceptoNom = function () {
-
 
         //CAMPOS PESTAÑA GENERAL
         $("#txtConceptosNom_StrIdConcepto").dxTextBox({ value: "", disabled: false });
@@ -1365,27 +1379,28 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 
     //Tecla enter Concepto Nom DIAN
     $scope.TeclaEnterConceptosNomConceptoNomDIANCtrl = function () {
-        TeclaEnterConceptoNom("txt_filtro_ConceptoNomDIAN");
+        TeclaEnterConceptoNom("txt_lista_ConceptoNomDIAN");
     }
 
     //Tecla enter tipo concepto
     $scope.TeclaEnterConceptosNomTipoConceptoCtrl = function (tipo) {
-        SrvConceptosNomDIAN.ObtenerSinPermiso(tipo).then(function (response) {
-            Actualiza_Maestro_ConceptoNomDIAN(response);
+        //SrvConceptosNomDIAN.ObtenerSinPermiso(tipo).then(function (response) {
+            //Actualiza_Maestro_ConceptoNomDIAN(response);
 
-            if (Proceso == "Editar")
-                Set_ConceptoNomDIAN(CodigoConceptoNomDIAN);
+            if (Proceso == "Editar") {
+                Set_ConceptoNomDIAN(CodigoConceptoNomDIAN == "" || CodigoConceptoNomDIAN == undefined ? "" : CodigoConceptoNomDIAN.toString());
+            }
 
-            if (txt_hgi_ConceptoNomDIAN != "")
+            if (txt_hgi_ConceptoNomDIAN != "") {
                 TeclaEnterConceptoNom("txt_filtro_ConceptosNomTipoConcepto");
-        });
+            }
+        //});
     }
 
     //Tecla enter Tipo Liquidación
     $scope.TeclaEnterConceptosNomTipoLiquidaCtrl = function (tipo_liquidacion) {
         if (tipo_liquidacion != "") {
             HabilitarCampos(tipo_liquidacion);
-
         }
     }
 
@@ -1396,7 +1411,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 
     //Tecla enter periodicidad
     $scope.TeclaEnterConceptosNomPeriodicidadCtrl = function () {
-        TeclaEnterConceptoNom("txt_filtro_ConceptosNomPeriodicidad");
+        TeclaEnterConceptoNom("txt_lista_ConceptosNomPeriodicidad");
     }
 
     //Tecla enter grupo
@@ -1409,9 +1424,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         TeclaEnterConceptoNom("txt_filtro_ConceptosNomAusentismo");
     }
 
-
     //Grid No Liquidables.
-
     var lista_empleados = [];
 
     SrvEmpleados.ObtenerCodigo_Descripcion().then(function (empleados) {
@@ -1419,25 +1432,20 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 
     });
 
-
     ObtenerNoLiquidables(true);
 
     function ObtenerNoLiquidables(codigo) {
         NoLiquidables_Storage = [];
 
         SrvNoLiquidables.ObtenerPorCodigo(codigo).then(function (response) {
-
-
             $("#GridConceptosNom_NoLiquidables").dxDataGrid({
                 dataSource: response,
                 editing: {
-
                     mode: "row",
                     allowUpdating: true,
                     allowAdding: true,
                     allowDeleting: true,
                     useIcons: true,
-
                     "texts": {
                         addRow: "Agregar una fila",
                         cancelAllChanges: "Descartar cambios",
@@ -1449,9 +1457,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
                         saveRowChanges: "Salvar",
                         undeleteRow: "Recuperar",
                         validationCancelChanges: "Cancelar cambios"
-
                     },
-
                 },
                 "export": {
                     enabled: true,
@@ -1483,10 +1489,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
                 },
                 // Insertar
                 onRowInserting: function (e) {
-
-
                     var ObjEmpleado = ({
-
                         StrRegimen: "*",
                         StrCargo: "*",
                         StrSucursal: "*",
@@ -1494,32 +1497,24 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
                         StrSubCCosto: "*",
                         StrEmpleado: e.data.StrEmpleado,
                         StrConcepto: Datos_StrIdConcepto,
-
-
                     });
 
                     SrvNoLiquidables.Guardar(ObjEmpleado).then(function (data) {
+                        var nuevoEmpleado = [{
+                            StrRegimen: e.data.StrRegimen,
+                            StrCargo: e.data.StrCargo,
+                            StrSucursal: e.data.StrSucursal,
+                            StrCCosto: e.data.StrCCosto,
+                            StrSubCCosto: e.data.StrSubCCosto,
+                            StrEmpleado: e.data.StrEmpleado,
+                            StrConcepto: Datos_StrIdConcepto,
 
-                        var nuevoEmpleado = [
-                    {
-                        StrRegimen: e.data.StrRegimen,
-                        StrCargo: e.data.StrCargo,
-                        StrSucursal: e.data.StrSucursal,
-                        StrCCosto: e.data.StrCCosto,
-                        StrSubCCosto: e.data.StrSubCCosto,
-                        StrEmpleado: e.data.StrEmpleado,
-                        StrConcepto: Datos_StrIdConcepto,
-
-                    }];
-
+                        }];
                     });
                 },
-
                 //Actualizar
                 onRowUpdating: function (e) {
-
                     var ObjEmpleadoActualizar = ({
-
                         StrRegimen: "*",
                         StrCargo: "*",
                         StrSucursal: "*",
@@ -1527,42 +1522,30 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
                         StrSubCCosto: "*",
                         StrEmpleado: (e.newData.StrEmpleado == undefined) ? e.oldData.StrEmpleado : e.newData.StrEmpleado,
                         StrConcepto: Datos_StrIdConcepto,
-
-
                     })
 
                     SrvNoLiquidables.Editar(e.key, ObjEmpleadoActualizar).then(function (data) {
-
                         var EmpleadoActualizado =
-
-                               {
-
-                                   StrRegimen: e.newData.StrRegime,
-                                   StrCargo: e.newData.StrCargo,
-                                   StrSucursal: e.newData.StrSucursal,
-                                   StrCCosto: e.newData.StrCCosto,
-                                   StrSubCCosto: e.newData.StrSubCCosto,
-                                   StrEmpleado: e.newData.StrEmpleado,
-                                   StrConcepto: e.newData.StrConcepto,
-                               }
-
+                            {
+                                StrRegimen: e.newData.StrRegime,
+                                StrCargo: e.newData.StrCargo,
+                                StrSucursal: e.newData.StrSucursal,
+                                StrCCosto: e.newData.StrCCosto,
+                                StrSubCCosto: e.newData.StrSubCCosto,
+                                StrEmpleado: e.newData.StrEmpleado,
+                                StrConcepto: e.newData.StrConcepto,
+                            }
                     })
                 },
-
                 //Eliminar
                 onRowRemoved: function (e) {
-
                     SrvNoLiquidables.Eliminar(e.data.IdSeguridad).then(function (Data) {
                         AlmacenNoLiquidables.push([{
                             type: "remove",
                             key: Data.IdSeguridad
-
                         }]);
-
                     })
-
                 },
-
                 onToolbarPreparing: function (e) {
                     var dataGrid = e.component;
 
@@ -1578,79 +1561,61 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
                         }
                     })
                 },
-
                 columns: [
+                    {
+                        visible: false,
+                        caption: "Regimen",
+                        dataField: "StrRegimen",
+                        dataType: "string"
+                    },
+                    {
 
+                        visible: false,
+                        caption: "Cargo",
+                        dataField: "StrCargo",
+                        dataType: "string"
 
-                         {
-                             visible: false,
-                             caption: "Regimen",
-                             dataField: "StrRegimen",
-                             dataType: "string"
-
-                         }, {
-
-                             visible: false,
-                             caption: "Cargo",
-                             dataField: "StrCargo",
-                             dataType: "string"
-
-                         }, {
-
-                             visible: false,
-                             caption: "Sucursal",
-                             dataField: "StrSucursal",
-                             dataType: "string"
-
-                         }, {
-
-                             visible: false,
-                             caption: "CCosto",
-                             dataField: "StrCCosto",
-                             dataType: "string"
-
-                         }, {
-
-                             visible: false,
-                             caption: "SubCCosto",
-                             dataField: "StrSubCCosto",
-                             dataType: "string"
-
-                         }, {
-
-                             visible: false,
-                             caption: "SubCCosto",
-                             dataField: "StrSubCCosto",
-                             dataType: "string"
-
-
-                         }, {
-
-                             caption: "Empleado",
-                             dataField: "StrEmpleado",
-                             dataType: "string",
-                             placeholder: "Seleccione un empleado",
-                             validationRules: [{ type: "required", message: 'Es requerido seleccionar el empleado.', }],
-
-                             lookup: {
-                                 dataSource: lista_empleados,
-                                 valueExpr: "Codigo",
-                                 displayExpr: "Descripcion",
-                             },
-
-
-                         }
-
+                    },
+                    {
+                        visible: false,
+                        caption: "Sucursal",
+                        dataField: "StrSucursal",
+                        dataType: "string"
+                    },
+                    {
+                        visible: false,
+                        caption: "CCosto",
+                        dataField: "StrCCosto",
+                        dataType: "string"
+                    },
+                    {
+                        visible: false,
+                        caption: "SubCCosto",
+                        dataField: "StrSubCCosto",
+                        dataType: "string"
+                    },
+                    //{
+                    //    visible: false,
+                    //    caption: "SubCCosto",
+                    //    dataField: "StrSubCCosto",
+                    //    dataType: "string"
+                    //},
+                    {
+                        caption: "Empleado",
+                        dataField: "StrEmpleado",
+                        dataType: "string",
+                        placeholder: "Seleccione un empleado",
+                        validationRules: [{ type: "required", message: 'Es requerido seleccionar el empleado.', }],
+                        lookup: {
+                            dataSource: lista_empleados,
+                            valueExpr: "Codigo",
+                            displayExpr: "Descripcion",
+                        },
+                    }
                 ]
-
             });
-
         });
-
     }
-
-
-
 });
 
 
@@ -1682,9 +1647,6 @@ function TeclaEnterConceptosNomAusentismo() {
     angular.element('#GestionConceptosNomController').scope().TeclaEnterConceptosNomAusentismoCtrl();
 }
 
-
-
-
 //Gestionar consulta y edición
 function ConceptosNomIrAConsulta() {
     $("#PnlGridConceptosNom").show();
@@ -1700,11 +1662,11 @@ var datos_operaciones = [
     {
         Codigo: 1, Descripcion: 'Suma',
     },
-{
-    Codigo: -1, Descripcion: 'Resta',
-},
-{
-    Codigo: 0, Descripcion: 'Ninguna',
-},
+    {
+        Codigo: -1, Descripcion: 'Resta',
+    },
+    {
+        Codigo: 0, Descripcion: 'Ninguna',
+    },
 ];
 

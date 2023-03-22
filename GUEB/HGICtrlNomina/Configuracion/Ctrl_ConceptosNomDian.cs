@@ -1,5 +1,9 @@
-﻿using HGIData.ControllerSql;
+﻿using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGIData.ControllerSql;
 using HGIData.Modelo;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -56,12 +60,54 @@ namespace HGICtrlNomina.Configuracion
 			}
 		}
 
-		/// <summary>
-		/// Obtiene los conceptos por código
-		/// </summary>
-		/// <param name="StrIdConcepto"></param>
-		/// <returns></returns>
-		public TblConceptosNomDIAN Consultar(Guid IdSeguridad)
+        /// <summary>
+        /// Obtiene lista de las Conceptos DIAN filtrados por operación para el control de DevExpress dxLookup.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="operacion"></param>
+        /// <returns></returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, int operacion)
+        {
+            try
+            {
+                // Agregar filtro
+                var internalFilter = new JArray(loadOptions.Filter);
+                JArray customFilter = new JArray(new object[] { "IntOperacion", "=", operacion });
+                JArray combinedFilter = new JArray();
+                if (loadOptions.Filter != null)
+                {
+                    combinedFilter.Add(internalFilter);
+                    combinedFilter.Add("and");
+                }
+                combinedFilter.Add(customFilter);
+                loadOptions.Filter = combinedFilter;
+
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    // Cargar sucursales
+                    resultado = DataSourceLoader.Load(context.TblConceptosNomDIAN, loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Obtiene los conceptos por código
+        /// </summary>
+        /// <param name="StrIdConcepto"></param>
+        /// <returns></returns>
+        public TblConceptosNomDIAN Consultar(Guid IdSeguridad)
 		{
 			try
 			{
@@ -79,8 +125,6 @@ namespace HGICtrlNomina.Configuracion
 				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
 			}
 		}
-
 		#endregion
-
 	}
 }

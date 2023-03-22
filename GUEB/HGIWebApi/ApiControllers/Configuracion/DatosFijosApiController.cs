@@ -2574,7 +2574,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/TipoTercero")]
@@ -2614,10 +2613,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-
-
-
-
 
 		/* NOMINA */
 		[JwtAuthentication]
@@ -2785,13 +2780,6 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-
-
-
-
-
-
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarTipoAusentismo")]
@@ -2826,7 +2814,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+        /// <summary>
+        /// Método para obtener lista de Tipos de Ausentismo con paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <returns></returns>
 		[JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarTipoAusentismoNew")]
+        public HttpResponseMessage ConsultarTipoAusentismo(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> _tipoAusentismo = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoAusentismo)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoAusentismo>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    _tipoAusentismo.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, _tipoAusentismo);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener lista de Tipos de Ausentismo sin paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarTipoAusentismoNew")]
+        public HttpResponseMessage ConsultarTipoAusentismo(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> _tipoAusentismo = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoAusentismo)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoAusentismo>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    _tipoAusentismo.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, _tipoAusentismo);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarGrupoLiquidacion")]
 		public HttpResponseMessage ConsultarGrupoLiquidacion()
@@ -2860,8 +2918,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
-
+        /// <summary>
+        /// Método para obtener lista de Grupos de Liquidación con paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <returns></returns>
 		[JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarGrupoLiquidacionNew")]
+        public HttpResponseMessage ConsultarGrupoLiquidacion(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> _grupoLiquidacion = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(GrupoLiquidacion)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<GrupoLiquidacion>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    _grupoLiquidacion.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, _grupoLiquidacion);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener lista de Grupos de Liquidación sin paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarGrupoLiquidacionNew")]
+        public HttpResponseMessage ConsultarGrupoLiquidacion(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> _grupoLiquidacion = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(GrupoLiquidacion)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<GrupoLiquidacion>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    _grupoLiquidacion.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, _grupoLiquidacion);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarPeriodicidad")]
 		public HttpResponseMessage ConsultarPeriodicidad()
@@ -2895,7 +3022,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+        /// <summary>
+        /// Método para obtener lista de Periodicidad con paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <returns></returns>
 		[JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarPeriodicidadNew")]
+        public HttpResponseMessage ConsultarPeriodicidad(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> _periodicidad = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(Periodicidad)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Periodicidad>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    _periodicidad.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, _periodicidad);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener lista de Periodicidad sin paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarPeriodicidadNew")]
+        public HttpResponseMessage ConsultarPeriodicidad(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> _periodicidad = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(Periodicidad)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<Periodicidad>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    _periodicidad.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, _periodicidad);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarTipoConcepto")]
 		public HttpResponseMessage ConsultarTipoConcepto()
@@ -2929,7 +3126,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+        /// <summary>
+        /// Método para obtener la lista de Tipos de Concepto con paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <returns></returns>
 		[JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarTipoConceptoNew")]
+        public HttpResponseMessage ConsultarTipoConcepto(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> tipoConcepto = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoConcepto)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoConcepto>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    tipoConcepto.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, tipoConcepto);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Tipos de Concepto sin paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarTipoConceptoNew")]
+        public HttpResponseMessage ConsultarTipoConcepto(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> tipoConcepto = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoConcepto)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoConcepto>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    tipoConcepto.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, tipoConcepto);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarTipoLiquidacion")]
 		public HttpResponseMessage ConsultarTipoLiquidacion()
@@ -2970,7 +3237,91 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+        /// <summary>
+        /// Método para obtener la lista de Tipos de Liquidación con paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <returns></returns>
 		[JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarTipoLiquidacionNew")]
+        public HttpResponseMessage ConsultarTipoLiquidacion(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> tipoLiquidacion = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoLiquidacion)))
+                {
+
+                    FieldInfo fi = value.GetType().GetField(value.ToString());
+                    AmbientValueAttribute[] ambiente = (AmbientValueAttribute[])fi.GetCustomAttributes(typeof(AmbientValueAttribute), false);
+
+                    if (ambiente[0].Value.ToString() == "publico")
+                    {
+                        string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoLiquidacion>((int)value)))).Split(',');
+                        item = new ObjDatosFijos();
+                        item.Codigo = datos_enum[0].ToString();
+                        item.Descripcion = datos_enum[1].ToString();
+                        tipoLiquidacion.Add(item);
+                    }
+                }
+
+                var resultado = Obtener(loadOptions, tipoLiquidacion);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista de Tipos de Liquidación sin paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarTipoLiquidacionNew")]
+        public HttpResponseMessage ConsultarTipoLiquidacion(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> tipoLiquidacion = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(TipoLiquidacion)))
+                {
+
+                    FieldInfo fi = value.GetType().GetField(value.ToString());
+                    AmbientValueAttribute[] ambiente = (AmbientValueAttribute[])fi.GetCustomAttributes(typeof(AmbientValueAttribute), false);
+
+                    if (ambiente[0].Value.ToString() == "publico")
+                    {
+                        string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<TipoLiquidacion>((int)value)))).Split(',');
+                        item = new ObjDatosFijos();
+                        item.Codigo = datos_enum[0].ToString();
+                        item.Descripcion = datos_enum[1].ToString();
+                        tipoLiquidacion.Add(item);
+                    }
+                }
+
+                var resultado = Obtener(loadOptions, tipoLiquidacion);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarValorBaseConceptoNom")]
 		public HttpResponseMessage ConsultarValorBaseConceptoNom()
@@ -3004,7 +3355,77 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+        /// <summary>
+        /// Método para obtener la lista Valor Base Concepto Nómina con paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <returns></returns>
 		[JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarValorBaseConceptoNomNew")]
+        public HttpResponseMessage ConsultarValorBaseConceptoNom(DataSourceLoadOptions loadOptions, int skip, int take)
+        {
+            try
+            {
+                List<ObjDatosFijos> valorBaseConceptoNom = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(ValorBaseConceptoNom)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<ValorBaseConceptoNom>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    valorBaseConceptoNom.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, valorBaseConceptoNom);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener la lista Valor Base Concepto Nómina sin paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DatosFijos/ConsultarValorBaseConceptoNomNew")]
+        public HttpResponseMessage ConsultarValorBaseConceptoNom(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                List<ObjDatosFijos> valorBaseConceptoNom = new List<ObjDatosFijos>();
+                ObjDatosFijos item = new ObjDatosFijos();
+
+                foreach (var value in Enum.GetValues(typeof(ValorBaseConceptoNom)))
+                {
+                    string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<ValorBaseConceptoNom>((int)value)))).Split(',');
+                    item = new ObjDatosFijos();
+                    item.Codigo = datos_enum[0].ToString();
+                    item.Descripcion = datos_enum[1].ToString();
+                    valorBaseConceptoNom.Add(item);
+                }
+
+                var resultado = Obtener(loadOptions, valorBaseConceptoNom);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarPlantillaCorreo")]
 		public HttpResponseMessage ConsultarPlantillaCorreo()
