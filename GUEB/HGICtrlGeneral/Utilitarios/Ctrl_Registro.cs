@@ -24,11 +24,30 @@ namespace HGICtrlGeneral.Utilitarios
 		public List<TblRegistro> Consultar()
 		{
 			var datos = (from item in context.TblRegistro
-				select item).ToList();
+						 select item).ToList();
 
 			return datos;
 		}
 
+		/// <summary>
+		/// Ejecuta los script de migraciones segun la version
+		/// </summary>
+		/// <param name="sql">SQL</param>
+		/// <returns>true o false</returns>
+		public bool EjcutarMigracion(string sql, string version)
+		{
+			try
+			{
+				context.Database.ExecuteSqlCommand(sql);
+			}
+			catch (Exception e)
+			{
+				string error = e.Message;
+				throw new ApplicationException(string.Format("Version {0} - Error {1}", version, e.Message));
+			}
+
+			return true;
+		}
 
 
 

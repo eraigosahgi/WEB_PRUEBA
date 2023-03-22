@@ -20,7 +20,6 @@ using System.Web.Configuration;
 using System.Web.Http;
 using WebApi.Jwt;
 using WebApi.Jwt.Filters;
-using static HGIDataMigraciones.Modelo.ModeloConexion;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -89,7 +88,7 @@ namespace HGIWebApi.ApiControllers
 					respuesta_licenciamiento.LicenciasRegistradas = LicenciasRegistradas;
 					respuesta_licenciamiento.InfoServidor = InfoServidor;
 
-					MigradorGenerico.ValidarCambios(respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos);
+					//MigradorGenerico.ValidarCambios(respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos);
 
 					Int32 aplicativo = Convert.ToInt32(respuesta_licenciamiento.LicenciasRegistradas[0].AplicacionCodigo);
 					int edicion = Convert.ToInt32(respuesta_licenciamiento.LicenciasRegistradas[0].EdicionAplicativo); ;
@@ -110,8 +109,8 @@ namespace HGIWebApi.ApiControllers
 
 					ModeloAutenticacion authentication = new ModeloAutenticacion(respuesta_licenciamiento.TerceroIdentificacion, respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos, aplicativo, edicion, "admin", MotorBd.Sql, true, respuesta_licenciamiento.IP);
 
-					
-					
+
+
 
 					string RutaPlataformaServicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
 
@@ -176,13 +175,16 @@ namespace HGIWebApi.ApiControllers
 			try
 			{
 				//************************	
-				if (respuesta_licenciamiento.ActualizaRegistro) {
-					MigradorGenerico.ValidarCambios(respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos);
-				}				
+				if (respuesta_licenciamiento.ActualizaRegistro)
+				{
+					ModeloAutenticacion authentication = new ModeloAutenticacion(empresa_identificacion, respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.LicenciasRegistradas.FirstOrDefault().AplicacionCodigo), respuesta_licenciamiento.LicenciasRegistradas.FirstOrDefault().EdicionAplicativo, usuario_codigo, MotorBd.Sql, true, respuesta_licenciamiento.IP);
+					HGIDataMigraciones.Migracion.ValidarCambios(authentication);
+				}
 				//************************
-				
-				AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);				
+
+				AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
+
 			}
 			catch (Exception excepcion)
 			{
