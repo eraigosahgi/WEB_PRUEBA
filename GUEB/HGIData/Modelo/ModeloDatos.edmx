@@ -5167,7 +5167,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrIRetFte" Type="varchar" MaxLength="50" />
           <Property Name="StrSucursalF" Type="varchar" MaxLength="50" />
           <Property Name="StrCCostoF" Type="varchar" MaxLength="100" />
-          <Property Name="IntPorcentaje" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntPorcentaje" Type="numeric" Precision="17" Scale="6" Nullable="false" />
           <Property Name="StrNaturaleza" Type="int" />
           <Property Name="StrCuentaPCGA" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrCuentaNIIF" Type="varchar" MaxLength="50" Nullable="false" />
@@ -15237,24 +15237,9 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySet Name="TblVotacionesDetalle" EntityType="Modelo.TblVotacionesDetalle" />
           <EntitySet Name="TblWap" EntityType="Modelo.TblWap" />
           <EntitySet Name="TblZonas" EntityType="Modelo.TblZonas" />
-          <EntitySet Name="TmpAcumulados" EntityType="Modelo.TmpAcumulados" />
-          <EntitySet Name="TmpCarteraEnvio" EntityType="Modelo.TmpCarteraEnvio" />
-          <EntitySet Name="TmPConActivos" EntityType="Modelo.TmPConActivos" />
-          <EntitySet Name="TmpConsaldo" EntityType="Modelo.TmpConsaldo" />
-          <EntitySet Name="TmpExtracto" EntityType="Modelo.TmpExtracto" />
-          <EntitySet Name="TmpInforme" EntityType="Modelo.TmpInforme" />
-          <EntitySet Name="TmpInforme1" EntityType="Modelo.TmpInforme1" />
-          <EntitySet Name="TmpInforme2" EntityType="Modelo.TmpInforme2" />
-          <EntitySet Name="TMPLiquidacionEmpleados" EntityType="Modelo.TMPLiquidacionEmpleados" />
-          <EntitySet Name="TmpMovCaja" EntityType="Modelo.TmpMovCaja" />
-          <EntitySet Name="TmpProductos" EntityType="Modelo.TmpProductos" />
-          <EntitySet Name="TmpRotacionInventario" EntityType="Modelo.TmpRotacionInventario" />
-          <EntitySet Name="TmpVacacionesMasiva" EntityType="Modelo.TmpVacacionesMasiva" />
           <EntitySet Name="cdr" EntityType="Modelo.cdr" />
           <EntitySet Name="dtproperties" EntityType="Modelo.dtproperties" />
           <EntitySet Name="QryFactor" EntityType="Modelo.QryFactor" />
-          <EntitySet Name="TmpSp_Cartera" EntityType="Modelo.TmpSp_Cartera" />
-          <EntitySet Name="TmpTemporal" EntityType="Modelo.TmpTemporal" />
           <AssociationSet Name="FK_TblActividadEco_TblTarifasCree" Association="Modelo.FK_TblActividadEco_TblTarifasCree">
             <End Role="TblTarifasCree" EntitySet="TblTarifasCree" />
             <End Role="TblActividadEco" EntitySet="TblActividadEco" />
@@ -16476,6 +16461,21 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblVinculados" EntitySet="TblVinculados" />
           </AssociationSet>
           <EntitySet Name="QrySaldoPedidos" EntityType="Modelo.QrySaldoPedidos" />
+          <EntitySet Name="TmpAcumulados" EntityType="Modelo.TmpAcumulados" />
+          <EntitySet Name="TmpCarteraEnvio" EntityType="Modelo.TmpCarteraEnvio" />
+          <EntitySet Name="TmPConActivos" EntityType="Modelo.TmPConActivos" />
+          <EntitySet Name="TmpConsaldo" EntityType="Modelo.TmpConsaldo" />
+          <EntitySet Name="TmpExtracto" EntityType="Modelo.TmpExtracto" />
+          <EntitySet Name="TmpInforme" EntityType="Modelo.TmpInforme" />
+          <EntitySet Name="TmpInforme1" EntityType="Modelo.TmpInforme1" />
+          <EntitySet Name="TmpInforme2" EntityType="Modelo.TmpInforme2" />
+          <EntitySet Name="TMPLiquidacionEmpleados" EntityType="Modelo.TMPLiquidacionEmpleados" />
+          <EntitySet Name="TmpMovCaja" EntityType="Modelo.TmpMovCaja" />
+          <EntitySet Name="TmpProductos" EntityType="Modelo.TmpProductos" />
+          <EntitySet Name="TmpRotacionInventario" EntityType="Modelo.TmpRotacionInventario" />
+          <EntitySet Name="TmpVacacionesMasiva" EntityType="Modelo.TmpVacacionesMasiva" />
+          <EntitySet Name="TmpSp_Cartera" EntityType="Modelo.TmpSp_Cartera" />
+          <EntitySet Name="TmpTemporal" EntityType="Modelo.TmpTemporal" />
           </EntityContainer>
         <ComplexType Name="Sp_Cartera_Result">
           <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
@@ -22082,7 +22082,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrIRetFte" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrSucursalF" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrCCostoF" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="IntPorcentaje" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPorcentaje" Type="Decimal" Nullable="false" Precision="17" Scale="6" />
           <Property Name="StrNaturaleza" Type="Int32" />
           <Property Name="StrCuentaPCGA" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrCuentaNIIF" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
@@ -25601,303 +25601,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblCiudades" Relationship="Modelo.FK_TblCiudades_TblZonas" FromRole="TblZonas" ToRole="TblCiudades" />
         </EntityType>
-        <EntityType Name="TmpAcumulados">
-          <Key>
-            <PropertyRef Name="StrEmpleado" />
-            <PropertyRef Name="IntContrato" />
-            <PropertyRef Name="IntAno" />
-            <PropertyRef Name="IntMes" />
-          </Key>
-          <Property Name="StrEmpleado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntContrato" Type="Int16" Nullable="false" />
-          <Property Name="IntAno" Type="Int32" Nullable="false" />
-          <Property Name="IntMes" Type="Int16" Nullable="false" />
-          <Property Name="intValor1" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="intValor2" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="intValor3" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="intValor4" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="intValor5" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="intValor6" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="intValor7" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="intValor8" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="intValor9" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="intValor10" Type="Decimal" Precision="17" Scale="5" />
-        </EntityType>
-        <EntityType Name="TmpCarteraEnvio">
-          <Key>
-            <PropertyRef Name="IntId" />
-          </Key>
-          <Property Name="IntId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="IntEmpresa" Type="Int16" />
-          <Property Name="IntTransaccion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntDocumento" Type="Int32" />
-          <Property Name="IntCuota" Type="Int16" />
-          <Property Name="IntDocRef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="DatFecha" Type="DateTime" Precision="3" />
-          <Property Name="DatVencimiento" Type="DateTime" Precision="3" />
-          <Property Name="StrTDeudor" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="StrTercero" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
-          <Property Name="StrNombre" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
-          <Property Name="StrDireccion" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
-          <Property Name="StrTelefono" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrVendedor" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntValorDocumento" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntValorTotalDocumento" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntValorSaldo" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntValorMora" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntValorPago" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntEdadDoc" Type="Int32" />
-          <Property Name="StrNovedad" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="TmPConActivos">
-          <Key>
-            <PropertyRef Name="IntEmpresa" />
-            <PropertyRef Name="StrIdActivo" />
-          </Key>
-          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
-          <Property Name="StrIdActivo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntValor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-        </EntityType>
-        <EntityType Name="TmpConsaldo">
-          <Key>
-            <PropertyRef Name="IntEmpresa" />
-            <PropertyRef Name="IntAno" />
-            <PropertyRef Name="IntPeriodo" />
-            <PropertyRef Name="StrTercero" />
-          </Key>
-          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
-          <Property Name="IntAno" Type="Int16" Nullable="false" />
-          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
-          <Property Name="StrTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntSaldo" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-        </EntityType>
-        <EntityType Name="TmpExtracto">
-          <Key>
-            <PropertyRef Name="IntId" />
-          </Key>
-          <Property Name="IntId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="IntTipoRecibo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntRecibo" Type="Int32" />
-          <Property Name="StrBanco" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDocumentoM" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDocumentoE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntExtracto" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntValor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntDiferencia" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="StrDetalle" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="DatFecha" Type="DateTime" Precision="3" />
-        </EntityType>
-        <EntityType Name="TmpInforme">
-          <Key>
-            <PropertyRef Name="IdInforme" />
-            <PropertyRef Name="Fecha" />
-            <PropertyRef Name="Linea" />
-            <PropertyRef Name="usuario" />
-            <PropertyRef Name="Sucursal" />
-            <PropertyRef Name="CCosto" />
-            <PropertyRef Name="SubCCosto" />
-            <PropertyRef Name="Ci" />
-          </Key>
-          <Property Name="IdInforme" Type="Int32" Nullable="false" />
-          <Property Name="Fecha" Type="DateTime" Nullable="false" Precision="0" />
-          <Property Name="Linea" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="usuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Sucursal" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="CCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="SubCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Ci" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Descripcion" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="Valor1" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="Valor2" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="Nivel" Type="Int16" />
-          <Property Name="Visible" Type="Int16" />
-          <Property Name="Formato" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrNotas" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="TmpInforme1">
-          <Key>
-            <PropertyRef Name="IdInforme" />
-            <PropertyRef Name="Fecha" />
-            <PropertyRef Name="Linea" />
-            <PropertyRef Name="usuario" />
-            <PropertyRef Name="Sucursal" />
-            <PropertyRef Name="CCosto" />
-            <PropertyRef Name="SubCCosto" />
-            <PropertyRef Name="Tipo" />
-          </Key>
-          <Property Name="IdInforme" Type="Int32" Nullable="false" />
-          <Property Name="Fecha" Type="DateTime" Nullable="false" Precision="0" />
-          <Property Name="Linea" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="usuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Sucursal" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="CCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="SubCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Tipo" Type="Int32" Nullable="false" />
-          <Property Name="Descripcion" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="Valor" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="Nivel" Type="Int16" />
-          <Property Name="Visible" Type="Int16" />
-          <Property Name="Formato" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Ci" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="TmpInforme2">
-          <Key>
-            <PropertyRef Name="IdInforme" />
-            <PropertyRef Name="Fecha" />
-            <PropertyRef Name="Linea" />
-            <PropertyRef Name="usuario" />
-            <PropertyRef Name="Sucursal" />
-            <PropertyRef Name="CCosto" />
-            <PropertyRef Name="SubCCosto" />
-            <PropertyRef Name="Tipo" />
-          </Key>
-          <Property Name="IdInforme" Type="Int32" Nullable="false" />
-          <Property Name="Fecha" Type="DateTime" Nullable="false" Precision="0" />
-          <Property Name="Linea" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="usuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Sucursal" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="CCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="SubCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Tipo" Type="Int32" Nullable="false" />
-          <Property Name="Descripcion" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="Valor" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="Nivel" Type="Int16" />
-          <Property Name="Visible" Type="Int16" />
-          <Property Name="Formato" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Ci" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="TMPLiquidacionEmpleados">
-          <Key>
-            <PropertyRef Name="StrEmpleado" />
-            <PropertyRef Name="IntContrato" />
-          </Key>
-          <Property Name="StrEmpleado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntContrato" Type="Int16" Nullable="false" />
-          <Property Name="IntTipoContrato" Type="Int16" Nullable="false" />
-          <Property Name="datFecIngreso" Type="DateTime" Nullable="false" Precision="0" />
-          <Property Name="DatVenceContrato" Type="DateTime" Precision="0" />
-          <Property Name="DatInicioAno" Type="DateTime" Precision="0" />
-          <Property Name="IntSalarioActual" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="DatFecRetiro" Type="DateTime" Precision="3" />
-          <Property Name="DatLiqUltimaNomina" Type="DateTime" Precision="3" />
-          <Property Name="StrMotivoRetiro" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
-          <Property Name="IntLiqAuxTransporte" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntdiasLaborados" Type="Int32" />
-          <Property Name="IntdiasSemestre" Type="Int32" />
-          <Property Name="IntdiasIndemnizacion" Type="Int32" />
-          <Property Name="IntdiasAno" Type="Int32" />
-          <Property Name="IntdiasUltimoAno" Type="Int32" />
-          <Property Name="IntdiasVacaciones" Type="Int32" />
-          <Property Name="IntBaseCesantias" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntAnticipoCesantias" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntMesesCesantias" Type="Int32" />
-          <Property Name="IntLiqCesantias" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntAnticipoIntCesantias" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntLiqIntCesantias" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntBaseVacaciones" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntMesesVacaciones" Type="Int32" />
-          <Property Name="IntLiqVacaciones" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntBasePrima" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntMesesPrima" Type="Int32" />
-          <Property Name="IntLiqPrima" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntLiqIndemnizacion" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntBaseLiquidacion" Type="Int32" />
-          <Property Name="StrLiqCesantias" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrLiqIntCesantias" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrLiqVacaciones" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrLiqPrima" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrLiqIndemnizacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntBaseCesantiasAnt" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntAnticipoCesantiasAnt" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntLiqCesantiasAnt" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntAnticipoIntCesantiasAnt" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntLiqIntCesantiasAnt" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="StrLiqCesantiasAnt" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrLiqIntCesantiasAnt" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntLiqPago" Type="Decimal" Precision="17" Scale="5" />
-        </EntityType>
-        <EntityType Name="TmpMovCaja">
-          <Key>
-            <PropertyRef Name="IdDetReg" />
-          </Key>
-          <Property Name="IdDetReg" Type="Int32" Nullable="false" />
-          <Property Name="IntIdRegCaja" Type="Int32" />
-          <Property Name="IntDocumento" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntTipo" Type="Int32" />
-          <Property Name="IntValor" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="Intsaldo" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="StrObs" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="IntTurno" Type="Int32" Nullable="false" />
-        </EntityType>
-        <EntityType Name="TmpProductos">
-          <Key>
-            <PropertyRef Name="StrUsuario" />
-            <PropertyRef Name="StrProducto" />
-          </Key>
-          <Property Name="StrUsuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrProducto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntSaldoI" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntEntradas" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntSalidas" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntCantidadFinal" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntValorFinal" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntValorTotalFinal" Type="Decimal" Precision="17" Scale="5" />
-        </EntityType>
-        <EntityType Name="TmpRotacionInventario">
-          <Key>
-            <PropertyRef Name="StrProducto" />
-            <PropertyRef Name="StrUsuarioGra" />
-          </Key>
-          <Property Name="Seleccionar" Type="Boolean" />
-          <Property Name="StrProducto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntVentasDia" Type="Decimal" Precision="17" Scale="0" />
-          <Property Name="IntVentasMes" Type="Decimal" Precision="17" Scale="0" />
-          <Property Name="IntVMesAnterior" Type="Decimal" Precision="17" Scale="0" />
-          <Property Name="IntSaldo" Type="Decimal" Precision="17" Scale="0" />
-          <Property Name="IntPromedio" Type="Decimal" Precision="17" Scale="0" />
-          <Property Name="IntReorden" Type="Decimal" Precision="17" Scale="0" />
-          <Property Name="IntVrUltCompra" Type="Decimal" Precision="17" Scale="2" />
-          <Property Name="StrUsuarioGra" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-        </EntityType>
-        <EntityType Name="TmpVacacionesMasiva">
-          <Key>
-            <PropertyRef Name="StrEmpleado" />
-            <PropertyRef Name="IntContrato" />
-            <PropertyRef Name="IntPeriodo" />
-          </Key>
-          <Property Name="StrEmpleado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntContrato" Type="Int16" Nullable="false" />
-          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
-          <Property Name="StrNombre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntBasico" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="IntPromedio" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="DatFechaInicial" Type="DateTime" Precision="3" />
-          <Property Name="DatFechaFinal" Type="DateTime" Precision="3" />
-          <Property Name="IntDiasCausados" Type="Int16" Nullable="false" />
-          <Property Name="IntDiasLiquidados" Type="Int16" Nullable="false" />
-          <Property Name="IntDiasPendientes" Type="Int16" Nullable="false" />
-          <Property Name="IntDiasDisfrutados" Type="Int16" Nullable="false" />
-          <Property Name="IntDiasLaborados" Type="Int16" />
-          <Property Name="IntDiasCompensados" Type="Int16" Nullable="false" />
-          <Property Name="DatFechaInicialD" Type="DateTime" Precision="3" />
-          <Property Name="DatFechaFinalD" Type="DateTime" Precision="3" />
-          <Property Name="DatFechaRegreso" Type="DateTime" Precision="3" />
-          <Property Name="IntValor" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="IntValorAct" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="IntValorAnt" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="IntValorDis" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="IntValorCom" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="IntValorPV" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="IntValorP1" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="IntValorP2" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="IntValorP3" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="IntValorPC1" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="IntValorPC2" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="IntValorPC3" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="IntBase" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
-          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
-        </EntityType>
         <EntityType Name="cdr">
           <Key>
             <PropertyRef Name="duration" />
@@ -25944,63 +25647,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           </Key>
           <Property Name="StrProducto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="IntFactor" Type="Double" />
-        </EntityType>
-        <EntityType Name="TmpSp_Cartera">
-          <Key>
-            <PropertyRef Name="IntEmpresa" />
-            <PropertyRef Name="IntAno" />
-            <PropertyRef Name="IntPeriodo" />
-            <PropertyRef Name="IntTransaccion" />
-            <PropertyRef Name="IntDocumento" />
-            <PropertyRef Name="StrTercero" />
-            <PropertyRef Name="IntDocRef" />
-            <PropertyRef Name="StrClase" />
-            <PropertyRef Name="StrLocal" />
-            <PropertyRef Name="StrIdVendedor" />
-          </Key>
-          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
-          <Property Name="IntAno" Type="Int16" Nullable="false" />
-          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
-          <Property Name="IntTransaccion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntDocumento" Type="Int32" Nullable="false" />
-          <Property Name="StrTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntCuota" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="DatVencimiento" Type="DateTime" Precision="3" />
-          <Property Name="DatFecha" Type="DateTime" Precision="3" />
-          <Property Name="IntEdadDoc" Type="Int32" />
-          <Property Name="IntEdadDocDoc" Type="Int32" />
-          <Property Name="StrGrupo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntSaldoI" Type="Decimal" Precision="38" Scale="5" />
-          <Property Name="IntSaldoF" Type="Decimal" Precision="38" Scale="5" />
-          <Property Name="StrTipoCartera" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntDocRef" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrClase" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntVrDocumento" Type="Decimal" Precision="38" Scale="5" />
-          <Property Name="IntIngresos" Type="Decimal" Precision="38" Scale="5" />
-          <Property Name="IntPagos" Type="Decimal" Precision="38" Scale="5" />
-          <Property Name="StrLocal" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDescripcionLocal" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
-          <Property Name="IntIntereses" Type="Decimal" Precision="38" Scale="5" />
-          <Property Name="StrIdVendedor" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="TmpTemporal">
-          <Key>
-            <PropertyRef Name="IntAno" />
-            <PropertyRef Name="IntPeriodo" />
-            <PropertyRef Name="StrEmpleado" />
-            <PropertyRef Name="StrConcepto" />
-            <PropertyRef Name="IntNomina" />
-          </Key>
-          <Property Name="IntAno" Type="Int16" Nullable="false" />
-          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
-          <Property Name="StrEmpleado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrConcepto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntNomina" Type="Int16" Nullable="false" />
-          <Property Name="intValor" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntValorbase" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntHoras" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntHorasDia" Type="Int16" />
-          <Property Name="IntMarcado" Type="Int16" />
         </EntityType>
         <Association Name="FK_TblActividadEco_TblTarifasCree">
           <End Type="Modelo.TblTarifasCree" Role="TblTarifasCree" Multiplicity="0..1" />
@@ -30108,6 +29754,360 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntDespachado" Type="Decimal" Precision="38" Scale="8" />
           <Property Name="IntCancelado" Type="Decimal" Precision="38" Scale="8" />
           <Property Name="IntSaldoFinal" Type="Decimal" Precision="38" Scale="5" />
+        </EntityType>
+        <EntityType Name="TmpAcumulados">
+          <Key>
+            <PropertyRef Name="StrEmpleado" />
+            <PropertyRef Name="IntContrato" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntMes" />
+          </Key>
+          <Property Name="StrEmpleado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntContrato" Type="Int16" Nullable="false" />
+          <Property Name="IntAno" Type="Int32" Nullable="false" />
+          <Property Name="IntMes" Type="Int16" Nullable="false" />
+          <Property Name="intValor1" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="intValor2" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="intValor3" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="intValor4" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="intValor5" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="intValor6" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="intValor7" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="intValor8" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="intValor9" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="intValor10" Type="Decimal" Precision="17" Scale="5" />
+        </EntityType>
+        <EntityType Name="TmpCarteraEnvio">
+          <Key>
+            <PropertyRef Name="IntId" />
+          </Key>
+          <Property Name="IntId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IntEmpresa" Type="Int16" />
+          <Property Name="IntTransaccion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntDocumento" Type="Int32" />
+          <Property Name="IntCuota" Type="Int16" />
+          <Property Name="IntDocRef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DatFecha" Type="DateTime" Precision="3" />
+          <Property Name="DatVencimiento" Type="DateTime" Precision="3" />
+          <Property Name="StrTDeudor" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="StrTercero" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="StrNombre" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="StrDireccion" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="StrTelefono" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrVendedor" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntValorDocumento" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntValorTotalDocumento" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntValorSaldo" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntValorMora" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntValorPago" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntEdadDoc" Type="Int32" />
+          <Property Name="StrNovedad" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="TmPConActivos">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="StrIdActivo" />
+          </Key>
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="StrIdActivo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntValor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+        </EntityType>
+        <EntityType Name="TmpConsaldo">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="StrTercero" />
+          </Key>
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntAno" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
+          <Property Name="StrTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntSaldo" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+        </EntityType>
+        <EntityType Name="TmpExtracto">
+          <Key>
+            <PropertyRef Name="IntId" />
+          </Key>
+          <Property Name="IntId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IntTipoRecibo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntRecibo" Type="Int32" />
+          <Property Name="StrBanco" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDocumentoM" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDocumentoE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntExtracto" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntValor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntDiferencia" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="StrDetalle" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DatFecha" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="TmpInforme">
+          <Key>
+            <PropertyRef Name="IdInforme" />
+            <PropertyRef Name="Fecha" />
+            <PropertyRef Name="Linea" />
+            <PropertyRef Name="usuario" />
+            <PropertyRef Name="Sucursal" />
+            <PropertyRef Name="CCosto" />
+            <PropertyRef Name="SubCCosto" />
+            <PropertyRef Name="Ci" />
+          </Key>
+          <Property Name="IdInforme" Type="Int32" Nullable="false" />
+          <Property Name="Fecha" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Linea" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="usuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Sucursal" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SubCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Ci" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Valor1" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="Valor2" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="Nivel" Type="Int16" />
+          <Property Name="Visible" Type="Int16" />
+          <Property Name="Formato" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrNotas" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="TmpInforme1">
+          <Key>
+            <PropertyRef Name="IdInforme" />
+            <PropertyRef Name="Fecha" />
+            <PropertyRef Name="Linea" />
+            <PropertyRef Name="usuario" />
+            <PropertyRef Name="Sucursal" />
+            <PropertyRef Name="CCosto" />
+            <PropertyRef Name="SubCCosto" />
+            <PropertyRef Name="Tipo" />
+          </Key>
+          <Property Name="IdInforme" Type="Int32" Nullable="false" />
+          <Property Name="Fecha" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Linea" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="usuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Sucursal" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SubCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Tipo" Type="Int32" Nullable="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Valor" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="Nivel" Type="Int16" />
+          <Property Name="Visible" Type="Int16" />
+          <Property Name="Formato" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Ci" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="TmpInforme2">
+          <Key>
+            <PropertyRef Name="IdInforme" />
+            <PropertyRef Name="Fecha" />
+            <PropertyRef Name="Linea" />
+            <PropertyRef Name="usuario" />
+            <PropertyRef Name="Sucursal" />
+            <PropertyRef Name="CCosto" />
+            <PropertyRef Name="SubCCosto" />
+            <PropertyRef Name="Tipo" />
+          </Key>
+          <Property Name="IdInforme" Type="Int32" Nullable="false" />
+          <Property Name="Fecha" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Linea" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="usuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Sucursal" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SubCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Tipo" Type="Int32" Nullable="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Valor" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="Nivel" Type="Int16" />
+          <Property Name="Visible" Type="Int16" />
+          <Property Name="Formato" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Ci" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="TMPLiquidacionEmpleados">
+          <Key>
+            <PropertyRef Name="StrEmpleado" />
+            <PropertyRef Name="IntContrato" />
+          </Key>
+          <Property Name="StrEmpleado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntContrato" Type="Int16" Nullable="false" />
+          <Property Name="IntTipoContrato" Type="Int16" Nullable="false" />
+          <Property Name="datFecIngreso" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="DatVenceContrato" Type="DateTime" Precision="0" />
+          <Property Name="DatInicioAno" Type="DateTime" Precision="0" />
+          <Property Name="IntSalarioActual" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="DatFecRetiro" Type="DateTime" Precision="3" />
+          <Property Name="DatLiqUltimaNomina" Type="DateTime" Precision="3" />
+          <Property Name="StrMotivoRetiro" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="IntLiqAuxTransporte" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntdiasLaborados" Type="Int32" />
+          <Property Name="IntdiasSemestre" Type="Int32" />
+          <Property Name="IntdiasIndemnizacion" Type="Int32" />
+          <Property Name="IntdiasAno" Type="Int32" />
+          <Property Name="IntdiasUltimoAno" Type="Int32" />
+          <Property Name="IntdiasVacaciones" Type="Int32" />
+          <Property Name="IntBaseCesantias" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntAnticipoCesantias" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntMesesCesantias" Type="Int32" />
+          <Property Name="IntLiqCesantias" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntAnticipoIntCesantias" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntLiqIntCesantias" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntBaseVacaciones" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntMesesVacaciones" Type="Int32" />
+          <Property Name="IntLiqVacaciones" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntBasePrima" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntMesesPrima" Type="Int32" />
+          <Property Name="IntLiqPrima" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntLiqIndemnizacion" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntBaseLiquidacion" Type="Int32" />
+          <Property Name="StrLiqCesantias" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrLiqIntCesantias" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrLiqVacaciones" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrLiqPrima" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrLiqIndemnizacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntBaseCesantiasAnt" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntAnticipoCesantiasAnt" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntLiqCesantiasAnt" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntAnticipoIntCesantiasAnt" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntLiqIntCesantiasAnt" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="StrLiqCesantiasAnt" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrLiqIntCesantiasAnt" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntLiqPago" Type="Decimal" Precision="17" Scale="5" />
+        </EntityType>
+        <EntityType Name="TmpMovCaja">
+          <Key>
+            <PropertyRef Name="IdDetReg" />
+          </Key>
+          <Property Name="IdDetReg" Type="Int32" Nullable="false" />
+          <Property Name="IntIdRegCaja" Type="Int32" />
+          <Property Name="IntDocumento" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntTipo" Type="Int32" />
+          <Property Name="IntValor" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="Intsaldo" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="StrObs" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="IntTurno" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TmpProductos">
+          <Key>
+            <PropertyRef Name="StrUsuario" />
+            <PropertyRef Name="StrProducto" />
+          </Key>
+          <Property Name="StrUsuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrProducto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntSaldoI" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntEntradas" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntSalidas" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntCantidadFinal" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntValorFinal" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntValorTotalFinal" Type="Decimal" Precision="17" Scale="5" />
+        </EntityType>
+        <EntityType Name="TmpRotacionInventario">
+          <Key>
+            <PropertyRef Name="StrProducto" />
+            <PropertyRef Name="StrUsuarioGra" />
+          </Key>
+          <Property Name="Seleccionar" Type="Boolean" />
+          <Property Name="StrProducto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntVentasDia" Type="Decimal" Precision="17" Scale="0" />
+          <Property Name="IntVentasMes" Type="Decimal" Precision="17" Scale="0" />
+          <Property Name="IntVMesAnterior" Type="Decimal" Precision="17" Scale="0" />
+          <Property Name="IntSaldo" Type="Decimal" Precision="17" Scale="0" />
+          <Property Name="IntPromedio" Type="Decimal" Precision="17" Scale="0" />
+          <Property Name="IntReorden" Type="Decimal" Precision="17" Scale="0" />
+          <Property Name="IntVrUltCompra" Type="Decimal" Precision="17" Scale="2" />
+          <Property Name="StrUsuarioGra" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+        </EntityType>
+        <EntityType Name="TmpVacacionesMasiva">
+          <Key>
+            <PropertyRef Name="StrEmpleado" />
+            <PropertyRef Name="IntContrato" />
+            <PropertyRef Name="IntPeriodo" />
+          </Key>
+          <Property Name="StrEmpleado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntContrato" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
+          <Property Name="StrNombre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntBasico" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="IntPromedio" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="DatFechaInicial" Type="DateTime" Precision="3" />
+          <Property Name="DatFechaFinal" Type="DateTime" Precision="3" />
+          <Property Name="IntDiasCausados" Type="Int16" Nullable="false" />
+          <Property Name="IntDiasLiquidados" Type="Int16" Nullable="false" />
+          <Property Name="IntDiasPendientes" Type="Int16" Nullable="false" />
+          <Property Name="IntDiasDisfrutados" Type="Int16" Nullable="false" />
+          <Property Name="IntDiasLaborados" Type="Int16" />
+          <Property Name="IntDiasCompensados" Type="Int16" Nullable="false" />
+          <Property Name="DatFechaInicialD" Type="DateTime" Precision="3" />
+          <Property Name="DatFechaFinalD" Type="DateTime" Precision="3" />
+          <Property Name="DatFechaRegreso" Type="DateTime" Precision="3" />
+          <Property Name="IntValor" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="IntValorAct" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="IntValorAnt" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="IntValorDis" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="IntValorCom" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="IntValorPV" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="IntValorP1" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="IntValorP2" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="IntValorP3" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="IntValorPC1" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="IntValorPC2" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="IntValorPC3" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="IntBase" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TmpSp_Cartera">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="IntTransaccion" />
+            <PropertyRef Name="IntDocumento" />
+            <PropertyRef Name="StrTercero" />
+            <PropertyRef Name="IntDocRef" />
+            <PropertyRef Name="StrClase" />
+            <PropertyRef Name="StrLocal" />
+            <PropertyRef Name="StrIdVendedor" />
+          </Key>
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntAno" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
+          <Property Name="IntTransaccion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntDocumento" Type="Int32" Nullable="false" />
+          <Property Name="StrTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntCuota" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DatVencimiento" Type="DateTime" Precision="3" />
+          <Property Name="DatFecha" Type="DateTime" Precision="3" />
+          <Property Name="IntEdadDoc" Type="Int32" />
+          <Property Name="IntEdadDocDoc" Type="Int32" />
+          <Property Name="StrGrupo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntSaldoI" Type="Decimal" Precision="38" Scale="5" />
+          <Property Name="IntSaldoF" Type="Decimal" Precision="38" Scale="5" />
+          <Property Name="StrTipoCartera" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntDocRef" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrClase" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntVrDocumento" Type="Decimal" Precision="38" Scale="5" />
+          <Property Name="IntIngresos" Type="Decimal" Precision="38" Scale="5" />
+          <Property Name="IntPagos" Type="Decimal" Precision="38" Scale="5" />
+          <Property Name="StrLocal" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDescripcionLocal" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="IntIntereses" Type="Decimal" Precision="38" Scale="5" />
+          <Property Name="StrIdVendedor" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="TmpTemporal">
+          <Key>
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="StrEmpleado" />
+            <PropertyRef Name="StrConcepto" />
+            <PropertyRef Name="IntNomina" />
+          </Key>
+          <Property Name="IntAno" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
+          <Property Name="StrEmpleado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrConcepto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntNomina" Type="Int16" Nullable="false" />
+          <Property Name="intValor" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntValorbase" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntHoras" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntHorasDia" Type="Int16" />
+          <Property Name="IntMarcado" Type="Int16" />
         </EntityType>
         </Schema>
     </edmx:ConceptualModels>
@@ -38477,6 +38477,82 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="cdr">
+            <EntityTypeMapping TypeName="Modelo.cdr">
+              <MappingFragment StoreEntitySet="cdr">
+                <ScalarProperty Name="uniqueid" ColumnName="uniqueid" />
+                <ScalarProperty Name="userfield" ColumnName="userfield" />
+                <ScalarProperty Name="accountcode" ColumnName="accountcode" />
+                <ScalarProperty Name="amaflags" ColumnName="amaflags" />
+                <ScalarProperty Name="disposition" ColumnName="disposition" />
+                <ScalarProperty Name="billsec" ColumnName="billsec" />
+                <ScalarProperty Name="duration" ColumnName="duration" />
+                <ScalarProperty Name="lastdata" ColumnName="lastdata" />
+                <ScalarProperty Name="lastapp" ColumnName="lastapp" />
+                <ScalarProperty Name="dstchannel" ColumnName="dstchannel" />
+                <ScalarProperty Name="channel" ColumnName="channel" />
+                <ScalarProperty Name="dcontext" ColumnName="dcontext" />
+                <ScalarProperty Name="dst" ColumnName="dst" />
+                <ScalarProperty Name="src" ColumnName="src" />
+                <ScalarProperty Name="clid" ColumnName="clid" />
+                <ScalarProperty Name="calldate" ColumnName="calldate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="dtproperties">
+            <EntityTypeMapping TypeName="Modelo.dtproperties">
+              <MappingFragment StoreEntitySet="dtproperties">
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="lvalue" ColumnName="lvalue" />
+                <ScalarProperty Name="uvalue" ColumnName="uvalue" />
+                <ScalarProperty Name="value" ColumnName="value" />
+                <ScalarProperty Name="property" ColumnName="property" />
+                <ScalarProperty Name="objectid" ColumnName="objectid" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QryFactor">
+            <EntityTypeMapping TypeName="Modelo.QryFactor">
+              <MappingFragment StoreEntitySet="QryFactor">
+                <ScalarProperty Name="IntFactor" ColumnName="IntFactor" />
+                <ScalarProperty Name="StrProducto" ColumnName="StrProducto" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QrySaldoPedidos">
+            <EntityTypeMapping TypeName="Modelo.QrySaldoPedidos">
+              <MappingFragment StoreEntitySet="QrySaldoPedidos">
+                <ScalarProperty Name="IntSaldoFinal" ColumnName="IntSaldoFinal" />
+                <ScalarProperty Name="IntCancelado" ColumnName="IntCancelado" />
+                <ScalarProperty Name="IntDespachado" ColumnName="IntDespachado" />
+                <ScalarProperty Name="IntPedido" ColumnName="IntPedido" />
+                <ScalarProperty Name="IntSaldoAnterior" ColumnName="IntSaldoAnterior" />
+                <ScalarProperty Name="IntPedidoInicial" ColumnName="IntPedidoInicial" />
+                <ScalarProperty Name="IntPorDescuento" ColumnName="IntPorDescuento" />
+                <ScalarProperty Name="IntValor" ColumnName="IntValor" />
+                <ScalarProperty Name="StrVinculado" ColumnName="StrVinculado" />
+                <ScalarProperty Name="IntDocumentoRef" ColumnName="IntDocumentoRef" />
+                <ScalarProperty Name="StrSerie" ColumnName="StrSerie" />
+                <ScalarProperty Name="StrColor" ColumnName="StrColor" />
+                <ScalarProperty Name="StrTalla" ColumnName="StrTalla" />
+                <ScalarProperty Name="StrLote" ColumnName="StrLote" />
+                <ScalarProperty Name="IntBodega" ColumnName="IntBodega" />
+                <ScalarProperty Name="IntGestion" ColumnName="IntGestion" />
+                <ScalarProperty Name="DatVence" ColumnName="DatVence" />
+                <ScalarProperty Name="DatFecha" ColumnName="DatFecha" />
+                <ScalarProperty Name="StrDVendedor" ColumnName="StrDVendedor" />
+                <ScalarProperty Name="StrTercero" ColumnName="StrTercero" />
+                <ScalarProperty Name="IntId" ColumnName="IntId" />
+                <ScalarProperty Name="StrProducto" ColumnName="StrProducto" />
+                <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
+                <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
+                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
+                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
+                <ScalarProperty Name="intEmpresa" ColumnName="intEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="TmpAcumulados">
             <EntityTypeMapping TypeName="Modelo.TmpAcumulados">
               <MappingFragment StoreEntitySet="TmpAcumulados">
@@ -38754,49 +38830,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="cdr">
-            <EntityTypeMapping TypeName="Modelo.cdr">
-              <MappingFragment StoreEntitySet="cdr">
-                <ScalarProperty Name="uniqueid" ColumnName="uniqueid" />
-                <ScalarProperty Name="userfield" ColumnName="userfield" />
-                <ScalarProperty Name="accountcode" ColumnName="accountcode" />
-                <ScalarProperty Name="amaflags" ColumnName="amaflags" />
-                <ScalarProperty Name="disposition" ColumnName="disposition" />
-                <ScalarProperty Name="billsec" ColumnName="billsec" />
-                <ScalarProperty Name="duration" ColumnName="duration" />
-                <ScalarProperty Name="lastdata" ColumnName="lastdata" />
-                <ScalarProperty Name="lastapp" ColumnName="lastapp" />
-                <ScalarProperty Name="dstchannel" ColumnName="dstchannel" />
-                <ScalarProperty Name="channel" ColumnName="channel" />
-                <ScalarProperty Name="dcontext" ColumnName="dcontext" />
-                <ScalarProperty Name="dst" ColumnName="dst" />
-                <ScalarProperty Name="src" ColumnName="src" />
-                <ScalarProperty Name="clid" ColumnName="clid" />
-                <ScalarProperty Name="calldate" ColumnName="calldate" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="dtproperties">
-            <EntityTypeMapping TypeName="Modelo.dtproperties">
-              <MappingFragment StoreEntitySet="dtproperties">
-                <ScalarProperty Name="version" ColumnName="version" />
-                <ScalarProperty Name="lvalue" ColumnName="lvalue" />
-                <ScalarProperty Name="uvalue" ColumnName="uvalue" />
-                <ScalarProperty Name="value" ColumnName="value" />
-                <ScalarProperty Name="property" ColumnName="property" />
-                <ScalarProperty Name="objectid" ColumnName="objectid" />
-                <ScalarProperty Name="id" ColumnName="id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="QryFactor">
-            <EntityTypeMapping TypeName="Modelo.QryFactor">
-              <MappingFragment StoreEntitySet="QryFactor">
-                <ScalarProperty Name="IntFactor" ColumnName="IntFactor" />
-                <ScalarProperty Name="StrProducto" ColumnName="StrProducto" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="TmpSp_Cartera">
             <EntityTypeMapping TypeName="Modelo.TmpSp_Cartera">
               <MappingFragment StoreEntitySet="TmpSp_Cartera">
@@ -38840,39 +38873,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
                 <ScalarProperty Name="StrEmpleado" ColumnName="StrEmpleado" />
                 <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
                 <ScalarProperty Name="IntAno" ColumnName="IntAno" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="QrySaldoPedidos">
-            <EntityTypeMapping TypeName="Modelo.QrySaldoPedidos">
-              <MappingFragment StoreEntitySet="QrySaldoPedidos">
-                <ScalarProperty Name="IntSaldoFinal" ColumnName="IntSaldoFinal" />
-                <ScalarProperty Name="IntCancelado" ColumnName="IntCancelado" />
-                <ScalarProperty Name="IntDespachado" ColumnName="IntDespachado" />
-                <ScalarProperty Name="IntPedido" ColumnName="IntPedido" />
-                <ScalarProperty Name="IntSaldoAnterior" ColumnName="IntSaldoAnterior" />
-                <ScalarProperty Name="IntPedidoInicial" ColumnName="IntPedidoInicial" />
-                <ScalarProperty Name="IntPorDescuento" ColumnName="IntPorDescuento" />
-                <ScalarProperty Name="IntValor" ColumnName="IntValor" />
-                <ScalarProperty Name="StrVinculado" ColumnName="StrVinculado" />
-                <ScalarProperty Name="IntDocumentoRef" ColumnName="IntDocumentoRef" />
-                <ScalarProperty Name="StrSerie" ColumnName="StrSerie" />
-                <ScalarProperty Name="StrColor" ColumnName="StrColor" />
-                <ScalarProperty Name="StrTalla" ColumnName="StrTalla" />
-                <ScalarProperty Name="StrLote" ColumnName="StrLote" />
-                <ScalarProperty Name="IntBodega" ColumnName="IntBodega" />
-                <ScalarProperty Name="IntGestion" ColumnName="IntGestion" />
-                <ScalarProperty Name="DatVence" ColumnName="DatVence" />
-                <ScalarProperty Name="DatFecha" ColumnName="DatFecha" />
-                <ScalarProperty Name="StrDVendedor" ColumnName="StrDVendedor" />
-                <ScalarProperty Name="StrTercero" ColumnName="StrTercero" />
-                <ScalarProperty Name="IntId" ColumnName="IntId" />
-                <ScalarProperty Name="StrProducto" ColumnName="StrProducto" />
-                <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
-                <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
-                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
-                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
-                <ScalarProperty Name="intEmpresa" ColumnName="intEmpresa" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

@@ -447,6 +447,10 @@ namespace HGIData.Modelo
         public virtual DbSet<TblVotacionesDetalle> TblVotacionesDetalle { get; set; }
         public virtual DbSet<TblWap> TblWap { get; set; }
         public virtual DbSet<TblZonas> TblZonas { get; set; }
+        public virtual DbSet<cdr> cdr { get; set; }
+        public virtual DbSet<dtproperties> dtproperties { get; set; }
+        public virtual DbSet<QryFactor> QryFactor { get; set; }
+        public virtual DbSet<QrySaldoPedidos> QrySaldoPedidos { get; set; }
         public virtual DbSet<TmpAcumulados> TmpAcumulados { get; set; }
         public virtual DbSet<TmpCarteraEnvio> TmpCarteraEnvio { get; set; }
         public virtual DbSet<TmPConActivos> TmPConActivos { get; set; }
@@ -460,12 +464,8 @@ namespace HGIData.Modelo
         public virtual DbSet<TmpProductos> TmpProductos { get; set; }
         public virtual DbSet<TmpRotacionInventario> TmpRotacionInventario { get; set; }
         public virtual DbSet<TmpVacacionesMasiva> TmpVacacionesMasiva { get; set; }
-        public virtual DbSet<cdr> cdr { get; set; }
-        public virtual DbSet<dtproperties> dtproperties { get; set; }
-        public virtual DbSet<QryFactor> QryFactor { get; set; }
         public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
-        public virtual DbSet<QrySaldoPedidos> QrySaldoPedidos { get; set; }
     
         public virtual int Sp_AcumularVariables()
         {
