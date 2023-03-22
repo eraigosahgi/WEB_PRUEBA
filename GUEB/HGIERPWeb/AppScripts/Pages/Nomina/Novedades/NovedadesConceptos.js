@@ -461,7 +461,7 @@ app.controller('GestionNovedadesConceptosController', function ($scope, $rootSco
 		Proceso = "Editar";
 
 		try {
-			Set_NovedadesC_Empleado(data.StrEmpleado);
+			Set_NovedadesC_Empleados(data.StrEmpleado);
 		} catch (e) {
 		}
 		setTimeout(function () {
@@ -489,7 +489,7 @@ app.controller('GestionNovedadesConceptosController', function ($scope, $rootSco
 		$("#txtNovedades_Conceptos_Observaciones").dxTextArea({ value: "" });
 
 		try {
-			Set_NovedadesC_Empleado("");
+			Set_NovedadesC_Empleados("");
 		} catch (e) {
 		}
 		Proceso = "Nuevo";
