@@ -175,8 +175,10 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				//************************						
-				MigradorGenerico.ValidarCambios(respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos);				
+				//************************	
+				if (respuesta_licenciamiento.ActualizaRegistro) {
+					MigradorGenerico.ValidarCambios(respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos);
+				}				
 				//************************
 				
 				AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);				

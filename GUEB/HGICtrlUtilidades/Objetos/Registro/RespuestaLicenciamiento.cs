@@ -167,6 +167,11 @@ namespace HGICtrlUtilidades
 		/// Error Generado
 		/// </summary>
 		public Notificacion Notificacion { get; set; }
+
+		/// <summary>
+		/// Indica si ha realizado la actualización del registro
+		/// </summary>
+		public bool ActualizaRegistro { get; set; }
 	}
 
 	public class Licencia

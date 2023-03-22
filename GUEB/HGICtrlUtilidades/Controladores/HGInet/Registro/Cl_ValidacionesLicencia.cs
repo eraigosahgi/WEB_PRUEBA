@@ -334,7 +334,7 @@ namespace HGICtrlUtilidades
 
 				}
 
-
+				respuesta_licencia.ActualizaRegistro = valida_licencia;
 
 				return respuesta_licencia;
 			}
