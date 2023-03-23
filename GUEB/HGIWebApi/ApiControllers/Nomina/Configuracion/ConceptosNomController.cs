@@ -128,7 +128,60 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 			}
 		}
 
-		[JwtAuthentication]
+        /// <summary>
+        /// Método para obtener lista de Conceptos con paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <param name="valida_permiso"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ConceptosNom/ConsultarNew")]
+        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Conceptos ctrl_conceptos = new Ctrl_Conceptos(auth);
+                var resultado = ctrl_conceptos.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener lista de Conceptos sin paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ConceptosNom/ConsultarNew")]
+        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_Conceptos ctrl_conceptos = new Ctrl_Conceptos(auth);
+                var resultado = ctrl_conceptos.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/ConceptosNom/ConsultarPorCodigo")]
 		public HttpResponseMessage ConsultarPorCodigo(string codigo_objeto)
@@ -186,49 +239,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Configuracion
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-		}
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/ConceptosNom/ConsultarNew")]
-		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-
-				Ctrl_Conceptos ctrl_conceptos = new Ctrl_Conceptos(auth);
-				var resultado = ctrl_conceptos.Obtener(loadOptions);
-
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception ex)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-			}
-		}
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/ConceptosNom/ConsultarNew")]
-		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
-
-				Ctrl_Conceptos ctrl_conceptos = new Ctrl_Conceptos(auth);
-				var resultado = ctrl_conceptos.Obtener(loadOptions);
-
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception ex)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-			}
-		}
-
-
+		}		
 		#endregion
 
 		#region Insertar

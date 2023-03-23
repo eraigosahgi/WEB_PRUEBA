@@ -103,9 +103,62 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 
 		}
 
-		#region ConsultarPorCodigo
-		// GET: api/EmpleadoApi
-		[JwtAuthentication]
+        /// <summary>
+        /// Método para obtener lista de Empleados con paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <param name="valida_permiso"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Empleados/ConsultarNew")]
+        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Empleados ctrl_empleados = new Ctrl_Empleados(auth);
+                var resultado = ctrl_empleados.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener lista de Empleados sin paginación.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Empleados/ConsultarNew")]
+        public HttpResponseMessage Consultar(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_Empleados ctrl_empleados = new Ctrl_Empleados(auth);
+                var resultado = ctrl_empleados.Obtener(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        #region ConsultarPorCodigo
+        // GET: api/EmpleadoApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Empleados/ConsultarPorCodigo")]
 		public HttpResponseMessage ConsultarPorCodigo(string codigo_Empleado, bool valida_permiso = true)
@@ -283,48 +336,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 
 
 		}
-		#endregion
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Empleados/ConsultarNew")]
-		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-
-				Ctrl_Empleados ctrl_empleados = new Ctrl_Empleados(auth);
-				var resultado = ctrl_empleados.Obtener(loadOptions);
-
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception ex)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-			}
-		}
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Empleados/ConsultarNew")]
-		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
-
-				Ctrl_Empleados ctrl_empleados = new Ctrl_Empleados(auth);
-				var resultado = ctrl_empleados.Obtener(loadOptions);
-
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception ex)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-			}
-		}
-
+		#endregion		
 		#endregion
 
 		#region Insertar

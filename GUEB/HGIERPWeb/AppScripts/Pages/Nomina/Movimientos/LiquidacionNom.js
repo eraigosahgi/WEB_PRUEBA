@@ -8,35 +8,34 @@ AlmacenEmpleadosLiquidacion = new DevExpress.data.ArrayStore({
     data: EmpleadosLiquidacion_Storage
 });
 
-
 Netos_Storage = [];
 AlmacenNetos = new DevExpress.data.ArrayStore({
     key: "IdSeguridad",
     data: Netos_Storage
 });
 
-
-app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $rootScope, $location, SrvLiquidacionNom, SrvComboTabla) {
-
+app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $rootScope, $location, SrvLiquidacionNom, SrvComboTabla, SrvListaGenerica) {
 
     var Tecla_Enter_Empleado = true;
     var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
     var ValidarGestionLiquidacion = "ValidarGestionBancos";
-    $("#summary_Liquidacion").dxValidationSummary(
-	{
+    $("#summary_Liquidacion").dxValidationSummary({
 	    validationGroup: ValidarGestionLiquidacion
 	});
 
-    SrvComboTabla.ObtenerFiltro({
+    // Empleado
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: "Empleado",
         Nombre: 'NominaEmpleado',
-        urlapi: '/api/Empleados/Consultar?valida_permiso=false',
+        urlapi: '/api/Empleados/ConsultarNew?valida_permiso=false',
         Nombre_Function: "TeclaEnterLiquidacionNomEmpleados();",
         ValidarVacio: true,
         index: 4,
         LargoCodigo: 3,
         LargoTexto: 8,
+        Campo_Codigo: "StrIdEmpleado",
+        Campo_Descripcion: "StrNombre",
         //Grupo_Validacion: ValidarGestionLiquidacion,
     }).then(function (Datos) {
         $scope.txtMaestroLiquidarNom_Empleado = Datos;
@@ -44,8 +43,6 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
             $("#txt_filtro_NominaEmpleado").focus();
         }, 1000);
     });
-
-
 
     //Grid Empleados
     LimpiarEmpleadosLiquidacion(true)
@@ -58,7 +55,7 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
             data: []
         });
 
-        //Cargar Grid Productos
+        //Cargar Grid Liquidacón x Empleado
         $("#gridLiquidacionEmpleado").dxDataGrid({
             dataSource: {
                 store: AlmacenEmpleadosLiquidacion,
@@ -81,69 +78,68 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
                     }
                 })
             },
-
             columns: [
+                {
+                    caption: "Concepto",
+                    dataField: "StrConcepto",
+                    dataType: "string"
 
-            {
-                caption: "Concepto",
-                dataField: "StrConcepto",
-                dataType: "string"
+                },
+                {
+                    caption: "Contrato",
+                    dataField: "IntContrato",
+                    dataType: "int"
 
-            }, {
-                caption: "Contrato",
-                dataField: "IntContrato",
-                dataType: "int"
+                },
+                {
+                    caption: "Documento",
+                    dataField: "IntDocumento",
+                    dataType: "int"
 
-            }, {
-                caption: "Documento",
-                dataField: "IntDocumento",
-                dataType: "int"
+                },
+                {
+                    caption: "Fecha",
+                    dataField: "DatFecha",
+                    dataType: "datetime",
+                    format: "yyyy-MM-dd"
+                },
+                {
 
-            }, {
-                caption: "Fecha",
-                dataField: "DatFecha",
-                dataType: "datetime",
-                format: "yyyy-MM-dd"
+                    caption: "Sucursal",
+                    dataField: "StrSucursal",
+                    dataType: "string"
 
+                },
+                {
 
-            }, {
+                    caption: "Centro de costo",
+                    dataField: "StrCCosto",
+                    dataType: "string"
 
-                caption: "Sucursal",
-                dataField: "StrSucursal",
-                dataType: "string"
+                },
+                {
 
-            }, {
+                    caption: "Subcentro de costo",
+                    dataField: "StrSubCCosto",
+                    dataType: "string"
 
-                caption: "CCosto",
-                dataField: "StrCCosto",
-                dataType: "string"
+                },
+                {
 
-            }, {
+                     caption: "Horas",
+                     dataField: "intHoras",
+                     dataType: "int"
 
-                caption: "Sub CCosto",
-                dataField: "StrSubCCosto",
-                dataType: "string"
+                },
+                {
 
-            },
+                    caption: "Valor",
+                    dataField: "intValor",
+                    dataType: "int"
 
-             {
-
-                 caption: "Horas",
-                 dataField: "intHoras",
-                 dataType: "int"
-
-             },
-            {
-
-                caption: "Valor",
-                dataField: "intValor",
-                dataType: "int"
-
-            },
-
+                },
             ]
         });
-
     }
 
     //Obtener información
@@ -188,7 +184,6 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
                     allowedPageSizes: [10, 15, 20],
                     showInfo: true
                 },
-
                 onToolbarPreparing: function (e) {
                     var dataGrid = e.component;
 
@@ -206,88 +201,73 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
                         }
                     })
                 },
-
                 columns: [
-
-            {
-                caption: "Concepto",
-                dataField: "StrConcepto",
-                dataType: "string"
-
-            }, {
-                caption: "Contrato",
-                dataField: "IntContrato",
-                dataType: "int"
-
-            }, {
-                caption: "Documento",
-                dataField: "IntDocumento",
-                dataType: "int"
-
-            }, {
-                caption: "Fecha",
-                dataField: "DatFecha",
-                dataType: "datetime",
-                format: "yyyy-MM-dd"
-
-
-            }, {
-
-                caption: "Sucursal",
-                dataField: "StrSucursal",
-                dataType: "string"
-
-            }, {
-
-                caption: "CCosto",
-                dataField: "StrCCosto",
-                dataType: "string"
-
-            }, {
-
-                caption: "Sub CCosto",
-                dataField: "StrSubCCosto",
-                dataType: "string"
-
-            },
-
-             {
-
-                 caption: "Horas",
-                 dataField: "intHoras",
-                 dataType: "int"
-
-             },
-            {
-
-                caption: "Valor",
-                dataField: "intValor",
-                dataType: "int"
-
-            },
-
+                    {
+                        caption: "Concepto",
+                        dataField: "StrConcepto",
+                        dataType: "string"
+                    },
+                    {
+                        caption: "Contrato",
+                        dataField: "IntContrato",
+                        dataType: "int"
+                    },
+                    {
+                        caption: "Documento",
+                        dataField: "IntDocumento",
+                        dataType: "int"
+                    },
+                    {
+                        caption: "Fecha",
+                        dataField: "DatFecha",
+                        dataType: "datetime",
+                        format: "yyyy-MM-dd"
+                    },
+                    {
+                        caption: "Sucursal",
+                        dataField: "StrSucursal",
+                        dataType: "string"
+                    },
+                    {
+                        caption: "Centro de costo",
+                        dataField: "StrCCosto",
+                        dataType: "string"
+                    },
+                    {
+                        caption: "Subcentro de costo",
+                        dataField: "StrSubCCosto",
+                        dataType: "string"
+                    },
+                    {
+                         caption: "Horas",
+                         dataField: "intHoras",
+                         dataType: "int"
+                    },
+                    {
+                        caption: "Valor",
+                        dataField: "intValor",
+                        dataType: "int"
+                    },
                 ]
             });
-
-
         });
-
     }
 
-
-
-    SrvComboTabla.ObtenerFiltro({
+    // Concepto
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: "Concepto",
         Nombre: 'Concepto',
-        urlapi: '/api/ConceptosNom/Consultar?valida_permiso=false',
+        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
         index: 4,
         LargoCodigo: 3,
         LargoTexto: 8,
+        Campo_Codigo: "StrIdConcepto",
+        Campo_Descripcion: "StrDescripcion",
         //Grupo_Validacion: ValidarGestionLiquidacion,
     }).then(function (Datos) {
         $scope.txtMaestroLiquidarNom_Concepto = Datos;
     });
-
 
     //Grid Netos
     LimpiarNetos(true)
