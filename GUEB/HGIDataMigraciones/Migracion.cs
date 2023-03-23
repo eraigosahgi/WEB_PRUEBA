@@ -18,32 +18,40 @@ namespace HGIDataMigraciones
 		/// <param name="authentication">ModeloAutenticacion</param>
 		public static void ValidarCambios(ModeloAutenticacion authentication)
 		{
-			Ctrl_Registro _reg = new Ctrl_Registro(authentication);
-
-			TblRegistro registro = _reg.Consultar().FirstOrDefault();
+			Ctrl_Registro ctrl_registro = new Ctrl_Registro(authentication);
+			TblRegistro registro = ctrl_registro.Consultar().FirstOrDefault();
 
 			int Version = Convert.ToInt32(registro.IntVersionBd);
 
-			///Cambio de version
-			if (Version <= 2023110)
-			{
-				string sql = HGIDataMigraciones.Version2023110.GetScript_2023110();
-				if (!string.IsNullOrEmpty(sql))
-				{
-					_reg.EjcutarMigracion(sql, "2023110");
-				}
-			}
-			//Rev1
+			//Versión 2023.1 Rev1 (2023111)
 			if (Version <= 2023111)
 			{
-				string sql = HGIDataMigraciones.Version2023110.GetScript_2023111();
+				string sql = Version2023110.GetScript_2023111();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					_reg.EjcutarMigracion(sql, "2023111");
+					ctrl_registro.EjcutarMigracion(sql, "2023111");
 				}
 			}
 
-			
+			//Versión 2023.1 Rev2 (2023112)
+			if (Version <= 2023112)
+			{
+				string sql = Version2023110.GetScript_2023112();
+				if (!string.IsNullOrEmpty(sql))
+				{
+					ctrl_registro.EjcutarMigracion(sql, "2023112");
+				}
+			}
+
+			//Versión 2023.1 Rev6 (2023116)
+			if (Version <= 2023116)
+			{
+				string sql = Version2023110.GetScript_2023116();
+				if (!string.IsNullOrEmpty(sql))
+				{
+					ctrl_registro.EjcutarMigracion(sql, "2023116");
+				}
+			}
 
 		}
 	}
