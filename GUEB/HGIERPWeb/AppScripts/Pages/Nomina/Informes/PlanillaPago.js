@@ -1,22 +1,26 @@
 ﻿
 var Datos_CampoGeneral = true, Datos_CampoVacaciones = false, Datos_CampoRetirados = false, Datos_ComboVacaciones = "General", Datos_ComboNovedades = "Todas";
 
-app.controller('InfoPlanillaPagoController', function InfoPlanillaPagoController($scope, $rootScope, $location, SrvComboTabla, SrvInformes) {
+app.controller('InfoPlanillaPagoController', function InfoPlanillaPagoController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvInformes) {
 
-	SrvComboTabla.ObtenerFiltro({
+    // Empleado
+    SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'IPlanillaPagoEmpleado',
 		Titulo: 'Empleado',
-		urlapi: '/api/Empleados/Consultar?valida_permiso=false',
+		urlapi: '/api/Empleados/ConsultarNew?valida_permiso=false',
 		ValidarVacio: false,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		index: 00001,
+		Campo_Codigo: "StrIdEmpleado",
+		Campo_Descripcion: "StrNombre",
 		Nombre_Function: "TeclaEnterInfoPlanillaPago_Empleado();",
 		EsFiltro: true,
 	}).then(function (Datos) {
 		$scope.TxtInfoPlanillaPago_Empleado = Datos;
 	});
 
+    // General
 	$("#TxtInfoPlanillaPago_Opcion_General").dxCheckBox({
 		text: 'General',
 		value: Datos_CampoGeneral,
@@ -36,6 +40,7 @@ app.controller('InfoPlanillaPagoController', function InfoPlanillaPagoController
 		}
 	});
 
+    // Vacaciones
 	$("#TxtInfoPlanillaPago_Opcion_Vacaciones").dxCheckBox({
 		text: 'Vacaciones',
 		value: Datos_CampoVacaciones,
@@ -55,6 +60,7 @@ app.controller('InfoPlanillaPagoController', function InfoPlanillaPagoController
 		}
 	});
 
+    // Retirados
 	$("#TxtInfoPlanillaPago_Opcion_Retirados").dxCheckBox({
 		text: 'Retirados',
 		value: Datos_CampoRetirados,
@@ -74,6 +80,7 @@ app.controller('InfoPlanillaPagoController', function InfoPlanillaPagoController
 		}
 	});
 
+    // Botón Generar
 	$("#BtnGenerarInfoPlanillaPago").dxDropDownButton({
 		items: profileSettings,
 		splitButton: true,
