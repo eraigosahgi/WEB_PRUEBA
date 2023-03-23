@@ -87,6 +87,24 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
+		/// <summary>
+		/// Script versión 2023.1 Rev7
+		/// Código Versión: 2023117
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_2023117()
+		{
+			string sql = @"
+				/********** CASO 707035 **********/
+				ALTER TABLE TblTransacciones
+				ADD IntCreaEncabezadoDoc smallint NOT NULL DEFAULT(0);
+
+				UPDATE TblRegistro SET IntVersionBd = '2023117'				
+				";
+
+			return sql;
+		}
+
 	}
 }
 
