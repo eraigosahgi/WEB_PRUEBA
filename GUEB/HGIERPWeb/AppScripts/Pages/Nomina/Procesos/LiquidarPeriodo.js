@@ -8,25 +8,25 @@ var CodigoLiquidarPeriodoGlobal;
 
 Proceso = "Liquidar";
 
-
 //Controlador de gestión del LiquidarPeriodo
-app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPeriodoController($scope, $rootScope, $location, SrvComboTabla, SrvLiquidarPeriodo) {
+app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPeriodoController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvLiquidarPeriodo) {
 
     var GrupoValidarLiquidarPeriodoGestion = "ValidarGestionLiquidarPeriodo";
-    $("#summary_LiquidarPeriodo").dxValidationSummary(
-	{
+    $("#summary_LiquidarPeriodo").dxValidationSummary({
 	    validationGroup: GrupoValidarLiquidarPeriodoGestion
 	});
 
-
-    SrvComboTabla.ObtenerFiltro({
+    // Banco
+    SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Banco',
         Nombre: 'Banco',
-        urlapi: 'api/Bancos/Consultar?valida_permiso=false',
+        urlapi: 'api/Bancos/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
         index: 0,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdBanco",
+        Campo_Descripcion: "StrDescripcion",
         Grupo_Validacion: GrupoValidarLiquidarPeriodoGestion,
     }).then(function (Datos) {
         $scope.txtMaestroLiquidarPeriodo_Banco = Datos;
@@ -35,33 +35,38 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
         }, 1000);
     });
 
-
-    SrvComboTabla.ObtenerFiltro({
+    // Forma de pago
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Forma de pago',
         Nombre: 'FormaPago',
-        urlapi: '/api/FormasPago/Consultar?valida_permiso=false',
+        urlapi: '/api/FormasPago/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
         index: 1,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IntIdFormaPago",
+        Campo_Descripcion: "StrDescripcion",
         Grupo_Validacion: GrupoValidarLiquidarPeriodoGestion,
     }).then(function (Datos) {
         $scope.txtMaestroLiquidarPeriodo_FormaDePago = Datos;
     });
 
-
-    SrvComboTabla.ObtenerFiltro({
+    // Empleado
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Empleado',
         Nombre: 'Empleado',
-        urlapi: '/api/Empleados/Consultar?valida_permiso=false',
+        urlapi: '/api/Empleados/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
         index: 2,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdEmpleado",
+        Campo_Descripcion: "StrNombre",
         EsFiltro: true
     }
 	).then(function (Datos) {
 	    $scope.txtMaestroLiquidarPeriodo_Empleado = Datos;
 	});
-
 
     //Botón guardar
     $("#BtnLiquidarPeriodo").dxButton({
@@ -75,7 +80,6 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
                 LiquidarPeriodo();
             }
         }
-
     });
 
     $("#BtnEliminaLiquidacion").dxButton({
@@ -89,9 +93,7 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
                 LoadSwalConfirm('error', 'Eliminar', '¿Está seguro de eliminar la liquidación del periodo?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarPeriodo);
             }
         }
-
     });
-
 
     $rootScope.EliminarPeriodo = function (Periodo) {
         SrvLiquidarPeriodo.Eliminar(txt_hgi_Banco, txt_hgi_FormaPago, txt_hgi_Empleado).then(function (dato) {
@@ -117,12 +119,7 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
 
     }
 
-
     Proceso = "Liquidar";
     $('.validation-summary-errors').remove();
-
-
-
-
 });
 
