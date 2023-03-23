@@ -2482,8 +2482,8 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	//Tecla Enter TarifasRteFte
 	$scope.TeclaEnterProductos_TarifasRteFteCtrl = function (data) {
-		TeclaEnterProductos_TarifasRteFte("txt_hgi_TarifasRteFte");
-		console.log("prueba");
+		//TeclaEnterProductos_TarifasRteFte("txt_hgi_TarifasRteFte");
+		//console.log("prueba");
 
 	}
 
