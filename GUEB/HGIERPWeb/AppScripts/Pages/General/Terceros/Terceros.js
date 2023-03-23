@@ -253,7 +253,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 			caption: "Email Fac. E",
 			dataField: "StrMailFE",
 			dataType: "string",
-			visible: false
+			visible: true
 		}, {
 			caption: "Fecha Ingreso",
 			dataField: "DatFechaIngreso",
