@@ -411,8 +411,6 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
 
     }
 
-
-
     function CampoConcepto() {
 
         SrvLiquidacionNom.ObtenerEmpleado(txt_hgi_NominaEmpleado, datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd).then(function (data) {
@@ -422,7 +420,6 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
         });
 
     }
-
 
     //Tecla Enter Empleado
     $scope.TeclaEnterLiquidacionNomEmpleadosCtrl = function (txt_hgi_NominaEmpleado) {
@@ -442,15 +439,10 @@ app.controller('LiquidacionNomGestion', function LiquidacionNomGestion($scope, $
 
 
     }
-
-
-
 });
-
 
 ////Tecla Enter Empleado
 function TeclaEnterLiquidacionNomEmpleados() {
-
     angular.element('#LiquidacionNomGestion').scope().TeclaEnterLiquidacionNomEmpleadosCtrl(txt_hgi_NominaEmpleado);
 }
 

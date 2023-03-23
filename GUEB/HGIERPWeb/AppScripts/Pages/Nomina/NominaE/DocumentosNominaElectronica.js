@@ -1,6 +1,6 @@
 ﻿
 //Controlador de consulta de documentos
-app.controller('DocumentosNominaElectronicaConsultaController', function DocumentosNominaElectronicaConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvDocumentosNominaElectronica, SrvPSConfiguraciones, SrvTransacciones) {
+app.controller('DocumentosNominaElectronicaConsultaController', function DocumentosNominaElectronicaConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvDocumentos, SrvDocumentosNominaElectronica, SrvPSConfiguraciones, SrvTransacciones) {
 
 	var permitir_enviar = true;
 
@@ -20,7 +20,6 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 
 	var now = new Date().toDateString();
 
-
 	function cargarMensaje(data) {
 		abrirModal("modal_Documentos_Electronico_Mensaje");
 		$("#lbl_documento_electronico_IdSeguridad").text(data.IdSeguridad);
@@ -29,18 +28,18 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 		$("#lbl_documento_electronico_mensajeFE").text(data.Mensaje);
 	}
 
-
-	///Ambiente
-	SrvComboTabla.ObtenerFiltro({
+	// Ambiente
+    SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Ambiente",
 		Nombre: 'Documentos_Electronicos_Ambiente',
-		urlapi: '/api/DatosFijos/ConsultarFacturacionElectronica',
+		urlapi: '/api/DatosFijos/ConsultarFacturacionElectronicaNew',
 		index: 0,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "Codigo",
+		Campo_Descripcion: "Descripcion",
 		Nombre_Function: "TeclaEnterDocumentoNominaElectronicaAmbientes();",
-	}
-	).then(function (Datos) {
+	}).then(function (Datos) {
 		$scope.Documentos_Electronicos_Ambiente = Datos;
 		setTimeout(function () {
 			$("#txt_filtro_Documentos_Electronicos_Ambiente").focus();
@@ -48,48 +47,71 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 
 	});
 
-	///Tipo Ajuste
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: "Tipo Ajuste",
+	// Tipo de ajuste
+    SrvListaGenerica.ObtenerFiltro({
+	    Titulo: "Tipo de ajuste",
 		Nombre: 'Documentos_Electronicos_TipoAjuste',
 		//urlapi: '/api/DatosFijos/ConsultarFacturacionElectronica',
 		index: 0,
 		LargoCodigo: 3,
 		LargoTexto: 9,
+		Campo_Codigo: "Codigo",
+		Campo_Descripcion: "Descripcion",
 		Nombre_Function: "TeclaEnterDocumentoNominaElectronicaTipoAjuste();",
 	}
 	).then(function (Datos) {
 		$scope.Documentos_Electronicos_TipoAjuste = Datos;
 
-		var datos = [
+        // Datos lista
+		const tiposAjuste = [
 			{ Codigo: "0", Descripcion: "Ninguno" },
 			{ Codigo: "1", Descripcion: "Reemplazar" },
 			{ Codigo: "2", Descripcion: "Eliminar" }
 		];
+
 		//setTimeout(function () {
 		try {
 			setTimeout(function () {
-				Actualiza_Maestro_Documentos_Electronicos_TipoAjuste(datos);
-				Set_Documentos_Electronicos_TipoAjuste('0')
+			    $('#txt_lista_Documentos_Electronicos_TipoAjuste').dxLookup({
+			        dataSource: new DevExpress.data.DataSource({
+			            store: tiposAjuste,
+			            key: 'Codigo',
+			        }),
+			        dropDownOptions: {
+			            hideOnOutsideClick: true,
+			            showTitle: false,
+			        },
+			        displayExpr: 'Descripcion',
+			    });
+
+			    //Actualiza_Maestro_Documentos_Electronicos_TipoAjuste(datos);
+			    Set_Documentos_Electronicos_TipoAjuste('0');
 			}, 500);
 		} catch (e) {
 			try {
 				setTimeout(function () {
-					Actualiza_Maestro_Documentos_Electronicos_TipoAjuste(datos);
+				    //Actualiza_Maestro_Documentos_Electronicos_TipoAjuste(datos);
+				    $('#txt_lista_Documentos_Electronicos_TipoAjuste').dxLookup({
+				        dataSource: new DevExpress.data.DataSource({
+				            store: tiposAjuste,
+				            key: 'Codigo',
+				        }),
+				        dropDownOptions: {
+				            hideOnOutsideClick: true,
+				            showTitle: false,
+				        },
+				        displayExpr: 'Descripcion',
+				    });
+
 					Set_Documentos_Electronicos_TipoAjuste('0')
 				}, 500);
 			} catch (e) {
 
 			}
 		}
-
-
-
 	});
 
-
-
-
+    // IdSetDian
 	$("#Documentos_NominaElectronica_IdSetDian").dxTextBox({
 		value: "",
 		tabIndex: 1,
@@ -101,21 +123,25 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 		}			
 	});
 
-
+    // Botón Cargar
 	$scope.ButtonOptionsConsultar = {
 		text: 'Cargar',
 		type: 'default',
 		icon: "search",
 		onClick: function (e) {
 			if (permitir_enviar) {
-				ObtenerPorAmbiente(txt_hgi_Documentos_Electronicos_Ambiente);
+
+			    // Validar ambiente
+			    if (txt_hgi_Documentos_Electronicos_Ambiente != null) {
+			        ObtenerPorAmbiente(txt_hgi_Documentos_Electronicos_Ambiente);
+			    }
 			} else {
 				DevExpress.ui.notify("Favor revisar y realizar las correcciones de los conceptos antes indicados y después de esto retomar el proceso nuevamente", 'error', 3000);
 			}			
 		}
 	};
 
-
+    // Botón Enviar
 	$("#BtnEnvioDianEnvios").dxButton({
 		tabIndex: 23101112,
 		icon: 'fieldchooser',
@@ -127,8 +153,7 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 		}
 	});
 
-
-
+    // 
 	$scope.TeclaEnterDocumentoNominaElectronicaAmbientesCtrl = function (codigo_Ambiente) {
 
 		if (codigo_Ambiente == 2) { //Habilitacion
@@ -145,6 +170,7 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 		}
 
 	};
+
 	$scope.TeclaEnterDocumentoNominaElectronicaTipoAjusteCtrl = function (tipo_ajuste) {
 
 		if (permitir_enviar) {
@@ -161,8 +187,6 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 		}
 
 	};
-
-
 
 	//Obtener lista de documentos Pendientes por Enviar
 	function ObtenerPorAmbiente(codigo_Ambiente) {
@@ -232,10 +256,10 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 
 				},
 				columns: [
-				//{
-				//	dataField: "IdSeguridad",
-				//	visible: false
-				//},
+				    //{
+				    //	dataField: "IdSeguridad",
+				    //	visible: false
+				    //},
 					{
 						caption: "Empleado",
 						dataField: "Empleado",
@@ -245,7 +269,7 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 						caption: "Nombre",
 						dataField: "Nombre",
 						dataType: "string",
-						width: "auto"
+						//width: "auto"
 					},
 					{
 						caption: "Documento",
@@ -253,56 +277,51 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 						dataType: "string"
 					},
 					{
-						caption: "FechaEnv",
+						caption: "Fecha de envío",
 						dataField: "FechaEnv",
 						dataType: "date",
 						format: "yyyy-MM-dd",
 					},
-				{
-					caption: "Pagos",
-					dataField: "Pagos",
-					dataType: "number",
-					format: "currency",
-					alignment: "right",
-				},
-				{
-					caption: "Deducciones",
-					dataField: "Deducciones",
-					dataType: "number",
-					format: "currency",
-					alignment: "right",
-				},
-				{
-					caption: "NetoPagado",
-					dataField: "NetoPagado",
-					dataType: "number",
-					format: "currency",
-					alignment: "right",
-				},
-				{
-					caption: "Mensaje",
-					dataField: "Mensaje",
-					//dataType: "string",
-					cellTemplate: function (container, options) {
+				    {
+					    caption: "Pagos",
+					    dataField: "Pagos",
+					    dataType: "number",
+					    format: "currency",
+					    alignment: "right",
+				    },
+				    {
+					    caption: "Deducciones",
+					    dataField: "Deducciones",
+					    dataType: "number",
+					    format: "currency",
+					    alignment: "right",
+				    },
+				    {
+					    caption: "Neto pagado",
+					    dataField: "NetoPagado",
+					    dataType: "number",
+					    format: "currency",
+					    alignment: "right",
+				    },
+				    {
+					    caption: "Mensaje",
+					    dataField: "Mensaje",
+					    //dataType: "string",
+					    cellTemplate: function (container, options) {
 
-						//$("<a  style='cursor:pointer;' onClick='cargarMensaje('" + options.data.Strmensaje + "');>")
+						    //$("<a  style='cursor:pointer;' onClick='cargarMensaje('" + options.data.Strmensaje + "');>")
 
-						$("<div style='margin-top: 10px;'> <a title='" + options.data.Mensaje + "' style='cursor:pointer;'>" + options.data.Mensaje + " </a>").dxButton({
-							onClick: function () {
-								cargarMensaje(options.data);
-							}
-						}).removeClass("dx-button dx-button-normal dx-widget dx-button-mode-contained")
-						.appendTo(container);
-					}
-				}
+						    $("<div style='margin-top: 10px;'> <a title='" + options.data.Mensaje + "' style='cursor:pointer;'>" + options.data.Mensaje + " </a>").dxButton({
+							    onClick: function () {
+								    cargarMensaje(options.data);
+							    }
+						    }).removeClass("dx-button dx-button-normal dx-widget dx-button-mode-contained")
+						    .appendTo(container);
+					    }
+				    }
 				]
-
-
 			});
-
 		});
-
-
 
 		//if (datos.Datos.IntEstadoFacturaE > 0) {
 		//Aqui consulta la ruta segun el ambiente que tenga la Ambiente
@@ -311,7 +330,6 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 		});
 
 	}
-
 
 	ObtenerEnviados();
 
@@ -334,7 +352,6 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 				//Guarda la seleccion de item.
 				onSelectionChanged: function (selectedItems) {
 					list_doc_consulta = selectedItems.selectedRowsData;
-
 
 					if (list_doc_consulta.length > 0) {
 						$("#btnEnviarConsulta").dxButton({ disabled: false });
@@ -371,12 +388,11 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 					} catch (e) {
 						$("#ListagridDocumentosNominaElectronica").dxDataGrid("instance").refresh();
 					}
-				}, onCellPrepared: function (options) {
+				},
+				onCellPrepared: function (options) {
 					var fieldData = options.value,
 						fieldHtml = "";
 					try {
-
-
 						if (options.column.dataField == "Pagos" || options.column.dataField == "Deducciones" || options.column.dataField == "NetoPagado") {
 							if (fieldData) {
 								var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
@@ -403,10 +419,10 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 					})
 				},
 				columns: [
-				{
-					dataField: "IdSeguridad",
-					visible: false
-				},
+				    {
+					    dataField: "IdSeguridad",
+					    visible: false
+				    },
 					{
 						caption: "Empleado",
 						dataField: "Empleado",
@@ -424,92 +440,87 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 						dataType: "string"
 					},
 					{
-						caption: "FechaEnv",
+						caption: "Fecha de envío",
 						dataField: "FechaEnv",
 						//dataType: "date",
 						format: "yyyy-MM-dd",
 					},
-				{
-					caption: "Pagos",
-					dataField: "Pagos",
-					dataType: "number",
-					format: "currency",
-					alignment: "right",
-				},
-				{
-					caption: "Deducciones",
-					dataField: "Deducciones",
-					dataType: "number",
-					format: "currency",
-					alignment: "right",
-				},
-				{
-					caption: "NetoPagado",
-					dataField: "NetoPagado",
-					dataType: "number",
-					format: "currency",
-					alignment: "right",
-				},
-				{
-					caption: "Variacion Nomina",
-					dataField: "VariacionNomina",
-					dataType: "bool",
-					alignment: "center",
-					cellTemplate: function (container, options) {
-						consecutivo = (options.row.rowIndex + 1);
-						$('<div id="txtNomina_Variacion_' + consecutivo + '"></div>').dxCheckBox({
-							value: options.data.VariacionNomina,
-							name: "txtNomina_Variacion_cursor_" + consecutivo,
-							disabled: true,
-							inputAttr: {
-								style: "text-align:center;",
-								accessKey: "txtNomina_Variacion_" + consecutivo,
-								id: "txtNomina_Variacion_" + consecutivo,
-							},
-							//tabIndex: Documento_Indice,
-							//onValueChanged: function (data) {
-							//	detalle = options.data;
-							//	detalle.IntBienCubierto = (data.value) ? 1 : 0;
-							//	options.value = data.component._parsedValue;
-							//	Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
-							//},
-							//onContentReady: function (data) {
-							//	var indice = options.row.rowIndex + 1;
-							//	setTimeout(function () {
-							//		$("input[name='txtDocumento_Detalle_Producto_Cubierto_cursor_" + indice + "']").parent().keydown(function () {
-							//			setTimeout(function () { $("#txtDocumento_Detalle_Cantidad_cursor_" + indice).focus() }, 200);
-							//		});
+				    {
+					    caption: "Pagos",
+					    dataField: "Pagos",
+					    dataType: "number",
+					    format: "currency",
+					    alignment: "right",
+				    },
+				    {
+					    caption: "Deducciones",
+					    dataField: "Deducciones",
+					    dataType: "number",
+					    format: "currency",
+					    alignment: "right",
+				    },
+				    {
+					    caption: "Neto pagado",
+					    dataField: "NetoPagado",
+					    dataType: "number",
+					    format: "currency",
+					    alignment: "right",
+				    },
+				    {
+					    caption: "Variación de nómina",
+					    dataField: "VariacionNomina",
+					    dataType: "bool",
+					    alignment: "center",
+					    cellTemplate: function (container, options) {
+						    consecutivo = (options.row.rowIndex + 1);
+						    $('<div id="txtNomina_Variacion_' + consecutivo + '"></div>').dxCheckBox({
+							    value: options.data.VariacionNomina,
+							    name: "txtNomina_Variacion_cursor_" + consecutivo,
+							    disabled: true,
+							    inputAttr: {
+								    style: "text-align:center;",
+								    accessKey: "txtNomina_Variacion_" + consecutivo,
+								    id: "txtNomina_Variacion_" + consecutivo,
+							    },
+							    //tabIndex: Documento_Indice,
+							    //onValueChanged: function (data) {
+							    //	detalle = options.data;
+							    //	detalle.IntBienCubierto = (data.value) ? 1 : 0;
+							    //	options.value = data.component._parsedValue;
+							    //	Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
+							    //},
+							    //onContentReady: function (data) {
+							    //	var indice = options.row.rowIndex + 1;
+							    //	setTimeout(function () {
+							    //		$("input[name='txtDocumento_Detalle_Producto_Cubierto_cursor_" + indice + "']").parent().keydown(function () {
+							    //			setTimeout(function () { $("#txtDocumento_Detalle_Cantidad_cursor_" + indice).focus() }, 200);
+							    //		});
 
-							//	}, 1000);
-							//}
-						}).appendTo(container);
-					}
-				},
-				{
-					caption: "Mensaje",
-					dataField: "Mensaje",
-					//dataType: "string",
-					cellTemplate: function (container, options) {
+							    //	}, 1000);
+							    //}
+						    }).appendTo(container);
+					    }
+				    },
+				    {
+					    caption: "Mensaje",
+					    dataField: "Mensaje",
+					    //dataType: "string",
+					    cellTemplate: function (container, options) {
 
-						//$("<a  style='cursor:pointer;' onClick='cargarMensaje('" + options.data.Strmensaje + "');>")
+						    //$("<a  style='cursor:pointer;' onClick='cargarMensaje('" + options.data.Strmensaje + "');>")
 
-						$("<div style='margin-top: 10px;'> <a title='" + options.data.Mensaje + "' style='cursor:pointer;'>" + options.data.Mensaje + " </a>").dxButton({
-							onClick: function () {
-								cargarMensaje(options.data);
-							}
-						}).removeClass("dx-button dx-button-normal dx-widget dx-button-mode-contained")
-						.appendTo(container);
-					}
-				}
+						    $("<div style='margin-top: 10px;'> <a title='" + options.data.Mensaje + "' style='cursor:pointer;'>" + options.data.Mensaje + " </a>").dxButton({
+							    onClick: function () {
+								    cargarMensaje(options.data);
+							    }
+						    }).removeClass("dx-button dx-button-normal dx-widget dx-button-mode-contained")
+						    .appendTo(container);
+					    }
+				    }
 				]
-
-
 			});
-
 		});
 	}
-
-
 
 	//Enviar documento a la Plataforma de FE
 	EnviarDian = function (lista_de_documentos, tipo_documento, consulta_de_documentos) {
@@ -542,8 +553,7 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 	}
 
 	//-----Pestaña Consulta Documentos Enviados
-
-
+    // Botón Consultar
 	$scope.ButtonOptionsCargar = {
 		text: 'Consultar',
 		type: 'default',
@@ -553,7 +563,7 @@ app.controller('DocumentosNominaElectronicaConsultaController', function Documen
 		}
 	};
 
-
+    // Botón Enviar
 	$("#btnEnviarConsulta").dxButton({
 		tabIndex: 23101113,
 		icon: 'fieldchooser',
