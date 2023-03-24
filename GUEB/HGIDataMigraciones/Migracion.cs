@@ -24,7 +24,7 @@ namespace HGIDataMigraciones
 			int Version = Convert.ToInt32(registro.IntVersionBd);
 
 			//Versión 2023.1 Rev1 (2023111)
-			if (Version <= 2023111)
+			if (Version < 2023111)
 			{
 				string sql = Version2023110.GetScript_2023111();
 				if (!string.IsNullOrEmpty(sql))
@@ -34,7 +34,7 @@ namespace HGIDataMigraciones
 			}
 
 			//Versión 2023.1 Rev2 (2023112)
-			if (Version <= 2023112)
+			if (Version < 2023112)
 			{
 				string sql = Version2023110.GetScript_2023112();
 				if (!string.IsNullOrEmpty(sql))
@@ -44,7 +44,7 @@ namespace HGIDataMigraciones
 			}
 
 			//Versión 2023.1 Rev6 (2023116)
-			if (Version <= 2023116)
+			if (Version < 2023116)
 			{
 				string sql = Version2023110.GetScript_2023116();
 				if (!string.IsNullOrEmpty(sql))
@@ -54,7 +54,7 @@ namespace HGIDataMigraciones
 			}
 
 			//Versión 2023.1 Rev7 (2023117)
-			if (Version <= 2023117)
+			if (Version < 2023117)
 			{
 				string sql = Version2023110.GetScript_2023117();
 				if (!string.IsNullOrEmpty(sql))

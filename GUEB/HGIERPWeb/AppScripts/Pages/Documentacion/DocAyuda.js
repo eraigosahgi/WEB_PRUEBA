@@ -1,5 +1,11 @@
 ﻿app.controller('DocAyudaController', function DocAyudaController($scope, $rootScope, $location) {
 
+	$('#lbltituloPagina').text("Documentación de happgi");
+	$('#lblRutaPagina').text("happgi");
+
+
+
+
 	const Documentacion = [
 	{
 		ID: 1,
@@ -18,8 +24,13 @@
 	},
 	{
 		ID: 4,
-		Descripcion: 'Guía Resolución Facturación Electrónica Happgi',
-		Archivo: 'https://mi.happgi.com/Manuales/Guía_Resolución_Facturación_Electrónica_Happgi.pdf',
+		Descripcion: 'Formato de Importación Toma Fisica',
+		Archivo: 'https://mi.happgi.com/EstructuraArchivos/TblFisico.xlsx',
+	},
+	{
+		ID: 5,
+		Descripcion: 'Guia de Habilitación Facturador Electrónico validación previa - HGIdocs',
+		Archivo: 'https://mi.happgi.com/Manuales/Guia_de_Habilitación_Facturador_Electrónico_validación_previa_HGIdocs.pdf',
 	},
 	];
 
