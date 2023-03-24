@@ -118,6 +118,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
     $("#tabs_parametros_Nomina").hide();
 
     //Campos Pestaña Contable
+    // Formato de impresión
     SrvListaGenerica.ObtenerFiltro({
         Nombre: 'ContableIntFormatoDocumentoCon',
         Titulo: 'Formato de impresión',
@@ -136,13 +137,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
     });
 
     //Campos Pestaña Nómina
-    SrvComboTabla.ObtenerFiltro({
+    // Formato planilla
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'NominaIntFormatoDocumentoNom',
-        Titulo: 'Formato Planilla Pago',
-        //urlapi: '/api/FormatosNet/Consultar?codigo=*&tipo=5&valida_permiso=false',
+        Titulo: 'Formato planilla de pago',
+        urlapi: '/api/FormatosNet/ConsultarNew?codigo=*&tipo=5&valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "IntIdFormato",
+        Campo_Descripcion: "StrNombre",
         Nombre_Function: "TeclaEnterNominaIntFormatoDocumentoNom();",
     }).then(function (Datos) {
         $scope.TxtPrm_Nomina_IntFormatoDocumentoNom = Datos;
@@ -151,12 +155,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1400);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Básico
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'NominaStrConceptoBasico',
         Titulo: 'Básico',
+        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdConcepto",
+        Campo_Descripcion: "StrDescripcion",
         index: 231053200001,
     }).then(function (Datos) {
         $scope.TxtPrm_Nomina_StrConceptoBasico = Datos;
@@ -164,13 +172,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             Bloquear_NominaStrConceptoBasico();
         }, 1400);
     });
-
-    SrvComboTabla.ObtenerFiltro({
+    
+    // Básico
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'NominaStrConceptoBasicoTurno',
         Titulo: 'Básico',
+        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdConcepto",
+        Campo_Descripcion: "StrDescripcion",
         index: 231053200002,
     }).then(function (Datos) {
         $scope.TxtPrm_Nomina_StrConceptoBasicoTurno = Datos;
@@ -178,13 +190,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             Bloquear_NominaStrConceptoBasicoTurno();
         }, 1400);
     });
-
-    SrvComboTabla.ObtenerFiltro({
+    
+    // Horas OD
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'NominaStrCHorasOD',
         Titulo: 'Horas OD',
+        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdConcepto",
+        Campo_Descripcion: "StrDescripcion",
         index: 231053200003,
     }).then(function (Datos) {
         $scope.TxtPrm_Nomina_StrCHorasOD = Datos;
@@ -193,12 +209,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1400);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Horas ON
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'NominaStrCHorasON',
         Titulo: 'Horas ON',
+        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdConcepto",
+        Campo_Descripcion: "StrDescripcion",
         index: 231053200004,
     }).then(function (Datos) {
         $scope.TxtPrm_Nomina_StrCHorasON = Datos;
@@ -207,12 +227,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1400);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Horas FD
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'NominaStrCHorasFD',
         Titulo: 'Horas FD',
+        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdConcepto",
+        Campo_Descripcion: "StrDescripcion",
         index: 231053200005,
     }).then(function (Datos) {
         $scope.TxtPrm_Nomina_StrCHorasFD = Datos;
@@ -221,12 +245,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1400);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Horas FN
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'NominaStrCHorasFN',
         Titulo: 'Horas FN',
+        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdConcepto",
+        Campo_Descripcion: "StrDescripcion",
         index: 231053200006,
     }).then(function (Datos) {
         $scope.TxtPrm_Nomina_StrCHorasFN = Datos;
@@ -235,12 +263,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1400);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Horas ED
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'NominaStrCHorasED',
         Titulo: 'Horas ED',
+        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdConcepto",
+        Campo_Descripcion: "StrDescripcion",
         index: 231053200007,
     }).then(function (Datos) {
         $scope.TxtPrm_Nomina_StrCHorasED = Datos;
@@ -249,12 +281,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1400);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Horas EN
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'NominaStrCHorasEN',
         Titulo: 'Horas EN',
+        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdConcepto",
+        Campo_Descripcion: "StrDescripcion",
         index: 231053200008,
     }).then(function (Datos) {
         $scope.TxtPrm_Nomina_StrCHorasEN = Datos;
@@ -263,12 +299,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1400);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Horas EFD
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'NominaStrCHorasEFD',
         Titulo: 'Horas EFD',
+        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdConcepto",
+        Campo_Descripcion: "StrDescripcion",
         index: 231053200009,
     }).then(function (Datos) {
         $scope.TxtPrm_Nomina_StrCHorasEFD = Datos;
@@ -277,12 +317,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1400);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Horas EFN
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'NominaStrCHorasEFN',
         Titulo: 'Horas EFN',
+        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdConcepto",
+        Campo_Descripcion: "StrDescripcion",
         index: 231053200010,
     }).then(function (Datos) {
         $scope.TxtPrm_Nomina_StrCHorasEFN = Datos;
@@ -291,12 +335,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1400);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Cesantías
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'NominaStrConceptoCesantias',
         Titulo: 'Cesantías',
+        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdConcepto",
+        Campo_Descripcion: "StrDescripcion",
         index: 231053200011,
     }).then(function (Datos) {
         $scope.TxtPrm_Nomina_StrConceptoCesantias = Datos;
@@ -305,12 +353,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1400);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Int Cesantías
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'NominaStrConceptoIntCesantias',
-        Titulo: 'Cesantías',
+        Titulo: 'Int Cesantías',
+        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdConcepto",
+        Campo_Descripcion: "StrDescripcion",
         index: 231053200012,
     }).then(function (Datos) {
         $scope.TxtPrm_Nomina_StrConceptoIntCesantias = Datos;
@@ -319,12 +371,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1400);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Prima
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'NominaStrConceptoPrima',
         Titulo: 'Prima',
+        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdConcepto",
+        Campo_Descripcion: "StrDescripcion",
         index: 231053200013,
     }).then(function (Datos) {
         $scope.TxtPrm_Nomina_StrConceptoPrima = Datos;
@@ -333,12 +389,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1400);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Vacaciones
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'NominaStrConceptoVacaciones',
         Titulo: 'Vacaciones',
+        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdConcepto",
+        Campo_Descripcion: "StrDescripcion",
         index: 231053200014,
     }).then(function (Datos) {
         $scope.TxtPrm_Nomina_StrConceptoVacaciones = Datos;
@@ -347,12 +407,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1400);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Vacaciones C.
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'NominaStrConceptoVacacionesCom',
         Titulo: 'Vacaciones C.',
+        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdConcepto",
+        Campo_Descripcion: "StrDescripcion",
         index: 231053200015,
     }).then(function (Datos) {
         $scope.TxtPrm_Nomina_StrConceptoVacacionesCom = Datos;
@@ -361,12 +425,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1400);
     });
 
-    SrvComboTabla.ObtenerFiltro({
+    // Apoyo Sostenimiento
+    SrvListaGenerica.ObtenerFiltro({
         Nombre: 'NominaStrConceptoApoyoSostenimiento',
         Titulo: 'Apoyo Sostenimiento',
+        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
         ValidarVacio: false,
         LargoCodigo: 3,
         LargoTexto: 9,
+        Campo_Codigo: "StrIdConcepto",
+        Campo_Descripcion: "StrDescripcion",
         index: 231053200016,
         Nombre_Function: "TeclaEnterNominaStrConceptoApoyoSostenimiento();",
     }).then(function (Datos) {
@@ -375,7 +443,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             Bloquear_NominaStrConceptoApoyoSostenimiento();
         }, 1400);
     });
-
 
     //Campos pestaña Defecto
     // Tipo tercero
@@ -1628,7 +1695,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     name: "TxtPrm_Nomina_IntPeriodosNom",
                     accessKey: "TxtPrm_Nomina_IntPeriodosNom",
                     showSpinButtons: true,
-                    width: "40%",
+                    //width: "40%",
                     disabled: true,
                     value: datos.IntPeriodosNom,
                     onValueChanged: function (data) {
@@ -1647,7 +1714,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     name: "TxtPrm_Nomina_StrFormatoCantidadN",
                     accessKey: "TxtPrm_Nomina_StrFormatoCantidadN",
                     mode: "text",
-                    width: "40%",
+                    //width: "40%",
                     disabled: true,
                     value: datos.StrFormatoCantidadN,
                     onValueChanged: function (data) {
@@ -1666,7 +1733,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     name: "TxtPrm_Nomina_StrFormatoValorN",
                     accessKey: "TxtPrm_Nomina_StrFormatoValorN",
                     mode: "text",
-                    width: "40%",
+                    //width: "40%",
                     disabled: true,
                     value: datos.StrFormatoValorN,
                     onValueChanged: function (data) {
@@ -1685,7 +1752,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     name: "TxtPrm_Nomina_IntDecimalesNom",
                     accessKey: "TxtPrm_Nomina_IntDecimalesNom",
                     showSpinButtons: true,
-                    width: "40%",
+                    //width: "40%",
                     disabled: true,
                     value: datos.IntDecimalesNom,
                     onValueChanged: function (data) {
@@ -1701,7 +1768,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 });
 
                 SrvFormatosNet.ConsultarSinPermiso("*", "5").then(function (data) {
-                    Actualiza_Maestro_NominaIntFormatoDocumentoNom(data);
+                    //Actualiza_Maestro_NominaIntFormatoDocumentoNom(data);
                     Bloquear_NominaIntFormatoDocumentoNom();
                     Set_NominaIntFormatoDocumentoNom(datos.IntFormatoDocumentoNom);
 
@@ -1713,135 +1780,117 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 //Campos Pestaña Nómina/Conceptos
                 SrvConceptosNom.ObtenerSinPermiso().then(function (data) {
 
-                    console.log("StrConceptoBasico " + datos.StrConceptoBasico);
-
-                    Actualiza_Maestro_NominaStrConceptoBasico(data);
+                    //Actualiza_Maestro_NominaStrConceptoBasico(data);
                     Bloquear_NominaStrConceptoBasico();
                     Set_NominaStrConceptoBasico(datos.StrConceptoBasico);
                     setTimeout(function () {
                         Bloquear_NominaStrConceptoBasico();
                     }, 1400);
 
-
-                    Actualiza_Maestro_NominaStrConceptoBasicoTurno(data);
+                    //Actualiza_Maestro_NominaStrConceptoBasicoTurno(data);
                     Bloquear_NominaStrConceptoBasicoTurno();
                     Set_NominaStrConceptoBasicoTurno(datos.StrConceptoBasicoTurno);
                     setTimeout(function () {
                         Bloquear_NominaStrConceptoBasicoTurno();
                     }, 1400);
 
-
-                    Actualiza_Maestro_NominaStrCHorasOD(data);
+                    //Actualiza_Maestro_NominaStrCHorasOD(data);
                     Bloquear_NominaStrCHorasOD();
                     Set_NominaStrCHorasOD(datos.StrCHorasOd);
                     setTimeout(function () {
                         Bloquear_NominaStrCHorasOD();
                     }, 1400);
 
-
-                    Actualiza_Maestro_NominaStrCHorasON(data);
+                    //Actualiza_Maestro_NominaStrCHorasON(data);
                     Bloquear_NominaStrCHorasON();
                     Set_NominaStrCHorasON(datos.StrCHorasON);
                     setTimeout(function () {
                         Bloquear_NominaStrCHorasON();
                     }, 1400);
 
-
-                    Actualiza_Maestro_NominaStrCHorasFD(data);
+                    //Actualiza_Maestro_NominaStrCHorasFD(data);
                     Bloquear_NominaStrCHorasFD();
                     Set_NominaStrCHorasFD(datos.StrCHorasFD);
                     setTimeout(function () {
                         Bloquear_NominaStrCHorasFD();
                     }, 1400);
 
-
-                    Actualiza_Maestro_NominaStrCHorasFN(data);
+                    //Actualiza_Maestro_NominaStrCHorasFN(data);
                     Bloquear_NominaStrCHorasFN();
                     Set_NominaStrCHorasFN(datos.StrCHorasFN);
                     setTimeout(function () {
                         Bloquear_NominaStrCHorasFN();
                     }, 1400);
 
-
-                    Actualiza_Maestro_NominaStrCHorasED(data);
+                    //Actualiza_Maestro_NominaStrCHorasED(data);
                     Bloquear_NominaStrCHorasED();
                     Set_NominaStrCHorasED(datos.StrCHorasED);
                     setTimeout(function () {
                         Bloquear_NominaStrCHorasED();
                     }, 1400);
 
-
-                    Actualiza_Maestro_NominaStrCHorasEN(data);
+                    //Actualiza_Maestro_NominaStrCHorasEN(data);
                     Bloquear_NominaStrCHorasEN();
                     Set_NominaStrCHorasEN(datos.StrCHorasEN);
                     setTimeout(function () {
                         Bloquear_NominaStrCHorasEN();
                     }, 1400);
 
-
-                    Actualiza_Maestro_NominaStrCHorasEFD(data);
+                    //Actualiza_Maestro_NominaStrCHorasEFD(data);
                     Bloquear_NominaStrCHorasEFD();
                     Set_NominaStrCHorasEFD(datos.StrCHorasEFD);
                     setTimeout(function () {
                         Bloquear_NominaStrCHorasEFD();
                     }, 1400);
 
-
-                    Actualiza_Maestro_NominaStrCHorasEFN(data);
+                    //Actualiza_Maestro_NominaStrCHorasEFN(data);
                     Bloquear_NominaStrCHorasEFN();
                     Set_NominaStrCHorasEFN(datos.StrCHorasEFN);
                     setTimeout(function () {
                         Bloquear_NominaStrCHorasEFN();
                     }, 1400);
 
-
-                    Actualiza_Maestro_NominaStrConceptoCesantias(data);
+                    //Actualiza_Maestro_NominaStrConceptoCesantias(data);
                     Bloquear_NominaStrConceptoCesantias();
                     Set_NominaStrConceptoCesantias(datos.StrConceptoCesantias);
                     setTimeout(function () {
                         Bloquear_NominaStrConceptoCesantias();
                     }, 1400);
 
-
-                    Actualiza_Maestro_NominaStrConceptoIntCesantias(data);
+                    //Actualiza_Maestro_NominaStrConceptoIntCesantias(data);
                     Bloquear_NominaStrConceptoIntCesantias();
                     Set_NominaStrConceptoIntCesantias(datos.StrConceptoIntCesantias);
                     setTimeout(function () {
                         Bloquear_NominaStrConceptoIntCesantias();
                     }, 1400);
 
-                    Actualiza_Maestro_NominaStrConceptoPrima(data);
+                    //Actualiza_Maestro_NominaStrConceptoPrima(data);
                     Bloquear_NominaStrConceptoPrima();
                     Set_NominaStrConceptoPrima(datos.StrConceptoPrima);
                     setTimeout(function () {
                         Bloquear_NominaStrConceptoPrima();
                     }, 1400);
 
-
-                    Actualiza_Maestro_NominaStrConceptoVacaciones(data);
+                    //Actualiza_Maestro_NominaStrConceptoVacaciones(data);
                     Bloquear_NominaStrConceptoVacaciones();
                     Set_NominaStrConceptoVacaciones(datos.StrConceptoVacaciones);
                     setTimeout(function () {
                         Bloquear_NominaStrConceptoVacaciones();
                     }, 1400);
 
-
-                    Actualiza_Maestro_NominaStrConceptoVacacionesCom(data);
+                    //Actualiza_Maestro_NominaStrConceptoVacacionesCom(data);
                     Bloquear_NominaStrConceptoVacacionesCom();
                     Set_NominaStrConceptoVacacionesCom(datos.StrConceptoVacacionesCom);
                     setTimeout(function () {
                         Bloquear_NominaStrConceptoVacacionesCom();
                     }, 1400);
 
-
-                    Actualiza_Maestro_NominaStrConceptoApoyoSostenimiento(data);
+                    //Actualiza_Maestro_NominaStrConceptoApoyoSostenimiento(data);
                     Bloquear_NominaStrConceptoApoyoSostenimiento();
                     Set_NominaStrConceptoApoyoSostenimiento(datos.StrConceptoApoyoSostenimiento);
                     setTimeout(function () {
                         Bloquear_NominaStrConceptoApoyoSostenimiento();
                     }, 1400);
-
-
                 });
             }
 

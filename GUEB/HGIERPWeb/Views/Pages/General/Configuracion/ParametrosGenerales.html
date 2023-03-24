@@ -9,13 +9,13 @@
     <form id="frmParametrosGenerales">
         <div class="card" id="PanelParametrosGenerales">
 
-            <div class="card-header bg-white text-right">
+            <div class="card-header text-right">
                 <div id="BtnEditar"></div>
                 <div id="BtnGuardar"></div>
+                <hr />
             </div>
 
-            <div class="dx-fieldset">
-
+            <div class="card-body">
                 <div class="menu dropdown-content wmin-xl- show">
                     <ul class="nav nav-tabs ">
                         <li class="nav-item"><a href="!#tabs_parametros_content_General" id="tabs_parametros_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
@@ -28,7 +28,6 @@
                     </ul>
 
                     <div class="tab-content">
-
                         <!--General-->
                         <div class="tab-pane p-0 active" id="tabs_parametros_content_General">
                             <div class="row">
@@ -372,7 +371,7 @@
                             </div>
                         </div>
 
-                        <!--Nómina-->
+                        <!-- Pestaña Nómina -->
                         <div class="tab-pane p-0" id="tabs_parametros_content_Nomina">
 
                             <div class="menu dropdown-content wmin-xl- show">
@@ -385,46 +384,60 @@
                                     <!--Nómina General-->
                                     <div class="tab-pane p-0 active" id="tabs_parametrosNom_content_General">
                                         <div class="row">
-                                            <div class="col-md-3">
-                                                <div>
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Intervalo</label>
+                                            <div class="col-md-3">                                                
+                                                <label class="font-weight-semibold">Intervalo</label>
+                                                <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                                
+                                                <div class="dx-field">
                                                     <div id="TxtPrm_Nomina_IntInTerValo"></div>
                                                 </div>
-                                                <div style="margin-top:4%">
-                                                    <label class="font-weight-semibold">Formatos</label>
-                                                    <div class="dropdown-divider mb-2" style="margin-top:-1%;"></div>
-                                                    <div>
-                                                        <label style="color:#8899a8; margin-bottom:-1%">Cantidad</label>
+                                            </div>
+
+                                            <div class="col-md-3" style="margin-top: 35px;">
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Períodos</div>
+                                                    <div class="dx-field-value">
+                                                        <div id="TxtPrm_Nomina_IntPeriodosNom"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Decimales</div>
+                                                    <div class="dx-field-value">
+                                                        <div id="TxtPrm_Nomina_IntDecimalesNom"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <label class="font-weight-semibold">Formatos de impresión</label>
+                                                <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Formato planilla</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_IntFormatoDocumentoNom"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-2">
+                                                <label class="font-weight-semibold">Formatos</label>
+                                                <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Cantidad</div>
+                                                    <div class="dx-field-value">
                                                         <div id="TxtPrm_Nomina_StrFormatoCantidadN"></div>
                                                     </div>
-                                                    <div style="margin-top:4%">
-                                                        <label style="color:#8899a8; margin-bottom:-1%">Valor</label>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Valor</div>
+                                                    <div class="dx-field-value">
                                                         <div id="TxtPrm_Nomina_StrFormatoValorN"></div>
                                                     </div>
                                                 </div>
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <div>
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Periodos</label>
-                                                    <div id="TxtPrm_Nomina_IntPeriodosNom"></div>
-                                                </div>
-                                                <div style="margin-top:4%">
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Decimales</label>
-                                                    <div id="TxtPrm_Nomina_IntDecimalesNom"></div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <label class="font-weight-semibold">Formatos Impresión</label>
-                                                <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
-                                                <div>
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Formato planilla</label>
-                                                    <div data-hgi-combo="TxtPrm_Nomina_IntFormatoDocumentoNom"></div>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-3">
                                             </div>
                                         </div>
                                     </div>
@@ -433,80 +446,126 @@
                                     <div class="tab-pane p-0" id="tabs_parametrosNom_content_Conceptos">
                                         <div class="row">
                                             <div class="col-md-6">
-                                                <div>
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Básico</label>
-                                                    <div data-hgi-combo="TxtPrm_Nomina_StrConceptoBasico"></div>
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Básico</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrConceptoBasico"></div>
+                                                    </div>
                                                 </div>
-                                                <div style="margin-top:2%">
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Básico</label>
-                                                    <div data-hgi-combo="TxtPrm_Nomina_StrConceptoBasicoTurno"></div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Básico</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrConceptoBasicoTurno"></div>
+                                                    </div>
                                                 </div>
-                                                <div style="margin-top:2%">
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Horas OD</label>
-                                                    <div data-hgi-combo="TxtPrm_Nomina_StrCHorasOD"></div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Horas OD</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrCHorasOD"></div>
+                                                    </div>
                                                 </div>
-                                                <div style="margin-top:2%">
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Horas ON</label>
-                                                    <div data-hgi-combo="TxtPrm_Nomina_StrCHorasON"></div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Horas ON</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrCHorasON"></div>
+                                                    </div>
                                                 </div>
-                                                <div style="margin-top:2%">
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Horas FD</label>
-                                                    <div data-hgi-combo="TxtPrm_Nomina_StrCHorasFD"></div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Horas FD</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrCHorasFD"></div>
+                                                    </div>
                                                 </div>
-                                                <div style="margin-top:2%">
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Horas FN</label>
-                                                    <div data-hgi-combo="TxtPrm_Nomina_StrCHorasFN"></div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Horas FN</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrCHorasFN"></div>
+                                                    </div>
                                                 </div>
-                                                <div style="margin-top:2%">
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Horas ED</label>
-                                                    <div data-hgi-combo="TxtPrm_Nomina_StrCHorasED"></div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Horas ED</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrCHorasED"></div>
+                                                    </div>
                                                 </div>
-                                                <div style="margin-top:2%">
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Horas EN</label>
-                                                    <div data-hgi-combo="TxtPrm_Nomina_StrCHorasEN"></div>
-                                                </div>
-                                                <div style="margin-top:2%">
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Horas EFD</label>
-                                                    <div data-hgi-combo="TxtPrm_Nomina_StrCHorasEFD"></div>
-                                                </div>
-                                                <div style="margin-top:2%">
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Horas EFN</label>
-                                                    <div data-hgi-combo="TxtPrm_Nomina_StrCHorasEFN"></div>
-                                                </div>
-                                                <div style="margin-top:2%">
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Cesantías</label>
-                                                    <div data-hgi-combo="TxtPrm_Nomina_StrConceptoCesantias"></div>
-                                                </div>
-                                                <div style="margin-top:2%">
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Int Cesantías</label>
-                                                    <div data-hgi-combo="TxtPrm_Nomina_StrConceptoIntCesantias"></div>
-                                                </div>
-                                                <div style="margin-top:2%">
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Prima</label>
-                                                    <div data-hgi-combo="TxtPrm_Nomina_StrConceptoPrima"></div>
-                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Horas EN</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrCHorasEN"></div>
+                                                    </div>
+                                                </div>                                                
                                             </div>
+
                                             <div class="col-md-6">
-                                                <div>
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Vacaciones</label>
-                                                    <div data-hgi-combo="TxtPrm_Nomina_StrConceptoVacaciones"></div>
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Horas EFD</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrCHorasEFD"></div>
+                                                    </div>
                                                 </div>
-                                                <div style="margin-top:2%">
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Vacaciones C.</label>
-                                                    <div data-hgi-combo="TxtPrm_Nomina_StrConceptoVacacionesCom"></div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Horas EFN</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrCHorasEFN"></div>
+                                                    </div>
                                                 </div>
-                                                <div style="margin-top:2%">
-                                                    <label style="color:#8899a8; margin-bottom:-1%">Apoyo Sostenimiento</label>
-                                                    <div data-hgi-combo="TxtPrm_Nomina_StrConceptoApoyoSostenimiento"></div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Cesantías</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrConceptoCesantias"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Int Cesantías</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrConceptoIntCesantias"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Prima</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrConceptoPrima"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Vacaciones</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrConceptoVacaciones"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Vacaciones C.</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrConceptoVacacionesCom"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Apoyo Sostenimiento</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrConceptoApoyoSostenimiento"></div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-
                                 </div>
-
                             </div>
                         </div>
+                        <!--/ Pestaña Nómina -->
 
                         <!--Mensajes-->
                         <div class="tab-pane p-0" id="tabs_parametros_content_Mensajes">

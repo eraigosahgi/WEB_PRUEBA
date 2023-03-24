@@ -354,20 +354,9 @@ namespace HGICtrlFormatos
             try
             {
                 // Agregar filtro
-                ////var internalFilter = new JArray(loadOptions.Filter);
-                ////JArray customFilter = new JArray(new object[] { "IntIdFormato", "=", codigo });
-                ////JArray combinedFilter = new JArray();
-                ////if (loadOptions.Filter != null)
-                ////{
-                ////    combinedFilter.Add(internalFilter);
-                ////    combinedFilter.Add("and");
-                ////}
-                ////combinedFilter.Add(customFilter);
-                ////loadOptions.Filter = combinedFilter;
-
                 var internalFilter = new JArray(loadOptions.Filter);
-                JArray customFilter = new JArray(new object[] { "IntIdFormato", "=", codigo });
-                JArray customFilterTipo = new JArray(new object[] { "IntTipo", "=", tipo });
+                //JArray customFilter = new JArray(new object[] { "IntIdFormato", "=", codigo });
+                JArray customFilter = new JArray(new object[] { "IntTipo", "=", tipo });
 
                 JArray combinedFilter = new JArray();
                 if (loadOptions.Filter != null)
@@ -377,7 +366,7 @@ namespace HGICtrlFormatos
                 }
 
                 combinedFilter.Add(customFilter);
-                combinedFilter.Add(customFilterTipo);
+                //combinedFilter.Add(customFilterTipo);
                 loadOptions.Filter = combinedFilter;
 
                 //loadOptions.Select = new[] { "IntIdFormato" };
