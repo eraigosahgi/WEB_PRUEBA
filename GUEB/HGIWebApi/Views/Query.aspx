@@ -56,7 +56,7 @@
 
 		function Query_EndCallback(s, e) {
 
-			console.log("Si Paso por aqui");
+			
 			if (isReportSavingCallback) {
 				isReportSavingCallback = false;
 

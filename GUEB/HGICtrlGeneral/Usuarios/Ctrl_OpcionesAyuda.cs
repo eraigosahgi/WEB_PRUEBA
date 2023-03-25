@@ -1,9 +1,12 @@
 ﻿using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Text;
 
 namespace HGICtrlGeneral.Usuarios
 {
@@ -14,16 +17,55 @@ namespace HGICtrlGeneral.Usuarios
 		/// <summary>
 		/// Obtiene todas las opciones del menu
 		/// </summary>
-		/// <param name="codigo">código de opción</param>
+		/// <param name="codigo">Si se desea que sea por aplicacion</param>
 		/// <returns>datos de la opción</returns>
-		public List<TblOpcionesAyuda> Consultar()
+		public List<TblOpcionesAyuda> Consultar(bool aplicacion = true)
 		{
-			var datos = (from item in context.TblOpcionesAyuda
-						 select item).ToList();
+			string codigo_aplicacion = autenticacion.App_Codigo.ToString();
+
+			if (aplicacion)
+			{
+				return (from item in context.TblOpcionesAyuda
+						where item.IdOpcion.StartsWith(codigo_aplicacion)
+						select item).ToList();
+			}
+			else
+			{
+				return (from item in context.TblOpcionesAyuda
+						select item).ToList();
+			}
+
+		}
+
+		/// <summary>
+		/// Obtiene los datos del menu
+		/// </summary>
+		/// <param name="aplicacion"></param>
+		/// <returns></returns>
+		public List<TblOpcionesAyuda> ConsultarJson(bool aplicacion = true)
+		{
+			string codigo_aplicacion = autenticacion.App_Codigo.ToString();
+
+			string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
+			string archivo_ayuda = string.Empty;
+			string ayuda = string.Empty;
+
+			archivo_ayuda = string.Format(@"{0}\DocumentacionMenu\Documentacion.json", raiz);
+			StreamReader reader2 = new StreamReader(archivo_ayuda, Encoding.Default);
+			ayuda = reader2.ReadToEnd();
+
+			List<TblOpcionesAyuda> datos = new List<TblOpcionesAyuda>();
+
+			if (!string.IsNullOrEmpty(ayuda))
+			{
+				datos = JsonConvert.DeserializeObject<List<TblOpcionesAyuda>>(ayuda);
+			}
 
 			return datos;
 
 		}
+
+
 
 
 		/// <summary>

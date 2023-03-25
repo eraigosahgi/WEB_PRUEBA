@@ -104,6 +104,8 @@ namespace HGIWebApi.ApiControllers.Documentacion
 				JsonConvert.PopulateObject(values, ayuda);
 
 				ctrl_ayuda.Insertar(ayuda);
+				///Actualizamos el json fisico
+				ActualizarDocumentacionMenu();
 
 				return Request.CreateResponse(HttpStatusCode.Created, ayuda);
 
@@ -141,6 +143,8 @@ namespace HGIWebApi.ApiControllers.Documentacion
 				JsonConvert.PopulateObject(values, ayuda);
 
 				ctrl_ayuda.Actualizar(ayuda);
+				///Actualizamos el json fisico
+				ActualizarDocumentacionMenu();
 
 				return Request.CreateResponse(HttpStatusCode.OK, ayuda);
 			}
@@ -163,15 +167,16 @@ namespace HGIWebApi.ApiControllers.Documentacion
 				Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
 
 				TblOpcionesAyuda ayuda = ctrl_ayuda.ConsultarPorId(form.Get("key"));
-					
+
 				if (ayuda == null)
 				{
 					return Request.CreateResponse(HttpStatusCode.InternalServerError, "Opcion de menu no encontrada");
 				}
 
-				
-
 				ctrl_ayuda.Eliminar(ayuda);
+
+				///Actualizamos el json fisico
+				ActualizarDocumentacionMenu();
 
 				return Request.CreateResponse(HttpStatusCode.OK, ayuda);
 			}
@@ -228,6 +233,52 @@ namespace HGIWebApi.ApiControllers.Documentacion
 
 			return auth;
 
+		}
+
+
+		public void ActualizarDocumentacionMenu()
+		{
+			ModeloAutenticacion auth = ObtenerModeloAyuda();
+			Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
+			var datos = ctrl_ayuda.Consultar(false);
+			ActualizarDocumentacionMenu(JsonConvert.SerializeObject(datos));
+		}
+
+		/// <summary>
+		/// Actualiza la informacion de la documentacion para el menu de happgi
+		/// </summary>
+		/// <param name="contenido"></param>
+		public static void ActualizarDocumentacionMenu(string contenido)
+		{
+			StreamWriter sw = null;
+			try
+			{
+				string ruta_archivo_documentacion = string.Format(@"{0}\DocumentacionMenu", Cl_Directorio.ObtenerDirectorioRaiz());
+
+				// asegura la existencia del archivo
+				Cl_Directorio.CrearDirectorio(ruta_archivo_documentacion);
+
+				// ruta completa del archivo de documentacion
+				ruta_archivo_documentacion = string.Format(@"{0}\Documentacion.json", ruta_archivo_documentacion);
+
+				// asegura la creación del archivo de documentacion
+				Cl_Archivo.Crear(ruta_archivo_documentacion);
+
+				// valida la existencia del archivo
+				if (!Cl_Archivo.ValidarExistencia(ruta_archivo_documentacion))
+					throw new ApplicationException("Error al obtener la ruta del archivo de auditoria.");
+
+				sw = new StreamWriter(ruta_archivo_documentacion, true);
+
+				sw.WriteLine(string.Format("{0}", contenido));
+				// sw.Flush(); para borrar lo que ya esta escrito
+				sw.Close();
+
+			}
+			catch (Exception excepcion)
+			{
+
+			}
 		}
 
 
