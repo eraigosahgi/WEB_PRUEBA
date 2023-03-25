@@ -71,6 +71,25 @@ namespace HGICtrlFormatos
 			}
 		}
 
+		public TblPlantillas Consultar(string informe, Guid plantilla)
+		{
+			try
+			{
+				var datos = (from item in context.TblPlantillas
+							 where item.Informe.Equals(informe)
+							 && item.Aplicacion == this.autenticacion.App_Codigo
+							 && item.Usuario.Equals(this.autenticacion.App_Usuario)
+							 && item.IdSeguridad == plantilla
+							 select item).FirstOrDefault();
+
+				return datos;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
 		public TblPlantillas Consultar(string informe, string plantilla, string usuario)
 		{
 			try
@@ -163,7 +182,7 @@ namespace HGICtrlFormatos
 			try
 			{
 				//Obtiene la plantilla del usuario actual
-				TblPlantillas datos_plantilla = Consultar(informe, plantilla);
+				TblPlantillas datos_plantilla = Consultar(informe, Guid.Parse(plantilla));
 
 				if (datos_plantilla == null)
 					throw new ApplicationException("No se encontraron datos para la plantilla que desea copiar.");
@@ -214,8 +233,8 @@ namespace HGICtrlFormatos
 				}
 				catch (Exception)
 				{
-				}				
-				
+				}
+
 				//************************************ LISTAS ************************************
 				objeto_retorno.Muestra1 = condicion_reporte.AGrupoRep[0].Muestra;
 				objeto_retorno.StrCampo1 = condicion_reporte.AGrupoRep[0].Campo;
