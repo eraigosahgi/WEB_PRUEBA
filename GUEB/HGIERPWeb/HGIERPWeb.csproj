@@ -400,6 +400,8 @@
     <Content Include="assets\css\colors.min.css" />
     <Content Include="assets\css\components.css" />
     <Content Include="assets\css\components.min.css" />
+    <Content Include="assets\css\dx.carmine.compact.css" />
+    <Content Include="assets\css\dx.common.css" />
     <Content Include="assets\css\dx.happgi.orange.light.compact.css" />
     <Content Include="assets\css\dx_happgi.css" />
     <Content Include="assets\css\layout.css" />
@@ -419,9 +421,17 @@
     <Content Include="assets\img\LogoAppBlancoPlus.png" />
     <Content Include="assets\img\MensajeInicioEcommerce.png" />
     <Content Include="assets\img\producto-sin-imagen.png" />
+    <Content Include="assets\js\angular-route.js" />
     <Content Include="assets\js\app.js" />
+    <Content Include="assets\js\bootstrap.min.js" />
     <Content Include="assets\js\custom.js" />
+    <Content Include="assets\js\dx-quill.min.js" />
+    <Content Include="assets\js\dx.all.js" />
+    <Content Include="assets\js\dx.messages.es.js" />
     <Content Include="assets\js\jquery.min.js" />
+    <Content Include="assets\js\jspdf.plugin.autotable.min.js" />
+    <Content Include="assets\js\jspdf.umd.min.js" />
+    <Content Include="assets\js\jszip.min.js" />
     <Content Include="assets\js\vendor.min.js" />
     <Content Include="assets\js\zoomy.min.js" />
     <Content Include="Contact.aspx" />
@@ -3564,7 +3574,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53337/</IISUrl>
+          <IISUrl>http://localhost:53330/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

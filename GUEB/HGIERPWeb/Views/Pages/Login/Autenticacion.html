@@ -2,14 +2,10 @@
 <html>
 <head>
 	<title>Happgi</title>
-
-
 	<!--Plantilla-->
-
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
 
 	<link href="https://fonts.googleapis.com/css?family=Roboto:400,300,100,500,700,900" rel="stylesheet" type="text/css">
 	<link href="../../../../global_assets/css/icons/icomoon/styles.min.css" rel="stylesheet" type="text/css">
@@ -26,14 +22,12 @@
 	<script src="../../../../global_assets/js/plugins/loaders/blockui.min.js"></script>
 	<script src="../../../../global_assets/js/plugins/ui/slinky.min.js"></script>
 
-
 	<script src="../../../../global_assets/js/plugins/visualization/d3/d3.min.js"></script>
 	<script src="../../../../global_assets/js/plugins/visualization/d3/d3_tooltip.js"></script>
 	<script src="../../../../global_assets/js/plugins/forms/styling/switchery.min.js"></script>
 	<script src="../../../../global_assets/js/plugins/ui/moment/moment.min.js"></script>
 	<script src="../../../../global_assets/js/plugins/pickers/daterangepicker.js"></script>
 	<script src="../../../../global_assets/js/plugins/notifications/sweet_alert.min.js"></script>
-
 
 	<script src="../../../../global_assets/js/demo_pages/dashboard.js"></script>
 	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/streamgraph.js"></script>
@@ -46,17 +40,19 @@
 	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/pies.js"></script>
 	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/bullets.js"></script>
 
-
-	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.common.css" />
+	<!--<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.common.css" />-->
+    <link href="../../../assets/css/dx.common.css" rel="stylesheet" />
 	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.carmine.css" />
 	<link href="../../../Content/dx.common.css" rel="stylesheet" />
 	<link href="../../../Content/dx.carmine.css" rel="stylesheet" />
 	<script src="../../../assets/js/jquery.min.js"></script>
 
-
-	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
-	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.2/jszip.min.js"></script>
+	<!--<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>-->
+    <script src="../../../Scripts/angular.js"></script>
+	<!--<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>-->
+    <script src="../../../assets/js/angular-route.js"></script>
+	<!--<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.2/jszip.min.js"></script>-->
+    <script src="../../../assets/js/jszip.min.js"></script>
 	<!--<script src="https://cdn3.devexpress.com/jslib/19.2.5/js/dx.all.js"></script>-->
 	<script src="../../../Scripts/dx.all.js"></script>
 	<!--<script src="https://cdn3.devexpress.com/jslib/19.1.6/js/localization/dx.messages.es.js"></script>-->
@@ -71,7 +67,8 @@
 	<script src="../../../AppScripts/Services/Login/SrvRestablecerClave.js?vjs2020710"></script>
 	<script src="../../../AppScripts/Services/General/Usuarios/SrvUsuarios.js?vjs2020710"></script>
 
-	<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
+	<!--<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>-->
+    <script src="../../../assets/js/bootstrap.min.js"></script>
 
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-8Q9FGDP5NN"></script>
 	<script>
@@ -187,11 +184,6 @@
 		</div>
 	</div>
 
-
-
-
-
-
 	<!-- MODAL SOLICITAR CAMBIO CLAVE -->
 	<form data-ng-submit="onFormSubmitClave($event)">
 		<div id="modal_solicitar_cambio_clave" class="modal fade" style="display: none;">
@@ -203,12 +195,10 @@
 					</div>
 
 					<div class="modal-body">
-
 						<div class="card-body">
 							<div id="form" data-dx-form="formRestablecerClave">
 							</div>
 						</div>
-
 					</div>
 
 					<div class="modal-footer">
@@ -222,9 +212,6 @@
 	<!-- /MODAL SOLICITAR CAMBIO CLAVE -->
 
 	<div id="panelfondo" style="opacity: 0.4; "></div>
-
-
-
 </body>
 
 </html>
