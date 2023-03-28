@@ -57,7 +57,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 							StrSNombre = (string.IsNullOrEmpty(Empleados.StrSNombre)) ? string.Empty : Empleados.StrSNombre,
 							Empleados.StrDireccion,
 							Empleados.IntEstado,
-							Empleados.StrMail,
+							Empleados.BolSexo,
+                            Empleados.StrMail,
 							//Empleados.IntTurno,
 							Empleados.StrCiudadLab,
 							Empleados.IntHorasDia,
@@ -103,6 +104,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 
 		}
 
+        #region Lista control DevExpress (dxLookup)
         /// <summary>
         /// Método para obtener lista de Empleados con paginación.
         /// </summary>
@@ -155,6 +157,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
+        #endregion
 
         #region ConsultarPorCodigo
         // GET: api/EmpleadoApi
@@ -203,8 +206,9 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 							Empleado.StrSNombre,
 							Empleado.StrDireccion,
 							Empleado.IntEstado,
-							//Empleado.IntTurno,
-							Empleado.StrCiudadLab,
+							Empleado.BolSexo,
+                            //Empleado.IntTurno,
+                            Empleado.StrCiudadLab,
 							Empleado.IntHorasDia,
 							Empleado.StrTipoSalario,
 							Empleado.IntContratoActual,
@@ -288,7 +292,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 							StrSNombre = (string.IsNullOrEmpty(Empleados.StrSNombre)) ? string.Empty : Empleados.StrSNombre,
 							Empleados.StrDireccion,
 							Empleados.IntEstado,
-							Empleados.StrMail,
+							Empleados.BolSexo,
+                            Empleados.StrMail,
 							//Empleados.IntTurno,
 							Empleados.StrCiudadLab,
 							Empleados.IntHorasDia,
@@ -349,9 +354,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 			try
 			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
-
 				Ctrl_Empleados _Empleados = new Ctrl_Empleados(auth);
-
 				TblEmpleado.StrIdEmpleado = TblEmpleado.StrIdEmpleado.Replace(" ", "");
 				//Guardamos registro
 				TblEmpleados TblEmpleados = _Empleados.Insertar(TblEmpleado);
@@ -375,7 +378,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 						TblEmpleados.StrSNombre,
 						TblEmpleados.StrDireccion,
 						TblEmpleados.IntEstado,
-						TblEmpleados.StrMail,
+                        TblEmpleados.BolSexo,
+                        TblEmpleados.StrMail,
 						TblEmpleados.IntTurno,
 						TblEmpleados.StrCiudadLab,
 						TblEmpleados.IntHorasDia,
@@ -389,7 +393,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 						TblEmpleados.StrCuentaBancaria,
 						TblEmpleados.IntTipoCuenta,
 						TblEmpleados.StrEntidadF
-
 					}
 				};
 				//Respuesta correcta
@@ -417,11 +420,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 		{
 			try
 			{
-
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
-
 				Ctrl_Empleados _TblEmpleados = new Ctrl_Empleados(auth);
-
 				TblEmpleados TblEmpleados = _TblEmpleados.Actualizar(TblEmpleado);
 
 				var resultado = new
@@ -442,7 +442,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 						TblEmpleados.StrSNombre,
 						TblEmpleados.StrDireccion,
 						TblEmpleados.IntEstado,
-						TblEmpleados.StrMail,
+                        TblEmpleados.BolSexo,
+                        TblEmpleados.StrMail,
 						//TblEmpleados.IntTurno,
 						TblEmpleados.StrCiudadLab,
 						TblEmpleados.IntHorasDia,
@@ -456,7 +457,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 						TblEmpleados.StrCuentaBancaria,
 						TblEmpleados.IntTipoCuenta,
 						TblEmpleados.StrEntidadF,
-
 					}
 				};
 
@@ -472,7 +472,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-
 		}
 		#endregion
 
@@ -484,11 +483,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 		{
 			try
 			{
-
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
-
 				Ctrl_Empleados _TblEmpleados = new Ctrl_Empleados(auth);
-
 				TblEmpleados TblEmpleados = _TblEmpleados.Consultar(codigo_empleado);
 
 				TblEmpleados = _TblEmpleados.Eliminar(TblEmpleados);
@@ -511,7 +507,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 						TblEmpleados.StrSNombre,
 						TblEmpleados.StrDireccion,
 						TblEmpleados.IntEstado,
-						TblEmpleados.StrMail,
+						TblEmpleados.BolSexo,
+                        TblEmpleados.StrMail,
 						//TblEmpleados.IntTurno,
 						TblEmpleados.StrCiudadLab,
 						TblEmpleados.IntHorasDia,
@@ -525,7 +522,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 						TblEmpleados.StrCuentaBancaria,
 						TblEmpleados.IntTipoCuenta,
 						TblEmpleados.StrEntidadF,
-
 					}
 				};
 
@@ -541,9 +537,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-
 		}
 		#endregion
-
 	}
 }

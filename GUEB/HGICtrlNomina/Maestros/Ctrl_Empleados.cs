@@ -116,16 +116,15 @@ namespace HGICtrlNomina.Maestros
 			return objeto_retorno;
 		}
 
-		#endregion
+        #endregion
 
-		#region Actualizar
-		/// <summary>
-		/// Actualizar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <param name="codigo">código actual</param>
-		/// <returns>objeto</returns>
-		public TblEmpleados Actualizar(TblEmpleados objeto)
+        #region Actualizar
+        /// <summary>
+        /// Método para actualizar Empleados.
+        /// </summary>
+        /// <param name="objeto"></param>
+        /// <returns></returns>
+        public TblEmpleados Actualizar(TblEmpleados objeto)
 		{
 			TblEmpleados objeto_retorno = null;
 
@@ -146,7 +145,6 @@ namespace HGICtrlNomina.Maestros
 				#region CamposDividosPorTabs
 
 				/* GENERAL */
-
 				objeto_retorno.StrTipoId = objeto.StrTipoId;
 				objeto_retorno.StrPApellido = objeto.StrPApellido;
 				objeto_retorno.StrSApellido = objeto.StrSApellido;
@@ -154,10 +152,10 @@ namespace HGICtrlNomina.Maestros
 				objeto_retorno.StrSNombre = objeto.StrSNombre;
 				objeto_retorno.StrDireccion = objeto.StrDireccion;
 				objeto_retorno.IntEstado = objeto.IntEstado;
-				objeto_retorno.StrMail = objeto.StrMail;
+				objeto_retorno.BolSexo = objeto.BolSexo;
+                objeto_retorno.StrMail = objeto.StrMail;
 
 				/* LABORAL */
-
 				objeto_retorno.IntTurno = objeto.IntTurno;
 				objeto_retorno.StrCiudadLab = objeto.StrCiudadLab;
 				objeto_retorno.IntHorasDia = objeto.IntHorasDia;
@@ -169,16 +167,13 @@ namespace HGICtrlNomina.Maestros
 				objeto_retorno.IntRiesgoAFP = objeto.IntRiesgoAFP;
 
 				/* NOMINA */
-
 				objeto_retorno.InTFormaPago = objeto.InTFormaPago;
 				objeto_retorno.StrCuentaBancaria = objeto.StrCuentaBancaria;
 				objeto_retorno.IntTipoCuenta = objeto.IntTipoCuenta;
 				objeto_retorno.StrEntidadF = objeto.StrEntidadF;
 				#endregion
 
-
 				objeto_retorno = this.Edit(objeto_retorno);
-
 			}
 			catch (Exception e)
 			{
@@ -226,12 +221,16 @@ namespace HGICtrlNomina.Maestros
 			return objeto_retorno;
 		}
 
-		#endregion Eliminar
+        #endregion Eliminar
 
-		#region Convertir
-		public TblEmpleados Convertir(TblEmpleados objeto)
+        #region Convertir
+        /// <summary>
+        /// Método para asignar valores por defecto a campos del Maestro de Empleados que no se usan en Happgi pero si en el ERP.
+        /// </summary>
+        /// <param name="objeto"></param>
+        /// <returns></returns>
+        public TblEmpleados Convertir(TblEmpleados objeto)
 		{
-
 			try
 			{
 				objeto.IntTurno = 1;
@@ -251,7 +250,6 @@ namespace HGICtrlNomina.Maestros
 				objeto.StrCategoria = "0";
 				objeto.IntRegimen = "0";
 				objeto.StrTipoSangre = "0";
-				objeto.BolSexo = 0;
 				objeto.StrConyugue = "0";
 				objeto.StrEscolaridad = "0";
 				objeto.IntHijos = 0;
@@ -296,8 +294,6 @@ namespace HGICtrlNomina.Maestros
 				objeto.IntExtranjeroNoCotizaPension = 0;
 				objeto.IntColombianoExterior = 0;
 				objeto.StrCondicionEspecial = "0";
-
-
 			}
 
 			catch (Exception e)
@@ -314,7 +310,5 @@ namespace HGICtrlNomina.Maestros
 
 		}
 		#endregion
-
-
 	}
 }

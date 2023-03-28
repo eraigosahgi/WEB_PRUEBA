@@ -14,7 +14,6 @@ AlmacenEmpleadosContratos = new DevExpress.data.ArrayStore({
     data: EmpleadosContratos_Storage
 });
 
-
 Netos_Storage = [];
 AlmacenNetos = new DevExpress.data.ArrayStore({
     key: "IdSeguridad",
@@ -32,6 +31,7 @@ Datos_Empleado_SNombre = "",
 Datos_Empleado_Direccion = "",
 Datos_Empleado_Mail = "",
 Datos_Empleado_IntEstado = 0,
+Datos_Empleado_BolSexo = 0,
 Datos_Empleado_IntHorasDia = 0,
 Datos_Empleado_StrTipoSalario = "",
 Datos_Empleado_IntContratoActual = 0,
@@ -43,7 +43,6 @@ Datos_Empleado_Cuenta = "",
 Datos_Empleado_TipoCuenta = 0,
 Datos_IdSeguridad = "",
 Proceso = "Nuevo";
-
 
 //Cotrolador de Consulta de Grid
 app.controller('ConsultaEmpleadosController', function ConsultaEmpleadosController($scope, $rootScope, $location, SrvEmpleados) {
@@ -99,7 +98,7 @@ app.controller('ConsultaEmpleadosController', function ConsultaEmpleadosControll
                 columnChooser: {
                     enabled: true,
                     mode: "select",
-                    title: "Selector de Columnas"
+                    title: "Selector de columnas"
                 },
                 onContentReady: function (e) {
                     $("#gridEmpleados").dxDataGrid({
@@ -115,22 +114,21 @@ app.controller('ConsultaEmpleadosController', function ConsultaEmpleadosControll
                                     }
                                 }
                             },
-                                {
-                                    location: "after",
-                                    widget: "dxButton",
-                                    visible: Agregar,
-                                    options: {
-                                        icon: "add", elementAttr: { title: "Nuevo" },
-                                        onClick: function () {
-                                            EmpleadosIrAGestion();
-                                            $rootScope.NuevoEmpleado();
-                                        }
+                            {
+                                location: "after",
+                                widget: "dxButton",
+                                visible: Agregar,
+                                options: {
+                                    icon: "add", elementAttr: { title: "Nuevo" },
+                                    onClick: function () {
+                                        EmpleadosIrAGestion();
+                                        $rootScope.NuevoEmpleado();
                                     }
-                                })
+                                }
+                            })
                         }
                     });
                 },
-
                 onFocusedRowChanged: function (e) {
                     try {
                         CodigoEmpleadoGlobal = e.row.key;
@@ -139,63 +137,51 @@ app.controller('ConsultaEmpleadosController', function ConsultaEmpleadosControll
                     }
                 },
                 columns: [
-                {
-                    caption: "Gestión",
-                    width: "auto",
-                    cellTemplate: function (container, options) {
+                    {
+                        caption: "Gestión",
+                        width: "auto",
+                        cellTemplate: function (container, options) {
 
+                            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+                            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-
-                        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-                        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
-
-                        $("<div>")
+                            $("<div>")
+                                .append(
+                                    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                        elementAttr: { title: "Editar" },
+                                        onClick: function () {
+                                            EmpleadosIrAGestion();
+                                            $rootScope.editarEmpleado(options.data);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
                             .append(
-                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-                                    elementAttr: { title: "Editar" },
-                                    onClick: function () {
-                                        EmpleadosIrAGestion();
-                                        $rootScope.editarEmpleado(options.data);
-                                    }
-                                }).removeClass("dx-button dx-button-normal dx-widget")
-                        )
-                        .append(
-                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-                                    elementAttr: { title: "Eliminar" },
-                                    onClick: function () {
-                                        LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdEmpleado + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarEmpleado, options.data.StrIdEmpleado);
-                                    }
-                                }).removeClass("dx-button dx-button-normal dx-widget")
-                        )
-                            .append($(""))
-                            .appendTo(container);
+                                    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                        elementAttr: { title: "Eliminar" },
+                                        onClick: function () {
+                                            LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdEmpleado + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarEmpleado, options.data.StrIdEmpleado);
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
+                                .append($(""))
+                                .appendTo(container);
+                        }
+                    },
+                    {
+                        dataField: "StrIdEmpleado",
+                        caption: "Código",
+                        dataType: "string",
+                        width: "50%",
+                    },
+                    {
+                        caption: "Nombre",
+                        dataField: "StrNombre",
+                        dataType: "string",
+                        width: "50%",
                     }
-                },
-
-                {
-                    dataField: "StrIdEmpleado",
-                    caption: "Codigo",
-                    dataType: "string",
-                    width: "50%",
-                },
-                {
-                    caption: "Nombre",
-                    dataField: "StrNombre",
-                    dataType: "string",
-                    width: "50%",
-
-                }
                 ]
-
-
-
             });
-
-
         });
-
-
-
     }
 
     function cargarEmpleados(data) {
@@ -207,8 +193,6 @@ app.controller('ConsultaEmpleadosController', function ConsultaEmpleadosControll
         }
     }
     ////**************************************************************************
-
-
 
     $scope.CodigoEmpleado;
     //Consultar Empleados
@@ -224,6 +208,7 @@ app.controller('ConsultaEmpleadosController', function ConsultaEmpleadosControll
         $("#gridEmpleados").dxDataGrid("instance").refresh();
 
     }
+
     //Eliminar Empleado
     $rootScope.EliminarEmpleado = function (Empleado) {
         SrvEmpleados.Eliminar(Empleado).then(function (data) {
@@ -235,6 +220,7 @@ app.controller('ConsultaEmpleadosController', function ConsultaEmpleadosControll
             $("#gridEmpleados").dxDataGrid("instance").refresh();
         });
     }
+
     //Boton actualizar
     $("#BtnActualizarEmpleado").dxButton({
         icon: "refresh", elementAttr: { title: "Actualizar" },
@@ -242,6 +228,7 @@ app.controller('ConsultaEmpleadosController', function ConsultaEmpleadosControll
             ObtenerEmpleados();
         }
     });
+
     //Carga los Datos al array
     $rootScope.cargarEmpleados = function (data) {
         if (data != "") {
@@ -258,8 +245,7 @@ app.controller('ConsultaEmpleadosController', function ConsultaEmpleadosControll
 app.controller('GestionEmpleadosController', function GestionEmpleadosController($scope, $rootScope, $location, SrvEmpleados, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvEmpleadosContratos, SrvNetos, SrvTiposCotizantes) {
 
     var GrupoValidarEmpleadoGestion = "ValidarGestionEmpleados";
-    $("#summary_Empleados").dxValidationSummary(
-	{
+    $("#summary_Empleados").dxValidationSummary({
 	    validationGroup: GrupoValidarEmpleadoGestion
 	});
 
@@ -268,7 +254,9 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         tabIndex: 0,
         name: "controltxtEmpleado_Id",
         onValueChanged: function (data) {
-        	Datos_Empleado_Codigo = data.value;        	
+            Datos_Empleado_Codigo = data.value;
+
+            envia_foco_al_siguiente_campo(data.component._options._optionManager._options.tabIndex);
         },
         onFocusOut: function (data) {
             if (Proceso == "Nuevo") {
@@ -327,35 +315,9 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $scope.txtEmpleado_Tipo_Id = Datos;
     });
 
-    // Primer apellido
-    $("#txtEmpleado_PApellido").dxTextBox({
-        tabIndex: 2,
-        name: "controltxtEmpleado_Empleado_PApellido",
-        onValueChanged: function (data) {
-            Datos_Empleado_PApellido = data.value;
-            Concatenar();
-        }
-    }).dxValidator({
-        validationGroup: GrupoValidarEmpleadoGestion,
-        validationRules: [{
-            type: "required",
-            message: "El primer apellido es requerido."
-        }]
-    });
-
-    // Segundo apellido
-    $("#txtEmpleado_SApellido").dxTextBox({
-        tabIndex: 3,
-        name: "controltxtEmpleado_Empleado_SApellido",
-        onValueChanged: function (data) {
-            Datos_Empleado_SApellido = data.value;
-            Concatenar();
-        }
-    });
-
     // Primer nombre
     $("#txtEmpleado_PNombre").dxTextBox({
-        tabIndex: 4,
+        tabIndex: 2,
         name: "controltxtEmpleado_Empleado_PNombre",
         onValueChanged: function (data) {
             Datos_Empleado_PNombre = data.value;
@@ -371,13 +333,39 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     // Segundo nombre
     $("#txtEmpleado_SNombre").dxTextBox({
-        tabIndex: 5,
+        tabIndex: 3,
         name: "controltxtEmpleado_Empleado_SNombre",
         onValueChanged: function (data) {
             Datos_Empleado_SNombre = data.value;
             Concatenar();
         }
     });
+
+    // Primer apellido
+    $("#txtEmpleado_PApellido").dxTextBox({
+        tabIndex: 4,
+        name: "controltxtEmpleado_Empleado_PApellido",
+        onValueChanged: function (data) {
+            Datos_Empleado_PApellido = data.value;
+            Concatenar();
+        }
+    }).dxValidator({
+        validationGroup: GrupoValidarEmpleadoGestion,
+        validationRules: [{
+            type: "required",
+            message: "El primer apellido es requerido."
+        }]
+    });
+
+    // Segundo apellido
+    $("#txtEmpleado_SApellido").dxTextBox({
+        tabIndex: 5,
+        name: "controltxtEmpleado_Empleado_SApellido",
+        onValueChanged: function (data) {
+            Datos_Empleado_SApellido = data.value;
+            Concatenar();
+        }
+    });    
 
     // Dirección
     $("#txtEmpleado_Direccion").dxTextBox({
@@ -416,15 +404,31 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         }]
     });
 
+    // Sexo
+    $("#txtEmpleado_Sexo").dxRadioGroup({
+        tabIndex: 8,
+        items: sexo_empleado,
+        layout: "horizontal",
+        displayExpr: "Descripcion",
+        valueExpr: "Codigo",
+        onValueChanged: function (data) {
+            Datos_Empleado_BolSexo = data.value;
+
+            envia_foco_al_siguiente_campo(data.component._options._optionManager._options.tabIndex);
+        },
+    });
+    
     // Estado
     $("#txtEmpleado_Estado").dxRadioGroup({
-        tabIndex: 8,
+        tabIndex: 9,
         items: datos_estado,
         layout: "horizontal",
         displayExpr: "Descripcion",
         valueExpr: "Codigo",
         onValueChanged: function (data) {
             Datos_Empleado_IntEstado = data.value;
+
+            envia_foco_al_siguiente_campo(data.component._options._optionManager._options.tabIndex);
         },
         onContentReady: function (e) {
             $('#txtEmpleado_Estado').keydown(function (data) {
@@ -433,7 +437,6 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     setTimeout(function (e) {
                         $("#txt_filtro_Ciudad").focus();
                     }, 400);
-
                 }
             });
         }
@@ -460,7 +463,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         Nombre: 'Ciudad',
         urlapi: '/api/Ciudades/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
-        index: 9,
+        index: 10,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "StrIdCiudad",
@@ -472,7 +475,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     // Horas diarias
     $("#txtEmpleado_Horas_Diaras").dxNumberBox({
-        tabIndex: 10,
+        tabIndex: 11,
         name: "Horas diarias",
         onValueChanged: function (data) {
             Datos_Empleado_IntHorasDia = data.value;
@@ -491,7 +494,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     // Tipo de salario
     SrvDatosFijos.ConsultarTiposEmpleados().then(function (Datos) {
         $("#txtEmpleado_TipoSalario").dxSelectBox({
-            tabIndex: 11,
+            tabIndex: 12,
             dataSource: Datos,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
@@ -505,7 +508,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     // Contrato actual
     $("#txtEmpleado_ContratoActual").dxNumberBox({
-        tabIndex: 12,
+        tabIndex: 13,
         name: "Contrato actual",
         onValueChanged: function (data) {
             Datos_Empleado_IntContratoActual = data.value;
@@ -515,7 +518,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     // Subtipo de cotizante
     SrvDatosFijos.ConsultarTipoEmpleado().then(function (Datos) {
         $("#txtEmpleado_SubTipoCotizante").dxSelectBox({
-            tabIndex: 13,
+            tabIndex: 14,
             dataSource: Datos,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
@@ -529,7 +532,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     // Salario integral
     $("#txtEmpleado_SalarioIntegral").dxCheckBox({
-        tabIndex: 14,
+        tabIndex: 15,
         value: false,
         text: 'Salario integral',
         onValueChanged: function (data) {
@@ -539,7 +542,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     // Subsidio de transporte
     $("#txtEmpleado_SubsidioTransporte").dxCheckBox({
-        tabIndex: 15,
+        tabIndex: 16,
         value: false,
         text: 'Subsidio de transporte',
         onValueChanged: function (data) {
@@ -549,24 +552,21 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     // Riesgo AFP
     $("#txtEmpleado_RiesgoAFP").dxCheckBox({
-        tabIndex: 16,
+        tabIndex: 17,
         value: false,
         text: 'Riesgo AFP',
         onValueChanged: function (data) {
             Datos_Empleado_IntRiesgoAFP = (data.value) ? 1 : 0;
         },
         onContentReady: function (e) {
-
             $('#txtEmpleado_RiesgoAFP').keydown(function (data) {
                 if (data.keyCode == 13 || data.keyCode == 113) {
                     CambiarTabEmpleados("Nomina");
                     setTimeout(function (e) {
                         $("#txt_filtro_FormaPago").focus();
                     }, 400);
-
                 }
             });
-
         }
     });
 
@@ -577,7 +577,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         Nombre: 'FormaPago',
         urlapi: '/api/FormasPago/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
-        index: 17,
+        index: 18,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "IntIdFormaPago",
@@ -589,7 +589,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     // Cuenta
     $("#txtEmpleado_Cuenta").dxTextBox({
-        tabIndex: 18,
+        tabIndex: 19,
         name: "Cuenta",
         onValueChanged: function (data) {
             Datos_Empleado_Cuenta = data.value;
@@ -607,7 +607,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     // Tipo de cuenta
     SrvDatosFijos.ConsultarTipoEmpleados().then(function (Datos) {
         $("#txtEmpleado_TipoCuenta").dxSelectBox({
-            tabIndex: 19,
+            tabIndex: 20,
             dataSource: Datos,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
@@ -625,7 +625,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         Nombre: 'EntidadFinanciera',
         urlapi: '/api/EntidadesFinancieras/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
-        index: 20,
+        index: 21,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "StrIdEntidad",
@@ -637,7 +637,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     //Botón guardar
     $("#BtnGuardarEmpleado").dxButton({
-        tabIndex: 21,
+        tabIndex: 22,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -653,7 +653,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     // Botón Cerrar
     $("#BtnCancelarEmpleado").dxButton({
         icon: "close",
-        tabIndex: 22,
+        tabIndex: 23,
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
@@ -669,14 +669,11 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         });
     }
 
-
     function GuardarEmpleado() {
         //Nuevo
         if (Proceso == "Nuevo") {
 
             var ObjEmpleado = ({
-
-
                 StrIdEmpleado: Datos_Empleado_Codigo,
                 StrNombre: Datos_Empleado_Nombre,
                 StrTipoId: txt_hgi_TipoId,
@@ -687,6 +684,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 StrDireccion: Datos_Empleado_Direccion,
                 StrMail: Datos_Empleado_Mail,
                 IntEstado: Datos_Empleado_IntEstado,
+                BolSexo: Datos_Empleado_BolSexo,
                 //IntTurno: txt_hgi_Turno,
                 StrCiudadLab: txt_hgi_Ciudad,
                 IntHorasDia: Datos_Empleado_IntHorasDia,
@@ -701,8 +699,6 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 IntTipoCuenta: Datos_Empleado_TipoCuenta,
                 StrEntidadF: txt_hgi_EntidadFinanciera,
                 IdSeguridad: Datos_IdSeguridad
-
-
             });
 
             SrvEmpleados.Guardar(ObjEmpleado).then(function (data) {
@@ -733,15 +729,11 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     IntTipoCuenta: data.Datos.IntTipoCuenta,
                     StrEntidadF: data.Datos.StrEntidadF,
                     IdSeguridad: CodigoEmpleadoGlobal
-
-
                 }];
-
 
                 CodigoEmpleadoGlobal = data.Datos.IdSeguridad;
                 $rootScope.cargarEmpleados(NuevoEmpleado);
                 FocoRegistro(data.Datos.StrIdEmpleado);
-
 
                 $("#gridEmpleados").dxDataGrid("instance").refresh();
                 $("#gridEmpleados").dxDataGrid("instance").focus();
@@ -757,7 +749,6 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         if (Proceso == "Editar") {
 
             var ObjActualizarEmpleados = ({
-
                 StrIdEmpleado: Datos_Empleado_Codigo,
                 StrNombre: Datos_Empleado_Nombre,
                 StrTipoId: txt_hgi_TipoId,
@@ -768,6 +759,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 StrDireccion: Datos_Empleado_Direccion,
                 StrMail: Datos_Empleado_Mail,
                 IntEstado: Datos_Empleado_IntEstado,
+                BolSexo: Datos_Empleado_BolSexo,
                 //IntTurno: txt_hgi_Turno,
                 StrCiudadLab: txt_hgi_Ciudad,
                 IntHorasDia: Datos_Empleado_IntHorasDia,
@@ -782,44 +774,37 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 IntTipoCuenta: Datos_Empleado_TipoCuenta,
                 StrEntidadF: txt_hgi_EntidadFinanciera,
                 IdSeguridad: Datos_IdSeguridad
-
-
             });
 
             SrvEmpleados.Editar(ObjActualizarEmpleados).then(function (data) {
 
-                var EmpleadoActualizado =
-
-
-                                {
-                                    StrIdEmpleado: data.Datos.StrIdEmpleado,
-                                    StrNombre: data.Datos.StrNombre,
-                                    StrTipoId: data.Datos.StrTipoId,
-                                    StrPApellido: data.Datos.StrPApellido,
-                                    StrSApellido: data.Datos.StrSApellido,
-                                    StrPNombre: data.Datos.StrPNombre,
-                                    StrSNombre: data.Datos.StrSNombre,
-                                    StrDireccion: data.Datos.StrDireccion,
-                                    StrMail: data.Datos.StrMail,
-                                    IntEstado: data.Datos.IntEstado,
-                                    //IntTurno: data.Datos.IntTurno,
-                                    StrCiudadLab: data.Datos.StrCiudadLab,
-                                    IntHorasDia: data.Datos.IntHorasDia,
-                                    StrTipoSalario: data.Datos.StrTipoSalario,
-                                    IntContratoActual: data.Datos.IntContratoActual,
-                                    IntSubTipoCotizante: data.Datos.IntSubTipoCotizante,
-                                    IntSalarioIntegral: data.Datos.IntSalarioIntegral,
-                                    IntPagaTransporte: data.Datos.IntPagaTransporte,
-                                    IntRiesgoAFP: data.Datos.IntRiesgoAFP,
-                                    InTFormaPago: data.Datos.InTFormaPago,
-                                    StrCuentaBancaria: data.Datos.StrCuentaBancaria,
-                                    IntTipoCuenta: data.Datos.IntTipoCuenta,
-                                    StrEntidadF: data.Datos.StrEntidadF,
-                                    IdSeguridad: CodigoEmpleadoGlobal
-
-                                }
-
-
+                var EmpleadoActualizado = {
+                    StrIdEmpleado: data.Datos.StrIdEmpleado,
+                    StrNombre: data.Datos.StrNombre,
+                    StrTipoId: data.Datos.StrTipoId,
+                    StrPApellido: data.Datos.StrPApellido,
+                    StrSApellido: data.Datos.StrSApellido,
+                    StrPNombre: data.Datos.StrPNombre,
+                    StrSNombre: data.Datos.StrSNombre,
+                    StrDireccion: data.Datos.StrDireccion,
+                    StrMail: data.Datos.StrMail,
+                    IntEstado: data.Datos.IntEstado,
+                    BolSexo: data.Datos.BolSexo,
+                    //IntTurno: data.Datos.IntTurno,
+                    StrCiudadLab: data.Datos.StrCiudadLab,
+                    IntHorasDia: data.Datos.IntHorasDia,
+                    StrTipoSalario: data.Datos.StrTipoSalario,
+                    IntContratoActual: data.Datos.IntContratoActual,
+                    IntSubTipoCotizante: data.Datos.IntSubTipoCotizante,
+                    IntSalarioIntegral: data.Datos.IntSalarioIntegral,
+                    IntPagaTransporte: data.Datos.IntPagaTransporte,
+                    IntRiesgoAFP: data.Datos.IntRiesgoAFP,
+                    InTFormaPago: data.Datos.InTFormaPago,
+                    StrCuentaBancaria: data.Datos.StrCuentaBancaria,
+                    IntTipoCuenta: data.Datos.IntTipoCuenta,
+                    StrEntidadF: data.Datos.StrEntidadF,
+                    IdSeguridad: CodigoEmpleadoGlobal
+                }
 
                 //Si solo cambio datos de el empleado, entonces solo hacemos update
                 AlmacenEmpleados.push([{
@@ -857,10 +842,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         // Ocultar Tab Pagos
         $("#tabs_Empleado_Pagos").hide();
 
-
-
         /*Tabs*/
-
         $("#tabs_Empleado_General").click();
 
         $("#tabs_Empleado_Laboral").removeClass("active");
@@ -871,7 +853,6 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
         $("#tabs_Empleado_Pagos").removeClass("active");
         $("#tabs_Empleado_General").addClass("active");
-
     }
 
     $rootScope.editarEmpleado = function (data) {
@@ -900,15 +881,11 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $("#tabs_Empleado_Pagos").removeClass("active");
         $("#tabs_Empleado_General").addClass("active");
 
-
         /*Limpiar Grids*/
-
         ObtenerContratos(data.StrIdEmpleado);
         ObtenerNetosPorEmpleado(data.StrIdEmpleado);
 
-
         /*Campos*/
-
         $("#txtEmpleado_Id").dxTextBox({ value: data.StrIdEmpleado });
         $("#txtEmpleado_Nombre").dxTextBox({ value: data.StrNombre });
         $("#txtEmpleado_PApellido").dxTextBox({ value: data.StrPApellido });
@@ -918,6 +895,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $("#txtEmpleado_Direccion").dxTextBox({ value: data.StrDireccion });
         $("#txtEmpleados_Mail").dxTextBox({ value: data.StrMail });
         $("#txtEmpleado_Estado").dxRadioGroup({ value: datos_estado[SeleccionarItem(datos_estado, data.IntEstado)].Codigo });
+        $("#txtEmpleado_Sexo").dxRadioGroup({ value: sexo_empleado[SeleccionarItem(sexo_empleado, data.BolSexo)].Codigo });        
         Set_TipoId(data.StrTipoId);
         //Set_Turno((data.IntTurno == 0) ? "0" : data.IntTurno);
         Set_Ciudad(data.StrCiudadLab);
@@ -950,6 +928,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $("#txtEmpleado_Direccion").dxTextBox({ value: "" });
         $("#txtEmpleados_Mail").dxTextBox({ value: "" });
         $("#txtEmpleado_Estado").dxRadioGroup({ value: "" });
+        $("#txtEmpleado_Sexo").dxRadioGroup({ value: "" });
         Set_TipoId("");
         //Set_Turno("");
         Set_Ciudad("");
@@ -965,8 +944,6 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $("#txtEmpleado_TipoCuenta").dxSelectBox({ value: "" });
         Set_EntidadFinanciera("");
 
-
-
         setTimeout(function () {
             //Enviamos el foco a la descripción del registro
             $("input[name=controltxtEmpleado_Id]").focus();
@@ -975,7 +952,6 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
     }
-
 
     document.addEventListener('keyup', function (evt) {
         //Validamos tecla F2 para actualizar
@@ -1029,12 +1005,9 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
         SrvEmpleadosContratos.ObtenerPorEmpleado(empleado).then(function (response) {
 
-
             SrvDatosFijos.ConsultarTipoContrato().then(function (data) {
                 Tipos_Contratos = data;
-
             });
-
 
             //AlmacenEmpleadosContratos = new DevExpress.data.ArrayStore({
             //    key: "IdSeguridad",
@@ -1042,7 +1015,6 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
             //});
 
             //Cargar Grid gridContratos
-
             $("#gridEmpleadosContratos").dxDataGrid({
                 dataSource: response,
                 editing: {
@@ -1305,9 +1277,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
             });
 
         });
-
     }
-
 
     function PlantillaEditorCuadroDesplegable(cellElement, cellInfo) {
         return $("<div>").dxDropDownBox({
@@ -1454,12 +1424,17 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
 });
 
+// Datos campo Sexo.
+var sexo_empleado = [
+    { Codigo: 1, Descripcion: 'Hombre', },
+    { Codigo: 0, Descripcion: 'Mujer', }
+];
+
 //Campo IntEstado.
 var datos_estado = [
     { Codigo: 1, Descripcion: 'Activo', },
     { Codigo: 0, Descripcion: 'Inactivo', }
 ];
-
 
 /*Desplegables de la grid contratos*/
 //Desplegable de Tipo de contrato.
@@ -1469,7 +1444,6 @@ var Tipos_Contratos = [
     { Codigo: 3, Descripcion: 'Terminación de Obra', },
     { Codigo: 4, Descripcion: 'Convenio ejecución sindical', },
 ];
-
 
 //Gestionar consulta y edición
 function EmpleadosIrAConsulta() {
