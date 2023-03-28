@@ -59,14 +59,18 @@ app.controller('ConsultaEmpleadosController', function ConsultaEmpleadosControll
             Editar = response.Editar
             AlmacenEmpleados = new DevExpress.data.ArrayStore({
                 key: "StrIdEmpleado",
-                data: response.Datos
+                data: response.Datos,
+                onPush: function (changes) {                 
+                    $("#gridEmpleados").dxDataGrid("instance").refresh();
+                },
             });
 
             //Cargar Grid
             $("#gridEmpleados").dxDataGrid({
                 dataSource: {
                     store: AlmacenEmpleados,
-                    reshapeOnPush: true
+                    reshapeOnPush: true,
+                    pushAggregationTimeout: 100,
                 },
                 "export": {
                     enabled: true,
@@ -715,6 +719,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     StrDireccion: data.Datos.StrDireccion,
                     StrMail: data.Datos.StrMail,
                     IntEstado: data.Datos.IntEstado,
+                    BolSexo: Datos_Empleado_BolSexo,
                     //IntTurno: data.Datos.IntTurno,
                     StrCiudadLab: data.Datos.StrCiudadLab,
                     IntHorasDia: data.Datos.IntHorasDia,
@@ -733,7 +738,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
                 CodigoEmpleadoGlobal = data.Datos.IdSeguridad;
                 $rootScope.cargarEmpleados(NuevoEmpleado);
-                FocoRegistro(data.Datos.StrIdEmpleado);
+                enfocarRegistro(data.Datos.StrIdEmpleado);
 
                 $("#gridEmpleados").dxDataGrid("instance").refresh();
                 $("#gridEmpleados").dxDataGrid("instance").focus();
@@ -814,7 +819,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 }]);
 
                 LimpiarEmpleados();
-                FocoRegistro(data.Datos.StrIdEmpleado);
+                enfocarRegistro(data.Datos.StrIdEmpleado);
                 $("#gridEmpleados").dxDataGrid("instance").refresh();
                 $("#gridEmpleados").dxDataGrid("instance").focus();
                 //Cierro la vista modal			
@@ -1423,6 +1428,13 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
 
 });
+
+// Enfocar registro agregado
+function enfocarRegistro(registro) {
+	setTimeout(function () {
+	    $("#gridEmpleados").dxDataGrid({ focusedRowKey: registro });
+	}, 500);
+}
 
 // Datos campo Sexo.
 var sexo_empleado = [
