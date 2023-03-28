@@ -253,7 +253,7 @@ namespace HGIWebApi.ApiControllers.Documentacion
 			StreamWriter sw = null;
 			try
 			{
-				string ruta_archivo_documentacion = string.Format(@"{0}\DocumentacionMenu", Cl_Directorio.ObtenerDirectorioRaiz());
+				string ruta_archivo_documentacion = string.Format(@"{0}\DocumentacionMenu", Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion"));
 
 				// asegura la existencia del archivo
 				Cl_Directorio.CrearDirectorio(ruta_archivo_documentacion);
@@ -261,6 +261,7 @@ namespace HGIWebApi.ApiControllers.Documentacion
 				// ruta completa del archivo de documentacion
 				ruta_archivo_documentacion = string.Format(@"{0}\Documentacion.json", ruta_archivo_documentacion);
 
+				Cl_Archivo.Borrar(ruta_archivo_documentacion);
 				// asegura la creación del archivo de documentacion
 				Cl_Archivo.Crear(ruta_archivo_documentacion);
 
@@ -269,15 +270,14 @@ namespace HGIWebApi.ApiControllers.Documentacion
 					throw new ApplicationException("Error al obtener la ruta del archivo de auditoria.");
 
 				sw = new StreamWriter(ruta_archivo_documentacion, true);
-
-				sw.WriteLine(string.Format("{0}", contenido));
-				// sw.Flush(); para borrar lo que ya esta escrito
+				
+				sw.WriteLine(string.Format("{0}", contenido));				
 				sw.Close();
 
 			}
 			catch (Exception excepcion)
 			{
-
+				sw.Close();
 			}
 		}
 

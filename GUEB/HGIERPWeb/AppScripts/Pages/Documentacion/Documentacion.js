@@ -14,8 +14,7 @@ app.controller('DocumentacionController', function DocumentacionController($scop
 					ajaxOptions.headers = { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") }
 
 				}
-			}),
-			height: 725,
+			}),			
 			rowAlternationEnabled: true,
 			showRowLines: true,
 			showColumnLines: true,
@@ -29,11 +28,11 @@ app.controller('DocumentacionController', function DocumentacionController($scop
 				visible: true
 			},
 			paging: {
-				pageSize: 10
+				pageSize: 15
 			},
 			pager: {
 				showPageSizeSelector: true,
-				allowedPageSizes: [10, 15, 20],
+				allowedPageSizes: [40, 80, 200],
 				showInfo: true
 			},
 			editing: {

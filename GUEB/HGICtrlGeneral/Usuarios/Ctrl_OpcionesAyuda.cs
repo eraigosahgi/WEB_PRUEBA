@@ -44,25 +44,40 @@ namespace HGICtrlGeneral.Usuarios
 		/// <returns></returns>
 		public List<TblOpcionesAyuda> ConsultarJson(bool aplicacion = true)
 		{
+			StreamReader reader2;
+			List<TblOpcionesAyuda> datos = new List<TblOpcionesAyuda>();
+
 			string codigo_aplicacion = autenticacion.App_Codigo.ToString();
 
-			string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
+			string ruta_archivo_documentacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion");
 			string archivo_ayuda = string.Empty;
 			string ayuda = string.Empty;
 
-			archivo_ayuda = string.Format(@"{0}\DocumentacionMenu\Documentacion.json", raiz);
-			StreamReader reader2 = new StreamReader(archivo_ayuda, Encoding.Default);
+			archivo_ayuda = string.Format(@"{0}\DocumentacionMenu\Documentacion.json", ruta_archivo_documentacion);
+			reader2 = new StreamReader(archivo_ayuda, Encoding.Default);
 			ayuda = reader2.ReadToEnd();
-
-			List<TblOpcionesAyuda> datos = new List<TblOpcionesAyuda>();
-
-			if (!string.IsNullOrEmpty(ayuda))
+			try
 			{
-				datos = JsonConvert.DeserializeObject<List<TblOpcionesAyuda>>(ayuda);
+				if (!string.IsNullOrEmpty(ayuda))
+				{
+					datos = JsonConvert.DeserializeObject<List<TblOpcionesAyuda>>(ayuda);
+					datos = datos.Where(x => !string.IsNullOrEmpty(x.StrAyuda)).ToList();
+				}
+				try
+				{
+					reader2.Close();
+				}
+				catch (Exception)
+				{
+				}
+				return datos;
+			}
+			catch (Exception)
+			{
+				reader2.Close();
 			}
 
 			return datos;
-
 		}
 
 
