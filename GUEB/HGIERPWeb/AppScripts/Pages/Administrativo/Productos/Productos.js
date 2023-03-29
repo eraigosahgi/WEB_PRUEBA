@@ -357,8 +357,8 @@ app.controller('GestionProductosController', function GestionProductosController
 				$("#txtMaestroProductos_PrecioVenta").dxNumberBox({ tabIndex: 23101157 });
 				$("#txtMaestroProductos_ImpConsumo").dxNumberBox({ tabIndex: 23101158 });
 				Actualiza_TabIndex_AIU(23101159);
-				$("#txtMaestroProductos_Vigentes").dxCheckBox({ tabIndex: 231011510 });
-				$("#BtnGuardarProducto").dxButton({ tabIndex: 231011511 });
+				$("#txtMaestroProductos_Vigentes").dxCheckBox({ tabIndex: 23101160 });
+				$("#BtnGuardarProducto").dxButton({ tabIndex: 23101161 });
 
 				break;
 			case 1://Happgi Plus
@@ -379,7 +379,7 @@ app.controller('GestionProductosController', function GestionProductosController
 					$("#txtMaestroProductos_PrecioVenta").dxNumberBox({ tabIndex: 23101167 });
 					$("#txtMaestroProductos_ImpConsumo").dxNumberBox({ tabIndex: 23101175 });
 					Actualiza_TabIndex_AIU(23101178);
-					$("#BtnGuardarProducto").dxButton({ tabIndex: 23101190 });
+					$("#BtnGuardarProducto").dxButton({ tabIndex: 23101182 });
 				}, 500);
 				break;
 			case 3:
@@ -903,73 +903,78 @@ app.controller('GestionProductosController', function GestionProductosController
 		tabIndex: 23101180,
 	});
 
-	$("#txtMaestroProductos_Marcado").dxCheckBox({
-		value: false,
-		text: "Marcado",
-		tabIndex: 23101181,
-	});
+	//$("#txtMaestroProductos_Marcado").dxCheckBox({
+	//	value: false,
+	//	text: "Marcado",
+	//	tabIndex: 23101181,
+	//});
 
-	$("#txtMaestroProductos_AcumulaPuntos").dxCheckBox({
-		value: false,
-		text: "Acumula puntos",
-		tabIndex: 23101182
-	});
+	//$("#txtMaestroProductos_AcumulaPuntos").dxCheckBox({
+	//	value: false,
+	//	text: "Acumula puntos",
+	//	tabIndex: 23101182
+	//});
 
-	$("#txtMaestroProductos_ReteIca").dxCheckBox({
-		value: false,
-		text: "ReteIca",
-		tabIndex: 23101183
-	});
+	//$("#txtMaestroProductos_ReteIca").dxCheckBox({
+	//	value: false,
+	//	text: "ReteIca",
+	//	tabIndex: 23101183
+	//});
 
-	/////txtMaestroProductos_Vigentes es para Happgi Lite.
+    // Campo Vigente solo para Happgi Lite.
+	$("#txtMaestroProductos_Vigentes").dxCheckBox({
+		value: false,
+		text: "Vigente",
+		tabIndex: 23101160
+	});
 
 	$("#txtMaestroProductos_Vigente").dxCheckBox({
 		value: false,
 		text: "Vigente",
-		tabIndex: 23101184
+		tabIndex: 23101181
 	});
 
-	$("#txtMaestroProductos_ManejaLote").dxCheckBox({
-		value: false,
-		text: "Maneja lote",
-		tabIndex: 23101185
-	});
+	//$("#txtMaestroProductos_ManejaLote").dxCheckBox({
+	//	value: false,
+	//	text: "Maneja lote",
+	//	tabIndex: 23101185
+	//});
 
-	$("#txtMaestroProductos_IvaMonofasico").dxCheckBox({
-		value: false,
-		text: "IVA monofásico",
-		tabIndex: 23101186
-	});
+	//$("#txtMaestroProductos_IvaMonofasico").dxCheckBox({
+	//	value: false,
+	//	text: "IVA monofásico",
+	//	tabIndex: 23101186
+	//});
 
-	$("#txtMaestroProductos_ActualizaPrecio").dxCheckBox({
-		value: false,
-		text: "Actualiza precio",
-		tabIndex: 23101187
-	});
+	//$("#txtMaestroProductos_ActualizaPrecio").dxCheckBox({
+	//	value: false,
+	//	text: "Actualiza precio",
+	//	tabIndex: 23101187
+	//});
 
-	$("#txtMaestroProductos_ListaChequeo").dxCheckBox({
-		value: false,
-		text: "Lista de chequeo",
-		tabIndex: 23101188
-	});
+	//$("#txtMaestroProductos_ListaChequeo").dxCheckBox({
+	//	value: false,
+	//	text: "Lista de chequeo",
+	//	tabIndex: 23101188
+	//});
 
-	$("#txtMaestroProductos_Descuento").dxNumberBox({
-		tabIndex: 23101189,
-		value: 0,
-		max: 100,
-		min: 0,
-		format: {
-			type: "percent",
-			precision: ptro_gen_porcentaje_decimales,
-		},
-		inputAttr: {
-			style: "text-align:right;",
-		},
-	});
+	//$("#txtMaestroProductos_Descuento").dxNumberBox({
+	//	tabIndex: 23101189,
+	//	value: 0,
+	//	max: 100,
+	//	min: 0,
+	//	format: {
+	//		type: "percent",
+	//		precision: ptro_gen_porcentaje_decimales,
+	//	},
+	//	inputAttr: {
+	//		style: "text-align:right;",
+	//	},
+	//});
 
-	//Botoón guardar
+	//Botón guardar
 	$("#BtnGuardarProducto").dxButton({
-		tabIndex: 23101190,
+	    tabIndex: 23101182,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -1098,15 +1103,15 @@ app.controller('GestionProductosController', function GestionProductosController
 			$("#txtMaestroProductos_Captura").dxSelectBox({ value: data.IntCapturaCantidad });
 			$("#txtMaestroProductos_Kardex").dxCheckBox({ value: data.IntKardex });
 			$("#txtMaestroProductos_Movil").dxCheckBox({ value: data.IntMovil });
-			$("#txtMaestroProductos_Marcado").dxCheckBox({ value: data.IntMarcado });
-			$("#txtMaestroProductos_AcumulaPuntos").dxCheckBox({ value: data.IntPuntos });
-			$("#txtMaestroProductos_ReteIca").dxCheckBox({ value: data.IntIca });
+			//$("#txtMaestroProductos_Marcado").dxCheckBox({ value: data.IntMarcado });
+			//$("#txtMaestroProductos_AcumulaPuntos").dxCheckBox({ value: data.IntPuntos });
+			//$("#txtMaestroProductos_ReteIca").dxCheckBox({ value: data.IntIca });
 			$("#txtMaestroProductos_Vigente").dxCheckBox({ value: data.IntVigente });
-			$("#txtMaestroProductos_ManejaLote").dxCheckBox({ value: data.IntManLote });
-			$("#txtMaestroProductos_IvaMonofasico").dxCheckBox({ value: data.IntIvaMonofasico });
-			$("#txtMaestroProductos_ActualizaPrecio").dxCheckBox({ value: data.IntActualizaPrecio });
-			$("#txtMaestroProductos_ListaChequeo").dxCheckBox({ value: data.IntListaChequeo });
-			$("#txtMaestroProductos_Descuento").dxNumberBox({ value: data.IntDescuento });
+			//$("#txtMaestroProductos_ManejaLote").dxCheckBox({ value: data.IntManLote });
+			//$("#txtMaestroProductos_IvaMonofasico").dxCheckBox({ value: data.IntIvaMonofasico });
+			//$("#txtMaestroProductos_ActualizaPrecio").dxCheckBox({ value: data.IntActualizaPrecio });
+			//$("#txtMaestroProductos_ListaChequeo").dxCheckBox({ value: data.IntListaChequeo });
+			//$("#txtMaestroProductos_Descuento").dxNumberBox({ value: data.IntDescuento });
 
 			Maestro_ProductosTercero_Obtener();
 
@@ -1175,15 +1180,15 @@ app.controller('GestionProductosController', function GestionProductosController
 			$("#txtMaestroProductos_Captura").dxSelectBox({ value: "" });
 			$("#txtMaestroProductos_Kardex").dxCheckBox({ value: "" });
 			$("#txtMaestroProductos_Movil").dxCheckBox({ value: "" });
-			$("#txtMaestroProductos_Marcado").dxCheckBox({ value: "" });
-			$("#txtMaestroProductos_AcumulaPuntos").dxCheckBox({ value: "" });
-			$("#txtMaestroProductos_ReteIca").dxCheckBox({ value: "" });
+			//$("#txtMaestroProductos_Marcado").dxCheckBox({ value: "" });
+			//$("#txtMaestroProductos_AcumulaPuntos").dxCheckBox({ value: "" });
+			//$("#txtMaestroProductos_ReteIca").dxCheckBox({ value: "" });
 			$("#txtMaestroProductos_Vigente").dxCheckBox({ value: "" });
-			$("#txtMaestroProductos_ManejaLote").dxCheckBox({ value: "" });
-			$("#txtMaestroProductos_IvaMonofasico").dxCheckBox({ value: "" });
-			$("#txtMaestroProductos_ActualizaPrecio").dxCheckBox({ value: "" });
-			$("#txtMaestroProductos_ListaChequeo").dxCheckBox({ value: "" });
-			$("#txtMaestroProductos_Descuento").dxNumberBox({ value: "" });
+			//$("#txtMaestroProductos_ManejaLote").dxCheckBox({ value: "" });
+			//$("#txtMaestroProductos_IvaMonofasico").dxCheckBox({ value: "" });
+			//$("#txtMaestroProductos_ActualizaPrecio").dxCheckBox({ value: "" });
+			//$("#txtMaestroProductos_ListaChequeo").dxCheckBox({ value: "" });
+			//$("#txtMaestroProductos_Descuento").dxNumberBox({ value: "" });
 		}
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
@@ -1307,19 +1312,15 @@ app.controller('GestionProductosController', function GestionProductosController
 			IntAIU: txt_hgi_AIU,
 			IntKardex: ($("#txtMaestroProductos_Kardex").dxCheckBox("instance").option().value) ? 1 : 0,
 			IntMovil: ($("#txtMaestroProductos_Movil").dxCheckBox("instance").option().value) ? 1 : 0,
-			IntMarcado: ($("#txtMaestroProductos_Marcado").dxCheckBox("instance").option().value) ? 1 : 0,
-			IntPuntos: ($("#txtMaestroProductos_AcumulaPuntos").dxCheckBox("instance").option().value) ? 1 : 0,
-			IntIca: ($("#txtMaestroProductos_ReteIca").dxCheckBox("instance").option().value) ? 1 : 0,
+			//IntMarcado: ($("#txtMaestroProductos_Marcado").dxCheckBox("instance").option().value) ? 1 : 0,
+			//IntPuntos: ($("#txtMaestroProductos_AcumulaPuntos").dxCheckBox("instance").option().value) ? 1 : 0,
+			//IntIca: ($("#txtMaestroProductos_ReteIca").dxCheckBox("instance").option().value) ? 1 : 0,
 			IntVigente: ($("#txtMaestroProductos_Vigente").dxCheckBox("instance").option().value) ? 1 : 0,
-			IntManLote: ($("#txtMaestroProductos_ManejaLote").dxCheckBox("instance").option().value) ? 1 : 0,
-			IntIvaMonofasico: ($("#txtMaestroProductos_IvaMonofasico").dxCheckBox("instance").option().value) ? 1 : 0,
-			IntActualizaPrecio: ($("#txtMaestroProductos_ActualizaPrecio").dxCheckBox("instance").option().value) ? 1 : 0,
-			IntListaChequeo: ($("#txtMaestroProductos_ListaChequeo").dxCheckBox("instance").option().value) ? 1 : 0,
-			IntDescuento: $("#txtMaestroProductos_Descuento").dxNumberBox("instance").option().value,
-
-
-
-
+			//IntManLote: ($("#txtMaestroProductos_ManejaLote").dxCheckBox("instance").option().value) ? 1 : 0,
+			//IntIvaMonofasico: ($("#txtMaestroProductos_IvaMonofasico").dxCheckBox("instance").option().value) ? 1 : 0,
+			//IntActualizaPrecio: ($("#txtMaestroProductos_ActualizaPrecio").dxCheckBox("instance").option().value) ? 1 : 0,
+			//IntListaChequeo: ($("#txtMaestroProductos_ListaChequeo").dxCheckBox("instance").option().value) ? 1 : 0,
+			//IntDescuento: $("#txtMaestroProductos_Descuento").dxNumberBox("instance").option().value,
 		});
 
 		if ($rootScope.Edicion == -1) {
@@ -1356,21 +1357,16 @@ app.controller('GestionProductosController', function GestionProductosController
 				IntAIU: txt_hgi_AIU,
 				IntKardex: ($("#txtMaestroProductos_Kardex").dxCheckBox("instance").option().value) ? 1 : 0,
 				IntMovil: ($("#txtMaestroProductos_Movil").dxCheckBox("instance").option().value) ? 1 : 0,
-				IntMarcado: ($("#txtMaestroProductos_Marcado").dxCheckBox("instance").option().value) ? 1 : 0,
-				IntPuntos: ($("#txtMaestroProductos_AcumulaPuntos").dxCheckBox("instance").option().value) ? 1 : 0,
-				IntIca: ($("#txtMaestroProductos_ReteIca").dxCheckBox("instance").option().value) ? 1 : 0,
+				//IntMarcado: ($("#txtMaestroProductos_Marcado").dxCheckBox("instance").option().value) ? 1 : 0,
+				//IntPuntos: ($("#txtMaestroProductos_AcumulaPuntos").dxCheckBox("instance").option().value) ? 1 : 0,
+				//IntIca: ($("#txtMaestroProductos_ReteIca").dxCheckBox("instance").option().value) ? 1 : 0,
 				IntVigente: ($("#txtMaestroProductos_Vigentes").dxCheckBox("instance").option().value) ? 1 : 0,
-				IntManLote: ($("#txtMaestroProductos_ManejaLote").dxCheckBox("instance").option().value) ? 1 : 0,
-				IntIvaMonofasico: ($("#txtMaestroProductos_IvaMonofasico").dxCheckBox("instance").option().value) ? 1 : 0,
-				IntActualizaPrecio: ($("#txtMaestroProductos_ActualizaPrecio").dxCheckBox("instance").option().value) ? 1 : 0,
-				IntListaChequeo: ($("#txtMaestroProductos_ListaChequeo").dxCheckBox("instance").option().value) ? 1 : 0,
-				IntDescuento: $("#txtMaestroProductos_Descuento").dxNumberBox("instance").option().value,
-
-
-
-
+				//IntManLote: ($("#txtMaestroProductos_ManejaLote").dxCheckBox("instance").option().value) ? 1 : 0,
+				//IntIvaMonofasico: ($("#txtMaestroProductos_IvaMonofasico").dxCheckBox("instance").option().value) ? 1 : 0,
+				//IntActualizaPrecio: ($("#txtMaestroProductos_ActualizaPrecio").dxCheckBox("instance").option().value) ? 1 : 0,
+				//IntListaChequeo: ($("#txtMaestroProductos_ListaChequeo").dxCheckBox("instance").option().value) ? 1 : 0,
+				//IntDescuento: $("#txtMaestroProductos_Descuento").dxNumberBox("instance").option().value,
 			});
-
 
 			return ObjProductos;
 		}
