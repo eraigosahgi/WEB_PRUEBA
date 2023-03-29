@@ -19,14 +19,13 @@ AlmacenProductos = new DevExpress.data.ArrayStore({
 });
 
 var Datos_Producto_StrIdProducto,
-		Datos_Producto_StrDescripcion,
-		Datos_Producto_StrEAN,
-		Datos_Producto_IntPrecioVenta,
-		Datos_Producto_IntPorcentajeDscto1,
-		Proceso = "Nuevo";
+	Datos_Producto_StrDescripcion,
+	Datos_Producto_StrEAN,
+	Datos_Producto_IntPrecioVenta,
+	Datos_Producto_IntPorcentajeDscto1,
+	Proceso = "Nuevo";
 Datos_Producto_IntImpConsumo = 0;
 var ConsecutivoProductoProveedor = 0, Producto_Proveedor_Indice = 100;
-
 
 //Cotrolador de Consulta de Grid
 app.controller('ConsultaProductosController', function ConsultaProductosController($scope, $rootScope, $location, SrvProductos) {
@@ -308,6 +307,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 		});
 		$("#gridProductos").dxDataGrid("instance").refresh();
 	}
+
 	//Eliminar Producto
 	$rootScope.EliminarProducto = function (Producto) {
 		SrvProductos.Eliminar(Producto).then(function (data) {
@@ -317,6 +317,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			}]);
 		});
 	}
+
 	//Boton actualizar
 	$("#BtnActualizarProducto").dxButton({
 		icon: "refresh", elementAttr: { title: "Actualizar" },
@@ -324,6 +325,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			ObtenerProductos();
 		}
 	});
+
 	//Carga los Datos al array
 	$rootScope.cargarProductos = function (data) {
 		if (data != "") {
@@ -333,7 +335,6 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 			});
 		}
 	}
-
 });
 
 //Controlador de gestión del Producto
@@ -379,16 +380,12 @@ app.controller('GestionProductosController', function GestionProductosController
 					$("#txtMaestroProductos_ImpConsumo").dxNumberBox({ tabIndex: 23101175 });
 					Actualiza_TabIndex_AIU(23101178);
 					$("#BtnGuardarProducto").dxButton({ tabIndex: 23101190 });
-
-
-
 				}, 500);
 				break;
 			case 3:
 				CargarLineas(23101152);
 			default:
 		}
-
 
 		//Funciones de Carga de maestros 
 		//Lineas
@@ -475,21 +472,26 @@ app.controller('GestionProductosController', function GestionProductosController
 		//$("#txtMaestroProductos_PrecioVenta").dxNumberBox({
 		//	disabled: (edicion <= 1) ? false : true,
 		//});
-
-
 	}
 
-
-
 	/////Campos nuevos edición Plus
-
+    // Código
 	$("#txtIdProducto").dxTextBox({
 		tabIndex: 23101150,
 		accessKey: "StrIdProducto",
+		onOptionChanged: function(e) {
+		    if (e.name === "text") {
+		        // Asignar valor campo Código alterno
+		        $("#txtMaestroProductos_CodigoAlterno").dxTextBox({ value: e.value });
+                // Asignar valor campo Orden
+		        $("#txtMaestroProductos_Orden").dxTextBox({ value: e.value });
+		    }
+		},
 		onValueChanged: function (data) {
 			Datos_Producto_StrIdProducto = data.value;// .replace(/ /g, "");
 			//$("#txtIdProducto").dxTextBox({ value: Datos_Producto_StrIdProducto });
-		}, onFocusOut: function (data) {
+		},
+		onFocusOut: function (data) {
 
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenProductos, "StrIdProducto", "StrDescripcion", data.component._changedValue);
