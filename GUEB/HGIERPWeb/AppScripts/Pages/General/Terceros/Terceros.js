@@ -620,7 +620,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		validationGroup: GrupoValidarTerceroGestion,
 		validationRules: [{
 			type: 'custom', validationCallback: function (options) {
-				if ((txt_hgi_TipoPersonaTercero == '1') && (Datos_Tercero_PNombre == '')) {
+				var nombre = $('input:text[name=controltxtTercero_Tercero_PNombre]').val();				
+				if ((txt_hgi_TipoPersonaTercero == '1') && (nombre == '')) {
 					options.rule.message = "El primer Nombre es requerido.";
 					return false;
 				} else {
@@ -1963,7 +1964,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			validationGroup: GrupoValidarTerceroGestion,
 			validationRules: [{
 				type: 'custom', validationCallback: function (options) {
-					if ((txt_hgi_TipoPersonaTercero == '1') && (Datos_Tercero_PNombre == '')) {
+					var nombre = $('input:text[name=controltxtTercero_Tercero_PNombre]').val();
+					if ((txt_hgi_TipoPersonaTercero == '1') && (nombre == '')) {
 						options.rule.message = "El primer Nombre es requerido.";
 						return false;
 					} else {
