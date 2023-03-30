@@ -86,10 +86,11 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntPrecioUnitario,
                             fecha_inicial_periodo = calendario.DatFechaInicial,
                             fecha_final_periodo = calendario.DatFechaFinal,
+							transaccion.IntControlUVT,
 
-                            //DOCUMENTOS
+							//DOCUMENTOS
 
-                            transaccion.IntManSucursal,
+							transaccion.IntManSucursal,
                             transaccion.IntManCCosto,
                             transaccion.IntManSubCCosto,
                             transaccion.IntManClase,
@@ -711,9 +712,10 @@ namespace HGIWebApi.ApiControllers
                         transaccion.IntImpresionLote,
                         transaccion.IntValidaEstado,
                         transaccion.IntPrecioUnitario,
+						transaccion.IntControlUVT,
 
-                        //DOCUMENTOS
-                        transaccion.IntManSucursal,
+						//DOCUMENTOS
+						transaccion.IntManSucursal,
                         transaccion.IntManCCosto,
                         transaccion.IntManSubCCosto,
                         transaccion.IntManClase,
@@ -1164,7 +1166,8 @@ namespace HGIWebApi.ApiControllers
                     permite_impresion_lote = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NoAplica.GetHashCode()) ? (transaccion.IntImpresionLote == 1) ? true : false : false,
                     // Validar si transacción maneja anexos
                     transaccion_maneja_anexo = (transaccion.IntManejaAnexos == 1) ? true : false,
-                };
+					transaccion_control_uvt = (transaccion.IntControlUVT == 1) ? true : false,
+				};
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);

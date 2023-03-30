@@ -3887,11 +3887,74 @@ namespace HGIWebApi.ApiControllers.Configuracion
             }
         }
 
-        /// <summary>
-        /// Método para usar datos fijos con el cargador de datos de DevExpress en las listas.
-        /// </summary>
-        /// <returns></returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions, List<ObjDatosFijos> datos)
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ControlUvtNew")]
+		public HttpResponseMessage ControlUvtNew(DataSourceLoadOptions loadOptions, int skip, int take)
+		{
+			try
+			{
+				List<ObjDatosFijos> control_uvt = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
+
+				foreach (var value in Enum.GetValues(typeof(ControlUvt)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<ControlUvt>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					control_uvt.Add(item);
+				}
+
+				var resultado = Obtener(loadOptions, control_uvt);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+		/// <summary>
+		/// Método para obtener la lista de Tipos Anexo Formato sin paginación.
+		/// </summary>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/ControlUvtNew")]
+		public HttpResponseMessage ControlUvtNew(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				List<ObjDatosFijos> control_uvt = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
+
+				foreach (var value in Enum.GetValues(typeof(ControlUvt)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<ControlUvt>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					control_uvt.Add(item);
+				}
+
+				var resultado = Obtener(loadOptions, control_uvt);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+		/// <summary>
+		/// Método para usar datos fijos con el cargador de datos de DevExpress en las listas.
+		/// </summary>
+		/// <returns></returns>
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions, List<ObjDatosFijos> datos)
 		{
 			try
 			{

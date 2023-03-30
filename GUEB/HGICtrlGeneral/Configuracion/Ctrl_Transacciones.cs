@@ -421,10 +421,12 @@ namespace HGICtrlGeneral.Configuracion
                 objeto_retorno.IntEstado = objeto.IntEstado;
 
                 objeto_retorno.IntVisible = objeto.IntVisible;
-                #endregion
+				objeto_retorno.IntControlUVT = objeto.IntControlUVT;
 
-                #region Documentos
-                objeto_retorno.IntDctoRef = objeto.IntDctoRef;
+				#endregion
+
+				#region Documentos
+				objeto_retorno.IntDctoRef = objeto.IntDctoRef;
                 objeto_retorno.IntManMoneda = objeto.IntManMoneda;
                 objeto_retorno.IntConceptoDocAdicional = objeto.IntConceptoDocAdicional;
                 objeto_retorno.IntForPagoDIAN = objeto.IntForPagoDIAN;
