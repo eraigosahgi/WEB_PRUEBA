@@ -42,13 +42,10 @@ namespace HGICtrlGeneral
 		/// </summary>
 		/// <param name="codigo">código</param>
 		/// <returns>objeto</returns>
-		public TblAnos Consultar(string codigo)
+		public TblAnos Consultar(int codigo)
 		{
-			if (string.IsNullOrEmpty(codigo))
-				throw new ApplicationException("No se encontró el código.");
-
 			var datos = (from item in context.TblAnos
-						 where item.IntIdAno.Equals(codigo)
+						 where item.IntIdAno == codigo
 						 select item).FirstOrDefault();
 
 			return datos;
@@ -142,7 +139,7 @@ namespace HGICtrlGeneral
 
 				var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
 
-				objeto_retorno = Consultar(objeto.IntIdAno.ToString());
+				objeto_retorno = Consultar(objeto.IntIdAno);
 
 			}
 			catch (Exception e)

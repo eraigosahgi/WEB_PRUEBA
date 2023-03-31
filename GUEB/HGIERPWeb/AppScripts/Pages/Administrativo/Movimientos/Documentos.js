@@ -172,7 +172,7 @@ var fecha_inicio = new Date().toDateString();
 var fecha_fin = new Date().toDateString();
 
 //Controlador de consulta de documentos
-app.controller('DocumentosConsultaController', function DocumentosConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos) {
+app.controller('DocumentosConsultaController', function DocumentosConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvParametrosAno) {
 
 	txtDocumento_Lista_Transacciones = "";
 	txtDocumento_Numero_Documento = "";
@@ -182,7 +182,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 	var now = new Date().toDateString();
 	sessionStorage.removeItem("DocEdit");
 	//Tercero
-    SrvListaGenerica.ObtenerFiltro({
+	SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Tercero",
 		Nombre: 'Filtro_Documento_Tercero',
 		urlapi: '/api/Terceros/Obtener?valida_permiso=false',
@@ -200,7 +200,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 		$scope.Filtro_Documento_Tercero = Datos;
 	});
 
-    // Fecha Inicial
+	// Fecha Inicial
 	$("#Documento_Consulta_FechaInicial").dxDateBox({
 		value: now,
 		width: '100%',
@@ -212,7 +212,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 	});
 
-    // Fecha Final
+	// Fecha Final
 	$("#Documento_Consulta_FechaFinal").dxDateBox({
 		value: now,
 		width: '100%',
@@ -3806,6 +3806,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				LlenarEncabezado_Documento(data);
 
 			} catch (e) { }
+
+			try {
+				ValidaTopeUVT(data.IntSubtotal);
+			} catch (e) { }
 		});
 
 	}
@@ -3816,8 +3820,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		$("#txtDocumento_Totales_Manuales").dxRadioGroup({ value: datos_totales_manuales[SeleccionarItem(datos_totales_manuales, data.IntTotalesManual)].Codigo });
 
-		$("#txtDocumento_RteFte").dxNumberBox(
-		{
+		$("#txtDocumento_RteFte").dxNumberBox({
 			readOnly: true,
 			value: data.IntRetFte,
 			format: {
@@ -3829,8 +3832,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			},
 		});
 
-		$("#txtDocumento_RetIva").dxNumberBox(
-		{
+		$("#txtDocumento_RetIva").dxNumberBox({
 			readOnly: true,
 			value: data.IntRetIva,
 			format: {
@@ -3842,8 +3844,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			},
 		});
 
-		$("#txtDocumento_AutReteF").dxNumberBox(
-		{
+		$("#txtDocumento_AutReteF").dxNumberBox({
 			readOnly: true,
 			value: data.IntRetCree,
 			format: {
@@ -3894,8 +3895,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			},
 		});
 
-		$("#txt_documento_totales_Descuento").dxNumberBox(
-		{
+		$("#txt_documento_totales_Descuento").dxNumberBox({
 			readOnly: true,
 			value: data.IntDDescuento,
 			format: {
@@ -3907,8 +3907,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			},
 		});
 
-		$("#txtDocumento_SubTotal").dxNumberBox(
-		{
+		$("#txtDocumento_SubTotal").dxNumberBox({
 			readOnly: true,
 			value: data.IntSubtotal,
 			format: {
@@ -3920,8 +3919,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			},
 		});
 
-		$("#txtDocumento_Iva").dxNumberBox(
-		{
+		$("#txtDocumento_Iva").dxNumberBox({
 			readOnly: true,
 			value: data.IntIva,
 			format: {
@@ -3933,8 +3931,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			},
 		});
 
-		$("#txtDocumento_ImpCon").dxNumberBox(
-		{
+		$("#txtDocumento_ImpCon").dxNumberBox({
 			readOnly: true,
 			value: data.IntVrImpuesto1,
 			format: {
@@ -3946,8 +3943,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			},
 		});
 
-		$("#txtDocumento_Total").dxNumberBox(
-		{
+		$("#txtDocumento_Total").dxNumberBox({
 			readOnly: true,
 			value: data.IntTotal,
 			format: {
@@ -3958,6 +3954,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				style: "width: 100%; text-align:right;",
 			},
 		});
+
+		ValidaTopeUVT(data.IntSubtotal);
 	}
 
 
@@ -5295,10 +5293,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					value: data.StrObservaciones,
 				});
 				ConsultarDetalleProductos(data);
+				ValidaTopeUVT(data.IntSubtotal);
 				setTimeout(function () {
 					$('input[accesskey="codigo_producto"]:last').focus();
-				}
-					, 500);
+				}, 500);
 			});
 		} else {
 			if (txt_hgi_Documento == "" || txt_hgi_Documento == undefined) {
@@ -5310,10 +5308,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					txt_hgi_Documento_idSeguridad = data.IdSeguridad;
 					ConsultarDetalleProductos(data);
 					LlenarEncabezado_Documento(data);
+					ValidaTopeUVT(data.IntSubtotal);
 					setTimeout(function () {
 						$('input[accesskey="codigo_producto"]:last').focus();
-					}
-					, 500);
+					}, 500);
 
 				});
 			}
@@ -6747,6 +6745,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 							LlenarEncabezado_Documento(documento);
 						} catch (e) { }
 					}
+					try {
+						ValidaTopeUVT(doc.IntSubtotal);
+					} catch (e) { }
 					//Configura los indices de los campos
 					ConfigurarIndexDocumento();
 				}, function (reason) {
@@ -7802,6 +7803,28 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		});
 	}
 
+	function ValidaTopeUVT(total_doc) {
+		$("#BtnImprimirDocumento").dxButton({ disabled: false });
+		$("#BtnPago").dxButton({ disabled: false });
+
+		if (configuracion_transaccion_documento.punto_venta == 1 && configuracion_transaccion_documento.transaccion_control_uvt > 0) {
+
+			var tope_uvt = (configuracion_transaccion_documento.valor_uvt > 0) ? (configuracion_transaccion_documento.valor_uvt * 5) : 0;
+
+			if (total_doc > tope_uvt) {
+
+				if (configuracion_transaccion_documento.transaccion_control_uvt == 1) {
+					LoadSwalBasic('error', 'Notificación', "Total del Documento supera las 5 UVT según Resolución 001092, este Documento debe ser una Factura Electrónica", 'btn btn-danger', 'Aceptar');
+				}
+				else if (configuracion_transaccion_documento.transaccion_control_uvt == 2) {
+					LoadSwalBasic('error', 'Notificación', "Total del Documento supera las 5 UVT según Resolución 001092, este Documento debe ser una Factura Electrónica", 'btn btn-danger', 'Aceptar');
+					$("#BtnImprimirDocumento").dxButton({ disabled: true });
+					$("#BtnPago").dxButton({ disabled: true });
+				}
+			}
+		}
+
+	}
 
 });
 

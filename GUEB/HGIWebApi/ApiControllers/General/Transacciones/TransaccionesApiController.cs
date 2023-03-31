@@ -1024,7 +1024,10 @@ namespace HGIWebApi.ApiControllers
                 Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(auth);
                 TblEmpresas datos_empresa = controlador_empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
 
-                if (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.Factura.GetHashCode() && dias_siniva == true)
+				Ctrl_ParametrosAnyo ctrl_prm_anyo = new Ctrl_ParametrosAnyo(auth);
+				TblAnos datos_anyo = ctrl_prm_anyo.Consultar(auth.App_Parametros.UsuarioAnyo);
+
+				if (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.Factura.GetHashCode() && dias_siniva == true)
                 {
                     dias_siniva = false;
                 }
@@ -1166,7 +1169,8 @@ namespace HGIWebApi.ApiControllers
                     permite_impresion_lote = (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NoAplica.GetHashCode()) ? (transaccion.IntImpresionLote == 1) ? true : false : false,
                     // Validar si transacción maneja anexos
                     transaccion_maneja_anexo = (transaccion.IntManejaAnexos == 1) ? true : false,
-					transaccion_control_uvt = (transaccion.IntControlUVT == 1) ? true : false,
+					transaccion_control_uvt = transaccion.IntControlUVT,
+					valor_uvt = (datos_anyo != null) ? datos_anyo.IntUvt : 0,
 				};
 
                 //Respuesta exitosa
