@@ -168,7 +168,7 @@ app.controller('ConsultaSubCentrosCostosController', function ConsultaSubCentros
                 },
                 {
                 	dataField: "StrDescripcion",
-                	caption: "Descripcion",
+                	caption: "Descripción",
                 	dataType: "string",
                 }
 				]
@@ -241,8 +241,10 @@ app.controller('GestionSubCentrosCostosController', function GestionSubCentrosCo
 		tabIndex: 23101390,
 		accessKey: "StrIdSubCCosto",
 		onValueChanged: function (data) {
-			Datos_SubCentroCosto_StrIdSubCCosto = data.value;
-		}, onFocusOut: function (data) {
+		    Datos_SubCentroCosto_StrIdSubCCosto = data.value;
+		    CodigoSubCentroCostoGlobal = Datos_SubCentroCosto_StrIdSubCCosto;
+		},
+		onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenSubCentrosCostos, "StrIdSubCCosto", "StrDescripcion", data.component._changedValue);
 			}
