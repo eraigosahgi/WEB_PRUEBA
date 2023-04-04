@@ -160,6 +160,7 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 			}, {
 				caption: "% Com.Banco",
 				dataField: "IntComision",
+				visible: false,
 				format: {
 					type: "percent",
 					precision: ptro_gen_porcentaje_decimales,
@@ -167,6 +168,7 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 			}, {
 				caption: "% Ret.Banco",
 				dataField: "IntRetencion",
+				visible: false,
 				format: {
 					type: "percent",
 					precision: ptro_gen_porcentaje_decimales,
@@ -223,7 +225,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 	var ValidarGestionFormasPago = "ValidarGestionFormasPago";
 	$("#summary_FormasPago").dxValidationSummary({ validationGroup: ValidarGestionFormasPago });
 
-    // Código
+	// Código
 	$("#txtFormaPago_Id").dxTextBox({
 		name: "controlCodigo",
 		tabIndex: 23101430,
@@ -248,7 +250,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		}]
 	});
 
-    // Descripción
+	// Descripción
 	$("#txtFormaPago_Descripcion").dxTextBox({
 		tabIndex: 23101431,
 		onValueChanged: function (data) {
@@ -267,8 +269,8 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		}]
 	});
 
-    // Grupo
-    SrvListaGenerica.ObtenerFiltro({
+	// Grupo
+	SrvListaGenerica.ObtenerFiltro({
 		Titulo: 'Grupo',
 		Nombre: 'FormaPagoGrupo',
 		urlapi: '/api/DatosFijos/ConsultarFormaPagoNew/',
@@ -282,8 +284,8 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		$scope.txtFormaPago_Grupo = Datos;
 	});
 
-    // Puntos Colombia
-    SrvListaGenerica.ObtenerFiltro({
+	// Puntos Colombia
+	SrvListaGenerica.ObtenerFiltro({
 		Titulo: 'Puntos Colombia',
 		Nombre: 'FormaPagoPuntosC',
 		urlapi: '/api/DatosFijos/ConsultarFormaPagoPColombiaNew/',
@@ -297,7 +299,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		$scope.txtFormaPago_PuntosColombia = Datos;
 	});
 
-    // % Com.Banco
+	// % Com.Banco
 	$("#txtFormaPago_ComBanco").dxNumberBox({
 		//tabIndex: 23101434,
 		format: "#0,##%",
@@ -310,7 +312,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		}
 	});
 
-    // % Ret.Banco
+	// % Ret.Banco
 	$("#txtFormaPago_RetBanco").dxNumberBox({
 		//tabIndex: 23101435,
 		format: {
@@ -322,7 +324,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		}
 	});
 
-    // Consulta
+	// Consulta
 	$("#txtFormaPago_Consulta").dxCheckBox({
 		//tabIndex: 23101436,
 		tabIndex: 23101433,
@@ -336,7 +338,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		}
 	});
 
-    // POS táctil
+	// POS táctil
 	$("#txtFormaPago_PosTactil").dxCheckBox({
 		//tabIndex: 23101437,
 		text: 'POS táctil',
@@ -349,8 +351,8 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		}
 	});
 
-    // Forma de Pago DIAN
-    SrvListaGenerica.ObtenerFiltro({
+	// Forma de Pago DIAN
+	SrvListaGenerica.ObtenerFiltro({
 		Titulo: 'Forma de Pago DIAN',
 		Nombre: 'FormaPagoFPagoDian',
 		urlapi: '/api/FEListasApi/ConsultarListaNew?codigo_lista=2',

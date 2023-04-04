@@ -433,6 +433,11 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 						options: {
 							icon: "add", elementAttr: { title: "Nuevo" },
 							onClick: function () {
+								$("#lbl_documento_ultimo_documento").text('');
+								Set_Documento_Transaccion('');
+								txt_hgi_Documento = "";
+								$("#txtDocumento").val('');
+								LimpiarDocumento();
 								DocumentosIrAGestion();
 							}
 						}
@@ -918,7 +923,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			// Enfocar siguiente campo
 			//var indexT = $("#Documento_Tercero").dxLookup("instance").option().tabIndex;
 			//console.log("tabIndex: ", $("#Documento_Tercero").dxLookup("instance").option().tabIndex);
-			console.log("tabIndex Transacción: ", indexT);
+			
 			envia_foco_al_siguiente_campo(indexT);
 		},
 	}).dxValidator({
@@ -1042,7 +1047,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 
 			// Enfocar siguiente campo
-			console.log("tabIndex tercero: ", index);
+			
 			envia_foco_al_siguiente_campo(index);
 		},
 	}).dxValidator({
@@ -1091,7 +1096,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 
 			// Enfocar siguiente campo
-			console.log("tabIndex Vendedor: ", index);
+			
 			envia_foco_al_siguiente_campo(index);
 		},
 	}).dxValidator({
@@ -1140,7 +1145,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 
 			// Enfocar siguiente campo
-			console.log("tabIndex Bodega: ", index);
+			
 			envia_foco_al_siguiente_campo(index);
 		},
 	}).dxValidator({
@@ -1191,7 +1196,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 
 			// Enfocar siguiente campo
-			console.log("tabIndex Bodega D: ", index);
+			
 			envia_foco_al_siguiente_campo(index);
 		},
 	}).dxValidator({
@@ -1228,7 +1233,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	    },
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
-			console.log("Pedido: ", e);
+			
 			txt_hgi_Documento_Pedido = e.value;
 			var index = $("#Documento_Pedido").dxLookup("instance").option().tabIndex;
 
@@ -1239,7 +1244,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 
 			// Enfocar siguiente campo
-			console.log("tabIndex Pedido: ", index);
+			
 			envia_foco_al_siguiente_campo(index);
 		},
 	});
@@ -1282,7 +1287,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 
 			// Enfocar siguiente campo
-			console.log("tabIndex Transacción de referencia: ", index);
+			
 			envia_foco_al_siguiente_campo(index);
 		},
 	}).dxValidator({
@@ -1374,7 +1379,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 
 			// Enfocar siguiente campo
-			console.log("tabIndex Clases: ", index);
+			
 			envia_foco_al_siguiente_campo(index);
 		},
 	}).dxValidator({
@@ -1524,7 +1529,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 
 			// Enfocar siguiente campo
-			console.log("tabIndex sucursal: ", index);
+			
 			envia_foco_al_siguiente_campo(index);
 		},
 	}).dxValidator({
@@ -1574,7 +1579,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 
 			// Enfocar siguiente campo
-			console.log("tabIndex centro de costo: ", index);
+			
 			envia_foco_al_siguiente_campo(index);
 		},
 	}).dxValidator({
@@ -1625,7 +1630,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 
 			// Enfocar siguiente campo
-			console.log("tabIndex SubCentrosCostos: ", index);
+			
 			envia_foco_al_siguiente_campo(index);
 		},
 	}).dxValidator({
@@ -1675,7 +1680,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 
 			// Enfocar siguiente campo
-			console.log("tabIndex moneda: ", index);
+			
 			envia_foco_al_siguiente_campo(index);
 		},
 	}).dxValidator({
@@ -1725,7 +1730,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 
 			// Enfocar siguiente campo
-			console.log("tabIndex notaDIAN: ", index);
+			
 			envia_foco_al_siguiente_campo(index);
 		},
 	}).dxValidator({
@@ -1782,7 +1787,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	    },
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
-			console.log("Forma de pago DIAN: ", e);
+			
 			txt_hgi_Documento_FormasPagoDIAN = e.value;
 			var index = $("#Documento_FormasPagoDIAN").dxLookup("instance").option().tabIndex;
 
@@ -1839,7 +1844,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 
 			// Enfocar siguiente campo
-			console.log("tabIndex Cpto_Doc_Adicional: ", index);
+			
 			envia_foco_al_siguiente_campo(index);
 		},
 	});
@@ -2919,7 +2924,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				disabled: !data.habilitar_documento,
 				cellTemplate: function (container, options) {
 					//Documento_Indice++;
-					console.log("consecutivoProducto: ", consecutivoProducto);
+					
 					$("<div id='txtDocumento_Detalle_Boton_" + consecutivoProducto + "' style='display:none;'></div>").dxButton({
 						icon: "check",
 						type: "success",
@@ -3450,8 +3455,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		text: "Nuevo",
 		//type: "default",
 		onClick: function (e) {
-
+			$("#lbl_documento_ultimo_documento").text('');
+			Set_Documento_Transaccion('');
+			txt_hgi_Documento = "";
+			$("#txtDocumento").val('');
 			LimpiarDocumento();
+			DocumentosIrAGestion();
 
 		}
 	});
@@ -3521,7 +3530,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 							codigo_transaccion: txt_hgi_Documento_Transaccion,
 							numero_documento: txt_hgi_Documento
 						});
-						console.log("Consulta Documento 22");
+						
 
 					}
 				});
@@ -4537,7 +4546,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			//const logList = $('#events ul');
 			//const newItem = $('<li>', { text: eventName });
 
-			console.log(eventName);
+			
 			//logList.prepend(newItem);
 		}
 
@@ -5052,6 +5061,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//Limpia el formulario 
 	LimpiarDocumento = function () {
 
+		
 		$("#lbldocumento_existencia").text("");
 
 		$("#BtnGuardarDocumento").dxButton({
@@ -6399,7 +6409,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			//var listaDocumentoTercero = $("#Documento_Tercero").dxLookup("instance");
 			//listaDocumentoTercero.focus();
 			var indexTransacciones = $("#Documento_Transaccion").dxLookup("instance").option().tabIndex;
-			console.log("Index transacciones: ", indexTransacciones);
+			
 			envia_foco_al_siguiente_campo(indexTransacciones);
 
 			//Validamos que la transacción no este vacia para ir a buscar la configuración
@@ -6465,7 +6475,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					//$('#txt_filtro_Documento_Tercero').focus();
 					//setTimeout(function () { $('#txt_filtro_Documento_Tercero').focus(); }, 1000);
 					var indexTransacciones = $("#Documento_Transaccion").dxLookup("instance").option().tabIndex;
-					console.log("Index transacciones: ", indexTransacciones);
+					
 					envia_foco_al_siguiente_campo(indexTransacciones);
 					setTimeout(function () { envia_foco_al_siguiente_campo(indexTransacciones); }, 1000);
 
@@ -6867,7 +6877,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 			//setTimeout(function () { $('#txt_filtro_Documento_Tercero').focus(); }, 1000);
 
-			console.log("Index transacciones: ", indexTransacciones);
+			
 			envia_foco_al_siguiente_campo(indexTransacciones);
 
 			//});
