@@ -491,8 +491,7 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 					'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
 				};
 			}
-		}),
-		closeOnOutsideClick: true,
+		}),	
 		//*****************************************************************		
 		searchExpr: [codigo, descripcion],
 		valueExpr: codigo,
@@ -503,6 +502,10 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 		useNativeScrolling: true,
 		cancelButtonText: "Cancelar",
 		showClearButton: true,
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		onClosed: function (e) {
 			envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
 		},
@@ -517,11 +520,7 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 			try {
 				return datos[descripcion]; //datos[codigo] + ' - ' +
 			} catch (e) { }
-		},
-
-		dropDownOptions: {
-			title: titulo,
-		},
+		},	
 		itemTemplate: function (datos) {
 			try {
 				return datos[codigo] + ' - ' + datos[descripcion];
