@@ -369,8 +369,10 @@ app.controller('GestionProductosController', function GestionProductosController
 					CargarTipos(23101155);
 					Actualiza_TabIndex_Unidad(23101156);
 					CargarUnidades(23101157);
-					Actualiza_TabIndex_TarifaIva(23101158);
-					Actualiza_TabIndex_TarifasRteFte(23101159);
+					//Actualiza_TabIndex_TarifaIva(23101158);
+					//Actualiza_TabIndex_TarifasRteFte(23101159);
+					CargarTarifaIva(23101158);
+					CargarTarifasRteFte(23101159);
 					CargarMonedas(23101160);
 					CargarProveedor(23101161);
 					Actualiza_TabIndex_TarifaImpto1(23101162);
@@ -429,7 +431,19 @@ app.controller('GestionProductosController', function GestionProductosController
 			Actualiza_TabIndex_Unidad_Compra(index);
 			//});
 		}
+		
 
+		//TarifaIva
+		function CargarTarifaIva(index) {			
+			Campo_Requerido_TarifaIva("ValidarGestionProductos");
+			Actualiza_TabIndex_TarifaIva(index);
+		}
+
+		//TarifasRteFte
+		function CargarTarifasRteFte(index) {			
+			Campo_Requerido_TarifasRteFte("ValidarGestionProductos");
+			Actualiza_TabIndex_TarifasRteFte(index);			
+		}
 		//Moneda
 		function CargarMonedas(index) {
 			//SrvMonedas.ObtenerSinPermiso().then(function (data) {
