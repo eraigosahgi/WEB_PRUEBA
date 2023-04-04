@@ -1472,6 +1472,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
      **/
     // Tipo transacción
     SrvDatosFijos.ConsultarTipoCausacion().then(function (Datos) {
+	//Se debe validar como es la negociacion con algunos clientes que si tienen tipo documento: causacion
+    	var Datos = [
+			{ Codigo: 1, Descripcion: "Documentos" },
+			{ Codigo: 2, Descripcion: "Pagos" }
+    	];
         Lista_Datos_Tipo_Causacion = Datos;
         $("#txtTransaccion_Tipo").dxSelectBox({
             //TabIndex: 100,
