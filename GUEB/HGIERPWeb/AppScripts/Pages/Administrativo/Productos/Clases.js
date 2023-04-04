@@ -193,6 +193,7 @@ app.controller('ConsultaClasesController', function ConsultaClasesController($sc
                 {
                 	caption: "Concepto",
                 	dataField: "StrConcepto",
+                	visible: false,
                 	lookup: {
                 		dataSource: lista_conceptos,
                 		displayExpr: "Descripcion",
@@ -322,8 +323,8 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		}]
 	});
 
-    // Concepto
-    SrvListaGenerica.ObtenerFiltro({
+	// Concepto
+	SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Conceptos",
 		Nombre: 'txtMaestroClases_Concepto',
 		urlapi: '/api/ConceptosPago/ConsultarNew?valida_permiso=false',
@@ -338,8 +339,8 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		$scope.txtMaestroClases_Concepto = Datos;
 	});
 
-    // Cuenta
-    SrvListaGenerica.ObtenerFiltro({
+	// Cuenta
+	SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Cuentas",
 		Nombre: 'txtMaestroClases_Cuenta',
 		urlapi: '/api/PlanContable/ConsultarNew?valida_permiso=false',
@@ -354,8 +355,8 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		$scope.txtMaestroClases_Cuenta = Datos;
 	});
 
-    // Banco
-    SrvListaGenerica.ObtenerFiltro({
+	// Banco
+	SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Bancos",
 		Nombre: 'txtMaestroClases_Banco',
 		urlapi: 'api/Bancos/ConsultarNew?valida_permiso=false',
@@ -370,8 +371,8 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		$scope.txtMaestroClases_Banco = Datos;
 	});
 
-    // Banco TCredito
-    SrvListaGenerica.ObtenerFiltro({
+	// Banco TCredito
+	SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Banco TCredito",
 		Nombre: 'txtMaestroClases_BancoTCredito',
 		urlapi: '/api/Bancos/ConsultarNew?valida_permiso=false',
@@ -389,7 +390,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 	SrvDatosFijos.ConsultarTipoClase().then(function (Datos) {
 		// Datos_Clase_IntTipo = Datos;
 		$("#txtClase_Tipo").dxSelectBox({
-			tabIndex: 23101136,
+			tabIndex: 23101132,
 			dataSource: Datos,
 			displayExpr: "Descripcion",
 			valueExpr: "Codigo",
