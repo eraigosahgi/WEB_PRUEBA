@@ -94,8 +94,6 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
 		Titulo: "Tercero",
 		Nombre: 'Filtro_Documento_Pago_Tercero',
 		urlapi: '/api/Terceros/Obtener?valida_permiso=false',
-		//urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
-		//urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
 		ValidarVacio: true,
 		index: 4,
 		LargoCodigo: 4,
@@ -600,7 +598,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 	}).then(function (Datos) {
 		$scope.TxtDocumentosPago_Transaccion = Datos;
 		setTimeout(function () {
-			$("#txt_filtro_DocumentosPago_Transaccion").focus();			
+			$("#txt_filtro_DocumentosPago_Transaccion").focus();
 		}, 500)
 	});
 
@@ -755,14 +753,13 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
 	SrvComboTabla.ObtenerFiltro({
 		Titulo: "Tercero",
-		Nombre: 'DocumentosPago_Terceros',
+		Nombre: 'TxtDocumentosPago_Terceros',
 		urlapi: '/api/Terceros/Consultar?valida_permiso=false',
 		ValidarVacio: true,
 		index: 8,
 		LargoCodigo: 12,
 		LargoTexto: 0,
 		Ocultar_Lista: true,
-
 	}
 	).then(function (Datos) {
 		$scope.TxtDocumentosPago_Terceros = Datos;
@@ -1212,12 +1209,15 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 	var consecutivo_transaccion = "";
 
 	$scope.TeclaEnterDocumentoPagosTransaccionesCtrl = function () {
-		SrvTransacciones.ConsultarConfiguracion(txt_hgi_DocumentosPago_Transaccion).then(function (datos) {
+		if (txt_hgi_DocumentosPago_Transaccion != "") {
+			$("#lbl_documento_pago_ultimo_documento").text('0');
+			SrvTransacciones.ConsultarConfiguracion(txt_hgi_DocumentosPago_Transaccion).then(function (datos) {
 
-			$("#lbl_documento_pago_ultimo_documento").text(datos.ultimo_consecutivo);
-			consecutivo_transaccion = datos.ultimo_consecutivo;
-			configuracion_recibo_documento_pago = datos;
-		});
+				$("#lbl_documento_pago_ultimo_documento").text(datos.ultimo_consecutivo);
+				consecutivo_transaccion = datos.ultimo_consecutivo;
+				configuracion_recibo_documento_pago = datos;
+			});
+		}
 	}
 
 	$scope.TeclaEnterDocumentoDocumentoConceptoCtrl = function (index, valor) {

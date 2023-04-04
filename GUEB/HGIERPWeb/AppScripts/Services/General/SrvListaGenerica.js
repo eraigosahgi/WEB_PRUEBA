@@ -38,7 +38,8 @@ var AppSrvListaGenerica = angular.module('AppSrvListaGenerica', ['dx'])
 		LargoTexto = (data.LargoTexto == undefined) ? 7 : data.LargoTexto;
 		Nombre_Function = (data.Nombre_Function == undefined) ? "" : data.Nombre_Function;
 		Ocultar_Lista = (data.Ocultar_Lista == undefined) ? false : data.Ocultar_Lista;
-		Requerido = (data.Grupo_Validacion != undefined && data.Grupo_Validacion != "") ? ".dxValidator({ validationGroup: '" + data.Grupo_Validacion + "', validationRules: [{type: 'required',message: 'Debe seleccionar " + Titulo + "'}]})" : "";
+		//		Requerido = (data.Grupo_Validacion != undefined && data.Grupo_Validacion != "") ? ".dxValidator({ validationGroup: '" + data.Grupo_Validacion + "', validationRules: [{type: 'required',message: 'Debe seleccionar " + Titulo + "'}]})" : "";
+		Requerido = (data.Grupo_Validacion != undefined && data.Grupo_Validacion != "") ? data.Grupo_Validacion : "";
 		Campo_es_Filtro = (data.EsFiltro == undefined) ? false : data.EsFiltro;
 		Mensaje_Validacion = (Campo_es_Filtro) ? "TODOS" : (data.Mensaje_Validacion == undefined) ? "Debe indicar " + Titulo : data.Mensaje_Validacion;
 		TextoLibre = (data.TextoLibre == undefined) ? false : data.TextoLibre;
@@ -89,10 +90,11 @@ var AppSrvListaGenerica = angular.module('AppSrvListaGenerica', ['dx'])
 		var crear_grid = "";
 
 		//var carga_de_grid_desde_inicio = (urlapi != "") ? "  $.ajax({url: '" + sessionStorage.getItem("RutaServicios") + urlapi + "',headers: {'Authorization': 'Bearer  " + sessionStorage.getItem("Token") + "'}, success: function(result){    Actualiza_Maestro_" + Nombre + "(result);  },error: function (resultadoerror) { txt_Error_hgi_" + Nombre + " = resultadoerror.responseText;}})" : "";
+		Nombre_Function = (Nombre_Function != undefined && Nombre_Function != "") ? Nombre_Function : "''";
+		var carga_de_grid_desde_inicio = " CargarListaLookupGen('" + urlapi + "','" + Nombre + "','" + Titulo + "','" + Campo_Codigo + "','" + Campo_Descripcion + "'," + index + "," + Nombre_Function + ",'" + Requerido + "');";
 
-		var carga_de_grid_desde_inicio = " CargarListaLookupGen('" + urlapi + "','" + Nombre + "','" + Titulo + "','" + Campo_Codigo + "','" + Campo_Descripcion + "'," + index + "," + Nombre_Function + ");";
 
-		var json = "<script>  " + codigo_busqueda + carga_de_grid_desde_inicio + "     </script>";
+		var json = "<script>  " + codigo_busqueda + carga_de_grid_desde_inicio + "  </script>";
 
 		//Funcion que permite abrir modal
 		var FnoLlamaFiltro = '';// "<script>    function configurarModal_" + Nombre + "(){  $('#" + Contenedor + " tr').addClass('tr_temp'); $('.tr_temp').removeClass('dx-row');  setTimeout(function(){    $('#grid_" + Nombre + "').dxDataGrid('instance').beginCustomLoading();      $('#grid_" + Nombre + "').dxDataGrid('instance').refresh();	$('#grid_" + Nombre + "   input:eq(1)').focus();     $('#grid_" + Nombre + "  :input:first').attr('id', 'txtFiltroCodigo_" + Nombre + "');    $('#grid_" + Nombre + "  :input:first').attr('tabindex', '1000000');   $('#grid_" + Nombre + "   input:eq(1)').attr('tabindex','1000001');  $('#grid_" + Nombre + "   input:eq(1)').attr('id', 'txtFiltroDescripcion_" + Nombre + "');                   $('#txtFiltroCodigo_" + Nombre + "').attr('title','Para buscar por la descripción presione la tecla enter o la tecla Tab');     $('#txtFiltroCodigo_" + Nombre + "').keydown(function(event){ if(event.keyCode==39){ $('#txtFiltroDescripcion_" + Nombre + "').focus();  } if(event.keyCode==40){  $('#grid_" + Nombre + "').dxDataGrid({ focusedRowIndex: 0}); $('#grid_" + Nombre + " tr:eq(2)').focus();}});       $('#txtFiltroDescripcion_" + Nombre + "').keydown(function(event){   if(event.keyCode==37){  $('#txtFiltroCodigo_" + Nombre + "').focus();  } if(event.keyCode==40){   $('#grid_" + Nombre + "').dxDataGrid({ focusedRowIndex: 0}); $('#grid_" + Nombre + " tr:eq(2)').focus();}});         $('#txtFiltroCodigo_" + Nombre + "').focus(function() { $('#grid_" + Nombre + "').dxDataGrid({ focusedRowIndex: -1}); foco_campo_actual_" + Nombre + " ='codigo';});   $('#txtFiltroDescripcion_" + Nombre + "').focus(function() { $('#grid_" + Nombre + "').dxDataGrid({ focusedRowIndex: -1});  foco_campo_actual_" + Nombre + " ='descripcion';});                   }, 1000);}           function Click_Hgi_" + Nombre + "() {   $('#grid_" + Nombre + "').dxDataGrid({ focusedRowIndex: -1});  try{ validar_lista_llena(Datos_hgi_" + Nombre + ",urlapi_hgi_" + Nombre + "2,Actualiza_Maestro_" + Nombre + ",txt_Error_hgi_" + Nombre + "," + Nombre + ");} catch (err) {}  abrirModalComboTabla('modal_Buscar_" + Nombre + "'); configurarModal_" + Nombre + "();   } </script>";
@@ -475,7 +477,7 @@ function Set_hgi_datos_Lista(Valor, Datos_hgi, txt_hgi, nombre_hgi, txt_IdSeguri
 
 }
 
-function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, Nombre_Function) {
+function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, Nombre_Function, Requerido) {
 
 	$('#txt_lista_' + Nombre).dxLookup({
 		tabIndex: index,
@@ -491,7 +493,7 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 					'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
 				};
 			}
-		}),	
+		}),
 		//*****************************************************************		
 		searchExpr: [codigo, descripcion],
 		valueExpr: codigo,
@@ -510,9 +512,9 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 			envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
 		},
 		onValueChanged: function (e) {
-			window["txt_hgi_" + Nombre] = e.value;	
+			window["txt_hgi_" + Nombre] = e.value;
 
-			if (Nombre_Function != "" && Nombre_Function != undefined) {				
+			if (Nombre_Function != "" && Nombre_Function != undefined) {
 				Nombre_Function();
 			}
 		},
@@ -520,7 +522,7 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 			try {
 				return datos[descripcion]; //datos[codigo] + ' - ' +
 			} catch (e) { }
-		},	
+		},
 		itemTemplate: function (datos) {
 			try {
 				return datos[codigo] + ' - ' + datos[descripcion];
@@ -528,4 +530,14 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 		},
 
 	});
+
+	if (Requerido != undefined && Requerido != "") {
+		$('#txt_lista_' + Nombre).dxLookup({}).dxValidator({
+			validationGroup: Requerido.toString(),
+			validationRules: [{
+				type: 'required',
+				message: 'Debe seleccionar ' + titulo
+			}]
+		});
+	}
 }

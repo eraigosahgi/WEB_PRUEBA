@@ -333,7 +333,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		LargoTexto: 8,
 		Campo_Codigo: "StrIdConceptoPago",
 		Campo_Descripcion: "StrDescripcion",
-		Grupo_Validacion: "ValidarGestionClases"
+		//Grupo_Validacion: "ValidarGestionClases"
 	}).then(function (Datos) {
 		$scope.txtMaestroClases_Concepto = Datos;
 	});
@@ -349,7 +349,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		LargoTexto: 8,
 		Campo_Codigo: "StrIdCuenta",
 		Campo_Descripcion: "StrDescripcion",
-		Grupo_Validacion: "ValidarGestionClases"
+		//Grupo_Validacion: "ValidarGestionClases"
 	}).then(function (Datos) {
 		$scope.txtMaestroClases_Cuenta = Datos;
 	});
@@ -365,7 +365,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		LargoTexto: 8,
 		Campo_Codigo: "StrIdBanco",
 		Campo_Descripcion: "StrDescripcion",
-		Grupo_Validacion: "ValidarGestionClases"
+		//Grupo_Validacion: "ValidarGestionClases"
 	}).then(function (Datos) {
 		$scope.txtMaestroClases_Banco = Datos;
 	});
@@ -381,7 +381,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		LargoTexto: 8,
 		Campo_Codigo: "StrIdBanco",
 		Campo_Descripcion: "StrDescripcion",
-		Grupo_Validacion: "ValidarGestionClases"
+		//Grupo_Validacion: "ValidarGestionClases"
 	}).then(function (Datos) {
 		$scope.txtMaestroClases_BancoTCredito = Datos;
 	});

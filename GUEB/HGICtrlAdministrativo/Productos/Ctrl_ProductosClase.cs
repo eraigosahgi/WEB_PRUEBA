@@ -38,6 +38,9 @@ namespace HGICtrlAdministrativo.Productos
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+
+				objeto.StrIdBanco = (string.IsNullOrEmpty(objeto.StrIdBanco)) ? "0" : objeto.StrIdBanco;
+
 				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
@@ -86,9 +89,9 @@ namespace HGICtrlAdministrativo.Productos
 					new SqlParameter("@IdSeguridad", objeto.IdSeguridad)
 				};
 
-			
 
-		string cambio_codigo = (codigo != objeto.StrIdClase) ? "StrIdClase = @StrIdClase," : string.Empty;
+
+				string cambio_codigo = (codigo != objeto.StrIdClase) ? "StrIdClase = @StrIdClase," : string.Empty;
 
 				string sql_script = string.Format("UPDATE TblClases set {0} ", cambio_codigo)
 				+ "StrDescripcion = @StrDescripcion, "
@@ -197,32 +200,32 @@ namespace HGICtrlAdministrativo.Productos
 			return datos;
 		}
 
-        /// <summary>
-        /// Obtener lista Clases
-        /// </summary>
-        /// <returns></returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                LoadResult resultado = new LoadResult();
-                context.Configuration.LazyLoadingEnabled = false;
-                try
-                {
-                    resultado = DataSourceLoader.Load(context.TblClases, loadOptions);
+		/// <summary>
+		/// Obtener lista Clases
+		/// </summary>
+		/// <returns></returns>
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				LoadResult resultado = new LoadResult();
+				context.Configuration.LazyLoadingEnabled = false;
+				try
+				{
+					resultado = DataSourceLoader.Load(context.TblClases, loadOptions);
 
-                    return resultado;
-                }
-                catch (Exception ex)
-                {
-                    throw new ApplicationException(ex.Message);
-                }
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
+					return resultado;
+				}
+				catch (Exception ex)
+				{
+					throw new ApplicationException(ex.Message);
+				}
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
 
-    }
+	}
 }
