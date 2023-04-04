@@ -9,6 +9,7 @@ using HGICtrlUtilidades;
 using DevExtreme.AspNet.Mvc;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Data;
+using Newtonsoft.Json.Linq;
 
 namespace HGICtrlGeneral.Localizacion
 {
@@ -70,9 +71,23 @@ namespace HGICtrlGeneral.Localizacion
         {
             try
             {
-                LoadResult resultado = new LoadResult();
-                context.Configuration.LazyLoadingEnabled = false;
-                try
+				// Agregar filtro para que no se retornen las inactivas
+				var internalFilter = new JArray(loadOptions.Filter);
+				JArray customFilter = new JArray(new object[] { "IntEstado", "<>", 2 });
+				JArray combinedFilter = new JArray();
+				if (loadOptions.Filter != null)
+				{
+					combinedFilter.Add(internalFilter);
+					combinedFilter.Add("and");
+				}
+				combinedFilter.Add(customFilter);
+				loadOptions.Filter = combinedFilter;
+
+				LoadResult resultado = new LoadResult();
+				context.Configuration.LazyLoadingEnabled = false;
+				
+
+				try
                 {
                     resultado = DataSourceLoader.Load(context.TblBodegas, loadOptions);
 
