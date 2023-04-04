@@ -897,7 +897,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	// Cargar lista Transacciones
 	CargarListaLookup("/api/Transacciones/ObtenerLista", "Documento_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
 	$("#Documento_Transaccion").dxLookup({
-		tabIndex: 4000,
+	    tabIndex: 4000,
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			//console.log("Transacción: ", e);
@@ -1019,7 +1023,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	// Cargar lista Terceros
 	var listaLookupTercero = CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "Documento_Tercero", "Terceros", "StrIdTercero", "StrNombre", 1);
 	var listaDocumentoTercero = $("#Documento_Tercero").dxLookup({
-		tabIndex: 1,
+	    tabIndex: 1,
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			//console.log("Tercero: ", e);
@@ -1065,7 +1073,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	// Cargar lista Vendedores
 	var listaLookupVendedor = CargarListaLookup("api/Vendedores/ObtenerLista?valida_permiso=false", "Documento_Vendedor", "Vendedores", "StrIdVendedor", "StrNombre", 1);
 	var listaDocumentoVendedor = $("#Documento_Vendedor").dxLookup({
-		tabIndex: 1,
+	    tabIndex: 1,
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			//console.log("Vendedor: ", e);
@@ -1110,7 +1122,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	// Cargar lista Bodegas
 	var listaLookupBodega = CargarListaLookup("api/Bodegas/ObtenerLista?valida_permiso=false", "Documento_Bodega", "Bodegas", "IntIdBodega", "StrBodega", 1);
 	var listaDocumentoBodega = $("#Documento_Bodega").dxLookup({
-		tabIndex: 1,
+	    tabIndex: 1,
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			//console.log("Bodega: ", e);
@@ -1156,7 +1172,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//var listaLookupBodegasD = CargarListaLookup("api/Bodegas/ObtenerLista?valida_permiso=false", "Documento_Bodega_D", "BodegaD", "StrIdBodega", "StrNombre", 1);
 	var listaLookupBodegasD = CargarListaLookup("api/Bodegas/ObtenerLista?valida_permiso=false", "Documento_Bodega_D", "Bodegas D", "IntIdBodega", "StrBodega", 1);
 	var listaDocumentoBodegaD = $("#Documento_Bodega_D").dxLookup({
-		tabIndex: 1,
+	    tabIndex: 1,
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			//console.log("BodegaD: ", e);
@@ -1201,7 +1221,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	// Cargar lista Pedidos
 	var listaLookupPedido = CargarListaLookup("", "Documento_Pedido", "Pedidos", "Codigo", "Descripcion", 1);
 	var listaDocumentoPedido = $("#Documento_Pedido").dxLookup({
-		tabIndex: 1,
+	    tabIndex: 1,
+        dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			console.log("Pedido: ", e);
@@ -1241,6 +1265,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	var listaLookupTransaccionR = CargarListaLookup("api/Transacciones/ObtenerLista?valida_permiso=false", "Documento_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", 2);
 	var listaDocumentoTransaccionR = $("#Documento_transaccion_ref").dxLookup({
 		tabIndex: 2,
+        dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			//console.log("TransaccionR: ", e);
@@ -1328,7 +1356,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	// Cargar lista Clases
 	var listaLookupClase = CargarListaLookup("api/Clases/ObtenerLista?valida_permiso=false", "Documento_CboDocumentoClase", "Clases", "StrIdClase", "StrDescripcion", 10);
 	var listaDocumentoClase = $("#Documento_CboDocumentoClase").dxLookup({
-		tabIndex: 10,
+	    tabIndex: 10,
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			//console.log("Clase: ", e);
@@ -1474,7 +1506,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	var listaLookupSucursal = CargarListaLookup("api/Sucursales/ObtenerLista?valida_permiso=false", "Documento_Sucursal", "Sucursales", "StrIdSucursal", "StrDescripcion", 8);
 	//var listaLookupSucursal = CargarListaLookup("api/Sucursales/Consultar?valida_permiso=false", "Documento_Sucursal", "Sucursales", "Codigo", "Descripcion", 8);    
 	var listaDocumentoSucursal = $("#Documento_Sucursal").dxLookup({
-		tabIndex: 8,
+	    tabIndex: 8,
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			//console.log("Sucursal: ", e);
@@ -1520,7 +1556,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	var listaLookupCcosto = CargarListaLookup("api/CentrosCostos/ObtenerLista?valida_permiso=false", "Documento_Ccosto", "Centros de costo", "StrIdCCosto", "StrDescripcion", 8);
 	//var listaLookupCcosto = CargarListaLookup("api/CentrosCostos/Consultar?valida_permiso=false", "Documento_Ccosto", "Centros de costo", "Codigo", "Descripcion", 8);
 	var listaDocumentoCcosto = $("#Documento_Ccosto").dxLookup({
-		tabIndex: 8,
+	    tabIndex: 8,
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			//console.log("C. Costo: ", e);
@@ -1567,7 +1607,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	var listaLookupSubCcosto = CargarListaLookup("api/SubCentrosCostos/ObtenerLista?valida_permiso=false", "Documento_SubCcosto", "Subcentros de costo", "StrIdSubCCosto", "StrDescripcion", 8);
 	//var listaLookupSubCcosto = CargarListaLookup("api/SubCentrosCostos/Consultar?valida_permiso=false", "Documento_SubCcosto", "Subcentros de costo", "Codigo", "Descripcion", 8);
 	var listaDocumentoSubCcosto = $("#Documento_SubCcosto").dxLookup({
-		tabIndex: 8,
+	    tabIndex: 8,
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			//console.log("Sub CCosto: ", e);
@@ -1613,7 +1657,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	var listaLookupMoneda = CargarListaLookup("api/Monedas/ObtenerLista?valida_permiso=false", "Documento_Moneda", "Monedas", "StrIdMoneda", "StrDescripcion", 8);
 	//var listaLookupMoneda = CargarListaLookup("api/Monedas/Consultar?valida_permiso=false", "Documento_Moneda", "Monedas", "Codigo", "Descripcion", 8);
 	var listaDocumentoMoneda = $("#Documento_Moneda").dxLookup({
-		tabIndex: 8,
+	    tabIndex: 8,
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			//console.log("Moneda: ", e);
@@ -1659,7 +1707,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//var listaLookupNotasDIAN = CargarListaLookup("api/ConceptosNotasDIAN/Consultar?valida_permiso=false", "Documento_NotasDIAN", "Notas DIAN", "IntIdCodigo", "StrDescripcion", 8);
 	var listaLookupNotasDIAN = CargarListaLookup("", "Documento_NotasDIAN", "Notas DIAN", "Codigo", "Descripcion", 8);
 	var listaDocumentoNotasDIAN = $("#Documento_NotasDIAN").dxLookup({
-		tabIndex: 8,
+	    tabIndex: 8,
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			//console.log("Nota DIAN: ", e);
@@ -1723,7 +1775,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//var listaLookupFormaPago = CargarListaLookup("api/FEListasApi/ObtenerLista?codigo_lista=2", "Documento_FormasPagoDIAN", "Formas de pago DIAN", "StrIdCodigo", "StrDescripcion", 10);
 	var listaLookupFormaPago = CargarListaLookup("api/FEListasApi/ConsultarListaNew?codigo_lista=2", "Documento_FormasPagoDIAN", "Formas de pago DIAN", "CodigoItem", "DescripcionItem", 10);
 	var listaDocumentoFormaPago = $("#Documento_FormasPagoDIAN").dxLookup({
-		tabIndex: 10,
+	    tabIndex: 10,
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			console.log("Forma de pago DIAN: ", e);
@@ -1766,6 +1822,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	var listaLookupCptoDocAdicional = CargarListaLookup("api/ConceptosDocAdicionalDIAN/ConsultarNew", "Documento_Cpto_Doc_Adicional", "Conceptos documento adicional", "StrIdCodigo", "StrDescripcion", 11);
 	var listaDocumentoCptoDocAdicional = $("#Documento_Cpto_Doc_Adicional").dxLookup({
 		tabIndex: 11,
+        dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			//console.log("Concepto doc adicional: ", e);
