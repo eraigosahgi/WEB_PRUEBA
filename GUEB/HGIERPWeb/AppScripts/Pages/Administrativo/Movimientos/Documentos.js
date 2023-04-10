@@ -440,7 +440,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 								LimpiarDocumento();
 								DocumentosIrAGestion();
 
-							    // Enfocar por defecto lista Transacciones
+								// Enfocar por defecto lista Transacciones
 								var indexTransaccion = $("#Documento_Transaccion").dxLookup("instance").option().tabIndex;
 								indexTransaccion = indexTransaccion - 1;
 								envia_foco_al_siguiente_campo(indexTransaccion);
@@ -907,33 +907,33 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	// Cargar lista Transacciones
 	CargarListaLookup("/api/Transacciones/ObtenerLista", "Documento_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
 	$("#Documento_Transaccion").dxLookup({
-	    tabIndex: 1,
-	    dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
+		tabIndex: 1,
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.			
 			txt_hgi_Documento_Transaccion = e.value;
 			var indexTransaccion = $("#Documento_Transaccion").dxLookup("instance").option().tabIndex;
 
 			if (txt_hgi_Documento_Transaccion == undefined || txt_hgi_Documento_Transaccion == '') {
-                // Limpiar documento
-			    $("#lbl_documento_ultimo_documento").text('');
-			    Set_Documento_Transaccion('');
-			    txt_hgi_Documento = "";
-			    $("#txtDocumento").val('');
-			    LimpiarDocumento();
+				// Limpiar documento
+				$("#lbl_documento_ultimo_documento").text('');
+				Set_Documento_Transaccion('');
+				txt_hgi_Documento = "";
+				$("#txtDocumento").val('');
+				LimpiarDocumento();
 
-			    // Enfocar campos Transacciones por defecto
-			    indexTransaccion = indexTransaccion -1;
-                envia_foco_al_siguiente_campo(indexTransaccion);
+				// Enfocar campos Transacciones por defecto
+				indexTransaccion = indexTransaccion - 1;
+				envia_foco_al_siguiente_campo(indexTransaccion);
 			} else {
 				$scope.TeclaEnterDocumentoTransaccionesCtrl(txt_hgi_Documento_Transaccion);
-			
-                // Enfocar siguiente campo
-			    envia_foco_al_siguiente_campo(indexTransaccion);
-            }
+
+				// Enfocar siguiente campo
+				envia_foco_al_siguiente_campo(indexTransaccion);
+			}
 		},
 	}).dxValidator({
 		validationGroup: ValidarGestionDocumento,
@@ -1031,11 +1031,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	// Cargar lista Terceros
 	var listaLookupTercero = CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "Documento_Tercero", "Terceros", "StrIdTercero", "StrNombre", 1);
 	var listaDocumentoTercero = $("#Documento_Tercero").dxLookup({
-	    tabIndex: 2,
-	    dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
+		tabIndex: 2,
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_Tercero = e.value;
@@ -1079,11 +1079,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	// Cargar lista Vendedores
 	var listaLookupVendedor = CargarListaLookup("api/Vendedores/ObtenerLista?valida_permiso=false", "Documento_Vendedor", "Vendedores", "StrIdVendedor", "StrNombre", 1);
 	var listaDocumentoVendedor = $("#Documento_Vendedor").dxLookup({
-	    tabIndex: 3,
-	    dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
+		tabIndex: 3,
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_Vendedor = e.value;
@@ -1126,11 +1126,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	// Cargar lista Bodegas
 	var listaLookupBodega = CargarListaLookup("api/Bodegas/ObtenerLista?valida_permiso=false", "Documento_Bodega", "Bodegas", "IntIdBodega", "StrBodega", 1);
 	var listaDocumentoBodega = $("#Documento_Bodega").dxLookup({
-	    tabIndex: 4,
-	    dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
+		tabIndex: 4,
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_Bodega = e.value;
@@ -1174,11 +1174,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//var listaLookupBodegasD = CargarListaLookup("api/Bodegas/ObtenerLista?valida_permiso=false", "Documento_Bodega_D", "BodegaD", "StrIdBodega", "StrNombre", 1);
 	var listaLookupBodegasD = CargarListaLookup("api/Bodegas/ObtenerLista?valida_permiso=false", "Documento_Bodega_D", "Bodegas D", "IntIdBodega", "StrBodega", 1);
 	var listaDocumentoBodegaD = $("#Documento_Bodega_D").dxLookup({
-	    tabIndex: 5,
-	    dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
+		tabIndex: 5,
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_Bodega_D = e.value;
@@ -1221,14 +1221,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	// Cargar lista Pedidos
 	var listaLookupPedido = CargarListaLookup("", "Documento_Pedido", "Pedidos", "Codigo", "Descripcion", 1);
 	var listaDocumentoPedido = $("#Documento_Pedido").dxLookup({
-	    tabIndex: 6,
-        dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
+		tabIndex: 6,
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
-			
+
 			txt_hgi_Documento_Pedido = e.value;
 			var index = $("#Documento_Pedido").dxLookup("instance").option().tabIndex;
 
@@ -1264,10 +1264,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	var listaLookupTransaccionR = CargarListaLookup("api/Transacciones/ObtenerLista?valida_permiso=false", "Documento_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", 2);
 	var listaDocumentoTransaccionR = $("#Documento_transaccion_ref").dxLookup({
 		tabIndex: 7,
-        dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_transaccion_ref = e.value;
@@ -1353,11 +1353,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	// Cargar lista Clases
 	var listaLookupClase = CargarListaLookup("api/Clases/ObtenerLista?valida_permiso=false", "Documento_CboDocumentoClase", "Clases", "StrIdClase", "StrDescripcion", 10);
 	var listaDocumentoClase = $("#Documento_CboDocumentoClase").dxLookup({
-	    tabIndex: 10,
-	    dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
+		tabIndex: 10,
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_CboDocumentoClase = e.value;
@@ -1501,11 +1501,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	var listaLookupSucursal = CargarListaLookup("api/Sucursales/ObtenerLista?valida_permiso=false", "Documento_Sucursal", "Sucursales", "StrIdSucursal", "StrDescripcion", 8);
 	//var listaLookupSucursal = CargarListaLookup("api/Sucursales/Consultar?valida_permiso=false", "Documento_Sucursal", "Sucursales", "Codigo", "Descripcion", 8);    
 	var listaDocumentoSucursal = $("#Documento_Sucursal").dxLookup({
-	    tabIndex: 15,
-	    dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
+		tabIndex: 15,
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_Sucursal = e.value;
@@ -1549,11 +1549,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	var listaLookupCcosto = CargarListaLookup("api/CentrosCostos/ObtenerLista?valida_permiso=false", "Documento_Ccosto", "Centros de costo", "StrIdCCosto", "StrDescripcion", 8);
 	//var listaLookupCcosto = CargarListaLookup("api/CentrosCostos/Consultar?valida_permiso=false", "Documento_Ccosto", "Centros de costo", "Codigo", "Descripcion", 8);
 	var listaDocumentoCcosto = $("#Documento_Ccosto").dxLookup({
-	    tabIndex: 16,
-	    dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
+		tabIndex: 16,
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_Ccosto = e.value;
@@ -1598,11 +1598,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	var listaLookupSubCcosto = CargarListaLookup("api/SubCentrosCostos/ObtenerLista?valida_permiso=false", "Documento_SubCcosto", "Subcentros de costo", "StrIdSubCCosto", "StrDescripcion", 8);
 	//var listaLookupSubCcosto = CargarListaLookup("api/SubCentrosCostos/Consultar?valida_permiso=false", "Documento_SubCcosto", "Subcentros de costo", "Codigo", "Descripcion", 8);
 	var listaDocumentoSubCcosto = $("#Documento_SubCcosto").dxLookup({
-	    tabIndex: 17,
-	    dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
+		tabIndex: 17,
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_SubCcosto = e.value;
@@ -1646,11 +1646,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	var listaLookupMoneda = CargarListaLookup("api/Monedas/ObtenerLista?valida_permiso=false", "Documento_Moneda", "Monedas", "StrIdMoneda", "StrDescripcion", 8);
 	//var listaLookupMoneda = CargarListaLookup("api/Monedas/Consultar?valida_permiso=false", "Documento_Moneda", "Monedas", "Codigo", "Descripcion", 8);
 	var listaDocumentoMoneda = $("#Documento_Moneda").dxLookup({
-	    tabIndex: 18,
-	    dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
+		tabIndex: 18,
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_Moneda = e.value;
@@ -1694,11 +1694,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//var listaLookupNotasDIAN = CargarListaLookup("api/ConceptosNotasDIAN/Consultar?valida_permiso=false", "Documento_NotasDIAN", "Notas DIAN", "IntIdCodigo", "StrDescripcion", 8);
 	var listaLookupNotasDIAN = CargarListaLookup("", "Documento_NotasDIAN", "Notas DIAN", "Codigo", "Descripcion", 8);
 	var listaDocumentoNotasDIAN = $("#Documento_NotasDIAN").dxLookup({
-	    tabIndex: 19,
-	    dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
+		tabIndex: 19,
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_NotasDIAN = e.value;
@@ -1716,10 +1716,24 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}).dxValidator({
 		validationGroup: ValidarGestionDocumento,
 		validationRules: [{
-			type: "required",
-			message: "Debe seleccionar la nota DIAN"
+			type: "custom",
+			message: "Debe seleccionar la nota DIAN",
+			validationCallback(params) {
+				return ValidarReqeuridoNotasDIAN();
+			},
 		}]
 	});
+
+	function ValidarReqeuridoNotasDIAN() {
+		console.log('Validar Notas dian');
+		if (configuracion_transaccion_documento.notas_dian) {
+			console.log('Validar Notas dian true');
+			return true;
+		} else {
+			console.log('Validar Notas false');
+			return false;
+		}
+	}
 
 	//Documento Referencia
 	$("#lblDocumento_Referencia1_texto").text("Referencia 1");
@@ -1760,14 +1774,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//var listaLookupFormaPago = CargarListaLookup("api/FEListasApi/ObtenerLista?codigo_lista=2", "Documento_FormasPagoDIAN", "Formas de pago DIAN", "StrIdCodigo", "StrDescripcion", 10);
 	var listaLookupFormaPago = CargarListaLookup("api/FEListasApi/ConsultarListaNew?codigo_lista=2", "Documento_FormasPagoDIAN", "Formas de pago DIAN", "CodigoItem", "DescripcionItem", 10);
 	var listaDocumentoFormaPago = $("#Documento_FormasPagoDIAN").dxLookup({
-	    tabIndex: 21,
-	    dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
+		tabIndex: 21,
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
-			
+
 			txt_hgi_Documento_FormasPagoDIAN = e.value;
 			var index = $("#Documento_FormasPagoDIAN").dxLookup("instance").option().tabIndex;
 
@@ -1806,10 +1820,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	var listaLookupCptoDocAdicional = CargarListaLookup("api/ConceptosDocAdicionalDIAN/ConsultarNew", "Documento_Cpto_Doc_Adicional", "Conceptos documento adicional", "StrIdCodigo", "StrDescripcion", 11);
 	var listaDocumentoCptoDocAdicional = $("#Documento_Cpto_Doc_Adicional").dxLookup({
 		tabIndex: 22,
-        dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_CptoDocAdicional = e.value;
@@ -2901,7 +2915,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				disabled: !data.habilitar_documento,
 				cellTemplate: function (container, options) {
 					//Documento_Indice++;
-					
+
 					$("<div id='txtDocumento_Detalle_Boton_" + consecutivoProducto + "' style='display:none;'></div>").dxButton({
 						icon: "check",
 						type: "success",
@@ -3439,7 +3453,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			LimpiarDocumento();
 			DocumentosIrAGestion();
 
-		    // Enfocar campo Transacciones
+			// Enfocar campo Transacciones
 			var indexTransaccion = $("#Documento_Transaccion").dxLookup("instance").option().tabIndex;
 			indexTransaccion = indexTransaccion - 1;
 			envia_foco_al_siguiente_campo(indexTransaccion);
@@ -3511,7 +3525,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 							codigo_transaccion: txt_hgi_Documento_Transaccion,
 							numero_documento: txt_hgi_Documento
 						});
-						
+
 
 					}
 				});
@@ -4526,7 +4540,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			//const logList = $('#events ul');
 			//const newItem = $('<li>', { text: eventName });
 
-			
+
 			//logList.prepend(newItem);
 		}
 
@@ -5040,62 +5054,62 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	//Limpia el formulario 
 	LimpiarDocumento = function () {
-		
-	    // Ocultar botones
-	    $("#BtnGuardarDocumento").dxButton({ disabled: false });
-	    $("#BtnImprimirDocumentoLote").dxButton({ visible: false });
-	    $("#BtnImprimirDocumento").dxButton({ visible: false });
-	    $("#BtnDian").dxDropDownButton({ visible: false });
-	    $("#BtnPago").dxButton({ visible: false });
-	    $("#BtnAjuste").dxButton({ visible: false });
 
-	    /**
+		// Ocultar botones
+		$("#BtnGuardarDocumento").dxButton({ disabled: false });
+		$("#BtnImprimirDocumentoLote").dxButton({ visible: false });
+		$("#BtnImprimirDocumento").dxButton({ visible: false });
+		$("#BtnDian").dxDropDownButton({ visible: false });
+		$("#BtnPago").dxButton({ visible: false });
+		$("#BtnAjuste").dxButton({ visible: false });
+
+		/**
          * Resetear valores campos formulario
          */
-	    txt_hgi_Documento_idSeguridad = "";
-	    $("#lbldocumento_existencia").text("");
+		txt_hgi_Documento_idSeguridad = "";
+		$("#lbldocumento_existencia").text("");
 
-        // Resetar valores variables
-	    txt_hgi_Documento_fecha = new Date().toDateString();
-	    txt_hgi_Documento_fecha_vence = new Date().toDateString();
-	    txt_hgi_Documento_fecha1 = new Date().toDateString();
-	    txt_hgi_Documento_fecha2 = new Date().toDateString();
-	    txt_hgi_Documento_fecha3 = new Date().toDateString();
-	    txt_hgi_Documento_fecha4 = new Date().toDateString();
+		// Resetar valores variables
+		txt_hgi_Documento_fecha = new Date().toDateString();
+		txt_hgi_Documento_fecha_vence = new Date().toDateString();
+		txt_hgi_Documento_fecha1 = new Date().toDateString();
+		txt_hgi_Documento_fecha2 = new Date().toDateString();
+		txt_hgi_Documento_fecha3 = new Date().toDateString();
+		txt_hgi_Documento_fecha4 = new Date().toDateString();
 
-        // Pestaña General
-	    Set_Documento_Tercero(configuracion_transaccion_documento.defecto_tercero);
-	    Set_Documento_Vendedor("0");
-	    Set_Documento_Bodega(configuracion_transaccion_documento.defecto_bodega);
-	    Set_Documento_Bodega_D(configuracion_transaccion_documento.defecto_bodega_d);
-	    Set_Documento_CboDocumentoClase(configuracion_transaccion_documento.defecto_Clase);
-	    $("#txtDocumento_Cartera").dxCheckBox({ value: 0 });
-	    Set_Documento_Pedido("");	    
-	    $("#txtDocumento_Referencia").dxNumberBox({ value: 0 });
-	    Set_Documento_FormasPagoDIAN(configuracion_transaccion_documento.defecto_forma_de_pago);
-	    Set_Documento_transaccion_ref(configuracion_transaccion_documento.defecto_transaccion);
-	    $("#txtDocumento_Fecha").dxDateBox({ value: new Date().toDateString() });
-	    $("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date().toDateString() });
-	    $("#txtDocumento_Plazo").dxNumberBox({ value: "0" });
-	    $("#txtDocumento_Descuento").dxNumberBox({ value: 0 });
+		// Pestaña General
+		Set_Documento_Tercero(configuracion_transaccion_documento.defecto_tercero);
+		Set_Documento_Vendedor("0");
+		Set_Documento_Bodega(configuracion_transaccion_documento.defecto_bodega);
+		Set_Documento_Bodega_D(configuracion_transaccion_documento.defecto_bodega_d);
+		Set_Documento_CboDocumentoClase(configuracion_transaccion_documento.defecto_Clase);
+		$("#txtDocumento_Cartera").dxCheckBox({ value: 0 });
+		Set_Documento_Pedido("");
+		$("#txtDocumento_Referencia").dxNumberBox({ value: 0 });
+		Set_Documento_FormasPagoDIAN(configuracion_transaccion_documento.defecto_forma_de_pago);
+		Set_Documento_transaccion_ref(configuracion_transaccion_documento.defecto_transaccion);
+		$("#txtDocumento_Fecha").dxDateBox({ value: new Date().toDateString() });
+		$("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date().toDateString() });
+		$("#txtDocumento_Plazo").dxNumberBox({ value: "0" });
+		$("#txtDocumento_Descuento").dxNumberBox({ value: 0 });
 
-	    //Pestaña Ubicación
-	    Set_Documento_Sucursal(configuracion_transaccion_documento.defecto_sucursales);
-	    Set_Documento_Ccosto(configuracion_transaccion_documento.defecto_centro_costo);
-	    Set_Documento_SubCcosto(configuracion_transaccion_documento.defecto_sub_centro_costo);
-	    Set_Documento_Moneda("0");	    
-	    Set_Documento_NotasDIAN("");
-	    $("#txtDocumento_Referencia1").dxTextBox({ value: "" });
-	    Set_Documento_Cpto_Doc_Adicional(configuracion_transaccion_documento.defecto_concepto_doc_adicional);
-	    $("#txtDocumento_Fecha1").dxDateBox({ value: txt_hgi_Documento_fecha1 });
-	    $("#txtDocumento_Fecha2").dxDateBox({ value: txt_hgi_Documento_fecha2 });
-	    $("#txtDocumento_Fecha3").dxDateBox({ value: txt_hgi_Documento_fecha3 });
-	    $("#txtDocumento_Fecha4").dxDateBox({ value: txt_hgi_Documento_fecha4 });
+		//Pestaña Ubicación
+		Set_Documento_Sucursal(configuracion_transaccion_documento.defecto_sucursales);
+		Set_Documento_Ccosto(configuracion_transaccion_documento.defecto_centro_costo);
+		Set_Documento_SubCcosto(configuracion_transaccion_documento.defecto_sub_centro_costo);
+		Set_Documento_Moneda("0");
+		Set_Documento_NotasDIAN("");
+		$("#txtDocumento_Referencia1").dxTextBox({ value: "" });
+		Set_Documento_Cpto_Doc_Adicional(configuracion_transaccion_documento.defecto_concepto_doc_adicional);
+		$("#txtDocumento_Fecha1").dxDateBox({ value: txt_hgi_Documento_fecha1 });
+		$("#txtDocumento_Fecha2").dxDateBox({ value: txt_hgi_Documento_fecha2 });
+		$("#txtDocumento_Fecha3").dxDateBox({ value: txt_hgi_Documento_fecha3 });
+		$("#txtDocumento_Fecha4").dxDateBox({ value: txt_hgi_Documento_fecha4 });
 
-	    /**
+		/**
          * Desbloquear campos para su edición
          */
-        // Pestaña General
+		// Pestaña General
 		Desbloquear_Documento_Tercero();
 		Desbloquear_Documento_Vendedor();
 		Desbloquear_Documento_Bodega();
@@ -5110,7 +5124,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$("#txtDocumento_Fecha_Vence").dxDateBox({ disabled: false });
 		$("#txtDocumento_Plazo").dxNumberBox({ disabled: false });
 		$("#txtDocumento_Descuento").dxNumberBox({ disabled: false });
-	    // Pestaña Ubicación
+		// Pestaña Ubicación
 		Desbloquear_Documento_Sucursal();
 		Desbloquear_Documento_Ccosto();
 		Desbloquear_Documento_SubCcosto();
@@ -5122,7 +5136,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$("#txtDocumento_Fecha2").dxDateBox({ disabled: false });
 		$("#txtDocumento_Fecha3").dxDateBox({ disabled: false });
 		$("#txtDocumento_Fecha4").dxDateBox({ disabled: false });
-	
+
 		//Detalle documento
 		ConsultarDetalleProductos("");
 
@@ -5298,7 +5312,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			StrMoneda: txt_hgi_Documento_Moneda,
 			IntConceptoNotasDian: txt_hgi_Documento_NotasDIAN,
 			StrFormaDePagoDian: txt_hgi_Documento_FormasPagoDIAN,
-			StrConceptoDocAdicional: txt_hgi_Documento_Cpto_Doc_Adicional,
+			StrConceptoDocAdicional: txt_hgi_Documento_CptoDocAdicional,
 			DatFecha1: txt_hgi_Documento_fecha1,
 			DatFecha2: txt_hgi_Documento_fecha2,
 			DatFecha3: txt_hgi_Documento_fecha3,
@@ -6374,7 +6388,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			//var listaDocumentoTercero = $("#Documento_Tercero").dxLookup("instance");
 			//listaDocumentoTercero.focus();
 			var indexTransacciones = $("#Documento_Transaccion").dxLookup("instance").option().tabIndex;
-			
+
 			envia_foco_al_siguiente_campo(indexTransacciones);
 
 			//Validamos que la transacción no este vacia para ir a buscar la configuración
@@ -6440,7 +6454,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					//$('#txt_filtro_Documento_Tercero').focus();
 					//setTimeout(function () { $('#txt_filtro_Documento_Tercero').focus(); }, 1000);
 					var indexTransacciones = $("#Documento_Transaccion").dxLookup("instance").option().tabIndex;
-					
+
 					envia_foco_al_siguiente_campo(indexTransacciones);
 					setTimeout(function () { envia_foco_al_siguiente_campo(indexTransacciones); }, 1000);
 
@@ -6603,52 +6617,54 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		/// Vendedor Usuario en Transacciones y Vendedor en el formulario Usuarios
 		var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+		if (txt_hgi_Documento_Transaccion != "") {
 
-		SrvTransacciones.ConsultarPorCodigo(txt_hgi_Documento_Transaccion).then(function (datoss) {
+			SrvTransacciones.ConsultarPorCodigo(txt_hgi_Documento_Transaccion).then(function (datoss) {
 
-			if (datoss.Datos.IntVendedorUsuario == "1") {
-				SrvUsuarios.ObtenerPorCodigo(datos_usuario[0].StrIdUsuario).then(function (datos) {
-					txt_hgi_Documento_Vendedor = datos.Datos.StrVendedor;
-					Set_Documento_Vendedor(datos.Datos.StrVendedor);
-					Bloquear_Documento_Vendedor();
-					Documento();
-				});
-			} else if (data = "0" && txt_hgi_Documento == "" || txt_hgi_Documento == undefined || configuracion_transaccion_documento.encabezado_maneja_Vendedor == true) {
-				SrvTerceros.ObtenerIdentificacion(txt_hgi_Documento_Tercero).then(function (datosv) {
-					txt_hgi_Documento_Vendedor = datosv[0].StrVendedor;
-					Set_Documento_Vendedor(datosv[0].StrVendedor);
-					Documento();
+				if (datoss.Datos.IntVendedorUsuario == "1") {
+					SrvUsuarios.ObtenerPorCodigo(datos_usuario[0].StrIdUsuario).then(function (datos) {
+						txt_hgi_Documento_Vendedor = datos.Datos.StrVendedor;
+						Set_Documento_Vendedor(datos.Datos.StrVendedor);
+						Bloquear_Documento_Vendedor();
+						Documento();
+					});
+				} else if (data = "0" && txt_hgi_Documento == "" || txt_hgi_Documento == undefined || configuracion_transaccion_documento.encabezado_maneja_Vendedor == true) {
+					SrvTerceros.ObtenerIdentificacion(txt_hgi_Documento_Tercero).then(function (datosv) {
+						txt_hgi_Documento_Vendedor = datosv[0].StrVendedor;
+						Set_Documento_Vendedor(datosv[0].StrVendedor);
+						Documento();
 
-				});
-			}
-
-			function Documento() {
-				if (!txt_hgi_Documento == "") {
-					SrvDocumentos.ObtenerPorDocumento(txt_hgi_Documento_Transaccion, txt_hgi_Documento).then(function (datos) {
-						txt_hgi_Documento_Vendedor = datos.StrDVendedor;
-						Set_Documento_Vendedor(datos.StrDVendedor);
 					});
 				}
-			}
-		});
 
-		//if (data != "0" && txt_hgi_Documento == "" || txt_hgi_Documento == undefined) {
-
-		//	SrvTerceros.ObtenerIdentificacion(txt_hgi_Documento_Tercero).then(function (datosv) {
-		//		txt_hgi_Documento_Vendedor = datosv[0].StrVendedor;
-		//		Set_Documento_Vendedor(datosv[0].StrVendedor);
-		//	});
-		//}
-
-		TeclaEnterDocumento("txt_filtro_Documento_Tercero");
-
-		//if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
-		if ((txt_hgi_Documento_Bodega != "" && txt_hgi_Documento_Bodega != undefined) && (txt_hgi_Documento_Tercero != "" && txt_hgi_Documento_Tercero != undefined) && (txt_hgi_Documento_Transaccion != "" && txt_hgi_Documento_Transaccion != undefined)) {
-			SrvDocumentos.ConsultarQrySaldoPedidos(txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, configuracion_transaccion_documento.encabezado_pedido_transaccion).then(function (data) {
-				Actualiza_Maestro_Documento_Pedido(data);
+				function Documento() {
+					if (!txt_hgi_Documento == "") {
+						SrvDocumentos.ObtenerPorDocumento(txt_hgi_Documento_Transaccion, txt_hgi_Documento).then(function (datos) {
+							txt_hgi_Documento_Vendedor = datos.StrDVendedor;
+							Set_Documento_Vendedor(datos.StrDVendedor);
+						});
+					}
+				}
 			});
+
+			//if (data != "0" && txt_hgi_Documento == "" || txt_hgi_Documento == undefined) {
+
+			//	SrvTerceros.ObtenerIdentificacion(txt_hgi_Documento_Tercero).then(function (datosv) {
+			//		txt_hgi_Documento_Vendedor = datosv[0].StrVendedor;
+			//		Set_Documento_Vendedor(datosv[0].StrVendedor);
+			//	});
+			//}
+
+			TeclaEnterDocumento("txt_filtro_Documento_Tercero");
+
+			//if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
+			if ((txt_hgi_Documento_Bodega != "" && txt_hgi_Documento_Bodega != undefined) && (txt_hgi_Documento_Tercero != "" && txt_hgi_Documento_Tercero != undefined) && (txt_hgi_Documento_Transaccion != "" && txt_hgi_Documento_Transaccion != undefined)) {
+				SrvDocumentos.ConsultarQrySaldoPedidos(txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, configuracion_transaccion_documento.encabezado_pedido_transaccion).then(function (data) {
+					Actualiza_Maestro_Documento_Pedido(data);
+				});
+			}
+			//}
 		}
-		//}
 
 	}
 
@@ -6826,7 +6842,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 			//setTimeout(function () { $('#txt_filtro_Documento_Tercero').focus(); }, 1000);
 
-			
+
 			envia_foco_al_siguiente_campo(indexTransacciones);
 
 			//});
@@ -8050,10 +8066,10 @@ function TeclaEnterDocumentoTransaccionesCarga() {
 
 
 
-//Tecla Enter Tercero
-function TeclaEnterDocumentoTerceros() {
-	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoTercerosCtrl(txt_hgi_Documento_Tercero);
-}
+////Tecla Enter Tercero
+//function TeclaEnterDocumentoTerceros() {
+//	angular.element('#DocumentosGestionController').scope().TeclaEnterDocumentoTercerosCtrl(txt_hgi_Documento_Tercero);
+//}
 
 //Tecla Enter Bodega
 function TeclaEnterDocumentoVendedor() {
