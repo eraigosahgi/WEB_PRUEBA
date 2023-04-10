@@ -74,6 +74,8 @@ namespace HGICtrlAdministrativo.Productos
 				if (string.IsNullOrEmpty(codigo))
 					codigo = objeto.StrIdClase;
 
+				objeto.StrIdBanco = (string.IsNullOrEmpty(objeto.StrIdBanco)) ? "0" : objeto.StrIdBanco;
+
 				//Se crea lista de parametros	
 				List<SqlParameter> sql_parametros = new List<SqlParameter>()
 				{
