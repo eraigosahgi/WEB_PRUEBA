@@ -1385,7 +1385,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		$scope.txtTercero_Actividad_Economica = Datos;
 	});
 
-	//Botoón guardar
+	//Botón guardar
 	$("#BtnGuardarTercero").dxButton({
 		tabIndex: 28,
 		icon: 'save',
@@ -1427,6 +1427,14 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	}
 
 	function GuardarTercero() {
+	    // Validar tipo de identificación sea NI si tipo de persona es jurídica
+	    if (txt_hgi_TipoPersonaTercero === "2" && txt_hgi_TipoIdTercero != "NI") {
+            // Mostrar alerta
+	        LoadSwalBasic('error', 'Notificación', 'Las personas jurídicas no deben de tener como tipo de documento una cédula.', 'btn btn-danger', 'Aceptar');
+
+	        return;
+	    }
+
 		//Nuevo
 		if (Proceso == "Nuevo") {
 
