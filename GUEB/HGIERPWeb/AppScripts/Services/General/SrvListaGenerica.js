@@ -481,12 +481,11 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 
 	$('#txt_lista_' + Nombre).dxLookup({
 		tabIndex: index,
-
 		//*****************************************************************
 		dataSource: DevExpress.data.AspNet.createStore({
 			key: codigo,
 			loadUrl: sessionStorage.getItem("RutaServicios") + url,
-			///loadParams: { select: "[ 'IdSeguridad','" + codigo + "','" + descripcion + "']" },
+			//loadParams: { select: "[ 'IdSeguridad','" + codigo + "','" + descripcion + "']" },
 			loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
 			onBeforeSend: function (method, ajaxOptions) {
 				ajaxOptions.headers = {
@@ -525,7 +524,12 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 		},
 		itemTemplate: function (datos) {
 			try {
-				return datos[codigo] + ' - ' + datos[descripcion];
+				if (codigo == descripcion) {
+					return datos[descripcion];
+				} else {
+					return datos[codigo] + ' - ' + datos[descripcion];
+				}
+
 			} catch (e) { }
 		},
 
