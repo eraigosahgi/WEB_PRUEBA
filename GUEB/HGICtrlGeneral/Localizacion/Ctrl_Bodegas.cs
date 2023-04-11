@@ -13,209 +13,212 @@ using Newtonsoft.Json.Linq;
 
 namespace HGICtrlGeneral.Localizacion
 {
-    public class Ctrl_Bodegas : BaseObject<TblBodegas>
-    {
-        #region Constructores 
+	public class Ctrl_Bodegas : BaseObject<TblBodegas>
+	{
+		#region Constructores 
 
-        public Ctrl_Bodegas(ModeloAutenticacion autenticacion) : base(autenticacion)
-        {
-        }
+		public Ctrl_Bodegas(ModeloAutenticacion autenticacion) : base(autenticacion)
+		{
+		}
 
-        #endregion
+		#endregion
 
-        #region Consultar
-        /// <summary>
-        /// Obtiene la lista de BodegaS.
-        /// </summary>
-        /// <returns></returns>
-        public List<TblBodegas> Consultar()
-        {
-            try
-            {
-                var datos = (from item in context.TblBodegas
-                             select item).ToList();
+		#region Consultar
+		/// <summary>
+		/// Obtiene la lista de BodegaS.
+		/// </summary>
+		/// <returns></returns>
+		public List<TblBodegas> Consultar()
+		{
+			try
+			{
+				var datos = (from item in context.TblBodegas
+							 select item).ToList();
 
-                return datos;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
+				return datos;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
 
-        /// <summary>
-        /// Obtiene los datos de la bodega por código
-        /// </summary>
-        /// <returns></returns>
-        public TblBodegas Consultar(string IntIdBodega)
-        {
-            try
-            {
-                var datos = (from item in context.TblBodegas
-                             where item.IntIdBodega.Equals(IntIdBodega)
-                             select item).FirstOrDefault();
+		/// <summary>
+		/// Obtiene los datos de la bodega por código
+		/// </summary>
+		/// <returns></returns>
+		public TblBodegas Consultar(string IntIdBodega)
+		{
+			try
+			{
+				var datos = (from item in context.TblBodegas
+							 where item.IntIdBodega.Equals(IntIdBodega)
+							 select item).FirstOrDefault();
 
-                return datos;
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
+				return datos;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
 
-        /// <summary>
-        /// Obtener lista Bodegas
-        /// </summary>
-        /// <returns></returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-				// Agregar filtro para que no se retornen las inactivas
-				var internalFilter = new JArray(loadOptions.Filter);
-				JArray customFilter = new JArray(new object[] { "IntEstado", "<>", 2 });
-				JArray combinedFilter = new JArray();
-				if (loadOptions.Filter != null)
+		/// <summary>
+		/// Obtener lista Bodegas
+		/// </summary>
+		/// <returns></returns>
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool bodegas_activas = true)
+		{
+			try
+			{
+				if (bodegas_activas)
 				{
-					combinedFilter.Add(internalFilter);
-					combinedFilter.Add("and");
-				}
-				combinedFilter.Add(customFilter);
-				loadOptions.Filter = combinedFilter;
+					// Agregar filtro para que no se retornen las inactivas
+					var internalFilter = new JArray(loadOptions.Filter);
+					JArray customFilter = new JArray(new object[] { "IntEstado", "<>", 2 });
+					JArray combinedFilter = new JArray();
+					if (loadOptions.Filter != null)
+					{
+						combinedFilter.Add(internalFilter);
+						combinedFilter.Add("and");
+					}
+					combinedFilter.Add(customFilter);
+					loadOptions.Filter = combinedFilter;
 
+				}
 				LoadResult resultado = new LoadResult();
 				context.Configuration.LazyLoadingEnabled = false;
-				
+
 
 				try
-                {
-                    resultado = DataSourceLoader.Load(context.TblBodegas, loadOptions);
+				{
+					resultado = DataSourceLoader.Load(context.TblBodegas, loadOptions);
 
-                    return resultado;
-                }
-                catch (Exception ex)
-                {
-                    throw new ApplicationException(ex.Message);
-                }
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
+					return resultado;
+				}
+				catch (Exception ex)
+				{
+					throw new ApplicationException(ex.Message);
+				}
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
 
-        #endregion
+		#endregion
 
-        #region Insertar
-        /// <summary>
-        /// Crear
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblBodegas Insertar(TblBodegas objeto)
-        {
-            TblBodegas objeto_retorno = null;
+		#region Insertar
+		/// <summary>
+		/// Crear
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblBodegas Insertar(TblBodegas objeto)
+		{
+			TblBodegas objeto_retorno = null;
 
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-                objeto_retorno = this.Add(objeto);
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
+				objeto_retorno = this.Add(objeto);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdBodega);
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdBodega);
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
 
-            return objeto_retorno;
-        }
-        #endregion
+			return objeto_retorno;
+		}
+		#endregion
 
-        #region Actualizar
-        /// <summary>
-        /// Actualizar
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblBodegas Actualizar(TblBodegas objeto)
-        {
-            TblBodegas objeto_retorno = null;
+		#region Actualizar
+		/// <summary>
+		/// Actualizar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblBodegas Actualizar(TblBodegas objeto)
+		{
+			TblBodegas objeto_retorno = null;
 
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
-
-
-
-                objeto_retorno = Consultar(objeto.IntIdBodega);
-                if (objeto_retorno == null)
-                    throw new ApplicationException("Registro No encontrado.");
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
 
-                objeto_retorno.IntIdBodega = objeto.IntIdBodega;
-                objeto_retorno.StrBodega = objeto.StrBodega;
-                objeto_retorno.StrDireccion = objeto.StrDireccion;
-                objeto_retorno.StrTelefono = objeto.StrTelefono;
-                objeto_retorno.StrResponsable = objeto.StrResponsable;
-                objeto_retorno.StrTercero = objeto.StrTercero;
-                objeto_retorno.IntEstado = objeto.IntEstado;
-                objeto_retorno.IntListaPrecio = objeto.IntListaPrecio;
 
-                objeto_retorno = this.Edit(objeto_retorno);
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
+				objeto_retorno = Consultar(objeto.IntIdBodega);
+				if (objeto_retorno == null)
+					throw new ApplicationException("Registro No encontrado.");
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdBodega);
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+				objeto_retorno.IntIdBodega = objeto.IntIdBodega;
+				objeto_retorno.StrBodega = objeto.StrBodega;
+				objeto_retorno.StrDireccion = objeto.StrDireccion;
+				objeto_retorno.StrTelefono = objeto.StrTelefono;
+				objeto_retorno.StrResponsable = objeto.StrResponsable;
+				objeto_retorno.StrTercero = objeto.StrTercero;
+				objeto_retorno.IntEstado = objeto.IntEstado;
+				objeto_retorno.IntListaPrecio = objeto.IntListaPrecio;
 
-            return objeto_retorno;
-        }
-        #endregion
+				objeto_retorno = this.Edit(objeto_retorno);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-        #region Eliminar
-        /// <summary>
-        /// Eliminar
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblBodegas Eliminar(TblBodegas objeto)
-        {
-            TblBodegas objeto_retorno = null;
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdBodega);
 
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
 
-                this.Delete(objeto);
-                objeto_retorno = objeto;
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
+			return objeto_retorno;
+		}
+		#endregion
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdBodega);
+		#region Eliminar
+		/// <summary>
+		/// Eliminar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblBodegas Eliminar(TblBodegas objeto)
+		{
+			TblBodegas objeto_retorno = null;
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-            return objeto_retorno;
-        }
-        #endregion
+				this.Delete(objeto);
+				objeto_retorno = objeto;
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-        
-    }
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdBodega);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+		#endregion
+
+
+	}
 }

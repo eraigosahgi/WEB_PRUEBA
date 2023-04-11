@@ -968,15 +968,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		// Abrir modal Cargar pedido
 		if (data.key == "F9") {
 			if (txt_hgi_Documento_Transaccion != "" && configuracion_transaccion_documento.encabezado_maneja_pedido) {
-			    abrirModal('modal_Documento_Pedidos');
+				abrirModal('modal_Documento_Pedidos');
 
-			    // Limpiar campos modal
-			    Set_Documento_Transaccion_Pedido("");
-			    $("#Documento_Inicial_Pedido").dxNumberBox({ value: 0 });
+				// Limpiar campos modal
+				Set_Documento_Transaccion_Pedido("");
+				$("#Documento_Inicial_Pedido").dxNumberBox({ value: 0 });
 
-                // Cargar valores campo
+				// Cargar valores campo
 				Set_Documento_Transaccion_Pedido(configuracion_transaccion_documento.encabezado_pedido_transaccion);
-				
+
 				imagen_de_carga = false;
 				SrvTransacciones.ConsultarDocumentoConsecutivo(configuracion_transaccion_documento.encabezado_pedido_transaccion).then(function (ultimo_consecutivo) {
 					$("#Documento_Inicial_Pedido").dxNumberBox({
@@ -984,14 +984,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					});
 				});
 
-			    // Enfocar campo Transacción pedido
+				// Enfocar campo Transacción pedido
 				var indexTransPedido = $("#Documento_Transaccion_Pedido").dxLookup("instance").option().tabIndex;
 				indexTransPedido = indexTransPedido - 1;
 				envia_foco_al_siguiente_campo(indexTransPedido);
 			}
 		}
 
-        // 
+		// 
 		if (data.key == "F8") {
 			if (txt_hgi_Documento_Transaccion != "" && configuracion_transaccion_documento.encabezado_carga_documento_F8) {
 				abrirModal('modal_Documento_Carga');
@@ -1137,7 +1137,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	// Cargar lista Bodegas
 	var listaLookupBodega = CargarListaLookup("api/Bodegas/ObtenerLista?valida_permiso=false", "Documento_Bodega", "Bodegas", "IntIdBodega", "StrBodega", 1);
-	var listaDocumentoBodega = $("#Documento_Bodega").dxLookup({
+	var listaDocumentoBodega = $("#Documento_Bodega").dxLookup({				
 		tabIndex: 4,
 		dropDownOptions: {
 			hideOnOutsideClick: true,
@@ -7063,47 +7063,47 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//	Nombre_Function: "TeclaEnterDocumentoTransaccionesPedidos();",
 	//	Grupo_Validacion: "ValidarGestionDocumentoPedido"
 	//}).then(function (Datos) {
-    //	$scope.Documento_Transaccion_Pedido = Datos;
-    //});
+	//	$scope.Documento_Transaccion_Pedido = Datos;
+	//});
 
-    // Transacción pedido
+	// Transacción pedido
 	CargarListaLookup("/api/Transacciones/ObtenerLista", "Documento_Transaccion_Pedido", "Transacción", "IntIdTransaccion", "StrDescripcion", 2000);
-    $("#Documento_Transaccion_Pedido").dxLookup({
-        tabIndex: 2000,
-	    dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
-	    onValueChanged: function (e) {
-	        // A function that is executed after slecct is changed.			
-	        txt_hgi_Documento_Transaccion_Pedido = e.value;
-	        var indexTransPedido = $("#Documento_Transaccion_Pedido").dxLookup("instance").option().tabIndex;
+	$("#Documento_Transaccion_Pedido").dxLookup({
+		tabIndex: 2000,
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
+		onValueChanged: function (e) {
+			// A function that is executed after slecct is changed.			
+			txt_hgi_Documento_Transaccion_Pedido = e.value;
+			var indexTransPedido = $("#Documento_Transaccion_Pedido").dxLookup("instance").option().tabIndex;
 
-	        if (txt_hgi_Documento_Transaccion_Pedido == undefined || txt_hgi_Documento_Transaccion_Pedido == '') {
+			if (txt_hgi_Documento_Transaccion_Pedido == undefined || txt_hgi_Documento_Transaccion_Pedido == '') {
 
-	            // Limpiar campos modal
-	            Set_Documento_Transaccion_Pedido("");
-	            $("#Documento_Inicial_Pedido").dxNumberBox({ value: 0 });
+				// Limpiar campos modal
+				Set_Documento_Transaccion_Pedido("");
+				$("#Documento_Inicial_Pedido").dxNumberBox({ value: 0 });
 
-	            // Enfocar campo Transacción pedido
-	            indexTransPedido = indexTransPedido - 1;
-	            envia_foco_al_siguiente_campo(indexTransPedido);
-	        } else {
-	            $scope.TeclaEnterDocumentoTransaccionesPedidosCtrl(txt_hgi_Documento_Transaccion_Pedido);
+				// Enfocar campo Transacción pedido
+				indexTransPedido = indexTransPedido - 1;
+				envia_foco_al_siguiente_campo(indexTransPedido);
+			} else {
+				$scope.TeclaEnterDocumentoTransaccionesPedidosCtrl(txt_hgi_Documento_Transaccion_Pedido);
 
-	            // Enfocar siguiente campo
-	            envia_foco_al_siguiente_campo(indexTransPedido);
-	        }
-	    },
+				// Enfocar siguiente campo
+				envia_foco_al_siguiente_campo(indexTransPedido);
+			}
+		},
 	}).dxValidator({
-	    validationGroup: ValidarGestionDocumento,
-	    validationRules: [{
-	        type: "required",
-	        message: "Debe seleccionar la transacción"
-	    }]
+		validationGroup: ValidarGestionDocumentoPedido,
+		validationRules: [{
+			type: "required",
+			message: "Debe seleccionar la transacción del Pedido"
+		}]
 	});
 
-    // Documento inicial
+	// Documento inicial
 	$("#Documento_Inicial_Pedido").dxNumberBox({
 		value: 0,
 		tabIndex: 2001,
@@ -7132,11 +7132,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 			//Proceso de Pedido
 			try {
-				if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
-					var documento = $('#Documento_Inicial_Pedido').dxNumberBox("instance").option().value;
-					LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + documento + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarEncabezadoPedido);
-					cerrarModal('modal_Documento_Pedidos');
-
+				var result = e.validationGroup.validate();
+				if (result.isValid) {
+					if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
+						var documento = $('#Documento_Inicial_Pedido').dxNumberBox("instance").option().value;
+						LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + documento + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarEncabezadoPedido);
+						cerrarModal('modal_Documento_Pedidos');
+					}
 				}
 			} catch (e) {
 
@@ -7168,10 +7170,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 			//Proceso Cargar documento F8
 			try {
+
 				if (configuracion_transaccion_documento.encabezado_carga_documento_F8) {
 					var documento = $('#Documento_Carga').dxNumberBox("instance").option().value;
 					LoadSwalConfirm('warning', 'Cargar Documento', '¿Desea cargar el documento ' + documento + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarDocumentoF8);
 					cerrarModal('modal_Documento_Carga');
+
 
 				}
 			} catch (e) {
@@ -8558,8 +8562,8 @@ function Set_Documento_Cpto_Doc_Adicional(ConceptoDocAdicional) {
  * Modal Cargar Pedidos
  */
 // Transacción pedido
-function Set_Documento_Transaccion_Pedido(transaccion ) {
-    $("#Documento_Transaccion_Pedido").dxLookup({ value: transaccion });
+function Set_Documento_Transaccion_Pedido(transaccion) {
+	$("#Documento_Transaccion_Pedido").dxLookup({ value: transaccion });
 }
 
 //Gestionar consulta y edición

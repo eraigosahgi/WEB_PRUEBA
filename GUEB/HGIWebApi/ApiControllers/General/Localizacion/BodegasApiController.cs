@@ -100,7 +100,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
             
                 Ctrl_Bodegas _bodega = new Ctrl_Bodegas(auth);
 
-                var resultado = _bodega.Obtener(loadOptions);
+                var resultado = _bodega.Obtener(loadOptions,true);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
@@ -121,7 +121,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 
                 Ctrl_Bodegas _bodega = new Ctrl_Bodegas(auth);
 
-                var resultado = _bodega.Obtener(loadOptions);
+                var resultado = _bodega.Obtener(loadOptions,false);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

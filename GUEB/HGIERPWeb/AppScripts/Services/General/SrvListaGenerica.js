@@ -519,7 +519,7 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 		},
 		fieldTemplate: function (datos) {
 			try {
-				return datos[descripcion]; //datos[codigo] + ' - ' +
+				return datos[descripcion]; 
 			} catch (e) { }
 		},
 		itemTemplate: function (datos) {
