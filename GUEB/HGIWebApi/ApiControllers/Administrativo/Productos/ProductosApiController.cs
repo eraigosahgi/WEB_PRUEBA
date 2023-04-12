@@ -773,7 +773,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				// desea cargar la tabla
 				foreach (var item in productos)
 				{
-					TblFisico fisico = new TblFisico();
+					try
+					{
+						TblFisico fisico = new TblFisico();
 
 					fisico.IntBodega = bodega;
 					fisico.StrProducto = item.StrIdProducto;
@@ -782,19 +784,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					fisico.IntPeriodo = auth.App_Parametros.UsuarioPeriodo;
 					fisico.IntAno = auth.App_Parametros.UsuarioAnyo;
 
-					try
-					{
+					
 						_toma.Insertar(fisico);
-					}
-					catch (ExcepcionHgi e)
-					{
-						//Aqui debemos colocar el objeto con el que se va a responder
-						return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-					}
+					}					
 					catch (Exception e)
 					{
 						//Aqui debemos colocar el objeto con el que se va a responder
-						return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+						////return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 					}
 				}
 

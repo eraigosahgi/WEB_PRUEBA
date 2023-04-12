@@ -37,11 +37,11 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 	var txt_hgi_Expresado_En = "Pesos";
 	var combotablaGenerico;
 
-	$('#Lista_Reportes').dxSelectBox({
+	$('#Reportes_Lista_Reportes').dxSelectBox({
 		placeholder: "",
 	});
 
-	$('#Lista_Plantillas').dxSelectBox({
+	$('#Reportes_Lista_Plantillas').dxSelectBox({
 		placeholder: "Seleccione una Plantilla",
 	});
 
@@ -89,7 +89,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
 	//Consultar lista de Reportes a los que tiene permiso	
 	SrvReportes.ObtenerReportes("2310411").then(function (result) {
-		$('#Lista_Reportes').dxSelectBox({
+		$('#Reportes_Lista_Reportes').dxSelectBox({
 			placeholder: "Seleccione el Reporte",
 			dataSource: new DevExpress.data.ArrayStore({
 				data: result.Datos,
@@ -104,9 +104,9 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 				Editar = datos_item.Editar;
 				Eliminar = datos_item.Eliminar;
 				titulo_Reporte_defecto = datos_item.StrDescripcion;
-				$('#Lista_Plantillas').dxSelectBox({ value: '' });
+				$('#Reportes_Lista_Plantillas').dxSelectBox({ value: '' });
 				//*******************
-				Evento_Lista_Reportes();
+				Evento_Reportes_Lista_Reportes();
 				//*******************
 			}
 		})
@@ -150,7 +150,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 					$('#wait2').show();
 					CargarPlantillasReporte();
 
-					$('#Lista_Plantillas').dxSelectBox({ value: $('#SlbListaPlantillas').val() });
+					$('#Reportes_Lista_Plantillas').dxSelectBox({ value: $('#SlbListaPlantillas').val() });
 
 					reporte_guardar_cambios = true;
 					//Se envia el cambio de paging para hacer que el grid detecte un cambio y sepa que tiene que ir a actualizar las columnas
@@ -173,9 +173,9 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 				LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
 			else {
 				SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros).then(function (result) {
-					Evento_Lista_Reportes();
+					Evento_Reportes_Lista_Reportes();
 					$('#dataGridReporte').dxDataGrid({ dataSource: null });
-					$('#Lista_Plantillas').dxSelectBox({ value: '' });
+					$('#Reportes_Lista_Plantillas').dxSelectBox({ value: '' });
 				});
 			}
 		}
@@ -200,7 +200,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 			if (!txt_hgi_Reporte_Documentos)
 				LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
 			else {
-				Evento_Lista_Reportes();
+				Evento_Reportes_Lista_Reportes();
 			}
 		}
 	});
@@ -214,20 +214,20 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 		onValueChanged: function (data) {
 			txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
 			if (data.value == "Periodo") {
-				$("#FechaDesde").dxDateBox({ visible: false });
-				$("#FechaHasta").dxDateBox({ visible: false });
+				$("#Reportes_FechaDesde").dxDateBox({ visible: false });
+				$("#Reportes_FechaHasta").dxDateBox({ visible: false });
 			}
 			if (data.value == "Rango") {
-				$("#FechaDesde").dxDateBox({ visible: true });
-				$("#FechaHasta").dxDateBox({ visible: true });
+				$("#Reportes_FechaDesde").dxDateBox({ visible: true });
+				$("#Reportes_FechaHasta").dxDateBox({ visible: true });
 			}
 			if (data.value == "Fecha") {
-				$("#FechaDesde").dxDateBox({ visible: true });
-				$("#FechaHasta").dxDateBox({ visible: false });
+				$("#Reportes_FechaDesde").dxDateBox({ visible: true });
+				$("#Reportes_FechaHasta").dxDateBox({ visible: false });
 			}
 		}
 	});
-	$("#FechaDesde").dxDateBox({
+	$("#Reportes_FechaDesde").dxDateBox({
 		type: "date",
 		visible: false,
 		value: new Date().toDateString(),
@@ -242,7 +242,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 		, onKeyDown: function (data) {
 		}
 	});
-	$("#FechaHasta").dxDateBox({
+	$("#Reportes_FechaHasta").dxDateBox({
 		type: "date",
 		visible: false,
 		value: new Date().toDateString(),
@@ -258,7 +258,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 		}
 	});
 
-	function Evento_Lista_Reportes() {
+	function Evento_Reportes_Lista_Reportes() {
 
 		$('#panelGenerar').show();
 
@@ -299,6 +299,8 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 						groupOperations: ['and'],
 					});
 
+					ReporteGenerarReporte();
+
 				}, error: function (error) {
 					LoadSwalBasic("error", "Error en el proceso de consulta", error);
 				}
@@ -334,6 +336,8 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
 			CargarPlantillasReporte();
 		}
+
+		
 	}
 
 	function CargarPlantillasReporte() {
@@ -342,9 +346,9 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 			//$("#BtnEliminarPlantillaReporte").dxButton({ disabled: !Eliminar});
 			//$("#BtnCopiarPlantillaReporte").dxButton({ disabled: !Editar });
 
-			//$('#Lista_Plantillas').dxSelectBox({ value: '' });
+			//$('#Reportes_Lista_Plantillas').dxSelectBox({ value: '' });
 
-			$('#Lista_Plantillas').dxSelectBox({
+			$('#Reportes_Lista_Plantillas').dxSelectBox({
 				placeholder: "Seleccione una Plantilla",
 				dataSource: new DevExpress.data.ArrayStore({
 					data: result,
@@ -358,7 +362,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 					id: "SlbListaPlantillas",
 				},
 				onFocusOut: function (data) {
-					$('#Lista_Plantillas').dxSelectBox({ placeholder: "" });
+					$('#Reportes_Lista_Plantillas').dxSelectBox({ placeholder: "" });
 					$('#SlbListaPlantillas').val(txt_hgi_Plantilla_Filtros);
 				},
 				onKeyUp: function (data) {
@@ -403,53 +407,54 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
 
 
-	$("#BtnGenerar").dxButton({
+	$("#Reportes_BtnGenerar").dxButton({
 		stylingMode: "contained",
 		text: "Generar",
 		type: "success",
 		width: 120,
 		onClick: function (e) {
-
-
-			if (txt_hgi_Reporte_Documentos != undefined && txt_hgi_Reporte_Documentos != "") {
-				const parametros = $('#filterBuilder').dxFilterBuilder('instance').option('value');
-
-				//window.jsPDF = window.jspdf.jsPDF;
-				//applyPlugin(window.jsPDF);
-
-				$('#wait').show();
-				$.ajax({
-					url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/Consultar?parametros=' + parametros + '&tipo_fecha=' + txt_hgi_Tipo_Fecha_Reporte_Documentos + '&fecha_desde=' + txt_hgi_Fecha_Desde_Reporte_Documentos + '&fecha_hasta=' + txt_hgi_Fecha_Hasta_Reporte_Documentos + "&reporte=" + txt_hgi_Reporte_Documentos, type: 'GET',
-					headers:
-					{
-						'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-					},
-					success: function (datos) {
-
-						LimpiarConsultaReportes();
-
-						if (txt_hgi_Plantilla_Filtros != "" && txt_hgi_Plantilla_Filtros != undefined) {
-							SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros).then(function (filtros_columnas) {
-								$('#wait').hide();
-								consultadatos(datos, filtros_columnas);
-							});
-						} else {
-							$('#wait').hide();
-							consultadatos(datos, '');
-						}
-
-					}, error: function (error) {
-						$('#wait').hide();
-						LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-btn-danger', 'Aceptar');
-					}
-				});
-			} else {
-
-				LoadSwalBasic('error', 'Notificación', "Debe seleccionar un reporte ", 'btn btn-danger', 'Aceptar');
-			}
+			ReporteGenerarReporte();			
 		}
 	});
 
+	function ReporteGenerarReporte() {
+		if (txt_hgi_Reporte_Documentos != undefined && txt_hgi_Reporte_Documentos != "") {
+			const parametros = $('#filterBuilder').dxFilterBuilder('instance').option('value');
+
+			//window.jsPDF = window.jspdf.jsPDF;
+			//applyPlugin(window.jsPDF);
+
+			$('#wait').show();
+			$.ajax({
+				url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/Consultar?parametros=' + parametros + '&tipo_fecha=' + txt_hgi_Tipo_Fecha_Reporte_Documentos + '&fecha_desde=' + txt_hgi_Fecha_Desde_Reporte_Documentos + '&fecha_hasta=' + txt_hgi_Fecha_Hasta_Reporte_Documentos + "&reporte=" + txt_hgi_Reporte_Documentos, type: 'GET',
+				headers:
+				{
+					'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+				},
+				success: function (datos) {
+
+					LimpiarConsultaReportes();
+
+					if (txt_hgi_Plantilla_Filtros != "" && txt_hgi_Plantilla_Filtros != undefined) {
+						SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros).then(function (filtros_columnas) {
+							$('#wait').hide();
+							consultadatos(datos, filtros_columnas);
+						});
+					} else {
+						$('#wait').hide();
+						consultadatos(datos, '');
+					}
+
+				}, error: function (error) {
+					$('#wait').hide();
+					LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-btn-danger', 'Aceptar');
+				}
+			});
+		} else {
+
+			LoadSwalBasic('error', 'Notificación', "Debe seleccionar un reporte ", 'btn btn-danger', 'Aceptar');
+		}
+	}
 
 
 	function consultadatos(datos, filtros_columnas) {
