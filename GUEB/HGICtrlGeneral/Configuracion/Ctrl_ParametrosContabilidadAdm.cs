@@ -194,7 +194,7 @@ namespace HGICtrlGeneral.Configuracion
 				objeto_bd.StrDocumento = objeto.StrDocumento;
 				objeto_bd.StrNaturaleza = objeto.StrNaturaleza;
 				objeto_bd.StrLinea = objeto.StrLinea;
-
+				objeto_bd.StrNit = objeto.StrNit;
 
 				this.Edit(objeto_bd);
 
