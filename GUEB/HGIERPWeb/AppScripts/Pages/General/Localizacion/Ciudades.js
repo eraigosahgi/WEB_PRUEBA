@@ -424,7 +424,7 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 				}]);
 
 				CodigoCiudadGlobal = data.StrIdCiudad;
-				limpiarCiudad();
+				//limpiarCiudad();
 				FocoRegistro(data.StrIdCiudad);
 
 				CiudadesIrAConsulta();
@@ -434,7 +434,6 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 				$('#txtCiudad_Descripcion').focus();
 			});
 		}
-
 	}
 
 	function FocoRegistro(registro) {
@@ -488,18 +487,12 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 	limpiarCiudad = function () {
 		$("#txtCiudad_Id").dxTextBox({ value: "", disabled: false });
 		$("#txtCiudad_Descripcion").dxTextBox({ value: "" });
-
 		Set_CiudadDane(null);
 		$("#txtCiudad_Dane_Codigo").dxTextBox({ value: "", disabled: true });
-
 		Set_DepartamentoDane(null);
 		Bloquear_DepartamentoDane();
-
 		Set_Zonas("");
-
-
 		$("#txtCiudad_Dane_Pais").dxTextBox({ value: "" });
-
 		Set_PaisIsoDane(null);
 
 		Proceso = "Nuevo";
@@ -526,37 +519,32 @@ app.controller('GestionCiudadesController', function GestionCiudadesController($
 					.done(function (data) {
 						CiudadesIrAGestion();
 						$rootScope.editarCiudad(data);
-					})
-					.fail(function (error) {
-						console.log(error);
-					});
+					}).fail(function (error) { console.log(error); });
 			}
 		}
 	});
 
 	$scope.TeclaEnterCiudadDaneCtrl = function (Codigo) {
 
-		SrvCiudades.ConsultarDivipolaPorCodigo(Codigo).then(function (response) {
+        // Validar si existe código ciudad a consultar
+        if (Codigo != null) {
+		    SrvCiudades.ConsultarDivipolaPorCodigo(Codigo).then(function (response) {
+			    if (response != null) {
+				    //Cargar código Dane.
+				    $("#txtCiudad_Dane_Codigo").dxTextBox({ value: response.StrCiudad, disabled: true });
 
-			if (response != null) {
-				//Cargar código Dane.
-				$("#txtCiudad_Dane_Codigo").dxTextBox({ value: response.StrCiudad, disabled: true });
-
-				//Cargar Departamento
-				Set_DepartamentoDane(response.StrDepartamento);
-				Bloquear_DepartamentoDane();
-			}
-
-		});
+				    //Cargar Departamento
+				    Set_DepartamentoDane(response.StrDepartamento);
+				    Bloquear_DepartamentoDane();
+			    }
+		    });
+        }
 	};
-
-
 });
 
 function CargarInfoDane() {
 	angular.element('#GestionCiudadesController').scope().TeclaEnterCiudadDaneCtrl(txt_hgi_CiudadDane);
 }
-
 
 //Gestionar consulta y edición
 function CiudadesIrAConsulta() {
