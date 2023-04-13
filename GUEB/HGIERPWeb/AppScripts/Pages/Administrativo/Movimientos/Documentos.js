@@ -1137,7 +1137,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	// Cargar lista Bodegas
 	var listaLookupBodega = CargarListaLookup("api/Bodegas/ObtenerLista?valida_permiso=false", "Documento_Bodega", "Bodegas", "IntIdBodega", "StrBodega", 1);
-	var listaDocumentoBodega = $("#Documento_Bodega").dxLookup({				
+	var listaDocumentoBodega = $("#Documento_Bodega").dxLookup({
 		tabIndex: 4,
 		dropDownOptions: {
 			hideOnOutsideClick: true,
@@ -1727,22 +1727,40 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		},
 	}).dxValidator({
 		validationGroup: ValidarGestionDocumento,
-		validationRules: [{
-			type: "custom",
-			message: "Debe seleccionar la nota DIAN",
-			validationCallback(params) {
-				return ValidarReqeuridoNotasDIAN();
-			},
-		}]
+		//validationRules: [{
+		//	type: "required",
+		//	message: "Debe seleccionar la nota DIAN",
+		//}, {
+		//	type: 'custom',
+		//	validationCallback(params) {
+		//		return ValidarReqeuridoNotasDIAN();
+		//	},
+		//}]
+		validationRules: [
+		{
+			type: 'custom',
+			validationCallback: function (options) {
+				if (ValidarReqeuridoNotasDIAN()) {
+					options.rule.message = "Debe seleccionar la nota DIAN";
+					return false;
+				} else {
+					return true;
+				}
+			}
+		}
+		]
 	});
 
-	function ValidarReqeuridoNotasDIAN() {
-		console.log('Validar Notas dian');
-		if (configuracion_transaccion_documento.notas_dian) {
-			console.log('Validar Notas dian true');
-			return true;
-		} else {
-			console.log('Validar Notas false');
+	///Se hace validaciones para que las notas dian sean requeridas, solo cuando la transaccion es de tipo nota.
+	function ValidarReqeuridoNotasDIAN() {		
+		if (configuracion_transaccion_documento.notas_dian) {			
+			var valor_notas_dian = $("#Documento_NotasDIAN").dxLookup("instance").option().value;
+			if (valor_notas_dian == '' || valor_notas_dian == null || valor_notas_dian == undefined) {
+				return true;
+			} else {
+				return false;
+			}
+		} else {			
 			return false;
 		}
 	}
@@ -5633,6 +5651,25 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		} else {
 			Bloquear_Documento_NotasDIAN();
 		}
+
+		$("#Documento_NotasDIAN").dxLookup({}).dxValidator({
+			validationGroup: ValidarGestionDocumento,
+			validationRules: [
+			{
+				type: 'custom',
+				validationCallback: function (options) {
+					if (ValidarReqeuridoNotasDIAN()) {
+						options.rule.message = "Debe seleccionar la nota DIAN";
+						return false;
+					} else {
+						return true;
+					}
+				}
+			}
+			]
+		});
+
+
 
 		Set_Documento_Cpto_Doc_Adicional(datos.defecto_doc_adicional);
 
