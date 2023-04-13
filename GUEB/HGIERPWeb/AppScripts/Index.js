@@ -14,7 +14,6 @@ var dataSourceAyuda = [];
 
 UsuariosConectados_Storage = [];
 
-
 var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvListaGenerica", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago", "AppSrvFEResolucion", "AppSrvPSConfiguraciones", "AppSrvCalendario", "AppSrvDocumentosElectronicos", "AppSrvCiudades", "AppSrvActividadesEconomicas", "AppSrvAyuda", "AppSrvFormatosNet", "AppSrvComprobantes", "AppSrvLicenciamiento", "AppSrvConceptosPago", "AppSrvTiposTerceros", "AppSrvEntidadesFinancieras", "AppSrvTarifasCree", "AppSrvBancos", "AppSrvVendedores", "AppSrvTurnos", "AppSrvEmpleadosContratos", "AppSrvNetos", "AppSrvCalendarioNom", "AppSrvFestivos"]);
 
 //Controlador principal del route
@@ -27,6 +26,10 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 		showNavButtons: true,
 		repaintChangesOnly: true,
 		onSelectionChanged(e) {
+		    // Mover scroll 1px para quitar efecto (loading) gris en los registros de los grid ocacionado por scroll virtual del DataGrid
+		    var scrollPosition = $(window).scrollTop();
+		    $(window).scrollTop(scrollPosition + 1);
+		    //window.scrollTo(0, 0);
 
 			if (e.addedItems.length > 0) {
 				var info_pagina = GetRutaUrl(e.addedItems[0].Ruta);
