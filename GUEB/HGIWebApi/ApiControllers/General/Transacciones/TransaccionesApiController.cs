@@ -6,6 +6,7 @@ using HGICtrlAdministrativo.Informes;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlGeneral;
 using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.Localizacion;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Recursos;
 using HGIData.Modelo;
@@ -1035,6 +1036,13 @@ namespace HGIWebApi.ApiControllers
                 HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
                 proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
+				Ctrl_Bodegas _bodega = new Ctrl_Bodegas(auth);
+				string bodega_defecto = transaccion.StrBodegaDef;
+				TblBodegas bodega = _bodega.Consultar(transaccion.StrBodegaDef);
+				if (bodega.IntEstado == 2)
+				{
+					bodega_defecto = "";
+				}
 
                 var resultado = new
                 {
@@ -1138,7 +1146,7 @@ namespace HGIWebApi.ApiControllers
                     defecto_tercero = transaccion.StrTerceroDef,
                     defecto_Clase = transaccion.StrClaseDef,
                     defecto_FPAnticipos = transaccion.StrFPAnticiposDef,
-                    defecto_bodega = transaccion.StrBodegaDef,
+                    defecto_bodega = bodega_defecto,
                     defecto_bodega_d = transaccion.StrBodegaDDef,
                     defecto_centro_costo = transaccion.StrCCostoDef,
                     defecto_sub_centro_costo = transaccion.StrSubCCostoDef,
