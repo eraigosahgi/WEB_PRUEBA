@@ -306,7 +306,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     // Tipo de identificación
     SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Tipo de identificación',
-        Nombre: 'TipoId',
+        Nombre: 'Empleado_TipoId',
         urlapi: '/api/DatosFijos/TipoIdentificacionNew/',
         ValidarVacio: true,
         index: 1,
@@ -316,7 +316,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         Campo_Descripcion: "Descripcion",
         Grupo_Validacion: GrupoValidarEmpleadoGestion,
     }).then(function (Datos) {
-        $scope.txtEmpleado_Tipo_Id = Datos;
+        $scope.Empleado_TipoId = Datos;
     });
 
     // Primer nombre
@@ -680,7 +680,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
             var ObjEmpleado = ({
                 StrIdEmpleado: Datos_Empleado_Codigo,
                 StrNombre: Datos_Empleado_Nombre,
-                StrTipoId: txt_hgi_TipoId,
+                StrTipoId: txt_hgi_Empleado_TipoId,
                 StrPApellido: Datos_Empleado_PApellido,
                 StrSApellido: Datos_Empleado_SApellido,
                 StrPNombre: Datos_Empleado_PNombre,
@@ -756,7 +756,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
             var ObjActualizarEmpleados = ({
                 StrIdEmpleado: Datos_Empleado_Codigo,
                 StrNombre: Datos_Empleado_Nombre,
-                StrTipoId: txt_hgi_TipoId,
+                StrTipoId: txt_hgi_Empleado_TipoId,
                 StrPApellido: Datos_Empleado_PApellido,
                 StrSApellido: Datos_Empleado_SApellido,
                 StrPNombre: Datos_Empleado_PNombre,
@@ -901,7 +901,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $("#txtEmpleados_Mail").dxTextBox({ value: data.StrMail });
         $("#txtEmpleado_Estado").dxRadioGroup({ value: datos_estado[SeleccionarItem(datos_estado, data.IntEstado)].Codigo });
         $("#txtEmpleado_Sexo").dxRadioGroup({ value: sexo_empleado[SeleccionarItem(sexo_empleado, data.BolSexo)].Codigo });        
-        Set_TipoId(data.StrTipoId);
+        Set_Empleado_TipoId(data.StrTipoId);
         //Set_Turno((data.IntTurno == 0) ? "0" : data.IntTurno);
         Set_Ciudad(data.StrCiudadLab);
         $("#txtEmpleado_Horas_Diaras").dxNumberBox({ value: data.IntHorasDia });
@@ -934,7 +934,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $("#txtEmpleados_Mail").dxTextBox({ value: "" });
         $("#txtEmpleado_Estado").dxRadioGroup({ value: "" });
         $("#txtEmpleado_Sexo").dxRadioGroup({ value: "" });
-        Set_TipoId("");
+        Set_Empleado_TipoId("");
         //Set_Turno("");
         Set_Ciudad("");
         $("#txtEmpleado_Horas_Diaras").dxNumberBox({ value: "" });
