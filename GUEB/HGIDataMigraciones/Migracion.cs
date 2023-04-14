@@ -63,7 +63,15 @@ namespace HGIDataMigraciones
 				}
 			}
 
-
+			//Versión 2023.2 (2023210)
+			if (Version < 2023210)
+			{
+				string sql = Version2023210.GetScript_2023210();
+				if (!string.IsNullOrEmpty(sql))
+				{
+					ctrl_registro.EjcutarMigracion(sql, "2023210");
+				}
+			}
 
 		}
 	}
