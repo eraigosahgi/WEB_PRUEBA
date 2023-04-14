@@ -330,7 +330,7 @@ app.controller('InformesContablesController', function InformesContablesControll
 							txt_hgi_Plantilla_Filtros_IContables = datos_item.Plantilla;
 							txt_hgi_Plantilla_Guid_IContables = datos_item.IdSeguridad;
 
-							CargarPlantillaFiltros(datos_item);
+							CargarPlantillaFiltros(datos_item, 'IContables');
 							CargarFiltrosPorInforme(datos_item);
 						} else
 							txt_hgi_Plantilla_Filtros_IContables = data.component.option('selectedItem');

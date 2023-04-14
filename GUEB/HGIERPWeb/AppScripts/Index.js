@@ -269,13 +269,7 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 			case "CambioPeriodo":
 				PageInfo = { templateUrl: "../Pages/Administracion/CambioPeriodo.html", tituloPagina: "Cambio Periodo", rutaPagina: "Cambio Periodo" };
 				break;
-			case "Demo":
-				PageInfo = { templateUrl: "../Pages/Demo/Demo.html", tituloPagina: "", rutaPagina: "" };
-				break;
-			case "Documentacion":
-				PageInfo = { templateUrl: "../Pages/Documentacion/Documentacion.html", tituloPagina: "Documentación de Happgi", rutaPagina: "Happgi" };
-				break;
-
+			
 				/*IMPUESTOS Y UNIDADES*/
 			case "Monedas":
 				PageInfo = { templateUrl: "../Pages/General/ImpuestosUnidades/MonedasConsulta.html", tituloPagina: "Maestro de Monedas", rutaPagina: "Monedas" };
@@ -577,9 +571,16 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 				break;
 
 				//DocAyuda
+			case "Demo":
+				PageInfo = { templateUrl: "../Pages/Demo/Demo.html", tituloPagina: "", rutaPagina: "" };
+				break;
 			case "DocAyuda":
 				PageInfo = { templateUrl: "../Pages/Documentacion/DocAyuda.html", tituloPagina: "Documentación de Happgi", rutaPagina: "Happgi" };
+				break;		
+			case "Documentacion":
+				PageInfo = { templateUrl: "../Pages/Documentacion/Documentacion.html", tituloPagina: "Documentación de Happgi", rutaPagina: "Happgi" };
 				break;
+
 			case "LiquidacionNom":
 				PageInfo = { templateUrl: "../Pages/Nomina/Movimientos/LiquidacionNom.html", tituloPagina: "Liquidación por empleado", rutaPagina: "Liquidación Empleado" };
 				break;

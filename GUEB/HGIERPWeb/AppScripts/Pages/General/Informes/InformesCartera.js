@@ -405,7 +405,7 @@ app.controller('InformesCarteraController', function InformesCarteraController($
 							txt_hgi_Plantilla_Filtros_ICartera = datos_item.Plantilla;
 							txt_hgi_Plantilla_Guid_ICartera = datos_item.IdSeguridad;
 
-							CargarPlantillaFiltros(datos_item);
+							CargarPlantillaFiltros(datos_item, 'ICartera');
 							CargarFiltrosPorInforme(datos_item);
 						} else
 							txt_hgi_Plantilla_Filtros_ICartera = data.component.option('selectedItem');

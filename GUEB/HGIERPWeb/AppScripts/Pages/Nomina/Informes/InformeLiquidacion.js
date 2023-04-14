@@ -346,7 +346,7 @@ app.controller('InformesNomLiquidacionController', function InformesNomLiquidaci
 							txt_hgi_Plantilla_Filtros_ILiquidacion = datos_item.Plantilla;
 							txt_hgi_Plantilla_Guid_ILiquidacion = datos_item.IdSeguridad;
 
-							CargarPlantillaFiltros(datos_item);
+							CargarPlantillaFiltros(datos_item , 'ILiquidacion');
 							CargarFiltrosPorInforme(datos_item);
 						} else
 							txt_hgi_Plantilla_Filtros_ILiquidacion = data.component.option('selectedItem');

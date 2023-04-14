@@ -408,7 +408,7 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 							txt_hgi_Plantilla_Filtros_IInventario = datos_item.Plantilla;
 							txt_hgi_Plantilla_Guid_IInventario = datos_item.IdSeguridad;
 
-							CargarPlantillaFiltros(datos_item);
+							CargarPlantillaFiltros(datos_item, 'IInventarios');
 
 						} else
 							txt_hgi_Plantilla_Filtros_IInventario = data.component.option('selectedItem');

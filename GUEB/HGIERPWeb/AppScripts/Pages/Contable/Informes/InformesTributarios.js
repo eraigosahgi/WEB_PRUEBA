@@ -1,7 +1,7 @@
 ﻿
 var dataGrid_ITributarios;
 
-app.controller('InformesTributariosController', function InformesTributariosController($scope, $rootScope, $location, SrvListaGenerica,SrvComboTabla, SrvInformes, SrvPlantillas) {
+app.controller('InformesTributariosController', function InformesTributariosController($scope, $rootScope, $location, SrvListaGenerica, SrvComboTabla, SrvInformes, SrvPlantillas) {
 
 	var txt_hgi_Fecha_Desde_Informe_Tributario = new Date().toDateString();
 	var txt_hgi_Fecha_Hasta_Informe_Tributario = new Date().toDateString();
@@ -326,7 +326,7 @@ app.controller('InformesTributariosController', function InformesTributariosCont
 							txt_hgi_Plantilla_Filtros_ITributarios = datos_item.Plantilla;
 							txt_hgi_Plantilla_Guid_ITributarios = datos_item.IdSeguridad;
 
-							CargarPlantillaFiltros(datos_item);
+							CargarPlantillaFiltros(datos_item, 'ITributarios');
 							CargarFiltrosPorInforme(datos_item);
 						} else
 							txt_hgi_Plantilla_Filtros_ITributarios = data.component.option('selectedItem');

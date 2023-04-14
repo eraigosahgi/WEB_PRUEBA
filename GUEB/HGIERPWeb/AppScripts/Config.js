@@ -571,9 +571,9 @@ var _captura_productos = [
 		{ ID: 1, Descripcion: "Peso" },
 ];
 
-function CargarPlantillaFiltros(datos_plantilla) {
+function CargarPlantillaFiltros(datos_plantilla, tipo_informe) {
 
-	$("#txtInformeTitulo").dxTextBox({
+	$("#txtInformeTitulo_" + tipo_informe).dxTextBox({
 		value: datos_plantilla.Titulo,
 	});
 
@@ -678,7 +678,7 @@ function CargarPlantillaFiltros(datos_plantilla) {
 	},
 	];
 
-	dataGrid = $("#Informes").dxDataGrid({
+	dataGrid = $("#Informes_" + tipo_informe).dxDataGrid({
 		height: 310,
 		dataSource: listas_plantilla,
 		keyExpr: "ID",

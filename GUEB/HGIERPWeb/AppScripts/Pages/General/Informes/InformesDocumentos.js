@@ -53,7 +53,7 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 		text: "Copiar",
 		type: "default",
 		onClick: function (e) {
-			cerrarModal('modal_CopiaPlantillaFiltros_IDocumentos');		
+			cerrarModal('modal_CopiaPlantillaFiltros_IDocumentos');
 			SrvPlantillas.CopiarPlantilla(txt_hgi_Informe_Documentos, txt_hgi_Plantilla_Guid_IDocumentos, txt_hgi_Usuario_IDocumentos).then(function (result) {
 				LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + result.Usuario, 'btn btn-success', 'Aceptar');
 			});
@@ -320,11 +320,11 @@ app.controller('InformesDocumentosController', function InformesDocumentosContro
 					onValueChanged: function (data) {
 
 						if (data.value != undefined) {
-							var datos_item = data.component.option('selectedItem');							
+							var datos_item = data.component.option('selectedItem');
 							txt_hgi_Plantilla_Filtros_IDocumentos = datos_item.Plantilla;
 							txt_hgi_Plantilla_Guid_IDocumentos = datos_item.IdSeguridad;
 
-							CargarPlantillaFiltros(datos_item);
+							CargarPlantillaFiltros(datos_item, 'IDocumentos');
 						} else
 							txt_hgi_Plantilla_Filtros_IDocumentos = data.component.option('selectedItem');
 					}

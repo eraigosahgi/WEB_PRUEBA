@@ -370,7 +370,7 @@ app.controller('InformesPedidosController', function InfoFiltrosrmesPedidosContr
 							txt_hgi_Plantilla_Filtros_IPedidos = datos_item.Plantilla;
 							txt_hgi_Plantilla_Guid_IPedidos = datos_item.IdSeguridad;
 
-							CargarPlantillaFiltros(datos_item);
+							CargarPlantillaFiltros(datos_item, 'IPedidos');
 							CargarFiltrosPorInforme(datos_item);
 						} else
 							txt_hgi_Plantilla_Filtros_IPedidos = data.component.option('selectedItem');

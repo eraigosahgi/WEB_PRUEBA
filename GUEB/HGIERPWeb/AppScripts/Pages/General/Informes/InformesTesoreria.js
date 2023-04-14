@@ -353,7 +353,7 @@ app.controller('InformesTesoreriaController', function InformesTesoreriaControll
 							txt_hgi_Plantilla_Filtros_ITesoreria = datos_item.Plantilla;
 							txt_hgi_Plantilla_Guid_ITesoreria = datos_item.IdSeguridad;
 
-							CargarPlantillaFiltros(datos_item);
+							CargarPlantillaFiltros(datos_item, 'ITesoreria');
 							CargarFiltrosPorInforme(datos_item);
 						} else
 							txt_hgi_Plantilla_Filtros_ITesoreria = data.component.option('selectedItem');

@@ -331,7 +331,7 @@ app.controller('InformesCostosController', function InformesCostosController($sc
 							txt_hgi_Plantilla_Filtros_ICostos = datos_item.Plantilla;
 							txt_hgi_Plantilla_Guid_ICostos = datos_item.IdSeguridad;
 
-							CargarPlantillaFiltros(datos_item);
+							CargarPlantillaFiltros(datos_item, 'Icostos');
 							CargarFiltrosPorInforme(datos_item);
 						} else
 							txt_hgi_Plantilla_Filtros_ICostos = data.component.option('selectedItem');
