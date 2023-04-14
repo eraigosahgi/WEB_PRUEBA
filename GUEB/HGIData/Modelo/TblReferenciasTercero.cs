@@ -21,7 +21,7 @@ namespace HGIData.Modelo
         public string StrCodLic { get; set; }
         public string StrProducto { get; set; }
         public Nullable<System.DateTime> DatFechaF { get; set; }
-        public Nullable<int> IntDocumento { get; set; }
+        public int IntDocumento { get; set; }
         public string StrComentario { get; set; }
         public string StrEspecificaciones { get; set; }
         public int IntCantidad { get; set; }
@@ -32,6 +32,7 @@ namespace HGIData.Modelo
         public string StrVendedor { get; set; }
         public string IntVinculado { get; set; }
         public decimal IntValorContrato { get; set; }
+        public string StrVendedorExterno { get; set; }
     
         public virtual TblReferencias TblReferencias { get; set; }
         public virtual TblTerceros TblTerceros { get; set; }

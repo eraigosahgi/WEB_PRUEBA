@@ -76,5 +76,13 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntValor24 { get; set; }
         public Nullable<decimal> IntValor25 { get; set; }
         public Nullable<decimal> IntValor26 { get; set; }
+        public Nullable<decimal> IntValor27 { get; set; }
+        public Nullable<decimal> IntValor28 { get; set; }
+        public Nullable<decimal> IntValor29 { get; set; }
+        public Nullable<decimal> IntValor30 { get; set; }
+        public Nullable<decimal> IntValor31 { get; set; }
+        public Nullable<decimal> IntValor32 { get; set; }
+        public Nullable<decimal> IntValor33 { get; set; }
+        public Nullable<decimal> IntValor34 { get; set; }
     }
 }

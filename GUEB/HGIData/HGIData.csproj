@@ -606,6 +606,9 @@
     <Compile Include="Modelo\TblFisico.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\TblFisicoFecha.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TblFisicoInf.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
@@ -883,6 +886,9 @@
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParametrosContabilidadNom.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\TblParametrosContraseña.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblParametrosCorreo.cs">
@@ -1329,6 +1335,9 @@
     <Compile Include="Modelo\TblUsuariosCaja.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\TblUsuariosContraseñas.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TblUsuariosMesas.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
@@ -1357,6 +1366,9 @@
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblVendedores.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modelo\TblVendedoresCaja.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
     <Compile Include="Modelo\TblVendedoresTipo.cs">

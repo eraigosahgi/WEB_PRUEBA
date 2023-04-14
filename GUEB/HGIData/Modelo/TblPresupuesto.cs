@@ -35,9 +35,11 @@ namespace HGIData.Modelo
         public Nullable<decimal> IntValor12 { get; set; }
         public Nullable<decimal> IntValor13 { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrCuentaNiif { get; set; }
     
         public virtual TblCCosto TblCCosto { get; set; }
         public virtual TblEmpresas TblEmpresas { get; set; }
+        public virtual TblPlanContableNIIF TblPlanContableNIIF { get; set; }
         public virtual TblPlanContablePCGA TblPlanContablePCGA { get; set; }
         public virtual TblSubCCosto TblSubCCosto { get; set; }
         public virtual TblSucursales TblSucursales { get; set; }

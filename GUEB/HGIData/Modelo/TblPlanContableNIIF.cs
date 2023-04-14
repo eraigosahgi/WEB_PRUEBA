@@ -20,6 +20,7 @@ namespace HGIData.Modelo
             this.TblConDetalleDocumentos = new HashSet<TblConDetalleDocumentos>();
             this.TblDetalleDocumentosGastos = new HashSet<TblDetalleDocumentosGastos>();
             this.TblDetallePagos = new HashSet<TblDetallePagos>();
+            this.TblPresupuesto = new HashSet<TblPresupuesto>();
         }
     
         public short IntEmpresa { get; set; }
@@ -48,5 +49,7 @@ namespace HGIData.Modelo
         public virtual ICollection<TblDetalleDocumentosGastos> TblDetalleDocumentosGastos { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDetallePagos> TblDetallePagos { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblPresupuesto> TblPresupuesto { get; set; }
     }
 }

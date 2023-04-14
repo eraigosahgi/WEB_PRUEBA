@@ -137,6 +137,7 @@ namespace HGIData.Modelo
         public Nullable<System.Guid> IdSeguridadEnvio { get; set; }
         public short IntSincronizado { get; set; }
         public string StrMsjSincronizado { get; set; }
+        public string IntDependenciaAux { get; set; }
     
         public virtual TblBodegas TblBodegas { get; set; }
         public virtual TblCalendarioAdm TblCalendarioAdm { get; set; }

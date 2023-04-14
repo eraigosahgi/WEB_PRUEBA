@@ -27,6 +27,7 @@ namespace HGIData.Modelo
         public string StrFormato { get; set; }
         public string StrLineaAV { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public short IntEmpresa { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDetalleInformes> TblDetalleInformes { get; set; }

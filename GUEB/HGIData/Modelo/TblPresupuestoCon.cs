@@ -23,5 +23,6 @@ namespace HGIData.Modelo
         public string StrSubCCosto { get; set; }
         public Nullable<decimal> IntValor { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrCuentaNiif { get; set; }
     }
 }

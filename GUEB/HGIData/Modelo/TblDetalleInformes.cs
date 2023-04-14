@@ -30,6 +30,7 @@ namespace HGIData.Modelo
         public string StrFormato { get; set; }
         public string StrNotas { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public short IntEmpresa { get; set; }
     
         public virtual TblInformes TblInformes { get; set; }
     }

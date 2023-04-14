@@ -635,10 +635,19 @@ namespace HGIData.Modelo
         public short IntOperacionIncentivo { get; set; }
         public bool IntNotificaVendedorEcommerce { get; set; }
         public bool IntResumenCompraEcommerce { get; set; }
+        public bool BitAutoGuardarPos { get; set; }
+        public bool IntCreaMaestroPV { get; set; }
+        public bool IntCreaMaestroDoc { get; set; }
+        public bool IntSeguridadContraseñas { get; set; }
+        public string StrTerTipoIdDef { get; set; }
+        public string StrTerDireccionDef { get; set; }
+        public string StrTerTelefonoDef { get; set; }
+        public string StrTerCodPostalDef { get; set; }
     
         public virtual TblEmpresasCamposFormato TblEmpresasCamposFormato { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblFisico> TblFisico { get; set; }
+        public virtual TblParametrosContraseña TblParametrosContraseña { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblParametrosCorreo> TblParametrosCorreo { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

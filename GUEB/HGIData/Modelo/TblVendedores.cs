@@ -21,6 +21,7 @@ namespace HGIData.Modelo
             this.TblDocumentos = new HashSet<TblDocumentos>();
             this.TblOportunidadesEntradas = new HashSet<TblOportunidadesEntradas>();
             this.TblParametrosComisiones = new HashSet<TblParametrosComisiones>();
+            this.TblVendedoresCaja = new HashSet<TblVendedoresCaja>();
             this.TblVinculados = new HashSet<TblVinculados>();
         }
     
@@ -45,6 +46,8 @@ namespace HGIData.Modelo
         public virtual ICollection<TblOportunidadesEntradas> TblOportunidadesEntradas { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblParametrosComisiones> TblParametrosComisiones { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblVendedoresCaja> TblVendedoresCaja { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblVinculados> TblVinculados { get; set; }
     }
