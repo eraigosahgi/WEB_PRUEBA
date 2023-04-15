@@ -695,3 +695,5 @@ function EsCaracterEspecial(key) {
 	}
 	return false;
 }
+
+

@@ -1035,25 +1035,7 @@ namespace HGIWebApi.ApiControllers
 
                 HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
                 proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
-
-                // Validar estado bodega inactiva
-				Ctrl_Bodegas _bodega = new Ctrl_Bodegas(auth);
-				string bodega_defecto = transaccion.StrBodegaDef;
-				TblBodegas bodega = _bodega.Consultar(transaccion.StrBodegaDef);
-				if (bodega.IntEstado == 2)
-				{
-					bodega_defecto = "";
-				}
-
-                // Validar estado bodega D inactiva
-                Ctrl_Bodegas _bodegaD = new Ctrl_Bodegas(auth);
-                string bodegaD_defecto = transaccion.StrBodegaDDef;
-                TblBodegas bodegaD = _bodegaD.Consultar(transaccion.StrBodegaDDef);
-                if (bodegaD.IntEstado == 2)
-                {
-                    bodegaD_defecto = "";
-                }
-
+               
                 var resultado = new
                 {
                     //habilita la opcion en el encabezado para ingresar el codigo de la transaccion a usar - debe ser asi por defecto
@@ -1156,8 +1138,8 @@ namespace HGIWebApi.ApiControllers
                     defecto_tercero = transaccion.StrTerceroDef,
                     defecto_Clase = transaccion.StrClaseDef,
                     defecto_FPAnticipos = transaccion.StrFPAnticiposDef,
-                    defecto_bodega = bodega_defecto,
-                    defecto_bodega_d = bodegaD_defecto,
+                    defecto_bodega = transaccion.StrBodegaDef,
+                    defecto_bodega_d = transaccion.StrBodegaDDef,
                     defecto_centro_costo = transaccion.StrCCostoDef,
                     defecto_sub_centro_costo = transaccion.StrSubCCostoDef,
                     defecto_sucursales = transaccion.StrSucursalesDef,

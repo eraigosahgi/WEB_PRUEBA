@@ -13,846 +13,877 @@ using DevExtreme.AspNet.Mvc;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Data;
 using Newtonsoft.Json.Linq;
+using Newtonsoft.Json;
 
 namespace HGICtrlGeneral.Configuracion
 {
-    public class Ctrl_Transacciones : BaseObject<TblTransacciones>
-    {
-
-
-        #region Consultar
-
-        /// <summary>
-        /// Obtiene todos los datos
-        /// </summary>
-        /// <returns>objetos</returns>
-        public List<TblTransacciones> Consultar()
-        {
-            var datos = (from item in context.TblTransacciones
-                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                         // && !item.IntCausacion.Equals(3)
-                         select item).ToList();
-
-            return datos;
-        }
-
-        /// <summary>
-        /// Obtener lista transacciones
-        /// </summary>
-        /// <returns></returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
-        {
-            try
-            {
-                // Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
-                var internalFilter = new JArray(loadOptions.Filter);
-                JArray customFilter = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
-                JArray combinedFilter = new JArray();
-                if (loadOptions.Filter != null)
-                {
-                    combinedFilter.Add(internalFilter);
-                    combinedFilter.Add("and");
-                }
-                combinedFilter.Add(customFilter);
-                loadOptions.Filter = combinedFilter;
-
-                LoadResult resultado = new LoadResult();
-                context.Configuration.LazyLoadingEnabled = false;
-                try
-                {
-
-                    resultado = DataSourceLoader.Load(context.TblTransacciones, loadOptions);
-
-                    return resultado;
-                }
-                catch (Exception ex)
-                {
-                    throw new ApplicationException(ex.Message);
-                }
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
-
-        /// <summary>
-        /// Consulta todas las transacciones de tipo documentos
-        /// </summary>
-        /// <returns></returns>
-        public List<TblTransacciones> ConsultarDocumentos()
-        {
-            var datos = (from item in context.TblTransacciones
-                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                         && item.IntCausacion.Equals(1)
-                         select item).ToList();
-
-            return datos;
-        }
-
-        /// <summary>
-        /// Consulta todas las transacciones de tipo Pagos
-        /// </summary>
-        /// <returns></returns>
-        public List<TblTransacciones> ConsultarPagos()
-        {
-            var datos = (from item in context.TblTransacciones
-                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                         && !item.IntCausacion.Equals(1)
-                         select item).ToList();
-
-            return datos;
-        }
-
-        /// <summary>
-        /// Consulta todas las transacciones de tipo Causaciones
-        /// </summary>
-        /// <returns></returns>
-        public List<TblTransacciones> ConsultarCausaciones()
-        {
-            var datos = (from item in context.TblTransacciones
-                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                         && item.IntCausacion.Equals(3)
-                         select item).ToList();
-
-            return datos;
-        }
-
-        public List<TblTransacciones> ConsultarMaestro()
-        {
-            var datos = (from item in context.TblTransacciones
-                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                         select item).ToList();
-
-            return datos;
-        }
-
-        /// <summary>
-        /// Obtiene datos por código
-        /// </summary>
-        /// <param name="codigo">código</param>
-        /// <returns>objeto</returns>
-        public TblTransacciones Consultar(string codigo)
-        {
-            if (string.IsNullOrEmpty(codigo))
-                throw new ApplicationException("No se encontró el código.");
-
-            var datos = (from item in context.TblTransacciones
-                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                            && item.IntIdTransaccion.Equals(codigo)
-                         select item).FirstOrDefault();
-
-            return datos;
-        }
-
-
-        /// <summary>
-        /// Obtiene la transacción según el comprobante
-        /// </summary>
-        /// <param name="codigo">código</param>
-        /// <returns>objeto</returns>
-        public TblTransacciones ConsultarPorComprobante(string codigo_comprobante)
-        {
-            if (string.IsNullOrEmpty(codigo_comprobante))
-                throw new ApplicationException("No se encontró el código del comprobante.");
-
-            var datos = (from item in context.TblTransacciones
-                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                            && item.StrComprobante.Equals(codigo_comprobante)
-                         select item).FirstOrDefault();
-
-            return datos;
-        }
-
-        /// <summary>
-        /// Obtiene la transacción según el comprobante
-        /// </summary>
-        /// <param name="codigo">código</param>
-        /// <returns>objeto</returns>
-        public string ConsultarTransaccionPorComprobante(string codigo_comprobante)
-        {
-            if (string.IsNullOrEmpty(codigo_comprobante))
-                throw new ApplicationException("No se encontró el código del comprobante.");
-
-            var datos = (from item in context.TblTransacciones
-                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                            && item.StrComprobante.Equals(codigo_comprobante)
-                         select item).FirstOrDefault();
-
-            if (datos != null)
-            {
-                return datos.IntIdTransaccion;
-            }
-            else
-            {
-                return "";
-            }
-        }
-
-
-
-        #endregion
-
-        #region Constructores 
-
-        public Ctrl_Transacciones(ModeloAutenticacion autenticacion) : base(autenticacion) { }
-
-        #endregion
-
-        #region Insertar
-        /// <summary>
-        /// Crear
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblTransacciones Insertar(TblTransacciones objeto)
-        {
-            TblTransacciones objeto_retorno = null;
-
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
-
-                objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-
-                objeto = Convertir(objeto);
-
-                objeto_retorno = this.Add(objeto);
-            }
-            catch (Exception e)
-            {
-
-
-                if (e.InnerException.InnerException.Message.Contains("PK_TblRetRegimen"))
-                {
-                    throw new ApplicationException("Impuesto duplicado");
-                }
-                else
-                {
-                    string mensaje_adicional = string.Empty;
-
-                    if (objeto != null)
-                        mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdTransaccion);
-
-                    ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-                }
-            }
-
-            return objeto_retorno;
-        }
-
-        #endregion
-
-        #region Actualizar
-        public TblTransacciones Actualizar(TblTransacciones objeto)
-        {
-            TblTransacciones objeto_retorno = null;
-
-
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
-
-                objeto_retorno = Consultar(objeto.IntIdTransaccion);
-                if (objeto_retorno == null)
-                    throw new ApplicationException("Registro No encontrado.");
-
-                objeto = Convertir(objeto);
-
-                #region Validar_Happgi_Plus
-
-                //Si la edición es mayor a 1 entonces podemos actualizar ese campo, de lo contrario
-                //es mejor dejar el campo con su valor por defecto ya que la vista enviaria un null o undefined
-                if (autenticacion.App_Edicion_Codigo >= 1)
-                {
-                    //General
-                    objeto_retorno.IntPuntoVenta = objeto.IntPuntoVenta;
-                    objeto_retorno.IntPrecioUnitario = objeto.IntPrecioUnitario;
-                    objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
-                    objeto_retorno.IntCausacion = objeto.IntCausacion;
-                    objeto_retorno.IntContFecha = objeto.IntContFecha;
-                    objeto_retorno.IntBloqueoFecha = objeto.IntBloqueoFecha;
-                    objeto_retorno.IntValidaDocRef = objeto.IntValidaDocRef;
-                    objeto_retorno.IntImpresionLote = objeto.IntImpresionLote;
-
-                    //Documentos
-                    objeto_retorno.IntManSucursal = objeto.IntManSucursal;
-                    objeto_retorno.IntManCCosto = objeto.IntManCCosto;
-                    objeto_retorno.IntManSubCCosto = objeto.IntManSubCCosto;
-                    objeto_retorno.IntManClase = objeto.IntManClase;
-                    objeto_retorno.IntVendedor = objeto.IntVendedor;
-                    objeto_retorno.IntVendedorUsuario = objeto.IntVendedorUsuario;
-                    objeto_retorno.IntBodega = objeto.IntBodega;
-                    objeto_retorno.IntActualizaIvaIncluido = objeto.IntActualizaIvaIncluido;
-                    objeto_retorno.IntMuestraExistencias = objeto.IntMuestraExistencias;
-                    objeto_retorno.IntBodegaDestino = objeto.IntBodegaDestino;
-
-                    objeto_retorno.IntSucursalDet = objeto.IntSucursalDet;
-                    objeto_retorno.IntCCostoDet = objeto.IntCCostoDet;
-                    objeto_retorno.IntSubCCostoDet = objeto.IntSubCCostoDet;
-                    objeto_retorno.IntTotalesManual = objeto.IntTotalesManual;
-
-                    //-- Tributarios
-                    objeto_retorno.IntFormatoFecha = objeto.IntFormatoFecha;
-                    //objeto_retorno.IntActualizaConsecutivo = objeto.IntActualizaConsecutivo;
-                    objeto_retorno.IntObservacionTercero = objeto.IntObservacionTercero;
-
-                    //Cartera
-
-                    objeto_retorno.IntCxC = objeto.IntCxC;
-                    objeto_retorno.IntCxP = objeto.IntCxP;
-                    objeto_retorno.IntCapCartera = objeto.IntCapCartera;
-                    objeto_retorno.IntDefaultCartera = objeto.IntDefaultCartera;
-                    objeto_retorno.IntSoloNeto = objeto.IntSoloNeto;
-                    objeto_retorno.IntCargarF8 = objeto.IntCargarF8;
-
-
-                    //-- reglas
-
-                    objeto_retorno.IntCantidadUno = objeto.IntCantidadUno;
-                    objeto_retorno.IntCantidadMinima = objeto.IntCantidadMinima;
-
-
-                    //-- descuentos
-
-                    //objeto_retorno.IntDescuentoFin = objeto.IntDescuentoFin;
-                    //objeto_retorno.IntDescuentoFinProd = objeto.IntDescuentoFinProd;
-
-
-                    //Inventarios
-                    objeto_retorno.IntIncrementaSerie = objeto.IntIncrementaSerie;
-                    objeto_retorno.IntTipoTransaccion = objeto.IntTipoTransaccion;
-                    objeto_retorno.IntTipoCosteo = objeto.IntTipoCosteo;
-                    objeto_retorno.IntControlExistencias = objeto.IntControlExistencias;
-                    objeto_retorno.IntValidaCantidad = objeto.IntValidaCantidad;
-                    objeto_retorno.IntRegrabaDoc = objeto.IntRegrabaDoc;
-
-                    objeto_retorno.IntPermiteAjuste = objeto.IntPermiteAjuste;
-                    //-- costo
-                    objeto_retorno.IntMuestraCosto = objeto.IntMuestraCosto;
-                    objeto_retorno.IntCapturaCosto = objeto.IntCapturaCosto;
-                    objeto_retorno.IntValidaCosto = objeto.IntValidaCosto;
-
-                    // Pedidos
-
-                    objeto_retorno.IntPedido = objeto.IntPedido;
-                    objeto_retorno.IntTransaccionPedido = objeto.IntTransaccionPedido;
-                    objeto_retorno.IntTipoPedido = objeto.IntTipoPedido;
-                    objeto_retorno.IntGestionPedidos = objeto.IntGestionPedidos;
-                    objeto_retorno.IntGenDocumento = objeto.IntGenDocumento;
-                    objeto_retorno.IntBodegaAux = objeto.IntBodegaAux;
-                    objeto_retorno.IntDocumentoAuxTerceroAux = objeto.IntDocumentoAuxTerceroAux;
-                    objeto_retorno.IntGenDocumentoCar = objeto.IntGenDocumentoCar;
-                    objeto_retorno.IntTransaccionGenDocumento = objeto.IntTransaccionGenDocumento;
-                    objeto_retorno.IntPorcentajeGen = objeto.IntPorcentajeGen;
-
-
-                    /// Dian
-
-                    objeto_retorno.IntControlRangos = objeto.IntControlRangos;
-                    objeto_retorno.IntManejaAnexos = objeto.IntManejaAnexos;
-                    objeto_retorno.IntEmailDependencia = objeto.IntEmailDependencia;
-                    objeto_retorno.IntMandatario = objeto.IntMandatario;
-                    objeto_retorno.IntAgrupaDetalle = objeto.IntAgrupaDetalle;
-
-                    //-- Doc Ref XML
-
-                    objeto_retorno.IntReceiptDocument = objeto.IntReceiptDocument;
-                    objeto_retorno.IntAdditionalReference = objeto.IntAdditionalReference;
-                    objeto_retorno.IntFechaAdditionalReference = objeto.IntFechaAdditionalReference;
-
-
-                    // Parámetros
-
-
-                    objeto_retorno.IntFechas = objeto.IntFechas;
-                    objeto_retorno.StrFecha1 = objeto.StrFecha1;
-                    objeto_retorno.StrFecha2 = objeto.StrFecha2;
-                    objeto_retorno.StrFecha3 = objeto.StrFecha3;
-                    objeto_retorno.StrFecha4 = objeto.StrFecha4;
-
-
-                    //pagos
-
-                    objeto_retorno.IntTipoPago = objeto.IntTipoPago;
-                    objeto_retorno.IntNit = objeto.IntNit;
-                    objeto_retorno.IntTercero2Detalle = objeto.IntTercero2Detalle;
-                    objeto_retorno.IntCuenta = objeto.IntCuenta;
-                    objeto_retorno.IntBase = objeto.IntBase;
-                    objeto_retorno.IntBeneficiario = objeto.IntBeneficiario;
-                    objeto_retorno.IntDetalle = objeto.IntDetalle;
-                    objeto_retorno.IntMuestraCxcYCxp = objeto.IntMuestraCxcYCxp;
-                    objeto_retorno.IntComision = objeto.IntComision;
-                    objeto_retorno.IntAccion = objeto.IntAccion;
-                    objeto_retorno.IntRevCartera = objeto.IntRevCartera;
-                    objeto_retorno.StrConceptoPago = objeto.StrConceptoPago;
-                    objeto_retorno.IntOrigenConceptoPago = objeto.IntOrigenConceptoPago;
-                    objeto_retorno.IntDocRefF9 = objeto.IntDocRefF9;
-
-
-                    //Defecto
-                    objeto_retorno.StrTerceroDef = objeto.StrTerceroDef;
-                    objeto_retorno.StrFPAnticiposDef = objeto.StrFPAnticiposDef;
-                    objeto_retorno.StrBodegaDef = objeto.StrBodegaDef;
-                    objeto_retorno.StrSucursalesDef = objeto.StrSucursalesDef;
-                    objeto_retorno.StrCCostoDef = objeto.StrCCostoDef;
-                    objeto_retorno.StrSubCCostoDef = objeto.StrSubCCostoDef;
-                    objeto_retorno.StrTransaccionDef = objeto.StrTransaccionDef;
-                    objeto_retorno.StrFormaDePagoDef = objeto.StrFormaDePagoDef;
-                    objeto_retorno.StrConceptoDocAdicionalDef = objeto.StrConceptoDocAdicionalDef;
-                    objeto_retorno.StrBodegaDDef = objeto.StrBodegaDDef;
-
-                }
-                #endregion
-
-                #region General
-
-                objeto_retorno.IntManConsecutivo = objeto.IntManConsecutivo;
-
-                objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
-
-                objeto_retorno.IntIdTransaccion = objeto.IntIdTransaccion;
-                objeto_retorno.StrDescripcion = objeto.StrDescripcion;
-                objeto_retorno.IntCuadre = objeto.IntCuadre;
-                objeto_retorno.IntOperacionDoc = objeto.IntOperacionDoc;
-                objeto_retorno.IntTipoDocumentoElectronico = objeto.IntTipoDocumentoElectronico;
-                objeto_retorno.IntEstado = objeto.IntEstado;
-
-                objeto_retorno.IntVisible = objeto.IntVisible;
+	public class Ctrl_Transacciones : BaseObject<TblTransacciones>
+	{
+
+
+		#region Consultar
+
+		/// <summary>
+		/// Obtiene todos los datos
+		/// </summary>
+		/// <returns>objetos</returns>
+		public List<TblTransacciones> Consultar()
+		{
+			var datos = (from item in context.TblTransacciones
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 // && !item.IntCausacion.Equals(3)
+						 select item).ToList();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Obtener lista transacciones
+		/// </summary>
+		/// <returns></returns>
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				// Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
+				var internalFilter = new JArray(loadOptions.Filter);
+				JArray customFilter = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
+				JArray combinedFilter = new JArray();
+				if (loadOptions.Filter != null)
+				{
+					combinedFilter.Add(internalFilter);
+					combinedFilter.Add("and");
+				}
+				combinedFilter.Add(customFilter);
+				loadOptions.Filter = combinedFilter;
+
+				LoadResult resultado = new LoadResult();
+				context.Configuration.LazyLoadingEnabled = false;
+				try
+				{
+
+					resultado = DataSourceLoader.Load(context.TblTransacciones, loadOptions);
+
+					return resultado;
+				}
+				catch (Exception ex)
+				{
+					throw new ApplicationException(ex.Message);
+				}
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Consulta todas las transacciones de tipo documentos
+		/// </summary>
+		/// <returns></returns>
+		public List<TblTransacciones> ConsultarDocumentos()
+		{
+			var datos = (from item in context.TblTransacciones
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 && item.IntCausacion.Equals(1)
+						 select item).ToList();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Consulta todas las transacciones de tipo Pagos
+		/// </summary>
+		/// <returns></returns>
+		public List<TblTransacciones> ConsultarPagos()
+		{
+			var datos = (from item in context.TblTransacciones
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 && !item.IntCausacion.Equals(1)
+						 select item).ToList();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Consulta todas las transacciones de tipo Causaciones
+		/// </summary>
+		/// <returns></returns>
+		public List<TblTransacciones> ConsultarCausaciones()
+		{
+			var datos = (from item in context.TblTransacciones
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 && item.IntCausacion.Equals(3)
+						 select item).ToList();
+
+			return datos;
+		}
+
+		public List<TblTransacciones> ConsultarMaestro()
+		{
+			var datos = (from item in context.TblTransacciones
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 select item).ToList();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Obtiene datos por código
+		/// </summary>
+		/// <param name="codigo">código</param>
+		/// <returns>objeto</returns>
+		public TblTransacciones Consultar(string codigo)
+		{
+			if (string.IsNullOrEmpty(codigo))
+				throw new ApplicationException("No se encontró el código.");
+
+			var datos = (from item in context.TblTransacciones
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							&& item.IntIdTransaccion.Equals(codigo)
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
+
+		/// <summary>
+		/// Obtiene la transacción según el comprobante
+		/// </summary>
+		/// <param name="codigo">código</param>
+		/// <returns>objeto</returns>
+		public TblTransacciones ConsultarPorComprobante(string codigo_comprobante)
+		{
+			if (string.IsNullOrEmpty(codigo_comprobante))
+				throw new ApplicationException("No se encontró el código del comprobante.");
+
+			var datos = (from item in context.TblTransacciones
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							&& item.StrComprobante.Equals(codigo_comprobante)
+						 select item).FirstOrDefault();
+
+			return datos;
+		}
+
+		/// <summary>
+		/// Obtiene la transacción según el comprobante
+		/// </summary>
+		/// <param name="codigo">código</param>
+		/// <returns>objeto</returns>
+		public string ConsultarTransaccionPorComprobante(string codigo_comprobante)
+		{
+			if (string.IsNullOrEmpty(codigo_comprobante))
+				throw new ApplicationException("No se encontró el código del comprobante.");
+
+			var datos = (from item in context.TblTransacciones
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							&& item.StrComprobante.Equals(codigo_comprobante)
+						 select item).FirstOrDefault();
+
+			if (datos != null)
+			{
+				return datos.IntIdTransaccion;
+			}
+			else
+			{
+				return "";
+			}
+		}
+
+		/// <summary>
+		/// Consulta si la bodega que se esta inactivando, tiene bodegas por defecto.
+		/// </summary>
+		/// <param name="bodega">bodega</param>
+		/// <returns>Json con codigo y descripcion de las transaccion</returns>
+		public string ConsultarBodegasDefecto(string bodega)
+		{
+			if (string.IsNullOrEmpty(bodega))
+				throw new ApplicationException("No se encontró el código de la bodega.");
+
+			var datos = (from item in context.TblTransacciones
+						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+							&& (item.StrBodegaDef.Equals(bodega) || item.StrBodegaDDef.Equals(bodega))
+						 select item).ToList();
+
+			if (datos.Count > 0)
+			{
+				string resultado = string.Empty;
+				foreach (var item in datos)
+				{
+					resultado += string.Format(" Codigo: {0} - Descripcion: {1} <br>", item.IntIdTransaccion, item.StrDescripcion);
+				}
+				return string.Format("No se puede inactivar esta Bodega ya que esta por defecto en las siguientes Transacciones <br> {0}", resultado);
+
+			}
+			else
+			{
+				return "";
+			}
+		}
+
+
+		#endregion
+
+		#region Constructores 
+
+		public Ctrl_Transacciones(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+
+		#endregion
+
+		#region Insertar
+		/// <summary>
+		/// Crear
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblTransacciones Insertar(TblTransacciones objeto)
+		{
+			TblTransacciones objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+
+				objeto = Convertir(objeto);
+
+				objeto_retorno = this.Add(objeto);
+			}
+			catch (Exception e)
+			{
+
+
+				if (e.InnerException.InnerException.Message.Contains("PK_TblRetRegimen"))
+				{
+					throw new ApplicationException("Impuesto duplicado");
+				}
+				else
+				{
+					string mensaje_adicional = string.Empty;
+
+					if (objeto != null)
+						mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdTransaccion);
+
+					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+				}
+			}
+
+			return objeto_retorno;
+		}
+
+		#endregion
+
+		#region Actualizar
+		public TblTransacciones Actualizar(TblTransacciones objeto)
+		{
+			TblTransacciones objeto_retorno = null;
+
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto_retorno = Consultar(objeto.IntIdTransaccion);
+				if (objeto_retorno == null)
+					throw new ApplicationException("Registro No encontrado.");
+
+				objeto = Convertir(objeto);
+
+				#region Validar_Happgi_Plus
+
+				//Si la edición es mayor a 1 entonces podemos actualizar ese campo, de lo contrario
+				//es mejor dejar el campo con su valor por defecto ya que la vista enviaria un null o undefined
+				if (autenticacion.App_Edicion_Codigo >= 1)
+				{
+					//General
+					objeto_retorno.IntPuntoVenta = objeto.IntPuntoVenta;
+					objeto_retorno.IntPrecioUnitario = objeto.IntPrecioUnitario;
+					objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
+					objeto_retorno.IntCausacion = objeto.IntCausacion;
+					objeto_retorno.IntContFecha = objeto.IntContFecha;
+					objeto_retorno.IntBloqueoFecha = objeto.IntBloqueoFecha;
+					objeto_retorno.IntValidaDocRef = objeto.IntValidaDocRef;
+					objeto_retorno.IntImpresionLote = objeto.IntImpresionLote;
+
+					//Documentos
+					objeto_retorno.IntManSucursal = objeto.IntManSucursal;
+					objeto_retorno.IntManCCosto = objeto.IntManCCosto;
+					objeto_retorno.IntManSubCCosto = objeto.IntManSubCCosto;
+					objeto_retorno.IntManClase = objeto.IntManClase;
+					objeto_retorno.IntVendedor = objeto.IntVendedor;
+					objeto_retorno.IntVendedorUsuario = objeto.IntVendedorUsuario;
+					objeto_retorno.IntBodega = objeto.IntBodega;
+					objeto_retorno.IntActualizaIvaIncluido = objeto.IntActualizaIvaIncluido;
+					objeto_retorno.IntMuestraExistencias = objeto.IntMuestraExistencias;
+					objeto_retorno.IntBodegaDestino = objeto.IntBodegaDestino;
+
+					objeto_retorno.IntSucursalDet = objeto.IntSucursalDet;
+					objeto_retorno.IntCCostoDet = objeto.IntCCostoDet;
+					objeto_retorno.IntSubCCostoDet = objeto.IntSubCCostoDet;
+					objeto_retorno.IntTotalesManual = objeto.IntTotalesManual;
+
+					//-- Tributarios
+					objeto_retorno.IntFormatoFecha = objeto.IntFormatoFecha;
+					//objeto_retorno.IntActualizaConsecutivo = objeto.IntActualizaConsecutivo;
+					objeto_retorno.IntObservacionTercero = objeto.IntObservacionTercero;
+
+					//Cartera
+
+					objeto_retorno.IntCxC = objeto.IntCxC;
+					objeto_retorno.IntCxP = objeto.IntCxP;
+					objeto_retorno.IntCapCartera = objeto.IntCapCartera;
+					objeto_retorno.IntDefaultCartera = objeto.IntDefaultCartera;
+					objeto_retorno.IntSoloNeto = objeto.IntSoloNeto;
+					objeto_retorno.IntCargarF8 = objeto.IntCargarF8;
+
+
+					//-- reglas
+
+					objeto_retorno.IntCantidadUno = objeto.IntCantidadUno;
+					objeto_retorno.IntCantidadMinima = objeto.IntCantidadMinima;
+
+
+					//-- descuentos
+
+					//objeto_retorno.IntDescuentoFin = objeto.IntDescuentoFin;
+					//objeto_retorno.IntDescuentoFinProd = objeto.IntDescuentoFinProd;
+
+
+					//Inventarios
+					objeto_retorno.IntIncrementaSerie = objeto.IntIncrementaSerie;
+					objeto_retorno.IntTipoTransaccion = objeto.IntTipoTransaccion;
+					objeto_retorno.IntTipoCosteo = objeto.IntTipoCosteo;
+					objeto_retorno.IntControlExistencias = objeto.IntControlExistencias;
+					objeto_retorno.IntValidaCantidad = objeto.IntValidaCantidad;
+					objeto_retorno.IntRegrabaDoc = objeto.IntRegrabaDoc;
+
+					objeto_retorno.IntPermiteAjuste = objeto.IntPermiteAjuste;
+					//-- costo
+					objeto_retorno.IntMuestraCosto = objeto.IntMuestraCosto;
+					objeto_retorno.IntCapturaCosto = objeto.IntCapturaCosto;
+					objeto_retorno.IntValidaCosto = objeto.IntValidaCosto;
+
+					// Pedidos
+
+					objeto_retorno.IntPedido = objeto.IntPedido;
+					objeto_retorno.IntTransaccionPedido = objeto.IntTransaccionPedido;
+					objeto_retorno.IntTipoPedido = objeto.IntTipoPedido;
+					objeto_retorno.IntGestionPedidos = objeto.IntGestionPedidos;
+					objeto_retorno.IntGenDocumento = objeto.IntGenDocumento;
+					objeto_retorno.IntBodegaAux = objeto.IntBodegaAux;
+					objeto_retorno.IntDocumentoAuxTerceroAux = objeto.IntDocumentoAuxTerceroAux;
+					objeto_retorno.IntGenDocumentoCar = objeto.IntGenDocumentoCar;
+					objeto_retorno.IntTransaccionGenDocumento = objeto.IntTransaccionGenDocumento;
+					objeto_retorno.IntPorcentajeGen = objeto.IntPorcentajeGen;
+
+
+					/// Dian
+
+					objeto_retorno.IntControlRangos = objeto.IntControlRangos;
+					objeto_retorno.IntManejaAnexos = objeto.IntManejaAnexos;
+					objeto_retorno.IntEmailDependencia = objeto.IntEmailDependencia;
+					objeto_retorno.IntMandatario = objeto.IntMandatario;
+					objeto_retorno.IntAgrupaDetalle = objeto.IntAgrupaDetalle;
+
+					//-- Doc Ref XML
+
+					objeto_retorno.IntReceiptDocument = objeto.IntReceiptDocument;
+					objeto_retorno.IntAdditionalReference = objeto.IntAdditionalReference;
+					objeto_retorno.IntFechaAdditionalReference = objeto.IntFechaAdditionalReference;
+
+
+					// Parámetros
+
+
+					objeto_retorno.IntFechas = objeto.IntFechas;
+					objeto_retorno.StrFecha1 = objeto.StrFecha1;
+					objeto_retorno.StrFecha2 = objeto.StrFecha2;
+					objeto_retorno.StrFecha3 = objeto.StrFecha3;
+					objeto_retorno.StrFecha4 = objeto.StrFecha4;
+
+
+					//pagos
+
+					objeto_retorno.IntTipoPago = objeto.IntTipoPago;
+					objeto_retorno.IntNit = objeto.IntNit;
+					objeto_retorno.IntTercero2Detalle = objeto.IntTercero2Detalle;
+					objeto_retorno.IntCuenta = objeto.IntCuenta;
+					objeto_retorno.IntBase = objeto.IntBase;
+					objeto_retorno.IntBeneficiario = objeto.IntBeneficiario;
+					objeto_retorno.IntDetalle = objeto.IntDetalle;
+					objeto_retorno.IntMuestraCxcYCxp = objeto.IntMuestraCxcYCxp;
+					objeto_retorno.IntComision = objeto.IntComision;
+					objeto_retorno.IntAccion = objeto.IntAccion;
+					objeto_retorno.IntRevCartera = objeto.IntRevCartera;
+					objeto_retorno.StrConceptoPago = objeto.StrConceptoPago;
+					objeto_retorno.IntOrigenConceptoPago = objeto.IntOrigenConceptoPago;
+					objeto_retorno.IntDocRefF9 = objeto.IntDocRefF9;
+
+
+					//Defecto
+					objeto_retorno.StrTerceroDef = objeto.StrTerceroDef;
+					objeto_retorno.StrFPAnticiposDef = objeto.StrFPAnticiposDef;
+					objeto_retorno.StrBodegaDef = objeto.StrBodegaDef;
+					objeto_retorno.StrSucursalesDef = objeto.StrSucursalesDef;
+					objeto_retorno.StrCCostoDef = objeto.StrCCostoDef;
+					objeto_retorno.StrSubCCostoDef = objeto.StrSubCCostoDef;
+					objeto_retorno.StrTransaccionDef = objeto.StrTransaccionDef;
+					objeto_retorno.StrFormaDePagoDef = objeto.StrFormaDePagoDef;
+					objeto_retorno.StrConceptoDocAdicionalDef = objeto.StrConceptoDocAdicionalDef;
+					objeto_retorno.StrBodegaDDef = objeto.StrBodegaDDef;
+
+				}
+				#endregion
+
+				#region General
+
+				objeto_retorno.IntManConsecutivo = objeto.IntManConsecutivo;
+
+				objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
+
+				objeto_retorno.IntIdTransaccion = objeto.IntIdTransaccion;
+				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+				objeto_retorno.IntCuadre = objeto.IntCuadre;
+				objeto_retorno.IntOperacionDoc = objeto.IntOperacionDoc;
+				objeto_retorno.IntTipoDocumentoElectronico = objeto.IntTipoDocumentoElectronico;
+				objeto_retorno.IntEstado = objeto.IntEstado;
+
+				objeto_retorno.IntVisible = objeto.IntVisible;
 				objeto_retorno.IntControlUVT = objeto.IntControlUVT;
 
 				#endregion
 
 				#region Documentos
 				objeto_retorno.IntDctoRef = objeto.IntDctoRef;
-                objeto_retorno.IntManMoneda = objeto.IntManMoneda;
-                objeto_retorno.IntConceptoDocAdicional = objeto.IntConceptoDocAdicional;
-                objeto_retorno.IntForPagoDIAN = objeto.IntForPagoDIAN;
-                objeto_retorno.IntGratis = objeto.IntGratis;
+				objeto_retorno.IntManMoneda = objeto.IntManMoneda;
+				objeto_retorno.IntConceptoDocAdicional = objeto.IntConceptoDocAdicional;
+				objeto_retorno.IntForPagoDIAN = objeto.IntForPagoDIAN;
+				objeto_retorno.IntGratis = objeto.IntGratis;
 
-                objeto_retorno.IntIvaIncluido = objeto.IntIvaIncluido;
-                objeto_retorno.IntManImpuesto1 = objeto.IntManImpuesto1;
+				objeto_retorno.IntIvaIncluido = objeto.IntIvaIncluido;
+				objeto_retorno.IntManImpuesto1 = objeto.IntManImpuesto1;
 
-                objeto_retorno.IntIva = objeto.IntIva;
-                objeto_retorno.IntFactura = objeto.IntFactura;
-                objeto_retorno.IntDecimalesDet = objeto.IntDecimalesDet;
-                objeto_retorno.IntDecimalesCartera = objeto.IntDecimalesCartera;
-                objeto_retorno.IntDecimalesTotales = objeto.IntDecimalesTotales;
-                objeto_retorno.IntPlazoDoc = objeto.IntPlazoDoc;
-                objeto_retorno.IntUtilidad = objeto.IntUtilidad;
-                objeto_retorno.StrObservaciones = objeto.StrObservaciones;
+				objeto_retorno.IntIva = objeto.IntIva;
+				objeto_retorno.IntFactura = objeto.IntFactura;
+				objeto_retorno.IntDecimalesDet = objeto.IntDecimalesDet;
+				objeto_retorno.IntDecimalesCartera = objeto.IntDecimalesCartera;
+				objeto_retorno.IntDecimalesTotales = objeto.IntDecimalesTotales;
+				objeto_retorno.IntPlazoDoc = objeto.IntPlazoDoc;
+				objeto_retorno.IntUtilidad = objeto.IntUtilidad;
+				objeto_retorno.StrObservaciones = objeto.StrObservaciones;
 
-                objeto_retorno.IntDescuento = objeto.IntDescuento;
-                objeto_retorno.IntCapPorDescuento = objeto.IntCapPorDescuento;
-                objeto_retorno.IntCapturaDescuento = objeto.IntCapturaDescuento;
-                #endregion
+				objeto_retorno.IntDescuento = objeto.IntDescuento;
+				objeto_retorno.IntCapPorDescuento = objeto.IntCapPorDescuento;
+				objeto_retorno.IntCapturaDescuento = objeto.IntCapturaDescuento;
+				#endregion
 
-                #region Inventarios
-                objeto_retorno.StrFactorTexto = (!string.IsNullOrWhiteSpace(objeto.StrFactorTexto)) ? objeto.StrFactorTexto : "Factor";
-                #endregion
+				#region Inventarios
+				objeto_retorno.StrFactorTexto = (!string.IsNullOrWhiteSpace(objeto.StrFactorTexto)) ? objeto.StrFactorTexto : "Factor";
+				#endregion
 
-                #region Dian
-                objeto_retorno.StrNumResolucion = objeto.StrNumResolucion;
-                objeto_retorno.StrPrefijo = objeto.StrPrefijo;
-                objeto_retorno.DatFechaIniResol = objeto.DatFechaIniResol;
-                objeto_retorno.DatFechaResol = objeto.DatFechaResol;
-                objeto_retorno.DatFechaAprob = objeto.DatFechaAprob;
-                objeto_retorno.IntDocI = objeto.IntDocI;
-                objeto_retorno.IntDocF = objeto.IntDocF;
-                objeto_retorno.StrClaveTecnicaDIAN = objeto.StrClaveTecnicaDIAN;
-                objeto_retorno.IntAvisoRango = objeto.IntAvisoRango;
-                objeto_retorno.IntAvisoRangoDias = objeto.IntAvisoRangoDias;
-                objeto_retorno.IntEstadoFacturaE = objeto.IntEstadoFacturaE;
-                objeto_retorno.StrIdSetDian = objeto.StrIdSetDian;
-                objeto_retorno.InDespatchReference = objeto.InDespatchReference;
-                objeto_retorno.StrResolucion = objeto.StrResolucion;
-                objeto_retorno.IntDocRefDian = objeto.IntDocRefDian;
-                #endregion
+				#region Dian
+				objeto_retorno.StrNumResolucion = objeto.StrNumResolucion;
+				objeto_retorno.StrPrefijo = objeto.StrPrefijo;
+				objeto_retorno.DatFechaIniResol = objeto.DatFechaIniResol;
+				objeto_retorno.DatFechaResol = objeto.DatFechaResol;
+				objeto_retorno.DatFechaAprob = objeto.DatFechaAprob;
+				objeto_retorno.IntDocI = objeto.IntDocI;
+				objeto_retorno.IntDocF = objeto.IntDocF;
+				objeto_retorno.StrClaveTecnicaDIAN = objeto.StrClaveTecnicaDIAN;
+				objeto_retorno.IntAvisoRango = objeto.IntAvisoRango;
+				objeto_retorno.IntAvisoRangoDias = objeto.IntAvisoRangoDias;
+				objeto_retorno.IntEstadoFacturaE = objeto.IntEstadoFacturaE;
+				objeto_retorno.StrIdSetDian = objeto.StrIdSetDian;
+				objeto_retorno.InDespatchReference = objeto.InDespatchReference;
+				objeto_retorno.StrResolucion = objeto.StrResolucion;
+				objeto_retorno.IntDocRefDian = objeto.IntDocRefDian;
+				#endregion
 
-                #region Parametros
-                objeto_retorno.IntManReferencia1 = objeto.IntManReferencia1;
-                objeto_retorno.StrTextoReferencia1 = objeto.StrTextoReferencia1;
-                objeto_retorno.IntAlfaRef1 = objeto.IntAlfaRef1;
-                #endregion
+				#region Parametros
+				objeto_retorno.IntManReferencia1 = objeto.IntManReferencia1;
+				objeto_retorno.StrTextoReferencia1 = objeto.StrTextoReferencia1;
+				objeto_retorno.IntAlfaRef1 = objeto.IntAlfaRef1;
+				#endregion
 
-                #region Impuestos
-                objeto_retorno.IntBaseReteFteXTercero = objeto.IntBaseReteFteXTercero;
-                objeto_retorno.IntBaseReteIvaXTercero = objeto.IntBaseReteIvaXTercero;
-                objeto_retorno.IntBaseReteCreeAIU = objeto.IntBaseReteCreeAIU;
-                #endregion
+				#region Impuestos
+				objeto_retorno.IntBaseReteFteXTercero = objeto.IntBaseReteFteXTercero;
+				objeto_retorno.IntBaseReteIvaXTercero = objeto.IntBaseReteIvaXTercero;
+				objeto_retorno.IntBaseReteCreeAIU = objeto.IntBaseReteCreeAIU;
+				#endregion
 
-                #region Defecto
-                objeto_retorno.StrConceptoDocAdicionalDef = objeto.StrConceptoDocAdicionalDef;
-                #endregion
-
-
-                objeto_retorno = this.Edit(objeto_retorno);
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
-
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdTransaccion);
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
-
-            return objeto_retorno;
-        }
-        #endregion
-
-        #region Eliminar
-        /// <summary>
-        /// Eliminar
-        /// </summary>
-        /// <param name="objeto">datos del objeto</param>
-        /// <returns>objeto</returns>
-        public TblTransacciones Eliminar(TblTransacciones objeto)
-        {
-            TblTransacciones objeto_retorno = null;
-
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
-
-                this.Delete(objeto);
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
-
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdTransaccion);
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
-
-            return objeto_retorno;
-        }
-        #endregion
-
-        #region Convertir
-        public TblTransacciones Convertir(TblTransacciones objeto)
-        {
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
-
-                if (autenticacion.App_Edicion_Codigo >= 1)
-                {
-                    //General
-                    //objeto.IntPuntoVenta = 0;
-                    objeto.IntPagoF3 = 0;
-                    objeto.IntControlPeriodo = 0;
-                    //objeto.IntValidaDocRef = 0;
-                    objeto.IntControlCambios = 0;
-                    objeto.IntImprimeCant0 = 0;
-                    objeto.IntEmailAuto = 0;
-                    //objeto.IntImpresionLote = 0;
-                    objeto.IntValidaEstado = 0;
-
-                    //Documentos
-                    //-- Campos Encabezado
-                    //objeto.IntManSucursal = 0;
-                    //objeto.IntManCCosto = 0;
-                    //objeto.IntManSubCCosto = 0;
-                    //objeto.IntManClase = 0;
-                    //objeto.IntVendedor = 0;
-                    //objeto.IntVendedorUsuario = 0;
-                    objeto.IntVinculado = 0;
-                    objeto.IntImagenes = 0;
-                    objeto.IntCasos = 0;
-                    objeto.IntPagos = 0;
-                    //objeto.IntBodegaDestino = 0;
-                    objeto.IntTipoEvento = 0;
-                    objeto.IntActualizaConsecutivo = 0;
-
-                    //--Campos Detalle
-                    //objeto.IntSucursalDet = 0;
-                    //objeto.IntCCostoDet = 0;
-                    //objeto.IntSubCCostoDet = 0;
-                    objeto.IntVendedorDet = 0;
-                    objeto.IntTerceroDet = 0;
-                    objeto.IntVinculadoDet = 0;
-                    objeto.IntBodegaDet = 0;
-                    objeto.IntManDocRefD = 0;
-
-                    //-- Tributarios
-                    objeto.IntBasesTerceroReferencia = 0;
-                    objeto.IntIvaMonofasico = 0;
+				#region Defecto
+				objeto_retorno.StrConceptoDocAdicionalDef = objeto.StrConceptoDocAdicionalDef;
+				#endregion
 
 
-                    //Cartera
+				objeto_retorno = this.Edit(objeto_retorno);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-                    objeto.IntCarteraOtroPeriodo = 0;
-                    objeto.IntPermitePago = 0;
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdTransaccion);
 
-                    //-- reglas
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
 
+			return objeto_retorno;
+		}
+		#endregion
 
-                    objeto.IntCapturaTotal = 0;
-                    objeto.IntMuestraCantidad = 0;
-                    objeto.IntFletes = 0;
-                    objeto.IntFleteNoBases = 0;
-                    objeto.IntFleteXCiudad = 0;
-                    objeto.IntListaPreciosMinimo = 0;
-                    objeto.IntMoneda = 0;
-                    //objeto.IntCargarF8 = 0;
-                    objeto.IntAjuste = 0;
+		#region Eliminar
+		/// <summary>
+		/// Eliminar
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto</returns>
+		public TblTransacciones Eliminar(TblTransacciones objeto)
+		{
+			TblTransacciones objeto_retorno = null;
 
-                    //Inventarios
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-                    //objeto.IntPermiteAjuste = 0;
-                    objeto.IntUndMedida = 0;
+				this.Delete(objeto);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-                    //-- costo
-                    objeto.IntIvaenCosto = 0;
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntIdTransaccion);
 
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
 
-                    // Pedidos
-                    //-- documento auxiliar
+			return objeto_retorno;
+		}
+		#endregion
 
-                    //objeto.IntGenDocumento = 0;
-                    //objeto.IntBodegaAux = 0;
-                    //objeto.IntDocumentoAuxTerceroAux = 0;
-                    //objeto.IntGenDocumentoCar = 0;
-                    //objeto.IntPorcentajeGen = 0;
-                    //objeto.IntTransaccionGenDocumento = 0;
+		#region Convertir
+		public TblTransacciones Convertir(TblTransacciones objeto)
+		{
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-                    // Parámetros
+				if (autenticacion.App_Edicion_Codigo >= 1)
+				{
+					//General
+					//objeto.IntPuntoVenta = 0;
+					objeto.IntPagoF3 = 0;
+					objeto.IntControlPeriodo = 0;
+					//objeto.IntValidaDocRef = 0;
+					objeto.IntControlCambios = 0;
+					objeto.IntImprimeCant0 = 0;
+					objeto.IntEmailAuto = 0;
+					//objeto.IntImpresionLote = 0;
+					objeto.IntValidaEstado = 0;
 
-                    objeto.IntManReferencia2 = 0;
-                    objeto.StrTextoReferencia2 = "0";
-                    objeto.IntManReferencia3 = 0;
-                    objeto.StrTextoReferencia3 = "0";
-                    objeto.IntReferenciaDatosLote = 0;
-                    objeto.IntAlfaRef2 = 0;
-                    objeto.IntAlfaRef3 = 0;
-                    objeto.IntMuestraTexto1 = 0;
-                    objeto.IntTerceroRfcia = 0;
-                    objeto.StrNombreTerceroRef = "0";
-                    objeto.IntSmartPdfAdjunto = 0;
+					//Documentos
+					//-- Campos Encabezado
+					//objeto.IntManSucursal = 0;
+					//objeto.IntManCCosto = 0;
+					//objeto.IntManSubCCosto = 0;
+					//objeto.IntManClase = 0;
+					//objeto.IntVendedor = 0;
+					//objeto.IntVendedorUsuario = 0;
+					objeto.IntVinculado = 0;
+					objeto.IntImagenes = 0;
+					objeto.IntCasos = 0;
+					objeto.IntPagos = 0;
+					//objeto.IntBodegaDestino = 0;
+					objeto.IntTipoEvento = 0;
+					objeto.IntActualizaConsecutivo = 0;
 
+					//--Campos Detalle
+					//objeto.IntSucursalDet = 0;
+					//objeto.IntCCostoDet = 0;
+					//objeto.IntSubCCostoDet = 0;
+					objeto.IntVendedorDet = 0;
+					objeto.IntTerceroDet = 0;
+					objeto.IntVinculadoDet = 0;
+					objeto.IntBodegaDet = 0;
+					objeto.IntManDocRefD = 0;
 
-                    //pagos
-
-                    objeto.IntBloqueaPagoNoTercero = 0;
-                    objeto.IntMonedaPago = 0;
-                    objeto.IntManCartera = 0;
-                    objeto.StrPagoAbr = "0";
-                    objeto.IntFormaPagoCap = 0;
-
-                }
-
-                //Documentos
-                objeto.IntOpControlReferencia = 0;
-                //objeto.IntGratis = 0;
-                objeto.IntVlrBaseImpto = 0;
-                objeto.IntTalla = 0;
-                objeto.IntColor = 0;
-                objeto.IntLote = 0;
-                objeto.StrClaseDef = "0";
-                objeto.StrValParametro1 = "Valor 1";
-                objeto.StrValParametro2 = "Valor 2";
-                objeto.StrValParametro3 = "Valor 3";
-                objeto.StrValParametro4 = "Valor 4";
-                objeto.IntEditableValor1 = 0;
-                objeto.IntEditableValor2 = 0;
-                objeto.IntEditableValor3 = 0;
-                objeto.IntEditableValor4 = 0;
-                objeto.IntManPresupuesto = 0;
-
-                //Cartera
-                //objeto.IntDefaultCartera = 1;
-                objeto.IntDescuentoFinProd = 0;
-                objeto.IntTipoReciboPago = "0";
-
-                //Inventarios
-                objeto.StrFactorTexto = "Factor";
-                //objeto.IntTipoTransaccion = 3;
-                //objeto.IntTipoCosteo = 1;
-                //objeto.IntIncrementaSerie = 1;
-                objeto.IntTrEnsamble = "0";
-                objeto.IntCambiaVrUnitario = 0;
-                //objeto.IntRegrabaDoc = 0;
-
-                //Pedidos
-                //objeto.IntTransaccionPedido = "0";
-                objeto.IntTipoComprobante = "0";
-
-                //Dian
-                objeto.IntVersionFe = 1;
-                //objeto.IntDocRefDian = 0;
-                //objeto.InDespatchReference = 0;
-                //objeto.IntAdditionalReference = 0;
-                //objeto.IntFechaAdditionalReference = 0;
-                //objeto.IntReceiptDocument = 0;
-
-                //Parametros
-                objeto.StrTipoTerceroRef = "*";
-                objeto.StrMonedaDocAux = "0";
-                objeto.IntAplicaValParametro1 = 0;
-                objeto.IntAplicaValParametro2 = 0;
-                objeto.IntAplicaValParametro3 = 0;
-                objeto.IntAplicaValParametro4 = 0;
+					//-- Tributarios
+					objeto.IntBasesTerceroReferencia = 0;
+					objeto.IntIvaMonofasico = 0;
 
 
-                //Pagos
+					//Cartera
 
-                objeto.StrTipoCarteraDiferencia = "0";
-                objeto.IntTipoReciboAux = "0";
+					objeto.IntCarteraOtroPeriodo = 0;
+					objeto.IntPermitePago = 0;
 
-                if (autenticacion.App_Edicion_Codigo == -1)
-                {
+					//-- reglas
 
-                    //Defecto
-                    objeto.StrTerceroDef = "0";
-                    objeto.StrFPAnticiposDef = "0";
-                    objeto.StrBodegaDef = "0";
-                    objeto.StrBodegaDDef = "0";
-                    objeto.StrSucursalesDef = "0";
-                    objeto.StrCCostoDef = "0";
-                    objeto.StrSubCCostoDef = "0";
-                    objeto.StrTransaccionDef = "0";
-                    objeto.StrFormaDePagoDef = "0";
+
+					objeto.IntCapturaTotal = 0;
+					objeto.IntMuestraCantidad = 0;
+					objeto.IntFletes = 0;
+					objeto.IntFleteNoBases = 0;
+					objeto.IntFleteXCiudad = 0;
+					objeto.IntListaPreciosMinimo = 0;
+					objeto.IntMoneda = 0;
+					//objeto.IntCargarF8 = 0;
+					objeto.IntAjuste = 0;
+
+					//Inventarios
+
+					//objeto.IntPermiteAjuste = 0;
+					objeto.IntUndMedida = 0;
+
+					//-- costo
+					objeto.IntIvaenCosto = 0;
+
+
+					// Pedidos
+					//-- documento auxiliar
+
+					//objeto.IntGenDocumento = 0;
+					//objeto.IntBodegaAux = 0;
+					//objeto.IntDocumentoAuxTerceroAux = 0;
+					//objeto.IntGenDocumentoCar = 0;
+					//objeto.IntPorcentajeGen = 0;
+					//objeto.IntTransaccionGenDocumento = 0;
+
+					// Parámetros
+
+					objeto.IntManReferencia2 = 0;
+					objeto.StrTextoReferencia2 = "0";
+					objeto.IntManReferencia3 = 0;
+					objeto.StrTextoReferencia3 = "0";
+					objeto.IntReferenciaDatosLote = 0;
+					objeto.IntAlfaRef2 = 0;
+					objeto.IntAlfaRef3 = 0;
+					objeto.IntMuestraTexto1 = 0;
+					objeto.IntTerceroRfcia = 0;
+					objeto.StrNombreTerceroRef = "0";
+					objeto.IntSmartPdfAdjunto = 0;
+
+
+					//pagos
+
+					objeto.IntBloqueaPagoNoTercero = 0;
+					objeto.IntMonedaPago = 0;
+					objeto.IntManCartera = 0;
+					objeto.StrPagoAbr = "0";
+					objeto.IntFormaPagoCap = 0;
+
+				}
+
+				//Documentos
+				objeto.IntOpControlReferencia = 0;
+				//objeto.IntGratis = 0;
+				objeto.IntVlrBaseImpto = 0;
+				objeto.IntTalla = 0;
+				objeto.IntColor = 0;
+				objeto.IntLote = 0;
+				objeto.StrClaseDef = "0";
+				objeto.StrValParametro1 = "Valor 1";
+				objeto.StrValParametro2 = "Valor 2";
+				objeto.StrValParametro3 = "Valor 3";
+				objeto.StrValParametro4 = "Valor 4";
+				objeto.IntEditableValor1 = 0;
+				objeto.IntEditableValor2 = 0;
+				objeto.IntEditableValor3 = 0;
+				objeto.IntEditableValor4 = 0;
+				objeto.IntManPresupuesto = 0;
+
+				//Cartera
+				//objeto.IntDefaultCartera = 1;
+				objeto.IntDescuentoFinProd = 0;
+				objeto.IntTipoReciboPago = "0";
+
+				//Inventarios
+				objeto.StrFactorTexto = "Factor";
+				//objeto.IntTipoTransaccion = 3;
+				//objeto.IntTipoCosteo = 1;
+				//objeto.IntIncrementaSerie = 1;
+				objeto.IntTrEnsamble = "0";
+				objeto.IntCambiaVrUnitario = 0;
+				//objeto.IntRegrabaDoc = 0;
+
+				//Pedidos
+				//objeto.IntTransaccionPedido = "0";
+				objeto.IntTipoComprobante = "0";
+
+				//Dian
+				objeto.IntVersionFe = 1;
+				//objeto.IntDocRefDian = 0;
+				//objeto.InDespatchReference = 0;
+				//objeto.IntAdditionalReference = 0;
+				//objeto.IntFechaAdditionalReference = 0;
+				//objeto.IntReceiptDocument = 0;
+
+				//Parametros
+				objeto.StrTipoTerceroRef = "*";
+				objeto.StrMonedaDocAux = "0";
+				objeto.IntAplicaValParametro1 = 0;
+				objeto.IntAplicaValParametro2 = 0;
+				objeto.IntAplicaValParametro3 = 0;
+				objeto.IntAplicaValParametro4 = 0;
+
+
+				//Pagos
+
+				objeto.StrTipoCarteraDiferencia = "0";
+				objeto.IntTipoReciboAux = "0";
+
+				if (autenticacion.App_Edicion_Codigo == -1)
+				{
+
+					//Defecto
+					objeto.StrTerceroDef = "0";
+					objeto.StrFPAnticiposDef = "0";
+					objeto.StrBodegaDef = "0";
+					objeto.StrBodegaDDef = "0";
+					objeto.StrSucursalesDef = "0";
+					objeto.StrCCostoDef = "0";
+					objeto.StrSubCCostoDef = "0";
+					objeto.StrTransaccionDef = "0";
+					objeto.StrFormaDePagoDef = "0";
 					objeto.IntPrecioUnitario = 1;
 
 				};
 
 
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Transacción '{0}'", objeto.IntIdTransaccion);
+				if (objeto != null)
+					mensaje_adicional = string.Format("Transacción '{0}'", objeto.IntIdTransaccion);
 
-                Cl_RegistroLog.Guardar(objeto.IntIdTransaccion, "transacciones", e.Message, e.InnerException.Message);
+				Cl_RegistroLog.Guardar(objeto.IntIdTransaccion, "transacciones", e.Message, e.InnerException.Message);
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
 
-            return objeto;
-        }
+			return objeto;
+		}
 
-        #endregion
+		#endregion
 
-        #region Comprobantes
+		#region Comprobantes
 
-        /// <summary>
-        /// Actualizar Comprobante en la tabla de transacciones
-        /// </summary>
-        /// <param name="codigo_comprobante">codigo de comprobante</param>
-        /// <param name="codigo_transaccion"> codigo de transacción</param>
-        /// <returns>true si se ejecuto con exito</returns>
-        public bool ActualizarComprobante(string codigo_comprobante, string codigo_transaccion)
-        {
-            try
-            {
-                if (string.IsNullOrEmpty(codigo_comprobante))
-                    throw new ApplicationException("No se encontró el código del comprobante.");
+		/// <summary>
+		/// Actualizar Comprobante en la tabla de transacciones
+		/// </summary>
+		/// <param name="codigo_comprobante">codigo de comprobante</param>
+		/// <param name="codigo_transaccion"> codigo de transacción</param>
+		/// <returns>true si se ejecuto con exito</returns>
+		public bool ActualizarComprobante(string codigo_comprobante, string codigo_transaccion)
+		{
+			try
+			{
+				if (string.IsNullOrEmpty(codigo_comprobante))
+					throw new ApplicationException("No se encontró el código del comprobante.");
 
-                if (string.IsNullOrEmpty(codigo_transaccion))
-                    throw new ApplicationException("No se encontró el código de la transacción.");
-
-
-                //Consultamos la transacción
-                TblTransacciones transaccion = (from item in context.TblTransacciones
-                                                where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                                                   && item.IntIdTransaccion.Equals(codigo_transaccion)
-                                                select item).FirstOrDefault();
+				if (string.IsNullOrEmpty(codigo_transaccion))
+					throw new ApplicationException("No se encontró el código de la transacción.");
 
 
-                //Si la transacción no existe, retornamos un false ya que no se puede hacer mas nada.
-                if (transaccion != null)
-                {
-                    //Si la transacción existe, entonces validamos que realmente tenga el comprobante que se esta enviando.
-                    if (transaccion.StrComprobante != codigo_comprobante)
-                    {
-                        transaccion.StrComprobante = codigo_comprobante;
-
-                        this.Edit(transaccion);
-
-                    }
-
-                    //Luego necesitamos buscar todas las transacciones que tienen este comprobante para quitarlo ya que  debe estar este comprobante, solo en la transacción indicada
-                    List<TblTransacciones> transacciones = (from item in context.TblTransacciones
-                                                            where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                                                            && item.StrComprobante.Equals(codigo_comprobante)
-                                                            && item.IntIdTransaccion != codigo_transaccion
-                                                            select item).ToList();
-
-                    //Recorro todas las transacciones que tienen el mismo comprobante y les asigno un string.empty
-                    foreach (var item in transacciones)
-                    {
-                        item.StrComprobante = string.Empty;
-                        this.Edit(item);
-                    }
-
-                    return true;
-                }
-                else
-                {
-                    return false;
-                }
-            }
-            catch (Exception e)
-            {
-                Cl_RegistroLog.Guardar(codigo_transaccion, "codigo_transaccion", e.Message, e.InnerException.Message);
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.NINGUNO, e.Message);
-                throw e;
-            }
-        }
+				//Consultamos la transacción
+				TblTransacciones transaccion = (from item in context.TblTransacciones
+												where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+												   && item.IntIdTransaccion.Equals(codigo_transaccion)
+												select item).FirstOrDefault();
 
 
-        /// <summary>
-        /// Limpia el Comprobante en las transacciones
-        /// </summary>
-        /// <param name="codigo_comprobante">codigo de comprobante</param>
-        /// <param name="codigo_transaccion"> codigo de transacción</param>
-        /// <returns>true si se ejecuto con exito</returns>
-        public bool limpiarComprobante(string codigo_comprobante)
-        {
-            try
-            {
-                if (string.IsNullOrEmpty(codigo_comprobante))
-                    throw new ApplicationException("No se encontró el código del comprobante.");
+				//Si la transacción no existe, retornamos un false ya que no se puede hacer mas nada.
+				if (transaccion != null)
+				{
+					//Si la transacción existe, entonces validamos que realmente tenga el comprobante que se esta enviando.
+					if (transaccion.StrComprobante != codigo_comprobante)
+					{
+						transaccion.StrComprobante = codigo_comprobante;
 
-                //Luego necesitamos buscar todas las transacciones que tienen este comprobante para quitarlo 
-                List<TblTransacciones> transacciones = (from item in context.TblTransacciones
-                                                        where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                                                        && item.StrComprobante.Equals(codigo_comprobante)
-                                                        select item).ToList();
+						this.Edit(transaccion);
 
-                //Recorro todas las transacciones que tienen el mismo comprobante y les asigno un string.empty
-                foreach (var item in transacciones)
-                {
-                    item.StrComprobante = string.Empty;
-                    this.Edit(item);
-                }
+					}
 
-                return true;
+					//Luego necesitamos buscar todas las transacciones que tienen este comprobante para quitarlo ya que  debe estar este comprobante, solo en la transacción indicada
+					List<TblTransacciones> transacciones = (from item in context.TblTransacciones
+															where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+															&& item.StrComprobante.Equals(codigo_comprobante)
+															&& item.IntIdTransaccion != codigo_transaccion
+															select item).ToList();
 
-            }
-            catch (Exception e)
-            {
-                Cl_RegistroLog.Guardar(codigo_comprobante, "codigo_comprobante", e.Message, e.InnerException.Message);
+					//Recorro todas las transacciones que tienen el mismo comprobante y les asigno un string.empty
+					foreach (var item in transacciones)
+					{
+						item.StrComprobante = string.Empty;
+						this.Edit(item);
+					}
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.NINGUNO, e.Message);
-                throw e;
-            }
-        }
+					return true;
+				}
+				else
+				{
+					return false;
+				}
+			}
+			catch (Exception e)
+			{
+				Cl_RegistroLog.Guardar(codigo_transaccion, "codigo_transaccion", e.Message, e.InnerException.Message);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.NINGUNO, e.Message);
+				throw e;
+			}
+		}
 
 
-        #endregion
+		/// <summary>
+		/// Limpia el Comprobante en las transacciones
+		/// </summary>
+		/// <param name="codigo_comprobante">codigo de comprobante</param>
+		/// <param name="codigo_transaccion"> codigo de transacción</param>
+		/// <returns>true si se ejecuto con exito</returns>
+		public bool limpiarComprobante(string codigo_comprobante)
+		{
+			try
+			{
+				if (string.IsNullOrEmpty(codigo_comprobante))
+					throw new ApplicationException("No se encontró el código del comprobante.");
+
+				//Luego necesitamos buscar todas las transacciones que tienen este comprobante para quitarlo 
+				List<TblTransacciones> transacciones = (from item in context.TblTransacciones
+														where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+														&& item.StrComprobante.Equals(codigo_comprobante)
+														select item).ToList();
+
+				//Recorro todas las transacciones que tienen el mismo comprobante y les asigno un string.empty
+				foreach (var item in transacciones)
+				{
+					item.StrComprobante = string.Empty;
+					this.Edit(item);
+				}
+
+				return true;
+
+			}
+			catch (Exception e)
+			{
+				Cl_RegistroLog.Guardar(codigo_comprobante, "codigo_comprobante", e.Message, e.InnerException.Message);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.NINGUNO, e.Message);
+				throw e;
+			}
+		}
 
 
-    }
+		#endregion
+
+
+	}
 }

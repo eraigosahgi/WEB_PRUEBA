@@ -936,6 +936,16 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				envia_foco_al_siguiente_campo(indexTransaccion);
 			}
 		},
+		onOpened: function (e) {
+			console.log(" Se crea evento ", e.component._popupContentId);
+			$("#" + e.component._popupContentId + " > div.dx-lookup-search-wrapper > div > div > div.dx-texteditor-input-container > input").keyup(function (event) {
+				if (event.key == "Enter") {
+					var indexTransaccion = $("#Documento_Transaccion").dxLookup("instance").option().tabIndex;
+					envia_foco_al_siguiente_campo(indexTransaccion);
+					$("#Documento_Transaccion").dxLookup("instance").close();
+				}
+			});
+		}
 	}).dxValidator({
 		validationGroup: ValidarGestionDocumento,
 		validationRules: [{
@@ -1752,15 +1762,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	});
 
 	///Se hace validaciones para que las notas dian sean requeridas, solo cuando la transaccion es de tipo nota.
-	function ValidarReqeuridoNotasDIAN() {		
-		if (configuracion_transaccion_documento.notas_dian) {			
+	function ValidarReqeuridoNotasDIAN() {
+		if (configuracion_transaccion_documento.notas_dian) {
 			var valor_notas_dian = $("#Documento_NotasDIAN").dxLookup("instance").option().value;
 			if (valor_notas_dian == '' || valor_notas_dian == null || valor_notas_dian == undefined) {
 				return true;
 			} else {
 				return false;
 			}
-		} else {			
+		} else {
 			return false;
 		}
 	}
