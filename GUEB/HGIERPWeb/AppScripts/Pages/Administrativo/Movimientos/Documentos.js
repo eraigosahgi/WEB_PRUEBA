@@ -935,17 +935,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				// Enfocar siguiente campo
 				envia_foco_al_siguiente_campo(indexTransaccion);
 			}
-		},
-		onOpened: function (e) {
-			console.log(" Se crea evento ", e.component._popupContentId);
-			$("#" + e.component._popupContentId + " > div.dx-lookup-search-wrapper > div > div > div.dx-texteditor-input-container > input").keyup(function (event) {
-				if (event.key == "Enter") {
-					var indexTransaccion = $("#Documento_Transaccion").dxLookup("instance").option().tabIndex;
-					envia_foco_al_siguiente_campo(indexTransaccion);
-					$("#Documento_Transaccion").dxLookup("instance").close();
-				}
-			});
-		}
+		},		
 	}).dxValidator({
 		validationGroup: ValidarGestionDocumento,
 		validationRules: [{

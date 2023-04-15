@@ -573,10 +573,42 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 			useNativeScrolling: true,
 			cancelButtonText: "Cancelar",
 			showClearButton: true,
-			onClosed: function (e) {
-				//setTimeout(function () {
-				//envia_foco_al_siguiente_campo(e.component._options.tabIndex);
-				//}, 300);
+			onOpened: function (e) {
+				var abriendo = true;
+
+				if (e.component._customClass == undefined) {
+					console.log("Va a crear evento");
+					$("#" + e.component._popupContentId + " > div.dx-lookup-search-wrapper > div > div > div.dx-texteditor-input-container > input").keyup(function (event) {
+						console.log("e.component._customClass: ", e.component._customClass);
+						if (event.char == undefined) {
+							event.char = false;
+						} else {
+							event.char = abriendo;
+						}
+
+						if (e.component._customClass != undefined) {
+
+							if (!event.char) {
+
+								if (event.key == "Enter") {
+									var indexTransaccion = $('#' + Nombre).dxLookup("instance").option().tabIndex;
+									$('#' + Nombre).dxLookup("instance").close();
+									event.char = false;
+								}
+							}
+						} else {
+							e.component._customClass = "";
+
+						}
+					});
+
+				} else {
+					e.component._customClass = undefined;
+				}
+
+			},
+			onClosed: function (e) {				
+				envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
 			},
 			fieldTemplate: function (datos) {
 				try {
@@ -611,6 +643,40 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 					};
 				}
 			}),
+			onOpened: function (e) {
+				var abriendo = true;
+
+				if (e.component._customClass == undefined) {
+					console.log("Va a crear evento");
+					$("#" + e.component._popupContentId + " > div.dx-lookup-search-wrapper > div > div > div.dx-texteditor-input-container > input").keyup(function (event) {
+						console.log("e.component._customClass: ", e.component._customClass);
+						if (event.char == undefined) {
+							event.char = false;
+						} else {
+							event.char = abriendo;
+						}
+
+						if (e.component._customClass != undefined) {
+
+							if (!event.char) {
+
+								if (event.key == "Enter") {
+									var indexTransaccion = $('#' + Nombre).dxLookup("instance").option().tabIndex;									
+									$('#' + Nombre).dxLookup("instance").close();
+									event.char = false;
+								}
+							}
+						} else {
+							e.component._customClass = "";
+
+						}
+					});
+
+				} else {
+					e.component._customClass = undefined;
+				}
+
+			},
 			//inputAttr: {
 			//    style: "text-align:right;",
 			//},
@@ -628,9 +694,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 			cancelButtonText: "Cancelar",
 			showClearButton: true,
 			onClosed: function (e) {
-				//setTimeout(function () {
-				//envia_foco_al_siguiente_campo(e.component._options.tabIndex);
-				//}, 300);
+				envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
 			},
 			fieldTemplate: function (datos) {
 				try {
