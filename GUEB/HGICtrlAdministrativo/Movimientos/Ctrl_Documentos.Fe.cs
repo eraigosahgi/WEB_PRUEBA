@@ -2,7 +2,7 @@
 using HGIData.Modelo;
 using HGInetFeAPI.ServicioNotaCredito;
 using HGInetFeAPI.ServicioNotaDebito;
-using HGInetFeAPI;
+//using HGInetFeAPI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,6 +20,9 @@ using Factura = HGInetFeAPI.ServicioFactura.Factura;
 using Formato = HGInetFeAPI.ServicioFactura.Formato;
 using System.Configuration;
 using HGICtrlGeneral.ImpuestosUnidades;
+using HGICtrlGeneral.Movimientos;
+using System.IO;
+using System.IO.Compression;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -314,6 +317,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			//Proceso para validar que tipo de documento se va a convertir
 			var documento_obj = (dynamic)null;
 			var monto_escrito = (dynamic)null;
+			var Anexo = (dynamic)null;
 
 			if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode())
 			{
@@ -357,6 +361,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				campo.Ubicacion = "campo2";
 				documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo);
 				monto_escrito = new HGInetFeAPI.ServicioFactura.FormatoCampo();
+				Anexo = new HGInetFeAPI.ServicioFactura.Anexo();
 
 
 				// Campos agregados en Parámetros Generales pestaña Formatos de la tabla TblEmpresasCamposFormato
@@ -375,7 +380,6 @@ namespace HGICtrlAdministrativo.Movimientos
 					campo.Ubicacion = "campo6";
 					documento_obj.DocumentoFormato.CamposPredeterminados.Add(campo);
 				}
-				//
 
 
 				if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode())
@@ -393,6 +397,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 					GenerarDocumentoRef(ref documento_obj, documento, TipoDocumentoElectronico.Factura, transaccion);
 				}
+
 
 			}
 			else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode())
@@ -441,6 +446,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				}
 
 				monto_escrito = new HGInetFeAPI.ServicioNotaCredito.FormatoCampo();
+				Anexo = new HGInetFeAPI.ServicioNotaCredito.Anexo();
 			}
 			else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDebito.GetHashCode())
 			{
@@ -487,6 +493,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				}
 
 				monto_escrito = new HGInetFeAPI.ServicioNotaDebito.FormatoCampo();
+				Anexo = new HGInetFeAPI.ServicioNotaDebito.Anexo();
 			}
 
 
@@ -594,6 +601,51 @@ namespace HGICtrlAdministrativo.Movimientos
 				monto_escrito.Ubicacion = "campo3";
 				monto_escrito.Valor = string.Format("SON:{0}", monto.MontoEscrito(documento_obj.Neto, (string.IsNullOrEmpty(usuario.StrMoneda) || usuario.StrMoneda.Equals("null") ? "PESOS" : usuario.StrMoneda)));
 				documento_obj.DocumentoFormato.CamposPredeterminados.Add(monto_escrito);
+
+				//Manejo de Anexos
+				if (transaccion.IntManejaAnexos == 1)
+				{
+					Ctrl_DocumentosAnexos ctrl_anexos = new Ctrl_DocumentosAnexos(autenticacion);
+					List<TblDocumentosAnexos> list_anexos = ctrl_anexos.Consultar(documento.IntTransaccion, documento.IntDocumento);
+
+					if (list_anexos != null && list_anexos.Count > 0)
+					{
+						//HGInetFeAPI.ServicioFactura.Anexo Anexo = new HGInetFeAPI.ServicioFactura.Anexo();
+
+						string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaServicios");
+
+						//Se valida que existan los archivos anexos
+						foreach (var item in list_anexos)
+						{
+							string archivo = string.Format("{0}\\Anexos\\{1}", ruta_fisica, item.StrArchivo);
+							if (!File.Exists(archivo))  // Validar si el archivo existe
+								throw new ApplicationException(string.Format("No se encontró el archivo Anexo {0} en la ruta almacenada, por favor validar y enviar de nuevo a Plataforma", item.StrArchivo));
+
+						}
+
+						string archivo_destino = string.Format("Anexo {0}-{1}.zip", documento.IntTransaccion, documento.IntDocumento);
+
+						//Valida si el documento ya existe
+						Cl_Archivo.Borrar(string.Format("{0}/Anexos/{1}", ruta_fisica, archivo_destino));
+
+						// genera la compresión del archivo en zip
+						using (ZipArchive archive = ZipFile.Open(string.Format("{0}/Anexos/{1}", ruta_fisica, archivo_destino), ZipArchiveMode.Update))
+						{
+							foreach (var item in list_anexos)
+							{
+								string archivo = string.Format("{0}\\Anexos\\{1}", ruta_fisica, item.StrArchivo);
+								archive.CreateEntryFromFile(archivo, item.StrArchivo);
+							}
+
+							archive.Dispose();
+						}
+
+						Anexo.Archivo = Convert.ToBase64String(File.ReadAllBytes(string.Format("{0}/Anexos/{1}", ruta_fisica, archivo_destino)));
+						Anexo.Anotacion = "Documento Anexo";
+						documento_obj.ArchivoAnexos = Anexo;
+
+					}
+				}
 
 			}
 			catch (Exception e)
