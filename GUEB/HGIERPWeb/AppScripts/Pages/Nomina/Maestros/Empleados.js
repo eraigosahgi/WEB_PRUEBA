@@ -708,7 +708,6 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
             SrvEmpleados.Guardar(ObjEmpleado).then(function (data) {
 
                 var NuevoEmpleado = [{
-
                     StrIdEmpleado: data.Datos.StrIdEmpleado,
                     StrNombre: data.Datos.StrNombre,
                     StrTipoId: data.Datos.StrTipoId,
@@ -736,6 +735,17 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     IdSeguridad: CodigoEmpleadoGlobal
                 }];
 
+                // Habilitar grid contratos empleado
+                $("#gridEmpleadosContratos").dxDataGrid({ disabled: false });
+
+                // Cambiar a pestaña Laboral
+                //CambiarTabEmpleados("Laboral");
+                $("#tabs_Empleado_Laboral").click();
+
+                $("#tabs_Empleado_Laboral").addClass("active");
+                $("#tabs_Empleado_General").removeClass("active");
+                $("#tabs_Empleado_Nomina").removeClass("active");
+    
                 CodigoEmpleadoGlobal = data.Datos.IdSeguridad;
                 $rootScope.cargarEmpleados(NuevoEmpleado);
                 enfocarRegistro(data.Datos.StrIdEmpleado);
@@ -743,11 +753,11 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 $("#gridEmpleados").dxDataGrid("instance").refresh();
                 $("#gridEmpleados").dxDataGrid("instance").focus();
 
-                EmpleadosIrAConsulta();
+                //EmpleadosIrAConsulta();
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
             }, function (response) {
-                $('#txt_filtro_TipoId').focus();
+                $('#txtEmpleado_Id').focus();
             });
         }
         //Editar
@@ -828,7 +838,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 $("#PnlGestionEmpleados").hide();
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }, function (response) {
-                $('#txt_filtro_TipoId').focus();
+                $('#txtEmpleado_Id').focus();
             });
         }
     }
@@ -841,8 +851,10 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
             $("input[name=controltxtEmpleado_Id]").focus();
         }, 300);
 
-        //Ocultar grid Contratos (tab Laboral)
-        $("#gridEmpleadosContratos").hide();
+        // Cargar grid contratos empleado
+        cargarGridContratosEmpleado("");
+        // Deshabilitar grid contratos empleado
+        $("#gridEmpleadosContratos").dxDataGrid({ disabled: true });
 
         // Ocultar Tab Pagos
         $("#tabs_Empleado_Pagos").hide();
@@ -918,7 +930,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
         setTimeout(function () {
             //Enviamos el foco a la descripción del registro
-            $("input[name=txt_filtro_TipoId]").focus();
+            $("#txt_lista_Empleado_TipoId").focus();
         }, 500);
     }
 
@@ -951,7 +963,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
         setTimeout(function () {
             //Enviamos el foco a la descripción del registro
-            $("input[name=controltxtEmpleado_Id]").focus();
+            $("#txtEmpleado_Id").focus();
         }, 100);
 
         Proceso = "Nuevo";
@@ -976,7 +988,6 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     });
 
     function CambiarTabEmpleados(Tab) {
-
         cerrarModal("panelfondoComboTabla");
         $("#tabs_Empleado_General").removeClass("active");
         $("#tabs_Empleado_content_General").removeClass("active");
@@ -990,103 +1001,112 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $("#tabs_Empleado_" + Tab).addClass("active");
         $("#tabs_Empleado_content_" + Tab).addClass("active");
         $("#tabs_Empleado_" + Tab).click();
-
     }
 
     SrvTiposCotizantes.ObtenerSinPermiso().then(function (cotizantes) {
-
         Tipos_Cotizantes = cotizantes;
-
-
     });
 
     /* TAB LABORAL*/
     //Cargar Grid Contratos
-
     //ObtenerContratos(true)
-
     function ObtenerContratos(empleado) {
         EmpleadosContratos_Storage = [];
 
-        SrvEmpleadosContratos.ObtenerPorEmpleado(empleado).then(function (response) {
+        SrvEmpleadosContratos.ObtenerPorEmpleado(empleado).then(function (contratosEmpleado) {
 
             SrvDatosFijos.ConsultarTipoContrato().then(function (data) {
                 Tipos_Contratos = data;
             });
 
-            //AlmacenEmpleadosContratos = new DevExpress.data.ArrayStore({
-            //    key: "IdSeguridad",
-            //    data: response
-            //});
+            //Cargar contratos empleado en el grid
+            cargarGridContratosEmpleado(contratosEmpleado);
 
-            //Cargar Grid gridContratos
-            $("#gridEmpleadosContratos").dxDataGrid({
-                dataSource: response,
-                editing: {
+            // Habilitar grid contratos empleado
+            $("#gridEmpleadosContratos").dxDataGrid({ disabled: false });
+            
+        });
+    }
 
-                    mode: "row",
-                    allowUpdating: true,
-                    allowAdding: true,
-                    allowDeleting: true,
-                    useIcons: true,
+    // Función para cargar grid de listado de contratos del empleado
+    function cargarGridContratosEmpleado(contratosEmpleado) {
+        AlmacenEmpleadosContratos = new DevExpress.data.ArrayStore({
+            key: "IdSeguridad",
+            data: contratosEmpleado
+        });    
 
-                    "texts": {
-                        addRow: "Agregar una fila",
-                        cancelAllChanges: "Descartar cambios",
-                        cancelRowChanges: "Cancelar",
-                        confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-                        deleteRow: "Eliminar",
-                        editRow: "Editar",
-                        saveAllChanges: "Salvar cambios",
-                        saveRowChanges: "Salvar",
-                        undeleteRow: "Recuperar",
-                        validationCancelChanges: "Cancelar cambios"
-
-                    },
-
+        $("#gridEmpleadosContratos").dxDataGrid({
+            dataSource: AlmacenEmpleadosContratos,
+            editing: {
+                mode: "row",
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                useIcons: true,
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
                 },
-                "export": {
-                    enabled: true,
-                    fileName: "Contratos",
-                    id: "BtnExportar",
-                    allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-                },
-                rowAlternationEnabled: true,
-                showRowLines: true,
-                showColumnLines: true,
-                showBorders: true,
-                focusedRowEnabled: true,
-                allowColumnResizing: true,
-                keyExpr: "IdSeguridad",
-                filterRow: {
-                    visible: true,
-                    applyFilter: "auto"
-                },
-                headerFilter: {
-                    visible: true
-                },
-                paging: {
-                    pageSize: 10
-                },
-                pager: {
-                    showPageSizeSelector: true,
-                    allowedPageSizes: [10, 15, 20],
-                    showInfo: true
-                },
-                // Insertar
-                onRowInserting: function (e) {
+            },
+            "export": {
+                enabled: true,
+                fileName: "Contratos empleado",
+                id: "BtnExportar",
+                allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            allowColumnResizing: true,
+            keyExpr: "IdSeguridad",
+            filterRow: {
+                visible: true,
+                applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            paging: {
+                pageSize: 10
+            },
+            pager: {
+                showPageSizeSelector: true,
+                allowedPageSizes: [10, 15, 20],
+                showInfo: true
+            },
+            // Insertar
+            onRowInserting: function (e) {
+                if (e.data.IntEstado == undefined) {
+                    e.data.IntEstado = 1
+                }
 
+                var ObjContratosEmpleados = ({
+                    IntContrato: e.data.IntContrato,
+                    StrEmpleado: Datos_Empleado_Codigo,
+                    IntTipoContrato: e.data.IntTipoContrato,
+                    StrTipoCotizante: e.data.StrTipoCotizante,
+                    IntSalarioActual: e.data.IntSalarioActual,
+                    datFecIngreso: e.data.datFecIngreso,
+                    DatFecRetiro: e.data.DatFecRetiro,
+                    DatVenceContrato: e.data.DatVenceContrato,
+                    IntEstado: e.data.IntEstado,
+                    StrMotivoRetiro: e.data.StrMotivoRetiro,
+                });
 
-                    if (e.data.IntEstado == undefined) {
-
-                        e.data.IntEstado = 1
-                    }
-
-
-                    var ObjContratosEmpleados = ({
-
+                SrvEmpleadosContratos.Guardar(ObjContratosEmpleados, e.data.IntContrato).then(function (data) {
+                    var nuevoContratosEmpleados = [{
                         IntContrato: e.data.IntContrato,
-                        StrEmpleado: empleado,
+                        StrEmpleado: Datos_Empleado_Codigo,
                         IntTipoContrato: e.data.IntTipoContrato,
                         StrTipoCotizante: e.data.StrTipoCotizante,
                         IntSalarioActual: e.data.IntSalarioActual,
@@ -1095,192 +1115,140 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                         DatVenceContrato: e.data.DatVenceContrato,
                         IntEstado: e.data.IntEstado,
                         StrMotivoRetiro: e.data.StrMotivoRetiro,
-
-
-                    });
-
-                    SrvEmpleadosContratos.Guardar(ObjContratosEmpleados, e.data.IntContrato).then(function (data) {
-
-                        var nuevoContratosEmpleados = [
-                    {
-                        IntContrato: e.data.IntContrato,
-                        StrEmpleado: empleado,
-                        IntTipoContrato: e.data.IntTipoContrato,
-                        StrTipoCotizante: e.data.StrTipoCotizante,
-                        IntSalarioActual: e.data.IntSalarioActual,
-                        datFecIngreso: e.data.datFecIngreso,
-                        DatFecRetiro: e.data.DatFecRetiro,
-                        DatVenceContrato: e.data.DatVenceContrato,
-                        IntEstado: e.data.IntEstado,
-                        StrMotivoRetiro: e.data.StrMotivoRetiro,
-
                     }];
+                });
+            },
+            //Actualizar
+            onRowUpdating: function (e) {
+                var ObjContratosEmpleadosActualizar = ({
+                    IntContrato: (e.newData.IntContrato == undefined) ? e.oldData.IntContrato : e.newData.IntContrato,
+                    StrEmpleado: Datos_Empleado_Codigo,
+                    IntTipoContrato: (e.newData.IntTipoContrato == undefined) ? e.oldData.IntTipoContrato : e.newData.IntTipoContrato,
+                    StrTipoCotizante: (e.newData.StrTipoCotizante == undefined) ? e.oldData.StrTipoCotizante : e.newData.StrTipoCotizante,
+                    IntSalarioActual: (e.newData.IntSalarioActual == undefined) ? e.oldData.IntSalarioActual : e.newData.IntSalarioActual,
+                    datFecIngreso: (e.newData.datFecIngreso == undefined) ? e.oldData.datFecIngreso : e.newData.datFecIngreso,
+                    DatFecRetiro: (e.newData.DatFecRetiro == undefined) ? e.oldData.DatFecRetiro : e.newData.DatFecRetiro,
+                    DatVenceContrato: (e.newData.DatVenceContrato == undefined) ? e.oldData.DatVenceContrato : e.newData.DatVenceContrato,
+                    IntEstado: (e.newData.IntEstado == undefined) ? e.oldData.IntEstado : e.newData.IntEstado,
+                    StrMotivoRetiro: (e.newData.StrMotivoRetiro == undefined) ? e.oldData.StrMotivoRetiro : e.newData.StrMotivoRetiro,
+                });
 
-                    });
-                },
-
-                //Actualizar
-                onRowUpdating: function (e) {
-
-                    var ObjContratosEmpleadosActualizar = ({
-
-                        IntContrato: (e.newData.IntContrato == undefined) ? e.oldData.IntContrato : e.newData.IntContrato,
-                        StrEmpleado: empleado,
-                        IntTipoContrato: (e.newData.IntTipoContrato == undefined) ? e.oldData.IntTipoContrato : e.newData.IntTipoContrato,
-                        StrTipoCotizante: (e.newData.StrTipoCotizante == undefined) ? e.oldData.StrTipoCotizante : e.newData.StrTipoCotizante,
-                        IntSalarioActual: (e.newData.IntSalarioActual == undefined) ? e.oldData.IntSalarioActual : e.newData.IntSalarioActual,
-                        datFecIngreso: (e.newData.datFecIngreso == undefined) ? e.oldData.datFecIngreso : e.newData.datFecIngreso,
-                        DatFecRetiro: (e.newData.DatFecRetiro == undefined) ? e.oldData.DatFecRetiro : e.newData.DatFecRetiro,
-                        DatVenceContrato: (e.newData.DatVenceContrato == undefined) ? e.oldData.DatVenceContrato : e.newData.DatVenceContrato,
-                        IntEstado: (e.newData.IntEstado == undefined) ? e.oldData.IntEstado : e.newData.IntEstado,
-                        StrMotivoRetiro: (e.newData.StrMotivoRetiro == undefined) ? e.oldData.StrMotivoRetiro : e.newData.StrMotivoRetiro,
-
-
-
-                    })
-
-                    SrvEmpleadosContratos.Editar(e.oldData.IntContrato, ObjContratosEmpleadosActualizar).then(function (data) {
-
-                        var ContratosEmpleadosActualizado =
-
-                               {
-
-                                   IntContrato: e.newData.IntContrato,
-                                   StrEmpleado: empleado,
-                                   IntTipoContrato: e.newData.IntTipoContrato,
-                                   StrTipoCotizante: e.newData.StrTipoCotizante,
-                                   IntSalarioActual: e.newData.IntSalarioActual,
-                                   datFecIngreso: e.newData.datFecIngreso,
-                                   DatVenceContrato: e.newData.DatVenceContrato,
-                                   DatFecRetiro: e.newData.DatFecRetiro,
-                                   IntEstado: e.newData.IntEstado,
-                                   StrMotivoRetiro: e.newData.StrMotivoRetiro,
-
-                               }
-
-                    })
-                },
-
-                //Eliminar
-                onRowRemoved: function (e) {
-
-                    SrvEmpleadosContratos.Eliminar(e.data.IntContrato, empleado).then(function (Data) {
-                        AlmacenEmpleadosContratos.push([{
-                            type: "remove",
-                            key: Data.IdSeguridad
-
-                        }]);
-
-                    })
-
-                },
-
-                onToolbarPreparing: function (e) {
-                    var dataGrid = e.component;
-
-                    e.toolbarOptions.items.unshift({
-
-                        location: "after",
-                        widget: "dxButton",
-                        options: {
-                            icon: "refresh", elementAttr: { title: "Actualizar" },
-                            onClick: function () {
-                                ObtenerContratos(empleado);
-                            }
+                SrvEmpleadosContratos.Editar(e.oldData.IntContrato, ObjContratosEmpleadosActualizar).then(function (data) {
+                    var ContratosEmpleadosActualizado = {
+                        IntContrato: e.newData.IntContrato,
+                        StrEmpleado: Datos_Empleado_Codigo,
+                        IntTipoContrato: e.newData.IntTipoContrato,
+                        StrTipoCotizante: e.newData.StrTipoCotizante,
+                        IntSalarioActual: e.newData.IntSalarioActual,
+                        datFecIngreso: e.newData.datFecIngreso,
+                        DatVenceContrato: e.newData.DatVenceContrato,
+                        DatFecRetiro: e.newData.DatFecRetiro,
+                        IntEstado: e.newData.IntEstado,
+                        StrMotivoRetiro: e.newData.StrMotivoRetiro,
+                    }
+                })
+            },
+            //Eliminar
+            onRowRemoved: function (e) {
+                SrvEmpleadosContratos.Eliminar(e.data.IntContrato, Datos_Empleado_Codigo).then(function (Data) {
+                    AlmacenEmpleadosContratos.push([{
+                        type: "remove",
+                        key: Data.IdSeguridad
+                    }]);
+                })
+            },
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            ObtenerContratos(Datos_Empleado_Codigo);
                         }
-                    })
+                    }
+                })
+            },
+            columns: [
+                {
+                    caption: "Contrato",
+                    dataField: "IntContrato",
+                    dataType: "int",
+                    width: "10%",
+                    validationRules: [{ type: "required", message: 'Contrato requerido.', }],
+                }, 
+                {
+                    caption: "Tipo de contrato",
+                    dataField: "IntTipoContrato",
+                    dataType: "int",
+                    width: "10%",
+                    placeholder: "Seleccione un contrato",
+                    validationRules: [{ type: "required", message: 'Tipo de contrato requerido.', }],
+                    lookup: {
+                        dataSource: Tipos_Contratos,
+                        displayExpr: "Descripcion",
+                        valueExpr: "Codigo"
+                    },
+                }, 
+                {
+                    caption: "Cotizante",
+                    dataField: "StrTipoCotizante",
+                    dataType: "string",
+                    width: "15%",
+                    validationRules: [{ type: "required", message: 'Tipo de contizante requerido.', }],
+                    editCellTemplate: PlantillaEditorCuadroDesplegable,
+                    lookup: {
+                        dataSource: Tipos_Cotizantes,
+                        valueExpr: "Codigo",
+                        displayExpr: "Descripcion",
+                    },
+                }, 
+                {
+                    caption: "Salario",
+                    dataField: "IntSalarioActual",
+                    format: "#,##0.00",
+                    dataType: "decimal",
+                    width: "10%",
+                    validationRules: [{ type: "required", message: 'El salario es requerido.', }],
+                }, 
+                {
+                    caption: "Fecha de ingreso",
+                    dataField: "datFecIngreso",
+                    format: "yyyy-MM-dd",
+                    dataType: "date",
+                    width: "10%",
+                    validationRules: [{ type: "required", message: 'Fecha de ingreso requerida.', }],
+                }, 
+                {
+                    caption: "Fecha final",
+                    dataField: "DatVenceContrato",
+                    format: "yyyy-MM-dd",
+                    dataType: "date",
+                    width: "10%",
+                }, 
+                {
+                    caption: "Fecha de retiro",
+                    dataField: "DatFecRetiro",
+                    format: "yyyy-MM-dd",
+                    dataType: "date",
+                    width: "10%",
                 },
-
-                columns: [
-
-                      {
-                          caption: "Contrato",
-                          dataField: "IntContrato",
-                          dataType: "int",
-                          width: "10%",
-                          validationRules: [{ type: "required", message: 'Es requerido ingresar el contrato.', }],
-
-                      }, {
-                          caption: "Tipo Contrato",
-                          dataField: "IntTipoContrato",
-                          dataType: "int",
-                          width: "10%",
-                          placeholder: "Seleccione un contrato",
-                          validationRules: [{ type: "required", message: 'Es obligatorio selecconar el tipo de contrato', }],
-                          lookup: {
-                              dataSource: Tipos_Contratos,
-                              displayExpr: "Descripcion",
-                              valueExpr: "Codigo"
-                          },
-
-                      }, {
-                          caption: "Cotizante",
-                          dataField: "StrTipoCotizante",
-                          dataType: "string",
-                          width: "15%",
-                          validationRules: [{ type: "required", message: 'Es requerido seleccionar el tipo de contizante.', }],
-                          editCellTemplate: PlantillaEditorCuadroDesplegable,
-                          lookup: {
-                              dataSource: Tipos_Cotizantes,
-                              valueExpr: "Codigo",
-                              displayExpr: "Descripcion",
-                          },
-
-
-
-                      }, {
-
-                          caption: "Salario",
-                          dataField: "IntSalarioActual",
-                          format: "#,##0.00",
-                          dataType: "decimal",
-                          width: "10%",
-                          validationRules: [{ type: "required", message: 'Es requerido ingresar el salario.', }],
-
-                      }, {
-
-                          caption: "Fecha Ingreso",
-                          dataField: "datFecIngreso",
-                          format: "yyyy-MM-dd",
-                          dataType: "date",
-                          width: "10%",
-                          validationRules: [{ type: "required", message: 'Es requerida la fecha de ingreso.', }],
-
-
-                      }, {
-
-                          caption: "Fecha Final",
-                          dataField: "DatVenceContrato",
-                          format: "yyyy-MM-dd",
-                          dataType: "date",
-                          width: "10%",
-
-                      }, {
-
-                          caption: "Fecha Retiro",
-                          dataField: "DatFecRetiro",
-                          format: "yyyy-MM-dd",
-                          dataType: "date",
-                          width: "10%",
-
-                      }, {
-
-                          caption: "Estado",
-                          dataField: "IntEstado",
-                          dataType: "int",
-                          width: "10%",
-                          value: 1,
-                          //validationRules: [{ type: "required", message: 'Es requerido el estado.', }],
-
-                      }, {
-                          caption: "Motivo Retiro",
-                          dataField: "StrMotivoRetiro",
-                          dataType: "string",
-                          width: "10%",
-                      }]
-
-            });
-
+                {
+                    caption: "Estado",
+                    dataField: "IntEstado",
+                    dataType: "int",
+                    width: "10%",
+                    value: 1,
+                    //validationRules: [{ type: "required", message: 'Es requerido el estado.', }],
+                },
+                {
+                    caption: "Motivo de retiro",
+                    dataField: "StrMotivoRetiro",
+                    dataType: "string",
+                    width: "10%",
+                }
+            ]
         });
     }
 
@@ -1425,8 +1393,6 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         });
 
     }
-
-
 });
 
 // Enfocar registro agregado
