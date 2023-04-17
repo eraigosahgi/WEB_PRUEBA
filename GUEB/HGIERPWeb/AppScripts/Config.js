@@ -35,6 +35,8 @@ function MostrarAyuda(Icono, IdMenu) {
 	});
 }
 
+
+
 Actualizar_Periodo_Master_Page = function (periodo, anyo, cerrado, modo) {
 	var Estado = (cerrado == 0) ? "Abierto" : "Cerrado";
 	$("#lbl_titulo_periodo").text("Periodo: " + periodo + " de " + anyo + "  (" + Estado + ")");
@@ -203,7 +205,7 @@ function SessionStorageToken(response) {
 }
 
 document.addEventListener('keyup', function (evt) {
-	
+
 	// Si el evento NO es una tecla Enter
 	if (evt.key !== 'ArrowRight') {
 		return;
@@ -216,7 +218,7 @@ document.addEventListener('keyup', function (evt) {
 			if (!element.classList.contains('dx-checkbox')) {
 				if (!element.classList.contains('dx-radiobutton')) {
 					if (!element.classList.contains('dx-Next')) {
-						if(!element.classList.contains('dx-lookup-field')){
+						if (!element.classList.contains('dx-lookup-field')) {
 							return;
 						}
 					}
@@ -262,7 +264,7 @@ document.addEventListener('keyup', function (evt) {
 });
 //Fucnión para la Tecla Enter
 document.addEventListener('keypress', function (evt) {
-	
+
 	// Si el evento NO es una tecla Enter
 	if (evt.key !== 'Enter') {
 		return;

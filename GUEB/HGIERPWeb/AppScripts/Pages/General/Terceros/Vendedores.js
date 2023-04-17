@@ -309,12 +309,12 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 		Nombre: 'txtMaestroVendedores_Cargo',
 		urlapi: 'api/Cargos/ObtenerLista?cuenta_movimiento=true&valida_permiso=false',
 		ValidarVacio: true,
-		index: 23101232,
+		index: 23101232222,
 		LargoCodigo: 4,
 		LargoTexto: 8,
 		Campo_Codigo: "StrIdCargo",
 		Campo_Descripcion: "StrNombre",
-		Grupo_Validacion: "ValidarGestionVendedores"
+		//Grupo_Validacion: "ValidarGestionVendedores"
 	}).then(function (Datos) {
 		$scope.txtMaestroVendedores_Cargo = Datos;
 	});
@@ -325,19 +325,19 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 		Nombre: 'txtMaestroVendedores_ReporteA',
 		urlapi: 'api/Vendedores/ObtenerLista?cuenta_movimiento=true&valida_permiso=false',
 		ValidarVacio: true,
-		index: 23101233,
+		index: 23101232,
 		LargoCodigo: 4,
 		LargoTexto: 8,
 		Campo_Codigo: "StrIdVendedor",
 		Campo_Descripcion: "StrNombre",
-		Grupo_Validacion: "ValidarGestionVendedores"
+		//Grupo_Validacion: "ValidarGestionVendedores"
 	}).then(function (Datos) {
 		$scope.txtMaestroVendedores_ReporteA = Datos;
 	});
 
     // Lista Precios
 	$("#txtVendedores_ListaPr").dxNumberBox({
-		tabIndex: 23101234,
+		tabIndex: 23101233,
 		name: "Lista Precios",
 		onValueChanged: function (data) {
 			Datos_Vendedor_IntListaPrecios = data.value;
@@ -358,19 +358,19 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 		Nombre: 'txtMaestroVendedores_Referencia',
 		urlapi: 'api/Referencias/ObtenerLista?cuenta_movimiento=true&valida_permiso=false',
 		ValidarVacio: true,
-		index: 23101235,
+		index: 231012355555,
 		LargoCodigo: 4,
 		LargoTexto: 8,
 		Campo_Codigo: "StrIdReferencia",
 		Campo_Descripcion: "StrDescripcion",
-		Grupo_Validacion: "ValidarGestionVendedores"
+		//Grupo_Validacion: "ValidarGestionVendedores"
 	}).then(function (Datos) {
 		$scope.txtMaestroVendedores_Referencia = Datos;
 	});
 
     // Dato
 	$("#txtVendedores_Dato").dxTextBox({
-		tabIndex: 23101236,
+		tabIndex: 23101234,
 		name: "Dato",
 		onValueChanged: function (data) {
 			Datos_Vendedor_StrVendDato1 = data.value;
@@ -391,7 +391,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 		Nombre: 'txtMaestroVendedores_Sucursal',
 		urlapi: 'api/Sucursales/ObtenerLista?cuenta_movimiento=true&valida_permiso=false',
 		ValidarVacio: true,
-		index: 23101237,
+		index: 23101235,
 		LargoCodigo: 4,
 		LargoTexto: 8,
 		Campo_Codigo: "StrIdSucursal",
@@ -403,7 +403,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 
     // Clave
 	$("#txtVendedores_Clave").dxTextBox({
-		tabIndex: 23101238,
+		tabIndex: 23101236,
 		name: "Clave",
 		onValueChanged: function (data) {
 			Datos_Vendedor_StrPwd = data.value;
@@ -420,7 +420,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 
     // Estado
 	$("#txtVendedores_Activo").dxCheckBox({
-		tabIndex: 23101239,
+		tabIndex: 23101237,
 		value: false,
 		text: 'Activo',
 		onValueChanged: function (data) {
@@ -432,7 +432,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 
 	//Botón guardar
 	$("#BtnActualizarVendedor").dxButton({
-		tabIndex: 231012310,
+		tabIndex: 23101238,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
