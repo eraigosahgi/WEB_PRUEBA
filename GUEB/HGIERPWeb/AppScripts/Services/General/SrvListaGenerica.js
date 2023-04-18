@@ -84,7 +84,7 @@ var AppSrvListaGenerica = angular.module('AppSrvListaGenerica', ['dx'])
 		var Modal = '';// '<div id="modal_Buscar_' + Nombre + '" class="modal fade show" style="display: none; z-index:999999;" ><div class="modal-dialog">    <div class="modal-content"><div id="EncabezadoModal" class="modal-header"><h5 style="margin-bottom: 10px;" class="modal-title text-left" >Seleccionar ' + Titulo + '</h5><button type="button" class="close" ></button><input type="button" id="cerrar' + Nombre + '"   onclick=' + "cerrarModalComboTabla('" + 'modal_Buscar_' + Nombre + "')" + ' style="border-style:none; margin-left:20px; background-color:transparent; color:#f05b41; font-weight: bold;    font-size: 16px !important;" value="X" /></div><div ><div class="col-md-12 "> <div class="panel panel-white" style="padding-bottom: 10px;">    <div class="panel-body">    <div id="grid_' + Nombre + '" name="grid_' + Nombre + '" style="max-height:' + alto_pantalla + 'px"></div></div>    </div></div>   </div></div></div>    </div>';
 
 		//Codigo de selección de la opcion dentro del grid		 Función Obtener dato maestro		
-		var codigo_busqueda = " var urlapi_hgi_" + Nombre + ";    var Datos_hgi_full_" + Nombre + "=" + datos_full + ";      urlapi_hgi_" + Nombre + "2='" + urlapi2 + "';   var txt_Error_hgi_" + Nombre + ";      var Datos_hgi_" + Nombre + "=''; Codigo_Temp" + Nombre + " =''; var tecla_enter_hgi_" + Nombre + " =false;  var foco_campo_actual_" + Nombre + "='descripcion';     var txt_hgi_" + Nombre + " ='" + Valor_Campo + "';  var txt_IdSeguridad_" + Nombre + " ='';    function Obtener_hgi_" + Nombre + '(Codigo) {   Obtener_hgi(Codigo, Datos_hgi_' + Nombre + ', txt_hgi_' + Nombre + ', ' + Nombre + ', txt_IdSeguridad_' + Nombre + ', tecla_enter_hgi_' + Nombre + ',Datos_hgi_full_' + Nombre + ',' + Nombre_Function + '); txt_hgi_' + Nombre + '= Datos_hgi_full_' + Nombre + '.Valor;   }';
+		var codigo_busqueda = " var urlapi_hgi_" + Nombre + ";    var Datos_hgi_full_" + Nombre + "=" + datos_full + ";      urlapi_hgi_" + Nombre + "2='" + urlapi2 + "';   var txt_Error_hgi_" + Nombre + ";      var Datos_hgi_" + Nombre + "=''; Codigo_Temp" + Nombre + " =''; var tecla_enter_hgi_" + Nombre + " =false;  var foco_campo_actual_" + Nombre + "='descripcion';     var txt_hgi_" + Nombre + " ='" + Valor_Campo + "';  var txt_IdSeguridad_" + Nombre + " ='';    function Obtener_hgi_" + Nombre + '(Codigo) {   Srv_Obtener_hgi(Codigo, Datos_hgi_' + Nombre + ', txt_hgi_' + Nombre + ', ' + Nombre + ', txt_IdSeguridad_' + Nombre + ', tecla_enter_hgi_' + Nombre + ',Datos_hgi_full_' + Nombre + ',' + Nombre_Function + '); txt_hgi_' + Nombre + '= Datos_hgi_full_' + Nombre + '.Valor;   }';
 		//Jquery con webapi        		
 		//Petición Rest y creación de modal
 		var crear_grid = "";
@@ -97,7 +97,7 @@ var AppSrvListaGenerica = angular.module('AppSrvListaGenerica', ['dx'])
 		var json = "<script>  " + codigo_busqueda + carga_de_grid_desde_inicio + "  </script>";
 
 		//Funcion que permite abrir modal
-		var FnoLlamaFiltro = '';// "<script>    function configurarModal_" + Nombre + "(){  $('#" + Contenedor + " tr').addClass('tr_temp'); $('.tr_temp').removeClass('dx-row');  setTimeout(function(){    $('#grid_" + Nombre + "').dxDataGrid('instance').beginCustomLoading();      $('#grid_" + Nombre + "').dxDataGrid('instance').refresh();	$('#grid_" + Nombre + "   input:eq(1)').focus();     $('#grid_" + Nombre + "  :input:first').attr('id', 'txtFiltroCodigo_" + Nombre + "');    $('#grid_" + Nombre + "  :input:first').attr('tabindex', '1000000');   $('#grid_" + Nombre + "   input:eq(1)').attr('tabindex','1000001');  $('#grid_" + Nombre + "   input:eq(1)').attr('id', 'txtFiltroDescripcion_" + Nombre + "');                   $('#txtFiltroCodigo_" + Nombre + "').attr('title','Para buscar por la descripción presione la tecla enter o la tecla Tab');     $('#txtFiltroCodigo_" + Nombre + "').keydown(function(event){ if(event.keyCode==39){ $('#txtFiltroDescripcion_" + Nombre + "').focus();  } if(event.keyCode==40){  $('#grid_" + Nombre + "').dxDataGrid({ focusedRowIndex: 0}); $('#grid_" + Nombre + " tr:eq(2)').focus();}});       $('#txtFiltroDescripcion_" + Nombre + "').keydown(function(event){   if(event.keyCode==37){  $('#txtFiltroCodigo_" + Nombre + "').focus();  } if(event.keyCode==40){   $('#grid_" + Nombre + "').dxDataGrid({ focusedRowIndex: 0}); $('#grid_" + Nombre + " tr:eq(2)').focus();}});         $('#txtFiltroCodigo_" + Nombre + "').focus(function() { $('#grid_" + Nombre + "').dxDataGrid({ focusedRowIndex: -1}); foco_campo_actual_" + Nombre + " ='codigo';});   $('#txtFiltroDescripcion_" + Nombre + "').focus(function() { $('#grid_" + Nombre + "').dxDataGrid({ focusedRowIndex: -1});  foco_campo_actual_" + Nombre + " ='descripcion';});                   }, 1000);}           function Click_Hgi_" + Nombre + "() {   $('#grid_" + Nombre + "').dxDataGrid({ focusedRowIndex: -1});  try{ validar_lista_llena(Datos_hgi_" + Nombre + ",urlapi_hgi_" + Nombre + "2,Actualiza_Maestro_" + Nombre + ",txt_Error_hgi_" + Nombre + "," + Nombre + ");} catch (err) {}  abrirModalComboTabla('modal_Buscar_" + Nombre + "'); configurarModal_" + Nombre + "();   } </script>";
+		var FnoLlamaFiltro = '';// "<script>    function configurarModal_" + Nombre + "(){  $('#" + Contenedor + " tr').addClass('tr_temp'); $('.tr_temp').removeClass('dx-row');  setTimeout(function(){    $('#grid_" + Nombre + "').dxDataGrid('instance').beginCustomLoading();      $('#grid_" + Nombre + "').dxDataGrid('instance').refresh();	$('#grid_" + Nombre + "   input:eq(1)').focus();     $('#grid_" + Nombre + "  :input:first').attr('id', 'txtFiltroCodigo_" + Nombre + "');    $('#grid_" + Nombre + "  :input:first').attr('tabindex', '1000000');   $('#grid_" + Nombre + "   input:eq(1)').attr('tabindex','1000001');  $('#grid_" + Nombre + "   input:eq(1)').attr('id', 'txtFiltroDescripcion_" + Nombre + "');                   $('#txtFiltroCodigo_" + Nombre + "').attr('title','Para buscar por la descripción presione la tecla enter o la tecla Tab');     $('#txtFiltroCodigo_" + Nombre + "').keydown(function(event){ if(event.keyCode==39){ $('#txtFiltroDescripcion_" + Nombre + "').focus();  } if(event.keyCode==40){  $('#grid_" + Nombre + "').dxDataGrid({ focusedRowIndex: 0}); $('#grid_" + Nombre + " tr:eq(2)').focus();}});       $('#txtFiltroDescripcion_" + Nombre + "').keydown(function(event){   if(event.keyCode==37){  $('#txtFiltroCodigo_" + Nombre + "').focus();  } if(event.keyCode==40){   $('#grid_" + Nombre + "').dxDataGrid({ focusedRowIndex: 0}); $('#grid_" + Nombre + " tr:eq(2)').focus();}});         $('#txtFiltroCodigo_" + Nombre + "').focus(function() { $('#grid_" + Nombre + "').dxDataGrid({ focusedRowIndex: -1}); foco_campo_actual_" + Nombre + " ='codigo';});   $('#txtFiltroDescripcion_" + Nombre + "').focus(function() { $('#grid_" + Nombre + "').dxDataGrid({ focusedRowIndex: -1});  foco_campo_actual_" + Nombre + " ='descripcion';});                   }, 1000);}           function Click_Hgi_" + Nombre + "() {   $('#grid_" + Nombre + "').dxDataGrid({ focusedRowIndex: -1});  try{ Srv_validar_lista_llena(Datos_hgi_" + Nombre + ",urlapi_hgi_" + Nombre + "2,Actualiza_Maestro_" + Nombre + ",txt_Error_hgi_" + Nombre + "," + Nombre + ");} catch (err) {}  abrirModalComboTabla('modal_Buscar_" + Nombre + "'); configurarModal_" + Nombre + "();   } </script>";
 
 		//Crea función para bloquear campo
 		var BloquearCampo = "<script> function Bloquear_" + Nombre + "() { $('#txt_filtro_" + Nombre + "').prop('disabled', true); $('#txt_lista_" + Nombre + "').dxLookup({ disabled:true}); 	$('#Div_" + Nombre + "').removeClass('dx-texteditor-buttons-container'); } </script>";
@@ -112,7 +112,7 @@ var AppSrvListaGenerica = angular.module('AppSrvListaGenerica', ['dx'])
 		var AsignarValorCampo = "<script> function Set_" + Nombre + "(Valor) { txt_hgi_" + Nombre + "= Valor ;   Set_hgi_datos_Lista(Valor,'',txt_hgi_" + Nombre + ",'" + Nombre + "', txt_IdSeguridad_" + Nombre + ", tecla_enter_hgi_" + Nombre + ",Datos_hgi_full_" + Nombre + "," + Nombre_Function + ");  }   </script>";
 
 		//Campo Valido e Invalido				
-		var ValidarCampo = '';//"<script> function Campo_Invalido_" + Nombre + " () {	Campo_Invalido(Valor,Datos_hgi_" + Nombre + ",txt_hgi_" + Nombre + ", " + Nombre + ", txt_IdSeguridad_" + Nombre + ", tecla_enter_hgi_" + Nombre + ",Datos_hgi_full_" + Nombre + ");	 }; function Campo_Valido_" + Nombre + " () {  Campo_Valido(Datos_hgi_full_" + Nombre + ",txt_hgi_" + Nombre + "," + Nombre_Function + "); txt_hgi_" + Nombre + "= Datos_hgi_full_" + Nombre + ".Valor;  };  </script>";
+		var ValidarCampo = '';//"<script> function Campo_Invalido_" + Nombre + " () {	Srv_Campo_Invalido(Valor,Datos_hgi_" + Nombre + ",txt_hgi_" + Nombre + ", " + Nombre + ", txt_IdSeguridad_" + Nombre + ", tecla_enter_hgi_" + Nombre + ",Datos_hgi_full_" + Nombre + ");	 }; function Campo_Valido_" + Nombre + " () {  Srv_Campo_Valido(Datos_hgi_full_" + Nombre + ",txt_hgi_" + Nombre + "," + Nombre_Function + "); txt_hgi_" + Nombre + "= Datos_hgi_full_" + Nombre + ".Valor;  };  </script>";
 
 		//Busca el valor ingresado en la lista de busqueda
 		var TeclaEnter = '';// ' $("#txt_filtro_' + Nombre + '").keydown(function (event) { if (event.key == "Enter") {  envia_foco_al_siguiente_campo(Datos_hgi_full_' + Nombre + '.index);  } });';
@@ -188,24 +188,24 @@ function getTaskDataItem(row) {
 //	if (datos.Valor !== "") {
 //	    $('#txt_lista_' + datos.Nombre).dxLookup({ value: Valor });
 //	} else {
-//		Campo_Invalido(Valor, Datos_hgi, txt_hgi, nombre_hgi, txt_IdSeguridad, tecla_enter_hgi, datos);
+//		Srv_Campo_Invalido(Valor, Datos_hgi, txt_hgi, nombre_hgi, txt_IdSeguridad, tecla_enter_hgi, datos);
 //	}
 //}
 
 
-function validar_lista_llena(Datos_hgi, url, Actualiza_Maestro, txt_Error_hgi, Nombre) {
+function Srv_validar_lista_llena(Datos_hgi, url, Actualiza_Maestro, txt_Error_hgi, Nombre) {
 	//console.log("validar_lista_llena");
 	if (Datos_hgi.length == 0) {
 		//console.log("Se debe llenar el grid: ", Datos_hgi.length);
 
-		Obtener_datos_grid(url, Datos_hgi, Actualiza_Maestro, txt_Error_hgi, Nombre);
+		Srv_Obtener_datos_grid(url, Datos_hgi, Actualiza_Maestro, txt_Error_hgi, Nombre);
 	} else {
 		//console.log("El grid esta lleno: ", Datos_hgi_ProveedorDatos_hgi.length);
 		$('#grid_' + Nombre.id).dxDataGrid('instance').endCustomLoading();
 	}
 }
 
-function Obtener_datos_grid(url, objeto_datos, Actualiza_Maestro, txt_Error_hgi, Nombre) {
+function Srv_Obtener_datos_grid(url, objeto_datos, Actualiza_Maestro, txt_Error_hgi, Nombre) {
 
 	$.ajax({
 		url: sessionStorage.getItem("RutaServicios") + url,
@@ -226,7 +226,7 @@ function Obtener_datos_grid(url, objeto_datos, Actualiza_Maestro, txt_Error_hgi,
 }
 
 
-function Obtener_hgi(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSeguridad, tecla_enter_hgi, datos, nombre_funcion) {
+function Srv_Obtener_hgi(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSeguridad, tecla_enter_hgi, datos, nombre_funcion) {
 
 	//Se altera el tabindex de todos los filtros de las grid para que 
 	//no interfiera con el tabindex de los campos de los formularios
@@ -242,15 +242,15 @@ function Obtener_hgi(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSegurida
 			if ($('#txt_lista_' + datos.Nombre).dxSelectBox("instance").option().dataSource != null) {
 				Datos_hgi = $('#txt_lista_' + datos.Nombre).dxSelectBox("instance").option().dataSource;
 			} else {
-				//Campo_Invalido(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSeguridad, tecla_enter_hgi, datos);
+				//Srv_Campo_Invalido(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSeguridad, tecla_enter_hgi, datos);
 				//return false;
-				return ObtenerUnicoRegistro(datos, Codigo, nombre_funcion);
+				return Srv_ObtenerUnicoRegistro(datos, Codigo, nombre_funcion);
 			}
 		}
 
 		//Si es asterisco, lo envio a campo invalido para que valide si es campo filtro
 		if (Codigo == "*") {
-			Campo_Invalido(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSeguridad, tecla_enter_hgi, datos);
+			Srv_Campo_Invalido(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSeguridad, tecla_enter_hgi, datos);
 		}
 
 		if (Codigo !== "") {
@@ -296,16 +296,16 @@ function Obtener_hgi(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSegurida
 
 				if (!datos.TextoLibre) {
 					if (Codigo !== "") {
-						return ObtenerUnicoRegistro(datos, Codigo, nombre_funcion);
+						return Srv_ObtenerUnicoRegistro(datos, Codigo, nombre_funcion);
 					}
 				} else {
-					Campo_Invalido(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSeguridad, tecla_enter_hgi, datos);
+					Srv_Campo_Invalido(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSeguridad, tecla_enter_hgi, datos);
 					return false;
 				}
 
 			} else {
 				$('#txt_filtro_' + datos.Nombre).val(Codigo);
-				Campo_Valido(datos, Codigo, nombre_funcion);
+				Srv_Campo_Valido(datos, Codigo, nombre_funcion);
 
 				//if (txt_hgi_campo_cambio) {
 				//	//Se ejecuta el evento change de la lista
@@ -322,7 +322,7 @@ function Obtener_hgi(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSegurida
 }
 
 
-function Campo_Valido(datos, valor, nombre_funcion) {
+function Srv_Campo_Valido(datos, valor, nombre_funcion) {
 	//console.log("Campo_Valido");
 	try {
 		$('#txt_lista_' + datos.Nombre).dxSelectBox({ value: valor.toString() });
@@ -355,7 +355,7 @@ function Campo_Valido(datos, valor, nombre_funcion) {
 	}
 }
 
-function Campo_Invalido(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSeguridad, tecla_enter_hgi, datos) {
+function Srv_Campo_Invalido(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSeguridad, tecla_enter_hgi, datos) {
 	//console.log("Campo_Invalido");
 
 	if (!datos.TextoLibre) {
@@ -386,7 +386,7 @@ function Campo_Invalido(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSegur
 };
 
 
-function ObtenerUnicoRegistro(datos, Valor, nombre_funcion) {
+function Srv_ObtenerUnicoRegistro(datos, Valor, nombre_funcion) {
 	//console.log("ObtenerUnicoRegistro");
 	try {
 		var ruta_url = sessionStorage.getItem("RutaServicios") + datos.urlapi3 + Valor + "&valida_permiso=false";
@@ -416,18 +416,18 @@ function ObtenerUnicoRegistro(datos, Valor, nombre_funcion) {
 						}
 
 
-						Campo_Valido(datos, valor_campo, nombre_funcion);
-						//Campo_Valido(datos, datos.Campo_Codigo);
+						Srv_Campo_Valido(datos, valor_campo, nombre_funcion);
+						//Srv_Campo_Valido(datos, datos.Campo_Codigo);
 
 						return true;
 					}
 				},
 				error: function (resultadoerror) {
-					Campo_Invalido(Valor, '', '', '', '', '', datos);
+					Srv_Campo_Invalido(Valor, '', '', '', '', '', datos);
 				}
 			});
 		} else {
-			Campo_Invalido(Valor, '', '', '', '', '', datos);
+			Srv_Campo_Invalido(Valor, '', '', '', '', '', datos);
 		}
 	} catch (e) {
 		return false;
