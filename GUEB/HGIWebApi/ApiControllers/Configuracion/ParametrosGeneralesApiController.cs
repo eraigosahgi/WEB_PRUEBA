@@ -698,13 +698,17 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 d.TblBarriosDef,
                 d.TblEntidadesDef,
                 d.TblSucursalesDef,
+                d.StrTerTipoIdDef,
+                d.StrTerTelefonoDef,
                 d.TblCCostoDef,
                 d.TblSubCCostoDef,
                 d.TblLineasDef,
                 d.TblGruposDef,
                 d.TblUnidadesDef,
                 d.TblIvasDef,
-                d.TblEmpresasCamposFormato.StrCampo1,
+                d.StrTerDireccionDef,
+                d.StrTerCodPostalDef,
+            d.TblEmpresasCamposFormato.StrCampo1,
                 d.TblEmpresasCamposFormato.StrCampo2
             };
             return resultado;

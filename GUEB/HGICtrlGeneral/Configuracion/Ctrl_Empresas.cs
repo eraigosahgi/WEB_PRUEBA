@@ -522,17 +522,20 @@ namespace HGICtrlGeneral
 					objeto_retorno.TblBarriosDef = objeto.TblBarriosDef;
 					objeto_retorno.TblEntidadesDef = objeto.TblEntidadesDef;
 					objeto_retorno.TblSucursalesDef = objeto.TblSucursalesDef;
-					objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
+					objeto_retorno.StrTerTipoIdDef = objeto.StrTerTipoIdDef;
+					objeto_retorno.StrTerTelefonoDef = objeto.StrTerTelefonoDef;
+                    objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
 					objeto_retorno.TblSubCCostoDef = objeto.TblSubCCostoDef;
 					objeto_retorno.TblLineasDef = objeto.TblLineasDef;
 					objeto_retorno.TblGruposDef = objeto.TblGruposDef;
 					objeto_retorno.TblUnidadesDef = objeto.TblUnidadesDef;
 					objeto_retorno.TblIvasDef = objeto.TblIvasDef;
+					objeto_retorno.StrTerDireccionDef = objeto.StrTerDireccionDef;
+                    objeto_retorno.StrTerCodPostalDef = objeto.StrTerCodPostalDef;
 
+                    #region Happgi Plus
 
-					#region Happgi Plus
-
-					if (autenticacion.App_Edicion_Codigo >= 1)
+                    if (autenticacion.App_Edicion_Codigo >= 1)
 					{
 
 						objeto_retorno.KardexDef = objeto.KardexDef;
@@ -551,8 +554,6 @@ namespace HGICtrlGeneral
 					}
 
 					#endregion
-
-
 				}
 				else if (this.autenticacion.App_Codigo == 24)
 				{
@@ -572,15 +573,17 @@ namespace HGICtrlGeneral
 					objeto_retorno.TblBarriosDef = objeto.TblBarriosDef;
 					objeto_retorno.TblEntidadesDef = objeto.TblEntidadesDef;
 					objeto_retorno.TblSucursalesDef = objeto.TblSucursalesDef;
-					objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
+                    objeto_retorno.StrTerTipoIdDef = objeto.StrTerTipoIdDef;
+                    objeto_retorno.StrTerTelefonoDef = objeto.StrTerTelefonoDef;
+                    objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
 					objeto_retorno.TblSubCCostoDef = objeto.TblSubCCostoDef;
 					objeto_retorno.TblLineasDef = objeto.TblLineasDef;
 					objeto_retorno.TblGruposDef = objeto.TblGruposDef;
 					objeto_retorno.TblUnidadesDef = objeto.TblUnidadesDef;
 					objeto_retorno.TblIvasDef = objeto.TblIvasDef;
-
-
-				}
+					objeto_retorno.StrTerDireccionDef = objeto.StrTerDireccionDef;
+					objeto_retorno.StrTerCodPostalDef = objeto.StrTerCodPostalDef;
+                }
 				else if (this.autenticacion.App_Codigo == 25)
 				{
 					//Campos Pestaña Nómina/General

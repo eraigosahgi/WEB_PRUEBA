@@ -537,7 +537,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 	// Entidad
 	SrvListaGenerica.ObtenerFiltro({
-		Titulo: 'Entidad',
+	    Titulo: 'Entidad financiera',
 		Nombre: 'PG_Entidad',
 		urlapi: 'api/EntidadesFinancieras/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
@@ -571,13 +571,37 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 		}, 1000);
 	});
 
+    // Tipo de identificación
+	SrvListaGenerica.ObtenerFiltro({
+	    Titulo: 'Tipo de identificación',
+	    Nombre: 'PG_TipoIdDefecto',
+	    urlapi: 'api/DatosFijos/TipoIdentificacionNew/',
+	    ValidarVacio: true,
+	    index: 231053200024,
+	    LargoCodigo: 3,
+	    LargoTexto: 9,
+	    Campo_Codigo: "Codigo",
+	    Campo_Descripcion: "Descripcion",
+	}).then(function (Datos) {
+	    $scope.PG_TipoIdDefecto = Datos;
+	});
+
+    // Teléfono
+	$("#PG_TelefonoDef").dxTextBox({
+	    tabIndex: 231053200025,
+	    name: "controlPG_TelefonoDef",
+	    onValueChanged: function (data) {
+	        Datos_PG_TelefonoDef = data.value;
+	    }
+	});
+
 	// Centro de costo
 	SrvListaGenerica.ObtenerFiltro({
 		Titulo: 'Centro de costo',
 		Nombre: 'PG_CCosto',
 		urlapi: 'api/CentrosCostos/ObtenerLista?valida_permiso=false',
 		ValidarVacio: true,
-		index: 231053200024,
+		index: 231053200026,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Campo_Codigo: "StrIdCCosto",
@@ -595,7 +619,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 		Nombre: 'PG_SubCCosto',
 		urlapi: 'api/SubCentrosCostos/ObtenerLista?valida_permiso=false',
 		ValidarVacio: true,
-		index: 231053200025,
+		index: 231053200027,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Campo_Codigo: "StrIdSubCCosto",
@@ -613,7 +637,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 		Nombre: 'PG_Linea',
 		urlapi: 'api/Lineas/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
-		index: 231053200026,
+		index: 231053200028,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Campo_Codigo: "StrIdLinea",
@@ -631,7 +655,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 		Nombre: 'PG_Grupo',
 		urlapi: 'api/Grupos/Obtener?valida_permiso=false',
 		ValidarVacio: true,
-		index: 231053200027,
+		index: 231053200029,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Campo_Codigo: "StrIdGrupo",
@@ -649,7 +673,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 		Nombre: 'PG_Unidad',
 		urlapi: 'api/Unidades/ObtenerLista?valida_permiso=false',
 		ValidarVacio: true,
-		index: 231053200028,
+		index: 231053200030,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Campo_Codigo: "StrIdUnidad",
@@ -667,7 +691,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 		Nombre: 'PG_Tarifa',
 		urlapi: '/api/TarifasIva/ObtenerLista?true&valida_permiso=false',
 		ValidarVacio: true,
-		index: 231053200029,
+		index: 231053200031,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Campo_Codigo: "IntIdIva",
@@ -679,6 +703,23 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 		}, 1000)
 	});
 
+    // Dirección
+	$("#PG_DireccionDef").dxTextBox({
+	    tabIndex: 231053200032,
+	    name: "controlPG_DireccionDef",
+	    onValueChanged: function (data) {
+	        Datos_PG_DireccionDef = data.value;
+	    }
+	});
+
+    // Código postal
+	$("#PG_CodPostalDef").dxTextBox({
+	    tabIndex: 231053200033,
+	    name: "controlPG_CodPostalDef",
+	    onValueChanged: function (data) {
+	        Datos_PG_CodPostalDef = data.value;
+	    }
+	});
 
 	$("#TxtParametrosGenerales_Redondear").dxSelectBox({
 		dataSource: new DevExpress.data.ArrayStore({
@@ -713,9 +754,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 	});
 
-
-
-
+    // Obtener parámetros
 	SrvParametrosGenerales.Obtener().then(function (data) {
 
 		if (data.Datos != null) {
@@ -1383,6 +1422,18 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 					Bloquear_PG_Sucursal();
 				}, 1400);
 
+                Bloquear_PG_TipoIdDefecto();
+                Set_PG_TipoIdDefecto(datos.StrTerTipoIdDef);
+                setTimeout(function () {
+                    Bloquear_PG_TipoIdDefecto();
+                }, 1400);
+
+                $("#PG_TelefonoDef").dxTextBox({ disabled: true });
+                $("#PG_TelefonoDef").dxTextBox({ value: datos.StrTerTelefonoDef });
+                setTimeout(function () {
+                    $("#PG_TelefonoDef").dxTextBox({ disabled: true });
+                }, 1400);
+
 				Bloquear_PG_CCosto();
 				Set_PG_CCosto(datos.TblCCostoDef);
 				setTimeout(function () {
@@ -1417,6 +1468,18 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				Set_PG_Tarifa(datos.TblIvasDef);
 				setTimeout(function () {
 					Bloquear_PG_Tarifa();
+				}, 1400);
+
+				$("#PG_DireccionDef").dxTextBox({ disabled: true });
+				$("#PG_DireccionDef").dxTextBox({ value: datos.StrTerDireccionDef });
+				setTimeout(function () {
+				    $("#PG_DireccionDef").dxTextBox({ disabled: true });
+				}, 1400);
+
+				$("#PG_CodPostalDef").dxTextBox({ disabled: true });
+				$("#PG_CodPostalDef").dxTextBox({ value: datos.StrTerCodPostalDef });
+				setTimeout(function () {
+				    $("#PG_CodPostalDef").dxTextBox({ disabled: true });
 				}, 1400);
 			}
 
@@ -1579,6 +1642,18 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 					Bloquear_PG_Sucursal();
 				}, 1400);
 
+				Bloquear_PG_TipoIdDefecto();
+				Set_PG_TipoIdDefecto(datos.StrTerTipoIdDef);
+				setTimeout(function () {
+				    Bloquear_PG_TipoIdDefecto();
+				}, 1400);
+
+				$("#PG_TelefonoDef").dxTextBox({ disabled: true });
+				$("#PG_TelefonoDef").dxTextBox({ value: datos.StrTerTelefonoDef });
+				setTimeout(function () {
+				    $("#PG_TelefonoDef").dxTextBox({ disabled: true });
+				}, 1400);
+
 				Bloquear_PG_CCosto();
 				Set_PG_CCosto(datos.TblCCostoDef);
 				setTimeout(function () {
@@ -1613,6 +1688,18 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				Set_PG_Tarifa(datos.TblIvasDef);
 				setTimeout(function () {
 					Bloquear_PG_Tarifa();
+				}, 1400);
+
+				$("#PG_DireccionDef").dxTextBox({ disabled: true });
+				$("#PG_DireccionDef").dxTextBox({ value: datos.StrTerDireccionDef });
+				setTimeout(function () {
+				    $("#PG_DireccionDef").dxTextBox({ disabled: true });
+				}, 1400);
+
+				$("#PG_CodPostalDef").dxTextBox({ disabled: true });
+				$("#PG_CodPostalDef").dxTextBox({ value: datos.StrTerCodPostalDef });
+				setTimeout(function () {
+				    $("#PG_CodPostalDef").dxTextBox({ disabled: true });
 				}, 1400);
 			}
 
@@ -2070,6 +2157,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 					Desbloquear_PG_Sucursal();
 				}, 1400);
 
+				Desbloquear_PG_TipoIdDefecto();
+				setTimeout(function () {
+				    Desbloquear_PG_TipoIdDefecto();
+				}, 1400);
+
+				$("#PG_TelefonoDef").dxTextBox({ disabled: false });
+				setTimeout(function () {
+				    $("#PG_TelefonoDef").dxTextBox({ disabled: false });
+				}, 1400);
+
 				Desbloquear_PG_CCosto();
 				setTimeout(function () {
 					Desbloquear_PG_CCosto();
@@ -2100,6 +2197,15 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 					Desbloquear_PG_Tarifa();
 				}, 1400);
 
+				$("#PG_DireccionDef").dxTextBox({ disabled: false });
+				setTimeout(function () {
+				    $("#PG_DireccionDef").dxTextBox({ disabled: false });
+				}, 1400);
+
+				$("#PG_CodPostalDef").dxTextBox({ disabled: false });
+				setTimeout(function () {
+				    $("#PG_CodPostalDef").dxTextBox({ disabled: false });
+				}, 1400);
 
 			} else if (sessionStorage.getItem("AplicacionCodigo") == 24) {
 
@@ -2139,6 +2245,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 					Desbloquear_PG_Sucursal();
 				}, 1400);
 
+				Desbloquear_PG_TipoIdDefecto();
+				setTimeout(function () {
+				    Desbloquear_PG_TipoIdDefecto();
+				}, 1400);
+
+				$("#PG_TelefonoDef").dxTextBox({ disabled: false });
+				setTimeout(function () {
+				    $("#PG_TelefonoDef").dxTextBox({ disabled: false });
+				}, 1400);
+
 				Desbloquear_PG_CCosto();
 				setTimeout(function () {
 					Desbloquear_PG_CCosto();
@@ -2167,6 +2283,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				Desbloquear_PG_Tarifa();
 				setTimeout(function () {
 					Desbloquear_PG_Tarifa();
+				}, 1400);
+
+				$("#PG_DireccionDef").dxTextBox({ disabled: false });
+				setTimeout(function () {
+				    $("#PG_DireccionDef").dxTextBox({ disabled: false });
+				}, 1400);
+
+				$("#PG_CodPostalDef").dxTextBox({ disabled: false });
+				setTimeout(function () {
+				    $("#PG_CodPostalDef").dxTextBox({ disabled: false });
 				}, 1400);
 			}
 
@@ -2276,12 +2402,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				Bloquear_PG_Barrio();
 				Bloquear_PG_Entidad();
 				Bloquear_PG_Sucursal();
+                Bloquear_PG_TipoIdDefecto();
+                $("#PG_TelefonoDef").dxTextBox({ disabled: true });
 				Bloquear_PG_CCosto();
 				Bloquear_PG_SubCCosto();
 				Bloquear_PG_Linea();
 				Bloquear_PG_Grupo();
 				Bloquear_PG_Unidad();
 				Bloquear_PG_Tarifa();
+				$("#PG_DireccionDef").dxTextBox({ disabled: true });
+				$("#PG_CodPostalDef").dxTextBox({ disabled: true });
 
 			} else if (sessionStorage.getItem("AplicacionCodigo") == 24) {
 
@@ -2293,12 +2423,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				Bloquear_PG_Barrio();
 				Bloquear_PG_Entidad();
 				Bloquear_PG_Sucursal();
+                Bloquear_PG_TipoIdDefecto();
+                $("#PG_TelefonoDef").dxTextBox({ disabled: true });
 				Bloquear_PG_CCosto();
 				Bloquear_PG_SubCCosto();
 				Bloquear_PG_Linea();
 				Bloquear_PG_Grupo();
 				Bloquear_PG_Unidad();
 				Bloquear_PG_Tarifa();
+				$("#PG_DireccionDef").dxTextBox({ disabled: true });
+				$("#PG_CodPostalDef").dxTextBox({ disabled: true });
 			}
 
 			//Grid pestaña Correos
@@ -2367,12 +2501,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				TblBarriosDef: txt_hgi_PG_Barrio,
 				TblEntidadesDef: txt_hgi_PG_Entidad,
 				TblSucursalesDef: txt_hgi_PG_Sucursal,
+				StrTerTipoIdDef: txt_hgi_PG_TipoIdDefecto,
+				StrTerTelefonoDef: Datos_PG_TelefonoDef,
 				TblCCostoDef: txt_hgi_PG_CCosto,
 				TblSubCCostoDef: txt_hgi_PG_SubCCosto,
 				TblLineasDef: txt_hgi_PG_Linea,
 				TblGruposDef: txt_hgi_PG_Grupo,
 				TblUnidadesDef: txt_hgi_PG_Unidad,
 				TblIvasDef: txt_hgi_PG_Tarifa,
+				StrTerDireccionDef: Datos_PG_DireccionDef,
+				StrTerCodPostalDef: Datos_PG_CodPostalDef,
 
 				//Contable
 				IntInterfazLinea: Datos_IntInterfazLinea,
