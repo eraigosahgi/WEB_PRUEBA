@@ -26,10 +26,10 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 		showNavButtons: true,
 		repaintChangesOnly: true,
 		onSelectionChanged(e) {
-		    // Mover scroll 1px para quitar efecto (loading) gris en los registros de los grid ocacionado por scroll virtual del DataGrid
-		    var scrollPosition = $(window).scrollTop();
-		    $(window).scrollTop(scrollPosition + 1);
-		    //window.scrollTo(0, 0);
+			// Mover scroll 1px para quitar efecto (loading) gris en los registros de los grid ocacionado por scroll virtual del DataGrid
+			var scrollPosition = $(window).scrollTop();
+			$(window).scrollTop(scrollPosition + 1);
+			//window.scrollTo(0, 0);
 
 			if (e.addedItems.length > 0) {
 				var info_pagina = GetRutaUrl(e.addedItems[0].Ruta);
@@ -269,7 +269,7 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 			case "CambioPeriodo":
 				PageInfo = { templateUrl: "../Pages/Administracion/CambioPeriodo.html", tituloPagina: "Cambio Periodo", rutaPagina: "Cambio Periodo" };
 				break;
-			
+
 				/*IMPUESTOS Y UNIDADES*/
 			case "Monedas":
 				PageInfo = { templateUrl: "../Pages/General/ImpuestosUnidades/MonedasConsulta.html", tituloPagina: "Maestro de Monedas", rutaPagina: "Monedas" };
@@ -576,7 +576,7 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 				break;
 			case "DocAyuda":
 				PageInfo = { templateUrl: "../Pages/Documentacion/DocAyuda.html", tituloPagina: "Documentación de Happgi", rutaPagina: "Happgi" };
-				break;		
+				break;
 			case "Documentacion":
 				PageInfo = { templateUrl: "../Pages/Documentacion/Documentacion.html", tituloPagina: "Documentación de Happgi", rutaPagina: "Happgi" };
 				break;
@@ -1039,6 +1039,44 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 
 	} catch (e) {
 
+	}
+
+	$scope.ObtenerMisServicios = function (nit) {
+
+		// Obtener iten menú por medio del ID
+		$.ajax({
+			url: '/Api/Licenciamiento/ValidacionLicencia?identificacion_empresa=' + nit,
+			type: 'GET',
+			success: function (resp) {
+
+				if (resp) {
+					console.log(resp);
+
+					$scope.ListadodeServicios = resp.LicenciasRegistradas;
+					//for (var i = 0; i < resp.LicenciasRegistradas.length ; i++) {
+					//	console.log("Ingreso");
+					//	if (resp.LicenciasRegistradas[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
+					//		console.log("Licencia: ", resp.LicenciasRegistradas[i]);
+					//		$scope.MisServicios_AplicacionDescripcion = resp.LicenciasRegistradas[i].AplicacionDescripcion;
+					//		$scope.MisServicios_EdicionDescripcion = resp.LicenciasRegistradas[i].EdicionDescripcion;
+					//		$scope.MisServicios_EstadoLicencia = (resp.LicenciasRegistradas[i].EstadoLicencia == 1) ? "Activa" : "Inactiva";
+
+					//		$scope.MisServicios_LicenciaCodigo = resp.LicenciasRegistradas[i].LicenciaCodigo;
+					//		$scope.MisServicios_NumeroAccesos = resp.LicenciasRegistradas[i].NumeroAccesos;
+					//		$scope.MisServicios_NumeroCompanias = resp.LicenciasRegistradas[i].NumeroCompanias;
+					//		$scope.MisServicios_NumeroEmpresas = resp.LicenciasRegistradas[i].NumeroEmpresas;
+																							
+					//		break;
+					//	}
+					//}
+
+
+					$scope.MisServicios_FechaVencimiento = resp.FechaVencimiento;
+					$scope.MisServicios_FechaInicio = resp.FechaContrato;
+					abrirModal('modal_MisServicios');
+				}
+			}
+		});
 	}
 
 });
