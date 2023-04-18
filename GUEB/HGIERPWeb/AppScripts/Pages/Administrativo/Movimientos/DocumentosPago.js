@@ -1103,6 +1103,14 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 					style: "background-color: red; color:white; text-align:right;"
 				}
 			});
+		} else {
+			$("#TxtDocumentosPago_Diferencia").dxNumberBox({
+				readOnly: true,
+				inputAttr: {
+					style: "background-color: white; color:black; text-align:right;"
+				}
+			});
+
 		}
 	}
 
