@@ -850,7 +850,7 @@ app.controller('InformesInventariosController', function InformesInventariosCont
 				$("#CboColumna3_IInventarios").dxSelectBox({ visible: true, items: datos_CboColumna4_23104132, value: "" });
 
 				$('#LblCboColumna4_IInventarios').text("");
-				$("#CboColumna1_IInventarios").dxSelectBox({ visible: true, items: datos_CboColumna4_23104132, value: "Costo" });
+				$("#CboColumna4_IInventarios").dxSelectBox({ visible: true, items: datos_CboColumna4_23104132, value: "Costo" });
 
 				$('#LblTxtTexto1_IInventarios').text("Cantidad <");
 				$("#TxtTexto1_IInventarios").dxNumberBox({ visible: true, value: 0 });
