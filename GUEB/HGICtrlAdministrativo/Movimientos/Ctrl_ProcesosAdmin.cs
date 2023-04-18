@@ -37,6 +37,8 @@ namespace HGICtrlAdministrativo.Movimientos
 				if (codigo_Producto.Equals("1"))
 					origen = 2;
 
+				FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
+
 				proceso_admin.GeneraInventarioPeriodo(documento.IntAno, documento.IntPeriodo, codigo_Producto, origen, 0, 0, documento.DatFecha, documento.IntTransaccion, documento.IntDocumento, false, 0, 0);
 			});
 		}
