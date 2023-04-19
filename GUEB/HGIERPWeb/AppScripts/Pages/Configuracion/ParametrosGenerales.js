@@ -712,13 +712,20 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 	    }
 	});
 
-    // Código postal
-	$("#PG_CodPostalDef").dxTextBox({
-	    tabIndex: 231053200033,
-	    name: "controlPG_CodPostalDef",
-	    onValueChanged: function (data) {
-	        Datos_PG_CodPostalDef = data.value;
-	    }
+    //Códigos Postales DIAN
+	SrvListaGenerica.ObtenerFiltro({
+	    Titulo: 'Código postal',
+	    Nombre: 'PG_CodPostalDIANDef',
+	    urlapi: '/api/FEListasApi/ConsultarListaNew?codigo_lista=1',
+	    ValidarVacio: true,
+	    index: 231053200033,
+	    LargoCodigo: 3,
+	    LargoTexto: 9,
+	    Campo_Codigo: "CodigoItem",
+	    Campo_Descripcion: "DescripcionItem",
+	}
+	).then(function (Datos) {
+	    $scope.txtPG_CodPostalDIANDef = Datos;
 	});
 
 	$("#TxtParametrosGenerales_Redondear").dxSelectBox({
@@ -1476,10 +1483,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				    $("#PG_DireccionDef").dxTextBox({ disabled: true });
 				}, 1400);
 
-				$("#PG_CodPostalDef").dxTextBox({ disabled: true });
-				$("#PG_CodPostalDef").dxTextBox({ value: datos.StrTerCodPostalDef });
+				Bloquear_PG_CodPostalDIANDef();
+				Set_PG_CodPostalDIANDef( datos.StrTerCodPostalDef );
 				setTimeout(function () {
-				    $("#PG_CodPostalDef").dxTextBox({ disabled: true });
+				    Bloquear_PG_CodPostalDIANDef();
 				}, 1400);
 			}
 
@@ -1696,10 +1703,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				    $("#PG_DireccionDef").dxTextBox({ disabled: true });
 				}, 1400);
 
-				$("#PG_CodPostalDef").dxTextBox({ disabled: true });
-				$("#PG_CodPostalDef").dxTextBox({ value: datos.StrTerCodPostalDef });
+				Bloquear_PG_CodPostalDIANDef();
+				Set_PG_CodPostalDIANDef(datos.StrTerCodPostalDef);
 				setTimeout(function () {
-				    $("#PG_CodPostalDef").dxTextBox({ disabled: true });
+				    Bloquear_PG_CodPostalDIANDef();
 				}, 1400);
 			}
 
@@ -2202,9 +2209,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				    $("#PG_DireccionDef").dxTextBox({ disabled: false });
 				}, 1400);
 
-				$("#PG_CodPostalDef").dxTextBox({ disabled: false });
+				Desbloquear_PG_CodPostalDIANDef();
 				setTimeout(function () {
-				    $("#PG_CodPostalDef").dxTextBox({ disabled: false });
+				    Desbloquear_PG_CodPostalDIANDef();
 				}, 1400);
 
 			} else if (sessionStorage.getItem("AplicacionCodigo") == 24) {
@@ -2290,9 +2297,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				    $("#PG_DireccionDef").dxTextBox({ disabled: false });
 				}, 1400);
 
-				$("#PG_CodPostalDef").dxTextBox({ disabled: false });
+				Desbloquear_PG_CodPostalDIANDef();
 				setTimeout(function () {
-				    $("#PG_CodPostalDef").dxTextBox({ disabled: false });
+				    Desbloquear_PG_CodPostalDIANDef();
 				}, 1400);
 			}
 
@@ -2411,7 +2418,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				Bloquear_PG_Unidad();
 				Bloquear_PG_Tarifa();
 				$("#PG_DireccionDef").dxTextBox({ disabled: true });
-				$("#PG_CodPostalDef").dxTextBox({ disabled: true });
+				Bloquear_PG_CodPostalDIANDef();
 
 			} else if (sessionStorage.getItem("AplicacionCodigo") == 24) {
 
@@ -2432,7 +2439,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				Bloquear_PG_Unidad();
 				Bloquear_PG_Tarifa();
 				$("#PG_DireccionDef").dxTextBox({ disabled: true });
-				$("#PG_CodPostalDef").dxTextBox({ disabled: true });
+				Bloquear_PG_CodPostalDIANDef();
 			}
 
 			//Grid pestaña Correos
@@ -2510,7 +2517,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				TblUnidadesDef: txt_hgi_PG_Unidad,
 				TblIvasDef: txt_hgi_PG_Tarifa,
 				StrTerDireccionDef: Datos_PG_DireccionDef,
-				StrTerCodPostalDef: Datos_PG_CodPostalDef,
+				StrTerCodPostalDef: txt_hgi_PG_CodPostalDIANDef,
 
 				//Contable
 				IntInterfazLinea: Datos_IntInterfazLinea,

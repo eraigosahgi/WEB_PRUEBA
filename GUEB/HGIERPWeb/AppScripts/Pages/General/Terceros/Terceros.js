@@ -1911,11 +1911,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		$("#txtTercero_SApellido").dxTextBox({ value: "" });
 		$("#txtTercero_SNombre").dxTextBox({ value: "" });
 		$("#txtTercero_NombreComercial").dxTextBox({ value: "" });
-		Set_TipoIdTercero("CC");
+		Set_TipoIdTercero(Valores_Defecto.StrTerTipoIdDef);
 		Set_TipoTercero(Valores_Defecto.TblTiposDef);
 		$("#txtTercero_Dv").dxTextBox({ value: "" });
-		$("#txtTercero_Direccion").dxTextBox({ value: "" });
-		$("#txtTercero_Telefono").dxTextBox({ value: "" });
+		$("#txtTercero_Direccion").dxTextBox({ value: Valores_Defecto.StrTerDireccionDef });
+		$("#txtTercero_Telefono").dxTextBox({ value: Valores_Defecto.StrTerTelefonoDef });
 		$("#txtTercero_Celular").dxNumberBox({ value: "" });
 		$("#txtTercero_FechaIng").dxDateBox({ value: now });
 		Set_TipoPersonaTercero("1");
@@ -1925,7 +1925,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		$("#txtTercero_Email").dxTextBox({ value: "" });
 		$("#txtTercero_EmailFE").dxTextBox({ value: "" });
 		Set_ActividadEconomicaTercero("01");
-		Set_PostalCodigoDIAN("");
+		Set_PostalCodigoDIAN(Valores_Defecto.StrTerCodPostalDef);
 		Set_RegimenVentasTercero(0);
 		$("#txtTercero_Resp05").dxCheckBox({ value: "" });
 		$("#txtTercero_Resp07").dxCheckBox({ value: "" });
