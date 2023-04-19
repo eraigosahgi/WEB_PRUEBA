@@ -722,7 +722,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 	    LargoCodigo: 3,
 	    LargoTexto: 9,
 	    Campo_Codigo: "CodigoItem",
-	    Campo_Descripcion: "DescripcionItem",
+	    Campo_Descripcion: "CodigoItem",
 	}
 	).then(function (Datos) {
 	    $scope.txtPG_CodPostalDIANDef = Datos;

@@ -863,7 +863,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Campo_Codigo: "CodigoItem",
-		Campo_Descripcion: "DescripcionItem",
+		Campo_Descripcion: "CodigoItem",
 		//Grupo_Validacion: GrupoValidarTerceroGestion
 	}
 	).then(function (Datos) {
