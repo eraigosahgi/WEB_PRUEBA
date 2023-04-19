@@ -436,7 +436,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 		Campo_Codigo: "StrIdConcepto",
 		Campo_Descripcion: "StrDescripcion",
 		index: 231053200016,
-		Nombre_Function: "TeclaEnterNominaStrConceptoApoyoSostenimiento();",
+		//Nombre_Function: "TeclaEnterNominaStrConceptoApoyoSostenimiento();",
 	}).then(function (Datos) {
 		$scope.TxtPrm_Nomina_StrConceptoApoyoSostenimiento = Datos;
 		setTimeout(function () {
