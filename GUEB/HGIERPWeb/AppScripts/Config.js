@@ -24,11 +24,12 @@ function MostrarAyuda(Icono, IdMenu) {
 				$('#lblTituloAyuda').text(resp.Descripcion);
 
 				//Descripcion
-				$('#lblTextoAyuda').dxHtmlEditor({
-					value: resp.StrAyuda,
-					readOnly: true,
-				});
-
+				//$('#lblTextoAyuda').dxHtmlEditor({
+				//	value: resp.StrAyuda,
+				//	readOnly: true,
+				//});
+				
+				$("#lblTextoAyuda").attr("src", resp.StrAyuda);
 				abrirModal('modal_ayuda_aplicacion');
 			}
 		}

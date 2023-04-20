@@ -14,7 +14,7 @@ app.controller('DocumentacionController', function DocumentacionController($scop
 					ajaxOptions.headers = { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") }
 
 				}
-			}),			
+			}),
 			rowAlternationEnabled: true,
 			showRowLines: true,
 			showColumnLines: true,
@@ -45,7 +45,7 @@ app.controller('DocumentacionController', function DocumentacionController($scop
 					title: 'Documentar',
 					showTitle: true,
 					width: 850,
-					height: 625,
+					height: 'auto',
 				},
 				useIcons: true,
 				"texts": {
@@ -73,59 +73,64 @@ app.controller('DocumentacionController', function DocumentacionController($scop
 							{
 
 								dataField: 'StrAyuda',
-								caption: 'Texto de Ayuda',
-								editorType: 'dxHtmlEditor',
-								colSpan: 2,
-								editorOptions: {									
-									height: 300,
-									encodeHtml: true,
-									//readOnly: true, 
-									elementAttr: {
-										id: "htmlEditorHGI",
-										//class: "html-editor"
-									},
-									//className: 'html-editor',
-									//imageUpload: {
-									//    tabs: ['file', 'url'],
-									//    fileUploadMode: 'base64',
-									//},
-									//valueType: "html",
-									//variables: {
-									//    //dataSource: Edit,
-									//    escapeChar: ["{", "}"]
-									//},
-									toolbar: {																				
-										multiline: false,
-										items: [
-										  'undo', 'redo', 'separator',
-										  {
-										  	name: 'size',
-										  	acceptedValues: ['8pt', '10pt', '12pt', '14pt', '18pt', '24pt', '36pt'],
-										  },
-										  {
-										  	name: 'font',
-										  	acceptedValues: ['Arial', 'Courier New', 'Georgia', 'Impact', 'Lucida Console', 'Tahoma', 'Times New Roman', 'Verdana'],
-										  },
-										  'separator', 'bold', 'italic', 'strike', 'underline', 'separator',
-										  'alignLeft', 'alignCenter', 'alignRight', 'alignJustify', 'separator',
-										  'orderedList', 'bulletList', 'separator',
-										  {
-										  	name: 'header',
-										  	acceptedValues: [false, 1, 2, 3, 4, 5],
-										  }, 'separator',
-										  'color', 'background', 'separator',
-										  'link', 'image', 'separator',
-										  'clear', 'codeBlock', 'blockquote', 'separator',
-										  'insertTable', 'deleteTable',
-										  'insertRowAbove', 'insertRowBelow', 'deleteRow',
-										  'insertColumnLeft', 'insertColumnRight', 'deleteColumn',
-										],
-									},
-									mediaResizing: {
-										enabled: true,
-									},
-								},
+								caption: 'Link de Ayuda',
 							}
+							//{
+
+							//	dataField: 'StrAyuda',
+							//	caption: 'Texto de Ayuda',
+							//	editorType: 'dxHtmlEditor',
+							//	colSpan: 2,
+							//	editorOptions: {									
+							//		height: 300,
+							//		encodeHtml: true,
+							//		//readOnly: true, 
+							//		elementAttr: {
+							//			id: "htmlEditorHGI",
+							//			//class: "html-editor"
+							//		},
+							//		//className: 'html-editor',
+							//		//imageUpload: {
+							//		//    tabs: ['file', 'url'],
+							//		//    fileUploadMode: 'base64',
+							//		//},
+							//		//valueType: "html",
+							//		//variables: {
+							//		//    //dataSource: Edit,
+							//		//    escapeChar: ["{", "}"]
+							//		//},
+							//		toolbar: {																				
+							//			multiline: false,
+							//			items: [
+							//			  'undo', 'redo', 'separator',
+							//			  {
+							//			  	name: 'size',
+							//			  	acceptedValues: ['8pt', '10pt', '12pt', '14pt', '18pt', '24pt', '36pt'],
+							//			  },
+							//			  {
+							//			  	name: 'font',
+							//			  	acceptedValues: ['Arial', 'Courier New', 'Georgia', 'Impact', 'Lucida Console', 'Tahoma', 'Times New Roman', 'Verdana'],
+							//			  },
+							//			  'separator', 'bold', 'italic', 'strike', 'underline', 'separator',
+							//			  'alignLeft', 'alignCenter', 'alignRight', 'alignJustify', 'separator',
+							//			  'orderedList', 'bulletList', 'separator',
+							//			  {
+							//			  	name: 'header',
+							//			  	acceptedValues: [false, 1, 2, 3, 4, 5],
+							//			  }, 'separator',
+							//			  'color', 'background', 'separator',
+							//			  'link', 'image', 'separator',
+							//			  'clear', 'codeBlock', 'blockquote', 'separator',
+							//			  'insertTable', 'deleteTable',
+							//			  'insertRowAbove', 'insertRowBelow', 'deleteRow',
+							//			  'insertColumnLeft', 'insertColumnRight', 'deleteColumn',
+							//			],
+							//		},
+							//		mediaResizing: {
+							//			enabled: true,
+							//		},
+							//	},
+							//}
 						],
 					}, {
 						itemType: 'group',
