@@ -111,7 +111,7 @@ var AppSrvComboTabla = angular.module('AppSrvComboTabla', ['dx'])
 		var ValidarCampo = "<script> function Campo_Invalido_" + Nombre + " () {	Campo_Invalido(Valor,Datos_hgi_" + Nombre + ",txt_hgi_" + Nombre + ", " + Nombre + ", txt_IdSeguridad_" + Nombre + ", tecla_enter_hgi_" + Nombre + ",Datos_hgi_full_" + Nombre + ");	 }; function Campo_Valido_" + Nombre + " () {  Campo_Valido(Datos_hgi_full_" + Nombre + ",txt_hgi_" + Nombre + "," + Nombre_Function + "); txt_hgi_" + Nombre + "= Datos_hgi_full_" + Nombre + ".Valor;  };  </script>";
 
 		//Busca el valor ingresado en la lista de busqueda
-		var TeclaEnter = ' $("#txt_filtro_' + Nombre + '").keydown(function (event) { if (event.key == "Enter") {  envia_foco_al_siguiente_campo(Datos_hgi_full_' + Nombre + '.index);  } });';
+		var TeclaEnter = ' $("#txt_filtro_' + Nombre + '").keydown(function (event) { if (event.key == "Enter") {  envia_foco_al_siguiente_campo_ComboTabla(Datos_hgi_full_' + Nombre + '.index);  } });';
 
 		//var TeclaEnter = "";
 
@@ -314,7 +314,7 @@ function Obtener_hgi(Codigo, Datos_hgi_grid, txt_hgi, nombre_hgi, txt_IdSegurida
 					if (tecla_enter_hgi == false) {
 						tecla_enter_hgi = true;
 
-						envia_foco_al_siguiente_campo(datos.index);
+						envia_foco_al_siguiente_campo_ComboTabla(datos.index);
 
 					}
 					setTimeout(function () {
@@ -470,7 +470,7 @@ function ObtenerUnicoRegistro(datos, Valor, nombre_funcion) {
 }
 
 
-function envia_foco_al_siguiente_campo(index) {
+function envia_foco_al_siguiente_campo_ComboTabla(index) {
 
 	try {
 		index = index + 1;
@@ -608,7 +608,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 
 			},
 			onClosed: function (e) {				
-				envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
+				envia_foco_al_siguiente_campo_ComboTabla(e.component._options._optionManager._options.tabIndex);
 			},
 			fieldTemplate: function (datos) {
 				try {
@@ -694,7 +694,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 			cancelButtonText: "Cancelar",
 			showClearButton: true,
 			onClosed: function (e) {
-				envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
+				envia_foco_al_siguiente_campo_ComboTabla(e.component._options._optionManager._options.tabIndex);
 			},
 			fieldTemplate: function (datos) {
 				try {

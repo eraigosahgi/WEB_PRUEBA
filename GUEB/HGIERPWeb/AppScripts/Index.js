@@ -1073,7 +1073,16 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 
 					$scope.MisServicios_FechaVencimiento = resp.FechaVencimiento;
 					$scope.MisServicios_FechaInicio = resp.FechaContrato;
+					$scope.MisServicios_Usuarios = resp.LicenciasRegistradas[0].NumeroAccesos;
 					abrirModal('modal_MisServicios');
+
+					$("#btneditarSucripcion").dxButton({
+						text: "Editar",
+						onClick: function (e) {
+							
+						}
+					});
+
 				}
 			}
 		});

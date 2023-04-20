@@ -935,7 +935,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				// Enfocar siguiente campo
 				envia_foco_al_siguiente_campo(indexTransaccion);
 			}
-		},		
+		},
 	}).dxValidator({
 		validationGroup: ValidarGestionDocumento,
 		validationRules: [{
@@ -4240,8 +4240,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		try {
 			if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
 				if (data.IntPedido != "") {
-					Set_Documento_Pedido(data.IntPedido.toString());
+					Set_Documento_Pedido(data.IntPedido);
 					txt_hgi_Documento_Pedido = data.IntPedido.toString();
+					$('#Documento_Pedido > div.dx-lookup-field-wrapper > div.dx-lookup-field').text(data.IntPedido.toString());
 				}
 			}
 		} catch (e) {
