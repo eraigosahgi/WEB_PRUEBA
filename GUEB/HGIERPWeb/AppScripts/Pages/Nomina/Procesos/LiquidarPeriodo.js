@@ -38,7 +38,7 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
     // Forma de pago
     SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Forma de pago',
-        Nombre: 'FormaPago',
+        Nombre: 'txtMaestroLiquidarPeriodo_FormaDePago',
         urlapi: '/api/FormasPago/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
         index: 1,
