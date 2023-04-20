@@ -10,152 +10,146 @@ AlmacenGruposContables = new DevExpress.data.ArrayStore({
 	data: GruposContables_Storage
 });
 
-
+// Controlador para listar los grupos contables
 app.controller('ConsultaGrupoContableController', function ConsultaGrupoContableController($scope, $rootScope, $location, SrvGruposContables) {
 
 	Maestro_GruposContables_Obtener();
 
 	function Maestro_GruposContables_Obtener() {
-		GruposContables_Storage = [];
-		AlmacenGruposContables = new DevExpress.data.ArrayStore({
-			key: "IntIdConGrupo",
-			data: GruposContables_Storage
+	    GruposContables_Storage = [];
+
+        SrvGruposContables.Obtener().then(function (response) {
+
+            Agregar = response.Ingresar;
+		    Editar = response.Editar;
+		    Eliminar = response.Eliminar;
+		    AlmacenGruposContables = new DevExpress.data.ArrayStore({
+			    key: "IntIdConGrupo",
+			    data: response.Datos,
+			    onPush: function (changes) {
+			        $("#gridGruposContables").dxDataGrid("instance").refresh();
+			    },
+		    });
+		
+            // Cargar grid Lista de grupos contables
+			$("#gridGruposContables").dxDataGrid({
+			    dataSource: {
+				    store: AlmacenGruposContables,
+				    reshapeOnPush: true,
+				    pushAggregationTimeout: 100,
+			    },
+			    "export": {
+				    enabled: true,
+				    fileName: "Grupos contables",
+				    id: "BtnExportar",
+				    allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
+			    },
+			    rowAlternationEnabled: true,
+			    showRowLines: true,
+			    showColumnLines: true,
+			    showBorders: true,
+			    focusedRowEnabled: true,
+			    keyExpr: "IntIdConGrupo",
+			    filterRow: {
+				    visible: true,
+				    applyFilter: "auto"
+			    },
+			    headerFilter: {
+				    visible: true
+			    },
+			    paging: {
+				    pageSize: 10
+			    },
+			    pager: {
+				    showPageSizeSelector: true,
+				    allowedPageSizes: [10, 15, 20],
+				    showInfo: true
+			    },
+			    columnChooser: {
+				    enabled: true,
+				    mode: "select",
+				    title: "Selector de columnas"
+			    },
+			    onContentReady: function (e) {
+
+			    },
+			    onToolbarPreparing: function (e) {
+				    var dataGrid = e.component;
+
+				    e.toolbarOptions.items.unshift({
+
+					    location: "after",
+					    widget: "dxButton",
+					    options: {
+						    icon: "refresh", elementAttr: { title: "Actualizar" },
+						    onClick: function () {
+							    Maestro_GruposContables_Obtener();
+						    }
+					    }
+				    },
+				    {
+					    location: "after",
+					    widget: "dxButton",
+					    visible: Agregar,
+					    options: {
+						    icon: "add", elementAttr: { title: "Nuevo" },
+						    onClick: function () {
+						        GruposContablesIrAGestion();
+							    $rootScope.nuevaGrupoContable();
+						    }
+					    }
+				    })
+			    },
+			    onFocusedRowChanged: function (e) {
+				    try {
+					    CodigoGrupoContableGlobal = e.row.key;
+				    } catch (e) {
+					    $("#gridGruposContables").dxDataGrid("instance").refresh();
+				    }
+			    },
+			    columns: [
+			        {
+				        caption: "Gestión",
+				        width: "auto",
+				        cellTemplate: function (container, options) {
+
+					        //Agregar = options.data.Permiso.Ingresar;
+
+					        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+					        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+
+					        $("<div>").append(
+						        $("<a style='display: inline-block; text-decoration: none;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
+						            onClick: function () {
+						                GruposContablesIrAGestion();
+						                $rootScope.editarGrupoContable(options.data);
+						            }
+						        }).removeClass("dx-button dx-button-normal dx-widget")
+					        ).append(
+						        $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
+							        onClick: function () {
+								        //Eliminar
+								        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdConGrupo + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarGrupoContable, options.data.IdSeguridad);
+							        }
+						        }).removeClass("dx-button dx-button-normal dx-widget")
+					        ).append($("")).appendTo(container);
+				        }
+			        },
+			        {
+				        caption: "Código",
+				        dataField: "IntIdConGrupo",
+				        dataType: "number",
+				        sortOrder: 'asc',
+                        width: 'auto',
+			        },
+                    {
+				        caption: "Descripción",
+				        dataField: "StrDescripcion",
+				        dataType: "string"
+                    },
+			    ]
+		    });
 		});
-		SrvGruposContables.Obtener().then(function (response) {
-			$rootScope.consultarGruposContables(response);
-		});
-	}
-
-	$scope.CodigoGrupoContable;
-
-	//Consultar GruposContables
-	$rootScope.consultarGruposContables = function (data) {
-
-		Agregar = data.Ingresar;
-		Editar = data.Editar;
-		Eliminar = data.Eliminar;
-
-		data = data.Datos;
-		GruposContables = data;
-		$rootScope.cargarGruposContables(GruposContables);
-		$("#gridGruposContables").dxDataGrid({
-			dataSource: {
-				store: AlmacenGruposContables,
-				reshapeOnPush: true
-			},
-			"export": {
-				enabled: true,
-				fileName: "GruposContables",
-				id: "BtnExportar",
-				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel"}
-			},
-			rowAlternationEnabled: true,
-			showRowLines: true,
-			showColumnLines: true,
-			showBorders: true,
-			focusedRowEnabled: true,
-			keyExpr: "IntIdConGrupo",
-			filterRow: {
-				visible: true,
-				applyFilter: "auto"
-			},
-			headerFilter: {
-				visible: true
-			},
-			paging: {
-				pageSize: 10
-			},
-			pager: {
-				showPageSizeSelector: true,
-				allowedPageSizes: [10, 15, 20],
-				showInfo: true
-			},
-			columnChooser: {
-				enabled: true,
-				mode: "select",
-				title: "Selector de Columnas"
-			},
-			onContentReady: function (e) {
-
-			},
-			onToolbarPreparing: function (e) {
-				var dataGrid = e.component;
-
-				e.toolbarOptions.items.unshift({
-
-					location: "after",
-					widget: "dxButton",
-					options: {
-						icon: "refresh", elementAttr: { title: "Actualizar" },
-						onClick: function () {
-							Maestro_GruposContables_Obtener();
-						}
-					}
-				},
-				{
-					location: "after",
-					widget: "dxButton",
-					visible: Agregar,
-					options: {
-						icon: "add", elementAttr: { title: "Nuevo" },
-						onClick: function () {
-							abrirModal('modal_GrupoContable');
-							$rootScope.nuevaGrupoContable();
-						}
-					}
-				})
-			},
-			onFocusedRowChanged: function (e) {
-				try {
-					CodigoGrupoContableGlobal = e.row.key;
-				} catch (e) {
-					$("#gridGruposContables").dxDataGrid("instance").refresh();
-				}
-			},
-			columns: [
-			{
-				caption: "Gestión",
-				width: "auto",
-				cellTemplate: function (container, options) {
-
-					//Agregar = options.data.Permiso.Ingresar;
-
-					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
-
-					$("<div>")
-						.append(
-							$("<a style='display: inline-block; text-decoration: none;  text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({ elementAttr: { title: "Editar" },
-								onClick: function () {
-									abrirModal('modal_GrupoContable');
-									$rootScope.editarGrupoContable(options.data);
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({ elementAttr: { title: "Eliminar" },
-								onClick: function () {
-									//Eliminar
-									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdConGrupo + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarGrupoContable, options.data.IdSeguridad);
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-						.append($(""))
-						.appendTo(container);
-				}
-			},
-			{
-				caption: "Código",
-				dataField: "IntIdConGrupo",
-				dataType: "number"
-			}, {
-				caption: "Descripción",
-				dataField: "StrDescripcion",
-				dataType: "string"
-			}, ]
-		});
-		$("#gridGruposContables").dxDataGrid("instance").refresh();
-
 	}
 
 	//Eliminar GrupoContable
@@ -165,8 +159,6 @@ app.controller('ConsultaGrupoContableController', function ConsultaGrupoContable
 				type: "remove",
 				key: data.Datos.IntIdConGrupo
 			}]);
-
-			$("#gridGruposContables").dxDataGrid("instance").refresh();
 		});
 	}
 
@@ -190,8 +182,7 @@ app.controller('ConsultaGrupoContableController', function ConsultaGrupoContable
 
 });
 
-
-
+// Controlador para gestionar los grupos contables
 app.controller('GestionGruposContablesController', function GestionGruposContablesController($scope, $rootScope, $location, SrvGruposContables) {
 
 	var Datos_IntIdConGrupo = 0,
@@ -201,6 +192,7 @@ app.controller('GestionGruposContablesController', function GestionGruposContabl
 	var ValidarGestionGruposContables = "ValidarGestionGruposContables";
 	$("#summary_GruposContables").dxValidationSummary({ validationGroup: ValidarGestionGruposContables });
 
+    // Código
 	$("#txtGrupoContable_Id").dxTextBox({
 		tabIndex: 101431000,
 		name: 'txtGrupoContable_Id',
@@ -226,6 +218,7 @@ app.controller('GestionGruposContablesController', function GestionGruposContabl
 		}]
 	});
 
+    // Descripción
 	$("#txtGrupoContable_Descripcion").dxTextBox({
 		tabIndex: 101431001,
 		name: "txtGrupoContable_Descripcion",
@@ -247,8 +240,7 @@ app.controller('GestionGruposContablesController', function GestionGruposContabl
 
 	//Botoón guardar
 	$("#BtnGuardarGrupoContable").dxButton({
-		//Index: 101431009,
-		tabIndex: 101431004,
+	    tabIndex: 101431002,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -288,12 +280,13 @@ app.controller('GestionGruposContablesController', function GestionGruposContabl
 				$("#gridGruposContables").dxDataGrid("instance").focus();
 				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
-				//Cierro la vista modal
-				cerrarModal('modal_GrupoContable');
+				// Cerrar formulario de gestión y abrir grid lista grupos contables
+				GruposContablesIrAConsulta();
 			}, function (response) {
 				$('#txtStrIdGrupoContable').focus();
 			});
 		}
+
 		//Editar
 		if (Proceso == "Editar") {
 
@@ -317,22 +310,20 @@ app.controller('GestionGruposContablesController', function GestionGruposContabl
 					data: GrupoContableActualizada
 				}]);
 
-
 				CodigoGrupoContableGlobal = data.IntIdConGrupo;
 				limpiarGrupoContable();
 				FocoRegistro(data.IntIdConGrupo);
 
 				$("#gridGruposContables").dxDataGrid("instance").refresh();
 				$("#gridGruposContables").dxDataGrid("instance").focus();
-				LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+				LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
 
-				//Cierro la vista modal				
-				cerrarModal('modal_GrupoContable');
+			    // Cerrar formulario de gestión y abrir grid lista grupos contables
+				GruposContablesIrAConsulta();
 			}, function (response) {
 				$('#txtStrIdGrupoContable').focus();
 			});
 		}
-
 	}
 
 	function FocoRegistro(registro) {
@@ -366,6 +357,7 @@ app.controller('GestionGruposContablesController', function GestionGruposContabl
 		}, 100);
 	}
 
+    // Función para limpiar campos formulario Grupos Contables
 	limpiarGrupoContable = function () {
 
 		$("#txtGrupoContable_Id").dxTextBox({ value: "", disabled: false });
@@ -375,16 +367,18 @@ app.controller('GestionGruposContablesController', function GestionGruposContabl
 		$('.validation-summary-errors').remove();
 	}
 
+    // Botón Cerrar
 	$("#BtnCancelarGrupoContable").dxButton({
 		tabIndex: 4,
 		icon: "close",
 		text: "Cerrar",
 		type: "normal",
 		onClick: function (e) {
-			cerrarModal('modal_GrupoContable');
+		    GruposContablesIrAConsulta();
 		}
 	});
 
+    // 
 	document.addEventListener('keyup', function (evt) {
 		//Validamos tecla F2 para actualizar
 		if (evt.key == 'F2' && Editar == "visibility") {
@@ -392,7 +386,7 @@ app.controller('GestionGruposContablesController', function GestionGruposContabl
 			if (CodigoGrupoContableGlobal != undefined && CodigoGrupoContableGlobal != "") {
 				AlmacenGruposContables.byKey(CodigoGrupoContableGlobal)
 					.done(function (data) {
-						abrirModal('modal_GrupoContable');
+					    GruposContablesIrAGestion();
 						$rootScope.editarGrupoContable(data);
 					})
 					.fail(function (error) {
@@ -404,3 +398,13 @@ app.controller('GestionGruposContablesController', function GestionGruposContabl
 
 });
 
+// Mostrar/ocultar grid de lista de grupos contables/formulario de gestión.
+function GruposContablesIrAConsulta() {
+    $("#PnlGridGruposContables").show();
+    $("#PnlGestionGrupoContable").hide();
+}
+
+function GruposContablesIrAGestion() {
+    $("#PnlGridGruposContables").hide();
+    $("#PnlGestionGrupoContable").show();
+}

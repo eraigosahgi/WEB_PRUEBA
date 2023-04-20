@@ -5,25 +5,13 @@
 
 			<button type="button" class="btn btn-info btn-lg" data-toggle="modal" data-target="#modal_GrupoContable" id="BtnAbrirModal" style="display:none"></button>
 
-			<div class="card-body">
-
+			<div class="card-body" id="PnlGridGruposContables">
 				<div id="gridGruposContables"></div>
 			</div>
-			<!--Modal de gestión de GrupoContable-->
-			<div id="modal_GrupoContable" class="modal fade" style="display: none;">
 
-				<div class="modal-dialog">
-					<div class="modal-content">
-						<div id="EncabezadoModal" class="modal-header">
-							<h5 style="margin-bottom: 10px;" class="card-body align-items-md-left justify-content-md-between flex-md-wrap">Gestión de Grupos Contables</h5>
-							<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_GrupoContable');">×</button>
-						</div>
-
-						<div>
-							<div data-ng-include="'/Views/Pages/Contable/Procesos/GruposContablesGestion.html'"></div>
-						</div>
-					</div>
-				</div>
+			<!-- Panel Gestión de Grupos Contables -->
+            <div id="PnlGestionGrupoContable" style="display: none;">
+                <div data-ng-include="'/Views/Pages/Contable/Procesos/GruposContablesGestion.html'"></div>
 			</div>
 		</div>
 
