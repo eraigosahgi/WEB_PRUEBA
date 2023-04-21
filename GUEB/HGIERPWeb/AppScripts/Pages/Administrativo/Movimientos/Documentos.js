@@ -3235,7 +3235,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				key: IdSeguridad
 			}]);
 			LlenarEncabezado_Documento(data);
-			$("#gridDocumentos").dxDataGrid("instance").refresh();
+			setTimeout(function (e) {
+				$("#gridDocumentos").dxDataGrid("instance").refresh();
+			}, 1000);
 		});
 	}
 
@@ -4237,17 +4239,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		}
 
-		try {
-			if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
-				if (data.IntPedido != "") {
-					Set_Documento_Pedido(data.IntPedido);
-					txt_hgi_Documento_Pedido = data.IntPedido.toString();
-					$('#Documento_Pedido > div.dx-lookup-field-wrapper > div.dx-lookup-field').text(data.IntPedido.toString());
-				}
-			}
-		} catch (e) {
 
-		}
 
 		$("#txtDocumento_Fecha1").dxDateBox({
 			type: "date",
@@ -4501,6 +4493,36 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			if (configuracion_transaccion_documento.formas_pago) {
 				setTimeout(function (e) { Desbloquear_Documento_FormasPagoDIAN(); }, 1000);
 			}
+
+		}
+
+		try {
+			if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
+				console.log("data.IntPedido: ", data.IntPedido);
+				if (data.IntPedido != "") {
+					Set_Documento_Pedido(data.IntPedido);
+					txt_hgi_Documento_Pedido = data.IntPedido.toString();
+
+					setTimeout(function () {
+						$('#Documento_Pedido > div.dx-lookup-field-wrapper > div.dx-lookup-field').text(data.IntPedido.toString());
+					}, 1000);
+
+					setTimeout(function () {
+						$('#Documento_Pedido > div.dx-lookup-field-wrapper > div.dx-lookup-field').text(data.IntPedido.toString());
+					}, 2000);
+
+
+					$("#Documento_Descargar_Pedido").dxButton({
+						icon: "download",
+						type: "success",
+						visible: true,
+						onClick: function (e) {
+							LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + txt_hgi_Documento_Pedido + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarPedido);
+						}
+					});
+				}
+			}
+		} catch (e) {
 
 		}
 
@@ -5094,6 +5116,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$("#BtnPago").dxButton({ visible: false });
 		$("#BtnAjuste").dxButton({ visible: false });
 
+		$("#Documento_Descargar_Pedido").dxButton({
+			icon: "download",
+			type: "success",
+			visible: false,
+			onClick: function (e) {
+				LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + txt_hgi_Documento_Pedido + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarPedido);
+			}
+		})
 		/**
          * Resetear valores campos formulario
          */
@@ -6646,8 +6676,19 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}
 
 	function ActivarF8Pedido() {
-		$("#txt_filtro_Documento_Pedido").off("keydown");
-		$("#txt_filtro_Documento_Pedido").keydown(function (data) {
+
+		//$("#Documento_Pedido").dxLookup({
+		//	onKeyDown: function (data) {
+		//	console.log("F8 Pedido ", data);
+		//		if (data.event.key == "F8") {
+		//			LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + txt_hgi_Documento_Pedido + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarPedido);
+		//		}
+		//	}
+		//});
+
+		//$("#txt_filtro_Documento_Pedido").off("keydown");
+		$("#Documento_Pedido").keydown(function (data) {
+			console.log("F8 Pedido ..");
 			if (data.key == 'F8') {
 				LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + txt_hgi_Documento_Pedido + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarPedido);
 			}

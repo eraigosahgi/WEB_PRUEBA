@@ -492,7 +492,7 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 					'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
 				};
 			}
-		}),
+		}),		
 		//*****************************************************************		
 		searchExpr: [codigo, descripcion],
 		valueExpr: codigo,
@@ -554,21 +554,21 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 				Nombre_Function();
 			}
 
-            // Validar si se debe color texto TODOS a la lista
+			// Validar si se debe color texto TODOS a la lista
 			if (opcionTodos == 'TODOS' && e.value == null) {
-			    $('#txt_lista_' + Nombre + ' > div.dx-lookup-field-wrapper > div.dx-lookup-field').text('TODOS');
-			    window["txt_hgi_" + Nombre] = '*';
+				$('#txt_lista_' + Nombre + ' > div.dx-lookup-field-wrapper > div.dx-lookup-field').text('TODOS');
+				window["txt_hgi_" + Nombre] = '*';
 			}
 		},
 		fieldTemplate: function (datos) {
-		    try {
-		        // Validar si se debe color texto TODOS a la lista
-		        if (datos == null && opcionTodos == 'TODOS') {
-		            $('#txt_lista_' + Nombre + ' > div.dx-lookup-field-wrapper > div.dx-lookup-field').text('TODOS');
-		            window["txt_hgi_" + Nombre] = '*';
-		        } else {
-		            return datos[descripcion];
-		        }
+			try {
+				// Validar si se debe color texto TODOS a la lista
+				if (datos == null && opcionTodos == 'TODOS') {
+					$('#txt_lista_' + Nombre + ' > div.dx-lookup-field-wrapper > div.dx-lookup-field').text('TODOS');
+					window["txt_hgi_" + Nombre] = '*';
+				} else {
+					return datos[descripcion];
+				}
 			} catch (e) { }
 		},
 		itemTemplate: function (datos) {
