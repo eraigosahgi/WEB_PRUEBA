@@ -509,7 +509,7 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 		},
 		onOpened: function (e) {
 			var abriendo = true;
-			
+
 			if (e.component._customClass == undefined) {
 				console.log("Va a crear evento");
 				$("#" + e.component._popupContentId + " > div.dx-lookup-search-wrapper > div > div > div.dx-texteditor-input-container > input").keyup(function (event) {
@@ -551,6 +551,12 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 
 			if (Nombre_Function != "" && Nombre_Function != undefined) {
 				Nombre_Function();
+			}
+			if (e.value == null || e.value == "" || e.value == undefined) {
+				var datos = $('#txt_lista_' + Nombre).dxLookup("instance").option();
+				if (datos.clearButtonText == "TODOS") {
+					$('#txt_lista_' + Nombre + ' > div.dx-lookup-field-wrapper > div.dx-lookup-field').text('TODOS');
+				}
 			}
 		},
 		fieldTemplate: function (datos) {
