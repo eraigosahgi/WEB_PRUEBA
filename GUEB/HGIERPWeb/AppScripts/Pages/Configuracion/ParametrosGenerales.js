@@ -48,8 +48,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 	//Campos Pestaña Contable
 	var Datos_IntInterfazLinea, Datos_IntConCuadra, Datos_IntDescuadreInterfaz, Datos_IntDecimalesCon, Datos_StrFormatoValorContable;
 
-	//Campos Pestaña Nómina/General
-	var Datos_IntInTerValo, Datos_IntPeriodosNom, Datos_StrFormatoCantidadN, Datos_StrFormatoValorN, Datos_IntDecimalesNom, Datos_IntFormatoDocumentoNom;
+	//Campos Pestaña Nómina/General/Conceptos
+	var Datos_IntInTerValo, Datos_IntPeriodosNom, Datos_StrFormatoCantidadN, Datos_StrFormatoValorN, Datos_IntDecimalesNom, Datos_IntFormatoDocumentoNom, Datos_PG_TelefonoDef, Datos_PG_DireccionDef;
 
 	function SeleccionarItem(miArray, ID) {
 		for (var i = 0; i < miArray.length; i += 1) {
@@ -2458,9 +2458,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 			if (sessionStorage.getItem("AplicacionCodigo") == 23) {
 				if (Datos_IntRedondear == undefined) {
-
 					Redondear();
-
 				}
 
 				//ActualizarFormato();
