@@ -52,21 +52,22 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
     });
 
     // Empleado
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Empleado',
-        Nombre: 'Empleado',
-        urlapi: '/api/Empleados/ConsultarNew?valida_permiso=false',
-        ValidarVacio: true,
-        index: 2,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "StrIdEmpleado",
-        Campo_Descripcion: "StrNombre",
-        EsFiltro: true
-    }
-	).then(function (Datos) {
-	    $scope.txtMaestroLiquidarPeriodo_Empleado = Datos;
-	});
+    //SrvListaGenerica.ObtenerFiltro({
+    //    Titulo: 'Empleado',
+    //    Nombre: 'Empleado',
+    //    urlapi: '/api/Empleados/ConsultarNew?valida_permiso=false',
+    //    ValidarVacio: true,
+    //    index: 2,
+    //    LargoCodigo: 3,
+    //    LargoTexto: 9,
+    //    Campo_Codigo: "StrIdEmpleado",
+    //    Campo_Descripcion: "StrNombre",
+    //    EsFiltro: true
+    //}).then(function (Datos) {
+	//    $scope.txtMaestroLiquidarPeriodo_Empleado = Datos;
+    //});
+    CargarListaLookupGen("/api/Empleados/ConsultarNew?valida_permiso=false", "txtMaestroLiquidarPeriodo_Empleado", "Empleado", "StrIdEmpleado", "StrNombre", 2, "", "", "TODOS");
+    $("#txt_lista_txtMaestroLiquidarPeriodo_Empleado").dxLookup({ value: '*' });
 
     //Botón guardar
     $("#BtnLiquidarPeriodo").dxButton({
@@ -96,7 +97,7 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
     });
 
     $rootScope.EliminarPeriodo = function (Periodo) {
-        SrvLiquidarPeriodo.Eliminar(txt_hgi_Banco, txt_hgi_FormaPago, txt_hgi_Empleado).then(function (dato) {
+        SrvLiquidarPeriodo.Eliminar(txt_hgi_Banco, txt_hgi_txtMaestroLiquidarPeriodo_FormaDePago, txt_hgi_txtMaestroLiquidarPeriodo_Empleado).then(function (dato) {
             AlmacenLiquidarPeriodo.push([{
                 type: "remove",
                 key: Periodo
@@ -105,18 +106,20 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
         });
     }
 
+    // Función para liquidar periodo
     function LiquidarPeriodo() {
         //Nuevo
         if (Proceso == "Liquidar") {
-    
-            SrvLiquidarPeriodo.LiquidarPeriodo(txt_hgi_Banco, txt_hgi_FormaPago, txt_hgi_Empleado).then(function (data) {
-            LoadSwalBasic('success', 'Notificación', 'Proceso Finalizado', 'btn btn-success', 'Aceptar');
+            
+            // Validar
+            if (txt_hgi_txtMaestroLiquidarPeriodo_Empleado === null || txt_hgi_txtMaestroLiquidarPeriodo_Empleado === "") {
+                txt_hgi_txtMaestroLiquidarPeriodo_Empleado = "*";
+            }
 
-            }, function (response) {
-            });
+            SrvLiquidarPeriodo.LiquidarPeriodo(txt_hgi_Banco, txt_hgi_txtMaestroLiquidarPeriodo_FormaDePago, txt_hgi_txtMaestroLiquidarPeriodo_Empleado).then(function (data) {
+                LoadSwalBasic('success', 'Notificación', 'Proceso Finalizado', 'btn btn-success', 'Aceptar');
+            }, function (response) {});
         }
-
-
     }
 
     Proceso = "Liquidar";
