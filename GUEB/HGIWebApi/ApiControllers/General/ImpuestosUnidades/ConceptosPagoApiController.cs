@@ -143,7 +143,10 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 					Codigo = concepto.StrIdConceptoPago,
 					Descripcion = concepto.StrDescripcion,
 					Cuenta = (modo_contable == 0) ? concepto.StrCuentaPCGA : concepto.StrCuentaNIIF,
-					CuentaEquivalente = (modo_contable == 0) ? concepto.StrCuentaNIIF : concepto.StrCuentaPCGA,					
+					CuentaEquivalente = (modo_contable == 0) ? concepto.StrCuentaNIIF : concepto.StrCuentaPCGA,
+					ActualizaValor = concepto.IntActualizaValor,
+					Valor = concepto.IntValor,
+					SaldoCartera = concepto.IntValidasaldocartera,
 				};
 
 

@@ -1542,6 +1542,11 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 									window["Set_DocumentosPago_Detalle_Cuenta_" + index](data.Cuenta);
 									window["Set_DocumentosPago_Detalle_CuentaEQ_" + index](data.CuentaEquivalente);
 
+									if (data.ActualizaValor == 1) {
+										options.data.Valor = data.Valor;
+										$('#txtdocumento_detalle_pago_Valor_' + index).dxNumberBox({ value: data.Valor });
+									}
+
 								});
 
 								options.value = $(this).val();
@@ -1582,9 +1587,6 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 					}).then(function (Datos) {
 						$('<div>').append(Datos).appendTo(container);
 						var index = (options.row.rowIndex + 1);
-
-
-
 
 						$("#txt_filtro_DocumentosPago_Detalle_Cuenta_" + index).on("hgiComboTabla", function (event) {
 
@@ -1864,9 +1866,36 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 						},
 						onValueChanged: function (data) {
 							indice = options.row.rowIndex + 1;
-							detalle = options.data;
-							detalle.Valor = data.value;
-							documento_detalle_pago_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+
+							var concepto = $("#txt_filtro_DocumentosPago_Detalle_Concepto_" + indice).val();
+							$("#txtdocumento_detalle_pago_Boton_" + (options.row.rowIndex + 1)).show();
+
+							SrvConceptosPago.ObtenerPorCodigo(concepto).then(function (datos_concepto) {
+
+								detalle = options.data;
+
+								if (datos_concepto.SaldoCartera == 1) {
+
+									SrvDocumentos.ObtenerPorDocumento(options.data.Tr, options.data.Doc).then(function (doc_cartera) {
+
+										if (data.value > doc_cartera.IntTotal) {
+											$('#txtdocumento_detalle_pago_Valor_cursor_' + indice).focus();
+											$("#txtdocumento_detalle_pago_Boton_" + (options.row.rowIndex + 1)).hide();
+											LoadSwalBasic('error', 'Proceso', 'El valor a pagar es superior al saldo en cartera.', 'btn btn-danger', 'Aceptar');
+										} else {
+											detalle.Valor = data.value;
+											documento_detalle_pago_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+										}
+									});
+
+								} else {
+									detalle.Valor = data.value;
+									documento_detalle_pago_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+								}
+
+							});
+
+
 						},
 						//onFocusOut: function (data) {
 						//	if (options.value != data.component._parsedValue) {
