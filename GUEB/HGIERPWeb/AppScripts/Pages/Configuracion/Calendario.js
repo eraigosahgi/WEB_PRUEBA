@@ -123,57 +123,58 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 				}
 			},
 			columns: [
-			{
-				caption: "Gestión",
-				width: "auto",
-				cellTemplate: function (container, options) {
+			    {
+				    caption: "Gestión",
+				    width: "auto",
+				    cellTemplate: function (container, options) {
 
-					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+					    Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+					    Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-					$("<div>")
-						.append(
-							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-								elementAttr: { title: "Editar" },
-								onClick: function () {
-									CalendarioIrAGestion();
-									$rootScope.editarCalendario(options.data);
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-								elementAttr: { title: "Eliminar" },
-								onClick: function () {
-									//Eliminar
-									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IdCalendario + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarCalendario, options.data.IdCalendario);
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					).append($("")).appendTo(container);
-				}
-			},
-			{
-				caption: "Año",
-				dataField: "IntAno",
-				dataType: "string"
-			},
-			{
-				caption: "Periodo",
-				dataField: "IntPeriodo",
-				dataType: "string"
-			},
-			{
-				caption: "Fecha Inicial",
-				dataField: "DatFechaInicial",
-				dataType: "date",
-				format: "yyyy-MM-dd",
-			},
-			{
-				caption: "Fecha Fin",
-				dataField: "DatFechaFinal",
-				dataType: "date",
-				format: "yyyy-MM-dd",
-			}]
+					    $("<div>")
+						    .append(
+							    $("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+								    elementAttr: { title: "Editar" },
+								    onClick: function () {
+									    CalendarioIrAGestion();
+									    $rootScope.editarCalendario(options.data);
+								    }
+							    }).removeClass("dx-button dx-button-normal dx-widget")
+					    )
+					    .append(
+							    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+								    elementAttr: { title: "Eliminar" },
+								    onClick: function () {
+									    //Eliminar
+									    LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IdCalendario + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarCalendario, options.data.IdCalendario);
+								    }
+							    }).removeClass("dx-button dx-button-normal dx-widget")
+					    ).append($("")).appendTo(container);
+				    }
+			    },
+			    {
+				    caption: "Año",
+				    dataField: "IntAno",
+				    dataType: "string"
+			    },
+			    {
+				    caption: "Periodo",
+				    dataField: "IntPeriodo",
+				    dataType: "string"
+			    },
+			    {
+				    caption: "Fecha inicial",
+				    dataField: "DatFechaInicial",
+				    dataType: "date",
+				    format: "yyyy-MM-dd",
+			    },
+			    {
+				    caption: "Fecha fin",
+				    dataField: "DatFechaFinal",
+				    dataType: "date",
+				    format: "yyyy-MM-dd",
+			    }
+			]
 		});
 	}
 
@@ -224,6 +225,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 	var ValidarGestionCalendario = "ValidarGestionCalendario";
 	$("#summary_Calendario").dxValidationSummary({ validationGroup: ValidarGestionCalendario });
 
+    // Periodo
 	$("#txtCalendario_Periodo").dxTextBox({
 		tabIndex: 23101520,
 		accessKey: "IdCalendario",
@@ -234,12 +236,13 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 		validationGroup: ValidarGestionCalendario,
 		validationRules: [{
 			type: "required",
-			message: "Debe indicar el código."
+			message: "Debe indicar el periodo."
 		}]
 	});
 
+    // Fecha inicial
 	$("#txtCalendario_FechaInicial").dxDateBox({
-		tabIndex: 23101521,
+	    tabIndex: 23101521,
 		width: '100%',
 		displayFormat: "yyyy-MM-dd",
 		onValueChanged: function (data) {
@@ -252,12 +255,13 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 		validationGroup: ValidarGestionCalendario,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar la fecha inicial."
+			message: "Debe indicar la fecha inicial."
 		}]
 	});
 
+    // Fecha final
 	$("#txtCalendario_FechaFinal").dxDateBox({
-		tabIndex: 23101522,
+	    tabIndex: 23101522,
 		width: '100%',
 		displayFormat: "yyyy-MM-dd",
 		onValueChanged: function (data) {
@@ -270,18 +274,20 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 		validationGroup: ValidarGestionCalendario,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar la fecha final."
+			message: "Debe indicar la fecha final."
 		}]
 	});
 
+    // Tasa = INACTIVO
 	$("#txtCalendario_Tasa").dxNumberBox({
-		tabIndex: 23101523,
+		//tabIndex: 23101523,
 		format: "#0,##%",
 		onValueChanged: function (data) {
 			Datos_Calendario_IntTasa = data.value;
 		}
 	});
 
+    // Días = INACTIVO
 	$("#txtCalendario_Dias").dxNumberBox({
 		//tabIndex: 23101524,
 		onValueChanged: function (data) {
@@ -289,6 +295,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 		}
 	});
 
+    // Festivos = INACTIVO
 	$("#txtCalendario_Festivos").dxNumberBox({
 		//tabIndex: 23101525,
 		onValueChanged: function (data) {
@@ -296,8 +303,9 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 		}
 	});
 
+    // Año
 	$("#txtCalendario_Anyo").dxNumberBox({
-		tabIndex: 23101524,
+	    tabIndex: 23101523,
 		onValueChanged: function (data) {
 			Datos_Calendario_IntAno = data.value;
 		}
@@ -305,13 +313,13 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 		validationGroup: ValidarGestionCalendario,
 		validationRules: [{
 			type: "required",
-			message: "Debe Indicar el año."
+			message: "Debe indicar el año."
 		}]
 	});
 
-	//Botoón guardar
+	//Botón guardar
 	$("#BtnGuardarCalendario").dxButton({
-		tabIndex: 23101525,
+	    tabIndex: 23101524,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -326,7 +334,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 
 	//Botón cancelar
 	$("#BtnCancelarCalendario").dxButton({
-		tabIndex: 23101526,
+	    tabIndex: 23101525,
 		icon: "close",
 		text: "Cerrar",
 		type: "normal",
