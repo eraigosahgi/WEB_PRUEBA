@@ -281,6 +281,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		validationGroup: ValidarGestionClases
 	});
 
+    // Código
 	$("#txtStrIdClase").dxTextBox({
 		tabIndex: 23101130,
 		accessKey: "StrIdClase",
@@ -304,6 +305,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		}]
 	});
 
+    // Descripción
 	$("#txtClase_Descripcion").dxTextBox({
 		tabIndex: 23101131,
 		name: "controlDescripcion",
@@ -329,7 +331,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		Nombre: 'txtMaestroClases_Concepto',
 		urlapi: '/api/ConceptosPago/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
-		index: 23101132,
+		//index: 23101132,
 		LargoCodigo: 4,
 		LargoTexto: 8,
 		Campo_Codigo: "StrIdConceptoPago",
@@ -345,7 +347,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		Nombre: 'txtMaestroClases_Cuenta',
 		urlapi: '/api/PlanContable/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
-		index: 23101133,
+		//index: 23101133,
 		LargoCodigo: 4,
 		LargoTexto: 8,
 		Campo_Codigo: "StrIdCuenta",
@@ -361,7 +363,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		Nombre: 'txtMaestroClases_Banco',
 		urlapi: 'api/Bancos/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
-		index: 23101134,
+		//index: 23101134,
 		LargoCodigo: 4,
 		LargoTexto: 8,
 		Campo_Codigo: "StrIdBanco",
@@ -377,7 +379,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		Nombre: 'txtMaestroClases_BancoTCredito',
 		urlapi: '/api/Bancos/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
-		index: 23101135,
+		//index: 23101135,
 		LargoCodigo: 4,
 		LargoTexto: 8,
 		Campo_Codigo: "StrIdBanco",
@@ -390,21 +392,22 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 	SrvDatosFijos.ConsultarTipoClase().then(function (Datos) {
 		// Datos_Clase_IntTipo = Datos;
 		$("#txtClase_Tipo").dxSelectBox({
-			tabIndex: 23101132,
+			//tabIndex: 23101132,
 			dataSource: Datos,
 			displayExpr: "Descripcion",
 			valueExpr: "Codigo",
 			value: 0,
 			searchEnabled: true,
 			onValueChanged: function (data) {
-				Datos_Clase_IntTipo = data.value;
+			    //Datos_Clase_IntTipo = data.value;
+			    Datos_Clase_IntTipo = "";
 			}
 		});
 	});
 
 	//Botón guardar
 	$("#BtnActualizarClases").dxButton({
-		tabIndex: 23101137,
+	    tabIndex: 23101132,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
