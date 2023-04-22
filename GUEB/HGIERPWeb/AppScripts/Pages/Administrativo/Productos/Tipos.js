@@ -126,51 +126,51 @@ app.controller('ConsultaTiposController', function ConsultaTiposController($scop
 					}
 				},
 				columns: [
-                {
-                	caption: "Gestión",
-                	width: "auto",
-                	cellTemplate: function (container, options) {
+                    {
+                	    caption: "Gestión",
+                	    width: "auto",
+                	    cellTemplate: function (container, options) {
 
-                		Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-                		Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+                		    Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+                		    Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-                		$("<div>")
-                            .append(
-                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-                                	elementAttr: { title: "Editar" },
-                                	onClick: function () {
-                                		TiposIrAGestion();
-                                		var data =
-                                        {
-                                        	StrIdTipo: options.data.StrIdTipo,
-                                        	StrDescripcion: options.data.StrDescripcion,
-                                        	StrConcepto: options.data.StrConcepto,
-                                        	StrConceptoAux: options.data.StrConceptoAux,
-                                        };
-                                		$rootScope.editarTipo(data);
-                                	}
-                                }).removeClass("dx-button dx-button-normal dx-widget")
-                        ).append(
-                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-                                	elementAttr: { title: "Eliminar" },
-                                	onClick: function () {
-                                		LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdTipo + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTipo, options.data.StrIdTipo);
-                                	}
-                                }).removeClass("dx-button dx-button-normal dx-widget")
-                        ).append($("")).appendTo(container);
-                	}
-                },
-                {
-                	caption: "Código",
-                	dataField: "StrIdTipo",
-                	dataType: "string",
-                	width: "20%",
-                },
-                {
-                	caption: "Descripción",
-                	dataField: "StrDescripcion",
-                	dataType: "string"
-                }
+                		    $("<div>")
+                                .append(
+                                    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                	    elementAttr: { title: "Editar" },
+                                	    onClick: function () {
+                                		    TiposIrAGestion();
+                                		    var data =
+                                            {
+                                        	    StrIdTipo: options.data.StrIdTipo,
+                                        	    StrDescripcion: options.data.StrDescripcion,
+                                        	    StrConcepto: options.data.StrConcepto,
+                                        	    StrConceptoAux: options.data.StrConceptoAux,
+                                            };
+                                		    $rootScope.editarTipo(data);
+                                	    }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            ).append(
+                                    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                	    elementAttr: { title: "Eliminar" },
+                                	    onClick: function () {
+                                		    LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdTipo + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTipo, options.data.StrIdTipo);
+                                	    }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            ).append($("")).appendTo(container);
+                	    }
+                    },
+                    {
+                	    caption: "Código",
+                	    dataField: "StrIdTipo",
+                	    dataType: "string",
+                	    width: "20%",
+                    },
+                    {
+                	    caption: "Descripción",
+                	    dataField: "StrDescripcion",
+                	    dataType: "string"
+                    }
 				]
 			});
 		});
@@ -198,6 +198,7 @@ app.controller('ConsultaTiposController', function ConsultaTiposController($scop
 		});
 		$("#gridTipos").dxDataGrid("instance").refresh();
 	}
+
 	//Eliminar Tipo
 	$rootScope.EliminarTipo = function (Tipo) {
 		SrvTipos.Eliminar(Tipo).then(function (data) {
@@ -208,7 +209,7 @@ app.controller('ConsultaTiposController', function ConsultaTiposController($scop
 		});
 	}
 
-	//Boton actualizar
+	//Botón actualizar
 	$("#BtnActualizarTipo").dxButton({
 		icon: "refresh", elementAttr: { title: "Actualizar" },
 		onClick: function (e) {
@@ -241,17 +242,18 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 		validationGroup: ValidarGestionTipos
 	});
 
+    // Código
 	$("#txtIdTipo").dxTextBox({
 		tabIndex: 23101140,
 		accessKey: "StrIdTipo",
 		onValueChanged: function (data) {
 			Datos_Tipo_StrIdTipo = data.value;
-		}, onFocusOut: function (data) {
+		}, 
+        onFocusOut: function (data) {
 			if (Proceso == "Nuevo") {
 				MaestroExiste(AlmacenTipos, "StrIdTipo", "StrDescripcion", data.component._changedValue);
 			}
 		}
-
 	}).dxValidator({
 		validationGroup: ValidarGestionTipos,
 		validationRules: [{
@@ -265,9 +267,9 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 		}]
 	});
 
-
+    // Descripción
 	$("#txtTipo_Descripcion").dxTextBox({
-		tabIndex: 23101141,
+	    tabIndex: 23101141,
 		name: "controlDescripcion",
 		onValueChanged: function (data) {
 			Datos_Tipo_StrDescripcion = data.value;
@@ -301,26 +303,25 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 		$scope.txtMaestroTipo_Concepto = Datos;
 	});
 
-    // "Concepto Aux
+    // Concepto Aux
     SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Concepto auxiliar",
 		Nombre: 'txtMaestroTipo_ConceptoAux',
 		urlapi: '/api/ConceptosPago/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
-		index: 23101143,
+		//index: 23101143,
 		LargoCodigo: 4,
 		LargoTexto: 8,
 		Campo_Codigo: "StrIdConceptoPago",
 		Campo_Descripcion: "StrDescripcion",
-		Grupo_Validacion: "ValidarGestionTipo"
+		//Grupo_Validacion: "ValidarGestionTipo"
 	}).then(function (Datos) {
 		$scope.txtMaestroTipo_ConceptoAux = Datos;
 	});
 
-
 	//Botón guardar
 	$("#BtnGuardarTipo").dxButton({
-		tabIndex: 23101144,
+	    tabIndex: 23101143,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -333,8 +334,9 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 		}
 	});
 
+    // Botón Cerrar
 	$("#BtnCancelarTipo").dxButton({
-		tabIndex: 23101145,
+		tabIndex: 23101144,
 		icon: "close",
 		text: "Cerrar",
 		type: "normal",
@@ -342,7 +344,6 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 			TiposIrAConsulta();
 		}
 	});
-
 
 	//Guardar Tipo
 	function GuardarTipo() {
@@ -414,7 +415,6 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 
 	}
 
-
 	function FocoRegistro(registro) {
 		setTimeout(function () {
 			$("#gridTipos").dxDataGrid({ focusedRowKey: registro });
@@ -458,8 +458,6 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 		$('.validation-summary-errors').remove();
 	}
 
-
-
 	document.addEventListener('keyup', function (evt) {
 		//Validamos tecla F2 para actualizar
 		if (evt.key == 'F2' && Editar == "visibility") {
@@ -478,8 +476,6 @@ app.controller('GestionTiposController', function GestionTiposController($scope,
 		}
 
 	});
-
-
 
 });
 
