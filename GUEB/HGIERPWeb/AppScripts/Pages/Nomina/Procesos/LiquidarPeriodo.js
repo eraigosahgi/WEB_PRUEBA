@@ -6,7 +6,7 @@ AlmacenLiquidarPeriodo = new DevExpress.data.ArrayStore({
 
 var CodigoLiquidarPeriodoGlobal;
 
-Proceso = "Liquidar";
+ProcesoLP = "Liquidar";
 
 //Controlador de gestión del LiquidarPeriodo
 app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPeriodoController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvLiquidarPeriodo) {
@@ -109,7 +109,7 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
     // Función para liquidar periodo
     function LiquidarPeriodo() {
         //Nuevo
-        if (Proceso == "Liquidar") {
+        if (ProcesoLP == "Liquidar") {
             
             // Validar
             if (txt_hgi_txtMaestroLiquidarPeriodo_Empleado === null || txt_hgi_txtMaestroLiquidarPeriodo_Empleado === "") {
@@ -122,7 +122,7 @@ app.controller('GestionLiquidarPeriodoController', function GestionLiquidarPerio
         }
     }
 
-    Proceso = "Liquidar";
+    ProcesoLP = "Liquidar";
     $('.validation-summary-errors').remove();
 });
 
