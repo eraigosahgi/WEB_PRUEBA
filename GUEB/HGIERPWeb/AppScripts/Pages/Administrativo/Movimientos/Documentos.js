@@ -5525,6 +5525,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			SrvDocumentosElectronicos.Enviar_FE(list_doc_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
 				if (data[0].Enviado == true) {
 					DevExpress.ui.notify("El documento se sincronizó correctamente a la DIAN", 'success', 3000);
+					sessionStorage.setItem("DocEdit", txt_hgi_Documento_idSeguridad);
+					$rootScope.EditarDocumento();
+
 				} else {
 					DevExpress.ui.notify(data[0].Strmensaje, 'error', 6000);
 				}
