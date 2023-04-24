@@ -905,7 +905,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     });
                     //$("#TxtTransaccion_ControlCambios").dxCheckBox({ tabIndex: 14 });
                     //$("#TxtTransaccion_Visible").dxCheckBox({ tabIndex: 10 });                    
-                    $("#TxtTransaccion_ImpresionLote").dxCheckBox({ tabIndex: 15 });
+                    //$("#TxtTransaccion_ImpresionLote").dxCheckBox({ tabIndex: 15 }); // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
                     //$('#TxtTransaccion_ImpresionLote').keydown(function (data) {
                     //    if (data.keyCode == 13 || data.keyCode == 113) {
                     //        CambiarTab("Documentos", $rootScope.Edicion);
@@ -1730,36 +1730,38 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-    // Cargar campo Impresión en Lote valiando primero el tipo del documento
-    $("#TxtTransaccion_ImpresionLote").dxCheckBox({
-        //tabIndex: 1006,
-        text: 'Impresión en lote',
-        visible: true,
-        elementAttr: {
-            title: "Habilita la impresión en lote de documentos",
-        },
-        onValueChanged: function (data) {
+    // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
+    //// Cargar campo Impresión en Lote valiando primero el tipo del documento
+    //$("#TxtTransaccion_ImpresionLote").dxCheckBox({
+    //    //tabIndex: 1006,
+    //    text: 'Impresión en lote',
+    //    visible: true,
+    //    elementAttr: {
+    //        title: "Habilita la impresión en lote de documentos",
+    //    },
+    //    onValueChanged: function (data) {
 
-            if (data.value == true) {
-                if (txt_hgi_TipoDocElectronico == '0' || txt_hgi_TipoDocElectronico == '') {
-                    data.value = 1;
-                    Datos_ImpresionLote = data.value;
-                } else {
+    //        if (data.value == true) {
+    //            if (txt_hgi_TipoDocElectronico == '0' || txt_hgi_TipoDocElectronico == '') {
+    //                data.value = 1;
+    //                Datos_ImpresionLote = data.value;
+    //            } else {
 
-                    Datos_ImpresionLote = 0;
+    //                Datos_ImpresionLote = 0;
 
-                    // Mostrar notificación
-                    LoadSwalBasic('error', 'Notificación', 'No se puede habilitar la impresion por lote para documentos electrónicos.', 'btn btn-danger', 'Aceptar');
+    //                // Mostrar notificación
+    //                LoadSwalBasic('error', 'Notificación', 'No se puede habilitar la impresion por lote para documentos electrónicos.', 'btn btn-danger', 'Aceptar');
 
-                    // Deshabilitar valor del campo
-                    $("#TxtTransaccion_ImpresionLote").dxCheckBox({ value: false });
-                }
-            } else {
-                data.value = 0;
-                Datos_ImpresionLote = data.value;
-            }
-        }
-    });
+    //                // Deshabilitar valor del campo
+    //                $("#TxtTransaccion_ImpresionLote").dxCheckBox({ value: false });
+    //            }
+    //        } else {
+    //            data.value = 0;
+    //            Datos_ImpresionLote = data.value;
+    //        }
+    //    }
+    //});
+    // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
 
     $("#TxtTransaccion_ControlCambios").dxCheckBox({
         //tabIndex: 1006,
@@ -5159,7 +5161,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         //Defecto
         Set_TxtTransaccion_CboCptoDocAdicional((data.StrConceptoDocAdicionalDef == 0) ? "0" : data.StrConceptoDocAdicionalDef);
 
-        $("#TxtTransaccion_ImpresionLote").dxCheckBox({ value: data.IntImpresionLote });
+        //$("#TxtTransaccion_ImpresionLote").dxCheckBox({ value: data.IntImpresionLote }); // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
 
         //Deshabilitamos el control de cogido
         AlmacenImpuestos.clear();
