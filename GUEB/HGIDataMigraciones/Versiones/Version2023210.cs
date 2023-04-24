@@ -399,6 +399,27 @@ namespace HGIDataMigraciones
 
 				/*Se habilitan todos los trigger de la tabla*/
 				ALTER TABLE TblMMFormatos ENABLE TRIGGER ALL;
+
+
+				/********** CASO 713213 - Ajuste Permiso **********/
+
+				ALTER TABLE Tblopciones DISABLE TRIGGER ALL;
+
+				UPDATE Tblopciones
+				SET OpcionPadre = '23101'
+				WHERE IdOpcion = '23199'
+
+
+				UPDATE Tblopciones
+				SET StrClaseCss = null
+				WHERE IdOpcion = '231991'
+
+
+				UPDATE Tblopciones
+				SET OpcionPadre = '23199'
+				WHERE IdOpcion = '23199101'
+
+				ALTER TABLE Tblopciones ENABLE TRIGGER ALL;
 				
 				UPDATE TblRegistro SET IntVersionBd = '2023210'				
 				";
