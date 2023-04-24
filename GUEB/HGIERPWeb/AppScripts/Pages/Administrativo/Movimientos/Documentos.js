@@ -3565,7 +3565,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 	});
 
-    // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
+	// Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
 	//// Imprimir documentos en lote
 	//$("#BtnImprimirDocumentoLote").dxButton({
 	//	icon: "print",
@@ -3592,7 +3592,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//		}
 	//	}
 	//});
-    // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
+	// Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
 
 	// Cargar campo Imprimir lote desde
 	$("#imprimir_lote_desde").dxNumberBox({
@@ -4061,7 +4061,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//LLenar Encabezado = Cargar documento
 	function LlenarEncabezado_Documento(data) {
 
-	    // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
+		// Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
 		//// Anexos
 		//// Validar si transacción maneja Anexos
 		//if (data['IntTransaccion'] != '' && configuracion_transaccion_documento.transaccion_maneja_anexo == true) {
@@ -4085,8 +4085,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		//	//var gridAnexos = $('#gridAnexos').dxDataGrid('instance');
 		//	//gridAnexos.option('dataSource', null);
 		//	//gridAnexos.refresh();
-	    //}
-        // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
+		//}
+		// Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
 
 		try {
 			if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
@@ -5114,7 +5114,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		// Ocultar botones
 		$("#BtnGuardarDocumento").dxButton({ disabled: false });
-	    //$("#BtnImprimirDocumentoLote").dxButton({ visible: false }); // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
+		//$("#BtnImprimirDocumentoLote").dxButton({ visible: false }); // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
 		$("#BtnImprimirDocumento").dxButton({ visible: false });
 		$("#BtnDian").dxDropDownButton({ visible: false });
 		$("#BtnPago").dxButton({ visible: false });
@@ -5151,6 +5151,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$("#txtDocumento_Cartera").dxCheckBox({ value: 0 });
 		Set_Documento_Pedido("");
 		$("#txtDocumento_Referencia").dxNumberBox({ value: 0 });
+		txt_hgi_DocRef = "0";
 		Set_Documento_FormasPagoDIAN(configuracion_transaccion_documento.defecto_forma_de_pago);
 		Set_Documento_transaccion_ref(configuracion_transaccion_documento.defecto_transaccion);
 		$("#txtDocumento_Fecha").dxDateBox({ value: new Date().toDateString() });
