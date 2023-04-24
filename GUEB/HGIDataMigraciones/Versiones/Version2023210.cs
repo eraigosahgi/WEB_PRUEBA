@@ -409,6 +409,22 @@ namespace HGIDataMigraciones
 				SET OpcionPadre = '23101'
 				WHERE IdOpcion = '23199'
 
+				UPDATE Tblopciones
+				SET StrClaseCss = null
+				WHERE IdOpcion = '231991'
+
+				UPDATE Tblopciones
+				SET OpcionPadre = '23199'
+				WHERE IdOpcion = '23199101'
+
+
+				/********** CASO 712269 - Permiso Reportes **********/
+				ALTER TABLE Tblopciones DISABLE TRIGGER ALL;
+
+				UPDATE Tblopciones
+				SET OpcionPadre = '23101'
+				WHERE IdOpcion = '23199'
+
 
 				UPDATE Tblopciones
 				SET StrClaseCss = null
@@ -419,7 +435,54 @@ namespace HGIDataMigraciones
 				SET OpcionPadre = '23199'
 				WHERE IdOpcion = '23199101'
 
-				ALTER TABLE Tblopciones ENABLE TRIGGER ALL;
+
+				IF  not exists (Select * from TblOpciones where IdOpcion = '23500')
+				BEGIN
+					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
+					VALUES (23,	'23500',	'Reportes',	'Ppal',	-1,	'Reportes',	'23',	0,	0,	1,	0,	NULL,	'icon-primitive-dot',	0,	NEWID())
+
+					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
+					VALUES (23,	'235001',	'Reportes',	'Ppal',	-1,	'Reportes',	'23500',	0,	0,	1,	0,	NULL,	'icon-primitive-dot',	0,	NEWID())
+
+					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
+					VALUES (23,	'2350011',	'Consulta Reportes',	'Ppal',	-1,	'Reportes',	'235001',	0,	0,	1,	0,	'Reportes',	'icon-file-spreadsheet',	0,	NEWID() )
+
+					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
+					VALUES (23,	'2350012',	'Maestro de Reportes',	'Ppal',	-1,	'Reportes',	'235001',	0,	0,	1,	0,	'ReportesConsulta',	'icon-file-spreadsheet',	0,	NEWID() )
+
+
+					IF  exists (Select * from TblPerfiles where IdPerfil = '01')
+					BEGIN
+						/*PERMISOS POR PERFIL*/
+						INSERT INTO TblOpcXPerfil (Aplicacion,Opcion,Perfil,Activado,Editar,Ingresar,Eliminar,Anular,Imprimir,Gestion,Servicios,IdSeguridad)
+						VALUES (23,'23500','01',1,1,1,1,1,1,1,0,NEWID())
+
+						INSERT INTO TblOpcXPerfil (Aplicacion,Opcion,Perfil,Activado,Editar,Ingresar,Eliminar,Anular,Imprimir,Gestion,Servicios,IdSeguridad)
+						VALUES (23,'235001','01',1,1,1,1,1,1,1,0,NEWID())
+
+						INSERT INTO TblOpcXPerfil (Aplicacion,Opcion,Perfil,Activado,Editar,Ingresar,Eliminar,Anular,Imprimir,Gestion,Servicios,IdSeguridad)
+						VALUES (23,'2350011','01',1,1,1,1,1,1,1,0,NEWID())
+
+						INSERT INTO TblOpcXPerfil (Aplicacion,Opcion,Perfil,Activado,Editar,Ingresar,Eliminar,Anular,Imprimir,Gestion,Servicios,IdSeguridad)
+						VALUES (23,'2350012','01',1,1,1,1,1,1,1,0,NEWID())
+					END
+	
+				END
+				ELSE 
+				BEGIN
+					UPDATE TblOpciones
+					SET StrClaseCss = 'icon-primitive-dot'
+					WHERE IdOpcion = '23500' or IdOpcion = '235001'
+
+
+					UPDATE TblOpciones
+					SET StrClaseCss = 'icon-file-spreadsheet', StrUrl = 'Reportes'
+					WHERE IdOpcion = '2350011'
+
+					UPDATE TblOpciones
+					SET StrClaseCss = 'icon-file-spreadsheet', StrUrl = 'ReportesConsulta'
+					WHERE IdOpcion = '2350012'
+				END
 				
 				UPDATE TblRegistro SET IntVersionBd = '2023210'				
 				";
