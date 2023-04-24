@@ -5407,6 +5407,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					value: data.StrObservaciones,
 				});
 				ConsultarDetalleProductos(data);
+				LlenarEncabezado_Documento(data);
 				ValidaTopeUVT(data.IntSubtotal);
 				setTimeout(function () {
 					$('input[accesskey="codigo_producto"]:last').focus();
