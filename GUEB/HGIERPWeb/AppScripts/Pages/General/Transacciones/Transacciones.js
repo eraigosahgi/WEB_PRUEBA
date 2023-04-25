@@ -2694,7 +2694,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     SrvListaGenerica.ObtenerFiltro({
         Titulo: 'FechaAdditionalDocument',
         Nombre: 'FechaAdditionalDocument',
-        urlapi: '/api/DatosFijos/DocRefDianNew/',
+        urlapi: '/api/DatosFijos/DocRefDianFecha/',
         ValidarVacio: true,
         index: 1041,
         LargoCodigo: 3,

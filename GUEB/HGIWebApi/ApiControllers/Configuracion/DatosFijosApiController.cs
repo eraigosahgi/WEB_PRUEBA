@@ -2330,6 +2330,69 @@ namespace HGIWebApi.ApiControllers.Configuracion
 			}
 		}
 
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/DocRefDianFecha")]
+		public HttpResponseMessage DocRefDianFecha(DataSourceLoadOptions loadOptions, int skip, int take)
+		{
+			try
+			{
+				List<ObjDatosFijos> documentoRef = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
+
+				foreach (var value in Enum.GetValues(typeof(DocRefDianFecha)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<DocRefDianFecha>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					documentoRef.Add(item);
+				}
+
+				var resultado = Obtener(loadOptions, documentoRef);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
+		/// <summary>
+		/// Método para obtener la lista de Documentos de Referencia (DIAN) sin paginación.
+		/// </summary>
+		/// <returns></returns>
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DatosFijos/DocRefDianFecha")]
+		public HttpResponseMessage DocRefDianFecha(DataSourceLoadOptions loadOptions)
+		{
+			try
+			{
+				List<ObjDatosFijos> documentoRef = new List<ObjDatosFijos>();
+				ObjDatosFijos item = new ObjDatosFijos();
+
+				foreach (var value in Enum.GetValues(typeof(DocRefDianFecha)))
+				{
+					string[] datos_enum = string.Format("{0},{1}", (int)value, (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<DocRefDianFecha>((int)value)))).Split(',');
+					item = new ObjDatosFijos();
+					item.Codigo = datos_enum[0].ToString();
+					item.Descripcion = datos_enum[1].ToString();
+					documentoRef.Add(item);
+				}
+
+				var resultado = Obtener(loadOptions, documentoRef);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DatosFijos/ConsultarTipoClase")]

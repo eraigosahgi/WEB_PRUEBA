@@ -98,6 +98,7 @@
     <Compile Include="Enumerables\DatosFijos\Consecutivo.cs" />
     <Compile Include="Enumerables\DatosFijos\ControlUvt.cs" />
     <Compile Include="Enumerables\DatosFijos\DocRefDian.cs" />
+    <Compile Include="Enumerables\DatosFijos\DocRefDianFecha.cs" />
     <Compile Include="Enumerables\DatosFijos\EstadosProcesoPagosE.cs" />
     <Compile Include="Enumerables\DatosFijos\PlantillaCorreo.cs" />
     <Compile Include="Enumerables\DatosFijos\TipoAnexoFormato.cs" />
