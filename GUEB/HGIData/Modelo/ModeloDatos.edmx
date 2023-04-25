@@ -1548,6 +1548,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Key>
             <PropertyRef Name="IntInforme" />
             <PropertyRef Name="StrLinea" />
+            <PropertyRef Name="IntEmpresa" />
           </Key>
           <Property Name="IntInforme" Type="int" Nullable="false" />
           <Property Name="StrLinea" Type="varchar" MaxLength="50" Nullable="false" />
@@ -3949,6 +3950,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
         <EntityType Name="TblInformes">
           <Key>
             <PropertyRef Name="IntIdInforme" />
+            <PropertyRef Name="IntEmpresa" />
           </Key>
           <Property Name="IntIdInforme" Type="int" Nullable="false" />
           <Property Name="StrDescripcion" Type="varchar" MaxLength="50" Nullable="false" />
@@ -6010,6 +6012,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
             <PropertyRef Name="StrSucursal" />
             <PropertyRef Name="StrCCosto" />
             <PropertyRef Name="StrSubCCosto" />
+            <PropertyRef Name="StrCuentaNiif" />
           </Key>
           <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
           <Property Name="IntAno" Type="smallint" Nullable="false" />
@@ -6043,6 +6046,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
             <PropertyRef Name="StrSucursal" />
             <PropertyRef Name="StrCCosto" />
             <PropertyRef Name="StrSubCCosto" />
+            <PropertyRef Name="StrCuentaNiif" />
           </Key>
           <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
           <Property Name="IntAno" Type="int" Nullable="false" />
@@ -8657,6 +8661,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
             <PropertyRef Name="CCosto" />
             <PropertyRef Name="SubCCosto" />
             <PropertyRef Name="Ci" />
+            <PropertyRef Name="IntEmpresa" />
           </Key>
           <Property Name="IdInforme" Type="int" Nullable="false" />
           <Property Name="Fecha" Type="smalldatetime" Nullable="false" />
@@ -8673,6 +8678,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="Visible" Type="smallint" />
           <Property Name="Formato" Type="varchar" MaxLength="50" />
           <Property Name="StrNotas" Type="varchar" MaxLength="50" />
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TmpInforme1">
           <Key>
@@ -8684,6 +8690,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
             <PropertyRef Name="CCosto" />
             <PropertyRef Name="SubCCosto" />
             <PropertyRef Name="Tipo" />
+            <PropertyRef Name="IntEmpresa" />
           </Key>
           <Property Name="IdInforme" Type="int" Nullable="false" />
           <Property Name="Fecha" Type="smalldatetime" Nullable="false" />
@@ -8699,6 +8706,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="Visible" Type="smallint" />
           <Property Name="Formato" Type="varchar" MaxLength="50" />
           <Property Name="Ci" Type="varchar" MaxLength="50" />
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TmpInforme2">
           <Key>
@@ -8710,6 +8718,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
             <PropertyRef Name="CCosto" />
             <PropertyRef Name="SubCCosto" />
             <PropertyRef Name="Tipo" />
+            <PropertyRef Name="IntEmpresa" />
           </Key>
           <Property Name="IdInforme" Type="int" Nullable="false" />
           <Property Name="Fecha" Type="smalldatetime" Nullable="false" />
@@ -8725,6 +8734,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="Visible" Type="smallint" />
           <Property Name="Formato" Type="varchar" MaxLength="50" />
           <Property Name="Ci" Type="varchar" MaxLength="50" />
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TMPLiquidacionEmpleados">
           <Key>
@@ -9899,9 +9909,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <End Role="TblDetalleInformes" Type="Self.TblDetalleInformes" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="TblInformes">
+              <PropertyRef Name="IntEmpresa" />
               <PropertyRef Name="IntIdInforme" />
             </Principal>
             <Dependent Role="TblDetalleInformes">
+              <PropertyRef Name="IntEmpresa" />
               <PropertyRef Name="IntInforme" />
             </Dependent>
           </ReferentialConstraint>
@@ -18409,6 +18421,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Key>
             <PropertyRef Name="IntInforme" />
             <PropertyRef Name="StrLinea" />
+            <PropertyRef Name="IntEmpresa" />
           </Key>
           <Property Name="IntInforme" Type="Int32" Nullable="false" />
           <Property Name="StrLinea" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
@@ -20977,6 +20990,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
         <EntityType Name="TblInformes">
           <Key>
             <PropertyRef Name="IntIdInforme" />
+            <PropertyRef Name="IntEmpresa" />
           </Key>
           <Property Name="IntIdInforme" Type="Int32" Nullable="false" />
           <Property Name="StrDescripcion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
@@ -23135,6 +23149,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <PropertyRef Name="StrSucursal" />
             <PropertyRef Name="StrCCosto" />
             <PropertyRef Name="StrSubCCosto" />
+            <PropertyRef Name="StrCuentaNiif" />
           </Key>
           <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
           <Property Name="IntAno" Type="Int16" Nullable="false" />
@@ -23174,6 +23189,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <PropertyRef Name="StrSucursal" />
             <PropertyRef Name="StrCCosto" />
             <PropertyRef Name="StrSubCCosto" />
+            <PropertyRef Name="StrCuentaNiif" />
           </Key>
           <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
           <Property Name="IntAno" Type="Int32" Nullable="false" />
@@ -25995,6 +26011,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <PropertyRef Name="CCosto" />
             <PropertyRef Name="SubCCosto" />
             <PropertyRef Name="Ci" />
+            <PropertyRef Name="IntEmpresa" />
           </Key>
           <Property Name="IdInforme" Type="Int32" Nullable="false" />
           <Property Name="Fecha" Type="DateTime" Nullable="false" Precision="0" />
@@ -26011,6 +26028,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="Visible" Type="Int16" />
           <Property Name="Formato" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrNotas" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TmpInforme1">
           <Key>
@@ -26022,6 +26040,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <PropertyRef Name="CCosto" />
             <PropertyRef Name="SubCCosto" />
             <PropertyRef Name="Tipo" />
+            <PropertyRef Name="IntEmpresa" />
           </Key>
           <Property Name="IdInforme" Type="Int32" Nullable="false" />
           <Property Name="Fecha" Type="DateTime" Nullable="false" Precision="0" />
@@ -26037,6 +26056,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="Visible" Type="Int16" />
           <Property Name="Formato" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="Ci" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TmpInforme2">
           <Key>
@@ -26048,6 +26068,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <PropertyRef Name="CCosto" />
             <PropertyRef Name="SubCCosto" />
             <PropertyRef Name="Tipo" />
+            <PropertyRef Name="IntEmpresa" />
           </Key>
           <Property Name="IdInforme" Type="Int32" Nullable="false" />
           <Property Name="Fecha" Type="DateTime" Nullable="false" Precision="0" />
@@ -26063,6 +26084,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="Visible" Type="Int16" />
           <Property Name="Formato" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="Ci" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TMPLiquidacionEmpleados">
           <Key>
@@ -27917,9 +27939,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <End Type="Modelo.TblDetalleInformes" Role="TblDetalleInformes" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="TblInformes">
+              <PropertyRef Name="IntEmpresa" />
               <PropertyRef Name="IntIdInforme" />
             </Principal>
             <Dependent Role="TblDetalleInformes">
+              <PropertyRef Name="IntEmpresa" />
               <PropertyRef Name="IntInforme" />
             </Dependent>
           </ReferentialConstraint>
@@ -39005,6 +39029,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TmpInforme">
             <EntityTypeMapping TypeName="Modelo.TmpInforme">
               <MappingFragment StoreEntitySet="TmpInforme">
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
                 <ScalarProperty Name="StrNotas" ColumnName="StrNotas" />
                 <ScalarProperty Name="Formato" ColumnName="Formato" />
                 <ScalarProperty Name="Visible" ColumnName="Visible" />
@@ -39026,6 +39051,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TmpInforme1">
             <EntityTypeMapping TypeName="Modelo.TmpInforme1">
               <MappingFragment StoreEntitySet="TmpInforme1">
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
                 <ScalarProperty Name="Ci" ColumnName="Ci" />
                 <ScalarProperty Name="Formato" ColumnName="Formato" />
                 <ScalarProperty Name="Visible" ColumnName="Visible" />
@@ -39046,6 +39072,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TmpInforme2">
             <EntityTypeMapping TypeName="Modelo.TmpInforme2">
               <MappingFragment StoreEntitySet="TmpInforme2">
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
                 <ScalarProperty Name="Ci" ColumnName="Ci" />
                 <ScalarProperty Name="Formato" ColumnName="Formato" />
                 <ScalarProperty Name="Visible" ColumnName="Visible" />

@@ -28,5 +28,6 @@ namespace HGIData.Modelo
         public Nullable<short> Visible { get; set; }
         public string Formato { get; set; }
         public string Ci { get; set; }
+        public short IntEmpresa { get; set; }
     }
 }
