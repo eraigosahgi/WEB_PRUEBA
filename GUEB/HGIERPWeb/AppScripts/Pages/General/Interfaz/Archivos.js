@@ -9,18 +9,16 @@ Datos_Archivos_tabla_afectar,
 Datos_Archivos_Actualizar,
 Datos_Archivos_Ruta
 
-
 app.controller('ArchivosController', function ArchivosController($scope, $rootScope, $location, SrvArchivos) {
 
     var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
     var ValidarGestionArchivos = "ValidarGestionArchivos";
-    $("#summary_Archivos").dxValidationSummary(
-	{
+    $("#summary_Archivos").dxValidationSummary({
 	    validationGroup: ValidarGestionArchivos
 	});
 
-
+    // Tabla
     $("#txtTabla").dxSelectBox({
         tabIndex: 0,
         placeholder: "Seleccione el maestro",
@@ -51,7 +49,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         }]
     });
 
-
+    // Operación
     $("#TxtArchivos_Operacion").dxRadioGroup({
         items: datos_operacion,
         value: datos_operacion[0],
@@ -69,6 +67,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         }
     });
 
+    // Campo INACTIVO
     $("#TxtArchivos_Formato").dxRadioGroup({
         visible: false,
         items: datos_formato,
@@ -77,18 +76,14 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         tabIndex: 3,
     });
 
-
+    // Actualizar
     $("#TxtArchivos_Actualizar").dxCheckBox({
         tabIndex: 2,
         text: 'Actualizar',
         onValueChanged: function (data) {
             Datos_Archivos_Actualizar = (data.value) ? true : false;
-
         }
-
     });
-
-
 
     //$("#BtnRuta1").dxFileUploader({
     //    selectButtonText: "Elija Archivo Excel",
@@ -97,7 +92,6 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
     //   // uploadMode: "form",
     //    uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/Archivos/RutaArchivo?Archivo=" + Datos_Archivos_tabla_afectar,
     //    uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
-
     //    onUploaded: function (data) {
     //        console.log(data);
     //        Datos_Archivos_Ruta = data.request.response;
@@ -106,11 +100,10 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
     //        $("#txtRuta").dxTextBox({
     //            value: Datos_Archivos_Ruta,
     //        });
-
     //    },
-
     //});
 
+    // Archivo
     $('#BtnRuta1').dxFileUploader({
         multiple: false,
         allowedFileExtensions: [".xls"],
@@ -169,8 +162,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         //    }]
     });
 
-
-
+    // Campo INACTIVO
     $("#txtRuta").dxTextBox({
         tabIndex: 4,
         visible: false,
@@ -179,7 +171,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
         },
     });
 
-
+    // Botón Descargar Estructura = Campo INACTIVO
     $("#BtnDescargar_Estructura").dxButton({
         tabIndex: 5,
         text: "Descargar",
@@ -238,6 +230,7 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 
     });
 
+    // Botón Generar
     $("#BtnArchivos_Generar").dxButton({
         tabIndex: 5,
         text: "Generar",
@@ -297,25 +290,19 @@ app.controller('ArchivosController', function ArchivosController($scope, $rootSc
 });
 
 
-
 var datos_operacion = ["Importar"];
-
 var datos_formato = ["Excel (.xls"];
-
-
-var Maestro_opciones = ["Terceros", "Productos", "Comprobantes", "PlanContable"];
+//var Maestro_opciones = ["Terceros", "Productos", "Comprobantes", "PlanContable"];
+var Maestro_opciones = ["Terceros", "Productos", "PlanContable"];
 
 if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 
-    var Maestro_opciones = ["Empleados", "Conceptos Nom", "Comprobantes", "PlanContable"];
-
+    //var Maestro_opciones = ["Empleados", "Conceptos Nom", "Comprobantes", "PlanContable"];
+    var Maestro_opciones = ["Empleados", "Conceptos Nom"];
 
 } else if (sessionStorage.getItem("AplicacionCodigo") == 24) {
-
     var Maestro_opciones = ["Terceros", "Comprobantes", "PlanContable"];
-
 }
-
 
 function Maestros_Tablas(Maestro_opciones) {
 
@@ -326,20 +313,16 @@ function Maestros_Tablas(Maestro_opciones) {
         switch (Maestro_opciones) {
 
             case "Terceros":
-
                 Datos_Archivos_tabla_afectar = "TblTerceros"
-
 
                 break;
 
             case "Productos":
-
                 Datos_Archivos_tabla_afectar = "TblProductos"
 
                 break;
 
             case "Comprobantes":
-
                 Datos_Archivos_tabla_afectar = "TblComprobantes"
 
                 break;
@@ -356,10 +339,7 @@ function Maestros_Tablas(Maestro_opciones) {
 
                 }
 
-
                 break;
-
-
 
             default:
 
@@ -368,7 +348,6 @@ function Maestros_Tablas(Maestro_opciones) {
                     LoadSwalBasic('error', 'Notificación', 'Debe seleccionar el maestro. ', 'btn btn-error', 'Aceptar');
 
                 }
-
 
                 break;
 
@@ -413,11 +392,7 @@ function Maestros_Tablas(Maestro_opciones) {
 
                 }
 
-
-
-
                 break;
-
 
             default:
 
@@ -428,7 +403,6 @@ function Maestros_Tablas(Maestro_opciones) {
                 }
 
                 break;
-
         }
 
 
@@ -437,56 +411,31 @@ function Maestros_Tablas(Maestro_opciones) {
         switch (Maestro_opciones) {
 
             case "Terceros":
-
-
-                Datos_Archivos_tabla_afectar = "TblTerceros"
-
+                Datos_Archivos_tabla_afectar = "TblTerceros";
 
                 break;
 
-
             case "Comprobantes":
-
-
-                Datos_Archivos_tabla_afectar = "TblComprobantes"
-
+                Datos_Archivos_tabla_afectar = "TblComprobantes";
 
                 break;
 
             case "PlanContable":
-
                 if (datos_usuario[0].IntModoCo == 0) {
-
-                    Datos_Archivos_tabla_afectar = "TblPlanContablePCGA"
-
+                    Datos_Archivos_tabla_afectar = "TblPlanContablePCGA";
                 } else if (datos_usuario[0].IntModoCo == 1) {
-
-                    Datos_Archivos_tabla_afectar = "TblPlanContableNIIF"
-
+                    Datos_Archivos_tabla_afectar = "TblPlanContableNIIF";
                 }
 
-
                 break;
-
 
             default:
 
-
                 if (Datos_Archivos_tabla_afectar == undefined) {
-
                     LoadSwalBasic('error', 'Notificación', 'Debe seleccionar el maestro. ', 'btn btn-error', 'Aceptar');
-
                 }
 
-
                 break;
-
         }
-
-
-
     }
-
-
-
 }
