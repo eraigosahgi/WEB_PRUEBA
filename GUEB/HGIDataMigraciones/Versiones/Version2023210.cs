@@ -484,6 +484,46 @@ namespace HGIDataMigraciones
 					WHERE IdOpcion = '2350012'
 				END
 				
+				/********** CASO 686555 - Campo Nuevo y cambio primaria **********/
+				/*TmpInforme*/
+				/*Se elimina clave primaria*/
+				ALTER TABLE TmpInforme
+				DROP CONSTRAINT PK_TmpInforme;
+
+				/*Se crea campo IntEmpresa*/
+				ALTER TABLE TmpInforme
+				ADD IntEmpresa smallint NOT NULL DEFAULT(1);
+
+				/*Se añade clave primaria en tabla*/
+				ALTER TABLE TmpInforme
+				ADD CONSTRAINT PK_TmpInforme PRIMARY KEY (IdInforme,Fecha,Linea,usuario,Sucursal,CCosto,SubCCosto,Ci,IntEmpresa);
+
+				/*TmpInforme1*/
+				/*Se elimina clave primaria*/
+				ALTER TABLE TmpInforme1
+				DROP CONSTRAINT PK_TmpInforme1;
+
+				/*Se crea campo IntEmpresa*/
+				ALTER TABLE TmpInforme1
+				ADD IntEmpresa smallint NOT NULL DEFAULT(1);
+
+				/*Se añade clave primaria en tabla*/
+				ALTER TABLE TmpInforme1
+				ADD CONSTRAINT PK_TmpInforme1 PRIMARY KEY (IdInforme,Fecha,Linea,usuario,Sucursal,CCosto,SubCCosto,Tipo,IntEmpresa);
+
+				/*TmpInforme2*/
+				/*Se elimina clave primaria*/
+				ALTER TABLE TmpInforme2
+				DROP CONSTRAINT PK_TmpInforme2;
+
+				/*Se crea campo IntEmpresa*/
+				ALTER TABLE TmpInforme2
+				ADD IntEmpresa smallint NOT NULL DEFAULT(1);
+
+				/*Se añade clave primaria en tabla*/
+				ALTER TABLE TmpInforme2
+				ADD CONSTRAINT PK_TmpInforme2 PRIMARY KEY (IdInforme,Fecha,Linea,usuario,Sucursal,CCosto,SubCCosto,Tipo,IntEmpresa);
+
 				UPDATE TblRegistro SET IntVersionBd = '2023210'				
 				";
 
