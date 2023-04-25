@@ -12,6 +12,7 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 
 
 	function cargarMensaje(data) {
+		console.log(data);
 		abrirModal("modal_Documentos_Electronico_Mensaje");
 		$("#lbl_documento_electronico_IdSeguridad").text(data.IdSeguridad);
 		$("#lbl_documento_electronico_NumeroDocumento").text(data.IntDocumento);
@@ -20,7 +21,7 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 	}
 
 	// Transacción
-    SrvListaGenerica.ObtenerFiltro({
+	SrvListaGenerica.ObtenerFiltro({
 		Titulo: "Transacción",
 		Nombre: 'Documentos_Electronicos_Transaccion',
 		urlapi: '/api/Transacciones/ObtenerLista?valida_permiso=false',
@@ -76,6 +77,7 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 	//Obtener lista de documentos Pendientes por Enviar
 	function ObtenerPorTransaccion(codigo_transaccion) {
 		SrvDocumentosElectronicos.ObtenerPorTransaccion(codigo_transaccion).then(function (Documentos) {
+			console.log(Documentos);
 			//Documentos = Documentos.Datos;
 			$("#ListagridDocumentosElectronicos").dxDataGrid({
 				dataSource: Documentos,
@@ -101,17 +103,17 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 					visible: Agregar
 				},
 				paging: {
-					pageSize: 10
+					pageSize: 20
 				},
 				pager: {
 					showPageSizeSelector: true,
-					allowedPageSizes: [10, 15, 20],
+					allowedPageSizes: [15, 20, 25],
 					showInfo: true
 				},
 				columnChooser: {
 					enabled: true,
 					mode: "select",
-					title: "Selector de Columnas"
+					title: "Selector de columnas"
 				},
 				onFocusedRowChanged: function (e) {
 					try {
@@ -132,6 +134,7 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 							}
 						}
 					} catch (err) {
+						console.log(err);
 					}
 
 				},
@@ -172,7 +175,8 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 
 						//$("<a  style='cursor:pointer;' onClick='cargarMensaje('" + options.data.Strmensaje + "');>")
 
-						$("<a title='" + options.data.Strmensaje + "' style='margin-top:5px'>" + options.data.Strmensaje + " </a>").dxButton({
+
+						$("<a title=\"'" + options.data.Strmensaje + "'\" style=\"margin-top:5px\">" + options.data.Strmensaje + " </a>").dxButton({
 							onClick: function () {
 								cargarMensaje(options.data);
 							}
@@ -228,17 +232,17 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 						visible: Agregar
 					},
 					paging: {
-						pageSize: 10
+						pageSize: 20
 					},
 					pager: {
 						showPageSizeSelector: true,
-						allowedPageSizes: [10, 15, 20],
+						allowedPageSizes: [15, 20, 25],
 						showInfo: true
 					},
 					columnChooser: {
 						enabled: true,
 						mode: "select",
-						title: "Selector de Columnas"
+						title: "Selector de columnas"
 					},
 					onFocusedRowChanged: function (e) {
 						try {
@@ -250,8 +254,6 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 						var fieldData = options.value,
 							fieldHtml = "";
 						try {
-
-
 							if (options.column.dataField == "IntNeto") {
 								if (fieldData) {
 									var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
@@ -486,17 +488,17 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 				visible: Agregar
 			},
 			paging: {
-				pageSize: 10
+				pageSize: 20
 			},
 			pager: {
 				showPageSizeSelector: true,
-				allowedPageSizes: [10, 15, 20],
+				allowedPageSizes: [15, 20, 25],
 				showInfo: true
 			},
 			columnChooser: {
 				enabled: true,
 				mode: "select",
-				title: "Selector de Columnas"
+				title: "Selector de columnas"
 			},
 			onFocusedRowChanged: function (e) {
 				try {
@@ -513,7 +515,7 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 					caption: "Gestión",
 					width: "auto",
 					cellTemplate: function (container, options) {
-												
+
 						var linkPDF = (options.data.StrRutaPDF != null && options.data.StrRutaPDF != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"   class="icon-file-pdf" title="ver PDF"></a>' : ""
 
 						var linkXML = (options.data.StrRutaXML != null && options.data.StrRutaXML != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"    class="icon-file-xml" title="ver XML"></a>' : ""
