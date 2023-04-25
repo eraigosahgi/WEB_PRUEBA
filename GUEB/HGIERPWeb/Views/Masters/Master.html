@@ -431,6 +431,7 @@
 						<span style="margin-left:5%"><i class="icon-envelop" style="margin-right:5%"></i><span id="LblUsuarioMail"></span></span>
 						<div class="dropdown-divider"></div>
 						<a class="dropdown-item" data-ng-click="ListaTabsMenu('2310524','Cambio Periodo','CambioPeriodo',false)"><i class="icon-calendar2"></i>Cambiar Periodo</a>
+						<a class="dropdown-item" data-ng-click="ObtenerMisServicios(true);"><i class="icon-info22"></i>Mis Servicios</a>
 						<!--<a class="dropdown-item"><i class="icon-cog2"></i>Perfil</a>-->
 						<div class="dropdown-divider"></div>
 						<a class="dropdown-item" ng-click="CerrarSession();"><i class="icon-switch2"></i> Cerrar</a>
@@ -440,12 +441,7 @@
 					<a class="badge badge-pill mr-md-auto" style="cursor:pointer; margin-top:30%" title="Acerca de..." onclick="abrirModal('modal_InfoAplicacion');">
 						<i class="icon-info22"></i>
 					</a>
-				</li>
-				<!--<li class="nav-item dropdown dropdown-user" style="margin-top:2px;">
-					<a class="badge badge-pill mr-md-auto" style="cursor:pointer; margin-top:30%" title="Mis Servicios" ng-click="ObtenerMisServicios(647197);">
-						<i class="icon-info22"></i>
-					</a>
-				</li>-->
+				</li>				
 			</ul>
 		</div>
 	</div>
@@ -651,10 +647,10 @@
 
 					<div class="row">
 						<div class="col-md-3">
-							<img src="../../../assets/img/happgi-lite-1.png" class="img-responsive" style="height: 55px; margin-left: 0px; margin-right: 0px; margin-top:-16px;" />
+							<img id="imgMisServicios" src="" class="img-responsive" style="height: 55px; margin-left: 0px; margin-right: 0px; margin-top:-16px;" />
 						</div>
 						<div class="col-md-2">
-							<p style="padding-top: 20px;font-weight: bold;color: #e35100;">PLAN 24</p>
+							<p style="padding-top: 20px;font-weight: bold;color: #e35100;" id="lblplanMisServicios"></p>
 						</div>
 						<div class="col-md-5">
 							<table style="text-align: left;">

@@ -2,7 +2,7 @@
 
 //function MostrarAyuda(Icono, Titulo, Descripcion, TextoLink, Link) {
 function MostrarAyuda(Icono, IdMenu) {
-
+	$("#lblTextoAyuda").attr("src", '');
 	// Obtener iten menú por medio del ID
 	$.ajax({
 		url: sessionStorage.getItem("RutaServicios") + 'Api/DocumentacionApi/ConsultarXId?IdMenu=' + IdMenu,

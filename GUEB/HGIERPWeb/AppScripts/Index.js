@@ -1041,11 +1041,14 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 
 	}
 
-	$scope.ObtenerMisServicios = function (nit) {
+	$scope.ObtenerMisServicios = function (muestra_modal) {
+
+
+		var lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
 
 		// Obtener iten menú por medio del ID
 		$.ajax({
-			url: '/Api/Licenciamiento/ValidacionLicencia?identificacion_empresa=' + nit,
+			url: '/Api/Licenciamiento/ValidacionLicencia?identificacion_empresa=' + lista_empresas[0].StrNit,
 			type: 'GET',
 			success: function (resp) {
 
@@ -1053,40 +1056,54 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 					console.log(resp);
 
 					$scope.ListadodeServicios = resp.LicenciasRegistradas;
-					//for (var i = 0; i < resp.LicenciasRegistradas.length ; i++) {
-					//	console.log("Ingreso");
-					//	if (resp.LicenciasRegistradas[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
-					//		console.log("Licencia: ", resp.LicenciasRegistradas[i]);
-					//		$scope.MisServicios_AplicacionDescripcion = resp.LicenciasRegistradas[i].AplicacionDescripcion;
-					//		$scope.MisServicios_EdicionDescripcion = resp.LicenciasRegistradas[i].EdicionDescripcion;
-					//		$scope.MisServicios_EstadoLicencia = (resp.LicenciasRegistradas[i].EstadoLicencia == 1) ? "Activa" : "Inactiva";
-
-					//		$scope.MisServicios_LicenciaCodigo = resp.LicenciasRegistradas[i].LicenciaCodigo;
-					//		$scope.MisServicios_NumeroAccesos = resp.LicenciasRegistradas[i].NumeroAccesos;
-					//		$scope.MisServicios_NumeroCompanias = resp.LicenciasRegistradas[i].NumeroCompanias;
-					//		$scope.MisServicios_NumeroEmpresas = resp.LicenciasRegistradas[i].NumeroEmpresas;
-																							
-					//		break;
-					//	}
-					//}
-
 
 					$scope.MisServicios_FechaVencimiento = resp.FechaVencimiento;
 					$scope.MisServicios_FechaInicio = resp.FechaContrato;
 					$scope.MisServicios_Usuarios = resp.LicenciasRegistradas[0].NumeroAccesos;
-					abrirModal('modal_MisServicios');
+					if (muestra_modal) {
+						abrirModal('modal_MisServicios');
 
-					$("#btneditarSucripcion").dxButton({
-						text: "Editar",
-						onClick: function (e) {
-							
+						switch (resp.ProductoCodigo) {
+							case "1419":
+								$('#lblplanMisServicios').text('PLAN 24');
+								$('#imgMisServicios').attr("src", "../../../assets/img/happgi-lite-1.png");
+								break;
+							case "1415":
+								$('#lblplanMisServicios').text('PLAN 100');
+								$('#imgMisServicios').attr("src", "../../../assets/img/happgi-lite-1.png");
+								break;
+							case "1408":
+								$('#lblplanMisServicios').text('PLAN 500');
+								$('#imgMisServicios').attr("src", "../../../assets/img/happgi-lite-1.png");
+								break;
+							case "1409":
+								$('#lblplanMisServicios').text('PLUS');
+								$('#imgMisServicios').attr("src", "../../../assets/img/happgi-plus-1.png");
+								break;
+							case "0":
+								$('#lblplanMisServicios').text('');
+								$('#imgMisServicios').attr("src", "../../../assets/img/LogoAplicacion.png");
+								break;
+							default:
+								$('#lblplanMisServicios').text('');
+								$('#imgMisServicios').attr("src", "../../../assets/img/LogoAplicacion.png");
+								break;
 						}
-					});
+
+						//$("#btneditarSucripcion").dxButton({
+						//	text: "Editar",
+						//	onClick: function (e) {
+
+						//	}
+						//});
+					}
 
 				}
 			}
 		});
 	}
+	$scope.ObtenerMisServicios(false);
+	//Inicializamos una de las rutas de la documentacion, para que muestre mas rapidamente
 
 });
 
