@@ -211,9 +211,9 @@ app.controller('ConsultaCalendarioController', function ConsultaCalendarioContro
 
 });
 
-
-var Datos_Calendario_DatFechaFinal,
-	Datos_Calendario_DatFechaInicial,
+// Inicializar variables para el calendario
+var Datos_Calendario_DatFechaInicial,
+    Datos_Calendario_DatFechaFinal,
 	Datos_Calendario_IntAno,
 	Datos_Calendario_IntDias,
 	Datos_Calendario_IntFestivos,
@@ -246,10 +246,11 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 		width: '100%',
 		displayFormat: "yyyy-MM-dd",
 		onValueChanged: function (data) {
-			if (data.value != "") {
-				Datos_Calendario_DatFechaInicial = new Date(data.value).toDateString();
+		    if (data.value) {
+		        Datos_Calendario_DatFechaInicial = new Date(data.value).toDateString();
+
+		        $("#txtCalendario_FechaFinal").dxDateBox({ min: Datos_Calendario_DatFechaInicial });
 			}
-			$("#txtCalendario_FechaFinal").dxDateBox({ min: Datos_Calendario_DatFechaInicial });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionCalendario,
@@ -265,10 +266,11 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 		width: '100%',
 		displayFormat: "yyyy-MM-dd",
 		onValueChanged: function (data) {
-			if (data.value != "") {
-				Datos_Calendario_DatFechaFinal = new Date(data.value).toDateString();
+		    if (data.value) {
+			    Datos_Calendario_DatFechaFinal = new Date(data.value).toDateString();
+
+			    $("#txtCalendario_FechaInicial").dxDateBox({ max: Datos_Calendario_DatFechaFinal });
 			}
-			$("#txtCalendario_FechaInicial").dxDateBox({ max: Datos_Calendario_DatFechaFinal });
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionCalendario,
@@ -467,15 +469,21 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 
 	//Limpiar formulario
 	limpiarCalendario = function () {
-		var Datos_Calendario_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+	    var Datos_Calendario_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
-		$("#txtCalendario_Periodo").dxTextBox({ value: "", disabled: false });
-		$("#txtCalendario_FechaInicial").dxDateBox({ value: "" });
-		$("#txtCalendario_FechaFinal").dxDateBox({ value: "" });
+	    var fechaActual = new Date();
+	    fechaActual.setMonth(fechaActual.getMonth() - 12);
+	    const fechaMinima = '' + fechaActual.getFullYear() + '-01-01';
+	    fechaActual.setMonth(fechaActual.getMonth() + 24);
+	    const fechaMaxima = '' + fechaActual.getFullYear() + '-12-31';
+
+		$("#txtCalendario_Periodo").dxTextBox({ value: "", disabled: false });		
+		$("#txtCalendario_FechaInicial").dxDateBox({ value: "", min: fechaMinima, max: fechaMaxima });		
+		$("#txtCalendario_FechaFinal").dxDateBox({ value: "", min: fechaMinima, max: fechaMaxima });
 		$("#txtCalendario_Tasa").dxNumberBox({ value: 0 });
 		$("#txtCalendario_Dias").dxNumberBox({ value: 0, disabled: true });
 		$("#txtCalendario_Festivos").dxNumberBox({ value: 0, disabled: true });
-		$("#txtCalendario_Anyo").dxNumberBox({ value: Datos_Calendario_usuario[0].IntAnoAd });
+		$("#txtCalendario_Anyo").dxNumberBox({ value: Datos_Calendario_usuario[0].IntAnoAd, disabled: false });
 
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
@@ -496,7 +504,6 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 			}
 		}
 	});
-
 });
 
 //Gestionar consulta y edición
