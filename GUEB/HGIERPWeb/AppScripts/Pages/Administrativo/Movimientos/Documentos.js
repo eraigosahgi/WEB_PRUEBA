@@ -1983,7 +1983,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			},
 			onFocusedCellChanging: function (e) {
 
-				detalle_documento_actual = e.rows[e.newRowIndex].data;
+				try {
+					detalle_documento_actual = e.rows[e.newRowIndex].data;
+				} catch (e) {
+					console.log("Error: ",e);
+				}
 
 				var registro_anterior = e.prevRowIndex + 1;
 				var registro_actual = e.newRowIndex + 1;
@@ -5490,7 +5494,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 				documento_detalle_modificado = true;
 				documento_detalle_pendiente = data.detalles;
-				ActualizarGrid(index);
+				ActualizarGridDocumento(index);
 
 				setTimeout(function () {
 					$('#gridDocumentos').focus();
@@ -5541,7 +5545,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}
 
 	//Actualizar Grid
-	function ActualizarGrid(index) {
+	function ActualizarGridDocumento(index) {
 		var fLen = documento_detalle_pendiente.length;
 		for (i = 0; i < fLen; i++) {
 			if (documento_detalle_pendiente[i].IdSeguridad == detalle.IdSeguridad) {
@@ -5558,7 +5562,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				$("#txtDocumento_Detalle_VrIva_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntValorIva, ptro_gen_valor_decimales));
 				$("#txtDocumento_Detalle_VrImpuesto_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntVrImpuesto1, ptro_gen_valor_decimales));
 
-				Detalle_actualizado(index);
+				Detalle_Documento_actualizado(index);
 				break;
 			}
 		}
@@ -8421,7 +8425,7 @@ function Detalle_Pendiente_Por_Actualizar(index) {
 	//$("#txtDocumento_Detalle_Boton_" + index).dxButton({ visible: true });
 }
 
-function Detalle_actualizado(index) {
+function Detalle_Documento_actualizado(index) {
 	$("#txtDocumento_Detalle_Boton_" + index).hide();
 	$("#txtDocumento_Detalle_Boton_" + index).dxButton({ accessKey: "no" });
 	//$("#txtDocumento_Detalle_Boton_" + index).dxButton({ visible: false });

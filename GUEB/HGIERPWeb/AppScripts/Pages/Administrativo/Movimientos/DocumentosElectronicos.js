@@ -176,7 +176,7 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 						//$("<a  style='cursor:pointer;' onClick='cargarMensaje('" + options.data.Strmensaje + "');>")
 
 
-						$("<a title=\"'" + options.data.Strmensaje + "'\" style=\"margin-top:5px\">" + options.data.Strmensaje + " </a>").dxButton({
+						$("<a style='margin-top:5px'>" + options.data.Strmensaje + " </a>").dxButton({
 							onClick: function () {
 								cargarMensaje(options.data);
 							}
