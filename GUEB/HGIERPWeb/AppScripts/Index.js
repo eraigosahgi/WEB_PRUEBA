@@ -29,7 +29,10 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 			// Mover scroll 1px para quitar efecto (loading) gris en los registros de los grid ocacionado por scroll virtual del DataGrid
 			var scrollPosition = $(window).scrollTop();
 			$(window).scrollTop(scrollPosition + 1);
-			//window.scrollTo(0, 0);
+		    //window.scrollTo(0, 0);
+
+		    // Ocultar Selector de columnas de los DataGrids al cambiar de pestaña
+			$("body > div.dx-overlay-wrapper.dx-datagrid-column-chooser.dx-popup-wrapper.dx-datagrid-column-chooser-mode-select > div > div.dx-toolbar.dx-widget.dx-visibility-change-handler.dx-collection.dx-popup-title.dx-has-close-button > div > div.dx-toolbar-after > div > div > div").click();
 
 			if (e.addedItems.length > 0) {
 				var info_pagina = GetRutaUrl(e.addedItems[0].Ruta);
