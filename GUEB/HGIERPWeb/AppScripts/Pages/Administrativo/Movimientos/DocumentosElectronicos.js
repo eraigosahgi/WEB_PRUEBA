@@ -470,7 +470,7 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 		list_guid_estado = [];
 		datos.forEach(function callback(item) {
 			list_guid_estado.push(item.IdSeguridad);
-		});
+		}); 
 		$("#ListagridDocumentosElectronicosEnviados").dxDataGrid({
 			dataSource: datos,
 			rowAlternationEnabled: true,
@@ -520,7 +520,7 @@ app.controller('DocumentosElectronicosConsultaController', function DocumentosEl
 
 						var linkXML = (options.data.StrRutaXML != null && options.data.StrRutaXML != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"    class="icon-file-xml" title="ver XML"></a>' : ""
 
-						var linkAud = (options.data.StrUrlAuditoria != null && options.data.StrUrlAuditoria != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"   href="' + options.data.StrUrlAuditoria + '" target="_blank"; class="icon-copy" title="ver Auditoria"></a>' : ""
+						var linkAud = (options.data.StrUrlAuditoria != null && options.data.StrUrlAuditoria != "") ? '<a style="margin-top:2px; margin-left:10px; display: inline-block;"   href="' + options.data.StrUrlAuditoria + '" target="_blank" class="icon-copy" title="ver Auditoria"></a>' : ""
 
 
 						$("<div>")
