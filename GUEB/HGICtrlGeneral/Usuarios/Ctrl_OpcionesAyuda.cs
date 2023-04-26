@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Text;
 
 namespace HGICtrlGeneral.Usuarios
@@ -53,9 +54,15 @@ namespace HGICtrlGeneral.Usuarios
 			string archivo_ayuda = string.Empty;
 			string ayuda = string.Empty;
 
-			archivo_ayuda = string.Format(@"{0}\DocumentacionMenu\Documentacion.json", ruta_archivo_documentacion);
-			reader2 = new StreamReader(archivo_ayuda, Encoding.Default);
+			archivo_ayuda = string.Format(@"{0}/DocumentacionMenu/Documentacion.json", ruta_archivo_documentacion);
+			//reader2 = new StreamReader(archivo_ayuda, Encoding.Default);
+			//ayuda = reader2.ReadToEnd();
+
+			WebClient client = new WebClient();
+			Stream stream = client.OpenRead(archivo_ayuda);
+			reader2 = new StreamReader(stream);
 			ayuda = reader2.ReadToEnd();
+
 			try
 			{
 				if (!string.IsNullOrEmpty(ayuda))

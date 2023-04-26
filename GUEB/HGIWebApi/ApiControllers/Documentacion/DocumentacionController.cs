@@ -49,31 +49,44 @@ namespace HGIWebApi.ApiControllers.Documentacion
 		[Route("Api/DocumentacionApi/ConsultarXId")]
 		public HttpResponseMessage ConsultarXId(string IdMenu)
 		{
-
+			StreamReader reader2;
+			List<TblOpcionesAyuda> lista_ayuda = new List<TblOpcionesAyuda>();
+			TblOpcionesAyuda tabla_ayuda = new TblOpcionesAyuda();
 			try
 			{
-				//ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+				string ruta_archivo_documentacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion");
+				string archivo_ayuda = string.Empty;
+				string ayuda = string.Empty;
 
-				TblOpcionesAyuda ayuda = new TblOpcionesAyuda();
-				//objeto_ayuda
-				#region Ayuda
+				archivo_ayuda = string.Format(@"{0}/DocumentacionMenu/Documentacion.json", ruta_archivo_documentacion);
+
+				WebClient client = new WebClient();
+				Stream stream = client.OpenRead(archivo_ayuda);
+				reader2 = new StreamReader(stream);
+				ayuda = reader2.ReadToEnd();
+
 				try
 				{
-
-					ModeloAutenticacion auth = ObtenerModeloAyuda();
-					Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
-					ayuda = ctrl_ayuda.ConsultarPorId(IdMenu);
+					if (!string.IsNullOrEmpty(ayuda))
+					{
+						lista_ayuda = JsonConvert.DeserializeObject<List<TblOpcionesAyuda>>(ayuda);
+						tabla_ayuda = lista_ayuda.Where(x => x.IdOpcion == IdMenu).FirstOrDefault();
+					}
+					try
+					{
+						reader2.Close();
+					}
+					catch (Exception)
+					{
+					}
 
 				}
-				catch (Exception ex)
+				catch (Exception)
 				{
-					string s = ex.Message;
+					reader2.Close();
 				}
-				#endregion
-				//***************
 
-
-				return Request.CreateResponse(HttpStatusCode.OK, ayuda);
+				return Request.CreateResponse(HttpStatusCode.OK, tabla_ayuda);
 			}
 			catch (Exception excepcion)
 			{
@@ -270,8 +283,8 @@ namespace HGIWebApi.ApiControllers.Documentacion
 					throw new ApplicationException("Error al obtener la ruta del archivo de auditoria.");
 
 				sw = new StreamWriter(ruta_archivo_documentacion, true);
-				
-				sw.WriteLine(string.Format("{0}", contenido));				
+
+				sw.WriteLine(string.Format("{0}", contenido));
 				sw.Close();
 
 			}

@@ -40,10 +40,40 @@ namespace HGICtrlGeneral.Usuarios
 				#region Ayuda
 				try
 				{
+					StreamReader reader2;
+					List<TblOpcionesAyuda> datos = new List<TblOpcionesAyuda>();
+					string ruta_archivo_documentacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion");
+					string archivo_ayuda = string.Empty;
+					string ayuda = string.Empty;
 
-					//ModeloAutenticacion auth = ObtenerModeloAyuda();
-					Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(authentication);
-					lista_objeto_ayuda = ctrl_ayuda.ConsultarJson();
+					archivo_ayuda = string.Format(@"{0}/DocumentacionMenu/Documentacion.json", ruta_archivo_documentacion);
+
+					WebClient client = new WebClient();
+					Stream stream = client.OpenRead(archivo_ayuda);
+					reader2 = new StreamReader(stream);
+					ayuda = reader2.ReadToEnd();
+
+					try
+					{
+						if (!string.IsNullOrEmpty(ayuda))
+						{
+							datos = JsonConvert.DeserializeObject<List<TblOpcionesAyuda>>(ayuda);
+							lista_objeto_ayuda = datos.Where(x => !string.IsNullOrEmpty(x.StrAyuda)).ToList();
+						}
+						try
+						{
+							reader2.Close();
+						}
+						catch (Exception)
+						{
+						}
+
+					}
+					catch (Exception)
+					{
+						reader2.Close();
+					}
+					 
 
 				}
 				catch (Exception ex)
