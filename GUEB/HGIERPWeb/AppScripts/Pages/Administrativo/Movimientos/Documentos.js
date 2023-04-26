@@ -90,8 +90,8 @@ var configuracion_transaccion_documento = {
 	defecto_sucursales: "",
 	defecto_transaccion: "",
 	defecto_forma_de_pago: "",
-	defecto_concepto_doc_adicional: ""
-
+	defecto_concepto_doc_adicional: "",
+	mensaje_control_rangos: ""
 };
 var documento_maneja_consecutivo = false;
 var txt_hgi_Documento_Referencia1 = "";
@@ -6482,6 +6482,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				$('#txtDocumento').val("");
 				txt_hgi_Documento = "";
 				SrvTransacciones.ConsultarConfiguracion(codigo_transaccion).then(function (datos) {
+					if (datos.mensaje_control_rangos != "" && datos.mensaje_control_rangos != undefined) {
+						LoadSwalBasic('error', 'Notificación', datos.mensaje_control_rangos, 'btn btn-danger', 'Aceptar');
+					}
+
 					//Coloco el tab de General activo--se debe validar ya que aun tiene un pequeño detalle
 					$("#tabs_documento_Ubicacion").removeClass("active");
 					$("#tabs_documento_content_Ubicacion").removeClass("active");
