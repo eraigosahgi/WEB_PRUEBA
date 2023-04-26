@@ -634,10 +634,12 @@
 			</div>
 		</div>
 	</div>
+    <!--/Modal Info. Aplicación-->
 
-	<div id="modal_MisServicios" class="modal fade" aria-modal="true" style="padding-right: 17px;">
-		<div class="modal-dialog modal-sm">
-			<div class="modal-content" style="min-width:700px">
+    <!-- Modal Suscripción -->
+	<div id="modal_MisServicios" class="modal fade">
+		<div class="modal-dialog">
+			<div class="modal-content">
 				<div class="modal-header bg-warning-600" style="background-color:#e35100 !important">
 					<h6 class="modal-title">Mis Servicios</h6>
 					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_MisServicios');">×</button>
@@ -657,15 +659,15 @@
 								<tr>
 									<td>Fecha de Inicio: </td>
 									<td style="font-weight: bold;">{{MisServicios_FechaInicio | date:'yyyy-MM-dd'}}</td>
-
 								</tr>
+
 								<tr>
 									<td>Fecha Vencimiento:      </td>
 									<td style="font-weight: bold;">{{MisServicios_FechaVencimiento | date:'yyyy-MM-dd'}}</td>
-
 								</tr>
 							</table>
 						</div>
+
 						<div class="col-md-2" style="text-align: right;">
 							<div id="btneditarSucripcion"></div>
 						</div>
@@ -675,9 +677,7 @@
 							<div class="col-md-6">Modulos: </div>
 							<div class="col-md-6">
 								<div data-ng-repeat="item in ListadodeServicios">
-
 									<div style="font-weight: bold;">{{item.AplicacionDescripcion}}</div>
-
 								</div>
 							</div>
 						</div>
@@ -686,16 +686,10 @@
 							<hr />
 							<div class="col-md-6">Usuarios: </div>
 							<div class="col-md-6">
-
-
 								<div style="font-weight: bold;">{{MisServicios_Usuarios}}</div>
-
-
 							</div>
 						</div>
-
 					</div>
-
 
 					<div class="dropdown-menu dropdown-content" id="DivSaldos">
 						<div class="dropdown-content-heading">
@@ -705,19 +699,17 @@
 						<ul class="media-list dropdown-content-body width-400">
 							<li class="media">
 								<div class="media-body">
-
-
 									<div id="divDatosPlan">
 										<div class="col-md-12">
 											<div class="col-md-12" style="width: 50px;">
 												<div id="Div1">
 													<div class="bullet Hgi_plan"></div>
 												</div>
-
 											</div>
-											<label id="lblPlanpostpago"></label>
-											<div class="col-md-1" style="margin-top: 5px; left: 27%;">
 
+											<label id="lblPlanpostpago"></label>
+
+											<div class="col-md-1" style="margin-top: 5px; left: 27%;">
 												<label style="color: white;" id="lblPorcentaje">0%</label>
 											</div>
 										</div>
@@ -726,24 +718,21 @@
 											<div class="col-md-4">
 												<label id="lblComprados"></label>
 											</div>
+
 											<div class="col-md-4">
 												<label id="lblProcesados"></label>
 											</div>
+
 											<div class="col-md-4">
 												<label id="lblDisponibles"></label>
 											</div>
 										</div>
 										<br />
-
-
-
-
 									</div>
 								</div>
 							</li>
 						</ul>
 					</div>
-
 
 					<!--<div id="div_copyright">
 
@@ -753,14 +742,10 @@
 					</div>-->
 
 				</div>
-
 			</div>
-
 		</div>
 	</div>
-
-
-	<!--/Modal Info. Aplicación-->
+    <!--/ Modal Suscripción -->
 
 	<div class="modal" id="ModalValidaciones">
 		<div class="modal-dialog">
