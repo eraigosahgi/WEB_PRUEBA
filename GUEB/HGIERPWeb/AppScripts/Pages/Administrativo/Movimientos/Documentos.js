@@ -1953,13 +1953,18 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	//Detalle documento			
 	//Consultar Detalle de productos
-	ConsultarDetalleProductos("");
+	//ConsultarDetalleProductos("");
 	function ConsultarDetalleProductos(data) {
 		if (data == undefined || data == "") {
 			documento_productos = detalle_en_blanco.detalles;
 		} else {
-			documento_productos = data.detalles;
+		    if (data.detalles.length === 0) {
+		        documento_productos = detalle_en_blanco.detalles;
+		    } else {
+		        documento_productos = data.detalles;
+            }			
 		}
+
 		AlmacenDocumentos = new DevExpress.data.ArrayStore({
 			key: "IdSeguridad",
 			data: documento_productos
