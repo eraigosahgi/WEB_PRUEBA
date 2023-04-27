@@ -530,5 +530,27 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
+		/// <summary>
+		/// Script versión 2023.2 Rev1
+		/// /// Código Versión: 2023211
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_2023211()
+		{
+			string sql = @"
+				/********** CASO 686555 - Campo Nuevo y cambio primaria **********/
+				ALTER TABLE TblReferenciasTercero
+				DROP CONSTRAINT PK_TblReferenciasTercero;
+
+
+				ALTER TABLE TblReferenciasTercero
+				ADD CONSTRAINT PK_TblReferenciasTercero PRIMARY KEY (IntEmpresa, StrReferencia, StrTercero, DatFechaI, StrVendedor, StrProducto);
+
+				UPDATE TblRegistro SET IntVersionBd = '2023211'				
+				";
+
+			return sql;
+		}
+
 	}
 }
