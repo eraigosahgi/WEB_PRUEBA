@@ -33,7 +33,12 @@
 		    ID: 6,
 		    Descripcion: 'Guia de Habilitación Nómina Electrónica validación previa - HGIdocs',
 		    Archivo: 'https://mi.happgi.com/Manuales/guia-habilitacion-nomina-electronica-validacion-previa-hgidocs.pdf',
-	    },
+        },
+		{
+			ID: 7,
+			Descripcion: 'Manual de Cambios Happgi.pdf',
+			Archivo: 'https://mi.happgi.com/Manuales/Manual_de_Cambios_Happgi.pdf',
+		},
 	];
 
     // Grid Documentación de Happgi
