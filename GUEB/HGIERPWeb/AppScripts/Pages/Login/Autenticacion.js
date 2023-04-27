@@ -1,10 +1,10 @@
-﻿var app_registro = angular.module("AppAutenticacion", ["dx", "AppSrvLicenciamiento", "AppSrvAutenticacion",  "AppSrvUsuarios"]);
+﻿var app_registro = angular.module("AppAutenticacion", ["dx", "AppSrvLicenciamiento", "AppSrvAutenticacion", "AppSrvRestablecerClave", "AppSrvUsuarios"]);
 
 
 
 
 var empresa_identificacion = "", usuario_codigo = "", usuario_clave = "";
-app_registro.controller("ControllerAutenticacion", function ($scope, $http, $location, SrvLicenciamiento, SrvAutenticacion,  SrvUsuarios) {
+app_registro.controller("ControllerAutenticacion", function ($scope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvRestablecerClave, SrvUsuarios) {
 
 
 	$("#summary").dxValidationSummary({});
@@ -276,7 +276,25 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
 
 					if (response.IP == null || response.IP == "")
 						throw new Error("No se encontró registrada una dirección IP en la licencia.");
-					
+					else {
+
+						sessionStorage.setItem("RutaServicios", response.IP);
+
+						var url_redireccion = location.origin + '/Views/Pages/Login/RestablecerClave.Html';
+
+						SrvRestablecerClave.UsuarioSolicitarCambioClave(response, doc_empresa, cod_usuario, url_redireccion).then(function (response) {
+							cerrarModal("modal_solicitar_cambio_clave");
+							swal.fire({
+								title: 'Solicitud Éxitosa', text: 'Se ha enviado un correo electrónico a la siguiente dirección: "' + response[0].StrMail + '" para el restablecimiento de la contraseña de su cuenta.', type: 'success', buttonsStyling: false, confirmButtonClass: 'btn btn-success',
+							});
+						}, function errorCallback(response) {
+							$('#wait').hide();
+							cerrarModal("modal_solicitar_cambio_clave");
+							swal.fire({
+								title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+							});
+						});
+					}
 				}
 			} catch (e) {
 				$('#wait').hide();
