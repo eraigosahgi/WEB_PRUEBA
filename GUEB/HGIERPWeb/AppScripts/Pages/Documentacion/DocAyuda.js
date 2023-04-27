@@ -36,7 +36,7 @@
         },
 		{
 			ID: 7,
-			Descripcion: 'Manual de Cambios Happgi.pdf',
+			Descripcion: 'Manual de Cambios Happgi',
 			Archivo: 'https://mi.happgi.com/Manuales/Manual_de_Cambios_Happgi.pdf',
 		},
 	];
