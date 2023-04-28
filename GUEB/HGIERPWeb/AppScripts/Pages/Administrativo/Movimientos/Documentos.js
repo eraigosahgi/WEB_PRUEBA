@@ -400,14 +400,14 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 				headerFilter: {
 					visible: Agregar
 				},
-				paging: {
-					pageSize: 10
-				},
-				pager: {
-					showPageSizeSelector: true,
-					allowedPageSizes: [10, 15, 20],
-					showInfo: true
-				},
+				//paging: {
+				//	pageSize: 10000
+				//},
+				//pager: {
+				//	showPageSizeSelector: true,
+				//	allowedPageSizes: [10000, 15, 20],
+				//	showInfo: true
+				//},
 				columnChooser: {
 					enabled: true,
 					mode: "select",
@@ -1983,9 +1983,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			paging: {
 				pageSize: 1000
 			},
-			scrolling: {
-				mode: "virtual"
-			},
+			//scrolling: {
+			//	mode: "virtual"
+			//},
 			onFocusedCellChanging: function (e) {
 
 				try {
@@ -3243,10 +3243,16 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				type: "remove",
 				key: IdSeguridad
 			}]);
-			LlenarEncabezado_Documento(data);
-			setTimeout(function (e) {
-				$("#gridDocumentos").dxDataGrid("instance").refresh();
-			}, 1000);
+			try {
+				ConsultarDetalleProductos(data);
+			} catch (e) { }
+
+			try {
+				LlenarEncabezado_Documento(data);
+			} catch (e) {
+
+			}
+			
 		});
 	}
 
