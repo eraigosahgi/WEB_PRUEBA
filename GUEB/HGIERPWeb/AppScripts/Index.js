@@ -1080,7 +1080,7 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 								$('#imgMisServicios').attr("src", "../../../assets/img/happgi-lite-1.png");
 								break;
 							case "1409":
-								$('#lblplanMisServicios').text('PLUS');
+								$('#lblplanMisServicios').text('PLAN PLUS');
 								$('#imgMisServicios').attr("src", "../../../assets/img/happgi-plus-1.png");
 								break;
 							case "0":
