@@ -313,10 +313,10 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 				PageInfo = { templateUrl: "../Pages/Administrativo/Documentos/DocumentosConsulta.html", tituloPagina: "Consulta de Documentos", rutaPagina: "Consulta de Documentos" };
 				break;
 			case "DocumentosGestion/:IdSeguridad":
-				PageInfo = { templateUrl: "../Pages/Administrativo/Documentos/DocumentosGestion.html", tituloPagina: "Documentos", rutaPagina: "Documentos" }; //REVISAR REDIRECCIÓN
+				PageInfo = { templateUrl: "../Pages/Administrativo/Documentos/DocumentosGestion.html", tituloPagina: "Documentos", rutaPagina: "Documentos" };
 				break;
 			case "DocumentosGestion":
-				PageInfo = { templateUrl: "../Pages/Administrativo/Documentos/DocumentosGestion.html", tituloPagina: "Documentos", rutaPagina: "Documentos" }; //REVISAR REDIRECCIÓN
+				PageInfo = { templateUrl: "../Pages/Administrativo/Documentos/DocumentosGestion.html", tituloPagina: "Documentos", rutaPagina: "Documentos" };
 				break;
 			case "FacturaE":
 				PageInfo = { templateUrl: "../Pages/Administrativo/Movimientos/DocumentosElectronicosConsulta.html", tituloPagina: "Facturación Electrónica", rutaPagina: "Facturación Electrónica" };

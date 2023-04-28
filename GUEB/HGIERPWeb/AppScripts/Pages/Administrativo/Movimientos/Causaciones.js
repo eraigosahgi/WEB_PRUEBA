@@ -376,7 +376,7 @@ app.controller('DocumentosCausacionesConsultaController', function DocumentosCau
 						options: {
 							icon: "add", elementAttr: { title: "Nuevo" },
 							onClick: function () {
-								window.location.assign("../Masters/Master.html#!/DocumentosCausacionesGestion");
+								DocumentosCausacionesIrAGestion();
 							}
 						}
 					})
@@ -438,7 +438,9 @@ app.controller('DocumentosCausacionesConsultaController', function DocumentosCau
 								$("<a style=' display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 									elementAttr: { title: "Editar" },
 									onClick: function () {
-										window.location.assign("../Masters/Master.html#!/DocumentosCausacionesGestion/" + options.data.IdSeguridad);
+										sessionStorage.setItem("DocCausacionEdit", options.data.IdSeguridad);
+										$rootScope.EditarCausacion
+										();
 									}
 								}).removeClass("dx-button dx-button-normal dx-widget")
 						)
@@ -713,6 +715,7 @@ app.controller('DocumentosCausacionesConsultaController', function DocumentosCau
 			} catch (e) {
 				//Se coloca esta validación ya que no siempre llega esta propiedad
 			}
+			DocumentosCausacionesIrAConsulta();
 			ObtenerDocumentosCausaciones(txtDocumentoCausacion_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumentoCausacion_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
 		});
 	}
@@ -777,7 +780,10 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 		).then(function (Datos) {
 			$scope.Documento_Transaccion = Datos;
 			setTimeout(function () {
-				if ($routeParams.IdSeguridad == undefined || $routeParams.IdSeguridad == '') {
+
+				var id_doc_causacion_edit = sessionStorage.getItem("DocCausacionEdit");
+				if (id_doc_causacion_edit == undefined || id_doc_causacion_edit == '') {
+					DocumentosCausacionesIrAConsulta();
 					$("#txt_filtro_Documento_Transaccion").focus();
 				} else {
 					//Se puede configurar el foco de algún control para la edición
@@ -1193,7 +1199,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 
 						///Shift + F8 para copiar
 						$("#txt_filtro_DocumentosCausacion_Detalle_Cuenta_" + index).on("keydown", function (e) {
-						
+
 							if (e.shiftKey && e.which == 13) {
 								if (options.row.rowIndex) {
 									window["Set_DocumentosCausacion_Detalle_Cuenta_" + index]($('#txt_filtro_DocumentosCausacion_Detalle_Cuenta_' + options.row.rowIndex).val());
@@ -2495,7 +2501,7 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 		text: "Atras",
 		type: "default",
 		onClick: function (e) {
-			window.location.assign("../Masters/Master.html#!/Causaciones");
+			DocumentosCausacionesIrAConsulta();
 		}
 	});
 
@@ -2504,10 +2510,12 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 		text: "Nuevo",
 		//type: "default",
 		onClick: function (e) {
-			if ($routeParams.IdSeguridad != undefined && $routeParams.IdSeguridad != '') {
-				window.location.assign("../Masters/Master.html#!/DocumentosCausacionesGestion");
+
+			var id_doc_causacion_edit = sessionStorage.getItem("DocCausacionEdit");
+			if (id_doc_causacion_edit != undefined && id_doc_causacion_edit != '') {
+				DocumentosCausacionesIrAGestion();
 			} else {
-				location.reload();
+				LimpiarDocumento();
 			}
 		}
 	});
@@ -3618,9 +3626,6 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 	}
 
 
-	if ($routeParams.IdSeguridad != undefined && $routeParams.IdSeguridad != '') {
-		ConsultarCausacion($routeParams.IdSeguridad);
-	}
 
 	function ConsultarCausacion(IdSeguridad) {
 		SrvDocumentosCausaciones.ObtenerPorIdSeguridad(IdSeguridad).then(function (doc) {
@@ -3654,6 +3659,18 @@ app.controller('DocumentosCausacionesGestionController', function DocumentosCaus
 	}
 
 	var Tecla_Enter_Transaccion = true;
+
+	$rootScope.EditarCausacion = function () {
+
+		var id_doc_causacion_edit = sessionStorage.getItem("DocCausacionEdit");
+
+		if (id_doc_causacion_edit != undefined && id_doc_causacion_edit != '') {
+			DocumentosCausacionesIrAGestion();
+			ConsultarCausacion(id_doc_causacion_edit);
+		}
+	};
+
+
 
 	function CargarConfiguracionTransaccion(documento) {
 		return new Promise(function (resolve, reject) {
@@ -4442,6 +4459,16 @@ function Detalle_actualizado(index) {
 	//$("#txtdocumento_detalle_causacion_Boton_" + index).dxButton({ visible: false });
 }
 
+//Gestionar consulta y edición
+function DocumentosCausacionesIrAConsulta() {
+	sessionStorage.removeItem("DocCausacionEdit");
+	$("#PnlConsultaDocumentosCausaciones").show();
+	$("#PnlGestionDocumentosCausaciones").hide();
+}
 
+function DocumentosCausacionesIrAGestion() {
+	$("#PnlConsultaDocumentosCausaciones").hide();
+	$("#PnlGestionDocumentosCausaciones").show();
+}
 
 
