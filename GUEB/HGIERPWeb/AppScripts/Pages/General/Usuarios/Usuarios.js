@@ -13,7 +13,7 @@ AlmacenUsuarios = new DevExpress.data.ArrayStore({
     data: Usuarios_Storage
 });
 
-
+// Inicializar variables
 var txt_hgi_usuario_id,
 	txt_hgi_usuario_nombre,
 	txt_hgi_usuario_mail,
@@ -22,172 +22,162 @@ var txt_hgi_usuario_id,
 	txt_hgi_usuario_Proceso = "Nuevo",
 	txt_hgi_usuario_IdSeguridad
 
+// Controlador para listar Usuarios
 app.controller('ConsultaUsuariosController', function ConsultaUsuariosController($scope, $rootScope, $location, SrvUsuarios, SrvComboTabla) {
 
-    obtener();
+    MaestroUsuarios_Obtener();
 
-    function obtener() {
+    function MaestroUsuarios_Obtener() {
         Usuarios_Storage = [];
-        AlmacenUsuarios = new DevExpress.data.ArrayStore({
-            key: "IdSeguridad",
-            data: Usuarios_Storage
-        });
+
         SrvUsuarios.Obtener().then(function (response) {
-            $rootScope.consultarUsuarios(response);
+
+            Agregar = response.Ingresar;
+            Editar = response.Editar;
+            Eliminar = response.Eliminar;
+            AlmacenUsuarios = new DevExpress.data.ArrayStore({
+                key: "IdSeguridad",
+                data: response.Datos,
+                onPush: function (changes) {
+                    $("#gridUsuarios").dxDataGrid("instance").refresh();
+                },
+            });
+
+            // Cargar lista de Usuarios
+            $("#gridUsuarios").dxDataGrid({
+                dataSource: {
+                    store: AlmacenUsuarios,
+                    reshapeOnPush: true,
+                    pushAggregationTimeout: 100,
+                },
+                "export": {
+                    enabled: true,
+                    fileName: "Usuarios",
+                    id: "BtnExportar",
+                    allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+                },
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                showColumnLines: true,
+                showBorders: true,
+                focusedRowEnabled: true,
+                keyExpr: "IdSeguridad",
+                filterRow: {
+                    visible: true,
+                    applyFilter: "auto"
+                },
+                headerFilter: {
+                    visible: true
+                },
+                paging: {
+                    pageSize: 10
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [10, 15, 20],
+                    showInfo: true
+                },
+                columnChooser: {
+                    enabled: true,
+                    mode: "select",
+                    title: "Selector de columnas"
+                },
+                onToolbarPreparing: function (e) {
+                    var dataGrid = e.component;
+                    e.toolbarOptions.items.unshift({
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "refresh", elementAttr: { title: "Actualizar" },
+                            onClick: function () {
+                                MaestroUsuarios_Obtener();
+                            }
+                        }
+                    },
+                    {
+                        location: "after",
+                        widget: "dxButton",
+                        visible: Agregar,
+                        options: {
+                            icon: "add", elementAttr: { title: "Nuevo" },
+                            onClick: function () {
+                                UsuariosIrAGestion();
+                                $rootScope.nuevaUsuario();
+                            }
+                        }
+                    })
+                },
+                onFocusedRowChanged: function (e) {
+                    try {
+                        CodigoUsuarioGlobal = e.row.key;
+                    } catch (e) {
+                        $("#gridUsuarios").dxDataGrid("instance").refresh();
+                    }
+                },
+                columns: [
+                    {
+                        caption: "Gestión",
+                        width: "auto",
+                        cellTemplate: function (container, options) {
+
+                            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+                            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+
+                            $("<div>").append(
+                                $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+                                    elementAttr: { title: "Editar" },
+                                    onClick: function () {
+                                        UsuariosIrAGestion();
+                                        $rootScope.editarUsuario(options.data);
+                                    }
+                                }).removeClass("dx-button dx-button-normal dx-widget")
+                            ).append(
+                                $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+                                    elementAttr: { title: "Eliminar" },
+                                    onClick: function () {
+                                        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el usuario ' + options.data.StrIdUsuario + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarUsuario, options.data.IdSeguridad);
+                                    }
+                                }).removeClass("dx-button dx-button-normal dx-widget")
+                            ).append($("")).appendTo(container);
+                        }
+                    },
+                    {
+                        dataField: "StrIdUsuario",
+                        caption: "Código",
+                        dataType: "string",
+                        width: "20%",
+                    },
+                    {
+                        caption: "Nombre",
+                        dataField: "StrNombre",
+                        dataType: "string",
+                        width: "50%",
+                    },
+                    {
+                        caption: "Correo",
+                        dataField: "StrMail",
+                        dataType: "string",
+                        width: "20%",
+                    },
+                    {
+                        caption: "Activo",
+                        dataField: "IntEstadoUsuario",
+                        width: "10%",
+                        alignment: "center",
+                        cellTemplate: function (container, options) {
+                            Documento_Indice++;
+                            $('<div ></div>').dxCheckBox({
+                                value: options.data.IntEstadoUsuario,
+                                readOnly: true,
+                            }).appendTo(container);
+                        }
+                    },
+                ]
+            });
         });
     }
     $scope.CodigoUsuario;
-    //Consultar Usuarios
-    $rootScope.consultarUsuarios = function (data) {
 
-        Agregar = data.Ingresar;
-        Editar = data.Editar;
-        Eliminar = data.Eliminar;
-
-        data = data.Datos;
-        Usuarios = data;
-        $rootScope.cargarUsuarios(Usuarios);
-        $("#gridUsuarios").dxDataGrid({
-            dataSource: {
-                store: AlmacenUsuarios,
-                reshapeOnPush: true
-            },
-            "export": {
-                enabled: true,
-                fileName: "Usuarios",
-                id: "BtnExportar",
-                allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-            },
-            rowAlternationEnabled: true,
-            showRowLines: true,
-            showColumnLines: true,
-            showBorders: true,
-            focusedRowEnabled: true,
-            keyExpr: "IdSeguridad",
-            filterRow: {
-                visible: true,
-                applyFilter: "auto"
-            },
-            headerFilter: {
-                visible: true
-            },
-            paging: {
-                pageSize: 10
-            },
-            pager: {
-                showPageSizeSelector: true,
-                allowedPageSizes: [10, 15, 20],
-                showInfo: true
-            },
-            columnChooser: {
-                enabled: true,
-                mode: "select",
-                title: "Selector de Columnas"
-            },
-            onToolbarPreparing: function (e) {
-                var dataGrid = e.component;
-
-                e.toolbarOptions.items.unshift({
-
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        icon: "refresh", elementAttr: { title: "Actualizar" },
-                        onClick: function () {
-                            obtener();
-                        }
-                    }
-                },
-				{
-				    location: "after",
-				    widget: "dxButton",
-				    visible: Agregar,
-				    options: {
-				        icon: "add", elementAttr: { title: "Nuevo" },
-				        onClick: function () {
-				            abrirModal('modal_Usuarios');
-				            $rootScope.nuevaUsuario();
-				        }
-				    }
-				})
-            },
-
-            onFocusedRowChanged: function (e) {
-                try {
-                    CodigoUsuarioGlobal = e.row.key;
-                } catch (e) {
-                    $("#gridUsuarios").dxDataGrid("instance").refresh();
-                }
-            },
-            columns: [
-			{
-			    caption: "Gestión",
-			    width: "auto",
-			    cellTemplate: function (container, options) {
-
-			        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-			        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
-
-			        $("<div>")
-						.append(
-							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-							    elementAttr: { title: "Editar" },
-							    onClick: function () {
-							        abrirModal('modal_Usuarios');
-							        $rootScope.editarUsuario(options.data);
-							    }
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-					.append(
-							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							    elementAttr: { title: "Eliminar" },
-							    onClick: function () {
-							        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el usuario ' + options.data.StrIdUsuario + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarUsuario, options.data.IdSeguridad);
-							    }
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-						.append($(""))
-						.appendTo(container);
-			    }
-			},
-
-			{
-			    dataField: "StrIdUsuario",
-			    caption: "Código",
-			    dataType: "string",
-			    width: "20%",
-			}, {
-			    caption: "Nombre",
-			    dataField: "StrNombre",
-			    dataType: "string",
-			    width: "50%",
-			}, {
-			    caption: "Correo",
-			    dataField: "StrMail",
-			    dataType: "string",
-			    width: "20%",
-			},
-			{
-			    caption: "Activo",
-			    dataField: "IntEstadoUsuario",
-			    width: "10%",
-			    alignment: "center",
-			    cellTemplate: function (container, options) {
-			        Documento_Indice++;
-			        $('<div ></div>').dxCheckBox({
-			            value: options.data.IntEstadoUsuario,
-			            readOnly: true,
-
-			        }).appendTo(container);
-			    }
-			},
-
-
-            ]
-        });
-        $("#gridUsuarios").dxDataGrid("instance").refresh();
-
-    }
     //Eliminar Usuario
     $rootScope.EliminarUsuario = function (Usuario) {
         SrvUsuarios.Eliminar(Usuario).then(function (data) {
@@ -195,8 +185,6 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
                 type: "remove",
                 key: Usuario
             }]);
-
-            $("#gridUsuarios").dxDataGrid("instance").refresh();
         });
     }
 
@@ -212,9 +200,10 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
 
 });
 
-//Controlador de gestión de la Usuario
+// Controlador para gestionar Usuarios
 app.controller('GestionUsuariosController', function GestionUsuariosController($scope, $rootScope, $location, SrvUsuarios, SrvComboTabla, SrvListaGenerica) {
 
+    // Resumen validaciones
     var ValidarGestionUsuarios = "ValidarGestionUsuarios";
     $("#summary_Usuarios").dxValidationSummary({
 	    validationGroup: ValidarGestionUsuarios
@@ -234,7 +223,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         validationGroup: ValidarGestionUsuarios,
         validationRules: [{
             type: "required",
-            message: "Debe Indicar el Código de la Usuario"
+            message: "Debe indicar el código del Usuario."
         }, {
             type: "stringLength",
             max: 50,
@@ -257,7 +246,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         validationGroup: ValidarGestionUsuarios,
         validationRules: [{
             type: "required",
-            message: "Debe Indicar la descripción de la Usuario"
+            message: "Debe indicar nombre del Usuario."
         }, {
             type: "stringLength",
             max: 50,
@@ -291,19 +280,21 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
     }).dxValidator({
         validationGroup: ValidarGestionUsuarios,
         validationRules: [
-		{
-		    type: "required",
-		    message: "El correo es obligatorio"
-		},
-		{
-		    type: "email",
-		    message: "Email invalido"
-		}, {
-		    type: "stringLength",
-		    max: 50,
-		    min: 0,
-		    message: "El correo no puede ser mayor a 50 caracteres"
-		}]
+		    {
+		        type: "required",
+		        message: "El correo es obligatorio"
+		    },
+		    {
+		        type: "email",
+		        message: "Dirección de correo inválida"
+		    },
+            {
+		        type: "stringLength",
+		        max: 50,
+		        min: 0,
+		        message: "El correo no puede ser mayor a 50 caracteres"
+		    }
+        ]
     });
 
     // Clave
@@ -404,8 +395,8 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
-                //Cierro la vista modal
-                cerrarModal('modal_Usuarios');
+                // Cerrar formulario de gestión y abrir grid con lista Usuarios
+                UsuariosIrAConsulta();
             }, function (response) {
                 $('#txtStrIdUsuario').focus();
             });
@@ -463,9 +454,12 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                 FocoRegistro(data.StrIdUsuario);
                 $("#gridUsuarios").dxDataGrid("instance").refresh();
                 $("#gridUsuarios").dxDataGrid("instance").focus();
-                //Cierro la vista modal	
+
+                // Mostrar aviso
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-                cerrarModal('modal_Usuarios');
+
+                // Cerrar formulario de gestión y abrir grid con lista Usuarios
+                UsuariosIrAConsulta();
             }, function (response) {
                 $('#txtStrIdUsuario').focus();
             });
@@ -473,14 +467,12 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 
     }
 
-
+    // Enfocar registro grid
     function FocoRegistro(registro) {
         setTimeout(function () {
             $("#gridUsuarios").dxDataGrid({ focusedRowKey: registro });
         }, 500);
     }
-
-
 
     //Nuevo
     $rootScope.nuevaUsuario = function () {
@@ -513,6 +505,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         }, 500);
     }
 
+    // Limpiar formulario de gestión de usuarios
     limpiarUsuario = function () {
         $("#txtUsuario_Id").dxTextBox({ value: "" });
         $("#txtUsuario_Descripcion").dxTextBox({ value: "" });
@@ -522,15 +515,18 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         $('.validation-summary-errors').remove();
     }
 
+    // Botón Cerrar
     $("#BtnCancelarUsuario").dxButton({
         tabIndex: 10511007,
         icon: "close",
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
+            UsuariosIrAConsulta();
         }
     });
 
+    // 
     document.addEventListener('keyup', function (evt) {
         //Validamos tecla F2 para actualizar
         if (evt.key == 'F2' && Editar == "visibility") {
@@ -538,7 +534,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
             if (CodigoUsuarioGlobal != undefined && CodigoUsuarioGlobal != "") {
                 AlmacenUsuarios.byKey(CodigoUsuarioGlobal)
 					.done(function (data) {
-					    abrirModal('modal_Usuarios');
+					    UsuariosIrAGestion();
 					    $rootScope.editarUsuario(data);
 					})
 					.fail(function (error) {
@@ -548,6 +544,15 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         }
     });
 
-
-
 });
+
+// Mostrar/ocultar grid/formulario de gestión Usuarios.
+function UsuariosIrAConsulta() {
+    $("#PnlGridUsuarios").show();
+    $("#PnlGestionUsuarios").hide();
+}
+
+function UsuariosIrAGestion() {
+    $("#PnlGridUsuarios").hide();
+    $("#PnlGestionUsuarios").show();
+}
