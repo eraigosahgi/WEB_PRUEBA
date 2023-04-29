@@ -447,10 +447,7 @@ namespace HGIDataMigraciones
 					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
 					VALUES (23,	'2350011',	'Consulta Reportes',	'Ppal',	-1,	'Reportes',	'235001',	0,	0,	1,	0,	'Reportes',	'icon-file-spreadsheet',	0,	NEWID() )
 
-					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (23,	'2350012',	'Maestro de Reportes',	'Ppal',	-1,	'Reportes',	'235001',	0,	0,	1,	0,	'ReportesConsulta',	'icon-file-spreadsheet',	0,	NEWID() )
-
-
+					
 					IF  exists (Select * from TblPerfiles where IdPerfil = '01')
 					BEGIN
 						/*PERMISOS POR PERFIL*/
@@ -462,9 +459,7 @@ namespace HGIDataMigraciones
 
 						INSERT INTO TblOpcXPerfil (Aplicacion,Opcion,Perfil,Activado,Editar,Ingresar,Eliminar,Anular,Imprimir,Gestion,Servicios,IdSeguridad)
 						VALUES (23,'2350011','01',1,1,1,1,1,1,1,0,NEWID())
-
-						INSERT INTO TblOpcXPerfil (Aplicacion,Opcion,Perfil,Activado,Editar,Ingresar,Eliminar,Anular,Imprimir,Gestion,Servicios,IdSeguridad)
-						VALUES (23,'2350012','01',1,1,1,1,1,1,1,0,NEWID())
+						
 					END
 	
 				END
@@ -478,10 +473,7 @@ namespace HGIDataMigraciones
 					UPDATE TblOpciones
 					SET StrClaseCss = 'icon-file-spreadsheet', StrUrl = 'Reportes'
 					WHERE IdOpcion = '2350011'
-
-					UPDATE TblOpciones
-					SET StrClaseCss = 'icon-file-spreadsheet', StrUrl = 'ReportesConsulta'
-					WHERE IdOpcion = '2350012'
+					
 				END
 				
 				/********** CASO 686555 - Campo Nuevo y cambio primaria **********/
@@ -545,6 +537,8 @@ namespace HGIDataMigraciones
 
 				ALTER TABLE TblReferenciasTercero
 				ADD CONSTRAINT PK_TblReferenciasTercero PRIMARY KEY (IntEmpresa, StrReferencia, StrTercero, DatFechaI, StrVendedor, StrProducto);
+
+				DELETE FROM TblOpciones where IdOpcion = '2350012'
 
 				UPDATE TblRegistro SET IntVersionBd = '2023211'				
 				";

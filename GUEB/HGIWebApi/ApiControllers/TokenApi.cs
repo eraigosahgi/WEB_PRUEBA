@@ -175,11 +175,11 @@ namespace HGIWebApi.ApiControllers
 			try
 			{
 				//************************	
-				if (respuesta_licenciamiento.ActualizaRegistro)
-				{
+				//if (respuesta_licenciamiento.ActualizaRegistro)
+				//{
 					ModeloAutenticacion authentication = new ModeloAutenticacion(empresa_identificacion, respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.LicenciasRegistradas.FirstOrDefault().AplicacionCodigo), respuesta_licenciamiento.LicenciasRegistradas.FirstOrDefault().EdicionAplicativo, usuario_codigo, MotorBd.Sql, true, respuesta_licenciamiento.IP);
 					HGIDataMigraciones.Migracion.ValidarCambios(authentication);
-				}
+				//}
 				//************************
 
 				AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);

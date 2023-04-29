@@ -53,8 +53,10 @@ namespace HGIWebApi.ApiControllers
             try
             {
 
-                ModeloAutenticacion authentication = ConstruirModelo(respuesta_licenciamiento, usuario_codigo);
+				ModeloAutenticacion authentication = new ModeloAutenticacion(empresa_identificacion, respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.LicenciasRegistradas.FirstOrDefault().AplicacionCodigo), respuesta_licenciamiento.LicenciasRegistradas.FirstOrDefault().EdicionAplicativo, usuario_codigo, MotorBd.Sql, true, respuesta_licenciamiento.IP);
 
+				HGIDataMigraciones.Migracion.ValidarCambios(authentication);
+				
                 HGICtrlGeneral.Usuarios.Ctrl_Usuarios ctrl_usuarios = new HGICtrlGeneral.Usuarios.Ctrl_Usuarios(authentication);
 
                 string mail_defecto = Cl_InfoConfiguracionServer.ObtenerAppSettings("MailDefectoApp");

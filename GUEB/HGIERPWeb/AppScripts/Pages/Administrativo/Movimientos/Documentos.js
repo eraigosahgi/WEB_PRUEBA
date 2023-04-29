@@ -1958,11 +1958,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		if (data == undefined || data == "") {
 			documento_productos = detalle_en_blanco.detalles;
 		} else {
-		    if (data.detalles.length === 0) {
-		        documento_productos = detalle_en_blanco.detalles;
-		    } else {
-		        documento_productos = data.detalles;
-            }			
+			if (data.detalles.length === 0) {
+				documento_productos = detalle_en_blanco.detalles;
+			} else {
+				documento_productos = data.detalles;
+			}
 		}
 
 		AlmacenDocumentos = new DevExpress.data.ArrayStore({
@@ -1991,7 +1991,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				try {
 					detalle_documento_actual = e.rows[e.newRowIndex].data;
 				} catch (e) {
-					console.log("Error: ",e);
+					console.log("Error: ", e);
 				}
 
 				var registro_anterior = e.prevRowIndex + 1;
@@ -3252,7 +3252,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			} catch (e) {
 
 			}
-			
+
 		});
 	}
 
@@ -8279,9 +8279,27 @@ function TeclaEnterDocumento_Cpto_Doc_Adicional() {
 
 //Carga nuevo Producto
 function CrearNuevoDetalle(data) {
+
 	consecutivoProducto = 0;
 	if (data != "") {
 		data.forEach(function (d) {
+			d.StrProducto = "";
+			d.StrDescripcion = "";
+			d.IntGratis = 0;
+			d.IntBienCubierto = 0;
+			d.IntCantidad = configuracion_transaccion_documento.det_cantidad_minima;
+			d.IntValorUnitario = 0;
+			d.IntValorUnitarioSin = 0;
+			d.IntValorTotal = 0;
+			d.IntValorIva = 0;
+			d.IdSeguridad = "";
+			d.IntValorDescuento = 0;
+			d.IntVrImpuesto1 = 0;
+			d.IntPorDescuento = 0;
+			d.CantidadMaxima = 0;
+			d.StrSucursal = "0";
+			d.StrCCosto = "0";
+			d.StrSubCCosto = "0";
 			Documentos = d;
 			AlmacenDocumentos.push([{ type: "insert", data: Documentos }]);
 		});
