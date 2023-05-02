@@ -15,7 +15,10 @@ var CantRegCargados = 0;
 Productos_Storage = [];
 AlmacenProductos = new DevExpress.data.ArrayStore({
 	key: "StrIdProducto",
-	data: Productos_Storage
+	data: Productos_Storage,
+	onPush: function (changes) {
+		$("#gridProductos").dxDataGrid("instance").refresh();
+	},
 });
 
 var Datos_Producto_StrIdProducto,
