@@ -540,6 +540,11 @@ namespace HGIDataMigraciones
 
 				DELETE FROM TblOpciones where IdOpcion = '2350012'
 
+
+				/********** CASO 714167 - Cambio tipo dato **********/
+				ALTER TABLE TblProductos
+				ALTER COLUMN IntPorcentajeProduccion numeric(17,5);
+
 				UPDATE TblRegistro SET IntVersionBd = '2023211'				
 				";
 
