@@ -530,15 +530,25 @@ namespace HGIDataMigraciones
 		public static string GetScript_2023211()
 		{
 			string sql = @"
+				DELETE FROM TblOpciones where IdOpcion = '2350012'			
+
 				/********** CASO 686555 - Campo Nuevo y cambio primaria **********/
 				ALTER TABLE TblReferenciasTercero
 				DROP CONSTRAINT PK_TblReferenciasTercero;
 
-
 				ALTER TABLE TblReferenciasTercero
-				ADD CONSTRAINT PK_TblReferenciasTercero PRIMARY KEY (IntEmpresa, StrReferencia, StrTercero, DatFechaI, StrVendedor, StrProducto);
+				ADD CONSTRAINT PK_TblReferenciasTercero PRIMARY KEY (IntEmpresa, StrReferencia, StrTercero, DatFechaI, StrVendedor, StrProducto);				
 
-				DELETE FROM TblOpciones where IdOpcion = '2350012'
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblReferenciasTercero DISABLE TRIGGER ALL;
+
+				/*Se actualiza valor de columna*/
+				UPDATE TblReferenciasTercero
+				SET IntDocumento = 0
+				WHERE IntDocumento = NULL;
+
+				/*Se habilitan todos los trigger de la tabla*/
+				ALTER TABLE TblReferenciasTercero ENABLE TRIGGER ALL;
 
 
 				/********** CASO 714167 - Cambio tipo dato **********/
@@ -550,7 +560,7 @@ namespace HGIDataMigraciones
 					END;
 
 				ALTER TABLE TblProductos
-				ALTER COLUMN IntPorcentajeProduccion numeric(17,5);
+				ALTER COLUMN IntPorcentajeProduccion numeric(17,5) NOT NULL;
 
 				UPDATE TblRegistro SET IntVersionBd = '2023211'				
 				";

@@ -75,7 +75,7 @@ namespace HGIDataMigraciones
 
 
 			//Versión 2023.2 Rev1 (2023211)
-			//if (Version < 2023211)
+			//if (Version <= 2023211)
 			//{
 			//	string sql = Version2023210.GetScript_2023211();
 			//	if (!string.IsNullOrEmpty(sql))
