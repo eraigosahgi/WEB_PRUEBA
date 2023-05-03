@@ -42,20 +42,21 @@
 					<div class="dx-field">
 						<div class="dx-field-label">Transacciones</div>
 						<div class="dx-field-value">
-							<div data-hgi-combo="Documento_Transaccion"></div>
+							<div data-hgi-combo="Causacion_Transaccion"></div>
 						</div>
 					</div>
-
 				</div>
+
 				<div class="col-md-2 offset-1">
 					<div class="dx-field">
 						<div class="dx-field-label">Ult. Doc</div>
 						<div class="dx-field-value">
 							<!--<div id="txtDocumentoCausacion"></div>-->
-							<label style="cursor: pointer; margin-top: 8px;" title="copiar documento " ng-click="AsignarUltimoDocumento()" id="lbl_documento_ultimo_documento"></label>
+							<label style="cursor: pointer; margin-top: 5px;" title="Copiar documento" ng-click="AsignarUltimoDocumento()" id="lbl_causacion_ultimo_documento"></label>
 						</div>
 					</div>
 				</div>
+
 				<div class="col-md-3 ">
 					<div class="dx-field">
 						<div class="dx-field-label">Documento</div>
@@ -65,33 +66,30 @@
 						</div>
 					</div>
 				</div>
-
 			</div>
+
 			<hr />
+
 			<div class="row">
 
 				<!--id="BtnPDF" class='icon-file-pdf' title="ver PDF"-->
 				<!--Panel de botones-->
 				<div class="col-md-12">
 					<div class="row">
-						<div class="col-md-3">
-							
-						</div>
-						<div class="col-md-9 text-right">
-							<div style="margin-bottom:-10px; z-index:9999 ">
+						<div class="col-md-3"></div>
 
-								
-								<div id="BtnAtrasDocumento"></div>
-								<div id="BtnNuevoDocumento"></div>
-								<div id="BtnEliminarDocumento"></div>
-								<div id="BtnImprimirDocumento"></div>
-								<div id="BtnGuardarDocumento"></div>								
+						<div class="col-md-9 text-right">
+							<div style="z-index: 9999;">								
+								<div id="BtnAtrasCausacion"></div>
+								<div id="BtnNuevoCausacion"></div>
+								<div id="BtnEliminarCausacion"></div>
+								<div id="BtnImprimirCausacion"></div>
+								<div id="BtnGuardarCausacion"></div>								
 							</div>
 						</div>
 					</div>
 				</div>
 			</div>
-
 
 			<div class="row">
 
@@ -112,27 +110,22 @@
 										<div class="dx-field">
 											<div class="dx-field-label">Tercero</div>
 											<div class="dx-field-value">
-												<div data-hgi-combo="Documento_Tercero"></div>
+												<div data-hgi-combo="Causacion_Tercero"></div>
 											</div>
 										</div>
 									</div>
+
 									<div class="col-md-4">
 										<div class="dx-field">
 											<div class="dx-field-label">Sucursal</div>
 											<div class="dx-field-value">
-												<div data-hgi-combo="Documento_Sucursal"></div>
+												<div data-hgi-combo="Causacion_Sucursal"></div>
 											</div>
 										</div>
 									</div>
 									
-
-									<div class="col-md-2">
-										
-
-									</div>
-
-									
-
+									<div class="col-md-2"></div>
+								
 									<div class="col-md-2">
 										<div class="dx-field">
 											<div class="dx-field-label">Fecha</div>
@@ -141,7 +134,6 @@
 											</div>
 										</div>
 									</div>
-
 								</div>
 
 								<div class="row">
@@ -150,7 +142,7 @@
 										<div class="dx-field">
 											<div class="dx-field-label">Clase</div>
 											<div class="dx-field-value">
-												<div data-hgi-combo="Documento_Clase"></div>
+												<div data-hgi-combo="Causacion_Clase"></div>
 											</div>
 										</div>
 									</div>
@@ -159,17 +151,12 @@
 										<div class="dx-field">
 											<div class="dx-field-label">C.Costo</div>
 											<div class="dx-field-value">
-												<div data-hgi-combo="CboDocumento_Ccosto"></div>
+												<div data-hgi-combo="Causacion_Ccosto"></div>
 											</div>
 										</div>
 									</div>
-
-									
-
-									<div class="col-md-2">
-										
-									</div>
-
+								
+									<div class="col-md-2"></div>
 
 									<div class="col-md-2">
 										<div class="dx-field">
@@ -180,8 +167,8 @@
 										</div>
 									</div>
 
-								</div>
-								<!--//*-->
+								</div>								
+
 								<div class="row">
 									<div class="col-md-4">
 										<div class="dx-field">
@@ -193,15 +180,12 @@
 										<div class="dx-field">
 											<div class="dx-field-label">Sub CCosto</div>
 											<div class="dx-field-value">
-												<div data-hgi-combo="CboDocumento_SubCcosto"></div>
+												<div data-hgi-combo="Causacion_SubCcosto"></div>
 											</div>
 										</div>
 									</div>
 
-									<div class="col-md-2">
-										
-									</div>
-
+									<div class="col-md-2"></div>
 
 									<div class="col-md-2">
 										<div class="dx-field">
@@ -211,27 +195,18 @@
 											</div>
 										</div>										
 									</div>
-
 								</div>
 							
-
-							</div>
-
-							
+							</div>							
 						</div>
-
-
 					</div>
 
 					<hr />
 					<!--Panel detalle del documento-->
 					<div class="card">
 						<div class="card-body">
-							<div class="row">
-								<div id="panel_Documento_Detalle"></div>
-								<div id="gridDocumentos_DetalleCausacion" style="padding-top:10px; padding-left:0px; padding-right:0px "></div>
-
-							</div>
+                            <div id="panel_Documento_Detalle"></div>
+                            <div id="gridDocumentos_DetalleCausacion"></div>
 						</div>
 					</div>
 
@@ -411,34 +386,24 @@
 		</div>
 	</form>
 
-	<div id="modal_Documento_validacion" class="modal fade" style="display: none;">
-
+	<div id="modal_CausacionValidacion" class="modal fade" style="display: none;">
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div id="EncabezadoModal" class="modal-header">
 					<h5 style="margin-bottom: 10px;">Observaciones del Documento</h5>
-					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_validacion');">×</button>
-
+					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_CausacionValidacion');">×</button>
 				</div>
 
 				<div>
 					<hr />
 					<div class="card-body">
-						<div id="summary_documento"></div>
+						<div id="summary_causacion"></div>
 						<hr />
-						<div id="summary_documento_detalle"></div>
+						<div id="summary_causacion_detalle"></div>
 					</div>
-
 				</div>
 			</div>
 		</div>
 	</div>
 
-	
-	
-
-	
-
 </div>
-
-
