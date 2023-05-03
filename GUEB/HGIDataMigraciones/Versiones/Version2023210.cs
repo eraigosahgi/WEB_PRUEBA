@@ -542,6 +542,13 @@ namespace HGIDataMigraciones
 
 
 				/********** CASO 714167 - Cambio tipo dato **********/
+				IF EXISTS ( SELECT sys.objects.name,*
+					FROM sys.stats inner join sys.objects on sys.stats.object_id = sys.objects.object_id
+					WHERE sys.stats.name = ('IntPorcentajeProduccion') and sys.objects.name='TblProductos')
+					BEGIN
+						Drop statistics TblProductos.IntPorcentajeProduccion
+					END;
+
 				ALTER TABLE TblProductos
 				ALTER COLUMN IntPorcentajeProduccion numeric(17,5);
 
