@@ -9,7 +9,16 @@
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Transacciones/Consultar').then(function (response) {
 			return response.data;
 		}, function (response) {
-			 ErrorGeneral(response.data);
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.ObtenerPermiso = function (permiso) {
+		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ObtenerPermiso?permiso=' + permiso).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}

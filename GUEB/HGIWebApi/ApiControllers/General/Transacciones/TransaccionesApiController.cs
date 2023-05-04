@@ -7,6 +7,7 @@ using HGICtrlAdministrativo.Movimientos;
 using HGICtrlGeneral;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Localizacion;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Recursos;
 using HGIData.Modelo;
@@ -33,6 +34,28 @@ namespace HGIWebApi.ApiControllers
 
 
 		#region Consultar
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/Transacciones/ObtenerPermiso")]
+		public HttpResponseMessage ObtenerPermiso(string permiso)
+		{
+			try
+			{				
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+				Ctrl_Permisos ctrl = new Ctrl_Permisos(auth);
+
+				var resultado = ctrl.ConsultarPorUsuario(auth.App_Usuario, permiso);
+
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (Exception ex)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+			}
+		}
+
 		// GET: api/TransaccionesApi
 		[JwtAuthentication]
 		[HttpGet]
