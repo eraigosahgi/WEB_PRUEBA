@@ -1479,17 +1479,21 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			{ Codigo: 2, Descripcion: "Pagos" }
 		];
 		//Si el usuario tiene permisos de causaciones entonces le debe permitir seleccionar la opcion de causacion
-		if (permiso[0].Activado) {
-			Datos = [
-			   { Codigo: 1, Descripcion: "Documentos" },
-			   { Codigo: 2, Descripcion: "Pagos" },
-			   { Codigo: 3, Descripcion: "Causaciones" }
-			];
-		} else {
-			Datos = [
+		try {
+			if (permiso[0].Activado) {
+				Datos = [
 				   { Codigo: 1, Descripcion: "Documentos" },
-				   { Codigo: 2, Descripcion: "Pagos" }
-			];
+				   { Codigo: 2, Descripcion: "Pagos" },
+				   { Codigo: 3, Descripcion: "Causaciones" }
+				];
+			} else {
+				Datos = [
+					   { Codigo: 1, Descripcion: "Documentos" },
+					   { Codigo: 2, Descripcion: "Pagos" }
+				];
+			}
+		} catch (e) {
+
 		}
 
 
