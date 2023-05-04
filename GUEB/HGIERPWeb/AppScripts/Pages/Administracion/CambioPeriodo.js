@@ -1,5 +1,4 @@
 ﻿
-
 app.controller('CambioPeriodoController', function CambioPeriodoController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvUsuarios, SrvCalendario, SrvCalendarioNom) {
 
 	//Se definen titulos para la pagina y su ubicación
@@ -85,9 +84,14 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 	}
 
 	var url = (sessionStorage.getItem("AplicacionCodigo") == "25") ? '/api/CalendarioNom/ObtenerLista?valida_permiso=false' : '/api/CalendarioAdmin/ObtenerLista?valida_permiso=false';
+    // Año
 	CargarListaLookup(url, "TxtCambioPeriodo_Anyo", "Año", "key", "key", 2310524000);
 	$("#TxtCambioPeriodo_Anyo").dxLookup({
-		tabIndex: 2310524000,
+	    tabIndex: 2310524000,
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
 		itemTemplate: function (datos) {
 			try {
 				return datos.key;
@@ -107,8 +111,13 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		}]
 	});
 
+    // Periodo
 	$("#TxtCambioPeriodo_Periodo").dxLookup({
-		tabIndex: 2310524001,
+	    tabIndex: 2310524001,
+	    dropDownOptions: {
+	        hideOnOutsideClick: true,
+	        showTitle: true,
+	    },
 		itemTemplate: function (datos) {
 			try {
 				return datos["IntPeriodo"];
@@ -129,6 +138,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		}]
 	});
 
+    // Empresa
 	SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'Empresa',
 		urlapi: '/api/Empresas/ConsultarNew?valida_permiso=false',
@@ -147,6 +157,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		}, 1000);
 	});
 
+    // Modo
 	SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'Modo',
 		urlapi: '/api/DatosFijos/ConsultarModoConNew/',
@@ -162,6 +173,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		$scope.TxtCambioPeriodo_ModoCon = Datos;
 	});
 
+    // Valor letras
 	$("#TxtCambioPeriodo_ValorLetras").dxTextBox({
 		tabIndex: 2310524004,
 		name: "controlValorLetras",
