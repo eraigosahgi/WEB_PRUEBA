@@ -1297,9 +1297,9 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			showRowLines: true,
 			showColumnLines: true,
 			showBorders: true,
-			scrolling: {
-				mode: "virtual"
-			},
+			//scrolling: {
+			//	mode: "virtual"
+			//},
 			onFocusedCellChanging: function (e) {
 
 				var registro_anterior = e.prevRowIndex + 1;
