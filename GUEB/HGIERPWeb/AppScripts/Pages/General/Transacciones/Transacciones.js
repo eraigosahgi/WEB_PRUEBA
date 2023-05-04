@@ -5034,10 +5034,26 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			$("#TxtTransaccion_Dian_AgrupaDetalle").dxCheckBox({ value: data.IntAgrupaDetalle });
 
 			//--Doc Ref XML
-			Set_DespatchDocumentReference((data.InDespatchReference == 0) ? "0" : data.InDespatchReference.toString());
-			Set_ReceiptDocumentReference((data.IntReceiptDocument == 0) ? "0" : data.IntReceiptDocument.toString());
-			Set_AdditionalDocumentReference((data.IntAdditionalReference == 0) ? "0" : data.IntAdditionalReference.toString());
-			Set_FechaAdditionalDocument((data.IntFechaAdditionalReference == 0) ? "0" : data.IntFechaAdditionalReference.toString());
+			try {
+				Set_DespatchDocumentReference((data.InDespatchReference == 0) ? "0" : data.InDespatchReference.toString());
+			} catch (e) {
+
+			}
+			try {
+				Set_ReceiptDocumentReference((data.IntReceiptDocument == 0) ? "0" : data.IntReceiptDocument.toString());
+			} catch (e) {
+
+			}
+			try {
+				Set_AdditionalDocumentReference((data.IntAdditionalReference == 0) ? "0" : data.IntAdditionalReference.toString());
+			} catch (e) {
+
+			}
+			try {
+				Set_FechaAdditionalDocument((data.IntFechaAdditionalReference == 0) ? "0" : data.IntFechaAdditionalReference.toString());
+			} catch (e) {
+
+			}
 
 			//Parametros
 
