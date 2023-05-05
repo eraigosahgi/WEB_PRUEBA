@@ -245,6 +245,7 @@ app.controller('ConsultaConceptosNomController', function ConsultaConceptosNomCo
     }
 });
 
+var txt_hgi_ConceptosNomTipoConcepto = 1;
 app.controller('GestionConceptosNomController', function GestionConceptosNomController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvConceptosNom, SrvConceptosNomDIAN, SrvNoLiquidables, SrvEmpleados) {
 
     $("#summary_ConceptosNom").dxValidationSummary({ validationGroup: GrupoValidarConceptoNomGestion });
@@ -332,8 +333,7 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
      SrvListaGenerica.ObtenerFiltro({
         Nombre: 'ConceptoNomDIAN',
         Titulo: 'Concepto Nómina DIAN',
-        //urlapi: '/api/ConceptosNomDIAN/Consultar?operacion=' + txt_hgi_ConceptosNomTipoConcepto + '&valida_permiso=false',
-        urlapi: '/api/ConceptosNomDIAN/ConsultarNew?operacion=1&valida_permiso=false',
+        urlapi: '/api/ConceptosNomDIAN/ConsultarNew?operacion=' + txt_hgi_ConceptosNomTipoConcepto + '&valida_permiso=false',
         ValidarVacio: true,
         LargoCodigo: 3,
         LargoTexto: 9,
@@ -363,19 +363,48 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
     });
 
     // Tipo de concepto
-    SrvListaGenerica.ObtenerFiltro({
-        Nombre: 'ConceptosNomTipoConcepto',
-        Titulo: 'Tipo de concepto',
-        urlapi: '/api/DatosFijos/ConsultarTipoConceptoNew/',
-        ValidarVacio: false,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        index: 253013500005,
-        Campo_Codigo: "Codigo",
-        Campo_Descripcion: "Descripcion",
-        Nombre_Function: "TeclaEnterConceptosNomTipoConcepto();",
-    }).then(function (Datos) {
-        $scope.txtConceptosNom_IntTipoConcepto = Datos;
+    //SrvListaGenerica.ObtenerFiltro({
+    //    Nombre: 'ConceptosNomTipoConcepto',
+    //    Titulo: 'Tipo de concepto',
+    //    urlapi: '/api/DatosFijos/ConsultarTipoConceptoNew/',
+    //    ValidarVacio: false,
+    //    LargoCodigo: 3,
+    //    LargoTexto: 9,
+    //    index: 253013500005,
+    //    Campo_Codigo: "Codigo",
+    //    Campo_Descripcion: "Descripcion",
+    //    Nombre_Function: "TeclaEnterConceptosNomTipoConcepto();",
+    //}).then(function (Datos) {
+    //    $scope.txtConceptosNom_IntTipoConcepto = Datos;
+    //});
+    CargarListaLookupGen("/api/DatosFijos/ConsultarTipoConceptoNew/", "ConceptosNomTipoConcepto", "Tipo de concepto", "Codigo", "Descripcion", 253013500005, "", "", "Limpiar");
+    $("#txt_lista_ConceptosNomTipoConcepto").dxLookup({
+        showClearButton: false,
+        onValueChanged: function (e) {
+            // A function that is executed after slecct is changed.
+            txt_hgi_ConceptosNomTipoConcepto = e.value;
+            Set_ConceptoNomDIAN("");
+
+            // Recargar lista conceptos según tipo
+            $("#txt_lista_ConceptoNomDIAN").dxLookup({
+                placeholder: "",
+                value: txt_hgi_ConceptoNomDIAN == "" || txt_hgi_ConceptoNomDIAN == undefined ? "" : txt_hgi_ConceptoNomDIAN.toString(),
+                dataSource: DevExpress.data.AspNet.createStore({
+                    key: "StrIdCodigoDian",
+                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/ConceptosNomDIAN/ConsultarNew?operacion=' + txt_hgi_ConceptosNomTipoConcepto + '&valida_permiso=false',
+                    loadParams: { select: "[ 'StrIdCodigoDian','StrDescripcion']" },
+                    onBeforeSend: function (method, ajaxOptions) {
+                        ajaxOptions.headers = {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        };
+                    }
+                }),
+                onValueChanged: function (e) {
+                    // A function that is executed after slecct is changed.
+                    txt_hgi_ConceptoNomDIAN = e.value;
+                },
+            });
+        },
     });
 
     // Porcentaje
@@ -830,8 +859,6 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         setTimeout(function () {
             $('input[name="txtConceptosNom_StrIdConcepto"]').focus();
         }, 500);
-
-
     }
 
     $rootScope.editarConceptoNom = function (data) {
@@ -840,23 +867,19 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
 
         $("#Tab_ConceptosNom_NoLiquidables").show();
 
-
-
         $("#GridConceptosNom_NoLiquidables").dxDataGrid({ visible: true });
 
         ObtenerNoLiquidables(data.StrIdConcepto);
 
-
-
         //CAMPOS PESTAÑA GENERAL
         $("#txtConceptosNom_StrIdConcepto").dxTextBox({ value: data.StrIdConcepto, disabled: true });
         $("#txtConceptosNom_StrDescripcion").dxTextBox({ value: data.StrDescripcion });
-        CodigoConceptoNomDIAN = data.StrCodigoDian;
         Set_ConceptosNomTipoLiquida(data.IntFormaLiquida == "" || data.IntFormaLiquida == undefined ? "" : data.IntFormaLiquida.toString());
         $("#txtConceptosNom_IntRecargo").dxNumberBox({ value: data.IntRecargo });
         $("#txtConceptosNom_IntValor").dxNumberBox({ value: data.IntValor });
         $("#txtConceptosNom_IntBase").dxNumberBox({ value: data.IntBase });
         Set_ConceptosNomTipoConcepto(data.IntTipoConcepto == "" || data.IntTipoConcepto == undefined ? "" : data.IntTipoConcepto.toString());
+        Set_ConceptoNomDIAN(data.StrCodigoDian);
         $("#txtConceptosNom_IntPeriodicidad").dxNumberBox({ value: data.IntPeriodicidad });
         $("#txtConceptosNom_IntEstado").dxCheckBox({ value: data.IntEstado });
         $("#txtConceptosNom_IntPrioridad").dxNumberBox({ value: data.IntPrioridad });
@@ -1382,20 +1405,20 @@ app.controller('GestionConceptosNomController', function GestionConceptosNomCont
         TeclaEnterConceptoNom("txt_lista_ConceptoNomDIAN");
     }
 
-    //Tecla enter tipo concepto
-    $scope.TeclaEnterConceptosNomTipoConceptoCtrl = function (tipo) {
-        //SrvConceptosNomDIAN.ObtenerSinPermiso(tipo).then(function (response) {
-            //Actualiza_Maestro_ConceptoNomDIAN(response);
+    ////Tecla enter tipo concepto
+    //$scope.TeclaEnterConceptosNomTipoConceptoCtrl = function (tipo) {
+    //    //SrvConceptosNomDIAN.ObtenerSinPermiso(tipo).then(function (response) {
+    //        //Actualiza_Maestro_ConceptoNomDIAN(response);
 
-            if (Proceso == "Editar") {
-                Set_ConceptoNomDIAN(CodigoConceptoNomDIAN == "" || CodigoConceptoNomDIAN == undefined ? "" : CodigoConceptoNomDIAN.toString());
-            }
+    //        if (Proceso == "Editar") {
+    //            Set_ConceptoNomDIAN(CodigoConceptoNomDIAN == "" || CodigoConceptoNomDIAN == undefined ? "" : CodigoConceptoNomDIAN.toString());
+    //        }
 
-            if (txt_hgi_ConceptoNomDIAN != "") {
-                TeclaEnterConceptoNom("txt_filtro_ConceptosNomTipoConcepto");
-            }
-        //});
-    }
+    //        if (txt_hgi_ConceptoNomDIAN != "") {
+    //            TeclaEnterConceptoNom("txt_filtro_ConceptosNomTipoConcepto");
+    //        }
+    //    //});
+    //}
 
     //Tecla enter Tipo Liquidación
     $scope.TeclaEnterConceptosNomTipoLiquidaCtrl = function (tipo_liquidacion) {
@@ -1670,3 +1693,10 @@ var datos_operaciones = [
     },
 ];
 
+/**
+ * Funciones para configurar listas campo Conceptos DIAN
+ */
+// Tipo de concepto
+function Set_ConceptosNomTipoConcepto(IntTipoConcepto) {
+    $('#txt_lista_ConceptosNomTipoConcepto').dxLookup({ value: IntTipoConcepto });
+}
