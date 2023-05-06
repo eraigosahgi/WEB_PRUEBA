@@ -622,7 +622,7 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 
 	$('#lblRutaPagina').text("Inicio");
 
-	$scope.VersionAplicativo = "2022.1";
+	$scope.VersionAplicativo = "2023.2 Rev3";
 
 	SrvMenu.ObtenerMenu().then(function (Datos) {
 		$scope.Menu = Datos;

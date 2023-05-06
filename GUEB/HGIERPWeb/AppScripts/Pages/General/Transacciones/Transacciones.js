@@ -3086,14 +3086,14 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 
 
-	$("#TxtTransaccion_GestionPedidos").dxCheckBox({
-		tabIndex: 1015,
-		text: 'Gestón Pedidos',
-		onValueChanged: function (data) {
-			if (data.value == true)
-				data.value = 1;
-			else
-				data.value = 0;
+    $("#TxtTransaccion_GestionPedidos").dxCheckBox({
+        tabIndex: 1015,
+        text: 'Gestión Pedidos',
+        onValueChanged: function (data) {
+            if (data.value == true)
+                data.value = 1;
+            else
+                data.value = 0;
 
 			Datos_GestionPedido = data.value;
 		}

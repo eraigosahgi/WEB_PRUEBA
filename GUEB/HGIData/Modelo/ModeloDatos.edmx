@@ -2982,6 +2982,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrTerDireccionDef" Type="varchar" MaxLength="80" />
           <Property Name="StrTerTelefonoDef" Type="varchar" MaxLength="50" />
           <Property Name="StrTerCodPostalDef" Type="varchar" MaxLength="80" />
+          <Property Name="StrTerMailDef" Type="varchar" MaxLength="200" />
+          <Property Name="IntTerDireccionDef" Type="bit" Nullable="false" />
+          <Property Name="IntTerTelefonoDef" Type="bit" Nullable="false" />
+          <Property Name="IntTerCodPostalDef" Type="bit" Nullable="false" />
+          <Property Name="IntTerMailDef" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEmpresasCamposFormato">
           <Key>
@@ -6280,7 +6285,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntLargo" Type="int" Nullable="false" />
           <Property Name="IntEmbalajeIndividual" Type="smallint" Nullable="false" />
           <Property Name="IntFormaEmpaque" Type="smallint" Nullable="false" />
-          <Property Name="IntPorcentajeProduccion" Type="numeric" Precision="17" Scale="2" Nullable="false" />
+          <Property Name="IntPorcentajeProduccion" Type="numeric" Precision="17" Scale="5" Nullable="false" />
         </EntityType>
         <EntityType Name="TblProductosEquivalentes">
           <Key>
@@ -6587,8 +6592,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
             <PropertyRef Name="StrReferencia" />
             <PropertyRef Name="StrTercero" />
             <PropertyRef Name="DatFechaI" />
+            <PropertyRef Name="StrProducto" />
             <PropertyRef Name="StrVendedor" />
-            <PropertyRef Name="IntVinculado" />
           </Key>
           <Property Name="IntEmpresa" Type="int" Nullable="false" />
           <Property Name="StrReferencia" Type="varchar" MaxLength="50" Nullable="false" />
@@ -19960,6 +19965,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblRetRegimen" Relationship="Modelo.FK_TblRetRegimen_TblEmpresas" FromRole="TblEmpresas" ToRole="TblRetRegimen" />
           <NavigationProperty Name="TblSaldosBancos" Relationship="Modelo.FK_TblSaldosBancos_TblEmpresas" FromRole="TblEmpresas" ToRole="TblSaldosBancos" />
           <NavigationProperty Name="TblVariablesDetalle" Relationship="Modelo.FK_TblVariablesDetalle_TblEmpresas" FromRole="TblEmpresas" ToRole="TblVariablesDetalle" />
+          <Property Name="StrTerMailDef" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="IntTerDireccionDef" Type="Boolean" Nullable="false" />
+          <Property Name="IntTerTelefonoDef" Type="Boolean" Nullable="false" />
+          <Property Name="IntTerCodPostalDef" Type="Boolean" Nullable="false" />
+          <Property Name="IntTerMailDef" Type="Boolean" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEmpresasCamposFormato">
           <Key>
@@ -23431,7 +23441,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntLargo" Type="Int32" Nullable="false" />
           <Property Name="IntEmbalajeIndividual" Type="Int16" Nullable="false" />
           <Property Name="IntFormaEmpaque" Type="Int16" Nullable="false" />
-          <Property Name="IntPorcentajeProduccion" Type="Decimal" Nullable="false" Precision="17" Scale="2" />
+          <Property Name="IntPorcentajeProduccion" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <NavigationProperty Name="TblClases" Relationship="Modelo.FK_TblProductos_TblClases" FromRole="TblProductos" ToRole="TblClases" />
           <NavigationProperty Name="TblDetalleDocumentos" Relationship="Modelo.FK_TblDetalleDocumentos_TblProductos" FromRole="TblProductos" ToRole="TblDetalleDocumentos" />
           <NavigationProperty Name="TblEnsamble" Relationship="Modelo.FK_TblEnsamble_TblProductos" FromRole="TblProductos" ToRole="TblEnsamble" />
@@ -32879,6 +32889,11 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblEmpresas">
             <EntityTypeMapping TypeName="Modelo.TblEmpresas">
               <MappingFragment StoreEntitySet="TblEmpresas">
+                <ScalarProperty Name="IntTerMailDef" ColumnName="IntTerMailDef" />
+                <ScalarProperty Name="IntTerCodPostalDef" ColumnName="IntTerCodPostalDef" />
+                <ScalarProperty Name="IntTerTelefonoDef" ColumnName="IntTerTelefonoDef" />
+                <ScalarProperty Name="IntTerDireccionDef" ColumnName="IntTerDireccionDef" />
+                <ScalarProperty Name="StrTerMailDef" ColumnName="StrTerMailDef" />
                 <ScalarProperty Name="StrTerCodPostalDef" ColumnName="StrTerCodPostalDef" />
                 <ScalarProperty Name="StrTerTelefonoDef" ColumnName="StrTerTelefonoDef" />
                 <ScalarProperty Name="StrTerDireccionDef" ColumnName="StrTerDireccionDef" />

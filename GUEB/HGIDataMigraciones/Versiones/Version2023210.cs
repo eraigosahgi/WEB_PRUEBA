@@ -524,7 +524,7 @@ namespace HGIDataMigraciones
 
 		/// <summary>
 		/// Script versión 2023.2 Rev1
-		/// /// Código Versión: 2023211
+		/// Código Versión: 2023211
 		/// </summary>
 		/// <returns></returns>
 		public static string GetScript_2023211()
@@ -567,6 +567,39 @@ namespace HGIDataMigraciones
 
 			return sql;
 		}
+
+
+		/// <summary>
+		/// Script versión 2023.2 Rev3
+		/// Código Versión: 2023213
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_2023213()
+		{
+			string sql = @"
+				/********** Nuevos campos **********/
+				ALTER TABLE TblEmpresas
+				ADD StrTerMailDef varchar(200) NULL;
+
+				ALTER TABLE TblEmpresas
+				ADD IntTerDireccionDef bit NOT NULL default(0);
+
+				ALTER TABLE TblEmpresas
+				ADD IntTerTelefonoDef bit NOT NULL default(0);
+
+				ALTER TABLE TblEmpresas
+				ADD IntTerCodPostalDef bit NOT NULL default(0);
+
+				ALTER TABLE TblEmpresas
+				ADD IntTerMailDef bit NOT NULL default(0);
+
+				UPDATE TblRegistro SET IntVersionBd = '2023213'				
+				";
+
+			return sql;
+		}
+
+
 
 	}
 }
