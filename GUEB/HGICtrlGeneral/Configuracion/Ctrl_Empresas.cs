@@ -532,10 +532,15 @@ namespace HGICtrlGeneral
 					objeto_retorno.TblIvasDef = objeto.TblIvasDef;
 					objeto_retorno.StrTerDireccionDef = objeto.StrTerDireccionDef;
                     objeto_retorno.StrTerCodPostalDef = objeto.StrTerCodPostalDef;
+					objeto_retorno.StrTerMailDef = objeto.StrTerMailDef;
+					objeto_retorno.IntTerDireccionDef = objeto.IntTerDireccionDef;
+					objeto_retorno.IntTerTelefonoDef = objeto.IntTerTelefonoDef;
+					objeto_retorno.IntTerCodPostalDef = objeto.IntTerCodPostalDef;
+					objeto_retorno.IntTerMailDef = objeto.IntTerMailDef;
 
-                    #region Happgi Plus
+					#region Happgi Plus
 
-                    if (autenticacion.App_Edicion_Codigo >= 1)
+					if (autenticacion.App_Edicion_Codigo >= 1)
 					{
 
 						objeto_retorno.KardexDef = objeto.KardexDef;
@@ -583,7 +588,12 @@ namespace HGICtrlGeneral
 					objeto_retorno.TblIvasDef = objeto.TblIvasDef;
 					objeto_retorno.StrTerDireccionDef = objeto.StrTerDireccionDef;
 					objeto_retorno.StrTerCodPostalDef = objeto.StrTerCodPostalDef;
-                }
+					objeto_retorno.StrTerMailDef = objeto.StrTerMailDef;
+					objeto_retorno.IntTerDireccionDef = objeto.IntTerDireccionDef;
+					objeto_retorno.IntTerTelefonoDef = objeto.IntTerTelefonoDef;
+					objeto_retorno.IntTerCodPostalDef = objeto.IntTerCodPostalDef;
+					objeto_retorno.IntTerMailDef = objeto.IntTerMailDef;
+				}
 				else if (this.autenticacion.App_Codigo == 25)
 				{
 					//Campos Pestaña Nómina/General

@@ -708,7 +708,12 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 d.TblIvasDef,
                 d.StrTerDireccionDef,
                 d.StrTerCodPostalDef,
-            d.TblEmpresasCamposFormato.StrCampo1,
+				d.StrTerMailDef,
+				d.IntTerDireccionDef,
+				d.IntTerTelefonoDef,
+				d.IntTerCodPostalDef,
+				d.IntTerMailDef,
+				d.TblEmpresasCamposFormato.StrCampo1,
                 d.TblEmpresasCamposFormato.StrCampo2
             };
             return resultado;

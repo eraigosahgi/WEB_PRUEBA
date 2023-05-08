@@ -428,48 +428,48 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		//Funciones de Carga de maestros 
 		//Sector
 		function CargarSector(index) {
-			Campo_Requerido_Sector("ValidarGestionTerceros");
+			Campo_Requerido_Sector("GrupoValidarTerceroGestion");
 			Actualiza_TabIndex_Sector(index);
 		}
 		//TipoTercero
 		function CargarTipoTercero(index) {
-			Campo_Requerido_TipoTercero("ValidarGestionTerceros");
+			Campo_Requerido_TipoTercero("GrupoValidarTerceroGestion");
 			Actualiza_TabIndex_TipoTercero(index);
 		}
 		//Sucursal
 		function CargarSucursal(index) {
-			Campo_Requerido_Sucursal("ValidarGestionTerceros");
+			Campo_Requerido_Sucursal("GrupoValidarTerceroGestion");
 			Actualiza_TabIndex_Sucursal(index);
 		}
 		//Barrio
 		function CargarBarrio(index) {
-			Campo_Requerido_Barrio("ValidarGestionTerceros");
+			Campo_Requerido_Barrio("GrupoValidarTerceroGestion");
 			Actualiza_TabIndex_Barrio(index);
 		}
 		//Vendedor
 		function CargarVendedor(index) {
-			Campo_Requerido_Vendedor("ValidarGestionTerceros");
+			Campo_Requerido_Vendedor("GrupoValidarTerceroGestion");
 			Actualiza_TabIndex_Vendedor(index);
 		}
 		//CargarCiudadBanco
 		function CargarCiudadBanco(index) {
-			Campo_Requerido_CiudadBanco("ValidarGestionTerceros");
+			Campo_Requerido_CiudadBanco("GrupoValidarTerceroGestion");
 			Actualiza_TabIndex_CiudadBanco(index);
 		}
 		//Entidad Financiera
 		function CargarEntidad(index) {
-			Campo_Requerido_EntidadFinanciera("ValidarGestionTerceros");
+			Campo_Requerido_EntidadFinanciera("GrupoValidarTerceroGestion");
 			Actualiza_TabIndex_EntidadFinanciera(index);
 		}
 
 		//Causa Codigo Postal DIAN
 		function CargarPostalCodigoDIAN(index) {
-			Campo_Requerido_PostalCodigoDIAN("ValidarGestionTerceros");
+			
 			Actualiza_TabIndex_PostalCodigoDIAN(index);
 		}
 		//Causa Retiro
 		function CargarCausaRetiro(index) {
-			Campo_Requerido_CausaRetiro("ValidarGestionTerceros");
+			Campo_Requerido_CausaRetiro("GrupoValidarTerceroGestion");
 			Actualiza_TabIndex_CausaRetiro(index);
 		}
 	}
@@ -620,7 +620,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		validationGroup: GrupoValidarTerceroGestion,
 		validationRules: [{
 			type: 'custom', validationCallback: function (options) {
-				var nombre = $('input:text[name=controltxtTercero_Tercero_PNombre]').val();				
+				var nombre = $('input:text[name=controltxtTercero_Tercero_PNombre]').val();
 				if ((txt_hgi_TipoPersonaTercero == '1') && (nombre == '')) {
 					options.rule.message = "El primer Nombre es requerido.";
 					return false;
@@ -688,11 +688,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}
 	}).dxValidator({
 		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-
-			type: "required",
-			message: "La dirección es requerida."
-		},
+		validationRules: [
         {
         	type: "stringLength",
         	max: 80,
@@ -748,10 +744,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}
 	}).dxValidator({
 		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-			type: "required",
-			message: "El Teléfono es requerido."
-		},
+		validationRules: [
         {
 
         	type: "stringLength",
@@ -778,6 +771,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}]
 	});
 
+
 	// Correo Facturación Electrónica
 	$("#txtTercero_EmailFE").dxTextBox({
 		tabIndex: 14,
@@ -787,20 +781,19 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}
 	}).dxValidator({
 		validationGroup: GrupoValidarTerceroGestion,
-		validationRules: [{
-			type: "required",
-			message: "El EmailFE es requerido."
-		}, {
+		validationRules: [
+		{
 			type: "email",
-			message: "El EmailFE no tiene el formato correcto"
+			message: "El Email de Factura Electrónica no tiene el formato correcto"
 		}, {
 
 			type: "stringLength",
 			max: 200,
-			message: "El EmailFE no puede ser mayor a los 200 caracteres"
+			message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
 
 		}]
 	});
+
 
 	// Sitio web
 	$("#txtTercero_Web").dxTextBox({
@@ -1427,13 +1420,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	}
 
 	function GuardarTercero() {
-	    // Validar tipo de identificación sea NI si tipo de persona es jurídica
-	    if (txt_hgi_TipoPersonaTercero === "2" && txt_hgi_TipoIdTercero != "NI") {
-            // Mostrar alerta
-	        LoadSwalBasic('error', 'Notificación', 'Las personas jurídicas no deben de tener como tipo de documento una cédula.', 'btn btn-danger', 'Aceptar');
+		// Validar tipo de identificación sea NI si tipo de persona es jurídica
+		if (txt_hgi_TipoPersonaTercero === "2" && txt_hgi_TipoIdTercero != "NI") {
+			// Mostrar alerta
+			LoadSwalBasic('error', 'Notificación', 'Las personas jurídicas no deben de tener como tipo de documento una cédula.', 'btn btn-danger', 'Aceptar');
 
-	        return;
-	    }
+			return;
+		}
 
 		//Nuevo
 		if (Proceso == "Nuevo") {
@@ -1913,8 +1906,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		$("#txtTercero_NombreComercial").dxTextBox({ value: "" });
 		Set_TipoIdTercero(Valores_Defecto.StrTerTipoIdDef);
 		Set_TipoTercero(Valores_Defecto.TblTiposDef);
-		$("#txtTercero_Dv").dxTextBox({ value: "" });
-		$("#txtTercero_Direccion").dxTextBox({ value: Valores_Defecto.StrTerDireccionDef });
+		$("#txtTercero_Dv").dxTextBox({ value: "" });		
 		$("#txtTercero_Telefono").dxTextBox({ value: Valores_Defecto.StrTerTelefonoDef });
 		$("#txtTercero_Celular").dxNumberBox({ value: "" });
 		$("#txtTercero_FechaIng").dxDateBox({ value: now });
@@ -1922,8 +1914,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		$("#txtTercero_Fax").dxTextBox({ value: "" });
 		$("#txtTercero_Web").dxTextBox({ value: "" });
 		Set_Ciudad(Valores_Defecto.TblCiudadesDef);
-		$("#txtTercero_Email").dxTextBox({ value: "" });
-		$("#txtTercero_EmailFE").dxTextBox({ value: "" });
+		$("#txtTercero_Email").dxTextBox({ value: "" });		
 		Set_ActividadEconomicaTercero("01");
 		Set_PostalCodigoDIAN(Valores_Defecto.StrTerCodPostalDef);
 		Set_RegimenVentasTercero(0);
@@ -1936,6 +1927,143 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		Set_Estado(1);
 		$("#txtTercero_LineaNegocio").dxTextBox({ value: "" });
 
+		// Correo Facturación Electrónica
+		if (Valores_Defecto.IntTerMailDef) {
+			$("#txtTercero_EmailFE").dxTextBox({
+				tabIndex: 14,
+				value: Valores_Defecto.StrTerMailDef,
+				name: "controltxtTercero_EmailFE",
+				onValueChanged: function (data) {
+					Datos_Tercero_EmailFE = data.value;
+				}
+			}).dxValidator({
+				validationGroup: GrupoValidarTerceroGestion,
+				validationRules: [{
+					type: "required",
+					message: "El Email de Factura Electrónica es requerido."
+				}, {
+					type: "email",
+					message: "El Email de Factura Electrónica no tiene el formato correcto"
+				}, {
+
+					type: "stringLength",
+					max: 200,
+					message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
+
+				}]
+			});
+
+		} else {
+			$("#txtTercero_EmailFE").dxTextBox({
+				tabIndex: 14,
+				value: Valores_Defecto.StrTerMailDef,
+				name: "controltxtTercero_EmailFE",
+				onValueChanged: function (data) {
+					Datos_Tercero_EmailFE = data.value;
+				}
+			}).dxValidator({
+				validationGroup: GrupoValidarTerceroGestion,
+				validationRules: [
+				{
+					type: "email",
+					message: "El Email de Factura Electrónica no tiene el formato correcto"
+				}, {
+
+					type: "stringLength",
+					max: 200,
+					message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
+
+				}]
+			});
+		}
+
+		if (Valores_Defecto.IntTerDireccionDef) {
+			$("#txtTercero_Direccion").dxTextBox({
+				tabIndex: 9,
+				value: Valores_Defecto.StrTerDireccionDef,
+				name: "controltxtTercero_Direccion",
+				onValueChanged: function (data) {
+					Datos_Tercero_Direccion = data.value;
+				}
+			}).dxValidator({
+				validationGroup: GrupoValidarTerceroGestion,
+				validationRules: [{
+
+					type: "required",
+					message: "La dirección es requerida."
+				},
+				{
+					type: "stringLength",
+					max: 80,
+					min: 0,
+					message: "La dirección no puede ser mayor a los 80 caracteres."
+				}]
+			});
+		} else {
+			$("#txtTercero_Direccion").dxTextBox({
+				tabIndex: 9,
+				value: Valores_Defecto.StrTerDireccionDef,
+				name: "controltxtTercero_Direccion",
+				onValueChanged: function (data) {
+					Datos_Tercero_Direccion = data.value;
+				}
+			}).dxValidator({
+				validationGroup: GrupoValidarTerceroGestion,
+				validationRules: [
+				{
+					type: "stringLength",
+					max: 80,
+					min: 0,
+					message: "La dirección no puede ser mayor a los 80 caracteres."
+				}]
+			});
+		}
+
+		if (Valores_Defecto.IntTerTelefonoDef) {
+			// Teléfono
+			$("#txtTercero_Telefono").dxTextBox({
+				tabIndex: 12,
+				name: "controltxtTercero_Telefono",
+				onValueChanged: function (data) {
+					Datos_Tercero_StrTelefono = data.value;
+				}
+			}).dxValidator({
+				validationGroup: GrupoValidarTerceroGestion,
+				validationRules: [{
+					type: "required",
+					message: "El Teléfono es requerido."
+				},
+				{
+					type: "stringLength",
+					max: 80,
+					min: 0,
+					message: "El teléfono no puede ser mayor a los 80 caracteres."
+				}]
+			});
+		} else {
+			// Teléfono
+			$("#txtTercero_Telefono").dxTextBox({
+				tabIndex: 12,
+				name: "controltxtTercero_Telefono",
+				onValueChanged: function (data) {
+					Datos_Tercero_StrTelefono = data.value;
+				}
+			}).dxValidator({
+				validationGroup: GrupoValidarTerceroGestion,
+				validationRules: [
+				{
+					type: "stringLength",
+					max: 80,
+					min: 0,
+					message: "El teléfono no puede ser mayor a los 80 caracteres."
+				}]
+			});
+		}
+
+		//Validamos si el codigo postal es requerido
+		if (Valores_Defecto.IntTerCodPostalDef) {
+			Campo_Requerido_PostalCodigoDIAN("GrupoValidarTerceroGestion");
+		}
 
 		setTimeout(function () {
 			//Enviamos el foco a la descripción del registro
