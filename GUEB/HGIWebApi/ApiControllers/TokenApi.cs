@@ -178,7 +178,8 @@ namespace HGIWebApi.ApiControllers
 				//if (respuesta_licenciamiento.ActualizaRegistro)
 				//{
 					ModeloAutenticacion authentication = new ModeloAutenticacion(empresa_identificacion, respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.LicenciasRegistradas.FirstOrDefault().AplicacionCodigo), respuesta_licenciamiento.LicenciasRegistradas.FirstOrDefault().EdicionAplicativo, usuario_codigo, MotorBd.Sql, true, respuesta_licenciamiento.IP);
-					HGIDataMigraciones.Migracion.ValidarCambios(authentication);
+
+					HGIDataMigraciones.Migracion.ValidarCambios(authentication.Empresa_Identificacion, authentication.BD_Servidor, authentication.BD_Nombre, authentication.BD_Usuario, authentication.BD_Clave, authentication.App_Codigo, authentication.App_Edicion_Codigo, authentication.App_Usuario);
 				//}
 				//************************
 

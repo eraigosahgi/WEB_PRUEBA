@@ -1,9 +1,9 @@
-﻿using HGICtrlGeneral.Utilitarios;
-using HGICtrlUtilidades;
-using HGIData.Modelo;
-using HGIDataMigraciones;
+﻿using HGICtrlUtilidades;
+using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.ManejoDatos;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -16,12 +16,14 @@ namespace HGIDataMigraciones
 		/// Valida la version actual del cliente y hace las validaciones de los script para dejar al cliente en la ultima version
 		/// </summary>
 		/// <param name="authentication">ModeloAutenticacion</param>
-		public static void ValidarCambios(ModeloAutenticacion authentication)
+		public static void ValidarCambios(string empresa_identificacion, string bd_servidor, string bd_nombre, string bd_usuario, string bd_clave, int app_codigo, int app_edicion_codigo, string app_usuario)
 		{
-			Ctrl_Registro ctrl_registro = new Ctrl_Registro(authentication);
-			TblRegistro registro = ctrl_registro.Consultar().FirstOrDefault();
 
-			int Version = Convert.ToInt32(registro.IntVersionBd);
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(bd_servidor, bd_nombre, 1, bd_usuario, bd_clave, 1, app_usuario);
+			string codigo_version = Cl_FuncionesBD.GetCampoTablaString("TblRegistro", "IntVersionBd", string.Empty, conexion_sql);
+
+
+			int Version = Convert.ToInt32(codigo_version);
 
 			//Versión 2023.1 Rev1 (2023111)
 			if (Version < 2023111)
@@ -29,7 +31,7 @@ namespace HGIDataMigraciones
 				string sql = Version2023110.GetScript_2023111();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					ctrl_registro.EjcutarMigracion(sql, "2023111");
+					EjcutarMigracion(empresa_identificacion, sql, "2023111", conexion_sql);
 				}
 			}
 
@@ -39,7 +41,7 @@ namespace HGIDataMigraciones
 				string sql = Version2023110.GetScript_2023112();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					ctrl_registro.EjcutarMigracion(sql, "2023112");
+					EjcutarMigracion(empresa_identificacion, sql, "2023112", conexion_sql);
 				}
 			}
 
@@ -49,7 +51,7 @@ namespace HGIDataMigraciones
 				string sql = Version2023110.GetScript_2023116();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					ctrl_registro.EjcutarMigracion(sql, "2023116");
+					EjcutarMigracion(empresa_identificacion, sql, "2023116", conexion_sql);
 				}
 			}
 
@@ -59,7 +61,7 @@ namespace HGIDataMigraciones
 				string sql = Version2023110.GetScript_2023117();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					ctrl_registro.EjcutarMigracion(sql, "2023117");
+					EjcutarMigracion(empresa_identificacion, sql, "2023117", conexion_sql);
 				}
 			}
 
@@ -69,7 +71,7 @@ namespace HGIDataMigraciones
 				string sql = Version2023210.GetScript_2023210();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					ctrl_registro.EjcutarMigracion(sql, "2023210");
+					EjcutarMigracion(empresa_identificacion, sql, "2023210", conexion_sql);
 				}
 			}
 
@@ -79,7 +81,7 @@ namespace HGIDataMigraciones
 				string sql = Version2023210.GetScript_2023211();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					ctrl_registro.EjcutarMigracion(sql, "2023211");
+					EjcutarMigracion(empresa_identificacion, sql, "2023211", conexion_sql);
 				}
 			}
 
@@ -89,11 +91,73 @@ namespace HGIDataMigraciones
 				string sql = Version2023210.GetScript_2023213();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					ctrl_registro.EjcutarMigracion(sql, "2023213");
+					EjcutarMigracion(empresa_identificacion, sql, "2023213", conexion_sql);
 				}
 			}
 
 
 		}
+
+		/// <summary>
+		/// Ejecuta los script de migraciones segun la version
+		/// </summary>
+		/// <param name="sql">SQL</param>
+		/// <returns>true o false</returns>
+		public static bool EjcutarMigracion(string empresa_identificacion, string sql, string version, string conexion_sql)
+		{
+			try
+			{
+				Cl_Funciones.EjecutaInstruccion(sql, 1, conexion_sql);
+			}
+			catch (Exception e)
+			{
+				string datos_validacion = string.Format("Mensaje: {0} - ConexionBD: {1} - Versión: {2}", e.Message, conexion_sql, version);
+
+				Almacenar(datos_validacion, empresa_identificacion);
+
+				throw new ApplicationException(string.Format("Error en el proceso de actualización - Version {0} - Error {1}", version, e.Message));
+			}
+
+			return true;
+		}
+
+		/// <summary>
+		/// Almacenar errores de la migracion 
+		/// </summary>
+		/// <param name="mensaje"></param>
+		public static void Almacenar(string mensaje, string nit)
+		{
+			StreamWriter sw = null;
+
+			try
+			{
+				// obtiene la ruta del archivo de auditoria
+				string ruta_log = string.Format(@"{0}\logs\Migracion\", Cl_Directorio.ObtenerDirectorioRaiz());
+
+				// asegura la existencia del archivo
+				Cl_Directorio.CrearDirectorio(ruta_log);
+
+				// ruta completa del archivo de auditoria
+				ruta_log = string.Format("{0}{1}_{2}.txt", ruta_log, nit, Cl_Fecha.GetFecha().ToString(Cl_Fecha.formato_fecha_hginet));
+
+				// asegura la creación del archivo de auditoría
+				Cl_Archivo.Crear(ruta_log);
+
+				// valida la existencia del archivo
+				if (!Cl_Archivo.ValidarExistencia(ruta_log))
+					throw new ApplicationException("Error al obtener la ruta del archivo de auditoria.");
+
+				sw = new StreamWriter(ruta_log, true);
+
+				sw.WriteLine(string.Format("{0}", mensaje));
+				// sw.Flush(); para borrar lo que ya esta escrito
+				sw.Close();
+
+			}
+			catch (Exception excepcion)
+			{
+			}
+		}
+
 	}
 }

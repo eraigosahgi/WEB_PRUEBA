@@ -71,17 +71,9 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\HGICtrlGeneral\HGICtrlGeneral.csproj">
-      <Project>{a5413ced-8e8e-4032-a59e-38304dcd1723}</Project>
-      <Name>HGICtrlGeneral</Name>
-    </ProjectReference>
     <ProjectReference Include="..\HGICtrlUtilidades\HGICtrlUtilidades.csproj">
       <Project>{4c1f6a31-da22-4274-aafb-d158ed00c22a}</Project>
       <Name>HGICtrlUtilidades</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\HGIData\HGIData.csproj">
-      <Project>{DECEB87A-7F0F-4A15-9DF0-F1E4510CDD70}</Project>
-      <Name>HGIData</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

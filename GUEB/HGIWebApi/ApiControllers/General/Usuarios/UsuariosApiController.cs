@@ -55,7 +55,7 @@ namespace HGIWebApi.ApiControllers
 
 				ModeloAutenticacion authentication = ConstruirModelo(respuesta_licenciamiento, usuario_codigo);
 
-				HGIDataMigraciones.Migracion.ValidarCambios(authentication);
+				HGIDataMigraciones.Migracion.ValidarCambios(authentication.Empresa_Identificacion, authentication.BD_Servidor, authentication.BD_Nombre, authentication.BD_Usuario, authentication.BD_Clave, authentication.App_Codigo, authentication.App_Edicion_Codigo, authentication.App_Usuario);
 
 				HGICtrlGeneral.Usuarios.Ctrl_Usuarios ctrl_usuarios = new HGICtrlGeneral.Usuarios.Ctrl_Usuarios(authentication);
 
