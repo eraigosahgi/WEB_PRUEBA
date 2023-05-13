@@ -62,7 +62,7 @@
     </Reference>
     <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\HGInetERP\Rama V2023.1\HGIErp\bin\Debug\HGIErp.dll</HintPath>
+      <HintPath>..\..\..\HGInetERP\RamaMigracion\HGIErp\bin\Debug\HGIErp.dll</HintPath>
     </Reference>
     <Reference Include="HGIFe, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>

@@ -561,7 +561,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 	if (!url) {
 		var listaLookup = $('#' + Nombre).dxLookup({
 			tabIndex: index,
-			closeOnOutsideClick: true,			
+			closeOnOutsideClick: true,
 			//*****************************************************************		
 			searchMode: "contains",
 			searchExpr: [codigo, descripcion],
@@ -607,7 +607,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 				}
 
 			},
-			onClosed: function (e) {				
+			onClosed: function (e) {
 				envia_foco_al_siguiente_campo_ComboTabla(e.component._options._optionManager._options.tabIndex);
 			},
 			fieldTemplate: function (datos) {
@@ -629,7 +629,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 		//'StrNombre';
 
 		var listaLookup = $('#' + Nombre).dxLookup({
-			tabIndex: index,			
+			tabIndex: index,
 			//*****************************************************************
 			dataSource: DevExpress.data.AspNet.createStore({
 				//key: 'IdSeguridad',
@@ -638,6 +638,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 				loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
 				//loadParams: { select: "[ 'IdSeguridad','" + codigo + "','" + descripcion + "']" },
 				onBeforeSend: function (method, ajaxOptions) {
+					ajaxOptions.data.sort = '[{"selector":' + "'" + descripcion + "'" + ',"desc":false}]'
 					ajaxOptions.headers = {
 						'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
 					};
@@ -661,7 +662,7 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 							if (!event.char) {
 
 								if (event.key == "Enter") {
-									var indexTransaccion = $('#' + Nombre).dxLookup("instance").option().tabIndex;									
+									var indexTransaccion = $('#' + Nombre).dxLookup("instance").option().tabIndex;
 									$('#' + Nombre).dxLookup("instance").close();
 									event.char = false;
 								}

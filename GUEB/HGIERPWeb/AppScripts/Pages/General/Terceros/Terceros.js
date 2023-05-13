@@ -691,8 +691,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		validationRules: [
         {
         	type: "stringLength",
-        	max: 80,
-        	min: 5,
+        	max: 80,        	
         	message: "La dirección no puede ser mayor a los 80 caracteres."
         }]
 	});
@@ -748,8 +747,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
         {
 
         	type: "stringLength",
-        	max: 80,
-        	min: 0,
+        	max: 80,        	
         	message: "El teléfono no puede ser mayor a los 80 caracteres."
         }]
 	});
@@ -1994,8 +1992,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				},
 				{
 					type: "stringLength",
-					max: 80,
-					min: 0,
+					max: 80,					
 					message: "La dirección no puede ser mayor a los 80 caracteres."
 				}]
 			});
@@ -2012,8 +2009,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				validationRules: [
 				{
 					type: "stringLength",
-					max: 80,
-					min: 0,
+					max: 80,					
 					message: "La dirección no puede ser mayor a los 80 caracteres."
 				}]
 			});
@@ -2035,8 +2031,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				},
 				{
 					type: "stringLength",
-					max: 80,
-					min: 0,
+					max: 80,					
 					message: "El teléfono no puede ser mayor a los 80 caracteres."
 				}]
 			});
@@ -2053,8 +2048,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				validationRules: [
 				{
 					type: "stringLength",
-					max: 80,
-					min: 0,
+					max: 80,					
 					message: "El teléfono no puede ser mayor a los 80 caracteres."
 				}]
 			});

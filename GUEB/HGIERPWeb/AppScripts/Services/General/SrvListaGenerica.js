@@ -488,6 +488,7 @@ function CargarListaLookupGen(url, Nombre, titulo, codigo, descripcion, index, N
 			//loadParams: { select: "[ 'IdSeguridad','" + codigo + "','" + descripcion + "']" },
 			loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
 			onBeforeSend: function (method, ajaxOptions) {
+				ajaxOptions.data.sort = '[{"selector":' + "'" + descripcion + "'" + ',"desc":false}]'
 				ajaxOptions.headers = {
 					'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
 				};
