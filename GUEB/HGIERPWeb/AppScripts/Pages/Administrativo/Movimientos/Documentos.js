@@ -3516,67 +3516,67 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			//Actualizar Documento antes de enviar a la DIAN
 			try {
 				SrvDocumentos.RecalcularValores(txt_hgi_Documento_idSeguridad).then(function (data) {
+					if (configuracion_transaccion_documento.tipo_documento > 0) {
 
+						if (url_pdf != "" && url_pdf != undefined && url_pdf != null) {
+							$.ajax({
+								url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo', type: 'POST',
+								data: {
+									id_transaccion: txt_hgi_Documento_Transaccion,
+									doc_idSeguridad: txt_hgi_Documento_idSeguridad,
+									url_archivo: url_pdf,
+									tipo: 0
+								},
+								headers:
+								{
+									'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+								},
+								success: function (datos) {
+									//Abrimos url del archivo
+									window.open(datos);
+								}
+							});
+						} else {
+							SrvDocumentosElectronicos.ObtenerDocumento(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
+
+								//ConsultarDocumento(txt_hgi_Documento_idSeguridad);
+								if (data.Ruta_Plataforma != "No se encontró una configuración para el ambiente y la versión solicitados.") {
+									window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
+								} else {
+									LoadSwalBasic('error', 'Proceso', "Debe configurar un ambiente en la transacción", 'btn btn-danger', 'Aceptar');
+								}
+							});
+
+						}
+						//$('<form method="post" action="http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx" target="TheWindow"> <input type="hidden" name="Documento" value="' + data + '"></form>').appendTo('body').submit().remove();			
+					}
+					else {
+
+						$.ajax({
+							url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+							headers:
+							{
+								'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+							},
+							success: function (datos) {
+
+								OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
+									auth: JSON.stringify(datos),
+									id_seguridad: txt_hgi_Documento_idSeguridad,
+									tipo_documento: configuracion_transaccion_documento.tipo_transaccion,
+									codigo_transaccion: txt_hgi_Documento_Transaccion,
+									numero_documento: txt_hgi_Documento
+								});
+
+
+							}
+						});
+					}
 				});
 			} catch (e) {
 				console.log(" Error en proceso RecalcularValores : ", e);
 			}
-			if (configuracion_transaccion_documento.tipo_documento > 0) {
-
-				if (url_pdf != "" && url_pdf != undefined && url_pdf != null) {
-					$.ajax({
-						url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo', type: 'POST',
-						data: {
-							id_transaccion: txt_hgi_Documento_Transaccion,
-							doc_idSeguridad: txt_hgi_Documento_idSeguridad,
-							url_archivo: url_pdf,
-							tipo: 0
-						},
-						headers:
-						{
-							'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-						},
-						success: function (datos) {
-							//Abrimos url del archivo
-							window.open(datos);
-						}
-					});
-				} else {
-					SrvDocumentosElectronicos.ObtenerDocumento(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
-
-						ConsultarDocumento(txt_hgi_Documento_idSeguridad);
-						if (data.Ruta_Plataforma != "No se encontró una configuración para el ambiente y la versión solicitados.") {
-							window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
-						} else {
-							LoadSwalBasic('error', 'Proceso', "Debe configurar un ambiente en la transacción", 'btn btn-danger', 'Aceptar');
-						}
-					});
-
-				}
-				//$('<form method="post" action="http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx" target="TheWindow"> <input type="hidden" name="Documento" value="' + data + '"></form>').appendTo('body').submit().remove();			
-			}
-			else {
-
-				$.ajax({
-					url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
-					headers:
-					{
-						'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-					},
-					success: function (datos) {
-
-						OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
-							auth: JSON.stringify(datos),
-							id_seguridad: txt_hgi_Documento_idSeguridad,
-							tipo_documento: configuracion_transaccion_documento.tipo_transaccion,
-							codigo_transaccion: txt_hgi_Documento_Transaccion,
-							numero_documento: txt_hgi_Documento
-						});
-
-
-					}
-				});
-			}
+		
 		}
 	});
 
