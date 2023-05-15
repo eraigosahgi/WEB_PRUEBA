@@ -12,13 +12,25 @@ namespace HGICtrlUtilidades.Enumerables.DatosFijos
 		[Description("Pendiente")]
 		Pendiente = 0,
 
-		[Description("Aprobado")]
+		[Description("Acuse de Recibo")]
 		Aprobado = 1,
 
-		[Description("Rechazo")]
+		[Description("Reclamo de la Factura")]
 		Rechazo = 2,
 
-		[Description("Aprobado tácito")]
+		[Description("Aceptación Tácita")]
 		Aprobadotacito = 3,
+
+		[Description("Recibo del Bien y/o prestación serv")]
+		ReciboDelBien = 4,
+		[Description("Aceptación Expresa")]
+		AceptacionE = 5,
+		[Description("Inscripción de la factura electrónica")]
+		InscripcionF = 6,
+		[Description("Endoso en propiedad")]
+		Endoso = 7,
+
 	}
+
+
 }
