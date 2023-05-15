@@ -588,6 +588,11 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 				PageInfo = { templateUrl: "../Pages/Nomina/Movimientos/LiquidacionNom.html", tituloPagina: "Liquidación por empleado", rutaPagina: "Liquidación Empleado" };
 				break;
 
+            // Lista servicios/planes contratatos
+		    case "Suscripcion":
+		        PageInfo = { templateUrl: "../Pages/Suscripcion/Planes.html", tituloPagina: "Mis servicios", rutaPagina: "Mis servicios" };
+		        break;
+
 			default:
 				//window.location.assign("Master.html");
 				break;
@@ -1040,12 +1045,9 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 		//Actualizar 
 		$rootScope.ActualizarParametrosGeneralesConfig();
 
-	} catch (e) {
-
-	}
+	} catch (e) {}
 
 	$scope.ObtenerMisServicios = function (muestra_modal) {
-
 
 		var lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
 
@@ -1055,13 +1057,28 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 			type: 'GET',
 			success: function (resp) {
 
-				if (resp) {
-					console.log(resp);
+			    if (resp) {
+                    // DATOS QUEMADOS PARA PRUEBA, ELIMINAR AL TERMINAR.
+			        console.log(resp);
+			        resp.ProductoCodigo = "1419";
+			        $scope.MisServicios_PlanActual = 'PLAN 24';
+			        $scope.MisServicios_NumDocumentos = '24';
 
-					$scope.ListadodeServicios = resp.LicenciasRegistradas;
+					//$scope.ListadodeServicios = resp.LicenciasRegistradas;
 
-					$scope.MisServicios_FechaVencimiento = resp.FechaVencimiento;
-					$scope.MisServicios_FechaInicio = resp.FechaContrato;
+                    // Opciones formato fecha
+					const opcionesFormatoFecha = { year: 'numeric', month: 'long', day: 'numeric' };
+
+                    // Formatear fecha inicio contrato                    
+					const fechaInicioContrato = new Date(resp.FechaContrato);
+					let fechaIniContrato = fechaInicioContrato.toLocaleDateString('es-co', opcionesFormatoFecha);
+					$scope.MisServicios_FechaInicio = fechaIniContrato;
+
+				    // Formatear fecha vencimiento contrato                    
+					const fechaVencimientoContrato = new Date(resp.FechaVencimiento);
+					let fechaFinContrato = fechaVencimientoContrato.toLocaleDateString('es-co', opcionesFormatoFecha);
+					$scope.MisServicios_FechaVencimiento = fechaFinContrato;
+
 					$scope.MisServicios_Usuarios = resp.LicenciasRegistradas[0].NumeroAccesos;
 					if (muestra_modal) {
 						abrirModal('modal_MisServicios');
@@ -1093,12 +1110,166 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 								break;
 						}
 
-						//$("#btneditarSucripcion").dxButton({
-						//	text: "Editar",
-						//	onClick: function (e) {
+					    // Cargar botón lista de planes en el campo Planes
+						$('#listaPlanes').dxLookup({
+						    //searchExpr: [codigo, descripcion],
+						    searchExpr: ['nombrePlan'],
+						    valueExpr: 'idPlan',
+						    displayExpr: 'nombrePlan',
+						    showPopupTitle: false,
+						    placeholder: "Seleccionar plan",
+						    //value: resp.ProductoCodigo,
+						    useNativeScrolling: true,
+						    cancelButtonText: "Cerrar",
+						    //showClearButton: true,
+						    //clearButtonText: 'Limpiar',
+						    dropDownOptions: {
+						        hideOnOutsideClick: true,
+						        showTitle: true,
+						    },
+						    onValueChanged: function (e) {
+						        console.log("Plan " + e.value + " seleccionado.");
+                                let codigoPlan = e.value;
 
-						//	}
-						//});
+						        // Obtener datos plan actual
+                                let datosPlanActual = planActual(codigoPlan);
+                                console.log(datosPlanActual);
+                                
+						        // Cambiar imagen plan
+						        //$("#imgMisServicios").text("");
+
+						        // Cambiar texto plan
+                                $("#lblplanMisServicios").text(datosPlanActual.nombrePlan);
+
+						        // Cambiar cantidad de usuarios del plan
+                                $("#cantUsuariosPlan").text(datosPlanActual.usuariosPlan.numUsuarios);
+
+						        // Cambiar cantidad de usuarios permitidos del plan
+                                //$("#maxUsuariosPlan").text(datosPlanActual.usuariosPlan.maxPermitido);
+                                $("#maxUsuariosPlan").text(datosPlanActual.usuariosPlan.numUsuarios);
+
+
+
+						        //window["txt_hgi_" + Nombre] = e.value;
+
+						        //if (Nombre_Function != "" && Nombre_Function != undefined) {
+						        //    Nombre_Function();
+						        //}
+
+						        //// Validar si se debe color texto TODOS a la lista
+						        //if (opcionTodos == 'TODOS' && e.value == null) {
+						        //    $('#txt_lista_' + Nombre + ' > div.dx-lookup-field-wrapper > div.dx-lookup-field').text('TODOS');
+						        //    window["txt_hgi_" + Nombre] = '*';
+						        //}
+						    },
+						    items: planesSuscripcion,
+						    value: planesSuscripcion[0],
+						});
+
+						$("#listaPlanes").dxLookup({ value: resp.ProductoCodigo, disabled: true });
+
+						//const tasks = [{ id: 1, text: 'Prepare 2016 Financial' },
+                        //  { id: 2, text: 'Prepare 2016 Marketing Plan' },
+                        //  { id: 3, text: 'Update Personnel Files' }];
+
+                        // Cargar campo Módulos
+						const listaModulos = $('#modulosPlan').dxList({
+						    dataSource: new DevExpress.data.DataSource({
+						        store: new DevExpress.data.ArrayStore({
+						            key: 'AplicacionCodigo',
+						            data: resp.LicenciasRegistradas,
+						        }),
+						    }),
+						    keyExpr: 'AplicacionCodigo',
+						    displayExpr: 'AplicacionDescripcion',
+						    //displayExpr: function(item) {
+						    //    // "item" can be null
+						    //    return item && 'ID: ' + item.id + ', Name: ' + item.name;
+						    //},
+						    disabled: false,
+						    selectAllText: 'Todos',
+						    //height: 400,
+						    showSelectionControls: true,
+						    selectionMode: 'multiple',
+						    onSelectionChanged() {
+						        //$('#selectedItemKeys').text(listWidget.option('selectedItemKeys').join(', '));
+
+						        console.log(listaModulos.option('selectedItemKeys').join(', '));
+						    },
+						    //onOptionChanged: function (e) {
+						    //    console.log("Módulos: ", e.value);
+						    //}
+						}).dxList('instance');
+
+						//$("#modulosPlan").dxList({ value: resp.LicenciasRegistradas, disabled: true });
+						$("#modulosPlan").dxList({ selectedItemKeys: resp.LicenciasRegistradas[0].AplicacionCodigo });
+
+					    // Función para obtener los datos del plan actual seleccionado 
+						function planActual(codigoPlan) {
+						    let datosPlanActual = planesSuscripcion.find(plan => {
+						        if (plan.idPlan === codigoPlan) {
+						            return true;
+						        }
+
+						        //return false;
+						    });
+
+						    //console.log(datosPlanActual);
+						    return datosPlanActual;
+						}
+						
+					    // Cargar botón Cambiar plan
+						$("#btnCambiarPlan").dxButton({
+						    text: "Cambiar plan",
+						    onClick: function (e) {
+						        console.log("Actualizar plan...");
+
+                                // Tachar fecha contrato
+						        $("#modal_MisServicios #fechaContrato span").css("text-decoration", "line-through");
+
+						        // Cambiar texto Header modal por Detalles de tu nuevo plan
+						        $("h5.modal-title").text("Detalles del nuevo plan");
+
+						        // Habilitar edición campos
+						        $("#listaPlanes").dxLookup({ disabled: false });
+
+						        // Mostrar resumen plan
+
+						        // Add botón Ver más detalles del plan
+
+						        //// Cerrar modal Mis servicios
+						        //cerrarModal('modal_MisServicios');
+
+						        //// Abrir pestaña Mis servicios
+						        //$rootScope.ListaTabsMenu('2310524', 'Mis servicios', 'Suscripcion', false);
+
+						        //if (!$scope.$$phase) {
+						        //    $scope.$apply();
+						        //}
+						    }
+						});
+
+					    // Cargar botón Renovar plan
+						$("#btnRenovarPlan").dxButton({
+						    text: "Renovar plan",
+						    stylingMode: 'contained',
+						    type: 'default',
+						    onClick: function (e) {
+						        console.log("Renovar plan...");
+
+						        // Obtener datos plan
+						        console.log("Obtener datos plan...");
+						        const codigoPlan = $("#listaPlanes").dxLookup("instance").option('value');
+						        let datosPlanComprar = planActual(codigoPlan);
+						        console.log("Plan a comprar: ", datosPlanComprar);
+
+						        // Enviar datos al servicio de pagos
+						        console.log("Enviar datos servicio pago...");
+
+						        // Notificar y actualizar modal Mis Servicios con los datos del nuevo plan adquirido
+						        console.log("Notificar plan actualizado/comprado...");
+						    }
+						});
 					}
 
 				}
