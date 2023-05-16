@@ -665,7 +665,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 		onClick: function (e) {
 			var result = e.validationGroup.validate();
 			if (result.isValid) {
-				GuardarEncabezado();
+				GuardarEncabezadoPago();
 			} else {
 				abrirModal("modal_Documento_validacion");
 			}
@@ -1163,12 +1163,12 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
 
 	//Guarda Encabezado del documento
-	GuardarEncabezado = function () {
+	GuardarEncabezadoPago = function () {
 
 
-		if (documento_maneja_consecutivo == false) {
+		/*if (documento_maneja_consecutivo == false) {
 			txt_hgi_Documento = $("#txtDocumento").val();
-		}
+		}*/
 
 		var ObjDocumento = ({
 			IdSeguridad: txt_hgi_Documento_pago_idSeguridad,
