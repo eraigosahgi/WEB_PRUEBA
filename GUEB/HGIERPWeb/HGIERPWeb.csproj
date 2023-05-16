@@ -285,6 +285,7 @@
     <Content Include="AppScripts\Pages\Nomina\Novedades\NovedadesConceptos.js" />
     <Content Include="AppScripts\Pages\Nomina\Procesos\LiquidarPeriodo.js" />
     <Content Include="AppScripts\Pages\PagosElectronicos\PagoExterno.js" />
+    <Content Include="AppScripts\Pages\Suscripcion\Planes.js" />
     <Content Include="AppScripts\Pages\Utilitarios\Hgi\Registro.js" />
     <Content Include="AppScripts\Services\Administracion\SrvFormatosNet.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\Herramientas\SrvTomaFisica.js" />
@@ -3576,7 +3577,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:5338/</IISUrl>
+          <IISUrl>http://localhost:53326/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
