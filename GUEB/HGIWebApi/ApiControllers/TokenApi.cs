@@ -183,7 +183,7 @@ namespace HGIWebApi.ApiControllers
 				//}
 				//************************
 
-				AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);
+				 AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
 
 			}

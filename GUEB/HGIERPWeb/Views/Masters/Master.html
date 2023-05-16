@@ -290,10 +290,9 @@
 	<!-- /Documentación -->
 	<script src="../../AppScripts/Pages/Documentacion/Documentacion.js?vjs20230425"></script>
 
-    <!-- Suscripción -->
-    <script src="../../AppScripts/Pages/Suscripcion/PLanes.js?vjs20230425"></script>
-    <!--/ Suscripción -->
-
+	<!-- Suscripción -->
+	<script src="../../AppScripts/Pages/Suscripcion/PLanes.js?vjs20230425"></script>
+	<!--/ Suscripción -->
 	<!--<script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>-->
 	<script src="../../../assets/js/bootstrap.min.js"></script>
 
@@ -346,54 +345,60 @@
 			margin-left: 5px;
 		}
 
-        /* Modal Mis Servicios */
-        #modal_MisServicios .modal-header {
-            background-color: #FF5100 !important;
-            padding: 15px 1.25rem;
-        }
-        #modal_MisServicios img#imgMisServicios {
-            width: 100%;
-            height: auto;
-        }
-        #modal_MisServicios #fechaContrato .dx-field-label{
-            color: #333;
-            font-size: 13px;
-            font-family: 'Roboto';
-            width: 100% !important;
-            padding: 0;
-        }
-        #modal_MisServicios #fechaContrato span{
-            font-weight: bold;
-        }
-        
-        #modal_MisServicios #lblplanMisServicios {
-            padding-top: 20px;
-            font-weight: bold;
-            color: #FF5100;
-        }
-        #modal_MisServicios .valorPropiedadPlan span {
-            font-weight: bold;
-        }
-        /*#modal_MisServicios #btnRenovarPlan, #btnCambiarPlan {
-            background-color: #FF5100;
-            color: #fff;
-            border: 0;
-            font-size: 13px;
-            font-family: 'Roboto';
-        }
-        #modal_MisServicios #btnRenovarPlan:hover, #btnCambiarPlan:hover {
-            background-color: #e14700;
-        }*/
-        #btnCambiarPlan {
-            border-color: #e35100;
-        }
-        #btnCambiarPlan:hover {
-            background-color: #e35100;
-            color: #fff;
-        }
-        #btnRenovarPlan:hover {
-            background-color: #c53f00 !important;
-        }
+		/* Modal Mis Servicios */
+		#modal_MisServicios .modal-header {
+			background-color: #FF5100 !important;
+			padding: 15px 1.25rem;
+		}
+
+		#modal_MisServicios img#imgMisServicios {
+			width: 100%;
+			height: auto;
+		}
+
+		#modal_MisServicios #fechaContrato .dx-field-label {
+			color: #333;
+			font-size: 13px;
+			font-family: 'Roboto';
+			width: 100% !important;
+			padding: 0;
+		}
+
+		#modal_MisServicios #fechaContrato span {
+			font-weight: bold;
+		}
+
+		#modal_MisServicios #lblplanMisServicios {
+			padding-top: 20px;
+			font-weight: bold;
+			color: #FF5100;
+		}
+
+		#modal_MisServicios .valorPropiedadPlan span {
+			font-weight: bold;
+		}
+		/*#modal_MisServicios #btnRenovarPlan, #btnCambiarPlan {
+			background-color: #FF5100;
+			color: #fff;
+			border: 0;
+			font-size: 13px;
+			font-family: 'Roboto';
+		}
+		#modal_MisServicios #btnRenovarPlan:hover, #btnCambiarPlan:hover {
+			background-color: #e14700;
+		}*/
+		#btnCambiarPlan {
+			border-color: #e35100;
+		}
+
+			#btnCambiarPlan:hover {
+				background-color: #e35100;
+				color: #fff;
+			}
+
+		#btnRenovarPlan:hover {
+			background-color: #c53f00 !important;
+		}
 	</style>
 
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-8Q9FGDP5NN"></script>
@@ -494,7 +499,7 @@
 					<a class="badge badge-pill mr-md-auto" style="cursor:pointer; margin-top:30%" title="Acerca de..." onclick="abrirModal('modal_InfoAplicacion');">
 						<i class="icon-info22"></i>
 					</a>
-				</li>				
+				</li>
 			</ul>
 		</div>
 	</div>
@@ -687,153 +692,179 @@
 			</div>
 		</div>
 	</div>
-    <!--/Modal Info. Aplicación-->
+	<!--/Modal Info. Aplicación-->
+	<!-- Modal Suscripción -->
+	<div id="modal_MisServicios" class="modal fade">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header bg-warning-600">
+					<h5 class="modal-title">Detalles de tu plan actual</h5>
+					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_MisServicios');">×</button>
+				</div>
 
-    <!-- Modal Suscripción -->
-    <div id="modal_MisServicios" class="modal fade">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header bg-warning-600">
-                    <h5 class="modal-title">Detalles de tu plan actual</h5>
-                    <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_MisServicios');">×</button>
-                </div>
+				<div class="modal-body">
 
-                <div class="modal-body">
+					<div class="row">
+						<div class="col-md-3">
+							<img id="imgMisServicios" src="" class="img-responsive" />
+						</div>
 
-                    <div class="row">
-                        <div class="col-md-3">
-                            <img id="imgMisServicios" src="" class="img-responsive" />
-                        </div>
+						<div class="col-md-2"><p id="lblplanMisServicios"></p></div>
 
-                        <div class="col-md-2"><p id="lblplanMisServicios"></p></div>
+						<div id="fechaContrato" class="col-md-7" style="text-align: right;">
+							<div class="dx-field">
+								<div class="dx-field-label">Comprado el <span>{{MisServicios_FechaInicio | date:'yyyy-MM-dd'}}</span></div>
+							</div>
 
-                        <div id="fechaContrato" class="col-md-7" style="text-align: right;">
-                            <div class="dx-field">
-                                <div class="dx-field-label">Comprado el <span>{{MisServicios_FechaInicio | date:'yyyy-MM-dd'}}</span></div>
-                            </div>
+							<div class="dx-field">
+								<div class="dx-field-label">
+									Vence el <span>
+										{{MisServicios_FechaVencimiento | date:'yyyy-MM-dd'}}</
+										span>
+								</div>
+								</d
+								iv</span>
+							</div>
+							</
+							iv
+						</div>
 
-                            <div class="dx-field">
-                                <div class="dx-field-label">Vence el <span>{{MisServicios_FechaVencimiento | date:'yyyy-MM-dd'}}</span></div>
-                            </div>
+						<!--<table>
+							<tr>
+								<td>Fecha de inicio: </td>
+								<td style="font-weight: bold;">{{MisServicios_FechaInicio | date:'yyyy-MM-dd'}}</td>
+							</tr>
 
-                            <!--<table>
-                                <tr>
-                                    <td>Fecha de inicio: </td>
-                                    <td style="font-weight: bold;">{{MisServicios_FechaInicio | date:'yyyy-MM-dd'}}</td>
-                                </tr>
+							<tr>
+								<td>Fecha Vencimiento: </td>
+								<td style="font-weight: bold;">{{MisServicios_FechaVencimiento | date:'yyyy-MM-dd'}}</td>
+							</tr>
+						</table>-->
+					</div>
+				</div>
 
-                                <tr>
-                                    <td>Fecha Vencimiento: </td>
-                                    <td style="font-weight: bold;">{{MisServicios_FechaVencimiento | date:'yyyy-MM-dd'}}</td>
-                                </tr>
-                            </table>-->
-                        </div>
-                    </div>
+				<div class="row">
+					<div class="col-md-12" id="pnlPlanesLabel" style="display:none">
+						<div class="dx-field">
+							<div class="dx-field-label">Planes: </div>
+							<div class="dx-field-value">
+								<div id="listaPlanes"></div>
+							</div>
+						</div>
+					</div>
 
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="dx-field">
-                                <div class="dx-field-label">Planes: </div>
-                                <div class="dx-field-value">
-                                    <div id="listaPlanes"></div>
-                                </div>
-                            </div>
-                        </div>
+					<div class="col-md-12">
+						<div class="dx-field">
+							<div class="dx-field-label">Módulos: </div>
+							<div class="dx-field-value">
+								<div id="pnlModulosLabel">
+									<div data-ng-repeat="item in ListadodeServicios" style="margin-bottom:5px;">
+										<div style="font-weight: 500;">{{item.AplicacionDescripcion}}</div>
+									</div>
+								</div>
+								<div id="modulosPlan" style="min-height: auto; display:none"></div>
+							</div>
+						</div>
+					</div>
 
-                        <div class="col-md-12">
-                            <div class="dx-field">
-                                <div class="dx-field-label">Módulos: </div>
-                                <div class="dx-field-value">
-                                    <!--<div data-ng-repeat="item in ListadodeServicios">
-                                        <div style="font-weight: 500;">{{item.AplicacionDescripcion}}</div>
-                                    </div>-->
-                                    <div id="modulosPlan" style="min-height: auto;"></div>
-                                </div>
-                            </div>
-                        </div>
+					<div class="col-md-12">
+						<div class="dx-field">
+							<div class="dx-field-label">Usuarios: </div>
+							<div class="dx-field-value">
+								<div id="pnlUsuariosLabel">
+									<div class="valorPropiedadPlan"><span>{{MisServicios_Usuarios}}</span></div>
+								</div>
+								<div id="cantUsuariosPlan" style="display:none">
+								</div>
+							</div>
+						</div>
 
-                        <div class="col-md-12">
-                            <div class="dx-field">
-                                <div class="dx-field-label">Usuarios: </div>
-                                <div class="dx-field-value">
-                                    <div class="valorPropiedadPlan"><span>{{MisServicios_Usuarios}}</span></div>
-                                    <!--<div class="valorPropiedadPlan"><span id="cantUsuariosPlan">1</span> de <span id="maxUsuariosPlan">1</span></div>-->
-                                </div>
-                            </div>
-                        </div>
 
-                        <div class="col-md-12">
-                            <div class="dx-field">
-                                <div class="dx-field-label">Documentos: </div>
-                                <div class="dx-field-value">
-                                    <div class="valorPropiedadPlan"><span>{{MisServicios_NumDocumentos}}</span></div>
-                                    <!--<div class="valorPropiedadPlan"><span>{{MisServicios_NumDocumentos}}</span> de {{MisServicios_NumDocumentos}}</div>-->
-                                </div>
-                            </div>
-                        </div>
+						<div class="dx-field">
+							<div class="dx-field-label">Documentos: </div>
+							<div class="dx-field-value" style="margin-top:5px;">
 
-                        <div class="col-md-12" style="margin-top: 15px; text-align: right;">
-                            <div id="btnCambiarPlan"></div>
-                            <div id="btnRenovarPlan"></div>
-                        </div>
-                    </div>
+								<div class="valorPropiedadPlan"><span id="lblcantidadDocumentos">{{MisServicios_NumDocumentos}}</span></div>
+								<!--<div class="valorPropiedadPlan"><span>{{MisServicios_NumDocumentos}}</span> de {{MisServicios_NumDocumentos}}</div>-->
+							</div>
+						</div>
+						
+						<div class="dx-field">
+							<div class="dx-field-label">Total: </div>
+							<div class="dx-field-value" style="margin-top:5px;">
 
-                    <!-- Resumen costo plan -->
-                    <div class="dropdown-menu dropdown-content" id="DivSaldos">
-                        <div class="dropdown-content-heading">
-                            <asp:Label>Saldo de Documentos</asp:Label>
-                        </div>
+								<div class="valorPropiedadPlan"><span id="lblTotalPLanaPagar">0</span></div>
+								
+							</div>
+						</div>
 
-                        <ul class="media-list dropdown-content-body width-400">
-                            <li class="media">
-                                <div class="media-body">
-                                    <div id="divDatosPlan">
-                                        <div class="col-md-12">
-                                            <div class="col-md-12" style="width: 50px;">
-                                                <div id="Div1">
-                                                    <div class="bullet Hgi_plan"></div>
-                                                </div>
-                                            </div>
+						</div>
 
-                                            <label id="lblPlanpostpago"></label>
 
-                                            <div class="col-md-1" style="margin-top: 5px; left: 27%;">
-                                                <label style="color: white;" id="lblPorcentaje">0%</label>
-                                            </div>
-                                        </div>
+						
 
-                                        <div class="col-md-12">
-                                            <div class="col-md-4">
-                                                <label id="lblComprados"></label>
-                                            </div>
 
-                                            <div class="col-md-4">
-                                                <label id="lblProcesados"></label>
-                                            </div>
+						<div class="col-md-12" style="margin-top: 15px; text-align: right;">
+							<div id="btnCambiarPlan"></div>
+							<div id="btnRenovarPlan"></div>
+						</div>
+					</div>
 
-                                            <div class="col-md-4">
-                                                <label id="lblDisponibles"></label>
-                                            </div>
-                                        </div>
-                                        <br />
-                                    </div>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                    <!--/ Resumen costo plan -->
+					<!-- Resumen costo plan -->
+					<div class="dropdown-menu dropdown-content" id="DivSaldos">
+						<div class="dropdown-content-heading">
+							<asp:Label>Saldo de Documentos</asp:Label>
+						</div>
 
-                    <!--<div id="div_copyright">
-                        <span class="navbar-text text-center">
-                            Copyright © 2020 Happgi {{VersionAplicativo}} by <a href="http://www.hgi.com.co" target="_blank">HGI S.A.S.</a><br /> Todos los derechos reservados.
-                        </span>
-                    </div>-->
+						<ul class="media-list dropdown-content-body width-400">
+							<li class="media">
+								<div class="media-body">
+									<div id="divDatosPlan">
+										<div class="col-md-12">
+											<div class="col-md-12" style="width: 50px;">
+												<div id="Div1">
+													<div class="bullet Hgi_plan"></div>
+												</div>
+											</div>
 
-                </div>
-            </div>
-        </div>
-    </div>
-    <!--/ Modal Suscripción -->
+											<label id="lblPlanpostpago"></label>
+
+											<div class="col-md-1" style="margin-top: 5px; left: 27%;">
+												<label style="color: white;" id="lblPorcentaje">0%</label>
+											</div>
+										</div>
+
+										<div class="col-md-12">
+											<div class="col-md-4">
+												<label id="lblComprados"></label>
+											</div>
+
+											<div class="col-md-4">
+												<label id="lblProcesados"></label>
+											</div>
+
+											<div class="col-md-4">
+												<label id="lblDisponibles"></label>
+											</div>
+										</div>
+										<br />
+									</div>
+								</div>
+							</li>
+						</ul>
+					</div>
+					<!--/ Resumen costo plan -->
+					<!--<div id="div_copyright">
+						<span class="navbar-text text-center">
+							Copyright © 2020 Happgi {{VersionAplicativo}} by <a href="http://www.hgi.com.co" target="_blank">HGI S.A.S.</a><br /> Todos los derechos reservados.
+						</span>
+					</div>-->
+
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--/ Modal Suscripción -->
 
 	<div class="modal" id="ModalValidaciones">
 		<div class="modal-dialog">
@@ -892,7 +923,7 @@
 		<div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg" role="document">
 			<div class="modal-content">
 				<div class="modal-header bg-warning-600" style="background-color:#e35100 !important">
-					<div >
+					<div>
 						<i id="lblIconoAyuda" class="font-size-icon icon-list3"></i>
 					</div>
 					<div class="col-md-8">
@@ -903,9 +934,9 @@
 					</div>
 				</div>
 
-				<div >
-					
-					<embed id="lblTextoAyuda" src="https://www.happgi.com/" width="100%" height="500" frameborder="0" style="border:0" allowfullscreen/>
+				<div>
+
+					<embed id="lblTextoAyuda" src="https://www.happgi.com/" width="100%" height="500" frameborder="0" style="border:0" allowfullscreen />
 					<!--<div id="lblTextoAyuda">-->
 					<!-- <img src="../../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 60%; height: 60%; margin-left: 15%; margin-right: 15%;" />
 					<span class="d-block" style="margin-top: 5%;"><font style="vertical-align: inherit;"><p style="vertical-align: inherit;" id="lblTextoAyuda"></p></font></span>  -->
