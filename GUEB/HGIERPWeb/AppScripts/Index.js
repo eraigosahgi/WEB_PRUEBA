@@ -1062,10 +1062,10 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 
 				if (resp) {
 					// DATOS QUEMADOS PARA PRUEBA, ELIMINAR AL TERMINAR.
-					console.log(resp);
-					resp.ProductoCodigo = "1419";
-					$scope.MisServicios_PlanActual = 'PLAN 24';
-					$scope.MisServicios_NumDocumentos = '24';
+					//console.log(resp);
+					//resp.ProductoCodigo = "1419";
+					//$scope.MisServicios_PlanActual = 'PLAN 24';
+					//$scope.MisServicios_NumDocumentos = '24';
 
 					$scope.ListadodeServicios = resp.LicenciasRegistradas;
 
