@@ -1052,7 +1052,7 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 
 		var lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
 
-		lista_empresas[0].StrNit = 647197;
+		//lista_empresas[0].StrNit = 647197;
 
 		// Obtener iten menú por medio del ID
 		$.ajax({
