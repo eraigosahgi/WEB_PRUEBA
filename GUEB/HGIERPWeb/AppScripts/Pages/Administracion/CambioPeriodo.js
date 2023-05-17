@@ -84,21 +84,21 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 	}
 
 	var url = (sessionStorage.getItem("AplicacionCodigo") == "25") ? '/api/CalendarioNom/ObtenerLista?valida_permiso=false' : '/api/CalendarioAdmin/ObtenerLista?valida_permiso=false';
-    // Año
+	// Año
 	CargarListaLookup(url, "TxtCambioPeriodo_Anyo", "Año", "key", "key", 2310524000);
 	$("#TxtCambioPeriodo_Anyo").dxLookup({
-	    tabIndex: 2310524000,
-	    dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
+		tabIndex: 2310524000,
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		itemTemplate: function (datos) {
 			try {
 				return datos.key;
 			} catch (e) { }
 		},
 		onValueChanged: function (e) {
-			txt_hgi_Anyo = e.value;$scope.TeclaEnterAnyoCtrl(txt_hgi_Anyo);			
+			txt_hgi_Anyo = e.value; $scope.TeclaEnterAnyoCtrl(txt_hgi_Anyo);
 		}, onClosed: function (e) {
 			var indexT = $("#TxtCambioPeriodo_Anyo").dxLookup("instance").option().tabIndex;
 			envia_foco_al_siguiente_campo(indexT);
@@ -111,20 +111,20 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		}]
 	});
 
-    // Periodo
+	// Periodo
 	$("#TxtCambioPeriodo_Periodo").dxLookup({
-	    tabIndex: 2310524001,
-	    dropDownOptions: {
-	        hideOnOutsideClick: true,
-	        showTitle: true,
-	    },
+		tabIndex: 2310524001,
+		dropDownOptions: {
+			hideOnOutsideClick: true,
+			showTitle: true,
+		},
 		itemTemplate: function (datos) {
 			try {
 				return datos["IntPeriodo"];
 			} catch (e) { }
 		},
 		onValueChanged: function (e) {
-			txt_hgi_Periodo = e.value;			
+			txt_hgi_Periodo = e.value;
 		},
 		onClosed: function (e) {
 			var indexT = $("#TxtCambioPeriodo_Periodo").dxLookup("instance").option().tabIndex;
@@ -138,7 +138,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		}]
 	});
 
-    // Empresa
+	// Empresa
 	SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'Empresa',
 		urlapi: '/api/Empresas/ConsultarNew?valida_permiso=false',
@@ -157,7 +157,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		}, 1000);
 	});
 
-    // Modo
+	// Modo
 	SrvListaGenerica.ObtenerFiltro({
 		Nombre: 'Modo',
 		urlapi: '/api/DatosFijos/ConsultarModoConNew/',
@@ -173,7 +173,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		$scope.TxtCambioPeriodo_ModoCon = Datos;
 	});
 
-    // Valor letras
+	// Valor letras
 	$("#TxtCambioPeriodo_ValorLetras").dxTextBox({
 		tabIndex: 2310524004,
 		name: "controlValorLetras",
@@ -225,7 +225,7 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 								showCancelButton: false,
 							}).then(function (result) {
 								if (result.value) {
-									Actualizar_Periodo_Master_Page(txt_hgi_Periodo, txt_hgi_Anyo, Datos_Estado, txt_hgi_Modo);									
+									Actualizar_Periodo_Master_Page(txt_hgi_Periodo, txt_hgi_Anyo, Datos_Estado, txt_hgi_Modo);
 								}
 							});
 						}
@@ -258,7 +258,30 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 		text: "Cancelar",
 		type: "normal",
 		onClick: function (e) {
-			$rootScope.ListaTabsMenu('2310524', 'Cambio Periodo', 'CambioPeriodo', true);
+
+			var cod_app = sessionStorage.getItem("AplicacionCodigo"), codigo_permiso = "2310531";
+
+			if (cod_app == null) {
+				var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+				cod_app = datos_usuario[0].Aplicacion;
+			}
+
+			switch (cod_app) {
+				case "23":
+					//Administración
+					codigo_permiso = "2310531";
+					break;
+				case "24":
+					//Contabilidad
+					codigo_permiso = "2420531";
+					break;
+				case "25":
+					//Nómina
+					codigo_permiso = "2530531";
+					break;
+			}
+
+			$rootScope.ListaTabsMenu(codigo_permiso, 'Cambio Periodo', 'CambioPeriodo', true);
 		}
 	});
 
