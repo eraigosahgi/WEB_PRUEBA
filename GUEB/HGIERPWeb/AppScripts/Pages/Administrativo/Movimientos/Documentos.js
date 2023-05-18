@@ -1306,7 +1306,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$("#txtDocumento_Referencia").dxNumberBox({
 		value: 0,
 		tabIndex: 8,
-		accessKey: "txtDocumento_Referencia",
+		accessKey: "txtDocumento_Referencia",		
 		inputAttr: {
 			style: "text-align:right;",
 		}
@@ -1325,9 +1325,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			message: "Debe Indicar el documento Referencia"
 		}, {
 			type: "stringLength",
-			max: 255,
+			max: 10,
 			min: 0,
-			message: "Documento referencia invalido"
+			message: "Documento referencia no puede ser mayo a 10 digitos"
 		}, {
 			type: "range",
 			min: 0,
@@ -3910,7 +3910,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				});
 			}
 
-			$("#BtnEliminarDocumento").dxButton({visible: true});
+			$("#BtnEliminarDocumento").dxButton({ visible: true });
 
 			$("#txtDocumento").val(data.IntDocumento);
 			try {
@@ -6514,7 +6514,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					$("#tabs_documento_Anexos").removeClass("active");
 					$("#tabs_documento_content_Anexos").removeClass("active");
 
-					// Ocultar tab Anexos
+					// Ocultar tab Anexos					
 					$("#tabs_documento_Anexos").css("display", "none");
 
 					// Limpiar dataGrid anexos
