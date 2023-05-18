@@ -33,7 +33,8 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="ConexionDatosHGInet">
+    <Reference Include="ConexionDatosHGInet, Version=2023.2.1.3, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\ConexionDatosHGInet.dll</HintPath>
     </Reference>
     <Reference Include="DevExpress.Printing.v18.2.Core, Version=18.2.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
@@ -53,16 +54,16 @@
       <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="FworkHgi, Version=2022.3.2.0, Culture=neutral, processorArchitecture=x86">
+    <Reference Include="FworkHgi, Version=2023.2.1.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\HGInetERP\Rama V2023.1\HGInetFramework\bin\Debug\FworkHgi.dll</HintPath>
+      <HintPath>..\Documentacion\Librerias\FworkHgi.dll</HintPath>
     </Reference>
     <Reference Include="HgiCrmPuntos">
       <HintPath>..\Documentacion\Librerias\HgiCrmPuntos.dll</HintPath>
     </Reference>
     <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\HGInetERP\RamaMigracion\HGIErp\bin\Debug\HGIErp.dll</HintPath>
+      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
     </Reference>
     <Reference Include="HGIFe, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
@@ -86,7 +87,7 @@
     </Reference>
     <Reference Include="HGInetFormularios, Version=0.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\HGInetERP\Rama V2023.1\HGInetFormularios\bin\Debug\HGInetFormularios.dll</HintPath>
+      <HintPath>..\Documentacion\Librerias\HGInetFormularios.dll</HintPath>
     </Reference>
     <Reference Include="HgiNetNomina, Version=2022.2.1.1, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>

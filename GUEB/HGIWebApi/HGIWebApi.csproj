@@ -44,7 +44,7 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="ConexionDatosHGInet, Version=2023.1.1.1, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="ConexionDatosHGInet, Version=2023.2.1.3, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\ConexionDatosHGInet.dll</HintPath>
     </Reference>
@@ -83,16 +83,16 @@
       <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="FworkHgi, Version=2023.1.1.7, Culture=neutral, processorArchitecture=x86">
+    <Reference Include="FworkHgi, Version=2023.2.1.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\HGInetERP\Rama V2023.1\HGInetFramework\bin\Debug\FworkHgi.dll</HintPath>
+      <HintPath>..\Documentacion\Librerias\FworkHgi.dll</HintPath>
     </Reference>
     <Reference Include="HgiCrmPuntos">
       <HintPath>..\Documentacion\Librerias\HgiCrmPuntos.dll</HintPath>
     </Reference>
     <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\HGInetERP\Codigo\HGIErp\bin\Debug\HGIErp.dll</HintPath>
+      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
     </Reference>
     <Reference Include="HGIFe, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
@@ -116,7 +116,7 @@
     </Reference>
     <Reference Include="HGInetFormularios, Version=0.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\HGInetERP\Codigo\HGInetFormularios\bin\Debug\HGInetFormularios.dll</HintPath>
+      <HintPath>..\Documentacion\Librerias\HGInetFormularios.dll</HintPath>
     </Reference>
     <Reference Include="HgiNetNomina, Version=2022.3.2.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
@@ -663,7 +663,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:51126/</IISUrl>
+          <IISUrl>http://localhost:60000/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

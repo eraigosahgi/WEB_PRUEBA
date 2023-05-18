@@ -753,6 +753,8 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 $("#gridEmpleados").dxDataGrid("instance").refresh();
                 $("#gridEmpleados").dxDataGrid("instance").focus();
 
+                Proceso = "Editar";
+
                 //EmpleadosIrAConsulta();
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 

@@ -3452,6 +3452,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		icon: "close",
 		text: "Eliminar",
 		type: "danger",
+		visible: false,
 		validationGroup: ValidarGestionDocumento,
 		onClick: function (e) {
 			var result = e.validationGroup.validate();
@@ -3576,7 +3577,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			} catch (e) {
 				console.log(" Error en proceso RecalcularValores : ", e);
 			}
-		
+
 		}
 	});
 
@@ -3909,6 +3910,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				});
 			}
 
+			$("#BtnEliminarDocumento").dxButton({visible: true});
 
 			$("#txtDocumento").val(data.IntDocumento);
 			try {
@@ -4112,6 +4114,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 
 		$("#BtnImprimirDocumento").dxButton({ visible: data.Permiso.Imprimir });
+
+		$("#BtnEliminarDocumento").dxButton({ visible: true });
 
 		//// Validar estado opción Impresión en Lote para de-habilitar botón en consecuencia
 		//$("#BtnImprimirDocumentoLote").dxButton({
@@ -5131,6 +5135,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$("#BtnGuardarDocumento").dxButton({ disabled: false });
 		//$("#BtnImprimirDocumentoLote").dxButton({ visible: false }); // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
 		$("#BtnImprimirDocumento").dxButton({ visible: false });
+		$("#BtnEliminarDocumento").dxButton({ visible: false });
 		$("#BtnDian").dxDropDownButton({ visible: false });
 		$("#BtnPago").dxButton({ visible: false });
 		$("#BtnAjuste").dxButton({ visible: false });
