@@ -279,8 +279,7 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.IntCuotas = 1;
 				objeto.IntIntervaloCuotas = 1;
 				objeto.IntCaja = "1";
-
-
+				objeto.IntDependenciaAux = "0";
 
 				//Validaciones
 				//**Periodo
