@@ -36,6 +36,28 @@ namespace HGICtrlGeneral.Usuarios
 				//Obtengo los datos de la tabla para crear el Menu            
 				var DatosMenu = _opiones.ConsultarPorUsuario(Usuario);
 
+
+				if (authentication.Empresa_Identificacion.Equals("900802574") && authentication.App_Codigo == 23)
+				{
+					HGICtrlUtilidades.Objetos.PermisoUsuario item_registro = new HGICtrlUtilidades.Objetos.PermisoUsuario();
+					item_registro.Aplicacion = "23";
+					item_registro.Opcion = "231069";
+					item_registro.OpcionPadre = "23106";
+					item_registro.Descripcion = "Hgi";
+					item_registro.StrClaseCss = "icon-primitive-dot";
+					item_registro.StrUrl = "";
+					DatosMenu.Add(item_registro);
+
+					item_registro = new HGICtrlUtilidades.Objetos.PermisoUsuario();
+					item_registro.Aplicacion = "23";
+					item_registro.Opcion = "2310691";
+					item_registro.OpcionPadre = "231069";
+					item_registro.Descripcion = "Registro";
+					item_registro.StrClaseCss = "icon-display";
+					item_registro.StrUrl = "Registro";
+					DatosMenu.Add(item_registro);
+				}
+
 				//objeto_ayuda
 				#region Ayuda
 				try
@@ -73,7 +95,7 @@ namespace HGICtrlGeneral.Usuarios
 					{
 						reader2.Close();
 					}
-					 
+
 
 				}
 				catch (Exception ex)
