@@ -1254,6 +1254,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 		window["Set_DocumentosPago_Detalle_Concepto_" + index](configuracion_recibo_documento_pago.concepto_pago);
 		var naturaleza = (configuracion_recibo_documento_pago.pagos_tipo_pago) ? "1" : "2";
 		window["Set_DocumentosPago_Detalle_Naturaleza_" + index](naturaleza);
+		$('#txtdocumento_detalle_pago_' + index).dxNumberBox({ value: 0 });
 		setTimeout(function () {
 			$("#txtdocumento_detalle_pago_cursor_" + index).focus();
 		}, 1000);
@@ -1424,7 +1425,6 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
 
 						$("#txt_filtro_DocumentosPago_Detalle_Transaccion_" + index).change(function (data) {
-							console.log('Si cambio');
 							options.value = $(this).val();
 							options.data.Tr = $(this).val();
 							documento_detalle_pago_pendiente_Por_Actualizar(index);
@@ -1876,18 +1876,22 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
 								if (datos_concepto.SaldoCartera == 1) {
 
-									SrvDocumentos.ObtenerPorDocumento(options.data.Tr, options.data.Doc).then(function (doc_cartera) {
+									if (detalle.Doc != null || detalle.Doc != "") {
+										$("#txtdocumento_detalle_pago_cursor_" + indice).focus();
+									} else {
 
-										if (data.value > doc_cartera.IntTotal) {
-											$('#txtdocumento_detalle_pago_Valor_cursor_' + indice).focus();
-											$("#txtdocumento_detalle_pago_Boton_" + (options.row.rowIndex + 1)).hide();
-											LoadSwalBasic('error', 'Proceso', 'El valor a pagar es superior al saldo en cartera.', 'btn btn-danger', 'Aceptar');
-										} else {
-											detalle.Valor = data.value;
-											documento_detalle_pago_pendiente_Por_Actualizar(options.row.rowIndex + 1);
-										}
-									});
+										SrvDocumentos.ObtenerPorDocumento(options.data.Tr, options.data.Doc).then(function (doc_cartera) {
 
+											if (data.value > doc_cartera.IntTotal) {
+												$('#txtdocumento_detalle_pago_Valor_cursor_' + indice).focus();
+												$("#txtdocumento_detalle_pago_Boton_" + (options.row.rowIndex + 1)).hide();
+												LoadSwalBasic('error', 'Proceso', 'El valor a pagar es superior al saldo en cartera.', 'btn btn-danger', 'Aceptar');
+											} else {
+												detalle.Valor = data.value;
+												documento_detalle_pago_pendiente_Por_Actualizar(options.row.rowIndex + 1);
+											}
+										});
+									}
 								} else {
 									detalle.Valor = data.value;
 									documento_detalle_pago_pendiente_Por_Actualizar(options.row.rowIndex + 1);
