@@ -2,6 +2,7 @@
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.IO;
@@ -180,33 +181,58 @@ namespace HGIAdminIIS.Controllers
 		}
 
 		[AllowAnonymous]
-		[HttpGet]
+		[HttpPost]
 		[Route("api/CrearAplicacionWeb")]
-		public HttpResponseMessage CrearAplicacionWeb(string web_site, string tercero)
+		public HttpResponseMessage CrearAplicacionWeb(string tercero, string clave)
 		{
 
-			var datos = CrearAplicacion(web_site, tercero);
+			if (clave == "lopicoco89")
+			{
+				var datos = CrearAplicacion(tercero);
 
-			return Request.CreateResponse(HttpStatusCode.OK, datos);
+				return Request.CreateResponse(HttpStatusCode.OK, "Proceso termino con exito");
+			}
+			else
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, "Clave invalida");
+			}
 		}
+
+
 
 		/// <summary>
 		/// Crea una aplicacion dentro de un website
-		/// </summary>
-		/// <param name="web_site"></param>
+		/// </summary>		
 		/// <param name="tercero"></param>
 		/// <returns></returns>
-		public static bool CrearAplicacion(string web_site, string tercero)
+		public static bool CrearAplicacion(string tercero)
 		{
 			try
 			{
+				string web_site = ConfigurationManager.AppSettings["iis_website"].ToString();
 				ServerManager iisManager = new ServerManager();
 
+				string iis_ruta_fisica_app = ConfigurationManager.AppSettings["iis_ruta_fisica_app"].ToString();
 				foreach (Site item in iisManager.Sites)
 				{
 					if (web_site == item.Name)
 					{
-						item.Applications.Add("/" + tercero, @"D:\HAPPGIWEBAPI\IIS");
+						List<string> terceros = tercero.Split(',').ToList();
+						foreach (var cliente in terceros)
+						{
+							try
+							{
+								item.Applications.Add("/" + cliente, iis_ruta_fisica_app);
+							}
+							catch (Exception ex)
+							{
+								if (ex.Message != "La ruta de acceso especificada ya existe.")
+								{
+									throw ex;
+								}
+							}
+						}
+
 					}
 				}
 
@@ -219,16 +245,133 @@ namespace HGIAdminIIS.Controllers
 			}
 		}
 
+
+		[AllowAnonymous]
+		[HttpGet]
+		[Route("api/ObtenerAplicacionesWeb")]
+		public HttpResponseMessage ObtenerAplicacionesWeb(string clave)
+		{
+			List<Lista_Aplicaciones> lista_app = new List<Lista_Aplicaciones>();
+
+			if (clave == "lopicoco89")
+			{
+				lista_app = ObtenerAplicaciones();
+
+				return Request.CreateResponse(HttpStatusCode.OK, lista_app);
+			}
+			else
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, "Clave invalida");
+			}
+		}
+
+		[AllowAnonymous]
+		[HttpGet]
+		[Route("api/ObtenerAplicacionesWebPorApp")]
+		public HttpResponseMessage ObtenerAplicacionesWebPorApp(string clave, string app)
+		{
+			List<Lista_Aplicaciones> lista_app = new List<Lista_Aplicaciones>();
+
+			if (clave == "lopicoco89")
+			{
+				lista_app = ObtenerAplicaciones(app);
+
+				return Request.CreateResponse(HttpStatusCode.OK, lista_app);
+			}
+			else
+			{
+				return Request.CreateResponse(HttpStatusCode.Unauthorized, "Clave invalida");
+			}
+		}
+
+		/// <summary>
+		/// Obtiene la lista de aplicaciones de un aplicacion pool
+		/// </summary>
+		/// <param name="aplicacion">Aplicacion</param>
+		/// <returns></returns>
+		public static List<Lista_Aplicaciones> ObtenerAplicaciones(string aplicacion = "")
+		{
+			try
+			{
+				List<Lista_Aplicaciones> lista_app = new List<Lista_Aplicaciones>();
+
+				string web_site = ConfigurationManager.AppSettings["iis_website"].ToString();
+				ServerManager iisManager = new ServerManager();
+				///Recoremos los sitios
+				foreach (Site item in iisManager.Sites)
+				{
+					if (web_site == item.Name)
+					{
+						//Recorremos las aplicaciones del sitio
+						foreach (var app in item.Applications)
+						{
+							Lista_Aplicaciones app_sitio = new Lista_Aplicaciones();
+							//Si no estamos buscando por un sitio en especifico, agregamos todos los sitios a la lista
+							if (string.IsNullOrEmpty(aplicacion))
+							{
+								app_sitio.app = app.Path;
+								lista_app.Add(app_sitio);
+							}
+							else
+							{
+								//Si estamos buscando por una aplicacion, entonces validamos que si sea esa.
+								if ("/" + aplicacion == app.Path)
+								{
+									app_sitio.app = app.Path;
+									lista_app.Add(app_sitio);
+									return lista_app;
+								}
+							}
+						}
+					}
+				}
+
+				return lista_app;
+			}
+			catch (Exception ex)
+			{
+				throw ex;
+			}
+		}
+
+		public class Lista_Aplicaciones
+		{
+			public string app { get; set; }
+		}
+
+		//[AllowAnonymous]
+		//[HttpDelete]
+		//[Route("api/EliminarAplicacionWeb")]
+		//public HttpResponseMessage EliminarAplicacionWeb(string tercero, string clave)
+		//{
+
+		//	if (clave == "lopicoco89")
+		//	{
+		//		List<string> terceros = tercero.Split(',').ToList();
+		//		foreach (var item in terceros)
+		//		{
+		//			var datos = EliminarAplicacion(item);
+		//		}
+
+		//		return Request.CreateResponse(HttpStatusCode.OK, "Proceso termino con exito");
+		//	}
+		//	else
+		//	{
+		//		return Request.CreateResponse(HttpStatusCode.Unauthorized, "Clave invalida");
+		//	}
+		//}
+
 		/// <summary>
 		/// Elimina una aplicacion dentro de un Website
 		/// </summary>
 		/// <param name="web_site"></param>
 		/// <param name="tercero"></param>
 		/// <returns></returns>
-		public static bool EliminarAplicacion(string web_site, string tercero)
+		private static bool EliminarAplicacion(string tercero)
 		{
 			try
 			{
+				string web_site = ConfigurationManager.AppSettings["iis_website"].ToString();
 				ServerManager iisManager = new ServerManager();
 
 				foreach (Site item in iisManager.Sites)
