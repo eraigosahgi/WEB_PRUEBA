@@ -97,7 +97,7 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
 					else {
 
 						sessionStorage.setItem("RutaServicios", response.IP);
-
+						sessionStorage.setItem("NitEmpresa", empresa_identificacion);
 
 						SrvAutenticacion.Authentication(empresa_identificacion, usuario_codigo, usuario_clave, response).then(function (response) {
 
@@ -279,6 +279,7 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
 					else {
 
 						sessionStorage.setItem("RutaServicios", response.IP);
+						sessionStorage.setItem("NitEmpresa", doc_empresa);
 
 						var url_redireccion = location.origin + '/Views/Pages/Login/RestablecerClave.Html';
 

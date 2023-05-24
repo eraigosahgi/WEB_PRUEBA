@@ -17,7 +17,7 @@ UsuariosConectados_Storage = [];
 var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvListaGenerica", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago", "AppSrvFEResolucion", "AppSrvPSConfiguraciones", "AppSrvCalendario", "AppSrvDocumentosElectronicos", "AppSrvCiudades", "AppSrvActividadesEconomicas", "AppSrvAyuda", "AppSrvFormatosNet", "AppSrvComprobantes", "AppSrvLicenciamiento", "AppSrvConceptosPago", "AppSrvTiposTerceros", "AppSrvEntidadesFinancieras", "AppSrvTarifasCree", "AppSrvBancos", "AppSrvVendedores", "AppSrvTurnos", "AppSrvEmpleadosContratos", "AppSrvNetos", "AppSrvCalendarioNom", "AppSrvFestivos"]);
 
 //Controlador principal del route
-app.controller("indexController", function ($scope, $compile, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales) {
+app.controller("indexController", function ($http, $scope, $compile, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales, SrvEmpresas) {
 
 	const TabsMenu = $('#TabsMenu').dxTabPanel({
 		itemTitleTemplate: titleTemplate,
@@ -346,6 +346,9 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 				/*UTILITARIOS*/
 			case "Activar":
 				PageInfo = { templateUrl: "../Pages/General/Utilitarios/ActivarDocumentos.html", tituloPagina: "Activación de Documentos", rutaPagina: "Activar" };
+				break;
+			case "UtilidadesGenerales":
+				PageInfo = { templateUrl: "../Pages/General/Utilitarios/UtilidadesGenerales.html", tituloPagina: "Utilidades Generales", rutaPagina: "UtilidadesGenerales" };
 				break;
 
 				/*TRANSACCIONES*/
@@ -1050,23 +1053,13 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 	var codigoPlanSeleccionado = "";
 	$scope.ObtenerMisServicios = function (muestra_modal) {
 
-		var lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
-
-		//lista_empresas[0].StrNit = 647197;
-
 		// Obtener iten menú por medio del ID
 		$.ajax({
-			url: '/Api/Licenciamiento/ValidacionLicencia?identificacion_empresa=' + lista_empresas[0].StrNit,
+			url: '/Api/Licenciamiento/ValidacionLicencia?identificacion_empresa=' + sessionStorage.getItem("NitEmpresa"),
 			type: 'GET',
 			success: function (resp) {
 
 				if (resp) {
-					// DATOS QUEMADOS PARA PRUEBA, ELIMINAR AL TERMINAR.
-					//console.log(resp);
-					//resp.ProductoCodigo = "1419";
-					//$scope.MisServicios_PlanActual = 'PLAN 24';
-					//$scope.MisServicios_NumDocumentos = '24';
-
 					$scope.ListadodeServicios = resp.LicenciasRegistradas;
 
 					// Opciones formato fecha
@@ -1083,6 +1076,7 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 					$scope.MisServicios_FechaVencimiento = fechaFinContrato;
 
 					$scope.MisServicios_Usuarios = resp.LicenciasRegistradas[0].NumeroAccesos;
+
 					if (muestra_modal) {
 						abrirModal('modal_MisServicios');
 
@@ -1153,6 +1147,9 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 							onValueChanged: function (e) {
 								console.log("Plan " + e.value + " seleccionado.");
 								let codigoPlan = e.value;
+
+								if (typeof codigoPlan === "object")
+									codigoPlan = e.value.idPlan;
 
 								// Obtener datos plan actual
 								let datosPlanActual = planActual(codigoPlan);
@@ -1302,19 +1299,78 @@ app.controller("indexController", function ($scope, $compile, $location, $route,
 							stylingMode: 'contained',
 							type: 'default',
 							onClick: function (e) {
-								console.log("Renovar plan...");
 
-								// Obtener datos plan
-								console.log("Obtener datos plan...");
+								cerrarModal('modal_MisServicios');
+
 								const codigoPlan = $("#listaPlanes").dxLookup("instance").option('value');
-								let datosPlanComprar = planActual(codigoPlan);
-								console.log("Plan a comprar: ", datosPlanComprar);
+								let datos_plan = planActual(codigoPlan);
+								datos_plan.ValorTotal = resultadoTotalPlan * 12;
+								datos_plan.cantidadUsuarios = $scope.MisServicios_Usuarios;
 
-								// Enviar datos al servicio de pagos
-								console.log("Enviar datos servicio pago...");
 
-								// Notificar y actualizar modal Mis Servicios con los datos del nuevo plan adquirido
-								console.log("Notificar plan actualizado/comprado...");
+								var modulos = "";
+
+								for (var i = 0; i < resp.LicenciasRegistradas.length; i++) {
+									modulos = modulos + resp.LicenciasRegistradas[i].AplicacionDescripcion + "/"
+								}
+
+								var descripcion_pago = "Renovación " + datos_plan.nombrePlan + " - Edición: " + datos_plan.edicionPlan + " - Número usuarios: " + datos_plan.cantidadUsuarios + " - Módulos: " + modulos;
+
+								console.log(descripcion_pago);
+
+								swal.fire({
+									type: 'warning',
+									title: 'Renovación ' + datos_plan.nombrePlan,
+									html: "Estas a punto de iniciar la renovación de tu plan<br />¿Deseas continuar?<br /><br /><b>DETALLE PLAN</b><br />Edición: "
+									+ datos_plan.edicionPlan + "<br />Módulos: " + modulos + "<br />Número Documentos: " + datos_plan.numDocumentos + "<br />Número Usuarios: " + datos_plan.cantidadUsuarios
+									+ "<br />Valor: $" + FormatoHgi.monto(datos_plan.ValorTotal),
+									buttonsStyling: false,
+									confirmButtonClass: 'btn btn-warning',
+									confirmButtonText: 'Aceptar',
+									cancelButtonText: 'Cancelar',
+									cancelButtonClass: 'btn btn-default',
+									showCancelButton: true,
+								}).then(function (result) {
+									if (result.value) {
+										SrvEmpresas.ConsultarAutenticadaSinPermiso().then(function (response) {
+
+											var DatosPago = ({
+												StrClienteTipoId: response.StrTipoId,
+												StrClienteIdentificacion: response.StrNit,
+												StrClienteNombre: response.StrEmpresa,
+												StrClienteTelefono: response.StrTelefono,
+												StrClienteEmail: response.StrMail,
+												StrRutaSync: 'tic@hgi.com.co',
+												StrDescripcionPago: descripcion_pago,
+												IntValor: datos_plan.ValorTotal,
+												StrCampo1: "RENOVACIÓN: " + datos_plan.nombrePlan,
+												StrCampo2: "EDICIÓN:  " + datos_plan.edicionPlan,
+												StrCampo3: "NÚMERO USUARIOS: " + datos_plan.numDocumentos,
+											});
+
+											$http({ url: '/Api/PagosElectronicos/IniciarPago?completar=true', data: DatosPago, method: 'Post' }).then(function (response) {
+												console.log(response.data);
+												//window.location.assign(response.data);
+												window.open(response.data, '_blank');
+											}, function (response) {
+												$('#wait').hide();
+												swal.fire({
+													title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+												});
+											});
+										}, function errorCallback(response) {
+											$('#wait').hide();
+											swal.fire({
+												title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+											});
+										});
+									} else {
+										abrirModal('modal_MisServicios');
+									}
+								});
+
+
+
 							}
 						});
 					}
