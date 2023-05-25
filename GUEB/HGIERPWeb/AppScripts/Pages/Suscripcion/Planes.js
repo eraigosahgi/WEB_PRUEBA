@@ -145,7 +145,7 @@ const planesSuscripcion = [
     	]
     },
 ];
-console.log("Planes: ", planesSuscripcion);
+
 //planesSuscripcion[0].modulosPlan[0].detallesModulo[0].nombreModulo
 
 // Tipo de procesos que se pueden hacer con los planes
@@ -159,7 +159,7 @@ const tiposProcesoSuscripcion = [
     	nombreProceso: 'Cambiar plan',
     }
 ];
-console.log("Procesos: ", tiposProcesoSuscripcion);
+
 
 
 //app.controller('PlanesController', function PlanesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvUsuarios, SrvCalendario, SrvCalendarioNom) {
