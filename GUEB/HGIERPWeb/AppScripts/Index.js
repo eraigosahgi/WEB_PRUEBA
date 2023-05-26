@@ -1084,32 +1084,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 					if (muestra_modal) {
 						abrirModal('modal_MisServicios');
 
-						switch (resp.ProductoCodigo) {
-							case "1419":
-								$('#lblplanMisServicios').text('PLAN 24');
-								$('#imgMisServicios').attr("src", "../../../assets/img/happgi-lite-1.png");
-								break;
-							case "1415":
-								$('#lblplanMisServicios').text('PLAN 100');
-								$('#imgMisServicios').attr("src", "../../../assets/img/happgi-lite-1.png");
-								break;
-							case "1408":
-								$('#lblplanMisServicios').text('PLAN 500');
-								$('#imgMisServicios').attr("src", "../../../assets/img/happgi-lite-1.png");
-								break;
-							case "1409":
-								$('#lblplanMisServicios').text('PLAN PLUS');
-								$('#imgMisServicios').attr("src", "../../../assets/img/happgi-plus-1.png");
-								break;
-							case "0":
-								$('#lblplanMisServicios').text('');
-								$('#imgMisServicios').attr("src", "../../../assets/img/LogoAplicacion.png");
-								break;
-							default:
-								$('#lblplanMisServicios').text('');
-								$('#imgMisServicios').attr("src", "../../../assets/img/LogoAplicacion.png");
-								break;
-						}
+						CargarLogoPlan(resp.ProductoCodigo);
 
 						//Lista de Modulos segun e plan
 						var ListaPlanesDisponibles = [{
@@ -1348,11 +1323,42 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 		$("#modulosPlan").dxList({ selectedItemKeys: modulos_seleccion });
 	}
 
+	function CargarLogoPlan(codigo_plan) {
+
+		switch (codigo_plan) {
+			case "1419":
+				$('#lblplanMisServicios').text('PLAN 24');
+				$('#imgMisServicios').attr("src", "../../../assets/img/happgi-lite-1.png");
+				break;
+			case "1415":
+				$('#lblplanMisServicios').text('PLAN 100');
+				$('#imgMisServicios').attr("src", "../../../assets/img/happgi-lite-1.png");
+				break;
+			case "1408":
+				$('#lblplanMisServicios').text('PLAN 500');
+				$('#imgMisServicios').attr("src", "../../../assets/img/happgi-lite-1.png");
+				break;
+			case "1409":
+				$('#lblplanMisServicios').text('PLAN PLUS');
+				$('#imgMisServicios').attr("src", "../../../assets/img/happgi-plus-1.png");
+				break;
+			case "0":
+				$('#lblplanMisServicios').text('');
+				$('#imgMisServicios').attr("src", "../../../assets/img/LogoAplicacion.png");
+				break;
+			default:
+				$('#lblplanMisServicios').text('');
+				$('#imgMisServicios').attr("src", "../../../assets/img/LogoAplicacion.png");
+				break;
+		}
+	}
+
 	function FormularioCambioPlan(cambio_plan) {
 
 		var datos_plan = JSON.parse(sessionStorage.getItem("PlanActual"));
 		var valor_plan = ObtenerValorPlan(datos_plan.PlanActual, datos_plan.ModulosContratados, datos_plan.UsuariosContratados);
 		$('#lblTotalPLanaPagar').text("$ " + FormatoHgi.monto(valor_plan));
+		CargarLogoPlan(datos_plan.PlanActual.idPlan);
 
 		if (cambio_plan) {
 
