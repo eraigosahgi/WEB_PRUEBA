@@ -1058,7 +1058,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			url: '/Api/Licenciamiento/ValidacionLicencia?identificacion_empresa=' + sessionStorage.getItem("NitEmpresa"),
 			type: 'GET',
 			success: function (resp) {
-				FormularioCambioPlan(false);
+
 				if (resp) {
 					$scope.ListadodeServicios = resp.LicenciasRegistradas;
 
@@ -1177,7 +1177,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 								$("#lblcantidadDocumentos").text(datosPlanActual.numDocumentos);
 
-								CalculadoraPlan();
+								//CalculadoraPlan();
 							},
 							items: planesSuscripcion,
 							value: planesSuscripcion[0],
@@ -1215,75 +1215,11 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 							type: 'default',
 							onClick: function (e) {
 
-								FormularioCambioPlan(false);
+								FormularioCambioPlan(false, 1);
 								cerrarModal('modal_MisServicios');
 
 								var datos_plan = JSON.parse(sessionStorage.getItem("PlanActual"));
-
-								var modulos = "";
-
-								for (var i = 0; i < datos_plan.ModulosContratados.length; i++) {
-									modulos = modulos + datos_plan.ModulosContratados[i].AplicacionDescripcion;
-
-									if (i < (datos_plan.ModulosContratados.length - 1))
-										modulos = modulos + "/";
-								}
-
-								var descripcion_pago = "Renovación " + datos_plan.PlanActual.nombrePlan
-								+ " - Edición: " + datos_plan.PlanActual.edicionPlan
-								+ " - Número usuarios: " + datos_plan.UsuariosContratados
-								+ " - Módulos: " + modulos;
-
-								var valor_plan = ObtenerValorPlan(datos_plan.PlanActual, datos_plan.ModulosContratados, datos_plan.UsuariosContratados);
-
-								swal.fire({
-									type: 'warning',
-									title: 'Renovación ' + datos_plan.PlanActual.nombrePlan,
-									html: "Estas a punto de iniciar la renovación de tu plan<br />¿Deseas continuar?<br /><br /><b>DETALLE PLAN</b><br />Edición: "
-									+ datos_plan.PlanActual.edicionPlan + "<br />Módulos: " + modulos + "<br />Número Documentos: " + datos_plan.PlanActual.numDocumentos + "<br />Número Usuarios: " + datos_plan.UsuariosContratados
-									+ "<br />Valor: $" + FormatoHgi.monto(valor_plan),
-									buttonsStyling: false,
-									confirmButtonClass: 'btn btn-warning',
-									confirmButtonText: 'Aceptar',
-									cancelButtonText: 'Cancelar',
-									cancelButtonClass: 'btn btn-default',
-									showCancelButton: true,
-								}).then(function (result) {
-									if (result.value) {
-										SrvEmpresas.ConsultarAutenticadaSinPermiso().then(function (response) {
-
-											var DatosPago = ({
-												StrClienteTipoId: response.StrTipoId,
-												StrClienteIdentificacion: response.StrNit,
-												StrClienteNombre: response.StrEmpresa,
-												StrClienteTelefono: response.StrTelefono,
-												StrClienteEmail: response.StrMail,
-												StrRutaSync: 'tic@hgi.com.co',
-												StrDescripcionPago: descripcion_pago,
-												IntValor: valor_plan,
-											});
-											console.log(DatosPago);
-											$http({ url: '/Api/PagosElectronicos/IniciarPago?completar=true', data: DatosPago, method: 'Post' }).then(function (response) {
-												//window.open(response.data, '_blank');
-											}, function (response) {
-												$('#wait').hide();
-												swal.fire({
-													title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-												});
-											});
-										}, function errorCallback(response) {
-											$('#wait').hide();
-											swal.fire({
-												title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-											});
-										});
-									} else {
-										abrirModal('modal_MisServicios');
-									}
-								});
-
-
-
+								ProcesoPagoPlan(datos_plan, 1);
 							}
 						});
 
@@ -1299,6 +1235,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 							stylingMode: 'contained',
 							type: 'default',
 							onClick: function (e) {
+								CambiarPlan();
 							}
 						});
 
@@ -1307,10 +1244,117 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 						sessionStorage.setItem("PlanActual", JSON.stringify(datos_plan_actual));
 					}
 				}
+				FormularioCambioPlan(false);
 			}
 		});
 
 	};
+
+	//tipo_proceso 1: Renovación - 2 Cambio plan
+	function ProcesoPagoPlan(datos_plan, tipo_proceso) {
+		var modulos = "";
+
+		for (var i = 0; i < datos_plan.ModulosContratados.length; i++) {
+			modulos = modulos + datos_plan.ModulosContratados[i].AplicacionDescripcion;
+
+			if (i < (datos_plan.ModulosContratados.length - 1))
+				modulos = modulos + "/";
+		}
+
+		var titulo_alerta, mensaje_alerta;
+
+		if (tipo_proceso == 1) {
+			titulo_alerta = "RENOVACIÓN" + " " + datos_plan.PlanActual.nombrePlan;
+			mensaje_alerta = "Estas a punto de iniciar la renovación de tu plan";
+		} else {
+			var datos_plan_actual = JSON.parse(sessionStorage.getItem("PlanActual"));
+
+			titulo_alerta = "CAMBIO PLAN";
+			mensaje_alerta = "Estas a punto de cambiar tu " + datos_plan_actual.PlanActual.nombrePlan + ", por un " + datos_plan.PlanActual.nombrePlan + " con las siguientes caracteristícas";
+		}
+
+		var descripcion_pago = titulo_alerta + " " + datos_plan.PlanActual.nombrePlan
+				+ " - Edición: " + datos_plan.PlanActual.edicionPlan
+				+ " - Número usuarios: " + datos_plan.UsuariosContratados
+				+ " - Módulos: " + modulos;
+
+		var valor_plan = ObtenerValorPlan(datos_plan.PlanActual, datos_plan.ModulosContratados, datos_plan.UsuariosContratados);
+
+		swal.fire({
+			type: 'warning',
+			title: titulo_alerta ,
+			html: mensaje_alerta + "<br />¿Deseas continuar?<br /><br /><b>DETALLE PLAN</b><br />Edición: "
+			+ datos_plan.PlanActual.edicionPlan + "<br />Módulos: " + modulos + "<br />Número Documentos: " + datos_plan.PlanActual.numDocumentos + "<br />Número Usuarios: " + datos_plan.UsuariosContratados
+			+ "<br />Valor: $" + FormatoHgi.monto(valor_plan),
+			buttonsStyling: false,
+			confirmButtonClass: 'btn btn-warning',
+			confirmButtonText: 'Aceptar',
+			cancelButtonText: 'Cancelar',
+			cancelButtonClass: 'btn btn-default',
+			showCancelButton: true,
+		}).then(function (result) {
+			if (result.value) {
+				SrvEmpresas.ConsultarAutenticadaSinPermiso().then(function (response) {
+
+					var DatosPago = ({
+						StrClienteTipoId: response.StrTipoId,
+						StrClienteIdentificacion: response.StrNit,
+						StrClienteNombre: response.StrEmpresa,
+						StrClienteTelefono: response.StrTelefono,
+						StrClienteEmail: response.StrMail,
+						StrRutaSync: 'tic@hgi.com.co',
+						StrDescripcionPago: descripcion_pago,
+						IntValor: valor_plan,
+					});
+
+					$http({ url: '/Api/PagosElectronicos/IniciarPago?completar=true', data: DatosPago, method: 'Post' }).then(function (response) {
+						//window.open(response.data, '_blank');
+					}, function (response) {
+						$('#wait').hide();
+						swal.fire({
+							title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+						});
+					});
+				}, function errorCallback(response) {
+					$('#wait').hide();
+					swal.fire({
+						title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+					});
+				});
+			} else {
+				abrirModal('modal_MisServicios');
+			}
+		});
+	}
+
+	function CambiarPlan() {
+		var modulos = $('#modulosPlan').dxList("instance").option().selectedItemKeys;
+
+		var continua_proceso = true;
+
+		if (modulos.length == 0) {
+			continua_proceso = false;
+			LoadSwalBasic('error', 'Notificación', 'Debe seleccionar al menos un módulo.', 'btn btn-danger', 'Aceptar');
+		} else if (modulos.length == 1) {
+			if (modulos[0] == "24") {
+				continua_proceso = false;
+				LoadSwalBasic('error', 'Notificación', 'Para incluir el módulo Contabilidad, debe seleccionar también el módulo Nómina Electrónica o Facturación Electrónica.', 'btn btn-danger', 'Aceptar');
+			}
+		}
+
+		if (continua_proceso) {
+
+			var datos_plan_cambio = {
+				DatFinContrato: "1 de marzo de 2031",
+				DatInicioContrato: "9 de enero de 2020",
+				ModulosContratados: $('#modulosPlan').dxList("instance").option().selectedItems,
+				PlanActual: codigoPlanSeleccionado,
+				UsuariosContratados: $('#cantUsuariosPlan').dxNumberBox("instance").option().value,
+			};
+			ProcesoPagoPlan(datos_plan_cambio, 2);
+		}
+
+	}
 
 	function SeleccionarModulos(modulos) {
 
@@ -1426,7 +1470,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 	var resultadoTotalPlan = 0;
 	function CalculadoraPlan() {
-		var modulos_contratados = $('#modulosPlan').dxList("instance").option().items,
+		var modulos_contratados = $('#modulosPlan').dxList("instance").option().selectedItems,
 		usuarios_contratados = $('#cantUsuariosPlan').dxNumberBox("instance").option().value;
 
 		var total_plan = ObtenerValorPlan(codigoPlanSeleccionado, modulos_contratados, usuarios_contratados);
