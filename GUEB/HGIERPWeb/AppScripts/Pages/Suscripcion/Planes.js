@@ -22,12 +22,12 @@ const planesSuscripcion = [
             	permiteAddModulo: true,
             	detallesModulo: [
 				{
-					idModulo: '23',
+					AplicacionCodigo: '23',
 					valorModuloAdd: 4000,
 					nombreModulo: 'Administración',
 				},
                 {
-                	idModulo: '25',
+                	AplicacionCodigo: '25',
                 	valorModuloAdd: 4000,
                 	nombreModulo: 'Nómina',
                 },
@@ -53,18 +53,18 @@ const planesSuscripcion = [
             	permiteAddModulo: true,
             	detallesModulo: [
 				 {
-				 	idModulo: '23',
+				 	AplicacionCodigo: '23',
 				 	valorModuloAdd: 10000,
 				 	nombreModulo: 'Administración',
 				 },
                 {
-                    idModulo: '25',
+                    AplicacionCodigo: '25',
                     valorModuloAdd: 10000,
                     nombreModulo: 'Nómina',
                 },
 
                 {
-                    idModulo: '24',
+                    AplicacionCodigo: '24',
                     valorModuloAdd: 35000,
                     nombreModulo: 'Contabilidad',
                 },
@@ -90,17 +90,17 @@ const planesSuscripcion = [
             	permiteAddModulo: true,
             	detallesModulo: [
 					 {
-				 		idModulo: '23',
+				 		AplicacionCodigo: '23',
 				 		valorModuloAdd: 20000,
 				 		nombreModulo: 'Administración',
 					 },
                     {
-                    	idModulo: '25',
+                    	AplicacionCodigo: '25',
                     	valorModuloAdd: 20000,
                     	nombreModulo: 'Nómina',
                     },                   
                     {
-                    	idModulo: '24',
+                    	AplicacionCodigo: '24',
                     	valorModuloAdd: 35000,
                     	nombreModulo: 'Contabilidad',
                     },
@@ -126,17 +126,17 @@ const planesSuscripcion = [
             	permiteAddModulo: true,
             	detallesModulo: [
 					{
-						idModulo: '23',
+						AplicacionCodigo: '23',
 						valorModuloAdd: 30000,
 						nombreModulo: 'Administración',
 					},
                     {
-                    	idModulo: '24',
+                    	AplicacionCodigo: '24',
                     	valorModuloAdd: 30000,
                     	nombreModulo: 'Nómina',
                     },                    
                     {
-                    	idModulo: '25',
+                    	AplicacionCodigo: '25',
                     	valorModuloAdd: 45000,
                     	nombreModulo: 'Contabilidad',
                     },
@@ -189,12 +189,12 @@ app.controller('PlanesController', function PlanesController($scope, $rootScope,
 	//                permiteAddModulo: true,
 	//                detallesModulo: [
 	//                    {
-	//                        idModulo: '0',
+	//                        AplicacionCodigo: '0',
 	//                        valorModuloAdd: 4000,
 	//                        nombreModulo: 'Nómina',
 	//                    },
 	//                    {
-	//                        idModulo: '1',
+	//                        AplicacionCodigo: '1',
 	//                        valorModuloAdd: 4000,
 	//                        nombreModulo: 'Administración',
 	//                    },
@@ -220,17 +220,17 @@ app.controller('PlanesController', function PlanesController($scope, $rootScope,
 	//                permiteAddModulo: true,
 	//                detallesModulo: [
 	//                    {
-	//                        idModulo: '0',                    
+	//                        AplicacionCodigo: '0',                    
 	//                        valorModuloAdd: 10000,
 	//                        nombreModulo: 'Nómina',
 	//                    },
 	//                    {
-	//                        idModulo: '1',
+	//                        AplicacionCodigo: '1',
 	//                        valorModuloAdd: 10000,
 	//                        nombreModulo: 'Administración',
 	//                    },
 	//                    {
-	//                        idModulo: '2',
+	//                        AplicacionCodigo: '2',
 	//                        valorModuloAdd: 35000,
 	//                        nombreModulo: 'Contabilidad',
 	//                    },

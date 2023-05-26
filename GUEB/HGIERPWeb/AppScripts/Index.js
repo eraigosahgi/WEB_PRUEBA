@@ -1058,7 +1058,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			url: '/Api/Licenciamiento/ValidacionLicencia?identificacion_empresa=' + sessionStorage.getItem("NitEmpresa"),
 			type: 'GET',
 			success: function (resp) {
-
+				FormularioCambioPlan(false);
 				if (resp) {
 					$scope.ListadodeServicios = resp.LicenciasRegistradas;
 
@@ -1069,16 +1069,17 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 					const fechaInicioContrato = new Date(resp.FechaContrato);
 					let fechaIniContrato = fechaInicioContrato.toLocaleDateString('es-co', opcionesFormatoFecha);
 					$scope.MisServicios_FechaInicio = fechaIniContrato;
-					datos_plan_actual.fechaIniContrato = fechaIniContrato;
+					datos_plan_actual.DatInicioContrato = fechaIniContrato;
 
 					// Formatear fecha vencimiento contrato                    
 					const fechaVencimientoContrato = new Date(resp.FechaVencimiento);
 					let fechaFinContrato = fechaVencimientoContrato.toLocaleDateString('es-co', opcionesFormatoFecha);
 					$scope.MisServicios_FechaVencimiento = fechaFinContrato;
-					datos_plan_actual.fechaFinContrato = fechaFinContrato;
+					datos_plan_actual.DatFinContrato = fechaFinContrato;
 
 					$scope.MisServicios_Usuarios = resp.LicenciasRegistradas[0].NumeroAccesos;
-					datos_plan_actual.NumeroUsuarios = resp.LicenciasRegistradas[0].NumeroAccesos;
+					datos_plan_actual.UsuariosContratados = resp.LicenciasRegistradas[0].NumeroAccesos;
+					datos_plan_actual.ModulosContratados = resp.LicenciasRegistradas;
 
 					if (muestra_modal) {
 						abrirModal('modal_MisServicios');
@@ -1163,14 +1164,15 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 								datos_plan_actual.PlanActual = codigoPlanSeleccionado;
 
 								// Cargar campo Módulos
-								const listaModulos = $('#modulosPlan').dxList({
-									rtlEnabled: false,
+								$('#modulosPlan').dxList({
+									//rtlEnabled: false,
 									dataSource: new DevExpress.data.DataSource({
 										store: new DevExpress.data.ArrayStore({
 											key: 'AplicacionCodigo',
 											data: (datosPlanActual.idPlan == 1419) ? ListaPlanesDisponiblesPlan24 : ListaPlanesDisponibles,
 										}),
 									}),
+									selectedItemKeys: null,
 									keyExpr: 'AplicacionCodigo',
 									displayExpr: 'AplicacionDescripcion',
 									selectAllText: 'Todos',
@@ -1180,8 +1182,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 									onSelectionChanged() {
 										CalculadoraPlan();
 									},
-
-								}).dxList('instance');
+								});
 
 								// Cambiar texto plan
 								$("#lblplanMisServicios").text(datosPlanActual.nombrePlan);
@@ -1209,8 +1210,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 						$("#listaPlanes").dxLookup({ value: resp.ProductoCodigo, readOnly: true });
 
-						//$("#modulosPlan").dxList({ value: resp.LicenciasRegistradas, disabled: true });
-						$("#modulosPlan").dxList({ selectedItemKeys: resp.LicenciasRegistradas[0].AplicacionCodigo });
+						SeleccionarModulos(resp.LicenciasRegistradas);
 
 						// Función para obtener los datos del plan actual seleccionado 
 						function planActual(codigoPlan) {
@@ -1229,38 +1229,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 						$("#btnCambiarPlan").dxButton({
 							text: "Cambiar plan",
 							onClick: function (e) {
-
-								//Planes
-								$('#pnlPlanesLabel').show();
-								//Modulos
-								$('#pnlModulosLabel').hide();
-								$('#modulosPlan').show();
-								//Usuarios								
-								$('#pnlUsuariosLabel').hide();
-								$('#cantUsuariosPlan').show();
-
-								// Tachar fecha contrato
-								$("#modal_MisServicios #fechaContrato span").css("text-decoration", "line-through");
-
-								// Cambiar texto Header modal por Detalles de tu nuevo plan
-								$("h5.modal-title").text("Detalles del nuevo plan");
-
-								// Habilitar edición campos
-								$("#listaPlanes").dxLookup({ readOnly: false });
-								$('#modulosPlan').dxList({ readOnly: false });
-								// Mostrar resumen plan
-
-								// Add botón Ver más detalles del plan
-
-								//// Cerrar modal Mis servicios
-								//cerrarModal('modal_MisServicios');
-
-								//// Abrir pestaña Mis servicios
-								//$rootScope.ListaTabsMenu('2310524', 'Mis servicios', 'Suscripcion', false);
-
-								//if (!$scope.$$phase) {
-								//    $scope.$apply();
-								//}
+								FormularioCambioPlan(true);
 							}
 						});
 
@@ -1271,27 +1240,33 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 							type: 'default',
 							onClick: function (e) {
 
+								FormularioCambioPlan(false);
 								cerrarModal('modal_MisServicios');
 
-								const codigoPlan = $("#listaPlanes").dxLookup("instance").option('value');
-								let datos_plan = planActual(codigoPlan);
-								datos_plan.ValorTotal = resultadoTotalPlan * 12;
-								datos_plan.cantidadUsuarios = $scope.MisServicios_Usuarios;
+								var datos_plan = JSON.parse(sessionStorage.getItem("PlanActual"));
 
 								var modulos = "";
 
-								for (var i = 0; i < resp.LicenciasRegistradas.length; i++) {
-									modulos = modulos + resp.LicenciasRegistradas[i].AplicacionDescripcion + "/"
+								for (var i = 0; i < datos_plan.ModulosContratados.length; i++) {
+									modulos = modulos + datos_plan.ModulosContratados[i].AplicacionDescripcion;
+
+									if (i < (datos_plan.ModulosContratados.length - 1))
+										modulos = modulos + "/";
 								}
 
-								var descripcion_pago = "Renovación " + datos_plan.nombrePlan + " - Edición: " + datos_plan.edicionPlan + " - Número usuarios: " + datos_plan.cantidadUsuarios + " - Módulos: " + modulos;
+								var descripcion_pago = "Renovación " + datos_plan.PlanActual.nombrePlan
+								+ " - Edición: " + datos_plan.PlanActual.edicionPlan
+								+ " - Número usuarios: " + datos_plan.UsuariosContratados
+								+ " - Módulos: " + modulos;
+
+								var valor_plan = ObtenerValorPlan(datos_plan.PlanActual, datos_plan.ModulosContratados, datos_plan.UsuariosContratados);
 
 								swal.fire({
 									type: 'warning',
-									title: 'Renovación ' + datos_plan.nombrePlan,
+									title: 'Renovación ' + datos_plan.PlanActual.nombrePlan,
 									html: "Estas a punto de iniciar la renovación de tu plan<br />¿Deseas continuar?<br /><br /><b>DETALLE PLAN</b><br />Edición: "
-									+ datos_plan.edicionPlan + "<br />Módulos: " + modulos + "<br />Número Documentos: " + datos_plan.numDocumentos + "<br />Número Usuarios: " + datos_plan.cantidadUsuarios
-									+ "<br />Valor: $" + FormatoHgi.monto(datos_plan.ValorTotal),
+									+ datos_plan.PlanActual.edicionPlan + "<br />Módulos: " + modulos + "<br />Número Documentos: " + datos_plan.PlanActual.numDocumentos + "<br />Número Usuarios: " + datos_plan.UsuariosContratados
+									+ "<br />Valor: $" + FormatoHgi.monto(valor_plan),
 									buttonsStyling: false,
 									confirmButtonClass: 'btn btn-warning',
 									confirmButtonText: 'Aceptar',
@@ -1310,14 +1285,11 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 												StrClienteEmail: response.StrMail,
 												StrRutaSync: 'tic@hgi.com.co',
 												StrDescripcionPago: descripcion_pago,
-												IntValor: datos_plan.ValorTotal,
-												StrCampo1: "RENOVACIÓN: " + datos_plan.nombrePlan,
-												StrCampo2: "EDICIÓN:  " + datos_plan.edicionPlan,
-												StrCampo3: "NÚMERO USUARIOS: " + datos_plan.numDocumentos,
+												IntValor: valor_plan,
 											});
-
+											console.log(DatosPago);
 											$http({ url: '/Api/PagosElectronicos/IniciarPago?completar=true', data: DatosPago, method: 'Post' }).then(function (response) {
-												window.open(response.data, '_blank');
+												//window.open(response.data, '_blank');
 											}, function (response) {
 												$('#wait').hide();
 												swal.fire({
@@ -1340,12 +1312,109 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 							}
 						});
 
+						$("#btnCancelarCambioPlan").dxButton({
+							text: "Cancelar",
+							onClick: function (e) {
+								FormularioCambioPlan(false);
+							}
+						});
+
+						$("#btnAceptarCambioPlan").dxButton({
+							text: "Continuar",
+							stylingMode: 'contained',
+							type: 'default',
+							onClick: function (e) {
+							}
+						});
+
 						$('#cantUsuariosPlan').dxNumberBox({ value: resp.LicenciasRegistradas[0].NumeroAccesos, });
+
+						sessionStorage.setItem("PlanActual", JSON.stringify(datos_plan_actual));
 					}
 				}
 			}
 		});
 
+	};
+
+	function SeleccionarModulos(modulos) {
+
+		var modulos_seleccion = [];
+
+		for (var i = 0; i < modulos.length; i++) {
+			modulos_seleccion.push(modulos[i].AplicacionCodigo);
+		}
+
+		$("#modulosPlan").dxList({ selectedItemKeys: modulos_seleccion });
+	}
+
+	function FormularioCambioPlan(cambio_plan) {
+
+		var datos_plan = JSON.parse(sessionStorage.getItem("PlanActual"));
+		var valor_plan = ObtenerValorPlan(datos_plan.PlanActual, datos_plan.ModulosContratados, datos_plan.UsuariosContratados);
+		$('#lblTotalPLanaPagar').text("$ " + FormatoHgi.monto(valor_plan));
+
+		if (cambio_plan) {
+
+			$("#btnCambiarPlan").dxButton({ visible: false });
+			$("#btnRenovarPlan").dxButton({ visible: false });
+
+			$("#btnCancelarCambioPlan").dxButton({ visible: true });
+			$("#btnAceptarCambioPlan").dxButton({ visible: true });
+
+			//Planes
+			$('#pnlPlanesLabel').show();
+			//Modulos
+			$('#pnlModulosLabel').hide();
+			$('#modulosPlan').show();
+			//Usuarios								
+			$('#pnlUsuariosLabel').hide();
+			$('#cantUsuariosPlan').show();
+
+			// Tachar fecha contrato
+			$("#modal_MisServicios #fechaContrato span").css("text-decoration", "line-through");
+
+			// Cambiar texto Header modal por Detalles de tu nuevo plan
+			$("h5.modal-title").text("Detalles del nuevo plan");
+
+			// Habilitar edición campos
+			$("#listaPlanes").dxLookup({ readOnly: false });
+			$('#modulosPlan').dxList({ readOnly: false });
+
+			$('#listaPlanes').dxLookup({ value: datos_plan.PlanActual.idPlan });
+			SeleccionarModulos(datos_plan.ModulosContratados);
+			$('#cantUsuariosPlan').dxNumberBox({ value: datos_plan.UsuariosContratados });
+
+		}
+		else {
+
+			$("#btnCambiarPlan").dxButton({ visible: true });
+			$("#btnRenovarPlan").dxButton({ visible: true });
+
+			$("#btnCancelarCambioPlan").dxButton({ visible: false });
+			$("#btnAceptarCambioPlan").dxButton({ visible: false });
+
+			//Planes
+			$('#pnlPlanesLabel').hide();
+
+			//Modulos
+			$('#pnlModulosLabel').show();
+			$('#modulosPlan').hide();
+
+			//Usuarios								
+			$('#pnlUsuariosLabel').show();
+			$('#cantUsuariosPlan').hide();
+
+			// Tachar fecha contrato
+			$("#modal_MisServicios #fechaContrato span").removeAttr("style");
+
+			// Cambiar texto Header modal por Detalles de tu nuevo plan
+			$("h5.modal-title").text("Detalles de tu plan actual");
+
+			// Habilitar edición campos
+			$("#listaPlanes").dxLookup({ readOnly: true });
+			$('#modulosPlan').dxList({ readOnly: true });
+		}
 
 	}
 
@@ -1359,7 +1428,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 		$('#lblTotalPLanaPagar').text("$ " + FormatoHgi.monto(total_plan));
 	}
 
-
+	//obtiene los valores del plan
 	function ObtenerValorPlan(datos_plan_seleccionado, modulos_contratados, usuarios_contratados) {
 		resultadoTotalPlan = 0;
 		//Calcular valor Plan
@@ -1384,15 +1453,13 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 		return resultadoTotalPlan * 12;
 	}
 
-
-
 	$scope.ObtenerMisServicios(false);
 	//Inicializamos una de las rutas de la documentacion, para que muestre mas rapidamente
 
 	function valormodulo(modulos_plan, modulo_contratado) {
 		modulos_plan.forEach((element) => {
 			element.detallesModulo.forEach((elemento) => {
-				if (modulo_contratado.AplicacionCodigo == elemento.idModulo) {
+				if (modulo_contratado.AplicacionCodigo == elemento.AplicacionCodigo) {
 					resultadoTotalPlan += elemento.valorModuloAdd
 				}
 			})
