@@ -1240,11 +1240,11 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 						});
 
 						$('#cantUsuariosPlan').dxNumberBox({ value: resp.LicenciasRegistradas[0].NumeroAccesos, });
-
 						sessionStorage.setItem("PlanActual", JSON.stringify(datos_plan_actual));
+						FormularioCambioPlan(false);
 					}
 				}
-				FormularioCambioPlan(false);
+
 			}
 		});
 
@@ -1282,7 +1282,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 		swal.fire({
 			type: 'warning',
-			title: titulo_alerta ,
+			title: titulo_alerta,
 			html: mensaje_alerta + "<br />¿Deseas continuar?<br /><br /><b>DETALLE PLAN</b><br />Edición: "
 			+ datos_plan.PlanActual.edicionPlan + "<br />Módulos: " + modulos + "<br />Número Documentos: " + datos_plan.PlanActual.numDocumentos + "<br />Número Usuarios: " + datos_plan.UsuariosContratados
 			+ "<br />Valor: $" + FormatoHgi.monto(valor_plan),
