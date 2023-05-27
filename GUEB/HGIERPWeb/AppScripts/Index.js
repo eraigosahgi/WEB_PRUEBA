@@ -1308,7 +1308,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 					});
 
 					$http({ url: '/Api/PagosElectronicos/IniciarPago?completar=true', data: DatosPago, method: 'Post' }).then(function (response) {
-						//window.open(response.data, '_blank');
+						window.open(response.data, '_blank');
 					}, function (response) {
 						$('#wait').hide();
 						swal.fire({
