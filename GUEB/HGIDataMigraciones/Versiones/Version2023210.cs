@@ -600,6 +600,20 @@ namespace HGIDataMigraciones
 		}
 
 
+		/// <summary>
+		/// Script versión 2023.2 Rev4
+		/// Código Versión: 2023213
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_2023214()
+		{
+			string sql = @"
+				UPDATE TblRegistro SET IntVersionBd = '2023214'				
+				";
+
+			return sql;
+		}
+
 
 	}
 }
