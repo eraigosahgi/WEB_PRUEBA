@@ -1177,7 +1177,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 								$("#lblcantidadDocumentos").text(datosPlanActual.numDocumentos);
 
-								//CalculadoraPlan();
 							},
 							items: planesSuscripcion,
 							value: planesSuscripcion[0],
@@ -1202,7 +1201,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 						// Cargar botón Cambiar plan
 						$("#btnCambiarPlan").dxButton({
-							text: "Cambiar plan",
+							text: "Mejorar mi plan",
 							onClick: function (e) {
 								FormularioCambioPlan(true);
 							}
@@ -1329,10 +1328,16 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 	function CambiarPlan() {
 		var modulos = $('#modulosPlan').dxList("instance").option().selectedItemKeys;
+		var datos_plan_actual_session = JSON.parse(sessionStorage.getItem("PlanActual"));
 
 		var continua_proceso = true;
 
-		if (modulos.length == 0) {
+		if (codigoPlanSeleccionado.ordenPlan < datos_plan_actual_session.PlanActual.ordenPlan) {
+			continua_proceso = false;
+			$('#listaPlanes').dxLookup({ value: datos_plan_actual_session.PlanActual.idPlan });
+			FormularioCambioPlan(true);
+			LoadSwalBasic('error', 'Notificación', 'Debe seleccionar un plan con características superiores al actual.', 'btn btn-danger', 'Aceptar');
+		} else if (modulos.length == 0) {
 			continua_proceso = false;
 			LoadSwalBasic('error', 'Notificación', 'Debe seleccionar al menos un módulo.', 'btn btn-danger', 'Aceptar');
 		} else if (modulos.length == 1) {
@@ -1340,7 +1345,33 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				continua_proceso = false;
 				LoadSwalBasic('error', 'Notificación', 'Para incluir el módulo Contabilidad, debe seleccionar también el módulo Nómina Electrónica o Facturación Electrónica.', 'btn btn-danger', 'Aceptar');
 			}
+		} else if ($('#cantUsuariosPlan').dxNumberBox("instance").option().value < datos_plan_actual_session.UsuariosContratados) {
+			continua_proceso = false;
+			$('#cantUsuariosPlan').dxNumberBox({ value: datos_plan_actual_session.UsuariosContratados, });
+			LoadSwalBasic('error', 'Notificación', 'El número de usuarios debe ser mayor o igual a los del plan actual.', 'btn btn-danger', 'Aceptar');
 		}
+
+		if (continua_proceso) {
+			for (var e = 0; e < datos_plan_actual_session.ModulosContratados.length; e++) {
+
+				var modulo_existe = false;
+
+				for (var i = 0; i < modulos.length; i++) {
+					if (modulos[i] == datos_plan_actual_session.ModulosContratados[e].AplicacionCodigo) {
+						modulo_existe = true;
+						break
+					}
+				}
+
+				if (modulo_existe == false) {
+					continua_proceso = false;
+					LoadSwalBasic('error', 'Notificación', 'No se permite desasociar módulos.<br />Por favor seleccione el módulo ' + datos_plan_actual_session.ModulosContratados[e].AplicacionDescripcion + " para continuar.", 'btn btn-danger', 'Aceptar');
+
+					break;
+				}
+			}
+		}
+
 
 		if (continua_proceso) {
 

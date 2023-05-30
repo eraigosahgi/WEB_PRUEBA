@@ -6,6 +6,7 @@ let datosPlanActual;
 const planesSuscripcion = [
     {
     	idPlan: '1419',
+		ordenPlan: 1,
     	nombrePlan: 'PLAN 24',
     	valorPlan: 6000,
     	edicionPlan: 'Happgi Lite',
@@ -24,12 +25,12 @@ const planesSuscripcion = [
 				{
 					AplicacionCodigo: '23',
 					valorModuloAdd: 4000,
-					nombreModulo: 'Administración',
+					AplicacionDescripcion: 'Administración',
 				},
                 {
                 	AplicacionCodigo: '25',
                 	valorModuloAdd: 4000,
-                	nombreModulo: 'Nómina',
+                	AplicacionDescripcion: 'Nómina',
                 },
             	]
             },
@@ -37,6 +38,7 @@ const planesSuscripcion = [
     },
     {
     	idPlan: '1415',
+    	ordenPlan: 2,
     	nombrePlan: 'PLAN 100',
     	valorPlan: 19750,
     	edicionPlan: 'Happgi Lite',
@@ -55,18 +57,18 @@ const planesSuscripcion = [
 				 {
 				 	AplicacionCodigo: '23',
 				 	valorModuloAdd: 10000,
-				 	nombreModulo: 'Administración',
+				 	AplicacionDescripcion: 'Administración',
 				 },
                 {
                     AplicacionCodigo: '25',
                     valorModuloAdd: 10000,
-                    nombreModulo: 'Nómina',
+                    AplicacionDescripcion: 'Nómina',
                 },
 
                 {
                     AplicacionCodigo: '24',
                     valorModuloAdd: 35000,
-                    nombreModulo: 'Contabilidad',
+                    AplicacionDescripcion: 'Contabilidad',
                 },
             	]
             },
@@ -74,6 +76,7 @@ const planesSuscripcion = [
     },
     {
     	idPlan: '1408',
+    	ordenPlan: 3,
     	nombrePlan: 'PLAN 500',
     	valorPlan: 40000,
     	edicionPlan: 'Happgi Lite',
@@ -92,17 +95,17 @@ const planesSuscripcion = [
 					 {
 				 		AplicacionCodigo: '23',
 				 		valorModuloAdd: 20000,
-				 		nombreModulo: 'Administración',
+				 		AplicacionDescripcion: 'Administración',
 					 },
                     {
                     	AplicacionCodigo: '25',
                     	valorModuloAdd: 20000,
-                    	nombreModulo: 'Nómina',
+                    	AplicacionDescripcion: 'Nómina',
                     },                   
                     {
                     	AplicacionCodigo: '24',
                     	valorModuloAdd: 35000,
-                    	nombreModulo: 'Contabilidad',
+                    	AplicacionDescripcion: 'Contabilidad',
                     },
             	]
             },
@@ -110,6 +113,7 @@ const planesSuscripcion = [
     },
     {
     	idPlan: '1409',
+    	ordenPlan: 4,
     	nombrePlan: 'PLAN PLUS',
     	valorPlan: 75000,
     	edicionPlan: 'Happgi Plus',
@@ -128,17 +132,17 @@ const planesSuscripcion = [
 					{
 						AplicacionCodigo: '23',
 						valorModuloAdd: 30000,
-						nombreModulo: 'Administración',
+						AplicacionDescripcion: 'Administración',
 					},
                     {
                     	AplicacionCodigo: '24',
                     	valorModuloAdd: 30000,
-                    	nombreModulo: 'Nómina',
+                    	AplicacionDescripcion: 'Nómina',
                     },                    
                     {
                     	AplicacionCodigo: '25',
                     	valorModuloAdd: 45000,
-                    	nombreModulo: 'Contabilidad',
+                    	AplicacionDescripcion: 'Contabilidad',
                     },
             	]
             },
@@ -146,7 +150,7 @@ const planesSuscripcion = [
     },
 ];
 
-//planesSuscripcion[0].modulosPlan[0].detallesModulo[0].nombreModulo
+//planesSuscripcion[0].modulosPlan[0].detallesModulo[0].AplicacionDescripcion
 
 // Tipo de procesos que se pueden hacer con los planes
 const tiposProcesoSuscripcion = [
@@ -191,12 +195,12 @@ app.controller('PlanesController', function PlanesController($scope, $rootScope,
 	//                    {
 	//                        AplicacionCodigo: '0',
 	//                        valorModuloAdd: 4000,
-	//                        nombreModulo: 'Nómina',
+	//                        AplicacionDescripcion: 'Nómina',
 	//                    },
 	//                    {
 	//                        AplicacionCodigo: '1',
 	//                        valorModuloAdd: 4000,
-	//                        nombreModulo: 'Administración',
+	//                        AplicacionDescripcion: 'Administración',
 	//                    },
 	//                ]
 	//            },
@@ -222,17 +226,17 @@ app.controller('PlanesController', function PlanesController($scope, $rootScope,
 	//                    {
 	//                        AplicacionCodigo: '0',                    
 	//                        valorModuloAdd: 10000,
-	//                        nombreModulo: 'Nómina',
+	//                        AplicacionDescripcion: 'Nómina',
 	//                    },
 	//                    {
 	//                        AplicacionCodigo: '1',
 	//                        valorModuloAdd: 10000,
-	//                        nombreModulo: 'Administración',
+	//                        AplicacionDescripcion: 'Administración',
 	//                    },
 	//                    {
 	//                        AplicacionCodigo: '2',
 	//                        valorModuloAdd: 35000,
-	//                        nombreModulo: 'Contabilidad',
+	//                        AplicacionDescripcion: 'Contabilidad',
 	//                    },
 	//                ]                        
 	//            },
