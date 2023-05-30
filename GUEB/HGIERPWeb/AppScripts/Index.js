@@ -1283,12 +1283,15 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				modulos = modulos + "/";
 		}
 
-		var titulo_alerta, mensaje_alerta, valor_plan_pago = 0;
+		var titulo_alerta, mensaje_alerta, valor_plan_pago = 0, descripcion_pago = "";
 
 		if (tipo_proceso == 1) {
-			titulo_alerta = "RENOVACIÓN" + " " + datos_plan.PlanActual.nombrePlan;
+			titulo_alerta = "RENOVACIÓN " + datos_plan.PlanActual.nombrePlan;
 			mensaje_alerta = "Estas a punto de iniciar la renovación de tu plan";
 			valor_plan_pago = ObtenerValorPlan(datos_plan.PlanActual, datos_plan.ModulosContratados, datos_plan.UsuariosContratados);
+
+			descripcion_pago = titulo_alerta;
+
 		} else {
 			var datos_plan_actual = JSON.parse(sessionStorage.getItem("PlanActual"));
 
@@ -1300,20 +1303,15 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 			valor_plan_pago = valor_plan_nuevo - (valor_plan_actual - valor_mes_consumido);
 
-			console.log("meses_consumidos " + meses_consumidos);
-			console.log("valor_plan_actual " + valor_plan_actual);
-			console.log("valor_plan_nuevo " + valor_plan_nuevo);
-			console.log("valor_plan_pago " + valor_plan_pago);
-
-			titulo_alerta = "CAMBIO PLAN";
+			titulo_alerta = "CAMBIO " + datos_plan_actual.PlanActual.nombrePlan;
 			mensaje_alerta = "Estas a punto de cambiar tu " + datos_plan_actual.PlanActual.nombrePlan + ", por un " + datos_plan.PlanActual.nombrePlan + " con las siguientes caracteristícas";
+
+			descripcion_pago = titulo_alerta + " por " + datos_plan.PlanActual.nombrePlan
 		}
 
-		var descripcion_pago = titulo_alerta + " " + datos_plan.PlanActual.nombrePlan
-				+ " - Edición: " + datos_plan.PlanActual.edicionPlan
+		descripcion_pago = descripcion_pago + " - Edición: " + datos_plan.PlanActual.edicionPlan
 				+ " - Número usuarios: " + datos_plan.UsuariosContratados
 				+ " - Módulos: " + modulos;
-
 
 		swal.fire({
 			type: 'warning',
@@ -1341,7 +1339,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 						StrDescripcionPago: descripcion_pago,
 						IntValor: valor_plan_pago,
 					});
-
+					console.log(DatosPago);
 					$http({ url: '/Api/PagosElectronicos/IniciarPago?completar=true', data: DatosPago, method: 'Post' }).then(function (response) {
 						//window.open(response.data, '_blank');
 					}, function (response) {
