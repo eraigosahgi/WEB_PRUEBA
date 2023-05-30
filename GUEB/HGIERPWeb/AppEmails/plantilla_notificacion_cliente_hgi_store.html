@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<style>
+		#tabla_prq {
+			border-collapse: collapse;
+			width: 90%;
+		}
+
+			#tabla_prq td, #tabla_prq th {
+				border: 1px solid #ddd;
+				padding: 8px;
+			}
+
+		.columna_principal {
+			width: 30%;
+			font-weight: bolder;
+		}
+
+		#tabla_prq tr:nth-child(even) {
+			background-color: #f2f2f2;
+		}
+
+		#tabla_prq tr:hover {
+			background-color: #ddd;
+		}
+	</style>
+</head>
+<body>
+
+	<label>Estimado(a) Cliente</label><br />
+	<label style="font-weight: bolder;">{NombreCompletoCliente}</label>
+
+	<div style="font-weight: bolder; margin-top:2%">
+		<label>El equipo de {NombreEmpresa} te agradece por elegirnos.</label>
+	</div>
+
+	<div style="margin-top:2%">
+		<label>Tu compra se ha realizado con éxito.</label><br />
+		<label>A continuación, encontrarás un resumen de los datos de tu pedido:</label>
+	</div>
+
+	<div style="margin-top:2%; margin-bottom:2%">
+		<label style="font-weight: bolder;">Número de Pedido #: </label>{NumeroPedido}<br />
+		<label style="font-weight: bolder;">Valor: </label>{ValorPedido}<br />
+		<label style="font-weight: bolder;">Fecha de Pago: </label>{FechaPagoPedido}<br />
+		<label style="font-weight: bolder;">Forma de Pago: </label>{FormaPagoPedido}<br />
+	</div>
+
+	{DetallesPedido}
+
+	<div style="margin-top:2%">
+		<label>La factura de tu compra te llegará de acuerdo con las políticas estipuladas por la tienda.</label><br />
+	</div>
+
+	<div style="margin-top:2%">
+		<label>Si tienes alguna inquietud, puedes contactarnos a través de nuestra Tienda Virtual ó en la línea de atención al cliente {LineaAtencionCliente}</label><br />
+	</div>
+
+	<div style="margin-top:6%">
+		<label style="font-weight: bolder;">Atentamente,</label><br />
+		<label style="font-weight: bolder;">{NombreEmpresa}</label><br />
+	</div>
+
+</body>
+</html>

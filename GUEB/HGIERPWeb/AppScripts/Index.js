@@ -1340,7 +1340,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 						IntValor: valor_plan_pago,
 					});
 					console.log(DatosPago);
-					$http({ url: '/Api/PagosElectronicos/IniciarPago?completar=true', data: DatosPago, method: 'Post' }).then(function (response) {
+					$http({ url: '/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true', data: DatosPago, method: 'Post' }).then(function (response) {
 						//window.open(response.data, '_blank');
 					}, function (response) {
 						$('#wait').hide();

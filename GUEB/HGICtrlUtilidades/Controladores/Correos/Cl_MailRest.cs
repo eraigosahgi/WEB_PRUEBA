@@ -40,13 +40,15 @@ namespace HGICtrlUtilidades
 			MensajeContenidoGlobal MensajeContenidoGlobal = new MensajeContenidoGlobal();
 			try
 			{
+				
+
 				// configura la cadena de autenticación para la ejecución del servicio web en SHA1                
 				string dataKey = Cl_Seguridad.Encriptar_SHA1(string.Format("{0}{1}", Serial, Identificacion));
 
 				MensajeContenidoGlobal.identificacion = Identificacion;
 				MensajeContenidoGlobal.serial = Serial;
 				MensajeContenidoGlobal.MensajeContenido = mensajes;
-				MensajeContenidoGlobal.Aplicacion = Aplicacion;
+				MensajeContenidoGlobal.Aplicacion = Aplicacion;				
 
 				Cl_ClienteRest<List<MensajeEnvio>> cliente = new Cl_ClienteRest<List<MensajeEnvio>>(string.Format("{0}/api/Enviar", UrlApi), TipoContenido.Applicationjson.GetHashCode(), "");
 				try

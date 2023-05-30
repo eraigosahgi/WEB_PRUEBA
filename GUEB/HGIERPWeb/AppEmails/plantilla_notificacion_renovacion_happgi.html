@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<style>
+		#tabla_prq {
+			border-collapse: collapse;
+			width: 90%;
+		}
+
+			#tabla_prq td, #tabla_prq th {
+				border: 1px solid #ddd;
+				padding: 8px;
+			}
+
+		.columna_principal {
+			width: 30%;
+			font-weight: bolder;
+		}
+
+		#tabla_prq tr:nth-child(even) {
+			background-color: #f2f2f2;
+		}
+
+		#tabla_prq tr:hover {
+			background-color: #ddd;
+		}
+	</style>
+
+</head>
+<body>
+
+	<label style="font-weight: bolder;">¡Hola!</label>
+
+	<div style="margin-top:2%">
+		<label>Queremos informarte que {NombreEmpresa}, ha realizado una compra o renovación de happgi</label><br />
+	</div>
+
+	<div style="margin-top:2%; margin-bottom:2%">
+		<label style="font-weight: bolder;">Identificación: </label>{ClienteIdentificacion}<br />
+		<label style="font-weight: bolder;">Cliente: </label>{NombreEmpresa}<br />
+		<label style="font-weight: bolder;">Email: </label>{ClienteEmail}<br />		
+	</div>
+
+	<div style="margin-top:2%; margin-bottom:2%">
+		<label style="font-weight: bolder;">Número de Ticket #: </label>{NumeroPedido}<br />
+		<label style="font-weight: bolder;">Valor: </label>{ValorPedido}<br />
+		<label style="font-weight: bolder;">Fecha de Pago: </label>{FechaPagoPedido}<br />
+		<label style="font-weight: bolder;">Forma de Pago: </label>{FormaPagoPedido}<br />
+	</div>
+
+	{DetallesPedido}
+	
+
+</body>
+</html>

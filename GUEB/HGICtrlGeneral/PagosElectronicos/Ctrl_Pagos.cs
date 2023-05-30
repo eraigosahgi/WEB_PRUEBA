@@ -1,9 +1,13 @@
-﻿using HGICtrlUtilidades;
+﻿using HGICtrlGeneral.Correos;
+using HGICtrlUtilidades;
+using HGICtrlUtilidades.Enumerables.PagosElectronicos;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -11,6 +15,303 @@ namespace HGICtrlGeneral.PagosElectronicos
 {
 	public class Ctrl_Pagos
 	{
+
+		#region HGIPay
+		public string IniciarPagoHGIPay(TblPasarelaPagosPI objeto_base, bool completar = false)
+		{
+			try
+			{
+				
+				RegistroHGIPagos RegHGIPagos = new RegistroHGIPagos();
+				RegHGIPagos.country = 343;
+				RegHGIPagos.description = objeto_base.StrDescripcionPago;
+				RegHGIPagos.email = objeto_base.StrClienteEmail;
+				RegHGIPagos.payment_identifier = Guid.NewGuid();
+				RegHGIPagos.money = "COP";
+				RegHGIPagos.client = (string.IsNullOrEmpty(objeto_base.StrIdTercero)) ? objeto_base.StrAuthToken : objeto_base.StrIdTercero;
+				RegHGIPagos.iva = "0.0";
+				RegHGIPagos.user_di = objeto_base.StrClienteTipoId;
+				RegHGIPagos.method = objeto_base.IntPagoFormaPago.ToString();
+				RegHGIPagos.name = objeto_base.StrClienteNombre;
+				RegHGIPagos.di = objeto_base.StrClienteIdentificacion;
+				RegHGIPagos.ComercioHGIpay = objeto_base.StrIdSeguridadComercio.ToString();
+				RegHGIPagos.mobile_phone = objeto_base.StrClienteTelefono;
+				RegHGIPagos.amount = objeto_base.IntValor.ToString();
+				RegHGIPagos.datakey = Cl_InfoConfiguracionServer.ObtenerAppSettings("Datakey_Pagos");
+				RegHGIPagos.url_confirmation = string.Format("{0}/api/HgipayActualizarPago", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
+				//RegHGIPagos.url_response = string.Format("{0}/Views/Pages/PagosElectronicos/ResumenPago.html", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
+				RegHGIPagos.url_response = "https://www.happgi.com/";
+
+				if (string.IsNullOrEmpty(Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_HGIPay")))
+				{
+					throw new ApplicationException("No se ha definido una URL para HGIPay");
+				}
+				string UrlHGIPasarelaPagos = string.Format("{0}registrar", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_HGIPay"));
+
+				var Result = RegistrarPago(RegHGIPagos, UrlHGIPasarelaPagos);
+				////Se asigna la url que retorna el servicio de HGIPay
+				string ruta_inicio = Result.url_response;
+
+				return ruta_inicio;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Registra el pago directamente en HGIPay
+		/// </summary>
+		/// <param name="Datos"></param>
+		/// <param name="UrlHgipay"></param>
+		/// <returns></returns>
+		public RegistroHGIPagos_Respuesta RegistrarPago(RegistroHGIPagos Datos, string UrlHgipay)
+		{
+
+			try
+			{
+				ServicePointManager.Expect100Continue = true;
+				ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+
+				HttpWebRequest request = (HttpWebRequest)HttpWebRequest.Create(UrlHgipay);
+
+				request.Method = "POST";
+				request.ContentType = "application/json";
+
+				string ObjeDatos = JsonConvert.SerializeObject(Datos);
+
+				System.Text.UTF8Encoding encoding = new System.Text.UTF8Encoding();
+				byte[] bytes = encoding.GetBytes(ObjeDatos);
+
+				request.ContentLength = bytes.Length;
+
+				using (Stream requestStream = request.GetRequestStream())
+				{
+					requestStream.Write(bytes, 0, bytes.Length);
+				}
+				string resp = string.Empty;
+
+				HttpWebResponse response = request.GetResponse() as HttpWebResponse;
+
+				using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+				{
+					resp = reader.ReadToEnd();
+				}
+
+				RegistroHGIPagos_Respuesta Result = new RegistroHGIPagos_Respuesta();
+
+				ResultadoPrevioRegistroHGIPasarelaPagos datos;
+				try
+				{
+					datos = JsonConvert.DeserializeObject<ResultadoPrevioRegistroHGIPasarelaPagos>(resp);
+					if (datos.CODE != "0000")
+					{
+						throw new ApplicationException(datos.DESC);
+					}
+
+				}
+				catch (Exception ex)
+				{
+					string error = ex.Message;
+					throw;
+				}
+
+				try
+				{
+					Result.Estado = datos.DATA.Estado;
+					Result.IdSeguridad = datos.DATA.IdSeguridad;
+					Result.url_response = datos.DATA.url_response;
+					Result.TicketId = datos.DATA.TicketId;
+
+				}
+				catch (Exception e)
+				{
+					var resultado_error = JsonConvert.DeserializeObject<ResultadoPrevioRegistroHGIPasarelaPagos>(resp);
+
+				}
+
+				return Result;
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(string.Format("Error Registro HGI Pasarela Pagos : {0}", excepcion.Message));
+			}
+
+		}
+
+		/// <summary>
+		/// Consulta el estado de un pago en hgipay
+		/// </summary>
+		/// <param name="IdSeguridad"></param>
+		/// <returns></returns>
+		public RespuestaHGIPagos ConsultarEstadoPagoHGIPay(string IdSeguridad)
+		{
+			string UrlPasarela = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_HGIPay");
+			string Datakey_Pagos = Cl_InfoConfiguracionServer.ObtenerAppSettings("Datakey_Pagos");
+
+			RespuestaHGIPagos respuesta = new RespuestaHGIPagos();
+
+			try
+			{
+
+				ServicePointManager.Expect100Continue = true;
+
+				ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+				string resp;
+				HttpWebRequest request = (HttpWebRequest)HttpWebRequest.Create(string.Format("{0}/ConsultarID?datakey={1}&IdSeguridad={2}", UrlPasarela, Datakey_Pagos, IdSeguridad));
+
+
+				//request.UseDefaultCredentials = true;
+				//request.Proxy.Credentials = System.Net.CredentialCache.DefaultCredentials;
+
+				request.Method = "GET";
+				//request.ContentType = "application/json; charset=utf-8";
+				//request.Accept = "application/json; charset=utf-8";
+
+				HttpWebResponse response = request.GetResponse() as HttpWebResponse;
+
+				using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+				{
+					resp = reader.ReadToEnd();
+					respuesta = JsonConvert.DeserializeObject<RespuestaHGIPagos>(resp);
+				}
+
+				try
+				{
+					throw new ApplicationException(string.Format("Salio de la consulta VerificarRespPago: {0}", JsonConvert.SerializeObject(respuesta)));
+				}
+				catch (Exception ex)
+				{
+
+				}
+
+				return respuesta;
+			}
+			catch (WebException ex)
+			{
+				throw new ApplicationException(ex.Message, ex.InnerException);
+			}
+			catch (Exception ex)
+			{
+
+				throw;
+			}
+		}
+
+
+		/// <summary>
+		/// Notifica al area encargada sobre el pago realizado desde happgi por renovacion o mejora de plan
+		/// </summary>
+		/// <param name="pago"></param>
+		public void NotificacionCompra(RespuestaHGIPagos pago)
+		{
+			try
+			{
+				
+				string destinatario_defecto = Cl_InfoConfiguracionServer.ObtenerAppSettings("MailDefectoApp");
+				string url_plataforma = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+				string MailAdministracion = Cl_InfoConfiguracionServer.ObtenerAppSettings("Email_Administrativo");
+				string EmpresaPagos = Cl_InfoConfiguracionServer.ObtenerAppSettings("EmpresaPagos");
+				string Serial = Cl_InfoConfiguracionServer.ObtenerAppSettings("AplicacionPlataformaServicios"); 
+
+				/*NOTIFICACIÓN CLIENTE*/
+				string ruta_plantilla_html_cliente = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_notificacion_renovacion_happgi.html");
+				ruta_plantilla_html_cliente = string.Format("{0}", ruta_plantilla_html_cliente);
+
+
+				if (!string.IsNullOrWhiteSpace(ruta_plantilla_html_cliente))
+				{
+					FileInfo file = new FileInfo(ruta_plantilla_html_cliente);
+					string contenido_html = file.OpenText().ReadToEnd();
+					List<DestinatarioEmail> lista_destinatario = new List<DestinatarioEmail>();
+					//if (datos_comprador != null)
+					//{
+					string nombre_cliente = string.Format("{0} {1}", pago.Referencia1, pago.Referencia2);					
+					contenido_html = contenido_html.Replace("{NombreCompletoCliente}", nombre_cliente);					
+					DestinatarioEmail destinatario = new DestinatarioEmail();
+					destinatario.Email = MailAdministracion;
+					destinatario.Nombre = nombre_cliente;
+					destinatario.Tipo = TipoDestinatario.Para;
+					lista_destinatario.Add(destinatario);
+
+					destinatario = new DestinatarioEmail();
+					destinatario.Email = destinatario_defecto;
+					destinatario.Nombre = "happgi";
+					destinatario.Tipo = TipoDestinatario.Desde;
+					lista_destinatario.Add(destinatario);
+					
+					//if (documento_ecommerce.GuidDocumento.HasValue)
+					try
+					{
+						contenido_html = contenido_html.Replace("{NombreEmpresa}", pago.StrClienteNombre.ToString());
+					}
+					catch (Exception)
+					{
+						
+					}					
+
+					try
+					{
+						contenido_html = contenido_html.Replace("{ClienteIdentificacion}", pago.StrClienteIdentificacion.ToString());
+					}
+					catch (Exception)
+					{						
+					}
+					try
+					{
+						contenido_html = contenido_html.Replace("{ClienteEmail}", pago.StrClienteEmail.ToString());
+					}
+					catch (Exception)
+					{
+						
+					}
+
+					contenido_html = contenido_html.Replace("{NumeroPedido}", pago.TicketId.ToString());
+					contenido_html = contenido_html.Replace("{ValorPedido}", Convert.ToDecimal(pago.Valor).ToString("#,##0"));
+					contenido_html = contenido_html.Replace("{FechaPagoPedido}", Convert.ToDateTime(pago.FechaRegistro).ToString("yyyy-MM-dd"));
+					contenido_html = contenido_html.Replace("{FormaPagoPedido}", Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<FormasPago>(Convert.ToInt32(pago.MetodoPago))));
+
+					try
+					{
+						contenido_html = contenido_html.Replace("{DetallesPedido}", pago.Descripcion);
+					}
+					catch (Exception)
+					{
+						
+					}
+										
+					List<MensajeContenido> list_mensaje_contenido = new List<MensajeContenido>();
+					MensajeContenido contenido_mensaje = new MensajeContenido();
+
+					//construye el objeto de contenido para el envío del mensaje.
+					contenido_mensaje.UnoaUno = false;
+					contenido_mensaje.Asunto = "RENOVACIÓN O COMPRA DE HAPPGI";
+					contenido_mensaje.Emails = lista_destinatario;
+					contenido_mensaje.ContenidoHtml = contenido_html;
+
+					list_mensaje_contenido.Add(contenido_mensaje);
+
+
+					
+					Cl_MailRest.Enviar(url_plataforma, Serial, EmpresaPagos, list_mensaje_contenido);					
+				}
+
+
+
+
+
+			}
+			catch (Exception exception)
+			{
+				Utilitario.Almacenar(exception.Message, "900802574", "HgipayActualizarPago");
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+		
+
+		#endregion
+
 		public string IniciarPago(TblPasarelaPagosPI objeto_base, bool completar = false)
 		{
 			try

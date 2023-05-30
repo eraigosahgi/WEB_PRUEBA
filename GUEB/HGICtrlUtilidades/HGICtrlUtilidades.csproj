@@ -197,6 +197,9 @@
     <Compile Include="Objetos\Logs\LogClase.cs" />
     <Compile Include="Objetos\Logs\LogDetalle.cs" />
     <Compile Include="Objetos\Logs\LogMensaje.cs" />
+    <Compile Include="Objetos\PagosEnLinea\ObjetosHGIPay\ObjSondaHGIpay.cs" />
+    <Compile Include="Objetos\PagosEnLinea\ObjetosHGIPay\RegistroHGIPagos.cs" />
+    <Compile Include="Objetos\PagosEnLinea\ObjetosHGIPay\RespuestaHGIPagos.cs" />
     <Compile Include="Objetos\PagosEnLinea\TblPasarelaPagosPI.cs" />
     <Compile Include="Objetos\PlataformaServicios\ObjConfiguracion.cs" />
     <Compile Include="Objetos\PlataformaServicios\ObjParametrosAnyo.cs" />
@@ -227,6 +230,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>RecursoMensajes.resx</DependentUpon>
     </Compile>
+    <Compile Include="Utilitario.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Recursos\RecursoArchivosParametros.resx">

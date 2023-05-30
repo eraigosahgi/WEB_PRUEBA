@@ -181,6 +181,12 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="About.aspx" />
+    <Content Include="AppEmails\plantilla_bienvenida.html" />
+    <Content Include="AppEmails\plantilla_notificacion_cliente_hgi_store.html" />
+    <Content Include="AppEmails\plantilla_notificacion_estado_pedido_hgi_store.html" />
+    <Content Include="AppEmails\plantilla_notificacion_renovacion_happgi.html" />
+    <Content Include="AppEmails\plantilla_restablecer_clave.html" />
+    <Content Include="AppEmails\plantilla_verificar_correo_ecommerce.html" />
     <Content Include="AppScripts\Config.js" />
     <Content Include="AppScripts\Index.js" />
     <Content Include="AppScripts\Pages\Administracion\CambioPeriodo.js" />
@@ -3459,6 +3465,7 @@
     <Content Include="Views\Pages\Nomina\Novedades\NovedadesGestion.html" />
     <Content Include="Views\Pages\Nomina\Procesos\LiquidarPeriodoGestion.html" />
     <Content Include="Views\Pages\PagosElectronicos\PagoExterno.html" />
+    <Content Include="Views\Pages\PagosElectronicos\ResumenPago.html" />
     <Content Include="Views\Pages\Utilitarios\Hgi\Registro.html" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
@@ -3577,7 +3584,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53326/</IISUrl>
+          <IISUrl>http://localhost:53338/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
