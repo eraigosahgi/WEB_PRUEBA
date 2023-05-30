@@ -1,3 +1,6 @@
+const meses_validacion_plan = 6;
+const meses_vigencia_plan = 12;
+
 /**
 * Definir variables
 */
@@ -6,7 +9,7 @@ let datosPlanActual;
 const planesSuscripcion = [
     {
     	idPlan: '1419',
-		ordenPlan: 1,
+    	ordenPlan: 1,
     	nombrePlan: 'PLAN 24',
     	valorPlan: 6000,
     	edicionPlan: 'Happgi Lite',
@@ -60,15 +63,15 @@ const planesSuscripcion = [
 				 	AplicacionDescripcion: 'Administración',
 				 },
                 {
-                    AplicacionCodigo: '25',
-                    valorModuloAdd: 10000,
-                    AplicacionDescripcion: 'Nómina',
+                	AplicacionCodigo: '25',
+                	valorModuloAdd: 10000,
+                	AplicacionDescripcion: 'Nómina',
                 },
 
                 {
-                    AplicacionCodigo: '24',
-                    valorModuloAdd: 35000,
-                    AplicacionDescripcion: 'Contabilidad',
+                	AplicacionCodigo: '24',
+                	valorModuloAdd: 35000,
+                	AplicacionDescripcion: 'Contabilidad',
                 },
             	]
             },
@@ -93,15 +96,15 @@ const planesSuscripcion = [
             	permiteAddModulo: true,
             	detallesModulo: [
 					 {
-				 		AplicacionCodigo: '23',
-				 		valorModuloAdd: 20000,
-				 		AplicacionDescripcion: 'Administración',
+					 	AplicacionCodigo: '23',
+					 	valorModuloAdd: 20000,
+					 	AplicacionDescripcion: 'Administración',
 					 },
                     {
                     	AplicacionCodigo: '25',
                     	valorModuloAdd: 20000,
                     	AplicacionDescripcion: 'Nómina',
-                    },                   
+                    },
                     {
                     	AplicacionCodigo: '24',
                     	valorModuloAdd: 35000,
@@ -138,7 +141,7 @@ const planesSuscripcion = [
                     	AplicacionCodigo: '24',
                     	valorModuloAdd: 30000,
                     	AplicacionDescripcion: 'Nómina',
-                    },                    
+                    },
                     {
                     	AplicacionCodigo: '25',
                     	valorModuloAdd: 45000,
