@@ -1,5 +1,6 @@
 ﻿using HGICtrlGeneral.PagosElectronicos;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Recursos;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -75,13 +76,30 @@ namespace HGIERPWeb.Controllers.Pagos
 				//Almacena la peticion tal y como llega de Payvalida
 				try
 				{
+					Ctrl_Pagos ctrl = new Ctrl_Pagos();
 
-					
-					Ctrl_Pagos ctrl = new Ctrl_Pagos();					
+					var datos = ctrl.ConsultarEstadoPagoHGIPay(Objeto.payment_identifier);
 
-					var datos = ctrl.ConsultarEstadoPagoHGIPay(Objeto.payment_identifier);					
 
-					ctrl.NotificacionCompra(datos);					
+					if (datos.Estado == "0")
+					{
+						ctrl.NotificacionCompra(datos);
+					}
+					else
+					{
+						string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+						string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");
+
+						string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, datos.StrClienteIdentificacion);
+						
+						try
+						{
+							Cl_Archivo.Borrar(ruta_licencia_completa);
+						}
+						catch (Exception) { }
+					}
+
+
 
 				}
 				catch (Exception) { }
@@ -103,17 +121,28 @@ namespace HGIERPWeb.Controllers.Pagos
 			{
 				//Almacena la peticion tal y como llega de Payvalida
 				try
-				{
-
-					Utilitario.Almacenar("LLego", "900802574", "HgipayActualizarPago");
+				{					
 					Ctrl_Pagos ctrl = new Ctrl_Pagos();
-					
+
 					var datos = ctrl.ConsultarEstadoPagoHGIPay(payment_identifier);
 
-					Utilitario.Almacenar(JsonConvert.SerializeObject(datos), "900802574", "HgipayActualizarPago");
+					if (datos.Estado == "0")
+					{
+						ctrl.NotificacionCompra(datos);
+					}
+					else
+					{
+						string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+						string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");
 
-					ctrl.NotificacionCompra(datos);
-					Utilitario.Almacenar("Salio de la notificacion", "900802574", "HgipayActualizarPago");
+						string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, datos.StrClienteIdentificacion);
+
+						try
+						{
+							Cl_Archivo.Borrar(ruta_licencia_completa);
+						}
+						catch (Exception) { }
+					}
 
 				}
 				catch (Exception) { }

@@ -40,7 +40,7 @@ namespace HGICtrlGeneral.PagosElectronicos
 				RegHGIPagos.datakey = Cl_InfoConfiguracionServer.ObtenerAppSettings("Datakey_Pagos");
 				RegHGIPagos.url_confirmation = string.Format("{0}/api/HgipayActualizarPago", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
 				//RegHGIPagos.url_response = string.Format("{0}/Views/Pages/PagosElectronicos/ResumenPago.html", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
-				RegHGIPagos.url_response = "https://www.happgi.com/";
+				RegHGIPagos.url_response = "";
 
 				if (string.IsNullOrEmpty(Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_HGIPay")))
 				{
