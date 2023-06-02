@@ -995,8 +995,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		if (data.key == "F8") {
 			if (txt_hgi_Documento_Transaccion != "" && configuracion_transaccion_documento.encabezado_carga_documento_F8) {
 				abrirModal('modal_Documento_Carga');
-				Actualiza_Maestro_Documento_Transaccion_Carga(Datos_hgi_Documento_Transaccion);
-				Set_Documento_Transaccion_Carga(txt_hgi_Documento_Transaccion);
+				///Actualiza_Maestro_Documento_Transaccion_Carga(Datos_hgi_Documento_Transaccion);
+				//Set_Documento_Transaccion_Carga(txt_hgi_Documento_Transaccion);
+				$('#Documento_Transaccion_Carga').dxLookup({ value: txt_hgi_Documento_Transaccion });
 				imagen_de_carga = false;
 				SrvTransacciones.ConsultarDocumentoConsecutivo(txt_hgi_Documento_Transaccion).then(function (ultimo_consecutivo) {
 					$("#Documento_Carga").dxNumberBox({
@@ -4591,8 +4592,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//Cargar Encabezado del Pedido
 	$rootScope.CargarDocumentoF8 = function () {
 		var documento_carga = $('#Documento_Carga').dxNumberBox("instance").option().value;
-		//var transaccion_carga = $('#Documento_Transaccion_Carga').dxNumberBox("instance").option().value;
-		SrvDocumentos.CargarDocumentoF8(txt_hgi_Documento_Transaccion, txt_hgi_Documento + 1, txt_hgi_Documento_Transaccion_Carga, documento_carga).then(function (data) {
+		var transaccion_carga = $('#Documento_Transaccion_Carga').dxLookup("instance").option().value;
+		SrvDocumentos.CargarDocumentoF8(txt_hgi_Documento_Transaccion, txt_hgi_Documento + 1, transaccion_carga, documento_carga).then(function (data) {
 			try {
 				if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
 					LoadSwalBasic('error', 'Proceso', data.mensaje_contable, 'btn btn-danger', 'Aceptar');
@@ -7310,20 +7311,21 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	});
 
-	SrvComboTabla.ObtenerFiltro({
-		Titulo: "Transacción",
-		Nombre: 'Documento_Transaccion_Carga',
-		urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
-		ValidarVacio: true,
-		index: 2000,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Nombre_Function: "TeclaEnterDocumentoTransaccionesCarga();",
-		//Grupo_Validacion: "ValidarGestionDocumento"
-	}
-    ).then(function (Datos) {
-    	$scope.Documento_Transaccion_Carga = Datos;
-    });
+	CargarListaLookup("/api/Transacciones/ObtenerLista", "Documento_Transaccion_Carga", "Transacción", "IntIdTransaccion", "StrDescripcion", 2000);
+	//SrvComboTabla.ObtenerFiltro({
+	//	Titulo: "Transacción",
+	//	Nombre: 'Documento_Transaccion_Carga',
+	//	urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
+	//	ValidarVacio: true,
+	//	index: 2000,
+	//	LargoCodigo: 3,
+	//	LargoTexto: 9,
+	//	Nombre_Function: "TeclaEnterDocumentoTransaccionesCarga();",
+	//	//Grupo_Validacion: "ValidarGestionDocumento"
+	//}
+    //).then(function (Datos) {
+    //	$scope.Documento_Transaccion_Carga = Datos;
+    //});
 
 	$("#Documento_Carga").dxNumberBox({
 		value: 0,
