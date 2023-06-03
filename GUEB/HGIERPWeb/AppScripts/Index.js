@@ -1271,11 +1271,11 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				modulos = modulos + "/";
 		}
 
-		var titulo_alerta, mensaje_alerta, valor_plan_pago = 0, descripcion_pago = "";
+		var titulo_alerta, mensaje_alerta, detalle_plan = "", valor_plan_pago = 0, descripcion_pago = "";
 
 		if (tipo_proceso == 1) {
 			titulo_alerta = "RENOVACIÓN DE PLAN";
-			mensaje_alerta = "Estas a punto de iniciar la renovación de tu plan <br />¿Deseas continuar?<br /><br /><b>DETALLE PLAN</b><br />Edición: " + datos_plan.PlanActual.edicionPlan + "<br />Módulos: " + modulos + "<br />Número Documentos: "
+			mensaje_alerta = "Estas a punto de iniciar la renovación de tu plan <br /><br /><b>DETALLE PLAN</b><br />Edición: " + datos_plan.PlanActual.edicionPlan + "<br />Módulos: " + modulos + "<br />Número Documentos: "
 			+ datos_plan.PlanActual.numDocumentos + "<br />Número Usuarios: " + datos_plan.UsuariosContratados + "<br />Valor: $" + FormatoHgi.monto(valor_plan_pago);
 			valor_plan_pago = ObtenerValorPlan(datos_plan.PlanActual, datos_plan.ModulosContratados, datos_plan.UsuariosContratados);
 
@@ -1284,26 +1284,48 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			valor_plan_pago = CalcularExcedente(datos_plan);
 
 			titulo_alerta = "MEJORAS DE PLAN";
-			mensaje_alerta = "Estas a punto de realizar mejoras a tu plan, incluyendo las siguientes características:<br />¿Deseas continuar?<br /><br /><b>DETALLE</b>";
+			mensaje_alerta = "Estas a punto de realizar mejoras a tu plan, incluyendo las siguientes características:<br /><br />";
 
+			detalle_plan = "<b>DETALLE</b>";
 
 			if (datos_plan.PlanActual.idPlan != datos_plan_actual.PlanActual.idPlan) {
-				mensaje_alerta = mensaje_alerta + "<br />Nuevo Plan: " + datos_plan_actual.PlanActual.nombrePlan;
+				detalle_plan = detalle_plan + "<br />Nuevo Plan: " + datos_plan.PlanActual.nombrePlan;
 			}
 
 			if (datos_plan.UsuariosContratados != datos_plan_actual.UsuariosContratados) {
 				var usuarios_nuevos = datos_plan.UsuariosContratados - datos_plan_actual.UsuariosContratados;
-				mensaje_alerta = mensaje_alerta + "<br />Usuarios adicionales: " + usuarios_nuevos;
+				detalle_plan = detalle_plan + "<br />Usuarios adicionales: " + usuarios_nuevos;
 			}
 
 
-			/*if (datos_plan.ModulosContratados.length != datos_plan_actual.ModulosContratados.length) {
-			}*/
+			if (datos_plan.ModulosContratados.length != datos_plan_actual.ModulosContratados.length) {
+				detalle_plan = detalle_plan + "<br />Módulos adicionales: ";
+				for (var i = 0; i < datos_plan.ModulosContratados.length; i++) {
+					var modulo_existe = false;
 
+					for (var e = 0; e < datos_plan_actual.ModulosContratados.length; e++) {
+						if (datos_plan.ModulosContratados[i].AplicacionCodigo == datos_plan_actual.ModulosContratados[e].AplicacionCodigo) {
+							modulo_existe = true;
+						}
+					}
 
-			console.log(datos_plan);
+					if (modulo_existe == false) {
+						detalle_plan = detalle_plan + datos_plan.ModulosContratados[i].AplicacionDescripcion;
 
+						if (i < (datos_plan.ModulosContratados.length - 1))
+							detalle_plan = detalle_plan + "/";
+					}
+
+				}
+
+			}
+
+			detalle_plan = detalle_plan + "<br />Valor: " + "$ " + FormatoHgi.monto(valor_plan_pago);
+
+			mensaje_alerta = mensaje_alerta + detalle_plan;
 		}
+
+		mensaje_alerta = mensaje_alerta + "<br /><br />¿Deseas continuar?";
 
 		descripcion_pago = descripcion_pago + " - Edición: " + datos_plan.PlanActual.edicionPlan
 				+ " - Número usuarios: " + datos_plan.UsuariosContratados
@@ -1330,7 +1352,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 						StrClienteTelefono: response.StrTelefono,
 						StrClienteEmail: response.StrMail,
 						StrRutaSync: 'tic@hgi.com.co',
-						StrDescripcionPago: descripcion_pago,
+						StrDescripcionPago: titulo_alerta + "</br>" + detalle_plan,
 						IntValor: valor_plan_pago,
 					});
 					console.log(DatosPago);
@@ -1607,6 +1629,8 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 			//Planes
 			$('#pnlPlanesLabel').hide();
+			$('#LblValorPlan').text("");
+			$('#LblDesPlanCampo').text("Planes: ");
 
 			//Modulos
 			$('#pnlModulosLabel').show();
