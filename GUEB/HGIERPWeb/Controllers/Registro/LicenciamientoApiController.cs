@@ -111,6 +111,26 @@ namespace HGIERPWeb.Controllers.Registro
 
 
 
+		[AllowAnonymous]
+		[HttpPost]
+		[Route("Api/Licenciamiento/LicenciaTemporal")]
+		public HttpResponseMessage LicenciaTemporal(RespuestaLicenciaHappgi licencia_temporal)
+		{
+			try
+			{
+				// obtiene el parámetro de configuración para almacenar los archivos físicos
+				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+
+				Cl_ValidacionesLicencia.LicenciaTemporalHappgi(licencia_temporal, ruta_fisica);
+
+				return Request.CreateResponse(HttpStatusCode.OK, new RespuestaLicenciaHappgi());
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Conflict, excepcion.Message);
+			}
+		}
+
 		public class Versiones
 		{
 			public string Version { get; set; }

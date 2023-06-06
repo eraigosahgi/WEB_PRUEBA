@@ -12,6 +12,7 @@ const planesSuscripcion = [
     	ordenPlan: 1,
     	nombrePlan: 'PLAN 24',
     	valorPlan: 6000,
+    	edicionCodigoPlan: -1,
     	edicionPlan: 'Happgi Lite',
     	numDocumentos: 24,
     	usuariosPlan: {
@@ -44,6 +45,7 @@ const planesSuscripcion = [
     	ordenPlan: 2,
     	nombrePlan: 'PLAN 100',
     	valorPlan: 19750,
+    	edicionCodigoPlan: -1,
     	edicionPlan: 'Happgi Lite',
     	numDocumentos: 100,
     	usuariosPlan: {
@@ -82,6 +84,7 @@ const planesSuscripcion = [
     	ordenPlan: 3,
     	nombrePlan: 'PLAN 500',
     	valorPlan: 40000,
+    	edicionCodigoPlan: 1,
     	edicionPlan: 'Happgi Lite',
     	numDocumentos: 500,
     	usuariosPlan: {
@@ -119,6 +122,7 @@ const planesSuscripcion = [
     	ordenPlan: 4,
     	nombrePlan: 'PLAN PLUS',
     	valorPlan: 75000,
+		edicionCodigoPlan: 1,
     	edicionPlan: 'Happgi Plus',
     	numDocumentos: 1200,
     	usuariosPlan: {

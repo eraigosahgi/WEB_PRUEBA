@@ -374,6 +374,54 @@ namespace HGICtrlUtilidades
 			}
 		}
 
+		public static RespuestaLicenciaHappgi LicenciaTemporalHappgi(RespuestaLicenciaHappgi licencia_temporal, string ruta_fisica)
+		{
+			try
+			{
+				RespuestaLicenciaHappgi respuesta_licencia = null;
+
+				string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");
+
+				string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, licencia_temporal.TerceroIdentificacion);
+
+				
+
+				if (File.Exists(ruta_licencia_completa))
+				{
+					var webRequest = WebRequest.Create(ruta_licencia_completa);
+
+					using (var response = webRequest.GetResponse())
+					using (var content = response.GetResponseStream())
+					using (var reader = new StreamReader(content))
+					{
+						string json = reader.ReadToEnd();
+
+						if (!string.IsNullOrWhiteSpace(json))
+						{
+							respuesta_licencia = JsonConvert.DeserializeObject<RespuestaLicenciaHappgi>(json);
+
+							respuesta_licencia.ProductoCodigo = licencia_temporal.ProductoCodigo;
+							respuesta_licencia.ProductoDescripcion = licencia_temporal.ProductoDescripcion;
+
+							for (int i = 0; i < licencia_temporal.LicenciasRegistradas.Count; i++)
+							{
+								licencia_temporal.LicenciasRegistradas[i].Notificacion = new Notificacion();
+							}	
+
+							respuesta_licencia.LicenciasRegistradas = licencia_temporal.LicenciasRegistradas;
+						}
+					}
+				}
+
+				AlmacenarLicencia(ruta_licencia, ruta_licencia_completa, respuesta_licencia);
+
+				return respuesta_licencia;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
 
 		public RespuestaLicenciamiento ProcesarLicenciaEcommerce(Peticion objeto_principal, ValidarLicencia datos_licencia, string url_plataforma, string identificacion_empresa, string ruta_fisica)
 		{

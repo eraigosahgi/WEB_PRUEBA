@@ -1142,7 +1142,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 						}
 					});
 
-
 					$("#btnAceptarCambioPlan").dxButton({
 						visible: true,
 						text: "Continuar",
@@ -1257,7 +1256,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 						SeleccionarModulos(resp.LicenciasRegistradas);
 
-						//$('#cantUsuariosPlan').dxNumberBox({ value: resp.LicenciasRegistradas[0].NumeroAccesos, });
 						sessionStorage.setItem("PlanActual", JSON.stringify(datos_plan_actual));
 						FormularioCambioPlan(2);
 					}
@@ -1270,6 +1268,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 	//tipo_proceso 1: Renovar plan - 2 Mejorar plan
 	function ProcesoPagoPlan(datos_plan, tipo_proceso) {
+
 		var modulos = "";
 
 		for (var i = 0; i < datos_plan.ModulosContratados.length; i++) {
@@ -1285,9 +1284,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 			valor_plan_pago = ObtenerValorPlan(datos_plan.PlanActual, datos_plan.ModulosContratados, datos_plan.UsuariosContratados);
 			titulo_alerta = "RENOVACIÓN DE PLAN";
-			mensaje_alerta = "Estas a punto de iniciar la renovación de tu plan.<br /><br />";
+			mensaje_alerta = "Estas a punto de iniciar la renovación de tu plan.";
 
-			detalle_plan = "<b>DETALLES</b><br />Plan: " + datos_plan.PlanActual.nombrePlan + "<br />Edición: " + datos_plan.PlanActual.edicionPlan + "<br />Módulos: " + modulos + "<br />Número Documentos: "
+			detalle_plan = "<br /><br /><b>DETALLES</b><br />Plan: " + datos_plan.PlanActual.nombrePlan + "<br />Edición: " + datos_plan.PlanActual.edicionPlan + "<br />Módulos: " + modulos + "<br />Número Documentos: "
 			+ datos_plan.PlanActual.numDocumentos + "<br />Número Usuarios: " + datos_plan.UsuariosContratados + "<br />Valor: $" + FormatoHgi.monto(valor_plan_pago);
 		}
 		else {
@@ -1295,9 +1294,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			valor_plan_pago = CalcularExcedente(datos_plan);
 
 			titulo_alerta = "MEJORAS DE PLAN";
-			mensaje_alerta = "Estas a punto de realizar mejoras a tu plan, incluyendo las siguientes características:<br /><br />";
+			mensaje_alerta = "Estas a punto de realizar mejoras a tu plan, incluyendo las siguientes características:";
 
-			detalle_plan = "<b>DETALLE</b>";
+			detalle_plan = "<br /><br /><b>DETALLE</b>";
 
 			if (datos_plan.PlanActual.idPlan != datos_plan_actual.PlanActual.idPlan) {
 				detalle_plan = detalle_plan + "<br />Nuevo Plan: " + datos_plan.PlanActual.nombrePlan;
@@ -1339,9 +1338,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				+ " - Número usuarios: " + datos_plan.UsuariosContratados
 				+ " - Módulos: " + modulos;
 
-
-		cerrarModal('modal_MisServicios');
-
 		swal.fire({
 			type: 'warning',
 			title: titulo_alerta,
@@ -1366,19 +1362,42 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 						StrDescripcionPago: titulo_alerta + "</br>" + detalle_plan,
 						IntValor: valor_plan_pago,
 					});
-					console.log(DatosPago);
+
 					$http({ url: '/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true', data: DatosPago, method: 'Post' }).then(function (response) {
-						window.open(response.data, '_blank');
+						var licencias_modulos = [];
+
+						for (var i = 0; i < datos_plan.ModulosContratados.length; i++) {
+							var item_licenia = {
+								AplicacionCodigo: datos_plan.ModulosContratados[i].AplicacionCodigo,
+								AplicacionDescripcion: datos_plan.ModulosContratados[i].AplicacionDescripcion,
+								EdicionAplicativo: datos_plan.PlanActual.edicionCodigoPlan,
+								EdicionDescripcion: datos_plan.PlanActual.edicionPlan,
+								NumeroAccesos: datos_plan.UsuariosContratados,
+							};
+
+							licencias_modulos.push(item_licenia);
+						}
+
+						var datos_licencia = {
+							TerceroIdentificacion: sessionStorage.getItem("NitEmpresa"),
+							ProductoCodigo: datos_plan.PlanActual.idPlan,
+							ProductoDescripcion: datos_plan.PlanActual.nombrePlan,
+							LicenciasRegistradas: licencias_modulos
+						};
+
+						$http({ url: '/Api/Licenciamiento/LicenciaTemporal/', data: datos_licencia, method: 'Post' }).then(function (datos) {
+							window.open(response.data, '_blank');
+						});
 					}, function (response) {
 						$('#wait').hide();
 						swal.fire({
-							title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+							title: 'Notificación', text: response.data, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
 						});
 					});
 				}, function errorCallback(response) {
 					$('#wait').hide();
 					swal.fire({
-						title: 'Notificación', text: response, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+						title: 'Notificación', text: response.data, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
 					});
 				});
 			} else {
@@ -1611,7 +1630,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				break;
 		}
 	}
-
 
 	//1: Mejorar plan - 2: Detalles Plan - 3: Renovar Plan
 	function FormularioCambioPlan(cambio_plan) {
