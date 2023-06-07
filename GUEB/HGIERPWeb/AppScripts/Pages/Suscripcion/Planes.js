@@ -1,4 +1,4 @@
-const meses_validacion_plan = 6;
+const meses_validacion_plan = 10;
 const meses_vigencia_plan = 12;
 
 /**

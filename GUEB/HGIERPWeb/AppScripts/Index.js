@@ -1392,6 +1392,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 							sessionStorage.setItem("ListadoModulos", JSON.stringify(licencias_modulos));
 							CargarDatosMaster();
 							cerrarModal("modal_MisServicios");
+							sessionStorage.removeItem("PlanActual");
 							window.open(response.data, '_blank');
 						});
 					}, function (response) {
