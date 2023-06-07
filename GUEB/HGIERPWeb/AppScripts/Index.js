@@ -1373,6 +1373,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 								EdicionAplicativo: datos_plan.PlanActual.edicionCodigoPlan,
 								EdicionDescripcion: datos_plan.PlanActual.edicionPlan,
 								NumeroAccesos: datos_plan.UsuariosContratados,
+								AplicacionIcono: (datos_plan.ModulosContratados[i].AplicacionCodigo == 23) ? "icon-cogs" 
+								: (datos_plan.ModulosContratados[i].AplicacionCodigo == 24) ? "icon-stats-growth"
+								: (datos_plan.ModulosContratados[i].AplicacionCodigo == 25) ? "icon-coins" : "",
 							};
 
 							licencias_modulos.push(item_licenia);
@@ -1386,6 +1389,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 						};
 
 						$http({ url: '/Api/Licenciamiento/LicenciaTemporal/', data: datos_licencia, method: 'Post' }).then(function (datos) {
+							sessionStorage.setItem("ListadoModulos", JSON.stringify(licencias_modulos));
+							CargarDatosMaster();
+							cerrarModal("modal_MisServicios");
 							window.open(response.data, '_blank');
 						});
 					}, function (response) {
