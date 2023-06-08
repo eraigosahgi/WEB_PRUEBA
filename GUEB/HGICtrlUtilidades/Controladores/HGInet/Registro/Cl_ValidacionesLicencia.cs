@@ -384,7 +384,6 @@ namespace HGICtrlUtilidades
 
 				string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, licencia_temporal.TerceroIdentificacion);
 
-				
 
 				if (File.Exists(ruta_licencia_completa))
 				{
@@ -402,11 +401,12 @@ namespace HGICtrlUtilidades
 
 							respuesta_licencia.ProductoCodigo = licencia_temporal.ProductoCodigo;
 							respuesta_licencia.ProductoDescripcion = licencia_temporal.ProductoDescripcion;
+							respuesta_licencia.FechaVencimiento = licencia_temporal.FechaVencimiento;
 
 							for (int i = 0; i < licencia_temporal.LicenciasRegistradas.Count; i++)
 							{
 								licencia_temporal.LicenciasRegistradas[i].Notificacion = new Notificacion();
-							}	
+							}
 
 							respuesta_licencia.LicenciasRegistradas = licencia_temporal.LicenciasRegistradas;
 						}

@@ -630,7 +630,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 	$('#lblRutaPagina').text("Inicio");
 
-	$scope.VersionAplicativo = "2023.2 Rev3";
+	$scope.VersionAplicativo = "2023.2 Rev4";
 
 	SrvMenu.ObtenerMenu().then(function (Datos) {
 		$scope.Menu = Datos;
@@ -1239,14 +1239,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 								$("#lblcantidadDocumentos").text(datosPlanActual.numDocumentos);
 
 								if (tipo_proceso == 1) {
-									CalcularExcedente();
-
 									if (datos_plan_actual_session != undefined) {
 										SeleccionarModulos(datos_plan_actual_session.ModulosContratados);
 									}
 								}
-								else if (tipo_proceso == 2)
-									CalculadoraPlan();
 
 							},
 							items: planesSuscripcion,
@@ -1373,26 +1369,49 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 								EdicionAplicativo: datos_plan.PlanActual.edicionCodigoPlan,
 								EdicionDescripcion: datos_plan.PlanActual.edicionPlan,
 								NumeroAccesos: datos_plan.UsuariosContratados,
-								AplicacionIcono: (datos_plan.ModulosContratados[i].AplicacionCodigo == 23) ? "icon-cogs" 
-								: (datos_plan.ModulosContratados[i].AplicacionCodigo == 24) ? "icon-stats-growth"
-								: (datos_plan.ModulosContratados[i].AplicacionCodigo == 25) ? "icon-coins" : "",
 							};
 
 							licencias_modulos.push(item_licenia);
 						}
 
+						var datos_plan_actual = JSON.parse(sessionStorage.getItem("PlanActual"));
+
+						var fecha_vencimiento = new Date(datos_plan_actual.DatFinContrato);
+
+						if (tipo_proceso == 1) {							
+							fecha_vencimiento = new Date(fecha_vencimiento.getFullYear() + 1, fecha_vencimiento.getMonth(), fecha_vencimiento.getDate());
+						}
+
+						fecha_vencimiento = fecha_vencimiento.toISOString();
+
 						var datos_licencia = {
 							TerceroIdentificacion: sessionStorage.getItem("NitEmpresa"),
 							ProductoCodigo: datos_plan.PlanActual.idPlan,
 							ProductoDescripcion: datos_plan.PlanActual.nombrePlan,
-							LicenciasRegistradas: licencias_modulos
+							LicenciasRegistradas: licencias_modulos,
+							FechaVencimiento: fecha_vencimiento,
 						};
 
 						$http({ url: '/Api/Licenciamiento/LicenciaTemporal/', data: datos_licencia, method: 'Post' }).then(function (datos) {
-							sessionStorage.setItem("ListadoModulos", JSON.stringify(licencias_modulos));
-							CargarDatosMaster();
 							cerrarModal("modal_MisServicios");
 							sessionStorage.removeItem("PlanActual");
+
+							swal.fire({
+								type: 'warning',
+								title: titulo_alerta,
+								html: 'Para aplicar los cambios debes cerrar sesión.</br>¿Desear Continuar?',
+								buttonsStyling: false,
+								confirmButtonClass: 'btn btn-warning',
+								confirmButtonText: 'Aceptar',
+								cancelButtonText: 'Cancelar',
+								cancelButtonClass: 'btn btn-default',
+								showCancelButton: true,
+							}).then(function (result) {
+								if (result.value) {
+									$scope.CerrarSession();
+								}
+							});
+
 							window.open(response.data, '_blank');
 						});
 					}, function (response) {
@@ -1501,7 +1520,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			}
 
 			valor_plan_pago = valor_plan_pago;
-			$('#lblTotalPLanaPagar').text("$ " + FormatoHgi.monto(valor_plan_pago));
 
 		} else {
 			CalculadoraPlan();
@@ -1682,8 +1700,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			$('#cantUsuariosPlan').dxNumberBox({ value: datos_plan.UsuariosContratados, min: datos_plan.UsuariosContratados });
 
 			document.getElementById('LblCantUsuariosPlan').innerHTML = "";
-
-			$('#lblTotalPLanaPagar').text("$ " + FormatoHgi.monto(0));
 		}
 		else if (cambio_plan == 2) {
 
@@ -1720,9 +1736,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			$("#listaPlanes").dxLookup({ readOnly: true });
 			$('#modulosPlan').dxList({ readOnly: true });
 
-
 			var valor_plan = ObtenerValorPlan(datos_plan.PlanActual, datos_plan.ModulosContratados, datos_plan.UsuariosContratados);
-			$('#lblTotalPLanaPagar').text("$ " + FormatoHgi.monto(valor_plan));
 		}
 		else if (cambio_plan == 3) {
 
@@ -1762,7 +1776,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			document.getElementById('LblCantUsuariosPlan').innerHTML = "";
 
 			var valor_plan = ObtenerValorPlan(datos_plan.PlanActual, datos_plan.ModulosContratados, datos_plan.UsuariosContratados);
-			$('#lblTotalPLanaPagar').text("$ " + FormatoHgi.monto(valor_plan));
 		}
 	}
 
@@ -1772,8 +1785,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 		usuarios_contratados = $('#cantUsuariosPlan').dxNumberBox("instance").option().value;
 
 		var total_plan = ObtenerValorPlan(codigoPlanSeleccionado, modulos_contratados, usuarios_contratados);
-
-		$('#lblTotalPLanaPagar').text("$ " + FormatoHgi.monto(total_plan));
 	}
 
 	//obtiene los valores del plan
