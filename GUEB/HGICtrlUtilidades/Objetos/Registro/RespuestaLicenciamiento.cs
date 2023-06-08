@@ -156,6 +156,9 @@ namespace HGICtrlUtilidades
 		public string TerceroIdentificacion { get; set; }
 		public short TerceroDv { get; set; }
 		public string TerceroNombre { get; set; }
+		public string TerceroEmail { get; set; }
+		public string TerceroDireccion { get; set; }
+		public string TerceroTelefono { get; set; }
 		public string IP { get; set; }
 		/// <summary>
 		/// Información del servidor
