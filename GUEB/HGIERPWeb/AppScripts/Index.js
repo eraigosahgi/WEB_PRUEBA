@@ -1071,6 +1071,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 		return datosPlanActual;
 	}
 
+	//tipo_proceso = 0: No operación - 1: Mejoras - 2: Renovación
 	var codigoPlanSeleccionado = "", datos_plan_actual = {}, tipo_proceso = 0;
 	$scope.ObtenerMisServicios = function (muestra_modal) {
 
@@ -1160,17 +1161,13 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 						// Cargar botón lista de planes en el campo Planes
 						$('#listaPlanes').dxLookup({
-							//searchExpr: [codigo, descripcion],
 							searchExpr: ['nombrePlan'],
 							valueExpr: 'idPlan',
 							displayExpr: 'nombrePlan',
 							showPopupTitle: false,
 							placeholder: "Seleccionar plan",
-							//value: resp.ProductoCodigo,
 							useNativeScrolling: true,
 							cancelButtonText: "Cerrar",
-							//showClearButton: true,
-							//clearButtonText: 'Limpiar',
 							dropDownOptions: {
 								hideOnOutsideClick: true,
 								showTitle: true,
@@ -1220,12 +1217,23 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 									},
 								});
 
+								var cant_usuarios = 0;
+								if (tipo_proceso == 2)
+									cant_usuarios = datosPlanActual.usuariosPlan.numUsuarios;
+								else {
+									if (datos_plan_actual.UsuariosContratados < codigoPlanSeleccionado.usuariosPlan.numUsuarios) {
+										cant_usuarios = codigoPlanSeleccionado.usuariosPlan.numUsuarios;
+									} else {
+										cant_usuarios = datos_plan_actual.UsuariosContratados;
+									}
+								}
+
 								// Cambiar cantidad de usuarios del plan
 								$('#cantUsuariosPlan').dxNumberBox({
-									value: (tipo_proceso == 2) ? datosPlanActual.usuariosPlan.numUsuarios : datos_plan_actual.UsuariosContratados,
+									value: cant_usuarios,
 									readOnly: (datosPlanActual.usuariosPlan.permiteAddUsuario) ? false : true,
 									showSpinButtons: true,
-									min: (meses_activos <= meses_validacion_plan) ? ((datos_plan_actual_session != undefined) ? datos_plan_actual_session.UsuariosContratados : datos_plan_actual.UsuariosContratados) : datosPlanActual.usuariosPlan.numUsuarios,
+									min: cant_usuarios,
 									onValueChanged: function (e) {
 										if (tipo_proceso == 1)
 											CalcularExcedente();
@@ -1242,6 +1250,15 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 									if (datos_plan_actual_session != undefined) {
 										SeleccionarModulos(datos_plan_actual_session.ModulosContratados);
 									}
+
+									var datos_plan_nuevo = {
+										ModulosContratados: [],
+										PlanActual: codigoPlanSeleccionado,
+										UsuariosContratados: 0,
+									};
+
+									CargarValoresPlan(datos_plan_nuevo);
+									CalcularExcedente();
 								}
 
 							},
@@ -1378,7 +1395,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 						var fecha_vencimiento = new Date(datos_plan_actual.DatFinContrato);
 
-						if (tipo_proceso == 1) {							
+						if (tipo_proceso == 1) {
 							fecha_vencimiento = new Date(fecha_vencimiento.getFullYear() + 1, fecha_vencimiento.getMonth(), fecha_vencimiento.getDate());
 						}
 
@@ -1440,14 +1457,13 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 		if (datos_plan_actual != undefined) {
 
-			$('#pnlUsuariosLabel').show();
-			$('#LblCantUsuariosPlan').text("");
-			$('#LblValorPlan').text("");
-			$('#LblDesPlanCampo').text("Planes: ");
+			$('#LblUsuariosTotal').text("$ 0");
+			$('#LblPlanTotal').text("$ 0");
+			$('#LblPlanActual').text("");
 
 			var modulos_plan = datos_plan_actual.PlanActual.modulosPlan[0].detallesModulo
 			for (var i = 0; i < modulos_plan.length; i++) {
-				$('#LblModulo' + modulos_plan[i].AplicacionCodigo).text(modulos_plan[i].AplicacionDescripcion);
+				$('#LblModuloTotal' + modulos_plan[i].AplicacionCodigo).text("$ 0");
 			}
 
 			//VALIDACIÓN PLAN NUEVO
@@ -1476,9 +1492,8 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 					var valor_plan = (valor_plan_seleccionado - valor_plan_actual) * meses_pendientes;
 					valor_plan_pago += valor_plan;
 
-					document.getElementById('LblValorPlan').innerHTML = "<span class='opacity-50 ng-binding'>($" + FormatoHgi.monto(valor_plan) + ")</span>";
-
-					$('#LblDesPlanCampo').text("Planes: (Actual: " + datos_plan_actual.PlanActual.nombrePlan + ")");
+					$('#LblPlanTotal').text("$ " + FormatoHgi.monto(valor_plan));
+					$('#LblPlanActual').text("Plan Actual: " + datos_plan_actual.PlanActual.nombrePlan);
 				}
 
 				//VALIDACIÓN USUARIOS NUEVOS
@@ -1486,13 +1501,13 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 				if (usuarios_contratados > datos_plan_actual.UsuariosContratados) {
 
-					var usuarios_comprados = usuarios_contratados - datos_plan_actual.UsuariosContratados;
+					var usuarios_comprados = usuarios_contratados - plan_seleccionado.usuariosPlan.numUsuarios;
 
 					if (usuarios_contratados > plan_seleccionado.usuariosPlan.numUsuarios) {
 						var valor_usuarios = (usuarios_comprados * plan_seleccionado.usuariosPlan.valorUsuarioAdd) * meses_pendientes
 						valor_plan_pago += valor_usuarios;
 
-						document.getElementById('LblCantUsuariosPlan').innerHTML = "<span class='opacity-50 ng-binding'>($" + FormatoHgi.monto(valor_usuarios) + ")</span>";
+						$('#LblUsuariosTotal').text("$ " + FormatoHgi.monto(valor_usuarios));
 					}
 				}
 
@@ -1512,14 +1527,16 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 					if (modulo_existe == false) {
 						var valor_modulo = modulos_contratados[i].valorModuloAdd * meses_pendientes;
 						valor_plan_pago += valor_modulo;
-
-						document.getElementById('LblModulo' + modulos_contratados[i].AplicacionCodigo).innerHTML = modulos_contratados[i].AplicacionDescripcion + " <span style='font-weight: bold;' class='opacity-50 ng-binding'>($" + FormatoHgi.monto(valor_modulo) + ")</span>";
+						$('#LblModuloTotal' + modulos_contratados[i].AplicacionCodigo).text("$ " + FormatoHgi.monto(valor_modulo));
 					}
 				}
 
 			}
 
 			valor_plan_pago = valor_plan_pago;
+
+			$('#LblPlanValorTotal').text("$" + FormatoHgi.monto(valor_plan_pago));
+
 
 		} else {
 			CalculadoraPlan();
@@ -1685,9 +1702,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			$('#pnlUsuariosLabel').hide();
 			$('#cantUsuariosPlan').show();
 
-			// Tachar fecha contrato
-			//$("#modal_MisServicios #fechaContrato span").css("text-decoration", "line-through");
-
 			// Cambiar texto Header modal por Detalles de tu nuevo plan
 			$("h5.modal-title").text("Mejoras de tu plan");
 
@@ -1697,11 +1711,15 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 			$('#listaPlanes').dxLookup({ value: datos_plan.PlanActual.idPlan });
 			SeleccionarModulos(datos_plan.ModulosContratados);
+
+			// ((datos_plan_actual.UsuariosContratados < datosPlanActual.usuariosPlan.numUsuarios) ? datosPlanActual.usuariosPlan.numUsuarios : datos_plan_actual.UsuariosContratados)
 			$('#cantUsuariosPlan').dxNumberBox({ value: datos_plan.UsuariosContratados, min: datos_plan.UsuariosContratados });
 
 			document.getElementById('LblCantUsuariosPlan').innerHTML = "";
 		}
 		else if (cambio_plan == 2) {
+
+			$('#TblPreciosPlan').hide();
 
 			$("#btnCambiarPlan").dxButton({ visible: true });
 			$("#btnRenovarPlan").dxButton({ visible: true });
@@ -1735,8 +1753,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			// Habilitar edición campos
 			$("#listaPlanes").dxLookup({ readOnly: true });
 			$('#modulosPlan').dxList({ readOnly: true });
-
-			var valor_plan = ObtenerValorPlan(datos_plan.PlanActual, datos_plan.ModulosContratados, datos_plan.UsuariosContratados);
 		}
 		else if (cambio_plan == 3) {
 
@@ -1774,9 +1790,70 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			$('#cantUsuariosPlan').dxNumberBox({ value: datos_plan.UsuariosContratados, min: datos_plan.PlanActual.usuariosPlan.numUsuarios });
 
 			document.getElementById('LblCantUsuariosPlan').innerHTML = "";
-
-			var valor_plan = ObtenerValorPlan(datos_plan.PlanActual, datos_plan.ModulosContratados, datos_plan.UsuariosContratados);
 		}
+
+		//Carga los Precios de cada item del plan
+		if (cambio_plan == 1 || cambio_plan == 3) {
+			CargarValoresPlan(datos_plan);
+		}
+	}
+
+	function CargarValoresPlan(datos_plan) {
+		console.log();
+		$('#TblPreciosPlan').show();
+
+		var precio_plan = datos_plan.PlanActual.valorPlan * meses_vigencia_plan;
+		$('#LblPlanPrecio').text("$ " + FormatoHgi.monto(precio_plan));
+
+		var total_plan = (tipo_proceso == 2) ? precio_plan : 0;
+		$('#LblPlanTotal').text("$ " + FormatoHgi.monto(total_plan));
+
+		var precio_usuarios = 0;
+
+		if (datos_plan.PlanActual.usuariosPlan.valorUsuarioAdd > 0) {
+			precio_usuarios = datos_plan.PlanActual.usuariosPlan.valorUsuarioAdd * meses_vigencia_plan;
+		}
+
+		$('#LblUsuariosPrecio').text("$ " + FormatoHgi.monto(precio_usuarios));
+
+		var total_usuarios = (tipo_proceso == 2) ? (precio_usuarios * (datos_plan.UsuariosContratados - datos_plan.PlanActual.usuariosPlan.numUsuarios)) : 0;
+		$('#LblUsuariosTotal').text("$ " + FormatoHgi.monto(total_usuarios));
+
+		var precios_modulos = [];
+		var modulos_plan = datos_plan.PlanActual.modulosPlan[0].detallesModulo;
+		for (var i = 0; i < modulos_plan.length; i++) {
+
+			var valor_item_existe = 0;
+
+			if (tipo_proceso == 2 && datos_plan.ModulosContratados > 1) {
+				var modulos = datos_plan.ModulosContratados;
+				for (var e = 0; e < modulos.length; e++) {
+					valor_item_existe = 0;
+					if (modulos_plan[i].AplicacionCodigo == modulos[e].AplicacionCodigo) {
+						valor_item_existe = modulos_plan[i].valorModuloAdd * meses_vigencia_plan;
+						break;
+					}
+				}
+			}
+
+			precios_item = {
+				CodigoApp: modulos_plan[i].AplicacionCodigo,
+				ModuloPrecio: "$ " + FormatoHgi.monto(modulos_plan[i].valorModuloAdd * meses_vigencia_plan),
+				ModuloTotal: "$ " + FormatoHgi.monto(valor_item_existe),
+			};
+
+			precios_modulos.push(precios_item);
+		}
+
+		$scope.ListaModulosPrecio = precios_modulos;
+		$scope.ListaModulosTotal = precios_modulos;
+
+		if (!$scope.$$phase)
+			$scope.$apply();
+
+		var valor_plan = (tipo_proceso == 2) ? ObtenerValorPlan(datos_plan.PlanActual, datos_plan.ModulosContratados, datos_plan.UsuariosContratados) : 0;
+		$('#LblPlanValorTotal').text("$ " + FormatoHgi.monto(valor_plan));
+
 	}
 
 	var resultadoTotalPlan = 0;

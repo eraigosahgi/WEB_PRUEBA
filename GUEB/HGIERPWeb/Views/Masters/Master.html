@@ -724,48 +724,134 @@
 					</div>
 
 					<div class="row">
-						<div class="col-md-7">
+						<div class="col-md-6" style="margin-top:3.5% !important">
 
-							<div class="dx-field" id="pnlPlanesLabel" style="display:none">
-								<div class="dx-field-label" id="LblDesPlanCampo">Planes: </div>
-								<div class="dx-field-value" style="display: flex !important;">
-									<div id="listaPlanes"></div>
-									<div>
-										<label class="valorPropiedadPlan" style="margin-top:10%; margin-left:4%" id="LblValorPlan"></label>
-									</div>
-								</div>
-							</div>
+							<div class="table-responsive">
+								<table class="table" style="border-top:none !important">
+									<thead>
+										<tr>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr id="pnlPlanesLabel" style="display:none">
+											<td style="border-top:none !important">
+												<div class="dx-field">
+													<div class="dx-field-label" id="LblDesPlanCampo">Planes: </div>
+													<div class="dx-field-value" style="display: flex !important;">
+														<div id="listaPlanes"></div>
+														<div>
+															<label class="valorPropiedadPlan" style="margin-top:10%; margin-left:4%" id="LblValorPlan"></label>
+														</div>
+													</div>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td style="border-top:none !important">
+												<div class="dx-field">
+													<div class="dx-field-label">Módulos: </div>
+													<div class="dx-field-value">
+														<div id="pnlModulosLabel">
+															<div data-ng-repeat="item in ListadodeServicios" style="margin-bottom:5px;">
+																<div style="font-weight: 500;">{{item.AplicacionDescripcion}}</div>
+															</div>
+														</div>
+														<div id="modulosPlan" style="min-height: auto; display:none"></div>
+													</div>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td style="border-top:none !important">
+												<div class="dx-field">
+													<div class="dx-field-label">Usuarios: </div>
+													<div class="dx-field-value" style="display: flex !important;">
+														<div id="cantUsuariosPlan" style="display:none; width:80px;"></div>
+														<div id="pnlUsuariosLabel">
+															<label class="valorPropiedadPlan" style="margin-top:10%; margin-left:4%" id="LblCantUsuariosPlan"></label>
+														</div>
+													</div>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td style="border-top:none !important">
+												<div class="dx-field">
+													<div class="dx-field-label">Documentos: </div>
+													<div class="dx-field-value" style="margin-top:5px;">
+														<div class="valorPropiedadPlan"><span id="lblcantidadDocumentos"></span></div>
+													</div>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td style="border-top:none !important">
+												<div id="LblPlanActual"></div>
+											</td>
+										</tr>
 
-							<div class="dx-field">
-								<div class="dx-field-label">Módulos: </div>
-								<div class="dx-field-value">
-									<div id="pnlModulosLabel">
-										<div data-ng-repeat="item in ListadodeServicios" style="margin-bottom:5px;">
-											<div style="font-weight: 500;">{{item.AplicacionDescripcion}}</div>
-										</div>
-									</div>
-									<div id="modulosPlan" style="min-height: auto; display:none"></div>
-								</div>
-							</div>
-
-							<div class="dx-field">
-								<div class="dx-field-label">Usuarios: </div>
-								<div class="dx-field-value" style="display: flex !important;">
-									<div id="cantUsuariosPlan" style="display:none; width:80px;"></div>
-									<div id="pnlUsuariosLabel">
-										<label class="valorPropiedadPlan" style="margin-top:10%; margin-left:4%" id="LblCantUsuariosPlan"></label>
-									</div>
-								</div>
-							</div>
-
-							<div class="dx-field">
-								<div class="dx-field-label">Documentos: </div>
-								<div class="dx-field-value" style="margin-top:5px;">
-									<div class="valorPropiedadPlan"><span id="lblcantidadDocumentos"></span></div>
-								</div>
+									</tbody>
+								</table>
 							</div>
 
 						</div>
+
+						<div class="col-md-6">
+							<div class="table-responsive" id="TblPreciosPlan">
+								<table class="table">
+									<thead>
+										<tr>
+											<th>Precio</th>
+											<th>Total</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td>
+												<div class="dx-field" style="margin-top:2% !important;">
+													<span class="text-muted" id="LblPlanPrecio"></span>
+												</div>
+											</td>
+											<td>
+												<div class="dx-field" style="margin-top:2% !important;">
+													<span class="text-muted" id="LblPlanTotal"></span>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div data-ng-repeat="itemP in ListaModulosPrecio" class="dx-field" style="margin-top:2% !important;">
+													<span class="text-muted" id="LblModuloPrecio{{itemT.CodigoApp}}">{{itemP.ModuloPrecio}}</span>
+												</div>
+											</td>
+											<td>
+												<div data-ng-repeat="itemT in ListaModulosTotal" class="dx-field" style="margin-top:2% !important;">
+													<span class="text-muted" id="LblModuloTotal{{itemT.CodigoApp}}">{{itemT.ModuloTotal}}</span>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div class="dx-field" style="margin-top:2% !important;">
+													<span class="text-muted" id="LblUsuariosPrecio"></span>
+												</div>
+											</td>
+											<td>
+												<div class="dx-field" style="margin-top:2% !important;">
+													<span class="text-muted" id="LblUsuariosTotal"></span>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<th>Total:</th>
+											<td class="text-end text-primary"><h5 class="fw-semibold" id="LblPlanValorTotal"></h5></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+
 					</div>
 
 				</div>
@@ -836,6 +922,7 @@
 		<div class="modal-dialog">
 			<div class="modal-content" style="text-align: center;">
 
+				gn
 				<!-- Modal Header -->
 				<div>
 					<div class="swal2-header"><ul class="swal2-progress-steps" style="display: none;"></ul><div class="swal2-icon swal2-error" style="display: none;"><span class="swal2-x-mark"><span class="swal2-x-mark-line-left"></span><span class="swal2-x-mark-line-right"></span></span></div><div class="swal2-icon swal2-question" style="display: none;"></div><div class="swal2-icon swal2-warning swal2-animate-warning-icon" style="display: flex;"></div><div class="swal2-icon swal2-info" style="display: none;"></div><div class="swal2-icon swal2-success" style="display: none;"><div class="swal2-success-circular-line-left" style="background-color: rgb(255, 255, 255);"></div><span class="swal2-success-line-tip"></span> <span class="swal2-success-line-long"></span><div class="swal2-success-ring"></div> <div class="swal2-success-fix" style="background-color: rgb(255, 255, 255);"></div><div class="swal2-success-circular-line-right" style="background-color: rgb(255, 255, 255);"></div></div><img class="swal2-image" style="display: none;"><h2 class="swal2-title" id="swal2-title" style="display: flex;">Notificación</h2><button type="button" class="swal2-close" aria-label="Close this dialog" style="display: none;">×</button></div>
