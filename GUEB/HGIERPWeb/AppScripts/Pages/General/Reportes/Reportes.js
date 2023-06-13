@@ -505,17 +505,17 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 								}
 								, allowColumnResizing: true
 								, allowColumnReordering: true,
-			scrolling: {
-				columnRenderingMode: "virtual",
-				//mode: "infinite",
-				preloadEnabled: true,
-				renderAsync: undefined,
-				rowRenderingMode: "virtual",
-				scrollByContent: true,
-				scrollByThumb: true,
-				showScrollbar: "always",
-				useNative: "auto"
-			},
+			//scrolling: {
+			//	columnRenderingMode: "virtual",
+			//	//mode: "infinite",
+			//	preloadEnabled: true,
+			//	renderAsync: undefined,
+			//	rowRenderingMode: "virtual",
+			//	scrollByContent: true,
+			//	scrollByThumb: true,
+			//	showScrollbar: "always",
+			//	useNative: "auto"
+			//},
 			columnChooser: {
 				enabled: true,
 				mode: "select",
