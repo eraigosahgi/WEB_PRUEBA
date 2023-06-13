@@ -1259,7 +1259,8 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 									CargarValoresPlan(datos_plan_nuevo);
 									CalcularExcedente();
-								}
+								} else if (tipo_proceso == 2)
+									CalculadoraPlan();
 
 							},
 							items: planesSuscripcion,
@@ -1501,7 +1502,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 				if (usuarios_contratados > datos_plan_actual.UsuariosContratados) {
 
-					var usuarios_comprados = usuarios_contratados - plan_seleccionado.usuariosPlan.numUsuarios;
+					var usuarios_comprados = usuarios_contratados - datos_plan_actual.UsuariosContratados;
 
 					if (usuarios_contratados > plan_seleccionado.usuariosPlan.numUsuarios) {
 						var valor_usuarios = (usuarios_comprados * plan_seleccionado.usuariosPlan.valorUsuarioAdd) * meses_pendientes
@@ -1678,6 +1679,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 		var datos_plan = JSON.parse(sessionStorage.getItem("PlanActual"));
 		CargarLogoPlan(datos_plan.PlanActual.idPlan);
+		$('#LblPlanActual').text("");
 
 		if (cambio_plan == 1) {
 
@@ -1799,7 +1801,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 	}
 
 	function CargarValoresPlan(datos_plan) {
-		console.log();
 		$('#TblPreciosPlan').show();
 
 		var precio_plan = datos_plan.PlanActual.valorPlan * meses_vigencia_plan;
@@ -1825,9 +1826,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 			var valor_item_existe = 0;
 
-			if (tipo_proceso == 2 && datos_plan.ModulosContratados > 1) {
+			if (tipo_proceso == 2 && datos_plan.ModulosContratados.length > 1) {
 				var modulos = datos_plan.ModulosContratados;
-				for (var e = 0; e < modulos.length; e++) {
+				for (var e = 1; e < modulos.length; e++) {
 					valor_item_existe = 0;
 					if (modulos_plan[i].AplicacionCodigo == modulos[e].AplicacionCodigo) {
 						valor_item_existe = modulos_plan[i].valorModuloAdd * meses_vigencia_plan;
@@ -1861,7 +1862,15 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 		var modulos_contratados = $('#modulosPlan').dxList("instance").option().selectedItems,
 		usuarios_contratados = $('#cantUsuariosPlan').dxNumberBox("instance").option().value;
 
-		var total_plan = ObtenerValorPlan(codigoPlanSeleccionado, modulos_contratados, usuarios_contratados);
+		//var total_plan = ObtenerValorPlan(codigoPlanSeleccionado, modulos_contratados, usuarios_contratados);
+
+		var datos_plan_nuevo = {
+			ModulosContratados: modulos_contratados,
+			PlanActual: codigoPlanSeleccionado,
+			UsuariosContratados: usuarios_contratados,
+		};
+
+		CargarValoresPlan(datos_plan_nuevo);
 	}
 
 	//obtiene los valores del plan
