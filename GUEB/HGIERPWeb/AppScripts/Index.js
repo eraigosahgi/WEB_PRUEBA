@@ -15,7 +15,7 @@ var dataSourceAyuda = [];
 UsuariosConectados_Storage = [];
 
 var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvListaGenerica", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago", "AppSrvFEResolucion", "AppSrvPSConfiguraciones", "AppSrvCalendario", "AppSrvDocumentosElectronicos", "AppSrvCiudades", "AppSrvActividadesEconomicas", "AppSrvAyuda", "AppSrvFormatosNet", "AppSrvComprobantes", "AppSrvLicenciamiento", "AppSrvConceptosPago", "AppSrvTiposTerceros", "AppSrvEntidadesFinancieras", "AppSrvTarifasCree", "AppSrvBancos", "AppSrvVendedores", "AppSrvTurnos", "AppSrvEmpleadosContratos", "AppSrvNetos", "AppSrvCalendarioNom", "AppSrvFestivos"]);
-
+const opcionesFormatoFecha = { year: 'numeric', month: 'long', day: 'numeric' };
 //Controlador principal del route
 app.controller("indexController", function ($http, $scope, $compile, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales, SrvEmpresas) {
 
@@ -932,7 +932,46 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 		}
 
 		CargarAlertaNofificacion();
+
+		CargarAlertaPlan();
 	};
+
+	function CargarAlertaPlan() {
+
+		$('#SpanAlertaPlan').hide();
+		$('#BtnFlotanteAlertaPlan').hide();
+
+		$.ajax({
+			url: '/Api/Licenciamiento/ValidacionLicencia?identificacion_empresa=' + sessionStorage.getItem("NitEmpresa"),
+			type: 'GET',
+			success: function (resp) {
+				var fechaVencimientoContrato = new Date(resp.FechaVencimiento);
+				
+				const fecha_actual = new Date();
+
+				if (fecha_actual > fechaVencimientoContrato) {
+					
+					$('#SpanAlertaPlan').show();
+					document.getElementById("SpanAlertaPlan").style.color = "red";
+
+					$('#BtnFlotanteAlertaPlan').show();
+					document.getElementById("LinkFlotanteAlertaPlan").style.background = "red";
+
+				} else {
+					var meses_pendientes = MesesPlanRestante(fechaVencimientoContrato);
+					console.log(meses_pendientes);
+					if (meses_pendientes <= meses_validacion_plan) {
+						$('#SpanAlertaPlan').show();
+						document.getElementById("SpanAlertaPlan").style.color = "orange";
+
+						$('#BtnFlotanteAlertaPlan').show();
+						document.getElementById("LinkFlotanteAlertaPlan").style.background = "orange";
+					}
+				}
+				
+			}
+		});
+	}
 
 	function CargarLogoApp(edicion_app) {
 
@@ -1050,11 +1089,11 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 	} catch (e) { }
 
-	function MesesPlanRestante() {
+	function MesesPlanRestante(fecha_fin_contrato) {
 		const fecha_actual = new Date();
-		var months; months = (datos_plan_actual.DatFinContrato.getFullYear() - fecha_actual.getFullYear()) * 12;
+		var months; months = (fecha_fin_contrato.getFullYear() - fecha_actual.getFullYear()) * 12;
 		months -= fecha_actual.getMonth();
-		months += datos_plan_actual.DatFinContrato.getMonth();
+		months += fecha_fin_contrato.getMonth();
 		months = months <= 0 ? 0 : months;
 
 		return months;
@@ -1089,9 +1128,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 					$scope.ListadodeServicios = resp.LicenciasRegistradas;
 
-					// Opciones formato fecha
-					const opcionesFormatoFecha = { year: 'numeric', month: 'long', day: 'numeric' };
-
 					// Formatear fecha inicio contrato                    
 					const fechaInicioContrato = new Date(resp.FechaContrato);
 					let fechaIniContrato = fechaInicioContrato.toLocaleDateString('es-co', opcionesFormatoFecha);
@@ -1104,7 +1140,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 					$scope.MisServicios_FechaVencimiento = fechaFinContrato;
 					datos_plan_actual.DatFinContrato = fechaVencimientoContrato;
 
-					var meses_activos = MesesPlanRestante();
+					var meses_activos = MesesPlanRestante(datos_plan_actual.DatFinContrato);
 					if (meses_activos <= meses_validacion_plan) {
 
 						$('#btnRenovarPlan').show();
@@ -1121,7 +1157,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 							}
 						});
 					} else {
-											$('#btnRenovarPlan').hide();
+						$('#btnRenovarPlan').hide();
 						$('#btnCambiarPlan').show();
 
 						// Cargar botón Cambiar plan
@@ -1450,7 +1486,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 	function CalcularExcedente() {
 
-		var valor_plan_pago = 0, meses_pendientes = MesesPlanRestante();
+		var valor_plan_pago = 0, meses_pendientes = MesesPlanRestante(datos_plan_actual.DatFinContrato);
 		var datos_plan_actual = JSON.parse(sessionStorage.getItem("PlanActual"));
 		var plan_seleccionado = planActual($('#listaPlanes').dxLookup("instance").option().value);
 
