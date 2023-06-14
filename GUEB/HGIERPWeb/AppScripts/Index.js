@@ -957,6 +957,8 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 					$('#BtnFlotanteAlertaPlan').show();
 					document.getElementById("LinkFlotanteAlertaPlan").style.background = "red";
 
+					$scope.ObtenerMisServicios(true);
+
 				} else {
 					var meses_pendientes = MesesPlanRestante(fechaVencimientoContrato);
 					console.log(meses_pendientes);
