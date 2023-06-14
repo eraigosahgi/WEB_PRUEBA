@@ -1050,12 +1050,14 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 	} catch (e) { }
 
-
-	function MesesPlanActivo() {
+	function MesesPlanRestante() {
 		const fecha_actual = new Date();
-		var months; months = (fecha_actual.getFullYear() - datos_plan_actual.DatInicioContrato.getFullYear()) * 12;
-		months -= datos_plan_actual.DatInicioContrato.getMonth(); months += fecha_actual.getMonth();
-		return months <= 0 ? 0 : months;
+		var months; months = (datos_plan_actual.DatFinContrato.getFullYear() - fecha_actual.getFullYear()) * 12;
+		months -= fecha_actual.getMonth();
+		months += datos_plan_actual.DatFinContrato.getMonth();
+		months = months <= 0 ? 0 : months;
+
+		return months;
 	}
 
 	// Función para obtener los datos del plan actual seleccionado 
@@ -1102,23 +1104,8 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 					$scope.MisServicios_FechaVencimiento = fechaFinContrato;
 					datos_plan_actual.DatFinContrato = fechaVencimientoContrato;
 
-					var meses_activos = MesesPlanActivo();
+					var meses_activos = MesesPlanRestante();
 					if (meses_activos <= meses_validacion_plan) {
-
-						$('#btnRenovarPlan').hide();
-						$('#btnCambiarPlan').show();
-
-						// Cargar botón Cambiar plan
-						$("#btnCambiarPlan").dxButton({
-							text: "Mejorar mi plan",
-							stylingMode: 'contained',
-							type: 'default',
-							onClick: function (e) {
-								tipo_proceso = 1;
-								FormularioCambioPlan(1);
-							}
-						});
-					} else {
 
 						$('#btnRenovarPlan').show();
 						$('#btnCambiarPlan').hide();
@@ -1133,7 +1120,20 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 								FormularioCambioPlan(3);
 							}
 						});
+					} else {
+											$('#btnRenovarPlan').hide();
+						$('#btnCambiarPlan').show();
 
+						// Cargar botón Cambiar plan
+						$("#btnCambiarPlan").dxButton({
+							text: "Mejorar mi plan",
+							stylingMode: 'contained',
+							type: 'default',
+							onClick: function (e) {
+								tipo_proceso = 1;
+								FormularioCambioPlan(1);
+							}
+						});
 					}
 
 					$("#btnCancelarCambioPlan").dxButton({
@@ -1188,8 +1188,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 								// Cambiar texto plan
 								$("#lblplanMisServicios").text(datosPlanActual.nombrePlan);
-
-								var meses_activos = MesesPlanActivo();
 
 								// Cargar campo Módulos
 								$('#modulosPlan').dxList({
@@ -1452,7 +1450,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 	function CalcularExcedente() {
 
-		var valor_plan_pago = 0, meses_pendientes = meses_vigencia_plan - MesesPlanActivo();
+		var valor_plan_pago = 0, meses_pendientes = MesesPlanRestante();
 		var datos_plan_actual = JSON.parse(sessionStorage.getItem("PlanActual"));
 		var plan_seleccionado = planActual($('#listaPlanes').dxLookup("instance").option().value);
 
@@ -1861,8 +1859,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 	function CalculadoraPlan() {
 		var modulos_contratados = $('#modulosPlan').dxList("instance").option().selectedItems,
 		usuarios_contratados = $('#cantUsuariosPlan').dxNumberBox("instance").option().value;
-
-		//var total_plan = ObtenerValorPlan(codigoPlanSeleccionado, modulos_contratados, usuarios_contratados);
 
 		var datos_plan_nuevo = {
 			ModulosContratados: modulos_contratados,
