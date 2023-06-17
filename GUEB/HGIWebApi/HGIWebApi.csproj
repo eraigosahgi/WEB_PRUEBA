@@ -85,7 +85,7 @@
     </Reference>
     <Reference Include="FworkHgi, Version=2023.2.1.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\FworkHgi.dll</HintPath>
+      <HintPath>..\..\..\HGInetERP\CodigoERPNuevo\HGInetRegistro\bin\Debug\FworkHgi.dll</HintPath>
     </Reference>
     <Reference Include="HgiCrmPuntos">
       <HintPath>..\Documentacion\Librerias\HgiCrmPuntos.dll</HintPath>

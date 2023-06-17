@@ -544,6 +544,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			case "Registro":
 				PageInfo = { templateUrl: "../Pages/Utilitarios/Hgi/Registro.html", tituloPagina: "Registro de Aplicativos", rutaPagina: "Registro" };
 				break;
+		    case "NuevoCliente":
+		        PageInfo = { templateUrl: "../Pages/Utilitarios/Hgi/NuevoCliente.html", tituloPagina: "Crear nuevo Cliente", rutaPagina: "NuevoCliente" };
+		        break;
 
 				/* HERRAMIENTAS */
 				//ADMINISTRACIÓN

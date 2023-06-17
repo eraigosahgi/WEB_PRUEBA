@@ -43,8 +43,8 @@ namespace HGIWebApi.Controllers.Autenticacion
 				ModeloAutenticacion modelo_autenticacion = new ModeloAutenticacion(datos_token.IdentificacionEmpresa, datos_token.ServidorBd, datos_token.BaseDatos, datos_token.UsuarioBd, datos_token.ClaveBd, datos_token.CodigoAplicativo, datos_token.EdicionAplicativo, datos_token.CodigoUsuario, MotorBd.Sql, true, datos_token.IpServicios, datos_token.CodigoCia);
 
 				modelo_autenticacion.App_Parametros = LlenarParametros(datos_token);
-
-				Ctrl_Permisos clase_permisos = new Ctrl_Permisos(modelo_autenticacion);
+                modelo_autenticacion.Periodo_de_gracia = datos_token.PeriodoDeGracia;
+                Ctrl_Permisos clase_permisos = new Ctrl_Permisos(modelo_autenticacion);
 
 				//TblOpcXUsuario opcion_usuario = clase_permisos.Consultar(datos_token.CodigoUsuario, codigo_opcion);
 
@@ -52,7 +52,7 @@ namespace HGIWebApi.Controllers.Autenticacion
 				PermisoUsuario opcion_usuario = new PermisoUsuario();
 				if (valida_permiso && datos_token.CodigoAplicativo != 30)
 				{
-					opcion_usuario = clase_permisos.ConsultarPorUsuario(datos_token.CodigoUsuario, codigo_opcion).FirstOrDefault();
+					opcion_usuario = clase_permisos.ConsultarPorUsuario(datos_token.CodigoUsuario, codigo_opcion, datos_token.PeriodoDeGracia).FirstOrDefault();
 				}
 
 
@@ -159,8 +159,9 @@ namespace HGIWebApi.Controllers.Autenticacion
 				auth_parametros.NumeroAccesosApp = datos_token.NumeroAccesosApp;
 				auth_parametros.NumeroEmpresasApp = datos_token.NumeroEmpresasApp;
 				auth_parametros.NumeroCompaniasApp = datos_token.NumeroCompaniasApp;
+                auth_parametros.PeriodoDeGracia = datos_token.PeriodoDeGracia;
 
-				return auth_parametros;
+                return auth_parametros;
 			}
 			catch (Exception excepcion)
 			{

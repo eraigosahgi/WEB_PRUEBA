@@ -273,21 +273,38 @@ namespace HGIData.Modelo
 			}
 		}
 
-		#endregion
+        private bool periodo_de_gracia;
+
+        /// <summary>
+        /// Indica si el cliente esta en periodo de gracia para asi desactivar los permisos
+        /// </summary>
+        public bool Periodo_de_gracia
+        {
+            get
+            {
+                return periodo_de_gracia;
+            }
+            set
+            {
+                periodo_de_gracia = value;
+            }
+        }
+
+        #endregion
 
 
-		/// <summary>
-		/// Constructor de la autenticación para el modelo de datos
-		/// </summary>
-		/// <param name="bd_servidor">servidor de base de datos</param>
-		/// <param name="bd_nombre">nombre de la base de datos</param>
-		/// <param name="bd_usuario">usuario de la base de datos</param>
-		/// <param name="bd_clave">clave de la base de datos</param>
-		/// <param name="app_codigo">código de la aplicación</param>
-		/// <param name="app_edicion_codigo">código de la edición de la aplicación</param>
-		/// <param name="app_usuario">usuario de la aplicación (auditorías)</param>
-		/// <param name="bd_motor">motor de la base de datos</param>
-		public ModeloAutenticacion(string empresa_identificacion, string bd_servidor, string bd_nombre, string bd_usuario, string bd_clave, int app_codigo, int app_edicion_codigo, string app_usuario, MotorBd bd_motor = MotorBd.Sql, bool bd_entidad_relacion = true, 
+        /// <summary>
+        /// Constructor de la autenticación para el modelo de datos
+        /// </summary>
+        /// <param name="bd_servidor">servidor de base de datos</param>
+        /// <param name="bd_nombre">nombre de la base de datos</param>
+        /// <param name="bd_usuario">usuario de la base de datos</param>
+        /// <param name="bd_clave">clave de la base de datos</param>
+        /// <param name="app_codigo">código de la aplicación</param>
+        /// <param name="app_edicion_codigo">código de la edición de la aplicación</param>
+        /// <param name="app_usuario">usuario de la aplicación (auditorías)</param>
+        /// <param name="bd_motor">motor de la base de datos</param>
+        public ModeloAutenticacion(string empresa_identificacion, string bd_servidor, string bd_nombre, string bd_usuario, string bd_clave, int app_codigo, int app_edicion_codigo, string app_usuario, MotorBd bd_motor = MotorBd.Sql, bool bd_entidad_relacion = true, 
 			string ip_servicios = "", string codigo_cia = "-1")
 		{
 			try

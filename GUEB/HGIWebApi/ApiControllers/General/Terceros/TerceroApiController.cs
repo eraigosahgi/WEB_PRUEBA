@@ -67,7 +67,7 @@ namespace HGIWebApi.ApiControllers
 
 				Ctrl_Permisos ctrl = new Ctrl_Permisos(auth);
 
-				var resultado = ctrl.ConsultarPorUsuario(auth.App_Usuario, CodigoOpcion);
+				var resultado = ctrl.ConsultarPorUsuario(auth.App_Usuario, CodigoOpcion,auth.Periodo_de_gracia);
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}

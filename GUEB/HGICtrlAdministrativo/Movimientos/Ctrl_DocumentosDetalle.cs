@@ -149,10 +149,10 @@ namespace HGICtrlAdministrativo.Movimientos
 				Ctrl_Documentos _doc = new Ctrl_Documentos(autenticacion);
 				TblDocumentos documento = _doc.ConsultarPorCodigo(detalle.IntTransaccion, detalle.IntDocumento);
 
-				objeto.StrLote = "0";
-				objeto.StrTalla = "0";
-				objeto.StrColor = "0";
-				objeto.StrActivoFijo = "0";
+                objeto.StrTalla = !string.IsNullOrWhiteSpace(detalle.StrTalla) ? detalle.StrTalla : "0";
+                objeto.StrLote = !string.IsNullOrWhiteSpace(detalle.StrLote) ? detalle.StrLote : "0";
+                objeto.StrColor = !string.IsNullOrWhiteSpace(detalle.StrColor) ? detalle.StrColor : "0";
+                objeto.StrActivoFijo = "0";
 				objeto.IntBodega = !string.IsNullOrWhiteSpace(documento.IntBodega) ? documento.IntBodega : "0";
 
 				//Se agrega logica para validar que la serie no se repita en algún producto

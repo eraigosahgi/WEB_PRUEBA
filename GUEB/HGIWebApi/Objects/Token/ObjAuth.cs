@@ -32,5 +32,6 @@ namespace HGIWebApi.Objects
 		public int NumeroAccesosApp { get; set; }
 		public int NumeroEmpresasApp { get; set; }
 		public int NumeroCompaniasApp { get; set; }
-	}
+        public bool PeriodoDeGracia { get; set; }
+    }
 }

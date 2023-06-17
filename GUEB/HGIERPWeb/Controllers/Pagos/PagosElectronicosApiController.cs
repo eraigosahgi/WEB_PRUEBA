@@ -83,7 +83,9 @@ namespace HGIERPWeb.Controllers.Pagos
 
 					if (datos.Estado == "0")
 					{
+                        Utilitario.Almacenar(JsonConvert.SerializeObject(Objeto), Objeto.client);
 						ctrl.NotificacionCompra(datos);
+
 					}
 					else
 					{

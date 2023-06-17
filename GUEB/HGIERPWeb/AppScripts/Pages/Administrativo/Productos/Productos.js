@@ -156,6 +156,9 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 						Editar = Permisos_Usuario.Editar;
 						Eliminar = Permisos_Usuario.Eliminar;
 
+						Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+						Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+
 						$("<div>")
 							.append(
 								$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
