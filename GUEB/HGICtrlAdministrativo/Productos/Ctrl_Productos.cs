@@ -121,6 +121,13 @@ namespace HGICtrlAdministrativo.Productos
 			public int OrdenColor { get; set; }
 			public int OrdenTalla { get; set; }
 			public dynamic AtributosProducto { get; set; }
+			public List<InventarioBodega> InventarioBodegas { get; set; }
+		}
+
+		public class InventarioBodega
+		{
+			public string IntBodega { get; set; }
+			public decimal IntCantidadBodega { get; set; }
 		}
 
 
@@ -136,7 +143,7 @@ namespace HGICtrlAdministrativo.Productos
 				try
 				{
 					resultado = DataSourceLoader.Load(context.TblProductos, loadOptions);
-					
+
 					return resultado;
 				}
 				catch (Exception ex)
@@ -1216,7 +1223,7 @@ namespace HGICtrlAdministrativo.Productos
 		}
 
 
-		public List<ProductoEcommerce> ConsultarEcommercePlugin(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false, int cantidad_seleccion = 0, string descripcion_url_ecomerce = "*")
+		public List<ProductoEcommerce> ConsultarEcommercePlugin(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, string bodegas = "", bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false, int cantidad_seleccion = 0, string descripcion_url_ecomerce = "*")
 		{
 			try
 			{
@@ -1354,6 +1361,13 @@ namespace HGICtrlAdministrativo.Productos
 					item_producto.MensajeDisponibilidad = string.Empty;
 					item_producto.SaldoInventario = 0;
 
+					List<string> lista_bodegas = new List<string>();
+
+					if (string.IsNullOrWhiteSpace(bodegas))
+						lista_bodegas.Add(parametros_empresa.StrBodegaDocEcommerce);
+					else
+						lista_bodegas = Cl_Coleccion.ConvertirLista(bodegas, ',');
+
 					if (item.IntManLote == 1)
 					{
 						//menor y mayor precio
@@ -1376,26 +1390,41 @@ namespace HGICtrlAdministrativo.Productos
 								item_saldo.StrTalla = (!string.IsNullOrWhiteSpace(item_lote.StrTalla)) ? item_lote.StrTalla : "0";
 								item_saldo.StrColor = (!string.IsNullOrWhiteSpace(item_lote.StrColor)) ? item_lote.StrColor : "0";
 								item_saldo.StrIdProducto = item.StrIdProducto;
-								item_saldo.IntBodega = parametros_empresa.StrBodegaDocEcommerce;
 
 								var consulta_datos = true;
 
-								Sp_Inventario_Result inv_producto = ctrl_inventarios.Consultar(item.StrIdProducto, parametros_empresa.StrBodegaDocEcommerce, item_lote.StrLote, item_lote.StrTalla, item_lote.StrColor).FirstOrDefault();
+								List<InventarioBodega> inventario_bodegas = new List<InventarioBodega>();
+								Sp_Inventario_Result inv_producto = null;
 
-								if (inv_producto != null)
+								foreach (var bodega in lista_bodegas)
 								{
-									consulta_datos = false;
-									item_saldo.IntAno = inv_producto.IntAno;
-									item_saldo.IntPeriodo = inv_producto.IntPeriodo;
-									item_saldo.TallaDescripcion = inv_producto.TallaDescripcion;
-									item_saldo.ColorDescripcion = inv_producto.ColorDescripcion;
-									item_saldo.IntCantidadFinal = inv_producto.IntCantidadFinal;
-									item_saldo.IntValorFinal = inv_producto.IntValorFinal;
-									item_saldo.VencimientoLote = inv_producto.VencimientoLote;
-									item_saldo.PrecioLote = inv_producto.PrecioLote;
+									inv_producto = ctrl_inventarios.Consultar(item.StrIdProducto, bodega, item_lote.StrLote, item_lote.StrTalla, item_lote.StrColor).FirstOrDefault();
 
-									item_producto.SaldoInventario = item_producto.SaldoInventario + ((inv_producto.IntCantidadFinal.HasValue) ? inv_producto.IntCantidadFinal.Value : 0);
+									if (inv_producto != null)
+									{
+										consulta_datos = false;
+										item_saldo.IntAno = inv_producto.IntAno;
+										item_saldo.IntPeriodo = inv_producto.IntPeriodo;
+										item_saldo.TallaDescripcion = inv_producto.TallaDescripcion;
+										item_saldo.ColorDescripcion = inv_producto.ColorDescripcion;
+										item_saldo.IntCantidadFinal = inv_producto.IntCantidadFinal;
+										item_saldo.IntValorFinal = inv_producto.IntValorFinal;
+										item_saldo.VencimientoLote = inv_producto.VencimientoLote;
+										item_saldo.PrecioLote = inv_producto.PrecioLote;
 
+										InventarioBodega item_inv_bodega = new InventarioBodega();
+										item_inv_bodega.IntBodega = inv_producto.IntBodega;
+										item_inv_bodega.IntCantidadBodega = (inv_producto.IntCantidadFinal.HasValue) ? inv_producto.IntCantidadFinal.Value : 0;
+
+										if (item_inv_bodega.IntCantidadBodega > 0)
+											inventario_bodegas.Add(item_inv_bodega);
+									}
+								}
+
+
+								if (inventario_bodegas.Count > 0)
+								{
+									item_saldo.InventarioBodegas = inventario_bodegas;
 								}
 
 								if (consulta_datos)
@@ -1446,47 +1475,66 @@ namespace HGICtrlAdministrativo.Productos
 					}
 					else
 					{
-						Sp_Inventario_Result inv_producto = ctrl_inventarios.Consultar(item.StrIdProducto, parametros_empresa.StrBodegaDocEcommerce, "*", "*", "*").FirstOrDefault();
+						List<InventarioBodega> inventario_bodegas = new List<InventarioBodega>();
+						Inventario item_saldo = new Inventario();
 
-						if (inv_producto != null) {
-							item_producto.SaldoInventario = (inv_producto.IntCantidadFinal.HasValue) ? inv_producto.IntCantidadFinal.Value : 0;
+						foreach (var bodega in lista_bodegas)
+						{
+							List<Sp_Inventario_Result> inv_producto_list = ctrl_inventarios.Consultar(item.StrIdProducto, bodega, "*", "*", "*");
+							Sp_Inventario_Result inv_producto = inv_producto_list.FirstOrDefault();
 
-							Inventario item_saldo = new Inventario();
-							item_saldo.IntEmpresa = inv_producto.IntEmpresa;
-							item_saldo.StrIdProducto = inv_producto.StrIdProducto;
-							item_saldo.IntBodega = inv_producto.IntBodega;
-							item_saldo.StrLote = (!string.IsNullOrWhiteSpace(inv_producto.StrLote)) ? inv_producto.StrLote : "0";
-							item_saldo.IntAno = inv_producto.IntAno;
-							item_saldo.IntPeriodo = inv_producto.IntPeriodo;
-							item_saldo.StrTalla = (!string.IsNullOrWhiteSpace(inv_producto.StrTalla)) ? inv_producto.StrTalla : "0";
-							item_saldo.StrColor = (!string.IsNullOrWhiteSpace(inv_producto.StrColor)) ? inv_producto.StrColor : "0";
-							item_saldo.IntCantidadFinal = inv_producto.IntCantidadFinal;
-							item_saldo.IntValorFinal = inv_producto.IntValorFinal;
-							item_saldo.StrSKU = inv_producto.StrSKU;
-							item_saldo.StrEAN = inv_producto.StrEAN;
-							item_saldo.VencimientoLote = inv_producto.VencimientoLote;
-							item_saldo.ColorDescripcion = inv_producto.ColorDescripcion;
-							item_saldo.TallaDescripcion = inv_producto.TallaDescripcion;
-							item_saldo.PrecioLote = inv_producto.PrecioLote;
-							item_saldo.Estado = inv_producto.Estado;
-							item_saldo.OrdenLote = inv_producto.OrdenLote;
-							item_saldo.OrdenColor = inv_producto.OrdenColor;
-							item_saldo.OrdenTalla = inv_producto.OrdenTalla;
+							if (inv_producto != null)
+							{
+								item_producto.SaldoInventario = inv_producto_list.Where(x => x.IntCantidadFinal > 0).Sum(x => (x.IntCantidadFinal.HasValue) ? x.IntCantidadFinal.Value : 0);
 
-							string atributos = "{";
+								item_saldo.IntEmpresa = inv_producto.IntEmpresa;
+								item_saldo.StrIdProducto = inv_producto.StrIdProducto;
+								item_saldo.IntBodega = inv_producto.IntBodega;
+								item_saldo.StrLote = (!string.IsNullOrWhiteSpace(inv_producto.StrLote)) ? inv_producto.StrLote : "0";
+								item_saldo.IntAno = inv_producto.IntAno;
+								item_saldo.IntPeriodo = inv_producto.IntPeriodo;
+								item_saldo.StrTalla = (!string.IsNullOrWhiteSpace(inv_producto.StrTalla)) ? inv_producto.StrTalla : "0";
+								item_saldo.StrColor = (!string.IsNullOrWhiteSpace(inv_producto.StrColor)) ? inv_producto.StrColor : "0";
+								item_saldo.IntCantidadFinal = inv_producto.IntCantidadFinal;
+								item_saldo.IntValorFinal = inv_producto.IntValorFinal;
+								item_saldo.StrSKU = inv_producto.StrSKU;
+								item_saldo.StrEAN = inv_producto.StrEAN;
+								item_saldo.VencimientoLote = inv_producto.VencimientoLote;
+								item_saldo.ColorDescripcion = inv_producto.ColorDescripcion;
+								item_saldo.TallaDescripcion = inv_producto.TallaDescripcion;
+								item_saldo.PrecioLote = inv_producto.PrecioLote;
+								item_saldo.Estado = inv_producto.Estado;
+								item_saldo.OrdenLote = inv_producto.OrdenLote;
+								item_saldo.OrdenColor = inv_producto.OrdenColor;
+								item_saldo.OrdenTalla = inv_producto.OrdenTalla;
 
-							if (parametros_empresa.IntInventarioLote == 1) { atributos = string.Format("{0}'{1}':'{2}',", atributos, descripcion_lote, item_saldo.StrLote); }
-							if (parametros_empresa.IntInvTalla == 1) { atributos = string.Format("{0}'{1}':'{2}',", atributos, descripcion_talla, item_saldo.TallaDescripcion); }
-							if (parametros_empresa.IntInvColor == 1) { atributos = string.Format("{0}'{1}':'{2}',", atributos, descripcion_color, item_saldo.ColorDescripcion); }
+								string atributos = "{";
 
-							atributos = atributos + "}";
+								if (parametros_empresa.IntInventarioLote == 1) { atributos = string.Format("{0}'{1}':'{2}',", atributos, descripcion_lote, item_saldo.StrLote); }
+								if (parametros_empresa.IntInvTalla == 1) { atributos = string.Format("{0}'{1}':'{2}',", atributos, descripcion_talla, item_saldo.TallaDescripcion); }
+								if (parametros_empresa.IntInvColor == 1) { atributos = string.Format("{0}'{1}':'{2}',", atributos, descripcion_color, item_saldo.ColorDescripcion); }
 
-							dynamic obj_atributos = JsonConvert.DeserializeObject<dynamic>(atributos);
-							item_saldo.AtributosProducto = obj_atributos;
+								atributos = atributos + "}";
 
-							item_producto.InventarioProducto = new List<Inventario>();
-							item_producto.InventarioProducto.Add(item_saldo);
+								dynamic obj_atributos = JsonConvert.DeserializeObject<dynamic>(atributos);
+								item_saldo.AtributosProducto = obj_atributos;
+
+								InventarioBodega item_inv_bodega = new InventarioBodega();
+								item_inv_bodega.IntBodega = inv_producto.IntBodega;
+								item_inv_bodega.IntCantidadBodega = item_producto.SaldoInventario;
+
+								if (item_producto.SaldoInventario > 0)
+									inventario_bodegas.Add(item_inv_bodega);
+							}
 						}
+
+						if (inventario_bodegas.Count > 0)
+						{
+							item_saldo.InventarioBodegas = inventario_bodegas;
+						}
+
+						item_producto.InventarioProducto = new List<Inventario>();
+						item_producto.InventarioProducto.Add(item_saldo);
 					}
 
 					if (captura_precio_lista)

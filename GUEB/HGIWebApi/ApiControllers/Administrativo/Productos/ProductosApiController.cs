@@ -691,7 +691,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
 		{
 			try
-			{				
+			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Productos _objeto = new Ctrl_Productos(auth);
@@ -712,7 +712,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
 		{
 			try
-			{			
+			{
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Productos _objeto = new Ctrl_Productos(auth);
@@ -734,7 +734,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		{
 			try
 			{
-				
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 				Ctrl_Permisos ctrl = new Ctrl_Permisos(auth);
@@ -777,16 +777,16 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					{
 						TblFisico fisico = new TblFisico();
 
-					fisico.IntBodega = bodega;
-					fisico.StrProducto = item.StrIdProducto;
-					fisico.IntCantidad = cantidad;
-					fisico.IntFisico = cantidad;
-					fisico.IntPeriodo = auth.App_Parametros.UsuarioPeriodo;
-					fisico.IntAno = auth.App_Parametros.UsuarioAnyo;
+						fisico.IntBodega = bodega;
+						fisico.StrProducto = item.StrIdProducto;
+						fisico.IntCantidad = cantidad;
+						fisico.IntFisico = cantidad;
+						fisico.IntPeriodo = auth.App_Parametros.UsuarioPeriodo;
+						fisico.IntAno = auth.App_Parametros.UsuarioAnyo;
 
-					
+
 						_toma.Insertar(fisico);
-					}					
+					}
 					catch (Exception e)
 					{
 						//Aqui debemos colocar el objeto con el que se va a responder
@@ -975,7 +975,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Productos/ConsultarEcommercePlugin")]
-		public HttpResponseMessage ConsultarEcommercePlugin(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false, string descripcion_url_ecomerce = "*")
+		public HttpResponseMessage ConsultarEcommercePlugin(Guid id_comprador, string codigo_producto, string codigo_categoria, string codigo_parametro1, string ip_imagenes, int cantidad_registros, int cantidad_omision, string bodegas = "", bool filtra_precios = false, decimal menor_precio = 0, decimal mayor_precio = 0, int tipo_filtro = 0, string texto_filtro = "", int orden_datos = 0, bool precio_tercero = false, string descripcion_url_ecomerce = "*")
 		{
 			try
 			{
@@ -983,7 +983,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 				HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
 
-				var resultado = _producto.ConsultarEcommercePlugin(id_comprador, codigo_producto, codigo_categoria, codigo_parametro1, ip_imagenes, cantidad_registros, cantidad_omision, filtra_precios, menor_precio, mayor_precio, tipo_filtro, texto_filtro, orden_datos, precio_tercero, 0, descripcion_url_ecomerce);
+				var resultado = _producto.ConsultarEcommercePlugin(id_comprador, codigo_producto, codigo_categoria, codigo_parametro1, ip_imagenes, cantidad_registros, cantidad_omision, bodegas, filtra_precios, menor_precio, mayor_precio, tipo_filtro, texto_filtro, orden_datos, precio_tercero, 0, descripcion_url_ecomerce);
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -1105,7 +1105,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 				proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
 				string codigo_producto = FworkHgi.Cl_FuncionesBD.GetProductoItem(item);
-				
+
 				if (!string.IsNullOrEmpty(codigo_producto))
 				{
 					//Si el producto existe, entonces validamos que este vigente
@@ -1113,7 +1113,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 					if (tabla_producto == null)
 					{
 						codigo_producto = string.Empty;
-					}else
+					}
+					else
 					{
 						codigo_producto = tabla_producto.StrIdProducto;
 					}
