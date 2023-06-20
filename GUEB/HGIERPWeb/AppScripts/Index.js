@@ -941,8 +941,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 	function CargarAlertaPlan() {
 
-		$('#SpanAlertaPlan').hide();
-		$('#BtnFlotanteAlertaPlan').hide();
+		$('#LinkSpanAlertaPlan').hide();
 
 		$.ajax({
 			url: '/Api/Licenciamiento/ValidacionLicencia?identificacion_empresa=' + sessionStorage.getItem("NitEmpresa"),
@@ -954,23 +953,17 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 				if (fecha_actual > fechaVencimientoContrato) {
 					
-					$('#SpanAlertaPlan').show();
+					$('#LinkSpanAlertaPlan').show();
 					document.getElementById("SpanAlertaPlan").style.color = "red";
-
-					$('#BtnFlotanteAlertaPlan').show();
-					document.getElementById("LinkFlotanteAlertaPlan").style.background = "red";
 
 					$scope.ObtenerMisServicios(true);
 
 				} else {
 					var meses_pendientes = MesesPlanRestante(fechaVencimientoContrato);
-					console.log(meses_pendientes);
-					if (meses_pendientes <= meses_validacion_plan) {
-						$('#SpanAlertaPlan').show();
-						document.getElementById("SpanAlertaPlan").style.color = "orange";
 
-						$('#BtnFlotanteAlertaPlan').show();
-						document.getElementById("LinkFlotanteAlertaPlan").style.background = "orange";
+					if (meses_pendientes <= meses_validacion_plan) {
+						$('#LinkSpanAlertaPlan').show();
+						document.getElementById("SpanAlertaPlan").style.color = "orange";
 					}
 				}
 				

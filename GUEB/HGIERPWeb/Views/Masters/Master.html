@@ -184,7 +184,7 @@
 	<!-- PROCESOS HGI -->
 	<script src="../../AppScripts/Services/Registro/SrvLicenciamiento.js?vjs20230609"></script>
 	<script src="../../AppScripts/Pages/Utilitarios/Hgi/Registro.js?vjs20230609"></script>
-    <script src="../../AppScripts/Pages/Utilitarios/Hgi/NuevoClientes.js"></script>
+	<script src="../../AppScripts/Pages/Utilitarios/Hgi/NuevoClientes.js"></script>
 	<!-- /PROCESOS HGI -->
 	<!-- Administrativo -->
 	<script src="../../AppScripts/Services/Administrativo/Productos/SrvProductos.js?vjs20230609"></script>
@@ -490,13 +490,16 @@
 						<span style="margin-left:5%"><i class="icon-envelop" style="margin-right:5%"></i><span id="LblUsuarioMail"></span></span>
 						<div class="dropdown-divider"></div>
 						<a class="dropdown-item" data-ng-click="ListaTabsMenu('2310524','Cambio Periodo','CambioPeriodo',false)"><i class="icon-calendar2"></i>Cambiar Periodo</a>
-						<a class="dropdown-item" data-ng-click="ObtenerMisServicios(true);">
-							<i class="icon-info22"></i>Mis Servicios<i id="SpanAlertaPlan" style="margin-left:2%;color:orange;" class="icon-bell3" title="¡Es hora de renovar tu plan!"></i>
-						</a>
+						<a class="dropdown-item" data-ng-click="ObtenerMisServicios(true);"><i class="icon-info22"></i>Mis Servicios</a>
 						<!--<a class="dropdown-item"><i class="icon-cog2"></i>Perfil</a>-->
 						<div class="dropdown-divider"></div>
 						<a class="dropdown-item" ng-click="CerrarSession();"><i class="icon-switch2"></i> Cerrar</a>
 					</div>
+				</li>
+				<li id="LinkSpanAlertaPlan" class="nav-item dropdown dropdown-user" style="margin-top:2px;">
+					<a class="badge badge-pill mr-md-auto" style="cursor:pointer; margin-top:30%" title="¡Es hora de renovar tu plan!" onclick="">
+						<i id="SpanAlertaPlan" style="color:red;" class="icon-bell3"></i>
+					</a>
 				</li>
 				<li class="nav-item dropdown dropdown-user" style="margin-top:2px;">
 					<a class="badge badge-pill mr-md-auto" style="cursor:pointer; margin-top:30%" title="Acerca de..." onclick="abrirModal('modal_InfoAplicacion');">
@@ -566,16 +569,6 @@
 				<img src="../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%; opacity: 0.1;" />
 			</div>
 			<!--<div ng-view></div>-->
-
-			<ul class="fab-menu fab-menu-fixed fab-menu-bottom-right" data-fab-toggle="click" style="cursor:pointer">
-				<li id="BtnFlotanteAlertaPlan">
-					<a id="LinkFlotanteAlertaPlan" class="btn btn-float rounded-pill" style="margin-bottom:10%; background-color:orange; color:white !important" data-ng-click="ObtenerMisServicios(true);" title="¡Es hora de renovar tu plan!">
-						<i class="icon-bell3"></i>
-					</a>
-				</li>
-			</ul>
-
-
 		</div>
 
 		<div id="panelfondo" style="opacity: 0.4; "></div>
