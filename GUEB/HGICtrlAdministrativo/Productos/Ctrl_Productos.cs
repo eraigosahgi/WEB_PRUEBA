@@ -1424,6 +1424,7 @@ namespace HGICtrlAdministrativo.Productos
 
 								if (inventario_bodegas.Count > 0)
 								{
+									item_saldo.IntCantidadFinal = inventario_bodegas.Sum(x => x.IntCantidadBodega);
 									item_saldo.InventarioBodegas = inventario_bodegas;
 								}
 
@@ -1470,6 +1471,8 @@ namespace HGICtrlAdministrativo.Productos
 
 								item_producto.InventarioProducto.Add(item_saldo);
 							}
+
+							item_producto.SaldoInventario = item_producto.InventarioProducto.Sum(x => (x.IntCantidadFinal.HasValue) ? x.IntCantidadFinal.Value : 0);
 							item_producto.InventarioProducto = item_producto.InventarioProducto.Where(x => x.Estado == 1).ToList();
 						}
 					}
@@ -1485,8 +1488,7 @@ namespace HGICtrlAdministrativo.Productos
 
 							if (inv_producto != null)
 							{
-								item_producto.SaldoInventario = inv_producto_list.Where(x => x.IntCantidadFinal > 0).Sum(x => (x.IntCantidadFinal.HasValue) ? x.IntCantidadFinal.Value : 0);
-
+								item_saldo.IntCantidadFinal = inv_producto_list.Where(x => x.IntCantidadFinal > 0).Sum(x => (x.IntCantidadFinal.HasValue) ? x.IntCantidadFinal.Value : 0);
 								item_saldo.IntEmpresa = inv_producto.IntEmpresa;
 								item_saldo.StrIdProducto = inv_producto.StrIdProducto;
 								item_saldo.IntBodega = inv_producto.IntBodega;
@@ -1495,7 +1497,6 @@ namespace HGICtrlAdministrativo.Productos
 								item_saldo.IntPeriodo = inv_producto.IntPeriodo;
 								item_saldo.StrTalla = (!string.IsNullOrWhiteSpace(inv_producto.StrTalla)) ? inv_producto.StrTalla : "0";
 								item_saldo.StrColor = (!string.IsNullOrWhiteSpace(inv_producto.StrColor)) ? inv_producto.StrColor : "0";
-								item_saldo.IntCantidadFinal = inv_producto.IntCantidadFinal;
 								item_saldo.IntValorFinal = inv_producto.IntValorFinal;
 								item_saldo.StrSKU = inv_producto.StrSKU;
 								item_saldo.StrEAN = inv_producto.StrEAN;
@@ -1521,15 +1522,17 @@ namespace HGICtrlAdministrativo.Productos
 
 								InventarioBodega item_inv_bodega = new InventarioBodega();
 								item_inv_bodega.IntBodega = inv_producto.IntBodega;
-								item_inv_bodega.IntCantidadBodega = item_producto.SaldoInventario;
+								item_inv_bodega.IntCantidadBodega = (item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0;
 
-								if (item_producto.SaldoInventario > 0)
+								if (item_saldo.IntCantidadFinal > 0)
 									inventario_bodegas.Add(item_inv_bodega);
 							}
 						}
 
 						if (inventario_bodegas.Count > 0)
 						{
+							item_producto.SaldoInventario = inventario_bodegas.Sum(x => x.IntCantidadBodega);
+							item_saldo.IntCantidadFinal = inventario_bodegas.Sum(x => x.IntCantidadBodega);
 							item_saldo.InventarioBodegas = inventario_bodegas;
 						}
 
