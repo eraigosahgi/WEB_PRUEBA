@@ -54,7 +54,7 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 							d.StrTercero,
 							d.IntEstado,
 							d.IntListaPrecio,
-
+                            d.IntEcommerce
 						})
 					};
 				}
@@ -65,7 +65,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 					{
 						Codigo = d.IntIdBodega,
 						Descripcion = d.StrBodega,
-					});
+                        d.IntEcommerce
+                    });
 
 				}
 

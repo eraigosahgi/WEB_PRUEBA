@@ -544,6 +544,7 @@ namespace WebApi.Jwt
 
                         var Exp = now.AddMinutes(Convert.ToInt32(tiempo_token + 330));
 
+
                         var tokenDescriptor = new SecurityTokenDescriptor
                         {
                             Subject = new ClaimsIdentity(new[]
@@ -571,6 +572,7 @@ namespace WebApi.Jwt
                             new Claim("NumeroAccesosApp",respuesta_licenciamiento.DatosAdicionales.NumeroAccesosApp.ToString()),
                             new Claim("NumeroEmpresasApp",respuesta_licenciamiento.DatosAdicionales.NumeroEmpresasApp.ToString()),
                             new Claim("NumeroCompaniasApp",respuesta_licenciamiento.DatosAdicionales.NumeroCompaniasApp.ToString()),
+                            new Claim("PeriodoDeGracia","false"),
                         }),
                             Expires = Exp,
                             SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(symmetricKey), SecurityAlgorithms.HmacSha256Signature)

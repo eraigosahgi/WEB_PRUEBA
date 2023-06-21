@@ -32,12 +32,28 @@ namespace HGICtrlGeneral.Utilitarios
 			return datos;
 		}
 
-		/// <summary>
-		/// Ejecuta los script de migraciones segun la version
-		/// </summary>
-		/// <param name="sql">SQL</param>
-		/// <returns>true o false</returns>
-		public bool EjcutarMigracion(string sql, string version)
+        public TblRegistro Actualizar(TblRegistro objeto)
+        {          
+
+            try
+            {
+
+                objeto = this.Edit(objeto);
+            }
+            catch (Exception e)
+            {
+                throw e;                
+            }
+
+            return objeto;
+        }
+
+        /// <summary>
+        /// Ejecuta los script de migraciones segun la version
+        /// </summary>
+        /// <param name="sql">SQL</param>
+        /// <returns>true o false</returns>
+        public bool EjcutarMigracion(string sql, string version)
 		{
 			try
 			{

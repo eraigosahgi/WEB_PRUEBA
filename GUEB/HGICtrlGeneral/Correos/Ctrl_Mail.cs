@@ -103,8 +103,8 @@ namespace HGICtrlGeneral.Correos
 		{
 			try
 			{
-
-				string id_aplicacion_cloud = "";
+                Utilitario.Almacenar("Paso 15", "900802574");
+                string id_aplicacion_cloud = "";
 
 				try
 				{
@@ -116,15 +116,15 @@ namespace HGICtrlGeneral.Correos
 					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, mensaje_adicional);
 				}
 
+                Utilitario.Almacenar("Paso 16", "900802574");
+                //Valida el correo origen
+                //Valida que el correo no este en la lista de bloqueados
 
-				//Valida el correo origen
-				//Valida que el correo no este en la lista de bloqueados
-
-				//Obtener parametros de correo
-				Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(autenticacion);
+                //Obtener parametros de correo
+                Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(autenticacion);
 				TblEmpresas datos_empresa = ctrl_empresas.Consultar(codigo_empresa);
-
-				if (datos_empresa == null)
+                Utilitario.Almacenar("Paso 17", "900802574");
+                if (datos_empresa == null)
 					throw new ApplicationException("No se encontraron los datos de la empresa.");
 
 				TblParametrosCorreo parametros_correo = Consultar(datos_empresa.IntIdEmpresa, "*");
@@ -223,7 +223,9 @@ namespace HGICtrlGeneral.Correos
 			}
 			catch (Exception e)
 			{
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, "Error al enviar el correo electrónico.");
+                Utilitario.Almacenar("Paso 18", "900802574");
+                Utilitario.Almacenar(e.Message, "900802574");
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, "Error al enviar el correo electrónico.");
 				throw excepcion;
 			}
 		}

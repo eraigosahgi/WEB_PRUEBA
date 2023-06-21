@@ -33,13 +33,12 @@ namespace HGIWebApi.ApiControllers
         [AllowAnonymous]
         [HttpPost]
         [Route("Api/CrearClienteNuevo")]
-        public HttpResponseMessage CrearClienteNuevo(TblEmpresas empresa, string nombre_db, bool enviar_correo = true)
+        public HttpResponseMessage CrearClienteNuevo(TblEmpresas empresa, string nombre_db, string edicion, bool enviar_correo = true)
         {
             try
             {
                 string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
                 string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
-                string reporte_bd_nombre = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_nombre");
                 string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
                 string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
 
@@ -79,7 +78,7 @@ namespace HGIWebApi.ApiControllers
                     resultado = string.Format("Cliente: {0} creado con éxito <br>  usuario:admin <br> clave:{1} ", empresa.StrEmpresa, clave_admin);
                 }
 
-                bool crear = CrearCliente(empresa, nombre_db, clave_admin, false);
+                bool crear = CrearCliente(empresa, nombre_db, clave_admin, edicion, enviar_correo);
                 if (crear)
                 {
                     PeticionServidor peticion = new PeticionServidor();
@@ -89,7 +88,7 @@ namespace HGIWebApi.ApiControllers
                     peticion.Servidor = reporte_bd_servidor;
                     peticion.BaseDatos = nombre_db;
                     peticion.NuevoRegistro = true;
-                    
+
                     string RutaPlataformaServicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
 
                     Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
@@ -123,11 +122,11 @@ namespace HGIWebApi.ApiControllers
         /// <param name="clave_admin"></param>
         /// <param name="enviar_correo"></param>
         /// <returns></returns>
-        public async Task TareaCrearCliente(TblEmpresas empresa, string nombre_db, string clave_admin, bool enviar_correo = true)
+        public async Task TareaCrearCliente(TblEmpresas empresa, string nombre_db, string clave_admin,string edicion, bool enviar_correo = true)
         {
             try
             {
-                var Tarea = TareaCrearClienteAsyn(empresa, nombre_db, clave_admin, enviar_correo);
+                var Tarea = TareaCrearClienteAsyn(empresa, nombre_db, clave_admin, edicion, enviar_correo);
                 await Task.WhenAny(Tarea);
             }
             catch (Exception excepcion)
@@ -144,13 +143,13 @@ namespace HGIWebApi.ApiControllers
         /// <param name="clave_admin"></param>
         /// <param name="enviar_correo"></param>
         /// <returns></returns>
-        public async Task TareaCrearClienteAsyn(TblEmpresas empresa, string nombre_db, string clave_admin, bool enviar_correo = true)
+        public async Task TareaCrearClienteAsyn(TblEmpresas empresa, string nombre_db, string clave_admin, string edicion, bool enviar_correo = true)
         {
             await Task.Factory.StartNew(() =>
             {
                 try
                 {
-                    CrearCliente(empresa, nombre_db, clave_admin, enviar_correo);
+                    CrearCliente(empresa, nombre_db, clave_admin, edicion, enviar_correo);
                 }
                 catch (Exception excepcion)
                 {
@@ -167,18 +166,17 @@ namespace HGIWebApi.ApiControllers
         /// <param name="nombre_db"></param>
         /// <param name="clave_admin"></param>
         /// <param name="enviar_correo"></param>
-        public bool CrearCliente(TblEmpresas empresa, string nombre_db, string clave_admin, bool enviar_correo = true)
+        public bool CrearCliente(TblEmpresas empresa, string nombre_db, string clave_admin,string edicion, bool enviar_correo = true)
         {
-            ///
+            ///            
             Restarurar(nombre_db);
-
             RespuestaLicenciaHappgi respuesta_licenciamiento = new RespuestaLicenciaHappgi();
 
             InformacionServidor InfoServidor = new InformacionServidor();
 
 
             InfoServidor.Servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
-            InfoServidor.BaseDatos = string.Format("{0}{1}", empresa.StrEmpresa.Substring(0, 1).ToUpper(), empresa.StrNit);
+            InfoServidor.BaseDatos = nombre_db;
             InfoServidor.UsuarioBd = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
             InfoServidor.ClaveBaseDatos = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
 
@@ -192,6 +190,7 @@ namespace HGIWebApi.ApiControllers
             respuesta_licenciamiento.LicenciasRegistradas = LicenciasRegistradas;
             respuesta_licenciamiento.InfoServidor = InfoServidor;
 
+
             HGIDataMigraciones.Migracion.ValidarCambios(empresa.StrNit, respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.LicenciasRegistradas.FirstOrDefault().AplicacionCodigo), respuesta_licenciamiento.LicenciasRegistradas.FirstOrDefault().EdicionAplicativo, empresa.StrMail);
 
             ModeloAutenticacion authentication = new ModeloAutenticacion(respuesta_licenciamiento.TerceroIdentificacion, respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos, Convert.ToInt32(Licencia.AplicacionCodigo), Licencia.EdicionAplicativo, "admin", MotorBd.Sql, true, respuesta_licenciamiento.IP);
@@ -204,12 +203,12 @@ namespace HGIWebApi.ApiControllers
             authentication.App_Parametros = autenticacion_parametros;
 
             Ctrl_Usuarios _ctrl = new Ctrl_Usuarios(authentication);
-            _ctrl.ConfiguracionInicial(respuesta_licenciamiento, empresa, "admin", clave_admin);
+
+            _ctrl.ConfiguracionInicial(respuesta_licenciamiento, empresa, "admin", clave_admin, edicion);
 
             if (enviar_correo)
             {
                 string RutaPlataformaWeb = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaSitioWeb");
-
                 _ctrl.CorreoBienvenida(empresa.StrNit, "admin", RutaPlataformaWeb, "tic@hgi.com.co", clave_admin);
             }
 
@@ -222,7 +221,6 @@ namespace HGIWebApi.ApiControllers
 
             string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
             string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
-            string reporte_bd_nombre = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_nombre");
             string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
             string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
 

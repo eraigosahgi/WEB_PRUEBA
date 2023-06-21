@@ -4,6 +4,7 @@ using DevExtreme.AspNet.Mvc;
 using HGICtrlGeneral.Administrativo;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Correos;
+using HGICtrlGeneral.Utilitarios;
 using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
@@ -147,7 +148,7 @@ namespace HGICtrlGeneral.Usuarios
         /// Crea la configuracion Inicial del usuario
         /// </summary>
         /// <returns></returns>
-        public bool ConfiguracionInicial(RespuestaLicenciaHappgi respuesta_licencia_happgi, TblEmpresas empresa, string usuario_login, string ClaveAdmin)
+        public bool ConfiguracionInicial(RespuestaLicenciaHappgi respuesta_licencia_happgi, TblEmpresas empresa, string usuario_login, string ClaveAdmin,string edicion)
         {
 
             string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
@@ -178,6 +179,13 @@ namespace HGICtrlGeneral.Usuarios
 
                 _empresa.Actualizar(Empresa_Base);
 
+                Ctrl_Registro _registro = new Ctrl_Registro(autenticacion);
+                TblRegistro registro = _registro.Consultar().FirstOrDefault();
+                
+                registro.StrNit = empresa.StrNit;
+
+                _registro.Actualizar(registro);
+
                 //Actualizar Periodo Administrativo Luego se debe mirar las validaciones para nomina y contable
                 if (Convert.ToInt32(respuesta_licencia_happgi.LicenciasRegistradas[0].AplicacionCodigo) == 23)
                 {
@@ -200,6 +208,13 @@ namespace HGICtrlGeneral.Usuarios
                     usuario.StrClave = Cl_Seguridad.Encripta(ClaveAdmin);
                     Actualizar(usuario);
                 }
+
+
+
+                ///Validar cambios en edición Lite y Plus
+
+
+
 
                 return true;
 
@@ -443,6 +458,7 @@ namespace HGICtrlGeneral.Usuarios
         {
             try
             {
+                
                 TblUsuarios datos_usuario = Consultar(usuario_codigo);
 
                 if (datos_usuario == null)
@@ -454,25 +470,25 @@ namespace HGICtrlGeneral.Usuarios
 
                 datos_usuario.IdSeguridad = Guid.NewGuid();
                 datos_usuario.DatFechaSeguridad = Cl_Fecha.GetFecha();
-
+                
                 TblUsuarios datos_nuevos = Actualizar(datos_usuario);
-
+                
                 Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
                 TblEmpresas datos_empresa = controlador_empresa.Consultar(datos_usuario.IntEmpresaAd);
-
+                
                 //Si el usuario no tiene correo, entonces se busca el de la ultima empresa logeada, o la empresa en la que se registro el usuario
                 if (string.IsNullOrEmpty(datos_usuario.StrMail))
                 {
 
                     if (datos_empresa == null)
-                    {
+                    {                
                         //Si no consigue ninguna empresa(muy improbable)
                         throw new ApplicationException("Verifique los datos e intente nuevamente.");
                     }
                     else
                     {
                         if (string.IsNullOrEmpty(datos_empresa.StrMail))
-                        {
+                        {                     
                             //Si la empresa tampoco tiene Email.(muy improbable)
                             throw new ApplicationException("No existen correos para poder recuperar esta contraseña.");
                         }
@@ -484,18 +500,15 @@ namespace HGICtrlGeneral.Usuarios
                     }
 
                 }
-
+                
                 string ruta_plantilla_html = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_bienvenida.html");
 
 
-                url_plataforma = string.Format("{0}", url_plataforma);
-
+                url_plataforma = string.Format("{0}", url_plataforma);                
                 if (!string.IsNullOrWhiteSpace(ruta_plantilla_html))
                 {
-                    FileInfo file = new FileInfo(ruta_plantilla_html);
-
-                    string contenido_html = file.OpenText().ReadToEnd();
-
+                    FileInfo file = new FileInfo(ruta_plantilla_html);                    
+                    string contenido_html = file.OpenText().ReadToEnd();                    
                     if (file != null)
                     {
                         contenido_html = contenido_html.Replace("{UsuarioNombre}", datos_empresa.StrEmpresa);
@@ -509,10 +522,8 @@ namespace HGICtrlGeneral.Usuarios
                         DestinatarioEmail destinatario = new DestinatarioEmail();
                         destinatario.Email = datos_nuevos.StrMail;
                         destinatario.Nombre = datos_nuevos.StrNombre;
-                        destinatario.Tipo = TipoDestinatario.Para;
-
-                        lista_destinatario.Add(destinatario);
-
+                        destinatario.Tipo = TipoDestinatario.Para;                        
+                        lista_destinatario.Add(destinatario);                        
                         Ctrl_Mail ctrl_mail = new Ctrl_Mail(autenticacion);
                         ctrl_mail.Enviar(datos_usuario.IntEmpresaAd, empresa_identificacion, asunto_envio, contenido_html, string.Empty, lista_destinatario, null, true, destinatario_defecto);
                     }
@@ -520,16 +531,11 @@ namespace HGICtrlGeneral.Usuarios
                 else
                     throw new ApplicationException("No se encontró una plantilla para el envio del mail.");
 
-                return datos_usuario;
-            }
-            catch (ExcepcionHgi excepcion)
-            {
-                throw excepcion;
+                return datos_usuario;            
             }
             catch (Exception e)
-            {
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, "Error en la solicitud.");
-                throw excepcion;
+            {                
+                throw e;
             }
         }
 
