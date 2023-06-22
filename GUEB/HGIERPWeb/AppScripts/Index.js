@@ -1333,7 +1333,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			titulo_alerta = "RENOVACIÓN DE PLAN";
 			mensaje_alerta = "Estas a punto de iniciar la renovación de tu plan.";
 
-			detalle_plan = "<br /><br /><b>DETALLES</b><br />Plan: " + datos_plan.PlanActual.nombrePlan + "<br />Edición: " + datos_plan.PlanActual.edicionPlan + "<br />Módulos: " + modulos + "<br />Número Documentos: "
+			detalle_plan = "<br /><br /><b>DETALLES</b><br />Edición: " + datos_plan.PlanActual.edicionPlan + "<br />Plan: " + datos_plan.PlanActual.nombrePlan + "<br />Módulos: " + modulos + "<br />Número Documentos: "
 			+ datos_plan.PlanActual.numDocumentos + "<br />Número Usuarios: " + datos_plan.UsuariosContratados + "<br />Valor: $" + FormatoHgi.monto(valor_plan_pago);
 		}
 		else {
