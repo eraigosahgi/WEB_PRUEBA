@@ -12,6 +12,17 @@ var reporte_guardar_cambios = false;
 var reporte_cambios_pendientes = false;
 app.controller('ReportesController', function ReportesController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
+
+    //************************************************
+    
+    try {
+        gtag('create', GoogleAnalytics, {
+            'clientId': 'Reporte'
+        });                
+        gtag('send', 'event', 'Pagina Reportes', 'index', 'Desarrollo');
+    } catch (e) { }
+    //************************************************
+
 	reporte_guardar_cambios = false;
 
 	function LimpiarConsultaReportes() {
