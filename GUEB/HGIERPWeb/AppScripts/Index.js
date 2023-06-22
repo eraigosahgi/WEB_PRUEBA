@@ -1089,6 +1089,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 	function MesesPlanRestante(fecha_fin_contrato) {
 		const fecha_actual = new Date();
+		fecha_fin_contrato = new Date(fecha_fin_contrato);
 		var months; months = (fecha_fin_contrato.getFullYear() - fecha_actual.getFullYear()) * 12;
 		months -= fecha_actual.getMonth();
 		months += fecha_fin_contrato.getMonth();
@@ -1484,8 +1485,8 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 	function CalcularExcedente() {
 
-		var valor_plan_pago = 0, meses_pendientes = MesesPlanRestante(datos_plan_actual.DatFinContrato);
 		var datos_plan_actual = JSON.parse(sessionStorage.getItem("PlanActual"));
+		var valor_plan_pago = 0, meses_pendientes = MesesPlanRestante(datos_plan_actual.DatFinContrato);		
 		var plan_seleccionado = planActual($('#listaPlanes').dxLookup("instance").option().value);
 
 		if (datos_plan_actual != undefined) {
