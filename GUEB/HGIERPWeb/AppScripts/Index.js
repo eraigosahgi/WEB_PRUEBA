@@ -2017,3 +2017,45 @@ app.controller('ActualizaMovimientoController', function ActualizaMovimientoCont
 	});
 
 });
+
+////Funcion para almacenar datos de google analytics
+function generar_analytics(evento, adicional) {
+
+    try {
+        var lista_empresas = JSON.parse(sessionStorage.getItem("ListadoEmpresas"));
+        var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+        var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+        var empresa = "";
+        var usuario = "";
+        var nombre_usuario = "";
+        var correo_usuario = "";
+        if (lista_empresas != undefined || lista_empresas != null) {
+            $scope.ListadoEmpresas = lista_empresas;
+
+            if (datos_usuario != undefined || datos_usuario != null) {
+                nombre_usuario = datos_usuario[0].StrNombre;
+                usuario = datos_usuario[0].StrIdUsuario;
+                correo_usuario = datos_usuario[0].StrMail;
+
+                for (var i = 0; i < lista_empresas.length; i++) {
+                    if (datos_usuario[0].IntEmpresaAd == lista_empresas[i].IntIdEmpresa)
+                        empresa = lista_empresas[i].StrEmpresa;
+                }
+            }
+        }
+
+        gtag('create', GoogleAnalytics, {
+            'clientId': empresa
+        });
+
+        gtag('event', evento, {
+            'tercero': empresa,
+            'usuario': usuario,
+            'nombre': nombre_usuario,
+            'correo_usuario': correo_usuario,
+            'adicional': adicional,
+        });
+
+    } catch (e) { }
+
+}
