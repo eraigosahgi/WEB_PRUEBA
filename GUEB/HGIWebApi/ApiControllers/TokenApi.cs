@@ -305,9 +305,9 @@ namespace HGIWebApi.ApiControllers
         {
             string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
             string archivo_ayuda = string.Empty;
-            string sql_script = string.Empty;            
+            string sql_script = string.Empty;
             try
-            {                
+            {
                 Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
                 TblEmpresas Empresa_Base = new TblEmpresas();
                 Empresa_Base = _empresa.Consultar().FirstOrDefault();
@@ -335,7 +335,7 @@ namespace HGIWebApi.ApiControllers
                 if (Convert.ToInt32(respuesta_licencia_happgi.LicenciasRegistradas[0].AplicacionCodigo) == 23)
                 {
                     Ctrl_Calendario _ctrl = new Ctrl_Calendario(autenticacion);
-                    TblCalendarioAdm CalendarioAdm = new TblCalendarioAdm();                    
+                    TblCalendarioAdm CalendarioAdm = new TblCalendarioAdm();
                     CalendarioAdm.IntAno = Convert.ToInt16(DateTime.Now.Year);
                     CalendarioAdm.IntMes = Convert.ToInt16(DateTime.Now.Month);
                     CalendarioAdm.IntPeriodo = Convert.ToInt16(DateTime.Now.Month);
@@ -345,7 +345,7 @@ namespace HGIWebApi.ApiControllers
                     _ctrl.Add(CalendarioAdm);
 
                     Ctrl_CalendarioNom ctrl_calendario_nom = new Ctrl_CalendarioNom(autenticacion);
-                    TblCalendarioNom CalendarioNom = new TblCalendarioNom();                    
+                    TblCalendarioNom CalendarioNom = new TblCalendarioNom();
                     CalendarioNom.IntAno = Convert.ToInt16(DateTime.Now.Year);
                     CalendarioNom.IntMes = Convert.ToInt16(DateTime.Now.Month);
                     CalendarioNom.IntPeriodo = Convert.ToInt16(DateTime.Now.Month);
@@ -497,15 +497,29 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
-                //************************	
-                //if (respuesta_licenciamiento.ActualizaRegistro)
-                //{
+                
+                try
+                {
+                    //Si desde la licencia, viene el usuario o la clave en null, se coloca la clave generica de base de datos de hgi
+                    if (string.IsNullOrWhiteSpace(respuesta_licenciamiento.InfoServidor.UsuarioBd))
+                    {
+                        respuesta_licenciamiento.InfoServidor.UsuarioBd = "Hgi";
+                    }
+                    if (string.IsNullOrWhiteSpace(respuesta_licenciamiento.InfoServidor.ClaveBaseDatos))
+                    {
+                        respuesta_licenciamiento.InfoServidor.ClaveBaseDatos = "Hgi";
+                    }                    
+
+                }
+                catch (Exception)
+                {
+                }
+
                 ModeloAutenticacion authentication = new ModeloAutenticacion(empresa_identificacion, respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos, Convert.ToInt32(respuesta_licenciamiento.LicenciasRegistradas.FirstOrDefault().AplicacionCodigo), respuesta_licenciamiento.LicenciasRegistradas.FirstOrDefault().EdicionAplicativo, usuario_codigo, MotorBd.Sql, true, respuesta_licenciamiento.IP);
 
-                HGIDataMigraciones.Migracion.ValidarCambios(authentication.Empresa_Identificacion, authentication.BD_Servidor, authentication.BD_Nombre, authentication.BD_Usuario, authentication.BD_Clave, authentication.App_Codigo, authentication.App_Edicion_Codigo, authentication.App_Usuario);
-                //}
-                //************************
-
+                //Se valida si tiene algun proceso de actualizacion pendiente
+                HGIDataMigraciones.Migracion.ValidarCambios(authentication.Empresa_Identificacion, authentication.BD_Servidor, authentication.BD_Nombre, authentication.BD_Usuario, authentication.BD_Clave, authentication.App_Codigo, authentication.App_Edicion_Codigo, authentication.App_Usuario);                
+                //Se valida autenticacion y se crea el token
                 AutenticacionRespuesta respuesta_token = JwtManager.GenerateToken(respuesta_licenciamiento, empresa_identificacion, usuario_codigo, usuario_clave, string.Empty, true);
                 return Request.CreateResponse(HttpStatusCode.OK, respuesta_token);
 
