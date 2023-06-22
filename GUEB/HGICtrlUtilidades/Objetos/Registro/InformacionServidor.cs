@@ -100,6 +100,15 @@ namespace HGICtrlUtilidades
 		public string BaseDatos { get; set; }
 
 		/// <summary>
+		/// Usuario de la base de datos
+		/// </summary>
+		public string UsuarioBD { get; set; }
+
+		/// <summary>
+		/// Clave de la base de datos
+		/// </summary>
+		public string ClaveBD { get; set; }
+		/// <summary>
 		/// Servidor
 		/// </summary>
 		public bool NuevoRegistro { get; set; }
