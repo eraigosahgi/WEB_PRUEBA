@@ -1,5 +1,9 @@
 ﻿using FworkHgi;
+using HGICtrlGeneral;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Usuarios;
+using HGICtrlGeneral.Utilitarios;
+using HGICtrlNomina.Configuracion;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -122,7 +126,7 @@ namespace HGIWebApi.ApiControllers
         /// <param name="clave_admin"></param>
         /// <param name="enviar_correo"></param>
         /// <returns></returns>
-        public async Task TareaCrearCliente(TblEmpresas empresa, string nombre_db, string clave_admin,string edicion, bool enviar_correo = true)
+        public async Task TareaCrearCliente(TblEmpresas empresa, string nombre_db, string clave_admin, string edicion, bool enviar_correo = true)
         {
             try
             {
@@ -166,14 +170,13 @@ namespace HGIWebApi.ApiControllers
         /// <param name="nombre_db"></param>
         /// <param name="clave_admin"></param>
         /// <param name="enviar_correo"></param>
-        public bool CrearCliente(TblEmpresas empresa, string nombre_db, string clave_admin,string edicion, bool enviar_correo = true)
+        public bool CrearCliente(TblEmpresas empresa, string nombre_db, string clave_admin, string edicion, bool enviar_correo = true)
         {
             ///            
-            Restarurar(nombre_db);
+            Restarurar(nombre_db, edicion);
             RespuestaLicenciaHappgi respuesta_licenciamiento = new RespuestaLicenciaHappgi();
 
             InformacionServidor InfoServidor = new InformacionServidor();
-
 
             InfoServidor.Servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
             InfoServidor.BaseDatos = nombre_db;
@@ -204,7 +207,7 @@ namespace HGIWebApi.ApiControllers
 
             Ctrl_Usuarios _ctrl = new Ctrl_Usuarios(authentication);
 
-            _ctrl.ConfiguracionInicial(respuesta_licenciamiento, empresa, "admin", clave_admin, edicion);
+            ConfiguracionInicial(respuesta_licenciamiento, empresa, "admin", clave_admin, edicion, authentication);
 
             if (enviar_correo)
             {
@@ -216,7 +219,7 @@ namespace HGIWebApi.ApiControllers
         }
 
 
-        public void Restarurar(string nombre_db)
+        public void Restarurar(string nombre_db, string edicion)
         {
 
             string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
@@ -225,6 +228,18 @@ namespace HGIWebApi.ApiControllers
             string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
 
             string ruta_modelo = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_modelo");
+
+            if (edicion == "2")
+            {
+                //Happgi Plus
+                ruta_modelo += @"\ModeloHappgi.bak";
+            }
+            else
+            {
+                //Happgi Lite
+                ruta_modelo += @"\ModeloHappgiLite.bak";
+            }
+
             string ruta_bases_datos = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_bases_datos");
 
             string nombre_logical_name_data = "";
@@ -281,6 +296,83 @@ namespace HGIWebApi.ApiControllers
             conexion.Close();
 
         }
+
+        /// <summary>
+        /// Crea la configuracion Inicial del usuario
+        /// </summary>
+        /// <returns></returns>
+        public bool ConfiguracionInicial(RespuestaLicenciaHappgi respuesta_licencia_happgi, TblEmpresas empresa, string usuario_login, string ClaveAdmin, string edicion, ModeloAutenticacion autenticacion)
+        {
+            string raiz = Cl_Directorio.ObtenerDirectorioRaiz();
+            string archivo_ayuda = string.Empty;
+            string sql_script = string.Empty;            
+            try
+            {                
+                Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
+                TblEmpresas Empresa_Base = new TblEmpresas();
+                Empresa_Base = _empresa.Consultar().FirstOrDefault();
+
+                Empresa_Base.IdSeguridad = Guid.NewGuid();
+                Empresa_Base.StrNit = empresa.StrNit;
+                Empresa_Base.StrDV = empresa.StrDV;
+                Empresa_Base.StrEmpresa = empresa.StrEmpresa;
+                Empresa_Base.StrTipoId = empresa.StrTipoId;
+                Empresa_Base.StrMail = empresa.StrMail;
+                Empresa_Base.StrDireccion = empresa.StrDireccion;
+                Empresa_Base.StrTelefono = empresa.StrTelefono;
+                Empresa_Base.IntTipoPersona = empresa.IntTipoPersona;
+
+                _empresa.Actualizar(Empresa_Base);
+
+                Ctrl_Registro _registro = new Ctrl_Registro(autenticacion);
+                TblRegistro registro = _registro.Consultar().FirstOrDefault();
+
+                registro.StrNit = empresa.StrNit;
+
+                _registro.Actualizar(registro);
+
+                //Actualizar Periodo Administrativo Luego se debe mirar las validaciones para nomina y contable
+                if (Convert.ToInt32(respuesta_licencia_happgi.LicenciasRegistradas[0].AplicacionCodigo) == 23)
+                {
+                    Ctrl_Calendario _ctrl = new Ctrl_Calendario(autenticacion);
+                    TblCalendarioAdm CalendarioAdm = new TblCalendarioAdm();                    
+                    CalendarioAdm.IntAno = Convert.ToInt16(DateTime.Now.Year);
+                    CalendarioAdm.IntMes = Convert.ToInt16(DateTime.Now.Month);
+                    CalendarioAdm.IntPeriodo = Convert.ToInt16(DateTime.Now.Month);
+                    CalendarioAdm.DatFechaInicial = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+                    CalendarioAdm.DatFechaFinal = CalendarioAdm.DatFechaInicial.Value.AddMonths(1).AddDays(-1);
+                    CalendarioAdm.IdSeguridad = Guid.NewGuid();
+                    _ctrl.Add(CalendarioAdm);
+
+                    Ctrl_CalendarioNom ctrl_calendario_nom = new Ctrl_CalendarioNom(autenticacion);
+                    TblCalendarioNom CalendarioNom = new TblCalendarioNom();                    
+                    CalendarioNom.IntAno = Convert.ToInt16(DateTime.Now.Year);
+                    CalendarioNom.IntMes = Convert.ToInt16(DateTime.Now.Month);
+                    CalendarioNom.IntPeriodo = Convert.ToInt16(DateTime.Now.Month);
+                    CalendarioNom.DatFechaInicial = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+                    CalendarioNom.DatFechaFinal = CalendarioAdm.DatFechaInicial.Value.AddMonths(1).AddDays(-1);
+                    CalendarioNom.IdSeguridad = Guid.NewGuid();
+                    ctrl_calendario_nom.Add(CalendarioNom);
+
+                    Ctrl_Usuarios _ctrlUsuario = new Ctrl_Usuarios(autenticacion);
+                    TblUsuarios usuario = new TblUsuarios();
+                    usuario = _ctrlUsuario.Consultar(usuario_login);
+                    usuario.IntAnoAd = Convert.ToInt16(DateTime.Now.Year);
+                    usuario.IntPeriodoAd = Convert.ToInt16(DateTime.Now.Month);
+                    usuario.StrMail = empresa.StrMail;
+                    usuario.StrClave = Cl_Seguridad.Encripta(ClaveAdmin);
+                    _ctrlUsuario.Actualizar(usuario);
+                }
+
+                return true;
+
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
 
         /// <summary>
         /// Obtiene el modelo de datos por defecto de happgi, principalmente porque alli estan los datos de los reportes

@@ -38,7 +38,11 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 var info_pagina = GetRutaUrl(e.addedItems[0].Ruta);
                 $('#lbltituloPagina').text(info_pagina.tituloPagina);
                 $('#lblRutaPagina').text(info_pagina.rutaPagina);
+
+                generar_analytics("CambioTabs", info_pagina.tituloPagina);
             }
+
+            
 
         },
     }).dxTabPanel('instance');
