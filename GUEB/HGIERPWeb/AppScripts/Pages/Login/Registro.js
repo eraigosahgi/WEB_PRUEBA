@@ -196,8 +196,7 @@ app_registro.controller('GestionRegistroController', function GestionRegistroCon
             success: function (resp) {
                 ////
                 $('#wait').hide();
-                if (resp) {
-                    console.log(resp);
+                if (resp) {                   
                     if (resp.Notificacion.Mensaje != "No se encontró la licencia de uso del producto.") {
                         $("#txtRegistro_Razon_Social").dxTextBox({ value: resp.TerceroNombre });
                         $("#txtRegistro_Tipo_Id").dxSelectBox({ value: resp.TerceroTipoId });
@@ -212,7 +211,7 @@ app_registro.controller('GestionRegistroController', function GestionRegistroCon
                         }
 
                         try {
-                            $("#txtRegistro_BasedeDatos").dxTextBox({ value: resp.TerceroNombre.substring(0, 1) + empresa });
+                            $("#txtRegistro_BasedeDatos").dxTextBox({ value: "HP" + empresa });
                         } catch (e) {
 
                         }
@@ -221,12 +220,12 @@ app_registro.controller('GestionRegistroController', function GestionRegistroCon
                                 $("#BtnGuardarRegistro").dxButton({ disabled: true });
                                 $("#txtRegistro_BasedeDatos").dxTextBox({ value: resp.InfoServidor.BaseDatos });
                                 LoadSwalBasic('error', 'Notificación', 'Cliente ya posse la base de datos ' + resp.InfoServidor.BaseDatos, 'btn btn-danger', 'Aceptar');
-                                Limpiar();
+                                //Limpiar();
                             }
                         }
                     } else {
                         LoadSwalBasic('error', 'Notificación', resp.Notificacion.Mensaje, 'btn btn-danger', 'Aceptar');
-                        Limpiar();
+                        ///Limpiar();
                     }
                 }
 

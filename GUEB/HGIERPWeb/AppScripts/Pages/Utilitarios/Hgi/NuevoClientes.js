@@ -8,8 +8,6 @@ var GrupoValidarRegistroGestion = "GrupoValidarRegistroGestion";
 
 app.controller('GestionRegistroController', function GestionRegistroController($scope, $rootScope, $location, SrvComboTabla) {
 
-    sessionStorage.setItem("RutaServicios", "http://localhost:60000/");
-
     $scope.IdRegistro = "";
 
 
@@ -66,7 +64,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
     $("#txtRegistro_Direccion").dxTextBox({
         tabIndex: 4,
         name: "controltxtRegistro_Direccion",
-        //readOnly: true,
+        readOnly: true,
         onValueChanged: function (data) {
             Datos_Registro_Direccion = data.value;
         }
@@ -83,7 +81,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 
     $("#txtRegistro_Telefono").dxTextBox({
         tabIndex: 5,
-        //readOnly: true,
+        readOnly: true,
         name: "controltxtRegistro_Telefono",
         onValueChanged: function (data) {
             Datos_Registro_StrTelefono = data.value;
@@ -103,7 +101,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 
     $('#txtRegistro_Tipo_Persona').dxSelectBox({
         tabIndex: 6,
-        //readOnly: true,
+        readOnly: true,
         placeholder: 'Seleccione el tipo de persona',
         dataSource: tipos_persona,
         displayExpr: 'Descripcion',
@@ -139,6 +137,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 
     $("#txtRegistro_Email").dxTextBox({
         tabIndex: 3,
+        readOnly: true,
         name: "controltxtRegistro_Email",
         onValueChanged: function (data) {
             Datos_Registro_Email = data.value;
@@ -172,6 +171,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
         displayExpr: 'Descripcion',
         valueExpr: 'Codigo',
         searchEnabled: true,
+        readOnly: true,
     }).dxValidator({
         validationGroup: GrupoValidarRegistroGestion,
         validationRules: [{
@@ -199,12 +199,23 @@ app.controller('GestionRegistroController', function GestionRegistroController($
                 if (resp) {
                     console.log(resp);
                     if (resp.Notificacion.Mensaje != "No se encontró la licencia de uso del producto.") {
+                        Limpiar();
                         $("#txtRegistro_Razon_Social").dxTextBox({ value: resp.TerceroNombre });
                         $("#txtRegistro_Tipo_Id").dxSelectBox({ value: resp.TerceroTipoId });
                         $("#txtRegistro_Email").dxTextBox({ value: resp.TerceroEmail });
                         $("#txtRegistro_Direccion").dxTextBox({ value: resp.TerceroDireccion });
                         $("#txtRegistro_Telefono").dxTextBox({ value: resp.TerceroTelefono });
                         $("#txtRegistro_DV").dxTextBox({ value: resp.TerceroDv });
+
+                        ///Validamos si el contrato es de happgi plus
+                        if (resp.ProductoCodigo == "1409") {
+                            $('#txtRegistro_Edicion').dxSelectBox({ value: "2" });
+                        }
+                        ///Validamos si el contrato es de happgi lite
+                        if (resp.ProductoCodigo == "1419" || resp.ProductoCodigo == "1415" || resp.ProductoCodigo == "1408") {
+                            $('#txtRegistro_Edicion').dxSelectBox({ value: "1" });
+                        }
+
                         if (resp.TerceroTipoId == "NI") {
                             $('#txtRegistro_Tipo_Persona').dxSelectBox({ value: "2" });
                         } else {
@@ -247,6 +258,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
         $("#txtRegistro_DV").dxTextBox({ value: '' });
         $('#txtRegistro_Tipo_Persona').dxSelectBox({ value: '' });
         $("#txtRegistro_BasedeDatos").dxTextBox({ value: '' });
+        $('#txtRegistro_Edicion').dxSelectBox({ value: "" });
         $("#BtnGuardarRegistro").dxButton({ disabled: true });
     }
 
@@ -262,11 +274,6 @@ app.controller('GestionRegistroController', function GestionRegistroController($
             var result = e.validationGroup.validate();
             if (result.isValid) {
 
-                if (sessionStorage.getItem("AplicacionCodigo") == 25) {
-
-                    $("#gridRegistros_Terceros").dxDataGrid("instance").saveEditData();
-
-                }
 
                 GuardarRegistro();
             }
@@ -274,24 +281,15 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 
     });
 
-
-
-
     $("#BtnCancelarRegistro").dxButton({
         tabIndex: 10,
         icon: "close",
         text: "Cancelar",
         type: "normal",
         onClick: function (e) {
-            RegistrosIrAConsulta();
+            Limpiar();
         }
     });
-
-
-
-
-
-
 
     function GuardarRegistro() {
         //Nuevo
@@ -308,15 +306,17 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 
         $("#wait").show();
         var nombre_db = $('#txtRegistro_BasedeDatos').dxTextBox("instance").option().value;
-        var enviar_correo = $("#txtRegistro_EnviarCorreo").dxCheckBox("instance").option().value
+        var enviar_correo = $("#txtRegistro_EnviarCorreo").dxCheckBox("instance").option().value;
+        var edicion = $('#txtRegistro_Edicion').dxSelectBox("instance").option().value;
 
         $.ajax({
-            url: sessionStorage.getItem("RutaServicios") + 'Api/CrearClienteNuevo?nombre_db=' + nombre_db + '&enviar_correo=' + enviar_correo,
+            url: sessionStorage.getItem("RutaServicios") + 'Api/CrearClienteNuevo?nombre_db=' + nombre_db + '&edicion=' + edicion + '&enviar_correo=' + enviar_correo,
             type: 'POST',
             data: ObjRegistro,
             success: function (resp) {
                 $("#wait").hide();
                 LoadSwalBasic('success', 'Notificación', resp, 'btn btn-success', 'Aceptar');
+                Limpiar();
             },
             error: function (request, status, error) {
                 LoadSwalBasic('error', 'Notificación', request.responseJSON, 'btn btn-danger', 'Aceptar');

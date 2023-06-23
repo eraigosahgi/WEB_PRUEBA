@@ -49,6 +49,7 @@ namespace HGIWebApi.ApiControllers
                 string ruta_modelo = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_modelo");
                 string ruta_bases_datos = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_bases_datos");
 
+               
                 //string nombre_db = string.Format("{0}{1}", empresa.StrEmpresa.Substring(0, 1), empresa.StrNit);
 
                 SqlConnection conexion = new SqlConnection(string.Format("Data Source={0};Initial Catalog=master;User ID={1};Password={2};MultipleActiveResultSets=True;Connect Timeout=100;Encrypt=False;Application Name=Happgi__;", reporte_bd_servidor, reporte_bd_usuario, reporte_bd_clave));
@@ -92,6 +93,9 @@ namespace HGIWebApi.ApiControllers
                     peticion.Servidor = reporte_bd_servidor;
                     peticion.BaseDatos = nombre_db;
                     peticion.NuevoRegistro = true;
+                    peticion.UsuarioBD = reporte_bd_usuario;
+                    peticion.ClaveBD = reporte_bd_clave;
+
 
                     string RutaPlataformaServicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
 
@@ -212,7 +216,8 @@ namespace HGIWebApi.ApiControllers
             if (enviar_correo)
             {
                 string RutaPlataformaWeb = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaSitioWeb");
-                _ctrl.CorreoBienvenida(empresa.StrNit, "admin", RutaPlataformaWeb, "tic@hgi.com.co", clave_admin);
+                string MailDefectoApp = Cl_InfoConfiguracionServer.ObtenerAppSettings("MailDefectoApp");
+                _ctrl.CorreoBienvenida(empresa.StrNit, "admin", RutaPlataformaWeb, MailDefectoApp, clave_admin);
             }
 
             return true;
