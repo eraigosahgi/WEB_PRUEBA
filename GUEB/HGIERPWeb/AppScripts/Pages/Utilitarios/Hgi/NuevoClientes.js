@@ -223,7 +223,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
                         }
 
                         try {
-                            $("#txtRegistro_BasedeDatos").dxTextBox({ value: resp.TerceroNombre.substring(0, 1) + empresa });
+                            $("#txtRegistro_BasedeDatos").dxTextBox({ value: "HP" + empresa });
                         } catch (e) {
 
                         }
@@ -259,7 +259,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
         $('#txtRegistro_Tipo_Persona').dxSelectBox({ value: '' });
         $("#txtRegistro_BasedeDatos").dxTextBox({ value: '' });
         $('#txtRegistro_Edicion').dxSelectBox({ value: "" });
-        $("#BtnGuardarRegistro").dxButton({ disabled: true });
+       
     }
 
     //Botoón guardar

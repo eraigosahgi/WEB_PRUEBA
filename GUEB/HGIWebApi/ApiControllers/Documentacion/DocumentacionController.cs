@@ -71,7 +71,23 @@ namespace HGIWebApi.ApiControllers.Documentacion
 					{
 						lista_ayuda = JsonConvert.DeserializeObject<List<TblOpcionesAyuda>>(ayuda);
 						tabla_ayuda = lista_ayuda.Where(x => x.IdOpcion == IdMenu).FirstOrDefault();
-					}
+
+                        //tabla_ayuda.StrAyuda = "https://hgiteamsupport.notion.site/Maestro-de-L-neas-c780c346542e4546b827eb667bd60713";
+                        //HttpWebRequest request = (HttpWebRequest)HttpWebRequest.Create(string.Format(tabla_ayuda.StrAyuda));
+
+                        //request.Method = "GET";
+                        ////request.ContentType = "application/json; charset=utf-8";
+                        ////request.Accept = "application/json; charset=utf-8";
+
+                        //ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Ssl3 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
+
+                        //HttpWebResponse response = request.GetResponse() as HttpWebResponse;
+
+                        //StreamReader reader = new StreamReader(response.GetResponseStream());
+
+                        //string html = reader.ReadToEnd();
+
+                    }
 					try
 					{
 						reader2.Close();

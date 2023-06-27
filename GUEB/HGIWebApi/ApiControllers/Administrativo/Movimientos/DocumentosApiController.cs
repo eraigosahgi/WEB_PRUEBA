@@ -19,1619 +19,1648 @@ using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 {
-	public class DocumentosApiController : ApiController
-	{
-
-		private string CodigoOpcion = CodigosPermisos.Documentos;
-
-		// GET: api/DocumentosApi
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Documentos/Consultar")]
-		public HttpResponseMessage Consultar(string codigo_transaccion)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-				List<TblDocumentos> documentos = _documento.Consultar(codigo_transaccion);
-
-				object resultado;
-				//Resultado de validación con permisos
-				resultado = documentos.Select(d => new
-				{
-					d.IntTransaccion,
-					d.IntDocumento,
-					d.StrTercero,
-					d.DatFecha,
-					d.IntDocRef,
-					d.DatVencimiento,
-					d.StrPlazo,
-					d.IntPorDescuento,
-					d.StrReferencia1,
-					Permiso = new
-					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-						auth.App_Opcion_Usuario.Imprimir,
-					}
-				});
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-
-		}
-
-
-		// GET: api/DocumentosApi
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Documentos/ConsultaGeneral")]
-		public HttpResponseMessage ConsultaGeneral(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, string tercero)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-				List<TblDocumentos> documentos = _documento.ConsultarGeneral(codigo_transaccion, fecha_inicial, fecha_final, numero_documento, tercero);
-
-				object resultado;
-				//Resultado de validación con permisos
-				resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					auth.App_Opcion_Usuario.Imprimir,
-					Datos = documentos.Select(d => new
-					{
-						d.IdSeguridad,
-						IntTransaccion = string.Format("{0}-{1}", d.IntTransaccion, d.TblTransacciones.StrDescripcion),
-						StrTransaccion = d.IntTransaccion,
-						IntDocumento = string.Format("{0}{1}", (string.IsNullOrEmpty(d.TblTransacciones.StrPrefijo) ? "" : string.Format("{0} - ", d.TblTransacciones.StrPrefijo)), d.IntDocumento),
-						d.DatFecha,
-						d.DatVencimiento,
-						d.IntDocRef,
-						d.StrTercero,
-						Nombre_Tercero = (d.TblTerceros != null) ? d.TblTerceros.StrNombre : "",
-						IntValor = d.IntValor * d.TblTransacciones.IntOperacionDoc,
-						IntTotal = d.IntTotal * d.TblTransacciones.IntOperacionDoc,
-						IntValor1 = d.IntValor1 * d.TblTransacciones.IntOperacionDoc,
-						IntValor2 = d.IntValor2 * d.TblTransacciones.IntOperacionDoc,
-						IntValor3 = d.IntValor3 * d.TblTransacciones.IntOperacionDoc,
-						IntValor4 = d.IntValor4 * d.TblTransacciones.IntOperacionDoc,
-						IntSubtotal = d.IntSubtotal * d.TblTransacciones.IntOperacionDoc,
-						IntIva = d.IntIva * d.TblTransacciones.IntOperacionDoc,
-						IntRetIva = d.IntRetIva * d.TblTransacciones.IntOperacionDoc,
-						IntRetIca = d.IntRetIca * d.TblTransacciones.IntOperacionDoc,
-						IntRetFte = d.IntRetFte * d.TblTransacciones.IntOperacionDoc,
-						d.StrPlazo,
-						d.StrFormaDePagoDian,
-						d.IntPorDescuento,
-						IntDDescuento = d.IntDDescuento * d.TblTransacciones.IntOperacionDoc,
-						IntVrImpuesto1 = d.IntVrImpuesto1 * d.TblTransacciones.IntOperacionDoc,
-						IntNeto = d.IntNeto * d.TblTransacciones.IntOperacionDoc,
-						d.StrReferencia1,
-						tipo_documento = d.TblTransacciones.IntTipoDocumentoElectronico,
-						tipo_transaccion = d.TblTransacciones.IntCausacion,
-						documento = d.IntDocumento,
-						facturae = new
-						{
-							IntEstado = (d.TblFacturaE != null) ? d.TblFacturaE.IntEstado : 0,
-							descripcion_estado = (d.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)d.TblFacturaE.IntEstado))) : string.Empty,
-							StrRutaXML = (d.TblFacturaE != null) ? d.TblFacturaE.StrRutaXML : string.Empty,
-							StrRutaPDF = (d.TblFacturaE != null) ? d.TblFacturaE.StrRutaPDF : string.Empty,
-							IntProcesoFinalizado = (d.TblFacturaE != null) ? d.TblFacturaE.IntProcesoFinalizado : 0,
-							IntAceptacionAdquiriente = (d.TblFacturaE != null) ? d.TblFacturaE.IntAceptacionAdquiriente : 0,
-							StrMotivoRechazo = (d.TblFacturaE != null) ? d.TblFacturaE.StrMotivoRechazo : string.Empty,
-							StrUrlAuditoria = (d.TblFacturaE != null) ? d.TblFacturaE.StrUrlAuditoria : string.Empty,
-							IdSeguridad = (d.TblFacturaE != null) ? d.TblFacturaE.IdSeguridad.ToString() : string.Empty,
-						}
-
-					})
-				};
-
-
-
-
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-
-		}
-
-
-
-		// GET: api/DocumentosApi
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Documentos/ConsultarPorDocumento")]
-		public HttpResponseMessage ConsultarPorDocumento(Guid id_seguridad)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-				TblDocumentos documento = _documento.ConsultarPorCodigo(id_seguridad);
-
-				if (documento == null)
-					throw new ApplicationException("Documento no encontrado");
-
-				//Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
-				//**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
-				//Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
-				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
-
-				var resultado = Convertir(documento, string.Empty, auth, habilitar_documento);
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-
-		}
-
-
-		// GET: api/DocumentosApi
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Documentos/RecalcularValores")]
-		public HttpResponseMessage RecalcularValores(Guid id_seguridad)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-				TblDocumentos documento = _documento.ConsultarPorCodigo(id_seguridad);
-
-				if (documento == null)
-					throw new ApplicationException("Documento no encontrado");
-
-
-				Ctrl_Documentos Ctrl = new Ctrl_Documentos(auth);
-				Ctrl.RecalcularValores(documento);
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, "RecalcularValores con Exito");
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-
-		}
-
-
-
-		// GET: api/DocumentosApi
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Documentos/ConsultarPorDocumento")]
-		public HttpResponseMessage ConsultarPorDocumento(string codigo_transaccion, int codigo_documento)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-				TblDocumentos documento = _documento.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
-
-
-				if (documento == null)
-					throw new ApplicationException("Documento no encontrado");
-
-				//Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
-				//**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
-				//Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
-				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
-
-
-
-				var resultado = Convertir(documento, string.Empty, auth, habilitar_documento);
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-
-		}
-
-
-
-		[JwtAuthentication]
-		[HttpPost]
-		[Route("api/Documentos/Insertar")]
-		public HttpResponseMessage Insertar(TblDocumentos TblDocumentos)
-		{
-
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
-
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-				//Guardamos registro
-				TblDocumentos documento = _documento.Insertar(TblDocumentos);
-
-
-
-				var resultado = Convertir(documento, "", auth, true);
-
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
-
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
-
-		[JwtAuthentication]
-		[HttpPost]
-		[Route("api/Documentos/InsertarDesdeDetallePago")]
-		public HttpResponseMessage InsertarDesdeDetallePago(TblDocumentos TblDocumentos)
-		{
-
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
-
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-				//Guardamos registro
-				TblDocumentos documento = _documento.GuardarDocumentoDesdePago(TblDocumentos);
-
-				var resultado = Convertir(documento, "", auth, true);
-
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
-
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
-
-
-		[JwtAuthentication]
-		[HttpPut]
-		[Route("api/Documentos/Actualizar")]
-		public HttpResponseMessage Actualizar(TblDocumentos TblDocumentos)
-		{
-
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
-
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-				//Guardamos registro
-				TblDocumentos documento = _documento.Actualizar(TblDocumentos);
-
-				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
-				TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
-				//HGICtrlGeneral.Cl_VariablesGlobales.InterfazEnlinea
-
-				//guarda el mensaje de excepcion si genera la contabilidad
-				string msg_excep = string.Empty;
-
-				//Proceso de Contabilizacion en Linea
-				if (empresa.IntInterfazLinea == 1)
-				{
-					try
-					{
-						HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-						proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
-
-						FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(documento.IntDocumento, documento.IntTransaccion, auth, ref msg_excep);
-					}
-					catch (Exception e)
-					{
-						msg_excep = e.Message;
-					}
-				}
-
-				HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
-
-				TblTransacciones transaccion = _transaccion.Consultar(TblDocumentos.IntTransaccion);
-
-				//Valida si genera documento Auxiliar
-				if (transaccion.IntGenDocumento == 1)
-				{
-					//Proceso Inventario
-					Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(auth);
-
-					try
-					{
-						bool IntVrUnitarioProduccion = (transaccion.IntVrUnitarioProduccion == 1) ? true : false;
-
-						proceso_admin.CrearDocumentoAuxiliar(TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento, documento.IntAnoCartera, documento.IntPeriodoCartera, IntVrUnitarioProduccion);
-					}
-					catch (Exception e)
-					{
-						msg_excep = string.Format("{0} No se pudo generar el documento Auxiliar. Detalle: {1}", msg_excep, e.Message);
-					}
-
-					try
-					{
-						TblDocumentos documento_aux = _documento.ConsultarPorCodigo(transaccion.IntTransaccionGenDocumento, TblDocumentos.IntDocumento);
-
-						if (documento_aux != null)
-						{
-							//Proceso Inventario
-							Task envio = proceso_admin.ProcesosInventario("1", documento_aux);
-						}
-					}
-					catch (Exception e)
-					{
-						msg_excep = string.Format("{0} No se pudo procesar el invetario para el documento Auxiliar. Detalle: {1}", msg_excep, e.Message);
-					}
-
-				}
-
-
-				var resultado = Convertir(documento, msg_excep, auth, true);
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
-
-
-		[JwtAuthentication]
-		[HttpDelete]
-		[Route("api/Documentos/Eliminar")]
-		public HttpResponseMessage Eliminar(Guid doc_idSeguridad)
-		{
-
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-				TblDocumentos documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
-
-				string mensaje = "";
-
-				_documento.Eliminar(documento, out mensaje);
-
-				return Request.CreateResponse(HttpStatusCode.OK, mensaje);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
-
-
-		/// <summary>
-		/// Convertir la respuesta de documentos
-		/// </summary>
-		/// <param name="documento"></param>
-		/// <param name="msg_excep"></param>
-		/// <param name="auth"></param>
-		/// <returns></returns>
-		private static object Convertir(TblDocumentos documento, string msg_excep, ModeloAutenticacion auth, bool habilitar_documento)
-		{
-
-			if (documento == null)
-			{
-				throw new ApplicationException("No se encontro documento");
-			}
-			//Se agrega validacion del documento si esta en un estado pausado por la DIAN para que no lo puedan modificar y solo se pueda enviar
-			HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos _docFe = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos(auth);
-			TblFacturaE documento_fe = _docFe.ConsultarPorCodigo(documento.IntTransaccion, documento.IntDocumento);
-
-			var habilitar_btndian = true;
-			if (documento_fe != null && documento_fe.IntProceso.Equals(94))
-			{
-				if (habilitar_documento == true)
-				{
-					habilitar_documento = false;
-				}
-			}
-			else if (documento_fe != null && documento_fe.IntEstado == 300)
-			{
-				habilitar_documento = false;
-				habilitar_btndian = false;
-			}
-			else
-			{
-				if (habilitar_documento == false)
-				{
-					habilitar_btndian = false;
-				}
-			}
-
-			var habilitar_btnpago = false;
-			HGICtrlGeneral.Configuracion.Ctrl_Transacciones _tran = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
-			TblTransacciones transaccion = _tran.Consultar(documento.IntTransaccion);
-
-			if (transaccion.IntPuntoVenta == 1 && habilitar_documento == true)
-			{
-				habilitar_btnpago = true;
-			}
-
-			if (auth.App_Opcion_Usuario.Gestion == false && habilitar_documento == true && documento.Impresiones > 0)
-			{
-				habilitar_documento = false;
-				habilitar_btnpago = false;
-			}
-
-			var habilitar_btnajuste = false;
-			if (transaccion.IntPermiteAjuste == 1 && habilitar_documento == true)
-			{
-				habilitar_btnajuste = true;
-			}
-
-			Ctrl_Productos _producto = new Ctrl_Productos(auth);
-
-			object resultado = new
-			{
-				habilitar_documento = habilitar_documento,
-				habilitar_btndian,
-				habilitar_btnpago,
-				habilitar_btnajuste,
-				mensaje_contable = msg_excep,
-				documento.IntTransaccion,
-				documento.IntDocumento,
-				documento.StrTercero,
-				documento.DatFecha,
-				documento.IntTranAux,
-				documento.IntDocRef,
-				documento.DatVencimiento,
-				documento.StrPlazo,
-				documento.StrFormaDePagoDian,
-				documento.IntPorDescuento,
-				documento.IntValor,
-				documento.IntSubtotal,
-				documento.IntDDescuento,
-				documento.IntIva,
-				documento.IntVrImpuesto1,
-				documento.IntTotal,
-				documento.IntRetFte,
-				documento.IntRetIva,
-				documento.IntRetCree,
-				documento.IntRetIca,
-				documento.IntNeto,
-				documento.IdSeguridad,
-				documento.StrMoneda,
-				documento.IntConceptoNotasDian,
-				documento.StrConceptoDocAdicional,
-				documento.StrObservaciones,
-				documento.DatFecha1,
-				documento.DatFecha2,
-				documento.DatFecha3,
-				documento.DatFecha4,
-				documento.StrReferencia1,
-				documento.IntBodega,
-				documento.IntBodegaDes,
-				documento.IntPedido,
-				documento.IntCartera,
-				documento.StrSucursal,
-				documento.StrCCosto,
-				documento.StrSubCCosto,
-				documento.IntTotalesManual,
-				documento.StrDVendedor,
-				documento.StrClase,
-				documento.IntOtrosCobros,
-				detalles = documento.TblDetalleDocumentos.Select(det => new
-				{
-					det.IntTransaccion,
-					det.IntDocumento,
-					det.StrProducto,
-					//det.TblProductos.StrDescripcion,
-					StrDescripcion = _producto.Consultar(det.StrProducto).StrDescripcion,
-					det.IntGratis,
-					det.IntBienCubierto,
-					det.IntCantidad,
-					det.IntValorUnitario,
-					det.IntValorIva,
-					det.IntValorTotal,
-					IntPorDescuento = det.IntPorDescuento,
-					det.IntValorDescuento,
-					det.IntVrImpuesto1,
-					det.IntValorCosto,
-					det.IntVlrBaseImpto,
-					det.IdSeguridad,
-					det.IntId,
-					det.StrSucursal,
-					det.StrCCosto,
-					det.StrSubCCosto,
-				}).OrderBy(d => d.IntId),
-				facturae = new
-				{
-					IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
-					descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
-					StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
-					StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
-					IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
-					IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
-					StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
-					StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
-				},
-				Permiso = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					auth.App_Opcion_Usuario.Imprimir,
-					auth.App_Opcion_Usuario.Gestion,
-				}
-			};
-
-			return resultado;
-		}
-
-
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Documentos/ConsultarQrySaldoPedidos")]
-		public HttpResponseMessage ConsultarQrySaldoPedidos(string bodega, string tercero, string transaccion)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-				Ctrl_QrySaldoPedidos _QrySaldoPedidos = new Ctrl_QrySaldoPedidos(auth);
-
-				var documentos = _QrySaldoPedidos.Consultar(true, bodega, tercero, transaccion);
-
-				object resultado;
-				//Resultado de validación con permisos
-				resultado = documentos.Select(Codigo => new
-				{
-					Codigo,
-					Descripcion = Codigo.ToString()
-				});
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-
-		}
-
-		#region Pedidos
-
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Documentos/CargarPedido")]
-		public HttpResponseMessage CargarPedido(string transaccion_pedido, string pedido, string key_code, string transaccion, int documento, string tercero, string bodega)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
-
-				HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin _controlador = new HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin(auth);
-
-				//Se deben validar estas variables
-				short transaccion_tipo_pedido = 1;
-				bool transaccion_facturaE = true;
-				string mensaje = string.Empty;
-				string doc = documento.ToString();
-				//Cargamos el pedido usando las librerias del ERP
-				try
-				{
-					doc = _controlador.CargarPedido_Encabezado(transaccion_pedido, Convert.ToInt32(pedido), key_code, transaccion_tipo_pedido, transaccion, ref doc, tercero, transaccion_facturaE, bodega, ref mensaje);
-				}
-				catch (Exception e)
-				{
-					mensaje = mensaje + " | " + e.Message;
-				}
-
-				//Consultamos el documento
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-				TblDocumentos tdocumento = _documento.ConsultarPorCodigo(transaccion, Convert.ToInt32(doc));
-
-				//Proceso que hace ERP
-				_documento.RecalcularValores(tdocumento);
-
-				tdocumento = _documento.ConsultarPorCodigo(transaccion, Convert.ToInt32(doc));
-
-				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
-				TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
-				//HGICtrlGeneral.Cl_VariablesGlobales.InterfazEnlinea
-
-				//guarda el mensaje de excepcion si genera la contabilidad
-				string msg_excep = string.Empty;
-
-				//Proceso de Contabilizacion en Linea
-				if (empresa.IntInterfazLinea == 1)
-				{
-					try
-					{
-						HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-						proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
-
-						FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(tdocumento.IntDocumento, tdocumento.IntTransaccion, auth, ref msg_excep);
-					}
-					catch (Exception e)
-					{
-						mensaje = mensaje + " | " + e.Message;
-					}
-				}
-
-				var resultado = Convertir(tdocumento, mensaje, auth, true);
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
-		#endregion
-
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Documentos/CargarDocumentoF8")]
-		public HttpResponseMessage CargarDocumentoF8(string transaccion, int documento_nuevo, string transaccion_carga, int documento_cargar)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
-
-				HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin _controlador = new HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin(auth);
-
-				string mensaje = string.Empty;
-
-				//Cargamos el pedido usando las librerias del ERP
-				try
-				{
-					var result_documento = _controlador.CargarDocumentoF8(transaccion, documento_nuevo.ToString(), transaccion_carga, documento_cargar, ref mensaje);
-				}
-				catch (Exception ex)
-				{
-					return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-				}
-
-				//Consultamos el documento
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-				TblDocumentos tdocumento = _documento.ConsultarPorCodigo(transaccion, documento_nuevo);
-
-				//Proceso que hace ERP
-				_documento.RecalcularValores(tdocumento);
-
-				tdocumento = _documento.ConsultarPorCodigo(transaccion, documento_nuevo);
-
-				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
-				TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
-				//HGICtrlGeneral.Cl_VariablesGlobales.InterfazEnlinea
-
-				//guarda el mensaje de excepcion si genera la contabilidad
-				string msg_excep = string.Empty;
-
-				//Proceso de Contabilizacion en Linea
-				if (empresa.IntInterfazLinea == 1)
-				{
-					try
-					{
-						HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-						proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
-
-						FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(tdocumento.IntDocumento, tdocumento.IntTransaccion, auth, ref msg_excep);
-					}
-					catch (Exception e)
-					{
-						mensaje = mensaje + " | " + e.Message;
-					}
-				}
-
-				var resultado = Convertir(tdocumento, mensaje, auth, true);
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
-
-
-
-		// GET: api/DocumentosApi
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Documentos/ConsultarPorDocumentoPagoPos")]
-		public HttpResponseMessage ConsultarPorDocumentoPagoPos(string codigo_transaccion, int codigo_documento)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-				//Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
-
-				//List<TblDocumentosPago> documento = _documento.ConsultarPagosPos(codigo_transaccion, codigo_documento);
-
-				//if (documento == null)
-				//	return Request.CreateResponse(HttpStatusCode.OK, string.Empty);
-
-				//Ctrl_Documentos doc = new Ctrl_Documentos(auth);
-				//TblDocumentos objeto_doc = doc.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
-
-				//decimal Pagado = documento.Sum(x => x.IntValor);
-
-				//decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
-
-				//object resultado = new
-				//{
-				//	Cambio,
-				//	Pagado,
-				//	pago = documento.Select(pago => new
-				//	{
-				//		pago.IdSeguridad,
-				//		FPago = pago.IntForPago.ToString(),
-				//		Banco = pago.StrBanco.ToString(),
-				//		DocRef = pago.StrDocref,
-				//		Valor = pago.IntValor,
-				//		StrObservaciones = pago.StrObservaciones
-
-				//	})
-				//};
-
-				//Generamos respuesta de la petición
-				var resultado = ConvertirDocumentoPago(codigo_transaccion, codigo_documento, auth);
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-
-		}
-
-		[JwtAuthentication]
-		[HttpPost]
-		[Route("api/DocumentosPago/Insertar")]
-		public HttpResponseMessage Insertar(TblDocumentosPago DocumentoPago)
-		{
-
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
-
-				Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
-
-				if (auth.App_Parametros != null)
-					DocumentoPago.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
-				else
-					DocumentoPago.IntEmpresa = 1;
-
-				//Guardamos registro
-				TblDocumentosPago documento = _documento.Insertar(DocumentoPago);
-
-				//Ctrl_Documentos doc = new Ctrl_Documentos(auth);
-				//TblDocumentos objeto_doc = doc.ConsultarPorCodigo(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento);
-
-				//List<TblDocumentosPago> documentos_pago = _documento.ConsultarPagosPos(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento);
-
-				//decimal Pagado = documentos_pago.Sum(x => x.IntValor);
-
-				//decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
-
-				//if (Cambio > 0)
-				//{
-				//	objeto_doc.IntPago = Pagado;
-				//	objeto_doc.IntCambio = Cambio;
-				//	doc.Actualizar(objeto_doc);
-				//}
-
-				////Generamos respuesta de la petición
-				//var resultado = new
-				//{
-				//	documento.IntTransaccion,
-				//	documento.IntDocumento,
-				//	documento.IdSeguridad,
-				//	documento.StrObservaciones,
-				//	documento.IntForPago,
-				//	documento.IntValor,
-				//	documento.StrDocref,
-				//	documento.StrBanco,
-				//	Cambio,
-				//	Pagado
-				//};
-
-				//Generamos respuesta de la petición
-				var resultado = ConvertirDocumentoPago(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento, auth);
-
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
-
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
-
-		[JwtAuthentication]
-		[HttpPut]
-		[Route("api/DocumentosPago/Actualizar")]
-		public HttpResponseMessage Actualizar(TblDocumentosPago DocumentoPago)
-		{
-
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
-
-				Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
-
-				if (auth.App_Parametros != null)
-					DocumentoPago.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
-				else
-					DocumentoPago.IntEmpresa = 1;
-
-				//Guardamos registro
-				TblDocumentosPago documento = _documento.Actualizar(DocumentoPago);
-
-				//Ctrl_Documentos doc = new Ctrl_Documentos(auth);
-				//TblDocumentos objeto_doc = doc.ConsultarPorCodigo(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento);
-
-				//decimal Pagado = _documento.ConsultarPagosPos(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento).Sum(x => x.IntValor);
-
-				//decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
-
-				//if (Cambio > 0)
-				//{
-				//	objeto_doc.IntPago = Pagado;
-				//	objeto_doc.IntCambio = Cambio;
-				//	doc.Actualizar(objeto_doc);
-				//}
-
-				////Generamos respuesta de la petición
-				//var resultado = new
-				//{
-				//	documento.IntTransaccion,
-				//	documento.IntDocumento,
-				//	documento.IdSeguridad,
-				//	documento.StrObservaciones,
-				//	documento.IntForPago,
-				//	documento.IntValor,
-				//	documento.StrDocref,
-				//	documento.StrBanco,
-				//	Cambio,
-				//	Pagado
-				//};
-
-				//Generamos respuesta de la petición
-				var resultado = ConvertirDocumentoPago(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento, auth);
-
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
-
-		[JwtAuthentication]
-		[HttpDelete]
-		[Route("api/DocumentosPago/EliminarPagoPos")]
-		public HttpResponseMessage EliminarPagoPos(Guid IdSeguridad)
-		{
-
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
-
-				Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
-				TblDocumentosPago DocumentoPago = _documento.ConsultarPorCodigo(IdSeguridad);
-
-				//Eliminamos registro
-				_documento.Eliminar(DocumentoPago);
-
-				//Ctrl_Documentos doc = new Ctrl_Documentos(auth);
-				//TblDocumentos objeto_doc = doc.ConsultarPorCodigo(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento);
-
-				//decimal Pagado = _documento.ConsultarPagosPos(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento).Sum(x => x.IntValor);
-
-				//decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
-
-				//if (Cambio > 0)
-				//{
-				//	objeto_doc.IntPago = Pagado;
-				//	objeto_doc.IntCambio = Cambio;
-				//	doc.Actualizar(objeto_doc);
-				//}
-
-				//Generamos respuesta de la petición
-				var resultado = ConvertirDocumentoPago(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento, auth);
-
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
-
-		public static object ConvertirDocumentoPago(string codigo_transaccion, int codigo_documento, ModeloAutenticacion auth)
-		{
-
-			Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
-
-			List<TblDocumentosPago> documento = _documento.ConsultarPagosPos(codigo_transaccion, codigo_documento);
-
-			if (documento == null)
-				return string.Empty;
-
-			Ctrl_Documentos doc = new Ctrl_Documentos(auth);
-			TblDocumentos objeto_doc = doc.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
-
-			decimal Pagado = documento.Sum(x => x.IntValor);
-
-			decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
-
-			if (Cambio > 0)
-			{
-				objeto_doc.IntPago = Pagado;
-				objeto_doc.IntCambio = Cambio;
-				doc.Actualizar(objeto_doc);
-			}
-
-			//Generamos respuesta de la petición
-			object resultado = new
-			{
-				Cambio,
-				Pagado,
-				pago = documento.Select(pago => new
-				{
-					IdSeguridad = pago.IdSeguridad,
-					IdRegistro = pago.IdRegistro,
-					IntTransaccion = pago.IntTransaccion,
-					IntDocumento = pago.IntDocumento,
-					IntForPago = pago.IntForPago.ToString(),
-					StrBanco = pago.StrBanco.ToString(),
-					StrDocref = pago.StrDocref,
-					IntValor = pago.IntValor,
-					StrObservaciones = pago.StrObservaciones
-
-				})
-			};
-
-			return resultado;
-		}
-
-
-		// GET: api/DocumentosApi
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Documentos/AjusteDocumento")]
-		public HttpResponseMessage AjusteDocumento(Guid doc_idSeguridad)
-		{
-
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-				Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
-
-				TblDocumentos documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
-
-				_documento.AjusteDocumento(documento);
-
-				documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
-
-				var resultado = Convertir(documento, string.Empty, auth, true);
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-
-		}
-
-
-
-
-
-		#region Causaciones
-		// GET: api/DocumentosApi
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Documentos/ConsultaCausacionesGeneral")]
-		public HttpResponseMessage ConsultaCausacionesGeneral(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, string tercero)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-				List<TblDocumentos> documentos = _documento.ConsultarCausacionesGeneral(codigo_transaccion, fecha_inicial, fecha_final, numero_documento, tercero);
-
-				object resultado;
-				//Resultado de validación con permisos
-				resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					auth.App_Opcion_Usuario.Imprimir,
-					Datos = documentos.Select(d => new
-					{
-						d.IdSeguridad,
-						IntTransaccion = string.Format("{0}-{1}", d.IntTransaccion, d.TblTransacciones.StrDescripcion),
-						StrTransaccion = d.IntTransaccion,
-						IntDocumento = string.Format("{0}{1}", (string.IsNullOrEmpty(d.TblTransacciones.StrPrefijo) ? "" : string.Format("{0} - ", d.TblTransacciones.StrPrefijo)), d.IntDocumento),
-						d.DatFecha,
-						d.DatVencimiento,
-						d.IntDocRef,
-						d.StrTercero,
-						Nombre_Tercero = (d.TblTerceros != null) ? d.TblTerceros.StrNombre : "",
-						IntValor = d.IntValor * d.TblTransacciones.IntOperacionDoc,
-						IntTotal = d.IntTotal * d.TblTransacciones.IntOperacionDoc,
-						IntValor1 = d.IntValor1 * d.TblTransacciones.IntOperacionDoc,
-						IntValor2 = d.IntValor2 * d.TblTransacciones.IntOperacionDoc,
-						IntValor3 = d.IntValor3 * d.TblTransacciones.IntOperacionDoc,
-						IntValor4 = d.IntValor4 * d.TblTransacciones.IntOperacionDoc,
-						IntSubtotal = d.IntSubtotal * d.TblTransacciones.IntOperacionDoc,
-						IntIva = d.IntIva * d.TblTransacciones.IntOperacionDoc,
-						IntRetIva = d.IntRetIva * d.TblTransacciones.IntOperacionDoc,
-						IntRetIca = d.IntRetIca * d.TblTransacciones.IntOperacionDoc,
-						IntRetFte = d.IntRetFte * d.TblTransacciones.IntOperacionDoc,
-						d.StrPlazo,
-						d.StrFormaDePagoDian,
-						d.IntPorDescuento,
-						IntDDescuento = d.IntDDescuento * d.TblTransacciones.IntOperacionDoc,
-						IntVrImpuesto1 = d.IntVrImpuesto1 * d.TblTransacciones.IntOperacionDoc,
-						IntNeto = d.IntNeto * d.TblTransacciones.IntOperacionDoc,
-						d.StrReferencia1,
-						tipo_documento = d.TblTransacciones.IntTipoDocumentoElectronico,
-						tipo_transaccion = d.TblTransacciones.IntCausacion,
-						documento = d.IntDocumento,
-						facturae = new
-						{
-							IntEstado = (d.TblFacturaE != null) ? d.TblFacturaE.IntEstado : 0,
-							descripcion_estado = (d.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)d.TblFacturaE.IntEstado))) : string.Empty,
-							StrRutaXML = (d.TblFacturaE != null) ? d.TblFacturaE.StrRutaXML : string.Empty,
-							StrRutaPDF = (d.TblFacturaE != null) ? d.TblFacturaE.StrRutaPDF : string.Empty,
-							IntProcesoFinalizado = (d.TblFacturaE != null) ? d.TblFacturaE.IntProcesoFinalizado : 0,
-							IntAceptacionAdquiriente = (d.TblFacturaE != null) ? d.TblFacturaE.IntAceptacionAdquiriente : 0,
-							StrMotivoRechazo = (d.TblFacturaE != null) ? d.TblFacturaE.StrMotivoRechazo : string.Empty,
-							StrUrlAuditoria = (d.TblFacturaE != null) ? d.TblFacturaE.StrUrlAuditoria : string.Empty,
-						}
-
-					})
-				};
-
-
-
-
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-
-		}
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/DocumentosCausacion/ConsultarPorDocumentoCausacion")]
-		public HttpResponseMessage ConsultarPorDocumentoCausacion(Guid id_seguridad)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-				TblDocumentos documento = _documento.ConsultarPorCodigo(id_seguridad);
-
-				if (documento == null)
-					throw new ApplicationException("Documento no encontrado");
-
-				//Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
-				//**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
-				//Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
-				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
-
-
-
-				var resultado = ConvertirCausacion(documento, string.Empty, auth, habilitar_documento);
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-
-		}
-
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/DocumentosCausacion/ConsultarPorDocumentoCausacion")]
-		public HttpResponseMessage ConsultarPorDocumentoCausacion(string codigo_transaccion, int codigo_documento)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-				TblDocumentos documento = _documento.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
-
-
-				if (documento == null)
-					throw new ApplicationException("Documento no encontrado");
-
-				//Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
-				//**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
-				//Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
-				var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
-
-				var resultado = ConvertirCausacion(documento, string.Empty, auth, habilitar_documento);
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-
-		}
-
-		[JwtAuthentication]
-		[HttpPost]
-		[Route("api/DocumentosCausacion/InsertarCausacion")]
-		public HttpResponseMessage InsertarCausacion(TblDocumentos TblDocumentos)
-		{
-
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
-
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-				//Guardamos registro
-				TblDocumentos documento = _documento.InsertarCausacion(TblDocumentos);
-
-				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
-				TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
-				//HGICtrlGeneral.Cl_VariablesGlobales.InterfazEnlinea
-
-				//guarda el mensaje de excepcion si genera la contabilidad
-				string msg_excep = string.Empty;
-
-				//Proceso de Contabilizacion en Linea
-				if (empresa.IntInterfazLinea == 1)
-				{
-					try
-					{
-						HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-						proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
-
-						FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(documento.IntDocumento, documento.IntTransaccion, auth, ref msg_excep);
-					}
-					catch (Exception e)
-					{
-						msg_excep = e.Message;
-					}
-				}
-
-				var resultado = ConvertirCausacion(documento, msg_excep, auth, true);
-
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
-
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
-
-
-		[JwtAuthentication]
-		[HttpPut]
-		[Route("api/DocumentosCausacion/ActualizarCausacion")]
-		public HttpResponseMessage ActualizarCausacion(TblDocumentos TblDocumentos)
-		{
-
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
-
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-
-				//Guardamos registro
-				TblDocumentos documento = _documento.ActualizarCausacion(TblDocumentos);
-
-				HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
-				TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
-				//HGICtrlGeneral.Cl_VariablesGlobales.InterfazEnlinea
-
-				//guarda el mensaje de excepcion si genera la contabilidad
-				string msg_excep = string.Empty;
-
-				//Proceso de Contabilizacion en Linea
-				if (empresa.IntInterfazLinea == 1)
-				{
-					try
-					{
-						HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-						proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
-
-						FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(documento.IntDocumento, documento.IntTransaccion, auth, ref msg_excep);
-					}
-					catch (Exception e)
-					{
-						msg_excep = e.Message;
-					}
-				}
-				//HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
-				//TblTransacciones transaccion = _transaccion.Consultar(TblDocumentos.IntTransaccion);
-				////Valida si genera documento Auxiliar
-				//if (transaccion.IntGenDocumento == 1)
-				//{
-				//	//Proceso Inventario
-				//	Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(auth);
-				//	try
-				//	{
-				//		bool IntVrUnitarioProduccion = (transaccion.IntVrUnitarioProduccion == 1) ? true : false;
-				//		proceso_admin.CrearDocumentoAuxiliar(TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento, documento.IntAnoCartera, documento.IntPeriodoCartera, IntVrUnitarioProduccion);
-				//	}
-				//	catch (Exception e)
-				//	{
-				//		msg_excep = string.Format("{0} No se pudo generar el documento Auxiliar. Detalle: {1}", msg_excep, e.Message);
-				//	}
-				//	try
-				//	{
-				//		TblDocumentos documento_aux = _documento.ConsultarPorCodigo(transaccion.IntTransaccionGenDocumento, TblDocumentos.IntDocumento);
-				//		if (documento_aux != null)
-				//		{
-				//			//Proceso Inventario
-				//			Task envio = proceso_admin.ProcesosInventario("1", documento_aux);
-				//		}
-				//	}
-				//	catch (Exception e)
-				//	{
-				//		msg_excep = string.Format("{0} No se pudo procesar el invetario para el documento Auxiliar. Detalle: {1}", msg_excep, e.Message);
-				//	}
-				//}
-				//try
-				//{
-				//	if (transaccion.IntTipoDocumentoElectronico != 0)
-				//	{
-				//		Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(auth);
-				//		TblFacturaE doc_facturae = _facturae.Insertar(documento);
-				//	}
-				//}
-				//catch (Exception)
-				//{
-				//}
-
-				var resultado = ConvertirCausacion(documento, msg_excep, auth, true);
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
-
-		/// <summary>
-		/// Convertir la respuesta de una causacion
-		/// </summary>
-		/// <param name="documento"></param>
-		/// <param name="msg_excep"></param>
-		/// <param name="auth"></param>
-		/// <param name="habilitar_documento"></param>
-		/// <returns></returns>
-		private static object ConvertirCausacion(TblDocumentos documento, string msg_excep, ModeloAutenticacion auth, bool habilitar_documento)
-		{
-
-			if (documento == null)
-			{
-				throw new ApplicationException("No se encontro documento");
-			}
-
-			HGICtrlGeneral.Configuracion.Ctrl_Transacciones _tran = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
-			TblTransacciones transaccion = _tran.Consultar(documento.IntTransaccion);
-
-
-			object resultado = new
-			{
-				habilitar_documento = habilitar_documento,
-				mensaje_contable = msg_excep,
-				documento.IntTransaccion,
-				documento.IntDocumento,
-				documento.StrTercero,
-				documento.StrClase,
-				documento.DatFecha,
-				documento.IntTranAux,
-				documento.IntDocRef,
-				documento.DatVencimiento,
-				documento.StrPlazo,
-				documento.StrFormaDePagoDian,
-				documento.IntPorDescuento,
-				documento.IntValor,
-				documento.IntSubtotal,
-				documento.IntDDescuento,
-				documento.IntIva,
-				documento.IntVrImpuesto1,
-				documento.IntTotal,
-				documento.IntRetFte,
-				documento.IntRetIva,
-				documento.IntRetCree,
-				documento.IntRetIca,
-				documento.IntNeto,
-				documento.IdSeguridad,
-				documento.StrMoneda,
-				documento.IntConceptoNotasDian,
-				documento.StrConceptoDocAdicional,
-				documento.StrObservaciones,
-				documento.DatFecha1,
-				documento.DatFecha2,
-				documento.DatFecha3,
-				documento.DatFecha4,
-				documento.StrReferencia1,
-				documento.IntBodega,
-				documento.IntBodegaDes,
-				documento.IntPedido,
-				documento.IntCartera,
-				documento.StrSucursal,
-				documento.StrCCosto,
-				documento.StrSubCCosto,
-				documento.IntTotalesManual,
-				documento.StrDVendedor,
-				documento.IntOtrosCobros,
-				detalles = documento.TblDetalleDocumentosGastos.Select(det => new
-				{
-					det.IntTransaccion,
-					det.IntDocumento,
-					det.IntRegistro,
-					det.IntBase,
-					det.IntBase2,
-					det.IntEmpresa,
-					det.IntNaturaleza,
-					det.IntTIva,
-					det.IntTRet,
-					det.IntTRIva,
-					det.IntValor,
-					det.IntVrRIva,
-					det.IntVrIva,
-					det.IntVrRet,
-					det.StrActivo,
-					det.StrCcosto,
-					det.IdSeguridad,
-					det.StrCuentaNIIF,
-					det.StrCuentaPCGA,
-					det.StrDetalle,
-					det.StrReferencia,
-					det.StrSubCcosto,
-					det.StrSucursal,
-					det.StrTercero,
-					det.StrTercero2
-				}).OrderBy(d => d.IntRegistro),
-				Permiso = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					auth.App_Opcion_Usuario.Imprimir,
-					auth.App_Opcion_Usuario.Gestion,
-				}
-			};
-
-			return resultado;
-		}
-
-		#endregion
-
-	}
+    public class DocumentosApiController : ApiController
+    {
+
+        private string CodigoOpcion = CodigosPermisos.Documentos;
+
+        // GET: api/DocumentosApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/Consultar")]
+        public HttpResponseMessage Consultar(string codigo_transaccion)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+                List<TblDocumentos> documentos = _documento.Consultar(codigo_transaccion);
+
+                object resultado;
+                //Resultado de validación con permisos
+                resultado = documentos.Select(d => new
+                {
+                    d.IntTransaccion,
+                    d.IntDocumento,
+                    d.StrTercero,
+                    d.DatFecha,
+                    d.IntDocRef,
+                    d.DatVencimiento,
+                    d.StrPlazo,
+                    d.IntPorDescuento,
+                    d.StrReferencia1,
+                    Permiso = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        auth.App_Opcion_Usuario.Imprimir,
+                    }
+                });
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+
+        // GET: api/DocumentosApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/ConsultaGeneral")]
+        public HttpResponseMessage ConsultaGeneral(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, string tercero)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+                List<TblDocumentos> documentos = _documento.ConsultarGeneral(codigo_transaccion, fecha_inicial, fecha_final, numero_documento, tercero);
+
+                object resultado;
+                //Resultado de validación con permisos
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    Datos = documentos.Select(d => new
+                    {
+                        d.IdSeguridad,
+                        IntTransaccion = string.Format("{0}-{1}", d.IntTransaccion, d.TblTransacciones.StrDescripcion),
+                        StrTransaccion = d.IntTransaccion,
+                        IntDocumento = string.Format("{0}{1}", (string.IsNullOrEmpty(d.TblTransacciones.StrPrefijo) ? "" : string.Format("{0} - ", d.TblTransacciones.StrPrefijo)), d.IntDocumento),
+                        d.DatFecha,
+                        d.DatVencimiento,
+                        d.IntDocRef,
+                        d.StrTercero,
+                        Nombre_Tercero = (d.TblTerceros != null) ? d.TblTerceros.StrNombre : "",
+                        IntValor = d.IntValor * d.TblTransacciones.IntOperacionDoc,
+                        IntTotal = d.IntTotal * d.TblTransacciones.IntOperacionDoc,
+                        IntValor1 = d.IntValor1 * d.TblTransacciones.IntOperacionDoc,
+                        IntValor2 = d.IntValor2 * d.TblTransacciones.IntOperacionDoc,
+                        IntValor3 = d.IntValor3 * d.TblTransacciones.IntOperacionDoc,
+                        IntValor4 = d.IntValor4 * d.TblTransacciones.IntOperacionDoc,
+                        IntSubtotal = d.IntSubtotal * d.TblTransacciones.IntOperacionDoc,
+                        IntIva = d.IntIva * d.TblTransacciones.IntOperacionDoc,
+                        IntRetIva = d.IntRetIva * d.TblTransacciones.IntOperacionDoc,
+                        IntRetIca = d.IntRetIca * d.TblTransacciones.IntOperacionDoc,
+                        IntRetFte = d.IntRetFte * d.TblTransacciones.IntOperacionDoc,
+                        d.StrPlazo,
+                        d.StrFormaDePagoDian,
+                        d.IntPorDescuento,
+                        IntDDescuento = d.IntDDescuento * d.TblTransacciones.IntOperacionDoc,
+                        IntVrImpuesto1 = d.IntVrImpuesto1 * d.TblTransacciones.IntOperacionDoc,
+                        IntNeto = d.IntNeto * d.TblTransacciones.IntOperacionDoc,
+                        d.StrReferencia1,
+                        tipo_documento = d.TblTransacciones.IntTipoDocumentoElectronico,
+                        tipo_transaccion = d.TblTransacciones.IntCausacion,
+                        documento = d.IntDocumento,
+                        facturae = new
+                        {
+                            IntEstado = (d.TblFacturaE != null) ? d.TblFacturaE.IntEstado : 0,
+                            descripcion_estado = (d.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)d.TblFacturaE.IntEstado))) : string.Empty,
+                            StrRutaXML = (d.TblFacturaE != null) ? d.TblFacturaE.StrRutaXML : string.Empty,
+                            StrRutaPDF = (d.TblFacturaE != null) ? d.TblFacturaE.StrRutaPDF : string.Empty,
+                            IntProcesoFinalizado = (d.TblFacturaE != null) ? d.TblFacturaE.IntProcesoFinalizado : 0,
+                            IntAceptacionAdquiriente = (d.TblFacturaE != null) ? d.TblFacturaE.IntAceptacionAdquiriente : 0,
+                            StrMotivoRechazo = (d.TblFacturaE != null) ? d.TblFacturaE.StrMotivoRechazo : string.Empty,
+                            StrUrlAuditoria = (d.TblFacturaE != null) ? d.TblFacturaE.StrUrlAuditoria : string.Empty,
+                            IdSeguridad = (d.TblFacturaE != null) ? d.TblFacturaE.IdSeguridad.ToString() : string.Empty,
+                        }
+
+                    })
+                };
+
+
+
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+
+
+        // GET: api/DocumentosApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/ConsultarPorDocumento")]
+        public HttpResponseMessage ConsultarPorDocumento(Guid id_seguridad)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+                TblDocumentos documento = _documento.ConsultarPorCodigo(id_seguridad);
+
+                if (documento == null)
+                    throw new ApplicationException("Documento no encontrado");
+
+                //Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
+                //**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
+                //Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
+                var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
+
+                var resultado = Convertir(documento, string.Empty, auth, habilitar_documento);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+
+        // GET: api/DocumentosApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/RecalcularValores")]
+        public HttpResponseMessage RecalcularValores(Guid id_seguridad)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+                TblDocumentos documento = _documento.ConsultarPorCodigo(id_seguridad);
+
+                if (documento == null)
+                    throw new ApplicationException("Documento no encontrado");
+
+                var calcular = true;
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos _docFe = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos(auth);
+                TblFacturaE documento_fe = _docFe.ConsultarPorCodigo(documento.IntTransaccion, documento.IntDocumento);
+
+                
+                if (documento_fe != null && documento_fe.IntProceso.Equals(94))
+                {
+                    if (calcular == true)
+                    {
+                        calcular = false;
+                    }
+                }
+                else if (documento_fe != null && documento_fe.IntEstado == 300)
+                {
+                    calcular = false;
+                    calcular = false;
+                }
+                else
+                {
+                    if (calcular == false)
+                    {
+                        calcular = false;
+                    }
+                }
+
+
+                if (calcular)
+                {
+                    Ctrl_Documentos Ctrl = new Ctrl_Documentos(auth);
+                    Ctrl.RecalcularValores(documento);
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, "RecalcularValores con Exito");
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+
+
+        // GET: api/DocumentosApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/ConsultarPorDocumento")]
+        public HttpResponseMessage ConsultarPorDocumento(string codigo_transaccion, int codigo_documento)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+                TblDocumentos documento = _documento.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
+
+
+                if (documento == null)
+                    throw new ApplicationException("Documento no encontrado");
+
+                //Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
+                //**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
+                //Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
+                var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
+
+
+
+                var resultado = Convertir(documento, string.Empty, auth, habilitar_documento);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/Documentos/Insertar")]
+        public HttpResponseMessage Insertar(TblDocumentos TblDocumentos)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+                //Guardamos registro
+                TblDocumentos documento = _documento.Insertar(TblDocumentos);
+
+
+
+                var resultado = Convertir(documento, "", auth, true);
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
+
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/Documentos/InsertarDesdeDetallePago")]
+        public HttpResponseMessage InsertarDesdeDetallePago(TblDocumentos TblDocumentos)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+                //Guardamos registro
+                TblDocumentos documento = _documento.GuardarDocumentoDesdePago(TblDocumentos);
+
+                var resultado = Convertir(documento, "", auth, true);
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
+
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/Documentos/Actualizar")]
+        public HttpResponseMessage Actualizar(TblDocumentos TblDocumentos)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+                //Guardamos registro
+                TblDocumentos documento = _documento.Actualizar(TblDocumentos);
+
+                HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+                TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+                //HGICtrlGeneral.Cl_VariablesGlobales.InterfazEnlinea
+
+                //guarda el mensaje de excepcion si genera la contabilidad
+                string msg_excep = string.Empty;
+
+                //Proceso de Contabilizacion en Linea
+                if (empresa.IntInterfazLinea == 1)
+                {
+                    try
+                    {
+                        HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                        proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+
+                        FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(documento.IntDocumento, documento.IntTransaccion, auth, ref msg_excep);
+                    }
+                    catch (Exception e)
+                    {
+                        msg_excep = e.Message;
+                    }
+                }
+
+                HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+
+                TblTransacciones transaccion = _transaccion.Consultar(TblDocumentos.IntTransaccion);
+
+                //Valida si genera documento Auxiliar
+                if (transaccion.IntGenDocumento == 1)
+                {
+                    //Proceso Inventario
+                    Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(auth);
+
+                    try
+                    {
+                        bool IntVrUnitarioProduccion = (transaccion.IntVrUnitarioProduccion == 1) ? true : false;
+
+                        proceso_admin.CrearDocumentoAuxiliar(TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento, documento.IntAnoCartera, documento.IntPeriodoCartera, IntVrUnitarioProduccion);
+                    }
+                    catch (Exception e)
+                    {
+                        msg_excep = string.Format("{0} No se pudo generar el documento Auxiliar. Detalle: {1}", msg_excep, e.Message);
+                    }
+
+                    try
+                    {
+                        TblDocumentos documento_aux = _documento.ConsultarPorCodigo(transaccion.IntTransaccionGenDocumento, TblDocumentos.IntDocumento);
+
+                        if (documento_aux != null)
+                        {
+                            //Proceso Inventario
+                            Task envio = proceso_admin.ProcesosInventario("1", documento_aux);
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        msg_excep = string.Format("{0} No se pudo procesar el invetario para el documento Auxiliar. Detalle: {1}", msg_excep, e.Message);
+                    }
+
+                }
+
+
+                var resultado = Convertir(documento, msg_excep, auth, true);
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/Documentos/Eliminar")]
+        public HttpResponseMessage Eliminar(Guid doc_idSeguridad)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+                TblDocumentos documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
+
+                string mensaje = "";
+
+                _documento.Eliminar(documento, out mensaje);
+
+                return Request.CreateResponse(HttpStatusCode.OK, mensaje);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+
+        /// <summary>
+        /// Convertir la respuesta de documentos
+        /// </summary>
+        /// <param name="documento"></param>
+        /// <param name="msg_excep"></param>
+        /// <param name="auth"></param>
+        /// <returns></returns>
+        private static object Convertir(TblDocumentos documento, string msg_excep, ModeloAutenticacion auth, bool habilitar_documento)
+        {
+
+            if (documento == null)
+            {
+                throw new ApplicationException("No se encontro documento");
+            }
+            //Se agrega validacion del documento si esta en un estado pausado por la DIAN para que no lo puedan modificar y solo se pueda enviar
+            HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos _docFe = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos(auth);
+            TblFacturaE documento_fe = _docFe.ConsultarPorCodigo(documento.IntTransaccion, documento.IntDocumento);
+
+            var habilitar_btndian = true;
+            if (documento_fe != null && documento_fe.IntProceso.Equals(94))
+            {
+                if (habilitar_documento == true)
+                {
+                    habilitar_documento = false;
+                }
+            }
+            else if (documento_fe != null && documento_fe.IntEstado == 300)
+            {
+                habilitar_documento = false;
+                habilitar_btndian = false;
+            }
+            else
+            {
+                if (habilitar_documento == false)
+                {
+                    habilitar_btndian = false;
+                }
+            }
+
+            var habilitar_btnpago = false;
+            HGICtrlGeneral.Configuracion.Ctrl_Transacciones _tran = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+            TblTransacciones transaccion = _tran.Consultar(documento.IntTransaccion);
+
+            if (transaccion.IntPuntoVenta == 1 && habilitar_documento == true)
+            {
+                habilitar_btnpago = true;
+            }
+
+            if (auth.App_Opcion_Usuario.Gestion == false && habilitar_documento == true && documento.Impresiones > 0)
+            {
+                habilitar_documento = false;
+                habilitar_btnpago = false;
+            }
+
+            var habilitar_btnajuste = false;
+            if (transaccion.IntPermiteAjuste == 1 && habilitar_documento == true)
+            {
+                habilitar_btnajuste = true;
+            }
+
+            Ctrl_Productos _producto = new Ctrl_Productos(auth);
+
+            object resultado = new
+            {
+                habilitar_documento = habilitar_documento,
+                habilitar_btndian,
+                habilitar_btnpago,
+                habilitar_btnajuste,
+                mensaje_contable = msg_excep,
+                documento.IntTransaccion,
+                documento.IntDocumento,
+                documento.StrTercero,
+                documento.DatFecha,
+                documento.IntTranAux,
+                documento.IntDocRef,
+                documento.DatVencimiento,
+                documento.StrPlazo,
+                documento.StrFormaDePagoDian,
+                documento.IntPorDescuento,
+                documento.IntValor,
+                documento.IntSubtotal,
+                documento.IntDDescuento,
+                documento.IntIva,
+                documento.IntVrImpuesto1,
+                documento.IntTotal,
+                documento.IntRetFte,
+                documento.IntRetIva,
+                documento.IntRetCree,
+                documento.IntRetIca,
+                documento.IntNeto,
+                documento.IdSeguridad,
+                documento.StrMoneda,
+                documento.IntConceptoNotasDian,
+                documento.StrConceptoDocAdicional,
+                documento.StrObservaciones,
+                documento.DatFecha1,
+                documento.DatFecha2,
+                documento.DatFecha3,
+                documento.DatFecha4,
+                documento.StrReferencia1,
+                documento.IntBodega,
+                documento.IntBodegaDes,
+                documento.IntPedido,
+                documento.IntCartera,
+                documento.StrSucursal,
+                documento.StrCCosto,
+                documento.StrSubCCosto,
+                documento.IntTotalesManual,
+                documento.StrDVendedor,
+                documento.StrClase,
+                documento.IntOtrosCobros,
+                detalles = documento.TblDetalleDocumentos.Select(det => new
+                {
+                    det.IntTransaccion,
+                    det.IntDocumento,
+                    det.StrProducto,
+                    //det.TblProductos.StrDescripcion,
+                    StrDescripcion = _producto.Consultar(det.StrProducto).StrDescripcion,
+                    det.IntGratis,
+                    det.IntBienCubierto,
+                    det.IntCantidad,
+                    det.IntValorUnitario,
+                    det.IntValorIva,
+                    det.IntValorTotal,
+                    IntPorDescuento = det.IntPorDescuento,
+                    det.IntValorDescuento,
+                    det.IntVrImpuesto1,
+                    det.IntValorCosto,
+                    det.IntVlrBaseImpto,
+                    det.IdSeguridad,
+                    det.IntId,
+                    det.StrSucursal,
+                    det.StrCCosto,
+                    det.StrSubCCosto,
+                }).OrderBy(d => d.IntId),
+                facturae = new
+                {
+                    IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
+                    descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
+                    StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
+                    StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
+                    IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
+                    IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
+                    StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
+                    StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
+                },
+                Permiso = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    auth.App_Opcion_Usuario.Gestion,
+                }
+            };
+
+            return resultado;
+        }
+
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/ConsultarQrySaldoPedidos")]
+        public HttpResponseMessage ConsultarQrySaldoPedidos(string bodega, string tercero, string transaccion)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_QrySaldoPedidos _QrySaldoPedidos = new Ctrl_QrySaldoPedidos(auth);
+
+                var documentos = _QrySaldoPedidos.Consultar(true, bodega, tercero, transaccion);
+
+                object resultado;
+                //Resultado de validación con permisos
+                resultado = documentos.Select(Codigo => new
+                {
+                    Codigo,
+                    Descripcion = Codigo.ToString()
+                });
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        #region Pedidos
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/CargarPedido")]
+        public HttpResponseMessage CargarPedido(string transaccion_pedido, string pedido, string key_code, string transaccion, int documento, string tercero, string bodega)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin _controlador = new HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin(auth);
+
+                //Se deben validar estas variables
+                short transaccion_tipo_pedido = 1;
+                bool transaccion_facturaE = true;
+                string mensaje = string.Empty;
+                string doc = documento.ToString();
+                //Cargamos el pedido usando las librerias del ERP
+                try
+                {
+                    doc = _controlador.CargarPedido_Encabezado(transaccion_pedido, Convert.ToInt32(pedido), key_code, transaccion_tipo_pedido, transaccion, ref doc, tercero, transaccion_facturaE, bodega, ref mensaje);
+                }
+                catch (Exception e)
+                {
+                    mensaje = mensaje + " | " + e.Message;
+                }
+
+                //Consultamos el documento
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+                TblDocumentos tdocumento = _documento.ConsultarPorCodigo(transaccion, Convert.ToInt32(doc));
+
+                //Proceso que hace ERP
+                _documento.RecalcularValores(tdocumento);
+
+                tdocumento = _documento.ConsultarPorCodigo(transaccion, Convert.ToInt32(doc));
+
+                HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+                TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+                //HGICtrlGeneral.Cl_VariablesGlobales.InterfazEnlinea
+
+                //guarda el mensaje de excepcion si genera la contabilidad
+                string msg_excep = string.Empty;
+
+                //Proceso de Contabilizacion en Linea
+                if (empresa.IntInterfazLinea == 1)
+                {
+                    try
+                    {
+                        HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                        proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+
+                        FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(tdocumento.IntDocumento, tdocumento.IntTransaccion, auth, ref msg_excep);
+                    }
+                    catch (Exception e)
+                    {
+                        mensaje = mensaje + " | " + e.Message;
+                    }
+                }
+
+                var resultado = Convertir(tdocumento, mensaje, auth, true);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/CargarDocumentoF8")]
+        public HttpResponseMessage CargarDocumentoF8(string transaccion, int documento_nuevo, string transaccion_carga, int documento_cargar)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin _controlador = new HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin(auth);
+
+                string mensaje = string.Empty;
+
+                //Cargamos el pedido usando las librerias del ERP
+                try
+                {
+                    var result_documento = _controlador.CargarDocumentoF8(transaccion, documento_nuevo.ToString(), transaccion_carga, documento_cargar, ref mensaje);
+                }
+                catch (Exception ex)
+                {
+                    return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+                }
+
+                //Consultamos el documento
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+                TblDocumentos tdocumento = _documento.ConsultarPorCodigo(transaccion, documento_nuevo);
+
+                //Proceso que hace ERP
+                _documento.RecalcularValores(tdocumento);
+
+                tdocumento = _documento.ConsultarPorCodigo(transaccion, documento_nuevo);
+
+                HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+                TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+                //HGICtrlGeneral.Cl_VariablesGlobales.InterfazEnlinea
+
+                //guarda el mensaje de excepcion si genera la contabilidad
+                string msg_excep = string.Empty;
+
+                //Proceso de Contabilizacion en Linea
+                if (empresa.IntInterfazLinea == 1)
+                {
+                    try
+                    {
+                        HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                        proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+
+                        FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(tdocumento.IntDocumento, tdocumento.IntTransaccion, auth, ref msg_excep);
+                    }
+                    catch (Exception e)
+                    {
+                        mensaje = mensaje + " | " + e.Message;
+                    }
+                }
+
+                var resultado = Convertir(tdocumento, mensaje, auth, true);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+
+
+        // GET: api/DocumentosApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/ConsultarPorDocumentoPagoPos")]
+        public HttpResponseMessage ConsultarPorDocumentoPagoPos(string codigo_transaccion, int codigo_documento)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                //Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
+
+                //List<TblDocumentosPago> documento = _documento.ConsultarPagosPos(codigo_transaccion, codigo_documento);
+
+                //if (documento == null)
+                //	return Request.CreateResponse(HttpStatusCode.OK, string.Empty);
+
+                //Ctrl_Documentos doc = new Ctrl_Documentos(auth);
+                //TblDocumentos objeto_doc = doc.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
+
+                //decimal Pagado = documento.Sum(x => x.IntValor);
+
+                //decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
+
+                //object resultado = new
+                //{
+                //	Cambio,
+                //	Pagado,
+                //	pago = documento.Select(pago => new
+                //	{
+                //		pago.IdSeguridad,
+                //		FPago = pago.IntForPago.ToString(),
+                //		Banco = pago.StrBanco.ToString(),
+                //		DocRef = pago.StrDocref,
+                //		Valor = pago.IntValor,
+                //		StrObservaciones = pago.StrObservaciones
+
+                //	})
+                //};
+
+                //Generamos respuesta de la petición
+                var resultado = ConvertirDocumentoPago(codigo_transaccion, codigo_documento, auth);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/DocumentosPago/Insertar")]
+        public HttpResponseMessage Insertar(TblDocumentosPago DocumentoPago)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
+
+                if (auth.App_Parametros != null)
+                    DocumentoPago.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
+                else
+                    DocumentoPago.IntEmpresa = 1;
+
+                //Guardamos registro
+                TblDocumentosPago documento = _documento.Insertar(DocumentoPago);
+
+                //Ctrl_Documentos doc = new Ctrl_Documentos(auth);
+                //TblDocumentos objeto_doc = doc.ConsultarPorCodigo(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento);
+
+                //List<TblDocumentosPago> documentos_pago = _documento.ConsultarPagosPos(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento);
+
+                //decimal Pagado = documentos_pago.Sum(x => x.IntValor);
+
+                //decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
+
+                //if (Cambio > 0)
+                //{
+                //	objeto_doc.IntPago = Pagado;
+                //	objeto_doc.IntCambio = Cambio;
+                //	doc.Actualizar(objeto_doc);
+                //}
+
+                ////Generamos respuesta de la petición
+                //var resultado = new
+                //{
+                //	documento.IntTransaccion,
+                //	documento.IntDocumento,
+                //	documento.IdSeguridad,
+                //	documento.StrObservaciones,
+                //	documento.IntForPago,
+                //	documento.IntValor,
+                //	documento.StrDocref,
+                //	documento.StrBanco,
+                //	Cambio,
+                //	Pagado
+                //};
+
+                //Generamos respuesta de la petición
+                var resultado = ConvertirDocumentoPago(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento, auth);
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
+
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/DocumentosPago/Actualizar")]
+        public HttpResponseMessage Actualizar(TblDocumentosPago DocumentoPago)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
+
+                if (auth.App_Parametros != null)
+                    DocumentoPago.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
+                else
+                    DocumentoPago.IntEmpresa = 1;
+
+                //Guardamos registro
+                TblDocumentosPago documento = _documento.Actualizar(DocumentoPago);
+
+                //Ctrl_Documentos doc = new Ctrl_Documentos(auth);
+                //TblDocumentos objeto_doc = doc.ConsultarPorCodigo(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento);
+
+                //decimal Pagado = _documento.ConsultarPagosPos(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento).Sum(x => x.IntValor);
+
+                //decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
+
+                //if (Cambio > 0)
+                //{
+                //	objeto_doc.IntPago = Pagado;
+                //	objeto_doc.IntCambio = Cambio;
+                //	doc.Actualizar(objeto_doc);
+                //}
+
+                ////Generamos respuesta de la petición
+                //var resultado = new
+                //{
+                //	documento.IntTransaccion,
+                //	documento.IntDocumento,
+                //	documento.IdSeguridad,
+                //	documento.StrObservaciones,
+                //	documento.IntForPago,
+                //	documento.IntValor,
+                //	documento.StrDocref,
+                //	documento.StrBanco,
+                //	Cambio,
+                //	Pagado
+                //};
+
+                //Generamos respuesta de la petición
+                var resultado = ConvertirDocumentoPago(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento, auth);
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/DocumentosPago/EliminarPagoPos")]
+        public HttpResponseMessage EliminarPagoPos(Guid IdSeguridad)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
+                TblDocumentosPago DocumentoPago = _documento.ConsultarPorCodigo(IdSeguridad);
+
+                //Eliminamos registro
+                _documento.Eliminar(DocumentoPago);
+
+                //Ctrl_Documentos doc = new Ctrl_Documentos(auth);
+                //TblDocumentos objeto_doc = doc.ConsultarPorCodigo(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento);
+
+                //decimal Pagado = _documento.ConsultarPagosPos(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento).Sum(x => x.IntValor);
+
+                //decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
+
+                //if (Cambio > 0)
+                //{
+                //	objeto_doc.IntPago = Pagado;
+                //	objeto_doc.IntCambio = Cambio;
+                //	doc.Actualizar(objeto_doc);
+                //}
+
+                //Generamos respuesta de la petición
+                var resultado = ConvertirDocumentoPago(DocumentoPago.IntTransaccion, DocumentoPago.IntDocumento, auth);
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        public static object ConvertirDocumentoPago(string codigo_transaccion, int codigo_documento, ModeloAutenticacion auth)
+        {
+
+            Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
+
+            List<TblDocumentosPago> documento = _documento.ConsultarPagosPos(codigo_transaccion, codigo_documento);
+
+            if (documento == null)
+                return string.Empty;
+
+            Ctrl_Documentos doc = new Ctrl_Documentos(auth);
+            TblDocumentos objeto_doc = doc.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
+
+            decimal Pagado = documento.Sum(x => x.IntValor);
+
+            decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
+
+            if (Cambio > 0)
+            {
+                objeto_doc.IntPago = Pagado;
+                objeto_doc.IntCambio = Cambio;
+                doc.Actualizar(objeto_doc);
+            }
+
+            //Generamos respuesta de la petición
+            object resultado = new
+            {
+                Cambio,
+                Pagado,
+                pago = documento.Select(pago => new
+                {
+                    IdSeguridad = pago.IdSeguridad,
+                    IdRegistro = pago.IdRegistro,
+                    IntTransaccion = pago.IntTransaccion,
+                    IntDocumento = pago.IntDocumento,
+                    IntForPago = pago.IntForPago.ToString(),
+                    StrBanco = pago.StrBanco.ToString(),
+                    StrDocref = pago.StrDocref,
+                    IntValor = pago.IntValor,
+                    StrObservaciones = pago.StrObservaciones
+
+                })
+            };
+
+            return resultado;
+        }
+
+
+        // GET: api/DocumentosApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/AjusteDocumento")]
+        public HttpResponseMessage AjusteDocumento(Guid doc_idSeguridad)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
+
+                TblDocumentos documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
+
+                _documento.AjusteDocumento(documento);
+
+                documento = _documento.ConsultarPorCodigo(doc_idSeguridad);
+
+                var resultado = Convertir(documento, string.Empty, auth, true);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+
+
+
+
+        #region Causaciones
+        // GET: api/DocumentosApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/ConsultaCausacionesGeneral")]
+        public HttpResponseMessage ConsultaCausacionesGeneral(string codigo_transaccion, DateTime fecha_inicial, DateTime fecha_final, string numero_documento, string tercero)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+                List<TblDocumentos> documentos = _documento.ConsultarCausacionesGeneral(codigo_transaccion, fecha_inicial, fecha_final, numero_documento, tercero);
+
+                object resultado;
+                //Resultado de validación con permisos
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    Datos = documentos.Select(d => new
+                    {
+                        d.IdSeguridad,
+                        IntTransaccion = string.Format("{0}-{1}", d.IntTransaccion, d.TblTransacciones.StrDescripcion),
+                        StrTransaccion = d.IntTransaccion,
+                        IntDocumento = string.Format("{0}{1}", (string.IsNullOrEmpty(d.TblTransacciones.StrPrefijo) ? "" : string.Format("{0} - ", d.TblTransacciones.StrPrefijo)), d.IntDocumento),
+                        d.DatFecha,
+                        d.DatVencimiento,
+                        d.IntDocRef,
+                        d.StrTercero,
+                        Nombre_Tercero = (d.TblTerceros != null) ? d.TblTerceros.StrNombre : "",
+                        IntValor = d.IntValor * d.TblTransacciones.IntOperacionDoc,
+                        IntTotal = d.IntTotal * d.TblTransacciones.IntOperacionDoc,
+                        IntValor1 = d.IntValor1 * d.TblTransacciones.IntOperacionDoc,
+                        IntValor2 = d.IntValor2 * d.TblTransacciones.IntOperacionDoc,
+                        IntValor3 = d.IntValor3 * d.TblTransacciones.IntOperacionDoc,
+                        IntValor4 = d.IntValor4 * d.TblTransacciones.IntOperacionDoc,
+                        IntSubtotal = d.IntSubtotal * d.TblTransacciones.IntOperacionDoc,
+                        IntIva = d.IntIva * d.TblTransacciones.IntOperacionDoc,
+                        IntRetIva = d.IntRetIva * d.TblTransacciones.IntOperacionDoc,
+                        IntRetIca = d.IntRetIca * d.TblTransacciones.IntOperacionDoc,
+                        IntRetFte = d.IntRetFte * d.TblTransacciones.IntOperacionDoc,
+                        d.StrPlazo,
+                        d.StrFormaDePagoDian,
+                        d.IntPorDescuento,
+                        IntDDescuento = d.IntDDescuento * d.TblTransacciones.IntOperacionDoc,
+                        IntVrImpuesto1 = d.IntVrImpuesto1 * d.TblTransacciones.IntOperacionDoc,
+                        IntNeto = d.IntNeto * d.TblTransacciones.IntOperacionDoc,
+                        d.StrReferencia1,
+                        tipo_documento = d.TblTransacciones.IntTipoDocumentoElectronico,
+                        tipo_transaccion = d.TblTransacciones.IntCausacion,
+                        documento = d.IntDocumento,
+                        facturae = new
+                        {
+                            IntEstado = (d.TblFacturaE != null) ? d.TblFacturaE.IntEstado : 0,
+                            descripcion_estado = (d.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)d.TblFacturaE.IntEstado))) : string.Empty,
+                            StrRutaXML = (d.TblFacturaE != null) ? d.TblFacturaE.StrRutaXML : string.Empty,
+                            StrRutaPDF = (d.TblFacturaE != null) ? d.TblFacturaE.StrRutaPDF : string.Empty,
+                            IntProcesoFinalizado = (d.TblFacturaE != null) ? d.TblFacturaE.IntProcesoFinalizado : 0,
+                            IntAceptacionAdquiriente = (d.TblFacturaE != null) ? d.TblFacturaE.IntAceptacionAdquiriente : 0,
+                            StrMotivoRechazo = (d.TblFacturaE != null) ? d.TblFacturaE.StrMotivoRechazo : string.Empty,
+                            StrUrlAuditoria = (d.TblFacturaE != null) ? d.TblFacturaE.StrUrlAuditoria : string.Empty,
+                        }
+
+                    })
+                };
+
+
+
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DocumentosCausacion/ConsultarPorDocumentoCausacion")]
+        public HttpResponseMessage ConsultarPorDocumentoCausacion(Guid id_seguridad)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+                TblDocumentos documento = _documento.ConsultarPorCodigo(id_seguridad);
+
+                if (documento == null)
+                    throw new ApplicationException("Documento no encontrado");
+
+                //Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
+                //**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
+                //Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
+                var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
+
+
+
+                var resultado = ConvertirCausacion(documento, string.Empty, auth, habilitar_documento);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DocumentosCausacion/ConsultarPorDocumentoCausacion")]
+        public HttpResponseMessage ConsultarPorDocumentoCausacion(string codigo_transaccion, int codigo_documento)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+                TblDocumentos documento = _documento.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
+
+
+                if (documento == null)
+                    throw new ApplicationException("Documento no encontrado");
+
+                //Esto debe ser una función que valide ciertas cosas y debe estar en un controlador.
+                //**  si el documento esta fuera del periodo, enviado a la DIAN, Impreso, entre otros
+                //Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
+                var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
+
+                var resultado = ConvertirCausacion(documento, string.Empty, auth, habilitar_documento);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/DocumentosCausacion/InsertarCausacion")]
+        public HttpResponseMessage InsertarCausacion(TblDocumentos TblDocumentos)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+                //Guardamos registro
+                TblDocumentos documento = _documento.InsertarCausacion(TblDocumentos);
+
+                HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+                TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+                //HGICtrlGeneral.Cl_VariablesGlobales.InterfazEnlinea
+
+                //guarda el mensaje de excepcion si genera la contabilidad
+                string msg_excep = string.Empty;
+
+                //Proceso de Contabilizacion en Linea
+                if (empresa.IntInterfazLinea == 1)
+                {
+                    try
+                    {
+                        HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                        proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+
+                        FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(documento.IntDocumento, documento.IntTransaccion, auth, ref msg_excep);
+                    }
+                    catch (Exception e)
+                    {
+                        msg_excep = e.Message;
+                    }
+                }
+
+                var resultado = ConvertirCausacion(documento, msg_excep, auth, true);
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Cl_RegistroLog.Guardar(string.Format("{0}-{1}", TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento), "Api", e.Message, e.InnerException.Message);
+
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/DocumentosCausacion/ActualizarCausacion")]
+        public HttpResponseMessage ActualizarCausacion(TblDocumentos TblDocumentos)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+                //Guardamos registro
+                TblDocumentos documento = _documento.ActualizarCausacion(TblDocumentos);
+
+                HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+                TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+                //HGICtrlGeneral.Cl_VariablesGlobales.InterfazEnlinea
+
+                //guarda el mensaje de excepcion si genera la contabilidad
+                string msg_excep = string.Empty;
+
+                //Proceso de Contabilizacion en Linea
+                if (empresa.IntInterfazLinea == 1)
+                {
+                    try
+                    {
+                        HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                        proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+
+                        FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(documento.IntDocumento, documento.IntTransaccion, auth, ref msg_excep);
+                    }
+                    catch (Exception e)
+                    {
+                        msg_excep = e.Message;
+                    }
+                }
+                //HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+                //TblTransacciones transaccion = _transaccion.Consultar(TblDocumentos.IntTransaccion);
+                ////Valida si genera documento Auxiliar
+                //if (transaccion.IntGenDocumento == 1)
+                //{
+                //	//Proceso Inventario
+                //	Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(auth);
+                //	try
+                //	{
+                //		bool IntVrUnitarioProduccion = (transaccion.IntVrUnitarioProduccion == 1) ? true : false;
+                //		proceso_admin.CrearDocumentoAuxiliar(TblDocumentos.IntTransaccion, TblDocumentos.IntDocumento, documento.IntAnoCartera, documento.IntPeriodoCartera, IntVrUnitarioProduccion);
+                //	}
+                //	catch (Exception e)
+                //	{
+                //		msg_excep = string.Format("{0} No se pudo generar el documento Auxiliar. Detalle: {1}", msg_excep, e.Message);
+                //	}
+                //	try
+                //	{
+                //		TblDocumentos documento_aux = _documento.ConsultarPorCodigo(transaccion.IntTransaccionGenDocumento, TblDocumentos.IntDocumento);
+                //		if (documento_aux != null)
+                //		{
+                //			//Proceso Inventario
+                //			Task envio = proceso_admin.ProcesosInventario("1", documento_aux);
+                //		}
+                //	}
+                //	catch (Exception e)
+                //	{
+                //		msg_excep = string.Format("{0} No se pudo procesar el invetario para el documento Auxiliar. Detalle: {1}", msg_excep, e.Message);
+                //	}
+                //}
+                //try
+                //{
+                //	if (transaccion.IntTipoDocumentoElectronico != 0)
+                //	{
+                //		Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(auth);
+                //		TblFacturaE doc_facturae = _facturae.Insertar(documento);
+                //	}
+                //}
+                //catch (Exception)
+                //{
+                //}
+
+                var resultado = ConvertirCausacion(documento, msg_excep, auth, true);
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        /// <summary>
+        /// Convertir la respuesta de una causacion
+        /// </summary>
+        /// <param name="documento"></param>
+        /// <param name="msg_excep"></param>
+        /// <param name="auth"></param>
+        /// <param name="habilitar_documento"></param>
+        /// <returns></returns>
+        private static object ConvertirCausacion(TblDocumentos documento, string msg_excep, ModeloAutenticacion auth, bool habilitar_documento)
+        {
+
+            if (documento == null)
+            {
+                throw new ApplicationException("No se encontro documento");
+            }
+
+            HGICtrlGeneral.Configuracion.Ctrl_Transacciones _tran = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+            TblTransacciones transaccion = _tran.Consultar(documento.IntTransaccion);
+
+
+            object resultado = new
+            {
+                habilitar_documento = habilitar_documento,
+                mensaje_contable = msg_excep,
+                documento.IntTransaccion,
+                documento.IntDocumento,
+                documento.StrTercero,
+                documento.StrClase,
+                documento.DatFecha,
+                documento.IntTranAux,
+                documento.IntDocRef,
+                documento.DatVencimiento,
+                documento.StrPlazo,
+                documento.StrFormaDePagoDian,
+                documento.IntPorDescuento,
+                documento.IntValor,
+                documento.IntSubtotal,
+                documento.IntDDescuento,
+                documento.IntIva,
+                documento.IntVrImpuesto1,
+                documento.IntTotal,
+                documento.IntRetFte,
+                documento.IntRetIva,
+                documento.IntRetCree,
+                documento.IntRetIca,
+                documento.IntNeto,
+                documento.IdSeguridad,
+                documento.StrMoneda,
+                documento.IntConceptoNotasDian,
+                documento.StrConceptoDocAdicional,
+                documento.StrObservaciones,
+                documento.DatFecha1,
+                documento.DatFecha2,
+                documento.DatFecha3,
+                documento.DatFecha4,
+                documento.StrReferencia1,
+                documento.IntBodega,
+                documento.IntBodegaDes,
+                documento.IntPedido,
+                documento.IntCartera,
+                documento.StrSucursal,
+                documento.StrCCosto,
+                documento.StrSubCCosto,
+                documento.IntTotalesManual,
+                documento.StrDVendedor,
+                documento.IntOtrosCobros,
+                detalles = documento.TblDetalleDocumentosGastos.Select(det => new
+                {
+                    det.IntTransaccion,
+                    det.IntDocumento,
+                    det.IntRegistro,
+                    det.IntBase,
+                    det.IntBase2,
+                    det.IntEmpresa,
+                    det.IntNaturaleza,
+                    det.IntTIva,
+                    det.IntTRet,
+                    det.IntTRIva,
+                    det.IntValor,
+                    det.IntVrRIva,
+                    det.IntVrIva,
+                    det.IntVrRet,
+                    det.StrActivo,
+                    det.StrCcosto,
+                    det.IdSeguridad,
+                    det.StrCuentaNIIF,
+                    det.StrCuentaPCGA,
+                    det.StrDetalle,
+                    det.StrReferencia,
+                    det.StrSubCcosto,
+                    det.StrSucursal,
+                    det.StrTercero,
+                    det.StrTercero2
+                }).OrderBy(d => d.IntRegistro),
+                Permiso = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    auth.App_Opcion_Usuario.Gestion,
+                }
+            };
+
+            return resultado;
+        }
+
+        #endregion
+
+    }
 
 
 
