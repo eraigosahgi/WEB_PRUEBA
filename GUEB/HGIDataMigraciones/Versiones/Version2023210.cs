@@ -614,6 +614,34 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
+		/// <summary>
+		/// Script versión 2023.2 Rev5
+		/// Código Versión: 2023215
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_2023215()
+		{
+			string sql = @"
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+
+				/********** CASO 720528 - Auditoria Opciones **********/
+				UPDATE Tblopciones
+				SET IntHabAuditoria = 1
+				WHERE IdOpcion IN ('10531', '20531', '30531', '40531', '106317', '106318')
+
+
+				/********** CASO 720526 - Actualiza edición de permiso **********/
+				UPDATE TblOpciones
+				SET Edicion = -1
+				WHERE Idopcion = '23101493'
+
+				/*Se habilitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;		
+				";
+
+			return sql;
+		}
 
 	}
 }

@@ -95,7 +95,7 @@ namespace HGIDataMigraciones
 				}
 			}
 
-			//Versión 2023.2 Rev3(2023214)
+			//Versión 2023.2 Rev4(2023214)
 			if (Version < 2023214)
 			{
 				string sql = Version2023210.GetScript_2023214();
@@ -105,6 +105,15 @@ namespace HGIDataMigraciones
 				}
 			}
 
+			//Versión 2023.2 Rev5(2023215)
+			if (Version < 2023215)
+			{
+				string sql = Version2023210.GetScript_2023215();
+				if (!string.IsNullOrEmpty(sql))
+				{
+					EjcutarMigracion(empresa_identificacion, sql, "2023215", conexion_sql);
+				}
+			}
 
 		}
 
@@ -117,6 +126,10 @@ namespace HGIDataMigraciones
 		{
 			try
 			{
+				string update_version = Environment.NewLine + "UPDATE TblRegistro SET IntVersionBd ='" + version + "', StrNit ='" + empresa_identificacion + "'";
+
+				sql = sql + update_version;
+
 				Cl_Funciones.EjecutaInstruccion(sql, 1, conexion_sql);
 			}
 			catch (Exception e)
