@@ -24,6 +24,7 @@ using System.Net;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using DevExtreme.AspNet.Data;
+using HGICtrlGeneral.Localizacion;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -127,6 +128,8 @@ namespace HGICtrlAdministrativo.Productos
 		public class InventarioBodega
 		{
 			public string IntBodega { get; set; }
+			public string StrBodega { get; set; }
+
 			public decimal IntCantidadBodega { get; set; }
 		}
 
@@ -1342,6 +1345,7 @@ namespace HGICtrlAdministrativo.Productos
 				Ctrl_ProdParametro1 ctrl_prm1 = new Ctrl_ProdParametro1(autenticacion);
 				Ctrl_ProductosCategoria ctrl_categorias_producto = new Ctrl_ProductosCategoria(autenticacion);
 				Ctrl_Categorias ctrl_categoria = new Ctrl_Categorias(autenticacion);
+				Ctrl_Bodegas ctrl_bodegas = new Ctrl_Bodegas(autenticacion);
 
 				string descripcion_lote = (!string.IsNullOrWhiteSpace(parametros_empresa.StrNombreLote)) ? parametros_empresa.StrNombreLote : "Lote";
 				string descripcion_talla = (!string.IsNullOrWhiteSpace(parametros_empresa.StrInvDesTalla)) ? parametros_empresa.StrInvDesTalla : "Talla";
@@ -1415,6 +1419,11 @@ namespace HGICtrlAdministrativo.Productos
 										InventarioBodega item_inv_bodega = new InventarioBodega();
 										item_inv_bodega.IntBodega = inv_producto.IntBodega;
 										item_inv_bodega.IntCantidadBodega = (inv_producto.IntCantidadFinal.HasValue) ? inv_producto.IntCantidadFinal.Value : 0;
+
+										TblBodegas datos_bodega = ctrl_bodegas.Consultar(inv_producto.IntBodega);
+
+										if (datos_bodega != null)
+											item_inv_bodega.StrBodega = datos_bodega.StrBodega;
 
 										if (item_inv_bodega.IntCantidadBodega > 0)
 											inventario_bodegas.Add(item_inv_bodega);
@@ -1523,6 +1532,11 @@ namespace HGICtrlAdministrativo.Productos
 								InventarioBodega item_inv_bodega = new InventarioBodega();
 								item_inv_bodega.IntBodega = inv_producto.IntBodega;
 								item_inv_bodega.IntCantidadBodega = (item_saldo.IntCantidadFinal.HasValue) ? item_saldo.IntCantidadFinal.Value : 0;
+
+								TblBodegas datos_bodega = ctrl_bodegas.Consultar(inv_producto.IntBodega);
+
+								if (datos_bodega != null)
+									item_inv_bodega.StrBodega = datos_bodega.StrBodega;
 
 								if (item_saldo.IntCantidadFinal > 0)
 									inventario_bodegas.Add(item_inv_bodega);
