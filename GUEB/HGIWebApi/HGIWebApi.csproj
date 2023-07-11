@@ -85,22 +85,20 @@
     </Reference>
     <Reference Include="FworkHgi, Version=2023.2.1.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\HGInetERP\CodigoERPNuevo\HGInetRegistro\bin\Debug\FworkHgi.dll</HintPath>
+      <HintPath>..\..\..\ERP\Ramas\2023.2\HGInetNomina\bin\Debug\FworkHgi.dll</HintPath>
     </Reference>
     <Reference Include="HgiCrmPuntos">
       <HintPath>..\Documentacion\Librerias\HgiCrmPuntos.dll</HintPath>
     </Reference>
-    <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
+    <Reference Include="HGIErp">
+      <HintPath>..\..\..\ERP\Tronco\CodigoERPNuevo\HGIErp\bin\Debug\HGIErp.dll</HintPath>
     </Reference>
     <Reference Include="HGIFe, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\HGIFe.dll</HintPath>
     </Reference>
-    <Reference Include="HgiNetAdministrativo, Version=2022.2.1.1, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\HGInetERP\Rama V2023.1\HGInetAdministrativo\bin\Debug\HgiNetAdministrativo.exe</HintPath>
+    <Reference Include="HgiNetAdministrativo">
+      <HintPath>..\..\..\ERP\Tronco\CodigoERPNuevo\HGIErp\bin\Debug\HgiNetAdministrativo.exe</HintPath>
     </Reference>
     <Reference Include="HgiNetContable, Version=2022.2.1.1, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
@@ -118,9 +116,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\HGInetFormularios.dll</HintPath>
     </Reference>
-    <Reference Include="HgiNetNomina, Version=2022.3.2.0, Culture=neutral, processorArchitecture=x86">
+    <Reference Include="HgiNetNomina, Version=2023.2.1.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\HGInetERP\RamaV2022.3\HGInetNomina\bin\Debug\HgiNetNomina.exe</HintPath>
+      <HintPath>..\..\..\ERP\Ramas\2023.2\HGInetNomina\bin\Debug\HgiNetNomina.exe</HintPath>
     </Reference>
     <Reference Include="Microsoft.AI.Agent.Intercept, Version=1.2.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.1.2.1\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>

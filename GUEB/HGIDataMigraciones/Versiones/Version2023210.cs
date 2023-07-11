@@ -439,13 +439,13 @@ namespace HGIDataMigraciones
 				IF  not exists (Select * from TblOpciones where IdOpcion = '23500')
 				BEGIN
 					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (23,	'23500',	'Reportes',	'Ppal',	-1,	'Reportes',	'23',	0,	0,	1,	0,	NULL,	'icon-primitive-dot',	0,	NEWID())
+					VALUES (23,	'23500',	'Reportes',	'Ppal',	1,	'Reportes',	'23',	0,	0,	1,	0,	NULL,	'icon-primitive-dot',	0,	NEWID())
 
 					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (23,	'235001',	'Reportes',	'Ppal',	-1,	'Reportes',	'23500',	0,	0,	1,	0,	NULL,	'icon-primitive-dot',	0,	NEWID())
+					VALUES (23,	'235001',	'Reportes',	'Ppal',	1,	'Reportes',	'23500',	0,	0,	1,	0,	NULL,	'icon-primitive-dot',	0,	NEWID())
 
 					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (23,	'2350011',	'Consulta Reportes',	'Ppal',	-1,	'Reportes',	'235001',	0,	0,	1,	0,	'Reportes',	'icon-file-spreadsheet',	0,	NEWID() )
+					VALUES (23,	'2350011',	'Consulta Reportes',	'Ppal',	1,	'Reportes',	'235001',	0,	0,	1,	0,	'Reportes',	'icon-file-spreadsheet',	0,	NEWID() )
 
 					
 					IF  exists (Select * from TblPerfiles where IdPerfil = '01')

@@ -290,6 +290,7 @@
     <Content Include="AppScripts\Pages\Nomina\Novedades\Novedades.js" />
     <Content Include="AppScripts\Pages\Nomina\Novedades\NovedadesConceptos.js" />
     <Content Include="AppScripts\Pages\Nomina\Procesos\LiquidarPeriodo.js" />
+    <Content Include="AppScripts\Pages\Nomina\Utilitarios\PlanillaUnica.js" />
     <Content Include="AppScripts\Pages\PagosElectronicos\PagoExterno.js" />
     <Content Include="AppScripts\Pages\Suscripcion\Planes.js" />
     <Content Include="AppScripts\Pages\Utilitarios\Hgi\NuevoClientes.js" />
@@ -3465,6 +3466,7 @@
     <Content Include="Views\Pages\Nomina\Novedades\NovedadesConsulta.html" />
     <Content Include="Views\Pages\Nomina\Novedades\NovedadesGestion.html" />
     <Content Include="Views\Pages\Nomina\Procesos\LiquidarPeriodoGestion.html" />
+    <Content Include="Views\Pages\Nomina\Utilitarios\PlanillaUnica.html" />
     <Content Include="Views\Pages\PagosElectronicos\PagoExterno.html" />
     <Content Include="Views\Pages\PagosElectronicos\ResumenPago.html" />
     <Content Include="Views\Pages\Utilitarios\Hgi\NuevoCliente.html" />

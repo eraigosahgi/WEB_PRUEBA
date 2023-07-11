@@ -49,17 +49,20 @@
       <HintPath>..\packages\EntityFramework.6.4.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="FworkHgi, Version=2023.1.1.1, Culture=neutral, processorArchitecture=x86">
+    <Reference Include="FworkHgi, Version=2023.2.1.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\FworkHgi.dll</HintPath>
+      <HintPath>..\..\..\ERP\Ramas\2023.2\HGInetNomina\bin\Debug\FworkHgi.dll</HintPath>
     </Reference>
-    <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
+    <Reference Include="HGIErp">
+      <HintPath>..\..\..\ERP\Tronco\CodigoERPNuevo\HGIErp\bin\Debug\HGIErp.dll</HintPath>
     </Reference>
     <Reference Include="HGInetControladores, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\HGInetControladores.dll</HintPath>
+    </Reference>
+    <Reference Include="HgiNetNomina, Version=2023.2.1.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\ERP\Ramas\2023.2\HGInetNomina\bin\Debug\HgiNetNomina.exe</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
