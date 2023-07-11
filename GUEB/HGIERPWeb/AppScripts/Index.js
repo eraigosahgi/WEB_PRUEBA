@@ -1,4 +1,6 @@
-﻿/// <reference path="E:\Desarrollo\jflores\Proyectos\HGIERPWeb\Tronco3\HGIERPWeb\Views/Pages/Documentacion/DocAyuda.html" />
+﻿/// <reference path="D:\DESAROLLO\jflores\Happgi\TroncoMigracionesDemo\HGIERPWeb\Views/Pages/Nomina/Utilitarios/PlanillaUnica.html" />
+/// <reference path="D:\DESAROLLO\jflores\Happgi\TroncoMigracionesDemo\HGIERPWeb\Views/Pages/Nomina/Utilitarios/PlanillaUnica.html" />
+/// <reference path="E:\Desarrollo\jflores\Proyectos\HGIERPWeb\Tronco3\HGIERPWeb\Views/Pages/Documentacion/DocAyuda.html" />
 /// <reference path="E:\Desarrollo\jflores\Proyectos\HGIERPWeb\Tronco3\HGIERPWeb\Views/Pages/Documentacion/DocAyuda.html" />
 /// <reference path="E:\Desarrollo\jzea\Proyectos\HGIERPWeb\Codigo\HGIERPWeb\Views/Pages/Contable/Procesos/ActualizaMovimiento.html" />
 /// <reference path="E:\Desarrollo\nmarin\TroncoHappgiParaMergeNatalia\HGIERPWeb\Views/Pages/General/Perfiles/PerfilesConsulta.html" />
@@ -551,7 +553,13 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "NuevoCliente":
                 PageInfo = { templateUrl: "../Pages/Utilitarios/Hgi/NuevoCliente.html", tituloPagina: "Crear nuevo Cliente", rutaPagina: "NuevoCliente" };
                 break;
-
+            case "PlanillaUnica":
+                PageInfo = { templateUrl: "../Pages/Nomina/Utilitarios/PlanillaUnica.html", tituloPagina: "Planílla Única", rutaPagina: "PlanillaUnica" };
+                break;
+                case "DispersionFondos":
+                PageInfo = { templateUrl: "../Pages/Nomina/Utilitarios/DispersionFondos.html", tituloPagina: "Dispersión de Fondos", rutaPagina: "DispersionFondos" };
+                break;
+                
                 /* HERRAMIENTAS */
                 //ADMINISTRACIÓN
             case "NominaE":
