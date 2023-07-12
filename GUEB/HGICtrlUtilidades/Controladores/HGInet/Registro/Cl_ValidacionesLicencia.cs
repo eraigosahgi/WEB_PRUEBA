@@ -374,7 +374,7 @@ namespace HGICtrlUtilidades
 			}
 		}
 
-		public static RespuestaLicenciaHappgi LicenciaTemporalHappgi(RespuestaLicenciaHappgi licencia_temporal, string ruta_fisica)
+		public static RespuestaLicenciaHappgi LicenciaTemporalHappgi(RespuestaLicenciaHappgi licencia_temporal, string ruta_fisica, bool nueva_licencia = false)
 		{
 			try
 			{
@@ -384,31 +384,47 @@ namespace HGICtrlUtilidades
 
 				string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, licencia_temporal.TerceroIdentificacion);
 
-
-				if (File.Exists(ruta_licencia_completa))
+				if (nueva_licencia)
 				{
-					var webRequest = WebRequest.Create(ruta_licencia_completa);
+					respuesta_licencia = licencia_temporal;
+					respuesta_licencia.FechaContrato = Cl_Fecha.GetFecha().Date;
+					respuesta_licencia.FechaVencimiento = Cl_Fecha.GetFecha().AddMonths(12).Date;
+					respuesta_licencia.FechaProximaValidacion = Cl_Fecha.GetFecha().AddDays(7);
+					respuesta_licencia.FechaVencimientoGracia = licencia_temporal.FechaProximaValidacion;
+					respuesta_licencia.CompaniaCodigo = "1";
 
-					using (var response = webRequest.GetResponse())
-					using (var content = response.GetResponseStream())
-					using (var reader = new StreamReader(content))
+					for (int i = 0; i < respuesta_licencia.LicenciasRegistradas.Count; i++)
 					{
-						string json = reader.ReadToEnd();
+						respuesta_licencia.LicenciasRegistradas[i].Notificacion = new Notificacion();
+					}
+				}
+				else
+				{
+					if (File.Exists(ruta_licencia_completa))
+					{
+						var webRequest = WebRequest.Create(ruta_licencia_completa);
 
-						if (!string.IsNullOrWhiteSpace(json))
+						using (var response = webRequest.GetResponse())
+						using (var content = response.GetResponseStream())
+						using (var reader = new StreamReader(content))
 						{
-							respuesta_licencia = JsonConvert.DeserializeObject<RespuestaLicenciaHappgi>(json);
+							string json = reader.ReadToEnd();
 
-							respuesta_licencia.ProductoCodigo = licencia_temporal.ProductoCodigo;
-							respuesta_licencia.ProductoDescripcion = licencia_temporal.ProductoDescripcion;
-							respuesta_licencia.FechaVencimiento = licencia_temporal.FechaVencimiento;
-
-							for (int i = 0; i < licencia_temporal.LicenciasRegistradas.Count; i++)
+							if (!string.IsNullOrWhiteSpace(json))
 							{
-								licencia_temporal.LicenciasRegistradas[i].Notificacion = new Notificacion();
-							}
+								respuesta_licencia = JsonConvert.DeserializeObject<RespuestaLicenciaHappgi>(json);
 
-							respuesta_licencia.LicenciasRegistradas = licencia_temporal.LicenciasRegistradas;
+								respuesta_licencia.ProductoCodigo = licencia_temporal.ProductoCodigo;
+								respuesta_licencia.ProductoDescripcion = licencia_temporal.ProductoDescripcion;
+								respuesta_licencia.FechaVencimiento = licencia_temporal.FechaVencimiento;
+
+								for (int i = 0; i < licencia_temporal.LicenciasRegistradas.Count; i++)
+								{
+									licencia_temporal.LicenciasRegistradas[i].Notificacion = new Notificacion();
+								}
+
+								respuesta_licencia.LicenciasRegistradas = licencia_temporal.LicenciasRegistradas;
+							}
 						}
 					}
 				}

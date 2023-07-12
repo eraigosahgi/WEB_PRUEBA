@@ -13,7 +13,7 @@ const planesSuscripcion = [
     	nombrePlan: 'PLAN 24',
     	valorPlan: 6000,
     	edicionCodigoPlan: -1,
-    	edicionPlan: 'Happgi Lite',
+    	edicionPlan: 'Lite',
     	numDocumentos: 24,
     	usuariosPlan: {
     		numUsuarios: 1,
@@ -46,7 +46,7 @@ const planesSuscripcion = [
     	nombrePlan: 'PLAN 100',
     	valorPlan: 19750,
     	edicionCodigoPlan: -1,
-    	edicionPlan: 'Happgi Lite',
+    	edicionPlan: 'Lite',
     	numDocumentos: 100,
     	usuariosPlan: {
     		numUsuarios: 1,
@@ -85,7 +85,7 @@ const planesSuscripcion = [
     	nombrePlan: 'PLAN 500',
     	valorPlan: 40000,
     	edicionCodigoPlan: 1,
-    	edicionPlan: 'Happgi Lite',
+    	edicionPlan: 'Lite',
     	numDocumentos: 500,
     	usuariosPlan: {
     		numUsuarios: 2,
@@ -123,7 +123,7 @@ const planesSuscripcion = [
     	nombrePlan: 'PLAN PLUS',
     	valorPlan: 75000,
 		edicionCodigoPlan: 1,
-    	edicionPlan: 'Happgi Plus',
+    	edicionPlan: 'Plus',
     	numDocumentos: 1200,
     	usuariosPlan: {
     		numUsuarios: 2,
@@ -142,12 +142,12 @@ const planesSuscripcion = [
 						AplicacionDescripcion: 'Administración',
 					},
                     {
-                    	AplicacionCodigo: '24',
+                    	AplicacionCodigo: '25',
                     	valorModuloAdd: 30000,
                     	AplicacionDescripcion: 'Nómina',
                     },
                     {
-                    	AplicacionCodigo: '25',
+                    	AplicacionCodigo: '24',
                     	valorModuloAdd: 45000,
                     	AplicacionDescripcion: 'Contabilidad',
                     },

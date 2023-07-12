@@ -315,7 +315,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
             data: ObjRegistro,
             success: function (resp) {
                 $("#wait").hide();
-                LoadSwalBasic('success', 'Notificación', resp, 'btn btn-success', 'Aceptar');
+                LoadSwalBasic('success', 'Notificación', resp.Notificacion.Mensaje, 'btn btn-success', 'Aceptar');
                 Limpiar();
             },
             error: function (request, status, error) {
@@ -326,8 +326,6 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 
 
     limpiarRegistro = function () {
-
-
 
         $("#txtRegistro_Identificacion").dxTextBox({ value: "" });
 
