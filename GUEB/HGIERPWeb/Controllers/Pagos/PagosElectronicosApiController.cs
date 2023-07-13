@@ -82,12 +82,10 @@ namespace HGIERPWeb.Controllers.Pagos
 
 					var datos = ctrl.ConsultarEstadoPagoHGIPay(Objeto.payment_identifier);
 
-
 					if (datos.Estado == "0")
 					{
 						Utilitario.Almacenar(JsonConvert.SerializeObject(Objeto), Objeto.client);
 						ctrl.NotificacionCompra(datos);
-
 					}
 					else
 					{
@@ -102,8 +100,6 @@ namespace HGIERPWeb.Controllers.Pagos
 						}
 						catch (Exception) { }
 					}
-
-
 
 				}
 				catch (Exception) { }
@@ -156,8 +152,7 @@ namespace HGIERPWeb.Controllers.Pagos
 											if (respuesta_licencia.InfoServidor == null)
 											{
 												//Crear base de datos
-												string ruta_servicios_api = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublicaServicios");
-
+												
 												string nombre_bd = string.Format("HP{0}", respuesta_licencia.TerceroIdentificacion);
 
 												string ruta_rest = string.Format("{0}/Api/CrearClienteNuevo?nombre_db={1}&edicion={2}&enviar_correo=true", respuesta_licencia.IP, nombre_bd, respuesta_licencia.LicenciasRegistradas.FirstOrDefault().EdicionAplicativo);

@@ -4,7 +4,7 @@ var GrupoValidarRegistroGestion = "GrupoValidarRegistroGestion";
 var app = angular.module("app_registro", ["AppSrvComboTabla", "AppSrvTerceros"]);
 app.controller('GestionRegistroController', function GestionRegistroController($scope, $http, $rootScope, $location, SrvComboTabla, SrvTerceros) {
 
-	sessionStorage.setItem("RutaServicios", "http://localhost:51126/");
+	sessionStorage.setItem("RutaServicios", "https://srvmigracion.happgi.com:8109/HAPPGI_REPORTES_AYUDA/");
 
 	$scope.IdRegistro = "";
 
