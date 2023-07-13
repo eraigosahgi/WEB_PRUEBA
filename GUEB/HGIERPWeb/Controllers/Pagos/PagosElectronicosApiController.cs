@@ -1,9 +1,11 @@
 ﻿using HGICtrlGeneral.PagosElectronicos;
 using HGICtrlUtilidades;
 using HGICtrlUtilidades.Recursos;
+using HGIData.Modelo;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -46,7 +48,7 @@ namespace HGIERPWeb.Controllers.Pagos
 		[AllowAnonymous]
 		[HttpPost]
 		[Route("Api/PagosElectronicos/IniciarPagoHGIPay")]
-		public HttpResponseMessage IniciarPagoHGIPay(TblPasarelaPagosPI objeto_base, bool completar)
+		public HttpResponseMessage IniciarPagoHGIPay(TblPasarelaPagosPI objeto_base, bool completar, bool nueva_licencia = false)
 		{
 			try
 			{
@@ -56,7 +58,7 @@ namespace HGIERPWeb.Controllers.Pagos
 				objeto_base.StrIdSeguridadComercio = Guid.Parse(Cl_InfoConfiguracionServer.ObtenerAppSettings("IdComercioPagoE"));
 				objeto_base.StrAuthToken = Cl_InfoConfiguracionServer.ObtenerAppSettings("EmpresaPagos");
 
-				string datos_peticion = ctrl_pagos.IniciarPagoHGIPay(objeto_base, completar);
+				string datos_peticion = ctrl_pagos.IniciarPagoHGIPay(objeto_base, completar, nueva_licencia);
 
 				return Request.CreateResponse(HttpStatusCode.OK, datos_peticion);
 			}
@@ -83,7 +85,7 @@ namespace HGIERPWeb.Controllers.Pagos
 
 					if (datos.Estado == "0")
 					{
-                        Utilitario.Almacenar(JsonConvert.SerializeObject(Objeto), Objeto.client);
+						Utilitario.Almacenar(JsonConvert.SerializeObject(Objeto), Objeto.client);
 						ctrl.NotificacionCompra(datos);
 
 					}
@@ -93,7 +95,7 @@ namespace HGIERPWeb.Controllers.Pagos
 						string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");
 
 						string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, datos.StrClienteIdentificacion);
-						
+
 						try
 						{
 							Cl_Archivo.Borrar(ruta_licencia_completa);
@@ -116,6 +118,113 @@ namespace HGIERPWeb.Controllers.Pagos
 
 		[AllowAnonymous]
 		[HttpPost]
+		[Route("api/HgipayNuevoCliente")]
+		public IHttpActionResult HgipayNuevoCliente(ObjSondaHGIpay Objeto)
+		{
+			try
+			{
+				//Almacena la peticion tal y como llega de Payvalida
+				try
+				{
+					Ctrl_Pagos ctrl = new Ctrl_Pagos();
+					var datos = ctrl.ConsultarEstadoPagoHGIPay(Objeto.payment_identifier);
+
+					string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+					string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");
+					string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, datos.StrClienteIdentificacion);
+
+					if (datos.Estado == "0")
+					{
+						RespuestaLicenciaHappgi respuesta_licencia = null;
+						//validar existencia de archivo json de licencia
+						if (File.Exists(ruta_licencia_completa))
+						{
+							var webRequest = WebRequest.Create(ruta_licencia_completa);
+							using (var response = webRequest.GetResponse())
+							using (var content = response.GetResponseStream())
+							using (var reader = new StreamReader(content))
+							{
+								string json = reader.ReadToEnd();
+								if (!string.IsNullOrWhiteSpace(json))
+								{
+									try
+									{
+										respuesta_licencia = JsonConvert.DeserializeObject<RespuestaLicenciaHappgi>(json);
+
+										if (respuesta_licencia != null)
+										{
+											if (respuesta_licencia.InfoServidor == null)
+											{
+												//Crear base de datos
+												string ruta_servicios_api = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublicaServicios");
+
+												string nombre_bd = string.Format("HP{0}", respuesta_licencia.TerceroIdentificacion);
+
+												string ruta_rest = string.Format("{0}/Api/CrearClienteNuevo?nombre_db={1}&edicion={2}&enviar_correo=true", respuesta_licencia.IP, nombre_bd, respuesta_licencia.LicenciasRegistradas.FirstOrDefault().EdicionAplicativo);
+
+												TblEmpresas datos_empresa = new TblEmpresas();
+												datos_empresa.StrNit = respuesta_licencia.TerceroIdentificacion;
+												datos_empresa.StrDV = respuesta_licencia.TerceroDv;
+												datos_empresa.StrEmpresa = respuesta_licencia.TerceroNombre;
+												datos_empresa.StrTipoId = respuesta_licencia.TerceroTipoId;
+												datos_empresa.StrMail = respuesta_licencia.TerceroEmail;
+												datos_empresa.StrDireccion = respuesta_licencia.TerceroDireccion;
+												datos_empresa.StrTelefono = respuesta_licencia.TerceroTelefono;
+												datos_empresa.IntTipoPersona = respuesta_licencia.TerceroTipoPersona;
+
+												Cl_ClienteRest<InformacionServidor> cliente = new Cl_ClienteRest<InformacionServidor>(string.Format("{0}", ruta_rest), TipoContenido.Applicationjson.GetHashCode(), "");
+												try
+												{
+													InformacionServidor respuesta = cliente.POST(datos_empresa);
+													respuesta_licencia.InfoServidor = new InformacionServidor();
+													respuesta_licencia.InfoServidor = respuesta;
+												}
+												catch (Exception ex)
+												{
+													var cod = cliente.CodHttp;
+													throw new ApplicationException(ex.Message, ex.InnerException);
+												}
+											}
+										}
+									}
+									catch (Exception)
+									{
+									}
+								}
+							}
+							if (respuesta_licencia != null)
+							{
+								Cl_ValidacionesLicencia.LicenciaTemporalHappgi(respuesta_licencia, ruta_fisica, true);
+								//Crear archivo json de licencia
+								Utilitario.Almacenar(JsonConvert.SerializeObject(Objeto), Objeto.client);
+								ctrl.NotificacionCompra(datos);
+							}
+
+						}
+					}
+					else
+					{
+						try
+						{
+							Cl_Archivo.Borrar(ruta_licencia_completa);
+						}
+						catch (Exception) { }
+					}
+
+				}
+				catch (Exception exception) { }
+
+				return Ok();
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
+
+
+		[AllowAnonymous]
+		[HttpPost]
 		[Route("api/HgipayActualizarPago2")]
 		public IHttpActionResult HgipayActualizarPago2(string payment_identifier)
 		{
@@ -123,7 +232,7 @@ namespace HGIERPWeb.Controllers.Pagos
 			{
 				//Almacena la peticion tal y como llega de Payvalida
 				try
-				{					
+				{
 					Ctrl_Pagos ctrl = new Ctrl_Pagos();
 
 					var datos = ctrl.ConsultarEstadoPagoHGIPay(payment_identifier);

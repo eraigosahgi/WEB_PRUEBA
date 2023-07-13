@@ -1328,5 +1328,36 @@ namespace HGIWebApi.ApiControllers
 		}
 
 
+		// GET: api/TercerosApi
+		[AllowAnonymous]
+		[HttpGet]
+		[Route("api/Terceros/CalcularDvSinAutenticacion")]
+		public HttpResponseMessage CalcularDvSinAutenticacion(string codigo_identificacion)
+		{
+			try
+			{
+				var resultado = new
+				{
+					dv = Cl_Generales.CalculoDv(codigo_identificacion)
+				};
+
+				//Respuesta exitosa
+				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+
+
+		}
+
+
 	}
 }

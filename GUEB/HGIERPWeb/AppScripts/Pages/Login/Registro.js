@@ -1,8 +1,8 @@
 ﻿
 var GrupoValidarRegistroGestion = "GrupoValidarRegistroGestion";
 
-var app = angular.module("app_registro", ["AppSrvComboTabla"]);
-app.controller('GestionRegistroController', function GestionRegistroController($scope, $http, $rootScope, $location, SrvComboTabla) {
+var app = angular.module("app_registro", ["AppSrvComboTabla", "AppSrvTerceros"]);
+app.controller('GestionRegistroController', function GestionRegistroController($scope, $http, $rootScope, $location, SrvComboTabla, SrvTerceros) {
 
 	sessionStorage.setItem("RutaServicios", "http://localhost:51126/");
 
@@ -15,6 +15,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 		tabIndex: 1,
 		name: "controltxtRegistro_Identificacion",
 		onValueChanged: function (data) {
+			$("#txtRegistro_DV").dxTextBox({  disabled: false });
 			Datos_Registro_Identificacion = data.value;
 			ConsultarCliente(Datos_Registro_Identificacion);
 		}
@@ -172,18 +173,6 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 				$('#wait').hide();
 				if (resp) {
 					if (resp.Notificacion.Mensaje != "No se encontró la licencia de uso del producto.") {
-						$("#txtRegistro_Razon_Social").dxTextBox({ value: resp.TerceroNombre });
-						$("#txtRegistro_Tipo_Id").dxSelectBox({ value: resp.TerceroTipoId });
-						$("#txtRegistro_Email").dxTextBox({ value: resp.TerceroEmail });
-						$("#txtRegistro_Direccion").dxTextBox({ value: resp.TerceroDireccion });
-						$("#txtRegistro_Telefono").dxTextBox({ value: resp.TerceroTelefono });
-						$("#txtRegistro_DV").dxTextBox({ value: resp.TerceroDv });
-						if (resp.TerceroTipoId == "NI") {
-							$('#txtRegistro_Tipo_Persona').dxSelectBox({ value: "2" });
-						} else {
-							$('#txtRegistro_Tipo_Persona').dxSelectBox({ value: "1" });
-						}
-
 						if (resp.InfoServidor != null) {
 							if (resp.InfoServidor.BaseDatos != "" && resp.InfoServidor.BaseDatos != null && resp.InfoServidor.BaseDatos != undefined) {
 								$("#BtnContinuarRegistroDatos").dxButton({ disabled: true });
@@ -192,6 +181,10 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 							}
 						}
 					} else {
+						$http({ url: sessionStorage.getItem("RutaServicios") + '/api/Terceros/CalcularDvSinAutenticacion?codigo_identificacion=' + Datos_Registro_Identificacion, method: 'Get' }).then(function (datos) {
+							$("#txtRegistro_DV").dxTextBox({ value: datos.data.dv, disabled: true });
+						});
+
 						$("#BtnContinuarRegistroDatos").dxButton({ disabled: false });
 					}
 				}
@@ -444,7 +437,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 
 		$("#BtnContinuarRegistroConfirmar").dxButton({
 			icon: 'money',
-			text: "Finalizar",
+			text: "Continuar",
 			type: "default",
 			validationGroup: GrupoValidarRegistroGestion,
 			onClick: function (e) {
@@ -468,127 +461,96 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 				}).then(function (result) {
 					if (result.value) {
 
-						//Nuevo
-						var ObjRegistro = ({
-							StrNit: Datos_Registro_Identificacion,
-							StrDV: $('#txtRegistro_DV').dxTextBox("instance").option().value,
-							StrEmpresa: Datos_Registro_Razon_Social,
-							StrTipoId: $('#txtRegistro_Tipo_Id').dxSelectBox("instance").option().value,
-							StrMail: Datos_Registro_Email,
-							StrDireccion: Datos_Registro_Direccion,
-							StrTelefono: Datos_Registro_StrTelefono,
-							IntTipoPersona: $('#txtRegistro_Tipo_Persona').dxSelectBox("instance").option().value
+						var modulos = "", valor_plan = CargarValoresPlan(plan_seleccionado);
+						for (var i = 0; i < modulos_contratados.length; i++) {
+							modulos = modulos + modulos_contratados[i].AplicacionDescripcion;
+
+							if (i < (modulos_contratados.length - 1))
+								modulos = modulos + "/";
+						}
+
+						var detalle_plan = "<br /><br /><b>DETALLES</b><br />Edición: " + plan_seleccionado.edicionPlan + "<br />Plan: " + plan_seleccionado.nombrePlan + "<br />Módulos: " + modulos + "<br />Número Documentos: "
+						+ plan_seleccionado.numDocumentos + "<br />Número Usuarios: " + $('#cantUsuariosPlan').dxNumberBox("instance").option().value + "<br />Valor: $" + FormatoHgi.monto(valor_plan);
+
+						var DatosPago = ({
+							StrClienteTipoId: $('#txtRegistro_Tipo_Id').dxSelectBox("instance").option().value,
+							StrClienteIdentificacion: Datos_Registro_Identificacion,
+							StrClienteNombre: Datos_Registro_Razon_Social,
+							StrClienteTelefono: Datos_Registro_StrTelefono,
+							StrClienteEmail: Datos_Registro_Email,
+							StrRutaSync: 'tic@hgi.com.co',
+							StrDescripcionPago: 'COMPRA DE PLAN' + "</br>" + detalle_plan,
+							IntValor: valor_plan,
 						});
 
-						$("#wait").show();
+						$http({ url: '/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true&nueva_licencia=true', data: DatosPago, method: 'Post' }).then(function (response) {
 
-						var nombre_db = Datos_Registro_Razon_Social.substr(0, 1) + Datos_Registro_Identificacion + "01";
+							var licencias_modulos = [];
 
-						$.ajax({
-							url: sessionStorage.getItem("RutaServicios") + 'Api/CrearClienteNuevo?nombre_db=' + nombre_db + '&edicion=' + plan_seleccionado.edicionCodigoPlan + '&enviar_correo=' + true,
-							type: 'POST',
-							data: ObjRegistro,
-							success: function (resp) {
+							for (var i = 0; i < modulos_contratados.length; i++) {
+								var item_licenia = {
+									AplicacionCodigo: modulos_contratados[i].AplicacionCodigo,
+									AplicacionDescripcion: modulos_contratados[i].AplicacionDescripcion,
+									EdicionAplicativo: plan_seleccionado.edicionCodigoPlan,
+									EdicionDescripcion: plan_seleccionado.edicionPlan,
+									NumeroAccesos: $('#cantUsuariosPlan').dxNumberBox("instance").option().value,
+								};
 
-								var modulos = "", valor_plan = CargarValoresPlan(plan_seleccionado);
-								for (var i = 0; i < modulos_contratados.length; i++) {
-									modulos = modulos + modulos_contratados[i].AplicacionDescripcion;
-
-									if (i < (modulos_contratados.length - 1))
-										modulos = modulos + "/";
-								}
-
-								var detalle_plan = "<br /><br /><b>DETALLES</b><br />Edición: " + plan_seleccionado.edicionPlan + "<br />Plan: " + plan_seleccionado.nombrePlan + "<br />Módulos: " + modulos + "<br />Número Documentos: "
-								+ plan_seleccionado.numDocumentos + "<br />Número Usuarios: " + $('#cantUsuariosPlan').dxNumberBox("instance").option().value + "<br />Valor: $" + FormatoHgi.monto(valor_plan);
-
-								var DatosPago = ({
-									StrClienteTipoId: $('#txtRegistro_Tipo_Id').dxSelectBox("instance").option().value,
-									StrClienteIdentificacion: Datos_Registro_Identificacion,
-									StrClienteNombre: Datos_Registro_Razon_Social,
-									StrClienteTelefono: Datos_Registro_StrTelefono,
-									StrClienteEmail: Datos_Registro_Email,
-									StrRutaSync: 'tic@hgi.com.co',
-									StrDescripcionPago: 'COMPRA DE PLAN' + "</br>" + detalle_plan,
-									IntValor: valor_plan,
-								});
-
-								$http({ url: '/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true', data: DatosPago, method: 'Post' }).then(function (response) {
-
-									var licencias_modulos = [];
-
-									for (var i = 0; i < modulos_contratados.length; i++) {
-										var item_licenia = {
-											AplicacionCodigo: modulos_contratados[i].AplicacionCodigo,
-											AplicacionDescripcion: modulos_contratados[i].AplicacionDescripcion,
-											EdicionAplicativo: plan_seleccionado.edicionCodigoPlan,
-											EdicionDescripcion: plan_seleccionado.edicionPlan,
-											NumeroAccesos: $('#cantUsuariosPlan').dxNumberBox("instance").option().value,
-										};
-
-										licencias_modulos.push(item_licenia);
-									}
-
-									var datos_licencia = {
-										ProductoCodigo: plan_seleccionado.idPlan,
-										ProductoDescripcion: plan_seleccionado.nombrePlan,
-										TerceroTipoId: $('#txtRegistro_Tipo_Id').dxSelectBox("instance").option().value,
-										TerceroIdentificacion: Datos_Registro_Identificacion,
-										TerceroDv: $('#txtRegistro_DV').dxTextBox("instance").option().value,
-										TerceroNombre: Datos_Registro_Razon_Social,
-										TerceroEmail: Datos_Registro_Email,
-										TerceroDireccion: Datos_Registro_Direccion,
-										TerceroTelefono: Datos_Registro_StrTelefono,
-										TerceroTipoPersona: $('#txtRegistro_Tipo_Persona').dxSelectBox("instance").option().value,
-										IP: sessionStorage.getItem("RutaServicios"),
-										LicenciasRegistradas: licencias_modulos,
-										InfoServidor: resp,
-									};
-
-									$http({ url: '/Api/Licenciamiento/LicenciaTemporal?nueva_licencia=true', data: datos_licencia, method: 'Post' }).then(function (datos) {
-										//LoadSwalBasic('success', 'Notificación', resp.Notificacion.Mensaje, 'btn btn-success', 'Aceptar');
-
-
-										//Indica que el los datos contenidos en el tab, ya fueron finalizados
-										$("#tab_registro_3").removeClass("bg-light active");
-										$("#tab_registro_3").addClass("bg-success");
-										$("#tab_content_registro_3").removeClass("active");
-										$("#icon_registro_3").removeClass("icon-clipboard6");
-										$("#icon_registro_3").addClass("icon-checkmark4");
-
-										//Activa el siguiente Tab
-										$("#tab_registro_4").removeClass("bg-light");
-										$("#tab_registro_4").addClass("bg-success");
-										$("#icon_registro_4").addClass("icon-checkmark4");
-										$("#tab_content_registro_4").addClass("active");
-										$("#tab_registro_4").click();
-
-										$("#BtnIrAutenticacion").dxButton({
-											icon: "user",
-											text: "Autenticarme",
-											type: "success",
-											onClick: function (e) {
-												window.location.assign('Autenticacion.html');
-											}
-										});
-
-										$('#LblMensajeRegistro').text(resp.Notificacion.Mensaje);
-
-										$("#wait").hide();
-										window.open(response.data, '_blank');
-									});
-
-								}, function (response) {
-									$('#wait').hide();
-									swal.fire({
-										title: 'Notificación', text: response.data, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
-									});
-								});
-
-							},
-							error: function (request, status, error) {
-								LoadSwalBasic('error', 'Notificación', request.responseJSON, 'btn btn-danger', 'Aceptar');
+								licencias_modulos.push(item_licenia);
 							}
+
+							var datos_licencia = {
+								ProductoCodigo: plan_seleccionado.idPlan,
+								ProductoDescripcion: plan_seleccionado.nombrePlan,
+								TerceroTipoId: $('#txtRegistro_Tipo_Id').dxSelectBox("instance").option().value,
+								TerceroIdentificacion: Datos_Registro_Identificacion,
+								TerceroDv: $('#txtRegistro_DV').dxTextBox("instance").option().value,
+								TerceroNombre: Datos_Registro_Razon_Social,
+								TerceroEmail: Datos_Registro_Email,
+								TerceroDireccion: Datos_Registro_Direccion,
+								TerceroTelefono: Datos_Registro_StrTelefono,
+								TerceroTipoPersona: $('#txtRegistro_Tipo_Persona').dxSelectBox("instance").option().value,
+								IP: sessionStorage.getItem("RutaServicios"),
+								LicenciasRegistradas: licencias_modulos,
+							};
+
+							$http({ url: '/Api/Licenciamiento/LicenciaTemporal?nueva_licencia=true', data: datos_licencia, method: 'Post' }).then(function (datos) {
+
+								//Indica que el los datos contenidos en el tab, ya fueron finalizados
+								$("#tab_registro_3").removeClass("bg-light active");
+								$("#tab_registro_3").addClass("bg-success");
+								$("#tab_content_registro_3").removeClass("active");
+								$("#icon_registro_3").removeClass("icon-clipboard6");
+								$("#icon_registro_3").addClass("icon-checkmark4");
+
+								//Activa el siguiente Tab
+								$("#tab_registro_4").removeClass("bg-light");
+								$("#tab_registro_4").addClass("bg-success");
+								$("#icon_registro_4").addClass("icon-checkmark4");
+								$("#tab_content_registro_4").addClass("active");
+								$("#tab_registro_4").click();
+
+								$("#BtnIrAutenticacion").dxButton({
+									icon: "user",
+									text: "Autenticarme",
+									type: "success",
+									onClick: function (e) {
+										window.location.assign('Autenticacion.html');
+									}
+								});
+
+								$('#LblMensajeRegistro').text("Has iniciado el proceso de pago de tu plan, pronto  recibirás un mensaje con la información para comenzar a disfrutar de todos los beneficios de nuestra plataforma.");
+								$("#wait").hide();
+								window.open(response.data, '_blank');
+							});
+
+						}, function (response) {
+							$('#wait').hide();
+							swal.fire({
+								title: 'Notificación', text: response.data, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+							});
 						});
+
 
 					} else {
 						//Indica que el los datos contenidos en el tab, ya fueron finalizados

@@ -395,6 +395,8 @@ namespace HGICtrlUtilidades
 
 					for (int i = 0; i < respuesta_licencia.LicenciasRegistradas.Count; i++)
 					{
+						respuesta_licencia.LicenciasRegistradas[i].NumeroCompanias = 1;
+						respuesta_licencia.LicenciasRegistradas[i].NumeroEmpresas = 1;
 						respuesta_licencia.LicenciasRegistradas[i].Notificacion = new Notificacion();
 					}
 				}

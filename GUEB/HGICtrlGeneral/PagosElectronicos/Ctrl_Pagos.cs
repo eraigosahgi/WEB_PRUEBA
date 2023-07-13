@@ -17,11 +17,11 @@ namespace HGICtrlGeneral.PagosElectronicos
 	{
 
 		#region HGIPay
-		public string IniciarPagoHGIPay(TblPasarelaPagosPI objeto_base, bool completar = false)
+		public string IniciarPagoHGIPay(TblPasarelaPagosPI objeto_base, bool completar = false, bool nueva_licencia = false)
 		{
 			try
 			{
-				
+
 				RegistroHGIPagos RegHGIPagos = new RegistroHGIPagos();
 				RegHGIPagos.country = 343;
 				RegHGIPagos.description = objeto_base.StrDescripcionPago;
@@ -38,8 +38,12 @@ namespace HGICtrlGeneral.PagosElectronicos
 				RegHGIPagos.mobile_phone = objeto_base.StrClienteTelefono;
 				RegHGIPagos.amount = objeto_base.IntValor.ToString();
 				RegHGIPagos.datakey = Cl_InfoConfiguracionServer.ObtenerAppSettings("Datakey_Pagos");
-				RegHGIPagos.url_confirmation = string.Format("{0}/api/HgipayActualizarPago", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
-				//RegHGIPagos.url_response = string.Format("{0}/Views/Pages/PagosElectronicos/ResumenPago.html", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
+
+				if (nueva_licencia)
+					RegHGIPagos.url_confirmation = string.Format("{0}/api/HgipayNuevoCliente", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
+				else
+					RegHGIPagos.url_confirmation = string.Format("{0}/api/HgipayActualizarPago", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
+
 				RegHGIPagos.url_response = "";
 
 				if (string.IsNullOrEmpty(Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_HGIPay")))
@@ -208,12 +212,12 @@ namespace HGICtrlGeneral.PagosElectronicos
 		{
 			try
 			{
-				
+
 				string destinatario_defecto = Cl_InfoConfiguracionServer.ObtenerAppSettings("MailDefectoApp");
 				string url_plataforma = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
 				string MailAdministracion = Cl_InfoConfiguracionServer.ObtenerAppSettings("Email_Administrativo");
 				string EmpresaPagos = Cl_InfoConfiguracionServer.ObtenerAppSettings("EmpresaPagos");
-				string Serial = Cl_InfoConfiguracionServer.ObtenerAppSettings("AplicacionPlataformaServicios"); 
+				string Serial = Cl_InfoConfiguracionServer.ObtenerAppSettings("AplicacionPlataformaServicios");
 
 				/*NOTIFICACIÓN CLIENTE*/
 				string ruta_plantilla_html_cliente = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_notificacion_renovacion_happgi.html");
@@ -227,8 +231,8 @@ namespace HGICtrlGeneral.PagosElectronicos
 					List<DestinatarioEmail> lista_destinatario = new List<DestinatarioEmail>();
 					//if (datos_comprador != null)
 					//{
-					string nombre_cliente = string.Format("{0} {1}", pago.Referencia1, pago.Referencia2);					
-					contenido_html = contenido_html.Replace("{NombreCompletoCliente}", nombre_cliente);					
+					string nombre_cliente = string.Format("{0} {1}", pago.Referencia1, pago.Referencia2);
+					contenido_html = contenido_html.Replace("{NombreCompletoCliente}", nombre_cliente);
 					DestinatarioEmail destinatario = new DestinatarioEmail();
 					destinatario.Email = MailAdministracion;
 					destinatario.Nombre = nombre_cliente;
@@ -240,7 +244,7 @@ namespace HGICtrlGeneral.PagosElectronicos
 					destinatario.Nombre = "happgi";
 					destinatario.Tipo = TipoDestinatario.Desde;
 					lista_destinatario.Add(destinatario);
-					
+
 					//if (documento_ecommerce.GuidDocumento.HasValue)
 					try
 					{
@@ -248,15 +252,15 @@ namespace HGICtrlGeneral.PagosElectronicos
 					}
 					catch (Exception)
 					{
-						
-					}					
+
+					}
 
 					try
 					{
 						contenido_html = contenido_html.Replace("{ClienteIdentificacion}", pago.StrClienteIdentificacion.ToString());
 					}
 					catch (Exception)
-					{						
+					{
 					}
 					try
 					{
@@ -264,7 +268,7 @@ namespace HGICtrlGeneral.PagosElectronicos
 					}
 					catch (Exception)
 					{
-						
+
 					}
 
 					contenido_html = contenido_html.Replace("{NumeroPedido}", pago.TicketId.ToString());
@@ -278,9 +282,9 @@ namespace HGICtrlGeneral.PagosElectronicos
 					}
 					catch (Exception)
 					{
-						
+
 					}
-										
+
 					List<MensajeContenido> list_mensaje_contenido = new List<MensajeContenido>();
 					MensajeContenido contenido_mensaje = new MensajeContenido();
 
@@ -293,8 +297,8 @@ namespace HGICtrlGeneral.PagosElectronicos
 					list_mensaje_contenido.Add(contenido_mensaje);
 
 
-					
-					Cl_MailRest.Enviar(url_plataforma, Serial, EmpresaPagos, list_mensaje_contenido);					
+
+					Cl_MailRest.Enviar(url_plataforma, Serial, EmpresaPagos, list_mensaje_contenido);
 				}
 
 
@@ -308,7 +312,7 @@ namespace HGICtrlGeneral.PagosElectronicos
 				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
 		}
-		
+
 
 		#endregion
 
