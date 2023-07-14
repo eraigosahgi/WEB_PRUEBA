@@ -103,7 +103,7 @@ namespace HGICtrlGeneral.Correos
 		{
 			try
 			{
-                Utilitario.Almacenar("Paso 15", "900802574");
+               
                 string id_aplicacion_cloud = "";
 
 				try
@@ -116,14 +116,14 @@ namespace HGICtrlGeneral.Correos
 					ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EN_SERVIDOR, mensaje_adicional);
 				}
 
-                Utilitario.Almacenar("Paso 16", "900802574");
+               
                 //Valida el correo origen
                 //Valida que el correo no este en la lista de bloqueados
 
                 //Obtener parametros de correo
                 Ctrl_Empresas ctrl_empresas = new Ctrl_Empresas(autenticacion);
 				TblEmpresas datos_empresa = ctrl_empresas.Consultar(codigo_empresa);
-                Utilitario.Almacenar("Paso 17", "900802574");
+               
                 if (datos_empresa == null)
 					throw new ApplicationException("No se encontraron los datos de la empresa.");
 

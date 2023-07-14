@@ -6,6 +6,7 @@ using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Correos;
 using HGICtrlGeneral.Utilitarios;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using Newtonsoft.Json;
@@ -144,7 +145,7 @@ namespace HGICtrlGeneral.Usuarios
             }
         }
 
-      
+
         /// <summary>
         /// Obtiene la información del usuario por código.
         /// </summary>
@@ -378,7 +379,7 @@ namespace HGICtrlGeneral.Usuarios
         {
             try
             {
-                
+
                 TblUsuarios datos_usuario = Consultar(usuario_codigo);
 
                 if (datos_usuario == null)
@@ -390,25 +391,25 @@ namespace HGICtrlGeneral.Usuarios
 
                 datos_usuario.IdSeguridad = Guid.NewGuid();
                 datos_usuario.DatFechaSeguridad = Cl_Fecha.GetFecha();
-                
+
                 TblUsuarios datos_nuevos = Actualizar(datos_usuario);
-                
+
                 Ctrl_Empresas controlador_empresa = new Ctrl_Empresas(autenticacion);
                 TblEmpresas datos_empresa = controlador_empresa.Consultar(datos_usuario.IntEmpresaAd);
-                
+
                 //Si el usuario no tiene correo, entonces se busca el de la ultima empresa logeada, o la empresa en la que se registro el usuario
                 if (string.IsNullOrEmpty(datos_usuario.StrMail))
                 {
 
                     if (datos_empresa == null)
-                    {                
+                    {
                         //Si no consigue ninguna empresa(muy improbable)
                         throw new ApplicationException("Verifique los datos e intente nuevamente.");
                     }
                     else
                     {
                         if (string.IsNullOrEmpty(datos_empresa.StrMail))
-                        {                     
+                        {
                             //Si la empresa tampoco tiene Email.(muy improbable)
                             throw new ApplicationException("No existen correos para poder recuperar esta contraseña.");
                         }
@@ -420,15 +421,15 @@ namespace HGICtrlGeneral.Usuarios
                     }
 
                 }
-                
+
                 string ruta_plantilla_html = string.Format("{0}{1}", Cl_Directorio.ObtenerDirectorioRaiz(), "AppEmails\\plantilla_bienvenida.html");
 
 
-                url_plataforma = string.Format("{0}", url_plataforma);                
+                url_plataforma = string.Format("{0}", url_plataforma);
                 if (!string.IsNullOrWhiteSpace(ruta_plantilla_html))
                 {
-                    FileInfo file = new FileInfo(ruta_plantilla_html);                    
-                    string contenido_html = file.OpenText().ReadToEnd();                    
+                    FileInfo file = new FileInfo(ruta_plantilla_html);
+                    string contenido_html = file.OpenText().ReadToEnd();
                     if (file != null)
                     {
                         contenido_html = contenido_html.Replace("{UsuarioNombre}", datos_empresa.StrEmpresa);
@@ -442,19 +443,45 @@ namespace HGICtrlGeneral.Usuarios
                         DestinatarioEmail destinatario = new DestinatarioEmail();
                         destinatario.Email = datos_nuevos.StrMail;
                         destinatario.Nombre = datos_nuevos.StrNombre;
-                        destinatario.Tipo = TipoDestinatario.Para;                        
-                        lista_destinatario.Add(destinatario);                        
+                        destinatario.Tipo = TipoDestinatario.Para;
+                        lista_destinatario.Add(destinatario);
                         Ctrl_Mail ctrl_mail = new Ctrl_Mail(autenticacion);
-                        ctrl_mail.Enviar(datos_usuario.IntEmpresaAd, empresa_identificacion, asunto_envio, contenido_html, string.Empty, lista_destinatario, null, true, destinatario_defecto);
+
+                        List<Adjunto> Listadjunto = new List<Adjunto>();
+                        Adjunto Padjunto = new Adjunto();
+
+                        try
+                        {
+                            string RutaFisicaPlataforma = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+                            Padjunto.ContenidoB64 = Convert.ToBase64String(Cl_Funciones.ConvertirArchvoByte(string.Format(@"{0}\manuales\Guia_de_Habilitación_Facturador_Electrónico_validación_previa_HGIdocs.pdf", RutaFisicaPlataforma)));
+                            Padjunto.Nombre = "Guia_de_Habilitación_Facturador_Electrónico_validación_previa_HGIdocs.pdf";
+                            Listadjunto.Add(Padjunto);
+
+                            Padjunto = new Adjunto();
+                            Padjunto.ContenidoB64 = Convert.ToBase64String(Cl_Funciones.ConvertirArchvoByte(string.Format(@"{0}\manuales\MANUAL_INGRESO_HAPPGI.pdf", RutaFisicaPlataforma)));
+                            Padjunto.Nombre = "MANUAL_INGRESO_HAPPGI.pdf";
+                            Listadjunto.Add(Padjunto);
+
+                            Padjunto = new Adjunto();
+                            Padjunto.ContenidoB64 = Convert.ToBase64String(Cl_Funciones.ConvertirArchvoByte(string.Format(@"{0}\manuales\Guia_de_Habilitación_Nomina_Electrónica_validación_previa_HGIdocs.pdf", RutaFisicaPlataforma)));
+                            Padjunto.Nombre = "Guia_de_Habilitación_Nomina_Electrónica_validación_previa_HGIdocs.pdf";
+                            Listadjunto.Add(Padjunto);
+                        }
+                        catch (Exception ex)
+                        {
+                            Utilitario.Almacenar(ex.Message, empresa_identificacion);
+                        }
+
+                        ctrl_mail.Enviar(datos_usuario.IntEmpresaAd, empresa_identificacion, asunto_envio, contenido_html, string.Empty, lista_destinatario, Listadjunto, true, destinatario_defecto);
                     }
                 }
                 else
                     throw new ApplicationException("No se encontró una plantilla para el envio del mail.");
 
-                return datos_usuario;            
+                return datos_usuario;
             }
             catch (Exception e)
-            {                
+            {
                 throw e;
             }
         }
