@@ -21,7 +21,6 @@ namespace HGICtrlGeneral.PagosElectronicos
 		{
 			try
 			{
-
 				RegistroHGIPagos RegHGIPagos = new RegistroHGIPagos();
 				RegHGIPagos.country = 343;
 				RegHGIPagos.description = objeto_base.StrDescripcionPago;
@@ -40,11 +39,15 @@ namespace HGICtrlGeneral.PagosElectronicos
 				RegHGIPagos.datakey = Cl_InfoConfiguracionServer.ObtenerAppSettings("Datakey_Pagos");
 
 				if (nueva_licencia)
+				{
 					RegHGIPagos.url_confirmation = string.Format("{0}/api/HgipayNuevoCliente", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
+					RegHGIPagos.url_response = string.Format("{0}/Views/Pages/Login/Registro", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
+				}
 				else
+				{
 					RegHGIPagos.url_confirmation = string.Format("{0}/api/HgipayActualizarPago", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
-
-				RegHGIPagos.url_response = "";
+					RegHGIPagos.url_response = "";
+				}
 
 				if (string.IsNullOrEmpty(Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_HGIPay")))
 				{

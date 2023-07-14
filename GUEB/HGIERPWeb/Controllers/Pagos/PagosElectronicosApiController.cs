@@ -152,7 +152,7 @@ namespace HGIERPWeb.Controllers.Pagos
 											if (respuesta_licencia.InfoServidor == null)
 											{
 												//Crear base de datos
-												
+
 												string nombre_bd = string.Format("HP{0}", respuesta_licencia.TerceroIdentificacion);
 
 												string ruta_rest = string.Format("{0}/Api/CrearClienteNuevo?nombre_db={1}&edicion={2}&enviar_correo=true", respuesta_licencia.IP, nombre_bd, respuesta_licencia.LicenciasRegistradas.FirstOrDefault().EdicionAplicativo);
@@ -261,5 +261,23 @@ namespace HGIERPWeb.Controllers.Pagos
 			}
 		}
 
+
+		[AllowAnonymous]
+		[HttpGet]
+		[Route("api/HgipayConsultarPago")]
+		public HttpResponseMessage HgipayConsultarPago(string payment_identifier)
+		{
+			try
+			{
+				Ctrl_Pagos ctrl = new Ctrl_Pagos();
+				var datos = ctrl.ConsultarEstadoPagoHGIPay(payment_identifier);
+
+				return Request.CreateResponse(HttpStatusCode.OK, datos);
+			}
+			catch (Exception excepcion)
+			{
+				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+			}
+		}
 	}
 }
