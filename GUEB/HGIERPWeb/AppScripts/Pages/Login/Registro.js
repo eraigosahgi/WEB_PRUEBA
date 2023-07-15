@@ -16,7 +16,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 		$("#tab_registro_1").removeClass("bg-light active");
 		$("#tab_registro_1").addClass("bg-success");
 		$("#tab_content_registro_1").removeClass("active");
-		$("#icon_registro_1").removeClass("icon-clipboard6");
+		$("#icon_registro_1").removeClass("icon-pencil");
 		$("#icon_registro_1").addClass("icon-checkmark4");
 
 		$("#tab_registro_2").removeClass("bg-light active");
@@ -28,7 +28,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 		$("#tab_registro_3").removeClass("bg-light active");
 		$("#tab_registro_3").addClass("bg-success");
 		$("#tab_content_registro_3").removeClass("active");
-		$("#icon_registro_3").removeClass("icon-clipboard6");
+		$("#icon_registro_3").removeClass("icon-credit-card");
 		$("#icon_registro_3").addClass("icon-checkmark4");
 
 		//Activa el siguiente Tab
@@ -48,15 +48,52 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 		});
 
 		$http({ url: '/api/HgipayConsultarPago?payment_identifier=' + id_pago, method: 'Get' }).then(function (datos) {
-			if (datos.data.Estado == "0")
+			if (datos.data.Estado == "0") {
 				$('#LblMensajeRegistro').text("Tu pago ha sido APROBADO, muy pronto recibirás un correo electrónico con los datos para comenzar a disfrutar de nuestros beneficios.");
-			else if (datos.data.Estado == "3")
+				$("#BtnIrAutenticacion").show();
+			}
+			else if (datos.data.Estado == "1") {
+				$("#DivEstadoProceso").removeClass("alert-success");
+				$("#DivEstadoProceso").addClass("alert-danger");
 				$('#LblMensajeRegistro').text("Tu pago ha sido RECHAZADO, por favor intenta nuevamente.");
+
+				$("#BtnIrAutenticacion").dxButton({
+					icon: "menu",
+					text: "Registro",
+					type: "default",
+					onClick: function (e) {
+						window.location.assign('Registro.html');
+					}
+				});
+			}
+			else if (datos.data.Estado == "3") {
+				$("#DivEstadoProceso").removeClass("alert-success");
+				$("#DivEstadoProceso").addClass("alert-danger");
+				$('#LblMensajeRegistro').text("Tu pago ha sido FÁLLIDO, por favor intenta nuevamente.");
+
+				$("#BtnIrAutenticacion").dxButton({
+					icon: "menu",
+					text: "Registro",
+					type: "default",
+					onClick: function (e) {
+						window.location.assign('Registro.html');
+					}
+				});
+			}
+			else {
+				$("#DivEstadoProceso").removeClass("alert-success");
+				$("#DivEstadoProceso").addClass("alert-warning");
+				$('#LblMensajeRegistro').text("Tu pago se encuentra en proceso de verificación.");
+				$("#BtnIrAutenticacion").hide();
+			}
 		});
 
-
-
 	} else {
+		CargarFormularios();
+	}
+
+	function CargarFormularios() {
+
 		//FORMULARIO DATOS CLIENTE
 		$("#summary_Registros").dxValidationSummary({ validationGroup: GrupoValidarRegistroGestion });
 
@@ -100,7 +137,6 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 				type: "required",
 				message: "El tipo de identificación es requerido."
 			}]
-
 		});
 
 		$('#txtRegistro_Tipo_Persona').dxSelectBox({
@@ -116,7 +152,6 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 				type: "required",
 				message: "El tipo de persona es requerido."
 			}]
-
 		});
 
 		$("#txtRegistro_Razon_Social").dxTextBox({
@@ -131,7 +166,6 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 				type: "required",
 				message: "El nombre o razón social es requerido."
 			}]
-
 		});
 
 		$("#txtRegistro_Telefono").dxTextBox({
@@ -146,7 +180,6 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 				type: "required",
 				message: "El teléfono es requerido."
 			}]
-
 		});
 
 		$("#txtRegistro_Direccion").dxTextBox({
@@ -161,7 +194,6 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 				type: "required",
 				message: "La dirección es requerida."
 			}]
-
 		});
 
 		$("#txtRegistro_Email").dxTextBox({
@@ -209,7 +241,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 			text: "Cancelar",
 			type: "normal",
 			onClick: function (e) {
-				window.location.assign('Autenticacion.html');
+				window.location.assign("https://www.happgi.com/");
 			}
 		});
 
