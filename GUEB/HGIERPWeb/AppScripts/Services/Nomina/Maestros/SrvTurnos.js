@@ -46,6 +46,17 @@
         });
     }
 
+     //Actualizar registro
+    this.ActualizarHorasEmpleados = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Turnos/ActualizarHorasEmpleados', data: datos, method: 'Put' }).then(function (response) {
+            //DevExpress.ui.notify("Producto Actualizado con exito", 'success', 3000);
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     //Eliminar registro
     this.Eliminar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Turnos/Eliminar?codigo_turno=' + datos, method: 'DELETE' }).then(function (response) {

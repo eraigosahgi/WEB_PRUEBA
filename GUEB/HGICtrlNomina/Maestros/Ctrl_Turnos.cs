@@ -1,4 +1,7 @@
-﻿using HGICtrlUtilidades;
+﻿using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -45,6 +48,33 @@ namespace HGICtrlNomina.Maestros
                          select item).FirstOrDefault();
 
             return datos;
+        }
+
+        /// <summary>
+		/// Consulta Generica por devexpress de filtros y paginacion
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <returns></returns>
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblTurnos, loadOptions);
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
         }
 
         #endregion

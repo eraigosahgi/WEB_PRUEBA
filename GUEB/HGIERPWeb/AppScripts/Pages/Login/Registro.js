@@ -241,7 +241,8 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 			text: "Cancelar",
 			type: "normal",
 			onClick: function (e) {
-				window.location.assign("https://www.happgi.com/");
+				//window.location.assign("https://www.happgi.com/");
+                history.back();
 			}
 		});
 

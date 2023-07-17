@@ -230,7 +230,7 @@ namespace HGIWebApi.ApiControllers.Documentacion
 			try
 			{
 				Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
-				return ctrl_ayuda.Consultar();
+				return ctrl_ayuda.Consultar(false);
 
 			}
 			catch (Exception ex)

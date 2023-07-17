@@ -1,4 +1,5 @@
-﻿using HGICtrlNomina.Maestros;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlNomina.Maestros;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -84,6 +85,44 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
 
         }
 
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Turnos/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Turnos _productoLinea = new Ctrl_Turnos(auth);
+                var resultado = _productoLinea.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Turnos/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Turnos _productoLinea = new Ctrl_Turnos(auth);
+                var resultado = _productoLinea.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
         #region ConsultarPorCodigo
         // GET: api/LineaApi
         [JwtAuthentication]
@@ -150,7 +189,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
                 Ctrl_Turnos _Turnos = new Ctrl_Turnos(auth);
 
                 //Guardamos registro
-                TblTurnos TblTurno = _Turnos .Insertar(TblTurnos);
+                TblTurnos TblTurno = _Turnos.Insertar(TblTurnos);
 
                 //Generamos respuesta de la petición
                 var resultado = new
@@ -236,6 +275,36 @@ namespace HGIWebApi.ApiControllers.Nomina.Maestros
             }
 
         }
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/Turnos/ActualizarHorasEmpleados")]
+        public HttpResponseMessage ActualizarHorasEmpleados(TblTurnos Turnos)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_Empleados ctrl = new Ctrl_Empleados(auth);
+
+                int empleados_actualizados = ctrl.ActualizarHorasTurno(Turnos);
+
+                return Request.CreateResponse(HttpStatusCode.OK, string.Format("Se actualizaron {0} empleados", empleados_actualizados));
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
         #endregion
 
         #region Eliminar

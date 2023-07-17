@@ -447,19 +447,19 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     });
 
     /* Pestaña Laboral */
-    //SrvComboTabla.ObtenerFiltro({
-    //    Titulo: 'Turno',
-    //    Nombre: 'Turno',
-    //    urlapi: 'api/Turnos/Consultar?valida_permiso=false',
-    //    ValidarVacio: true,
-    //    visible: false,
-    //    index: 9,
-    //    LargoCodigo: 3,
-    //    LargoTexto: 9,
-    //    Grupo_Validacion: GrupoValidarEmpleadoGestion,
-    //}).then(function (Datos) {
-    //    $scope.txtEmpleado_Turno = Datos;
-    //});
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Turno',
+        Nombre: 'Turno',
+        urlapi: 'api/Turnos/ConsultarNew?valida_permiso=false',
+        ValidarVacio: true,
+        visible: false,
+        index: 10,        
+        Campo_Codigo: "IntIdTurno",
+        Campo_Descripcion: "StrDescripcion",
+        Grupo_Validacion: GrupoValidarEmpleadoGestion,
+    }).then(function (Datos) {
+        $scope.txtEmpleado_Turno = Datos;
+    });
 
     // Ciudad
     SrvListaGenerica.ObtenerFiltro({
@@ -467,7 +467,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         Nombre: 'Ciudad',
         urlapi: '/api/Ciudades/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
-        index: 10,
+        index: 11,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "StrIdCiudad",
@@ -479,7 +479,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     // Horas diarias
     $("#txtEmpleado_Horas_Diaras").dxNumberBox({
-        tabIndex: 11,
+        tabIndex: 12,
         name: "Horas diarias",
         onValueChanged: function (data) {
             Datos_Empleado_IntHorasDia = data.value;
@@ -498,7 +498,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     // Tipo de salario
     SrvDatosFijos.ConsultarTiposEmpleados().then(function (Datos) {
         $("#txtEmpleado_TipoSalario").dxSelectBox({
-            tabIndex: 12,
+            tabIndex: 13,
             dataSource: Datos,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
@@ -512,7 +512,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     // Contrato actual
     $("#txtEmpleado_ContratoActual").dxNumberBox({
-        tabIndex: 13,
+        tabIndex: 14,
         name: "Contrato actual",
         onValueChanged: function (data) {
             Datos_Empleado_IntContratoActual = data.value;
@@ -522,7 +522,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     // Subtipo de cotizante
     SrvDatosFijos.ConsultarTipoEmpleado().then(function (Datos) {
         $("#txtEmpleado_SubTipoCotizante").dxSelectBox({
-            tabIndex: 14,
+            tabIndex: 15,
             dataSource: Datos,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
@@ -536,7 +536,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     // Salario integral
     $("#txtEmpleado_SalarioIntegral").dxCheckBox({
-        tabIndex: 15,
+        tabIndex: 16,
         value: false,
         text: 'Salario integral',
         onValueChanged: function (data) {
@@ -546,7 +546,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     // Subsidio de transporte
     $("#txtEmpleado_SubsidioTransporte").dxCheckBox({
-        tabIndex: 16,
+        tabIndex: 17,
         value: false,
         text: 'Subsidio de transporte',
         onValueChanged: function (data) {
@@ -556,7 +556,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     // Riesgo AFP
     $("#txtEmpleado_RiesgoAFP").dxCheckBox({
-        tabIndex: 17,
+        tabIndex: 18,
         value: false,
         text: 'Riesgo AFP',
         onValueChanged: function (data) {
@@ -581,7 +581,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         Nombre: 'FormaPago',
         urlapi: '/api/FormasPago/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
-        index: 18,
+        index: 19,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "IntIdFormaPago",
@@ -593,7 +593,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     // Cuenta
     $("#txtEmpleado_Cuenta").dxTextBox({
-        tabIndex: 19,
+        tabIndex: 20,
         name: "Cuenta",
         onValueChanged: function (data) {
             Datos_Empleado_Cuenta = data.value;
@@ -611,7 +611,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     // Tipo de cuenta
     SrvDatosFijos.ConsultarTipoEmpleados().then(function (Datos) {
         $("#txtEmpleado_TipoCuenta").dxSelectBox({
-            tabIndex: 20,
+            tabIndex: 21,
             dataSource: Datos,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
@@ -629,7 +629,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         Nombre: 'EntidadFinanciera',
         urlapi: '/api/EntidadesFinancieras/ConsultarNew?valida_permiso=false',
         ValidarVacio: true,
-        index: 21,
+        index: 22,
         LargoCodigo: 3,
         LargoTexto: 9,
         Campo_Codigo: "StrIdEntidad",
@@ -641,7 +641,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
 
     //Botón guardar
     $("#BtnGuardarEmpleado").dxButton({
-        tabIndex: 22,
+        tabIndex: 23,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -657,7 +657,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
     // Botón Cerrar
     $("#BtnCancelarEmpleado").dxButton({
         icon: "close",
-        tabIndex: 23,
+        tabIndex: 24,
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
@@ -689,7 +689,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 StrMail: Datos_Empleado_Mail,
                 IntEstado: Datos_Empleado_IntEstado,
                 BolSexo: Datos_Empleado_BolSexo,
-                //IntTurno: txt_hgi_Turno,
+                IntTurno: txt_hgi_Turno,
                 StrCiudadLab: txt_hgi_Ciudad,
                 IntHorasDia: Datos_Empleado_IntHorasDia,
                 StrTipoSalario: Datos_Empleado_StrTipoSalario,
@@ -719,7 +719,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     StrMail: data.Datos.StrMail,
                     IntEstado: data.Datos.IntEstado,
                     BolSexo: Datos_Empleado_BolSexo,
-                    //IntTurno: data.Datos.IntTurno,
+                    IntTurno: data.Datos.IntTurno,
                     StrCiudadLab: data.Datos.StrCiudadLab,
                     IntHorasDia: data.Datos.IntHorasDia,
                     StrTipoSalario: data.Datos.StrTipoSalario,
@@ -777,7 +777,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                 StrMail: Datos_Empleado_Mail,
                 IntEstado: Datos_Empleado_IntEstado,
                 BolSexo: Datos_Empleado_BolSexo,
-                //IntTurno: txt_hgi_Turno,
+                IntTurno: txt_hgi_Turno,
                 StrCiudadLab: txt_hgi_Ciudad,
                 IntHorasDia: Datos_Empleado_IntHorasDia,
                 StrTipoSalario: Datos_Empleado_StrTipoSalario,
@@ -807,7 +807,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
                     StrMail: data.Datos.StrMail,
                     IntEstado: data.Datos.IntEstado,
                     BolSexo: data.Datos.BolSexo,
-                    //IntTurno: data.Datos.IntTurno,
+                    IntTurno: data.Datos.IntTurno,
                     StrCiudadLab: data.Datos.StrCiudadLab,
                     IntHorasDia: data.Datos.IntHorasDia,
                     StrTipoSalario: data.Datos.StrTipoSalario,
@@ -916,7 +916,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $("#txtEmpleado_Estado").dxRadioGroup({ value: datos_estado[SeleccionarItem(datos_estado, data.IntEstado)].Codigo });
         $("#txtEmpleado_Sexo").dxRadioGroup({ value: sexo_empleado[SeleccionarItem(sexo_empleado, data.BolSexo)].Codigo });        
         Set_Empleado_TipoId(data.StrTipoId);
-        //Set_Turno((data.IntTurno == 0) ? "0" : data.IntTurno);
+        Set_Turno(data.IntTurno);
         Set_Ciudad(data.StrCiudadLab);
         $("#txtEmpleado_Horas_Diaras").dxNumberBox({ value: data.IntHorasDia });
         $("#txtEmpleado_TipoSalario").dxSelectBox({ value: data.StrTipoSalario });
@@ -949,7 +949,7 @@ app.controller('GestionEmpleadosController', function GestionEmpleadosController
         $("#txtEmpleado_Estado").dxRadioGroup({ value: "" });
         $("#txtEmpleado_Sexo").dxRadioGroup({ value: "" });
         Set_Empleado_TipoId("");
-        //Set_Turno("");
+        Set_Turno("");
         Set_Ciudad("");
         $("#txtEmpleado_Horas_Diaras").dxNumberBox({ value: "" });
         $("#txtEmpleado_TipoSalario").dxSelectBox({ value: "" });

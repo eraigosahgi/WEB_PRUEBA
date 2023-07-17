@@ -194,7 +194,7 @@ app.controller('ConsultaTurnosController', function ConsultaTurnosController($sc
 
                     caption: "Cantidad Horas",
                     dataField: "IntHorasBase",
-                    format: "#,##0.00",
+                    format: "#,##0.00000",
                     dataType: "decimal"
                 }
 
@@ -364,7 +364,7 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         tabIndex: 25301174,
         format: {
             type: "fixedPoint",
-            precision: ptro_gen_valor_decimales
+            precision: 5
         },
         onValueChanged: function (data) {
             Datos_Turnos_IntHorasBase = data.value;
@@ -526,12 +526,21 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
                 //cerrarModal('modal_Turnos');
                 $("#PnlgridTurnos").show();
                 $("#PnlGestionTurnos").hide();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctente.', 'btn btn-success', 'Aceptar');
+                //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctente.', 'btn btn-success', 'Aceptar');
+
+                LoadSwalConfirm('success', 'Actualizar', 'Registro almacenado correctente. ¿Desea actualizar las horas en los empleados que tengan este turno?', 'btn btn-success', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.Actualizarhorasturno, TurnosActualizado);
+
             }, function (response) {
                 $('#txtTurno_Id').focus();
             });
         }
+    }
 
+
+    $rootScope.Actualizarhorasturno = function (turno) {
+        SrvTurnos.ActualizarHorasEmpleados(turno).then(function (data) {
+            LoadSwalBasic('success', 'Notificación', data, 'btn btn-success', 'Aceptar');
+        });
     }
 
 
