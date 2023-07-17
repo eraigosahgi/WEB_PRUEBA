@@ -83,15 +83,16 @@
       <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="FworkHgi, Version=2023.2.1.0, Culture=neutral, processorArchitecture=x86">
+    <Reference Include="FworkHgi, Version=2023.2.1.7, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ERP\Ramas\2023.2\HGInetNomina\bin\Debug\FworkHgi.dll</HintPath>
+      <HintPath>..\Documentacion\Librerias\FworkHgi.dll</HintPath>
     </Reference>
     <Reference Include="HgiCrmPuntos">
       <HintPath>..\Documentacion\Librerias\HgiCrmPuntos.dll</HintPath>
     </Reference>
-    <Reference Include="HGIErp">
-      <HintPath>..\..\..\ERP\Tronco\CodigoERPNuevo\HGIErp\bin\Debug\HGIErp.dll</HintPath>
+    <Reference Include="HGIErp, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Documentacion\Librerias\HGIErp.dll</HintPath>
     </Reference>
     <Reference Include="HGIFe, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
@@ -466,6 +467,7 @@
     <Compile Include="ApiControllers\Nomina\Configuracion\NoLiquidablesApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Movimientos\LiquidacionNomApiController.cs" />
     <Compile Include="ApiControllers\Nomina\NominaE\DocumentosNominaElectronicaApiController.cs" />
+    <Compile Include="ApiControllers\Nomina\Procesos\DispersionFondosController.cs" />
     <Compile Include="ApiControllers\Reportes\ReportesController.cs" />
     <Compile Include="Controllers\HGIServiciosWeb\Ctrl_ValidacionesAplicativo.cs" />
     <Compile Include="ApiControllers\Nomina\Configuracion\CalendarioNomApiController.cs" />
