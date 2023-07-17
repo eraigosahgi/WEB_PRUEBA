@@ -194,7 +194,7 @@ namespace HGIDataMigraciones
 				END
 
 
-				/********** CASO 704594 - Nuevos Campos **********/
+				/********** CASO 704594 - Nuevo Permiso ERP **********/
 				IF  not exists 
 				(SELECT * FROM TblOpciones where IdOpcion = '23500')
 				BEGIN

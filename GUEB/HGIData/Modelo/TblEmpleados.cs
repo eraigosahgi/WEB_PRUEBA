@@ -97,7 +97,7 @@ namespace HGIData.Modelo
         public string StrCodigoBanco { get; set; }
         public short IntPagaTransporte { get; set; }
         public short IntPignoracion { get; set; }
-        public short IntHorasDia { get; set; }
+        public decimal IntHorasDia { get; set; }
         public Nullable<decimal> IntValorHora { get; set; }
         public short IntVacaciones { get; set; }
         public short IntMarcado { get; set; }

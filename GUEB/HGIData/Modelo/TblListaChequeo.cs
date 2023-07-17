@@ -20,8 +20,8 @@ namespace HGIData.Modelo
             this.TblCaracteristicas = new HashSet<TblCaracteristicas>();
         }
     
-        public string StrLinea { get; set; }
         public int IntIdItem { get; set; }
+        public string StrLinea { get; set; }
         public string StrDescripcion { get; set; }
         public System.Guid IdSeguridad { get; set; }
     

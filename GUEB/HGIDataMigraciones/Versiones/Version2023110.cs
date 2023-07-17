@@ -20,8 +20,13 @@ namespace HGIDataMigraciones
 				ALTER TABLE TblBalanzaRegistros
 				DROP CONSTRAINT PK_TblBalanzaRegistros;
 
-				ALTER TABLE TblBalanzaRegistros
-				ADD IntRegistro int NOT NULL IDENTITY(1,1);
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntRegistro' AND TABLE_NAME = 'TblBalanzaRegistros')
+				BEGIN
+					ALTER TABLE TblBalanzaRegistros
+					ADD IntRegistro int NOT NULL IDENTITY(1,1);
+				END
 
 				ALTER TABLE TblBalanzaRegistros
 				ADD CONSTRAINT PK_TblBalanzaRegistros PRIMARY KEY (IntRegistro);
@@ -37,7 +42,7 @@ namespace HGIDataMigraciones
 				ALTER TABLE TblEmpleados
 				ALTER COLUMN IntIndentificacionAlterna smallint NOT NULL;
 				
-				UPDATE TblRegistro SET IntVersionBd = '2023111'				
+				UPDATE TblRegistro SET IntVersionBd = '2023111'			
 				";
 
 			return sql;
@@ -50,7 +55,7 @@ namespace HGIDataMigraciones
 		/// <returns></returns>
 		public static string GetScript_2023112()
 		{
-			string sql = @"		
+			string sql = @"					
 				/********** CASO 701915 **********/
 				IF EXISTS
 				( SELECT sys.objects.name,*
@@ -60,8 +65,13 @@ namespace HGIDataMigraciones
 						Drop statistics TblParametrosContabilidadAdm.IntPorcentaje
 					END;
 
-				ALTER TABLE TblParametrosContabilidadAdm
-				ALTER COLUMN IntPorcentaje numeric(17,6);
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntPorcentaje' AND TABLE_NAME = 'TblParametrosContabilidadAdm')
+				BEGIN
+				  ALTER TABLE TblParametrosContabilidadAdm
+				  ALTER COLUMN IntPorcentaje numeric(17,6);
+				END
 
 				UPDATE TblRegistro SET IntVersionBd = '2023112'				
 				";
@@ -77,9 +87,14 @@ namespace HGIDataMigraciones
 		public static string GetScript_2023116()
 		{
 			string sql = @"
-				/********** CASO 707035 **********/
-				ALTER TABLE TblEmpresas
-				ADD BitAutoGuardarPos bit NOT NULL DEFAULT(-1);
+				/********** CASO 707035 **********/							  
+			   IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'BitAutoGuardarPos' AND TABLE_NAME = 'TblEmpresas')
+				BEGIN
+					ALTER TABLE TblEmpresas
+					ADD BitAutoGuardarPos bit NOT NULL DEFAULT(-1);
+				END
 
 				UPDATE TblRegistro SET IntVersionBd = '2023116'				
 				";
@@ -96,8 +111,13 @@ namespace HGIDataMigraciones
 		{
 			string sql = @"
 				/********** CASO 707035 **********/
-				ALTER TABLE TblTransacciones
-				ADD IntCreaEncabezadoDoc smallint NOT NULL DEFAULT(0);
+				 IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntCreaEncabezadoDoc' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD IntCreaEncabezadoDoc smallint NOT NULL DEFAULT(0);
+				END
 
 				UPDATE TblRegistro SET IntVersionBd = '2023117'				
 				";

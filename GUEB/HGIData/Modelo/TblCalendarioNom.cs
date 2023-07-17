@@ -31,7 +31,7 @@ namespace HGIData.Modelo
         public short IntPeriodo { get; set; }
         public Nullable<System.DateTime> DatFechaInicial { get; set; }
         public Nullable<System.DateTime> DatFechaFinal { get; set; }
-        public Nullable<short> IntHoras { get; set; }
+        public decimal IntHoras { get; set; }
         public Nullable<short> IntMes { get; set; }
         public Nullable<short> IntEvento { get; set; }
         public Nullable<short> IntDias { get; set; }

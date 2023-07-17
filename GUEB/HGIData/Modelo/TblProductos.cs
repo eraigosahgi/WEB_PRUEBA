@@ -129,8 +129,8 @@ namespace HGIData.Modelo
         public int IntAncho { get; set; }
         public int IntAlto { get; set; }
         public int IntLargo { get; set; }
-        public short IntEmbalajeIndividual { get; set; }
         public short IntFormaEmpaque { get; set; }
+        public short IntEmbalajeIndividual { get; set; }
         public decimal IntPorcentajeProduccion { get; set; }
     
         public virtual TblClases TblClases { get; set; }

@@ -39,7 +39,6 @@ namespace HGIData.Modelo
         public string StrCampo19 { get; set; }
         public string StrCampo20 { get; set; }
         public string StrCampo21 { get; set; }
-        public System.Guid IdSeguridad { get; set; }
         public string StrCampo22 { get; set; }
         public string StrCampo23 { get; set; }
         public string StrCampo24 { get; set; }
@@ -49,6 +48,7 @@ namespace HGIData.Modelo
         public string StrCampo28 { get; set; }
         public string StrCampo29 { get; set; }
         public string StrCampo30 { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     
         public virtual TblDocumentos TblDocumentos { get; set; }
     }

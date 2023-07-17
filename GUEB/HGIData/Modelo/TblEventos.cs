@@ -20,8 +20,8 @@ namespace HGIData.Modelo
             this.TblDetalleEventos = new HashSet<TblDetalleEventos>();
         }
     
-        public short IntEmpresa { get; set; }
         public int IntIdEvento { get; set; }
+        public short IntEmpresa { get; set; }
         public string IntTransaccion { get; set; }
         public int IntDocumento { get; set; }
         public Nullable<System.DateTime> DatFecha { get; set; }

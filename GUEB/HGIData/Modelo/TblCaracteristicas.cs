@@ -14,8 +14,8 @@ namespace HGIData.Modelo
     
     public partial class TblCaracteristicas
     {
-        public string StrLinea { get; set; }
         public string StrIdCaracteristica { get; set; }
+        public string StrLinea { get; set; }
         public int IntItem { get; set; }
         public string StrDescripcion { get; set; }
         public int IntCaracteristica { get; set; }
