@@ -218,9 +218,8 @@ namespace HGICtrlNomina.Maestros
             lista_empleado = ConsultarPorTurno(turno.IntIdTurno);
 
             foreach (TblEmpleados item in lista_empleado)
-            {
-                //Se debe quitar la conversion cuando se cambie el tipo de dato
-                item.IntHorasDia = Convert.ToInt16(turno.IntHorasBase.Value);
+            {                
+                item.IntHorasDia = turno.IntHorasBase.Value;
                 Edit(item);
                 empleados_actualizados += 1;
             }
