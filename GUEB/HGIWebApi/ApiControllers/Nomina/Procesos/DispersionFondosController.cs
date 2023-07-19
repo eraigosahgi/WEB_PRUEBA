@@ -25,7 +25,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/DispersionFondos/Consultar")]
-        public HttpResponseMessage Consultar(ObjContularDispersionFondos obj_contular_dispersion_fondos)
+        public HttpResponseMessage Consultar(ObjConsultarDispersionFondos obj_consultar_dispersion_fondos)
         {
             try
             {
@@ -37,12 +37,12 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 
                 obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
                 //Ejecutamos el proceso de generar Consignacion del ERP
-                nomina_erp.GenerarConsignacion(obj_contular_dispersion_fondos.Origen, obj_contular_dispersion_fondos.Banco, obj_contular_dispersion_fondos.Entidad, obj_contular_dispersion_fondos.Tercero, obj_contular_dispersion_fondos.Sucursal, obj_contular_dispersion_fondos.CCosto, obj_contular_dispersion_fondos.SubCCosto, obj_contular_dispersion_fondos.Transaccion, obj_contular_dispersion_fondos.PintForPago, obj_contular_dispersion_fondos.DatFechaI, obj_contular_dispersion_fondos.FechaF, obj_contular_dispersion_fondos.PintDoci, obj_contular_dispersion_fondos.PintDocf, obj_contular_dispersion_fondos.PGeneral, obj_contular_dispersion_fondos.PVacaciones, obj_contular_dispersion_fondos.PRetirados, obj_contular_dispersion_fondos.PStrNomina, obj_contular_dispersion_fondos.PParametro1, obj_variables_globales);
+                nomina_erp.GenerarConsignacion(obj_consultar_dispersion_fondos.Origen, obj_consultar_dispersion_fondos.Banco, obj_consultar_dispersion_fondos.Entidad, obj_consultar_dispersion_fondos.Tercero, obj_consultar_dispersion_fondos.Sucursal, obj_consultar_dispersion_fondos.CCosto, obj_consultar_dispersion_fondos.SubCCosto, obj_consultar_dispersion_fondos.Transaccion, obj_consultar_dispersion_fondos.PintForPago, obj_consultar_dispersion_fondos.DatFechaI, obj_consultar_dispersion_fondos.FechaF, obj_consultar_dispersion_fondos.PintDoci, obj_consultar_dispersion_fondos.PintDocf, obj_consultar_dispersion_fondos.PGeneral, obj_consultar_dispersion_fondos.PVacaciones, obj_consultar_dispersion_fondos.PRetirados, obj_consultar_dispersion_fondos.PStrNomina, obj_consultar_dispersion_fondos.PParametro1, obj_variables_globales);
                 
                 Ctrl_Consignacion ctrl = new Ctrl_Consignacion(autenticacion);
 
                 //Consultamos la tabla de consignacion del usuarios actual
-                var consignacion = ctrl.ConsultarDispersionFondos(obj_contular_dispersion_fondos.Origen);
+                var consignacion = ctrl.ConsultarDispersionFondos(obj_consultar_dispersion_fondos.Origen);
 
                 var Datos = consignacion.Select(fondo => new
                 {
@@ -126,9 +126,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, datos);
             }
-
-
-
         }
 
 
@@ -151,7 +148,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
         /// <summary>
         /// Objeto para la consulta de grid para dispersion de fondos
         /// </summary>
-        public class ObjContularDispersionFondos
+        public class ObjConsultarDispersionFondos
     {
             public byte Origen { get; set; }
             public string Banco { get; set; }
