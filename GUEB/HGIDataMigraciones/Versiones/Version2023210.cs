@@ -879,15 +879,49 @@ namespace HGIDataMigraciones
 
 
 				/********** CASO 722761 - Actualización Campo **********/
-
 				/*Se eliminan restricciones asociadas al campo*/
-				ALTER TABLE TblCalendarioNom DROP CONSTRAINT DF_TblCalendarioNom_IntHoras;
+				BEGIN TRY  
+					ALTER TABLE TblCalendarioNom DROP CONSTRAINT DF_TblCalendarioNom_IntHoras;
+				END TRY  
+				BEGIN CATCH  
+				END CATCH					
 				
+				IF EXISTS(SELECT sys.objects.name,*
+				FROM sys.stats inner join sys.objects on sys.stats.object_id = sys.objects.object_id
+				WHERE sys.stats.name = ('IntHoras') and sys.objects.name='TblCalendarioNom')
+				BEGIN
+					Drop statistics TblCalendarioNom.IntHoras
+				END;
+
 				ALTER TABLE TblCalendarioNom
 				ALTER COLUMN IntHoras numeric(17,5) NOT NULL;
 
 				/*Se añaden restricciones asociadas al campo*/
-				ALTER TABLE TblCalendarioNom ADD  CONSTRAINT DF_TblCalendarioNom_IntHoras  DEFAULT ((0)) FOR IntHoras
+				IF OBJECT_ID('DF_TblCalendarioNom_IntHoras', 'C') IS NULL
+					ALTER TABLE TblCalendarioNom ADD  CONSTRAINT DF_TblCalendarioNom_IntHoras  DEFAULT ((0)) FOR IntHoras
+
+
+				/********** CASO 722761 - Actualización Campo **********/
+				/*Se eliminan restricciones asociadas al campo*/
+				BEGIN TRY  
+					ALTER TABLE TmpTemporal DROP CONSTRAINT DF_TmpTemporal_IntHorasDia;
+				END TRY  
+				BEGIN CATCH  
+				END CATCH
+
+				IF EXISTS(SELECT sys.objects.name,*
+				FROM sys.stats inner join sys.objects on sys.stats.object_id = sys.objects.object_id
+				WHERE sys.stats.name = ('IntHorasDia') and sys.objects.name='TmpTemporal')
+				BEGIN
+					Drop statistics TmpTemporal.IntHorasDia
+				END;
+
+				ALTER TABLE TmpTemporal
+				ALTER COLUMN IntHorasDia numeric(17,5) NULL;
+
+				/*Se añaden restricciones asociadas al campo*/
+				IF OBJECT_ID('DF_TblCalendarioNom_IntHoras', 'C') IS NULL
+					ALTER TABLE TmpTemporal ADD  CONSTRAINT DF_TmpTemporal_IntHorasDia  DEFAULT ((0)) FOR IntHorasDia
 
 				";
 
