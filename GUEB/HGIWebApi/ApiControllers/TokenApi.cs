@@ -109,7 +109,6 @@ namespace HGIWebApi.ApiControllers
 					{
 						throw new ApplicationException("Error al consultar la url de licencia");
 					}
-
 					RegistrarServidor(peticion, url_licencia);
 				}
 
@@ -120,12 +119,13 @@ namespace HGIWebApi.ApiControllers
 				respuesta.ClaveBaseDatos = reporte_bd_clave;
 				respuesta.CodigoLicencia = "1";
 				respuesta.IdentificacionEmpresa = empresa.StrNit;
-				respuesta.Notificacion = new Notificacion(NotificacionCodigo.OK,new Exception(resultado));
+				respuesta.Notificacion = new Notificacion(NotificacionCodigo.OK, new Exception(resultado));
 
 				return Request.CreateResponse(HttpStatusCode.OK, respuesta);
 			}
 			catch (Exception excepcion)
 			{
+				Utilitario.Almacenar(excepcion.Message, empresa.StrEmpresa);
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
 			}
 		}

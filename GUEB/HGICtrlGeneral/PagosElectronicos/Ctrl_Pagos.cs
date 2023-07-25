@@ -211,7 +211,7 @@ namespace HGICtrlGeneral.PagosElectronicos
 		/// Notifica al area encargada sobre el pago realizado desde happgi por renovacion o mejora de plan
 		/// </summary>
 		/// <param name="pago"></param>
-		public void NotificacionCompra(RespuestaHGIPagos pago)
+		public void NotificacionCompra(RespuestaHGIPagos pago, RespuestaLicenciaHappgi licencia = null)
 		{
 			try
 			{
@@ -249,30 +249,43 @@ namespace HGICtrlGeneral.PagosElectronicos
 					lista_destinatario.Add(destinatario);
 
 					//if (documento_ecommerce.GuidDocumento.HasValue)
+					string id_cliente = pago.StrClienteIdentificacion.ToString();
+
+					if (licencia != null)
+					{
+						id_cliente = string.Format("{0} {1}-{2}", licencia.TerceroTipoId, licencia.TerceroIdentificacion, licencia.TerceroDv);
+
+						contenido_html = contenido_html.Replace("{TipoPersonaEmpresa}", string.Format("<label style=\"font-weight: bolder;\">Tipo Persona: </label>{0}<br />", (licencia.TerceroTipoPersona == 0) ? "Natural" : "Jurídica"));
+						contenido_html = contenido_html.Replace("{DireccionEmpresa}", string.Format("<label style=\"font-weight: bolder;\">Dirección: </label>{0}<br />", licencia.TerceroDireccion));
+						contenido_html = contenido_html.Replace("{TelefonoEmpresa}", string.Format("<label style=\"font-weight: bolder;\">Teléfono: </label>{0}<br />", licencia.TerceroTelefono));
+
+						if (licencia.InfoServidor != null)
+							pago.Descripcion = string.Format("{0}<br />Servidor: {1}<br />Base Datos: {2}", pago.Descripcion, licencia.InfoServidor.Servidor, licencia.InfoServidor.BaseDatos);
+					}
+					else
+					{
+						contenido_html = contenido_html.Replace("{TipoPersonaEmpresa}", string.Empty);
+						contenido_html = contenido_html.Replace("{DireccionEmpresa}", string.Empty);
+						contenido_html = contenido_html.Replace("{TelefonoEmpresa}", string.Empty);
+					}
+
+					try
+					{
+						contenido_html = contenido_html.Replace("{ClienteIdentificacion}", id_cliente);
+					}
+					catch (Exception) { }
+
 					try
 					{
 						contenido_html = contenido_html.Replace("{NombreEmpresa}", pago.StrClienteNombre.ToString());
 					}
-					catch (Exception)
-					{
+					catch (Exception) { }
 
-					}
-
-					try
-					{
-						contenido_html = contenido_html.Replace("{ClienteIdentificacion}", pago.StrClienteIdentificacion.ToString());
-					}
-					catch (Exception)
-					{
-					}
 					try
 					{
 						contenido_html = contenido_html.Replace("{ClienteEmail}", pago.StrClienteEmail.ToString());
 					}
-					catch (Exception)
-					{
-
-					}
+					catch (Exception) { }
 
 					contenido_html = contenido_html.Replace("{NumeroPedido}", pago.TicketId.ToString());
 					contenido_html = contenido_html.Replace("{ValorPedido}", Convert.ToDecimal(pago.Valor).ToString("#,##0"));
@@ -298,8 +311,6 @@ namespace HGICtrlGeneral.PagosElectronicos
 					contenido_mensaje.ContenidoHtml = contenido_html;
 
 					list_mensaje_contenido.Add(contenido_mensaje);
-
-
 
 					Cl_MailRest.Enviar(url_plataforma, Serial, EmpresaPagos, list_mensaje_contenido);
 				}

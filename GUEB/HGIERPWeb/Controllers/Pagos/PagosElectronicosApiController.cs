@@ -192,11 +192,7 @@ namespace HGIERPWeb.Controllers.Pagos
 								Cl_ValidacionesLicencia.LicenciaTemporalHappgi(respuesta_licencia, ruta_fisica, true);
 								//Crear archivo json de licencia
 								Utilitario.Almacenar(JsonConvert.SerializeObject(Objeto), Objeto.client);
-
-								if (respuesta_licencia.InfoServidor != null)
-									datos.Descripcion = string.Format("{0}<br />Servidor: {1}<br />Base Datos: {2}", datos.Descripcion, respuesta_licencia.InfoServidor.Servidor, respuesta_licencia.InfoServidor.BaseDatos);
-
-								ctrl.NotificacionCompra(datos);
+								ctrl.NotificacionCompra(datos, respuesta_licencia);
 							}
 
 						}
