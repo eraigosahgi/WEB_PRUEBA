@@ -863,9 +863,8 @@ namespace HGIDataMigraciones
 				CHECK CONSTRAINT CK_HorasDia
 
 
-				/********** CASO 722761 - Nuevo Permiso HAPPGI**********/
-				IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '2530117')
+				/********** CASO 722761 - Nuevo Permiso HAPPGI**********/				
+				IF  not exists (Select * from TblOpciones where IdOpcion = '2530117')
 				BEGIN
 					/*Se Inahiblitan todos los trigger de la tabla*/
 					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
@@ -874,7 +873,37 @@ namespace HGIDataMigraciones
 					VALUES (25,	'2530117', 'Turnos', 'Ppal', -1, 'UAdmonTurno', '253011', 1, 0,	1, 0, 'Turnos',	'icon-calendar', 0, NEWID())
 
 					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
+					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;	
+				END
+				ELSE 
+				BEGIN
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+
+					UPDATE TblOpciones
+					SET StrClaseCss = 'icon-calendar', StrUrl = 'Turnos'
+					WHERE IdOpcion = '2530117'					
+					
+					/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;			
+				END
+
+				/*Valida la existencia del perfil 01 - Administrador*/
+				IF  exists (Select * from TblPerfiles where IdPerfil = '01')
+				BEGIN
+					/*Valida la existencia del permiso 2530117 en el perfil 01*/
+					IF  not exists (Select * from TblOpcXPerfil where Opcion = '2530117' and Perfil = '01')
+					BEGIN
+						/*Se Inahiblitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpcXPerfil DISABLE TRIGGER ALL;
+
+						/*PERMISOS POR PERFIL*/
+						INSERT INTO TblOpcXPerfil (Aplicacion,Opcion,Perfil,Activado,Editar,Ingresar,Eliminar,Anular,Imprimir,Gestion,Servicios,IdSeguridad)
+						VALUES (25,'2530117','01',1,1,1,1,1,1,1,0,NEWID())
+						
+						/*Se habilitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL;	
+					END									
 				END
 
 
