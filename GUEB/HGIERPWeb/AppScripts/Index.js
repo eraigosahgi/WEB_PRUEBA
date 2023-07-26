@@ -1723,7 +1723,13 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
     function FormularioCambioPlan(cambio_plan) {
 
         var datos_plan = JSON.parse(sessionStorage.getItem("PlanActual"));
-        CargarLogoPlan(datos_plan.PlanActual.idPlan);
+        
+        try {
+            CargarLogoPlan(datos_plan.PlanActual.idPlan);
+        } catch (e) {
+
+        }
+        
         $('#LblPlanActual').text("");
 
         if (cambio_plan == 1) {

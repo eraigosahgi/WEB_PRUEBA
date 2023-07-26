@@ -41,7 +41,7 @@ namespace HGICtrlGeneral.PagosElectronicos
 				if (nueva_licencia)
 				{
 					RegHGIPagos.url_confirmation = string.Format("{0}/api/HgipayNuevoCliente", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
-					RegHGIPagos.url_response = string.Format("{0}/Views/Pages/Login/Registro", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
+					RegHGIPagos.url_response = string.Format("{0}/Views/Pages/Login/Registro.html", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
 				}
 				else
 				{
