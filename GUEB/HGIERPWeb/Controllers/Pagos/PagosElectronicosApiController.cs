@@ -177,13 +177,15 @@ namespace HGIERPWeb.Controllers.Pagos
 												catch (Exception ex)
 												{
 													var cod = cliente.CodHttp;
+													Utilitario.Almacenar(ex.Message, Objeto.client);
 													throw new ApplicationException(ex.Message, ex.InnerException);
 												}
 											}
 										}
 									}
-									catch (Exception)
+									catch (Exception exception)
 									{
+										Utilitario.Almacenar(exception.Message, Objeto.client);
 									}
 								}
 							}
@@ -207,12 +209,16 @@ namespace HGIERPWeb.Controllers.Pagos
 					}
 
 				}
-				catch (Exception exception) { }
+				catch (Exception exception)
+				{
+					Utilitario.Almacenar(exception.Message, Objeto.client);
+				}
 
 				return Ok();
 			}
 			catch (Exception excepcion)
 			{
+				Utilitario.Almacenar(excepcion.Message, Objeto.client);
 				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
 			}
 		}
