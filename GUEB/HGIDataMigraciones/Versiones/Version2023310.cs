@@ -244,7 +244,27 @@ namespace HGIDataMigraciones
 				BEGIN
 					ALTER TABLE TblTransacciones
 					ADD IntIngresoTicket smallint NOT NULL default(0);
-				END	
+				END
+
+
+				/********** CASO 725070 - Nuevos Campos **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntProductoExcluido' AND TABLE_NAME = 'TblProductos')
+				BEGIN
+					ALTER TABLE TblProductos
+					ADD IntProductoExcluido smallint NOT NULL default(0);
+				END
+
+
+				/********** CASO 715272 - Nuevos Campos **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntRegimenEspPlanU' AND TABLE_NAME = 'TblEmpresas')
+				BEGIN
+					ALTER TABLE TblEmpresas
+					ADD IntRegimenEspPlanU smallint NOT NULL default(0);
+				END		
 				";
 
 			return sql;
