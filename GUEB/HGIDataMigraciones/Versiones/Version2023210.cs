@@ -922,6 +922,17 @@ namespace HGIDataMigraciones
 					Drop statistics TblCalendarioNom.IntHoras
 				END;
 
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblCalendarioNom DISABLE TRIGGER ALL;
+
+				/*Se actualiza valor de columna*/
+				UPDATE TblCalendarioNom
+				SET IntHoras = 0
+				WHERE IntHoras = NULL;
+
+				/*Se habilitan todos los trigger de la tabla*/
+				ALTER TABLE TblCalendarioNom ENABLE TRIGGER ALL;
+
 				ALTER TABLE TblCalendarioNom
 				ALTER COLUMN IntHoras numeric(17,5) NOT NULL;
 
