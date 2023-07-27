@@ -20,10 +20,15 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
     {
         private string CodigoOpcion = CodigosPermisos.LiquidarPeriodoNom;
 
-        #region Varios
-        //Get Api: LiquidarPeriodo
+        #region Dispersión de Fondo
+        #region Consultar
+        /// <summary>
+        /// Método para consultar la dispersión de fondos (consignaciones electrónicas).
+        /// </summary>
+        /// <param name="obj_consultar_dispersion_fondos"></param>
+        /// <returns></returns>
         [JwtAuthentication]
-        [HttpGet]
+        [HttpPost]
         [Route("api/DispersionFondos/Consultar")]
         public HttpResponseMessage Consultar(ObjConsultarDispersionFondos obj_consultar_dispersion_fondos)
         {
@@ -66,7 +71,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 
                 //Proceso de liquidar periodo
                 return Request.CreateResponse(HttpStatusCode.OK, Datos);
-
             }
             catch (ExcepcionHgi e)
             {
@@ -83,14 +87,296 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 
         }
 
+        /// <summary>
+        /// Método para consultar la dispersión de fondos (consignaciones electrónicas) por código.
+        /// </summary>
+        /// <param name="IntIdPago">Código del pago a consultar.</param>
+        /// <returns></returns>
+        /// <author>Walter Rodriguez Castro</author>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DispersionFondos/ConsultarPorCodigo")]
+        public HttpResponseMessage ConsultarPorCodigo(int IntIdPago)
+        {
+            try
+            {
+                if (String.IsNullOrEmpty(IntIdPago.ToString()))
+                {
+                    throw new ApplicationException("No se recibió el ID del pago a actualizar.");
+                }
+
+                // Validar permisos
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_Consignacion _pago = new Ctrl_Consignacion(auth);
+                //List<TblConsignacion> pagoDispersionFondo = _pago.ConsultarDispersionFondoCodigo(IntIdPago);
+                TblConsignacion pago = _pago.ConsultarDispersionFondoCodigo(IntIdPago);
+
+                ////Consultamos la tabla de consignacion del usuarios actual
+                //var pagoDispersionFondo = _pago.ConsultarDispersionFondoCodigo(IntIdPago);
+
+                object resultado;
+
+                //Datos respuesta con permisos
+                resultado = new
+                {
+                    pago.IdSeguridad,
+                    pago.IntId,
+                    pago.StrUsuario,
+                    pago.StrTercero,
+                    pago.StrNombre,
+                    pago.StrEntidad,
+                    pago.IntTipoCuenta,
+                    pago.StrCuenta,
+                    pago.IntValor,
+                    pago.StrDocumento,
+                    pago.StrObservaciones,
+                    pago.StrTransaccion,
+                    pago.IntDocumento,
+                    pago.IntEmpresa,
+                    pago.IntOrigen,
+                    pago.StrArchivo,
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
         // "UTPagos" Origen =1
         // "UPagosElectronicos" Origen=2
         #endregion
 
+        #region Insertar
+        /// <summary>
+        /// Método para agregar pagos a la dispersión de fondos (consignaciones electrónicas).
+        /// </summary>
+        /// <param name="objPagoNuevo"></param>
+        /// <returns></returns>
+        /// <author>Walter Rodriguez Castro</author>
         [JwtAuthentication]
         [HttpPost]
-        [Route("api/DispersionFondos/GeneraPlano")]
-        public HttpResponseMessage GeneraPlano(ObjGeneraPlano obj_generar_plano)
+        [Route("api/DispersionFondos/Insertar")]
+        public HttpResponseMessage Insertar(TblConsignacion objPagoNuevo)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Insertar, User);
+
+                Ctrl_Consignacion _pagoDispersionFondo = new Ctrl_Consignacion(auth);
+
+                // Agregar usuario al objeto
+                objPagoNuevo.StrUsuario = auth.App_Usuario;
+
+                // Guardar registro
+                TblConsignacion pagoAgregado = _pagoDispersionFondo.Insertar(objPagoNuevo);
+
+                // Generamos respuesta petición
+                var resultado = new
+                {
+                    pagoAgregado.IntId,
+                    pagoAgregado.IntOrigen,
+                    pagoAgregado.IntDocumento,
+                    pagoAgregado.StrDocumento,
+                    pagoAgregado.StrUsuario,
+                    pagoAgregado.StrTercero,
+                    pagoAgregado.StrNombre,
+                    pagoAgregado.StrEntidad,
+                    pagoAgregado.IntTipoCuenta,
+                    pagoAgregado.StrCuenta,
+                    pagoAgregado.IntValor,
+                    pagoAgregado.StrObservaciones,
+                    pagoAgregado.StrArchivo,
+                    pagoAgregado.IdSeguridad,
+                };
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+
+        #region Actualizar
+        /// <summary>
+        /// Método para actualizar pagos (consignaciones electrónicas) por medio del código.
+        /// </summary>
+        /// <param name="intIdPago">Código del pago a actualizar.</param>
+        /// <param name="objPago">Objeto con los datos con los que se actualizará el pago.</param>
+        /// <returns>objeto</returns>
+        /// <author>Walter Rodriguez Castro</author>
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/DispersionFondos/Actualizar")]
+        public HttpResponseMessage Actualizar(TblConsignacion TblConsignacion, int intIdPago)
+        {
+            try
+            {
+                // Validar permisos
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                // Instanciar objeto consignación
+                Ctrl_Consignacion _TblConsignacionPagos = new Ctrl_Consignacion(auth);
+
+                // Invocar función para actualizar el pago
+                TblConsignacion pago = _TblConsignacionPagos.Actualizar(TblConsignacion, intIdPago);
+
+                // Armar objeto respuesta
+                var resultado = new
+                {
+                    pago.IdSeguridad,
+                    pago.IntId,
+                    pago.StrUsuario,
+                    pago.StrTercero,
+                    pago.StrNombre,
+                    pago.StrEntidad,
+                    pago.IntTipoCuenta,
+                    pago.StrCuenta,
+                    pago.IntValor,
+                    pago.StrDocumento,
+                    pago.StrObservaciones,
+                    pago.StrTransaccion,
+                    pago.IntDocumento,
+                    pago.IntEmpresa,
+                    pago.IntOrigen,
+                    pago.StrArchivo,
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+
+        #region Eliminar
+        /// <summary>
+        /// Método para eliminar pagos de la dispersión de fondos (consignaciones electrónicas).
+        /// </summary>
+        /// <param name="intIdPago">Código del pago a eliminar.</param>
+        /// <returns></returns>
+        /// <author>Walter Rodriguez Castro</author>
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/DispersionFondos/Eliminar")]
+        public HttpResponseMessage Eliminar(int intIdPago)
+        {
+            try
+            {
+                // Validar permisos
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+                // Instanciar objeto consignación
+                Ctrl_Consignacion _TblConsignacionPagos = new Ctrl_Consignacion(auth);
+
+                // Consultar pago
+                TblConsignacion pago = _TblConsignacionPagos.ConsultarDispersionFondoCodigo(intIdPago);
+
+                // Eliminar pago
+                pago = _TblConsignacionPagos.Eliminar(pago);
+
+                // Armar objeto respuesta
+                var resultado = new
+                {
+                    pago.IdSeguridad,
+                    pago.IntId,
+                    pago.StrUsuario,
+                    pago.StrTercero,
+                    pago.StrNombre,
+                    pago.StrEntidad,
+                    pago.IntTipoCuenta,
+                    pago.StrCuenta,
+                    pago.IntValor,
+                    pago.StrDocumento,
+                    pago.StrObservaciones,
+                    pago.StrTransaccion,
+                    pago.IntDocumento,
+                    pago.IntEmpresa,
+                    pago.IntOrigen,
+                    pago.StrArchivo,
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+
+        /// <summary>
+        /// Objeto para la consulta de grid para dispersion de fondos
+        /// </summary>
+        public class ObjConsultarDispersionFondos
+        {
+            public byte Origen { get; set; }
+            public string Banco { get; set; }
+            public string Entidad { get; set; }
+            public string Tercero { get; set; }
+            public string Sucursal { get; set; }
+            public string CCosto { get; set; }
+            public string SubCCosto { get; set; }
+            public string Transaccion { get; set; }
+            public byte PintForPago { get; set; }
+            public DateTime DatFechaI { get; set; }
+            public DateTime FechaF { get; set; }
+            public long PintDoci { get; set; }
+            public long PintDocf { get; set; }
+            public byte PGeneral { get; set; }
+            public byte PVacaciones { get; set; }
+            public byte PRetirados { get; set; }
+            public string PStrNomina { get; set; }
+            public string PParametro1 { get; set; }
+        }
+        #endregion
+
+
+        #region Archivo Plano
+
+        #region Generar Plano
+        /// <summary>
+        /// Método para generar archivo plano para la Dispersión de Fondo
+        /// </summary>
+        /// <param name="obj_generar_plano"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/DispersionFondos/GenerarArchivoPlano")]
+        public HttpResponseMessage GeneraArchivoPlano(ObjArchivoPlano obj_generar_plano)
         {
             try
             {
@@ -127,12 +413,12 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, datos);
             }
         }
-
+        #endregion
 
         /// <summary>
-        /// Objeto generar el plano
+        /// Objeto de datos para el archivo plano
         /// </summary>        
-        public class ObjGeneraPlano
+        public class ObjArchivoPlano
         {
             public string Banco { get; set; }
             public byte POrigen { get; set; }
@@ -144,32 +430,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
             public DateTime PFechaApl { get; set; }           
         }
 
-
-        /// <summary>
-        /// Objeto para la consulta de grid para dispersion de fondos
-        /// </summary>
-        public class ObjConsultarDispersionFondos
-    {
-            public byte Origen { get; set; }
-            public string Banco { get; set; }
-            public string Entidad { get; set; }
-            public string Tercero { get; set; }
-            public string Sucursal { get; set; }
-            public string CCosto { get; set; }
-            public string SubCCosto { get; set; }
-            public string Transaccion { get; set; }
-            public byte PintForPago { get; set; }
-            public DateTime DatFechaI { get; set; }
-            public DateTime FechaF { get; set; }
-            public long PintDoci { get; set; }
-            public long PintDocf { get; set; }
-            public byte PGeneral { get; set; }
-            public byte PVacaciones { get; set; }
-            public byte PRetirados { get; set; }
-            public string PStrNomina { get; set; }
-            public string PParametro1 { get; set; }
-        }
-
-
+        #endregion        
     }
 }

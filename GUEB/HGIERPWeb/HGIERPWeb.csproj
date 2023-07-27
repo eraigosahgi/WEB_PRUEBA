@@ -278,6 +278,7 @@
     <Content Include="AppScripts\Pages\Login\Autenticacion.js" />
     <Content Include="AppScripts\Pages\Login\Registro.js" />
     <Content Include="AppScripts\Pages\Login\RestablecerClave.js" />
+    <Content Include="AppScripts\Pages\Suscripcion\Planes.js" />
     <Content Include="AppScripts\Pages\Nomina\Configuracion\CalendarioNom.js" />
     <Content Include="AppScripts\Pages\Nomina\Configuracion\ConceptosNom.js" />
     <Content Include="AppScripts\Pages\Nomina\Herramientas\Administracion\ParametrosAno.js" />
@@ -399,6 +400,7 @@
     <Content Include="AppScripts\Services\Nomina\NominaE\SrvDocumentosNominaElectronica.js" />
     <Content Include="AppScripts\Services\Nomina\Novedades\SrvNovedades.js" />
     <Content Include="AppScripts\Services\Nomina\Procesos\SrvLiquidarPeriodo.js" />
+    <Content Include="AppScripts\Services\Nomina\Utilitarios\SrvDispersionFondos.js" />
     <Content Include="AppScripts\Services\Registro\SrvLicenciamiento.js" />
     <Content Include="assets\css\app-material.min.css" />
     <Content Include="assets\css\bootstrap-material.min.css" />
@@ -3448,6 +3450,7 @@
     <Content Include="Views\Pages\Login\Autenticacion.html" />
     <Content Include="Views\Pages\Login\Registro.html" />
     <Content Include="Views\Pages\Login\RestablecerClave.html" />
+    <Content Include="Views\Pages\Suscripcion\Planes.html" />
     <Content Include="Views\Pages\Nomina\Configuracion\CalendarioNomConsulta.html" />
     <Content Include="Views\Pages\Nomina\Configuracion\CalendarioNomGestion.html" />
     <Content Include="Views\Pages\Nomina\Configuracion\ConceptosNomConsulta.html" />
@@ -3590,7 +3593,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53338/</IISUrl>
+          <IISUrl>http://localhost:53330/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
