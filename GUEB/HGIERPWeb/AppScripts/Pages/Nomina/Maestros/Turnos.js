@@ -178,19 +178,21 @@ app.controller('ConsultaTurnosController', function ConsultaTurnosController($sc
                     dataField: "StrDescripcion",
                     dataType: "string",
                     width: "50%",
-                }, {
+                },
+                //{
 
-                    caption: "Hora Inicial",
-                    dataField: "IntHoraI",
-                    dataType: "string",
+                //    caption: "Hora Inicial",
+                //    dataField: "IntHoraI",
+                //    dataType: "string",
 
 
-                }, {
+                //}, {
 
-                    caption: "Hora Final",
-                    dataField: "IntHoraF",
-                    dataType: "string",
-                }, {
+                //    caption: "Hora Final",
+                //    dataField: "IntHoraF",
+                //    dataType: "string",
+                //},
+                {
 
                     caption: "Cantidad Horas",
                     dataField: "IntHorasBase",
@@ -331,12 +333,12 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         onValueChanged: function (data) {
             Datos_Turnos_IntHoraI = data.value;
         }
-    }).dxValidator({
-        validationGroup: ValidarGestionTurnos,
-        validationRules: [{
-            type: "required",
-            message: "Debe indicar la hora inicial"
-        }]
+    //}).dxValidator({
+    //    validationGroup: ValidarGestionTurnos,
+    //    validationRules: [{
+    //        type: "required",
+    //        message: "Debe indicar la hora inicial"
+    //    }]
     });
 
 
@@ -351,12 +353,13 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         onValueChanged: function (data) {
             Datos_Turnos_IntHoraF = data.value;
         }
-    }).dxValidator({
-        validationGroup: ValidarGestionTurnos,
-        validationRules: [{
-            type: "required",
-            message: "Debe indicar la hora final"
-        }]
+    //})
+    //.dxValidator({
+    //    validationGroup: ValidarGestionTurnos,
+    //    validationRules: [{
+    //        type: "required",
+    //        message: "Debe indicar la hora final"
+    //    }]
     });
 
 
@@ -369,12 +372,12 @@ app.controller('GestionTurnosController', function GestionTurnosController($scop
         onValueChanged: function (data) {
             Datos_Turnos_IntHorasBase = data.value;
         }
-    }).dxValidator({
-        validationGroup: ValidarGestionTurnos,
-        validationRules: [{
-            type: "required",
-            message: "Debe indicar la hora base"
-        }]
+    //}).dxValidator({
+    //    validationGroup: ValidarGestionTurnos,
+    //    validationRules: [{
+    //        type: "required",
+    //        message: "Debe indicar la hora base"
+    //    }]
     });
 
 

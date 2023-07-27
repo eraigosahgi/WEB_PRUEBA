@@ -42,7 +42,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 
                 obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
                 //Ejecutamos el proceso de generar Consignacion del ERP
-                nomina_erp.GenerarConsignacion(obj_consultar_dispersion_fondos.Origen, obj_consultar_dispersion_fondos.Banco, obj_consultar_dispersion_fondos.Entidad, obj_consultar_dispersion_fondos.Tercero, obj_consultar_dispersion_fondos.Sucursal, obj_consultar_dispersion_fondos.CCosto, obj_consultar_dispersion_fondos.SubCCosto, obj_consultar_dispersion_fondos.Transaccion, obj_consultar_dispersion_fondos.PintForPago, obj_consultar_dispersion_fondos.DatFechaI, obj_consultar_dispersion_fondos.FechaF, obj_consultar_dispersion_fondos.PintDoci, obj_consultar_dispersion_fondos.PintDocf, obj_consultar_dispersion_fondos.PGeneral, obj_consultar_dispersion_fondos.PVacaciones, obj_consultar_dispersion_fondos.PRetirados, obj_consultar_dispersion_fondos.PStrNomina, obj_consultar_dispersion_fondos.PParametro1, obj_variables_globales);
+               nomina_erp.GenerarConsignacion(obj_consultar_dispersion_fondos.Origen, obj_consultar_dispersion_fondos.Banco, obj_consultar_dispersion_fondos.Entidad, obj_consultar_dispersion_fondos.Tercero, obj_consultar_dispersion_fondos.Sucursal, obj_consultar_dispersion_fondos.CCosto, obj_consultar_dispersion_fondos.SubCCosto, obj_consultar_dispersion_fondos.Transaccion, obj_consultar_dispersion_fondos.PintForPago, obj_consultar_dispersion_fondos.DatFechaI, obj_consultar_dispersion_fondos.FechaF, obj_consultar_dispersion_fondos.PintDoci, obj_consultar_dispersion_fondos.PintDocf, obj_consultar_dispersion_fondos.PGeneral, obj_consultar_dispersion_fondos.PVacaciones, obj_consultar_dispersion_fondos.PRetirados, obj_consultar_dispersion_fondos.PStrNomina, obj_consultar_dispersion_fondos.PParametro1, obj_variables_globales);
                 
                 Ctrl_Consignacion ctrl = new Ctrl_Consignacion(autenticacion);
 
@@ -389,10 +389,10 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
                 obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
                 ///Ruta del archivo debe ser en el servidor
-                ///obj_generar_plano.PArchivo
+                obj_generar_plano.PArchivo = @"D:\DESAROLLO\jflores\Happgi\TroncoMigracionesDemo\HGIWebApi\dms\jflores.txt";
                 
                 //Ejecutamos el proceso de generar Consignacion del ERP
-                nomina_erp.GeneraPlano(obj_generar_plano.Banco, obj_generar_plano.POrigen, obj_generar_plano.PBanco, obj_generar_plano.PbolMatricula, obj_generar_plano.PEditar, obj_generar_plano.PArchivo, obj_generar_plano.PFechaElab, obj_generar_plano.PFechaApl, obj_variables_globales);
+                nomina_erp.GeneraPlano(obj_generar_plano.Banco, obj_generar_plano.POrigen, obj_generar_plano.Banco, obj_generar_plano.PbolMatricula, obj_generar_plano.PEditar, obj_generar_plano.PArchivo, obj_generar_plano.PFechaElab, obj_generar_plano.PFechaApl, obj_variables_globales);
                
                 //al terminar de crear el archivo, debe retornar la url del archivo
 
