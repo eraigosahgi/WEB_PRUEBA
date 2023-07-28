@@ -52,21 +52,21 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
                 var Datos = consignacion.Select(fondo => new
                 {
                     fondo.IdSeguridad,
+                    fondo.IntId,
+                    fondo.StrUsuario,
+                    fondo.StrTercero,
+                    fondo.StrNombre,
+                    fondo.StrEntidad,
+                    fondo.IntTipoCuenta,
+                    fondo.StrCuenta,
+                    fondo.IntValor,
+                    fondo.StrDocumento,
+                    fondo.StrObservaciones,
+                    fondo.StrTransaccion,
                     fondo.IntDocumento,
                     fondo.IntEmpresa,
-                    fondo.IntId,
                     fondo.IntOrigen,
-                    fondo.IntTipoCuenta,
-                    fondo.IntValor,
                     fondo.StrArchivo,
-                    fondo.StrCuenta,
-                    fondo.StrDocumento,
-                    fondo.StrEntidad,
-                    fondo.StrNombre,
-                    fondo.StrObservaciones,
-                    fondo.StrTercero,
-                    fondo.StrTransaccion,
-                    fondo.StrUsuario,
                 });
 
                 //Proceso de liquidar periodo
@@ -178,6 +178,9 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
                 // Agregar usuario al objeto
                 objPagoNuevo.StrUsuario = auth.App_Usuario;
 
+                // Agregar empresa al objeto
+                objPagoNuevo.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
+
                 // Guardar registro
                 TblConsignacion pagoAgregado = _pagoDispersionFondo.Insertar(objPagoNuevo);
 
@@ -185,9 +188,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
                 var resultado = new
                 {
                     pagoAgregado.IntId,
-                    pagoAgregado.IntOrigen,
-                    pagoAgregado.IntDocumento,
-                    pagoAgregado.StrDocumento,
                     pagoAgregado.StrUsuario,
                     pagoAgregado.StrTercero,
                     pagoAgregado.StrNombre,
@@ -195,7 +195,12 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
                     pagoAgregado.IntTipoCuenta,
                     pagoAgregado.StrCuenta,
                     pagoAgregado.IntValor,
+                    pagoAgregado.StrDocumento,
                     pagoAgregado.StrObservaciones,
+                    pagoAgregado.StrTransaccion,
+                    pagoAgregado.IntDocumento,
+                    pagoAgregado.IntEmpresa,                
+                    pagoAgregado.IntOrigen,
                     pagoAgregado.StrArchivo,
                     pagoAgregado.IdSeguridad,
                 };
@@ -364,7 +369,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
         }
         #endregion
 
-
         #region Archivo Plano
 
         #region Generar Plano
@@ -389,8 +393,9 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
                 obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
                 ///Ruta del archivo debe ser en el servidor
-                obj_generar_plano.PArchivo = @"D:\DESAROLLO\jflores\Happgi\TroncoMigracionesDemo\HGIWebApi\dms\jflores.txt";
-                
+                //obj_generar_plano.PArchivo = @"D:\DESAROLLO\jflores\Happgi\TroncoMigracionesDemo\HGIWebApi\dms\jflores.txt";
+                obj_generar_plano.PArchivo = @"E:\Desarrollo\wrodriguez\Proyectos\Happgi\DispersionFondo\1017196215_wrodriguez.txt";
+
                 //Ejecutamos el proceso de generar Consignacion del ERP
                 nomina_erp.GeneraPlano(obj_generar_plano.Banco, obj_generar_plano.POrigen, obj_generar_plano.Banco, obj_generar_plano.PbolMatricula, obj_generar_plano.PEditar, obj_generar_plano.PArchivo, obj_generar_plano.PFechaElab, obj_generar_plano.PFechaApl, obj_variables_globales);
                

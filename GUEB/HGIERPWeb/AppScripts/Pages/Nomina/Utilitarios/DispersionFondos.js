@@ -173,7 +173,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
         showColumnLines: true,
         showBorders: true,
         focusedRowEnabled: true,
-        keyExpr: "IntId",
+        //keyExpr: "IntId",
         noDataText: "Sin consignaciones electrónicas",
         keyboardNavigation: {
             enterKeyAction: 'startEdit',
@@ -287,16 +287,22 @@ app.controller('DispersionFondosController', function DispersionFondosController
 			//    },
 			//    cssClass: "centrarTextoVerticalmente"
 			//},
-            //{
-            //    dataField: "StrUsuario",
-            //    caption: "Usuario",
-            //    dataType: "string",
-            //    visible: false,
-            //    //disabled: false,
-            //    cssClass: "centrarTextoVerticalmente"
-            //},
             {
-    	        dataField: "StrTercero",
+                dataField: "IntId",
+                caption: "ID",
+                dataType: "int",
+                visible: false,
+                cssClass: "centrarTextoVerticalmente"
+            },
+            {
+                dataField: "StrUsuario",
+                caption: "Usuario",
+                dataType: "string",
+                visible: false,
+                cssClass: "centrarTextoVerticalmente"
+            },
+            {
+                dataField: "StrTercero",
     	        caption: "Tercero",
     	        dataType: "string",
     	        cssClass: "centrarTextoVerticalmente"
@@ -354,19 +360,22 @@ app.controller('DispersionFondosController', function DispersionFondosController
             {
                 dataField: "IntValor",
                 caption: "Valor",
-                format: { 
-                    style: "currency",
-                    currency: "COP",
-                },
+                dataType: "number",
+                format: "#,##0.00",
+                //format: { 
+                //    style: "currency",
+                //    currency: "COP",
+                //},
                 editorOptions: {
                     format: "#,##0.00",
                 },
                 cssClass: "centrarTextoVerticalmente"
             },
             {
-                dataField: "IntDocumento",
+                dataField: "StrDocumento",
                 caption: "Documento",
                 dataType: "string",
+                //visible: false,
                 cssClass: "centrarTextoVerticalmente"
             },
             {
@@ -375,6 +384,41 @@ app.controller('DispersionFondosController', function DispersionFondosController
                 dataType: "string",
                 cssClass: "centrarTextoVerticalmente"
             },
+            {
+                dataField: "StrTransaccion",
+                caption: "Transacción",
+                dataType: "string",
+                visible: false,
+                cssClass: "centrarTextoVerticalmente"
+            },
+            {
+                dataField: "IntDocumento",
+                caption: "Documento",
+                dataType: "int",
+                visible: false,
+                cssClass: "centrarTextoVerticalmente"
+            },
+            {
+                dataField: "IdSeguridad",
+                caption: "ID Seguridad",
+                dataType: "int",
+                visible: false,
+                cssClass: "centrarTextoVerticalmente"
+            },
+            {
+                dataField: "IntEmpresa",
+                caption: "Empresa",
+                dataType: "int",
+                visible: false,
+                cssClass: "centrarTextoVerticalmente"
+            },
+            {
+                dataField: "IntOrigen",
+                caption: "Origen",
+                dataType: "int",
+                visible: false,
+                cssClass: "centrarTextoVerticalmente"
+            },                       
             {
                 dataField: "StrArchivo",
                 caption: "Archivo",
@@ -388,6 +432,10 @@ app.controller('DispersionFondosController', function DispersionFondosController
                 {
                     column: 'StrCuenta',
                     summaryType: 'count',
+                    alignment: 'right',
+                    customizeText(data) {
+                        return `${data.value}`;
+                    },
                 },
                 {
                     column: 'IntValor',
@@ -395,7 +443,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
                     //valueFormat: 'currency',
                     //displayFormat: "Total: {0}",
                     customizeText(data) {
-                        return `Total: ${ new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(data.value) }`;
+                        return `${ new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' }).format(data.value) }`;
                     },
                 }
             ],
@@ -404,40 +452,43 @@ app.controller('DispersionFondosController', function DispersionFondosController
         onRowInserting: function (e) {
             // Objeto con datos registro a insertar
             objPagoNuevo = {
-                'IntOrigen': 2,
-                //'StrUsuario': e.data.StrUsuario,
+                //'IntId': e.data.IntId,
+                'StrUsuario': e.data.StrUsuario,
                 "StrTercero": e.data.StrTercero,
                 "StrNombre": e.data.StrNombre,
                 "StrEntidad": e.data.StrEntidad,
                 "IntTipoCuenta": e.data.IntTipoCuenta,
                 "StrCuenta": e.data.StrCuenta,
                 "IntValor": e.data.IntValor,
-                "IntDocumento": e.data.IntDocumento,
+                "StrDocumento": e.data.StrDocumento,
                 "StrObservaciones": e.data.StrObservaciones,
+                "StrTransaccion": e.data.StrTransaccion,                
+                "IntDocumento": e.data.IntDocumento,
+                "IntEmpresa": e.data.IntEmpresa,
+                'IntOrigen': 2,                 
                 "StrArchivo": e.data.StrArchivo,
             }
             console.log('objDatosPagoInsertar: ', objPagoNuevo);
 
-            // Obtener ID pago
-            //let intIdPago = e.key;
-
             // Invocar servicio para agregar pago Dispersión de Fondos
             SrvDispersionFondos.Insertar(objPagoNuevo).then(function (respuesta) {
-                // 
+                // Armar objeto de respuesta
                 var pagoDispersionFondoAgregado = {
                     IntId: respuesta.IntId,
-                    IntDocumento: respuesta.IntDocumento,
-                    IntOrigen: respuesta.IntOrigen,
-                    IntTipoCuenta: respuesta.IntTipoCuenta,
-                    IntValor: respuesta.IntValor,
-                    StrArchivo: respuesta.StrArchivo,
-                    StrDocumento: respuesta.StrDocumento,
-                    StrEntidad: respuesta.StrEntidad,
-                    StrNombre: respuesta.StrNombre,
-                    StrObservaciones: respuesta.StrObservaciones,
-                    StrTercero: respuesta.StrTercero,
-                    StrTransaccion: respuesta.StrTransaccion,
                     StrUsuario: respuesta.StrUsuario,
+                    StrTercero: respuesta.StrTercero,
+                    StrNombre: respuesta.StrNombre,
+                    StrEntidad: respuesta.StrEntidad,
+                    IntTipoCuenta: respuesta.IntTipoCuenta,
+                    StrCuenta: respuesta.StrCuenta,
+                    IntValor: respuesta.IntValor,
+                    StrDocumento: respuesta.StrDocumento,
+                    StrObservaciones: respuesta.StrObservaciones,  
+                    StrTransaccion: respuesta.StrTransaccion,                    
+                    IntDocumento: respuesta.IntDocumento,
+                    IntEmpresa: respuesta.IntEmpresa,
+                    IntOrigen: respuesta.IntOrigen,
+                    StrArchivo: respuesta.StrArchivo,
                 }
 
                 //enfocorRegistroGrid(respuesta.IntId);
@@ -451,7 +502,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
         onRowUpdating: function (e) {
             // Objeto con datos registro a actualizar
             objDatosPago = {
-                'IntOrigen': 2,
+                //'IntId': e.data.IntId,                
                 'StrUsuario': (e.newData.StrUsuario == undefined) ? e.oldData.StrUsuario : e.newData.StrUsuario,
                 "StrTercero": (e.newData.StrTercero == undefined) ? e.oldData.StrTercero : e.newData.StrTercero,
                 "StrNombre": (e.newData.StrNombre == undefined) ? e.oldData.StrNombre : e.newData.StrNombre,
@@ -459,24 +510,16 @@ app.controller('DispersionFondosController', function DispersionFondosController
                 "IntTipoCuenta": (e.newData.IntTipoCuenta == undefined) ? e.oldData.IntTipoCuenta : e.newData.IntTipoCuenta,
                 "StrCuenta": (e.newData.StrCuenta == undefined) ? e.oldData.StrCuenta : e.newData.StrCuenta,
                 "IntValor": (e.newData.IntValor == undefined) ? e.oldData.IntValor : e.newData.IntValor,
-                "IntDocumento": (e.newData.IntDocumento == undefined) ? e.oldData.IntDocumento : e.newData.IntDocumento,
+                "StrDocumento": (e.newData.StrDocumento == undefined) ? e.oldData.StrDocumento : e.newData.StrDocumento,
                 "StrObservaciones": (e.newData.StrObservaciones == undefined) ? e.oldData.StrObservaciones : e.newData.StrObservaciones,
+                "StrTransaccion": (e.newData.StrTransaccion == undefined) ? e.oldData.StrTransaccion : e.newData.StrTransaccion,
+                "IntDocumento": (e.newData.IntDocumento == undefined) ? e.oldData.IntDocumento : e.newData.IntDocumento,                
+                "IntEmpresa": (e.newData.IntEmpresa == undefined) ? e.oldData.IntEmpresa : e.newData.IntEmpresa,
+                'IntOrigen': 2,
+                "StrTransaccion": (e.newData.StrTransaccion == undefined) ? e.oldData.StrTransaccion : e.newData.StrTransaccion,
                 "StrArchivo": (e.newData.StrArchivo == undefined) ? e.oldData.StrArchivo : e.newData.StrArchivo,
             }
             console.log('objDatosPagoActualizar: ', objDatosPago);
-
-            //objDatosPago = {
-                //'Origen': 2,
-                //'Banco': txt_hgi_DispersionFondo_Banco,
-                //'Entidad': txt_hgi_DispersionFondo_Entidad,
-                //'Tercero': txt_hgi_DispersionFondo_Empleado,
-                //'Sucursal': txt_hgi_DispersionFondo_Sucursal,
-                //'CCosto': txt_hgi_DispersionFondo_cCosto,
-                //'SubCCosto': txt_hgi_DispersionFondo_subcCosto,
-                //'PGeneral': Datos_DispersionFondo_IntGeneral,
-                //'PVacaciones': Datos_DispersionFondo_IntVacaciones,
-                //'PRetirados': Datos_DispersionFondo_IntRetirados,
-            //};
 
             // Obtener ID pago
             let intIdPago = e.key;
@@ -718,11 +761,12 @@ app.controller('DispersionFondosController', function DispersionFondosController
             'Banco': txt_hgi_DispersionFondo_Banco,
             'POrigen': 2,
             'PBanco': txt_hgi_DispersionFondo_Entidad,
-            //'PbolMatricula': Datos_DispersionFondo_MatricularCuentas,
-            'PbolMatricula': 0,
-            //'PEditar': Datos_DispersionFondo_EditarArchivo,
-            'PEditar': 0,
-            'PArchivo': 'E:\Desarrollo\wrodriguez\Proyectos\Happgi\DispersionFondo\1017196215_wrodriguez.txt',
+            'PbolMatricula': Datos_DispersionFondo_MatricularCuentas,
+            //'PbolMatricula': 0,
+            'PEditar': Datos_DispersionFondo_EditarArchivo,
+            //'PEditar': 0,
+            //'PArchivo': 'E:\Desarrollo\wrodriguez\Proyectos\Happgi\DispersionFondo\1017196215_wrodriguez.txt',
+            'PArchivo': '',
             //'PFechaElab': Datos_DispersionFondo_FechaElaboracion,
             'PFechaElab': '2023/5/5',
             //'PFechaApl': Datos_DispersionFondo_FechaAplica,
@@ -750,9 +794,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
             //    StrUsuario: respuesta.StrUsuario,
             //}
 
-            //enfocorRegistroGrid(respuesta.IntId);
-            //$("#dispersionFondo_GridConsignacionElectronica").dxDataGrid("instance").refresh();
-            //$("#dispersionFondo_GridConsignacionElectronica").dxDataGrid("instance").focus();
+            DevExpress.ui.notify("Archivo plano generado exitosamente.", 'success', 3000);
 
             console.log('planoDispersionFondo: ', respuesta);
         });

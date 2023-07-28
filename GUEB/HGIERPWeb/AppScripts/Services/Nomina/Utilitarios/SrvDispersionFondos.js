@@ -36,9 +36,8 @@ app.service('SrvDispersionFondos', function ($http, $location, $q) {
     }
 
     // Eliminar pago de la dispersión de fondos
-    this.Eliminar = function (intIdPago, empleado) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DispersionFondos/Eliminar?intIdPago=' + intIdPago, method: 'DELETE' }).then(function (response) {
-            //DevExpress.ui.notify("Producto Eliminado con exito", 'success', 3000);
+    this.Eliminar = function (intIdPago) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DispersionFondos/Eliminar?intIdPago=' + intIdPago, method: 'DELETE' }).then(function (response) {            
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
