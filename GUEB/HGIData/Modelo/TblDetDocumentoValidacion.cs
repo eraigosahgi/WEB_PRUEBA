@@ -19,10 +19,10 @@ namespace HGIData.Modelo
         public int IntDocumento { get; set; }
         public string StrProducto { get; set; }
         public decimal IntCantidad { get; set; }
-        public decimal IntCantidadDoc { get; set; }
-        public decimal IntDiferencia { get; set; }
         public decimal IntValorUnitario { get; set; }
+        public decimal IntDiferencia { get; set; }
         public int IntId { get; set; }
+        public decimal IntCantidadDoc { get; set; }
         public decimal IntPorDescuento { get; set; }
         public decimal IntValorUnitarioActual { get; set; }
     

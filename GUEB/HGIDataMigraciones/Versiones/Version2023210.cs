@@ -938,8 +938,9 @@ namespace HGIDataMigraciones
 
 				/*Se añaden restricciones asociadas al campo*/
 				IF OBJECT_ID('DF_TblCalendarioNom_IntHoras', 'C') IS NULL
-					ALTER TABLE TblCalendarioNom ADD  CONSTRAINT DF_TblCalendarioNom_IntHoras  DEFAULT ((0)) FOR IntHoras
-
+					BEGIN
+						ALTER TABLE TblCalendarioNom ADD  CONSTRAINT DF_TblCalendarioNom_IntHoras  DEFAULT ((0)) FOR IntHoras
+					END				
 
 				/********** CASO 722761 - Actualización Campo **********/
 				/*Se eliminan restricciones asociadas al campo*/

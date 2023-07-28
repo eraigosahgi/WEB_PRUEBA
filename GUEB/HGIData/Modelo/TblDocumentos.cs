@@ -41,7 +41,6 @@ namespace HGIData.Modelo
         public string StrTercero { get; set; }
         public string IntVinculado { get; set; }
         public string StrTerceroAux { get; set; }
-        public string StrOportunidad { get; set; }
         public string StrDVendedor { get; set; }
         public string StrTransportador { get; set; }
         public string IntBodegaDes { get; set; }
@@ -130,10 +129,11 @@ namespace HGIData.Modelo
         public string StrUsuarioGra { get; set; }
         public string StrParametroDoc { get; set; }
         public string StrFacturaECufe { get; set; }
-        public string StrTipoCartera { get; set; }
         public Nullable<decimal> IntCosto1 { get; set; }
-        public System.Guid IdSeguridad { get; set; }
+        public string StrOportunidad { get; set; }
+        public string StrTipoCartera { get; set; }
         public short IntBienCubierto { get; set; }
+        public System.Guid IdSeguridad { get; set; }
         public Nullable<System.Guid> IdSeguridadEnvio { get; set; }
         public short IntSincronizado { get; set; }
         public string StrMsjSincronizado { get; set; }

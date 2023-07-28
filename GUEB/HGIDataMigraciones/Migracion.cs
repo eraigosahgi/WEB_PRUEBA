@@ -131,6 +131,12 @@ namespace HGIDataMigraciones
 				}
 			}
 
+			//Versión 2023.2 Rev8(2023218)
+			if (Version < 2023218)
+			{
+				EjcutarMigracion(empresa_identificacion, string.Empty, "2023218", conexion_sql);
+			}
+
 			//Versión 2023.3 (2023310)
 			/*if (Version < 2023310)
 			{
@@ -151,7 +157,7 @@ namespace HGIDataMigraciones
 		{
 			try
 			{
-				string update_version = Environment.NewLine + "UPDATE TblRegistro SET IntVersionBd ='" + version + "', StrNit ='" + empresa_identificacion + "'";
+				string update_version = Environment.NewLine + "UPDATE TblRegistro SET IntEstado = 1, IntVersionBd ='" + version + "', StrNit ='" + empresa_identificacion + "'";
 
 				sql = sql + update_version;
 

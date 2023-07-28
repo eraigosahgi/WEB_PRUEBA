@@ -82,8 +82,6 @@ namespace HGIData.Modelo
         public Nullable<short> IntPagos { get; set; }
         public Nullable<short> IntForPagoDIAN { get; set; }
         public Nullable<short> IntConceptoDocAdicional { get; set; }
-        public Nullable<short> IntGratis { get; set; }
-        public Nullable<short> IntVlrBaseImpto { get; set; }
         public Nullable<short> IntTalla { get; set; }
         public Nullable<short> IntColor { get; set; }
         public Nullable<short> IntLote { get; set; }
@@ -92,10 +90,8 @@ namespace HGIData.Modelo
         public short IntValReferencia { get; set; }
         public short IntCapturaTotal { get; set; }
         public short IntAjuste { get; set; }
-        public short IntAjusteValor { get; set; }
         public short IntDescuento { get; set; }
         public short IntCampoProdDet { get; set; }
-        public short IntBaseImptoDet { get; set; }
         public short IntCapturaDescuento { get; set; }
         public short IntCapPorDescuento { get; set; }
         public short IntDescuentoPrioridad1 { get; set; }
@@ -136,7 +132,6 @@ namespace HGIData.Modelo
         public Nullable<short> InDespatchReference { get; set; }
         public Nullable<short> IntAdditionalReference { get; set; }
         public Nullable<short> IntFechaAdditionalReference { get; set; }
-        public Nullable<short> IntReceiptDocument { get; set; }
         public short IntAgrupaDetalle { get; set; }
         public string StrObservaciones { get; set; }
         public int IntObservacionTercero { get; set; }
@@ -173,11 +168,9 @@ namespace HGIData.Modelo
         public short IntVisible { get; set; }
         public short IntProductoProduccion { get; set; }
         public int IntCantidadProduccion { get; set; }
-        public int IntVrUnitarioProduccion { get; set; }
         public short IntPermitePago { get; set; }
         public string IntTipoReciboPago { get; set; }
         public string StrConceptoPago { get; set; }
-        public string StrTipoCarteraDiferencia { get; set; }
         public short IntBloqueaPagoNoTercero { get; set; }
         public short IntIncluyeProductoEnsamble { get; set; }
         public short IntActualizaIvaIncluido { get; set; }
@@ -203,7 +196,6 @@ namespace HGIData.Modelo
         public string StrTextoReferencia2 { get; set; }
         public short IntManReferencia3 { get; set; }
         public string StrTextoReferencia3 { get; set; }
-        public short IntReferenciaDatosLote { get; set; }
         public short IntSmartPdfAdjunto { get; set; }
         public string StrCampania { get; set; }
         public short IntFletes { get; set; }
@@ -229,7 +221,6 @@ namespace HGIData.Modelo
         public string StrTransaccionDef { get; set; }
         public string StrFormaDePagoDef { get; set; }
         public string StrConceptoDocAdicionalDef { get; set; }
-        public string StrTipoCarteraDef { get; set; }
         public int IntFinal { get; set; }
         public int IntDiferencia { get; set; }
         public short IntValidaPrecio1 { get; set; }
@@ -281,10 +272,6 @@ namespace HGIData.Modelo
         public string StrDescDianVal2 { get; set; }
         public string StrDescDianVal3 { get; set; }
         public string StrDescDianVal4 { get; set; }
-        public Nullable<short> IntEditableValor1 { get; set; }
-        public Nullable<short> IntEditableValor2 { get; set; }
-        public Nullable<short> IntEditableValor3 { get; set; }
-        public Nullable<short> IntEditableValor4 { get; set; }
         public int IntPorOrigen1 { get; set; }
         public int IntPorMaximo { get; set; }
         public short IntSumValaTotal { get; set; }
@@ -321,7 +308,6 @@ namespace HGIData.Modelo
         public short IntCambiar { get; set; }
         public short IntBeneficiario { get; set; }
         public short IntOrigenConceptoPago { get; set; }
-        public short IntDocRefF9 { get; set; }
         public string StrComprobante { get; set; }
         public short IntCostoAgregado { get; set; }
         public int IntValidaCantidad { get; set; }
@@ -335,6 +321,20 @@ namespace HGIData.Modelo
         public short IntActPosVenta { get; set; }
         public Nullable<int> IntManPresupuesto { get; set; }
         public short IntEstado { get; set; }
+        public Nullable<short> IntGratis { get; set; }
+        public Nullable<short> IntVlrBaseImpto { get; set; }
+        public short IntAjusteValor { get; set; }
+        public short IntBaseImptoDet { get; set; }
+        public Nullable<short> IntReceiptDocument { get; set; }
+        public int IntVrUnitarioProduccion { get; set; }
+        public string StrTipoCarteraDiferencia { get; set; }
+        public short IntReferenciaDatosLote { get; set; }
+        public string StrTipoCarteraDef { get; set; }
+        public Nullable<short> IntEditableValor1 { get; set; }
+        public Nullable<short> IntEditableValor2 { get; set; }
+        public Nullable<short> IntEditableValor3 { get; set; }
+        public Nullable<short> IntEditableValor4 { get; set; }
+        public short IntDocRefF9 { get; set; }
         public System.Guid IdSeguridad { get; set; }
         public short IntPermitePedidoCero { get; set; }
         public short IntBtnTerminar { get; set; }

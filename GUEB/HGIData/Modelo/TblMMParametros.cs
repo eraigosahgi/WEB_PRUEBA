@@ -14,7 +14,6 @@ namespace HGIData.Modelo
     
     public partial class TblMMParametros
     {
-        public int IntEmpresa { get; set; }
         public string StrFormato { get; set; }
         public string StrConcepto { get; set; }
         public int IntCol { get; set; }
@@ -24,6 +23,7 @@ namespace HGIData.Modelo
         public decimal IntTope { get; set; }
         public bool BitActiva { get; set; }
         public bool BitCambiaSigno { get; set; }
+        public int IntEmpresa { get; set; }
         public System.Guid IdSeguridad { get; set; }
     
         public virtual TblMMConceptos TblMMConceptos { get; set; }

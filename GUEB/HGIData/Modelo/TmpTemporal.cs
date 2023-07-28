@@ -22,7 +22,7 @@ namespace HGIData.Modelo
         public Nullable<decimal> intValor { get; set; }
         public Nullable<decimal> IntValorbase { get; set; }
         public Nullable<decimal> IntHoras { get; set; }
-        public Nullable<short> IntHorasDia { get; set; }
+        public Nullable<decimal> IntHorasDia { get; set; }
         public Nullable<short> IntMarcado { get; set; }
     }
 }

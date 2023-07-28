@@ -79,11 +79,11 @@ namespace HGIData.Modelo
         public short IntProcesos { get; set; }
         public int IntTiempo { get; set; }
         public short IntUsuarioExterno { get; set; }
-        public System.Guid IdSeguridad { get; set; }
         public Nullable<System.Guid> IdToken { get; set; }
         public Nullable<System.DateTime> DatFechaToken { get; set; }
         public Nullable<System.DateTime> DatFechaSeguridad { get; set; }
         public short IntClick { get; set; }
+        public System.Guid IdSeguridad { get; set; }
         public string StrCelular { get; set; }
         public string StrNombreRemitente { get; set; }
         public string StrEmailRemitente { get; set; }

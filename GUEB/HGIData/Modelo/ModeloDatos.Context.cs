@@ -28,6 +28,7 @@ namespace HGIData.Modelo
         }
     
         public virtual DbSet<TblEmpresas> TblEmpresas { get; set; }
+        public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
         public virtual DbSet<C__MigrationHistory> C__MigrationHistory { get; set; }
         public virtual DbSet<DblParametrosContabilidad> DblParametrosContabilidad { get; set; }
         public virtual DbSet<DblTiposLiquidacionNom> DblTiposLiquidacionNom { get; set; }
@@ -467,7 +468,6 @@ namespace HGIData.Modelo
         public virtual DbSet<cdr> cdr { get; set; }
         public virtual DbSet<QryFactor> QryFactor { get; set; }
         public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
-        public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
         public virtual DbSet<QrySaldoPedidos> QrySaldoPedidos { get; set; }
     
         public virtual int Sp_AcumularVariables()

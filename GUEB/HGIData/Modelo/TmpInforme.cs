@@ -29,6 +29,5 @@ namespace HGIData.Modelo
         public Nullable<short> Visible { get; set; }
         public string Formato { get; set; }
         public string StrNotas { get; set; }
-        public short IntEmpresa { get; set; }
     }
 }

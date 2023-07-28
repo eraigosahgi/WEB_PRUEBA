@@ -42,8 +42,6 @@ namespace HGIData.Modelo
         public Nullable<System.DateTime> DatFechaUltAct { get; set; }
         public Nullable<System.DateTime> DatFechaProy { get; set; }
         public Nullable<System.DateTime> DatFecha2 { get; set; }
-        public Nullable<System.DateTime> DatFecha3 { get; set; }
-        public Nullable<System.DateTime> DatFecha4 { get; set; }
         public string StrSolucion { get; set; }
         public string StrCausa { get; set; }
         public string StrArea { get; set; }
@@ -60,6 +58,8 @@ namespace HGIData.Modelo
         public Nullable<short> IntSatisfaccion { get; set; }
         public Nullable<short> IntEnvioEmail { get; set; }
         public int IntEventoOrigen { get; set; }
+        public Nullable<System.DateTime> DatFecha3 { get; set; }
+        public Nullable<System.DateTime> DatFecha4 { get; set; }
         public System.Guid IdSeguridad { get; set; }
         public Nullable<System.DateTime> DatFechaInicio { get; set; }
         public string StrParametro4 { get; set; }
