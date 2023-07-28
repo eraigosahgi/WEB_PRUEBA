@@ -419,6 +419,7 @@ namespace HGICtrlUtilidades
 								respuesta_licencia.ProductoCodigo = licencia_temporal.ProductoCodigo;
 								respuesta_licencia.ProductoDescripcion = licencia_temporal.ProductoDescripcion;
 								respuesta_licencia.FechaVencimiento = licencia_temporal.FechaVencimiento;
+								respuesta_licencia.FechaProximaValidacion = Cl_Fecha.GetFecha().AddDays(7);
 
 								for (int i = 0; i < licencia_temporal.LicenciasRegistradas.Count; i++)
 								{
