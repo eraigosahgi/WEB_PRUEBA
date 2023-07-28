@@ -354,7 +354,13 @@ app.controller('DispersionFondosController', function DispersionFondosController
             {
                 dataField: "IntValor",
                 caption: "Valor",
-                dataType: "string",
+                format: { 
+                    style: "currency",
+                    currency: "COP",
+                },
+                editorOptions: {
+                    format: "#,##0.00",
+                },
                 cssClass: "centrarTextoVerticalmente"
             },
             {
@@ -376,6 +382,24 @@ app.controller('DispersionFondosController', function DispersionFondosController
                 cssClass: "centrarTextoVerticalmente"
             },
         ],
+        summary: {
+            recalculateWhileEditing: true,
+            totalItems: [
+                {
+                    column: 'StrCuenta',
+                    summaryType: 'count',
+                },
+                {
+                    column: 'IntValor',
+                    summaryType: 'sum',
+                    //valueFormat: 'currency',
+                    //displayFormat: "Total: {0}",
+                    customizeText(data) {
+                        return `Total: ${ new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(data.value) }`;
+                    },
+                }
+            ],
+        },
         // Insertar registro
         onRowInserting: function (e) {
             // Objeto con datos registro a insertar
@@ -698,7 +722,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
             'PbolMatricula': 0,
             //'PEditar': Datos_DispersionFondo_EditarArchivo,
             'PEditar': 0,
-            'PArchivo': 'E:/Desarrollo/wrodriguez/Proyectos/Happgi/DispersionFondo/1017196215_wrodriguez.txt',
+            'PArchivo': 'E:\Desarrollo\wrodriguez\Proyectos\Happgi\DispersionFondo\1017196215_wrodriguez.txt',
             //'PFechaElab': Datos_DispersionFondo_FechaElaboracion,
             'PFechaElab': '2023/5/5',
             //'PFechaApl': Datos_DispersionFondo_FechaAplica,
