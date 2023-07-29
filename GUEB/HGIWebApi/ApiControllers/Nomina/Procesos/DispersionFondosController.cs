@@ -42,8 +42,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 
                 obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
                 //Ejecutamos el proceso de generar Consignacion del ERP
-               nomina_erp.GenerarConsignacion(obj_consultar_dispersion_fondos.Origen, obj_consultar_dispersion_fondos.Banco, obj_consultar_dispersion_fondos.Entidad, obj_consultar_dispersion_fondos.Tercero, obj_consultar_dispersion_fondos.Sucursal, obj_consultar_dispersion_fondos.CCosto, obj_consultar_dispersion_fondos.SubCCosto, obj_consultar_dispersion_fondos.Transaccion, obj_consultar_dispersion_fondos.PintForPago, obj_consultar_dispersion_fondos.DatFechaI, obj_consultar_dispersion_fondos.FechaF, obj_consultar_dispersion_fondos.PintDoci, obj_consultar_dispersion_fondos.PintDocf, obj_consultar_dispersion_fondos.PGeneral, obj_consultar_dispersion_fondos.PVacaciones, obj_consultar_dispersion_fondos.PRetirados, obj_consultar_dispersion_fondos.PStrNomina, obj_consultar_dispersion_fondos.PParametro1, obj_variables_globales);
-                
+                nomina_erp.GenerarConsignacion(obj_consultar_dispersion_fondos.Origen, obj_consultar_dispersion_fondos.Banco, obj_consultar_dispersion_fondos.Entidad, obj_consultar_dispersion_fondos.Tercero, obj_consultar_dispersion_fondos.Sucursal, obj_consultar_dispersion_fondos.CCosto, obj_consultar_dispersion_fondos.SubCCosto, obj_consultar_dispersion_fondos.Transaccion, obj_consultar_dispersion_fondos.PintForPago, obj_consultar_dispersion_fondos.DatFechaI, obj_consultar_dispersion_fondos.FechaF, obj_consultar_dispersion_fondos.PintDoci, obj_consultar_dispersion_fondos.PintDocf, obj_consultar_dispersion_fondos.PGeneral, obj_consultar_dispersion_fondos.PVacaciones, obj_consultar_dispersion_fondos.PRetirados, obj_consultar_dispersion_fondos.PStrNomina, obj_consultar_dispersion_fondos.PParametro1, obj_variables_globales);
+
                 Ctrl_Consignacion ctrl = new Ctrl_Consignacion(autenticacion);
 
                 //Consultamos la tabla de consignacion del usuarios actual
@@ -199,7 +199,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
                     pagoAgregado.StrObservaciones,
                     pagoAgregado.StrTransaccion,
                     pagoAgregado.IntDocumento,
-                    pagoAgregado.IntEmpresa,                
+                    pagoAgregado.IntEmpresa,
                     pagoAgregado.IntOrigen,
                     pagoAgregado.StrArchivo,
                     pagoAgregado.IdSeguridad,
@@ -393,19 +393,28 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
                 obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
                 ///Ruta del archivo debe ser en el servidor
-                string url_archivos = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaArchivosImportar");
-                string ruta_sin_archivo = string.Format("{0}\\{1}", url_archivos, autenticacion.Empresa_Identificacion);
+                string RutaFisicaServicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaServicios");
+                RutaFisicaServicios = string.Format(@"{0}\files\nomina\{1}", RutaFisicaServicios, autenticacion.Empresa_Identificacion);
 
-                //obj_generar_plano.PArchivo = @"D:\DESAROLLO\jflores\Happgi\TroncoMigracionesDemo\HGIWebApi\dms\jflores.txt";
-                obj_generar_plano.PArchivo = @"E:\Desarrollo\wrodriguez\Proyectos\Happgi\DispersionFondo\1017196215_wrodriguez.txt";
+                //Crea el directorio para guardar el archivo de dispersion de fondos, en la carpeta del cliente.
+                Cl_Directorio.CrearDirectorio(RutaFisicaServicios);
 
-                //Ejecutamos el proceso de generar Consignacion del ERP
+                RutaFisicaServicios = string.Format(@"{0}\{1}_{2}_{3}.txt", RutaFisicaServicios, obj_generar_plano.Banco, autenticacion.Empresa_Identificacion, autenticacion.App_Usuario);
+
+
+
+                obj_generar_plano.PArchivo = RutaFisicaServicios;
+
+                //Ejecutamos el proceso de generar Consignacion del ERP               
                 nomina_erp.GeneraPlano(obj_generar_plano.Banco, obj_generar_plano.POrigen, obj_generar_plano.Banco, obj_generar_plano.PbolMatricula, obj_generar_plano.PEditar, obj_generar_plano.PArchivo, obj_generar_plano.PFechaElab, obj_generar_plano.PFechaApl, obj_variables_globales);
-               
-                //al terminar de crear el archivo, debe retornar la url del archivo
+
+                //Retornamos la ruta del archivo, obteniendo la ruta publica de los servicios
+                //El archivo se va a crear con el nit de la empresa, 
+                string RutaPublicaServicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublicaServicios");
+                RutaPublicaServicios = string.Format(@"{0}/files/nomina/{2}/{1}_{2}_{3}.txt", RutaPublicaServicios, obj_generar_plano.Banco, autenticacion.Empresa_Identificacion, autenticacion.App_Usuario);
 
                 //Proceso de liquidar periodo
-                return Request.CreateResponse(HttpStatusCode.OK, obj_generar_plano.PArchivo);
+                return Request.CreateResponse(HttpStatusCode.OK, RutaPublicaServicios);
 
             }
             catch (ExcepcionHgi e)
@@ -435,7 +444,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
             public bool PEditar { get; set; }
             public string PArchivo { get; set; }
             public DateTime PFechaElab { get; set; }
-            public DateTime PFechaApl { get; set; }           
+            public DateTime PFechaApl { get; set; }
         }
 
         #endregion        

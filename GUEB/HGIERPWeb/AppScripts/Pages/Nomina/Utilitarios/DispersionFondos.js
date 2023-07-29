@@ -221,46 +221,46 @@ app.controller('DispersionFondosController', function DispersionFondosController
             mode: "select",
             title: "Selector de columnas"
         },
-        onContentReady: function (e) {},
+        onContentReady: function (e) { },
         //onToolbarPreparing: function (e) {
         //    var dataGrid = e.component;
         //    e.toolbarOptions.items.unshift(
-    	//	    //{
-    	//	    //    location: 'after',
-    	//	    //    widget: 'dxButton',
-    	//	    //    options:
-    	//		//	    {
-    	//		//	        icon: 'sortup',
-    	//		//	        text: 'Cargar',
-    	//		//	        onClick: function () {
-    	//		//	            SrvConceptosNom.CargarDefecto().then(function (data) {
-    	//		//	                Maestro_ConceptosNom_Obtener();
-    	//		//	            });
-    	//		//	        }
-    	//		//	    },
-    	//	    //},
+        //	    //{
+        //	    //    location: 'after',
+        //	    //    widget: 'dxButton',
+        //	    //    options:
+        //		//	    {
+        //		//	        icon: 'sortup',
+        //		//	        text: 'Cargar',
+        //		//	        onClick: function () {
+        //		//	            SrvConceptosNom.CargarDefecto().then(function (data) {
+        //		//	                Maestro_ConceptosNom_Obtener();
+        //		//	            });
+        //		//	        }
+        //		//	    },
+        //	    //},
         //        //{
-    	//	    //    location: "after",
-    	//	    //    widget: "dxButton",
-    	//	    //    options: {
-    	//	    //        icon: "refresh", elementAttr: { title: "Actualizar" },
-    	//	    //        onClick: function () {
-    	//	    //            Maestro_ConceptosNom_Obtener();
-    	//	    //        }
-    	//	    //    }
-    	//	    //},
-    	//	    //{
-    	//	    //    location: "after",
-    	//	    //    widget: "dxButton",
-    	//	    //    visible: Agregar,
-    	//	    //    options: {
-    	//	    //        icon: "add", elementAttr: { title: "Nuevo" },
-    	//	    //        onClick: function () {
-    	//	    //            ConceptosNomIrAGestion();
-    	//	    //            $rootScope.NuevoConceptoNom();
-    	//	    //        }
-    	//	    //    }
-    	//	    //}
+        //	    //    location: "after",
+        //	    //    widget: "dxButton",
+        //	    //    options: {
+        //	    //        icon: "refresh", elementAttr: { title: "Actualizar" },
+        //	    //        onClick: function () {
+        //	    //            Maestro_ConceptosNom_Obtener();
+        //	    //        }
+        //	    //    }
+        //	    //},
+        //	    //{
+        //	    //    location: "after",
+        //	    //    widget: "dxButton",
+        //	    //    visible: Agregar,
+        //	    //    options: {
+        //	    //        icon: "add", elementAttr: { title: "Nuevo" },
+        //	    //        onClick: function () {
+        //	    //            ConceptosNomIrAGestion();
+        //	    //            $rootScope.NuevoConceptoNom();
+        //	    //        }
+        //	    //    }
+        //	    //}
         //    )
         //},
         onFocusedRowChanged: function (e) {
@@ -303,10 +303,10 @@ app.controller('DispersionFondosController', function DispersionFondosController
             },
             {
                 dataField: "StrTercero",
-    	        caption: "Tercero",
-    	        dataType: "string",
-    	        cssClass: "centrarTextoVerticalmente"
-    	    },
+                caption: "Tercero",
+                dataType: "string",
+                cssClass: "centrarTextoVerticalmente"
+            },
     	    {
     	        dataField: "StrNombre",
     	        caption: "Nombre",
@@ -418,7 +418,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
                 dataType: "int",
                 visible: false,
                 cssClass: "centrarTextoVerticalmente"
-            },                       
+            },
             {
                 dataField: "StrArchivo",
                 caption: "Archivo",
@@ -443,7 +443,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
                     //valueFormat: 'currency',
                     //displayFormat: "Total: {0}",
                     customizeText(data) {
-                        return `${ new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' }).format(data.value) }`;
+                        return `${new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' }).format(data.value)}`;
                     },
                 }
             ],
@@ -462,10 +462,10 @@ app.controller('DispersionFondosController', function DispersionFondosController
                 "IntValor": e.data.IntValor,
                 "StrDocumento": e.data.StrDocumento,
                 "StrObservaciones": e.data.StrObservaciones,
-                "StrTransaccion": e.data.StrTransaccion,                
+                "StrTransaccion": e.data.StrTransaccion,
                 "IntDocumento": e.data.IntDocumento,
                 "IntEmpresa": e.data.IntEmpresa,
-                'IntOrigen': 2,                 
+                'IntOrigen': 2,
                 "StrArchivo": e.data.StrArchivo,
             }
             console.log('objDatosPagoInsertar: ', objPagoNuevo);
@@ -483,8 +483,8 @@ app.controller('DispersionFondosController', function DispersionFondosController
                     StrCuenta: respuesta.StrCuenta,
                     IntValor: respuesta.IntValor,
                     StrDocumento: respuesta.StrDocumento,
-                    StrObservaciones: respuesta.StrObservaciones,  
-                    StrTransaccion: respuesta.StrTransaccion,                    
+                    StrObservaciones: respuesta.StrObservaciones,
+                    StrTransaccion: respuesta.StrTransaccion,
                     IntDocumento: respuesta.IntDocumento,
                     IntEmpresa: respuesta.IntEmpresa,
                     IntOrigen: respuesta.IntOrigen,
@@ -513,7 +513,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
                 "StrDocumento": (e.newData.StrDocumento == undefined) ? e.oldData.StrDocumento : e.newData.StrDocumento,
                 "StrObservaciones": (e.newData.StrObservaciones == undefined) ? e.oldData.StrObservaciones : e.newData.StrObservaciones,
                 "StrTransaccion": (e.newData.StrTransaccion == undefined) ? e.oldData.StrTransaccion : e.newData.StrTransaccion,
-                "IntDocumento": (e.newData.IntDocumento == undefined) ? e.oldData.IntDocumento : e.newData.IntDocumento,                
+                "IntDocumento": (e.newData.IntDocumento == undefined) ? e.oldData.IntDocumento : e.newData.IntDocumento,
                 "IntEmpresa": (e.newData.IntEmpresa == undefined) ? e.oldData.IntEmpresa : e.newData.IntEmpresa,
                 'IntOrigen': 2,
                 "StrTransaccion": (e.newData.StrTransaccion == undefined) ? e.oldData.StrTransaccion : e.newData.StrTransaccion,
@@ -538,7 +538,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
                     StrArchivo: respuesta.StrArchivo,
                     StrDocumento: respuesta.StrDocumento,
                     StrEntidad: respuesta.StrEntidad,
-                    StrNombre: respuesta.StrNombre,                    
+                    StrNombre: respuesta.StrNombre,
                     StrObservaciones: respuesta.StrObservaciones,
                     StrTercero: respuesta.StrTercero,
                     StrTransaccion: respuesta.StrTransaccion,
@@ -652,7 +652,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
             console.log('Enviar correos');
         }
     });
-    
+
     // Función para obtener la dispersión de fondo
     function ObtenerDispersionFondos() {
 
@@ -764,39 +764,19 @@ app.controller('DispersionFondosController', function DispersionFondosController
             'PbolMatricula': Datos_DispersionFondo_MatricularCuentas,
             //'PbolMatricula': 0,
             'PEditar': Datos_DispersionFondo_EditarArchivo,
-            //'PEditar': 0,
-            //'PArchivo': 'E:\Desarrollo\wrodriguez\Proyectos\Happgi\DispersionFondo\1017196215_wrodriguez.txt',
+            //'PEditar': 0,            
             'PArchivo': '',
-            //'PFechaElab': Datos_DispersionFondo_FechaElaboracion,
-            'PFechaElab': '2023/5/5',
-            //'PFechaApl': Datos_DispersionFondo_FechaAplica,
-            'PFechaApl': '2023/5/5',
+            'PFechaElab': Datos_DispersionFondo_FechaElaboracion,
+            'PFechaApl': Datos_DispersionFondo_FechaAplica,
         }
         //objDatosArchivoPlano = AlmacenDispersionFondo._array;
-        console.log('objDatosArchivoPlano: ', objDatosArchivoPlano);
+
 
         // Invocar servicio para generar plano para la Dispersión de Fondos
         SrvDispersionFondos.GenerarArchivoPlano(objDatosArchivoPlano).then(function (respuesta) {
-            // 
-            //var pagoDispersionFondoAgregado = {
-            //    IntId: respuesta.IntId,
-            //    IntDocumento: respuesta.IntDocumento,
-            //    IntOrigen: respuesta.IntOrigen,
-            //    IntTipoCuenta: respuesta.IntTipoCuenta,
-            //    IntValor: respuesta.IntValor,
-            //    StrArchivo: respuesta.StrArchivo,
-            //    StrDocumento: respuesta.StrDocumento,
-            //    StrEntidad: respuesta.StrEntidad,
-            //    StrNombre: respuesta.StrNombre,
-            //    StrObservaciones: respuesta.StrObservaciones,
-            //    StrTercero: respuesta.StrTercero,
-            //    StrTransaccion: respuesta.StrTransaccion,
-            //    StrUsuario: respuesta.StrUsuario,
-            //}
-
+            window.open(respuesta);            
             DevExpress.ui.notify("Archivo plano generado exitosamente.", 'success', 3000);
 
-            console.log('planoDispersionFondo: ', respuesta);
         });
     }
 });
