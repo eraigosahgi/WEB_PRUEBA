@@ -393,6 +393,9 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
                 obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
                 ///Ruta del archivo debe ser en el servidor
+                string url_archivos = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaArchivosImportar");
+                string ruta_sin_archivo = string.Format("{0}\\{1}", url_archivos, autenticacion.Empresa_Identificacion);
+
                 //obj_generar_plano.PArchivo = @"D:\DESAROLLO\jflores\Happgi\TroncoMigracionesDemo\HGIWebApi\dms\jflores.txt";
                 obj_generar_plano.PArchivo = @"E:\Desarrollo\wrodriguez\Proyectos\Happgi\DispersionFondo\1017196215_wrodriguez.txt";
 
