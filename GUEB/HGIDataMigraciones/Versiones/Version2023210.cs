@@ -928,7 +928,7 @@ namespace HGIDataMigraciones
 				/*Se actualiza valor de columna*/
 				UPDATE TblCalendarioNom
 				SET IntHoras = 0
-				WHERE IntHoras = NULL;
+				WHERE IntHoras Is NULL;
 
 				/*Se habilitan todos los trigger de la tabla*/
 				ALTER TABLE TblCalendarioNom ENABLE TRIGGER ALL;
