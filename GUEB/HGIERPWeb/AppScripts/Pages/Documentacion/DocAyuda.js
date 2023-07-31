@@ -39,6 +39,11 @@
 			Descripcion: 'Manual de Cambios Happgi',
 			Archivo: 'https://mi.happgi.com/Manuales/Manual_de_Cambios_Happgi.pdf',
 		},
+        {
+			ID: 8,
+			Descripcion: 'Manual de Reducción de la jornada laboral',
+			Archivo: 'https://mi.happgi.com/Manuales/REDUCCION_JORNADA_LABORAL.pdf',
+		},
 	];
 
     // Grid Documentación de Happgi
