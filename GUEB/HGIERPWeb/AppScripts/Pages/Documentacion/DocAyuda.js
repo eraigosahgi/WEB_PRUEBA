@@ -41,7 +41,7 @@
 		},
         {
 			ID: 8,
-			Descripcion: 'Manual de Reducción de la jornada laboral',
+			Descripcion: 'Reducción Jornada Laboral',
 			Archivo: 'https://mi.happgi.com/Manuales/REDUCCION_JORNADA_LABORAL.pdf',
 		},
 	];
