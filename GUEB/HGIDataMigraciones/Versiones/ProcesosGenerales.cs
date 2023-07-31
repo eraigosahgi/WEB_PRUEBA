@@ -14,6 +14,7 @@ namespace HGIDataMigraciones
 			try
 			{
 				string script = @"
+					/********** ASIGNA UN PERMISO AL PERFIL 01 (ADMINISTRADOR) **********/
 					/*Valida la existencia del perfil 01 - Administrador*/
 					IF  exists (Select * from TblPerfiles where IdPerfil = '01')
 					BEGIN
@@ -32,7 +33,7 @@ namespace HGIDataMigraciones
 						END									
 					END
 				";
-				return Environment.NewLine + Environment.NewLine + script + Environment.NewLine + Environment.NewLine;
+				return Environment.NewLine + script + Environment.NewLine;
 			}
 			catch (Exception exception)
 			{
@@ -40,35 +41,67 @@ namespace HGIDataMigraciones
 			}
 		}
 
-		public static string PermisosXPerfil()
+		public static string PermisosXPerfil(int codigo_aplicacion, string codigo_permiso)
+		{
+			try
+			{
+				string script = @"	
+					/********** ASIGNA UN PERMISO ESPECÍFICO A TODOS LOS PERFILES **********/				
+					IF  exists (Select * from TblOpciones where IdOpcion = '" + codigo_permiso + @"')
+					BEGIN
+						/*Se Inahiblitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpcXPerfil DISABLE TRIGGER ALL;
+
+						INSERT INTO TblOpcXPerfil ( Aplicacion,Opcion, Perfil)
+						SELECT TblOpciones.Aplicacion, TblOpciones.IdOpcion as Opcion, TblPerfiles.IdPerfil as Perfil
+						FROM TblOpciones, TblPerfiles
+						WHERE TblOpciones.IdOpcion = '" + codigo_permiso + @"' AND TblOpciones.Aplicacion =" + codigo_aplicacion + @"
+						AND (CAST(TblOpciones.Aplicacion as nvarchar) + '-' + CAST(TblOpciones.IdOpcion as nvarchar) + '-' + TblPerfiles.IdPerfil)
+						NOT IN(Select CAST(TblOpcXPerfil.Aplicacion as nvarchar) + '-'+ CAST(Opcion as nvarchar)  + '-' + Perfil From TblOpcXPerfil)
+
+						/*Se habilitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL;
+					END
+				";
+
+				return Environment.NewLine + script + Environment.NewLine;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		public static string PermisosXUsuario(int codigo_aplicacion, string codigo_permiso)
 		{
 			try
 			{
 				string script = @"
-					/********** ASIGNA UN PERMISO AL PERFIL 01 (ADMINISTRADOR) **********/
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpcXUsuario DISABLE TRIGGER ALL;
+					/********** ASIGNA UN PERMISO ESPECÍFICO A TODOS LOS USUARIOS **********/					
+					IF  exists (Select * from TblOpciones where IdOpcion = '" + codigo_permiso + @"')
+					BEGIN
+						/*Se Inahiblitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpcXUsuario DISABLE TRIGGER ALL;
 
-					INSERT INTO TblOpcXUsuario ( Aplicacion,Opcion, Usuario)
-					SELECT TblOpciones.Aplicacion, TblOpciones.IdOpcion as Opcion, TblUsuarios.StrIdUsuario as Usuario
-					FROM TblOpciones, TblUsuarios
-					WHERE(CAST(TblOpciones.Aplicacion as nvarchar) + '-' + CAST(TblOpciones.IdOpcion as nvarchar) + '-' + TblUsuarios.StrIdUsuario)
-					NOT IN(Select CAST(TblOpcXUsuario.Aplicacion as nvarchar) + '-'+ CAST(Opcion as nvarchar)  + '-'+ Usuario From TblOpcXUsuario)
+						INSERT INTO TblOpcXUsuario ( Aplicacion,Opcion, Usuario)
+						SELECT TblOpciones.Aplicacion, TblOpciones.IdOpcion as Opcion, TblUsuarios.StrIdUsuario as Usuario
+						FROM TblOpciones, TblUsuarios
+						WHERE TblOpciones.IdOpcion = '" + codigo_permiso + @"' AND TblOpciones.Aplicacion = " + codigo_aplicacion + @"
+						AND (CAST(TblOpciones.Aplicacion as nvarchar) + '-' + CAST(TblOpciones.IdOpcion as nvarchar) + '-' + TblUsuarios.StrIdUsuario)
+						NOT IN(Select CAST(TblOpcXUsuario.Aplicacion as nvarchar) + '-'+ CAST(Opcion as nvarchar)  + '-' + Usuario From TblOpcXUsuario)
 
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpcXUsuario ENABLE TRIGGER ALL;
+						/*Se habilitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpcXUsuario ENABLE TRIGGER ALL;
+					END
 				";
 
-				return Environment.NewLine + Environment.NewLine + script + Environment.NewLine + Environment.NewLine;
+				return Environment.NewLine + script + Environment.NewLine;
 			}
 			catch (Exception exception)
 			{
 				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
 		}
-
-
-
 
 	}
 }

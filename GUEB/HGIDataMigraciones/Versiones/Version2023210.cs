@@ -969,5 +969,39 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
+		/// <summary>
+		/// Script versión 2023.2 Rev10
+		/// Código Versión: 20232110
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20232110()
+		{
+			string sql = @"
+				/********** CASO 722761 - Actualización Campo **********/
+				/*Se eliminan restricciones asociadas al campo*/
+				BEGIN TRY  
+					ALTER TABLE TmpTemporal DROP CONSTRAINT DF_TmpTemporal_IntHorasDia;
+				END TRY  
+				BEGIN CATCH  
+				END CATCH
+
+				IF EXISTS(SELECT sys.objects.name,*
+				FROM sys.stats inner join sys.objects on sys.stats.object_id = sys.objects.object_id
+				WHERE sys.stats.name = ('IntHorasDia') and sys.objects.name='TmpTemporal')
+				BEGIN
+					Drop statistics TmpTemporal.IntHorasDia
+				END;
+
+				ALTER TABLE TmpTemporal
+				ALTER COLUMN IntHorasDia numeric(17,5) NULL;
+
+				/*Se añaden restricciones asociadas al campo*/
+				IF OBJECT_ID('DF_TblCalendarioNom_IntHoras', 'C') IS NULL
+					ALTER TABLE TmpTemporal ADD  CONSTRAINT DF_TmpTemporal_IntHorasDia  DEFAULT ((0)) FOR IntHorasDia
+				";
+
+			return sql;
+		}
+
 	}
 }

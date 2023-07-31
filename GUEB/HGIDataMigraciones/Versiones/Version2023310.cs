@@ -196,7 +196,7 @@ namespace HGIDataMigraciones
 
 				/********** CASO 704594 - Nuevo Permiso ERP **********/
 				IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '23500')
+				(SELECT * FROM TblOpciones where IdOpcion = '102116')
 				BEGIN
 					/*Se Inahiblitan todos los trigger de la tabla*/
 					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
@@ -206,9 +206,9 @@ namespace HGIDataMigraciones
 
 					/*Se habilitan todos los trigger de la tabla*/
 					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-				END
-
-
+				END"
+				+ ProcesosGenerales.PermisoPerfilAdmin(1, "102116") + ProcesosGenerales.PermisosXPerfil(1, "102116") + ProcesosGenerales.PermisosXUsuario(1, "102116")
+				+ @"
 				/********** CASO 714243 - Nuevos Campos **********/
 				IF not exists
 				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS

@@ -137,6 +137,22 @@ namespace HGIDataMigraciones
 				EjcutarMigracion(empresa_identificacion, string.Empty, "2023218", conexion_sql);
 			}
 
+			//Versión 2023.2 Rev9(2023219)
+			if (Version < 2023219)
+			{
+				EjcutarMigracion(empresa_identificacion, string.Empty, "2023219", conexion_sql);
+			}
+
+			//Versión 2023.2 Rev10(20232110)
+			if (Version < 20232110)
+			{
+				string sql = Version2023210.GetScript_20232110();
+				if (!string.IsNullOrEmpty(sql))
+				{
+					EjcutarMigracion(empresa_identificacion, sql, "20232110", conexion_sql);
+				}
+			}
+
 			//Versión 2023.3 (2023310)
 			/*if (Version < 2023310)
 			{
