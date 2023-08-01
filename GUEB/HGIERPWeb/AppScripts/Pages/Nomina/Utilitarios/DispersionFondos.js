@@ -187,6 +187,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
             allowAdding: true,
             allowDeleting: true,
             useIcons: true,
+            newRowPosition: 'pageBottom',
             startEditAction: 'dblClick',
             "texts": {
                 addRow: "Agregar fila",
@@ -271,22 +272,26 @@ app.controller('DispersionFondosController', function DispersionFondosController
             }
         },
         columns: [
-            //Consecutivo
-			//{
-			//    caption: "ID",
-			//    width: "auto",
-			//    visible: true,
-			//    allowFiltering: false,
-			//    allowSorting: false,
-			//    alignment: 'center',
-			//    cellTemplate: function (container, options) {
-            //        // Obtener consecutivo
-			//        consecutivoPago = (options.row.rowIndex + 1);
-            //        // Mostrar consecutivo
-			//        $('<span>' + (consecutivoPago) + '</span>').appendTo(container);
-			//    },
-			//    cssClass: "centrarTextoVerticalmente"
-			//},
+            // Consecutivo
+			{
+			    caption: "ID",
+			    width: 30,
+			    visible: true,
+			    allowFiltering: false,
+			    allowSorting: false,
+			    alignment: 'center',
+			    cellTemplate: function (container, options) {
+			        if (!options.row.isNewRow) {
+			            // Obtener consecutivo
+			            consecutivoPago = (options.row.loadIndex + 1);
+
+			            // Mostrar consecutivo
+			            $('<span>' + (consecutivoPago) + '</span>').appendTo(container);
+			        }
+			    },
+			    allowEditing: false,
+			    cssClass: "centrarTextoVerticalmente"
+			},
             {
                 dataField: "IntId",
                 caption: "ID",
@@ -585,7 +590,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
     // Elaboración
     $("#dispersionFondo_FechaElaboracion").dxDateBox({
         tabIndex: 12,
-        type: "datetime",
+        type: "date",
         displayFormat: "yyyy-MM-dd",
         value: Datos_DispersionFondo_FechaElaboracion,
         onValueChanged: function (data) {
@@ -596,7 +601,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
     // Aplica
     $("#dispersionFondo_FechaAplica").dxDateBox({
         tabIndex: 13,
-        type: "datetime",
+        type: "date",
         displayFormat: "yyyy-MM-dd",
         value: Datos_DispersionFondo_FechaAplica,
         onValueChanged: function (data) {
@@ -626,20 +631,19 @@ app.controller('DispersionFondosController', function DispersionFondosController
 
     // Botón Generar plano
     $("#DispersionFondo_BtnGenerarPlano").dxButton({
-        tabIndex: 23,
+        tabIndex: 16,
         icon: 'save',
         text: "Generar plano",
         type: "default",
         onClick: function (e) {
-            console.log('Generar plano');
-
+            // Ejecutar función para generar el archivo plano
             generarArchivoPlanoDispersionFondo();
         }
     });
 
     // Botón Enviar correos
     $("#DispersionFondo_BtnEnviarCorreos").dxButton({
-        tabIndex: 23,
+        tabIndex: 17,
         icon: 'email',
         text: "Enviar correos",
         type: "normal",
@@ -693,8 +697,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
     }
 
     // Consultar Dispersión de Fondos
-    $rootScope.consultarDispersionFondos = function (consignacionesElectronicas) {
-        console.log('consignacionesElectronicas: ', consignacionesElectronicas);
+    $rootScope.consultarDispersionFondos = function (consignacionesElectronicas) {        
 
         $rootScope.cargarDispersionFondos(consignacionesElectronicas);
         $("#dispersionFondo_GridConsignacionElectronica").dxDataGrid({
@@ -762,24 +765,55 @@ app.controller('DispersionFondosController', function DispersionFondosController
             'POrigen': 2,
             'PBanco': txt_hgi_DispersionFondo_Entidad,
             'PbolMatricula': Datos_DispersionFondo_MatricularCuentas,
-            //'PbolMatricula': 0,
-            'PEditar': Datos_DispersionFondo_EditarArchivo,
-            //'PEditar': 0,            
+            'PEditar': Datos_DispersionFondo_EditarArchivo,        
             'PArchivo': '',
             'PFechaElab': Datos_DispersionFondo_FechaElaboracion,
             'PFechaApl': Datos_DispersionFondo_FechaAplica,
         }
-        //objDatosArchivoPlano = AlmacenDispersionFondo._array;
-
 
         // Invocar servicio para generar plano para la Dispersión de Fondos
-        SrvDispersionFondos.GenerarArchivoPlano(objDatosArchivoPlano).then(function (respuesta) {
-            window.open(respuesta);            
-            DevExpress.ui.notify("Archivo plano generado exitosamente.", 'success', 3000);
+        SrvDispersionFondos.GenerarArchivoPlano(objDatosArchivoPlano).then(function (url_archivo_plano) {
+            //window.open(respuesta);
 
+            // Obtener nombre archivo plano
+            const [...parts] = url_archivo_plano.split('/');
+
+            // get the filename
+            const nombre_archivo_plano = parts.pop();
+
+            descargar_archivo_plano(url_archivo_plano, nombre_archivo_plano);
+
+            DevExpress.ui.notify("Archivo plano generado exitosamente. Si no empieza la descarga automáticamente en unos segundos, haga click aquí para descargarlo manualmente.", 'success', 3000);
         });
     }
 });
+
+// Función para descargar archivo plano
+const descargar_archivo_plano = (urlArchivo, nombreArchivo) => {
+
+    // Obtener datos archivo por medio de AJAX
+    $.ajax({
+        url: urlArchivo, success: function (datos_archivo) {
+
+            // Crear elemento enlace
+            const link = document.createElement('a');
+
+            // Configurar atributos enlace
+            link.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(datos_archivo));
+            link.setAttribute('download', nombreArchivo || 'archivo_plano.txt');
+            link.style.display = 'none';
+
+            // Agregar enlace al DOM
+            document.body.appendChild(link);
+
+            // Simular click en el enlace
+            link.click();
+
+            // Remover enlace
+            document.body.removeChild(link);
+        }
+    });
+}
 
 // Lista desplegable Tipos de cuenta.
 var lista_tipos_cuenta = [
