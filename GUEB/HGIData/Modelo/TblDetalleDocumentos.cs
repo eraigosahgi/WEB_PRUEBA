@@ -63,13 +63,14 @@ namespace HGIData.Modelo
         public string StrVendedor { get; set; }
         public short IntTipo { get; set; }
         public short IntImpresion { get; set; }
+        public System.Guid IdSeguridad { get; set; }
         public bool IntGratis { get; set; }
         public decimal IntVlrBaseImpto { get; set; }
         public short IntBienCubierto { get; set; }
-        public System.Guid IdSeguridad { get; set; }
         public string StrUbicacion { get; set; }
         public string StrActivoFijo { get; set; }
         public bool IntRegistroTransporte { get; set; }
+        public decimal IntValorImpPlastico { get; set; }
     
         public virtual TblBodegas TblBodegas { get; set; }
         public virtual TblCCosto TblCCosto { get; set; }

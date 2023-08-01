@@ -41,6 +41,8 @@ namespace HGIData.Modelo
         public string StrObservaciones { get; set; }
         public System.Guid IdSeguridad { get; set; }
         public string StrVendedorExterno { get; set; }
+        public decimal IntSubTotal { get; set; }
+        public decimal IntIva { get; set; }
     
         public virtual TblProductos TblProductos { get; set; }
         public virtual TblTerceros TblTerceros { get; set; }

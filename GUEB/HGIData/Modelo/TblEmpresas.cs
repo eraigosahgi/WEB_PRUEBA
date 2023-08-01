@@ -648,6 +648,9 @@ namespace HGIData.Modelo
         public bool IntTerTelefonoDef { get; set; }
         public bool IntTerCodPostalDef { get; set; }
         public bool IntTerMailDef { get; set; }
+        public int IntVacNominaE { get; set; }
+        public bool IntSepararIntereses { get; set; }
+        public short IntRegimenEspPlanU { get; set; }
     
         public virtual TblEmpresasCamposFormato TblEmpresasCamposFormato { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

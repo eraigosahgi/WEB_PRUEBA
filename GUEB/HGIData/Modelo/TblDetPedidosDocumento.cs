@@ -18,13 +18,13 @@ namespace HGIData.Modelo
         public string IntTransaccion { get; set; }
         public int IntDocumento { get; set; }
         public string StrProducto { get; set; }
-        public string StrDescripcion1 { get; set; }
         public decimal IntCantidad { get; set; }
-        public decimal IntValorUnitario { get; set; }
-        public decimal IntValorTotal { get; set; }
         public int IntId { get; set; }
         public string StrUsuarioGra { get; set; }
         public string IntEstado { get; set; }
+        public string StrDescripcion1 { get; set; }
+        public decimal IntValorUnitario { get; set; }
+        public decimal IntValorTotal { get; set; }
         public Nullable<int> IntOrdenCompra { get; set; }
         public Nullable<System.DateTime> DatFechaLlego { get; set; }
         public string IntEstadoVentas { get; set; }

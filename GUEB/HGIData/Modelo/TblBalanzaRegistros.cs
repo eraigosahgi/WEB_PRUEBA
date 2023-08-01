@@ -14,7 +14,6 @@ namespace HGIData.Modelo
     
     public partial class TblBalanzaRegistros
     {
-        public int IntRegistro { get; set; }
         public string IntBodega { get; set; }
         public string StrEANDoc { get; set; }
         public string StrProducto { get; set; }
@@ -22,5 +21,7 @@ namespace HGIData.Modelo
         public decimal IntCantidad { get; set; }
         public bool IntFacturado { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public int IntRegistro { get; set; }
+        public string StrVendedor { get; set; }
     }
 }

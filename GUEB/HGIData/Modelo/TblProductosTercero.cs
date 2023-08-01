@@ -19,11 +19,11 @@ namespace HGIData.Modelo
         public string StrGrupo { get; set; }
         public string StrProducto { get; set; }
         public string StrVinculado { get; set; }
+        public string StrRefTercero { get; set; }
         public Nullable<decimal> IntPrecio { get; set; }
         public Nullable<int> IntLista { get; set; }
         public Nullable<decimal> IntDescuento { get; set; }
         public string StrMoneda { get; set; }
-        public string StrRefTercero { get; set; }
         public int IntOrden { get; set; }
         public System.Guid IdSeguridad { get; set; }
     

@@ -15,7 +15,7 @@
           <Property Name="ProductVersion" Type="nvarchar" MaxLength="32" Nullable="false" />
         </EntityType>
         <!--Errores durante la generación:
-advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.cdr' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.cdr' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="cdr">
           <Key>
             <PropertyRef Name="duration" />
@@ -129,7 +129,23 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.cdr' no tiene definida ni
           <Property Name="IntEdadDoc" Type="int" Nullable="false" />
         </EntityType>
         <!--Errores durante la generación:
-advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.dtproperties' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="dtproperties">
+          <Key>
+            <PropertyRef Name="id" />
+            <PropertyRef Name="property" />
+            <PropertyRef Name="version" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="objectid" Type="int" />
+          <Property Name="property" Type="varchar" MaxLength="64" Nullable="false" />
+          <Property Name="value" Type="varchar" MaxLength="255" />
+          <Property Name="uvalue" Type="nvarchar" MaxLength="255" />
+          <Property Name="lvalue" Type="image" />
+          <Property Name="version" Type="int" Nullable="false" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QryFactor' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="QryFactor">
           <Key>
             <PropertyRef Name="StrProducto" />
@@ -371,7 +387,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Key>
             <PropertyRef Name="IntRegistro" />
           </Key>
-          <Property Name="IntRegistro" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="IntBodega" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrEANDoc" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrProducto" Type="varchar" MaxLength="50" Nullable="false" />
@@ -379,6 +394,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntCantidad" Type="numeric" Precision="17" Scale="8" Nullable="false" />
           <Property Name="IntFacturado" Type="bit" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IntRegistro" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StrVendedor" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="TblBancos">
           <Key>
@@ -455,6 +472,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="DatFechaO" Type="datetime" />
           <Property Name="IntPermiteCierreSaldo" Type="smallint" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IntTopeRetiro" Type="numeric" Precision="18" Scale="0" Nullable="false" />
         </EntityType>
         <EntityType Name="TblCalendarioAdm">
           <Key>
@@ -562,11 +580,11 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
         </EntityType>
         <EntityType Name="TblCaracteristicas">
           <Key>
-            <PropertyRef Name="StrIdCaracteristica" />
             <PropertyRef Name="StrLinea" />
+            <PropertyRef Name="StrIdCaracteristica" />
           </Key>
-          <Property Name="StrIdCaracteristica" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrLinea" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrIdCaracteristica" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntItem" Type="int" Nullable="false" />
           <Property Name="StrDescripcion" Type="varchar" MaxLength="50" />
           <Property Name="IntCaracteristica" Type="int" Nullable="false" />
@@ -1170,7 +1188,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           </Key>
           <Property Name="StrIdConsulta" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntTipo" Type="smallint" />
-          <Property Name="StrSql" Type="varchar(max)" />
+          <Property Name="Strsql" Type="varchar(max)" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <EntityType Name="TblContactos">
@@ -1464,13 +1482,14 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="StrVendedor" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntTipo" Type="smallint" Nullable="false" />
           <Property Name="IntImpresion" Type="smallint" Nullable="false" />
+          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="IntGratis" Type="bit" Nullable="false" />
           <Property Name="IntVlrBaseImpto" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntBienCubierto" Type="smallint" Nullable="false" />
-          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="StrUbicacion" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrActivoFijo" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntRegistroTransporte" Type="bit" Nullable="false" />
+          <Property Name="IntValorImpPlastico" Type="numeric" Precision="17" Scale="5" Nullable="false" />
         </EntityType>
         <EntityType Name="TblDetalleDocumentosGastos">
           <Key>
@@ -1684,10 +1703,10 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntDocumento" Type="int" Nullable="false" />
           <Property Name="StrProducto" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntCantidad" Type="numeric" Precision="17" Scale="8" Nullable="false" />
-          <Property Name="IntValorUnitario" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntCantidadDoc" Type="numeric" Precision="17" Scale="8" Nullable="false" />
           <Property Name="IntDiferencia" Type="numeric" Precision="17" Scale="8" Nullable="false" />
           <Property Name="IntId" Type="int" Nullable="false" />
-          <Property Name="IntCantidadDoc" Type="numeric" Precision="17" Scale="8" Nullable="false" />
+          <Property Name="IntValorUnitario" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntPorDescuento" Type="numeric" Precision="17" Scale="10" Nullable="false" />
           <Property Name="IntValorUnitarioActual" Type="numeric" Precision="17" Scale="5" Nullable="false" />
         </EntityType>
@@ -1727,13 +1746,13 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntTransaccion" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntDocumento" Type="int" Nullable="false" />
           <Property Name="StrProducto" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="StrDescripcion1" Type="varchar" MaxLength="500" />
           <Property Name="IntCantidad" Type="numeric" Precision="17" Scale="8" Nullable="false" />
-          <Property Name="IntValorUnitario" Type="numeric" Precision="17" Scale="5" Nullable="false" />
-          <Property Name="IntValorTotal" Type="numeric" Precision="20" Scale="5" Nullable="false" />
           <Property Name="IntId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="StrUsuarioGra" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntEstado" Type="varchar" MaxLength="50" />
+          <Property Name="StrDescripcion1" Type="varchar" MaxLength="500" />
+          <Property Name="IntValorUnitario" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntValorTotal" Type="numeric" Precision="20" Scale="5" Nullable="false" />
           <Property Name="IntOrdenCompra" Type="int" />
           <Property Name="DatFechaLlego" Type="datetime" />
           <Property Name="IntEstadoVentas" Type="varchar" MaxLength="50" />
@@ -1823,8 +1842,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntCaja" Type="varchar" MaxLength="50" />
           <Property Name="Impresiones" Type="int" />
           <Property Name="IntActivacion" Type="int" Nullable="false" />
-          <Property Name="StrParametroDoc" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="StrParametroDoc" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="TblDocParametro1">
           <Key>
@@ -1853,6 +1872,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="StrTercero" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntVinculado" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrTerceroAux" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrOportunidad" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrDVendedor" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrTransportador" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntBodegaDes" Type="varchar" MaxLength="50" Nullable="false" />
@@ -1941,11 +1961,10 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="StrUsuarioGra" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrParametroDoc" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrFacturaECufe" Type="varchar" MaxLength="200" />
-          <Property Name="IntCosto1" Type="numeric" Precision="17" Scale="5" />
-          <Property Name="StrOportunidad" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrTipoCartera" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="IntBienCubierto" Type="smallint" Nullable="false" />
+          <Property Name="IntCosto1" Type="numeric" Precision="17" Scale="5" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IntBienCubierto" Type="smallint" Nullable="false" />
           <Property Name="IdSeguridadEnvio" Type="uniqueidentifier" />
           <Property Name="IntSincronizado" Type="smallint" Nullable="false" />
           <Property Name="StrMsjSincronizado" Type="varchar(max)" />
@@ -2110,17 +2129,17 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
             <PropertyRef Name="Guid" />
           </Key>
           <Property Name="Guid" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="StrTelefono" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IdEcommerceDoc" Type="uniqueidentifier" Nullable="false" />
           <Property Name="IdComprador" Type="uniqueidentifier" Nullable="false" />
           <Property Name="IdTransportadora" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="StrDireccionComprador" Type="varchar" MaxLength="80" Nullable="false" />
-          <Property Name="StrTelefono" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="DatEntregaEstimada" Type="datetime" Nullable="false" />
           <Property Name="DatFechaEntrega" Type="datetime" Nullable="false" />
           <Property Name="StrNumeroGuia" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="StrGuiaTransportadora" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="StrItemsAsociados" Type="varchar(max)" />
           <Property Name="IntTipoDependencia" Type="smallint" Nullable="false" />
+          <Property Name="StrDireccionComprador" Type="varchar" MaxLength="80" Nullable="false" />
           <Property Name="IntValorFlete" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="StrPdfRotulo" Type="varchar" MaxLength="300" />
           <Property Name="StrPdfGuia" Type="varchar" MaxLength="300" />
@@ -2255,6 +2274,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntTipoCuenta" Type="smallint" Nullable="false" />
           <Property Name="StrCuentaBancaria" Type="varchar" MaxLength="20" />
           <Property Name="StrCiudadBanco" Type="varchar" MaxLength="50" />
+          <Property Name="StrCodigoBanco" Type="varchar" MaxLength="50" />
           <Property Name="IntPagaTransporte" Type="smallint" Nullable="false" />
           <Property Name="IntPignoracion" Type="smallint" Nullable="false" />
           <Property Name="IntHorasDia" Type="numeric" Precision="17" Scale="5" Nullable="false" />
@@ -2278,10 +2298,9 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="StrTipoIdAnt" Type="varchar" MaxLength="2" />
           <Property Name="StrIdentificacionAnt" Type="varchar" MaxLength="11" />
           <Property Name="IntRiesgoAFP" Type="smallint" Nullable="false" />
-          <Property Name="StrCondicionEspecial" Type="varchar" MaxLength="50" />
-          <Property Name="StrCodigoBanco" Type="varchar" MaxLength="50" />
           <Property Name="IntExtranjeroNoCotizaPension" Type="smallint" Nullable="false" />
           <Property Name="IntColombianoExterior" Type="smallint" Nullable="false" />
+          <Property Name="StrCondicionEspecial" Type="varchar" MaxLength="50" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="IntId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="StrSubActividad" Type="varchar" MaxLength="50" />
@@ -2290,6 +2309,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="StrIdentificacionBanco" Type="varchar" MaxLength="11" />
           <Property Name="StrTipoIDSeguridadSocial" Type="varchar" MaxLength="2" />
           <Property Name="StrIdentificacionSeguridadSocial" Type="varchar" MaxLength="11" />
+          <Property Name="IntAcumRentaExenta" Type="numeric" Precision="17" Scale="5" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEmpleadosContratos">
           <Key>
@@ -2367,6 +2387,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntResp09" Type="smallint" Nullable="false" />
           <Property Name="IntResp35" Type="smallint" Nullable="false" />
           <Property Name="IntTipoPersona" Type="smallint" Nullable="false" />
+          <Property Name="IntNaturalezaJuridica" Type="smallint" Nullable="false" />
           <Property Name="IntAutoRetenedor" Type="smallint" Nullable="false" />
           <Property Name="IntGranContribuyente" Type="smallint" Nullable="false" />
           <Property Name="IntNoManejaBasesReteFte" Type="smallint" Nullable="false" />
@@ -2455,6 +2476,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntFechaLote" Type="smallint" Nullable="false" />
           <Property Name="IntCostoLote" Type="smallint" Nullable="false" />
           <Property Name="IntEanLoteAuto" Type="smallint" Nullable="false" />
+          <Property Name="IntDiasLote" Type="smallint" Nullable="false" />
           <Property Name="IntInvTalla" Type="smallint" Nullable="false" />
           <Property Name="StrInvDesTalla" Type="varchar" MaxLength="50" />
           <Property Name="IntInvColor" Type="smallint" Nullable="false" />
@@ -2767,6 +2789,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="StrF8Dato1" Type="varchar" MaxLength="50" />
           <Property Name="StrF8Dato2" Type="varchar" MaxLength="50" />
           <Property Name="IntF8SoloBodega" Type="smallint" Nullable="false" />
+          <Property Name="IntF6TodasListas" Type="smallint" Nullable="false" />
           <Property Name="IntParam1ProductoAncho" Type="smallint" Nullable="false" />
           <Property Name="IntParam2ProductoAncho" Type="smallint" Nullable="false" />
           <Property Name="IntParam3ProductoAncho" Type="smallint" Nullable="false" />
@@ -2803,6 +2826,15 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntMostrarTransDoc" Type="smallint" Nullable="false" />
           <Property Name="IntMostrarFecVen" Type="smallint" Nullable="false" />
           <Property Name="IntModFechas" Type="smallint" Nullable="false" />
+          <Property Name="IntColorEstado" Type="smallint" Nullable="false" />
+          <Property Name="IntFecha1" Type="smallint" Nullable="false" />
+          <Property Name="IntFecha2" Type="smallint" Nullable="false" />
+          <Property Name="IntFecha3" Type="smallint" Nullable="false" />
+          <Property Name="IntFecha4" Type="smallint" Nullable="false" />
+          <Property Name="StrDesFecha1" Type="varchar" MaxLength="50" />
+          <Property Name="StrDesFecha2" Type="varchar" MaxLength="50" />
+          <Property Name="StrDesFecha3" Type="varchar" MaxLength="50" />
+          <Property Name="StrDesFecha4" Type="varchar" MaxLength="50" />
           <Property Name="StrNombreContactoTecnico1" Type="varchar" MaxLength="50" />
           <Property Name="StrNombreContactoTecnico2" Type="varchar" MaxLength="50" />
           <Property Name="StrNombreContactoTecnico3" Type="varchar" MaxLength="50" />
@@ -2854,6 +2886,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntApl4" Type="int" Nullable="false" />
           <Property Name="IntApl5" Type="int" Nullable="false" />
           <Property Name="StrSerialFacturaE" Type="varchar" MaxLength="50" />
+          <Property Name="StrSerialCloudServices" Type="varchar" MaxLength="50" />
           <Property Name="DatFechaAct" Type="datetime" />
           <Property Name="DatFechaSmart" Type="datetime" />
           <Property Name="StrTitulo1" Type="varchar" MaxLength="50" Nullable="false" />
@@ -2877,19 +2910,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntMovilCampo2" Type="smallint" />
           <Property Name="IntMovilCampo3" Type="smallint" />
           <Property Name="IntMovilCampo4" Type="smallint" />
-          <Property Name="IntNaturalezaJuridica" Type="smallint" Nullable="false" />
-          <Property Name="IntDiasLote" Type="smallint" Nullable="false" />
-          <Property Name="IntF6TodasListas" Type="smallint" Nullable="false" />
-          <Property Name="IntColorEstado" Type="smallint" Nullable="false" />
-          <Property Name="IntFecha1" Type="smallint" Nullable="false" />
-          <Property Name="IntFecha2" Type="smallint" Nullable="false" />
-          <Property Name="IntFecha3" Type="smallint" Nullable="false" />
-          <Property Name="IntFecha4" Type="smallint" Nullable="false" />
-          <Property Name="StrDesFecha1" Type="varchar" MaxLength="50" />
-          <Property Name="StrDesFecha2" Type="varchar" MaxLength="50" />
-          <Property Name="StrDesFecha3" Type="varchar" MaxLength="50" />
-          <Property Name="StrDesFecha4" Type="varchar" MaxLength="50" />
-          <Property Name="StrSerialCloudServices" Type="varchar" MaxLength="50" />
           <Property Name="StrCondicionEspecial" Type="varchar" MaxLength="500" />
           <Property Name="IntMostrarSaldoCero" Type="smallint" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
@@ -2910,8 +2930,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntF6ProdutosSinSaldo" Type="smallint" Nullable="false" />
           <Property Name="StrConceptoApoyoSostenimiento" Type="varchar" MaxLength="50" />
           <Property Name="IntTiempoSincronizacion" Type="int" Nullable="false" />
-          <Property Name="IntInvUbicacion" Type="smallint" Nullable="false" />
           <Property Name="StrTransaccionDocCRM" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntInvUbicacion" Type="smallint" Nullable="false" />
           <Property Name="StrParam4Producto" Type="varchar" MaxLength="50" />
           <Property Name="StrParam5Producto" Type="varchar" MaxLength="50" />
           <Property Name="StrParam6Producto" Type="varchar" MaxLength="50" />
@@ -2971,6 +2991,9 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntTerTelefonoDef" Type="bit" Nullable="false" />
           <Property Name="IntTerCodPostalDef" Type="bit" Nullable="false" />
           <Property Name="IntTerMailDef" Type="bit" Nullable="false" />
+          <Property Name="IntVacNominaE" Type="int" Nullable="false" />
+          <Property Name="IntSepararIntereses" Type="bit" Nullable="false" />
+          <Property Name="IntRegimenEspPlanU" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEmpresasCamposFormato">
           <Key>
@@ -3232,11 +3255,11 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
         </EntityType>
         <EntityType Name="TblEventos">
           <Key>
-            <PropertyRef Name="IntIdEvento" />
             <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntIdEvento" />
           </Key>
-          <Property Name="IntIdEvento" Type="int" Nullable="false" />
           <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
+          <Property Name="IntIdEvento" Type="int" Nullable="false" />
           <Property Name="IntTransaccion" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntDocumento" Type="int" Nullable="false" />
           <Property Name="DatFecha" Type="datetime" />
@@ -3257,6 +3280,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="DatFechaUltAct" Type="datetime" />
           <Property Name="DatFechaProy" Type="datetime" />
           <Property Name="DatFecha2" Type="datetime" />
+          <Property Name="DatFecha3" Type="datetime" />
+          <Property Name="DatFecha4" Type="datetime" />
           <Property Name="StrSolucion" Type="varchar" MaxLength="1000" />
           <Property Name="StrCausa" Type="varchar" MaxLength="50" />
           <Property Name="StrArea" Type="varchar" MaxLength="50" />
@@ -3273,8 +3298,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntSatisfaccion" Type="smallint" />
           <Property Name="IntEnvioEmail" Type="smallint" />
           <Property Name="IntEventoOrigen" Type="int" Nullable="false" />
-          <Property Name="DatFecha3" Type="datetime" />
-          <Property Name="DatFecha4" Type="datetime" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="DatFechaInicio" Type="datetime" />
           <Property Name="StrParametro4" Type="varchar" MaxLength="50" />
@@ -3355,6 +3378,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="StrCampo19" Type="varchar" MaxLength="50" />
           <Property Name="StrCampo20" Type="varchar" MaxLength="50" />
           <Property Name="StrCampo21" Type="varchar" MaxLength="50" />
+          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="StrCampo22" Type="varchar" MaxLength="50" />
           <Property Name="StrCampo23" Type="varchar" MaxLength="50" />
           <Property Name="StrCampo24" Type="varchar" MaxLength="50" />
@@ -3364,7 +3388,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="StrCampo28" Type="varchar" MaxLength="50" />
           <Property Name="StrCampo29" Type="varchar" MaxLength="50" />
           <Property Name="StrCampo30" Type="varchar" MaxLength="50" />
-          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <EntityType Name="TblExtracto">
           <Key>
@@ -3821,6 +3844,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntPrioridad" Type="int" Nullable="false" />
           <Property Name="Imagen" Type="varbinary(max)" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="StrProducto2" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="TblGruposConcepto">
           <Key>
@@ -4124,11 +4148,11 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
         </EntityType>
         <EntityType Name="TblListaChequeo">
           <Key>
-            <PropertyRef Name="IntIdItem" />
             <PropertyRef Name="StrLinea" />
+            <PropertyRef Name="IntIdItem" />
           </Key>
-          <Property Name="IntIdItem" Type="int" Nullable="false" />
           <Property Name="StrLinea" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntIdItem" Type="int" Nullable="false" />
           <Property Name="StrDescripcion" Type="varchar" MaxLength="50" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
@@ -4419,12 +4443,13 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
         </EntityType>
         <EntityType Name="TblMMParametros">
           <Key>
+            <PropertyRef Name="IntEmpresa" />
             <PropertyRef Name="StrFormato" />
             <PropertyRef Name="StrConcepto" />
             <PropertyRef Name="IntCol" />
             <PropertyRef Name="StrCuenta" />
-            <PropertyRef Name="IntEmpresa" />
           </Key>
+          <Property Name="IntEmpresa" Type="int" Nullable="false" />
           <Property Name="StrFormato" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrConcepto" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntCol" Type="int" Nullable="false" />
@@ -4434,7 +4459,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntTope" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="BitActiva" Type="bit" Nullable="false" />
           <Property Name="BitCambiaSigno" Type="bit" Nullable="false" />
-          <Property Name="IntEmpresa" Type="int" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <EntityType Name="TblMMTemporal">
@@ -4702,6 +4726,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="StrObservaciones" Type="varchar" MaxLength="500" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="StrVendedorExterno" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntSubTotal" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntIva" Type="numeric" Precision="17" Scale="5" Nullable="false" />
         </EntityType>
         <EntityType Name="TblNovedadesG">
           <Key>
@@ -5131,13 +5157,13 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntTPImgProductos" Type="int" Nullable="false" />
           <Property Name="IntTPDocumentos" Type="int" Nullable="false" />
           <Property Name="IntListaPreciosDef" Type="int" Nullable="false" />
-          <Property Name="StrUsuarioHgi" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntNivelesRep" Type="int" Nullable="false" />
           <Property Name="IntValAud" Type="smallint" Nullable="false" />
           <Property Name="IntRegistrosMax" Type="int" Nullable="false" />
           <Property Name="IntRegistrosBloque" Type="int" Nullable="false" />
           <Property Name="StrUrlPlataformaServicios" Type="varchar" MaxLength="200" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="StrUsuarioHgi" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrUsuarioEnvios" Type="varchar" MaxLength="50" />
           <Property Name="StrClaveEnvios" Type="varchar" MaxLength="50" />
           <Property Name="StrApiKey" Type="varchar(max)" />
@@ -5787,15 +5813,21 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="SLN" Type="varchar" MaxLength="1" />
           <Property Name="DatFecIniSLN" Type="date" />
           <Property Name="DatFecFinSLN" Type="date" />
+          <Property Name="IntDiasSLN" Type="varchar" MaxLength="1" />
           <Property Name="IGE" Type="varchar" MaxLength="1" />
           <Property Name="DatFecIniIGE" Type="date" />
           <Property Name="DatFecFinIGE" Type="date" />
+          <Property Name="IntdiasIGE" Type="varchar" MaxLength="1" />
           <Property Name="LMA" Type="varchar" MaxLength="1" />
           <Property Name="DatFecIniLMA" Type="date" />
           <Property Name="DatFecFinLMA" Type="date" />
+          <Property Name="IntDiasLMA" Type="varchar" MaxLength="1" />
           <Property Name="VAC" Type="varchar" MaxLength="1" />
           <Property Name="DatFecIniVacLr" Type="date" />
           <Property Name="DatFecFinVacLr" Type="date" />
+          <Property Name="IntDiasVAC" Type="int" Nullable="false" />
+          <Property Name="StrLicenciaRemunerada" Type="varchar" MaxLength="1" />
+          <Property Name="IntDiasLicenciaRemunerada" Type="varchar" MaxLength="1" />
           <Property Name="AVP" Type="varchar" MaxLength="1" />
           <Property Name="VCP" Type="varchar" MaxLength="1" />
           <Property Name="DatFecIniVCT" Type="date" />
@@ -5852,19 +5884,13 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntValorNoIBC" Type="numeric" Precision="12" Scale="0" Nullable="false" />
           <Property Name="IntHorasLr" Type="int" Nullable="false" />
           <Property Name="IntHorasLaboradas" Type="int" Nullable="false" />
-          <Property Name="IntDiasVacaciones" Type="int" Nullable="false" />
           <Property Name="IntValorVacionesCom" Type="int" Nullable="false" />
           <Property Name="IntDiasVacionesCom" Type="int" Nullable="false" />
           <Property Name="IntDiasIncapacidad" Type="int" Nullable="false" />
+          <Property Name="IntDiasVacaciones" Type="int" Nullable="false" />
           <Property Name="StrRiesgoAFP" Type="varchar" MaxLength="2" />
           <Property Name="StrBeneficiarioPacto" Type="varchar" MaxLength="50" />
           <Property Name="IntRegPadre" Type="smallint" />
-          <Property Name="IntDiasSLN" Type="varchar" MaxLength="1" />
-          <Property Name="IntdiasIGE" Type="varchar" MaxLength="1" />
-          <Property Name="IntDiasLMA" Type="varchar" MaxLength="1" />
-          <Property Name="IntDiasVAC" Type="int" Nullable="false" />
-          <Property Name="StrLicenciaRemunerada" Type="varchar" MaxLength="1" />
-          <Property Name="IntDiasLicenciaRemunerada" Type="varchar" MaxLength="1" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <EntityType Name="TblPlu4">
@@ -5975,15 +6001,38 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntVacacionesValor" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
+        <EntityType Name="TblPrestacionesNominaE">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntMes" />
+            <PropertyRef Name="StrEmpleado" />
+          </Key>
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
+          <Property Name="IntAno" Type="int" Nullable="false" />
+          <Property Name="IntMes" Type="int" Nullable="false" />
+          <Property Name="StrEmpleado" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntCesantiasDiasBase" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntCesantiasDias" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntCesantiasValor" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntCesantiasIntereses" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntVacacionesDiasBase" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntVacacionesDias" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntVacacionesValor" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntPrimaDias" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntPrimaValor" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntSalario" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+        </EntityType>
         <EntityType Name="TblPrestamos">
           <Key>
-            <PropertyRef Name="IntDocumento" />
             <PropertyRef Name="StrEmpleado" />
             <PropertyRef Name="StrConcepto" />
+            <PropertyRef Name="IntDocumento" />
           </Key>
-          <Property Name="IntDocumento" Type="int" Nullable="false" />
           <Property Name="StrEmpleado" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrConcepto" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntDocumento" Type="int" Nullable="false" />
           <Property Name="IntAno" Type="smallint" Nullable="false" />
           <Property Name="IntPeriodo" Type="smallint" Nullable="false" />
           <Property Name="IntValor" Type="int" Nullable="false" />
@@ -6267,9 +6316,11 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntAncho" Type="int" Nullable="false" />
           <Property Name="IntAlto" Type="int" Nullable="false" />
           <Property Name="IntLargo" Type="int" Nullable="false" />
-          <Property Name="IntFormaEmpaque" Type="smallint" Nullable="false" />
           <Property Name="IntEmbalajeIndividual" Type="smallint" Nullable="false" />
+          <Property Name="IntFormaEmpaque" Type="smallint" Nullable="false" />
           <Property Name="IntPorcentajeProduccion" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntImpPlastico" Type="smallint" Nullable="false" />
+          <Property Name="IntProductoExcluido" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblProductosEquivalentes">
           <Key>
@@ -6307,11 +6358,11 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="StrGrupo" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrProducto" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrVinculado" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrRefTercero" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntPrecio" Type="numeric" Precision="17" Scale="5" />
           <Property Name="IntLista" Type="int" />
           <Property Name="IntDescuento" Type="numeric" Precision="17" Scale="5" />
           <Property Name="StrMoneda" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="StrRefTercero" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntOrden" Type="int" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
@@ -6856,18 +6907,18 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
         </EntityType>
         <EntityType Name="TblSaldosNom">
           <Key>
+            <PropertyRef Name="StrEmpleado" />
+            <PropertyRef Name="StrConcepto" />
             <PropertyRef Name="IntEmpresa" />
             <PropertyRef Name="IntAno" />
             <PropertyRef Name="IntPeriodo" />
-            <PropertyRef Name="StrEmpleado" />
-            <PropertyRef Name="StrConcepto" />
             <PropertyRef Name="IntDocumento" />
           </Key>
+          <Property Name="StrEmpleado" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrConcepto" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
           <Property Name="IntAno" Type="smallint" Nullable="false" />
           <Property Name="IntPeriodo" Type="smallint" Nullable="false" />
-          <Property Name="StrEmpleado" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="StrConcepto" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntDocumento" Type="int" Nullable="false" />
           <Property Name="IntSaldoAnterior" Type="numeric" Precision="12" Scale="0" />
           <Property Name="IntIngresos" Type="numeric" Precision="12" Scale="0" />
@@ -7168,6 +7219,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntResp09" Type="smallint" Nullable="false" />
           <Property Name="IntResp35" Type="smallint" Nullable="false" />
           <Property Name="IntAutoRetenedor" Type="smallint" />
+          <Property Name="IntContratoEstabilidad" Type="smallint" />
           <Property Name="IntGranContribuyente" Type="smallint" />
           <Property Name="StrRepLegal" Type="varchar" MaxLength="50" />
           <Property Name="StrContactoComercal" Type="varchar" MaxLength="50" />
@@ -7195,6 +7247,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="StrCuenta" Type="varchar" MaxLength="50" />
           <Property Name="StrEntidad" Type="varchar" MaxLength="50" />
           <Property Name="StrCiudadBanco" Type="varchar" MaxLength="50" />
+          <Property Name="StrCodigoBanco" Type="varchar" MaxLength="50" />
           <Property Name="IntTSaldoInicial" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntTSaldoFinal" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntRetenedorIca" Type="smallint" />
@@ -7232,10 +7285,9 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntDireccion" Type="smallint" />
           <Property Name="StrTarjetapuntos" Type="varchar" MaxLength="50" />
           <Property Name="StrCategoriaPuntos" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="IntContratoEstabilidad" Type="smallint" />
-          <Property Name="StrCodigoBanco" Type="varchar" MaxLength="50" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="StrLineaNegocio" Type="varchar" MaxLength="50" />
+          <Property Name="IntNoBloqueaxCupo" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTercerosXEmpresa">
           <Key>
@@ -7620,6 +7672,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntPagos" Type="smallint" />
           <Property Name="IntForPagoDIAN" Type="smallint" />
           <Property Name="IntConceptoDocAdicional" Type="smallint" />
+          <Property Name="IntGratis" Type="smallint" />
+          <Property Name="IntVlrBaseImpto" Type="smallint" />
           <Property Name="IntTalla" Type="smallint" />
           <Property Name="IntColor" Type="smallint" />
           <Property Name="IntLote" Type="smallint" />
@@ -7628,8 +7682,10 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntValReferencia" Type="smallint" Nullable="false" />
           <Property Name="IntCapturaTotal" Type="smallint" Nullable="false" />
           <Property Name="IntAjuste" Type="smallint" Nullable="false" />
+          <Property Name="IntAjusteValor" Type="smallint" Nullable="false" />
           <Property Name="IntDescuento" Type="smallint" Nullable="false" />
           <Property Name="IntCampoProdDet" Type="smallint" Nullable="false" />
+          <Property Name="IntBaseImptoDet" Type="smallint" Nullable="false" />
           <Property Name="IntCapturaDescuento" Type="smallint" Nullable="false" />
           <Property Name="IntCapPorDescuento" Type="smallint" Nullable="false" />
           <Property Name="IntDescuentoPrioridad1" Type="smallint" Nullable="false" />
@@ -7670,6 +7726,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="InDespatchReference" Type="smallint" />
           <Property Name="IntAdditionalReference" Type="smallint" />
           <Property Name="IntFechaAdditionalReference" Type="smallint" />
+          <Property Name="IntReceiptDocument" Type="smallint" />
           <Property Name="IntAgrupaDetalle" Type="smallint" Nullable="false" />
           <Property Name="StrObservaciones" Type="varchar" MaxLength="255" />
           <Property Name="IntObservacionTercero" Type="int" Nullable="false" />
@@ -7706,9 +7763,11 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntVisible" Type="smallint" Nullable="false" />
           <Property Name="IntProductoProduccion" Type="smallint" Nullable="false" />
           <Property Name="IntCantidadProduccion" Type="int" Nullable="false" />
+          <Property Name="IntVrUnitarioProduccion" Type="int" Nullable="false" />
           <Property Name="IntPermitePago" Type="smallint" Nullable="false" />
           <Property Name="IntTipoReciboPago" Type="varchar" MaxLength="50" />
           <Property Name="StrConceptoPago" Type="varchar" MaxLength="50" />
+          <Property Name="StrTipoCarteraDiferencia" Type="varchar" MaxLength="50" />
           <Property Name="IntBloqueaPagoNoTercero" Type="smallint" Nullable="false" />
           <Property Name="IntIncluyeProductoEnsamble" Type="smallint" Nullable="false" />
           <Property Name="IntActualizaIvaIncluido" Type="smallint" Nullable="false" />
@@ -7734,6 +7793,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="StrTextoReferencia2" Type="varchar" MaxLength="50" />
           <Property Name="IntManReferencia3" Type="smallint" Nullable="false" />
           <Property Name="StrTextoReferencia3" Type="varchar" MaxLength="50" />
+          <Property Name="IntReferenciaDatosLote" Type="smallint" Nullable="false" />
           <Property Name="IntSmartPdfAdjunto" Type="smallint" Nullable="false" />
           <Property Name="StrCampania" Type="varchar" MaxLength="50" />
           <Property Name="IntFletes" Type="smallint" Nullable="false" />
@@ -7759,6 +7819,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="StrTransaccionDef" Type="varchar" MaxLength="50" />
           <Property Name="StrFormaDePagoDef" Type="varchar" MaxLength="50" />
           <Property Name="StrConceptoDocAdicionalDef" Type="varchar" MaxLength="50" />
+          <Property Name="StrTipoCarteraDef" Type="varchar" MaxLength="50" />
           <Property Name="IntFinal" Type="int" Nullable="false" />
           <Property Name="IntDiferencia" Type="int" Nullable="false" />
           <Property Name="IntValidaPrecio1" Type="smallint" Nullable="false" />
@@ -7810,6 +7871,10 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="StrDescDianVal2" Type="varchar" MaxLength="50" />
           <Property Name="StrDescDianVal3" Type="varchar" MaxLength="50" />
           <Property Name="StrDescDianVal4" Type="varchar" MaxLength="50" />
+          <Property Name="IntEditableValor1" Type="smallint" />
+          <Property Name="IntEditableValor2" Type="smallint" />
+          <Property Name="IntEditableValor3" Type="smallint" />
+          <Property Name="IntEditableValor4" Type="smallint" />
           <Property Name="IntPorOrigen1" Type="int" Nullable="false" />
           <Property Name="IntPorMaximo" Type="int" Nullable="false" />
           <Property Name="IntSumValaTotal" Type="smallint" Nullable="false" />
@@ -7846,6 +7911,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntCambiar" Type="smallint" Nullable="false" />
           <Property Name="IntBeneficiario" Type="smallint" Nullable="false" />
           <Property Name="IntOrigenConceptoPago" Type="smallint" Nullable="false" />
+          <Property Name="IntDocRefF9" Type="smallint" Nullable="false" />
           <Property Name="StrComprobante" Type="varchar" MaxLength="50" />
           <Property Name="IntCostoAgregado" Type="smallint" Nullable="false" />
           <Property Name="IntValidaCantidad" Type="int" Nullable="false" />
@@ -7859,20 +7925,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntActPosVenta" Type="smallint" Nullable="false" />
           <Property Name="IntManPresupuesto" Type="int" />
           <Property Name="IntEstado" Type="smallint" Nullable="false" />
-          <Property Name="IntGratis" Type="smallint" />
-          <Property Name="IntVlrBaseImpto" Type="smallint" />
-          <Property Name="IntAjusteValor" Type="smallint" Nullable="false" />
-          <Property Name="IntBaseImptoDet" Type="smallint" Nullable="false" />
-          <Property Name="IntReceiptDocument" Type="smallint" />
-          <Property Name="IntVrUnitarioProduccion" Type="int" Nullable="false" />
-          <Property Name="StrTipoCarteraDiferencia" Type="varchar" MaxLength="50" />
-          <Property Name="IntReferenciaDatosLote" Type="smallint" Nullable="false" />
-          <Property Name="StrTipoCarteraDef" Type="varchar" MaxLength="50" />
-          <Property Name="IntEditableValor1" Type="smallint" />
-          <Property Name="IntEditableValor2" Type="smallint" />
-          <Property Name="IntEditableValor3" Type="smallint" />
-          <Property Name="IntEditableValor4" Type="smallint" />
-          <Property Name="IntDocRefF9" Type="smallint" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="IntPermitePedidoCero" Type="smallint" Nullable="false" />
           <Property Name="IntBtnTerminar" Type="smallint" Nullable="false" />
@@ -7883,9 +7935,9 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntCostoAValidar" Type="smallint" Nullable="false" />
           <Property Name="IntCostoXEtapas" Type="smallint" Nullable="false" />
           <Property Name="IntOrigenPrecioUnitario" Type="smallint" Nullable="false" />
-          <Property Name="IntFormatoMovil" Type="smallint" Nullable="false" />
           <Property Name="StrTextoFormatoMovil" Type="varchar" MaxLength="500" />
           <Property Name="IntPosicionTextoFormatoMovil" Type="bit" Nullable="false" />
+          <Property Name="IntFormatoMovil" Type="smallint" Nullable="false" />
           <Property Name="IntEnvioGratis" Type="bit" Nullable="false" />
           <Property Name="IntPagoContraEntrega" Type="bit" Nullable="false" />
           <Property Name="IntRecoleccionTienda" Type="bit" Nullable="false" />
@@ -7899,20 +7951,23 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntEdadxFechaPago" Type="smallint" Nullable="false" />
           <Property Name="IntActivoFijo" Type="bit" Nullable="false" />
           <Property Name="IntControlUVT" Type="int" Nullable="false" />
+          <Property Name="IntCreaEncabezadoDoc" Type="smallint" Nullable="false" />
           <Property Name="IntAlertaDiferenciaPrecio" Type="smallint" Nullable="false" />
           <Property Name="IntDependenciaTerceroAux" Type="smallint" Nullable="false" />
           <Property Name="IntVendedorPorCaja" Type="bit" Nullable="false" />
-          <Property Name="IntCreaEncabezadoDoc" Type="smallint" Nullable="false" />
+          <Property Name="IntCantidadxFactor" Type="smallint" Nullable="false" />
+          <Property Name="IntImpPlastico" Type="smallint" Nullable="false" />
+          <Property Name="IntIngresoTicket" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
-            <PropertyRef Name="StrIdCaja" />
-            <PropertyRef Name="IntIdTransaccion" />
             <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntIdTransaccion" />
+            <PropertyRef Name="StrIdCaja" />
           </Key>
-          <Property Name="StrIdCaja" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="IntIdTransaccion" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
+          <Property Name="IntIdTransaccion" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrIdCaja" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesPuntosColombia">
@@ -8204,15 +8259,20 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntProcesos" Type="smallint" Nullable="false" />
           <Property Name="IntTiempo" Type="int" Nullable="false" />
           <Property Name="IntUsuarioExterno" Type="smallint" Nullable="false" />
+          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="IdToken" Type="uniqueidentifier" />
           <Property Name="DatFechaToken" Type="datetime" />
           <Property Name="DatFechaSeguridad" Type="datetime" />
           <Property Name="IntClick" Type="smallint" Nullable="false" />
-          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="StrCelular" Type="varchar" MaxLength="50" />
           <Property Name="StrNombreRemitente" Type="varchar" MaxLength="50" />
           <Property Name="StrEmailRemitente" Type="varchar" MaxLength="50" />
           <Property Name="IntEnvioEmail" Type="int" Nullable="false" />
+          <Property Name="StrPinEstacionAd" Type="varchar" MaxLength="50" />
+          <Property Name="StrPinEstacionCo" Type="varchar" MaxLength="50" />
+          <Property Name="StrPinEstacionNo" Type="varchar" MaxLength="50" />
+          <Property Name="StrPinEstacionPo" Type="varchar" MaxLength="50" />
+          <Property Name="StrUsuarioDesconecta" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="TblUsuariosCaja">
           <Key>
@@ -8650,6 +8710,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
             <PropertyRef Name="CCosto" />
             <PropertyRef Name="SubCCosto" />
             <PropertyRef Name="Ci" />
+            <PropertyRef Name="IntEmpresa" />
           </Key>
           <Property Name="IdInforme" Type="int" Nullable="false" />
           <Property Name="Fecha" Type="smalldatetime" Nullable="false" />
@@ -8666,6 +8727,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="Visible" Type="smallint" />
           <Property Name="Formato" Type="varchar" MaxLength="50" />
           <Property Name="StrNotas" Type="varchar" MaxLength="50" />
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TmpInforme1">
           <Key>
@@ -8677,6 +8739,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
             <PropertyRef Name="CCosto" />
             <PropertyRef Name="SubCCosto" />
             <PropertyRef Name="Tipo" />
+            <PropertyRef Name="IntEmpresa" />
           </Key>
           <Property Name="IdInforme" Type="int" Nullable="false" />
           <Property Name="Fecha" Type="smalldatetime" Nullable="false" />
@@ -8692,6 +8755,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="Visible" Type="smallint" />
           <Property Name="Formato" Type="varchar" MaxLength="50" />
           <Property Name="Ci" Type="varchar" MaxLength="50" />
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TmpInforme2">
           <Key>
@@ -8703,6 +8767,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
             <PropertyRef Name="CCosto" />
             <PropertyRef Name="SubCCosto" />
             <PropertyRef Name="Tipo" />
+            <PropertyRef Name="IntEmpresa" />
           </Key>
           <Property Name="IdInforme" Type="int" Nullable="false" />
           <Property Name="Fecha" Type="smalldatetime" Nullable="false" />
@@ -8718,6 +8783,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="Visible" Type="smallint" />
           <Property Name="Formato" Type="varchar" MaxLength="50" />
           <Property Name="Ci" Type="varchar" MaxLength="50" />
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TMPLiquidacionEmpleados">
           <Key>
@@ -8814,7 +8880,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QryFactor' no tiene defin
           <Property Name="IntId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
         </EntityType>
         <!--Errores durante la generación:
-advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.TmpSp_Cartera' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.TmpSp_Cartera' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="TmpSp_Cartera">
           <Key>
             <PropertyRef Name="IntEmpresa" />
@@ -8854,7 +8920,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.TmpSp_Cartera' no tiene d
           <Property Name="StrIdVendedor" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <!--Errores durante la generación:
-advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.TmpTemporal' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.TmpTemporal' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="TmpTemporal">
           <Key>
             <PropertyRef Name="IntAno" />
@@ -8913,7 +8979,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.TmpTemporal' no tiene def
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <!--Errores durante la generación:
-advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="QrySaldoPedidos">
           <Key>
             <PropertyRef Name="intEmpresa" />
@@ -8947,7 +9013,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="DatFecha" Type="datetime" Nullable="false" />
           <Property Name="DatVence" Type="datetime" Nullable="false" />
           <Property Name="IntGestion" Type="smallint" Nullable="false" />
-          <Property Name="IntBodega" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntBodega" Type="varchar" MaxLength="1" Nullable="false" />
           <Property Name="StrLote" Type="int" Nullable="false" />
           <Property Name="StrTalla" Type="int" Nullable="false" />
           <Property Name="StrColor" Type="int" Nullable="false" />
@@ -13423,6 +13489,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySet Name="TblPrecioUnitario" EntityType="Self.TblPrecioUnitario" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblPresentacion" EntityType="Self.TblPresentacion" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblPrestaciones" EntityType="Self.TblPrestaciones" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TblPrestacionesNominaE" EntityType="Self.TblPrestacionesNominaE" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblPrestamos" EntityType="Self.TblPrestamos" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblPresupuesto" EntityType="Self.TblPresupuesto" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblPresupuestoCon" EntityType="Self.TblPresupuestoCon" Schema="dbo" store:Type="Tables" />
@@ -13594,6 +13661,17 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
     [cdr].[userfield] AS [userfield], 
     [cdr].[uniqueid] AS [uniqueid]
     FROM [dbo].[cdr] AS [cdr]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="dtproperties" EntityType="Self.dtproperties" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [dtproperties].[id] AS [id], 
+    [dtproperties].[objectid] AS [objectid], 
+    [dtproperties].[property] AS [property], 
+    [dtproperties].[value] AS [value], 
+    [dtproperties].[uvalue] AS [uvalue], 
+    [dtproperties].[lvalue] AS [lvalue], 
+    [dtproperties].[version] AS [version]
+    FROM [dbo].[dtproperties] AS [dtproperties]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="QryFactor" EntityType="Self.QryFactor" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -14973,7 +15051,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Parameter Name="StrBanco" Mode="In" Type="String" />
           </FunctionImport>
           <EntitySet Name="TblEmpresas" EntityType="Modelo.TblEmpresas" />
-          <EntitySet Name="TmpTemporal" EntityType="Modelo.TmpTemporal" />
           <EntitySet Name="C__MigrationHistory" EntityType="Modelo.C__MigrationHistory" />
           <EntitySet Name="DblParametrosContabilidad" EntityType="Modelo.DblParametrosContabilidad" />
           <EntitySet Name="DblTiposLiquidacionNom" EntityType="Modelo.DblTiposLiquidacionNom" />
@@ -15258,6 +15335,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySet Name="TblPrecioUnitario" EntityType="Modelo.TblPrecioUnitario" />
           <EntitySet Name="TblPresentacion" EntityType="Modelo.TblPresentacion" />
           <EntitySet Name="TblPrestaciones" EntityType="Modelo.TblPrestaciones" />
+          <EntitySet Name="TblPrestacionesNominaE" EntityType="Modelo.TblPrestacionesNominaE" />
           <EntitySet Name="TblPrestamos" EntityType="Modelo.TblPrestamos" />
           <EntitySet Name="TblPresupuesto" EntityType="Modelo.TblPresupuesto" />
           <EntitySet Name="TblPresupuestoCon" EntityType="Modelo.TblPresupuestoCon" />
@@ -15411,8 +15489,10 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySet Name="TmpRotacionInventario" EntityType="Modelo.TmpRotacionInventario" />
           <EntitySet Name="TmpVacacionesMasiva" EntityType="Modelo.TmpVacacionesMasiva" />
           <EntitySet Name="cdr" EntityType="Modelo.cdr" />
+          <EntitySet Name="dtproperties" EntityType="Modelo.dtproperties" />
           <EntitySet Name="QryFactor" EntityType="Modelo.QryFactor" />
           <EntitySet Name="TmpSp_Cartera" EntityType="Modelo.TmpSp_Cartera" />
+          <EntitySet Name="TmpTemporal" EntityType="Modelo.TmpTemporal" />
           <AssociationSet Name="FK_TblActividadEco_TblTarifasCree" Association="Modelo.FK_TblActividadEco_TblTarifasCree">
             <End Role="TblTarifasCree" EntitySet="TblTarifasCree" />
             <End Role="TblActividadEco" EntitySet="TblActividadEco" />
@@ -17388,6 +17468,9 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntTerTelefonoDef" Type="Boolean" Nullable="false" />
           <Property Name="IntTerCodPostalDef" Type="Boolean" Nullable="false" />
           <Property Name="IntTerMailDef" Type="Boolean" Nullable="false" />
+          <Property Name="IntVacNominaE" Type="Int32" Nullable="false" />
+          <Property Name="IntSepararIntereses" Type="Boolean" Nullable="false" />
+          <Property Name="IntRegimenEspPlanU" Type="Int16" Nullable="false" />
           <NavigationProperty Name="TblEmpresasCamposFormato" Relationship="Modelo.FK_TblEmpresasCamposFormato_TblEmpresas" FromRole="TblEmpresas" ToRole="TblEmpresasCamposFormato" />
           <NavigationProperty Name="TblFisico" Relationship="Modelo.FK_TblFisico_TblEmpresas" FromRole="TblEmpresas" ToRole="TblFisico" />
           <NavigationProperty Name="TblParametrosContraseña" Relationship="Modelo.FK_TblParametrosContraseña_TblEmpresas" FromRole="TblEmpresas" ToRole="TblParametrosContraseña" />
@@ -17397,25 +17480,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <NavigationProperty Name="TblSaldosBancos" Relationship="Modelo.FK_TblSaldosBancos_TblEmpresas" FromRole="TblEmpresas" ToRole="TblSaldosBancos" />
           <NavigationProperty Name="TblVariablesDetalle" Relationship="Modelo.FK_TblVariablesDetalle_TblEmpresas" FromRole="TblEmpresas" ToRole="TblVariablesDetalle" />
           </EntityType>
-        <EntityType Name="TmpTemporal">
-          <Key>
-            <PropertyRef Name="IntAno" />
-            <PropertyRef Name="IntPeriodo" />
-            <PropertyRef Name="StrEmpleado" />
-            <PropertyRef Name="StrConcepto" />
-            <PropertyRef Name="IntNomina" />
-          </Key>
-          <Property Name="IntAno" Type="Int16" Nullable="false" />
-          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
-          <Property Name="StrEmpleado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrConcepto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntNomina" Type="Int16" Nullable="false" />
-          <Property Name="intValor" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntValorbase" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntHoras" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntHorasDia" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="IntMarcado" Type="Int16" />
-        </EntityType>
         <EntityType Name="C__MigrationHistory">
           <Key>
             <PropertyRef Name="ContextKey" />
@@ -17762,7 +17826,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Key>
             <PropertyRef Name="IntRegistro" />
           </Key>
-          <Property Name="IntRegistro" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="IntBodega" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrEANDoc" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrProducto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
@@ -17770,6 +17833,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntCantidad" Type="Decimal" Nullable="false" Precision="17" Scale="8" />
           <Property Name="IntFacturado" Type="Boolean" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="IntRegistro" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StrVendedor" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblBancos">
           <Key>
@@ -17858,6 +17923,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="DatFechaO" Type="DateTime" Precision="3" />
           <Property Name="IntPermiteCierreSaldo" Type="Int16" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="IntTopeRetiro" Type="Decimal" Nullable="false" Precision="18" Scale="0" />
           <NavigationProperty Name="TblMovimientosCaja" Relationship="Modelo.FK_TblMovimientosCaja_TblCajas" FromRole="TblCajas" ToRole="TblMovimientosCaja" />
         </EntityType>
         <EntityType Name="TblCalendarioAdm">
@@ -17980,11 +18046,11 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
         </EntityType>
         <EntityType Name="TblCaracteristicas">
           <Key>
-            <PropertyRef Name="StrIdCaracteristica" />
             <PropertyRef Name="StrLinea" />
+            <PropertyRef Name="StrIdCaracteristica" />
           </Key>
-          <Property Name="StrIdCaracteristica" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrLinea" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrIdCaracteristica" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntItem" Type="Int32" Nullable="false" />
           <Property Name="StrDescripcion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntCaracteristica" Type="Int32" Nullable="false" />
@@ -18651,7 +18717,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           </Key>
           <Property Name="StrIdConsulta" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntTipo" Type="Int16" />
-          <Property Name="StrSql" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Strsql" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
         </EntityType>
         <EntityType Name="TblContactos">
@@ -18962,13 +19028,14 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="StrVendedor" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntTipo" Type="Int16" Nullable="false" />
           <Property Name="IntImpresion" Type="Int16" Nullable="false" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="IntGratis" Type="Boolean" Nullable="false" />
           <Property Name="IntVlrBaseImpto" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntBienCubierto" Type="Int16" Nullable="false" />
-          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="StrUbicacion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrActivoFijo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntRegistroTransporte" Type="Boolean" Nullable="false" />
+          <Property Name="IntValorImpPlastico" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <NavigationProperty Name="TblBodegas" Relationship="Modelo.FK_TblDetalleDocumentos_TblBodegas" FromRole="TblDetalleDocumentos" ToRole="TblBodegas" />
           <NavigationProperty Name="TblCCosto" Relationship="Modelo.FK_TblDetalleDocumentos_TblCCosto" FromRole="TblDetalleDocumentos" ToRole="TblCCosto" />
           <NavigationProperty Name="TblDocumentos" Relationship="Modelo.FK_TblDetalleDocumentos_TblDocumentos" FromRole="TblDetalleDocumentos" ToRole="TblDocumentos" />
@@ -19213,10 +19280,10 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntDocumento" Type="Int32" Nullable="false" />
           <Property Name="StrProducto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntCantidad" Type="Decimal" Nullable="false" Precision="17" Scale="8" />
-          <Property Name="IntValorUnitario" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntCantidadDoc" Type="Decimal" Nullable="false" Precision="17" Scale="8" />
           <Property Name="IntDiferencia" Type="Decimal" Nullable="false" Precision="17" Scale="8" />
           <Property Name="IntId" Type="Int32" Nullable="false" />
-          <Property Name="IntCantidadDoc" Type="Decimal" Nullable="false" Precision="17" Scale="8" />
+          <Property Name="IntValorUnitario" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntPorDescuento" Type="Decimal" Nullable="false" Precision="17" Scale="10" />
           <Property Name="IntValorUnitarioActual" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <NavigationProperty Name="TblDocumentos" Relationship="Modelo.FK_TblDetDocumentoValidacion_TblDocumentos" FromRole="TblDetDocumentoValidacion" ToRole="TblDocumentos" />
@@ -19257,13 +19324,13 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntTransaccion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntDocumento" Type="Int32" Nullable="false" />
           <Property Name="StrProducto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDescripcion1" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="IntCantidad" Type="Decimal" Nullable="false" Precision="17" Scale="8" />
-          <Property Name="IntValorUnitario" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntValorTotal" Type="Decimal" Nullable="false" Precision="20" Scale="5" />
           <Property Name="IntId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="StrUsuarioGra" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntEstado" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDescripcion1" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IntValorUnitario" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntValorTotal" Type="Decimal" Nullable="false" Precision="20" Scale="5" />
           <Property Name="IntOrdenCompra" Type="Int32" />
           <Property Name="DatFechaLlego" Type="DateTime" Precision="3" />
           <Property Name="IntEstadoVentas" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
@@ -19354,8 +19421,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntCaja" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="Impresiones" Type="Int32" />
           <Property Name="IntActivacion" Type="Int32" Nullable="false" />
-          <Property Name="StrParametroDoc" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="StrParametroDoc" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="TblCalendarioAdm" Relationship="Modelo.FK_TblDocPagos_TblCalendarioAdm" FromRole="TblDocPagos" ToRole="TblCalendarioAdm" />
           <NavigationProperty Name="TblDetallePagos" Relationship="Modelo.FK_TblDetallePagos_TblDocPagos" FromRole="TblDocPagos" ToRole="TblDetallePagos" />
           <NavigationProperty Name="TblDocParametro1" Relationship="Modelo.FK_TblDocPagos_TblDocParametro1" FromRole="TblDocPagos" ToRole="TblDocParametro1" />
@@ -19395,6 +19462,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="StrTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntVinculado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrTerceroAux" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrOportunidad" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrDVendedor" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrTransportador" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntBodegaDes" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
@@ -19483,11 +19551,10 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="StrUsuarioGra" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrParametroDoc" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrFacturaECufe" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="IntCosto1" Type="Decimal" Precision="17" Scale="5" />
-          <Property Name="StrOportunidad" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrTipoCartera" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntBienCubierto" Type="Int16" Nullable="false" />
+          <Property Name="IntCosto1" Type="Decimal" Precision="17" Scale="5" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="IntBienCubierto" Type="Int16" Nullable="false" />
           <Property Name="IdSeguridadEnvio" Type="Guid" />
           <Property Name="IntSincronizado" Type="Int16" Nullable="false" />
           <Property Name="StrMsjSincronizado" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
@@ -19684,17 +19751,17 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
             <PropertyRef Name="Guid" />
           </Key>
           <Property Name="Guid" Type="Guid" Nullable="false" />
+          <Property Name="StrTelefono" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IdEcommerceDoc" Type="Guid" Nullable="false" />
           <Property Name="IdComprador" Type="Guid" Nullable="false" />
           <Property Name="IdTransportadora" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDireccionComprador" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="false" />
-          <Property Name="StrTelefono" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="DatEntregaEstimada" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="DatFechaEntrega" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="StrNumeroGuia" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="StrGuiaTransportadora" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="StrItemsAsociados" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="IntTipoDependencia" Type="Int16" Nullable="false" />
+          <Property Name="StrDireccionComprador" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="false" />
           <Property Name="IntValorFlete" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="StrPdfRotulo" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
           <Property Name="StrPdfGuia" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
@@ -19834,6 +19901,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntTipoCuenta" Type="Int16" Nullable="false" />
           <Property Name="StrCuentaBancaria" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
           <Property Name="StrCiudadBanco" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCodigoBanco" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntPagaTransporte" Type="Int16" Nullable="false" />
           <Property Name="IntPignoracion" Type="Int16" Nullable="false" />
           <Property Name="IntHorasDia" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
@@ -19857,10 +19925,9 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="StrTipoIdAnt" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
           <Property Name="StrIdentificacionAnt" Type="String" MaxLength="11" FixedLength="false" Unicode="false" />
           <Property Name="IntRiesgoAFP" Type="Int16" Nullable="false" />
-          <Property Name="StrCondicionEspecial" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrCodigoBanco" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntExtranjeroNoCotizaPension" Type="Int16" Nullable="false" />
           <Property Name="IntColombianoExterior" Type="Int16" Nullable="false" />
+          <Property Name="StrCondicionEspecial" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="IntId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="StrSubActividad" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
@@ -19869,6 +19936,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="StrIdentificacionBanco" Type="String" MaxLength="11" FixedLength="false" Unicode="false" />
           <Property Name="StrTipoIDSeguridadSocial" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
           <Property Name="StrIdentificacionSeguridadSocial" Type="String" MaxLength="11" FixedLength="false" Unicode="false" />
+          <Property Name="IntAcumRentaExenta" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <NavigationProperty Name="TblCargos" Relationship="Modelo.FK_TblEmpleados_TblCargos" FromRole="TblEmpleados" ToRole="TblCargos" />
           <NavigationProperty Name="TblCCosto" Relationship="Modelo.FK_TblEmpleados_TblCCosto" FromRole="TblEmpleados" ToRole="TblCCosto" />
           <NavigationProperty Name="TblCesantiasAno" Relationship="Modelo.FK_TblCesantiasAno_TblEmpleados" FromRole="TblEmpleados" ToRole="TblCesantiasAno" />
@@ -20240,11 +20308,11 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
         </EntityType>
         <EntityType Name="TblEventos">
           <Key>
-            <PropertyRef Name="IntIdEvento" />
             <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntIdEvento" />
           </Key>
-          <Property Name="IntIdEvento" Type="Int32" Nullable="false" />
           <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntIdEvento" Type="Int32" Nullable="false" />
           <Property Name="IntTransaccion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntDocumento" Type="Int32" Nullable="false" />
           <Property Name="DatFecha" Type="DateTime" Precision="3" />
@@ -20265,6 +20333,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="DatFechaUltAct" Type="DateTime" Precision="3" />
           <Property Name="DatFechaProy" Type="DateTime" Precision="3" />
           <Property Name="DatFecha2" Type="DateTime" Precision="3" />
+          <Property Name="DatFecha3" Type="DateTime" Precision="3" />
+          <Property Name="DatFecha4" Type="DateTime" Precision="3" />
           <Property Name="StrSolucion" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
           <Property Name="StrCausa" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrArea" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
@@ -20281,8 +20351,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntSatisfaccion" Type="Int16" />
           <Property Name="IntEnvioEmail" Type="Int16" />
           <Property Name="IntEventoOrigen" Type="Int32" Nullable="false" />
-          <Property Name="DatFecha3" Type="DateTime" Precision="3" />
-          <Property Name="DatFecha4" Type="DateTime" Precision="3" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="DatFechaInicio" Type="DateTime" Precision="3" />
           <Property Name="StrParametro4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
@@ -20372,6 +20440,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="StrCampo19" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrCampo20" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrCampo21" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="StrCampo22" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrCampo23" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrCampo24" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
@@ -20381,7 +20450,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="StrCampo28" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrCampo29" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrCampo30" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblDocumentos" Relationship="Modelo.FK_TblExtensionesDian_TblDocumentos" FromRole="TblExtensionesDian" ToRole="TblDocumentos" />
         </EntityType>
         <EntityType Name="TblExtracto">
@@ -20863,6 +20931,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntPrioridad" Type="Int32" Nullable="false" />
           <Property Name="Imagen" Type="Binary" MaxLength="Max" FixedLength="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="StrProducto2" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="TblProductos" Relationship="Modelo.FK_TblProductos_TblGrupos" FromRole="TblGrupos" ToRole="TblProductos" />
         </EntityType>
         <EntityType Name="TblGruposConcepto">
@@ -21178,11 +21247,11 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
         </EntityType>
         <EntityType Name="TblListaChequeo">
           <Key>
-            <PropertyRef Name="IntIdItem" />
             <PropertyRef Name="StrLinea" />
+            <PropertyRef Name="IntIdItem" />
           </Key>
-          <Property Name="IntIdItem" Type="Int32" Nullable="false" />
           <Property Name="StrLinea" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntIdItem" Type="Int32" Nullable="false" />
           <Property Name="StrDescripcion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblCaracteristicas" Relationship="Modelo.FK_TblCaracteristicas_TblListaChequeo" FromRole="TblListaChequeo" ToRole="TblCaracteristicas" />
@@ -21495,12 +21564,13 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
         </EntityType>
         <EntityType Name="TblMMParametros">
           <Key>
+            <PropertyRef Name="IntEmpresa" />
             <PropertyRef Name="StrFormato" />
             <PropertyRef Name="StrConcepto" />
             <PropertyRef Name="IntCol" />
             <PropertyRef Name="StrCuenta" />
-            <PropertyRef Name="IntEmpresa" />
           </Key>
+          <Property Name="IntEmpresa" Type="Int32" Nullable="false" />
           <Property Name="StrFormato" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrConcepto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntCol" Type="Int32" Nullable="false" />
@@ -21510,7 +21580,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntTope" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="BitActiva" Type="Boolean" Nullable="false" />
           <Property Name="BitCambiaSigno" Type="Boolean" Nullable="false" />
-          <Property Name="IntEmpresa" Type="Int32" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblMMConceptos" Relationship="Modelo.FK_TblMMParametros_TblMMConceptos" FromRole="TblMMParametros" ToRole="TblMMConceptos" />
           <NavigationProperty Name="TblMMFormatos" Relationship="Modelo.FK_TblMMParametros_TblMMFormatos" FromRole="TblMMParametros" ToRole="TblMMFormatos" />
@@ -21790,6 +21859,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="StrObservaciones" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="StrVendedorExterno" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntSubTotal" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntIva" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <NavigationProperty Name="TblProductos" Relationship="Modelo.FK_TblNovedadesDocumentos_TblProductos" FromRole="TblNovedadesDocumentos" ToRole="TblProductos" />
           <NavigationProperty Name="TblTerceros" Relationship="Modelo.FK_TblNovedadesDocumentos_TblTerceros" FromRole="TblNovedadesDocumentos" ToRole="TblTerceros" />
         </EntityType>
@@ -22255,13 +22326,13 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntTPImgProductos" Type="Int32" Nullable="false" />
           <Property Name="IntTPDocumentos" Type="Int32" Nullable="false" />
           <Property Name="IntListaPreciosDef" Type="Int32" Nullable="false" />
-          <Property Name="StrUsuarioHgi" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntNivelesRep" Type="Int32" Nullable="false" />
           <Property Name="IntValAud" Type="Int16" Nullable="false" />
           <Property Name="IntRegistrosMax" Type="Int32" Nullable="false" />
           <Property Name="IntRegistrosBloque" Type="Int32" Nullable="false" />
           <Property Name="StrUrlPlataformaServicios" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="StrUsuarioHgi" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrUsuarioEnvios" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrClaveEnvios" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrApiKey" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
@@ -22926,15 +22997,21 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="SLN" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="DatFecIniSLN" Type="DateTime" Precision="0" />
           <Property Name="DatFecFinSLN" Type="DateTime" Precision="0" />
+          <Property Name="IntDiasSLN" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="IGE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="DatFecIniIGE" Type="DateTime" Precision="0" />
           <Property Name="DatFecFinIGE" Type="DateTime" Precision="0" />
+          <Property Name="IntdiasIGE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="LMA" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="DatFecIniLMA" Type="DateTime" Precision="0" />
           <Property Name="DatFecFinLMA" Type="DateTime" Precision="0" />
+          <Property Name="IntDiasLMA" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="VAC" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="DatFecIniVacLr" Type="DateTime" Precision="0" />
           <Property Name="DatFecFinVacLr" Type="DateTime" Precision="0" />
+          <Property Name="IntDiasVAC" Type="Int32" Nullable="false" />
+          <Property Name="StrLicenciaRemunerada" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="IntDiasLicenciaRemunerada" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="AVP" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="VCP" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="DatFecIniVCT" Type="DateTime" Precision="0" />
@@ -22991,19 +23068,13 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntValorNoIBC" Type="Decimal" Nullable="false" Precision="12" Scale="0" />
           <Property Name="IntHorasLr" Type="Int32" Nullable="false" />
           <Property Name="IntHorasLaboradas" Type="Int32" Nullable="false" />
-          <Property Name="IntDiasVacaciones" Type="Int32" Nullable="false" />
           <Property Name="IntValorVacionesCom" Type="Int32" Nullable="false" />
           <Property Name="IntDiasVacionesCom" Type="Int32" Nullable="false" />
           <Property Name="IntDiasIncapacidad" Type="Int32" Nullable="false" />
+          <Property Name="IntDiasVacaciones" Type="Int32" Nullable="false" />
           <Property Name="StrRiesgoAFP" Type="String" MaxLength="2" FixedLength="false" Unicode="false" />
           <Property Name="StrBeneficiarioPacto" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntRegPadre" Type="Int16" />
-          <Property Name="IntDiasSLN" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="IntdiasIGE" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="IntDiasLMA" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="IntDiasVAC" Type="Int32" Nullable="false" />
-          <Property Name="StrLicenciaRemunerada" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
-          <Property Name="IntDiasLicenciaRemunerada" Type="String" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
         </EntityType>
         <EntityType Name="TblPlu4">
@@ -23116,15 +23187,38 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntVacacionesValor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
         </EntityType>
+        <EntityType Name="TblPrestacionesNominaE">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntMes" />
+            <PropertyRef Name="StrEmpleado" />
+          </Key>
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntAno" Type="Int32" Nullable="false" />
+          <Property Name="IntMes" Type="Int32" Nullable="false" />
+          <Property Name="StrEmpleado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntCesantiasDiasBase" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntCesantiasDias" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntCesantiasValor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntCesantiasIntereses" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntVacacionesDiasBase" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntVacacionesDias" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntVacacionesValor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPrimaDias" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPrimaValor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntSalario" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+        </EntityType>
         <EntityType Name="TblPrestamos">
           <Key>
-            <PropertyRef Name="IntDocumento" />
             <PropertyRef Name="StrEmpleado" />
             <PropertyRef Name="StrConcepto" />
+            <PropertyRef Name="IntDocumento" />
           </Key>
-          <Property Name="IntDocumento" Type="Int32" Nullable="false" />
           <Property Name="StrEmpleado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrConcepto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntDocumento" Type="Int32" Nullable="false" />
           <Property Name="IntAno" Type="Int16" Nullable="false" />
           <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
           <Property Name="IntValor" Type="Int32" Nullable="false" />
@@ -23424,9 +23518,11 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntAncho" Type="Int32" Nullable="false" />
           <Property Name="IntAlto" Type="Int32" Nullable="false" />
           <Property Name="IntLargo" Type="Int32" Nullable="false" />
-          <Property Name="IntFormaEmpaque" Type="Int16" Nullable="false" />
           <Property Name="IntEmbalajeIndividual" Type="Int16" Nullable="false" />
+          <Property Name="IntFormaEmpaque" Type="Int16" Nullable="false" />
           <Property Name="IntPorcentajeProduccion" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntImpPlastico" Type="Int16" Nullable="false" />
+          <Property Name="IntProductoExcluido" Type="Int16" Nullable="false" />
           <NavigationProperty Name="TblClases" Relationship="Modelo.FK_TblProductos_TblClases" FromRole="TblProductos" ToRole="TblClases" />
           <NavigationProperty Name="TblDetalleDocumentos" Relationship="Modelo.FK_TblDetalleDocumentos_TblProductos" FromRole="TblProductos" ToRole="TblDetalleDocumentos" />
           <NavigationProperty Name="TblEnsamble" Relationship="Modelo.FK_TblEnsamble_TblProductos" FromRole="TblProductos" ToRole="TblEnsamble" />
@@ -23492,11 +23588,11 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="StrGrupo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrProducto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrVinculado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrRefTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntPrecio" Type="Decimal" Precision="17" Scale="5" />
           <Property Name="IntLista" Type="Int32" />
           <Property Name="IntDescuento" Type="Decimal" Precision="17" Scale="5" />
           <Property Name="StrMoneda" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrRefTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntOrden" Type="Int32" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblTerceros" Relationship="Modelo.FK_TblProductosTercero_TblTerceros" FromRole="TblProductosTercero" ToRole="TblTerceros" />
@@ -24080,18 +24176,18 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
         </EntityType>
         <EntityType Name="TblSaldosNom">
           <Key>
+            <PropertyRef Name="StrEmpleado" />
+            <PropertyRef Name="StrConcepto" />
             <PropertyRef Name="IntEmpresa" />
             <PropertyRef Name="IntAno" />
             <PropertyRef Name="IntPeriodo" />
-            <PropertyRef Name="StrEmpleado" />
-            <PropertyRef Name="StrConcepto" />
             <PropertyRef Name="IntDocumento" />
           </Key>
+          <Property Name="StrEmpleado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrConcepto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
           <Property Name="IntAno" Type="Int16" Nullable="false" />
           <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
-          <Property Name="StrEmpleado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrConcepto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntDocumento" Type="Int32" Nullable="false" />
           <Property Name="IntSaldoAnterior" Type="Decimal" Precision="12" Scale="0" />
           <Property Name="IntIngresos" Type="Decimal" Precision="12" Scale="0" />
@@ -24418,6 +24514,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntResp09" Type="Int16" Nullable="false" />
           <Property Name="IntResp35" Type="Int16" Nullable="false" />
           <Property Name="IntAutoRetenedor" Type="Int16" />
+          <Property Name="IntContratoEstabilidad" Type="Int16" />
           <Property Name="IntGranContribuyente" Type="Int16" />
           <Property Name="StrRepLegal" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrContactoComercal" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
@@ -24445,6 +24542,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="StrCuenta" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrEntidad" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrCiudadBanco" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCodigoBanco" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntTSaldoInicial" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntTSaldoFinal" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntRetenedorIca" Type="Int16" />
@@ -24482,10 +24580,9 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntDireccion" Type="Int16" />
           <Property Name="StrTarjetapuntos" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrCategoriaPuntos" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntContratoEstabilidad" Type="Int16" />
-          <Property Name="StrCodigoBanco" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="StrLineaNegocio" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntNoBloqueaxCupo" Type="Int16" Nullable="false" />
           <NavigationProperty Name="TblActividadEco" Relationship="Modelo.FK_TblTerceros_TblActividadEco" FromRole="TblTerceros" ToRole="TblActividadEco" />
           <NavigationProperty Name="TblActividadEcoTercero" Relationship="Modelo.FK_TblActividadEcoTercero_TblTerceros" FromRole="TblTerceros" ToRole="TblActividadEcoTercero" />
           <NavigationProperty Name="TblAplicativosServidores" Relationship="Modelo.FK_TblAplicativosServidores_TblTerceros" FromRole="TblTerceros" ToRole="TblAplicativosServidores" />
@@ -24920,6 +25017,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntPagos" Type="Int16" />
           <Property Name="IntForPagoDIAN" Type="Int16" />
           <Property Name="IntConceptoDocAdicional" Type="Int16" />
+          <Property Name="IntGratis" Type="Int16" />
+          <Property Name="IntVlrBaseImpto" Type="Int16" />
           <Property Name="IntTalla" Type="Int16" />
           <Property Name="IntColor" Type="Int16" />
           <Property Name="IntLote" Type="Int16" />
@@ -24928,8 +25027,10 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntValReferencia" Type="Int16" Nullable="false" />
           <Property Name="IntCapturaTotal" Type="Int16" Nullable="false" />
           <Property Name="IntAjuste" Type="Int16" Nullable="false" />
+          <Property Name="IntAjusteValor" Type="Int16" Nullable="false" />
           <Property Name="IntDescuento" Type="Int16" Nullable="false" />
           <Property Name="IntCampoProdDet" Type="Int16" Nullable="false" />
+          <Property Name="IntBaseImptoDet" Type="Int16" Nullable="false" />
           <Property Name="IntCapturaDescuento" Type="Int16" Nullable="false" />
           <Property Name="IntCapPorDescuento" Type="Int16" Nullable="false" />
           <Property Name="IntDescuentoPrioridad1" Type="Int16" Nullable="false" />
@@ -24970,6 +25071,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="InDespatchReference" Type="Int16" />
           <Property Name="IntAdditionalReference" Type="Int16" />
           <Property Name="IntFechaAdditionalReference" Type="Int16" />
+          <Property Name="IntReceiptDocument" Type="Int16" />
           <Property Name="IntAgrupaDetalle" Type="Int16" Nullable="false" />
           <Property Name="StrObservaciones" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="IntObservacionTercero" Type="Int32" Nullable="false" />
@@ -25006,9 +25108,11 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntVisible" Type="Int16" Nullable="false" />
           <Property Name="IntProductoProduccion" Type="Int16" Nullable="false" />
           <Property Name="IntCantidadProduccion" Type="Int32" Nullable="false" />
+          <Property Name="IntVrUnitarioProduccion" Type="Int32" Nullable="false" />
           <Property Name="IntPermitePago" Type="Int16" Nullable="false" />
           <Property Name="IntTipoReciboPago" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrConceptoPago" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTipoCarteraDiferencia" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntBloqueaPagoNoTercero" Type="Int16" Nullable="false" />
           <Property Name="IntIncluyeProductoEnsamble" Type="Int16" Nullable="false" />
           <Property Name="IntActualizaIvaIncluido" Type="Int16" Nullable="false" />
@@ -25034,6 +25138,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="StrTextoReferencia2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntManReferencia3" Type="Int16" Nullable="false" />
           <Property Name="StrTextoReferencia3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntReferenciaDatosLote" Type="Int16" Nullable="false" />
           <Property Name="IntSmartPdfAdjunto" Type="Int16" Nullable="false" />
           <Property Name="StrCampania" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntFletes" Type="Int16" Nullable="false" />
@@ -25059,6 +25164,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="StrTransaccionDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrFormaDePagoDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrConceptoDocAdicionalDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTipoCarteraDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntFinal" Type="Int32" Nullable="false" />
           <Property Name="IntDiferencia" Type="Int32" Nullable="false" />
           <Property Name="IntValidaPrecio1" Type="Int16" Nullable="false" />
@@ -25110,6 +25216,10 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="StrDescDianVal2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrDescDianVal3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrDescDianVal4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntEditableValor1" Type="Int16" />
+          <Property Name="IntEditableValor2" Type="Int16" />
+          <Property Name="IntEditableValor3" Type="Int16" />
+          <Property Name="IntEditableValor4" Type="Int16" />
           <Property Name="IntPorOrigen1" Type="Int32" Nullable="false" />
           <Property Name="IntPorMaximo" Type="Int32" Nullable="false" />
           <Property Name="IntSumValaTotal" Type="Int16" Nullable="false" />
@@ -25146,6 +25256,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntCambiar" Type="Int16" Nullable="false" />
           <Property Name="IntBeneficiario" Type="Int16" Nullable="false" />
           <Property Name="IntOrigenConceptoPago" Type="Int16" Nullable="false" />
+          <Property Name="IntDocRefF9" Type="Int16" Nullable="false" />
           <Property Name="StrComprobante" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntCostoAgregado" Type="Int16" Nullable="false" />
           <Property Name="IntValidaCantidad" Type="Int32" Nullable="false" />
@@ -25159,20 +25270,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntActPosVenta" Type="Int16" Nullable="false" />
           <Property Name="IntManPresupuesto" Type="Int32" />
           <Property Name="IntEstado" Type="Int16" Nullable="false" />
-          <Property Name="IntGratis" Type="Int16" />
-          <Property Name="IntVlrBaseImpto" Type="Int16" />
-          <Property Name="IntAjusteValor" Type="Int16" Nullable="false" />
-          <Property Name="IntBaseImptoDet" Type="Int16" Nullable="false" />
-          <Property Name="IntReceiptDocument" Type="Int16" />
-          <Property Name="IntVrUnitarioProduccion" Type="Int32" Nullable="false" />
-          <Property Name="StrTipoCarteraDiferencia" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntReferenciaDatosLote" Type="Int16" Nullable="false" />
-          <Property Name="StrTipoCarteraDef" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntEditableValor1" Type="Int16" />
-          <Property Name="IntEditableValor2" Type="Int16" />
-          <Property Name="IntEditableValor3" Type="Int16" />
-          <Property Name="IntEditableValor4" Type="Int16" />
-          <Property Name="IntDocRefF9" Type="Int16" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="IntPermitePedidoCero" Type="Int16" Nullable="false" />
           <Property Name="IntBtnTerminar" Type="Int16" Nullable="false" />
@@ -25183,9 +25280,9 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntCostoAValidar" Type="Int16" Nullable="false" />
           <Property Name="IntCostoXEtapas" Type="Int16" Nullable="false" />
           <Property Name="IntOrigenPrecioUnitario" Type="Int16" Nullable="false" />
-          <Property Name="IntFormatoMovil" Type="Int16" Nullable="false" />
           <Property Name="StrTextoFormatoMovil" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="IntPosicionTextoFormatoMovil" Type="Boolean" Nullable="false" />
+          <Property Name="IntFormatoMovil" Type="Int16" Nullable="false" />
           <Property Name="IntEnvioGratis" Type="Boolean" Nullable="false" />
           <Property Name="IntPagoContraEntrega" Type="Boolean" Nullable="false" />
           <Property Name="IntRecoleccionTienda" Type="Boolean" Nullable="false" />
@@ -25199,10 +25296,13 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntEdadxFechaPago" Type="Int16" Nullable="false" />
           <Property Name="IntActivoFijo" Type="Boolean" Nullable="false" />
           <Property Name="IntControlUVT" Type="Int32" Nullable="false" />
+          <Property Name="IntCreaEncabezadoDoc" Type="Int16" Nullable="false" />
           <Property Name="IntAlertaDiferenciaPrecio" Type="Int16" Nullable="false" />
           <Property Name="IntDependenciaTerceroAux" Type="Int16" Nullable="false" />
           <Property Name="IntVendedorPorCaja" Type="Boolean" Nullable="false" />
-          <Property Name="IntCreaEncabezadoDoc" Type="Int16" Nullable="false" />
+          <Property Name="IntCantidadxFactor" Type="Int16" Nullable="false" />
+          <Property Name="IntImpPlastico" Type="Int16" Nullable="false" />
+          <Property Name="IntIngresoTicket" Type="Int16" Nullable="false" />
           <NavigationProperty Name="TblDocPagos" Relationship="Modelo.FK_TblDocPagos_TblTransacciones" FromRole="TblTransacciones" ToRole="TblDocPagos" />
           <NavigationProperty Name="TblDocumentos" Relationship="Modelo.FK_TblDocumentos_TblTransacciones" FromRole="TblTransacciones" ToRole="TblDocumentos" />
           <NavigationProperty Name="TblFormatosTransaccion" Relationship="Modelo.FK_TblFormatosTransaccion_TblTransacciones" FromRole="TblTransacciones" ToRole="TblFormatosTransaccion" />
@@ -25216,13 +25316,13 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
-            <PropertyRef Name="StrIdCaja" />
-            <PropertyRef Name="IntIdTransaccion" />
             <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntIdTransaccion" />
+            <PropertyRef Name="StrIdCaja" />
           </Key>
-          <Property Name="StrIdCaja" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntIdTransaccion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntIdTransaccion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrIdCaja" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblTransacciones" Relationship="Modelo.FK_TblTransaccionesCaja_TblTransacciones" FromRole="TblTransaccionesCaja" ToRole="TblTransacciones" />
         </EntityType>
@@ -25528,15 +25628,20 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="IntProcesos" Type="Int16" Nullable="false" />
           <Property Name="IntTiempo" Type="Int32" Nullable="false" />
           <Property Name="IntUsuarioExterno" Type="Int16" Nullable="false" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="IdToken" Type="Guid" />
           <Property Name="DatFechaToken" Type="DateTime" Precision="3" />
           <Property Name="DatFechaSeguridad" Type="DateTime" Precision="3" />
           <Property Name="IntClick" Type="Int16" Nullable="false" />
-          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="StrCelular" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrNombreRemitente" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrEmailRemitente" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntEnvioEmail" Type="Int32" Nullable="false" />
+          <Property Name="StrPinEstacionAd" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrPinEstacionCo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrPinEstacionNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrPinEstacionPo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrUsuarioDesconecta" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="TblCitas" Relationship="Modelo.FK_TblCitas_TblUsuarios" FromRole="TblUsuarios" ToRole="TblCitas" />
           <NavigationProperty Name="TblEncCabeza" Relationship="Modelo.FK_TblEncCabeza_TblUsuarios" FromRole="TblUsuarios" ToRole="TblEncCabeza" />
           <NavigationProperty Name="TblHistoricoClics" Relationship="Modelo.FK_TblHistoricoClics_TblUsuarios" FromRole="TblUsuarios" ToRole="TblHistoricoClics" />
@@ -26006,6 +26111,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
             <PropertyRef Name="CCosto" />
             <PropertyRef Name="SubCCosto" />
             <PropertyRef Name="Ci" />
+            <PropertyRef Name="IntEmpresa" />
           </Key>
           <Property Name="IdInforme" Type="Int32" Nullable="false" />
           <Property Name="Fecha" Type="DateTime" Nullable="false" Precision="0" />
@@ -26022,6 +26128,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="Visible" Type="Int16" />
           <Property Name="Formato" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrNotas" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TmpInforme1">
           <Key>
@@ -26033,6 +26140,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
             <PropertyRef Name="CCosto" />
             <PropertyRef Name="SubCCosto" />
             <PropertyRef Name="Tipo" />
+            <PropertyRef Name="IntEmpresa" />
           </Key>
           <Property Name="IdInforme" Type="Int32" Nullable="false" />
           <Property Name="Fecha" Type="DateTime" Nullable="false" Precision="0" />
@@ -26048,6 +26156,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="Visible" Type="Int16" />
           <Property Name="Formato" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="Ci" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TmpInforme2">
           <Key>
@@ -26059,6 +26168,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
             <PropertyRef Name="CCosto" />
             <PropertyRef Name="SubCCosto" />
             <PropertyRef Name="Tipo" />
+            <PropertyRef Name="IntEmpresa" />
           </Key>
           <Property Name="IdInforme" Type="Int32" Nullable="false" />
           <Property Name="Fecha" Type="DateTime" Nullable="false" Precision="0" />
@@ -26074,6 +26184,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="Visible" Type="Int16" />
           <Property Name="Formato" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="Ci" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TMPLiquidacionEmpleados">
           <Key>
@@ -26233,6 +26344,20 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="userfield" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="uniqueid" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="false" />
         </EntityType>
+        <EntityType Name="dtproperties">
+          <Key>
+            <PropertyRef Name="id" />
+            <PropertyRef Name="property" />
+            <PropertyRef Name="version" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="objectid" Type="Int32" />
+          <Property Name="property" Type="String" Nullable="false" MaxLength="64" FixedLength="false" Unicode="false" />
+          <Property Name="value" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="uvalue" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="lvalue" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <Property Name="version" Type="Int32" Nullable="false" />
+        </EntityType>
         <EntityType Name="QryFactor">
           <Key>
             <PropertyRef Name="StrProducto" />
@@ -26277,6 +26402,25 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="StrDescripcionLocal" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="IntIntereses" Type="Decimal" Precision="38" Scale="5" />
           <Property Name="StrIdVendedor" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="TmpTemporal">
+          <Key>
+            <PropertyRef Name="IntAno" />
+            <PropertyRef Name="IntPeriodo" />
+            <PropertyRef Name="StrEmpleado" />
+            <PropertyRef Name="StrConcepto" />
+            <PropertyRef Name="IntNomina" />
+          </Key>
+          <Property Name="IntAno" Type="Int16" Nullable="false" />
+          <Property Name="IntPeriodo" Type="Int16" Nullable="false" />
+          <Property Name="StrEmpleado" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrConcepto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntNomina" Type="Int16" Nullable="false" />
+          <Property Name="intValor" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntValorbase" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntHoras" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntHorasDia" Type="Decimal" Precision="17" Scale="5" />
+          <Property Name="IntMarcado" Type="Int16" />
         </EntityType>
         <Association Name="FK_TblActividadEco_TblTarifasCree">
           <End Type="Modelo.TblTarifasCree" Role="TblTarifasCree" Multiplicity="0..1" />
@@ -30423,7 +30567,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <Property Name="DatFecha" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="DatVence" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="IntGestion" Type="Int16" Nullable="false" />
-          <Property Name="IntBodega" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntBodega" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
           <Property Name="StrLote" Type="Int32" Nullable="false" />
           <Property Name="StrTalla" Type="Int32" Nullable="false" />
           <Property Name="StrColor" Type="Int32" Nullable="false" />
@@ -30568,6 +30712,9 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySetMapping Name="TblEmpresas">
             <EntityTypeMapping TypeName="Modelo.TblEmpresas">
               <MappingFragment StoreEntitySet="TblEmpresas">
+                <ScalarProperty Name="IntRegimenEspPlanU" ColumnName="IntRegimenEspPlanU" />
+                <ScalarProperty Name="IntSepararIntereses" ColumnName="IntSepararIntereses" />
+                <ScalarProperty Name="IntVacNominaE" ColumnName="IntVacNominaE" />
                 <ScalarProperty Name="IntTerMailDef" ColumnName="IntTerMailDef" />
                 <ScalarProperty Name="IntTerCodPostalDef" ColumnName="IntTerCodPostalDef" />
                 <ScalarProperty Name="IntTerTelefonoDef" ColumnName="IntTerTelefonoDef" />
@@ -31194,22 +31341,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="TmpTemporal">
-            <EntityTypeMapping TypeName="Modelo.TmpTemporal">
-              <MappingFragment StoreEntitySet="TmpTemporal">
-                <ScalarProperty Name="IntMarcado" ColumnName="IntMarcado" />
-                <ScalarProperty Name="IntHorasDia" ColumnName="IntHorasDia" />
-                <ScalarProperty Name="IntHoras" ColumnName="IntHoras" />
-                <ScalarProperty Name="IntValorbase" ColumnName="IntValorbase" />
-                <ScalarProperty Name="intValor" ColumnName="intValor" />
-                <ScalarProperty Name="IntNomina" ColumnName="IntNomina" />
-                <ScalarProperty Name="StrConcepto" ColumnName="StrConcepto" />
-                <ScalarProperty Name="StrEmpleado" ColumnName="StrEmpleado" />
-                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
-                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="C__MigrationHistory">
             <EntityTypeMapping TypeName="Modelo.C__MigrationHistory">
               <MappingFragment StoreEntitySet="__MigrationHistory">
@@ -31545,6 +31676,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySetMapping Name="TblBalanzaRegistros">
             <EntityTypeMapping TypeName="Modelo.TblBalanzaRegistros">
               <MappingFragment StoreEntitySet="TblBalanzaRegistros">
+                <ScalarProperty Name="StrVendedor" ColumnName="StrVendedor" />
+                <ScalarProperty Name="IntRegistro" ColumnName="IntRegistro" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntFacturado" ColumnName="IntFacturado" />
                 <ScalarProperty Name="IntCantidad" ColumnName="IntCantidad" />
@@ -31552,7 +31685,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="StrProducto" ColumnName="StrProducto" />
                 <ScalarProperty Name="StrEANDoc" ColumnName="StrEANDoc" />
                 <ScalarProperty Name="IntBodega" ColumnName="IntBodega" />
-                <ScalarProperty Name="IntRegistro" ColumnName="IntRegistro" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -31612,6 +31744,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySetMapping Name="TblCajas">
             <EntityTypeMapping TypeName="Modelo.TblCajas">
               <MappingFragment StoreEntitySet="TblCajas">
+                <ScalarProperty Name="IntTopeRetiro" ColumnName="IntTopeRetiro" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntPermiteCierreSaldo" ColumnName="IntPermiteCierreSaldo" />
                 <ScalarProperty Name="DatFechaO" ColumnName="DatFechaO" />
@@ -31740,8 +31873,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntCaracteristica" ColumnName="IntCaracteristica" />
                 <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
                 <ScalarProperty Name="IntItem" ColumnName="IntItem" />
-                <ScalarProperty Name="StrLinea" ColumnName="StrLinea" />
                 <ScalarProperty Name="StrIdCaracteristica" ColumnName="StrIdCaracteristica" />
+                <ScalarProperty Name="StrLinea" ColumnName="StrLinea" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -32329,7 +32462,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
             <EntityTypeMapping TypeName="Modelo.TblConsultas">
               <MappingFragment StoreEntitySet="TblConsultas">
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="StrSql" ColumnName="StrSql" />
+                <ScalarProperty Name="Strsql" ColumnName="Strsql" />
                 <ScalarProperty Name="IntTipo" ColumnName="IntTipo" />
                 <ScalarProperty Name="StrIdConsulta" ColumnName="StrIdConsulta" />
               </MappingFragment>
@@ -32573,13 +32706,14 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySetMapping Name="TblDetalleDocumentos">
             <EntityTypeMapping TypeName="Modelo.TblDetalleDocumentos">
               <MappingFragment StoreEntitySet="TblDetalleDocumentos">
+                <ScalarProperty Name="IntValorImpPlastico" ColumnName="IntValorImpPlastico" />
                 <ScalarProperty Name="IntRegistroTransporte" ColumnName="IntRegistroTransporte" />
                 <ScalarProperty Name="StrActivoFijo" ColumnName="StrActivoFijo" />
                 <ScalarProperty Name="StrUbicacion" ColumnName="StrUbicacion" />
-                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntBienCubierto" ColumnName="IntBienCubierto" />
                 <ScalarProperty Name="IntVlrBaseImpto" ColumnName="IntVlrBaseImpto" />
                 <ScalarProperty Name="IntGratis" ColumnName="IntGratis" />
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntImpresion" ColumnName="IntImpresion" />
                 <ScalarProperty Name="IntTipo" ColumnName="IntTipo" />
                 <ScalarProperty Name="StrVendedor" ColumnName="StrVendedor" />
@@ -32817,10 +32951,10 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
               <MappingFragment StoreEntitySet="TblDetDocumentoValidacion">
                 <ScalarProperty Name="IntValorUnitarioActual" ColumnName="IntValorUnitarioActual" />
                 <ScalarProperty Name="IntPorDescuento" ColumnName="IntPorDescuento" />
-                <ScalarProperty Name="IntCantidadDoc" ColumnName="IntCantidadDoc" />
+                <ScalarProperty Name="IntValorUnitario" ColumnName="IntValorUnitario" />
                 <ScalarProperty Name="IntId" ColumnName="IntId" />
                 <ScalarProperty Name="IntDiferencia" ColumnName="IntDiferencia" />
-                <ScalarProperty Name="IntValorUnitario" ColumnName="IntValorUnitario" />
+                <ScalarProperty Name="IntCantidadDoc" ColumnName="IntCantidadDoc" />
                 <ScalarProperty Name="IntCantidad" ColumnName="IntCantidad" />
                 <ScalarProperty Name="StrProducto" ColumnName="StrProducto" />
                 <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
@@ -32859,13 +32993,13 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntEstadoVentas" ColumnName="IntEstadoVentas" />
                 <ScalarProperty Name="DatFechaLlego" ColumnName="DatFechaLlego" />
                 <ScalarProperty Name="IntOrdenCompra" ColumnName="IntOrdenCompra" />
+                <ScalarProperty Name="IntValorTotal" ColumnName="IntValorTotal" />
+                <ScalarProperty Name="IntValorUnitario" ColumnName="IntValorUnitario" />
+                <ScalarProperty Name="StrDescripcion1" ColumnName="StrDescripcion1" />
                 <ScalarProperty Name="IntEstado" ColumnName="IntEstado" />
                 <ScalarProperty Name="StrUsuarioGra" ColumnName="StrUsuarioGra" />
                 <ScalarProperty Name="IntId" ColumnName="IntId" />
-                <ScalarProperty Name="IntValorTotal" ColumnName="IntValorTotal" />
-                <ScalarProperty Name="IntValorUnitario" ColumnName="IntValorUnitario" />
                 <ScalarProperty Name="IntCantidad" ColumnName="IntCantidad" />
-                <ScalarProperty Name="StrDescripcion1" ColumnName="StrDescripcion1" />
                 <ScalarProperty Name="StrProducto" ColumnName="StrProducto" />
                 <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
                 <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
@@ -32931,8 +33065,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySetMapping Name="TblDocPagos">
             <EntityTypeMapping TypeName="Modelo.TblDocPagos">
               <MappingFragment StoreEntitySet="TblDocPagos">
-                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrParametroDoc" ColumnName="StrParametroDoc" />
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntActivacion" ColumnName="IntActivacion" />
                 <ScalarProperty Name="Impresiones" ColumnName="Impresiones" />
                 <ScalarProperty Name="IntCaja" ColumnName="IntCaja" />
@@ -32978,11 +33112,10 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="StrMsjSincronizado" ColumnName="StrMsjSincronizado" />
                 <ScalarProperty Name="IntSincronizado" ColumnName="IntSincronizado" />
                 <ScalarProperty Name="IdSeguridadEnvio" ColumnName="IdSeguridadEnvio" />
-                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntBienCubierto" ColumnName="IntBienCubierto" />
-                <ScalarProperty Name="StrTipoCartera" ColumnName="StrTipoCartera" />
-                <ScalarProperty Name="StrOportunidad" ColumnName="StrOportunidad" />
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntCosto1" ColumnName="IntCosto1" />
+                <ScalarProperty Name="StrTipoCartera" ColumnName="StrTipoCartera" />
                 <ScalarProperty Name="StrFacturaECufe" ColumnName="StrFacturaECufe" />
                 <ScalarProperty Name="StrParametroDoc" ColumnName="StrParametroDoc" />
                 <ScalarProperty Name="StrUsuarioGra" ColumnName="StrUsuarioGra" />
@@ -33071,6 +33204,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntBodegaDes" ColumnName="IntBodegaDes" />
                 <ScalarProperty Name="StrTransportador" ColumnName="StrTransportador" />
                 <ScalarProperty Name="StrDVendedor" ColumnName="StrDVendedor" />
+                <ScalarProperty Name="StrOportunidad" ColumnName="StrOportunidad" />
                 <ScalarProperty Name="StrTerceroAux" ColumnName="StrTerceroAux" />
                 <ScalarProperty Name="IntVinculado" ColumnName="IntVinculado" />
                 <ScalarProperty Name="StrTercero" ColumnName="StrTercero" />
@@ -33243,17 +33377,17 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="StrPdfGuia" ColumnName="StrPdfGuia" />
                 <ScalarProperty Name="StrPdfRotulo" ColumnName="StrPdfRotulo" />
                 <ScalarProperty Name="IntValorFlete" ColumnName="IntValorFlete" />
+                <ScalarProperty Name="StrDireccionComprador" ColumnName="StrDireccionComprador" />
                 <ScalarProperty Name="IntTipoDependencia" ColumnName="IntTipoDependencia" />
                 <ScalarProperty Name="StrItemsAsociados" ColumnName="StrItemsAsociados" />
                 <ScalarProperty Name="StrGuiaTransportadora" ColumnName="StrGuiaTransportadora" />
                 <ScalarProperty Name="StrNumeroGuia" ColumnName="StrNumeroGuia" />
                 <ScalarProperty Name="DatFechaEntrega" ColumnName="DatFechaEntrega" />
                 <ScalarProperty Name="DatEntregaEstimada" ColumnName="DatEntregaEstimada" />
-                <ScalarProperty Name="StrTelefono" ColumnName="StrTelefono" />
-                <ScalarProperty Name="StrDireccionComprador" ColumnName="StrDireccionComprador" />
                 <ScalarProperty Name="IdTransportadora" ColumnName="IdTransportadora" />
                 <ScalarProperty Name="IdComprador" ColumnName="IdComprador" />
                 <ScalarProperty Name="IdEcommerceDoc" ColumnName="IdEcommerceDoc" />
+                <ScalarProperty Name="StrTelefono" ColumnName="StrTelefono" />
                 <ScalarProperty Name="Guid" ColumnName="Guid" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -33328,6 +33462,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySetMapping Name="TblEmpleados">
             <EntityTypeMapping TypeName="Modelo.TblEmpleados">
               <MappingFragment StoreEntitySet="TblEmpleados">
+                <ScalarProperty Name="IntAcumRentaExenta" ColumnName="IntAcumRentaExenta" />
                 <ScalarProperty Name="StrIdentificacionSeguridadSocial" ColumnName="StrIdentificacionSeguridadSocial" />
                 <ScalarProperty Name="StrTipoIDSeguridadSocial" ColumnName="StrTipoIDSeguridadSocial" />
                 <ScalarProperty Name="StrIdentificacionBanco" ColumnName="StrIdentificacionBanco" />
@@ -33336,10 +33471,9 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="StrSubActividad" ColumnName="StrSubActividad" />
                 <ScalarProperty Name="IntId" ColumnName="IntId" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="StrCondicionEspecial" ColumnName="StrCondicionEspecial" />
                 <ScalarProperty Name="IntColombianoExterior" ColumnName="IntColombianoExterior" />
                 <ScalarProperty Name="IntExtranjeroNoCotizaPension" ColumnName="IntExtranjeroNoCotizaPension" />
-                <ScalarProperty Name="StrCodigoBanco" ColumnName="StrCodigoBanco" />
-                <ScalarProperty Name="StrCondicionEspecial" ColumnName="StrCondicionEspecial" />
                 <ScalarProperty Name="IntRiesgoAFP" ColumnName="IntRiesgoAFP" />
                 <ScalarProperty Name="StrIdentificacionAnt" ColumnName="StrIdentificacionAnt" />
                 <ScalarProperty Name="StrTipoIdAnt" ColumnName="StrTipoIdAnt" />
@@ -33363,6 +33497,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntHorasDia" ColumnName="IntHorasDia" />
                 <ScalarProperty Name="IntPignoracion" ColumnName="IntPignoracion" />
                 <ScalarProperty Name="IntPagaTransporte" ColumnName="IntPagaTransporte" />
+                <ScalarProperty Name="StrCodigoBanco" ColumnName="StrCodigoBanco" />
                 <ScalarProperty Name="StrCiudadBanco" ColumnName="StrCiudadBanco" />
                 <ScalarProperty Name="StrCuentaBancaria" ColumnName="StrCuentaBancaria" />
                 <ScalarProperty Name="IntTipoCuenta" ColumnName="IntTipoCuenta" />
@@ -33751,8 +33886,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="StrParametro4" ColumnName="StrParametro4" />
                 <ScalarProperty Name="DatFechaInicio" ColumnName="DatFechaInicio" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="DatFecha4" ColumnName="DatFecha4" />
-                <ScalarProperty Name="DatFecha3" ColumnName="DatFecha3" />
                 <ScalarProperty Name="IntEventoOrigen" ColumnName="IntEventoOrigen" />
                 <ScalarProperty Name="IntEnvioEmail" ColumnName="IntEnvioEmail" />
                 <ScalarProperty Name="IntSatisfaccion" ColumnName="IntSatisfaccion" />
@@ -33769,6 +33902,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="StrArea" ColumnName="StrArea" />
                 <ScalarProperty Name="StrCausa" ColumnName="StrCausa" />
                 <ScalarProperty Name="StrSolucion" ColumnName="StrSolucion" />
+                <ScalarProperty Name="DatFecha4" ColumnName="DatFecha4" />
+                <ScalarProperty Name="DatFecha3" ColumnName="DatFecha3" />
                 <ScalarProperty Name="DatFecha2" ColumnName="DatFecha2" />
                 <ScalarProperty Name="DatFechaProy" ColumnName="DatFechaProy" />
                 <ScalarProperty Name="DatFechaUltAct" ColumnName="DatFechaUltAct" />
@@ -33789,8 +33924,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="DatFecha" ColumnName="DatFecha" />
                 <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
                 <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
-                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
                 <ScalarProperty Name="IntIdEvento" ColumnName="IntIdEvento" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -33838,7 +33973,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySetMapping Name="TblExtensionesDian">
             <EntityTypeMapping TypeName="Modelo.TblExtensionesDian">
               <MappingFragment StoreEntitySet="TblExtensionesDian">
-                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrCampo30" ColumnName="StrCampo30" />
                 <ScalarProperty Name="StrCampo29" ColumnName="StrCampo29" />
                 <ScalarProperty Name="StrCampo28" ColumnName="StrCampo28" />
@@ -33848,6 +33982,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="StrCampo24" ColumnName="StrCampo24" />
                 <ScalarProperty Name="StrCampo23" ColumnName="StrCampo23" />
                 <ScalarProperty Name="StrCampo22" ColumnName="StrCampo22" />
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrCampo21" ColumnName="StrCampo21" />
                 <ScalarProperty Name="StrCampo20" ColumnName="StrCampo20" />
                 <ScalarProperty Name="StrCampo19" ColumnName="StrCampo19" />
@@ -34297,6 +34432,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySetMapping Name="TblGrupos">
             <EntityTypeMapping TypeName="Modelo.TblGrupos">
               <MappingFragment StoreEntitySet="TblGrupos">
+                <ScalarProperty Name="StrProducto2" ColumnName="StrProducto2" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="Imagen" ColumnName="Imagen" />
                 <ScalarProperty Name="IntPrioridad" ColumnName="IntPrioridad" />
@@ -34616,8 +34752,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
               <MappingFragment StoreEntitySet="TblListaChequeo">
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
-                <ScalarProperty Name="StrLinea" ColumnName="StrLinea" />
                 <ScalarProperty Name="IntIdItem" ColumnName="IntIdItem" />
+                <ScalarProperty Name="StrLinea" ColumnName="StrLinea" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -34909,7 +35045,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
             <EntityTypeMapping TypeName="Modelo.TblMMParametros">
               <MappingFragment StoreEntitySet="TblMMParametros">
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
                 <ScalarProperty Name="BitCambiaSigno" ColumnName="BitCambiaSigno" />
                 <ScalarProperty Name="BitActiva" ColumnName="BitActiva" />
                 <ScalarProperty Name="IntTope" ColumnName="IntTope" />
@@ -34919,6 +35054,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntCol" ColumnName="IntCol" />
                 <ScalarProperty Name="StrConcepto" ColumnName="StrConcepto" />
                 <ScalarProperty Name="StrFormato" ColumnName="StrFormato" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -35139,6 +35275,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySetMapping Name="TblNovedadesDocumentos">
             <EntityTypeMapping TypeName="Modelo.TblNovedadesDocumentos">
               <MappingFragment StoreEntitySet="TblNovedadesDocumentos">
+                <ScalarProperty Name="IntIva" ColumnName="IntIva" />
+                <ScalarProperty Name="IntSubTotal" ColumnName="IntSubTotal" />
                 <ScalarProperty Name="StrVendedorExterno" ColumnName="StrVendedorExterno" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrObservaciones" ColumnName="StrObservaciones" />
@@ -35569,13 +35707,13 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="StrApiKey" ColumnName="StrApiKey" />
                 <ScalarProperty Name="StrClaveEnvios" ColumnName="StrClaveEnvios" />
                 <ScalarProperty Name="StrUsuarioEnvios" ColumnName="StrUsuarioEnvios" />
+                <ScalarProperty Name="StrUsuarioHgi" ColumnName="StrUsuarioHgi" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrUrlPlataformaServicios" ColumnName="StrUrlPlataformaServicios" />
                 <ScalarProperty Name="IntRegistrosBloque" ColumnName="IntRegistrosBloque" />
                 <ScalarProperty Name="IntRegistrosMax" ColumnName="IntRegistrosMax" />
                 <ScalarProperty Name="IntValAud" ColumnName="IntValAud" />
                 <ScalarProperty Name="IntNivelesRep" ColumnName="IntNivelesRep" />
-                <ScalarProperty Name="StrUsuarioHgi" ColumnName="StrUsuarioHgi" />
                 <ScalarProperty Name="IntListaPreciosDef" ColumnName="IntListaPreciosDef" />
                 <ScalarProperty Name="IntTPDocumentos" ColumnName="IntTPDocumentos" />
                 <ScalarProperty Name="IntTPImgProductos" ColumnName="IntTPImgProductos" />
@@ -36187,19 +36325,13 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
             <EntityTypeMapping TypeName="Modelo.TblPlu2">
               <MappingFragment StoreEntitySet="TblPlu2">
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="IntDiasLicenciaRemunerada" ColumnName="IntDiasLicenciaRemunerada" />
-                <ScalarProperty Name="StrLicenciaRemunerada" ColumnName="StrLicenciaRemunerada" />
-                <ScalarProperty Name="IntDiasVAC" ColumnName="IntDiasVAC" />
-                <ScalarProperty Name="IntDiasLMA" ColumnName="IntDiasLMA" />
-                <ScalarProperty Name="IntdiasIGE" ColumnName="IntdiasIGE" />
-                <ScalarProperty Name="IntDiasSLN" ColumnName="IntDiasSLN" />
                 <ScalarProperty Name="IntRegPadre" ColumnName="IntRegPadre" />
                 <ScalarProperty Name="StrBeneficiarioPacto" ColumnName="StrBeneficiarioPacto" />
                 <ScalarProperty Name="StrRiesgoAFP" ColumnName="StrRiesgoAFP" />
+                <ScalarProperty Name="IntDiasVacaciones" ColumnName="IntDiasVacaciones" />
                 <ScalarProperty Name="IntDiasIncapacidad" ColumnName="IntDiasIncapacidad" />
                 <ScalarProperty Name="IntDiasVacionesCom" ColumnName="IntDiasVacionesCom" />
                 <ScalarProperty Name="IntValorVacionesCom" ColumnName="IntValorVacionesCom" />
-                <ScalarProperty Name="IntDiasVacaciones" ColumnName="IntDiasVacaciones" />
                 <ScalarProperty Name="IntHorasLaboradas" ColumnName="IntHorasLaboradas" />
                 <ScalarProperty Name="IntHorasLr" ColumnName="IntHorasLr" />
                 <ScalarProperty Name="IntValorNoIBC" ColumnName="IntValorNoIBC" />
@@ -36256,15 +36388,21 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="DatFecIniVCT" ColumnName="DatFecIniVCT" />
                 <ScalarProperty Name="VCP" ColumnName="VCP" />
                 <ScalarProperty Name="AVP" ColumnName="AVP" />
+                <ScalarProperty Name="IntDiasLicenciaRemunerada" ColumnName="IntDiasLicenciaRemunerada" />
+                <ScalarProperty Name="StrLicenciaRemunerada" ColumnName="StrLicenciaRemunerada" />
+                <ScalarProperty Name="IntDiasVAC" ColumnName="IntDiasVAC" />
                 <ScalarProperty Name="DatFecFinVacLr" ColumnName="DatFecFinVacLr" />
                 <ScalarProperty Name="DatFecIniVacLr" ColumnName="DatFecIniVacLr" />
                 <ScalarProperty Name="VAC" ColumnName="VAC" />
+                <ScalarProperty Name="IntDiasLMA" ColumnName="IntDiasLMA" />
                 <ScalarProperty Name="DatFecFinLMA" ColumnName="DatFecFinLMA" />
                 <ScalarProperty Name="DatFecIniLMA" ColumnName="DatFecIniLMA" />
                 <ScalarProperty Name="LMA" ColumnName="LMA" />
+                <ScalarProperty Name="IntdiasIGE" ColumnName="IntdiasIGE" />
                 <ScalarProperty Name="DatFecFinIGE" ColumnName="DatFecFinIGE" />
                 <ScalarProperty Name="DatFecIniIGE" ColumnName="DatFecIniIGE" />
                 <ScalarProperty Name="IGE" ColumnName="IGE" />
+                <ScalarProperty Name="IntDiasSLN" ColumnName="IntDiasSLN" />
                 <ScalarProperty Name="DatFecFinSLN" ColumnName="DatFecFinSLN" />
                 <ScalarProperty Name="DatFecIniSLN" ColumnName="DatFecIniSLN" />
                 <ScalarProperty Name="SLN" ColumnName="SLN" />
@@ -36398,6 +36536,27 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="TblPrestacionesNominaE">
+            <EntityTypeMapping TypeName="Modelo.TblPrestacionesNominaE">
+              <MappingFragment StoreEntitySet="TblPrestacionesNominaE">
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="IntSalario" ColumnName="IntSalario" />
+                <ScalarProperty Name="IntPrimaValor" ColumnName="IntPrimaValor" />
+                <ScalarProperty Name="IntPrimaDias" ColumnName="IntPrimaDias" />
+                <ScalarProperty Name="IntVacacionesValor" ColumnName="IntVacacionesValor" />
+                <ScalarProperty Name="IntVacacionesDias" ColumnName="IntVacacionesDias" />
+                <ScalarProperty Name="IntVacacionesDiasBase" ColumnName="IntVacacionesDiasBase" />
+                <ScalarProperty Name="IntCesantiasIntereses" ColumnName="IntCesantiasIntereses" />
+                <ScalarProperty Name="IntCesantiasValor" ColumnName="IntCesantiasValor" />
+                <ScalarProperty Name="IntCesantiasDias" ColumnName="IntCesantiasDias" />
+                <ScalarProperty Name="IntCesantiasDiasBase" ColumnName="IntCesantiasDiasBase" />
+                <ScalarProperty Name="StrEmpleado" ColumnName="StrEmpleado" />
+                <ScalarProperty Name="IntMes" ColumnName="IntMes" />
+                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="TblPrestamos">
             <EntityTypeMapping TypeName="Modelo.TblPrestamos">
               <MappingFragment StoreEntitySet="TblPrestamos">
@@ -36409,9 +36568,9 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntValor" ColumnName="IntValor" />
                 <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
                 <ScalarProperty Name="IntAno" ColumnName="IntAno" />
+                <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
                 <ScalarProperty Name="StrConcepto" ColumnName="StrConcepto" />
                 <ScalarProperty Name="StrEmpleado" ColumnName="StrEmpleado" />
-                <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -36575,9 +36734,11 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySetMapping Name="TblProductos">
             <EntityTypeMapping TypeName="Modelo.TblProductos">
               <MappingFragment StoreEntitySet="TblProductos">
+                <ScalarProperty Name="IntProductoExcluido" ColumnName="IntProductoExcluido" />
+                <ScalarProperty Name="IntImpPlastico" ColumnName="IntImpPlastico" />
                 <ScalarProperty Name="IntPorcentajeProduccion" ColumnName="IntPorcentajeProduccion" />
-                <ScalarProperty Name="IntEmbalajeIndividual" ColumnName="IntEmbalajeIndividual" />
                 <ScalarProperty Name="IntFormaEmpaque" ColumnName="IntFormaEmpaque" />
+                <ScalarProperty Name="IntEmbalajeIndividual" ColumnName="IntEmbalajeIndividual" />
                 <ScalarProperty Name="IntLargo" ColumnName="IntLargo" />
                 <ScalarProperty Name="IntAlto" ColumnName="IntAlto" />
                 <ScalarProperty Name="IntAncho" ColumnName="IntAncho" />
@@ -36705,11 +36866,11 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
               <MappingFragment StoreEntitySet="TblProductosTercero">
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntOrden" ColumnName="IntOrden" />
-                <ScalarProperty Name="StrRefTercero" ColumnName="StrRefTercero" />
                 <ScalarProperty Name="StrMoneda" ColumnName="StrMoneda" />
                 <ScalarProperty Name="IntDescuento" ColumnName="IntDescuento" />
                 <ScalarProperty Name="IntLista" ColumnName="IntLista" />
                 <ScalarProperty Name="IntPrecio" ColumnName="IntPrecio" />
+                <ScalarProperty Name="StrRefTercero" ColumnName="StrRefTercero" />
                 <ScalarProperty Name="StrVinculado" ColumnName="StrVinculado" />
                 <ScalarProperty Name="StrProducto" ColumnName="StrProducto" />
                 <ScalarProperty Name="StrGrupo" ColumnName="StrGrupo" />
@@ -37248,11 +37409,11 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntIngresos" ColumnName="IntIngresos" />
                 <ScalarProperty Name="IntSaldoAnterior" ColumnName="IntSaldoAnterior" />
                 <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
-                <ScalarProperty Name="StrConcepto" ColumnName="StrConcepto" />
-                <ScalarProperty Name="StrEmpleado" ColumnName="StrEmpleado" />
                 <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
                 <ScalarProperty Name="IntAno" ColumnName="IntAno" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+                <ScalarProperty Name="StrConcepto" ColumnName="StrConcepto" />
+                <ScalarProperty Name="StrEmpleado" ColumnName="StrEmpleado" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -37520,10 +37681,9 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySetMapping Name="TblTerceros">
             <EntityTypeMapping TypeName="Modelo.TblTerceros">
               <MappingFragment StoreEntitySet="TblTerceros">
+                <ScalarProperty Name="IntNoBloqueaxCupo" ColumnName="IntNoBloqueaxCupo" />
                 <ScalarProperty Name="StrLineaNegocio" ColumnName="StrLineaNegocio" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="StrCodigoBanco" ColumnName="StrCodigoBanco" />
-                <ScalarProperty Name="IntContratoEstabilidad" ColumnName="IntContratoEstabilidad" />
                 <ScalarProperty Name="StrCategoriaPuntos" ColumnName="StrCategoriaPuntos" />
                 <ScalarProperty Name="StrTarjetapuntos" ColumnName="StrTarjetapuntos" />
                 <ScalarProperty Name="IntDireccion" ColumnName="IntDireccion" />
@@ -37561,6 +37721,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntRetenedorIca" ColumnName="IntRetenedorIca" />
                 <ScalarProperty Name="IntTSaldoFinal" ColumnName="IntTSaldoFinal" />
                 <ScalarProperty Name="IntTSaldoInicial" ColumnName="IntTSaldoInicial" />
+                <ScalarProperty Name="StrCodigoBanco" ColumnName="StrCodigoBanco" />
                 <ScalarProperty Name="StrCiudadBanco" ColumnName="StrCiudadBanco" />
                 <ScalarProperty Name="StrEntidad" ColumnName="StrEntidad" />
                 <ScalarProperty Name="StrCuenta" ColumnName="StrCuenta" />
@@ -37588,6 +37749,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="StrContactoComercal" ColumnName="StrContactoComercal" />
                 <ScalarProperty Name="StrRepLegal" ColumnName="StrRepLegal" />
                 <ScalarProperty Name="IntGranContribuyente" ColumnName="IntGranContribuyente" />
+                <ScalarProperty Name="IntContratoEstabilidad" ColumnName="IntContratoEstabilidad" />
                 <ScalarProperty Name="IntAutoRetenedor" ColumnName="IntAutoRetenedor" />
                 <ScalarProperty Name="IntResp35" ColumnName="IntResp35" />
                 <ScalarProperty Name="IntResp09" ColumnName="IntResp09" />
@@ -37955,10 +38117,13 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySetMapping Name="TblTransacciones">
             <EntityTypeMapping TypeName="Modelo.TblTransacciones">
               <MappingFragment StoreEntitySet="TblTransacciones">
-                <ScalarProperty Name="IntCreaEncabezadoDoc" ColumnName="IntCreaEncabezadoDoc" />
+                <ScalarProperty Name="IntIngresoTicket" ColumnName="IntIngresoTicket" />
+                <ScalarProperty Name="IntImpPlastico" ColumnName="IntImpPlastico" />
+                <ScalarProperty Name="IntCantidadxFactor" ColumnName="IntCantidadxFactor" />
                 <ScalarProperty Name="IntVendedorPorCaja" ColumnName="IntVendedorPorCaja" />
                 <ScalarProperty Name="IntDependenciaTerceroAux" ColumnName="IntDependenciaTerceroAux" />
                 <ScalarProperty Name="IntAlertaDiferenciaPrecio" ColumnName="IntAlertaDiferenciaPrecio" />
+                <ScalarProperty Name="IntCreaEncabezadoDoc" ColumnName="IntCreaEncabezadoDoc" />
                 <ScalarProperty Name="IntControlUVT" ColumnName="IntControlUVT" />
                 <ScalarProperty Name="IntActivoFijo" ColumnName="IntActivoFijo" />
                 <ScalarProperty Name="IntEdadxFechaPago" ColumnName="IntEdadxFechaPago" />
@@ -37972,9 +38137,9 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntRecoleccionTienda" ColumnName="IntRecoleccionTienda" />
                 <ScalarProperty Name="IntPagoContraEntrega" ColumnName="IntPagoContraEntrega" />
                 <ScalarProperty Name="IntEnvioGratis" ColumnName="IntEnvioGratis" />
+                <ScalarProperty Name="IntFormatoMovil" ColumnName="IntFormatoMovil" />
                 <ScalarProperty Name="IntPosicionTextoFormatoMovil" ColumnName="IntPosicionTextoFormatoMovil" />
                 <ScalarProperty Name="StrTextoFormatoMovil" ColumnName="StrTextoFormatoMovil" />
-                <ScalarProperty Name="IntFormatoMovil" ColumnName="IntFormatoMovil" />
                 <ScalarProperty Name="IntOrigenPrecioUnitario" ColumnName="IntOrigenPrecioUnitario" />
                 <ScalarProperty Name="IntCostoXEtapas" ColumnName="IntCostoXEtapas" />
                 <ScalarProperty Name="IntCostoAValidar" ColumnName="IntCostoAValidar" />
@@ -37985,20 +38150,6 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntBtnTerminar" ColumnName="IntBtnTerminar" />
                 <ScalarProperty Name="IntPermitePedidoCero" ColumnName="IntPermitePedidoCero" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="IntDocRefF9" ColumnName="IntDocRefF9" />
-                <ScalarProperty Name="IntEditableValor4" ColumnName="IntEditableValor4" />
-                <ScalarProperty Name="IntEditableValor3" ColumnName="IntEditableValor3" />
-                <ScalarProperty Name="IntEditableValor2" ColumnName="IntEditableValor2" />
-                <ScalarProperty Name="IntEditableValor1" ColumnName="IntEditableValor1" />
-                <ScalarProperty Name="StrTipoCarteraDef" ColumnName="StrTipoCarteraDef" />
-                <ScalarProperty Name="IntReferenciaDatosLote" ColumnName="IntReferenciaDatosLote" />
-                <ScalarProperty Name="StrTipoCarteraDiferencia" ColumnName="StrTipoCarteraDiferencia" />
-                <ScalarProperty Name="IntVrUnitarioProduccion" ColumnName="IntVrUnitarioProduccion" />
-                <ScalarProperty Name="IntReceiptDocument" ColumnName="IntReceiptDocument" />
-                <ScalarProperty Name="IntBaseImptoDet" ColumnName="IntBaseImptoDet" />
-                <ScalarProperty Name="IntAjusteValor" ColumnName="IntAjusteValor" />
-                <ScalarProperty Name="IntVlrBaseImpto" ColumnName="IntVlrBaseImpto" />
-                <ScalarProperty Name="IntGratis" ColumnName="IntGratis" />
                 <ScalarProperty Name="IntEstado" ColumnName="IntEstado" />
                 <ScalarProperty Name="IntManPresupuesto" ColumnName="IntManPresupuesto" />
                 <ScalarProperty Name="IntActPosVenta" ColumnName="IntActPosVenta" />
@@ -38012,6 +38163,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntValidaCantidad" ColumnName="IntValidaCantidad" />
                 <ScalarProperty Name="IntCostoAgregado" ColumnName="IntCostoAgregado" />
                 <ScalarProperty Name="StrComprobante" ColumnName="StrComprobante" />
+                <ScalarProperty Name="IntDocRefF9" ColumnName="IntDocRefF9" />
                 <ScalarProperty Name="IntOrigenConceptoPago" ColumnName="IntOrigenConceptoPago" />
                 <ScalarProperty Name="IntBeneficiario" ColumnName="IntBeneficiario" />
                 <ScalarProperty Name="IntCambiar" ColumnName="IntCambiar" />
@@ -38048,6 +38200,10 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntSumValaTotal" ColumnName="IntSumValaTotal" />
                 <ScalarProperty Name="IntPorMaximo" ColumnName="IntPorMaximo" />
                 <ScalarProperty Name="IntPorOrigen1" ColumnName="IntPorOrigen1" />
+                <ScalarProperty Name="IntEditableValor4" ColumnName="IntEditableValor4" />
+                <ScalarProperty Name="IntEditableValor3" ColumnName="IntEditableValor3" />
+                <ScalarProperty Name="IntEditableValor2" ColumnName="IntEditableValor2" />
+                <ScalarProperty Name="IntEditableValor1" ColumnName="IntEditableValor1" />
                 <ScalarProperty Name="StrDescDianVal4" ColumnName="StrDescDianVal4" />
                 <ScalarProperty Name="StrDescDianVal3" ColumnName="StrDescDianVal3" />
                 <ScalarProperty Name="StrDescDianVal2" ColumnName="StrDescDianVal2" />
@@ -38099,6 +38255,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntValidaPrecio1" ColumnName="IntValidaPrecio1" />
                 <ScalarProperty Name="IntDiferencia" ColumnName="IntDiferencia" />
                 <ScalarProperty Name="IntFinal" ColumnName="IntFinal" />
+                <ScalarProperty Name="StrTipoCarteraDef" ColumnName="StrTipoCarteraDef" />
                 <ScalarProperty Name="StrConceptoDocAdicionalDef" ColumnName="StrConceptoDocAdicionalDef" />
                 <ScalarProperty Name="StrFormaDePagoDef" ColumnName="StrFormaDePagoDef" />
                 <ScalarProperty Name="StrTransaccionDef" ColumnName="StrTransaccionDef" />
@@ -38124,6 +38281,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntFletes" ColumnName="IntFletes" />
                 <ScalarProperty Name="StrCampania" ColumnName="StrCampania" />
                 <ScalarProperty Name="IntSmartPdfAdjunto" ColumnName="IntSmartPdfAdjunto" />
+                <ScalarProperty Name="IntReferenciaDatosLote" ColumnName="IntReferenciaDatosLote" />
                 <ScalarProperty Name="StrTextoReferencia3" ColumnName="StrTextoReferencia3" />
                 <ScalarProperty Name="IntManReferencia3" ColumnName="IntManReferencia3" />
                 <ScalarProperty Name="StrTextoReferencia2" ColumnName="StrTextoReferencia2" />
@@ -38149,9 +38307,11 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntActualizaIvaIncluido" ColumnName="IntActualizaIvaIncluido" />
                 <ScalarProperty Name="IntIncluyeProductoEnsamble" ColumnName="IntIncluyeProductoEnsamble" />
                 <ScalarProperty Name="IntBloqueaPagoNoTercero" ColumnName="IntBloqueaPagoNoTercero" />
+                <ScalarProperty Name="StrTipoCarteraDiferencia" ColumnName="StrTipoCarteraDiferencia" />
                 <ScalarProperty Name="StrConceptoPago" ColumnName="StrConceptoPago" />
                 <ScalarProperty Name="IntTipoReciboPago" ColumnName="IntTipoReciboPago" />
                 <ScalarProperty Name="IntPermitePago" ColumnName="IntPermitePago" />
+                <ScalarProperty Name="IntVrUnitarioProduccion" ColumnName="IntVrUnitarioProduccion" />
                 <ScalarProperty Name="IntCantidadProduccion" ColumnName="IntCantidadProduccion" />
                 <ScalarProperty Name="IntProductoProduccion" ColumnName="IntProductoProduccion" />
                 <ScalarProperty Name="IntVisible" ColumnName="IntVisible" />
@@ -38188,6 +38348,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntObservacionTercero" ColumnName="IntObservacionTercero" />
                 <ScalarProperty Name="StrObservaciones" ColumnName="StrObservaciones" />
                 <ScalarProperty Name="IntAgrupaDetalle" ColumnName="IntAgrupaDetalle" />
+                <ScalarProperty Name="IntReceiptDocument" ColumnName="IntReceiptDocument" />
                 <ScalarProperty Name="IntFechaAdditionalReference" ColumnName="IntFechaAdditionalReference" />
                 <ScalarProperty Name="IntAdditionalReference" ColumnName="IntAdditionalReference" />
                 <ScalarProperty Name="InDespatchReference" ColumnName="InDespatchReference" />
@@ -38228,8 +38389,10 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntDescuentoPrioridad1" ColumnName="IntDescuentoPrioridad1" />
                 <ScalarProperty Name="IntCapPorDescuento" ColumnName="IntCapPorDescuento" />
                 <ScalarProperty Name="IntCapturaDescuento" ColumnName="IntCapturaDescuento" />
+                <ScalarProperty Name="IntBaseImptoDet" ColumnName="IntBaseImptoDet" />
                 <ScalarProperty Name="IntCampoProdDet" ColumnName="IntCampoProdDet" />
                 <ScalarProperty Name="IntDescuento" ColumnName="IntDescuento" />
+                <ScalarProperty Name="IntAjusteValor" ColumnName="IntAjusteValor" />
                 <ScalarProperty Name="IntAjuste" ColumnName="IntAjuste" />
                 <ScalarProperty Name="IntCapturaTotal" ColumnName="IntCapturaTotal" />
                 <ScalarProperty Name="IntValReferencia" ColumnName="IntValReferencia" />
@@ -38238,6 +38401,8 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntLote" ColumnName="IntLote" />
                 <ScalarProperty Name="IntColor" ColumnName="IntColor" />
                 <ScalarProperty Name="IntTalla" ColumnName="IntTalla" />
+                <ScalarProperty Name="IntVlrBaseImpto" ColumnName="IntVlrBaseImpto" />
+                <ScalarProperty Name="IntGratis" ColumnName="IntGratis" />
                 <ScalarProperty Name="IntConceptoDocAdicional" ColumnName="IntConceptoDocAdicional" />
                 <ScalarProperty Name="IntForPagoDIAN" ColumnName="IntForPagoDIAN" />
                 <ScalarProperty Name="IntPagos" ColumnName="IntPagos" />
@@ -38298,9 +38463,9 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
             <EntityTypeMapping TypeName="Modelo.TblTransaccionesCaja">
               <MappingFragment StoreEntitySet="TblTransaccionesCaja">
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
-                <ScalarProperty Name="IntIdTransaccion" ColumnName="IntIdTransaccion" />
                 <ScalarProperty Name="StrIdCaja" ColumnName="StrIdCaja" />
+                <ScalarProperty Name="IntIdTransaccion" ColumnName="IntIdTransaccion" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -38533,15 +38698,20 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySetMapping Name="TblUsuarios">
             <EntityTypeMapping TypeName="Modelo.TblUsuarios">
               <MappingFragment StoreEntitySet="TblUsuarios">
+                <ScalarProperty Name="StrUsuarioDesconecta" ColumnName="StrUsuarioDesconecta" />
+                <ScalarProperty Name="StrPinEstacionPo" ColumnName="StrPinEstacionPo" />
+                <ScalarProperty Name="StrPinEstacionNo" ColumnName="StrPinEstacionNo" />
+                <ScalarProperty Name="StrPinEstacionCo" ColumnName="StrPinEstacionCo" />
+                <ScalarProperty Name="StrPinEstacionAd" ColumnName="StrPinEstacionAd" />
                 <ScalarProperty Name="IntEnvioEmail" ColumnName="IntEnvioEmail" />
                 <ScalarProperty Name="StrEmailRemitente" ColumnName="StrEmailRemitente" />
                 <ScalarProperty Name="StrNombreRemitente" ColumnName="StrNombreRemitente" />
                 <ScalarProperty Name="StrCelular" ColumnName="StrCelular" />
-                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntClick" ColumnName="IntClick" />
                 <ScalarProperty Name="DatFechaSeguridad" ColumnName="DatFechaSeguridad" />
                 <ScalarProperty Name="DatFechaToken" ColumnName="DatFechaToken" />
                 <ScalarProperty Name="IdToken" ColumnName="IdToken" />
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntUsuarioExterno" ColumnName="IntUsuarioExterno" />
                 <ScalarProperty Name="IntTiempo" ColumnName="IntTiempo" />
                 <ScalarProperty Name="IntProcesos" ColumnName="IntProcesos" />
@@ -39006,6 +39176,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySetMapping Name="TmpInforme">
             <EntityTypeMapping TypeName="Modelo.TmpInforme">
               <MappingFragment StoreEntitySet="TmpInforme">
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
                 <ScalarProperty Name="StrNotas" ColumnName="StrNotas" />
                 <ScalarProperty Name="Formato" ColumnName="Formato" />
                 <ScalarProperty Name="Visible" ColumnName="Visible" />
@@ -39027,6 +39198,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySetMapping Name="TmpInforme1">
             <EntityTypeMapping TypeName="Modelo.TmpInforme1">
               <MappingFragment StoreEntitySet="TmpInforme1">
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
                 <ScalarProperty Name="Ci" ColumnName="Ci" />
                 <ScalarProperty Name="Formato" ColumnName="Formato" />
                 <ScalarProperty Name="Visible" ColumnName="Visible" />
@@ -39047,6 +39219,7 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
           <EntitySetMapping Name="TmpInforme2">
             <EntityTypeMapping TypeName="Modelo.TmpInforme2">
               <MappingFragment StoreEntitySet="TmpInforme2">
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
                 <ScalarProperty Name="Ci" ColumnName="Ci" />
                 <ScalarProperty Name="Formato" ColumnName="Formato" />
                 <ScalarProperty Name="Visible" ColumnName="Visible" />
@@ -39218,6 +39391,19 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="dtproperties">
+            <EntityTypeMapping TypeName="Modelo.dtproperties">
+              <MappingFragment StoreEntitySet="dtproperties">
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="lvalue" ColumnName="lvalue" />
+                <ScalarProperty Name="uvalue" ColumnName="uvalue" />
+                <ScalarProperty Name="value" ColumnName="value" />
+                <ScalarProperty Name="property" ColumnName="property" />
+                <ScalarProperty Name="objectid" ColumnName="objectid" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="QryFactor">
             <EntityTypeMapping TypeName="Modelo.QryFactor">
               <MappingFragment StoreEntitySet="QryFactor">
@@ -39253,6 +39439,22 @@ advertencia 6002: La tabla o vista 'QA_HGInetMovil.dbo.QrySaldoPedidos' no tiene
                 <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
                 <ScalarProperty Name="IntAno" ColumnName="IntAno" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TmpTemporal">
+            <EntityTypeMapping TypeName="Modelo.TmpTemporal">
+              <MappingFragment StoreEntitySet="TmpTemporal">
+                <ScalarProperty Name="IntMarcado" ColumnName="IntMarcado" />
+                <ScalarProperty Name="IntHorasDia" ColumnName="IntHorasDia" />
+                <ScalarProperty Name="IntHoras" ColumnName="IntHoras" />
+                <ScalarProperty Name="IntValorbase" ColumnName="IntValorbase" />
+                <ScalarProperty Name="intValor" ColumnName="intValor" />
+                <ScalarProperty Name="IntNomina" ColumnName="IntNomina" />
+                <ScalarProperty Name="StrConcepto" ColumnName="StrConcepto" />
+                <ScalarProperty Name="StrEmpleado" ColumnName="StrEmpleado" />
+                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
+                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

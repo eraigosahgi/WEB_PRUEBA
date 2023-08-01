@@ -79,15 +79,20 @@ namespace HGIData.Modelo
         public short IntProcesos { get; set; }
         public int IntTiempo { get; set; }
         public short IntUsuarioExterno { get; set; }
+        public System.Guid IdSeguridad { get; set; }
         public Nullable<System.Guid> IdToken { get; set; }
         public Nullable<System.DateTime> DatFechaToken { get; set; }
         public Nullable<System.DateTime> DatFechaSeguridad { get; set; }
         public short IntClick { get; set; }
-        public System.Guid IdSeguridad { get; set; }
         public string StrCelular { get; set; }
         public string StrNombreRemitente { get; set; }
         public string StrEmailRemitente { get; set; }
         public int IntEnvioEmail { get; set; }
+        public string StrPinEstacionAd { get; set; }
+        public string StrPinEstacionCo { get; set; }
+        public string StrPinEstacionNo { get; set; }
+        public string StrPinEstacionPo { get; set; }
+        public string StrUsuarioDesconecta { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblCitas> TblCitas { get; set; }

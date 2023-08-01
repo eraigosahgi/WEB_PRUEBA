@@ -78,6 +78,7 @@ namespace HGIData.Modelo
         public short IntResp09 { get; set; }
         public short IntResp35 { get; set; }
         public Nullable<short> IntAutoRetenedor { get; set; }
+        public Nullable<short> IntContratoEstabilidad { get; set; }
         public Nullable<short> IntGranContribuyente { get; set; }
         public string StrRepLegal { get; set; }
         public string StrContactoComercal { get; set; }
@@ -105,6 +106,7 @@ namespace HGIData.Modelo
         public string StrCuenta { get; set; }
         public string StrEntidad { get; set; }
         public string StrCiudadBanco { get; set; }
+        public string StrCodigoBanco { get; set; }
         public decimal IntTSaldoInicial { get; set; }
         public decimal IntTSaldoFinal { get; set; }
         public Nullable<short> IntRetenedorIca { get; set; }
@@ -142,10 +144,9 @@ namespace HGIData.Modelo
         public Nullable<short> IntDireccion { get; set; }
         public string StrTarjetapuntos { get; set; }
         public string StrCategoriaPuntos { get; set; }
-        public Nullable<short> IntContratoEstabilidad { get; set; }
-        public string StrCodigoBanco { get; set; }
         public System.Guid IdSeguridad { get; set; }
         public string StrLineaNegocio { get; set; }
+        public short IntNoBloqueaxCupo { get; set; }
     
         public virtual TblActividadEco TblActividadEco { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
