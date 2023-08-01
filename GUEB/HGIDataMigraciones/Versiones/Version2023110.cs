@@ -16,9 +16,12 @@ namespace HGIDataMigraciones
 		public static string GetScript_2023111()
 		{
 			string sql = @"
-				/********** CASO 700943 **********/
-				ALTER TABLE TblBalanzaRegistros
-				DROP CONSTRAINT PK_TblBalanzaRegistros;
+				/********** CASO 700943 **********/				
+				BEGIN TRY  
+					ALTER TABLE TblBalanzaRegistros DROP CONSTRAINT PK_TblBalanzaRegistros;
+				END TRY  
+				BEGIN CATCH  
+				END CATCH	
 
 				IF not exists
 				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS

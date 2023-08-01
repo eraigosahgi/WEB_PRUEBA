@@ -599,8 +599,7 @@ namespace HGIDataMigraciones
 						VALUES (23,'235001','01',1,1,1,1,1,1,1,0,NEWID())
 
 						INSERT INTO TblOpcXPerfil (Aplicacion,Opcion,Perfil,Activado,Editar,Ingresar,Eliminar,Anular,Imprimir,Gestion,Servicios,IdSeguridad)
-						VALUES (23,'2350011','01',1,1,1,1,1,1,1,0,NEWID())
-						
+						VALUES (23,'2350011','01',1,1,1,1,1,1,1,0,NEWID())						
 					END
 	
 				END
@@ -686,7 +685,7 @@ namespace HGIDataMigraciones
 		public static string GetScript_2023211()
 		{
 			string sql = @"
-								BEGIN TRY
+			  BEGIN TRY
 					/*Se Inahiblitan todos los trigger de la tabla*/
 					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
 
