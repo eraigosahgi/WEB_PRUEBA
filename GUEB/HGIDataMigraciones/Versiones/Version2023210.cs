@@ -960,7 +960,7 @@ namespace HGIDataMigraciones
 				ALTER COLUMN IntHorasDia numeric(17,5) NULL;
 
 				/*Se añaden restricciones asociadas al campo*/
-				IF OBJECT_ID('DF_TblCalendarioNom_IntHoras', 'C') IS NULL
+				IF OBJECT_ID('DF_TmpTemporal_IntHorasDia', 'C') IS NULL
 					ALTER TABLE TmpTemporal ADD  CONSTRAINT DF_TmpTemporal_IntHorasDia  DEFAULT ((0)) FOR IntHorasDia
 
 				";
@@ -995,7 +995,7 @@ namespace HGIDataMigraciones
 				ALTER COLUMN IntHorasDia numeric(17,5) NULL;
 
 				/*Se añaden restricciones asociadas al campo*/
-				IF OBJECT_ID('DF_TblCalendarioNom_IntHoras', 'C') IS NULL
+				IF OBJECT_ID('DF_TmpTemporal_IntHorasDia', 'C') IS NULL
 					ALTER TABLE TmpTemporal ADD  CONSTRAINT DF_TmpTemporal_IntHorasDia  DEFAULT ((0)) FOR IntHorasDia
 				";
 
