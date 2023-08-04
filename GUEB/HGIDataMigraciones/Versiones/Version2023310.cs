@@ -264,7 +264,67 @@ namespace HGIDataMigraciones
 				BEGIN
 					ALTER TABLE TblEmpresas
 					ADD IntRegimenEspPlanU smallint NOT NULL default(0);
-				END		
+				END
+
+				
+				/********** CASO 723571 - Nuevos Campos **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrF4Dato1' AND TABLE_NAME = 'TblEmpresas')
+				BEGIN
+					ALTER TABLE TblEmpresas
+					ADD StrF4Dato1 varchar(50) NULL;
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrF4Dato2' AND TABLE_NAME = 'TblEmpresas')
+				BEGIN
+					ALTER TABLE TblEmpresas
+					ADD StrF4Dato2 varchar(50) NULL;
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntF4ListasDePrecio' AND TABLE_NAME = 'TblEmpresas')
+				BEGIN
+					ALTER TABLE TblEmpresas
+					ADD IntF4ListasDePrecio bit NOT NULL default(0);
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntF4TodasListas' AND TABLE_NAME = 'TblEmpresas')
+				BEGIN
+					ALTER TABLE TblEmpresas
+					ADD IntF4TodasListas bit NOT NULL default(0);
+				END
+
+
+				/********** CASO 727010 - Nuevos Campos **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntModoActuaAuto' AND TABLE_NAME = 'TblEmpresas')
+				BEGIN
+					ALTER TABLE TblEmpresas
+					ADD IntModoActuaAuto smallint NOT NULL default(0);
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrSerial' AND TABLE_NAME = 'TblRegistro')
+				BEGIN
+					ALTER TABLE TblRegistro
+					ADD StrSerial varchar(50) NULL;
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrFechaC' AND TABLE_NAME = 'TblRegistro')
+				BEGIN
+					ALTER TABLE TblRegistro
+					ADD StrFechaC varchar(50) NULL;
+				END
 				";
 
 			return sql;

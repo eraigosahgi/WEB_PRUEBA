@@ -39,7 +39,7 @@ namespace HGIDataMigraciones
 				/********** CASO 680084 - Nuevos Campos **********/				
 				IF not exists
 				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
-				WHERE COLUMN_NAME = 'IntCreaEncabezadoDoc' AND TABLE_NAME = 'TblTransacciones')
+				WHERE COLUMN_NAME = 'IntAlertaDiferenciaPrecio' AND TABLE_NAME = 'TblTransacciones')
 				BEGIN
 					ALTER TABLE TblTransacciones
 					ADD IntAlertaDiferenciaPrecio smallint NOT NULL DEFAULT(0);	
@@ -845,8 +845,18 @@ namespace HGIDataMigraciones
 				/********** CASO 722761 - Actualización Campo **********/
 
 				/*Se eliminan restricciones asociadas al campo*/
-				ALTER TABLE TblEmpleados DROP CONSTRAINT DF_TblEmpleados_IntHorasDia;
-				ALTER TABLE TblEmpleados DROP CONSTRAINT CK_HorasDia;
+				BEGIN TRY  
+					ALTER TABLE TblEmpleados DROP CONSTRAINT DF_TblEmpleados_IntHorasDia;
+				END TRY  
+				BEGIN CATCH  
+				END CATCH	
+				
+				/*Se eliminan restricciones asociadas al campo*/
+				BEGIN TRY  
+					ALTER TABLE TblEmpleados DROP CONSTRAINT CK_HorasDia;
+				END TRY  
+				BEGIN CATCH  
+				END CATCH				
 
 				ALTER TABLE TblEmpleados
 				ALTER COLUMN IntHorasDia numeric(17,5) NOT NULL;
