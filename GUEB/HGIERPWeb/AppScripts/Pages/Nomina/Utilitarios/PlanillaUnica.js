@@ -215,7 +215,7 @@ app.controller('PlanillaUnicaController', function PlanillaUnicaController($scop
             allowAdding: true,
             allowDeleting: true,
             useIcons: true,
-            newRowPosition: 'viewportBottom',
+            newRowPosition: 'pageBottom',
             startEditAction: 'dblClick',
             "texts": {
                 addRow: "Agregar fila",
@@ -316,10 +316,13 @@ app.controller('PlanillaUnicaController', function PlanillaUnicaController($scop
 			    allowSorting: false,
 			    alignment: 'center',
 			    cellTemplate: function (container, options) {
-                    // Obtener consecutivo
-			        consecutivoPago = (options.row.rowIndex + 1);
-                    // Mostrar consecutivo
-			        $('<span>' + (consecutivoPago) + '</span>').appendTo(container);
+                    if (!options.row.isNewRow) {
+			            // Obtener consecutivo
+			            consecutivoPago = (options.row.loadIndex + 1);
+
+			            // Mostrar consecutivo
+			            $('<span>' + (consecutivoPago) + '</span>').appendTo(container);
+			        }
 			    },			    
 			    cssClass: "centrarTextoVerticalmente"
 			},
