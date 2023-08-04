@@ -21,6 +21,9 @@ const opcionesFormatoFecha = { year: 'numeric', month: 'long', day: 'numeric' };
 //Controlador principal del route
 app.controller("indexController", function ($http, $scope, $compile, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales, SrvEmpresas) {
 
+    // Dominio servicios de pago
+    const hostApiPago = "https://portal.hgidocs.co/";
+
     const TabsMenu = $('#TabsMenu').dxTabPanel({
         itemTitleTemplate: titleTemplate,
         itemTemplate,
@@ -1315,15 +1318,490 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
                         SeleccionarModulos(resp.LicenciasRegistradas);
 
+                        // Cargar ícono Historial recargas plan
+                        $('#btnHistorialRecargasPlan').dxButton({
+                            icon: 'icon icon-history',
+                            hint: 'Haz click para ver el historial de recargas de documentos de tu plan.',
+                            onClick() {
+                                //DevExpress.ui.notify('Abrir modal con Historial del plan.');
+
+                                // Abrir modal Historial recargas de documentos de tu plan
+                                abrirModal('modal_HistorialCompraPlan');
+
+                                // Cambiar título modal
+                                $("#modal_HistorialCompraPlan h5.modal-title").text("Historial recargas de documentos de tu plan");
+
+                                // Cargar Historial recargas de documentos de tu plan
+                                cargarHistoriaRecargaPlan(resp.TerceroIdentificacion);
+                                //cargarHistoriaRecargaPlan(98499043);
+                                //cargarHistoriaRecargaPlan('');
+                            },
+                        });
+
+                        // Cargar detalles de consumo documentos del plan
+                        //cargarConsumoPlan('');
+                        //cargarConsumoPlan(98499043);
+                        cargarConsumoPlan(resp.TerceroIdentificacion);
+
+                        //console.log('ProductoCodigo: ', resp.ProductoCodigo);
+                        if (resp.ProductoCodigo != '1419') {
+                            let paqueteDocumentos;
+
+                            // Mostrar botón Recargar documentos
+                            $("#btnRecargarDocPlan").dxButton({
+                                text: "Recargar documentos",
+                                stylingMode: 'contained',
+                                type: 'default',
+                                onClick: function (e) {
+                                    // Cerrar modal Detalles plan
+                                    cerrarModal('modal_MisServicios');
+
+                                    // Abrir modal Recarga documentos
+                                    abrirModal('modal_RecargaDocumento');
+
+                                    // Cambiar texto Header modal
+                                    $("#modal_RecargaDocumento h5.modal-title").text("Recargas");
+
+                                    // Cargar lista de paquetes de documentos 
+                                    paqueteDocumentos = $('#listaDocumentos').dxLookup({
+                                        items: paquetesDocumento,
+                                        searchExpr: ['cantidad'],
+                                        //valueExpr: 'cantidad',
+                                        //displayExpr: 'cantidad',
+                                        displayExpr(item) {
+                                            if (!item) {
+                                                return '';
+                                            }
+
+                                            //return `${item.cantidad} ${item.LastName}`;
+                                            return `${item.cantidad + ' DOCUMENTOS'}`;
+                                        },
+                                        showPopupTitle: false,
+                                        placeholder: "Elegir paquete",
+                                        useNativeScrolling: true,
+                                        cancelButtonText: "Cerrar",
+                                        dropDownOptions: {
+                                            hideOnOutsideClick: true,
+                                            showTitle: true,
+                                        },
+                                        onValueChanged: function (e) {
+
+                                            // Obtener número de documentos a recargar
+                                            let cantidadDocRecargar = e.value.cantidad;
+                                            //console.log('cantidadDocRecargar: ', cantidadDocRecargar);
+
+                                            // Obtener valor paquete documentos
+                                            let valorPaqueteDocumentos = e.value.valor;
+                                            //console.log('valorPaqueteDocumentos: ', valorPaqueteDocumentos);
+
+                                            // Formatear valor paquete a moneda = COP
+                                            valorPaqueteDocumentos = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumSignificantDigits: 3, }).format(valorPaqueteDocumentos);
+
+                                            // Actualizar valor total recarga
+                                            $('#valorTotalRecarga').text(valorPaqueteDocumentos);
+
+                                            // Habilitar botón Continuar
+                                            $("#btnAceptarRecarga").dxButton({ disabled: false });
+                                        },
+                                    }).dxLookup('instance');
+                                }
+                            });
+
+                            // Mostrar botón Cancelar
+                            $("#btnCancelarRecarga").dxButton({
+                                visible: true,
+                                text: "Cancelar",
+                                stylingMode: 'contained',
+                                type: 'normal',
+                                onClick: function (e) {
+                                    // Ejecutar función para cancelar la recarga de documentos.
+                                    cancelarRecargaDocPlan();
+                                }
+                            });
+
+                            // Mostrar botón Continuar
+                            $("#btnAceptarRecarga").dxButton({
+                                visible: true,
+                                disabled: true,
+                                text: "Continuar",
+                                stylingMode: 'contained',
+                                type: 'default',
+                                onClick: function (e) {
+                                    // Obtener datos paquete documentos
+                                    let paqueteDocumentosRecargar = paqueteDocumentos.option().value;
+
+                                    // Abrir ventana de confirmación recarga
+                                    abrirModalConfirmacionRecarga(paqueteDocumentosRecargar, fechaVencimientoContrato);
+                                }
+                            });                        
+                        }
+ 
                         sessionStorage.setItem("PlanActual", JSON.stringify(datos_plan_actual));
                         FormularioCambioPlan(2);
                     }
                 }
-
             }
         });
 
     };
+
+    /** 
+     * Función para cargar historial de recargas de documentos del plan.
+     * @param   {Number} | idFacturador - NIT del facturador.
+     *
+     * @author  Walter Rodriguez C.
+     */
+    function cargarHistoriaRecargaPlan(idFacturador) {
+        
+        // Instanciar objeto del grid
+        HistorialRecargasPlan_Storage = [];
+        AlmacenHistorialRecargasPlan = new DevExpress.data.ArrayStore({
+            key: "ID",
+            data: HistorialRecargasPlan_Storage
+        });
+
+        // Mostrar grid
+        $('#gridHistorialRecargasPlan').dxDataGrid({
+            dataSource: {
+                store: AlmacenHistorialRecargasPlan,
+                reshapeOnPush: true,
+                pushAggregationTimeout: 100,
+            },
+            //keyExpr: 'ID',
+            showColumnLines: true,
+            showRowLines: true,
+            rowAlternationEnabled: true,
+            showBorders: true,
+            noDataText: "Sin datos",
+            paging: {
+                pageSize: 10
+            },
+            pager: {
+                showPageSizeSelector: true,
+                allowedPageSizes: [10, 15, 20],
+                showInfo: true
+            },
+            columns: [
+                // Consecutivo
+                {
+                    caption: "ID",
+                    width: 30,
+                    visible: true,
+                    allowFiltering: false,
+                    allowSorting: false,
+                    alignment: 'center',
+                    cellTemplate: function (container, options) {
+                        if (!options.row.isNewRow) {
+                            // Obtener consecutivo
+                            consecutivoPago = (options.row.loadIndex + 1);
+
+                            // Mostrar consecutivo
+                            $('<span>' + (consecutivoPago) + '</span>').appendTo(container);
+                        }
+                    },
+                    allowEditing: false,
+                    cssClass: "centrarTextoVerticalmente"
+                },
+                {
+                    dataField: 'FechaCompra',
+                    caption: 'Fecha de compra',
+                    dataType: 'date',
+                    cssClass: "centrarTextoVerticalmente"
+                },
+                {
+                    dataField: 'FechaFin',
+                    caption: 'Fecha de vencimiento',
+                    dataType: 'date',
+                    cssClass: "centrarTextoVerticalmente"
+                },
+                {
+                    dataField: 'TCompra',
+                    caption: 'Comprados',
+                    cssClass: "centrarTextoVerticalmente"
+                },
+                {
+                    dataField: 'TProcesadas',
+                    caption: 'Consumidos',
+                    cssClass: "centrarTextoVerticalmente"
+                },
+                {
+                    dataField: 'TDisponible',
+                    caption: 'Disponibles',
+                    cssClass: "centrarTextoVerticalmente"
+                },
+                {
+                    dataField: 'Porcentaje',
+                    caption: 'Estado',
+                    cellTemplate: function (container, options) {
+                        // Obtener porcentaje consumo
+                        let porcentajeConsumoPlan = options.data.Porcentaje;
+
+                        // Mostrar porcentaje de consumo plan
+                        $('<div />').dxBullet(CrearGrafico(porcentajeConsumoPlan, 'Consumo actual ', ' %', nivelPlanes(porcentajeConsumoPlan, 1), 130)).appendTo(container);
+                    },
+                    cssClass: "centrarTextoVerticalmente"
+                },
+                {
+                    dataField: 'Valor',
+                    caption: 'Costo',
+                    cssClass: "centrarTextoVerticalmente"
+                },
+            ],
+        });
+
+        // Validar que el NIT del facturador no esté vacío
+        if (!idFacturador) {
+            // Mostrar aviso
+            //$('#detalle_plan').text('Datos de consumo del plan no disponibles.');
+
+            return;
+        }
+
+        // Obtener historial recargas documentos plan con AJAX
+        $.ajax({
+            url: hostApiPago + '/api/ObtenerPlanesHgiDocs?Facturador=' + idFacturador,
+            //before:
+            success: function (historialRecargasPlan) {
+                console.log('historialRecargasPlan: ', historialRecargasPlan);
+
+                // Validar que se hayan obtenido datos desde el servicio
+                if (historialRecargasPlan) {
+                    // Cargar datos al grid
+                    historialRecargasPlan.forEach(function (d) {
+                        HistorialRecargasPlan_Storage = d;
+                        AlmacenHistorialRecargasPlan.push([{ type: "insert", data: HistorialRecargasPlan_Storage }]);
+                    });
+                }
+            },
+            error: function () {
+                console.log("Ocurrió un error al tratar de obtener el historial de consumo del plan.");
+            }
+        });
+    }
+
+    /** 
+     * Función para abrir modal de confirmación de recarga de documentos del plan.
+     * @param   {Objeto} | paqueteDocumentos        - Datos del paquete de documentos a recargar.
+     * @param   {String} | fechaVencimientoContrato - Fecha de vencimiento del contrato.
+     *
+     * @author  Walter Rodriguez C.
+     */
+    function abrirModalConfirmacionRecarga(paqueteDocumentos, fechaVencimientoContrato) {             
+
+        // Armar mensaje
+        mensaje_alerta_recarga = "Estas a punto de recargar la siguiente cantidad de documentos a tu plan: ";
+
+        detalle_recarga = "<br /><br /><b>DETALLE</b>";
+        detalle_recarga = detalle_recarga + "<br />" + paqueteDocumentos.cantidad + " DOCUMENTOS";
+        detalle_recarga = detalle_recarga + "<br />Valor: " + "$ " + FormatoHgi.monto(paqueteDocumentos.valor);
+
+        detalle_recarga = detalle_recarga + "<br /><br />NOTA: Esta recarga se vence el mismo día que tu plan.";
+        detalle_recarga = detalle_recarga + "<br />Tu plan actual se vencerá el <b>" + fechaVencimientoContrato.toLocaleDateString('es-co', { year: "numeric", month: "long", day: "numeric" }) + "</b>.";
+
+        mensaje_alerta_recarga = mensaje_alerta_recarga + detalle_recarga;
+        mensaje_alerta_recarga = mensaje_alerta_recarga + "<br /><br />¿Deseas continuar?";
+
+        swal.fire({
+            type: 'warning',
+            title: 'RECARGA DE DOCUMENTOS',
+            html: mensaje_alerta_recarga,
+            buttonsStyling: false,
+            confirmButtonClass: 'btn btn-warning',
+            confirmButtonText: 'Aceptar',
+            cancelButtonText: 'Cancelar',
+            cancelButtonClass: 'btn btn-default',
+            showCancelButton: true,
+        }).then(function (result) {
+            
+            /*            
+            //if (result.value) {
+            //    SrvEmpresas.ConsultarAutenticadaSinPermiso().then(function (response) {
+
+            //        var DatosPago = ({
+            //            StrClienteTipoId: response.StrTipoId,
+            //            StrClienteIdentificacion: response.StrNit,
+            //            StrClienteNombre: response.StrEmpresa,
+            //            StrClienteTelefono: response.StrTelefono,
+            //            StrClienteEmail: response.StrMail,
+            //            StrRutaSync: 'tic@hgi.com.co',
+            //            StrDescripcionPago: titulo_alerta + "</br>" + detalle_plan,
+            //            IntValor: valor_plan_pago,
+            //        });
+
+            //        $http({ url: '/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true', data: DatosPago, method: 'Post' }).then(function (response) {
+            //            var licencias_modulos = [];
+
+            //            for (var i = 0; i < datos_plan.ModulosContratados.length; i++) {
+            //                var item_licenia = {
+            //                    AplicacionCodigo: datos_plan.ModulosContratados[i].AplicacionCodigo,
+            //                    AplicacionDescripcion: datos_plan.ModulosContratados[i].AplicacionDescripcion,
+            //                    EdicionAplicativo: datos_plan.PlanActual.edicionCodigoPlan,
+            //                    EdicionDescripcion: datos_plan.PlanActual.edicionPlan,
+            //                    NumeroAccesos: datos_plan.UsuariosContratados,
+            //                };
+
+            //                licencias_modulos.push(item_licenia);
+            //            }
+
+            //            var datos_plan_actual = JSON.parse(sessionStorage.getItem("PlanActual"));
+
+            //            var fecha_vencimiento = new Date(datos_plan_actual.DatFinContrato);
+
+            //            if (tipo_proceso == 1) {
+            //                fecha_vencimiento = new Date(fecha_vencimiento.getFullYear() + 1, fecha_vencimiento.getMonth(), fecha_vencimiento.getDate());
+            //            }
+
+            //            fecha_vencimiento = fecha_vencimiento.toISOString();
+
+            //            var datos_licencia = {
+            //                TerceroIdentificacion: sessionStorage.getItem("NitEmpresa"),
+            //                ProductoCodigo: datos_plan.PlanActual.idPlan,
+            //                ProductoDescripcion: datos_plan.PlanActual.nombrePlan,
+            //                LicenciasRegistradas: licencias_modulos,
+            //                FechaVencimiento: fecha_vencimiento,
+            //            };
+
+            //            $http({ url: '/Api/Licenciamiento/LicenciaTemporal/', data: datos_licencia, method: 'Post' }).then(function (datos) {
+            //                cerrarModal("modal_MisServicios");
+            //                sessionStorage.removeItem("PlanActual");
+
+            //                swal.fire({
+            //                    type: 'warning',
+            //                    title: titulo_alerta,
+            //                    html: 'Para aplicar los cambios debes cerrar sesión.</br>¿Desear Continuar?',
+            //                    buttonsStyling: false,
+            //                    confirmButtonClass: 'btn btn-warning',
+            //                    confirmButtonText: 'Aceptar',
+            //                    cancelButtonText: 'Cancelar',
+            //                    cancelButtonClass: 'btn btn-default',
+            //                    showCancelButton: true,
+            //                }).then(function (result) {
+            //                    if (result.value) {
+            //                        $scope.CerrarSession();
+            //                    }
+            //                });
+
+            //                window.open(response.data, '_blank');
+            //            });
+            //        }, function (response) {
+            //            $('#wait').hide();
+            //            swal.fire({
+            //                title: 'Notificación', text: response.data, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+            //            });
+            //        });
+            //    }, function errorCallback(response) {
+            //        $('#wait').hide();
+            //        swal.fire({
+            //            title: 'Notificación', text: response.data, type: 'warning', buttonsStyling: false, confirmButtonClass: 'btn btn-warning',
+            //        });
+            //    });
+            //} else {
+            //    abrirModal('modal_MisServicios');
+            //}
+
+            */
+        });
+    }
+
+    /** 
+     * Función para cancelar la recarga de documentos al plan volviendo al modal con los detalles del plan.
+     *
+     * @author  Walter Rodriguez C.
+     */
+    function cancelarRecargaDocPlan() {
+        // Cerrar modal Recarga documentos
+        cerrarModal('modal_RecargaDocumento');
+
+        // Abrir modal Detalles plan
+        abrirModal('modal_MisServicios');
+    }
+
+    /** 
+     * Función para cargar el detalle de consumo de documentos del plan.
+     * @param   {Number} | idFacturador - NIT del facturador.
+     *
+     * @author  Walter Rodriguez C.
+     */
+    function cargarConsumoPlan(idFacturador) {
+        // Validar que el NIT del facturador no esté vacío
+        //if (!idFacturador) {
+        //    // Aviso
+        //    //$('#detalle_plan').text('Datos de consumo del plan no disponibles.');
+
+        //    return;
+        //}
+
+        // Obtener detalle consumo documentos plan con AJAX
+        $.ajax({
+            url: hostApiPago + '/api/ObtenerSaldoHgiDocs?Facturador=' + idFacturador,
+            success: function (detalleConsumoPlan) {
+                console.log('detalleConsumoPlan: ', detalleConsumoPlan);
+
+                if (detalleConsumoPlan) {
+                    // Porcentaje de consumo
+                    $('#porcentaje_consumo_plan').dxBullet(CrearGrafico(detalleConsumoPlan.Porcentaje, 'Consumo actual ', ' %', nivelPlanes(detalleConsumoPlan.Porcentaje, 1), 220));
+                    $('#lblPorcentajeConsumo').text(detalleConsumoPlan.Porcentaje + ' %');
+
+                    // Cantidad de documentos comprados
+                    $('#lblDocComprados').text('Comprados: ' + detalleConsumoPlan.TCompra);
+
+                    // Cantidad de documentos procesados
+                    $('#lblDocProcesados').text('Consumidos: ' + detalleConsumoPlan.TProcesadas);
+
+                    // Cantidad de documentos disponibles
+                    $('#lblDocDisponibles').text('Disponibles: ' + detalleConsumoPlan.TDisponible);
+                }
+            },
+            error: function () {
+                console.log("Ocurrió un error al tratar de obtener los detalles de consumo del plan.");
+            }
+        });
+    }
+
+    function CrearGrafico(porcentaje, titulo, simbolo, color, ancho) {
+        //Configuración de la barra de porcentaje
+        var BarraPorcentaje = {
+            startScaleValue: 0,
+            endScaleValue: 100,            
+            tooltip: {
+                customizeTooltip: function (arg) {
+                    return {
+                        text: titulo + Number(arg.target).toFixed(2) + simbolo
+                    };
+                },
+                zIndex: 9999,
+            },
+            size: {
+                width: ancho,
+                //height: 300,
+            }
+        };
+
+        return datos = $.extend({ value: 100, target: porcentaje, color: color }, BarraPorcentaje);
+        //return datos = $.extend({ value: porcentaje, target: porcentaje, color: color }, BarraPorcentaje);
+    }
+
+    function nivelPlanes(nivel, tipo) {
+        if (tipo == 3) {
+            nivel = 100;
+            color = '#5cb85c'; //Verde
+        } else {
+            var color = '#FE2E2E';
+            if (nivel >= 71 && nivel <= 90) {
+                color = '#E8BE0C';
+            }
+
+            if (nivel > 90) {
+                color = '#FE2E2E';
+            }
+
+            if (nivel <= 70) {
+                color = '#5cb85c';
+            }
+        }
+
+        return color;
+    }
 
     //tipo_proceso 1: Renovar plan - 2 Mejorar plan
     function ProcesoPagoPlan(datos_plan, tipo_proceso) {
@@ -1969,7 +2447,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
         return valor_modulo;
     };
-
 
 });
 

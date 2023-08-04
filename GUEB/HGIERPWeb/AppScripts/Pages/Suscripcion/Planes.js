@@ -159,6 +159,25 @@ const planesSuscripcion = [
 
 //planesSuscripcion[0].modulosPlan[0].detallesModulo[0].AplicacionDescripcion
 
+// Lista paquetes de documentos para recargas
+const paquetesDocumento = [
+    {
+        ID: 0,
+        cantidad: 40,
+        valor: 23800,
+    },
+    {
+        ID: 1,
+        cantidad: 120,
+        valor: 59500,
+    },
+    {
+        ID: 2,
+        cantidad: 250,
+        valor: 119000,
+    },
+];
+
 // Tipo de procesos que se pueden hacer con los planes
 const tiposProcesoSuscripcion = [
     {
