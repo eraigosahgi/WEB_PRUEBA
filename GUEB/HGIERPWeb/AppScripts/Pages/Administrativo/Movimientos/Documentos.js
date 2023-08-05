@@ -465,7 +465,8 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					} catch (e) {
 						$("#ListagridDocumentos").dxDataGrid("instance").refresh();
 					}
-				}, onCellPrepared: function (options) {
+				}
+                , onCellPrepared: function (options) {
 					var fieldData = options.value,
 						fieldHtml = "";
 					try {
@@ -479,8 +480,8 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					} catch (err) {
 					}
 
-				},
-				columns: [
+				}
+				,columns: [
 				{
 					caption: "Gestión",
 					width: "auto",

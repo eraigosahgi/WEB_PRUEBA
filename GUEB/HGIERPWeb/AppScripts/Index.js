@@ -1480,7 +1480,21 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 showPageSizeSelector: true,
                 allowedPageSizes: [10, 15, 20],
                 showInfo: true
-            },
+            } , onCellPrepared: function (options) {
+					var fieldData = options.value,
+						fieldHtml = "";
+					try {
+
+					    if (options.column.dataField == "Valor") {
+							if (fieldData != undefined) {
+								var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+								options.cellElement.html(resultado);
+							}
+						}
+					} catch (err) {
+					}
+
+				},
             columns: [
                 // Consecutivo
                 {
@@ -1506,13 +1520,15 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                     dataField: 'FechaCompra',
                     caption: 'Fecha de compra',
                     dataType: 'date',
-                    cssClass: "centrarTextoVerticalmente"
+                    cssClass: "centrarTextoVerticalmente",
+                    format: "yyyy-MM-dd",
                 },
                 {
                     dataField: 'FechaFin',
                     caption: 'Fecha de vencimiento',
                     dataType: 'date',
-                    cssClass: "centrarTextoVerticalmente"
+                    cssClass: "centrarTextoVerticalmente",
+                    format: "yyyy-MM-dd",
                 },
                 {
                     dataField: 'TCompra',

@@ -71,7 +71,7 @@ namespace HGIERPWeb.Controllers.Pagos
         [AllowAnonymous]
         [HttpPost]
         [Route("api/HgipayActualizarPago")]
-        public IHttpActionResult HgipayActualizarPago(ObjSondaHGIpay Objeto)
+        public IHttpActionResult HgipayActualizarPago(ObjResumenPago datos)
         {
             try
             {
@@ -80,11 +80,11 @@ namespace HGIERPWeb.Controllers.Pagos
                 {
                     Ctrl_Pagos ctrl = new Ctrl_Pagos();
 
-                    var datos = ctrl.ConsultarEstadoPagoHGIPay(Objeto.payment_identifier);
+                    //var datos = ctrl.ConsultarEstadoPagoHGIPay(Objeto.payment_identifier);
 
-                    if (datos.Estado == "0")
+                    if (datos.Estado == 0)
                     {
-                        Utilitario.Almacenar(JsonConvert.SerializeObject(Objeto), Objeto.client);
+                        Utilitario.Almacenar(JsonConvert.SerializeObject(datos), datos.StrClienteIdentificacion);
                         ctrl.NotificacionCompra(datos);
                     }
                     else
@@ -96,7 +96,10 @@ namespace HGIERPWeb.Controllers.Pagos
 
                         try
                         {
-                            Cl_Archivo.Borrar(ruta_licencia_completa);
+                            if (datos.Estado != 2)
+                            {
+                                Cl_Archivo.Borrar(ruta_licencia_completa);
+                            }
                         }
                         catch (Exception) { }
                     }
@@ -115,7 +118,7 @@ namespace HGIERPWeb.Controllers.Pagos
         [AllowAnonymous]
         [HttpPost]
         [Route("api/HgipayNuevoCliente")]
-        public IHttpActionResult HgipayNuevoCliente(ObjSondaHGIpay Objeto)
+        public IHttpActionResult HgipayNuevoCliente(ObjResumenPago datos)
         {
             try
             {
@@ -123,13 +126,14 @@ namespace HGIERPWeb.Controllers.Pagos
                 try
                 {
                     Ctrl_Pagos ctrl = new Ctrl_Pagos();
-                    var datos = ctrl.ConsultarEstadoPagoHGIPay(Objeto.payment_identifier);
+                    //var datos = ctrl.ConsultarEstadoPagoHGIPay(Objeto.payment_identifier);
 
                     string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
                     string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");
                     string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, datos.StrClienteIdentificacion);
 
-                    if (datos.Estado == "0" || Objeto.status == 0)
+                    //Aprobado
+                    if (datos.Estado == 0)
                     {
                         RespuestaLicenciaHappgi respuesta_licencia = null;
                         //validar existencia de archivo json de licencia
@@ -177,7 +181,7 @@ namespace HGIERPWeb.Controllers.Pagos
                                                 catch (Exception ex)
                                                 {
                                                     var cod = cliente.CodHttp;
-                                                    Utilitario.Almacenar(ex.Message, Objeto.client);
+                                                    Utilitario.Almacenar(ex.Message, datos.StrClienteIdentificacion);
                                                     throw new ApplicationException(ex.Message, ex.InnerException);
                                                 }
                                             }
@@ -185,7 +189,7 @@ namespace HGIERPWeb.Controllers.Pagos
                                     }
                                     catch (Exception exception)
                                     {
-                                        Utilitario.Almacenar(exception.Message, Objeto.client);
+                                        Utilitario.Almacenar(exception.Message, datos.StrClienteIdentificacion);
                                     }
                                 }
                             }
@@ -193,7 +197,7 @@ namespace HGIERPWeb.Controllers.Pagos
                             {
                                 Cl_ValidacionesLicencia.LicenciaTemporalHappgi(respuesta_licencia, ruta_fisica, true);
                                 //Crear archivo json de licencia
-                                Utilitario.Almacenar(JsonConvert.SerializeObject(Objeto), Objeto.client);
+                                Utilitario.Almacenar(JsonConvert.SerializeObject(datos), datos.StrClienteIdentificacion);
                                 ctrl.NotificacionCompra(datos, respuesta_licencia);
                             }
 
@@ -211,61 +215,61 @@ namespace HGIERPWeb.Controllers.Pagos
                 }
                 catch (Exception exception)
                 {
-                    Utilitario.Almacenar(exception.Message, Objeto.client);
+                    Utilitario.Almacenar(exception.Message, datos.StrClienteIdentificacion);
                 }
 
                 return Ok();
             }
             catch (Exception excepcion)
             {
-                Utilitario.Almacenar(excepcion.Message, Objeto.client);
+                Utilitario.Almacenar(excepcion.Message, datos.StrClienteIdentificacion);
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }
 
 
-        [AllowAnonymous]
-        [HttpPost]
-        [Route("api/HgipayActualizarPago2")]
-        public IHttpActionResult HgipayActualizarPago2(string payment_identifier)
-        {
-            try
-            {
-                //Almacena la peticion tal y como llega de Payvalida
-                try
-                {
-                    Ctrl_Pagos ctrl = new Ctrl_Pagos();
+        //[AllowAnonymous]
+        //[HttpPost]
+        //[Route("api/HgipayActualizarPago2")]
+        //public IHttpActionResult HgipayActualizarPago2(string payment_identifier)
+        //{
+        //    try
+        //    {
+        //        //Almacena la peticion tal y como llega de Payvalida
+        //        try
+        //        {
+        //            Ctrl_Pagos ctrl = new Ctrl_Pagos();
 
-                    var datos = ctrl.ConsultarEstadoPagoHGIPay(payment_identifier);
+        //            var datos = ctrl.ConsultarEstadoPagoHGIPay(payment_identifier);
 
-                    if (datos.Estado == "0")
-                    {
-                        ctrl.NotificacionCompra(datos);
-                    }
-                    else
-                    {
-                        string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
-                        string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");
+        //            if (datos.Estado == "0")
+        //            {
+        //                ctrl.NotificacionCompra(datos);
+        //            }
+        //            else
+        //            {
+        //                string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+        //                string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaLicencia).Replace("\\", @"\");
 
-                        string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, datos.StrClienteIdentificacion);
+        //                string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, datos.StrClienteIdentificacion);
 
-                        try
-                        {
-                            Cl_Archivo.Borrar(ruta_licencia_completa);
-                        }
-                        catch (Exception) { }
-                    }
+        //                try
+        //                {
+        //                    Cl_Archivo.Borrar(ruta_licencia_completa);
+        //                }
+        //                catch (Exception) { }
+        //            }
 
-                }
-                catch (Exception) { }
+        //        }
+        //        catch (Exception) { }
 
-                return Ok();
-            }
-            catch (Exception excepcion)
-            {
-                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-            }
-        }
+        //        return Ok();
+        //    }
+        //    catch (Exception excepcion)
+        //    {
+        //        throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+        //    }
+        //}
 
 
         [AllowAnonymous]

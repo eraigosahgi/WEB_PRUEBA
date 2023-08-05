@@ -211,7 +211,7 @@ namespace HGICtrlGeneral.PagosElectronicos
 		/// Notifica al area encargada sobre el pago realizado desde happgi por renovacion o mejora de plan
 		/// </summary>
 		/// <param name="pago"></param>
-		public void NotificacionCompra(RespuestaHGIPagos pago, RespuestaLicenciaHappgi licencia = null)
+		public void NotificacionCompra(ObjResumenPago pago, RespuestaLicenciaHappgi licencia = null)
 		{
 			try
 			{

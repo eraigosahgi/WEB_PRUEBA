@@ -4,7 +4,7 @@ var GrupoValidarRegistroGestion = "GrupoValidarRegistroGestion";
 var app = angular.module("app_registro", ["AppSrvComboTabla", "AppSrvTerceros"]);
 app.controller('GestionRegistroController', function GestionRegistroController($scope, $http, $rootScope, $location, SrvComboTabla, SrvTerceros) {
 
-	sessionStorage.setItem("RutaServicios", "http://localhost:51126/");
+	sessionStorage.setItem("RutaServicios", "https://srvmigracion.happgi.com:8109/HAPPGI_REPORTES_AYUDA/");
 
 	$scope.IdRegistro = "";
 
@@ -42,12 +42,12 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 			icon: "user",
 			text: "Autenticarme",
 			type: "success",
-			onClick: function (e) {
-				window.location.assign('Autenticacion.html');
+			onClick: function (e) {				
+				window.location.assign("https://mi.happgi.com/Views/Pages/Login/Autenticacion.html");
 			}
 		});
 
-		$http({ url: '/api/HgipayConsultarPago?payment_identifier=' + id_pago, method: 'Get' }).then(function (datos) {
+		$http({ url: 'https://demo.happgi.com/api/HgipayConsultarPago?payment_identifier=' + id_pago, method: 'Get' }).then(function (datos) {
 			if (datos.data.Estado == "0") {
 				$('#LblMensajeRegistro').text("Tu pago ha sido APROBADO, muy pronto recibirás un correo electrónico con los datos para comenzar a disfrutar de nuestros beneficios.");
 				$("#BtnIrAutenticacion").show();
@@ -249,7 +249,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 		function ConsultarCliente(empresa) {
 			$('#wait').show();
 			$.ajax({
-				url: '/Api/Licenciamiento/ValidacionLicencia?identificacion_empresa=' + empresa + '&eliminar_archivo=true',
+				url: 'https://demo.happgi.com/Api/Licenciamiento/ValidacionLicencia?identificacion_empresa=' + empresa + '&eliminar_archivo=true',
 				type: 'GET',
 				success: function (resp) {
 					$('#wait').hide();
@@ -565,7 +565,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 								IntValor: valor_plan,
 							});
 
-							$http({ url: '/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true&nueva_licencia=true', data: DatosPago, method: 'Post' }).then(function (response) {
+							$http({ url: 'https://demo.happgi.com/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true&nueva_licencia=true', data: DatosPago, method: 'Post' }).then(function (response) {
 
 								var licencias_modulos = [];
 
@@ -596,7 +596,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 									LicenciasRegistradas: licencias_modulos,
 								};
 
-								$http({ url: '/Api/Licenciamiento/LicenciaTemporal?nueva_licencia=true', data: datos_licencia, method: 'Post' }).then(function (datos) {
+								$http({ url: 'https://demo.happgi.com/Api/Licenciamiento/LicenciaTemporal?nueva_licencia=true', data: datos_licencia, method: 'Post' }).then(function (datos) {
 									window.location.assign(response.data);
 								});
 
