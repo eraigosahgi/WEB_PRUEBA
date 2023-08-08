@@ -21,5 +21,7 @@ namespace HGIData.Modelo
         public short IntValAud { get; set; }
         public string StrNit { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrSerial { get; set; }
+        public string StrFechaC { get; set; }
     }
 }

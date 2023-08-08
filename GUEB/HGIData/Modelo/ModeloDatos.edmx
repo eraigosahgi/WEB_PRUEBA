@@ -2994,6 +2994,11 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QryFactor' no tiene definida 
           <Property Name="IntVacNominaE" Type="int" Nullable="false" />
           <Property Name="IntSepararIntereses" Type="bit" Nullable="false" />
           <Property Name="IntRegimenEspPlanU" Type="smallint" Nullable="false" />
+          <Property Name="StrF4Dato1" Type="varchar" MaxLength="50" />
+          <Property Name="StrF4Dato2" Type="varchar" MaxLength="50" />
+          <Property Name="IntF4ListasDePrecio" Type="bit" Nullable="false" />
+          <Property Name="IntF4TodasListas" Type="bit" Nullable="false" />
+          <Property Name="IntModoActuaAuto" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEmpresasCamposFormato">
           <Key>
@@ -6704,6 +6709,8 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QryFactor' no tiene definida 
           <Property Name="IntValAud" Type="smallint" Nullable="false" />
           <Property Name="StrNit" Type="varchar" MaxLength="50" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="StrSerial" Type="varchar" MaxLength="50" />
+          <Property Name="StrFechaC" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="TblReportes">
           <Key>
@@ -17479,6 +17486,11 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <NavigationProperty Name="TblRetRegimen" Relationship="Modelo.FK_TblRetRegimen_TblEmpresas" FromRole="TblEmpresas" ToRole="TblRetRegimen" />
           <NavigationProperty Name="TblSaldosBancos" Relationship="Modelo.FK_TblSaldosBancos_TblEmpresas" FromRole="TblEmpresas" ToRole="TblSaldosBancos" />
           <NavigationProperty Name="TblVariablesDetalle" Relationship="Modelo.FK_TblVariablesDetalle_TblEmpresas" FromRole="TblEmpresas" ToRole="TblVariablesDetalle" />
+          <Property Name="StrF4Dato1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrF4Dato2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntF4ListasDePrecio" Type="Boolean" Nullable="false" />
+          <Property Name="IntF4TodasListas" Type="Boolean" Nullable="false" />
+          <Property Name="IntModoActuaAuto" Type="Int16" Nullable="false" />
           </EntityType>
         <EntityType Name="C__MigrationHistory">
           <Key>
@@ -23960,6 +23972,8 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <Property Name="IntValAud" Type="Int16" Nullable="false" />
           <Property Name="StrNit" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="StrSerial" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrFechaC" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblReportes">
           <Key>
@@ -30712,6 +30726,11 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <EntitySetMapping Name="TblEmpresas">
             <EntityTypeMapping TypeName="Modelo.TblEmpresas">
               <MappingFragment StoreEntitySet="TblEmpresas">
+                <ScalarProperty Name="IntModoActuaAuto" ColumnName="IntModoActuaAuto" />
+                <ScalarProperty Name="IntF4TodasListas" ColumnName="IntF4TodasListas" />
+                <ScalarProperty Name="IntF4ListasDePrecio" ColumnName="IntF4ListasDePrecio" />
+                <ScalarProperty Name="StrF4Dato2" ColumnName="StrF4Dato2" />
+                <ScalarProperty Name="StrF4Dato1" ColumnName="StrF4Dato1" />
                 <ScalarProperty Name="IntRegimenEspPlanU" ColumnName="IntRegimenEspPlanU" />
                 <ScalarProperty Name="IntSepararIntereses" ColumnName="IntSepararIntereses" />
                 <ScalarProperty Name="IntVacNominaE" ColumnName="IntVacNominaE" />
@@ -37201,6 +37220,8 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <EntitySetMapping Name="TblRegistro">
             <EntityTypeMapping TypeName="Modelo.TblRegistro">
               <MappingFragment StoreEntitySet="TblRegistro">
+                <ScalarProperty Name="StrFechaC" ColumnName="StrFechaC" />
+                <ScalarProperty Name="StrSerial" ColumnName="StrSerial" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrNit" ColumnName="StrNit" />
                 <ScalarProperty Name="IntValAud" ColumnName="IntValAud" />

@@ -651,6 +651,11 @@ namespace HGIData.Modelo
         public int IntVacNominaE { get; set; }
         public bool IntSepararIntereses { get; set; }
         public short IntRegimenEspPlanU { get; set; }
+        public string StrF4Dato1 { get; set; }
+        public string StrF4Dato2 { get; set; }
+        public bool IntF4ListasDePrecio { get; set; }
+        public bool IntF4TodasListas { get; set; }
+        public short IntModoActuaAuto { get; set; }
     
         public virtual TblEmpresasCamposFormato TblEmpresasCamposFormato { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
