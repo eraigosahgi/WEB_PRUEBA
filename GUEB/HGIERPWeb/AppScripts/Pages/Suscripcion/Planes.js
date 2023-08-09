@@ -164,17 +164,17 @@ const paquetesDocumento = [
     {
         ID: 0,
         cantidad: 40,
-        valor: 23800,
+        valor: 20000,
     },
     {
         ID: 1,
         cantidad: 120,
-        valor: 59500,
+        valor: 50000,
     },
     {
         ID: 2,
         cantidad: 250,
-        valor: 119000,
+        valor: 100000,
     },
 ];
 

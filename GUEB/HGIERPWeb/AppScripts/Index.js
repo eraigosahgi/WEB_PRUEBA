@@ -1388,17 +1388,24 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
                                             // Obtener número de documentos a recargar
                                             let cantidadDocRecargar = e.value.cantidad;
-                                            //console.log('cantidadDocRecargar: ', cantidadDocRecargar);
 
-                                            // Obtener valor paquete documentos
+                                            // Obtener valor paquete documentos sin IVA
                                             let valorPaqueteDocumentos = e.value.valor;
-                                            //console.log('valorPaqueteDocumentos: ', valorPaqueteDocumentos);
 
-                                            // Formatear valor paquete a moneda = COP
-                                            valorPaqueteDocumentos = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumSignificantDigits: 3, }).format(valorPaqueteDocumentos);
+                                            // Calcular IVA
+                                            ivaRecargaDoc = valorPaqueteDocumentos * 0.19;
+
+                                            // Actualizar valor recarga sin IVA
+                                            $('#valorRecargaDoc').text(formatearNumeroAMoneda(valorPaqueteDocumentos));
+
+                                            // Actualizar IVA
+                                            $('#ivaRecargaDoc').text(formatearNumeroAMoneda(ivaRecargaDoc));
+
+                                            // Calcular valor total recarga con IVA
+                                            valorTotalRecarga = valorPaqueteDocumentos + ivaRecargaDoc;
 
                                             // Actualizar valor total recarga
-                                            $('#valorTotalRecarga').text(valorPaqueteDocumentos);
+                                            $('#valorTotalRecarga').text(formatearNumeroAMoneda(valorTotalRecarga));
 
                                             // Habilitar botón Continuar
                                             $("#btnAceptarRecarga").dxButton({ disabled: false });
@@ -1444,6 +1451,18 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
         });
 
     };
+
+    /** 
+     * Función para formatear números en moneda COP.
+     * @param   {Number} | precio - Valor o número al que se le dará formato de moneda COP.
+     * @return  {Number} - Retorna el valor formateado en pesos colombianos.
+     * 
+     * @author  Walter Rodriguez C.
+     */
+    function formatearNumeroAMoneda(precio) {
+        // Formatear valor
+        return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumSignificantDigits: 3, }).format(precio);
+    }
 
     /** 
      * Función para cargar historial de recargas de documentos del plan.
@@ -1604,12 +1623,15 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
      */
     function abrirModalConfirmacionRecarga(paqueteDocumentos, fechaVencimientoContrato) {             
 
+        // Calcular valor total recarga con IVA
+        valorTotalRecarga = paqueteDocumentos.valor + (paqueteDocumentos.valor * 0.19);
+
         // Armar mensaje
         mensaje_alerta_recarga = "Estas a punto de recargar la siguiente cantidad de documentos a tu plan: ";
 
         detalle_recarga = "<br /><br /><b>DETALLE</b>";
         detalle_recarga = detalle_recarga + "<br />" + paqueteDocumentos.cantidad + " DOCUMENTOS";
-        detalle_recarga = detalle_recarga + "<br />Valor: " + "$ " + FormatoHgi.monto(paqueteDocumentos.valor);
+        detalle_recarga = detalle_recarga + "<br />Valor: " + "$ " + FormatoHgi.monto(valorTotalRecarga);
 
         detalle_recarga = detalle_recarga + "<br /><br />NOTA: Esta recarga se vence el mismo día que tu plan.";
         detalle_recarga = detalle_recarga + "<br />Tu plan actual se vencerá el <b>" + fechaVencimientoContrato.toLocaleDateString('es-co', { year: "numeric", month: "long", day: "numeric" }) + "</b>.";
