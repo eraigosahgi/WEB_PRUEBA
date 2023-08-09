@@ -352,9 +352,9 @@ app.controller('TomaFisicaController', function TomaFisicaController($scope, $ro
             paging: {
                 pageSize: 1000
             },
-            scrolling: {
-                mode: "virtual"
-            },
+            //scrolling: {
+            //    mode: "virtual"
+            //},
             onFocusedCellChanging: function (e) {
                 var registro_anterior = e.prevRowIndex + 1;
                 var registro_actual = e.newRowIndex + 1;
