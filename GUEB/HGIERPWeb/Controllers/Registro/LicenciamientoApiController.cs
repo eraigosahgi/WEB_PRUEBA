@@ -133,6 +133,26 @@ namespace HGIERPWeb.Controllers.Registro
 			}
 		}
 
+		[AllowAnonymous]
+		[HttpPost]
+		[Route("Api/Licenciamiento/RecargaDocsFETemporal")]
+		public HttpResponseMessage RecargaDocsFETemporal(RecargaDocsFE datos_recarga)
+		{
+			try
+			{
+				// obtiene el parámetro de configuración para almacenar los archivos físicos
+				string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
+
+				Cl_ValidacionesLicencia.RecargaDocsFETemporal(datos_recarga, ruta_fisica);
+
+				return Request.CreateResponse(HttpStatusCode.OK, new RespuestaLicenciaHappgi());
+			}
+			catch (Exception excepcion)
+			{
+				return Request.CreateResponse(HttpStatusCode.Conflict, excepcion.Message);
+			}
+		}
+
 		public class Versiones
 		{
 			public string Version { get; set; }

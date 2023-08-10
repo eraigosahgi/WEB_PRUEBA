@@ -204,6 +204,7 @@
     <Compile Include="Objetos\PlataformaServicios\ObjConfiguracion.cs" />
     <Compile Include="Objetos\PlataformaServicios\ObjParametrosAnyo.cs" />
     <Compile Include="Objetos\Registro\InformacionServidor.cs" />
+    <Compile Include="Objetos\Registro\RecargaDocsFE.cs" />
     <Compile Include="Objetos\Registro\RespuestaLicenciamiento.cs" />
     <Compile Include="Objetos\Registro\ValidarLicencia.cs" />
     <Compile Include="Objetos\Sistema\InfoFramework.cs" />

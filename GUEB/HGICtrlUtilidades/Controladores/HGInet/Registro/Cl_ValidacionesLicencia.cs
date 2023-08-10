@@ -478,6 +478,45 @@ namespace HGICtrlUtilidades
 			}
 		}
 
+		public static bool RecargaDocsFETemporal(RecargaDocsFE datos_recarga, string ruta_fisica)
+		{
+			try
+			{
+				string ruta_recarga_plan = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaRecargasFE).Replace("\\", @"\");
+
+				string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_recarga_plan, datos_recarga.TerceroIdentificacion);
+
+				try
+				{
+					try
+					{
+						Cl_Archivo.Borrar(ruta_licencia_completa);
+					}
+					catch (Exception)
+					{
+					}
+
+					if (!Cl_Directorio.ValidarExistencia(ruta_recarga_plan))
+						Cl_Directorio.CrearDirectorio(ruta_recarga_plan);
+
+					string json_recarga_docs = JsonConvert.SerializeObject(datos_recarga);
+
+					//Almacena el archivo en los dms
+					System.IO.File.WriteAllText(ruta_licencia_completa, json_recarga_docs);
+
+					return true;
+				}
+				catch (Exception)
+				{
+					throw;
+				}
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
 		public RespuestaLicenciamiento ProcesarLicenciaEcommerce2(string identificacion_empresa, string ruta_fisica)
 		{
 			try

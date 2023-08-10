@@ -565,7 +565,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 								IntValor: valor_plan,
 							});
 
-							$http({ url: 'https://demo.happgi.com/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true&nueva_licencia=true', data: DatosPago, method: 'Post' }).then(function (response) {
+							$http({ url: 'https://demo.happgi.com/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true&tipo_proceso=1', data: DatosPago, method: 'Post' }).then(function (response) {
 
 								var licencias_modulos = [];
 

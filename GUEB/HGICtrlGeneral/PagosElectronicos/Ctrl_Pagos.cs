@@ -17,7 +17,16 @@ namespace HGICtrlGeneral.PagosElectronicos
 	{
 
 		#region HGIPay
-		public string IniciarPagoHGIPay(TblPasarelaPagosPI objeto_base, bool completar = false, bool nueva_licencia = false)
+
+		/// <summary>
+		/// Construye el objeto de la petición e inicia el proceso de de pagos.
+		/// Retorna la url de redireccción al comercio.
+		/// </summary>
+		/// <param name="objeto_base"></param>
+		/// <param name="completar"></param>
+		/// <param name="tipo_proceso">0: Renovación/Mejora - 1: Compra (Cliente nuevo) - 2: Recarga Planes</param>
+		/// <returns></returns>
+		public string IniciarPagoHGIPay(TblPasarelaPagosPI objeto_base, bool completar = false, short tipo_proceso = 0)
 		{
 			try
 			{
@@ -38,15 +47,30 @@ namespace HGICtrlGeneral.PagosElectronicos
 				RegHGIPagos.amount = objeto_base.IntValor.ToString();
 				RegHGIPagos.datakey = Cl_InfoConfiguracionServer.ObtenerAppSettings("Datakey_Pagos");
 
-				if (nueva_licencia)
+				switch (tipo_proceso)
 				{
-					RegHGIPagos.url_confirmation = string.Format("{0}/api/HgipayNuevoCliente", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
-					RegHGIPagos.url_response = string.Format("{0}/Views/Pages/Login/Registro.html", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
-				}
-				else
-				{
-					RegHGIPagos.url_confirmation = string.Format("{0}/api/HgipayActualizarPago", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
-					RegHGIPagos.url_response = "";
+					//RENOVACIÓN / MEJORA
+					case 0:
+						RegHGIPagos.url_confirmation = string.Format("{0}/api/HgipayActualizarPago", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
+						RegHGIPagos.url_response = "";
+						break;
+
+					//COMPRA (NUEVO CLIENTE)
+					case 1:
+						RegHGIPagos.url_confirmation = string.Format("{0}/api/HgipayNuevoCliente", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
+						RegHGIPagos.url_response = string.Format("{0}/Views/Pages/Login/Registro.html", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
+						break;
+
+					//RECARGA PLAN
+					case 2:
+						RegHGIPagos.url_confirmation = string.Format("{0}/api/HgipayRecargaPlan", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
+						RegHGIPagos.url_response = "";
+						break;
+
+					default:
+						RegHGIPagos.url_confirmation = "";
+						RegHGIPagos.url_response = "";
+						break;
 				}
 
 				if (string.IsNullOrEmpty(Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_HGIPay")))
@@ -215,7 +239,6 @@ namespace HGICtrlGeneral.PagosElectronicos
 		{
 			try
 			{
-
 				string destinatario_defecto = Cl_InfoConfiguracionServer.ObtenerAppSettings("MailDefectoApp");
 				string url_plataforma = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
 				string MailAdministracion = Cl_InfoConfiguracionServer.ObtenerAppSettings("Email_Administrativo");
@@ -306,7 +329,7 @@ namespace HGICtrlGeneral.PagosElectronicos
 
 					//construye el objeto de contenido para el envío del mensaje.
 					contenido_mensaje.UnoaUno = false;
-					contenido_mensaje.Asunto = "RENOVACIÓN O COMPRA DE HAPPGI";
+					contenido_mensaje.Asunto = "TRANSACCIÓN HAPPGI";
 					contenido_mensaje.Emails = lista_destinatario;
 					contenido_mensaje.ContenidoHtml = contenido_html;
 
@@ -314,11 +337,6 @@ namespace HGICtrlGeneral.PagosElectronicos
 
 					Cl_MailRest.Enviar(url_plataforma, Serial, EmpresaPagos, list_mensaje_contenido);
 				}
-
-
-
-
-
 			}
 			catch (Exception exception)
 			{
