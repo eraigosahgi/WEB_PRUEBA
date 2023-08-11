@@ -40,8 +40,17 @@ namespace HGICtrlGeneral.PagosElectronicos
 				RegHGIPagos.iva = "0.0";
 				RegHGIPagos.user_di = objeto_base.StrClienteTipoId;
 				RegHGIPagos.method = objeto_base.IntPagoFormaPago.ToString();
-				RegHGIPagos.name = objeto_base.StrClienteNombre;
-				RegHGIPagos.di = objeto_base.StrClienteIdentificacion;
+
+                try
+                {
+                    RegHGIPagos.name = objeto_base.StrClienteNombre;
+                }
+                catch (Exception)
+                {
+                    RegHGIPagos.name = objeto_base.StrClienteNombre;
+                }
+
+                RegHGIPagos.di = objeto_base.StrClienteIdentificacion;
 				RegHGIPagos.ComercioHGIpay = objeto_base.StrIdSeguridadComercio.ToString();
 				RegHGIPagos.mobile_phone = objeto_base.StrClienteTelefono;
 				RegHGIPagos.amount = objeto_base.IntValor.ToString();

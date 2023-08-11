@@ -243,45 +243,62 @@ namespace HGIERPWeb.Controllers.Pagos
 					string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");
 					string ruta_licencia = string.Format(@"{0}\{1}\{2}", ruta_fisica, RecursoDms.CarpetaPrincipal, RecursoDms.CarpetaRecargasFE).Replace("\\", @"\");
 					string ruta_licencia_completa = string.Format(@"{0}\{1}.json", ruta_licencia, datos.StrClienteIdentificacion).Replace("\\", @"\");
-
-					//Aprobado
-					if (datos.Estado == 0)
-					{
-						//validar existencia de archivo json de licencia
-						if (File.Exists(ruta_licencia_completa))
-						{
-							var webRequest = WebRequest.Create(ruta_licencia_completa);
+                    
+                    //Aprobado
+                    if (datos.Estado == 0)
+					{                    
+                        //validar existencia de archivo json de licencia
+                        if (File.Exists(ruta_licencia_completa))
+						{                    
+                            var webRequest = WebRequest.Create(ruta_licencia_completa);
 							using (var response = webRequest.GetResponse())
 							using (var content = response.GetResponseStream())
 							using (var reader = new StreamReader(content))
 							{
-								string json = reader.ReadToEnd();
-								if (!string.IsNullOrWhiteSpace(json))
+                                
+                                string json = reader.ReadToEnd();
+                                
+                                if (!string.IsNullOrWhiteSpace(json))
 								{
-									try
+                                
+                                    try
 									{
-										RecargaDocsFE datos_recarga = JsonConvert.DeserializeObject<RecargaDocsFE>(json);
-										Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
-										string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+                                
+                                        RecargaDocsFE datos_recarga = JsonConvert.DeserializeObject<RecargaDocsFE>(json);
+                                
+                                        Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
+                                
+          //                              string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+                                
+          //                              int ambiente_app = Convert.ToInt32(Cl_InfoConfiguracionServer.ObtenerAppSettings("AmbienteFE"));
+										//string url_plataforma_fe = clase_configuraciones.ObtenerUrl(ruta_plataforma_servicios, Cl_Enumeracion.GetEnumObjectByValue<AmbientesUrl>(ambiente_app), 1);
 
-										int ambiente_app = Convert.ToInt32(Cl_InfoConfiguracionServer.ObtenerAppSettings("AmbienteFE"));
-										string url_plataforma_fe = clase_configuraciones.ObtenerUrl(ruta_plataforma_servicios, Cl_Enumeracion.GetEnumObjectByValue<AmbientesUrl>(ambiente_app), 1);
+                                        string url_plataforma_fe = Cl_InfoConfiguracionServer.ObtenerAppSettings("url_plataforma_fe");
 
-										//Crear plan en FE
-										string ruta_rest = string.Format("{0}/api/RecargaDocumentosHappgi?identificador_unico={1}&facturador={2}&cantidad={3}&valor_total={4}&fecha_vencimiento={5}", url_plataforma_fe, "1f23ea1564af496f93731d46583f13b5", datos_recarga.TerceroIdentificacion, datos_recarga.CantidadDocumentos, datos_recarga.ValorTotal.ToString().Replace(",", "."), datos_recarga.FechaVencimiento.Date);
 
-										Cl_ClienteRest<string> cliente = new Cl_ClienteRest<string>(string.Format("{0}", ruta_rest), TipoContenido.Applicationjson.GetHashCode(), "");
+                                        //Crear plan en FE
+                                        string ruta_rest = string.Format("{0}/api/RecargaDocumentosHappgi?identificador_unico={1}&facturador={2}&cantidad={3}&valor_total={4}&fecha_vencimiento={5}", url_plataforma_fe, "1f23ea1564af496f93731d46583f13b5", datos_recarga.TerceroIdentificacion, datos_recarga.CantidadDocumentos, datos_recarga.ValorTotal.ToString().Replace(",", "."), datos_recarga.FechaVencimiento.Date);
+                                
+                                        Cl_ClienteRest<string> cliente = new Cl_ClienteRest<string>(string.Format("{0}", ruta_rest), TipoContenido.Applicationjson.GetHashCode(), "");
 
 										try
 										{
-											string respuesta = cliente.POST(datos);
-
-											if (respuesta.Equals("Identificador unico, incorrecto"))
-												throw new ApplicationException();
-										}
+                                
+                                            string respuesta = cliente.POST(datos);
+                                
+                                            if (respuesta.Equals("Identificador unico, incorrecto"))
+                                            {
+                                                Utilitario.Almacenar(respuesta, datos.StrClienteIdentificacion);
+                                                throw new ApplicationException(respuesta);
+                                            }
+                                
+                                            Utilitario.Almacenar(respuesta, datos.StrClienteIdentificacion);
+                                        }
 										catch (Exception ex)
 										{
-											var cod = cliente.CodHttp;
+                                
+                                            Utilitario.Almacenar(ex.Message, datos.StrClienteIdentificacion);
+                                            var cod = cliente.CodHttp;
 											throw new ApplicationException(ex.Message, ex.InnerException);
 										}
 									}
@@ -291,14 +308,14 @@ namespace HGIERPWeb.Controllers.Pagos
 									}
 								}
 							}
-						}
 
-						try
-						{
-							Cl_Archivo.Borrar(ruta_licencia_completa);
-						}
-						catch (Exception) { }
-						ctrl.NotificacionCompra(datos);
+                            try
+                            {
+                                Cl_Archivo.Borrar(ruta_licencia_completa);
+                            }
+                            catch (Exception) { }
+                            ctrl.NotificacionCompra(datos);
+                        }
 
 					}
 					else if (datos.Estado == 1 || datos.Estado == 3)
