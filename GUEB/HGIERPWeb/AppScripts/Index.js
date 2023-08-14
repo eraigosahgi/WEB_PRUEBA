@@ -1339,12 +1339,13 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                         });
 
                         // Cargar detalles de consumo documentos del plan
-                        //cargarConsumoPlan('');
-                        //cargarConsumoPlan(98499043);
                         cargarConsumoPlan(resp.TerceroIdentificacion);
 
-                        //console.log('ProductoCodigo: ', resp.ProductoCodigo);
-                        if (resp.ProductoCodigo != '1419') {
+                        // Invocar función para validar si contrato está vencido
+                        const contratoEstaVencido = contratoVencido(resp.FechaVencimiento);
+
+                        // Validar que el plan sea diferente al Plan 24 y no esté vencido
+                        if (resp.ProductoCodigo != '1419' && !contratoEstaVencido) {
                             let paqueteDocumentos;
 
                             // Mostrar botón Recargar documentos
@@ -1451,6 +1452,32 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
         });
 
     };
+
+    /** 
+     * Función para validar si contrato está vencido.
+     * @param   {Date} | fechaVencimientoContrato   - Fecha de vencimiento del contrato.
+     * @return  {Bool}                              - Retorna verdadero (true) si el contrato está vencido sino falso (false).
+     * 
+     * @author  Walter Rodriguez C.
+     */
+    function contratoVencido(fechaVencimiento) {
+        // Obtener fecha de vencimiento contrato
+        let fechaContrato = new Date();
+
+        fechaVencimiento = new Date(fechaVencimiento).toLocaleDateString();
+        let fechaContratoFormateada = fechaVencimiento.split("/");
+        fechaContrato.setFullYear(fechaContratoFormateada[2], fechaContratoFormateada[1] - 1, fechaContratoFormateada[0]);
+
+        // Obtener fecha actual
+        var fechaActual = new Date();
+
+        // Comprar fechas para validar si contrato está vencido
+        if (fechaActual >= fechaContrato) {
+            return true;
+        } else {
+            return false;
+        }
+    }
 
     /** 
      * Función para formatear números en moneda COP.
@@ -1730,8 +1757,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
         $.ajax({
             url: hostApiPago + '/api/ObtenerSaldoHgiDocs?Facturador=' + idFacturador,
             success: function (detalleConsumoPlan) {
-                console.log('detalleConsumoPlan: ', detalleConsumoPlan);
-
+                // Validar que se haga obtenido datos desde servicio
                 if (detalleConsumoPlan) {
                     // Porcentaje de consumo
                     $('#porcentaje_consumo_plan').dxBullet(CrearGrafico(detalleConsumoPlan.Porcentaje, 'Consumo actual ', ' %', nivelPlanes(detalleConsumoPlan.Porcentaje, 1), 220));
