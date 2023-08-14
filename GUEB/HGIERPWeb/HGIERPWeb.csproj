@@ -3450,6 +3450,7 @@
     <Content Include="Views\Pages\Login\Autenticacion.html" />
     <Content Include="Views\Pages\Login\Registro.html" />
     <Content Include="Views\Pages\Login\RestablecerClave.html" />
+    <Content Include="Views\Pages\PagosElectronicos\PagoExterno_old.html" />
     <Content Include="Views\Pages\Suscripcion\Planes.html" />
     <Content Include="Views\Pages\Nomina\Configuracion\CalendarioNomConsulta.html" />
     <Content Include="Views\Pages\Nomina\Configuracion\CalendarioNomGestion.html" />
@@ -3472,7 +3473,6 @@
     <Content Include="Views\Pages\Nomina\Procesos\LiquidarPeriodoGestion.html" />
     <Content Include="Views\Pages\Nomina\Utilitarios\DispersionFondos.html" />
     <Content Include="Views\Pages\Nomina\Utilitarios\PlanillaUnica.html" />
-    <Content Include="Views\Pages\PagosElectronicos\PagoExterno.html" />
     <Content Include="Views\Pages\PagosElectronicos\ResumenPago.html" />
     <Content Include="Views\Pages\Utilitarios\Hgi\NuevoCliente.html" />
     <Content Include="Views\Pages\Utilitarios\Hgi\Registro.html" />
