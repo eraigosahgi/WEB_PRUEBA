@@ -858,6 +858,13 @@ namespace HGIDataMigraciones
 				BEGIN CATCH  
 				END CATCH				
 
+				IF EXISTS(SELECT sys.objects.name,*
+				FROM sys.stats inner join sys.objects on sys.stats.object_id = sys.objects.object_id
+				WHERE sys.stats.name = ('IntHorasDia') and sys.objects.name='TblEmpleados')
+				BEGIN
+					Drop statistics TblEmpleados.IntHorasDia
+				END;
+
 				ALTER TABLE TblEmpleados
 				ALTER COLUMN IntHorasDia numeric(17,5) NOT NULL;
 
