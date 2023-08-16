@@ -54,6 +54,7 @@
   <ItemGroup>
     <Content Include="Liberaciones\v2020.0\20200311-Script_TblOpciones.sql" />
     <Content Include="Liberaciones\v2020.0\20200320-Script_TblGuidsSeguridad.sql" />
+    <Content Include="Librerias\AxInterop.WMPLib.dll" />
     <Content Include="Librerias\ConexionDatosHGInet.dll" />
     <Content Include="Librerias\DevExtreme.AspNet.Data.dll" />
     <Content Include="Librerias\DevExtreme.AspNet.Mvc.dll" />
@@ -62,12 +63,15 @@
     <Content Include="Librerias\HgiCrmPuntos.dll" />
     <Content Include="Librerias\HGIErp.dll" />
     <Content Include="Librerias\HGIFe.dll" />
+    <Content Include="Librerias\HgiLibrerias.dll" />
     <Content Include="Librerias\HgiNetAdministrativo.exe" />
+    <Content Include="Librerias\HGInetBiometria.dll" />
     <Content Include="Librerias\HgiNetContable.exe" />
     <Content Include="Librerias\HGInetControladores.dll" />
     <Content Include="Librerias\HGInetFeAPI.dll" />
     <Content Include="Librerias\HGInetFormularios.dll" />
     <Content Include="Librerias\HgiNetNomina.exe" />
+    <Content Include="Librerias\Interop.WMPLib.dll" />
     <Content Include="Librerias\LibreriaGlobalHGInet.dll" />
     <Content Include="Librerias\Microsoft.Web.Administration.dll" />
   </ItemGroup>
