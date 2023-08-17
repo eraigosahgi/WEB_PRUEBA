@@ -51,7 +51,8 @@ app.controller('GestionRegistroController', function GestionRegistroController($
             if (datos.data.Estado == "0") {
                 $('#LblMensajeRegistro').text("Tu pago ha sido APROBADO, muy pronto recibirás un correo electrónico con los datos para comenzar a disfrutar de nuestros beneficios.");
                 $("#BtnIrAutenticacion").show();
-
+                fbq('track', 'Purchase', { value: datos.data.Valor, currency: 'COP' });
+                window.location.assign("https://www.happgi.com/gracias-compra-happgi");
             }
             else if (datos.data.Estado == "1") {
                 $("#DivEstadoProceso").removeClass("alert-success");
@@ -571,7 +572,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
                                 IntValor: valor_plan,
                             });
 
-                            $http({ url: 'https://mi.happgi.com/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true&tipo_proceso=1', data: DatosPago, method: 'Post' }).then(function (response) {
+                            $http({ url: 'https://mi.happgi.com/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true&nueva_licencia=true', data: DatosPago, method: 'Post' }).then(function (response) {
 
                                 var licencias_modulos = [];
 

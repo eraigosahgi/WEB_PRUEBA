@@ -307,7 +307,7 @@ namespace HGIERPWeb.Controllers.Pagos
                                         //                              int ambiente_app = Convert.ToInt32(Cl_InfoConfiguracionServer.ObtenerAppSettings("AmbienteFE"));
                                         //string url_plataforma_fe = clase_configuraciones.ObtenerUrl(ruta_plataforma_servicios, Cl_Enumeracion.GetEnumObjectByValue<AmbientesUrl>(ambiente_app), 1);
 
-                                        string url_plataforma_fe = Cl_InfoConfiguracionServer.ObtenerAppSettings("url_plataforma_fe");
+                                        string url_plataforma_fe = Cl_InfoConfiguracionServer.ObtenerAppSettings("UrlPlataformaHGIDocs");
 
 
                                         //Crear plan en FE
@@ -429,12 +429,14 @@ namespace HGIERPWeb.Controllers.Pagos
             try
             {
                 Ctrl_Pagos ctrl = new Ctrl_Pagos();
+                Utilitario.Almacenar("HgipayConsultarPago", "Happgi");
                 var datos = ctrl.ConsultarEstadoPagoHGIPay(payment_identifier);
 
                 return Request.CreateResponse(HttpStatusCode.OK, datos);
             }
             catch (Exception excepcion)
             {
+                Utilitario.Almacenar("excepcion HgipayConsultarPago " + excepcion.Message, "Happgi");
                 throw new ApplicationException(excepcion.Message, excepcion.InnerException);
             }
         }

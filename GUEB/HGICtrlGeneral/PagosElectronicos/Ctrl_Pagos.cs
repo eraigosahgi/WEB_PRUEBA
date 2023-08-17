@@ -68,7 +68,7 @@ namespace HGICtrlGeneral.PagosElectronicos
                     //COMPRA (NUEVO CLIENTE)
                     case 1:
                         RegHGIPagos.url_confirmation = string.Format("{0}/api/HgipayNuevoCliente", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
-                        RegHGIPagos.url_response = string.Format("{0}/Views/Pages/Login/Registro.html", Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_Happgi"));
+                        RegHGIPagos.url_response = string.Format("{0}/registro.html", Cl_InfoConfiguracionServer.ObtenerAppSettings("UrlComercialHappgi"));
                         Utilitario.Almacenar("Se inicia proceso de pago COMPRA (NUEVO CLIENTE) ", objeto_base.StrClienteIdentificacion);
                         break;
 
@@ -192,8 +192,11 @@ namespace HGICtrlGeneral.PagosElectronicos
         /// <returns></returns>
         public RespuestaHGIPagos ConsultarEstadoPagoHGIPay(string IdSeguridad)
         {
+            Utilitario.Almacenar("ConsultarEstadoPagoHGIPay ", "Happgi");
             string UrlPasarela = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublica_HGIPay");
+            Utilitario.Almacenar("RutaPublica_HGIPay " + UrlPasarela, "Happgi");
             string Datakey_Pagos = Cl_InfoConfiguracionServer.ObtenerAppSettings("Datakey_Pagos");
+            Utilitario.Almacenar("Datakey_Pagos " + Datakey_Pagos, "Happgi");
 
             RespuestaHGIPagos respuesta = new RespuestaHGIPagos();
 
@@ -206,6 +209,14 @@ namespace HGICtrlGeneral.PagosElectronicos
                 string resp;
                 HttpWebRequest request = (HttpWebRequest)HttpWebRequest.Create(string.Format("{0}/ConsultarID?datakey={1}&IdSeguridad={2}", UrlPasarela, Datakey_Pagos, IdSeguridad));
 
+                try
+                {
+                    Utilitario.Almacenar("request url " + string.Format("{0}/ConsultarID?datakey={1}&IdSeguridad={2}", UrlPasarela, Datakey_Pagos, IdSeguridad), "Happgi");
+                }
+                catch (Exception)
+                {
+                    
+                }
 
                 //request.UseDefaultCredentials = true;
                 //request.Proxy.Credentials = System.Net.CredentialCache.DefaultCredentials;
@@ -214,10 +225,12 @@ namespace HGICtrlGeneral.PagosElectronicos
                 //request.ContentType = "application/json; charset=utf-8";
                 //request.Accept = "application/json; charset=utf-8";
 
+                Utilitario.Almacenar("request 2", "Happgi");
                 HttpWebResponse response = request.GetResponse() as HttpWebResponse;
-
+                Utilitario.Almacenar("request 3", "Happgi");
                 using (StreamReader reader = new StreamReader(response.GetResponseStream()))
                 {
+                    Utilitario.Almacenar("StreamReader ", "Happgi");
                     resp = reader.ReadToEnd();
                     respuesta = JsonConvert.DeserializeObject<RespuestaHGIPagos>(resp);
                 }
@@ -228,18 +241,19 @@ namespace HGICtrlGeneral.PagosElectronicos
                 }
                 catch (Exception ex)
                 {
-
+                    Utilitario.Almacenar("ex StreamReader " + ex.Message, "Happgi");
                 }
 
                 return respuesta;
             }
             catch (WebException ex)
             {
+                Utilitario.Almacenar("ex StreamReader2 " + ex.Message, "Happgi");
                 throw new ApplicationException(ex.Message, ex.InnerException);
             }
             catch (Exception ex)
             {
-
+                Utilitario.Almacenar("ex StreamReader3 " + ex.Message, "Happgi");
                 throw;
             }
         }
