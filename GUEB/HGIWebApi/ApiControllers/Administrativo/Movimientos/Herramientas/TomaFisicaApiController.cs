@@ -258,6 +258,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
         #endregion
 
         #region Eliminacion_Individual
+        /// <summary>
+        /// Método para eliminar registro de toma física por ID de seguridad
+        /// </summary>
+        /// <param name="IdSeguridad">ID de seguridad del registro a eliminar.</param>
+        /// <returns>Objeto con los datos del registro eliminado.</returns>
         [JwtAuthentication]
         [HttpDelete]
         [Route("api/TomaFisica/Eliminacion_Individual")]
@@ -270,9 +275,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
 
                 Ctrl_TomaFisica _TblFisico = new Ctrl_TomaFisica(auth);
 
-                TblFisico TblFisico = _TblFisico.ConsultarIdSeguridad(IdSeguridad);
-
-                TblFisico = _TblFisico.Eliminacion_Individual(IdSeguridad);
+                TblFisico TblFisico = _TblFisico.Eliminacion_Individual(IdSeguridad);
 
                 var resultado = new
                 {
