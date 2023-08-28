@@ -162,10 +162,20 @@ namespace HGIDataMigraciones
 			//Versión 2023.3 (2023310)
 			if (Version < 20233100)
 			{
-				string sql = Version2023310.GetScript_2023310();
+				string sql = Version2023310.GetScript_20233100();
 				if (!string.IsNullOrEmpty(sql))
 				{
 					EjcutarMigracion(empresa_identificacion, sql, "20233100", conexion_sql);
+				}
+			}
+
+			//Versión 2023.3 Rev1 (20233101)
+			if (Version < 20233101)
+			{
+				string sql = Version2023310.GetScript_20233101();
+				if (!string.IsNullOrEmpty(sql))
+				{
+					EjcutarMigracion(empresa_identificacion, sql, "20233101", conexion_sql);
 				}
 			}
 		}
@@ -179,7 +189,14 @@ namespace HGIDataMigraciones
 		{
 			try
 			{
-				string update_version = Environment.NewLine + "UPDATE TblRegistro SET IntEstado = 1, IntVersionBd ='" + version + "', StrNit ='" + empresa_identificacion + "'";
+				string update_version = Environment.NewLine + @"
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblRegistro DISABLE TRIGGER ALL;
+
+					UPDATE TblRegistro SET IntEstado = 3, IntVersionBd ='" + version + "', StrNit ='" + empresa_identificacion + @"'
+						
+					/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblRegistro ENABLE TRIGGER ALL";
 
 				sql = sql + update_version;
 

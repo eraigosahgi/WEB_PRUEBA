@@ -7,12 +7,13 @@ using System.Threading.Tasks;
 namespace HGIDataMigraciones
 {
 	public class Version2023310
-	{/// <summary>
-	 /// Script versión 2023.2
-	 /// /// Código Versión: 2023210
-	 /// </summary>
-	 /// <returns></returns>
-		public static string GetScript_2023310()
+	{
+		/// <summary>
+		/// Script versión 2023.3
+		/// Código Versión: 20233100
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20233100()
 		{
 			string sql = @"
 				/**************************************** VERSIÓN 2023.3 ****************************************/
@@ -329,5 +330,51 @@ namespace HGIDataMigraciones
 
 			return sql;
 		}
+
+		/// <summary>
+		/// Script versión 2023.3
+		/// Código Versión: 20233101
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20233101()
+		{
+			string sql = @"
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+
+				/********** CASO 720528 - Auditoria Opciones **********/
+				UPDATE Tblopciones
+				SET IntHabAuditoria = 1
+				WHERE IdOpcion IN ('10531', '20531', '30531', '40531', '106317', '106318')
+
+
+				/********** CASO 720526 - Actualiza edición de permiso **********/
+				UPDATE TblOpciones
+				SET Edicion = -1
+				WHERE Idopcion = '23101493'
+
+				/*Se habilitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
+
+
+				/********** CASO 704594 - Nuevo Permiso ERP **********/
+				IF  not exists 
+				(SELECT * FROM TblOpciones where IdOpcion = '102116')
+				BEGIN
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+
+					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
+					VALUES (1,	'102116', 'Gestion', 'Gestion', 2, 'CmdGestion', '10211', 1, 0,	1, 0, NULL,	NULL, 0, NEWID())
+
+					/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
+				END"
+				+ ProcesosGenerales.PermisoPerfilAdmin(1, "102116") + ProcesosGenerales.PermisosXPerfil(1, "102116") + ProcesosGenerales.PermisosXUsuario(1, "102116");
+
+			return sql;
+		}
+
+
 	}
 }
