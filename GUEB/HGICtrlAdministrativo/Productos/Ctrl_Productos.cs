@@ -1365,7 +1365,7 @@ namespace HGICtrlAdministrativo.Productos
                     item_producto.MensajeDisponibilidad = string.Empty;
                     item_producto.SaldoInventario = 0;
 
-                    List<string> lista_bodegas = new List<string>();
+                     List<string> lista_bodegas = new List<string>();
 
                     if (string.IsNullOrWhiteSpace(bodegas))
                         lista_bodegas.Add(parametros_empresa.StrBodegaDocEcommerce);
@@ -1481,8 +1481,8 @@ namespace HGICtrlAdministrativo.Productos
                                 item_producto.InventarioProducto.Add(item_saldo);
                             }
 
-                            item_producto.SaldoInventario = item_producto.InventarioProducto.Sum(x => (x.IntCantidadFinal.HasValue) ? x.IntCantidadFinal.Value : 0);
-                            item_producto.InventarioProducto = item_producto.InventarioProducto.Where(x => x.Estado == 1).ToList();
+							item_producto.InventarioProducto = item_producto.InventarioProducto.Where(x => x.Estado == 1).ToList();
+							item_producto.SaldoInventario = item_producto.InventarioProducto.Sum(x => (x.IntCantidadFinal.HasValue) ? x.IntCantidadFinal.Value : 0);
                         }
                     }
                     else
