@@ -15,6 +15,18 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
     //************************************************
 
+    $("#ckkcontraerresultadosreportes").dxCheckBox({
+        value: true,
+        text: 'Contraer resultados agrupados',
+        onValueChanged: function (data) {
+            $('#dataGridReporte').dxDataGrid({
+                grouping: {
+                    autoExpandAll: !data.value
+                }
+            })
+        }
+    });
+
     generar_analytics('reporte', 'ingreso');
 
 
@@ -468,6 +480,13 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
     function consultadatos(datos, filtros_columnas) {
         gridDatos = $('#dataGridReporte').dxDataGrid({
             dataSource: datos,
+            filterRow: {
+                visible: true,
+                applyFilter: 'auto'
+            },
+            grouping: {
+                autoExpandAll: !$('#ckkcontraerresultadosreportes').dxCheckBox('instance').option('value')
+            },            
             onInitialized(e) {
                 e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
             },
