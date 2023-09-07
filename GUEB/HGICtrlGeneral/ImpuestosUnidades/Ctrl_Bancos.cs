@@ -174,9 +174,8 @@ namespace HGICtrlGeneral.ImpuestosUnidades
             objeto.StrSubCCosto = "0";
             objeto.StrSucursal = "0";
             objeto.StrComercioConfigId = "0";
-            objeto.IntConsElectronica = 0;
+            objeto.IntFormatoEgreso = 0;
             objeto.StrComercioConfigDescrip = "0";
-
 
             try
             {
@@ -205,7 +204,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                     new SqlParameter("@StrCCosto", objeto.StrCCosto),
                     new SqlParameter("@IntConsecutivo", objeto.IntConsecutivo),
                     new SqlParameter("@IntIncrementa", objeto.IntIncrementa),
-                    new SqlParameter("@IntFormatoEgreso", objeto.IntFormatoEgreso),
+                    new SqlParameter("@IntConsElectronica", objeto.IntConsElectronica),
                     new SqlParameter("@StrEntidad", objeto.StrEntidad),
                     new SqlParameter("@StrTercero", objeto.StrTercero),
                     new SqlParameter("@IntAch", objeto.IntAch),
@@ -222,7 +221,7 @@ namespace HGICtrlGeneral.ImpuestosUnidades
                 + "StrCCosto = @StrCCosto, "
                 + "IntConsecutivo = @IntConsecutivo, "
                 + "IntIncrementa = @IntIncrementa, "
-                + "IntFormatoEgreso = @IntFormatoEgreso, "
+                + "IntConsElectronica = @IntConsElectronica, "
                 + "IntTipoCuenta = @IntTipoCuenta, "
                 + "StrEntidad = @StrEntidad, "
                 + "IntAch = @IntAch, "

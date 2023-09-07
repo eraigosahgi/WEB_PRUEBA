@@ -20,7 +20,7 @@ Datos_Bancos_IntTipoCuenta = 0,
 Datos_Bancos_StrCCosto = "",
 Datos_Bancos_IntConsecutivo = 0;
 Datos_Bancos_IntIncrementa = 0,
-Datos_Bancos_IntFormatoEgreso = 0,
+Datos_Bancos_IntConsElectronica = 0,
 Datos_Bancos_StrEntidad = "",
 Datos_Bancos_IntAch = "",
 Datos_Bancos_StrTercero = "",
@@ -179,7 +179,7 @@ app.controller('ConsultaBancosController', function ConsultaBancosController($sc
                                         	IntTipoCuenta: options.data.IntTipoCuenta,
                                         	StrEntidad: options.data.StrEntidad,
                                         	StrTercero: options.data.StrTercero,
-                                        	IntFormatoEgreso: options.data.IntFormatoEgreso,
+                                        	IntConsElectronica: options.data.IntConsElectronica,
                                         	StrCCosto: options.data.StrCCosto,
                                         	IntAch: options.data.IntAch,
                                         	IdSeguridad: options.data.IdSeguridad
@@ -481,7 +481,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 			value: 0,
 			searchEnabled: true,
 			onValueChanged: function (data) {
-				Datos_Bancos_IntFormatoEgreso = data.value;
+				Datos_Bancos_IntConsElectronica = data.value;
 			}
 		});
 	});
@@ -566,7 +566,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 				StrCCosto: txt_hgi_txtMaestroBancos_CCosto,
 				IntConsecutivo: Datos_Bancos_IntConsecutivo,
 				IntIncrementa: Datos_Bancos_IntIncrementa,
-				IntFormatoEgreso: Datos_Bancos_IntFormatoEgreso,
+				IntConsElectronica: Datos_Bancos_IntConsElectronica,
 				StrEntidad: txt_hgi_txtMaestroBancos_EntidadFin,
 				IntAch: Datos_Bancos_IntAch,
 				IntTipoCuenta: Datos_Bancos_IntTipoCuenta,
@@ -584,7 +584,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 					StrCCosto: data.Datos.StrCCosto,
 					IntConsecutivo: data.Datos.IntConsecutivo,
 					IntIncrementa: data.Datos.IntIncrementa,
-					IntFormatoEgreso: data.Datos.IntFormatoEgreso,
+					IntConsElectronica: data.Datos.IntConsElectronica,
 					StrEntidad: data.Datos.StrEntidad,
 					IntAch: data.Datos.IntAch,
 					IntTipoCuenta: data.Datos.IntTipoCuenta,
@@ -620,7 +620,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 				StrCCosto: txt_hgi_txtMaestroBancos_CCosto,
 				IntConsecutivo: Datos_Bancos_IntConsecutivo,
 				IntIncrementa: Datos_Bancos_IntIncrementa,
-				IntFormatoEgreso: Datos_Bancos_IntFormatoEgreso,
+				IntConsElectronica: Datos_Bancos_IntConsElectronica,
 				StrEntidad: txt_hgi_txtMaestroBancos_EntidadFin,
 				IntAch: Datos_Bancos_IntAch,
 				IntTipoCuenta: Datos_Bancos_IntTipoCuenta,
@@ -639,7 +639,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 					StrCCosto: data.Datos.StrCCosto,
 					IntConsecutivo: data.Datos.IntConsecutivo,
 					IntIncrementa: data.Datos.IntIncrementa,
-					IntFormatoEgreso: data.Datos.IntFormatoEgreso,
+					IntConsElectronica: data.Datos.IntConsElectronica,
 					StrEntidad: data.Datos.StrEntidad,
 					IntAch: data.Datos.IntAch,
 					IntTipoCuenta: data.Datos.IntTipoCuenta,
@@ -703,7 +703,7 @@ app.controller('GestionBancosController', function GestionBancosController($scop
 		$("#txtBancos_Tipo").dxSelectBox({ value: data.IntTipoCuenta });
 		Set_txtMaestroBancos_EntidadFin((data.StrEntidad == 0) ? "0" : data.StrEntidad)
 		Set_txtMaestroBancos_Tercero(data.StrTercero);
-		$("#txtBancos_Formato").dxSelectBox({ value: data.IntFormatoEgreso });
+		$("#txtBancos_Formato").dxSelectBox({ value: data.IntConsElectronica });
 		Set_txtMaestroBancos_CCosto(data.StrCCosto);
 		$("#txtBancos_Red").dxRadioGroup({ value: data.IntAch });
 		//$("#txtBancos_Red").dxRadioGroup({ value: Datos_Bancos_IntAch[SeleccionarItem(Datos_Bancos_IntAch, data.IntAch)].Codigo });
