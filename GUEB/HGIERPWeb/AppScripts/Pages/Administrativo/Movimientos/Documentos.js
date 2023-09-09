@@ -1052,6 +1052,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			hideOnOutsideClick: true,
 			showTitle: true,
 		},
+		label: 'Tercero',
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_Tercero = e.value;
@@ -1100,13 +1101,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			hideOnOutsideClick: true,
 			showTitle: true,
 		},
+		label: 'Vendedor',
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_Vendedor = e.value;
 			var index = $("#Documento_Vendedor").dxLookup("instance").option().tabIndex;
 
 			if (txt_hgi_Documento_Vendedor == undefined || txt_hgi_Documento_Vendedor == '') {
-				listaLookupVendedor.focus();
+			    listaDocumentoBodega.focus();
 			} else {
 				$scope.TeclaEnterDocumentoVendedorCtrl(txt_hgi_Documento_Vendedor);
 			}
@@ -1147,6 +1149,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			hideOnOutsideClick: true,
 			showTitle: true,
 		},
+		label: 'Bodega',
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_Bodega = e.value;
@@ -1195,6 +1198,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			hideOnOutsideClick: true,
 			showTitle: true,
 		},
+		label: 'Bodega D',
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_Bodega_D = e.value;
@@ -1237,11 +1241,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	// Cargar lista Pedidos
 	var listaLookupPedido = CargarListaLookup("", "Documento_Pedido", "Pedidos", "Codigo", "Descripcion", 1);
 	var listaDocumentoPedido = $("#Documento_Pedido").dxLookup({
-		tabIndex: 6,
+		tabIndex: 7,
 		dropDownOptions: {
 			hideOnOutsideClick: true,
 			showTitle: true,
 		},
+		label: 'Pedidos',
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 
@@ -1279,11 +1284,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//var listaLookupTransaccionR = CargarListaLookup("api/Transacciones/ObtenerLista?valida_permiso=false", "Documento_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", 2);
 	var listaLookupTransaccionR = CargarListaLookup("api/Transacciones/ObtenerLista?valida_permiso=false", "Documento_transaccion_ref", "Transacción de referencia", "IntIdTransaccion", "StrDescripcion", 2);
 	var listaDocumentoTransaccionR = $("#Documento_transaccion_ref").dxLookup({
-		tabIndex: 7,
+		tabIndex: 8,
 		dropDownOptions: {
 			hideOnOutsideClick: true,
 			showTitle: true,
 		},
+		label: 'Transacción de referencia',
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_transaccion_ref = e.value;
@@ -1309,15 +1315,16 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//Documento Referencia
 	$("#txtDocumento_Referencia").dxNumberBox({
 		value: 0,
-		tabIndex: 8,
+		tabIndex: 9,
 		accessKey: "txtDocumento_Referencia",		
 		inputAttr: {
-			style: "text-align:right;",
-		}
-		, onValueChanged: function (data) {
+			style: "text-align: right;",
+		},
+		label: 'Documento de referencia',
+		onValueChanged: function (data) {
 			txt_hgi_DocRef = data.value;
-		}
-		, onKeyDown: function (data) {
+		},
+		onKeyDown: function (data) {
 			if (data.event.key == "Enter") {
 				TeclaEnterDocumento("txtDocumento_Referencia");
 			}
@@ -1342,8 +1349,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	// Cartera
 	$("#txtDocumento_Cartera").dxCheckBox({
 		value: false,
-		tabIndex: 9,
+		tabIndex: 6,
 		accessKey: "txtDocumento_Cartera",
+	    text: 'Cartera',
+		iconSize: 20,
 		onKeyDown: function (data) {
 			if (data.key == "Enter") {
 				TeclaEnterDocumento("txtDocumento_Cartera");
@@ -1374,6 +1383,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			hideOnOutsideClick: true,
 			showTitle: true,
 		},
+        label: 'Clase',
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_CboDocumentoClase = e.value;
@@ -1403,6 +1413,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		accessKey: "txtDocumento_Fecha",
 		displayFormat: "yyyy-MM-dd",
 		tabIndex: 11,
+        label: 'Fecha',
 		onValueChanged: function (data) {
 			if (data.value == "") {
 				txt_hgi_Documento_fecha = "";
@@ -1425,6 +1436,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		displayFormat: "yyyy-MM-dd",
 		accessKey: "txtDocumento_Fecha_Vence",
 		tabIndex: 12,
+		label: 'Fecha de vencimiento',
 		onValueChanged: function (data) {
 			if (data.value == "" || data.value == null) {
 				txt_hgi_Documento_fecha_vence = null;
@@ -1448,8 +1460,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		value: "0",
 		tabIndex: 13,
 		accessKey: "txtDocumento_Plazo",
+		label: 'Plazo',
+		inputAttr: {
+		    style: "text-align: right;",
+		},
 		onValueChanged: function (data) {
-
 			txt_hgi_Documento_Plazo = data.value;
 			if (txt_hgi_Documento_Plazo != '') {
 				var fecha = new Date(txt_hgi_Documento_fecha);
@@ -1470,6 +1485,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	$("#txtDocumento_Descuento").dxNumberBox({
 		value: 0,
 		tabIndex: 14,
+		label: 'Descuento',
+		inputAttr: {
+		    style: "text-align: right;",
+		},
 		format: {
 			type: "percent",
 			precision: ptro_gen_porcentaje_decimales,
@@ -1522,6 +1541,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			hideOnOutsideClick: true,
 			showTitle: true,
 		},
+        label: 'Sucursal',
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_Sucursal = e.value;
@@ -1570,6 +1590,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			hideOnOutsideClick: true,
 			showTitle: true,
 		},
+		label: 'Centro de costo',
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_Ccosto = e.value;
@@ -1619,6 +1640,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			hideOnOutsideClick: true,
 			showTitle: true,
 		},
+		label: 'Subcentro de costo',
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_SubCcosto = e.value;
@@ -1667,6 +1689,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			hideOnOutsideClick: true,
 			showTitle: true,
 		},
+        label: 'Moneda',
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_Moneda = e.value;
@@ -1715,6 +1738,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			hideOnOutsideClick: true,
 			showTitle: true,
 		},
+		label: 'Notas DIAN',
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_NotasDIAN = e.value;
@@ -1770,7 +1794,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	}
 
 	//Documento Referencia
-	$("#lblDocumento_Referencia1_texto").text("Referencia 1");
 	$("#txtDocumento_Referencia1").dxTextBox({
 		tabIndex: 20,
 		accessKey: "txtDocumento_Referencia1",
@@ -1778,6 +1801,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			style: "text-align:right;",
 			id: "txtDocumento_Referencia1_Index"
 		},
+		label: 'Referencia 1',
 		onValueChanged: function (data) {
 			txt_hgi_Documento_Referencia1 = data.value;
 		},
@@ -1813,6 +1837,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			hideOnOutsideClick: true,
 			showTitle: true,
 		},
+        label: 'Forma de pago',
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 
@@ -1858,6 +1883,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			hideOnOutsideClick: true,
 			showTitle: true,
 		},
+		label: 'Concepto documento adicional',
 		onValueChanged: function (e) {
 			// A function that is executed after slecct is changed.
 			txt_hgi_Documento_CptoDocAdicional = e.value;
@@ -1880,13 +1906,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		displayFormat: "yyyy-MM-dd",
 		tabIndex: 23,
 		accessKey: "txtDocumento_Fecha1",
+        label: 'Fecha 1',
 		onValueChanged: function (data) {
 			if (data.value == "" || data.value == null) {
 				txt_hgi_Documento_fecha1 = null;
 			} else {
 				txt_hgi_Documento_fecha1 = new Date(data.value).toDateString();
 			}
-		}, onKeyDown: function (data) {
+		},
+		onKeyDown: function (data) {
 			if (data.event.key == "Enter") {
 				TeclaEnterDocumento("txtDocumento_Fecha1");
 			}
@@ -1899,14 +1927,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		displayFormat: "yyyy-MM-dd",
 		tabIndex: 24,
 		accessKey: "txtDocumento_Fecha2",
+		label: 'Fecha 2',
 		onValueChanged: function (data) {
 			if (data.value == "" || data.value == null) {
 				txt_hgi_Documento_fecha2 = null;
 			} else {
 				txt_hgi_Documento_fecha2 = new Date(data.value).toDateString();
 			}
-		}
-		, onKeyDown: function (data) {
+		},
+		onKeyDown: function (data) {
 			if (data.event.key == "Enter") {
 				TeclaEnterDocumento("txtDocumento_Fecha2");
 			}
@@ -1919,14 +1948,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		displayFormat: "yyyy-MM-dd",
 		tabIndex: 25,
 		accessKey: "txtDocumento_Fecha3",
+		label: 'Fecha 3',
 		onValueChanged: function (data) {
 			if (data.value == "" || data.value == null) {
 				txt_hgi_Documento_fecha3 = null;
 			} else {
 				txt_hgi_Documento_fecha3 = new Date(data.value).toDateString();
 			}
-		}
-		, onKeyDown: function (data) {
+		},
+		onKeyDown: function (data) {
 			if (data.event.key == "Enter") {
 				TeclaEnterDocumento("txtDocumento_Fecha3");
 			}
@@ -1939,14 +1969,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		displayFormat: "yyyy-MM-dd",
 		tabIndex: 26,
 		accessKey: "txtDocumento_Fecha4",
+		label: 'Fecha 4',
 		onValueChanged: function (data) {
 			if (data.value == "" || data.value == null) {
 				txt_hgi_Documento_fecha4 = null;
 			} else {
 				txt_hgi_Documento_fecha4 = new Date(data.value).toDateString();
 			}
-		}
-		, onKeyDown: function (data) {
+		},
+		onKeyDown: function (data) {
 			if (data.event.key == "Enter") {
 				TeclaEnterDocumento("txtDocumento_Fecha4");
 			}
@@ -4221,7 +4252,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			});
 		}
 
-
 		txt_hgi_Documento_idSeguridad = data.IdSeguridad;
 		Bloquear_Documento_Tercero();
 		$("#txt_filtro_Documento_Tercero").attr("readOnly", "true");
@@ -4230,15 +4260,16 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		$("#txtDocumento_Referencia").dxNumberBox({ value: data.IntDocRef });
 		if (configuracion_transaccion_documento.documento_referencia) {
-			$("#txtDocumento_Referencia").dxNumberBox({ disabled: !data.habilitar_documento });
+		    mostrar_documento_referencia(!data.habilitar_documento);
 		}
 
 		$("#txtDocumento_Fecha").dxDateBox({
-			type: "date",
-			displayFormat: "yyyy-MM-dd",
-			value: new Date(data.DatFecha).toDateString()
-			, disabled: !data.habilitar_documento
+		    type: "date",
+		    displayFormat: "yyyy-MM-dd",
+		    value: new Date(data.DatFecha).toDateString(),
 		});
+
+		mostrar_documento_fecha(!data.habilitar_documento);
 
 		Set_Documento_transaccion_ref(data.IntTranAux);
 		$('#txt_filtro_Documento_transaccion_ref').val(data.IntTranAux);
@@ -4247,13 +4278,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$("#txtDocumento_Fecha_Vence").dxDateBox({
 			type: "date",
 			displayFormat: "yyyy-MM-dd",
-			value: data.DatVencimiento
-			, disabled: !data.habilitar_documento
+			value: data.DatVencimiento,
 		});
+		mostrar_documento_fecha_vence(!data.habilitar_documento);
 
-		$("#txtDocumento_Plazo").dxNumberBox({ value: (data.StrPlazo == null) ? "0" : data.StrPlazo, disabled: !data.habilitar_documento });
+		$("#txtDocumento_Plazo").dxNumberBox({ value: (data.StrPlazo == null) ? "0" : data.StrPlazo});
+		mostrar_documento_plazo(!data.habilitar_documento);
 
-		$("#txtDocumento_Descuento").dxNumberBox({ value: data.IntPorDescuento, disabled: !data.habilitar_documento });
+		$("#txtDocumento_Descuento").dxNumberBox({ value: data.IntPorDescuento });
+		mostrar_documento_descuento(!data.habilitar_documento);
 
 		$("#lbl_documento_estado_Dian").text(data.facturae.descripcion_estado);
 
@@ -4274,91 +4307,70 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		$("#txtDocumento_Cartera").dxCheckBox({ value: data.IntCartera });
 
-
 		if (data.StrFormaDePagoDian > 0) {
 			Set_Documento_FormasPagoDIAN(data.StrFormaDePagoDian);
 		}
 
 		try {
 			Set_Documento_CboDocumentoClase(data.StrClase);
-
-		} catch (e) {
-
-		}
+		} catch (e) {}
 
 		try {
 			Set_Documento_Cpto_Doc_Adicional(data.StrConceptoDocAdicional);
-		} catch (e) {
-
-		}
+		} catch (e) {}
 
 		try {
 			Set_Documento_Bodega(data.IntBodega);
-		} catch (e) {
-
-		}
+		} catch (e) {}
 
 		try {
 			Set_Documento_Bodega_D(data.IntBodegaDes);
-		} catch (e) {
-
-		}
+		} catch (e) {}
 
 		try {
 			Set_Documento_Sucursal(data.StrSucursal);
-		} catch (e) {
-
-		}
+		} catch (e) {}
 
 		try {
 			Set_Documento_Ccosto(data.StrCCosto);
-		} catch (e) {
-
-		}
+		} catch (e) {}
 
 		try {
 			Set_Documento_SubCcosto(data.StrSubCCosto);
-		} catch (e) {
-
-		}
+		} catch (e) {}
 
 		try {
 			Set_Documento_Vendedor(data.StrDVendedor);
-		} catch (e) {
-
-		}
-
+		} catch (e) {}
 
 
 		$("#txtDocumento_Fecha1").dxDateBox({
 			type: "date",
 			displayFormat: "yyyy-MM-dd",
-			value: (data.DatFecha1 == "1900-01-01T00:00:00") ? "" : data.DatFecha1
-			, disabled: !data.habilitar_documento
+			value: (data.DatFecha1 == "1900-01-01T00:00:00") ? "" : data.DatFecha1,
 		});
+		mostrar_documento_fecha1(!data.habilitar_documento);
 
 		$("#txtDocumento_Fecha2").dxDateBox({
 			type: "date",
 			displayFormat: "yyyy-MM-dd",
-			value: (data.DatFecha2 == "1900-01-01T00:00:00") ? "" : data.DatFecha2
-			, disabled: !data.habilitar_documento
+			value: (data.DatFecha2 == "1900-01-01T00:00:00") ? "" : data.DatFecha2,
 		});
+		mostrar_documento_fecha2(!data.habilitar_documento);
 
 		$("#txtDocumento_Fecha3").dxDateBox({
 			type: "date",
 			displayFormat: "yyyy-MM-dd",
-			value: (data.DatFecha3 == "1900-01-01T00:00:00") ? "" : data.DatFecha3
-			, disabled: !data.habilitar_documento
+			value: (data.DatFecha3 == "1900-01-01T00:00:00") ? "" : data.DatFecha3,
 		});
+		mostrar_documento_fecha3(!data.habilitar_documento);
 
 		$("#txtDocumento_Fecha4").dxDateBox({
 			type: "date",
 			displayFormat: "yyyy-MM-dd",
-			value: (data.DatFecha4 == "1900-01-01T00:00:00") ? "" : data.DatFecha4
-			, disabled: !data.habilitar_documento
+			value: (data.DatFecha4 == "1900-01-01T00:00:00") ? "" : data.DatFecha4,
 		});
-
-
+		mostrar_documento_fecha4(!data.habilitar_documento);
 
 		//**********************Totales
 		$("#txtDocumento_Observaciones").dxTextArea({ value: data.StrObservaciones });
@@ -4535,7 +4547,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			Bloquear_Documento_Sucursal();
 			Bloquear_Documento_Ccosto();
 			Bloquear_Documento_SubCcosto();
-			$("#txtDocumento_Referencia1").dxTextBox({ disabled: true });
+			mostrar_documento_referencia(true);
+			mostrar_documento_referencia1(true);
 
 			setTimeout(function (e) {
 				Bloquear_Documento_transaccion_ref();
@@ -4549,7 +4562,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				Bloquear_Documento_Sucursal();
 				Bloquear_Documento_Ccosto();
 				Bloquear_Documento_SubCcosto();
-				$("#txtDocumento_Referencia1").dxTextBox({ disabled: true });
+				mostrar_documento_referencia(true);
+				mostrar_documento_referencia1(true);
 			}, 1000);
 
 		} else {
@@ -5267,27 +5281,27 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		Desbloquear_Documento_Bodega();
 		Desbloquear_Documento_Bodega_D();
 		Desbloquear_Documento_CboDocumentoClase();
-		$("#txtDocumento_Cartera").dxCheckBox({ disabled: false });
+		mostrar_documento_cartera(false);
 		Desbloquear_Documento_Pedido();
-		$("#txtDocumento_Referencia").dxNumberBox({ disabled: false });
+		mostrar_documento_referencia(false);
 		Desbloquear_Documento_FormasPagoDIAN();
 		Desbloquear_Documento_transaccion_ref();
-		$("#txtDocumento_Fecha").dxDateBox({ disabled: false });
-		$("#txtDocumento_Fecha_Vence").dxDateBox({ disabled: false });
-		$("#txtDocumento_Plazo").dxNumberBox({ disabled: false });
-		$("#txtDocumento_Descuento").dxNumberBox({ disabled: false });
+		mostrar_documento_fecha(false);
+		mostrar_documento_fecha_vence(false);
+		mostrar_documento_plazo(false);
+		mostrar_documento_descuento(false);
 		// Pestaña Ubicación
 		Desbloquear_Documento_Sucursal();
 		Desbloquear_Documento_Ccosto();
 		Desbloquear_Documento_SubCcosto();
 		Desbloquear_Documento_Moneda();
 		Desbloquear_Documento_NotasDIAN();
-		$("#txtDocumento_Referencia1").dxTextBox({ disabled: false });
+		mostrar_documento_referencia1(false);
 		Desbloquear_Documento_Cpto_Doc_Adicional();
-		$("#txtDocumento_Fecha1").dxDateBox({ disabled: false });
-		$("#txtDocumento_Fecha2").dxDateBox({ disabled: false });
-		$("#txtDocumento_Fecha3").dxDateBox({ disabled: false });
-		$("#txtDocumento_Fecha4").dxDateBox({ disabled: false });
+		mostrar_documento_fecha1(false);
+		mostrar_documento_fecha2(false);
+		mostrar_documento_fecha3(false);
+		mostrar_documento_fecha4(false);
 
 		//Detalle documento
 		ConsultarDetalleProductos("");
@@ -5682,10 +5696,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			disabled: !datos.encabezado_totales_manuales
 		});
 
-		$("#txtDocumento_Referencia").dxNumberBox(
-		{
-			disabled: !datos.documento_referencia
-		});
+		mostrar_documento_referencia(!datos.documento_referencia);
 
 		//Clase
 		if (datos.encabezado_maneja_clase) {
@@ -5709,38 +5720,26 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			txt_hgi_Documento_transaccion_ref = "0";
 		}
 
-
-		$("#txtDocumento_Cartera").dxCheckBox({ disabled: !datos.encabezado_captura_cartera });
+		mostrar_documento_cartera(!datos.encabezado_captura_cartera);
 		$("#txtDocumento_Cartera").dxCheckBox({ value: datos.encabezado_cartera_predeterminada });
 
-
-		$("#txtDocumento_Fecha").dxDateBox(
-		{
-			disabled: !datos.fecha_doc,
+		$("#txtDocumento_Fecha").dxDateBox({
 			min: datos.fecha_inicial_periodo,
 			max: datos.fecha_final_periodo,
 		}).dxValidator({
 			validationGroup: ValidarGestionDocumento,
 		});
 
-		$("#txtDocumento_Fecha_Vence").dxDateBox(
-		{
-			disabled: !datos.fecha_vence,
-			min: txt_hgi_Documento_fecha,
-		});
+		mostrar_documento_fecha(!datos.fecha_doc);
 
-		$("#txtDocumento_Plazo").dxNumberBox(
-		{
-			disabled: !datos.plazo_doc
-		});
+		$("#txtDocumento_Fecha_Vence").dxDateBox({ min: txt_hgi_Documento_fecha });
+		mostrar_documento_fecha_vence(!datos.fecha_vence);
 
-		$("#txtDocumento_Descuento").dxNumberBox(
-		{
-			disabled: !datos.descuento
-		});
+		mostrar_documento_plazo(!datos.plazo_doc);
+
+		mostrar_documento_descuento(!datos.descuento);
 
 		//Ubicación
-
 		if (datos.encabezado_maneja_sucursal) {
 			Desbloquear_Documento_Sucursal();
 		} else {
@@ -5840,30 +5839,17 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			Set_Documento_Pedido("0");
 		}
 
-		$("#txtDocumento_Fecha1").dxDateBox(
-		{
-			disabled: !datos.fechas_adicional
-		});
+	    mostrar_documento_fecha1(!datos.fechas_adicional);
 
-		$("#txtDocumento_Fecha2").dxDateBox(
-		{
-			disabled: !datos.fechas_adicional
-		});
+	    mostrar_documento_fecha2(!datos.fechas_adicional);
 
-		$("#txtDocumento_Fecha3").dxDateBox(
-		{
-			disabled: !datos.fechas_adicional
-		});
+	    mostrar_documento_fecha3(!datos.fechas_adicional);
 
-		$("#txtDocumento_Fecha4").dxDateBox(
-		{
-			disabled: !datos.fechas_adicional
-		});
-
+		mostrar_documento_fecha4(!datos.fechas_adicional);
 
 		//Referencia 1 Encabezado
-		$("#txtDocumento_Referencia1").dxTextBox({ disabled: !datos.encabezado_referencia1_maneja });
-		$("#lblDocumento_Referencia1_texto").text(datos.encabezado_referencia1_texto);
+		mostrar_documento_referencia1(!datos.encabezado_referencia1_maneja);
+		$("#txtDocumento_Referencia1").dxTextBox({ label: datos.encabezado_referencia1_texto });
 
 		if (datos.encabezado_referencia1_alfa == false) {
 
@@ -8534,10 +8520,10 @@ var datos_totales_manuales = [
 { Codigo: 2, Descripcion: 'NB', },
 ];
 
-
 /**
  * Funciones para configurar listas en la vista Documentos
  */
+// GENERAL
 // Lista Transacciones
 function Set_Documento_Transaccion(IntTransaccion) {
 	$('#Documento_Transaccion').dxLookup({ value: IntTransaccion });
@@ -8548,10 +8534,10 @@ function Actualiza_TabIndex_Documento_Transaccion(index) {
 
 // Lista Terceros
 function Desbloquear_Documento_Tercero() {
-	$('#Documento_Tercero').dxLookup({ disabled: false });
+    $('#Documento_Tercero').dxLookup({ disabled: false, visible: true });
 }
 function Bloquear_Documento_Tercero() {
-	$('#Documento_Tercero').dxLookup({ disabled: true });
+    $('#Documento_Tercero').dxLookup({ disabled: true, visible: false });
 }
 function Actualiza_TabIndex_Documento_Tercero(index) {
 	$("#Documento_Tercero").dxLookup({ tabIndex: index });
@@ -8562,10 +8548,10 @@ function Set_Documento_Tercero(Tercero) {
 
 // Lista Vendedores
 function Desbloquear_Documento_Vendedor() {
-	$("#Documento_Vendedor").dxLookup({ disabled: false });
+    $("#Documento_Vendedor").dxLookup({ disabled: false, visible: true });
 }
 function Bloquear_Documento_Vendedor() {
-	$("#Documento_Vendedor").dxLookup({ disabled: true });
+    $("#Documento_Vendedor").dxLookup({ disabled: true, visible: false });
 }
 function Actualiza_TabIndex_Documento_Vendedor(index) {
 	$("#Documento_Vendedor").dxLookup({ tabIndex: index });
@@ -8576,10 +8562,10 @@ function Set_Documento_Vendedor(Vendedor) {
 
 // Lista Bodegas
 function Desbloquear_Documento_Bodega() {
-	$("#Documento_Bodega").dxLookup({ disabled: false });
+    $("#Documento_Bodega").dxLookup({ disabled: false, visible: true });
 }
 function Bloquear_Documento_Bodega() {
-	$("#Documento_Bodega").dxLookup({ disabled: true });
+    $("#Documento_Bodega").dxLookup({ disabled: true, visible: false });
 }
 function Actualiza_TabIndex_Documento_Bodega(index) {
 	$("#Documento_Bodega").dxLookup({ tabIndex: index });
@@ -8590,10 +8576,10 @@ function Set_Documento_Bodega(Bodega) {
 
 // Lista BodegasD
 function Desbloquear_Documento_Bodega_D() {
-	$("#Documento_Bodega_D").dxLookup({ disabled: false });
+    $("#Documento_Bodega_D").dxLookup({ disabled: false, visible: true });
 }
 function Bloquear_Documento_Bodega_D() {
-	$("#Documento_Bodega_D").dxLookup({ disabled: true });
+    $("#Documento_Bodega_D").dxLookup({ disabled: true, visible: false });
 }
 function Actualiza_TabIndex_Documento_Bodega_D(index) {
 	$("#Documento_Bodega_D").dxLookup({ tabIndex: index });
@@ -8602,12 +8588,22 @@ function Set_Documento_Bodega_D(BodegaD) {
 	$("#Documento_Bodega_D").dxLookup({ value: BodegaD });
 }
 
+// Documento de referencia
+function mostrar_documento_referencia(habilitar_doc_referencia) {
+    $("#txtDocumento_Referencia").dxNumberBox({ disabled: habilitar_doc_referencia, visible: !habilitar_doc_referencia });
+}
+
+// Fecha de vencimiento
+function mostrar_documento_fecha_vence(mostrar_fecha_vence) {
+    $("#txtDocumento_Fecha_Vence").dxDateBox({ disabled: mostrar_fecha_vence, visible: !mostrar_fecha_vence });
+}
+
 // Lista Transacciones Referencia
 function Desbloquear_Documento_transaccion_ref() {
-	$("#Documento_transaccion_ref").dxLookup({ disabled: false });
+    $("#Documento_transaccion_ref").dxLookup({ disabled: false, visible: true });
 }
 function Bloquear_Documento_transaccion_ref() {
-	$("#Documento_transaccion_ref").dxLookup({ disabled: true });
+    $("#Documento_transaccion_ref").dxLookup({ disabled: true, visible: false });
 }
 function Actualiza_TabIndex_Documento_transaccion_ref(index) {
 	$("#Documento_transaccion_ref").dxLookup({ tabIndex: index });
@@ -8616,12 +8612,17 @@ function Set_Documento_transaccion_ref(transaccion_ref) {
 	$("#Documento_transaccion_ref").dxLookup({ value: transaccion_ref });
 }
 
+// Descuento
+function mostrar_documento_descuento(mostrar_descuento) {
+    $("#txtDocumento_Descuento").dxNumberBox({ disabled: mostrar_descuento, visible: !mostrar_descuento });
+}
+
 // Lista Clases
 function Desbloquear_Documento_CboDocumentoClase() {
-	$("#Documento_CboDocumentoClase").dxLookup({ disabled: false });
+    $("#Documento_CboDocumentoClase").dxLookup({ disabled: false, visible: true });
 }
 function Bloquear_Documento_CboDocumentoClase() {
-	$("#Documento_CboDocumentoClase").dxLookup({ disabled: true });
+    $("#Documento_CboDocumentoClase").dxLookup({ disabled: true, visible: false });
 }
 function Actualiza_TabIndex_Documento_CboDocumentoClase(index) {
 	$("#Documento_CboDocumentoClase").dxLookup({ tabIndex: index });
@@ -8630,12 +8631,17 @@ function Set_Documento_CboDocumentoClase(clase) {
 	$("#Documento_CboDocumentoClase").dxLookup({ value: clase });
 }
 
+// Fecha
+function mostrar_documento_fecha(habilitar_fecha_doc) {
+    $("#txtDocumento_Fecha").dxDateBox({ disabled: habilitar_fecha_doc, visible: !habilitar_fecha_doc, });
+}
+
 // Lista Formas de pago
 function Desbloquear_Documento_FormasPagoDIAN() {
-	$("#Documento_FormasPagoDIAN").dxLookup({ disabled: false });
+    $("#Documento_FormasPagoDIAN").dxLookup({ disabled: false, visible: true });
 }
 function Bloquear_Documento_FormasPagoDIAN() {
-	$("#Documento_FormasPagoDIAN").dxLookup({ disabled: true });
+    $("#Documento_FormasPagoDIAN").dxLookup({ disabled: true, visible: false });
 }
 function Actualiza_TabIndex_Documento_FormasPagoDIAN(index) {
 	$("#Documento_FormasPagoDIAN").dxLookup({ tabIndex: index });
@@ -8644,12 +8650,23 @@ function Set_Documento_FormasPagoDIAN(FormaPagoDIAN) {
 	$("#Documento_FormasPagoDIAN").dxLookup({ value: FormaPagoDIAN });
 }
 
+// Plazo
+function mostrar_documento_plazo( mostrar_plazo ) {
+    $("#txtDocumento_Plazo").dxNumberBox({ disabled: mostrar_plazo, visible: !mostrar_plazo });
+}
+
+// Cartera
+function mostrar_documento_cartera(mostrar_cartera) {
+    $("#txtDocumento_Cartera").dxCheckBox({ disabled: mostrar_cartera, visible: !mostrar_cartera });
+}
+
+// UBICACIÓN
 // Lista Sucursales
 function Desbloquear_Documento_Sucursal() {
-	$("#Documento_Sucursal").dxLookup({ disabled: false });
+    $("#Documento_Sucursal").dxLookup({ disabled: false, visible: true });
 }
 function Bloquear_Documento_Sucursal() {
-	$("#Documento_Sucursal").dxLookup({ disabled: true });
+    $("#Documento_Sucursal").dxLookup({ disabled: true, visible: false });
 }
 function Actualiza_TabIndex_Documento_Sucursal(index) {
 	$("#Documento_Sucursal").dxLookup({ tabIndex: index });
@@ -8660,10 +8677,10 @@ function Set_Documento_Sucursal(Sucursal) {
 
 // Lista Centros de Costo
 function Desbloquear_Documento_Ccosto() {
-	$("#Documento_Ccosto").dxLookup({ disabled: false });
+    $("#Documento_Ccosto").dxLookup({ disabled: false, visible: true });
 }
 function Bloquear_Documento_Ccosto() {
-	$("#Documento_Ccosto").dxLookup({ disabled: true });
+    $("#Documento_Ccosto").dxLookup({ disabled: true, visible: false });
 }
 function Actualiza_TabIndex_Documento_Ccosto(index) {
 	$("#Documento_Ccosto").dxLookup({ tabIndex: index });
@@ -8674,10 +8691,10 @@ function Set_Documento_Ccosto(Ccosto) {
 
 // Lista Subcentros de Costo
 function Desbloquear_Documento_SubCcosto() {
-	$("#Documento_SubCcosto").dxLookup({ disabled: false });
+    $("#Documento_SubCcosto").dxLookup({ disabled: false, visible: true });
 }
 function Bloquear_Documento_SubCcosto() {
-	$("#Documento_SubCcosto").dxLookup({ disabled: true });
+    $("#Documento_SubCcosto").dxLookup({ disabled: true, visible: false });
 }
 function Actualiza_TabIndex_Documento_SubCcosto(index) {
 	$("#Documento_SubCcosto").dxLookup({ tabIndex: index });
@@ -8688,10 +8705,10 @@ function Set_Documento_SubCcosto(SubCcosto) {
 
 // Lista Monedas
 function Desbloquear_Documento_Moneda() {
-	$("#Documento_Moneda").dxLookup({ disabled: false });
+    $("#Documento_Moneda").dxLookup({ disabled: false, visible: true });
 }
 function Bloquear_Documento_Moneda() {
-	$("#Documento_Moneda").dxLookup({ disabled: true });
+    $("#Documento_Moneda").dxLookup({ disabled: true, visible: false });
 }
 function Actualiza_TabIndex_Documento_Moneda(index) {
 	$("#Documento_Moneda").dxLookup({ tabIndex: index });
@@ -8702,10 +8719,10 @@ function Set_Documento_Moneda(Moneda) {
 
 // Lista Notas DIAN
 function Desbloquear_Documento_NotasDIAN() {
-	$("#Documento_NotasDIAN").dxLookup({ disabled: false });
+    $("#Documento_NotasDIAN").dxLookup({ disabled: false, visible: true });
 }
 function Bloquear_Documento_NotasDIAN() {
-	$("#Documento_NotasDIAN").dxLookup({ disabled: true });
+    $("#Documento_NotasDIAN").dxLookup({ disabled: true, visible: false });
 }
 function Actualiza_TabIndex_Documento_NotasDIAN(index) {
 	$("#Documento_NotasDIAN").dxLookup({ tabIndex: index });
@@ -8717,12 +8734,17 @@ function Actualiza_Maestro_Documento_NotasDIAN(listaNotasDIAN) {
 	$("#Documento_NotasDIAN").dxLookup({ dataSource: listaNotasDIAN });
 }
 
+// Referencia 1
+function mostrar_documento_referencia1(mostrar_referencia_1) {
+    $("#txtDocumento_Referencia1").dxTextBox({ disabled: mostrar_referencia_1, visible: !mostrar_referencia_1 });
+}
+
 // Lista Pedidos
 function Desbloquear_Documento_Pedido() {
-	$("#Documento_Pedido").dxLookup({ disabled: false });
+    $("#Documento_Pedido").dxLookup({ disabled: false, visible: true });
 }
 function Bloquear_Documento_Pedido() {
-	$("#Documento_Pedido").dxLookup({ disabled: true });
+    $("#Documento_Pedido").dxLookup({ disabled: true, visible: false });
 }
 function Actualiza_TabIndex_Documento_Pedido(index) {
 	$("#Documento_Pedido").dxLookup({ tabIndex: index });
@@ -8736,10 +8758,10 @@ function Actualiza_Maestro_Documento_Pedido(listaPedidos) {
 
 // Lista Conceptos documento adicional
 function Desbloquear_Documento_Cpto_Doc_Adicional() {
-	$("#Documento_Cpto_Doc_Adicional").dxLookup({ disabled: false });
+    $("#Documento_Cpto_Doc_Adicional").dxLookup({ disabled: false, visible: true });
 }
 function Bloquear_Documento_Cpto_Doc_Adicional() {
-	$("#Documento_Cpto_Doc_Adicional").dxLookup({ disabled: true });
+    $("#Documento_Cpto_Doc_Adicional").dxLookup({ disabled: true, visible: false });
 }
 function Actualiza_TabIndex_Documento_Cpto_Doc_Adicional(index) {
 	$("#Documento_Cpto_Doc_Adicional").dxLookup({ tabIndex: index });
@@ -8750,6 +8772,26 @@ function Set_Documento_Cpto_Doc_Adicional(ConceptoDocAdicional) {
 //function Actualiza_Maestro_Documento_Cpto_Doc_Adicional(listaConceptos) {
 //    $("#Documento_Cpto_Doc_Adicional").dxLookup({ dataSource: listaConceptos });
 //}
+
+// Fecha 1
+function mostrar_documento_fecha1(mostrar_fecha1){
+    $("#txtDocumento_Fecha1").dxDateBox({ disabled: mostrar_fecha1, visible: !mostrar_fecha1 });
+}
+
+// Fecha 2
+function mostrar_documento_fecha2(mostrar_fecha2) {
+    $("#txtDocumento_Fecha2").dxDateBox({ disabled: mostrar_fecha2, visible: !mostrar_fecha2 });
+}
+
+// Fecha 3
+function mostrar_documento_fecha3(mostrar_fecha3) {
+    $("#txtDocumento_Fecha3").dxDateBox({ disabled: mostrar_fecha3, visible: !mostrar_fecha3 });
+}
+
+// Fecha 4
+function mostrar_documento_fecha4(mostrar_fecha4) {
+    $("#txtDocumento_Fecha4").dxDateBox({ disabled: mostrar_fecha4, visible: !mostrar_fecha4 });
+}
 
 /**
  * Modal Cargar Pedidos
