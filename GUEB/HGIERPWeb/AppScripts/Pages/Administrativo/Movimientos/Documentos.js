@@ -2856,6 +2856,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				    allowFiltering: false,
 				    allowSorting: false,
 				    disabled: !data.habilitar_documento,
+				    cssClass: "remover_padding centrarTextoVerticalmente",
 				    visible: configuracion_transaccion_documento.det_mostrar_sucursal,
 				    cellTemplate: function (container, options) {
 					    if (configuracion_transaccion_documento.det_mostrar_sucursal) {
@@ -2915,6 +2916,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				    allowSorting: false,
 				    disabled: !data.habilitar_documento,
 				    visible: configuracion_transaccion_documento.det_mostrar_ccosto,
+				    cssClass: "remover_padding centrarTextoVerticalmente",
 				    cellTemplate: function (container, options) {
 					    if (configuracion_transaccion_documento.det_mostrar_ccosto) {
 						    Documento_Indice++;
@@ -2975,6 +2977,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				    allowSorting: false,
 				    disabled: !data.habilitar_documento,
 				    visible: configuracion_transaccion_documento.det_mostrar_subccosto,
+				    cssClass: "remover_padding centrarTextoVerticalmente",
 				    cellTemplate: function (container, options) {
 					    if (configuracion_transaccion_documento.det_mostrar_subccosto) {
 						    Documento_Indice++;
