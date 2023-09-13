@@ -4337,23 +4337,22 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 
 		txt_hgi_Documento_idSeguridad = data.IdSeguridad;
-		Bloquear_Documento_Tercero();
-		$("#txt_filtro_Documento_Tercero").attr("readOnly", "true");
+		//Bloquear_Documento_Tercero();
+		$('#Documento_Tercero').dxLookup({ disabled: true });
 		Set_Documento_Tercero(data.StrTercero);
 
 
 		$("#txtDocumento_Referencia").dxNumberBox({ value: data.IntDocRef });
 		if (configuracion_transaccion_documento.documento_referencia) {
-		    mostrar_documento_referencia(!data.habilitar_documento);
+		    $("#txtDocumento_Referencia").dxNumberBox({ disabled: !data.habilitar_documento });
 		}
 
 		$("#txtDocumento_Fecha").dxDateBox({
 		    type: "date",
 		    displayFormat: "yyyy-MM-dd",
 		    value: new Date(data.DatFecha).toDateString(),
+		    disabled: !data.habilitar_documento
 		});
-
-		mostrar_documento_fecha(!data.habilitar_documento);
 
 		Set_Documento_transaccion_ref(data.IntTranAux);
 		$('#txt_filtro_Documento_transaccion_ref').val(data.IntTranAux);
@@ -4363,14 +4362,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			type: "date",
 			displayFormat: "yyyy-MM-dd",
 			value: data.DatVencimiento,
+			disabled: !data.habilitar_documento
 		});
-		mostrar_documento_fecha_vence(!data.habilitar_documento);
 
-		$("#txtDocumento_Plazo").dxNumberBox({ value: (data.StrPlazo == null) ? "0" : data.StrPlazo});
-		mostrar_documento_plazo(!data.habilitar_documento);
+		$("#txtDocumento_Plazo").dxNumberBox({ value: (data.StrPlazo == null) ? "0" : data.StrPlazo, disabled: !data.habilitar_documento });
 
-		$("#txtDocumento_Descuento").dxNumberBox({ value: data.IntPorDescuento });
-		mostrar_documento_descuento(!data.habilitar_documento);
+		$("#txtDocumento_Descuento").dxNumberBox({ value: data.IntPorDescuento, disabled: !data.habilitar_documento });
 
 		$("#lbl_documento_estado_Dian").text(data.facturae.descripcion_estado);
 
@@ -4432,29 +4429,29 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			type: "date",
 			displayFormat: "yyyy-MM-dd",
 			value: (data.DatFecha1 == "1900-01-01T00:00:00") ? "" : data.DatFecha1,
+			disabled: !data.habilitar_documento
 		});
-		mostrar_documento_fecha1(!data.habilitar_documento);
 
 		$("#txtDocumento_Fecha2").dxDateBox({
 			type: "date",
 			displayFormat: "yyyy-MM-dd",
 			value: (data.DatFecha2 == "1900-01-01T00:00:00") ? "" : data.DatFecha2,
+			disabled: !data.habilitar_documento
 		});
-		mostrar_documento_fecha2(!data.habilitar_documento);
 
 		$("#txtDocumento_Fecha3").dxDateBox({
 			type: "date",
 			displayFormat: "yyyy-MM-dd",
 			value: (data.DatFecha3 == "1900-01-01T00:00:00") ? "" : data.DatFecha3,
+			disabled: !data.habilitar_documento
 		});
-		mostrar_documento_fecha3(!data.habilitar_documento);
 
 		$("#txtDocumento_Fecha4").dxDateBox({
 			type: "date",
 			displayFormat: "yyyy-MM-dd",
 			value: (data.DatFecha4 == "1900-01-01T00:00:00") ? "" : data.DatFecha4,
+			disabled: !data.habilitar_documento
 		});
-		mostrar_documento_fecha4(!data.habilitar_documento);
 
 		//**********************Totales
 		$("#txtDocumento_Observaciones").dxTextArea({ value: data.StrObservaciones });
@@ -4620,19 +4617,22 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		//Bloquear todos los combo tabla si el documento esta deshabilitado
 		if (!data.habilitar_documento) {
-			Bloquear_Documento_transaccion_ref();
-			Bloquear_Documento_NotasDIAN();
-			Bloquear_Documento_Cpto_Doc_Adicional();
 			Bloquear_Documento_Vendedor();
 			Bloquear_Documento_Bodega();
 			Bloquear_Documento_Bodega_D();
+			$("#txtDocumento_Cartera").dxCheckBox({ disabled: true });
 			Bloquear_Documento_Pedido();
+			Bloquear_Documento_transaccion_ref();
+			$("#txtDocumento_Referencia").dxNumberBox({ disabled: true });
 			Bloquear_Documento_CboDocumentoClase();
+			$("#Documento_FormasPagoDIAN").dxLookup({ disabled: true });
 			Bloquear_Documento_Sucursal();
 			Bloquear_Documento_Ccosto();
 			Bloquear_Documento_SubCcosto();
-			mostrar_documento_referencia(true);
-			mostrar_documento_referencia1(true);
+			Bloquear_Documento_NotasDIAN();
+			$("#txtDocumento_Referencia1").dxTextBox({ disabled: true });
+            $("#Documento_Moneda").dxLookup({ disabled: true });
+			Bloquear_Documento_Cpto_Doc_Adicional();
 
 			setTimeout(function (e) {
 				Bloquear_Documento_transaccion_ref();
@@ -4646,8 +4646,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				Bloquear_Documento_Sucursal();
 				Bloquear_Documento_Ccosto();
 				Bloquear_Documento_SubCcosto();
-				mostrar_documento_referencia(true);
-				mostrar_documento_referencia1(true);
+				$("#txtDocumento_Referencia").dxNumberBox({ disabled: true });
+				$("#txtDocumento_Referencia1").dxTextBox({ disabled: true });
 			}, 1000);
 
 		} else {
