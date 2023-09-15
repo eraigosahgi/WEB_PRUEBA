@@ -31,7 +31,7 @@ namespace HGIDataMigraciones
 				string sql = Version2023110.GetScript_2023111();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					EjcutarMigracion(empresa_identificacion, sql, "2023111", conexion_sql);
+					EjcutarMigracion(empresa_identificacion, sql, "2023111", conexion_sql, Version);
 				}
 			}
 
@@ -41,7 +41,7 @@ namespace HGIDataMigraciones
 				string sql = Version2023110.GetScript_2023112();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					EjcutarMigracion(empresa_identificacion, sql, "2023112", conexion_sql);
+					EjcutarMigracion(empresa_identificacion, sql, "2023112", conexion_sql, Version);
 				}
 			}
 
@@ -51,7 +51,7 @@ namespace HGIDataMigraciones
 				string sql = Version2023110.GetScript_2023116();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					EjcutarMigracion(empresa_identificacion, sql, "2023116", conexion_sql);
+					EjcutarMigracion(empresa_identificacion, sql, "2023116", conexion_sql, Version);
 				}
 			}
 
@@ -61,7 +61,7 @@ namespace HGIDataMigraciones
 				string sql = Version2023110.GetScript_2023117();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					EjcutarMigracion(empresa_identificacion, sql, "2023117", conexion_sql);
+					EjcutarMigracion(empresa_identificacion, sql, "2023117", conexion_sql, Version);
 				}
 			}
 
@@ -71,7 +71,7 @@ namespace HGIDataMigraciones
 				string sql = Version2023210.GetScript_2023210();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					EjcutarMigracion(empresa_identificacion, sql, "2023210", conexion_sql);
+					EjcutarMigracion(empresa_identificacion, sql, "2023210", conexion_sql, Version);
 				}
 			}
 
@@ -81,7 +81,7 @@ namespace HGIDataMigraciones
 				string sql = Version2023210.GetScript_2023211();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					EjcutarMigracion(empresa_identificacion, sql, "2023211", conexion_sql);
+					EjcutarMigracion(empresa_identificacion, sql, "2023211", conexion_sql, Version);
 				}
 			}
 
@@ -91,7 +91,7 @@ namespace HGIDataMigraciones
 				string sql = Version2023210.GetScript_2023213();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					EjcutarMigracion(empresa_identificacion, sql, "2023213", conexion_sql);
+					EjcutarMigracion(empresa_identificacion, sql, "2023213", conexion_sql, Version);
 				}
 			}
 
@@ -101,7 +101,7 @@ namespace HGIDataMigraciones
 				string sql = Version2023210.GetScript_2023214();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					EjcutarMigracion(empresa_identificacion, sql, "2023214", conexion_sql);
+					EjcutarMigracion(empresa_identificacion, sql, "2023214", conexion_sql, Version);
 				}
 			}
 
@@ -111,14 +111,14 @@ namespace HGIDataMigraciones
 				string sql = Version2023210.GetScript_2023215();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					EjcutarMigracion(empresa_identificacion, sql, "2023215", conexion_sql);
+					EjcutarMigracion(empresa_identificacion, sql, "2023215", conexion_sql, Version);
 				}
 			}
 
 			//Versión 2023.2 Rev6(2023216)
 			if (Version < 2023216)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "2023216", conexion_sql);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "2023216", conexion_sql, Version);
 			}
 
 			//Versión 2023.2 Rev7(2023217)
@@ -127,20 +127,20 @@ namespace HGIDataMigraciones
 				string sql = Version2023210.GetScript_2023217();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					EjcutarMigracion(empresa_identificacion, sql, "2023217", conexion_sql);
+					EjcutarMigracion(empresa_identificacion, sql, "2023217", conexion_sql, Version);
 				}
 			}
 
 			//Versión 2023.2 Rev8(2023218)
 			if (Version < 2023218)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "2023218", conexion_sql);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "2023218", conexion_sql, Version);
 			}
 
 			//Versión 2023.2 Rev9(2023219)
 			if (Version < 2023219)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "2023219", conexion_sql);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "2023219", conexion_sql, Version);
 			}
 
 			//Versión 2023.2 Rev10(20232110)
@@ -149,14 +149,14 @@ namespace HGIDataMigraciones
 				string sql = Version2023210.GetScript_20232110();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					EjcutarMigracion(empresa_identificacion, sql, "20232110", conexion_sql);
+					EjcutarMigracion(empresa_identificacion, sql, "20232110", conexion_sql, Version);
 				}
 			}
 
 			//Versión 2023.2 RTM(20232200)
 			if (Version < 20232200)
 			{
-				EjcutarMigracion(empresa_identificacion, string.Empty, "20232200", conexion_sql);
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20232200", conexion_sql, Version);
 			}
 
 			//Versión 2023.3 (2023310)
@@ -165,7 +165,7 @@ namespace HGIDataMigraciones
 				string sql = Version2023310.GetScript_20233100();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					EjcutarMigracion(empresa_identificacion, sql, "20233100", conexion_sql);
+					EjcutarMigracion(empresa_identificacion, sql, "20233100", conexion_sql, Version);
 				}
 			}
 
@@ -175,8 +175,14 @@ namespace HGIDataMigraciones
 				string sql = Version2023310.GetScript_20233101();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					EjcutarMigracion(empresa_identificacion, sql, "20233101", conexion_sql);
+					EjcutarMigracion(empresa_identificacion, sql, "20233101", conexion_sql, Version);
 				}
+			}
+
+			//Versión 2023.3 Rev2 (20233102)
+			if (Version < 20233102)
+			{
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20233102", conexion_sql, Version);
 			}
 		}
 
@@ -185,15 +191,20 @@ namespace HGIDataMigraciones
 		/// </summary>
 		/// <param name="sql">SQL</param>
 		/// <returns>true o false</returns>
-		public static bool EjcutarMigracion(string empresa_identificacion, string sql, string version, string conexion_sql)
+		public static bool EjcutarMigracion(string empresa_identificacion, string sql, string version, string conexion_sql, int version_actual)
 		{
 			try
 			{
+				int estado_bd = 3;
+
+				if (version_actual <= 2023117)
+					estado_bd = 1;
+
 				string update_version = Environment.NewLine + @"
 					/*Se Inahiblitan todos los trigger de la tabla*/
 					ALTER TABLE TblRegistro DISABLE TRIGGER ALL;
 
-					UPDATE TblRegistro SET IntEstado = 3, IntVersionBd ='" + version + "', StrNit ='" + empresa_identificacion + @"'
+					UPDATE TblRegistro SET IntEstado =" + estado_bd + ", IntVersionBd ='" + version + "', StrNit ='" + empresa_identificacion + @"'
 						
 					/*Se habilitan todos los trigger de la tabla*/
 					ALTER TABLE TblRegistro ENABLE TRIGGER ALL";
