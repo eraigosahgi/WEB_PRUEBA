@@ -507,13 +507,17 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 
 		AlmacenCambiosMoneda = new DevExpress.data.ArrayStore({
 			key: "DatFecha",
-			data: data
+			data: data,
+			onPush: function (changes) {
+			    $("#gridMonedaCambio").dxDataGrid("instance").refresh();
+			},
 		});
 
 		$("#gridMonedaCambio").dxDataGrid({
 			dataSource: {
 				store: AlmacenCambiosMoneda,
-				reshapeOnPush: true
+				reshapeOnPush: true,
+				pushAggregationTimeout: 100,
 			},
 			rowAlternationEnabled: true,
 			showRowLines: true,
@@ -521,9 +525,15 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 			showBorders: true,
 			focusedRowEnabled: true,
 			keyExpr: "DatCambioMoneda",
-
-			scrolling: {
-				mode: "virtual"
+			paging: {
+			    pageSize: 10,
+			},
+			pager: {
+			    visible: true,
+			    allowedPageSizes: [5, 10, 'all'],
+			    showPageSizeSelector: true,
+			    showInfo: true,
+			    showNavigationButtons: true,
 			},
 			onContentReady: function (e) {
 
@@ -734,6 +744,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 
 			}]
 		});
+
 		$("#gridMonedaCambio").dxDataGrid("instance").refresh();
 
 	};
