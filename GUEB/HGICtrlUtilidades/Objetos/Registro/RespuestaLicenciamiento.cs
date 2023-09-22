@@ -160,6 +160,7 @@ namespace HGICtrlUtilidades
 		public string TerceroDireccion { get; set; }
 		public string TerceroTelefono { get; set; }
 		public short TerceroTipoPersona { get; set; }
+		public int NumeroDocumento { get; set; }
 		public string IP { get; set; }
 		/// <summary>
 		/// Información del servidor
