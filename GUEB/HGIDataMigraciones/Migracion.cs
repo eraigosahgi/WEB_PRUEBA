@@ -16,12 +16,10 @@ namespace HGIDataMigraciones
 		/// Valida la version actual del cliente y hace las validaciones de los script para dejar al cliente en la ultima version
 		/// </summary>
 		/// <param name="authentication">ModeloAutenticacion</param>
-		public static void ValidarCambios(string empresa_identificacion, string bd_servidor, string bd_nombre, string bd_usuario, string bd_clave, int app_codigo, int app_edicion_codigo, string app_usuario)
+		public static void ValidarCambios(string empresa_identificacion, string bd_servidor, string bd_nombre, string bd_usuario, string bd_clave, int app_codigo, int app_edicion_codigo, string app_usuario, int modo_control_serial = 0)
 		{
-
 			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(bd_servidor, bd_nombre, 1, bd_usuario, bd_clave, 1, app_usuario);
 			string codigo_version = Cl_FuncionesBD.GetCampoTablaString("TblRegistro", "IntVersionBd", string.Empty, conexion_sql);
-
 
 			int Version = Convert.ToInt32(codigo_version);
 
@@ -184,6 +182,26 @@ namespace HGIDataMigraciones
 			{
 				EjcutarMigracion(empresa_identificacion, string.Empty, "20233102", conexion_sql, Version);
 			}
+
+			//Versión 2023.3 Rev3 (20233103)
+			if (Version < 20233103)
+			{
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20233103", conexion_sql, Version);
+			}
+
+			//PROCESO VALIDACIÓN PARA CREACIÓN DE PERMISOS
+			ObjAutenticacion auth = new ObjAutenticacion();
+			auth.empresa_identificacion = empresa_identificacion;
+			auth.bd_servidor = bd_servidor;
+			auth.bd_nombre = bd_nombre;
+			auth.bd_usuario = bd_usuario;
+			auth.bd_clave = bd_clave;
+			auth.app_codigo = app_codigo;
+			auth.app_edicion_codigo = app_edicion_codigo;
+			auth.app_usuario = app_usuario;
+			auth.modo_control_serial = modo_control_serial;
+
+			ProcesosGenerales.ValidarPermisos(auth);
 		}
 
 		/// <summary>
@@ -263,5 +281,17 @@ namespace HGIDataMigraciones
 			}
 		}
 
+		public class ObjAutenticacion
+		{
+			public string empresa_identificacion { get; set; }
+			public string bd_servidor { get; set; }
+			public string bd_nombre { get; set; }
+			public string bd_usuario { get; set; }
+			public string bd_clave { get; set; }
+			public int app_codigo { get; set; }
+			public int app_edicion_codigo { get; set; }
+			public string app_usuario { get; set; }
+			public int modo_control_serial { get; set; }
+		}
 	}
 }

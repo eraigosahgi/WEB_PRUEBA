@@ -58,6 +58,7 @@
   <ItemGroup>
     <Compile Include="Migracion.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Versiones\GestionPermisos.cs" />
     <Compile Include="Versiones\ProcesosGenerales.cs" />
     <Compile Include="Versiones\Version2023110.cs" />
     <Compile Include="Versiones\Version2023210.cs" />
