@@ -626,6 +626,19 @@ namespace HGICtrlUtilidades.Funciones
 			}
 		}
 
+		public static byte GetUsuarioCampoByte(string Pusuario, string PCampo, string conexion_sql = "")
+		{
+			string Strsql;
+			Strsql = "SELECT isnull(" + PCampo + ",0) FROM TblUsuarios where StrIdUsuario = '" + Pusuario + "'";
+			try
+			{
+				return Convert.ToByte(RetornaSql(Strsql, conexion_sql));
+			}
+			catch (Exception ex)
+			{
+				return 0;
+			}
+		}
 
 		#endregion
 
