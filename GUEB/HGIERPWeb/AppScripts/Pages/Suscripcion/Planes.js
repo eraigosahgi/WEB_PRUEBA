@@ -5,191 +5,175 @@ const meses_vigencia_plan = 12;
 * Definir variables
 */
 // Lista de planes con sus detalles
-let datosPlanActual;
-const planesSuscripcion = [
-    {
-    	idPlan: '1419',
-    	ordenPlan: 1,
-    	nombrePlan: 'PLAN 24',
-    	valorPlan: 6000,
-    	edicionCodigoPlan: -1,
-    	edicionPlan: 'Lite',
-    	numDocumentos: 24,
-    	usuariosPlan: {
-    		numUsuarios: 1,
-    		permiteAddUsuario: false,
-    		valorUsuarioAdd: -1,
-    		maxPermitido: 1,
-    	},
-    	modulosPlan: [
-            {
-            	maxPermitido: 2,
-            	permiteAddModulo: true,
-            	detallesModulo: [
-				{
-					AplicacionCodigo: '23',
-					valorModuloAdd: 4000,
-					AplicacionDescripcion: 'Administración',
-				},
-                {
-                	AplicacionCodigo: '25',
-                	valorModuloAdd: 4000,
-                	AplicacionDescripcion: 'Nómina',
-                },
-            	]
-            },
-    	]
-    },
-    {
-    	idPlan: '1415',
-    	ordenPlan: 2,
-    	nombrePlan: 'PLAN 100',
-    	valorPlan: 19750,
-    	edicionCodigoPlan: -1,
-    	edicionPlan: 'Lite',
-    	numDocumentos: 100,
-    	usuariosPlan: {
-    		numUsuarios: 1,
-    		permiteAddUsuario: true,
-    		valorUsuarioAdd: 15000,
-    		maxPermitido: -1,
-    	},
-    	modulosPlan: [
-            {
-            	maxPermitido: 2,
-            	permiteAddModulo: true,
-            	detallesModulo: [
-				 {
-				 	AplicacionCodigo: '23',
-				 	valorModuloAdd: 10000,
-				 	AplicacionDescripcion: 'Administración',
-				 },
-                {
-                	AplicacionCodigo: '25',
-                	valorModuloAdd: 10000,
-                	AplicacionDescripcion: 'Nómina',
-                },
-
-                {
-                	AplicacionCodigo: '24',
-                	valorModuloAdd: 35000,
-                	AplicacionDescripcion: 'Contabilidad',
-                },
-            	]
-            },
-    	]
-    },
-    {
-    	idPlan: '1408',
-    	ordenPlan: 3,
-    	nombrePlan: 'PLAN 500',
-    	valorPlan: 40000,
-    	edicionCodigoPlan: 1,
-    	edicionPlan: 'Lite',
-    	numDocumentos: 500,
-    	usuariosPlan: {
-    		numUsuarios: 2,
-    		permiteAddUsuario: true,
-    		valorUsuarioAdd: 15000,
-    		maxPermitido: -1,
-    	},
-    	modulosPlan: [
-            {
-            	maxPermitido: 2,
-            	permiteAddModulo: true,
-            	detallesModulo: [
-					 {
-					 	AplicacionCodigo: '23',
-					 	valorModuloAdd: 20000,
-					 	AplicacionDescripcion: 'Administración',
-					 },
-                    {
-                    	AplicacionCodigo: '25',
-                    	valorModuloAdd: 20000,
-                    	AplicacionDescripcion: 'Nómina',
-                    },
-                    {
-                    	AplicacionCodigo: '24',
-                    	valorModuloAdd: 35000,
-                    	AplicacionDescripcion: 'Contabilidad',
-                    },
-            	]
-            },
-    	]
-    },
-    {
-    	idPlan: '1409',
-    	ordenPlan: 4,
-    	nombrePlan: 'PLAN PLUS',
-    	valorPlan: 75000,
-		edicionCodigoPlan: 1,
-    	edicionPlan: 'Plus',
-    	numDocumentos: 1200,
-    	usuariosPlan: {
-    		numUsuarios: 2,
-    		permiteAddUsuario: true,
-    		valorUsuarioAdd: 25000,
-    		maxPermitido: -1,
-    	},
-    	modulosPlan: [
-            {
-            	maxPermitido: 2,
-            	permiteAddModulo: true,
-            	detallesModulo: [
-					{
-						AplicacionCodigo: '23',
-						valorModuloAdd: 30000,
-						AplicacionDescripcion: 'Administración',
-					},
-                    {
-                    	AplicacionCodigo: '25',
-                    	valorModuloAdd: 30000,
-                    	AplicacionDescripcion: 'Nómina',
-                    },
-                    {
-                    	AplicacionCodigo: '24',
-                    	valorModuloAdd: 45000,
-                    	AplicacionDescripcion: 'Contabilidad',
-                    },
-            	]
-            },
-    	]
-    },
-];
-
-//planesSuscripcion[0].modulosPlan[0].detallesModulo[0].AplicacionDescripcion
+//let datosPlanActual;
+//const planesSuscripcion = [
+//    {
+//    	idPlan: '1419',
+//    	ordenPlan: 1,
+//    	nombrePlan: 'PLAN 24',
+//    	valorPlan: 6000,
+//    	edicionCodigoPlan: -1,
+//    	edicionPlan: 'Lite',
+//    	numDocumentos: 24,
+//    	usuariosPlan: {
+//    		numUsuarios: 1,
+//    		permiteAddUsuario: false,
+//    		valorUsuarioAdd: -1,
+//    		maxPermitido: 1,
+//    	},
+//    	modulosPlan: [
+//            {
+//            	maxPermitido: 2,
+//            	permiteAddModulo: true,
+//            	detallesModulo: [
+//				    {
+//					    AplicacionCodigo: '23',
+//					    valorModuloAdd: 4000,
+//					    AplicacionDescripcion: 'Administración',
+//				    },
+//                    {
+//                	    AplicacionCodigo: '25',
+//                	    valorModuloAdd: 4000,
+//                	    AplicacionDescripcion: 'Nómina',
+//                    },
+//            	]
+//            },
+//    	]
+//    },
+//    {
+//    	idPlan: '1415',
+//    	ordenPlan: 2,
+//    	nombrePlan: 'PLAN 100',
+//    	valorPlan: 19750,
+//    	edicionCodigoPlan: -1,
+//    	edicionPlan: 'Lite',
+//    	numDocumentos: 100,
+//    	usuariosPlan: {
+//    		numUsuarios: 1,
+//    		permiteAddUsuario: true,
+//    		valorUsuarioAdd: 15000,
+//    		maxPermitido: -1,
+//    	},
+//    	modulosPlan: [
+//            {
+//            	maxPermitido: 2,
+//            	permiteAddModulo: true,
+//            	detallesModulo: [
+//				 {
+//				 	AplicacionCodigo: '23',
+//				 	valorModuloAdd: 10000,
+//				 	AplicacionDescripcion: 'Administración',
+//				 },
+//                {
+//                	AplicacionCodigo: '25',
+//                	valorModuloAdd: 10000,
+//                	AplicacionDescripcion: 'Nómina',
+//                },
+//                {
+//                	AplicacionCodigo: '24',
+//                	valorModuloAdd: 35000,
+//                	AplicacionDescripcion: 'Contabilidad',
+//                },
+//            	]
+//            },
+//    	]
+//    },
+//    {
+//    	idPlan: '1408',
+//    	ordenPlan: 3,
+//    	nombrePlan: 'PLAN 500',
+//    	valorPlan: 40000,
+//    	edicionCodigoPlan: 1,
+//    	edicionPlan: 'Lite',
+//    	numDocumentos: 500,
+//    	usuariosPlan: {
+//    		numUsuarios: 2,
+//    		permiteAddUsuario: true,
+//    		valorUsuarioAdd: 15000,
+//    		maxPermitido: -1,
+//    	},
+//    	modulosPlan: [
+//            {
+//            	maxPermitido: 2,
+//            	permiteAddModulo: true,
+//            	detallesModulo: [
+//					 {
+//					 	AplicacionCodigo: '23',
+//					 	valorModuloAdd: 20000,
+//					 	AplicacionDescripcion: 'Administración',
+//					 },
+//                    {
+//                    	AplicacionCodigo: '25',
+//                    	valorModuloAdd: 20000,
+//                    	AplicacionDescripcion: 'Nómina',
+//                    },
+//                    {
+//                    	AplicacionCodigo: '24',
+//                    	valorModuloAdd: 35000,
+//                    	AplicacionDescripcion: 'Contabilidad',
+//                    },
+//            	]
+//            },
+//    	]
+//    },
+//    {
+//    	idPlan: '1409',
+//    	ordenPlan: 4,
+//    	nombrePlan: 'PLAN PLUS',
+//    	valorPlan: 75000,
+//		edicionCodigoPlan: 1,
+//    	edicionPlan: 'Plus',
+//    	numDocumentos: 1200,
+//    	usuariosPlan: {
+//    		numUsuarios: 2,
+//    		permiteAddUsuario: true,
+//    		valorUsuarioAdd: 25000,
+//    		maxPermitido: -1,
+//    	},
+//    	modulosPlan: [
+//            {
+//            	maxPermitido: 2,
+//            	permiteAddModulo: true,
+//            	detallesModulo: [
+//					{
+//						AplicacionCodigo: '23',
+//						valorModuloAdd: 30000,
+//						AplicacionDescripcion: 'Administración',
+//					},
+//                    {
+//                    	AplicacionCodigo: '25',
+//                    	valorModuloAdd: 30000,
+//                    	AplicacionDescripcion: 'Nómina',
+//                    },
+//                    {
+//                    	AplicacionCodigo: '24',
+//                    	valorModuloAdd: 45000,
+//                    	AplicacionDescripcion: 'Contabilidad',
+//                    },
+//            	]
+//            },
+//    	]
+//    },
+//];
 
 // Lista paquetes de documentos para recargas
-const paquetesDocumento = [
-    {
-        ID: 0,
-        cantidad: 40,
-        valor: 20000,
-    },
-    {
-        ID: 1,
-        cantidad: 120,
-        valor: 50000,
-    },
-    {
-        ID: 2,
-        cantidad: 250,
-        valor: 100000,
-    },
-];
-
-// Tipo de procesos que se pueden hacer con los planes
-const tiposProcesoSuscripcion = [
-    {
-    	idProceso: '0',
-    	nombreProceso: 'Renovar plan',
-    },
-    {
-    	idProceso: '1',
-    	nombreProceso: 'Cambiar plan',
-    }
-];
-
+//const paquetesDocumento = [
+//    {
+//        ID: 0,
+//        cantidad: 40,
+//        valor: 20000,
+//    },
+//    {
+//        ID: 1,
+//        cantidad: 120,
+//        valor: 50000,
+//    },
+//    {
+//        ID: 2,
+//        cantidad: 250,
+//        valor: 100000,
+//    },
+//];
 
 
 //app.controller('PlanesController', function PlanesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvUsuarios, SrvCalendario, SrvCalendarioNom) {

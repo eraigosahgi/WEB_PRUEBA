@@ -13,6 +13,7 @@ DevExpress.config({ thousandsSeparator: ',' });
 DevExpress.localization.locale('es');
 
 var dataSourceAyuda = [];
+let planesSuscripcion = [];
 
 UsuariosConectados_Storage = [];
 
@@ -20,10 +21,7 @@ var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "A
 const opcionesFormatoFecha = { year: 'numeric', month: 'long', day: 'numeric' };
 //Controlador principal del route
 app.controller("indexController", function ($http, $scope, $compile, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales, SrvEmpresas) {
-
-    // Dominio servicios de pago
-    const hostApiPago = "https://portal.hgidocs.co/";
-
+    
     const TabsMenu = $('#TabsMenu').dxTabPanel({
         itemTitleTemplate: titleTemplate,
         itemTemplate,
@@ -1113,22 +1111,11 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
         return months;
     }
 
-    // Función para obtener los datos del plan actual seleccionado 
-    function planActual(codigoPlan) {
-        let datosPlanActual = planesSuscripcion.find(plan => {
-            if (plan.idPlan === codigoPlan) {
-                return true;
-            }
-
-            //return false;
-        });
-
-        return datosPlanActual;
-    }
-
     //tipo_proceso = 0: No operación - 1: Mejoras - 2: Renovación
     var codigoPlanSeleccionado = "", datos_plan_actual = {}, tipo_proceso = 0;
     $scope.ObtenerMisServicios = function (muestra_modal) {
+
+        planesSuscripcion = obtenerListaPlanes();
 
         sessionStorage.removeItem("PlanActual");
         // Obtener iten menú por medio del ID
@@ -1203,14 +1190,23 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                     $('#LblCantUsuariosPlan').text(resp.LicenciasRegistradas[0].NumeroAccesos);
                     datos_plan_actual.UsuariosContratados = resp.LicenciasRegistradas[0].NumeroAccesos;
                     datos_plan_actual.ModulosContratados = resp.LicenciasRegistradas;
+                    datos_plan_actual.NumeroDocumento = resp.NumeroDocumento;
 
                     if (muestra_modal) {
+                        // Abrir modal detalles plan actual
                         abrirModal('modal_MisServicios');
 
+                        // Cargar logo y nombre plan
                         CargarLogoPlan(resp.ProductoCodigo);
 
-                        // Cargar botón lista de planes en el campo Planes
+                        //let planesSuscripcion = obtenerListaPlanes();
+
+                        // Cargar lista de planes
                         $('#listaPlanes').dxLookup({
+                            //dataSource: DevExpress.data.AspNet.createStore({
+                            //    key: "Codigo",
+                            //    loadUrl: "/api/planrecarga/consultar?id_plan=" + resp.ProductoCodigo,
+                            //}),
                             searchExpr: ['nombrePlan'],
                             valueExpr: 'idPlan',
                             displayExpr: 'nombrePlan',
@@ -1245,7 +1241,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                                     dataSource: new DevExpress.data.DataSource({
                                         store: new DevExpress.data.ArrayStore({
                                             key: 'AplicacionCodigo',
-                                            data: codigoPlanSeleccionado.modulosPlan[0].detallesModulo,
+                                            data: codigoPlanSeleccionado.modulosPlan.detallesModulo,
                                         }),
                                     }),
                                     selectedItemKeys: null,
@@ -1363,9 +1359,16 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                                     // Cambiar texto Header modal
                                     $("#modal_RecargaDocumento h5.modal-title").text("Recargas");
 
+                                    // Limpiar ventana Recargas
+                                    limpiarRecargas();
+
                                     // Cargar lista de paquetes de documentos 
                                     paqueteDocumentos = $('#listaDocumentos').dxLookup({
-                                        items: paquetesDocumento,
+                                        dataSource: DevExpress.data.AspNet.createStore({
+                                            key: "Codigo",
+                                            loadUrl: "/api/planrecarga/consultar?id_plan=" + resp.ProductoCodigo,
+                                        }),
+                                        //items: paquetesDocumento,
                                         searchExpr: ['cantidad'],
                                         //valueExpr: 'cantidad',
                                         //displayExpr: 'cantidad',
@@ -1387,23 +1390,28 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                                         },
                                         onValueChanged: function (e) {
 
+                                            // Validar si hay datos
+                                            if (!e.value) {
+                                                return;
+                                            }
+
                                             // Obtener número de documentos a recargar
                                             let cantidadDocRecargar = e.value.cantidad;
 
                                             // Obtener valor paquete documentos sin IVA
                                             let valorPaqueteDocumentos = e.value.valor;
 
-                                            // Calcular IVA
-                                            ivaRecargaDoc = valorPaqueteDocumentos * 0.19;
+                                            // Obtener IVA recarga
+                                            let ivaRecargaDoc = e.value.Impuesto;
+
+                                            // Obtener valor total recarga
+                                            let valorTotalRecarga = e.value.Total;
 
                                             // Actualizar valor recarga sin IVA
                                             $('#valorRecargaDoc').text(formatearNumeroAMoneda(valorPaqueteDocumentos));
 
                                             // Actualizar IVA
                                             $('#ivaRecargaDoc').text(formatearNumeroAMoneda(ivaRecargaDoc));
-
-                                            // Calcular valor total recarga con IVA
-                                            valorTotalRecarga = valorPaqueteDocumentos + ivaRecargaDoc;
 
                                             // Actualizar valor total recarga
                                             $('#valorTotalRecarga').text(formatearNumeroAMoneda(valorTotalRecarga));
@@ -1452,6 +1460,74 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
         });
 
     };
+
+    /** 
+     * Función para consultar lista de planes.
+     * @return   {Objeto} | Lista de planes en formato JSON.
+     *
+     * @author  Walter Rodriguez C.
+     */
+    function obtenerListaPlanes() {
+
+        let lista_planes = [];
+
+        // Obtener detalle consumo documentos plan con AJAX
+        $.ajax({
+            url: '/api/planes/consultar',
+            dataType: 'JSON',
+            async: false,
+            success: function ( planes ) {
+                // Validar que se haga obtenido datos desde servicio
+                if (planes) {
+                    lista_planes = planes;
+                }
+            },
+            error: function () {
+                console.log("Ocurrió un error al tratar de obtener los detalles de consumo del plan.");
+
+                return;
+            }
+        });
+
+        return lista_planes;
+    }
+
+    /** 
+     * Función para obtener los datos del plan actual seleccionado
+     * 
+     * @param   {string}    | Código plan.
+     * @return  {Array}     | Datos plan actual.
+     *
+     * @author  Walter Rodriguez C.
+     */
+    function planActual(codigoPlan) {
+        let datosPlanActual = planesSuscripcion.find(plan => {
+            if (plan.idPlan === codigoPlan) {
+                return true;
+            }
+        });
+
+        return datosPlanActual;
+    }
+
+    /** 
+     * Limpiar los datos de la ventana de Recargas.
+     * 
+     * @author  Walter Rodriguez C.
+     */
+    function limpiarRecargas() {
+        // Limpiar lista documentos
+        $('#listaDocumentos').dxLookup({ value: null });
+
+        // Limpiar valor recarga sin IVA
+        $('#valorRecargaDoc').text("$ 0");
+
+        // Limpiar IVA
+        $('#ivaRecargaDoc').text("$ 0");
+
+        // Limpiar valor total recarga
+        $('#valorTotalRecarga').text("$ 0");
+    }
 
     /** 
      * Función para validar si contrato está vencido.
@@ -1621,7 +1697,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
         // Obtener historial recargas documentos plan con AJAX
         $.ajax({
-            url: hostApiPago + '/api/ObtenerPlanesHgiDocs?Facturador=' + idFacturador,
+            url: '/api/ObtenerPlanesHgiDocs?Facturador=' + idFacturador,
             //before:
             success: function (historialRecargasPlan) {
                 console.log('historialRecargasPlan: ', historialRecargasPlan);
@@ -1648,10 +1724,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
      *
      * @author  Walter Rodriguez C.
      */
-    function abrirModalConfirmacionRecarga(paqueteDocumentos, fechaVencimientoContrato) {             
+    function abrirModalConfirmacionRecarga(paqueteDocumentos, fechaVencimientoContrato) {
 
-        // Calcular valor total recarga con IVA
-        valorTotalRecarga = paqueteDocumentos.valor + (paqueteDocumentos.valor * 0.19);
+        // Obtener valor total recarga con IVA
+        valorTotalRecarga = paqueteDocumentos.Total;
 
         // Armar mensaje
         mensaje_alerta_recarga = "Estas a punto de recargar la siguiente cantidad de documentos a tu plan: ";
@@ -1677,7 +1753,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             cancelButtonClass: 'btn btn-default',
             showCancelButton: true,
         }).then(function (result) {
-                                 
+            
             if (result.value) {
                 SrvEmpresas.ConsultarAutenticadaSinPermiso().then(function (response) {
 
@@ -1755,7 +1831,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
         // Obtener detalle consumo documentos plan con AJAX
         $.ajax({
-            url: hostApiPago + '/api/ObtenerSaldoHgiDocs?Facturador=' + idFacturador,
+            url: '/api/ObtenerSaldoHgiDocs?Facturador=' + idFacturador,
             success: function (detalleConsumoPlan) {
                 // Validar que se haga obtenido datos desde servicio
                 if (detalleConsumoPlan) {
@@ -2006,7 +2082,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             $('#LblPlanTotal').text("$ 0");
             $('#LblPlanActual').text("");
 
-            var modulos_plan = datos_plan_actual.PlanActual.modulosPlan[0].detallesModulo
+            var modulos_plan = datos_plan_actual.PlanActual.modulosPlan.detallesModulo
             for (var i = 0; i < modulos_plan.length; i++) {
                 $('#LblModuloTotal' + modulos_plan[i].AplicacionCodigo).text("$ 0");
             }
@@ -2038,7 +2114,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                     valor_plan_pago += valor_plan;
 
                     $('#LblPlanTotal').text("$ " + FormatoHgi.monto(valor_plan));
-                    $('#LblPlanActual').text("Plan Actual: " + datos_plan_actual.PlanActual.nombrePlan);
+                    $('#LblPlanActual').text("Plan actual: " + datos_plan_actual.PlanActual.nombrePlan);
                 }
 
                 //VALIDACIÓN USUARIOS NUEVOS
@@ -2302,7 +2378,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             // Cambiar texto Header modal por Detalles de tu nuevo plan
             $("h5.modal-title").text("Detalles de tu plan actual");
 
-            // Habilitar edición campos
+            // Deshabilitar edición campos
             $("#listaPlanes").dxLookup({ readOnly: true });
             $('#modulosPlan').dxList({ readOnly: true });
         }
@@ -2371,7 +2447,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
         $('#LblUsuariosTotal').text("$ " + FormatoHgi.monto(total_usuarios));
 
         var precios_modulos = [];
-        var modulos_plan = datos_plan.PlanActual.modulosPlan[0].detallesModulo;
+        var modulos_plan = datos_plan.PlanActual.modulosPlan.detallesModulo;
         for (var i = 0; i < modulos_plan.length; i++) {
 
             var valor_item_existe = 0;

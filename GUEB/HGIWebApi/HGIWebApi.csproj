@@ -593,6 +593,7 @@
     <Folder Include="AppArchivos\Configuracion\" />
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
+    <Folder Include="Views\ConsultarPlanes\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\HGICtrlAdministrativo\HGICtrlAdministrativo.csproj">
@@ -665,7 +666,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60000/</IISUrl>
+          <IISUrl>http://localhost:51131/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
