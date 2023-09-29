@@ -4,11 +4,11 @@ var GrupoValidarRegistroGestion = "GrupoValidarRegistroGestion";
 var app = angular.module("app_registro", ["AppSrvComboTabla", "AppSrvTerceros"]);
 app.controller('GestionRegistroController', function GestionRegistroController($scope, $http, $rootScope, $location, SrvComboTabla, SrvTerceros) {
 
-    sessionStorage.setItem("RutaServicios", "http://localhost:60000/");
+    sessionStorage.setItem("RutaServicios", "https://srvmigracion.happgi.com:8109/HAPPGI_REPORTES_AYUDA/");
 
-    var url_pagina_web_happgi = "https://happgi.com";
-    var url_aplicacion_web_happgi = "http://localhost:53338";
-    var url_portal_registro = "http://localhost:60001/";
+    var url_pagina_web_happgi = "https://pruebas.happgi.com/";
+    var url_aplicacion_web_happgi = "https://demo.happgi.com/";
+    var url_servicio_portal_registro = "https://srvregistro.hgi.com.co/"; //Url Del servicio de registro
 
     $scope.IdRegistro = "";
 
@@ -610,7 +610,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 
                             DatosPago.Respuesta_Licencia_Happgi = datos_licencia;
 
-                            $http({ url: url_portal_registro + '/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true&tipo_proceso=1', data: DatosPago, method: 'Post' }).then(function (response) {
+                            $http({ url: url_servicio_portal_registro + '/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true&tipo_proceso=1', data: DatosPago, method: 'Post' }).then(function (response) {
 
 
 
