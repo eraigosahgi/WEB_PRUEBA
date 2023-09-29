@@ -4,7 +4,11 @@ var GrupoValidarRegistroGestion = "GrupoValidarRegistroGestion";
 var app = angular.module("app_registro", ["AppSrvComboTabla", "AppSrvTerceros"]);
 app.controller('GestionRegistroController', function GestionRegistroController($scope, $http, $rootScope, $location, SrvComboTabla, SrvTerceros) {
 
-    sessionStorage.setItem("RutaServicios", "https://srvmigracion.happgi.com:8109/HAPPGI_REPORTES_AYUDA/");
+    sessionStorage.setItem("RutaServicios", "http://localhost:60000/");
+
+    var url_pagina_web_happgi = "https://happgi.com";
+    var url_aplicacion_web_happgi = "http://localhost:53338";
+    var url_portal_registro = "http://localhost:60001/";
 
     $scope.IdRegistro = "";
 
@@ -43,16 +47,16 @@ app.controller('GestionRegistroController', function GestionRegistroController($
             text: "Autenticarme",
             type: "success",
             onClick: function (e) {
-                window.location.assign("https://mi.happgi.com/Views/Pages/Login/Autenticacion.html");
+                window.location.assign(url_aplicacion_web_happgi + "/Views/Pages/Login/Autenticacion.html");
             }
         });
 
-        $http({ url: 'https://mi.happgi.com/api/HgipayConsultarPago?payment_identifier=' + id_pago, method: 'Get' }).then(function (datos) {
+        $http({ url: url_aplicacion_web_happgi + '/api/HgipayConsultarPago?payment_identifier=' + id_pago, method: 'Get' }).then(function (datos) {
             if (datos.data.Estado == "0") {
                 $('#LblMensajeRegistro').text("Tu pago ha sido APROBADO, muy pronto recibirás un correo electrónico con los datos para comenzar a disfrutar de nuestros beneficios.");
                 $("#BtnIrAutenticacion").show();
                 fbq('track', 'Purchase', { value: datos.data.Valor, currency: 'COP' });
-                window.location.assign("https://www.happgi.com/gracias-compra-happgi");
+                window.location.assign(url_pagina_web_happgi + "/gracias-compra-happgi");
             }
             else if (datos.data.Estado == "1") {
                 $("#DivEstadoProceso").removeClass("alert-success");
@@ -253,7 +257,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
         function ConsultarCliente(empresa) {
             $('#wait').show();
             $.ajax({
-                url: 'https://mi.happgi.com/Api/Licenciamiento/ValidacionLicencia?identificacion_empresa=' + empresa + '&eliminar_archivo=true',
+                url: url_aplicacion_web_happgi + '/Api/Licenciamiento/ValidacionLicencia?identificacion_empresa=' + empresa + '&eliminar_archivo=true',
                 type: 'GET',
                 success: function (resp) {
                     $('#wait').hide();
@@ -570,40 +574,47 @@ app.controller('GestionRegistroController', function GestionRegistroController($
                                 StrRutaSync: 'tic@hgi.com.co',
                                 StrDescripcionPago: 'COMPRA DE PLAN' + "</br>" + detalle_plan,
                                 IntValor: valor_plan,
+                                StrClienteTipoPersona: $('#txtRegistro_Tipo_Persona').dxSelectBox('instance').option('value'),
+                                StrClienteDv: $('#txtRegistro_DV').dxTextBox("instance").option().value,
                             });
 
-                            $http({ url: 'https://mi.happgi.com/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true&tipo_proceso=1', data: DatosPago, method: 'Post' }).then(function (response) {
 
-                                var licencias_modulos = [];
+                            var licencias_modulos = [];
 
-                                for (var i = 0; i < modulos_contratados.length; i++) {
-                                    var item_licenia = {
-                                        AplicacionCodigo: modulos_contratados[i].AplicacionCodigo,
-                                        AplicacionDescripcion: modulos_contratados[i].AplicacionDescripcion,
-                                        EdicionAplicativo: plan_seleccionado.edicionCodigoPlan,
-                                        EdicionDescripcion: plan_seleccionado.edicionPlan,
-                                        NumeroAccesos: $('#cantUsuariosPlan').dxNumberBox("instance").option().value,
-                                    };
-
-                                    licencias_modulos.push(item_licenia);
-                                }
-
-                                var datos_licencia = {
-                                    ProductoCodigo: plan_seleccionado.idPlan,
-                                    ProductoDescripcion: plan_seleccionado.nombrePlan,
-                                    TerceroTipoId: $('#txtRegistro_Tipo_Id').dxSelectBox("instance").option().value,
-                                    TerceroIdentificacion: Datos_Registro_Identificacion,
-                                    TerceroDv: $('#txtRegistro_DV').dxTextBox("instance").option().value,
-                                    TerceroNombre: Datos_Registro_Razon_Social,
-                                    TerceroEmail: Datos_Registro_Email,
-                                    TerceroDireccion: Datos_Registro_Direccion,
-                                    TerceroTelefono: Datos_Registro_StrTelefono,
-                                    TerceroTipoPersona: $('#txtRegistro_Tipo_Persona').dxSelectBox("instance").option().value,
-                                    IP: sessionStorage.getItem("RutaServicios"),
-                                    LicenciasRegistradas: licencias_modulos,
+                            for (var i = 0; i < modulos_contratados.length; i++) {
+                                var item_licenia = {
+                                    AplicacionCodigo: modulos_contratados[i].AplicacionCodigo,
+                                    AplicacionDescripcion: modulos_contratados[i].AplicacionDescripcion,
+                                    EdicionAplicativo: plan_seleccionado.edicionCodigoPlan,
+                                    EdicionDescripcion: plan_seleccionado.edicionPlan,
+                                    NumeroAccesos: $('#cantUsuariosPlan').dxNumberBox("instance").option().value,
                                 };
 
-                                $http({ url: 'https://mi.happgi.com/Api/Licenciamiento/LicenciaTemporal?nueva_licencia=true', data: datos_licencia, method: 'Post' }).then(function (datos) {
+                                licencias_modulos.push(item_licenia);
+                            }
+
+                            var datos_licencia = {
+                                ProductoCodigo: plan_seleccionado.idPlan,
+                                ProductoDescripcion: plan_seleccionado.nombrePlan,
+                                TerceroTipoId: $('#txtRegistro_Tipo_Id').dxSelectBox("instance").option().value,
+                                TerceroIdentificacion: Datos_Registro_Identificacion,
+                                TerceroDv: $('#txtRegistro_DV').dxTextBox("instance").option().value,
+                                TerceroNombre: Datos_Registro_Razon_Social,
+                                TerceroEmail: Datos_Registro_Email,
+                                TerceroDireccion: Datos_Registro_Direccion,
+                                TerceroTelefono: Datos_Registro_StrTelefono,
+                                TerceroTipoPersona: $('#txtRegistro_Tipo_Persona').dxSelectBox("instance").option().value,
+                                IP: sessionStorage.getItem("RutaServicios"),
+                                LicenciasRegistradas: licencias_modulos,
+                            };
+
+                            DatosPago.Respuesta_Licencia_Happgi = datos_licencia;
+
+                            $http({ url: url_portal_registro + '/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true&tipo_proceso=1', data: DatosPago, method: 'Post' }).then(function (response) {
+
+
+
+                                $http({ url: url_aplicacion_web_happgi + '/Api/Licenciamiento/LicenciaTemporal?nueva_licencia=true', data: datos_licencia, method: 'Post' }).then(function (datos) {
                                     window.location.assign(response.data);
                                 });
 

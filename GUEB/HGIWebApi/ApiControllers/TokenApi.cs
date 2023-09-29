@@ -116,7 +116,14 @@ namespace HGIWebApi.ApiControllers
                     {
                         throw new ApplicationException("Error al consultar la url de licencia");
                     }
-                    RegistrarServidor(peticion, url_licencia);
+                    try
+                    {
+                        //Aqui ya no vamos a registrar mas servidor ya que este servidor se va a registrar directamente en el portal de registro
+                        RegistrarServidor(peticion, url_licencia);
+                    }
+                    catch (Exception)
+                    {                        
+                    }
                 }
 
                 InformacionServidor respuesta = new InformacionServidor();

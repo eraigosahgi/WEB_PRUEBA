@@ -24,7 +24,6 @@ namespace HGIERPWeb.Controllers.Pagos
             try
             {
 
-
                 Ctrl_Pagos ctrl_pagos = new Ctrl_Pagos();
 
                 objeto_base.IntIdAplicativo = AplicativosPlataforma.Happgi.GetHashCode();
@@ -47,6 +46,34 @@ namespace HGIERPWeb.Controllers.Pagos
             }
         }
 
+        //[AllowAnonymous]
+        //[HttpPost]
+        //[Route("Api/PagosElectronicos/IniciarPagoHGIPay")]
+        //public HttpResponseMessage IniciarPagoHGIPay(TblPasarelaPagosPI objeto_base, bool completar, short tipo_proceso = 0)
+        //{
+        //    try
+        //    {
+
+        //        Utilitario.Almacenar("Se inicia proceso de pago", objeto_base.StrClienteIdentificacion);
+
+        //        Ctrl_Pagos ctrl_pagos = new Ctrl_Pagos();
+
+        //        objeto_base.IntIdAplicativo = AplicativosPlataforma.Happgi.GetHashCode();
+        //        objeto_base.StrIdSeguridadComercio = Guid.Parse(Cl_InfoConfiguracionServer.ObtenerAppSettings("IdComercioPagoE"));
+        //        objeto_base.StrAuthToken = Cl_InfoConfiguracionServer.ObtenerAppSettings("EmpresaPagos");
+
+        //        string datos_peticion = ctrl_pagos.IniciarPagoHGIPay(objeto_base, completar, tipo_proceso);
+
+        //        Utilitario.Almacenar("Termino proceso de Iniciar pago ", objeto_base.StrClienteIdentificacion);
+
+        //        return Request.CreateResponse(HttpStatusCode.OK, datos_peticion);
+        //    }
+        //    catch (Exception excepcion)
+        //    {
+        //        return Request.CreateResponse(HttpStatusCode.Conflict, excepcion.Message);
+        //    }
+        //}
+
         [AllowAnonymous]
         [HttpPost]
         [Route("Api/PagosElectronicos/IniciarPagoHGIPay")]
@@ -55,25 +82,94 @@ namespace HGIERPWeb.Controllers.Pagos
             try
             {
 
-                Utilitario.Almacenar("Se inicia proceso de pago", objeto_base.StrClienteIdentificacion);
+                string url_portal_registro = Cl_InfoConfiguracionServer.ObtenerAppSettings("UrlPortalLicenciamiento");
+                string respuesta = string.Empty;
 
-                Ctrl_Pagos ctrl_pagos = new Ctrl_Pagos();
+                Cl_ClienteRest<string> cliente = new Cl_ClienteRest<string>(string.Format("{0}/Api/PagosElectronicos/IniciarPagoHGIPay?completar={1}&tipo_proceso={2}", url_portal_registro, completar, tipo_proceso), TipoContenido.Applicationjson.GetHashCode(), "");
+                try
+                {
+                    
+                    respuesta = cliente.POST(objeto_base);
 
-                objeto_base.IntIdAplicativo = AplicativosPlataforma.Happgi.GetHashCode();
-                objeto_base.StrIdSeguridadComercio = Guid.Parse(Cl_InfoConfiguracionServer.ObtenerAppSettings("IdComercioPagoE"));
-                objeto_base.StrAuthToken = Cl_InfoConfiguracionServer.ObtenerAppSettings("EmpresaPagos");
+                }
+                catch (Exception ex)
+                {
+                    var cod = cliente.CodHttp;
+                    Utilitario.Almacenar(ex.Message, objeto_base.StrClienteIdentificacion);
+                    throw new ApplicationException(ex.Message, ex.InnerException);
+                }
 
-                string datos_peticion = ctrl_pagos.IniciarPagoHGIPay(objeto_base, completar, tipo_proceso);
-
-                Utilitario.Almacenar("Termino proceso de Iniciar pago ", objeto_base.StrClienteIdentificacion);
-
-                return Request.CreateResponse(HttpStatusCode.OK, datos_peticion);
+                return Request.CreateResponse(HttpStatusCode.OK, respuesta);
             }
             catch (Exception excepcion)
             {
                 return Request.CreateResponse(HttpStatusCode.Conflict, excepcion.Message);
             }
         }
+
+
+        //Obtiene los documentos y planes de HGIDocs
+        [AllowAnonymous]
+        [HttpGet]
+        [Route("api/ObtenerPlanesHgiDocs")]
+        public IHttpActionResult ObtenerPlanesHgiDocs(string Facturador)
+        {
+            try
+            {
+                string url_portal_registro = Cl_InfoConfiguracionServer.ObtenerAppSettings("UrlPlataformaHGIDocs");
+                dynamic respuesta;
+
+                Cl_ClienteRest<dynamic> cliente = new Cl_ClienteRest<dynamic>(string.Format("{0}/Api/ObtenerPlanesHgiDocs?Facturador={1}", url_portal_registro, Facturador), TipoContenido.Applicationjson.GetHashCode(), "");
+                try
+                {
+
+                    respuesta = cliente.GET();
+                    return Ok(respuesta);
+
+                }
+                catch (Exception ex)
+                {
+                    var cod = cliente.CodHttp;                   
+                }
+                return Ok();
+            }
+            catch (Exception)
+            {
+                return Ok();
+            }
+
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        [Route("api/ObtenerSaldoHgiDocs")]
+        public IHttpActionResult ObtenerSaldoHgiDocs(string Facturador)
+        {
+            try
+            {
+                string url_portal_registro = Cl_InfoConfiguracionServer.ObtenerAppSettings("UrlPlataformaHGIDocs");
+                dynamic respuesta;
+
+                Cl_ClienteRest<dynamic> cliente = new Cl_ClienteRest<dynamic>(string.Format("{0}/Api/ObtenerSaldoHgiDocs?Facturador={1}", url_portal_registro, Facturador), TipoContenido.Applicationjson.GetHashCode(), "");
+                try
+                {
+
+                    respuesta = cliente.GET();
+                    return Ok(respuesta);
+
+                }
+                catch (Exception ex)
+                {
+                    var cod = cliente.CodHttp;
+                }
+                return Ok();
+            }
+            catch (Exception)
+            {
+                return Ok();
+            }
+        }
+
 
         [AllowAnonymous]
         [HttpPost]

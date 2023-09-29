@@ -21,7 +21,7 @@ var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "A
 const opcionesFormatoFecha = { year: 'numeric', month: 'long', day: 'numeric' };
 //Controlador principal del route
 app.controller("indexController", function ($http, $scope, $compile, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales, SrvEmpresas) {
-    
+
     const TabsMenu = $('#TabsMenu').dxTabPanel({
         itemTitleTemplate: titleTemplate,
         itemTemplate,
@@ -1724,7 +1724,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
      *
      * @author  Walter Rodriguez C.
      */
-    function abrirModalConfirmacionRecarga(paqueteDocumentos, fechaVencimientoContrato) {
+    function abrirModalConfirmacionRecarga(paqueteDocumentos, fechaVencimientoContrato) {             
 
         // Obtener valor total recarga con IVA
         valorTotalRecarga = paqueteDocumentos.Total;
@@ -1753,9 +1753,16 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             cancelButtonClass: 'btn btn-default',
             showCancelButton: true,
         }).then(function (result) {
-            
+                                 
             if (result.value) {
                 SrvEmpresas.ConsultarAutenticadaSinPermiso().then(function (response) {
+
+                    var datos_recarga = {
+                        TerceroIdentificacion: sessionStorage.getItem("NitEmpresa"),
+                        CantidadDocumentos: paqueteDocumentos.cantidad,
+                        ValorTotal: valorTotalRecarga,
+                        FechaVencimiento: fechaVencimientoContrato,
+                    };
 
                     var DatosPago = ({
                         StrClienteTipoId: response.StrTipoId,
@@ -1766,21 +1773,27 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                         StrRutaSync: 'tic@hgi.com.co',
                         StrDescripcionPago: 'RECARGA DE DOCUMENTOS' + "<br />Cantidad Documentos: " + paqueteDocumentos.cantidad + "<br />Valor: $" + FormatoHgi.monto(valorTotalRecarga) + "<br />Fecha Vencimiento: " + fechaVencimientoContrato.toLocaleDateString('es-co', { year: "numeric", month: "long", day: "numeric" }),
                         IntValor: valorTotalRecarga,
+                        recarga_docs_FE: datos_recarga
                     });
 
                     $http({ url: '/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true&tipo_proceso=2', data: DatosPago, method: 'Post' }).then(function (response) {
 
-                        var datos_recarga = {
-                        	TerceroIdentificacion: sessionStorage.getItem("NitEmpresa"),
-                        	CantidadDocumentos: paqueteDocumentos.cantidad,
-                        	ValorTotal: valorTotalRecarga,
-                        	FechaVencimiento: fechaVencimientoContrato,
-                        };
+                        //var datos_recarga = {
+                        //    TerceroIdentificacion: sessionStorage.getItem("NitEmpresa"),
+                        //    CantidadDocumentos: paqueteDocumentos.cantidad,
+                        //    ValorTotal: valorTotalRecarga,
+                        //    FechaVencimiento: fechaVencimientoContrato,
+                        //};
 
-                        $http({ url: '/Api/Licenciamiento/RecargaDocsFETemporal/', data: datos_recarga, method: 'Post' }).then(function (datos) {
+                        //$http({ url: '/Api/Licenciamiento/RecargaDocsFETemporal/', data: datos_recarga, method: 'Post' }).then(function (datos) {
+                        //    cerrarModal("modal_RecargaDocumento");
+                        //    window.open(response.data, '_blank');
+                        //});
+
+                        //Se sustituye proceso anterior por este nuevo
                         	cerrarModal("modal_RecargaDocumento");
                             window.open(response.data, '_blank');
-                        });
+
                     }, function (response) {
                         $('#wait').hide();
                         swal.fire({
@@ -1986,18 +1999,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             if (result.value) {
                 SrvEmpresas.ConsultarAutenticadaSinPermiso().then(function (response) {
 
-                    var DatosPago = ({
-                        StrClienteTipoId: response.StrTipoId,
-                        StrClienteIdentificacion: response.StrNit,
-                        StrClienteNombre: response.StrEmpresa,
-                        StrClienteTelefono: response.StrTelefono,
-                        StrClienteEmail: response.StrMail,
-                        StrRutaSync: 'tic@hgi.com.co',
-                        StrDescripcionPago: titulo_alerta + "<br />" + detalle_plan,
-                        IntValor: valor_plan_pago,
-                    });
 
-                    $http({ url: '/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true&tipo_proceso=1', data: DatosPago, method: 'Post' }).then(function (response) {
                         var licencias_modulos = [];
 
                         for (var i = 0; i < datos_plan.ModulosContratados.length; i++) {
@@ -2030,7 +2032,25 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                             FechaVencimiento: fecha_vencimiento,
                         };
 
-                        $http({ url: '/Api/Licenciamiento/LicenciaTemporal/', data: datos_licencia, method: 'Post' }).then(function (datos) {
+
+                    var DatosPago = ({
+                        StrClienteTipoId: response.StrTipoId,
+                        StrClienteIdentificacion: response.StrNit,
+                        StrClienteNombre: response.StrEmpresa,
+                        StrClienteTelefono: response.StrTelefono,
+                        StrClienteEmail: response.StrMail,
+                        StrRutaSync: 'tic@hgi.com.co',
+                        StrDescripcionPago: titulo_alerta + "<br />" + detalle_plan,
+                        IntValor: valor_plan_pago,
+                        Respuesta_Licencia_Happgi: datos_licencia
+                    });
+
+                    
+
+                    $http({ url: '/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true&tipo_proceso=0', data: DatosPago, method: 'Post' }).then(function (response) {
+                       
+
+                        //$http({ url: '/Api/Licenciamiento/LicenciaTemporal/', data: datos_licencia, method: 'Post' }).then(function (datos) {
                             cerrarModal("modal_MisServicios");
                             sessionStorage.removeItem("PlanActual");
 
@@ -2051,7 +2071,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                             });
 
                             window.open(response.data, '_blank');
-                        });
+                        //});
                     }, function (response) {
                         $('#wait').hide();
                         swal.fire({
@@ -2535,9 +2555,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
         var valor_modulo = 0;
 
-        for (var i = 0; i < modulos_plan[0].detallesModulo.length; i++) {
-            if (modulo_contratado.AplicacionCodigo == modulos_plan[0].detallesModulo[i].AplicacionCodigo) {
-                valor_modulo = modulos_plan[0].detallesModulo[i].valorModuloAdd;
+        for (var i = 0; i < modulos_plan.detallesModulo.length; i++) {
+            if (modulo_contratado.AplicacionCodigo == modulos_plan.detallesModulo[i].AplicacionCodigo) {
+                valor_modulo = modulos_plan.detallesModulo[i].valorModuloAdd;
                 break;
             }
         }

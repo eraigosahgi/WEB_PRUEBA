@@ -83,6 +83,33 @@ namespace HGIERPWeb.Controllers.Registro
 
         [AllowAnonymous]
         [HttpGet]
+        [Route("Api/Licenciamiento/ELiminarJsonLicenciaTercero")]
+        public HttpResponseMessage ELiminarJsonLicenciaTercero(string identificacion)
+        {
+            try
+            {
+                // obtiene el parámetro de configuración para almacenar los archivos físicos
+             
+
+                Cl_ValidacionesLicencia ctl_licencia = new Cl_ValidacionesLicencia();
+
+                Utilitario.Almacenar("ELiminarJsonLicenciaTercero ", identificacion);
+
+                string respuesta_licencia = ctl_licencia.ELiminarJsonLicenciaTercero(identificacion);
+
+                return Request.CreateResponse(HttpStatusCode.OK, respuesta_licencia);
+            }
+            catch (Exception excepcion)
+            {
+                return Request.CreateResponse(HttpStatusCode.Conflict, excepcion.Message);
+            }
+        }
+
+
+       
+
+        [AllowAnonymous]
+        [HttpGet]
         [Route("Api/Licenciamiento/ValidacionLicenciaEcommerce")]
         public HttpResponseMessage ValidacionLicenciaEcommerce()
         {
