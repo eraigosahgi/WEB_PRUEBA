@@ -4,7 +4,8 @@ var GrupoValidarRegistroGestion = "GrupoValidarRegistroGestion";
 var app = angular.module("app_registro", ["AppSrvComboTabla", "AppSrvTerceros"]);
 app.controller('GestionRegistroController', function GestionRegistroController($scope, $http, $rootScope, $location, SrvComboTabla, SrvTerceros) {
 
-    sessionStorage.setItem("RutaServicios", "https://srvmigracion.happgi.com:8109/HAPPGI_REPORTES_AYUDA/");
+    sessionStorage.setItem("RutaServicios", "https://srvmigracion.happgi.com:8109/HAPPGI_REPORTES_AYUDA/"); //Servicio Crea Base de datos
+    sessionStorage.setItem("RutaServiciosIPCliente", "https://srvmigracion.happgi.com:8109/"); //Servicio generico para todos los clientes de happgi
 
     var url_pagina_web_happgi = "https://pruebas.happgi.com/";
     var url_aplicacion_web_happgi = "https://demo.happgi.com/";
@@ -604,7 +605,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
                                 TerceroDireccion: Datos_Registro_Direccion,
                                 TerceroTelefono: Datos_Registro_StrTelefono,
                                 TerceroTipoPersona: $('#txtRegistro_Tipo_Persona').dxSelectBox("instance").option().value,
-                                IP: sessionStorage.getItem("RutaServicios"),
+                                IP: sessionStorage.getItem("RutaServiciosIPCliente"),
                                 LicenciasRegistradas: licencias_modulos,
                             };
 
