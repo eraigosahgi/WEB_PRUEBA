@@ -4056,8 +4056,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 	//Consultar Documento
 	ConsultarDocumento = function (Codigo) {
-		LimpiarDocumento();
-
+		// Limpiar campo documento
+        LimpiarDocumento();
 
 		txt_hgi_Documento = $('#txtDocumento').val();
 
@@ -4100,7 +4100,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 			try {
 				LlenarEncabezado_Documento(data);
-
 			} catch (e) { }
 
 			try {
@@ -4346,6 +4345,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		if (configuracion_transaccion_documento.documento_referencia) {
 		    $("#txtDocumento_Referencia").dxNumberBox({ disabled: !data.habilitar_documento });
 		}
+		//mostrar_documento_referencia(!data.habilitar_documento);
 
 		$("#txtDocumento_Fecha").dxDateBox({
 		    type: "date",
@@ -4680,9 +4680,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			if (configuracion_transaccion_documento.formas_pago) {
 				setTimeout(function (e) { Desbloquear_Documento_FormasPagoDIAN(); }, 1000);
 			}
-
 		}
 
+        // Mostrar botón Descargar pedido
 		try {
 			if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
 				console.log("data.IntPedido: ", data.IntPedido);
@@ -4690,30 +4690,74 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					Set_Documento_Pedido(data.IntPedido);
 					txt_hgi_Documento_Pedido = data.IntPedido.toString();
 
-					setTimeout(function () {
-						$('#Documento_Pedido > div.dx-lookup-field-wrapper > div.dx-lookup-field').text(data.IntPedido.toString());
-					}, 1000);
+					//setTimeout(function () {
+					//	$('#Documento_Pedido > div.dx-lookup-field-wrapper > div.dx-lookup-field').text(data.IntPedido.toString());
+					//}, 1000);
+
+					//setTimeout(function () {
+					//	$('#Documento_Pedido > div.dx-lookup-field-wrapper > div.dx-lookup-field').text(data.IntPedido.toString());
+					//}, 2000);
 
 					setTimeout(function () {
-						$('#Documento_Pedido > div.dx-lookup-field-wrapper > div.dx-lookup-field').text(data.IntPedido.toString());
+					    const dxLookup_Documento_Pedido = $("#Documento_Pedido").dxLookup({
+					        fieldTemplate(data) {
+					            if (data != null) {					           
+					                return getTemplateMarkup(data, 'custom-field');
+					            }
+					        },
+					    }).dxLookup("instance");
+
+					    function getTemplateMarkup(data, containerClass) {
+					        let numero_pedido = data.Descripcion;
+
+					        // Obtener número pedido
+					        if (numero_pedido == undefined) {
+					            numero_pedido = data.IntPedido;
+					        }
+
+					        return `<div class='${containerClass}'><div id='Documento_Descargar_Pedido' style='float: right; width: 28px; height: 20px;z-index: 99;position: relative;'></div><div>${numero_pedido}</div></div>`;
+					    }
+
+					    // Botón Descargar pedido
+					    $("#Documento_Descargar_Pedido").dxButton({
+					        icon: "download",
+					        type: "success",
+					        visible: true,
+					        onClick: function (e) {
+					            // Deshabilitar lista Pedidos
+					            $("#Documento_Pedido").dxLookup({ disabled: true });
+
+					            //LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + txt_hgi_Documento_Pedido + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarPedido);
+
+					            // Mostrar modal Cargar pedido
+					            swal.fire({
+					                type: 'warning',
+					                title: 'Cargar Pedido',
+					                html: '¿Desea cargar el pedido ' + txt_hgi_Documento_Pedido + '?',
+					                buttonsStyling: false,
+					                confirmButtonClass: 'btn btn-success',
+					                confirmButtonText: 'Aceptar',
+					                cancelButtonClass: 'btn btn-danger',
+					                cancelButtonText: 'Cancelar',
+					                showCancelButton: true,
+					            }).then(function (result) {
+					                // Habilitar lista Pedidos
+					                $("#Documento_Pedido").dxLookup({ disabled: false });
+
+					                // Cargar pedido
+					                if (result.value) {
+					                    $rootScope.CargarPedido();
+					                }
+					            });
+					        }
+					    });
 					}, 2000);
-
-
-					$("#Documento_Descargar_Pedido").dxButton({
-						icon: "download",
-						type: "success",
-						visible: true,
-						onClick: function (e) {
-							LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + txt_hgi_Documento_Pedido + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarPedido);
-						}
-					});
 				}
 			}
-		} catch (e) {
+		} catch (e) { }
 
-		}
-
-
+	    ////Envia los datos de configuración al metodo que configura el documento según la trnasacción
+		//ConfiguraDocumentoTransaccion(data);
 	}
 
 	//Cargar Detalle del Pedido
@@ -5305,13 +5349,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$("#BtnAjuste").dxButton({ visible: false });
 
 		$("#Documento_Descargar_Pedido").dxButton({
-			icon: "download",
-			type: "success",
-			visible: false,
-			onClick: function (e) {
-				LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + txt_hgi_Documento_Pedido + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarPedido);
-			}
-		})
+		    icon: "download",
+		    type: "success",
+		    visible: false,
+		    onClick: function (e) {
+		        LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + txt_hgi_Documento_Pedido + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarPedido);
+		    }
+		});
+
 		/**
          * Resetear valores campos formulario
          */
@@ -5612,7 +5657,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					setTimeout(function () {
 						$('input[accesskey="codigo_producto"]:last').focus();
 					}, 500);
-
 				});
 			}
 		}
@@ -8826,9 +8870,11 @@ function mostrar_documento_referencia1(mostrar_referencia_1) {
 // Lista Pedidos
 function Desbloquear_Documento_Pedido() {
     $("#Documento_Pedido").dxLookup({ disabled: false, visible: true });
+    //$("#Documento_Pedido").dxLookup({ disabled: false });
 }
 function Bloquear_Documento_Pedido() {
     $("#Documento_Pedido").dxLookup({ disabled: true, visible: false });
+    //$("#Documento_Pedido").dxLookup({ disabled: true });
 }
 function Actualiza_TabIndex_Documento_Pedido(index) {
 	$("#Documento_Pedido").dxLookup({ tabIndex: index });
