@@ -945,6 +945,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				indexTransaccion = indexTransaccion - 1;
 				envia_foco_al_siguiente_campo(indexTransaccion);
 			} else {
+                // True para que entre al proceso de consultar la configuración de la transacción
+			    Tecla_Enter_Transaccion = true;
+
+                // Cargar configuración de la transacción
 				$scope.TeclaEnterDocumentoTransaccionesCtrl(txt_hgi_Documento_Transaccion);
 
 				// Enfocar siguiente campo
@@ -4663,7 +4667,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 
 			if (configuracion_transaccion_documento.encabezado_maneja_Vendedor) {
-				Desbloquear_Documento_Vendedor();
+			    Desbloquear_Documento_Vendedor();
 			}
 
 			if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
@@ -4682,6 +4686,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 		}
 
+        // Configura campos encabezado según configuración de la transacción
+		ConfiguraDocumentoTransaccion(configuracion_transaccion_documento);
+
         // Mostrar botón Descargar pedido
 		try {
 			if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
@@ -4690,74 +4697,74 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 					Set_Documento_Pedido(data.IntPedido);
 					txt_hgi_Documento_Pedido = data.IntPedido.toString();
 
-					//setTimeout(function () {
-					//	$('#Documento_Pedido > div.dx-lookup-field-wrapper > div.dx-lookup-field').text(data.IntPedido.toString());
-					//}, 1000);
-
-					//setTimeout(function () {
-					//	$('#Documento_Pedido > div.dx-lookup-field-wrapper > div.dx-lookup-field').text(data.IntPedido.toString());
-					//}, 2000);
+					setTimeout(function () {
+					    //$('#Documento_Pedido > div.dx-lookup-field-wrapper > div.dx-lookup-field').text(data.IntPedido.toString());
+					    mostrar_btn_cargar_pedido();
+					}, 1000);
 
 					setTimeout(function () {
-					    const dxLookup_Documento_Pedido = $("#Documento_Pedido").dxLookup({
-					        fieldTemplate(data) {
-					            if (data != null) {					           
-					                return getTemplateMarkup(data, 'custom-field');
-					            }
-					        },
-					    }).dxLookup("instance");
-
-					    function getTemplateMarkup(data, containerClass) {
-					        let numero_pedido = data.Descripcion;
-
-					        // Obtener número pedido
-					        if (numero_pedido == undefined) {
-					            numero_pedido = data.IntPedido;
-					        }
-
-					        return `<div class='${containerClass}'><div id='Documento_Descargar_Pedido' style='float: right; width: 28px; height: 20px;z-index: 99;position: relative;'></div><div>${numero_pedido}</div></div>`;
-					    }
-
-					    // Botón Descargar pedido
-					    $("#Documento_Descargar_Pedido").dxButton({
-					        icon: "download",
-					        type: "success",
-					        visible: true,
-					        onClick: function (e) {
-					            // Deshabilitar lista Pedidos
-					            $("#Documento_Pedido").dxLookup({ disabled: true });
-
-					            //LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + txt_hgi_Documento_Pedido + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarPedido);
-
-					            // Mostrar modal Cargar pedido
-					            swal.fire({
-					                type: 'warning',
-					                title: 'Cargar Pedido',
-					                html: '¿Desea cargar el pedido ' + txt_hgi_Documento_Pedido + '?',
-					                buttonsStyling: false,
-					                confirmButtonClass: 'btn btn-success',
-					                confirmButtonText: 'Aceptar',
-					                cancelButtonClass: 'btn btn-danger',
-					                cancelButtonText: 'Cancelar',
-					                showCancelButton: true,
-					            }).then(function (result) {
-					                // Habilitar lista Pedidos
-					                $("#Documento_Pedido").dxLookup({ disabled: false });
-
-					                // Cargar pedido
-					                if (result.value) {
-					                    $rootScope.CargarPedido();
-					                }
-					            });
-					        }
-					    });
+					    //	$('#Documento_Pedido > div.dx-lookup-field-wrapper > div.dx-lookup-field').text(data.IntPedido.toString());
+					    mostrar_btn_cargar_pedido();
 					}, 2000);
 				}
 			}
 		} catch (e) { }
 
-	    ////Envia los datos de configuración al metodo que configura el documento según la trnasacción
-		//ConfiguraDocumentoTransaccion(data);
+        // Función para mostrar botón Cargar pedido
+		function mostrar_btn_cargar_pedido() {
+            const dxLookup_Documento_Pedido = $("#Documento_Pedido").dxLookup({
+				fieldTemplate(data) {
+					if (data != null) {					           
+					    return getTemplateMarkup(data, 'custom-field');
+					}
+				},
+			}).dxLookup("instance");
+
+			function getTemplateMarkup(data, containerClass) {
+				let numero_pedido = data.Descripcion;
+
+				// Obtener número pedido
+				if (numero_pedido == undefined) {
+					numero_pedido = data.IntPedido;
+				}
+
+				return `<div class='${containerClass}'><div id='Documento_Descargar_Pedido' style='float: right; width: 28px; height: 20px;z-index: 99;position: relative;'></div><div>${numero_pedido}</div></div>`;
+			}
+
+			// Botón Descargar pedido
+			$("#Documento_Descargar_Pedido").dxButton({
+				icon: "download",
+				type: "success",
+				visible: true,
+				onClick: function (e) {
+					// Deshabilitar lista Pedidos
+					$("#Documento_Pedido").dxLookup({ disabled: true });
+
+					//LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + txt_hgi_Documento_Pedido + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarPedido);
+
+					// Mostrar modal Cargar pedido
+					swal.fire({
+					    type: 'warning',
+					    title: 'Cargar Pedido',
+					    html: '¿Desea cargar el pedido ' + txt_hgi_Documento_Pedido + '?',
+					    buttonsStyling: false,
+					    confirmButtonClass: 'btn btn-success',
+					    confirmButtonText: 'Aceptar',
+					    cancelButtonClass: 'btn btn-danger',
+					    cancelButtonText: 'Cancelar',
+					    showCancelButton: true,
+					}).then(function (result) {
+					    // Habilitar lista Pedidos
+					    $("#Documento_Pedido").dxLookup({ disabled: false });
+
+					    // Cargar pedido
+					    if (result.value) {
+					        $rootScope.CargarPedido();
+					    }
+					});
+				}
+			});
+        }
 	}
 
 	//Cargar Detalle del Pedido
