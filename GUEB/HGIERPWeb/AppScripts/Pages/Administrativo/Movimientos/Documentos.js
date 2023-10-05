@@ -4686,6 +4686,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			}
 		}
 
+        // Para que cargue las Observaciones al cargar el documento
+		configuracion_transaccion_documento.observaciones = data.StrObservaciones;
+
         // Configura campos encabezado según configuración de la transacción
 		ConfiguraDocumentoTransaccion(configuracion_transaccion_documento);
 
