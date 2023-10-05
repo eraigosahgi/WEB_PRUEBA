@@ -23,6 +23,21 @@ namespace HGIDataMigraciones
 
 			int Version = Convert.ToInt32(codigo_version);
 
+			//PROCESO VALIDACIÓN PARA CREACIÓN DE PERMISOS
+			ObjAutenticacion auth = new ObjAutenticacion();
+			auth.empresa_identificacion = empresa_identificacion;
+			auth.bd_servidor = bd_servidor;
+			auth.bd_nombre = bd_nombre;
+			auth.bd_usuario = bd_usuario;
+			auth.bd_clave = bd_clave;
+			auth.app_codigo = app_codigo;
+			auth.app_edicion_codigo = app_edicion_codigo;
+			auth.app_usuario = app_usuario;
+			auth.modo_control_serial = modo_control_serial;
+
+			ProcesosGenerales.ValidarPermisos(auth);
+
+
 			//Versión 2023.1 Rev1 (2023111)
 			if (Version < 2023111)
 			{
@@ -189,19 +204,6 @@ namespace HGIDataMigraciones
 				EjcutarMigracion(empresa_identificacion, string.Empty, "20233103", conexion_sql, Version);
 			}
 
-			//PROCESO VALIDACIÓN PARA CREACIÓN DE PERMISOS
-			ObjAutenticacion auth = new ObjAutenticacion();
-			auth.empresa_identificacion = empresa_identificacion;
-			auth.bd_servidor = bd_servidor;
-			auth.bd_nombre = bd_nombre;
-			auth.bd_usuario = bd_usuario;
-			auth.bd_clave = bd_clave;
-			auth.app_codigo = app_codigo;
-			auth.app_edicion_codigo = app_edicion_codigo;
-			auth.app_usuario = app_usuario;
-			auth.modo_control_serial = modo_control_serial;
-
-			ProcesosGenerales.ValidarPermisos(auth);
 		}
 
 		/// <summary>
