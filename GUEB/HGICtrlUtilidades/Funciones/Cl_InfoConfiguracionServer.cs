@@ -107,10 +107,13 @@ namespace HGICtrlUtilidades
 			try
 			{
 				parametro_valor = ConfigurationManager.AppSettings[parametro_nombre].ToString();
-			}
-			catch (Exception excepcion)
+                Utilitario.Almacenar("ObtenerAppSettings parametro_valor: " + parametro_valor, parametro_nombre);
+
+            }
+            catch (Exception excepcion)
 			{
-				throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, string.Format("Error al obtener el parámetro '{0}'.", parametro_nombre));
+                Utilitario.Almacenar("Error ObtenerAppSettings: " + excepcion.Message, parametro_nombre);
+                throw new ExcepcionHgi(excepcion, NotificacionCodigo.ERROR_EN_SERVIDOR, string.Format("Error al obtener el parámetro '{0}'.", parametro_nombre));
 			}
 
 			return parametro_valor;
