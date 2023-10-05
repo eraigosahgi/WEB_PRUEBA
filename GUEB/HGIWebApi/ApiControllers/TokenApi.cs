@@ -84,7 +84,7 @@ namespace HGIWebApi.ApiControllers
                 }
 
                 string clave_admin = CrearClaveDinamica();
-                Utilitario.Almacenar("CrearClienteNuevo clave_admin: "+ clave_admin, empresa.StrNit);
+                Utilitario.Almacenar("CrearClienteNuevo clave_admin: " + clave_admin, empresa.StrNit);
 
                 string resultado = string.Empty;
                 Utilitario.Almacenar("CrearClienteNuevo resultado: " + resultado, empresa.StrNit);
@@ -159,7 +159,7 @@ namespace HGIWebApi.ApiControllers
                     }
                     catch (Exception ex)
                     {
-                        Utilitario.Almacenar("Error CrearClienteNuevo RegistrarServidor: "+ ex.Message, empresa.StrNit);
+                        Utilitario.Almacenar("Error CrearClienteNuevo RegistrarServidor: " + ex.Message, empresa.StrNit);
                     }
                 }
 
@@ -252,7 +252,7 @@ namespace HGIWebApi.ApiControllers
         {
             ///            
             Utilitario.Almacenar("CrearCliente antes de Restarurar", empresa.StrNit);
-            Restarurar(nombre_db, edicion);
+            Restarurar(nombre_db, edicion, empresa.StrNit);
             Utilitario.Almacenar("CrearCliente despues de Restarurar", empresa.StrNit);
             RespuestaLicenciaHappgi respuesta_licenciamiento = new RespuestaLicenciaHappgi();
 
@@ -297,7 +297,7 @@ namespace HGIWebApi.ApiControllers
             ModeloAutenticacion authentication = new ModeloAutenticacion(respuesta_licenciamiento.TerceroIdentificacion, respuesta_licenciamiento.InfoServidor.Servidor, respuesta_licenciamiento.InfoServidor.BaseDatos, respuesta_licenciamiento.InfoServidor.UsuarioBd, respuesta_licenciamiento.InfoServidor.ClaveBaseDatos, Convert.ToInt32(Licencia.AplicacionCodigo), Licencia.EdicionAplicativo, "admin", MotorBd.Sql, true, respuesta_licenciamiento.IP);
 
             string RutaPlataformaServicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
-            Utilitario.Almacenar("CrearCliente RutaPlataformaServicios: "+ RutaPlataformaServicios, empresa.StrNit);
+            Utilitario.Almacenar("CrearCliente RutaPlataformaServicios: " + RutaPlataformaServicios, empresa.StrNit);
 
             AutenticacionParametros autenticacion_parametros = new AutenticacionParametros();
             autenticacion_parametros.RutaPlataformaServicios = RutaPlataformaServicios;
@@ -315,10 +315,10 @@ namespace HGIWebApi.ApiControllers
             {
                 Utilitario.Almacenar("CrearCliente enviar_correo", empresa.StrNit);
                 string RutaPlataformaWeb = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaSitioWeb");
-                Utilitario.Almacenar("CrearCliente RutaPlataformaWeb: "+ RutaPlataformaWeb, empresa.StrNit);
+                Utilitario.Almacenar("CrearCliente RutaPlataformaWeb: " + RutaPlataformaWeb, empresa.StrNit);
 
                 string MailDefectoApp = Cl_InfoConfiguracionServer.ObtenerAppSettings("MailDefectoApp");
-                Utilitario.Almacenar("CrearCliente MailDefectoApp: "+ MailDefectoApp, empresa.StrNit);
+                Utilitario.Almacenar("CrearCliente MailDefectoApp: " + MailDefectoApp, empresa.StrNit);
 
                 _ctrl.CorreoBienvenida(empresa.StrNit, "admin", RutaPlataformaWeb, MailDefectoApp, clave_admin);
                 Utilitario.Almacenar("CrearCliente CorreoBienvenida", empresa.StrNit);
@@ -330,79 +330,81 @@ namespace HGIWebApi.ApiControllers
         }
 
 
-        public void Restarurar(string nombre_db, string edicion)
+        public void Restarurar(string nombre_db, string edicion, string nit)
         {
-
-            Utilitario.Almacenar("Restarurar Incia proceso", nombre_db);
-
-            string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
-            Utilitario.Almacenar("Restarurar reporte_empresa_identificacion: "+ reporte_empresa_identificacion, nombre_db);
-
-            string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
-            Utilitario.Almacenar("Restarurar reporte_bd_servidor: "+ reporte_bd_servidor, nombre_db);
-
-            string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
-            Utilitario.Almacenar("Restarurar reporte_bd_usuario: "+ reporte_bd_usuario, nombre_db);
-
-            string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
-            Utilitario.Almacenar("Restarurar reporte_bd_clave: "+ reporte_bd_clave, nombre_db);
-
-            string ruta_modelo = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_modelo");
-            Utilitario.Almacenar("Restarurar ruta_modelo: "+ ruta_modelo, nombre_db);
-
-
-            if (edicion == "2")
+            try
             {
-                //Happgi Plus
-                ruta_modelo += @"\ModeloHappgi.bak";
-                Utilitario.Almacenar("Restarurar edicion happgi plus ruta_modelo: " + ruta_modelo, nombre_db);
-            }
-            else
-            {
-                //Happgi Lite
-                ruta_modelo += @"\ModeloHappgiLite.bak";
-                Utilitario.Almacenar("Restarurar edicion happgi lite ruta_modelo: " + ruta_modelo, nombre_db);
-            }
 
-            string ruta_bases_datos = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_bases_datos");
-            Utilitario.Almacenar("Restarurar ruta_bases_datos: " + ruta_bases_datos, nombre_db);
+                Utilitario.Almacenar("Restarurar Incia proceso", nit);
 
-            string nombre_logical_name_data = "";
-            string nombre_logical_name_log = "";
+                string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
+                Utilitario.Almacenar("Restarurar reporte_empresa_identificacion: " + reporte_empresa_identificacion, nit);
 
-            SqlConnection conexion = new SqlConnection(string.Format("Data Source={0};Initial Catalog=master;User ID={1};Password={2};MultipleActiveResultSets=True;Connect Timeout=100;Encrypt=False;Application Name=Happgi__;", reporte_bd_servidor, reporte_bd_usuario, reporte_bd_clave));
-            Utilitario.Almacenar("Restarurar conexion: " + conexion, nombre_db);
+                string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
+                Utilitario.Almacenar("Restarurar reporte_bd_servidor: " + reporte_bd_servidor, nit);
 
-            conexion.Open();
-            Utilitario.Almacenar("Restarurar Conexion open", nombre_db);
+                string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
+                Utilitario.Almacenar("Restarurar reporte_bd_usuario: " + reporte_bd_usuario, nit);
 
-            string sql = string.Format(@"RESTORE FILELISTONLY FROM DISK = '{0}'
-                           WITH  FILE = 1", ruta_modelo);
-            SqlCommand command = new SqlCommand(sql, conexion);
-            SqlDataReader reader = command.ExecuteReader();
-            if (reader.HasRows)
-            {
-                while (reader.Read())
+                string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
+                Utilitario.Almacenar("Restarurar reporte_bd_clave: " + reporte_bd_clave, nit);
+
+                string ruta_modelo = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_modelo");
+                Utilitario.Almacenar("Restarurar ruta_modelo: " + ruta_modelo, nit);
+
+
+                if (edicion == "2")
                 {
-                    ///Nombre del archivo de datos
-                    if (reader.GetString(2) == "D")
-                    {
-                        nombre_logical_name_data = reader.GetString(0);
-                        Utilitario.Almacenar("Restarurar nombre_logical_name_data: " + nombre_logical_name_data, nombre_db);
+                    //Happgi Plus
+                    ruta_modelo += @"\ModeloHappgi.bak";
+                    Utilitario.Almacenar("Restarurar edicion happgi plus ruta_modelo: " + ruta_modelo, nit);
+                }
+                else
+                {
+                    //Happgi Lite
+                    ruta_modelo += @"\ModeloHappgiLite.bak";
+                    Utilitario.Almacenar("Restarurar edicion happgi lite ruta_modelo: " + ruta_modelo, nit);
+                }
 
-                    }
-                    ///Nombre del archivo de log
-                    if (reader.GetString(2) == "L")
-                    {
-                        nombre_logical_name_log = reader.GetString(0);
-                        Utilitario.Almacenar("Restarurar nombre_logical_name_log: " + nombre_logical_name_log, nombre_db);
+                string ruta_bases_datos = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_bases_datos");
+                Utilitario.Almacenar("Restarurar ruta_bases_datos: " + ruta_bases_datos, nit);
 
+                string nombre_logical_name_data = "";
+                string nombre_logical_name_log = "";
+
+                SqlConnection conexion = new SqlConnection(string.Format("Data Source={0};Initial Catalog=master;User ID={1};Password={2};MultipleActiveResultSets=True;Connect Timeout=100;Encrypt=False;Application Name=Happgi__;", reporte_bd_servidor, reporte_bd_usuario, reporte_bd_clave));
+                Utilitario.Almacenar("Restarurar conexion: " + conexion, nit);
+
+                conexion.Open();
+                Utilitario.Almacenar("Restarurar Conexion open", nit);
+
+                string sql = string.Format(@"RESTORE FILELISTONLY FROM DISK = '{0}'
+                           WITH  FILE = 1", ruta_modelo);
+                SqlCommand command = new SqlCommand(sql, conexion);
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    while (reader.Read())
+                    {
+                        ///Nombre del archivo de datos
+                        if (reader.GetString(2) == "D")
+                        {
+                            nombre_logical_name_data = reader.GetString(0);
+                            Utilitario.Almacenar("Restarurar nombre_logical_name_data: " + nombre_logical_name_data, nit);
+
+                        }
+                        ///Nombre del archivo de log
+                        if (reader.GetString(2) == "L")
+                        {
+                            nombre_logical_name_log = reader.GetString(0);
+                            Utilitario.Almacenar("Restarurar nombre_logical_name_log: " + nombre_logical_name_log, nit);
+
+                        }
                     }
                 }
-            }
 
 
-            string sql_restore = string.Format(@"Restore DATABASE [{0}]
+                string sql_restore = string.Format(@"Restore DATABASE [{0}]
                                     from DISK = N'{1}'
                                     WITH  FILE = 1
                                     , MOVE N'{2}' TO N'{3}{0}.Mdf'
@@ -411,23 +413,29 @@ namespace HGIWebApi.ApiControllers
                                     ,REPLACE
                                     ,STATS = 10", nombre_db, ruta_modelo, nombre_logical_name_data, ruta_bases_datos, nombre_logical_name_log);
 
-            command = new SqlCommand(sql_restore, conexion);
-            command.ExecuteNonQuery();
+                command = new SqlCommand(sql_restore, conexion);
+                command.ExecuteNonQuery();
 
-            sql_restore = string.Format(@"ALTER DATABASE {0} MODIFY FILE (NAME=N'{1}', NEWNAME=N'{0}_Data')", nombre_db, nombre_logical_name_data);
+                sql_restore = string.Format(@"ALTER DATABASE {0} MODIFY FILE (NAME=N'{1}', NEWNAME=N'{0}_Data')", nombre_db, nombre_logical_name_data);
 
-            command = new SqlCommand(sql_restore, conexion);
-            command.ExecuteNonQuery();
+                command = new SqlCommand(sql_restore, conexion);
+                command.ExecuteNonQuery();
 
-            sql_restore = string.Format(@"ALTER DATABASE {0} MODIFY FILE (NAME=N'{1}', NEWNAME=N'{0}_Log')", nombre_db, nombre_logical_name_log);
+                sql_restore = string.Format(@"ALTER DATABASE {0} MODIFY FILE (NAME=N'{1}', NEWNAME=N'{0}_Log')", nombre_db, nombre_logical_name_log);
 
-            command = new SqlCommand(sql_restore, conexion);
-            command.ExecuteNonQuery();
+                command = new SqlCommand(sql_restore, conexion);
+                command.ExecuteNonQuery();
 
 
-            conexion.Close();
-            Utilitario.Almacenar("Restarurar Conexion close", nombre_db);
+                conexion.Close();
+                Utilitario.Almacenar("Restarurar Conexion close", nit);
 
+            }
+            catch (Exception ex)
+            {
+                Utilitario.Almacenar("Error en Restarurar " + ex.Message, nit);
+                throw ex;
+            }
         }
 
         /// <summary>
@@ -446,7 +454,7 @@ namespace HGIWebApi.ApiControllers
                 Ctrl_Empresas _empresa = new Ctrl_Empresas(autenticacion);
                 TblEmpresas Empresa_Base = new TblEmpresas();
                 Empresa_Base = _empresa.Consultar().FirstOrDefault();
-                Utilitario.Almacenar("ConfiguracionInicial Empresa_Base: "+ Empresa_Base, empresa.StrNit);
+                Utilitario.Almacenar("ConfiguracionInicial Empresa_Base: " + Empresa_Base, empresa.StrNit);
 
                 Empresa_Base.IdSeguridad = Guid.NewGuid();
                 Utilitario.Almacenar("ConfiguracionInicial Empresa_Base (IdSeguridad): " + Empresa_Base.IdSeguridad, empresa.StrNit);
@@ -497,7 +505,7 @@ namespace HGIWebApi.ApiControllers
                     Utilitario.Almacenar("ConfiguracionInicial CalendarioAdm", empresa.StrNit);
 
                     CalendarioAdm.IntAno = Convert.ToInt16(DateTime.Now.Year);
-                    Utilitario.Almacenar("ConfiguracionInicial CalendarioAdm(IntAno): "+ CalendarioAdm.IntAno, empresa.StrNit);
+                    Utilitario.Almacenar("ConfiguracionInicial CalendarioAdm(IntAno): " + CalendarioAdm.IntAno, empresa.StrNit);
 
                     CalendarioAdm.IntMes = Convert.ToInt16(DateTime.Now.Month);
                     Utilitario.Almacenar("ConfiguracionInicial CalendarioAdm(IntMes): " + CalendarioAdm.IntMes, empresa.StrNit);
@@ -572,7 +580,7 @@ namespace HGIWebApi.ApiControllers
                 return true;
 
             }
-            catch (Exception ex )
+            catch (Exception ex)
             {
                 Utilitario.Almacenar("Error ConfiguracionInicial retorna false: " + ex.Message, empresa.StrNit);
                 return false;
@@ -647,7 +655,7 @@ namespace HGIWebApi.ApiControllers
                 request.ContentType = "application/json";
 
                 string ObjeDatos = JsonConvert.SerializeObject(peticion);
-                Utilitario.Almacenar("RegistrarServidor ObjeDatos: "+ ObjeDatos, url);
+                Utilitario.Almacenar("RegistrarServidor ObjeDatos: " + ObjeDatos, url);
 
                 System.Text.UTF8Encoding encoding = new System.Text.UTF8Encoding();
                 byte[] bytes = encoding.GetBytes(ObjeDatos);
