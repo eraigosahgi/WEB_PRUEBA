@@ -63,6 +63,7 @@
     <Compile Include="Versiones\Version2023110.cs" />
     <Compile Include="Versiones\Version2023210.cs" />
     <Compile Include="Versiones\Version2023310.cs" />
+    <Compile Include="Versiones\Version20234100.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config">

@@ -1,0 +1,168 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HGIDataMigraciones
+{
+	public class Version20234100
+	{
+		/// <summary>
+		/// Script versión 2023.3
+		/// Código Versión: 20233100
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20234100()
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2023.4 ****************************************/
+
+				/********** CASO 710404 - Nuevos Campos **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntGestionPagos' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD IntGestionPagos smallint NOT NULL default(0);
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntGestion' AND TABLE_NAME = 'TblDocPagos')
+				BEGIN
+					ALTER TABLE TblDocPagos
+					ADD IntGestion smallint NOT NULL default(0);
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrUsuarioEjecuta' AND TABLE_NAME = 'TblRecaudos')
+				BEGIN
+					ALTER TABLE TblRecaudos
+					ADD StrUsuarioEjecuta varchar(50) NULL
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrUsuarioEjecuta' AND TABLE_NAME = 'TblProgramacionPagos')
+				BEGIN
+					ALTER TABLE TblProgramacionPagos
+					ADD StrUsuarioEjecuta varchar(50) NULL
+				END
+
+
+				/********** CASO 712733 - Nuevo Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntIncluyeIvaF12' AND TABLE_NAME = 'TblEmpresas')
+				BEGIN
+					ALTER TABLE TblEmpresas
+					ADD IntIncluyeIvaF12 bit NOT NULL default(0);
+				END
+
+
+				/********** CASO 714058 - Nuevo Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntTempxUsuario' AND TABLE_NAME = 'TblEmpresas')
+				BEGIN
+					ALTER TABLE TblEmpresas
+					ADD IntTempxUsuario bit NOT NULL default(0);
+				END
+
+
+				CREATE TABLE TblUsuariosTemporales(
+					IntEmpresa smallint NOT NULL,
+					StrUsuario varchar(50) NOT NULL,
+					StrTemporal varchar(50) NOT NULL,
+					IdSeguridad uniqueidentifier NOT NULL,
+				PRIMARY KEY CLUSTERED 
+				(
+					IntEmpresa ASC,
+					StrUsuario ASC,
+					StrTemporal ASC
+				)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+				) ON [PRIMARY]
+
+				ALTER TABLE TblUsuariosTemporales ADD  DEFAULT ((1)) FOR IntEmpresa
+				ALTER TABLE TblUsuariosTemporales ADD  DEFAULT (newid()) FOR IdSeguridad
+				ALTER TABLE TblUsuariosTemporales  WITH CHECK ADD  CONSTRAINT FK_TblUsuariosTemporales_TblUsuarios FOREIGN KEY(StrUsuario)
+				REFERENCES TblUsuarios (StrIdUsuario)
+				ALTER TABLE TblUsuariosTemporales CHECK CONSTRAINT FK_TblUsuariosTemporales_TblUsuarios
+
+
+				/********** CASO 718266 - Nuevos Campos **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntDiasPorTransaccion' AND TABLE_NAME = 'TblEmpresas')
+				BEGIN
+					ALTER TABLE TblEmpresas
+					ADD IntDiasPorTransaccion bit NOT NULL default(0);
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntControlDiasCartera' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD IntControlDiasCartera smallint NOT NULL default(0);
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntDiasBloqueoCartera' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD IntDiasBloqueoCartera smallint NOT NULL default(0);
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntDiasXDependencia' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD IntDiasXDependencia smallint NOT NULL default(0);
+				END
+
+
+				/********** CASO 713242 - Nuevo Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntEstado' AND TABLE_NAME = 'TblFisicoFecha')
+				BEGIN
+					ALTER TABLE TblFisicoFecha
+					ADD IntEstado smallint NOT NULL default(0);
+				END
+
+
+				/********** CASO 714120 - Nuevo Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrObservaciones' AND TABLE_NAME = 'TblConDocumentos')
+				BEGIN
+					ALTER TABLE TblConDocumentos
+					ADD StrObservaciones varchar(1000) NULL;
+				END
+
+
+				/********** CASO 717204 - Nuevo Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntLotexVencimiento' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD IntLotexVencimiento smallint NOT NULL default(0);
+				END
+				";
+
+			return sql;
+		}
+	}
+}
