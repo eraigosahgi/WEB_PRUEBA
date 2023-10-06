@@ -109,7 +109,7 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 		if (Datos_UsuariosPerfil_Perfil_Usuarios == "Usuario") {
 
 			//Cargar Grid por Usuarios
-			$("#gridUsuarios").dxDataGrid({
+			$("#gridUsuariosPerfil").dxDataGrid({
 				dataSource: {
 					store: AlmacenUsuariosPerfil,
 					reshapeOnPush: true
@@ -149,7 +149,7 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 		} else {
 
 			//Cargar Grid por Perfil
-			$("#gridUsuarios").dxDataGrid({
+			$("#gridUsuariosPerfil").dxDataGrid({
 				dataSource: {
 					store: AlmacenUsuariosPerfil,
 					reshapeOnPush: true
@@ -225,7 +225,7 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 				//});
 
 				//Cargar Grid UsuariosPerfil
-				$("#gridUsuarios").dxDataGrid({
+				$("#gridUsuariosPerfil").dxDataGrid({
 					dataSource: response,
 					editing: {
 						mode: "row",
@@ -417,7 +417,7 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 				//});
 
 				//Cargar Grid UsuariosPerfil
-				$("#gridUsuarios").dxDataGrid({
+				$("#gridUsuariosPerfil").dxDataGrid({
 					dataSource: response,
 					editing: {
 						mode: "row",
