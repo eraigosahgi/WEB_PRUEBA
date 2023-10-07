@@ -22,6 +22,42 @@ const opcionesFormatoFecha = { year: 'numeric', month: 'long', day: 'numeric' };
 //Controlador principal del route
 app.controller("indexController", function ($http, $scope, $compile, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales, SrvEmpresas) {
 
+
+    //Validacion ERP o happgi
+    //#ff5100 -> Happgi
+    //#001689 -> HGI
+    var URLactual = window.location;
+    let happgi = URLactual.href.includes("happgi");
+    if (happgi) {
+        newPageTitle = 'Happgi';
+        document.title = newPageTitle;
+        $scope.color_aplicativo = "#ff5100";
+        $scope.AplicacionERPHappgi = newPageTitle;
+        document.getElementById('estilos').href = 'https://cdn3.devexpress.com/jslib/22.2.4/css/dx.carmine.compact.css';
+       
+        document.getElementById('cuerpo').src = '../../assets/img/LogoAplicacion.png';
+
+        document.getElementById('divpanelmaster').style.background = '#ff5100';
+
+        document.getElementById('divImgLoading').src = '../../assets/img/Loading.gif';
+    } else {
+        newPageTitle = 'HGI ERP Online';
+        document.title = newPageTitle;
+        $scope.color_aplicativo = "#001689";
+        $scope.AplicacionERPHappgi = newPageTitle;
+        document.getElementById('estilos').href = 'https://cdn3.devexpress.com/jslib/21.2.3/css/dx.light.compact.css';
+
+        document.getElementById('cuerpo').src = '../../assets/img/LogoAplicacionERP.png';
+
+        document.getElementById('divpanelmaster').style.background = '#001689';
+
+        document.getElementById('divImgLoading').src = '../../assets/img/LoadingERP.gif';
+
+        document.getElementById('ImgLogoApp').src = '../../../assets/img/LogoAplicacionERP.png';       
+    }
+
+
+
     const TabsMenu = $('#TabsMenu').dxTabPanel({
         itemTitleTemplate: titleTemplate,
         itemTemplate,

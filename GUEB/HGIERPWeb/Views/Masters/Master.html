@@ -1,6 +1,6 @@
 ﻿<!DOCTYPE html>
 <head>
-	<title>Happgi</title>
+	<title></title>
 
 	<!--Plantilla-->
 	<meta charset="utf-8">
@@ -19,9 +19,10 @@
 	<link href="../../assets/css/bootstrap_limitless.min.css" rel="stylesheet" type="text/css">
 	<link href="../../assets/css/layout.min.css" rel="stylesheet" type="text/css">
 	<link href="../../assets/css/components.min.css" rel="stylesheet" type="text/css">
-	<link href="../../assets/css/colors.min.css" rel="stylesheet" type="text/css">
-	<link href="../../assets/css/style_happgi.css" rel="stylesheet" />
-	<link href="../../assets/css/dx_happgi.css" rel="stylesheet" />
+	<!--<link href="../../assets/css/colors.min.css" rel="stylesheet" type="text/css">-->	
+    <!--<link href="../../assets/css/style_happgi.css" rel="stylesheet">
+    <link href="../../assets/css/dx_happgi.css" rel="stylesheet">-->
+	<link id="estilos"  rel="stylesheet" />
 
 	<script src="../../../../global_assets/js/main/jquery.min.js"></script>
 	<script src="../../../../global_assets/js/main/bootstrap.bundle.min.js"></script>
@@ -46,38 +47,23 @@
 	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/pies.js"></script>
 	<script src="../../../../global_assets/js/demo_charts/pages/dashboard/light/bullets.js"></script>
 
-	<!--<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.common.css" />
-	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.carmine.css" />
-	<link href="../../Content/dx.common.css" rel="stylesheet" />
-	<link href="../../Content/dx.carmine.css" rel="stylesheet" />-->
-	<!--<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/19.2.5/css/dx.common.css" />-->
-	<link href="../../assets/css/dx.common.css" rel="stylesheet" />
-	<link rel="stylesheet" type="text/css" href="https://cdn3.devexpress.com/jslib/22.2.4/css/dx.carmine.compact.css" />
-	<link href="../../assets/css/dx.carmine.compact.css" rel="stylesheet" />
+	
+	
 	<script src="../../assets/js/jquery.min.js"></script>
 
-	<link href="../../../assets/css/style_happgi.css" rel="stylesheet" />
+	
 
-	<!--<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>-->
+	
 	<script src="../../Scripts/angular.js"></script>
-	<!--<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>-->
+	
 	<script src="../../assets/js/angular-route.js"></script>
-	<!--<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.2/jszip.min.js"></script>-->
-	<script src="../../assets/js/jszip.min.js"></script>
-	<!--<script src="https://cdn3.devexpress.com/jslib/19.2.5/js/dx.all.js"></script>-->
-	<!--<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.3.1/jspdf.umd.min.js"></script>
-	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.14/jspdf.plugin.autotable.min.js"></script>-->
-	<!--<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.3.1/jspdf.umd.min.js"></script>-->
-	<script src="../../../assets/js/jspdf.umd.min.js"></script>
-	<!--<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.14/jspdf.plugin.autotable.min.js"></script>-->
+	
+	<script src="../../assets/js/jszip.min.js"></script>	
+	<script src="../../../assets/js/jspdf.umd.min.js"></script>	
 	<script src="../../../assets/js/jspdf.plugin.autotable.min.js"></script>
-
-	<!--<script src="../../Scripts/dx.all.js"></script>-->
-	<!--<script src="https://unpkg.com/devextreme-quill@1.5.16/dist/dx-quill.min.js"></script>-->
+	
 	<script src="../../../assets/js/dx-quill.min.js"></script>
-	<!--<script src="https://cdn3.devexpress.com/jslib/22.1.5/js/dx.all.js"></script>-->
-	<script src="../../../assets/js/dx.all.js"></script>
-	<!--<script src="https://cdn3.devexpress.com/jslib/21.2.7/js/localization/dx.messages.es.js"></script>-->
+	<script src="../../../assets/js/dx.all.js"></script>	
 	<script src="../../../assets/js/dx.messages.es.js"></script>
 	<script src="../../Scripts/dx.aspnet.data.js"></script>
 
@@ -353,7 +339,7 @@
             position: absolute !important; top: 5% !important;
         }
 		#modal_MisServicios .modal-header {
-			background-color: #FF5100 !important;
+			/*background-color: #FF5100 !important;*/
 			padding: 15px 1.25rem;
 		}
 
@@ -428,7 +414,7 @@
 </head>
 <body data-ng-app="app" data-ng-controller="indexController">
 
-	<div class="navbar navbar-expand-md navbar-dark">
+	<div id="divpanelmaster" class="navbar navbar-expand-md navbar-dark">
 		<div class="wmin-0 mr-0">
 			<a href="Master.html" class="d-inline-block">
 				<!--<img src="../../assets/img/LogoAppBlanco.png" class="img-responsive" style="margin-top:3%; width:100% !important;" />-->
@@ -472,7 +458,7 @@
 
 			</span>
 
-			<ul class="navbar-nav ml-md-auto">
+			<ul id="divpanelmaster" class="navbar-nav ml-md-auto">
 				<li class="nav-item" style="margin-top:14px;margin-right:14px">
 					<label id="lbl_titulo_modoc"></label>
 				</li>
@@ -550,14 +536,14 @@
 		<div id="wait" style="display: none; z-index: 9999;">
 			<div class="modal" style="opacity: 0.4; display: block;"></div>
 			<div>
-				<img class="divImgLoading" style="position: absolute; left: 43%; top: 30%; z-index: 9999; width: 10%; height: auto;" src="../../../assets/img/Loading.gif" />
+				<img id="divImgLoading" class="divImgLoading" style="position: absolute; left: 43%; top: 30%; z-index: 9999; width: 10%; height: auto;"  />
 			</div>
 		</div>
 
 		<div id="wait2" style="display: none; z-index: 9999;">
 			<div class="modal" style="opacity: 0.4; display: block;"></div>
 			<div>
-				<img class="divImgLoading2" style="position: absolute; left: 43%; top: 30%; z-index: 9999; width: 10%; height: auto;" src="../../../assets/img/Loading.gif" />
+				<img id="divImgLoading" class="divImgLoading2" style="position: absolute; left: 43%; top: 30%; z-index: 9999; width: 10%; height: auto;"  />
 			</div>
 		</div>
 
@@ -579,7 +565,7 @@
 		<div class="content">
 			<div id="TabsMenu"></div>
 			<div id="FondoIndex">
-				<img src="../../assets/img/LogoAplicacion.png" class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%; opacity: 0.1;" />
+				<img id="cuerpo"  class="img-responsive" style="width: 70%; height: 70%; margin-left: 15%; margin-right: 15%; opacity: 0.1;" />
 			</div>
 			<!--<div ng-view></div>-->
 		</div>
@@ -600,7 +586,7 @@
 		</div>-->
 		<!--<div class="navbar-collapse collapse" id="navbar-footer">-->
 		<span class="navbar-text text-center">
-			Copyright © 2020 Happgi {{VersionAplicativo}} by <a href="http://www.hgi.com.co" target="_blank">HGI S.A.S.</a> Todos los derechos reservados.
+			Copyright © 2020 {{AplicacionERPHappgi}} {{VersionAplicativo}} by <a href="http://www.hgi.com.co" target="_blank">HGI S.A.S.</a> Todos los derechos reservados.
 		</span>
 
 		<!--<img src="../../assets/img/LogoAplicacion.png" style="width:6% !important;" />-->
@@ -669,7 +655,7 @@
 	<div id="modal_InfoAplicacion" class="modal fade" aria-modal="true" style="padding-right: 17px;">
 		<div class="modal-dialog modal-sm">
 			<div class="modal-content">
-				<div class="modal-header bg-warning-600" style="background-color:#e35100 !important">
+				<div class="modal-header bg-warning-600" style="background-color:{{color_aplicativo}}">
 					<h6 class="modal-title">Acerca de...</h6>
 					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_InfoAplicacion');">×</button>
 				</div>
@@ -720,11 +706,11 @@
 	<!--/Modal Info. Aplicación-->
 
 	<!-- Modal Suscripción -->
-	<div id="modal_MisServicios" class="modal fade">
+	<div id="modal_MisServicios"  class="modal fade">
 		<div class="modal-dialog">
 
 			<div class="modal-content">
-				<div class="modal-header bg-warning-600">
+				<div class="modal-header bg-warning-600" style="background-color:{{color_aplicativo}}">
 					<h5 class="modal-title">Detalles de tu plan actual</h5>
 					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_MisServicios');">×</button>
 				</div>
@@ -735,7 +721,7 @@
 							<img id="imgMisServicios" src="" class="img-responsive" />
 						</div>
 
-						<div class="col-md-2"><p id="lblplanMisServicios"></p></div>
+						<div class="col-md-2"><p id="lblplanMisServicios" style="color:{{color_aplicativo}}"></p></div>
 
 						<div id="fechaContrato" class="col-md-7" style="text-align: right;">
 							<div class="dx-field">
@@ -976,7 +962,7 @@
         <div class="modal-dialog">
 
             <div class="modal-content">
-                <div class="modal-header bg-warning-600">
+                <div class="modal-header bg-warning-600" style="background-color:{{color_aplicativo}}">
                     <h5 class="modal-title">Recargas</h5>
                     <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_RecargaDocumento');">×</button>
                 </div>
@@ -1035,7 +1021,7 @@
         <div class="modal-dialog" style="max-width: 72%;">
 
             <div class="modal-content">
-                <div class="modal-header bg-warning-600">
+                <div class="modal-header bg-warning-600" style="background-color:{{color_aplicativo}}">
                     <h5 class="modal-title">Historial recargas de documentos de tu plan</h5>
                     <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_HistorialCompraPlan');">×</button>
                 </div>
@@ -1109,7 +1095,7 @@
 	<div id="modal_ayuda_aplicacion" class="modal fade" aria-modal="true" tabindex="-1" role="dialog" aria-labelledby="modal_ayuda_aplicacion" aria-hidden="true">
 		<div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg" role="document">
 			<div class="modal-content">
-				<div class="modal-header bg-warning-600" style="background-color:#e35100 !important">
+				<div class="modal-header bg-warning-600" style="background-color:{{color_aplicativo}}">
 					<div>
 						<i id="lblIconoAyuda" class="font-size-icon icon-list3"></i>
 					</div>

@@ -424,11 +424,13 @@
     <Content Include="assets\img\BienvenidaInicioEcommerce.png" />
     <Content Include="assets\img\fondo.jpg" />
     <Content Include="assets\img\FondoLogin.jpg" />
+    <Content Include="assets\img\FondoLoginERP.jpg" />
     <Content Include="assets\img\happgi-lite-1.png" />
     <Content Include="assets\img\happgi-plus-1.png" />
     <Content Include="assets\img\InicioEcommerce.jpg" />
     <Content Include="assets\img\Loading.gif" />
     <Content Include="assets\img\LoadingEcommerce.gif" />
+    <Content Include="assets\img\LoadingERP.gif" />
     <Content Include="assets\img\LogoAplicacion.png" />
     <Content Include="assets\img\LogoAppBlanco.png" />
     <Content Include="assets\img\LogoAppBlancoLite.png" />
@@ -3593,7 +3595,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53330/</IISUrl>
+          <IISUrl>http://localhost:53338/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
