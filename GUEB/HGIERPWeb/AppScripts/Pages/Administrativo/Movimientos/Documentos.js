@@ -4359,8 +4359,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		});
 
 		Set_Documento_transaccion_ref(data.IntTranAux);
-		$('#txt_filtro_Documento_transaccion_ref').val(data.IntTranAux);
-		txt_hgi_Documento_transaccion_ref = data.IntTranAux;
+
+        // Para que cargue la transacción auxiliar al cargar el documento
+		configuracion_transaccion_documento.IntTranAux = data.IntTranAux;
 
 		$("#txtDocumento_Fecha_Vence").dxDateBox({
 			type: "date",
@@ -5850,12 +5851,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		if (datos.codigo_transaccion_aux) {
 			//Por el momento, asigno la misma data de transacciones a transacción aux
 			//Actualiza_Maestro_Documento_transaccion_ref(Datos_hgi_Documento_Transaccion); // MIRAR
-			Set_Documento_transaccion_ref(datos.defecto_transaccion);
+		    if(!datos.IntTranAux){
+                Set_Documento_transaccion_ref(datos.defecto_transaccion);
+            } else {
+                Set_Documento_transaccion_ref(datos.IntTranAux);
+            }
 			Desbloquear_Documento_transaccion_ref();
 		} else {
 			Bloquear_Documento_transaccion_ref();
-			$("#txt_filtro_Documento_transaccion_ref").val("0");
-			txt_hgi_Documento_transaccion_ref = "0";
+            Set_Documento_transaccion_ref(datos.defecto_transaccion);
 		}
 
 		mostrar_documento_cartera(!datos.encabezado_captura_cartera);
