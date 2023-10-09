@@ -432,6 +432,7 @@
     <Content Include="assets\img\LoadingEcommerce.gif" />
     <Content Include="assets\img\LoadingERP.gif" />
     <Content Include="assets\img\LogoAplicacion.png" />
+    <Content Include="assets\img\LogoAplicacionERP.png" />
     <Content Include="assets\img\LogoAppBlanco.png" />
     <Content Include="assets\img\LogoAppBlancoLite.png" />
     <Content Include="assets\img\LogoAppBlancoPlus.png" />
