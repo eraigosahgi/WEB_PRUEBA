@@ -94,6 +94,11 @@ namespace HGICtrlUtilidades
 		/// </summary>
 		public string RazonSocialTercero { get; set; }
 
+		public string EmailTercero { get; set; }
+		public string DireccionTercero { get; set; }
+		public string TelefonoTercero { get; set; }
+		public short TipoPersonaTercero { get; set; }
+
 		/// <summary>
 		/// Descripción del aplicativo
 		/// </summary>
