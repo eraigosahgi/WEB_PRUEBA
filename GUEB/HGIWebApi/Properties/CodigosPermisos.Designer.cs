@@ -214,7 +214,7 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a 30114.
+        ///   Busca una cadena traducida similar a 2330114.
         /// </summary>
         internal static string Cargos {
             get {

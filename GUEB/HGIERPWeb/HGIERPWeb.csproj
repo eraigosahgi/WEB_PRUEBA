@@ -267,6 +267,7 @@
     <Content Include="AppScripts\Pages\General\Reportes\Reportes.js" />
     <Content Include="AppScripts\Pages\General\Reportes\ReportesGestion.js" />
     <Content Include="AppScripts\Pages\General\Terceros\ActividadesEconomicas.js" />
+    <Content Include="AppScripts\Pages\General\Terceros\Cargos.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Terceros.js" />
     <Content Include="AppScripts\Pages\General\Terceros\TiposTerceros.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Vendedores.js" />
@@ -372,6 +373,7 @@
     <Content Include="AppScripts\Services\General\SrvListaGenerica.js" />
     <Content Include="AppScripts\Services\General\SrvMenu.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvActividadesEconomicas.js" />
+    <Content Include="AppScripts\Services\General\Terceros\SrvCargos.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvCausas.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvTerceros.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvTiposTerceros.js" />
@@ -3437,6 +3439,8 @@
     <Content Include="Views\Pages\General\Reportes\ReportesGestion.html" />
     <Content Include="Views\Pages\General\Terceros\ActividadesEconomicasConsulta.html" />
     <Content Include="Views\Pages\General\Terceros\ActividadesEconomicasGestion.html" />
+    <Content Include="Views\Pages\General\Terceros\CargosConsulta.html" />
+    <Content Include="Views\Pages\General\Terceros\CargosGestion.html" />
     <Content Include="Views\Pages\General\Terceros\TercerosConsulta.html" />
     <Content Include="Views\Pages\General\Terceros\TercerosGestion.html" />
     <Content Include="Views\Pages\General\Terceros\TiposTercerosConsulta.html" />
@@ -3596,7 +3600,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53338/</IISUrl>
+          <IISUrl>http://localhost:53331/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

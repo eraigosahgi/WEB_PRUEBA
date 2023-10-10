@@ -79,8 +79,111 @@ namespace HGICtrlGeneral.Terceros
 
             return datos;
         }
+        #endregion
+
+        #region Insertar
+        /// <summary>
+        /// Agrega un nuevo cargo
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblCargos Insertar(TblCargos objeto)
+        {
+            TblCargos objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdCargo);
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Actualizar
+        /// <summary>
+        /// Actualiza un cargo existente
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblCargos Actualizar(TblCargos objeto)
+        {
+            TblCargos objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = Consultar(objeto.StrIdCargo);
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
+
+                objeto_retorno.StrIdCargo = objeto.StrIdCargo;
+                objeto_retorno.StrNombre = objeto.StrNombre;
+                objeto_retorno.TxtFunciones = objeto.TxtFunciones;
+                objeto_retorno.TxtPerfil = objeto.TxtPerfil;
+
+                objeto_retorno = this.Edit(objeto_retorno);
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdCargo);
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region
+        /// <summary>
+		/// Elimina cargos
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto_retorno</returns>
+		public TblCargos Eliminar(TblCargos objeto)
+        {
+            TblCargos objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdCargo);
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
     }
-    #endregion
 }
 
 

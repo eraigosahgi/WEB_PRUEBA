@@ -104,7 +104,9 @@ function MaestroExiste(Almacen, campo_clave, campo_descripcion, nuevo_codigo) {
 
         dataSource.load().done(function (result) {
             result.forEach(function callback(item) {
-                LoadSwalBasic('error', 'Notificación', "El codigo '" + nuevo_codigo + "- " + item[campo_descripcion] + "' ya existe.", 'btn btn-danger', 'Aceptar');
+                //LoadSwalBasic('error', 'Notificación', "El código '" + nuevo_codigo + "' con descripción '" + item[campo_descripcion] + "' ya existe.", 'btn btn-danger', 'Aceptar');
+                //LoadSwalBasic('error', 'Notificación', "Ya existe un registro con código '" + nuevo_codigo + "' con la descripción '" + item[campo_descripcion] + "'.", 'btn btn-danger', 'Aceptar');
+                LoadSwalBasic('error', 'Notificación', "Ya existe un registro con código '" + nuevo_codigo + "'.", 'btn btn-danger', 'Aceptar');
             });
         });
 
