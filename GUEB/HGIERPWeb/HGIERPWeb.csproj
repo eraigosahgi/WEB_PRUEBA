@@ -110,8 +110,8 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System.ComponentModel.DataAnnotations" />
@@ -198,9 +198,13 @@
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\Herramientas\TomaFisica.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Clases.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Grupos.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Productos\ProdParametro3.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Lineas.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\ProdParametro1.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\ProdParametro2.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Productos\ProdParametro4.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Productos\ProdParametro5.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Productos\ProdParametro6.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Productos.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Tipos.js" />
     <Content Include="AppScripts\Pages\Configuracion\Calendario.js" />
@@ -309,12 +313,16 @@
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentosCausaciones.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentosElectronicos.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\Generales\SrvCategoriasProd.js" />
+    <Content Include="AppScripts\Services\Administrativo\Productos\SrvProdParametro3.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvClases.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvGrupos.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvLineas.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvLotes.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProdParametro1.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProdParametro2.js" />
+    <Content Include="AppScripts\Services\Administrativo\Productos\SrvProdParametro4.js" />
+    <Content Include="AppScripts\Services\Administrativo\Productos\SrvProdParametro5.js" />
+    <Content Include="AppScripts\Services\Administrativo\Productos\SrvProdParametro6.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProductos.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProductosTercero.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvTipos.js" />
@@ -3332,10 +3340,18 @@
     <Content Include="Views\Pages\Administrativo\Productos\ClasesGestion.html" />
     <Content Include="Views\Pages\Administrativo\Productos\GruposConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\GruposGestion.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\ProdParametro3Gestion.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\ProdParametro3Consulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProdParametro1Consulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProdParametro1Gestion.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProdParametro2Consulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProdParametro2Gestion.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\ProdParametro4Consulta.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\ProdParametro4Gestion.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\ProdParametro5Consulta.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\ProdParametro5Gestion.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\ProdParametro6Consulta.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\ProdParametro6Gestion.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProductosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProductosGestion.html" />
     <Content Include="Views\Pages\Administrativo\Productos\LineasConsulta.html" />
@@ -3604,7 +3620,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53626/</IISUrl>
+          <IISUrl>http://localhost:53522/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

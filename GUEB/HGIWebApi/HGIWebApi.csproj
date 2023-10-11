@@ -377,11 +377,15 @@
     <Compile Include="ApiControllers\Administrativo\Procesos\InventariosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Procesos\PedidosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ClasesApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Productos\ProdParametro3ApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ColoresApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\Generales\CategoriasProdApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\GruposApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProdParametro1ApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProdParametro2ApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Productos\ProdParametro4ApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Productos\ProdParametro5ApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Productos\ProdParametro6ApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\LineasApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\LotesController.cs" />
@@ -667,7 +671,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60626/</IISUrl>
+          <IISUrl>http://localhost:60522/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

@@ -93,8 +93,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\HgiNetNomina.exe</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json">
-      <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
@@ -137,8 +138,12 @@
     <Compile Include="Movimientos\Ctrl_QrySaldoPedidos.cs" />
     <Compile Include="Movimientos\Herramientas\Ctrl_TomaFisica.cs" />
     <Compile Include="Movimientos\Ctrl_ProcesosAdmin.cs" />
+    <Compile Include="Productos\Ctrl_ProdParametro4.cs" />
+    <Compile Include="Productos\Ctrl_ProdParametro3.cs" />
     <Compile Include="Productos\Ctrl_ProdParametro1.cs" />
     <Compile Include="Productos\Ctrl_ProdParametro2.cs" />
+    <Compile Include="Productos\Ctrl_ProdParametro5.cs" />
+    <Compile Include="Productos\Ctrl_ProdParametro6.cs" />
     <Compile Include="Productos\Ctrl_Productos.cs" />
     <Compile Include="Productos\Ctrl_ProductosCategoria.cs" />
     <Compile Include="Productos\Ctrl_ProductosClase.cs" />

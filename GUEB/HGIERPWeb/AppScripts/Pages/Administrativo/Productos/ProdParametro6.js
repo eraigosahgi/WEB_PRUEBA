@@ -1,0 +1,1 @@
+﻿//js para parametro de productos 6

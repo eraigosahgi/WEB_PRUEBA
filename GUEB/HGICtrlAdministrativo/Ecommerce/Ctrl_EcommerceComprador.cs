@@ -9,13 +9,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace HGICtrlAdministrativo.Ecommerce
 {
-	public class Ctrl_EcommerceComprador : BaseObject<TblEcommerceComprador>
+    public class Ctrl_EcommerceComprador : BaseObject<TblEcommerceComprador>
 	{
 		public class FormularioPRQ
 		{
