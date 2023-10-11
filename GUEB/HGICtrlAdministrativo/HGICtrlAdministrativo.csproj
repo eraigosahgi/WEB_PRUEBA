@@ -138,6 +138,7 @@
     <Compile Include="Movimientos\Herramientas\Ctrl_TomaFisica.cs" />
     <Compile Include="Movimientos\Ctrl_ProcesosAdmin.cs" />
     <Compile Include="Productos\Ctrl_ProdParametro1.cs" />
+    <Compile Include="Productos\Ctrl_ProdParametro2.cs" />
     <Compile Include="Productos\Ctrl_Productos.cs" />
     <Compile Include="Productos\Ctrl_ProductosCategoria.cs" />
     <Compile Include="Productos\Ctrl_ProductosClase.cs" />
