@@ -573,4 +573,19 @@
   <data name="AdmUtilidadesGenerales" xml:space="preserve">
     <value>2310631</value>
   </data>
+  <data name="ProdParametro2" xml:space="preserve">
+    <value>23101171</value>
+  </data>
+  <data name="ProdParametro3" xml:space="preserve">
+    <value>23101172</value>
+  </data>
+  <data name="ProdParametro4" xml:space="preserve">
+    <value>23101173</value>
+  </data>
+  <data name="ProdParametro5" xml:space="preserve">
+    <value>23101174</value>
+  </data>
+  <data name="ProdParametro6" xml:space="preserve">
+    <value>23101175</value>
+  </data>
 </root>

@@ -1204,6 +1204,51 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 23101171.
+        /// </summary>
+        internal static string ProdParametro2 {
+            get {
+                return ResourceManager.GetString("ProdParametro2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 23101172.
+        /// </summary>
+        internal static string ProdParametro3 {
+            get {
+                return ResourceManager.GetString("ProdParametro3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 23101173.
+        /// </summary>
+        internal static string ProdParametro4 {
+            get {
+                return ResourceManager.GetString("ProdParametro4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 23101174.
+        /// </summary>
+        internal static string ProdParametro5 {
+            get {
+                return ResourceManager.GetString("ProdParametro5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 23101175.
+        /// </summary>
+        internal static string ProdParametro6 {
+            get {
+                return ResourceManager.GetString("ProdParametro6", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2310115.
         /// </summary>
         internal static string Productos {

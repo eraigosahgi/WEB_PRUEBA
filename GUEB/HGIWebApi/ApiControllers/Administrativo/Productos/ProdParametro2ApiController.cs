@@ -18,7 +18,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
     public class ProdParametro2ApiController : ApiController
     {
 
-        private string CodigoOpcion = CodigosPermisos.Productos;
+        private string CodigoOpcion = CodigosPermisos.ProdParametro2;
 
         #region Consultar
         // GET: api/ProdParametro2Api
