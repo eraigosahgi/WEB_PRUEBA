@@ -33,7 +33,7 @@ app.service('SrvProdParametro3', function ($http, $location, $q) {
         });
     }
 
-    // Editar cargo
+    // Editar ProdParametro3
     this.Editar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ProdParametro3/Actualizar', data: datos, method: 'Put' }).then(function (response) {
             return response.data;
@@ -43,7 +43,7 @@ app.service('SrvProdParametro3', function ($http, $location, $q) {
         });
     }
 
-    // Eliminar cargo
+    // Eliminar ProdParametro3
     this.Eliminar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ProdParametro3/Eliminar?StrIdPParametro=' + datos, method: 'DELETE' }).then(function (response) {
             return response.data;

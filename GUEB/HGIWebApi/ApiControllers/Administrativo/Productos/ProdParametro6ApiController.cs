@@ -1,11 +1,263 @@
-﻿using System;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Terceros;
+using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Objects;
+using HGIWebApi.Properties;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
 
-namespace HGIWebApi.ApiControllers.Administrativo.Productos
+namespace HGIWebApi.ApiControllers
 {
-    public class ProdParametro6ApiController
+    public class ProdParametro6ApiController : ApiController
     {
+
+        private string CodigoOpcion = CodigosPermisos.ProdParametro6;
+
+        #region Consultar
+        // GET: api/ProdParametro6Api
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ProdParametro6/Consultar")]
+        public HttpResponseMessage Consultar(bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.Terceros.Ctrl_ProdParametro6 _objeto = new HGICtrlGeneral.Terceros.Ctrl_ProdParametro6(auth);
+
+                List<TblProdParametro6> datos = _objeto.Consultar();
+
+                object resultado;
+                //Resultado de validación con permisos
+                if (valida_permiso)
+                {
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        Datos = datos.Select(d => new
+                        {
+                            d.StrIdPParametro,
+                            d.StrDescripcion,
+                            d.IdSeguridad
+
+                        })
+                    };
+                }
+                else
+                {
+                    //Resultado de validación sin permisos
+                    resultado = datos.Select(d => new
+                    {
+                        Codigo = d.StrIdPParametro,
+                        Descripcion = d.StrDescripcion
+                    });
+
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ProdParametro6/ObtenerLista")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.Terceros.Ctrl_ProdParametro6 _objeto = new HGICtrlGeneral.Terceros.Ctrl_ProdParametro6(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ProdParametro6/ObtenerLista")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.Terceros.Ctrl_ProdParametro6 _objeto = new HGICtrlGeneral.Terceros.Ctrl_ProdParametro6(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+        #endregion
+
+        #region Insertar
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/ProdParametro6/Insertar")]
+        public HttpResponseMessage Insertar(TblProdParametro6 TblProdParametro6)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_ProdParametro6 _ProdParametro6 = new Ctrl_ProdParametro6(auth);
+
+                //Guardamos registro
+                TblProdParametro6 TblProdParametro = _ProdParametro6.Insertar(TblProdParametro6);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    Datos = new
+                    {
+                        TblProdParametro6.IdSeguridad,
+                        TblProdParametro6.StrIdPParametro,
+                        TblProdParametro6.StrDescripcion
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Actualizar
+        /// <summary>
+        /// Método para actualizar parametros.
+        /// </summary>
+        /// <param name="TblProdParametro6"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/ProdParametro6/Actualizar")]
+        public HttpResponseMessage Actualizar(TblProdParametro6 TblProdParametro6)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_ProdParametro6 _objeto = new Ctrl_ProdParametro6(auth);
+
+                TblProdParametro6 datos = _objeto.Actualizar(TblProdParametro6);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        datos.StrIdPParametro,
+                        datos.StrDescripcion
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+
+        #region Eliminar
+        /// <summary>
+        /// Método para eliminar parametros.
+        /// </summary>
+        /// <param name="StrIdPParametro">ID del parametro a eliminar</param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/ProdParametro6/Eliminar")]
+        public HttpResponseMessage Eliminar(string StrIdPParametro)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+                Ctrl_ProdParametro6 _objeto = new Ctrl_ProdParametro6(auth);
+
+                TblProdParametro6 datos = _objeto.Consultar(StrIdPParametro);
+
+                datos = _objeto.Eliminar(datos);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        datos.StrIdPParametro,
+                        datos.StrDescripcion
+                    }
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
     }
 }

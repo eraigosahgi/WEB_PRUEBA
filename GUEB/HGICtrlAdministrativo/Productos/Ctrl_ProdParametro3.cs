@@ -83,7 +83,7 @@ namespace HGICtrlGeneral.Terceros
 
         #region Insertar
         /// <summary>
-        /// Agrega un nuevo cargo
+        /// Agrega un nuevo registro en TblProdParametro3
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
@@ -114,7 +114,7 @@ namespace HGICtrlGeneral.Terceros
 
         #region Actualizar
         /// <summary>
-        /// Actualiza un cargo existente
+        /// Actualiza un registro existente en TblProdParametro3
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
@@ -152,7 +152,7 @@ namespace HGICtrlGeneral.Terceros
 
         #region
         /// <summary>
-		/// Elimina cargos
+		/// Elimina registros en TblProdParametro3
 		/// </summary>
 		/// <param name="objeto">datos del objeto</param>
 		/// <returns>objeto_retorno</returns>
