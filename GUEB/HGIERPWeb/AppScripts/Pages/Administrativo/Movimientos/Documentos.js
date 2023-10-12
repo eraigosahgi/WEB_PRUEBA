@@ -4340,10 +4340,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 
 		txt_hgi_Documento_idSeguridad = data.IdSeguridad;
-		//Bloquear_Documento_Tercero();
 		$('#Documento_Tercero').dxLookup({ disabled: true });
 		Set_Documento_Tercero(data.StrTercero);
-
 
 		$("#txtDocumento_Referencia").dxNumberBox({ value: data.IntDocRef });
 		if (configuracion_transaccion_documento.documento_referencia) {
@@ -4621,48 +4619,104 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		}
 
 		//Bloquear todos los combo tabla si el documento esta deshabilitado
+		
+        // Para que cargue las Observaciones al cargar el documento
+		configuracion_transaccion_documento.observaciones = data.StrObservaciones;
+
+        // Configura campos encabezado según configuración de la transacción
+		ConfiguraDocumentoTransaccion(configuracion_transaccion_documento);
+
 		if (!data.habilitar_documento) {
-			Bloquear_Documento_Vendedor();
-			Bloquear_Documento_Bodega();
-			Bloquear_Documento_Bodega_D();
-			$("#txtDocumento_Cartera").dxCheckBox({ disabled: true });
-			Bloquear_Documento_Pedido();
-			Bloquear_Documento_transaccion_ref();
+            // Bloquear campos pestaña General
+		    $('#Documento_Tercero').dxLookup({ disabled: true });
+		    $("#Documento_Vendedor").dxLookup({ disabled: true });
+		    $("#Documento_Bodega").dxLookup({ disabled: true });
+		    $("#Documento_Bodega_D").dxLookup({ disabled: true });
+			$("#txtDocumento_Cartera").dxCheckBox({ disabled: true, tabIndex: -1 });
+			$("#Documento_Pedido").dxLookup({ disabled: true });
+			$("#Documento_transaccion_ref").dxLookup({ disabled: true });
 			$("#txtDocumento_Referencia").dxNumberBox({ disabled: true });
-			Bloquear_Documento_CboDocumentoClase();
+			$("#Documento_CboDocumentoClase").dxLookup({ disabled: true });
+			$("#txtDocumento_Fecha").dxDateBox({ disabled: true });
+			$("#txtDocumento_Fecha_Vence").dxDateBox({ disabled: true });
+			$("#txtDocumento_Plazo").dxNumberBox({ disabled: true });
+			$("#txtDocumento_Descuento").dxNumberBox({ disabled: true });
 			$("#Documento_FormasPagoDIAN").dxLookup({ disabled: true });
-			Bloquear_Documento_Sucursal();
-			Bloquear_Documento_Ccosto();
-			Bloquear_Documento_SubCcosto();
-			Bloquear_Documento_NotasDIAN();
+
+		    // Bloquear campos pestaña Ubicación
+			$("#Documento_Sucursal").dxLookup({ disabled: true });
+			$("#Documento_Ccosto").dxLookup({ disabled: true });
+			$("#Documento_SubCcosto").dxLookup({ disabled: true });
+			$("#Documento_NotasDIAN").dxLookup({ disabled: true });
 			$("#txtDocumento_Referencia1").dxTextBox({ disabled: true });
-            $("#Documento_Moneda").dxLookup({ disabled: true });
-			Bloquear_Documento_Cpto_Doc_Adicional();
+			$("#Documento_Moneda").dxLookup({ disabled: true });
+			$("#Documento_Cpto_Doc_Adicional").dxLookup({ disabled: true });
+			$("#txtDocumento_Fecha1").dxDateBox({ disabled: true });
+			$("#txtDocumento_Fecha2").dxDateBox({ disabled: true });
+			$("#txtDocumento_Fecha3").dxDateBox({ disabled: true });
+			$("#txtDocumento_Fecha4").dxDateBox({ disabled: true });
 
 			setTimeout(function (e) {
-				Bloquear_Documento_transaccion_ref();
-				Bloquear_Documento_NotasDIAN();
-				Bloquear_Documento_Cpto_Doc_Adicional();
-				Bloquear_Documento_Vendedor();
-				Bloquear_Documento_Bodega();
-				Bloquear_Documento_Bodega_D();
-				Bloquear_Documento_Pedido();
-				Bloquear_Documento_CboDocumentoClase();
-				Bloquear_Documento_Sucursal();
-				Bloquear_Documento_Ccosto();
-				Bloquear_Documento_SubCcosto();
-				$("#txtDocumento_Referencia").dxNumberBox({ disabled: true });
-				$("#txtDocumento_Referencia1").dxTextBox({ disabled: true });
-			}, 1000);
+			//    $('#Documento_Tercero').dxLookup({ disabled: true });
+			//    $("#Documento_Vendedor").dxLookup({ disabled: true });
 
+
+			//	Bloquear_Documento_Bodega();
+			//	Bloquear_Documento_Bodega_D();
+			//	$("#txtDocumento_Cartera").dxCheckBox({ disabled: true, tabIndex: -1 });
+			//	Bloquear_Documento_Pedido();
+			//	Bloquear_Documento_transaccion_ref();
+            //  $("#txtDocumento_Referencia").dxNumberBox({ disabled: true });
+			//	Bloquear_Documento_CboDocumentoClase();
+            //  $("#txtDocumento_Fecha").dxDateBox({ disabled: true });
+
+			//	Bloquear_Documento_NotasDIAN();
+			    $("#Documento_FormasPagoDIAN").dxLookup({ disabled: true });
+			//	Bloquear_Documento_Cpto_Doc_Adicional();
+			//	Bloquear_Documento_Sucursal();
+			//	Bloquear_Documento_Ccosto();
+			//	Bloquear_Documento_SubCcosto();
+			//	$("#txtDocumento_Referencia").dxNumberBox({ disabled: true });
+			//	$("#txtDocumento_Referencia1").dxTextBox({ disabled: true });
+			}, 1000);
 		} else {
-			//Se deben validar si realmente se deben habilitar estos campos según la configuración de la transacción
+		    // Desbloquear campos pestaña General
+		    $("#Documento_Vendedor").dxLookup({ disabled: false });
+		    $("#Documento_Bodega").dxLookup({ disabled: false });
+		    $("#Documento_Bodega_D").dxLookup({ disabled: false });
+		    $("#txtDocumento_Cartera").dxCheckBox({ disabled: false });
+		    $("#Documento_Pedido").dxLookup({ disabled: false });
+		    $("#Documento_transaccion_ref").dxLookup({ disabled: false });
+		    $("#txtDocumento_Referencia").dxNumberBox({ disabled: false });
+		    $("#Documento_CboDocumentoClase").dxLookup({ disabled: false });
+		    $("#txtDocumento_Fecha").dxDateBox({ disabled: false });
+		    $("#txtDocumento_Fecha_Vence").dxDateBox({ disabled: false });
+		    $("#txtDocumento_Plazo").dxNumberBox({ disabled: false });
+		    $("#txtDocumento_Descuento").dxNumberBox({ disabled: false });
+		    $("#Documento_FormasPagoDIAN").dxLookup({ disabled: false });
+
+		    // Desbloquear campos pestaña Ubicación
+		    $("#Documento_Sucursal").dxLookup({ disabled: false });
+		    $("#Documento_Ccosto").dxLookup({ disabled: false });
+		    $("#Documento_SubCcosto").dxLookup({ disabled: false });
+		    $("#Documento_NotasDIAN").dxLookup({ disabled: false });
+		    $("#txtDocumento_Referencia1").dxTextBox({ disabled: false });
+		    $("#Documento_Moneda").dxLookup({ disabled: false });
+		    $("#Documento_Cpto_Doc_Adicional").dxLookup({ disabled: false });
+		    $("#txtDocumento_Fecha1").dxDateBox({ disabled: false });
+		    $("#txtDocumento_Fecha2").dxDateBox({ disabled: false });
+		    $("#txtDocumento_Fecha3").dxDateBox({ disabled: false });
+		    $("#txtDocumento_Fecha4").dxDateBox({ disabled: false });
+
+		    //Se deben validar si realmente se deben habilitar estos campos según la configuración de la transacción
 			if (configuracion_transaccion_documento.codigo_transaccion_aux) {
 				Desbloquear_Documento_transaccion_ref();
 			}
+
 			if (configuracion_transaccion_documento.notas_dian) {
 				Desbloquear_Documento_NotasDIAN();
 			}
+
 			if (configuracion_transaccion_documento.concepto_adicional) {
 				Desbloquear_Documento_Cpto_Doc_Adicional();
 			}
@@ -4678,6 +4732,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
 				Desbloquear_Documento_Bodega_D();
 			}
+
 			if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
 				Desbloquear_Documento_Pedido();
 			}
@@ -4686,12 +4741,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 				setTimeout(function (e) { Desbloquear_Documento_FormasPagoDIAN(); }, 1000);
 			}
 		}
-
-        // Para que cargue las Observaciones al cargar el documento
-		configuracion_transaccion_documento.observaciones = data.StrObservaciones;
-
-        // Configura campos encabezado según configuración de la transacción
-		ConfiguraDocumentoTransaccion(configuracion_transaccion_documento);
 
         // Mostrar botón Descargar pedido
 		try {
@@ -8798,8 +8847,9 @@ function mostrar_documento_plazo( mostrar_plazo ) {
 }
 
 // Cartera
-function mostrar_documento_cartera(mostrar_cartera) {
-    $("#txtDocumento_Cartera").dxCheckBox({ disabled: mostrar_cartera, visible: !mostrar_cartera });
+function mostrar_documento_cartera(deshabilitar) {
+    //$("#txtDocumento_Cartera").dxCheckBox({ disabled: mostrar_cartera, visible: !mostrar_cartera });
+    $("#txtDocumento_Cartera").dxCheckBox({ disabled: deshabilitar, tabIndex: -1 });
 }
 
 // UBICACIÓN
