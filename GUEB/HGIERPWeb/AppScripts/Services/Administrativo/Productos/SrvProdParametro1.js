@@ -1,5 +1,4 @@
-﻿
-app.config(function ($httpProvider) {
+﻿app.config(function ($httpProvider) {
 	$httpProvider.interceptors.push(myInterceptorToken);
 })
 app.service('SrvProdParametro1', function ($http, $location, $q) {
