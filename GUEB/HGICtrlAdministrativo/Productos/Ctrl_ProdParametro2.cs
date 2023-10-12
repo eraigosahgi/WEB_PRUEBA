@@ -81,7 +81,7 @@ namespace HGICtrlAdministrativo.Productos
 
         #region Insertar
         /// <summary>
-        /// Agrega un nuevo cargo
+        /// Agrega un nuevo registro en TblProdParametro2
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
@@ -112,7 +112,7 @@ namespace HGICtrlAdministrativo.Productos
 
         #region Actualizar
         /// <summary>
-        /// Actualiza un cargo existente
+        /// Actualiza un registro existente en TblProdParametro2
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
@@ -150,7 +150,8 @@ namespace HGICtrlAdministrativo.Productos
 
         #region Eliminar
         /// <summary>
-		/// Elimina cargos
+		/// Elimina un registro en TblProdParametro2
+        /// 
 		/// </summary>
 		/// <param name="objeto">datos del objeto</param>
 		/// <returns>objeto_retorno</returns>

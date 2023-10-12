@@ -486,8 +486,8 @@ app.controller('GestionProdParametro2Controller', function GestionProdParametro2
 });
 
 // Funciones para asignar valores a los campos
-function Set_ProdParametro2ID(id_cargo, deshabilitado) {
-    $("#txtProdParametro2_Id").dxTextBox({ value: id_cargo, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+function Set_ProdParametro2ID(id_ProdParametro2, deshabilitado) {
+    $("#txtProdParametro2_Id").dxTextBox({ value: id_ProdParametro2, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 function Set_ProdParametro2Descripcion(descripcion) {
     $("#txtProdParametro2_Descripcion").dxTextBox({ value: descripcion }).dxValidator({ validationRules: [] });

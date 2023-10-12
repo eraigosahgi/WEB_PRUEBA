@@ -306,14 +306,20 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "Grupos":
                 PageInfo = { templateUrl: "../Pages/Administrativo/Productos/GruposConsulta.html", tituloPagina: "Maestro de Grupos de Productos", rutaPagina: "Grupos de Productos" };
                 break;
-            case "Parametro1":
+            case "ProdParametro1":
                 PageInfo = { templateUrl: "../Pages/Administrativo/Productos/ProdParametro1Consulta.html", tituloPagina: "Maestro de Producto Parametro1", rutaPagina: "Producto Parametro1" };
                 break;
-            case "Parametro2":
+            case "ProdParametro2":
                 PageInfo = { templateUrl: "../Pages/Administrativo/Productos/ProdParametro2Consulta.html", tituloPagina: "Maestro de Producto Parametro2", rutaPagina: "Producto Parametro2" };
                 break;
-            case "Parametro3":
+            case "ProdParametro3":
                 PageInfo = { templateUrl: "../Pages/Administrativo/Productos/ProdParametro3Consulta.html", tituloPagina: "Maestro de Producto Parametro3", rutaPagina: "Producto Parametro3" };
+                break;
+            case "ProdParametro4":
+                PageInfo = { templateUrl: "../Pages/Administrativo/Productos/ProdParametro4Consulta.html", tituloPagina: "Maestro de Producto Parametro4", rutaPagina: "Producto Parametro4" };
+                break;
+            case "ProdParametro5":
+                PageInfo = { templateUrl: "../Pages/Administrativo/Productos/ProdParametro5Consulta.html", tituloPagina: "Maestro de Producto Parametro5", rutaPagina: "Producto Parametro5" };
                 break;
             case "ProductosGestion":
                 PageInfo = { templateUrl: "../Pages/Administrativo/Productos/ProductosGestion.html", tituloPagina: "", rutaPagina: "" };
