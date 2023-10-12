@@ -215,7 +215,6 @@ app.controller('GestionCargosController', function GestionCargosController($scop
 		Datos_Cargos_StrDescripcion,
         Datos_Cargos_StrFunciones,
         Datos_Cargos_StrPerfil,
-
 		Proceso = "Nuevo";
 
     var ValidarGestionCargos = "ValidarGestionCargos";
@@ -276,6 +275,7 @@ app.controller('GestionCargosController', function GestionCargosController($scop
     $("#txtCargos_Descripcion").dxTextBox({
         tabIndex: 23301142,
         onValueChanged: function (data) {
+            // Obtener valor campo
             Datos_Cargos_StrDescripcion = data.value;
 
             // Validar campo vacío
@@ -341,7 +341,7 @@ app.controller('GestionCargosController', function GestionCargosController($scop
         type: "default",
         validationGroup: ValidarGestionCargos,
         onClick: function (e) {
-            // Validar campo vacío
+            // Validar si el Código está vacío
             if (Datos_Cargos_StrIdCargo == '' || Datos_Cargos_StrIdCargo == null) {
                 $("#txtCargos_Id").dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionCargos,
@@ -360,7 +360,7 @@ app.controller('GestionCargosController', function GestionCargosController($scop
                 });
             }
 
-            // Validar campo vacío
+            // Validar si Descripción está vacía
             if (!Datos_Cargos_StrDescripcion) {
                 $("#txtCargos_Descripcion").dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionCargos,
@@ -383,6 +383,17 @@ app.controller('GestionCargosController', function GestionCargosController($scop
             if (result.isValid) {
                 GuardarCargos();
             }
+        }
+    });
+
+    // Botón Cancelar
+    $("#BtnCancelarCargos").dxButton({
+        tabIndex: 23301146,
+        icon: "close",
+        text: "Cerrar",
+        type: "normal",
+        onClick: function (e) {
+            CargosIrAConsulta();
         }
     });
 
@@ -506,14 +517,6 @@ app.controller('GestionCargosController', function GestionCargosController($scop
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
     }
-
-    $("#BtnCancelarCargos").dxButton({
-        tabIndex: 23301146,
-        icon: "close",
-        text: "Cerrar",
-        type: "normal",
-        onClick: function (e) { }
-    });
 
     document.addEventListener('keyup', function (evt) {
         //Validamos tecla F2 para actualizar
