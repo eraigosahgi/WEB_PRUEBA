@@ -211,7 +211,7 @@ app.controller('GestionProdParametro6Controller', function GestionProdParametro6
 
     // Código
     $("#txtProdParametro6_Id").dxTextBox({
-        tabIndex: 231011721,
+        tabIndex: 231011751,
         accessKey: "StrIdPParametro",
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -259,7 +259,7 @@ app.controller('GestionProdParametro6Controller', function GestionProdParametro6
 
     // Descripción
     $("#txtProdParametro6_Descripcion").dxTextBox({
-        tabIndex: 231011722,
+        tabIndex: 231011752,
         onValueChanged: function (data) {
             Datos_ProdParametro6_StrDescripcion = data.value;
 
@@ -300,7 +300,7 @@ app.controller('GestionProdParametro6Controller', function GestionProdParametro6
 
     // Botón Guardar
     $("#BtnGuardarProdParametro6").dxButton({
-        tabIndex: 231011723,
+        tabIndex: 231011753,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -461,7 +461,7 @@ app.controller('GestionProdParametro6Controller', function GestionProdParametro6
     }
 
     $("#BtnCancelarProdParametro6").dxButton({
-        tabIndex: 231011724,
+        tabIndex: 231011754,
         icon: "close",
         text: "Cerrar",
         type: "normal",
