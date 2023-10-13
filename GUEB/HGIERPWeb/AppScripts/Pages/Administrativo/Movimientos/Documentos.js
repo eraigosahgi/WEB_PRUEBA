@@ -4618,14 +4618,16 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			});
 		}
 
-		//Bloquear todos los combo tabla si el documento esta deshabilitado
-		
+	    // Para que cargue la Cartera al cargar el documento
+		configuracion_transaccion_documento.IntCartera = data.IntCartera;
+
         // Para que cargue las Observaciones al cargar el documento
 		configuracion_transaccion_documento.observaciones = data.StrObservaciones;
 
         // Configura campos encabezado según configuración de la transacción
 		ConfiguraDocumentoTransaccion(configuracion_transaccion_documento);
 
+		//Bloquear todos los combo tabla si el documento esta deshabilitado
 		if (!data.habilitar_documento) {
             // Bloquear campos pestaña General
 		    $('#Documento_Tercero').dxLookup({ disabled: true });
@@ -4684,7 +4686,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		    $("#Documento_Vendedor").dxLookup({ disabled: false });
 		    $("#Documento_Bodega").dxLookup({ disabled: false });
 		    $("#Documento_Bodega_D").dxLookup({ disabled: false });
-		    $("#txtDocumento_Cartera").dxCheckBox({ disabled: false });
 		    $("#Documento_Pedido").dxLookup({ disabled: false });
 		    $("#Documento_transaccion_ref").dxLookup({ disabled: false });
 		    $("#txtDocumento_Referencia").dxNumberBox({ disabled: false });
@@ -4708,7 +4709,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		    $("#txtDocumento_Fecha3").dxDateBox({ disabled: false });
 		    $("#txtDocumento_Fecha4").dxDateBox({ disabled: false });
 
-		    //Se deben validar si realmente se deben habilitar estos campos según la configuración de la transacción
+		    //Se deben validar si realmente se deben habilitar estos campos según la configuración de la transacción                        
 			if (configuracion_transaccion_documento.codigo_transaccion_aux) {
 				Desbloquear_Documento_transaccion_ref();
 			}
@@ -5911,8 +5912,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             Set_Documento_transaccion_ref(datos.defecto_transaccion);
 		}
 
-		mostrar_documento_cartera(!datos.encabezado_captura_cartera);
-		$("#txtDocumento_Cartera").dxCheckBox({ value: datos.encabezado_cartera_predeterminada });
+        // Validar si captura cartera está activa para que cargue marcada de forma predeterminada
+		if (datos.encabezado_cartera_predeterminada) {
+		    $("#txtDocumento_Cartera").dxCheckBox({ value: datos.encabezado_cartera_predeterminada });
+		} else {
+		    $("#txtDocumento_Cartera").dxCheckBox({ value: datos.IntCartera ? datos.IntCartera : false });
+		}
+	    //mostrar_documento_cartera(!datos.encabezado_captura_cartera);
+		$("#txtDocumento_Cartera").dxCheckBox({ disabled: !datos.encabezado_captura_cartera });
 
 		$("#txtDocumento_Fecha").dxDateBox({
 			min: datos.fecha_inicial_periodo,
