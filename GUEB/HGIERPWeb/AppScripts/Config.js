@@ -103,10 +103,43 @@ function MaestroExiste(Almacen, campo_clave, campo_descripcion, nuevo_codigo) {
         dataSource.filter(campo_clave, "=", nuevo_codigo);
 
         dataSource.load().done(function (result) {
+
             result.forEach(function callback(item) {
                 //LoadSwalBasic('error', 'Notificación', "El código '" + nuevo_codigo + "' con descripción '" + item[campo_descripcion] + "' ya existe.", 'btn btn-danger', 'Aceptar');
                 //LoadSwalBasic('error', 'Notificación', "Ya existe un registro con código '" + nuevo_codigo + "' con la descripción '" + item[campo_descripcion] + "'.", 'btn btn-danger', 'Aceptar');
-                LoadSwalBasic('error', 'Notificación', "Ya existe un registro con código '" + nuevo_codigo + "'.", 'btn btn-danger', 'Aceptar');
+
+                LoadSwalBasicExist('error', 'Notificación', "Ya existe un registro con código '" + nuevo_codigo + "'.", 'btn btn-danger', 'Aceptar', campo_clave);
+
+            });
+        });
+
+    });
+    return registro;
+}
+
+
+function MaestroExiste_v2(Almacen, campo_clave, nuevo_codigo, maestro) {
+    var registro = false;
+    Almacen.load().done(function (result) {
+        var dataSource = new DevExpress.data.DataSource({
+            store: {
+                type: "array",
+                key: campo_clave,
+                data: result
+            },
+            pageSize: 10000000,
+        });
+
+        dataSource.filter(campo_clave, "=", nuevo_codigo);
+
+        dataSource.load().done(function (result) {
+
+            result.forEach(function callback(item) {
+                //LoadSwalBasic('error', 'Notificación', "El código '" + nuevo_codigo + "' con descripción '" + item[campo_descripcion] + "' ya existe.", 'btn btn-danger', 'Aceptar');
+                //LoadSwalBasic('error', 'Notificación', "Ya existe un registro con código '" + nuevo_codigo + "' con la descripción '" + item[campo_descripcion] + "'.", 'btn btn-danger', 'Aceptar');
+
+                LoadSwalBasicExist_v2('error', 'Notificación', "Ya existe un registro con código '" + nuevo_codigo + "'.", 'btn btn-danger', 'Aceptar', campo_clave, maestro);
+
             });
         });
 
@@ -413,6 +446,41 @@ function LoadSwalBasic(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton, 
         buttonsStyling: false,
         confirmButtonClass: clase_boton,
         confirmButtonText: texto_boton,
+    });
+}
+
+
+function LoadSwalBasicExist(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton, texto_boton, campo_clave) {
+    $('#wait').hide();
+
+    swal.fire({
+        type: tipo_alerta,
+        title: titulo_alerta,
+        html: mensaje_alerta,
+        buttonsStyling: false,
+        confirmButtonClass: clase_boton,
+        confirmButtonText: texto_boton,
+    }).then(function (result) {
+        if (result.value) {
+            $("#txt"+ campo_clave).focus();
+        }
+    });
+}
+
+function LoadSwalBasicExist_v2(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton, texto_boton, campo_clave, maestro) {
+    $('#wait').hide();
+
+    swal.fire({
+        type: tipo_alerta,
+        title: titulo_alerta,
+        html: mensaje_alerta,
+        buttonsStyling: false,
+        confirmButtonClass: clase_boton,
+        confirmButtonText: texto_boton,
+    }).then(function (result) {
+        if (result.value) {
+            $("#"+ maestro + "_" + campo_clave).focus();
+        }
     });
 }
 
