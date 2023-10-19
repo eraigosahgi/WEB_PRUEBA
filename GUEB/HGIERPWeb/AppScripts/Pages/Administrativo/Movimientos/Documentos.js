@@ -4618,10 +4618,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			});
 		}
 
-	    // Para que cargue la Cartera al cargar el documento
+        // Para que cargue el valor del campo al cargar el documento
+	    // Clase
+		configuracion_transaccion_documento.StrClase = data.StrClase;
+	    // Cartera
 		configuracion_transaccion_documento.IntCartera = data.IntCartera;
-
-        // Para que cargue las Observaciones al cargar el documento
+        // Observaciones
 		configuracion_transaccion_documento.observaciones = data.StrObservaciones;
 
         // Configura campos encabezado según configuración de la transacción
@@ -5887,21 +5889,26 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		mostrar_documento_referencia(!datos.documento_referencia);
 
-		//Clase
+		// Mostrar/ocultar Clase en encabezado documento según configuración de la transacción
 		if (datos.encabezado_maneja_clase) {
+		    if (!datos.StrClase) {
+		        Set_Documento_CboDocumentoClase(datos.defecto_Clase);
+		    } else {
+		        Set_Documento_CboDocumentoClase(datos.StrClase);
+		    }
+
+            // Mostrar campo
 			Desbloquear_Documento_CboDocumentoClase();
-			Set_Documento_CboDocumentoClase(datos.defecto_Clase);
 		} else {
 			Bloquear_Documento_CboDocumentoClase();
 			Set_Documento_CboDocumentoClase("0");
-			$("#txt_filtro_Documento_CboDocumentoClase").val("0");
-			txt_hgi_Documento_CboDocumentoClase = "0";
 		}
 
+        // Transacción auxiliar
 		if (datos.codigo_transaccion_aux) {
 			//Por el momento, asigno la misma data de transacciones a transacción aux
 			//Actualiza_Maestro_Documento_transaccion_ref(Datos_hgi_Documento_Transaccion); // MIRAR
-		    if(!datos.IntTranAux){
+		    if (!datos.IntTranAux) {
                 Set_Documento_transaccion_ref(datos.defecto_transaccion);
             } else {
                 Set_Documento_transaccion_ref(datos.IntTranAux);
