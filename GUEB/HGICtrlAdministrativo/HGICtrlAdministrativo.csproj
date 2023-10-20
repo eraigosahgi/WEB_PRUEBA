@@ -157,6 +157,10 @@
     <Compile Include="Productos\Generales\Ctrl_Colores.cs" />
     <Compile Include="Productos\Generales\Ctrl_Tallas.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PropiedadHorizonal\General\Ctrl_FacturaSerie.cs" />
+    <Compile Include="PropiedadHorizonal\General\Ctrl_Locales.cs" />
+    <Compile Include="PropiedadHorizonal\General\Ctrl_LocalesApertura.cs" />
+    <Compile Include="PropiedadHorizonal\General\Ctrl_NovedadesDocumentos.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\HGICtrlContable\HGICtrlContable.csproj">
@@ -187,6 +191,7 @@
     <Folder Include="Documentos\" />
     <Folder Include="FacturaE\" />
     <Folder Include="Pagos\" />
+    <Folder Include="PropiedadHorizonal\Asamblea\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

@@ -645,6 +645,21 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "ReportesConsulta":
                 PageInfo = { templateUrl: "../Pages/General/Reportes/ReportesConsulta.html", tituloPagina: "Maestro de Reportes", rutaPagina: "Reportes" };
                 break;
+                
+                //PROPIEDAD HORIZONTAL
+            case "Locales":
+                PageInfo = { templateUrl: "../Pages/Administrativo/PropiedadHorizontal/Generales/LocalesConsulta.html", tituloPagina: "Inmuebles", rutaPagina: "Locales" };
+                break;
+            case "LocalesApertura":
+                PageInfo = { templateUrl: "../Pages/Administrativo/PropiedadHorizontal/Generales/LocalesAperturaConsulta.html", tituloPagina: "Horarios", rutaPagina: "LocalesApertura" };
+                break;
+            case "FacturaSerie":
+                PageInfo = { templateUrl: "../Pages/Administrativo/PropiedadHorizontal/Generales/FacturaSerieConsulta.html", tituloPagina: "Facturación", rutaPagina: "FacturaSerie" };
+                break;
+            case "NovedadesDocumentos":
+                PageInfo = { templateUrl: "../Pages/Administrativo/PropiedadHorizontal/Generales/NovedadesDocumentosConsulta.html", tituloPagina: "Novedades", rutaPagina: "NovedadesDocumentos" };
+                break;
+
 
                 //DocAyuda
             case "Demo":

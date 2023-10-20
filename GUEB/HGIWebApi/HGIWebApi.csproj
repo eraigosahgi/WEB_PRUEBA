@@ -392,6 +392,10 @@
     <Compile Include="ApiControllers\Administrativo\Productos\ProductosTerceroApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\TallasApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\TiposApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\PropiedadHorizontal\General\FacturaSerieApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\PropiedadHorizontal\General\LocalesAperturaApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\PropiedadHorizontal\General\LocalesApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\PropiedadHorizontal\General\NovedadesDocumentosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\CalendarioAdminApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\CorreosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\DatosFijosApiController.cs" />
@@ -594,6 +598,7 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="ApiControllers\Administrativo\PropiedadHorizontal\Asamblea\" />
     <Folder Include="ApiControllers\HGIServiciosWeb\" />
     <Folder Include="AppArchivos\Configuracion\" />
     <Folder Include="App_Data\" />
@@ -671,7 +676,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60522/</IISUrl>
+          <IISUrl>http://localhost:60626/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
