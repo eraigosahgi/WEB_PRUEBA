@@ -588,4 +588,28 @@
   <data name="ProdParametro6" xml:space="preserve">
     <value>23101175</value>
   </data>
+  <data name="FacturacionPH" xml:space="preserve">
+    <value>2310813</value>
+  </data>
+  <data name="GenerarDocumentosPH" xml:space="preserve">
+    <value>2310815</value>
+  </data>
+  <data name="HorariosPH" xml:space="preserve">
+    <value>2310812</value>
+  </data>
+  <data name="InmueblesPH" xml:space="preserve">
+    <value>2310811</value>
+  </data>
+  <data name="NovedadesPH" xml:space="preserve">
+    <value>2310814</value>
+  </data>
+  <data name="QuorumPH" xml:space="preserve">
+    <value>2310822</value>
+  </data>
+  <data name="RegistroPH" xml:space="preserve">
+    <value>2310821</value>
+  </data>
+  <data name="VotacionesPH" xml:space="preserve">
+    <value>2310823</value>
+  </data>
 </root>

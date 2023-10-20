@@ -619,6 +619,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310813.
+        /// </summary>
+        internal static string FacturacionPH {
+            get {
+                return ResourceManager.GetString("FacturacionPH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2310231.
         /// </summary>
         internal static string FacturaE {
@@ -655,6 +664,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310815.
+        /// </summary>
+        internal static string GenerarDocumentosPH {
+            get {
+                return ResourceManager.GetString("GenerarDocumentosPH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2310112.
         /// </summary>
         internal static string Grupos {
@@ -678,6 +696,15 @@ namespace HGIWebApi.Properties {
         internal static string Herramientas {
             get {
                 return ResourceManager.GetString("Herramientas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2310812.
+        /// </summary>
+        internal static string HorariosPH {
+            get {
+                return ResourceManager.GetString("HorariosPH", resourceCulture);
             }
         }
         
@@ -759,6 +786,15 @@ namespace HGIWebApi.Properties {
         internal static string InformesTesoreria {
             get {
                 return ResourceManager.GetString("InformesTesoreria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2310811.
+        /// </summary>
+        internal static string InmueblesPH {
+            get {
+                return ResourceManager.GetString("InmueblesPH", resourceCulture);
             }
         }
         
@@ -1060,6 +1096,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310814.
+        /// </summary>
+        internal static string NovedadesPH {
+            get {
+                return ResourceManager.GetString("NovedadesPH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2530212.
         /// </summary>
         internal static string NovedadesPorConcepto {
@@ -1276,11 +1321,29 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310822.
+        /// </summary>
+        internal static string QuorumPH {
+            get {
+                return ResourceManager.GetString("QuorumPH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2310123.
         /// </summary>
         internal static string Referencias {
             get {
                 return ResourceManager.GetString("Referencias", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2310821.
+        /// </summary>
+        internal static string RegistroPH {
+            get {
+                return ResourceManager.GetString("RegistroPH", resourceCulture);
             }
         }
         
@@ -1461,6 +1524,15 @@ namespace HGIWebApi.Properties {
         internal static string Vendedores {
             get {
                 return ResourceManager.GetString("Vendedores", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2310823.
+        /// </summary>
+        internal static string VotacionesPH {
+            get {
+                return ResourceManager.GetString("VotacionesPH", resourceCulture);
             }
         }
         
