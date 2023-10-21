@@ -24,6 +24,7 @@ namespace HGIData.Modelo
             this.TblUsuariosCaja = new HashSet<TblUsuariosCaja>();
             this.TblUsuariosContraseñas = new HashSet<TblUsuariosContraseñas>();
             this.TblUsuariosMesas = new HashSet<TblUsuariosMesas>();
+            this.TblUsuariosTemporales = new HashSet<TblUsuariosTemporales>();
             this.TblUsuariosXPerfil = new HashSet<TblUsuariosXPerfil>();
         }
     
@@ -108,6 +109,8 @@ namespace HGIData.Modelo
         public virtual ICollection<TblUsuariosContraseñas> TblUsuariosContraseñas { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblUsuariosMesas> TblUsuariosMesas { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblUsuariosTemporales> TblUsuariosTemporales { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblUsuariosXPerfil> TblUsuariosXPerfil { get; set; }
     }

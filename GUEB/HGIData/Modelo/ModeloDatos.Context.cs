@@ -433,6 +433,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblUsuariosCaja> TblUsuariosCaja { get; set; }
         public virtual DbSet<TblUsuariosContraseñas> TblUsuariosContraseñas { get; set; }
         public virtual DbSet<TblUsuariosMesas> TblUsuariosMesas { get; set; }
+        public virtual DbSet<TblUsuariosTemporales> TblUsuariosTemporales { get; set; }
         public virtual DbSet<TblUsuariosXPerfil> TblUsuariosXPerfil { get; set; }
         public virtual DbSet<TblUsuarioTerceros> TblUsuarioTerceros { get; set; }
         public virtual DbSet<TblVacaciones> TblVacaciones { get; set; }

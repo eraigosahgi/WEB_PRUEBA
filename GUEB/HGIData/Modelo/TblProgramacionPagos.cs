@@ -25,5 +25,6 @@ namespace HGIData.Modelo
         public string StrDetalle { get; set; }
         public bool IntPagar { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrUsuarioEjecuta { get; set; }
     }
 }

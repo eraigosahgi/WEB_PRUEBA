@@ -1344,6 +1344,9 @@
     <Compile Include="Modelo\TblUsuariosMesas.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>
+    <Compile Include="Modelo\TblUsuariosTemporales.cs">
+      <DependentUpon>ModeloDatos.tt</DependentUpon>
+    </Compile>
     <Compile Include="Modelo\TblUsuariosXPerfil.cs">
       <DependentUpon>ModeloDatos.tt</DependentUpon>
     </Compile>

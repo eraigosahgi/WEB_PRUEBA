@@ -75,26 +75,31 @@ namespace HGIDataMigraciones
 				END
 
 
-				CREATE TABLE TblUsuariosTemporales(
-					IntEmpresa smallint NOT NULL,
-					StrUsuario varchar(50) NOT NULL,
-					StrTemporal varchar(50) NOT NULL,
-					IdSeguridad uniqueidentifier NOT NULL,
-				PRIMARY KEY CLUSTERED 
-				(
-					IntEmpresa ASC,
-					StrUsuario ASC,
-					StrTemporal ASC
-				)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
-				) ON [PRIMARY]
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.TABLES
+				WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = 'TblUsuariosTemporales')
+				BEGIN
+					CREATE TABLE TblUsuariosTemporales(
+						IntEmpresa smallint NOT NULL,
+						StrUsuario varchar(50) NOT NULL,
+						StrTemporal varchar(50) NOT NULL,
+						IdSeguridad uniqueidentifier NOT NULL,
+					PRIMARY KEY CLUSTERED 
+					(
+						IntEmpresa ASC,
+						StrUsuario ASC,
+						StrTemporal ASC
+					)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+					) ON [PRIMARY]
 
-				ALTER TABLE TblUsuariosTemporales ADD  DEFAULT ((1)) FOR IntEmpresa
-				ALTER TABLE TblUsuariosTemporales ADD  DEFAULT (newid()) FOR IdSeguridad
-				ALTER TABLE TblUsuariosTemporales  WITH CHECK ADD  CONSTRAINT FK_TblUsuariosTemporales_TblUsuarios FOREIGN KEY(StrUsuario)
-				REFERENCES TblUsuarios (StrIdUsuario)
-				ALTER TABLE TblUsuariosTemporales CHECK CONSTRAINT FK_TblUsuariosTemporales_TblUsuarios
-
-
+					ALTER TABLE TblUsuariosTemporales ADD  DEFAULT ((1)) FOR IntEmpresa
+					ALTER TABLE TblUsuariosTemporales ADD  DEFAULT (newid()) FOR IdSeguridad
+					ALTER TABLE TblUsuariosTemporales  WITH CHECK ADD  CONSTRAINT FK_TblUsuariosTemporales_TblUsuarios FOREIGN KEY(StrUsuario)
+					REFERENCES TblUsuarios (StrIdUsuario)
+					ALTER TABLE TblUsuariosTemporales CHECK CONSTRAINT FK_TblUsuariosTemporales_TblUsuarios
+				END
+				
+				
 				/********** CASO 718266 - Nuevos Campos **********/
 				IF not exists
 				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
@@ -159,6 +164,54 @@ namespace HGIDataMigraciones
 				BEGIN
 					ALTER TABLE TblTransacciones
 					ADD IntLotexVencimiento smallint NOT NULL default(0);
+				END
+
+
+				/********** CASO 717717 - Nuevo Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'InrNoPermite0' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD InrNoPermite0 smallint NOT NULL default(0);
+				END
+
+
+				/********** CASO 714058 - Nuevo Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntAsignado' AND TABLE_NAME = 'TblPendientes')
+				BEGIN
+					ALTER TABLE TblPendientes
+					ADD IntAsignado smallint NOT NULL default(0);
+				END
+
+
+				/********** CASO 736388 - Nuevos Campos **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntImpuesto2' AND TABLE_NAME = 'TblProductos')
+				BEGIN
+					ALTER TABLE TblProductos
+					ADD IntImpuesto2 Varchar(50) NULL default('0');
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntManImpuesto2' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD IntManImpuesto2 smallint NOT NULL default(0);
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntVrImpuesto2' AND TABLE_NAME = 'TblDetalleDocumentos')
+				BEGIN
+					ALTER TABLE TblDetalleDocumentos
+					ADD IntVrImpuesto2 numeric(17,5) NOT NULL default(0);
 				END
 				";
 

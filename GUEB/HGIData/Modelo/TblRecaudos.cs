@@ -33,6 +33,7 @@ namespace HGIData.Modelo
         public string StrDetalle { get; set; }
         public string StrParametroDoc { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrUsuarioEjecuta { get; set; }
     
         public virtual TblBancos TblBancos { get; set; }
         public virtual TblDocParametro1 TblDocParametro1 { get; set; }

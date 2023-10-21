@@ -134,6 +134,7 @@ namespace HGIData.Modelo
         public decimal IntPorcentajeProduccion { get; set; }
         public short IntImpPlastico { get; set; }
         public short IntProductoExcluido { get; set; }
+        public string IntImpuesto2 { get; set; }
     
         public virtual TblClases TblClases { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

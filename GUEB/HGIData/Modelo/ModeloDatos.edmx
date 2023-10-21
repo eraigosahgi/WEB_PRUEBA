@@ -15,7 +15,7 @@
           <Property Name="ProductVersion" Type="nvarchar" MaxLength="32" Nullable="false" />
         </EntityType>
         <!--Errores durante la generación:
-advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.cdr' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+advertencia 6002: La tabla o vista 'QA_Hgi.dbo.cdr' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="cdr">
           <Key>
             <PropertyRef Name="duration" />
@@ -129,7 +129,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.cdr' no tiene definida ningun
           <Property Name="IntEdadDoc" Type="int" Nullable="false" />
         </EntityType>
         <!--Errores durante la generación:
-advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.dtproperties' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+advertencia 6002: La tabla o vista 'QA_Hgi.dbo.dtproperties' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="dtproperties">
           <Key>
             <PropertyRef Name="id" />
@@ -145,7 +145,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.dtproperties' no tiene defini
           <Property Name="version" Type="int" Nullable="false" />
         </EntityType>
         <!--Errores durante la generación:
-advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QryFactor' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="QryFactor">
           <Key>
             <PropertyRef Name="StrProducto" />
@@ -1150,6 +1150,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QryFactor' no tiene definida 
           <Property Name="Impresiones" Type="int" Nullable="false" />
           <Property Name="IntGestion" Type="smallint" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="StrObservaciones" Type="varchar" MaxLength="1000" />
         </EntityType>
         <EntityType Name="TblConGrupos">
           <Key>
@@ -1490,6 +1491,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QryFactor' no tiene definida 
           <Property Name="StrActivoFijo" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IntRegistroTransporte" Type="bit" Nullable="false" />
           <Property Name="IntValorImpPlastico" Type="numeric" Precision="17" Scale="5" Nullable="false" />
+          <Property Name="IntVrImpuesto2" Type="numeric" Precision="17" Scale="5" Nullable="false" />
         </EntityType>
         <EntityType Name="TblDetalleDocumentosGastos">
           <Key>
@@ -1844,6 +1846,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QryFactor' no tiene definida 
           <Property Name="IntActivacion" Type="int" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="StrParametroDoc" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntGestion" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblDocParametro1">
           <Key>
@@ -2999,6 +3002,9 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QryFactor' no tiene definida 
           <Property Name="IntF4ListasDePrecio" Type="bit" Nullable="false" />
           <Property Name="IntF4TodasListas" Type="bit" Nullable="false" />
           <Property Name="IntModoActuaAuto" Type="smallint" Nullable="false" />
+          <Property Name="IntIncluyeIvaF12" Type="bit" Nullable="false" />
+          <Property Name="IntTempxUsuario" Type="bit" Nullable="false" />
+          <Property Name="IntDiasPorTransaccion" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEmpresasCamposFormato">
           <Key>
@@ -3565,6 +3571,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QryFactor' no tiene definida 
           <Property Name="IntImprimir" Type="bit" Nullable="false" />
           <Property Name="StrObservaciones" Type="varchar" MaxLength="150" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IntEstado" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblFisicoInf">
           <Key>
@@ -5521,6 +5528,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QryFactor' no tiene definida 
           <Property Name="IntEmpresa" Type="int" Nullable="false" />
           <Property Name="IntDocumento" Type="int" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IntAsignado" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblPendientesDoc">
           <Key>
@@ -6326,6 +6334,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QryFactor' no tiene definida 
           <Property Name="IntPorcentajeProduccion" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntImpPlastico" Type="smallint" Nullable="false" />
           <Property Name="IntProductoExcluido" Type="smallint" Nullable="false" />
+          <Property Name="IntImpuesto2" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="TblProductosEquivalentes">
           <Key>
@@ -6408,6 +6417,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QryFactor' no tiene definida 
           <Property Name="StrDetalle" Type="varchar" MaxLength="200" />
           <Property Name="IntPagar" Type="bit" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="StrUsuarioEjecuta" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="TblPromocion">
           <Key>
@@ -6558,6 +6568,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QryFactor' no tiene definida 
           <Property Name="StrDetalle" Type="varchar" MaxLength="200" />
           <Property Name="StrParametroDoc" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="StrUsuarioEjecuta" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="TblReferenciaControl">
           <Key>
@@ -7958,13 +7969,20 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QryFactor' no tiene definida 
           <Property Name="IntEdadxFechaPago" Type="smallint" Nullable="false" />
           <Property Name="IntActivoFijo" Type="bit" Nullable="false" />
           <Property Name="IntControlUVT" Type="int" Nullable="false" />
-          <Property Name="IntCreaEncabezadoDoc" Type="smallint" Nullable="false" />
           <Property Name="IntAlertaDiferenciaPrecio" Type="smallint" Nullable="false" />
           <Property Name="IntDependenciaTerceroAux" Type="smallint" Nullable="false" />
           <Property Name="IntVendedorPorCaja" Type="bit" Nullable="false" />
+          <Property Name="IntCreaEncabezadoDoc" Type="smallint" Nullable="false" />
           <Property Name="IntCantidadxFactor" Type="smallint" Nullable="false" />
           <Property Name="IntImpPlastico" Type="smallint" Nullable="false" />
           <Property Name="IntIngresoTicket" Type="smallint" Nullable="false" />
+          <Property Name="IntGestionPagos" Type="smallint" Nullable="false" />
+          <Property Name="IntControlDiasCartera" Type="smallint" Nullable="false" />
+          <Property Name="IntDiasBloqueoCartera" Type="smallint" Nullable="false" />
+          <Property Name="IntDiasXDependencia" Type="smallint" Nullable="false" />
+          <Property Name="IntLotexVencimiento" Type="smallint" Nullable="false" />
+          <Property Name="InrNoPermite0" Type="smallint" Nullable="false" />
+          <Property Name="IntManImpuesto2" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -8312,6 +8330,17 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QryFactor' no tiene definida 
           <Property Name="StrMesa" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrEstablecimiento" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrUsuario" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TblUsuariosTemporales">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="StrUsuario" />
+            <PropertyRef Name="StrTemporal" />
+          </Key>
+          <Property Name="IntEmpresa" Type="smallint" Nullable="false" />
+          <Property Name="StrUsuario" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrTemporal" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <EntityType Name="TblUsuariosXPerfil">
@@ -8887,7 +8916,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QryFactor' no tiene definida 
           <Property Name="IntId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
         </EntityType>
         <!--Errores durante la generación:
-advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.TmpSp_Cartera' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+advertencia 6002: La tabla o vista 'QA_Hgi.dbo.TmpSp_Cartera' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="TmpSp_Cartera">
           <Key>
             <PropertyRef Name="IntEmpresa" />
@@ -8927,7 +8956,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.TmpSp_Cartera' no tiene defin
           <Property Name="StrIdVendedor" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <!--Errores durante la generación:
-advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.TmpTemporal' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+advertencia 6002: La tabla o vista 'QA_Hgi.dbo.TmpTemporal' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="TmpTemporal">
           <Key>
             <PropertyRef Name="IntAno" />
@@ -8986,7 +9015,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.TmpTemporal' no tiene definid
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
         <!--Errores durante la generación:
-advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
         <EntityType Name="QrySaldoPedidos">
           <Key>
             <PropertyRef Name="intEmpresa" />
@@ -12123,7 +12152,9 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_TblPresupuesto_TblEmpresas">
-          <End Role="TblEmpresas" Type="Self.TblEmpresas" Multiplicity="1" />
+          <End Role="TblEmpresas" Type="Self.TblEmpresas" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="TblPresupuesto" Type="Self.TblPresupuesto" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="TblEmpresas">
@@ -13002,6 +13033,18 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TblUsuariosTemporales_TblUsuarios">
+          <End Role="TblUsuarios" Type="Self.TblUsuarios" Multiplicity="1" />
+          <End Role="TblUsuariosTemporales" Type="Self.TblUsuariosTemporales" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblUsuarios">
+              <PropertyRef Name="StrIdUsuario" />
+            </Principal>
+            <Dependent Role="TblUsuariosTemporales">
+              <PropertyRef Name="StrUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_TblUsuariosXPerfil_TblUsuarios">
           <End Role="TblUsuarios" Type="Self.TblUsuarios" Multiplicity="1">
             <OnDelete Action="Cascade" />
@@ -13148,68 +13191,6 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Function Name="CalcularTiempo" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="varchar(max)">
-          <Parameter Name="Date1" Type="datetime" Mode="In" />
-          <Parameter Name="Date2" Type="datetime" Mode="In" />
-          <Parameter Name="TYPE" Type="varchar(max)" Mode="In" />
-        </Function>
-        <Function Name="GenerarQR" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="varchar(max)">
-          <Parameter Name="Empresa" Type="smallint" Mode="In" />
-          <Parameter Name="Transaccion" Type="varchar" Mode="In" />
-          <Parameter Name="Documento" Type="int" Mode="In" />
-          <Parameter Name="Tipo" Type="int" Mode="In" />
-        </Function>
-        <Function Name="MontoEscrito" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="nvarchar">
-          <Parameter Name="Numero" Type="decimal" Mode="In" />
-          <Parameter Name="Moneda" Type="nvarchar" Mode="In" />
-        </Function>
-        <Function Name="Sp_Cartera" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="periodo" Type="varchar" Mode="In" />
-          <Parameter Name="ano" Type="varchar" Mode="In" />
-          <Parameter Name="codigo_empresa" Type="varchar" Mode="In" />
-          <Parameter Name="codigo_tercero" Type="varchar" Mode="In" />
-          <Parameter Name="codigo_local" Type="varchar" Mode="In" />
-          <Parameter Name="tipo_cartera" Type="varchar" Mode="In" />
-          <Parameter Name="codigo_grupo" Type="varchar" Mode="In" />
-          <Parameter Name="codigo_clase" Type="varchar" Mode="In" />
-          <Parameter Name="cuenta_por_cobrar" Type="varchar" Mode="In" />
-          <Parameter Name="cuenta_por_pagar" Type="varchar" Mode="In" />
-          <Parameter Name="modo_cartera" Type="smallint" Mode="In" />
-          <Parameter Name="codigo_documento" Type="int" Mode="In" />
-          <Parameter Name="codigo_transaccion" Type="varchar" Mode="In" />
-          <Parameter Name="codigo_Vendedor" Type="varchar" Mode="In" />
-          <Parameter Name="sql" Type="varchar(max)" Mode="In" />
-          <Parameter Name="condicion" Type="varchar(max)" Mode="In" />
-        </Function>
-        <Function Name="Sp_EntradasProductos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="StrProducto" Type="varchar" Mode="In" />
-          <Parameter Name="IntEmpresa" Type="int" Mode="In" />
-        </Function>
-        <Function Name="Sp_Inventario" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="codigo_empresa" Type="varchar" Mode="In" />
-          <Parameter Name="Intano" Type="int" Mode="In" />
-          <Parameter Name="Intperiodo" Type="int" Mode="In" />
-          <Parameter Name="codigo_producto" Type="varchar" Mode="In" />
-          <Parameter Name="codigo_bodega" Type="varchar" Mode="In" />
-          <Parameter Name="codigo_lote" Type="varchar" Mode="In" />
-          <Parameter Name="codigo_talla" Type="varchar" Mode="In" />
-          <Parameter Name="codigo_color" Type="varchar" Mode="In" />
-          <Parameter Name="sku" Type="varchar" Mode="In" />
-          <Parameter Name="ean" Type="varchar" Mode="In" />
-        </Function>
-        <Function Name="Sp_SaldosBancos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="StrBanco" Type="varchar" Mode="In" />
-        </Function>
-        <Function Name="Sp_SaldosProductos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="StrProducto" Type="varchar" Mode="In" />
-          <Parameter Name="IntAno" Type="int" Mode="In" />
-          <Parameter Name="IntPeriodo" Type="int" Mode="In" />
-          <Parameter Name="IntEmpresa" Type="int" Mode="In" />
-        </Function>
-        <Function Name="Sp_SalidasProductos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="StrProducto" Type="varchar" Mode="In" />
-          <Parameter Name="IntEmpresa" Type="int" Mode="In" />
-        </Function>
         <EntityContainer Name="ModeloStoreContainer">
           <EntitySet Name="__MigrationHistory" EntityType="Self.__MigrationHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DblParametrosContabilidad" EntityType="Self.DblParametrosContabilidad" Schema="dbo" store:Type="Tables" />
@@ -13617,6 +13598,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <EntitySet Name="TblUsuariosCaja" EntityType="Self.TblUsuariosCaja" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblUsuariosContraseñas" EntityType="Self.TblUsuariosContraseñas" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblUsuariosMesas" EntityType="Self.TblUsuariosMesas" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TblUsuariosTemporales" EntityType="Self.TblUsuariosTemporales" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblUsuariosXPerfil" EntityType="Self.TblUsuariosXPerfil" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblUsuarioTerceros" EntityType="Self.TblUsuarioTerceros" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TblVacaciones" EntityType="Self.TblVacaciones" Schema="dbo" store:Type="Tables" />
@@ -14951,6 +14933,10 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
             <End Role="TblUsuarios" EntitySet="TblUsuarios" />
             <End Role="TblUsuariosMesas" EntitySet="TblUsuariosMesas" />
           </AssociationSet>
+          <AssociationSet Name="FK_TblUsuariosTemporales_TblUsuarios" Association="Self.FK_TblUsuariosTemporales_TblUsuarios">
+            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
+            <End Role="TblUsuariosTemporales" EntitySet="TblUsuariosTemporales" />
+          </AssociationSet>
           <AssociationSet Name="FK_TblUsuariosXPerfil_TblUsuarios" Association="Self.FK_TblUsuariosXPerfil_TblUsuarios">
             <End Role="TblUsuarios" EntitySet="TblUsuarios" />
             <End Role="TblUsuariosXPerfil" EntitySet="TblUsuariosXPerfil" />
@@ -15463,6 +15449,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <EntitySet Name="TblUsuariosCaja" EntityType="Modelo.TblUsuariosCaja" />
           <EntitySet Name="TblUsuariosContraseñas" EntityType="Modelo.TblUsuariosContraseñas" />
           <EntitySet Name="TblUsuariosMesas" EntityType="Modelo.TblUsuariosMesas" />
+          <EntitySet Name="TblUsuariosTemporales" EntityType="Modelo.TblUsuariosTemporales" />
           <EntitySet Name="TblUsuariosXPerfil" EntityType="Modelo.TblUsuariosXPerfil" />
           <EntitySet Name="TblUsuarioTerceros" EntityType="Modelo.TblUsuarioTerceros" />
           <EntitySet Name="TblVacaciones" EntityType="Modelo.TblVacaciones" />
@@ -16720,6 +16707,10 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
             <End Role="TblUsuarios" EntitySet="TblUsuarios" />
             <End Role="TblUsuariosMesas" EntitySet="TblUsuariosMesas" />
           </AssociationSet>
+          <AssociationSet Name="FK_TblUsuariosTemporales_TblUsuarios" Association="Modelo.FK_TblUsuariosTemporales_TblUsuarios">
+            <End Role="TblUsuarios" EntitySet="TblUsuarios" />
+            <End Role="TblUsuariosTemporales" EntitySet="TblUsuariosTemporales" />
+          </AssociationSet>
           <AssociationSet Name="FK_TblUsuariosXPerfil_TblUsuarios" Association="Modelo.FK_TblUsuariosXPerfil_TblUsuarios">
             <End Role="TblUsuarios" EntitySet="TblUsuarios" />
             <End Role="TblUsuariosXPerfil" EntitySet="TblUsuariosXPerfil" />
@@ -17478,6 +17469,22 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <Property Name="IntVacNominaE" Type="Int32" Nullable="false" />
           <Property Name="IntSepararIntereses" Type="Boolean" Nullable="false" />
           <Property Name="IntRegimenEspPlanU" Type="Int16" Nullable="false" />
+          <Property Name="StrF4Dato1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrF4Dato2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntF4ListasDePrecio" Type="Boolean" Nullable="false" />
+          <Property Name="IntF4TodasListas" Type="Boolean" Nullable="false" />
+          <Property Name="IntModoActuaAuto" Type="Int16" Nullable="false" />
+          <Property Name="IntIncluyeIvaF12" Type="Boolean" Nullable="false" />
+          <Property Name="IntTempxUsuario" Type="Boolean" Nullable="false" />
+          <Property Name="IntDiasPorTransaccion" Type="Boolean" Nullable="false" />
+          <Property Name="IntVacNominaE1" Type="Int32" Nullable="false" />
+          <Property Name="IntSepararIntereses1" Type="Boolean" Nullable="false" />
+          <Property Name="IntRegimenEspPlanU1" Type="Int16" Nullable="false" />
+          <Property Name="StrF4Dato11" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrF4Dato21" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntF4ListasDePrecio1" Type="Boolean" Nullable="false" />
+          <Property Name="IntF4TodasListas1" Type="Boolean" Nullable="false" />
+          <Property Name="IntModoActuaAuto1" Type="Int16" Nullable="false" />
           <NavigationProperty Name="TblEmpresasCamposFormato" Relationship="Modelo.FK_TblEmpresasCamposFormato_TblEmpresas" FromRole="TblEmpresas" ToRole="TblEmpresasCamposFormato" />
           <NavigationProperty Name="TblFisico" Relationship="Modelo.FK_TblFisico_TblEmpresas" FromRole="TblEmpresas" ToRole="TblFisico" />
           <NavigationProperty Name="TblParametrosContraseña" Relationship="Modelo.FK_TblParametrosContraseña_TblEmpresas" FromRole="TblEmpresas" ToRole="TblParametrosContraseña" />
@@ -17486,11 +17493,6 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <NavigationProperty Name="TblRetRegimen" Relationship="Modelo.FK_TblRetRegimen_TblEmpresas" FromRole="TblEmpresas" ToRole="TblRetRegimen" />
           <NavigationProperty Name="TblSaldosBancos" Relationship="Modelo.FK_TblSaldosBancos_TblEmpresas" FromRole="TblEmpresas" ToRole="TblSaldosBancos" />
           <NavigationProperty Name="TblVariablesDetalle" Relationship="Modelo.FK_TblVariablesDetalle_TblEmpresas" FromRole="TblEmpresas" ToRole="TblVariablesDetalle" />
-          <Property Name="StrF4Dato1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrF4Dato2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntF4ListasDePrecio" Type="Boolean" Nullable="false" />
-          <Property Name="IntF4TodasListas" Type="Boolean" Nullable="false" />
-          <Property Name="IntModoActuaAuto" Type="Int16" Nullable="false" />
           </EntityType>
         <EntityType Name="C__MigrationHistory">
           <Key>
@@ -18688,6 +18690,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <Property Name="Impresiones" Type="Int32" Nullable="false" />
           <Property Name="IntGestion" Type="Int16" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="StrObservaciones" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="TblCalendarioAdm" Relationship="Modelo.FK_TblConDocumentos_TblCalendarioAdm" FromRole="TblConDocumentos" ToRole="TblCalendarioAdm" />
           <NavigationProperty Name="TblComprobantes" Relationship="Modelo.FK_TblConDocumentos_TblComprobantes" FromRole="TblConDocumentos" ToRole="TblComprobantes" />
           <NavigationProperty Name="TblConDetalleDocumentos" Relationship="Modelo.FK_TblConDetalleDocumentos_TblConDocumentos" FromRole="TblConDocumentos" ToRole="TblConDetalleDocumentos" />
@@ -19048,6 +19051,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <Property Name="StrActivoFijo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntRegistroTransporte" Type="Boolean" Nullable="false" />
           <Property Name="IntValorImpPlastico" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntVrImpuesto2" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <NavigationProperty Name="TblBodegas" Relationship="Modelo.FK_TblDetalleDocumentos_TblBodegas" FromRole="TblDetalleDocumentos" ToRole="TblBodegas" />
           <NavigationProperty Name="TblCCosto" Relationship="Modelo.FK_TblDetalleDocumentos_TblCCosto" FromRole="TblDetalleDocumentos" ToRole="TblCCosto" />
           <NavigationProperty Name="TblDocumentos" Relationship="Modelo.FK_TblDetalleDocumentos_TblDocumentos" FromRole="TblDetalleDocumentos" ToRole="TblDocumentos" />
@@ -19435,6 +19439,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <Property Name="IntActivacion" Type="Int32" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="StrParametroDoc" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntGestion" Type="Int16" Nullable="false" />
           <NavigationProperty Name="TblCalendarioAdm" Relationship="Modelo.FK_TblDocPagos_TblCalendarioAdm" FromRole="TblDocPagos" ToRole="TblCalendarioAdm" />
           <NavigationProperty Name="TblDetallePagos" Relationship="Modelo.FK_TblDetallePagos_TblDocPagos" FromRole="TblDocPagos" ToRole="TblDetallePagos" />
           <NavigationProperty Name="TblDocParametro1" Relationship="Modelo.FK_TblDocPagos_TblDocParametro1" FromRole="TblDocPagos" ToRole="TblDocParametro1" />
@@ -20644,6 +20649,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <Property Name="IntImprimir" Type="Boolean" Nullable="false" />
           <Property Name="StrObservaciones" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="IntEstado" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblFisicoInf">
           <Key>
@@ -22704,6 +22710,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <Property Name="IntEmpresa" Type="Int32" Nullable="false" />
           <Property Name="IntDocumento" Type="Int32" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="IntAsignado" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblPendientesDoc">
           <Key>
@@ -23535,6 +23542,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <Property Name="IntPorcentajeProduccion" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntImpPlastico" Type="Int16" Nullable="false" />
           <Property Name="IntProductoExcluido" Type="Int16" Nullable="false" />
+          <Property Name="IntImpuesto2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="TblClases" Relationship="Modelo.FK_TblProductos_TblClases" FromRole="TblProductos" ToRole="TblClases" />
           <NavigationProperty Name="TblDetalleDocumentos" Relationship="Modelo.FK_TblDetalleDocumentos_TblProductos" FromRole="TblProductos" ToRole="TblDetalleDocumentos" />
           <NavigationProperty Name="TblEnsamble" Relationship="Modelo.FK_TblEnsamble_TblProductos" FromRole="TblProductos" ToRole="TblEnsamble" />
@@ -23652,6 +23660,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <Property Name="StrDetalle" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="IntPagar" Type="Boolean" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="StrUsuarioEjecuta" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblPromocion">
           <Key>
@@ -23805,6 +23814,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <Property Name="StrDetalle" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="StrParametroDoc" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="StrUsuarioEjecuta" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="TblBancos" Relationship="Modelo.FK_TblRecaudos_TblBancos" FromRole="TblRecaudos" ToRole="TblBancos" />
           <NavigationProperty Name="TblDocParametro1" Relationship="Modelo.FK_TblRecaudos_TblDocParametro1" FromRole="TblRecaudos" ToRole="TblDocParametro1" />
           <NavigationProperty Name="TblTransacciones" Relationship="Modelo.FK_TblRecaudos_TblTransacciones" FromRole="TblRecaudos" ToRole="TblTransacciones" />
@@ -25310,13 +25320,20 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <Property Name="IntEdadxFechaPago" Type="Int16" Nullable="false" />
           <Property Name="IntActivoFijo" Type="Boolean" Nullable="false" />
           <Property Name="IntControlUVT" Type="Int32" Nullable="false" />
-          <Property Name="IntCreaEncabezadoDoc" Type="Int16" Nullable="false" />
           <Property Name="IntAlertaDiferenciaPrecio" Type="Int16" Nullable="false" />
           <Property Name="IntDependenciaTerceroAux" Type="Int16" Nullable="false" />
           <Property Name="IntVendedorPorCaja" Type="Boolean" Nullable="false" />
+          <Property Name="IntCreaEncabezadoDoc" Type="Int16" Nullable="false" />
           <Property Name="IntCantidadxFactor" Type="Int16" Nullable="false" />
           <Property Name="IntImpPlastico" Type="Int16" Nullable="false" />
           <Property Name="IntIngresoTicket" Type="Int16" Nullable="false" />
+          <Property Name="IntGestionPagos" Type="Int16" Nullable="false" />
+          <Property Name="IntControlDiasCartera" Type="Int16" Nullable="false" />
+          <Property Name="IntDiasBloqueoCartera" Type="Int16" Nullable="false" />
+          <Property Name="IntDiasXDependencia" Type="Int16" Nullable="false" />
+          <Property Name="IntLotexVencimiento" Type="Int16" Nullable="false" />
+          <Property Name="InrNoPermite0" Type="Int16" Nullable="false" />
+          <Property Name="IntManImpuesto2" Type="Int16" Nullable="false" />
           <NavigationProperty Name="TblDocPagos" Relationship="Modelo.FK_TblDocPagos_TblTransacciones" FromRole="TblTransacciones" ToRole="TblDocPagos" />
           <NavigationProperty Name="TblDocumentos" Relationship="Modelo.FK_TblDocumentos_TblTransacciones" FromRole="TblTransacciones" ToRole="TblDocumentos" />
           <NavigationProperty Name="TblFormatosTransaccion" Relationship="Modelo.FK_TblFormatosTransaccion_TblTransacciones" FromRole="TblTransacciones" ToRole="TblFormatosTransaccion" />
@@ -25663,6 +25680,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <NavigationProperty Name="TblUsuariosCaja" Relationship="Modelo.FK_TblUsuariosCaja_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosCaja" />
           <NavigationProperty Name="TblUsuariosContraseñas" Relationship="Modelo.FK_TblUsuariosContraseñas_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosContraseñas" />
           <NavigationProperty Name="TblUsuariosMesas" Relationship="Modelo.FK_TblUsuariosMesas_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosMesas" />
+          <NavigationProperty Name="TblUsuariosTemporales" Relationship="Modelo.FK_TblUsuariosTemporales_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosTemporales" />
           <NavigationProperty Name="TblUsuariosXPerfil" Relationship="Modelo.FK_TblUsuariosXPerfil_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosXPerfil" />
         </EntityType>
         <EntityType Name="TblUsuariosCaja">
@@ -25700,6 +25718,18 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <Property Name="StrUsuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblUsuarios" Relationship="Modelo.FK_TblUsuariosMesas_TblUsuarios" FromRole="TblUsuariosMesas" ToRole="TblUsuarios" />
+        </EntityType>
+        <EntityType Name="TblUsuariosTemporales">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="StrUsuario" />
+            <PropertyRef Name="StrTemporal" />
+          </Key>
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="StrUsuario" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTemporal" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <NavigationProperty Name="TblUsuarios" Relationship="Modelo.FK_TblUsuariosTemporales_TblUsuarios" FromRole="TblUsuariosTemporales" ToRole="TblUsuarios" />
         </EntityType>
         <EntityType Name="TblUsuariosXPerfil">
           <Key>
@@ -28957,7 +28987,9 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_TblPresupuesto_TblEmpresas">
-          <End Type="Modelo.TblEmpresas" Role="TblEmpresas" Multiplicity="1" />
+          <End Type="Modelo.TblEmpresas" Role="TblEmpresas" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Type="Modelo.TblPresupuesto" Role="TblPresupuesto" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="TblEmpresas">
@@ -30496,6 +30528,18 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_TblUsuariosTemporales_TblUsuarios">
+          <End Type="Modelo.TblUsuarios" Role="TblUsuarios" Multiplicity="1" />
+          <End Type="Modelo.TblUsuariosTemporales" Role="TblUsuariosTemporales" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblUsuarios">
+              <PropertyRef Name="StrIdUsuario" />
+            </Principal>
+            <Dependent Role="TblUsuariosTemporales">
+              <PropertyRef Name="StrUsuario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_TblUsuariosXPerfil_TblUsuarios">
           <End Type="Modelo.TblUsuarios" Role="TblUsuarios" Multiplicity="1">
             <OnDelete Action="Cascade" />
@@ -30603,137 +30647,20 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
         <EntityContainerMapping StorageEntityContainer="ModeloStoreContainer" CdmEntityContainer="ModeloConexion">
-          <FunctionImportMapping FunctionImportName="Sp_Cartera" FunctionName="Modelo.Store.Sp_Cartera">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="Modelo.Sp_Cartera_Result">
-                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
-                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
-                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
-                <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
-                <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
-                <ScalarProperty Name="StrTercero" ColumnName="StrTercero" />
-                <ScalarProperty Name="IntCuota" ColumnName="IntCuota" />
-                <ScalarProperty Name="DatVencimiento" ColumnName="DatVencimiento" />
-                <ScalarProperty Name="DatFecha" ColumnName="DatFecha" />
-                <ScalarProperty Name="IntEdadDoc" ColumnName="IntEdadDoc" />
-                <ScalarProperty Name="IntEdadDocDoc" ColumnName="IntEdadDocDoc" />
-                <ScalarProperty Name="StrGrupo" ColumnName="StrGrupo" />
-                <ScalarProperty Name="IntSaldoI" ColumnName="IntSaldoI" />
-                <ScalarProperty Name="IntSaldoF" ColumnName="IntSaldoF" />
-                <ScalarProperty Name="StrTipoCartera" ColumnName="StrTipoCartera" />
-                <ScalarProperty Name="IntDocRef" ColumnName="IntDocRef" />
-                <ScalarProperty Name="StrClase" ColumnName="StrClase" />
-                <ScalarProperty Name="IntVrDocumento" ColumnName="IntVrDocumento" />
-                <ScalarProperty Name="IntIngresos" ColumnName="IntIngresos" />
-                <ScalarProperty Name="IntPagos" ColumnName="IntPagos" />
-                <ScalarProperty Name="StrLocal" ColumnName="StrLocal" />
-                <ScalarProperty Name="StrDescripcionLocal" ColumnName="StrDescripcionLocal" />
-                <ScalarProperty Name="IntIntereses" ColumnName="IntIntereses" />
-                <ScalarProperty Name="StrIdVendedor" ColumnName="StrIdVendedor" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="Sp_Inventario" FunctionName="Modelo.Store.Sp_Inventario">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="Modelo.Sp_Inventario_Result">
-                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
-                <ScalarProperty Name="StrIdProducto" ColumnName="StrIdProducto" />
-                <ScalarProperty Name="IntBodega" ColumnName="IntBodega" />
-                <ScalarProperty Name="StrLote" ColumnName="StrLote" />
-                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
-                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
-                <ScalarProperty Name="StrTalla" ColumnName="StrTalla" />
-                <ScalarProperty Name="StrColor" ColumnName="StrColor" />
-                <ScalarProperty Name="IntCantidadFinal" ColumnName="IntCantidadFinal" />
-                <ScalarProperty Name="IntValorFinal" ColumnName="IntValorFinal" />
-                <ScalarProperty Name="StrSKU" ColumnName="StrSKU" />
-                <ScalarProperty Name="StrEAN" ColumnName="StrEAN" />
-                <ScalarProperty Name="VencimientoLote" ColumnName="VencimientoLote" />
-                <ScalarProperty Name="ColorDescripcion" ColumnName="ColorDescripcion" />
-                <ScalarProperty Name="TallaDescripcion" ColumnName="TallaDescripcion" />
-                <ScalarProperty Name="PrecioLote" ColumnName="PrecioLote" />
-                <ScalarProperty Name="Estado" ColumnName="Estado" />
-                <ScalarProperty Name="OrdenLote" ColumnName="OrdenLote" />
-                <ScalarProperty Name="OrdenColor" ColumnName="OrdenColor" />
-                <ScalarProperty Name="OrdenTalla" ColumnName="OrdenTalla" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="Sp_EntradasProductos" FunctionName="Modelo.Store.Sp_EntradasProductos">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="Modelo.Sp_EntradasProductos_Result">
-                <ScalarProperty Name="Tr" ColumnName="Tr" />
-                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
-                <ScalarProperty Name="Doc" ColumnName="Doc" />
-                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
-                <ScalarProperty Name="Tercero" ColumnName="Tercero" />
-                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
-                <ScalarProperty Name="Cantidad" ColumnName="Cantidad" />
-                <ScalarProperty Name="Valor" ColumnName="Valor" />
-                <ScalarProperty Name="Costo" ColumnName="Costo" />
-                <ScalarProperty Name="Serie" ColumnName="Serie" />
-                <ScalarProperty Name="Lote" ColumnName="Lote" />
-                <ScalarProperty Name="Producto" ColumnName="Producto" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="Sp_SaldosProductos" FunctionName="Modelo.Store.Sp_SaldosProductos">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="Modelo.Sp_SaldosProductos_Result">
-                <ScalarProperty Name="Empresa" ColumnName="Empresa" />
-                <ScalarProperty Name="Producto" ColumnName="Producto" />
-                <ScalarProperty Name="Bodega" ColumnName="Bodega" />
-                <ScalarProperty Name="Lote" ColumnName="Lote" />
-                <ScalarProperty Name="Talla" ColumnName="Talla" />
-                <ScalarProperty Name="Color" ColumnName="Color" />
-                <ScalarProperty Name="Saldo" ColumnName="Saldo" />
-                <ScalarProperty Name="Costo" ColumnName="Costo" />
-                <ScalarProperty Name="Ubicacion" ColumnName="Ubicacion" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="Sp_SalidasProductos" FunctionName="Modelo.Store.Sp_SalidasProductos">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="Modelo.Sp_SalidasProductos_Result">
-                <ScalarProperty Name="Tr" ColumnName="Tr" />
-                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
-                <ScalarProperty Name="Doc" ColumnName="Doc" />
-                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
-                <ScalarProperty Name="Tercero" ColumnName="Tercero" />
-                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
-                <ScalarProperty Name="Cantidad" ColumnName="Cantidad" />
-                <ScalarProperty Name="Valor" ColumnName="Valor" />
-                <ScalarProperty Name="Serie" ColumnName="Serie" />
-                <ScalarProperty Name="Costo" ColumnName="Costo" />
-                <ScalarProperty Name="Lote" ColumnName="Lote" />
-                <ScalarProperty Name="Talla" ColumnName="Talla" />
-                <ScalarProperty Name="Color" ColumnName="Color" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="Sp_SaldosBancos" FunctionName="Modelo.Store.Sp_SaldosBancos">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="Modelo.Sp_SaldosBancos_Result">
-                <ScalarProperty Name="Banco" ColumnName="Banco" />
-                <ScalarProperty Name="Empresa" ColumnName="Empresa" />
-                <ScalarProperty Name="Ano" ColumnName="Ano" />
-                <ScalarProperty Name="Periodo" ColumnName="Periodo" />
-                <ScalarProperty Name="SaldoI" ColumnName="SaldoI" />
-                <ScalarProperty Name="SaldoF" ColumnName="SaldoF" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
           <EntitySetMapping Name="TblEmpresas">
             <EntityTypeMapping TypeName="Modelo.TblEmpresas">
               <MappingFragment StoreEntitySet="TblEmpresas">
-                <ScalarProperty Name="IntModoActuaAuto" ColumnName="IntModoActuaAuto" />
-                <ScalarProperty Name="IntF4TodasListas" ColumnName="IntF4TodasListas" />
-                <ScalarProperty Name="IntF4ListasDePrecio" ColumnName="IntF4ListasDePrecio" />
-                <ScalarProperty Name="StrF4Dato2" ColumnName="StrF4Dato2" />
-                <ScalarProperty Name="StrF4Dato1" ColumnName="StrF4Dato1" />
-                <ScalarProperty Name="IntRegimenEspPlanU" ColumnName="IntRegimenEspPlanU" />
-                <ScalarProperty Name="IntSepararIntereses" ColumnName="IntSepararIntereses" />
-                <ScalarProperty Name="IntVacNominaE" ColumnName="IntVacNominaE" />
+                <ScalarProperty Name="IntModoActuaAuto1" ColumnName="IntModoActuaAuto" />
+                <ScalarProperty Name="IntF4TodasListas1" ColumnName="IntF4TodasListas" />
+                <ScalarProperty Name="IntF4ListasDePrecio1" ColumnName="IntF4ListasDePrecio" />
+                <ScalarProperty Name="StrF4Dato21" ColumnName="StrF4Dato2" />
+                <ScalarProperty Name="StrF4Dato11" ColumnName="StrF4Dato1" />
+                <ScalarProperty Name="IntRegimenEspPlanU1" ColumnName="IntRegimenEspPlanU" />
+                <ScalarProperty Name="IntSepararIntereses1" ColumnName="IntSepararIntereses" />
+                <ScalarProperty Name="IntVacNominaE1" ColumnName="IntVacNominaE" />
+                <ScalarProperty Name="IntDiasPorTransaccion" ColumnName="IntDiasPorTransaccion" />
+                <ScalarProperty Name="IntTempxUsuario" ColumnName="IntTempxUsuario" />
+                <ScalarProperty Name="IntIncluyeIvaF12" ColumnName="IntIncluyeIvaF12" />
                 <ScalarProperty Name="IntTerMailDef" ColumnName="IntTerMailDef" />
                 <ScalarProperty Name="IntTerCodPostalDef" ColumnName="IntTerCodPostalDef" />
                 <ScalarProperty Name="IntTerTelefonoDef" ColumnName="IntTerTelefonoDef" />
@@ -32430,6 +32357,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <EntitySetMapping Name="TblConDocumentos">
             <EntityTypeMapping TypeName="Modelo.TblConDocumentos">
               <MappingFragment StoreEntitySet="TblConDocumentos">
+                <ScalarProperty Name="StrObservaciones" ColumnName="StrObservaciones" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntGestion" ColumnName="IntGestion" />
                 <ScalarProperty Name="Impresiones" ColumnName="Impresiones" />
@@ -32725,6 +32653,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <EntitySetMapping Name="TblDetalleDocumentos">
             <EntityTypeMapping TypeName="Modelo.TblDetalleDocumentos">
               <MappingFragment StoreEntitySet="TblDetalleDocumentos">
+                <ScalarProperty Name="IntVrImpuesto2" ColumnName="IntVrImpuesto2" />
                 <ScalarProperty Name="IntValorImpPlastico" ColumnName="IntValorImpPlastico" />
                 <ScalarProperty Name="IntRegistroTransporte" ColumnName="IntRegistroTransporte" />
                 <ScalarProperty Name="StrActivoFijo" ColumnName="StrActivoFijo" />
@@ -33084,6 +33013,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <EntitySetMapping Name="TblDocPagos">
             <EntityTypeMapping TypeName="Modelo.TblDocPagos">
               <MappingFragment StoreEntitySet="TblDocPagos">
+                <ScalarProperty Name="IntGestion" ColumnName="IntGestion" />
                 <ScalarProperty Name="StrParametroDoc" ColumnName="StrParametroDoc" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntActivacion" ColumnName="IntActivacion" />
@@ -34162,6 +34092,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <EntitySetMapping Name="TblFisicoFecha">
             <EntityTypeMapping TypeName="Modelo.TblFisicoFecha">
               <MappingFragment StoreEntitySet="TblFisicoFecha">
+                <ScalarProperty Name="IntEstado" ColumnName="IntEstado" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrObservaciones" ColumnName="StrObservaciones" />
                 <ScalarProperty Name="IntImprimir" ColumnName="IntImprimir" />
@@ -36077,6 +36008,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <EntitySetMapping Name="TblPendientes">
             <EntityTypeMapping TypeName="Modelo.TblPendientes">
               <MappingFragment StoreEntitySet="TblPendientes">
+                <ScalarProperty Name="IntAsignado" ColumnName="IntAsignado" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
@@ -36753,6 +36685,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <EntitySetMapping Name="TblProductos">
             <EntityTypeMapping TypeName="Modelo.TblProductos">
               <MappingFragment StoreEntitySet="TblProductos">
+                <ScalarProperty Name="IntImpuesto2" ColumnName="IntImpuesto2" />
                 <ScalarProperty Name="IntProductoExcluido" ColumnName="IntProductoExcluido" />
                 <ScalarProperty Name="IntImpPlastico" ColumnName="IntImpPlastico" />
                 <ScalarProperty Name="IntPorcentajeProduccion" ColumnName="IntPorcentajeProduccion" />
@@ -36921,6 +36854,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <EntitySetMapping Name="TblProgramacionPagos">
             <EntityTypeMapping TypeName="Modelo.TblProgramacionPagos">
               <MappingFragment StoreEntitySet="TblProgramacionPagos">
+                <ScalarProperty Name="StrUsuarioEjecuta" ColumnName="StrUsuarioEjecuta" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntPagar" ColumnName="IntPagar" />
                 <ScalarProperty Name="StrDetalle" ColumnName="StrDetalle" />
@@ -37055,6 +36989,7 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <EntitySetMapping Name="TblRecaudos">
             <EntityTypeMapping TypeName="Modelo.TblRecaudos">
               <MappingFragment StoreEntitySet="TblRecaudos">
+                <ScalarProperty Name="StrUsuarioEjecuta" ColumnName="StrUsuarioEjecuta" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrParametroDoc" ColumnName="StrParametroDoc" />
                 <ScalarProperty Name="StrDetalle" ColumnName="StrDetalle" />
@@ -38138,13 +38073,20 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
           <EntitySetMapping Name="TblTransacciones">
             <EntityTypeMapping TypeName="Modelo.TblTransacciones">
               <MappingFragment StoreEntitySet="TblTransacciones">
+                <ScalarProperty Name="IntManImpuesto2" ColumnName="IntManImpuesto2" />
+                <ScalarProperty Name="InrNoPermite0" ColumnName="InrNoPermite0" />
+                <ScalarProperty Name="IntLotexVencimiento" ColumnName="IntLotexVencimiento" />
+                <ScalarProperty Name="IntDiasXDependencia" ColumnName="IntDiasXDependencia" />
+                <ScalarProperty Name="IntDiasBloqueoCartera" ColumnName="IntDiasBloqueoCartera" />
+                <ScalarProperty Name="IntControlDiasCartera" ColumnName="IntControlDiasCartera" />
+                <ScalarProperty Name="IntGestionPagos" ColumnName="IntGestionPagos" />
                 <ScalarProperty Name="IntIngresoTicket" ColumnName="IntIngresoTicket" />
                 <ScalarProperty Name="IntImpPlastico" ColumnName="IntImpPlastico" />
                 <ScalarProperty Name="IntCantidadxFactor" ColumnName="IntCantidadxFactor" />
+                <ScalarProperty Name="IntCreaEncabezadoDoc" ColumnName="IntCreaEncabezadoDoc" />
                 <ScalarProperty Name="IntVendedorPorCaja" ColumnName="IntVendedorPorCaja" />
                 <ScalarProperty Name="IntDependenciaTerceroAux" ColumnName="IntDependenciaTerceroAux" />
                 <ScalarProperty Name="IntAlertaDiferenciaPrecio" ColumnName="IntAlertaDiferenciaPrecio" />
-                <ScalarProperty Name="IntCreaEncabezadoDoc" ColumnName="IntCreaEncabezadoDoc" />
                 <ScalarProperty Name="IntControlUVT" ColumnName="IntControlUVT" />
                 <ScalarProperty Name="IntActivoFijo" ColumnName="IntActivoFijo" />
                 <ScalarProperty Name="IntEdadxFechaPago" ColumnName="IntEdadxFechaPago" />
@@ -38814,6 +38756,16 @@ advertencia 6002: La tabla o vista 'DEV_2023_3.dbo.QrySaldoPedidos' no tiene def
                 <ScalarProperty Name="StrUsuario" ColumnName="StrUsuario" />
                 <ScalarProperty Name="StrEstablecimiento" ColumnName="StrEstablecimiento" />
                 <ScalarProperty Name="StrMesa" ColumnName="StrMesa" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblUsuariosTemporales">
+            <EntityTypeMapping TypeName="Modelo.TblUsuariosTemporales">
+              <MappingFragment StoreEntitySet="TblUsuariosTemporales">
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="StrTemporal" ColumnName="StrTemporal" />
+                <ScalarProperty Name="StrUsuario" ColumnName="StrUsuario" />
                 <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
               </MappingFragment>
             </EntityTypeMapping>

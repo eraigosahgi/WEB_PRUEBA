@@ -32,6 +32,7 @@ namespace HGIData.Modelo
         public int Impresiones { get; set; }
         public short IntGestion { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public string StrObservaciones { get; set; }
     
         public virtual TblCalendarioAdm TblCalendarioAdm { get; set; }
         public virtual TblComprobantes TblComprobantes { get; set; }

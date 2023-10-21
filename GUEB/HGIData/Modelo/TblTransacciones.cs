@@ -361,13 +361,20 @@ namespace HGIData.Modelo
         public short IntEdadxFechaPago { get; set; }
         public bool IntActivoFijo { get; set; }
         public int IntControlUVT { get; set; }
-        public short IntCreaEncabezadoDoc { get; set; }
         public short IntAlertaDiferenciaPrecio { get; set; }
         public short IntDependenciaTerceroAux { get; set; }
         public bool IntVendedorPorCaja { get; set; }
+        public short IntCreaEncabezadoDoc { get; set; }
         public short IntCantidadxFactor { get; set; }
         public short IntImpPlastico { get; set; }
         public short IntIngresoTicket { get; set; }
+        public short IntGestionPagos { get; set; }
+        public short IntControlDiasCartera { get; set; }
+        public short IntDiasBloqueoCartera { get; set; }
+        public short IntDiasXDependencia { get; set; }
+        public short IntLotexVencimiento { get; set; }
+        public short InrNoPermite0 { get; set; }
+        public short IntManImpuesto2 { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocPagos> TblDocPagos { get; set; }
