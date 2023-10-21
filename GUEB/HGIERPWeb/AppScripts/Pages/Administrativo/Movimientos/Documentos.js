@@ -4358,9 +4358,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 		Set_Documento_transaccion_ref(data.IntTranAux);
 
-        // Para que cargue la transacción auxiliar al cargar el documento
-		configuracion_transaccion_documento.IntTranAux = data.IntTranAux;
-
 		$("#txtDocumento_Fecha_Vence").dxDateBox({
 			type: "date",
 			displayFormat: "yyyy-MM-dd",
@@ -4625,6 +4622,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		configuracion_transaccion_documento.IntCartera = data.IntCartera;
         // Observaciones
 		configuracion_transaccion_documento.observaciones = data.StrObservaciones;
+        // Transacción auxiliar
+		configuracion_transaccion_documento.IntTranAux = data.IntTranAux;
+        // Forma de pago
+		configuracion_transaccion_documento.StrFormaDePagoDian = data.StrFormaDePagoDian;
+	    // Concepto documento adicional
+		configuracion_transaccion_documento.StrConceptoDocAdicional = data.StrConceptoDocAdicional;
 
         // Configura campos encabezado según configuración de la transacción
 		ConfiguraDocumentoTransaccion(configuracion_transaccion_documento);
@@ -5858,8 +5861,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 	//Configura el documento habilitando y deshabilitando campos según la transacción
 	function ConfiguraDocumentoTransaccion(datos) {
 
-		Set_Documento_FormasPagoDIAN(datos.defecto_forma_de_pago);
-
 		$("#lbldocumento_existencia").text("");
 		if (datos.existencia) {
 
@@ -5985,29 +5986,48 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 		$("#Documento_NotasDIAN").dxLookup({}).dxValidator({
 			validationGroup: ValidarGestionDocumento,
 			validationRules: [
-			{
-				type: 'custom',
-				validationCallback: function (options) {
-					if (ValidarReqeuridoNotasDIAN()) {
-						options.rule.message = "Debe seleccionar la nota DIAN";
-						return false;
-					} else {
-						return true;
-					}
-				}
-			}
+			    {
+				    type: 'custom',
+				    validationCallback: function (options) {
+					    if (ValidarReqeuridoNotasDIAN()) {
+						    options.rule.message = "Debe seleccionar la nota DIAN";
+						    return false;
+					    } else {
+						    return true;
+					    }
+				    }
+			    }
 			]
 		});
 
+	    // Concepto documento adicional
+		if (datos.concepto_adicional) {
+		    if (!datos.StrConceptoDocAdicional) {
+		        Set_Documento_Cpto_Doc_Adicional(datos.defecto_doc_adicional);
+		    } else {
+		        Set_Documento_Cpto_Doc_Adicional(datos.StrConceptoDocAdicional);
+		    }
 
-
-		Set_Documento_Cpto_Doc_Adicional(datos.defecto_doc_adicional);
+		    // Habilitar campo
+		    Desbloquear_Documento_Cpto_Doc_Adicional();
+		} else {
+		    Bloquear_Documento_Cpto_Doc_Adicional();
+		    Set_Documento_Cpto_Doc_Adicional("");
+		}
 
 		//Formas de Pago
 		if (datos.formas_pago) {
-			setTimeout(function (e) { Desbloquear_Documento_FormasPagoDIAN(); }, 1000);
+		    if (!datos.StrFormaDePagoDian) {
+		        Set_Documento_FormasPagoDIAN(datos.defecto_forma_de_pago);
+		    } else {
+		        Set_Documento_FormasPagoDIAN(datos.StrFormaDePagoDian);
+		    }
+
+		    // Habilitar campo
+		    setTimeout(function (e) { Desbloquear_Documento_FormasPagoDIAN(); }, 1000);
 		} else {
-			Bloquear_Documento_FormasPagoDIAN();
+		    Bloquear_Documento_FormasPagoDIAN();
+		    Set_Documento_FormasPagoDIAN("");
 		}
 
 		if (datos.concepto_adicional) {
