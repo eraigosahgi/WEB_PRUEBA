@@ -303,7 +303,7 @@ namespace WebApi.Jwt
 
                         bool periodo_de_gracia = false;
                         ////Se valida si el cliente esta en periodo de gracia
-                        if (DateTime.Now > respuesta_licenciamiento.FechaVencimiento)
+                        if (DateTime.Now > respuesta_licenciamiento.FechaVencimiento.AddDays(1))
                         {
                             authentication.Periodo_de_gracia = true;
                             periodo_de_gracia = true;
