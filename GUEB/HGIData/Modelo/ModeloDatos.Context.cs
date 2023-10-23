@@ -27,7 +27,6 @@ namespace HGIData.Modelo
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<TblEmpresas> TblEmpresas { get; set; }
         public virtual DbSet<C__MigrationHistory> C__MigrationHistory { get; set; }
         public virtual DbSet<DblParametrosContabilidad> DblParametrosContabilidad { get; set; }
         public virtual DbSet<DblTiposLiquidacionNom> DblTiposLiquidacionNom { get; set; }
@@ -152,6 +151,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblEmpleados> TblEmpleados { get; set; }
         public virtual DbSet<TblEmpleadosContratos> TblEmpleadosContratos { get; set; }
         public virtual DbSet<TblEmpParametro1> TblEmpParametro1 { get; set; }
+        public virtual DbSet<TblEmpresas> TblEmpresas { get; set; }
         public virtual DbSet<TblEmpresasCamposFormato> TblEmpresasCamposFormato { get; set; }
         public virtual DbSet<TblEmpresasXPerfil> TblEmpresasXPerfil { get; set; }
         public virtual DbSet<TblEmpresasXUsuario> TblEmpresasXUsuario { get; set; }
