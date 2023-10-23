@@ -213,6 +213,15 @@ namespace HGIDataMigraciones
 					ALTER TABLE TblDetalleDocumentos
 					ADD IntVrImpuesto2 numeric(17,5) NOT NULL default(0);
 				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrImpuesto2' AND TABLE_NAME = 'TblParametrosContabilidadAdm')
+				BEGIN
+					ALTER TABLE TblParametrosContabilidadAdm
+					ADD StrImpuesto2 varchar(50) NULL default((N'*'));
+				END
 				";
 
 			return sql;

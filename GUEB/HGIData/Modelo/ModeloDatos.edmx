@@ -5267,6 +5267,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntBase2" Type="varchar" MaxLength="50" />
           <Property Name="IntVigente" Type="int" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="StrImpuesto2" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="TblParametrosContabilidadNom">
           <Key>
@@ -22436,6 +22437,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntVigente" Type="Int32" Nullable="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblTransacciones" Relationship="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones" FromRole="TblParametrosContabilidadAdm" ToRole="TblTransacciones" />
+          <Property Name="StrImpuesto2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblParametrosContabilidadNom">
           <Key>
@@ -35709,6 +35711,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblParametrosContabilidadAdm">
             <EntityTypeMapping TypeName="Modelo.TblParametrosContabilidadAdm">
               <MappingFragment StoreEntitySet="TblParametrosContabilidadAdm">
+                <ScalarProperty Name="StrImpuesto2" ColumnName="StrImpuesto2" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="IntVigente" ColumnName="IntVigente" />
                 <ScalarProperty Name="IntBase2" ColumnName="IntBase2" />
