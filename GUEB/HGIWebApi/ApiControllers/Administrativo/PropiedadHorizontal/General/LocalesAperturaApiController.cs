@@ -18,7 +18,8 @@ using System.Net.Http;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
-
+using HGICtrlGeneral.Configuracion;
+using HGICtrlGeneral.Administracion;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -57,6 +58,48 @@ namespace HGIWebApi.ApiControllers
                 };
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Validar
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ValidarPeriodo(DateTime Fecha)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_Calendario _calendario = new Ctrl_Calendario(auth);
+                var datos_calendario = _calendario.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
+                if (Fecha < datos_calendario.DatFechaInicial || Fecha > datos_calendario.DatFechaFinal)
+                {
+                    throw new ApplicationException("Fecha no pertenece al Periodo");
+                }
+
+                Ctrl_CalendarioEstado _calendarioestado = new Ctrl_CalendarioEstado(auth);
+                TblCalendarioEstado calendarioestado = _calendarioestado.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Codigo);
+                if (calendarioestado != null)
+                {
+                    if (calendarioestado.IntCerrado == 1)
+                        throw new ApplicationException("El periodo se encuentra cerrado");
+                }
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, "OK");
             }
             catch (ExcepcionHgi e)
             {
@@ -226,8 +269,51 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-		#endregion
-		
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultaLocalHorarios(string local)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_LocalesApertura _ctrl = new Ctrl_LocalesApertura(auth);
+
+                List<TblLocalesApertura> datos = _ctrl.ConsultaLocalHorarios(local);
+
+                object resultado;
+                //Resultado de validación con permisos
+                resultado = new
+                {
+
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    Datos = Convertir(datos)
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        #endregion
+
         //Convertir
         #region Convertir
 
@@ -242,14 +328,14 @@ namespace HGIWebApi.ApiControllers
             object resultado = result.Select(res => new
             {
                 res.Local,
-res.Fecha,
-res.NoAbrio,
-res.NoCApertura,
-res.NoCCierre,
-res.HoraAp,
-res.Funcionario,
-res.Observaciones,
-res.IdSeguridad,                
+                res.Fecha,
+                res.NoAbrio,
+                res.NoCApertura,
+                res.NoCCierre,
+                res.HoraAp,
+                res.Funcionario,
+                res.Observaciones,
+                res.IdSeguridad,                
             });
 
             return resultado;
@@ -266,14 +352,14 @@ res.IdSeguridad,
             object resultado = new
             {
                 res.Local,
-res.Fecha,
-res.NoAbrio,
-res.NoCApertura,
-res.NoCCierre,
-res.HoraAp,
-res.Funcionario,
-res.Observaciones,
-res.IdSeguridad,               
+                res.Fecha,
+                res.NoAbrio,
+                res.NoCApertura,
+                res.NoCCierre,
+                res.HoraAp,
+                res.Funcionario,
+                res.Observaciones,
+                res.IdSeguridad,               
             };
 
             return resultado;

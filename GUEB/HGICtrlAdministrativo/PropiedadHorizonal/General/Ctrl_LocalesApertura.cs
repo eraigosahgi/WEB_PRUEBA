@@ -73,14 +73,14 @@ namespace HGICtrlAdministrativo
 				
 				//QUITAR CAMPOS NO DESEADOS
 				objeto_retorno.Local = objeto.Local;
-objeto_retorno.Fecha = objeto.Fecha;
-objeto_retorno.NoAbrio = objeto.NoAbrio;
-objeto_retorno.NoCApertura = objeto.NoCApertura;
-objeto_retorno.NoCCierre = objeto.NoCCierre;
-objeto_retorno.HoraAp = objeto.HoraAp;
-objeto_retorno.Funcionario = objeto.Funcionario;
-objeto_retorno.Observaciones = objeto.Observaciones;
-objeto_retorno.IdSeguridad = objeto.IdSeguridad;
+                objeto_retorno.Fecha = objeto.Fecha;
+                objeto_retorno.NoAbrio = objeto.NoAbrio;
+                objeto_retorno.NoCApertura = objeto.NoCApertura;
+                objeto_retorno.NoCCierre = objeto.NoCCierre;
+                objeto_retorno.HoraAp = objeto.HoraAp;
+                objeto_retorno.Funcionario = objeto.Funcionario;
+                objeto_retorno.Observaciones = objeto.Observaciones;
+                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
 				
 				objeto_retorno = this.Edit(objeto_retorno);
 
@@ -173,15 +173,29 @@ objeto_retorno.IdSeguridad = objeto.IdSeguridad;
                 throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
 
             var datos = (from item in context.TblLocalesApertura
-						//MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
                          where item.IdSeguridad == codigo
                          select item).FirstOrDefault();
 
             return datos;
         }
 
-		#endregion		
-	
-	}
+
+        /// <summary>
+        /// Consulta horarios por local
+        /// </summary>
+        /// <param name="local"></param>
+        /// <returns>datos</returns>
+        public List<TblLocalesApertura> ConsultaLocalHorarios(string local)
+        {
+            var datos = (from item in context.TblLocalesApertura
+                         where item.Local.Equals(local)
+                         select item).ToList();
+
+            return datos;
+        }
+
+        #endregion
+
+    }
 }
 

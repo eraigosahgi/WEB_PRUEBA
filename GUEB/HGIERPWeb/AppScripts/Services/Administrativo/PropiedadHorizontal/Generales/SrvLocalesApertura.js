@@ -23,6 +23,16 @@ app.service('SrvLocalesApertura', function ($http, $location, $q) {
         });
     }
 
+    //Obtener por local
+	this.ObtenerLocalHorarios = function (local) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/LocalesApertura/ConsultaLocalHorarios?local=' + local).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
     //Insertar
     this.Guardar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/LocalesApertura/Insertar/', data: datos, method: 'Post' }).then(function (response) {
@@ -46,6 +56,16 @@ app.service('SrvLocalesApertura', function ($http, $location, $q) {
     // Eliminar LocalesApertura
     this.Eliminar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/LocalesApertura/Eliminar?codigo_ctrl=' + datos, method: 'DELETE' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+    //Validar Periodo
+    this.ValidarPeriodo = function (datos) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/LocalesApertura/ValidarPeriodo?Fecha=' + datos).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
