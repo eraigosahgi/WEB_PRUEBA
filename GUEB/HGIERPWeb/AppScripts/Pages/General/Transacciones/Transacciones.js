@@ -76,6 +76,7 @@ Datos_Observacion_Tercero = 0,
 Datos_Doc_FormaPago = 1,
 Datos_Doc_IntIvaIncluido = 0,
 Datos_Doc_IntManImpuesto1 = 0,
+Datos_Doc_IntManImpuesto2 = 0,
 Datos_Doc_TributariosIva = 1,
 Datos_TributariosFactura = 0,
 Datos_Doc_Decimales_Detalle = 0,
@@ -967,6 +968,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 					CargarFactura(33);
 					$("#TxtTransaccion_Doc_IntIvaIncluido").dxCheckBox({ tabIndex: 34 });
 					$("#TxtTransaccion_Doc_IntManImpuesto1").dxCheckBox({ tabIndex: 35 });
+					$("#TxtTransaccion_Doc_IntManImpuesto2").dxCheckBox({ tabIndex: 35 });
 					//Tributarios
 
 					$("#TxtTransaccion_Tribu_Actualiza_Iva_Incluido").dxCheckBox({ tabIndex: 36 });
@@ -2298,6 +2300,19 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 			Datos_Doc_IntManImpuesto1 = data.value;
 		}
+	});
+
+	$("#TxtTransaccion_Doc_IntManImpuesto2").dxCheckBox({
+	    tabIndex: 15,
+	    text: 'Impuesto2',
+	    onValueChanged: function (data) {
+	        if (data.value == true)
+	            data.value = 1;
+	        else
+	            data.value = 0;
+
+	        Datos_Doc_IntManImpuesto2 = data.value;
+	    }
 	});
 
 	//Happgi Plus
@@ -4348,6 +4363,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntObservacionTercero: Datos_Observacion_Tercero,
 				IntIvaIncluido: Datos_Doc_IntIvaIncluido,
 				IntManImpuesto1: Datos_Doc_IntManImpuesto1,
+				IntManImpuesto2: Datos_Doc_IntManImpuesto2,
 				IntIva: txt_hgi_TributariosIva,
 				IntFactura: txt_hgi_TributariosFactura,
 				IntDecimalesDet: Datos_Doc_Decimales_Detalle,
@@ -4611,6 +4627,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntObservacionTercero: Datos_Observacion_Tercero,
 				IntIvaIncluido: Datos_Doc_IntIvaIncluido,
 				IntManImpuesto1: Datos_Doc_IntManImpuesto1,
+				IntManImpuesto2: Datos_Doc_IntManImpuesto2,
 				IntIva: txt_hgi_TributariosIva,
 				IntFactura: txt_hgi_TributariosFactura,
 				IntDecimalesDet: Datos_Doc_Decimales_Detalle,
@@ -5151,6 +5168,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 		$("#TxtTransaccion_Doc_IntIvaIncluido").dxCheckBox({ value: data.IntIvaIncluido });
 		$("#TxtTransaccion_Doc_IntManImpuesto1").dxCheckBox({ value: data.IntManImpuesto1 });
+        $("#TxtTransaccion_Doc_IntManImpuesto2").dxCheckBox({ value: data.IntManImpuesto2 });
 
 		Set_TributariosIva((data.IntIva == 0) ? "0" : data.IntIva.toString());
 		Set_TributariosFactura((data.IntFactura == 0) ? "0" : data.IntFactura.toString());
@@ -5464,6 +5482,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		$("#TxtTransaccion_Doc_Producto_Gratis").dxCheckBox({ value: 0 });
 		$("#TxtTransaccion_Doc_IntIvaIncluido").dxCheckBox({ value: 0 });
 		$("#TxtTransaccion_Doc_IntManImpuesto1").dxCheckBox({ value: 0 });
+        $("#TxtTransaccion_Doc_IntManImpuesto2").dxCheckBox({ value: 0 });
 
 		Set_TributariosIva("1");
 		Set_TributariosFactura("0");

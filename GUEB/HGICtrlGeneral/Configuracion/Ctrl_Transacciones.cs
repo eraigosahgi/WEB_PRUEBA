@@ -465,8 +465,9 @@ namespace HGICtrlGeneral.Configuracion
 
 				objeto_retorno.IntIvaIncluido = objeto.IntIvaIncluido;
 				objeto_retorno.IntManImpuesto1 = objeto.IntManImpuesto1;
+                objeto_retorno.IntManImpuesto2 = objeto.IntManImpuesto2;
 
-				objeto_retorno.IntIva = objeto.IntIva;
+                objeto_retorno.IntIva = objeto.IntIva;
 				objeto_retorno.IntFactura = objeto.IntFactura;
 				objeto_retorno.IntDecimalesDet = objeto.IntDecimalesDet;
 				objeto_retorno.IntDecimalesCartera = objeto.IntDecimalesCartera;
