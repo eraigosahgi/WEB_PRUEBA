@@ -161,7 +161,7 @@ var detalle_en_blanco = {
         "IdSeguridad": "",
         "IntValorDescuento": 0,
         "IntVrImpuesto1": 0,
-        "IntVrImpuesto2": 0,
+        //"IntVrImpuesto2": 0,
         "IntPorDescuento": 0,
         "CantidadMaxima": 0,
         "StrSucursal": "0",
@@ -685,11 +685,11 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 				    visible: false
 				},
-                {
-                    caption: "Impuesto2",
-                    dataField: "IntVrImpuesto2",
-                    visible: false
-                },
+                //{
+                //    caption: "Impuesto2",
+                //    dataField: "IntVrImpuesto2",
+                //    visible: false
+                //},
 				{
 				    caption: "Iva",
 				    dataField: "IntIva",
@@ -754,14 +754,14 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
 					    }
 					},
-                    {
-                        column: "IntVrImpuesto2",
-                        summaryType: "sum",
-                        displayFormat: "{0}",
-                        customizeText: function (data) {
-                            return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-                        }
-                    },
+                    //{
+                    //    column: "IntVrImpuesto2",
+                    //    summaryType: "sum",
+                    //    displayFormat: "{0}",
+                    //    customizeText: function (data) {
+                    //        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+                    //    }
+                    //},
 					{
 					    column: "IntIva",
 					    summaryType: "sum",
@@ -1920,8 +1920,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     //	$scope.CboFormasPagoDIAN = Datos;
     //});
 
-    // Cargar lista Formas de pago
-    //var listaLookupFormaPago = CargarListaLookup("api/FEListasApi/ObtenerLista?codigo_lista=2", "Documento_FormasPagoDIAN", "Formas de pago DIAN", "StrIdCodigo", "StrDescripcion", 10);
+    // Formas de pago
     var listaLookupFormaPago = CargarListaLookup("api/FEListasApi/ConsultarListaNew?codigo_lista=2", "Documento_FormasPagoDIAN", "Formas de pago DIAN", "CodigoItem", "DescripcionItem", 10);
     var listaDocumentoFormaPago = $("#Documento_FormasPagoDIAN").dxLookup({
         tabIndex: 21,
@@ -1936,12 +1935,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             txt_hgi_Documento_FormasPagoDIAN = e.value;
             var index = $("#Documento_FormasPagoDIAN").dxLookup("instance").option().tabIndex;
 
-            if (txt_hgi_Documento_FormasPagoDIAN == undefined || txt_hgi_Documento_FormasPagoDIAN == '') {
+            if (txt_hgi_Documento_FormasPagoDIAN === null || txt_hgi_Documento_FormasPagoDIAN === '') {
                 // Agregar validación
-                $("#Documento_FormasPagoDIAN").dxLookup({
-                    // ...
-                    validationMessagePosition: 'right'
-                }).dxValidator({
+                $("#Documento_FormasPagoDIAN").dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionDocumento,
                     validationRules: [{
                         type: "required",
@@ -2865,20 +2861,20 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			        },
 			    },
                  //Vr Impuesto2
-			    {
-			        caption: "Impuesto2",
-			        dataField: "IntVrImpuesto2",
-			        width: "10%",
-			        allowFiltering: false,
-			        allowSorting: false,
-			        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false,
-			        visible: configuracion_transaccion_documento.det_mostrar_vrimpuesto2,
-			        cssClass: "centrarTextoVerticalmente",
-			        cellTemplate: function (container, options) {
-			            var titulo = "title = '" + FormatoHgi.monto(options.data.IntVrImpuesto2) + "'";
-			            $('<span type="number" ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty" id="txtDocumento_Detalle_VrImpuesto2_' + consecutivoProducto + '">' + FormatoHgi.monto(options.data.IntVrImpuesto2, ptro_gen_valor_decimales_d) + '</span>').appendTo(container);
-			        },
-			    },
+			    //{
+			    //    caption: "Impuesto2",
+			    //    dataField: "IntVrImpuesto2",
+			    //    width: "10%",
+			    //    allowFiltering: false,
+			    //    allowSorting: false,
+			    //    disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false,
+			    //    visible: configuracion_transaccion_documento.det_mostrar_vrimpuesto2,
+			    //    cssClass: "centrarTextoVerticalmente",
+			    //    cellTemplate: function (container, options) {
+			    //        var titulo = "title = '" + FormatoHgi.monto(options.data.IntVrImpuesto2) + "'";
+			    //        $('<span type="number" ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty" id="txtDocumento_Detalle_VrImpuesto2_' + consecutivoProducto + '">' + FormatoHgi.monto(options.data.IntVrImpuesto2, ptro_gen_valor_decimales_d) + '</span>').appendTo(container);
+			    //    },
+			    //},
 
 			    //Sucursal
 			    {
@@ -5880,7 +5876,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $("#txtDocumento_Detalle_VrDes_" + index).dxNumberBox({ value: documento_detalle_pendiente[i].IntValorDescuento });
                 $("#txtDocumento_Detalle_VrIva_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntValorIva, ptro_gen_valor_decimales));
                 $("#txtDocumento_Detalle_VrImpuesto_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntVrImpuesto1, ptro_gen_valor_decimales));
-                $("#txtDocumento_Detalle_VrImpuesto2_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntVrImpuesto2, ptro_gen_valor_decimales));
+                //$("#txtDocumento_Detalle_VrImpuesto2_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntVrImpuesto2, ptro_gen_valor_decimales));
 
                 Detalle_Documento_actualizado(index);
                 break;
@@ -6042,7 +6038,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             Desbloquear_Documento_Cpto_Doc_Adicional();
         } else {
             Bloquear_Documento_Cpto_Doc_Adicional();
-            Set_Documento_Cpto_Doc_Adicional("");
+            Set_Documento_Cpto_Doc_Adicional(datos.defecto_doc_adicional);
         }
 
         //Formas de Pago
@@ -6057,7 +6053,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             setTimeout(function (e) { Desbloquear_Documento_FormasPagoDIAN(); }, 1000);
         } else {
             Bloquear_Documento_FormasPagoDIAN();
-            Set_Documento_FormasPagoDIAN("");
+            Set_Documento_FormasPagoDIAN(datos.defecto_forma_de_pago);
         }
 
         if (datos.concepto_adicional) {
@@ -8604,7 +8600,7 @@ function CrearNuevoDetalle(data) {
             d.IdSeguridad = "";
             d.IntValorDescuento = 0;
             d.IntVrImpuesto1 = 0;
-            d.IntVrImpuesto2 = 0;
+            //d.IntVrImpuesto2 = 0;
             d.IntPorDescuento = 0;
             d.CantidadMaxima = 0;
             d.StrSucursal = "0";
@@ -8897,7 +8893,7 @@ function Desbloquear_Documento_FormasPagoDIAN() {
     $("#Documento_FormasPagoDIAN").dxLookup({ disabled: false, visible: true });
 }
 function Bloquear_Documento_FormasPagoDIAN() {
-    $("#Documento_FormasPagoDIAN").dxLookup({ disabled: true, visible: false });
+    $("#Documento_FormasPagoDIAN").dxLookup({ disabled: true, visible: false }).dxValidator({ validationRules: [] });
 }
 function Actualiza_TabIndex_Documento_FormasPagoDIAN(index) {
     $("#Documento_FormasPagoDIAN").dxLookup({ tabIndex: index });
