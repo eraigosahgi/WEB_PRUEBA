@@ -222,6 +222,17 @@ namespace HGIDataMigraciones
 					ALTER TABLE TblParametrosContabilidadAdm
 					ADD StrImpuesto2 varchar(50) NULL default((N'*'));
 				END
+
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+				
+				UPDATE Tblopciones
+				SET Descripcion = 'Tarifas de Impuesto'
+				WHERE IdOpcion IN ('101491', '401491', '23101491')
+
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
 				";
 
 			return sql;

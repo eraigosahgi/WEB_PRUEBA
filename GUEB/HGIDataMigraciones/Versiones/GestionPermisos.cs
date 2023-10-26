@@ -152,7 +152,7 @@ namespace HGIDataMigraciones
 				script += ConstruirInsert(1, "10147", "Unidades", "AUnidades", "Ppal", -1, "Maestro de Unidades para Clasificación de Productos", "1014", 1, 1);
 				script += ConstruirInsert(1, "10148", "Entidades Financieras", "AEntidadesFin", "Ppal", 1, "Maestro de Entidades Financieras", "1014", 1, 1);
 				script += ConstruirInsert(1, "10149", "Bancos", "ABancos", "Ppal", 1, "Maestro de Bancos", "1014", 1, 1);
-				script += ConstruirInsert(1, "101491", "Tarifas de Impuesto1", "AImpuesto1", "Ppal", -1, "Tarifas de Impuesto1", "1014", 1, 1);
+				script += ConstruirInsert(1, "101491", "Tarifas de Impuesto", "AImpuesto1", "Ppal", -1, "Tarifas de Impuesto", "1014", 1, 1);
 				script += ConstruirInsert(1, "101492", "Transportadores", "ATransportadores", "Ppal", 3, "Transportadores", "1014", 1, 1);
 				script += ConstruirInsert(1, "101493", "Tarifas Cree", "ATarifasCree", "Ppal", 1, "Tarifas del Cree", "1014", 1, 1);
 
@@ -1041,7 +1041,7 @@ namespace HGIDataMigraciones
 				script += ConstruirInsert(4, "40144", "Conceptos Pago", "AConceptosPago", "Ppal", 3, "Maestro de Conceptos Pago", "4014", 1, 1);
 				script += ConstruirInsert(4, "40147", "Unidades", "AUnidades", "Ppal", 1, "Maestro de Unidades para Clasificación de Productos", "4014", 1, 1);
 				script += ConstruirInsert(4, "40149", "Bancos", "ABancos", "Ppal", 1, "Maestro de Bancos", "4014", 1, 1);
-				script += ConstruirInsert(4, "401491", "Tarifas de Impuesto1", "AImpuesto1", "Ppal", -1, "Tarifas de Impuesto1", "4014", 1, 1);
+				script += ConstruirInsert(4, "401491", "Tarifas de Impuesto", "AImpuesto1", "Ppal", -1, "Tarifas de Impuesto", "4014", 1, 1);
 				script += ConstruirInsert(4, "401493", "Tarifas Cree de Impuesto1", "ATarifasCree", "Ppal", 1, "Tarifas del Cree", "4014", 1, 1);
 				script += ConstruirInsert(4, "401494", "Denominaciones", "ADenominaciones", "Ppal", 1, "Denominaciones de moneda", "4014", 1, 1);
 
@@ -1638,7 +1638,7 @@ namespace HGIDataMigraciones
 				script += ConstruirInsert(23, "2310147", "Unidades", "AUnidades", "Ppal", -1, "Maestro de Unidades para Clasificación de Productos", "231014", 1, 1, "icon-new-tab2", "Unidades");
 				script += ConstruirInsert(23, "2310148", "Entidades Financieras", "AEntidadesFin", "Ppal", 1, "Maestro de Entidades Financieras", "231014", 1, 1, "icon-home2", "EntidadesFinancieras");
 				script += ConstruirInsert(23, "2310149", "Bancos", "ABancos", "Ppal", 1, "Maestro de Bancos", "231014", 1, 1, "icon-piggy-bank", "Bancos");
-				script += ConstruirInsert(23, "23101491", "Tarifas de Impuesto1", "AImpuesto1", "Ppal", -1, "Tarifas de Impuesto1", "231014", 1, 1, "icon-percent", "TarifasImpuesto1");
+				script += ConstruirInsert(23, "23101491", "Tarifas de Impuesto", "AImpuesto1", "Ppal", -1, "Tarifas de Impuesto", "231014", 1, 1, "icon-percent", "TarifasImpuesto1");
 				script += ConstruirInsert(23, "23101492", "Transportadores", "ATransportadores", "Ppal", 3, "Transportadores", "231014", 1, 1);
 				script += ConstruirInsert(23, "23101493", "Tarifas Cree", "ATarifasCree", "Ppal", -1, "Tarifas del Cree", "231014", 1, 1, "icon-percent", "TarifasCree");
 
