@@ -64,13 +64,12 @@ app.service('SrvLocalesApertura', function ($http, $location, $q) {
     }
 
     //Validar Periodo
-    this.ValidarPeriodo = function (datos) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/LocalesApertura/ValidarPeriodo?Fecha=' + datos).then(function (response) {
+    this.ValidarPeriodo = function (FechaN) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/LocalesApertura/ValidarPeriodo?FechaN=' + FechaN).then(function (response) {
             return response.data;
-        }, function (response) {
+        }, function (response) {       
             ErrorGeneral(response.data);
             return $q.reject(response.data);
         });
     }
-
 });

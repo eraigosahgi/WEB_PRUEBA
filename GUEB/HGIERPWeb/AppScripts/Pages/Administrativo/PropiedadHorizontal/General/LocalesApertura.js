@@ -127,14 +127,6 @@ app.controller('ConsultaLocalesAperturaController', function ConsultaLocalesAper
                 showInfo: true
             },
 
-            onEditorPreparing: function (e) {
-                //Se desactiva el campo StrIdUsuario si no es una nueva fila
-                if (e.parentType === 'dataRow' && e.dataField === 'Fecha') {
-                    if (!e.row.isNewRow)
-                        e.editorOptions.disabled = true;
-                }
-            },
-
             // Insertar
             onRowInserting: function (e) {
 
@@ -184,35 +176,35 @@ app.controller('ConsultaLocalesAperturaController', function ConsultaLocalesAper
             //Actualizar
             onRowUpdating: function (e) {
 
-                var ObjLocalesApertura = ({
-                    Local: txt_hgi_Horario_Local,
-                    Fecha: (e.newData.Fecha == undefined) ? e.oldData.Fecha : e.newData.Fecha,
-                    NoAbrio: (e.newData.NoAbrio == undefined) ? e.oldData.NoAbrio : e.newData.NoAbrio,
-                    NoCApertura: (e.newData.NoCApertura == undefined) ? e.oldData.NoCApertura : e.newData.NoCApertura,
-                    NoCCierre: (e.newData.NoCCierre == undefined) ? e.oldData.NoCCierre : e.newData.NoCCierre,
-                    HoraAp: (e.newData.HoraAp == undefined) ? e.oldData.HoraAp : e.newData.HoraAp,
-                    Funcionario: (e.newData.Funcionario == undefined) ? e.oldData.Funcionario : e.newData.Funcionario,
-                    Observaciones: (e.newData.Observaciones == undefined) ? e.oldData.Observaciones : e.newData.Observaciones,
-                    IdSeguridad: e.oldData.IdSeguridad
-                });
-
-                SrvLocalesApertura.Editar(ObjLocalesApertura).then(function (data) {
-                    var LocalesAperturaActualizado = [{
+                    var ObjLocalesApertura = ({
                         Local: txt_hgi_Horario_Local,
-                        Fecha: data.Fecha,
-                        NoAbrio: data.FechaNoAbrio,
-                        NoCApertura: data.NoCApertura,
-                        NoCCierre: data.NoCCierre,
-                        HoraAp: data.HoraAp,
-                        Funcionario: data.Funcionario,
-                        Observaciones: data.Observaciones,
-                        IdSeguridad: data.IdSeguridad
-                    }]
+                        Fecha: (e.newData.Fecha == undefined) ? e.oldData.Fecha : e.newData.Fecha,
+                        NoAbrio: (e.newData.NoAbrio == undefined) ? e.oldData.NoAbrio : e.newData.NoAbrio,
+                        NoCApertura: (e.newData.NoCApertura == undefined) ? e.oldData.NoCApertura : e.newData.NoCApertura,
+                        NoCCierre: (e.newData.NoCCierre == undefined) ? e.oldData.NoCCierre : e.newData.NoCCierre,
+                        HoraAp: (e.newData.HoraAp == undefined) ? e.oldData.HoraAp : e.newData.HoraAp,
+                        Funcionario: (e.newData.Funcionario == undefined) ? e.oldData.Funcionario : e.newData.Funcionario,
+                        Observaciones: (e.newData.Observaciones == undefined) ? e.oldData.Observaciones : e.newData.Observaciones,
+                        IdSeguridad: e.oldData.IdSeguridad
+                    });
 
-                    Maestro_LocalesApertura_Obtener(txt_hgi_Horario_Local)
-                    FocoRegistro(data.Datos.IdSeguridad);
-                    LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
-                }).catch(Maestro_LocalesApertura_Obtener(txt_hgi_Horario_Local));
+                    SrvLocalesApertura.Editar(ObjLocalesApertura).then(function (data) {
+                        var LocalesAperturaActualizado = [{
+                            Local: txt_hgi_Horario_Local,
+                            Fecha: data.Fecha,
+                            NoAbrio: data.FechaNoAbrio,
+                            NoCApertura: data.NoCApertura,
+                            NoCCierre: data.NoCCierre,
+                            HoraAp: data.HoraAp,
+                            Funcionario: data.Funcionario,
+                            Observaciones: data.Observaciones,
+                            IdSeguridad: data.IdSeguridad
+                        }]
+
+                        Maestro_LocalesApertura_Obtener(txt_hgi_Horario_Local)
+                        FocoRegistro(data.Datos.IdSeguridad);
+                        LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                    }).catch(Maestro_LocalesApertura_Obtener(txt_hgi_Horario_Local));          
             },
 
             //Eliminar
@@ -234,6 +226,30 @@ app.controller('ConsultaLocalesAperturaController', function ConsultaLocalesAper
                     }
                 })
             },
+
+            onEditorPreparing: function (e) {
+                if (e.dataField === "Fecha" && e.parentType === "dataRow") {
+
+                    //e.validationRules.unshift(
+                    //    {
+                    //        type: 'async',
+                    //        //reevaluate: true,
+                    //        //message: 'Fecha no pertenece al periodo',
+                    //        message: 'Fecha no permitida',
+                    //        validationCallback(params) {
+                    //            var date = new Date(params.value);
+                    //            return SrvLocalesApertura.ValidarPeriodo(date.toJSON())
+                    //        },
+                    //    })
+
+                    e.editorOptions.onValueChanged = function (args) {
+                        e.setValue(args.value);
+
+                        return SrvLocalesApertura.ValidarPeriodo(args.value.toJSON());
+                    }
+                }
+            },
+
             columns: [
                 {
                     caption: 'Fecha',
@@ -242,19 +258,26 @@ app.controller('ConsultaLocalesAperturaController', function ConsultaLocalesAper
                     dataType: "date",
                     sortOrder: 'desc',
                     validationRules: [
-                        { type: "required", message: 'Fecha requerida.', },
-                        {
-                            type: 'async',
-                            message: 'Fecha no pertenece al periodo',
-                            validationCallback(params) {
-                                var date = new Date(params.value);
-                                return SrvLocalesApertura.ValidarPeriodo(date.toJSON())
-                                //.then(function (res) {
-                                //    console.log(res)
-                                //})
-                            },
-                        }
-                    ],
+                        { type: "required", message: 'Fecha requerida.' }
+                    ]
+                    //editCellTemplate: LocalesApertura_Fecha
+                    //validationRules: [
+                    //    { type: "required", message: 'Fecha requerida.' },
+                    //    //{
+                    //    //    type: 'async',
+                    //    //    //reevaluate: true,
+                    //    //    //message: 'Fecha no pertenece al periodo',
+                    //    //    message: 'Fecha no permitida',
+                    //    //    validationCallback(params) {
+                    //    //        var date = new Date(params.value);
+                    //    //        return SrvLocalesApertura.ValidarPeriodo(date.toJSON());
+                    //    //        //.then(function (res) {
+                    //    //        //    console.log(res)
+                    //    //        //})
+
+                    //    //    },
+                    //    //},
+                    //],
                 },
                 {
                     caption: 'NoAbrio',
@@ -353,6 +376,63 @@ app.controller('ConsultaLocalesAperturaController', function ConsultaLocalesAper
         }
     }
 
+    //function LocalesApertura_Fecha(cellElement, cellInfo) {
+
+
+    //    return $("<div id='LocalesApertura_Fecha'>").dxDateBox({
+    //        type:"date",
+    //        displayFormat: "yyyy-MM-dd",
+    //        value: cellInfo.value,
+    //        onValueChanged: function (data) {
+    //            // Obtener valor campo
+    //            var Dato = cellInfo.setValue(data.value);
+
+    //            $("#LocalesApertura_Fecha").dxDateBox({}).dxValidator({
+    //                validationRules: [
+    //                    {
+    //                        type: "required",
+    //                        message: "Fecha es requerida"
+    //                    },
+    //                    {
+    //                        type: 'async',
+    //                        message: 'Fecha no permitida',
+    //                        validationCallback(params) {
+    //                            var date = new Date(params.value);
+    //                            return SrvLocalesApertura.ValidarPeriodo(date.toJSON());
+    //                        },
+    //                    },
+    //                ]
+    //            });
+
+    //            // Validar campo vacío
+    //            if (!Dato) {
+    //                $("#LocalesApertura_Fecha").dxDateBox({}).dxValidator({
+    //                    validationRules: [
+    //                        {
+    //                            type: "required",
+    //                            message: "Descripción requerido(a)"
+    //                        },
+    //                    ]
+    //                });
+    //            }
+    //        }
+    //    }).dxValidator({
+    //        validationRules: [
+    //            {
+    //                type: "required",
+    //                message: "Descripción requerido(a)"
+    //            },
+    //            {
+    //                type: 'async',
+    //                message: 'Fecha no permitida',
+    //                validationCallback(params) {
+    //                    var date = new Date(params.value);
+    //                    return SrvLocalesApertura.ValidarPeriodo(date.toJSON());
+    //                },
+    //            },
+    //        ]
+    //    });
+    //}
 
 });
 

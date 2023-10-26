@@ -179,6 +179,29 @@ namespace HGICtrlAdministrativo
             return datos;
         }
 
+        /// <summary>
+        /// Consulta si la fecha existe
+        /// </summary>
+        /// <param name="Fecha"></param>
+        /// <returns></returns>
+        public bool Consultar(DateTime Fecha)
+        {
+            if (Fecha == null)
+                throw new ApplicationException("No se encontrÃ³ Fecha.");
+
+            var datos = (from item in context.TblLocalesApertura
+                         where item.Fecha == Fecha
+                         select item).FirstOrDefault();
+            if(datos == null)
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+        }
+
 
         /// <summary>
         /// Consulta horarios por local

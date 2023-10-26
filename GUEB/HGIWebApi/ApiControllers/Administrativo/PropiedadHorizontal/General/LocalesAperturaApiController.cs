@@ -43,7 +43,13 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_LocalesApertura _ctrl = new Ctrl_LocalesApertura(auth);
-                
+
+                bool FechaExist = _ctrl.Consultar(Objeto.Fecha);
+
+                if (FechaExist)
+                {
+                    throw new ApplicationException("Esta Fecha ya existe");
+                }
 
                 //Guardamos registro
                 TblLocalesApertura tabla = _ctrl.Insertar(Objeto);
@@ -76,7 +82,7 @@ namespace HGIWebApi.ApiControllers
         #region Validar
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage ValidarPeriodo(DateTime Fecha)
+        public HttpResponseMessage ValidarPeriodo(DateTime FechaN)
         {
 
             try
@@ -85,7 +91,7 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_Calendario _calendario = new Ctrl_Calendario(auth);
                 var datos_calendario = _calendario.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
-                if (Fecha < datos_calendario.DatFechaInicial || Fecha > datos_calendario.DatFechaFinal)
+                if (FechaN < datos_calendario.DatFechaInicial || FechaN > datos_calendario.DatFechaFinal)
                 {
                     throw new ApplicationException("Fecha no pertenece al Periodo");
                 }
@@ -96,6 +102,15 @@ namespace HGIWebApi.ApiControllers
                 {
                     if (calendarioestado.IntCerrado == 1)
                         throw new ApplicationException("El periodo se encuentra cerrado");
+                }
+
+                Ctrl_LocalesApertura _ctrl = new Ctrl_LocalesApertura(auth);
+                bool FechaExist = _ctrl.Consultar(FechaN);
+
+                if (FechaExist)
+                {
+                    throw new ApplicationException("Esta Fecha ya existe");
+                    //return Request.CreateResponse(HttpStatusCode.Conflict, "fecha_existe");
                 }
 
                 //Respuesta correcta
@@ -127,7 +142,41 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_LocalesApertura _ctrl = new Ctrl_LocalesApertura(auth);
 
-                TblLocalesApertura tabla = _ctrl.Actualizar(Objeto);
+                var key = Objeto.IdSeguridad;
+                TblLocalesApertura registro = _ctrl.Consultar(key);
+
+                bool FechaExist = _ctrl.Consultar(Objeto.Fecha);
+
+                if (registro == null)
+                {
+                    throw new ApplicationException("No se encontro registro");
+                }
+
+                if (FechaExist && registro.Fecha != Objeto.Fecha)
+                {
+                    throw new ApplicationException("Esta Fecha ya existe");
+                }
+
+                Ctrl_Calendario _calendario = new Ctrl_Calendario(auth);
+                var datos_calendario = _calendario.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
+                if (Objeto.Fecha < datos_calendario.DatFechaInicial || Objeto.Fecha > datos_calendario.DatFechaFinal)
+                {
+                    throw new ApplicationException("Fecha no pertenece al Periodo");
+                }
+
+                Ctrl_CalendarioEstado _calendarioestado = new Ctrl_CalendarioEstado(auth);
+                TblCalendarioEstado calendarioestado = _calendarioestado.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Codigo);
+                if (calendarioestado != null)
+                {
+                    if (calendarioestado.IntCerrado == 1)
+                        throw new ApplicationException("El periodo se encuentra cerrado");
+                }
+
+                //Eliminamos
+                _ctrl.Eliminar(registro);
+
+                //Insertamos el nuevo objeto
+                TblLocalesApertura tabla = _ctrl.Insertar(Objeto);
 
                 var resultado = new
                 {
