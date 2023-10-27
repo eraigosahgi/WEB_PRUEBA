@@ -43,6 +43,7 @@ namespace HGICtrlAdministrativo.Productos
                 objeto.Producto = "0";
                 objeto.StrConcepto = "0";
                 objeto.TipoGrupo = "0";
+                objeto.StrProducto2 = "0";
                 objeto.IntDescuento = 0;
                 objeto.IntDescuentoMax = 0;
                 objeto.IntPrioridad = 0; 
