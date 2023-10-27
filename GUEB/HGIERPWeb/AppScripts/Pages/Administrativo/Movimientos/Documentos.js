@@ -161,7 +161,7 @@ var detalle_en_blanco = {
         "IdSeguridad": "",
         "IntValorDescuento": 0,
         "IntVrImpuesto1": 0,
-        //"IntVrImpuesto2": 0,
+        "IntVrImpuesto2": 0,
         "IntPorDescuento": 0,
         "CantidadMaxima": 0,
         "StrSucursal": "0",
@@ -685,11 +685,11 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 				    visible: false
 				},
-                //{
-                //    caption: "Impuesto2",
-                //    dataField: "IntVrImpuesto2",
-                //    visible: false
-                //},
+                {
+                    caption: "Impuesto2",
+                    dataField: "IntVrImpuesto2",
+                    visible: false
+                },
 				{
 				    caption: "Iva",
 				    dataField: "IntIva",
@@ -754,14 +754,14 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
 					    }
 					},
-                    //{
-                    //    column: "IntVrImpuesto2",
-                    //    summaryType: "sum",
-                    //    displayFormat: "{0}",
-                    //    customizeText: function (data) {
-                    //        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-                    //    }
-                    //},
+                    {
+                        column: "IntVrImpuesto2",
+                        summaryType: "sum",
+                        displayFormat: "{0}",
+                        customizeText: function (data) {
+                            return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+                        }
+                    },
 					{
 					    column: "IntIva",
 					    summaryType: "sum",
@@ -2861,20 +2861,20 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			        },
 			    },
                  //Vr Impuesto2
-			    //{
-			    //    caption: "Impuesto2",
-			    //    dataField: "IntVrImpuesto2",
-			    //    width: "10%",
-			    //    allowFiltering: false,
-			    //    allowSorting: false,
-			    //    disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false,
-			    //    visible: configuracion_transaccion_documento.det_mostrar_vrimpuesto2,
-			    //    cssClass: "centrarTextoVerticalmente",
-			    //    cellTemplate: function (container, options) {
-			    //        var titulo = "title = '" + FormatoHgi.monto(options.data.IntVrImpuesto2) + "'";
-			    //        $('<span type="number" ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty" id="txtDocumento_Detalle_VrImpuesto2_' + consecutivoProducto + '">' + FormatoHgi.monto(options.data.IntVrImpuesto2, ptro_gen_valor_decimales_d) + '</span>').appendTo(container);
-			    //    },
-			    //},
+			    {
+			        caption: "Impuesto2",
+			        dataField: "IntVrImpuesto2",
+			        width: "10%",
+			        allowFiltering: false,
+			        allowSorting: false,
+			        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false,
+			        visible: configuracion_transaccion_documento.det_mostrar_vrimpuesto2,
+			        cssClass: "centrarTextoVerticalmente",
+			        cellTemplate: function (container, options) {
+			            var titulo = "title = '" + FormatoHgi.monto(options.data.IntVrImpuesto2) + "'";
+			            $('<span type="number" ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty" id="txtDocumento_Detalle_VrImpuesto2_' + consecutivoProducto + '">' + FormatoHgi.monto(options.data.IntVrImpuesto2, ptro_gen_valor_decimales_d) + '</span>').appendTo(container);
+			        },
+			    },
 
 			    //Sucursal
 			    {
@@ -5876,7 +5876,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $("#txtDocumento_Detalle_VrDes_" + index).dxNumberBox({ value: documento_detalle_pendiente[i].IntValorDescuento });
                 $("#txtDocumento_Detalle_VrIva_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntValorIva, ptro_gen_valor_decimales));
                 $("#txtDocumento_Detalle_VrImpuesto_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntVrImpuesto1, ptro_gen_valor_decimales));
-                //$("#txtDocumento_Detalle_VrImpuesto2_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntVrImpuesto2, ptro_gen_valor_decimales));
+                $("#txtDocumento_Detalle_VrImpuesto2_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntVrImpuesto2, ptro_gen_valor_decimales));
 
                 Detalle_Documento_actualizado(index);
                 break;
@@ -8600,7 +8600,7 @@ function CrearNuevoDetalle(data) {
             d.IdSeguridad = "";
             d.IntValorDescuento = 0;
             d.IntVrImpuesto1 = 0;
-            //d.IntVrImpuesto2 = 0;
+            d.IntVrImpuesto2 = 0;
             d.IntPorDescuento = 0;
             d.CantidadMaxima = 0;
             d.StrSucursal = "0";

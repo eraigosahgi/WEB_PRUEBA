@@ -148,19 +148,18 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 					}
 				},
 				columns: [
-				{
-					caption: "Gestión",
-					width: "auto",
-					cellTemplate: function (container, options) {
+				    {
+					    caption: "Gestión",
+					    width: "auto",
+					    cellTemplate: function (container, options) {
 
-						Editar = Permisos_Usuario.Editar;
-						Eliminar = Permisos_Usuario.Eliminar;
+						    Editar = Permisos_Usuario.Editar;
+						    Eliminar = Permisos_Usuario.Eliminar;
 
-						Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-						Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+						    Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+						    Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-						$("<div>")
-							.append(
+						    $("<div>").append(
 								$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
 									elementAttr: { title: "Editar" },
 									onClick: function () {
@@ -170,106 +169,128 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 										$rootScope.editarProducto(data);
 									}
 								}).removeClass("dx-button dx-button-normal dx-widget")
-						)
-						.append(
+						    ).append(
 								$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
 									elementAttr: { title: "Eliminar" },
 									onClick: function () {
 										LoadSwalConfirm('error', 'Eliminar', '¿Desea eliminar el registro ' + options.data.StrIdProducto + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarProducto, options.data.StrIdProducto);
 									}
 								}).removeClass("dx-button dx-button-normal dx-widget")
-						)
-							.append($(""))
-							.appendTo(container);
-					}
-				},
-				{
-					caption: "Producto",
-					dataField: "StrIdProducto",
-					dataType: "string"
-				}, {
-					width: "30%",
-					caption: "Descripción",
-					dataField: "StrDescripcion",
-					dataType: "string"
-				}, {
-					caption: "Unidad",
-					dataField: "StrUnidad",
-					dataType: "string",
-					lookup: {
-						dataSource: DevExpress.data.AspNet.createStore({
-							key: 'StrIdUnidad',
-							loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Unidades/ObtenerLista?valida_permiso=false',
-							loadParams: { select: "['StrIdUnidad','StrDescripcion']" },
-							onBeforeSend: function (method, ajaxOptions) {
-								ajaxOptions.headers = {
-									'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
-								};
-							}
-						})
-                    , valueExpr: 'StrIdUnidad'
-                    , displayExpr: 'StrDescripcion'
-					}
-				}, {
-					caption: "Tarifa IVA",
-					dataField: "IntIva",
-					lookup: {
-						dataSource: DevExpress.data.AspNet.createStore({
-							key: 'IntIdIva',
-							loadUrl: sessionStorage.getItem("RutaServicios") + '/api/TarifasIva/ObtenerLista?valida_permiso=false',
-							loadParams: { select: "['IntIdIva','StrDescripcion']" },
-							onBeforeSend: function (method, ajaxOptions) {
-								ajaxOptions.headers = {
-									'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
-								};
-							}
-						})
-                    , valueExpr: 'IntIdIva'
-                    , displayExpr: 'StrDescripcion'
-					}
-				}, {
-					caption: "Tarifa RTE FTE",
-					dataField: "IntRetencion",
-					lookup: {
-						dataSource: DevExpress.data.AspNet.createStore({
-							key: 'IntIdRetencion',
-							loadUrl: sessionStorage.getItem("RutaServicios") + '/api/TarifasRetencion/ObtenerLista?valida_permiso=false',
-							loadParams: { select: "['IntIdRetencion','StrDescripcion']" },
-							onBeforeSend: function (method, ajaxOptions) {
-								ajaxOptions.headers = {
-									'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
-								};
-							}
-						})
-                    , valueExpr: 'IntIdRetencion'
-                    , displayExpr: 'StrDescripcion'
-					}
-				}, {
-					caption: "Tarifa Impuesto1",
-					dataField: "IntImpuesto1",
-					lookup: {
-						dataSource: DevExpress.data.AspNet.createStore({
-							key: 'IntIdCodigo',
-							loadUrl: sessionStorage.getItem("RutaServicios") + '/api/TarifasImpto1/ObtenerLista?valida_permiso=false',
-							loadParams: { select: "['IntIdCodigo','StrDescripcion']" },
-							onBeforeSend: function (method, ajaxOptions) {
-								ajaxOptions.headers = {
-									'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
-								};
-							}
-						})
-                    , valueExpr: 'IntIdCodigo'
-                    , displayExpr: 'StrDescripcion'
-					}
-				}, {
-					caption: "EAN",
-					dataField: "Strauxiliar",
-					dataType: "string"
-				}, {
-					caption: "Precio 1",
-					dataField: "IntPrecio1",
-				}]
-
+						    ).append($("")).appendTo(container);
+					    }
+				    },
+				    {
+					    caption: "Producto",
+					    dataField: "StrIdProducto",
+					    dataType: "string"
+				    },
+                    {
+					    width: "30%",
+					    caption: "Descripción",
+					    dataField: "StrDescripcion",
+					    dataType: "string"
+				    },
+                    {
+					    caption: "Unidad",
+					    dataField: "StrUnidad",
+					    dataType: "string",
+					    lookup: {
+						    dataSource: DevExpress.data.AspNet.createStore({
+							    key: 'StrIdUnidad',
+							    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Unidades/ObtenerLista?valida_permiso=false',
+							    loadParams: { select: "['StrIdUnidad','StrDescripcion']" },
+							    onBeforeSend: function (method, ajaxOptions) {
+								    ajaxOptions.headers = {
+									    'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+								    };
+							    }
+						    }),
+						    valueExpr: 'StrIdUnidad',
+                            displayExpr: 'StrDescripcion'
+					    }
+                    },
+                    {
+					    caption: "Tarifa IVA",
+					    dataField: "IntIva",
+					    lookup: {
+						    dataSource: DevExpress.data.AspNet.createStore({
+							    key: 'IntIdIva',
+							    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/TarifasIva/ObtenerLista?valida_permiso=false',
+							    loadParams: { select: "['IntIdIva','StrDescripcion']" },
+							    onBeforeSend: function (method, ajaxOptions) {
+								    ajaxOptions.headers = {
+									    'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+								    };
+							    }
+						    }),
+                            valueExpr: 'IntIdIva',
+                            displayExpr: 'StrDescripcion'
+					    }
+                    },
+                    {
+					    caption: "Tarifa RTE FTE",
+					    dataField: "IntRetencion",
+					    lookup: {
+						    dataSource: DevExpress.data.AspNet.createStore({
+							    key: 'IntIdRetencion',
+							    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/TarifasRetencion/ObtenerLista?valida_permiso=false',
+							    loadParams: { select: "['IntIdRetencion','StrDescripcion']" },
+							    onBeforeSend: function (method, ajaxOptions) {
+								    ajaxOptions.headers = {
+									    'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+								    };
+							    }
+						    }),
+                            valueExpr: 'IntIdRetencion',
+                            displayExpr: 'StrDescripcion'
+					    }
+				    },
+                    {
+					    caption: "Tarifa Impuesto1",
+					    dataField: "IntImpuesto1",
+					    lookup: {
+						    dataSource: DevExpress.data.AspNet.createStore({
+							    key: 'IntIdCodigo',
+							    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/TarifasImpto1/ObtenerLista?valida_permiso=false',
+							    loadParams: { select: "['IntIdCodigo','StrDescripcion']" },
+							    onBeforeSend: function (method, ajaxOptions) {
+								    ajaxOptions.headers = {
+									    'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+								    };
+							    }
+						    }),
+                            valueExpr: 'IntIdCodigo',
+						    displayExpr: 'StrDescripcion'
+					    }
+				    },
+                    {
+					    caption: "Tarifa Impuesto2",
+					    dataField: "IntImpuesto2",
+					    lookup: {
+						    dataSource: DevExpress.data.AspNet.createStore({
+							    key: 'IntIdCodigo',
+							    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/TarifasImpto1/ObtenerLista?valida_permiso=false',
+							    loadParams: { select: "['IntIdCodigo','StrDescripcion']" },
+							    onBeforeSend: function (method, ajaxOptions) {
+								    ajaxOptions.headers = {
+									    'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+								    };
+							    }
+						    }),
+                            valueExpr: 'IntIdCodigo',
+						    displayExpr: 'StrDescripcion'
+					    }
+				    },
+                    {
+					    caption: "EAN",
+					    dataField: "Strauxiliar",
+					    dataType: "string"
+				    },
+                    {
+					    caption: "Precio 1",
+					    dataField: "IntPrecio1",
+                    }
+				]
 			});
 		} else {
 			LoadSwalBasic('error', 'Notificación', " Acceso Denegado", 'btn btn-danger', 'Aceptar');
@@ -382,6 +403,7 @@ app.controller('GestionProductosController', function GestionProductosController
 					CargarMonedas(23101160);
 					CargarProveedor(23101161);
 					Actualiza_TabIndex_TarifaImpto1(23101162);
+					Actualiza_TabIndex_TarifaImpto2(23101162);
 					$("#txtMaestroProductos_EAN").dxTextBox({ tabIndex: 23101163 });
 					CargarProductoPrincipal(23101166);
 					$("#txtMaestroProductos_PrecioVenta").dxNumberBox({ tabIndex: 23101167 });
@@ -724,6 +746,22 @@ app.controller('GestionProductosController', function GestionProductosController
 	}).then(function (Datos) {
 		$scope.txtMaestroProductos_TarifasImpuesto1 = Datos;
 	});
+
+    //Tarifas Impuesto2
+    SrvListaGenerica.ObtenerFiltro({
+        Titulo: 'Tarifa impuesto2',
+        Nombre: 'TarifaImpto2',
+        urlapi: '/api/TarifasImpto1/ObtenerLista?valida_permiso=false',
+        ValidarVacio: true,
+        index: 23101155,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Grupo_Validacion: "ValidarGestionProductos",
+        Campo_Codigo: "IntIdCodigo",
+        Campo_Descripcion: "StrDescripcion",
+    }).then(function (Datos) {
+        $scope.txtMaestroProductos_TarifasImpuesto2 = Datos;
+    });
 
     // EAN
 	$("#txtMaestroProductos_EAN").dxTextBox({
@@ -1090,7 +1128,8 @@ app.controller('GestionProductosController', function GestionProductosController
 		Set_Unidad(data.StrUnidad);
 		Set_TarifaIva(data.IntIva);
 		Set_TarifasRteFte(data.IntRetencion);
-		Set_TarifaImpto1(data.IntImpuesto1)
+		Set_TarifaImpto1(data.IntImpuesto1);
+		Set_TarifaImpto2(data.IntImpuesto2);
 		$("#txtMaestroProductos_EAN").dxTextBox({ value: data.Strauxiliar });
 		$("#txtMaestroProductos_PrecioVenta").dxNumberBox({ value: data.IntPrecio1 });
 		$("#txtMaestroProductos_ImpConsumo").dxNumberBox({ value: data.IntImpConsumo });
@@ -1171,6 +1210,7 @@ app.controller('GestionProductosController', function GestionProductosController
 		Set_TarifaIva("");
 		Set_TarifasRteFte("");
 		Set_TarifaImpto1("");
+		Set_TarifaImpto2("");
 		$("#txtMaestroProductos_EAN").dxTextBox({ value: "" });
 		$("#txtMaestroProductos_PrecioVenta").dxNumberBox({ value: "" });
 		$("#txtMaestroProductos_ImpConsumo").dxNumberBox({ value: "" });
@@ -1259,6 +1299,7 @@ app.controller('GestionProductosController', function GestionProductosController
 				IntIva: data.IntIva,
 				IntRetencion: data.IntRetencion,
 				IntImpuesto1: data.IntImpuesto1,
+				IntImpuesto2: data.IntImpuesto2,
 				Strauxiliar: data.Strauxiliar,
 				StrLinea: data.StrLinea,
 				StrGrupo: data.StrGrupo,
@@ -1307,6 +1348,7 @@ app.controller('GestionProductosController', function GestionProductosController
 			IntIva: txt_hgi_TarifaIva,
 			IntRetencion: txt_hgi_TarifasRteFte,
 			IntImpuesto1: txt_hgi_TarifaImpto1,
+			IntImpuesto2: txt_hgi_TarifaImpto2,
 			Strauxiliar: $("#txtMaestroProductos_EAN").dxTextBox("instance").option().value,
 			StrLinea: txt_hgi_Linea,
 			StrGrupo: txt_hgi_Grupo,
@@ -1352,6 +1394,7 @@ app.controller('GestionProductosController', function GestionProductosController
 				IntIva: txt_hgi_TarifaIva,
 				IntRetencion: txt_hgi_TarifasRteFte,
 				IntImpuesto1: txt_hgi_TarifaImpto1,
+				IntImpuesto2: txt_hgi_TarifaImpto2,
 				Strauxiliar: $("#txtMaestroProductos_EAN").dxTextBox("instance").option().value,
 				StrLinea: txt_hgi_Linea,
 				StrGrupo: txt_hgi_Grupo,

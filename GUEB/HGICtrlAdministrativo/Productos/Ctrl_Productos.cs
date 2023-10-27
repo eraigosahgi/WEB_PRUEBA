@@ -2018,7 +2018,8 @@ namespace HGICtrlAdministrativo.Productos
 						nuevo_producto.IntVigente = 1;
 						nuevo_producto.IntHabilitarProd = 1;
 						nuevo_producto.IntImpuesto1 = (!string.IsNullOrWhiteSpace(parametros_empresa.TblImpuesto1Def) ? parametros_empresa.TblImpuesto1Def : "0");
-						nuevo_producto.IntRetencion = (!string.IsNullOrWhiteSpace(parametros_empresa.TblRetencionFteDef) ? parametros_empresa.TblRetencionFteDef : "0");
+						nuevo_producto.IntImpuesto2 = (!string.IsNullOrWhiteSpace(parametros_empresa.TblImpuesto1Def) ? parametros_empresa.TblImpuesto1Def : "0");
+                        nuevo_producto.IntRetencion = (!string.IsNullOrWhiteSpace(parametros_empresa.TblRetencionFteDef) ? parametros_empresa.TblRetencionFteDef : "0");
 
 						TblUnidades unidad_producto = ctrl_unidades.Consultar(item.CodigoUnidadPrincipal);
 						if (unidad_producto != null)
@@ -2363,8 +2364,9 @@ namespace HGICtrlAdministrativo.Productos
 				objeto_retorno.IntAIU = objeto.IntAIU;
 				objeto_retorno.IntImpConsumo = objeto.IntImpConsumo;
 				objeto_retorno.IntImpuesto1 = objeto.IntImpuesto1;
+				objeto_retorno.IntImpuesto2 = objeto.IntImpuesto2;
 
-				objeto_retorno = this.Edit(objeto_retorno);
+                objeto_retorno = this.Edit(objeto_retorno);
 
 				if (actualizar_presentacion == true)
 				{
