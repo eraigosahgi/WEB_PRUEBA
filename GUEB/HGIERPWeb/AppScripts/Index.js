@@ -41,15 +41,27 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
         document.getElementById('divImgLoading').src = '../../assets/img/Loading.gif';
     } else {
-        newPageTitle = 'HGI ERP Online';
+        newPageTitle = 'HGI ERP';
         document.title = newPageTitle;
         $scope.color_aplicativo = "#001689";
         $scope.AplicacionERPHappgi = newPageTitle;
         document.getElementById('estilos').href = 'https://cdn3.devexpress.com/jslib/21.2.3/css/dx.light.compact.css';
 
+        try {
+            document.getElementById('estilos2').href = '../../assets/css/components.min.hgi.css';
+            document.getElementById('estilos3').href = '../../assets/css/bootstrap.min.hgi.css';
+        } catch (e) {
+        }
+
         document.getElementById('cuerpo').src = '../../assets/img/LogoAplicacionERP.png';
 
         document.getElementById('divpanelmaster').style.background = '#001689';
+
+        try {
+            document.getElementById('lstMisServicios').style.display = 'none'
+        } catch (e) {
+
+        }
 
         document.getElementById('divImgLoading').src = '../../assets/img/LoadingERP.gif';
 

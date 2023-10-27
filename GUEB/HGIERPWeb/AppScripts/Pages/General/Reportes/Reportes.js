@@ -17,6 +17,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
     $("#ckkcontraerresultadosreportes").dxCheckBox({
         value: true,
+        visible: false,
         text: 'Contraer resultados agrupados',
         onValueChanged: function (data) {
             $('#dataGridReporte').dxDataGrid({
@@ -478,6 +479,8 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
 
     function consultadatos(datos, filtros_columnas) {
+
+        console.log("Si paso por aqui");
         gridDatos = $('#dataGridReporte').dxDataGrid({
             dataSource: datos,
             filterRow: {
@@ -486,7 +489,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
             },
             grouping: {
                 autoExpandAll: !$('#ckkcontraerresultadosreportes').dxCheckBox('instance').option('value')
-            },            
+            },
             onInitialized(e) {
                 e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
             },
@@ -532,17 +535,17 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 								}
 								, allowColumnResizing: true
 								, allowColumnReordering: true,
-            //scrolling: {
-            //	columnRenderingMode: "virtual",
-            //	//mode: "infinite",
-            //	preloadEnabled: true,
-            //	renderAsync: undefined,
-            //	rowRenderingMode: "virtual",
-            //	scrollByContent: true,
-            //	scrollByThumb: true,
-            //	showScrollbar: "always",
-            //	useNative: "auto"
-            //},
+            scrolling: {
+            	///columnRenderingMode: "virtual",
+            	//mode: "infinite",
+            	//preloadEnabled: true,
+            	//renderAsync: undefined,
+            	//rowRenderingMode: "virtual",
+            	scrollByContent: true,
+            	scrollByThumb: true,
+            	showScrollbar: "always",
+            	useNative: "auto"
+            },
             columnChooser: {
                 enabled: true,
                 mode: "select",
@@ -585,7 +588,20 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 				            });
 				        },
 				    }
-				})
+				},
+                {
+                    location: "after",
+                    widget: "dxCheckBox",
+                    options: {
+                        ///icon: 'exportpdf',
+                        text: 'Contraer resultados agrupados',
+                        visible: true,
+                        value: true,
+                        onValueChanged: function (data) {
+                            $("#ckkcontraerresultadosreportes").dxCheckBox({ value: data.value });
+                        },
+                    }
+                })
             },
 
             //*************************************

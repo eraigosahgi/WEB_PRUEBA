@@ -15,7 +15,7 @@
 	<link href="../../../../global_assets/css/icons/icomoon/styles.min.css" rel="stylesheet" type="text/css">
 	<link href="../../../../global_assets/css/icons/fontawesome/styles.min.css" rel="stylesheet" type="text/css">
 	<link href="../../../../global_assets/css/icons/material/styles.min.css" rel="stylesheet" type="text/css">
-	<link href="../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+	
 	<link href="../../assets/css/bootstrap_limitless.min.css" rel="stylesheet" type="text/css">
 	<link href="../../assets/css/layout.min.css" rel="stylesheet" type="text/css">
 	<link href="../../assets/css/components.min.css" rel="stylesheet" type="text/css">
@@ -23,6 +23,8 @@
     <!--<link href="../../assets/css/style_happgi.css" rel="stylesheet">
     <link href="../../assets/css/dx_happgi.css" rel="stylesheet">-->
 	<link id="estilos"  rel="stylesheet" />
+    <link id="estilos2"   href="../../assets/css/components.min.css" rel="stylesheet" type="text/css">
+    <link id="estilos3"   href="../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
 
 	<script src="../../../../global_assets/js/main/jquery.min.js"></script>
 	<script src="../../../../global_assets/js/main/bootstrap.bundle.min.js"></script>
@@ -511,7 +513,7 @@
 						<span style="margin-left:5%"><i class="icon-envelop" style="margin-right:5%"></i><span id="LblUsuarioMail"></span></span>
 						<div class="dropdown-divider"></div>
 						<a class="dropdown-item" data-ng-click="ListaTabsMenu('2310524','Cambio Periodo','CambioPeriodo',false)"><i class="icon-calendar2"></i>Cambiar Periodo</a>
-						<a class="dropdown-item" data-ng-click="ObtenerMisServicios(true);"><i class="icon-info22"></i>Mis Servicios</a>
+						<a id="lstMisServicios" class="dropdown-item" data-ng-click="ObtenerMisServicios(true);"><i class="icon-info22"></i>Mis Servicios</a>
 						<!--<a class="dropdown-item"><i class="icon-cog2"></i>Perfil</a>-->
 						<div class="dropdown-divider"></div>
 						<a class="dropdown-item" ng-click="CerrarSession();"><i class="icon-switch2"></i> Cerrar</a>

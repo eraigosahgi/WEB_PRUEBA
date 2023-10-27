@@ -104,6 +104,7 @@ namespace HGICtrlUtilidades
 
                 //Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
                 //url_licencia = clase_configuraciones.ObtenerUrl(url_plataforma, AmbientesUrl.HGInetLicencia, 1);
+                ///se sustituye por parametro en el web config ya que el mismo proyecto busca una url de licenciamiento siendo el mismo proyecto
 
                 url_licencia = Cl_InfoConfiguracionServer.ObtenerAppSettings("UrlPortalLicenciamiento");
 

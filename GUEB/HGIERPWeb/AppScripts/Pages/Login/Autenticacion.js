@@ -27,10 +27,12 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
 
 
     } else {
-        newPageTitle = 'HGI ERP Online';
+        newPageTitle = 'HGI ERP ';
         document.title = newPageTitle;
         $scope.color_aplicativo = "#001689";
         document.getElementById('estilos').href = 'https://cdn3.devexpress.com/jslib/21.2.3/css/dx.light.css';
+        document.getElementById('estilos2').href = '../../../assets/css/components.min.hgi.css';
+        document.getElementById('estilos3').href = '../../../assets/css/bootstrap.min.hgi.css';
 
         document.getElementById('cuerpologin').background = '../../../assets/img/FondoLoginERP.jpg';
 
@@ -40,8 +42,6 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
 
     }
     //
-
-
 
     $("#summary").dxValidationSummary({});
 
