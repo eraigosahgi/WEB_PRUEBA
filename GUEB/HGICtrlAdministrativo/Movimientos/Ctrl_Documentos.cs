@@ -484,7 +484,7 @@ namespace HGICtrlAdministrativo.Movimientos
 						documento.IntSubtotal = documento.IntValor - documento.IntDDescuento;
 
 					documento.IntIva = decimal.Round(detalles.Sum(v => v.IntValorIva), decimales_totales, MidpointRounding.AwayFromZero);
-					documento.IntVrImpuesto1 = decimal.Round(detalles.Sum(v => v.IntVrImpuesto1), decimales_totales, MidpointRounding.AwayFromZero);
+					documento.IntVrImpuesto1 = decimal.Round(detalles.Sum(v => v.IntVrImpuesto1), decimales_totales, MidpointRounding.AwayFromZero) + decimal.Round(detalles.Sum(v => v.IntVrImpuesto2), decimales_totales, MidpointRounding.AwayFromZero);
 					documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1;
 					documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
 				}

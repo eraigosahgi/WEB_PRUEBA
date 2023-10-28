@@ -11,6 +11,7 @@ using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Terceros;
 using HGIData.Modelo;
 using HGICtrlUtilidades;
+using HGICtrlGeneral.ImpuestosUnidades;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -602,6 +603,22 @@ namespace HGICtrlAdministrativo.Movimientos
                             objeto.IntVrImpuesto1 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblImpuesto1.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
                         else if (producto.IntImpConsumo > 0)
                             objeto.IntVrImpuesto1 = decimal.Round((objeto.IntCantidad * producto.IntImpConsumo), decimales_detalle, MidpointRounding.AwayFromZero);
+                    }
+                    #endregion
+
+                    #region Calcula Impuesto2 ultraprocesados  
+                    if (transaccion.IntManImpuesto2 == 1)
+                    {
+                        Ctrl_TarifasImpto1 _ctrtarfias = new Ctrl_TarifasImpto1(autenticacion);
+                        TblImpuesto1 impuesto = _ctrtarfias.Consultar(producto.IntImpuesto2);
+                        if (impuesto != null)
+                        {
+                            if (impuesto.intValor.Value > 0)
+                                objeto.IntVrImpuesto2 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * impuesto.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
+                            //else if (producto.IntImpConsumo > 0)
+                            //    objeto.IntVrImpuesto1 = decimal.Round((objeto.IntCantidad * producto.IntImpConsumo), decimales_detalle, MidpointRounding.AwayFromZero);
+                        }
+
                     }
                     #endregion
 
