@@ -233,6 +233,28 @@ namespace HGIDataMigraciones
 
 				/*Se Inahiblitan todos los trigger de la tabla*/
 				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
+
+
+				/*Se Actualiza Query*/
+				ALTER View QryDocumentosDetalle
+				As
+				SELECT TblDetalleDocumentos.IntEmpresa
+				,TblDetalleDocumentos.IntTransaccion
+				,TblDetalleDocumentos.IntDocumento
+				,TblDocumentos.IntAno
+				,TblDocumentos.IntPeriodo
+				,TblDocumentos.DatFecha
+				,Sum(TblDetalleDocumentos.IntValorCosto) AS IntCosto 
+				,Sum(TblDetalleDocumentos.IntValorTotal - TblDetalleDocumentos.IntValorDescuento) AS IntSubTotal 
+				,Sum(TblDetalleDocumentos.IntVrImpuesto2) AS IntVrImpuesto2 
+				FROM TblDetalleDocumentos
+				INNER JOIN TblDocumentos ON TblDetalleDocumentos.IntEmpresa = TblDocumentos.IntEmpresa  AND TblDetalleDocumentos.IntTransaccion = TblDocumentos.IntTransaccion  And TblDetalleDocumentos.IntDocumento = TblDocumentos.IntDocumento 
+				GROUP BY TblDetalleDocumentos.IntEmpresa
+				,TblDetalleDocumentos.IntTransaccion
+				,TblDetalleDocumentos.IntDocumento
+				,TblDocumentos.IntAno
+				,TblDocumentos.IntPeriodo
+				,TblDocumentos.DatFecha
 				";
 
 			return sql;
