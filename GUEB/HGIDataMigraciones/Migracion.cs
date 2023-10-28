@@ -212,6 +212,7 @@ namespace HGIDataMigraciones
 				if (!string.IsNullOrEmpty(sql))
 				{
 					EjcutarMigracion(empresa_identificacion, sql, "20234100", conexion_sql, Version);
+					GestionVistas.QryDocumentosDetalle(auth);
 				}
 			}
 

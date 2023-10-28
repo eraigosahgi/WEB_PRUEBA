@@ -18,7 +18,7 @@ namespace HGIDataMigraciones
 			string sql = @"
 				/**************************************** VERSIÓN 2023.4 ****************************************/
 
-								/********** CASO 710404 - Nuevos Campos **********/
+				/********** CASO 710404 - Nuevos Campos **********/
 				IF not exists
 				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
 				WHERE COLUMN_NAME = 'IntGestionPagos' AND TABLE_NAME = 'TblTransacciones')
@@ -256,34 +256,6 @@ namespace HGIDataMigraciones
 
 				/*Se Inahiblitan todos los trigger de la tabla*/
 				ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-
-
-				/*Se actualiza vista QryDocumentosDetalle*/
-				SET QUOTED_IDENTIFIER ON
-				GO
-
-				ALTER VIEW QryDocumentosDetalle
-					AS
-					(
-					SELECT TblDetalleDocumentos.IntEmpresa
-					,TblDetalleDocumentos.IntTransaccion
-					,TblDetalleDocumentos.IntDocumento
-					,TblDocumentos.IntAno
-					,TblDocumentos.IntPeriodo
-					,TblDocumentos.DatFecha
-					,Sum(TblDetalleDocumentos.IntValorCosto) AS IntCosto 
-					,Sum(TblDetalleDocumentos.IntValorTotal - TblDetalleDocumentos.IntValorDescuento) AS IntSubTotal 
-					,Sum(TblDetalleDocumentos.IntVrImpuesto2) AS IntVrImpuesto2 
-					FROM TblDetalleDocumentos
-					INNER JOIN TblDocumentos ON TblDetalleDocumentos.IntEmpresa = TblDocumentos.IntEmpresa  AND TblDetalleDocumentos.IntTransaccion = TblDocumentos.IntTransaccion  And TblDetalleDocumentos.IntDocumento = TblDocumentos.IntDocumento 
-					GROUP BY TblDetalleDocumentos.IntEmpresa
-					,TblDetalleDocumentos.IntTransaccion
-					,TblDetalleDocumentos.IntDocumento
-					,TblDocumentos.IntAno
-					,TblDocumentos.IntPeriodo
-					,TblDocumentos.DatFecha
-					)
-				GO
 				";
 
 			return sql;
