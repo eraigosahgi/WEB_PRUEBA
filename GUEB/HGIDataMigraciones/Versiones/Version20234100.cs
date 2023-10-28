@@ -261,8 +261,10 @@ namespace HGIDataMigraciones
 				/*Se actualiza vista QryDocumentosDetalle*/
 				SET QUOTED_IDENTIFIER ON
 				GO
-					ALTER View [dbo].[QryDocumentosDetalle]
-					As
+
+				ALTER VIEW QryDocumentosDetalle
+					AS
+					(
 					SELECT TblDetalleDocumentos.IntEmpresa
 					,TblDetalleDocumentos.IntTransaccion
 					,TblDetalleDocumentos.IntDocumento
@@ -280,7 +282,7 @@ namespace HGIDataMigraciones
 					,TblDocumentos.IntAno
 					,TblDocumentos.IntPeriodo
 					,TblDocumentos.DatFecha
-
+					)
 				GO
 				";
 
