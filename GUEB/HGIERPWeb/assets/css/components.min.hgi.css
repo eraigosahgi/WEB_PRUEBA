@@ -8412,7 +8412,7 @@ body.swal2-toast-column .swal2-toast {
 
         .swal2-popup.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line] {
             height: .125rem;
-            width: .75rem;            
+            width: .75rem;
             background-color: #337ab7;
             display: block;
             top: .8125rem;
@@ -17353,4 +17353,9 @@ a.fc-more:hover {
     background-color: #fafafa;
     border-radius: .1875rem;
     box-shadow: 0 0 0 0 #2196f3;
+}
+
+.btn-block {
+    display: inline-block;
+    width: 100%;
 }
