@@ -28,7 +28,7 @@ namespace HGIWebApi.ApiControllers
 
 		//VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
 		//En caso de no existir crearlo con el nombre del controlador
-        private string CodigoOpcion = CodigosPermisos.Productos;
+        private string CodigoOpcion = CodigosPermisos.NovedadesPH;
 
 
         #region Insertar
@@ -42,7 +42,8 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_NovedadesDocumentos _ctrl = new Ctrl_NovedadesDocumentos(auth);
-                
+
+                Objeto.StrVinculado = "0";
 
                 //Guardamos registro
                 TblNovedadesDocumentos tabla = _ctrl.Insertar(Objeto);
@@ -226,8 +227,48 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-		#endregion
-		
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultaNovedadesDocumentos(int origen)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_NovedadesDocumentos _ctrl = new Ctrl_NovedadesDocumentos(auth);
+
+                List<TblNovedadesDocumentos> datos = _ctrl.ConsultaNovedadesDocumentos(origen);
+
+                object resultado;
+                //Resultado de validación con permisos
+                resultado = new
+                {
+
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    Datos = Convertir(datos)
+                };
+            
+
+            //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+        }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+
         //Convertir
         #region Convertir
 

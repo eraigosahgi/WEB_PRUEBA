@@ -3,12 +3,17 @@
         <div class="card" ng-app="app" ng-controller="ConsultaNovedadesDocumentosController">
 
             <div class="card-body" id="PnlGridNovedadesDocumentos">
+                <div class="row">
+                    <div class="col-md-4" style="margin-top:5px ;text-align:right">
+                       <label>Novedades:</label> 
+                    </div>
+                    <div class="col-md-4">
+                        <div id="txtNovedadesDocumentos_Novedades"></div>
+                    </div>
+                    <div class="col-md-4"></div>
+                </div>
+                
                 <div id="gridNovedadesDocumentos"></div>
-            </div>
-
-            <div id="PnlGestionNovedadesDocumentos" style="display:none">
-                //CAMBIAR LA RUTA DONDE SE ENCUENTRE(maestroGestion.hmtl)
-                <div data-ng-include="'/Views/Pages/Administrativo/Productos/NovedadesDocumentosGestion.html'"></div>
             </div>
         </div>
     </div>

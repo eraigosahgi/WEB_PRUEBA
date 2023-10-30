@@ -200,8 +200,23 @@ objeto_retorno.IntIva = objeto.IntIva;
             return datos;
         }
 
-		#endregion		
-	
-	}
+        /// <summary>
+        /// Consulta horarios por local
+        /// </summary>
+        /// <param name="origen"></param>
+        /// <returns>datos</returns>
+        public List<TblNovedadesDocumentos> ConsultaNovedadesDocumentos(int origen)
+        {
+            var datos = (from item in context.TblNovedadesDocumentos
+                         where item.IntOrigen.Equals(origen)
+                         select item).ToList();
+
+            return datos;
+        }
+
+
+        #endregion
+
+    }
 }
 

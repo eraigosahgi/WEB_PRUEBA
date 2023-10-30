@@ -23,6 +23,16 @@ app.service('SrvNovedadesDocumentos', function ($http, $location, $q) {
         });
     }
 
+    //Obtener por novedad
+    this.ObtenerNovedadesDocumentos = function (origen) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + 'api/NovedadesDocumentos/ConsultaNovedadesDocumentos?origen=' + origen).then(function  (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     //Insertar
     this.Guardar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/NovedadesDocumentos/Insertar/', data: datos, method: 'Post' }).then(function (response) {
