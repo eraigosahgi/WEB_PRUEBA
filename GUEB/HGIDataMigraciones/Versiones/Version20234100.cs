@@ -193,20 +193,8 @@ namespace HGIDataMigraciones
 				WHERE COLUMN_NAME = 'IntImpuesto2' AND TABLE_NAME = 'TblProductos')
 				BEGIN
 					ALTER TABLE TblProductos
-					ADD IntImpuesto2 Varchar(50) NULL default('0');
+					ADD IntImpuesto2 Varchar(50) NOT NULL default('0');
 				END
-
-				
-				/*Se Inahiblitan todos los trigger de la tabla*/
-				ALTER TABLE TblProductos DISABLE TRIGGER ALL;
-
-				/*Se actualiza valor de columna IntImpuesto2*/
-				UPDATE TblProductos
-				SET IntImpuesto2 = '0'
-				WHERE IntImpuesto2 Is NULL;
-
-				/*Se habilitan todos los trigger de la tabla*/
-				ALTER TABLE TblProductos ENABLE TRIGGER ALL;
 
 
 				IF not exists
@@ -232,19 +220,8 @@ namespace HGIDataMigraciones
 				WHERE COLUMN_NAME = 'StrImpuesto2' AND TABLE_NAME = 'TblParametrosContabilidadAdm')
 				BEGIN
 					ALTER TABLE TblParametrosContabilidadAdm
-					ADD StrImpuesto2 varchar(50) NULL default((N'*'));
+					ADD StrImpuesto2 varchar(50) NOT NULL default((N'*'));
 				END
-
-				/*Se Inahiblitan todos los trigger de la tabla*/
-				ALTER TABLE TblParametrosContabilidadAdm DISABLE TRIGGER ALL;
-
-				/*Se actualiza valor de columna StrImpuesto2*/
-				UPDATE TblParametrosContabilidadAdm
-				SET StrImpuesto2 = '*'
-				WHERE StrImpuesto2 Is NULL;
-
-				/*Se habilitan todos los trigger de la tabla*/
-				ALTER TABLE TblParametrosContabilidadAdm ENABLE TRIGGER ALL;
 
 
 				/*Se Inahiblitan todos los trigger de la tabla*/
