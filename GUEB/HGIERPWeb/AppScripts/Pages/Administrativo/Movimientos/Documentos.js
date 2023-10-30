@@ -4135,9 +4135,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 ValidaTopeUVT(data.IntSubtotal);
             } catch (e) { }
         });
-
     }
-
 
     function llenarSoloTotales(data) {
         $("#txtDocumento_Observaciones").dxTextArea({ value: data.StrObservaciones });
@@ -4281,8 +4279,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
         ValidaTopeUVT(data.IntSubtotal);
     }
-
-
 
     //LLenar Encabezado = Cargar documento
     function LlenarEncabezado_Documento(data) {
@@ -5429,6 +5425,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
     //Limpia el formulario 
     LimpiarDocumento = function () {
+        // Mostrar pestaña Ubicación
+        $("#tabs_documento_Ubicacion").show();
+
+        // Cambiar a la pestaña General
+        ActivarTabGeneral();
 
         // Ocultar botones
         $("#BtnGuardarDocumento").dxButton({ disabled: false });
@@ -5886,10 +5887,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
     //Configura el documento habilitando y deshabilitando campos según la transacción
     function ConfiguraDocumentoTransaccion(datos) {
+        let ocultar_tab_ubicacion = true;
 
         $("#lbldocumento_existencia").text("");
         if (datos.existencia) {
-
             $("#lbldocumento_existencia").attr('style', 'display:block');
             $("#lbldocumento_existencia").text("Existencia");
         } else {
@@ -5971,23 +5972,32 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
         mostrar_documento_descuento(!datos.descuento);
 
-        //Ubicación
+        /// Pestaña Ubicación
+        // Sucursal
         if (datos.encabezado_maneja_sucursal) {
             Desbloquear_Documento_Sucursal();
+            // Habilita pestaña
+            ocultar_tab_ubicacion = false;
         } else {
             Bloquear_Documento_Sucursal();
             Set_Documento_Sucursal(datos.defecto_sucursales);
         }
 
+        // Centro de costo
         if (datos.encabezado_maneja_ccosto) {
             Desbloquear_Documento_Ccosto();
+            // Habilita pestaña
+            ocultar_tab_ubicacion = false;
         } else {
             Bloquear_Documento_Ccosto();
             Set_Documento_Ccosto(datos.defecto_centro_costo);
         }
 
+        // Subcentro de costo
         if (datos.encabezado_maneja_Subccosto) {
             Desbloquear_Documento_SubCcosto();
+            // Habilita pestaña
+            ocultar_tab_ubicacion = false;
         } else {
             Bloquear_Documento_SubCcosto();
             Set_Documento_SubCcosto(datos.defecto_sub_centro_costo);
@@ -5996,12 +6006,17 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         //Moneda
         if (datos.maneja_moneda) {
             Desbloquear_Documento_Moneda();
+            // Habilita pestaña
+            ocultar_tab_ubicacion = false;
         } else {
             Bloquear_Documento_Moneda();
         }
+
         //Notas DIAN
         if (datos.notas_dian) {
             Desbloquear_Documento_NotasDIAN();
+            // Habilita pestaña
+            ocultar_tab_ubicacion = false;
             SrvConceptosNotasDIAN.Obtener(datos.tipo_documento).then(function (data) {
                 Actualiza_Maestro_Documento_NotasDIAN(data);
             });
@@ -6036,6 +6051,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
             // Habilitar campo
             Desbloquear_Documento_Cpto_Doc_Adicional();
+
+            // Habilita pestaña
+            ocultar_tab_ubicacion = false;
         } else {
             Bloquear_Documento_Cpto_Doc_Adicional();
             Set_Documento_Cpto_Doc_Adicional(datos.defecto_doc_adicional);
@@ -6054,12 +6072,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         } else {
             Bloquear_Documento_FormasPagoDIAN();
             Set_Documento_FormasPagoDIAN(datos.defecto_forma_de_pago);
-        }
-
-        if (datos.concepto_adicional) {
-            Desbloquear_Documento_Cpto_Doc_Adicional();
-        } else {
-            Bloquear_Documento_Cpto_Doc_Adicional();
         }
 
         if (configuracion_transaccion_documento.encabezado_maneja_Vendedor) {
@@ -6090,17 +6102,24 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             Set_Documento_Pedido("0");
         }
 
+        // Fechas
         mostrar_documento_fecha1(!datos.fechas_adicional);
-
         mostrar_documento_fecha2(!datos.fechas_adicional);
-
         mostrar_documento_fecha3(!datos.fechas_adicional);
-
         mostrar_documento_fecha4(!datos.fechas_adicional);
 
-        //Referencia 1 Encabezado
+        if (datos.fechas_adicional) {
+            // Habilita pestaña
+            ocultar_tab_ubicacion = false;
+        }
+
+        //Documento Referencia 1
         mostrar_documento_referencia1(!datos.encabezado_referencia1_maneja);
         $("#txtDocumento_Referencia1").dxTextBox({ label: datos.encabezado_referencia1_texto });
+        if (datos.encabezado_referencia1_maneja) {
+            // Habilita pestaña
+            ocultar_tab_ubicacion = false;
+        }
 
         if (datos.encabezado_referencia1_alfa == false) {
 
@@ -6122,6 +6141,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             $("#BtnAjuste").dxButton({ disabled: false, visible: true });
         }
 
+        // Ocultar pestaña Ubicación si la transacción no maneja ninguno de esos campos
+        if (ocultar_tab_ubicacion) {
+            // Ocultar pestaña
+            $("#tabs_documento_Ubicacion").hide();
+
+            ActivarTabGeneral();
+        }
     }
 
     //Función para validar cual es el siguiente campo
