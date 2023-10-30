@@ -159,6 +159,7 @@
     <Compile Include="PropiedadHorizonal\General\Ctrl_FacturaSerie.cs" />
     <Compile Include="PropiedadHorizonal\General\Ctrl_Locales.cs" />
     <Compile Include="PropiedadHorizonal\General\Ctrl_LocalesApertura.cs" />
+    <Compile Include="PropiedadHorizonal\General\Ctrl_LocalesPropietarios.cs" />
     <Compile Include="PropiedadHorizonal\General\Ctrl_NovedadesDocumentos.cs" />
   </ItemGroup>
   <ItemGroup>

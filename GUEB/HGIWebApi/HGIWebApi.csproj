@@ -394,6 +394,7 @@
     <Compile Include="ApiControllers\Administrativo\PropiedadHorizontal\General\FacturaSerieApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\PropiedadHorizontal\General\LocalesAperturaApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\PropiedadHorizontal\General\LocalesApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\PropiedadHorizontal\General\LocalesPropietariosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\PropiedadHorizontal\General\NovedadesDocumentosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\CalendarioAdminApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\CorreosApiController.cs" />

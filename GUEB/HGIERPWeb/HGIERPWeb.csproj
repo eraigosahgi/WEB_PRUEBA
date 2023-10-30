@@ -336,6 +336,7 @@
     <Content Include="AppScripts\Services\Administrativo\PropiedadHorizontal\Generales\SrvFacturaSerie.js" />
     <Content Include="AppScripts\Services\Administrativo\PropiedadHorizontal\Generales\SrvLocales.js" />
     <Content Include="AppScripts\Services\Administrativo\PropiedadHorizontal\Generales\SrvLocalesApertura.js" />
+    <Content Include="AppScripts\Services\Administrativo\PropiedadHorizontal\Generales\SrvLocalesPropietarios.js" />
     <Content Include="AppScripts\Services\Administrativo\PropiedadHorizontal\Generales\SrvNovedadesDocumentos.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvCorreos.js" />
     <Content Include="AppScripts\Services\Configuracion\SrvParametrosGenerales.js" />
