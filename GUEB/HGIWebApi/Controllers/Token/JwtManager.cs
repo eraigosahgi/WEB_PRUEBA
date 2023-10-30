@@ -274,7 +274,8 @@ namespace WebApi.Jwt
                         item.Notificacion,
                         AplicacionIcono = (item.AplicacionCodigo.Equals(CodigosAplicativo.Happgi.GetHashCode().ToString())) ? "icon-cogs"
                         : (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiContable.GetHashCode().ToString())) ? "icon-stats-growth"
-                        : (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiNomina.GetHashCode().ToString())) ? "icon-coins" : "",
+                        : (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiNomina.GetHashCode().ToString())) ? "icon-coins"
+                        : (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiPos.GetHashCode().ToString())) ? "icon-coins" : "",
                     }));
 
                     respuesta_token.ListadoModulos = json_modulos;
@@ -748,6 +749,8 @@ namespace WebApi.Jwt
 
                 // obtiene el parámetro de configuración para consultar la URL de Plataforma
                 string ruta_plataforma_servicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+
+
 
                 // obtiene el parámetro de configuración para almacenar los archivos físicos
                 string ruta_fisica = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaPlataforma");

@@ -612,4 +612,7 @@
   <data name="VotacionesPH" xml:space="preserve">
     <value>2310823</value>
   </data>
+  <data name="PosLineas" xml:space="preserve">
+    <value>2640111</value>
+  </data>
 </root>

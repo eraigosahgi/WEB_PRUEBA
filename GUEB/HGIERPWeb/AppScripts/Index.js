@@ -34,7 +34,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
         $scope.color_aplicativo = "#ff5100";
         $scope.AplicacionERPHappgi = newPageTitle;
         document.getElementById('estilos').href = 'https://cdn3.devexpress.com/jslib/22.2.4/css/dx.carmine.compact.css';
-       
+
         document.getElementById('cuerpo').src = '../../assets/img/LogoAplicacion.png';
 
         document.getElementById('divpanelmaster').style.background = '#ff5100';
@@ -65,7 +65,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
         document.getElementById('divImgLoading').src = '../../assets/img/LoadingERP.gif';
 
-        document.getElementById('ImgLogoApp').src = '../../../assets/img/LogoAplicacionERP.png';       
+        document.getElementById('ImgLogoApp').src = '../../../assets/img/LogoAplicacionERP.png';
     }
 
 
@@ -93,7 +93,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 generar_analytics("CambioTabs", info_pagina.tituloPagina);
             }
 
-            
+
 
         },
     }).dxTabPanel('instance');
@@ -137,6 +137,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "25":
                 //Nómina
                 lista_tabs = sessionStorage.getItem("TabsNom");
+                break;
+            case "26":
+                //POS
+                lista_tabs = sessionStorage.getItem("TabsPos");
                 break;
         }
 
@@ -209,6 +213,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                     //Nómina
                     sessionStorage.removeItem("TabsNom"), agrega_item = true;
                     break;
+                case "26":
+                    //Pos
+                    sessionStorage.removeItem("TabsPos"), agrega_item = true;
+                    break;
             }
 
         } else {
@@ -227,6 +235,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 case "25":
                     //Nómina
                     sessionStorage.setItem("TabsNom", JSON.stringify(lista_tabs));
+                    break;
+                case "26":
+                    //Pos
+                    sessionStorage.setItem("TabsPos", JSON.stringify(lista_tabs));
                     break;
             }
         }
@@ -262,6 +274,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "25":
                 //Nómina
                 lista_tabs = sessionStorage.getItem("TabsNom");
+                break;
+            case "26":
+                //POS
+                lista_tabs = sessionStorage.getItem("TabsPos");
                 break;
         }
 
@@ -623,10 +639,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "PlanillaUnica":
                 PageInfo = { templateUrl: "../Pages/Nomina/Utilitarios/PlanillaUnica.html", tituloPagina: "Planílla Única", rutaPagina: "PlanillaUnica" };
                 break;
-                case "DispersionFondos":
+            case "DispersionFondos":
                 PageInfo = { templateUrl: "../Pages/Nomina/Utilitarios/DispersionFondos.html", tituloPagina: "Dispersión de Fondos", rutaPagina: "DispersionFondos" };
                 break;
-                
+
                 /* HERRAMIENTAS */
                 //ADMINISTRACIÓN
             case "NominaE":
@@ -657,7 +673,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "ReportesConsulta":
                 PageInfo = { templateUrl: "../Pages/General/Reportes/ReportesConsulta.html", tituloPagina: "Maestro de Reportes", rutaPagina: "Reportes" };
                 break;
-                
+
                 //PROPIEDAD HORIZONTAL
             case "InmueblesPH":
                 PageInfo = { templateUrl: "../Pages/Administrativo/PropiedadHorizontal/Generales/LocalesConsulta.html", tituloPagina: "Inmuebles", rutaPagina: "Locales" };
@@ -1530,9 +1546,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                                     // Abrir ventana de confirmación recarga
                                     abrirModalConfirmacionRecarga(paqueteDocumentosRecargar, fechaVencimientoContrato);
                                 }
-                            });                        
+                            });
                         }
- 
+
                         sessionStorage.setItem("PlanActual", JSON.stringify(datos_plan_actual));
                         FormularioCambioPlan(2);
                     }
@@ -1557,7 +1573,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             url: '/api/planes/consultar',
             dataType: 'JSON',
             async: false,
-            success: function ( planes ) {
+            success: function (planes) {
                 // Validar que se haga obtenido datos desde servicio
                 if (planes) {
                     lista_planes = planes;
@@ -1655,7 +1671,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
      * @author  Walter Rodriguez C.
      */
     function cargarHistoriaRecargaPlan(idFacturador) {
-        
+
         // Instanciar objeto del grid
         HistorialRecargasPlan_Storage = [];
         AlmacenHistorialRecargasPlan = new DevExpress.data.ArrayStore({
@@ -1683,21 +1699,21 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 showPageSizeSelector: true,
                 allowedPageSizes: [10, 15, 20],
                 showInfo: true
-            } , onCellPrepared: function (options) {
-					var fieldData = options.value,
-						fieldHtml = "";
-					try {
+            }, onCellPrepared: function (options) {
+                var fieldData = options.value,
+                    fieldHtml = "";
+                try {
 
-					    if (options.column.dataField == "Valor") {
-							if (fieldData != undefined) {
-								var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
-								options.cellElement.html(resultado);
-							}
-						}
-					} catch (err) {
-					}
+                    if (options.column.dataField == "Valor") {
+                        if (fieldData != undefined) {
+                            var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+                            options.cellElement.html(resultado);
+                        }
+                    }
+                } catch (err) {
+                }
 
-				},
+            },
             columns: [
                 // Consecutivo
                 {
@@ -1805,7 +1821,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
      *
      * @author  Walter Rodriguez C.
      */
-    function abrirModalConfirmacionRecarga(paqueteDocumentos, fechaVencimientoContrato) {             
+    function abrirModalConfirmacionRecarga(paqueteDocumentos, fechaVencimientoContrato) {
 
         // Obtener valor total recarga con IVA
         valorTotalRecarga = paqueteDocumentos.Total;
@@ -1834,7 +1850,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             cancelButtonClass: 'btn btn-default',
             showCancelButton: true,
         }).then(function (result) {
-                                 
+
             if (result.value) {
                 SrvEmpresas.ConsultarAutenticadaSinPermiso().then(function (response) {
 
@@ -1872,8 +1888,8 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                         //});
 
                         //Se sustituye proceso anterior por este nuevo
-                        	cerrarModal("modal_RecargaDocumento");
-                            window.open(response.data, '_blank');
+                        cerrarModal("modal_RecargaDocumento");
+                        window.open(response.data, '_blank');
 
                     }, function (response) {
                         $('#wait').hide();
@@ -1891,7 +1907,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 abrirModal('modal_MisServicios');
             }
 
-            
+
         });
     }
 
@@ -1953,7 +1969,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
         //Configuración de la barra de porcentaje
         var BarraPorcentaje = {
             startScaleValue: 0,
-            endScaleValue: 100,            
+            endScaleValue: 100,
             tooltip: {
                 customizeTooltip: function (arg) {
                     return {
@@ -2081,37 +2097,37 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 SrvEmpresas.ConsultarAutenticadaSinPermiso().then(function (response) {
 
 
-                        var licencias_modulos = [];
+                    var licencias_modulos = [];
 
-                        for (var i = 0; i < datos_plan.ModulosContratados.length; i++) {
-                            var item_licenia = {
-                                AplicacionCodigo: datos_plan.ModulosContratados[i].AplicacionCodigo,
-                                AplicacionDescripcion: datos_plan.ModulosContratados[i].AplicacionDescripcion,
-                                EdicionAplicativo: datos_plan.PlanActual.edicionCodigoPlan,
-                                EdicionDescripcion: datos_plan.PlanActual.edicionPlan,
-                                NumeroAccesos: datos_plan.UsuariosContratados,
-                            };
-
-                            licencias_modulos.push(item_licenia);
-                        }
-
-                        var datos_plan_actual = JSON.parse(sessionStorage.getItem("PlanActual"));
-
-                        var fecha_vencimiento = new Date(datos_plan_actual.DatFinContrato);
-
-                        if (tipo_proceso == 1) {
-                            fecha_vencimiento = new Date(fecha_vencimiento.getFullYear() + 1, fecha_vencimiento.getMonth(), fecha_vencimiento.getDate());
-                        }
-
-                        fecha_vencimiento = fecha_vencimiento.toISOString();
-
-                        var datos_licencia = {
-                            TerceroIdentificacion: sessionStorage.getItem("NitEmpresa"),
-                            ProductoCodigo: datos_plan.PlanActual.idPlan,
-                            ProductoDescripcion: datos_plan.PlanActual.nombrePlan,
-                            LicenciasRegistradas: licencias_modulos,
-                            FechaVencimiento: fecha_vencimiento,
+                    for (var i = 0; i < datos_plan.ModulosContratados.length; i++) {
+                        var item_licenia = {
+                            AplicacionCodigo: datos_plan.ModulosContratados[i].AplicacionCodigo,
+                            AplicacionDescripcion: datos_plan.ModulosContratados[i].AplicacionDescripcion,
+                            EdicionAplicativo: datos_plan.PlanActual.edicionCodigoPlan,
+                            EdicionDescripcion: datos_plan.PlanActual.edicionPlan,
+                            NumeroAccesos: datos_plan.UsuariosContratados,
                         };
+
+                        licencias_modulos.push(item_licenia);
+                    }
+
+                    var datos_plan_actual = JSON.parse(sessionStorage.getItem("PlanActual"));
+
+                    var fecha_vencimiento = new Date(datos_plan_actual.DatFinContrato);
+
+                    if (tipo_proceso == 1) {
+                        fecha_vencimiento = new Date(fecha_vencimiento.getFullYear() + 1, fecha_vencimiento.getMonth(), fecha_vencimiento.getDate());
+                    }
+
+                    fecha_vencimiento = fecha_vencimiento.toISOString();
+
+                    var datos_licencia = {
+                        TerceroIdentificacion: sessionStorage.getItem("NitEmpresa"),
+                        ProductoCodigo: datos_plan.PlanActual.idPlan,
+                        ProductoDescripcion: datos_plan.PlanActual.nombrePlan,
+                        LicenciasRegistradas: licencias_modulos,
+                        FechaVencimiento: fecha_vencimiento,
+                    };
 
 
                     var DatosPago = ({
@@ -2126,32 +2142,32 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                         Respuesta_Licencia_Happgi: datos_licencia
                     });
 
-                    
+
 
                     $http({ url: '/Api/PagosElectronicos/IniciarPagoHGIPay?completar=true&tipo_proceso=0', data: DatosPago, method: 'Post' }).then(function (response) {
-                       
+
 
                         //$http({ url: '/Api/Licenciamiento/LicenciaTemporal/', data: datos_licencia, method: 'Post' }).then(function (datos) {
-                            cerrarModal("modal_MisServicios");
-                            sessionStorage.removeItem("PlanActual");
+                        cerrarModal("modal_MisServicios");
+                        sessionStorage.removeItem("PlanActual");
 
-                            swal.fire({
-                                type: 'warning',
-                                title: titulo_alerta,
-                                html: 'Para aplicar los cambios debes cerrar sesión.<br />¿Desear Continuar?',
-                                buttonsStyling: false,
-                                confirmButtonClass: 'btn btn-warning',
-                                confirmButtonText: 'Aceptar',
-                                cancelButtonText: 'Cancelar',
-                                cancelButtonClass: 'btn btn-default',
-                                showCancelButton: true,
-                            }).then(function (result) {
-                                if (result.value) {
-                                    $scope.CerrarSession();
-                                }
-                            });
+                        swal.fire({
+                            type: 'warning',
+                            title: titulo_alerta,
+                            html: 'Para aplicar los cambios debes cerrar sesión.<br />¿Desear Continuar?',
+                            buttonsStyling: false,
+                            confirmButtonClass: 'btn btn-warning',
+                            confirmButtonText: 'Aceptar',
+                            cancelButtonText: 'Cancelar',
+                            cancelButtonClass: 'btn btn-default',
+                            showCancelButton: true,
+                        }).then(function (result) {
+                            if (result.value) {
+                                $scope.CerrarSession();
+                            }
+                        });
 
-                            window.open(response.data, '_blank');
+                        window.open(response.data, '_blank');
                         //});
                     }, function (response) {
                         $('#wait').hide();
@@ -2399,13 +2415,13 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
     function FormularioCambioPlan(cambio_plan) {
 
         var datos_plan = JSON.parse(sessionStorage.getItem("PlanActual"));
-        
+
         try {
             CargarLogoPlan(datos_plan.PlanActual.idPlan);
         } catch (e) {
 
         }
-        
+
         $('#LblPlanActual').text("");
 
         if (cambio_plan == 1) {

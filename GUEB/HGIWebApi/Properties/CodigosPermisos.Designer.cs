@@ -1249,6 +1249,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2640111.
+        /// </summary>
+        internal static string PosLineas {
+            get {
+                return ResourceManager.GetString("PosLineas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 23101171.
         /// </summary>
         internal static string ProdParametro2 {
