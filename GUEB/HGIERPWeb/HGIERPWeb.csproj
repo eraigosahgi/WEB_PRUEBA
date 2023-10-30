@@ -441,6 +441,7 @@
     <Content Include="assets\css\dx.common.css" />
     <Content Include="assets\css\dx.happgi.orange.light.compact.css" />
     <Content Include="assets\css\dx_happgi.css" />
+    <Content Include="assets\css\estilos_app.css" />
     <Content Include="assets\css\layout.css" />
     <Content Include="assets\css\layout.min.css" />
     <Content Include="assets\css\style_ecommerce.css" />
@@ -3638,7 +3639,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53538/</IISUrl>
+          <IISUrl>http://localhost:53331/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
