@@ -27,6 +27,24 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
         private string CodigoOpcion = CodigosPermisos.Productos;
 
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosProductos;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Productos; //Permiso administrativo
+                    break;
+            }
+        }
 
         #region Insertar
         [JwtAuthentication]
@@ -37,6 +55,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
@@ -127,6 +148,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
@@ -166,6 +189,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
@@ -208,6 +233,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
@@ -271,6 +299,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
@@ -341,6 +372,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
@@ -396,6 +430,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(auth);
@@ -440,6 +477,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 double inventario = 0;
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
@@ -494,6 +534,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
@@ -534,6 +577,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Productos _objeto = new Ctrl_Productos(auth);
@@ -583,6 +629,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Productos _objeto = new Ctrl_Productos(auth);
@@ -636,6 +685,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Productos _objeto = new Ctrl_Productos(auth);
@@ -692,6 +744,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Productos _objeto = new Ctrl_Productos(auth);
@@ -713,6 +768,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Productos _objeto = new Ctrl_Productos(auth);
@@ -734,6 +792,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
@@ -758,6 +818,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
@@ -840,6 +902,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin _controlador = new HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin(auth);
@@ -872,6 +937,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
@@ -1095,6 +1163,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);
@@ -1144,6 +1215,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Productos.Ctrl_Productos _producto = new HGICtrlAdministrativo.Productos.Ctrl_Productos(auth);

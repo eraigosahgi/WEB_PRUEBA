@@ -1249,11 +1249,47 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2640113.
+        /// </summary>
+        internal static string PosClases {
+            get {
+                return ResourceManager.GetString("PosClases", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640112.
+        /// </summary>
+        internal static string PosGrupos {
+            get {
+                return ResourceManager.GetString("PosGrupos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2640111.
         /// </summary>
         internal static string PosLineas {
             get {
                 return ResourceManager.GetString("PosLineas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640115.
+        /// </summary>
+        internal static string PosProductos {
+            get {
+                return ResourceManager.GetString("PosProductos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640114.
+        /// </summary>
+        internal static string PosTipos {
+            get {
+                return ResourceManager.GetString("PosTipos", resourceCulture);
             }
         }
         

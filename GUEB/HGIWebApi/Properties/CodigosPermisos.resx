@@ -615,4 +615,16 @@
   <data name="PosLineas" xml:space="preserve">
     <value>2640111</value>
   </data>
+  <data name="PosClases" xml:space="preserve">
+    <value>2640113</value>
+  </data>
+  <data name="PosGrupos" xml:space="preserve">
+    <value>2640112</value>
+  </data>
+  <data name="PosProductos" xml:space="preserve">
+    <value>2640115</value>
+  </data>
+  <data name="PosTipos" xml:space="preserve">
+    <value>2640114</value>
+  </data>
 </root>
