@@ -5267,7 +5267,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntBase2" Type="varchar" MaxLength="50" />
           <Property Name="IntVigente" Type="int" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
-          <Property Name="StrImpuesto2" Type="varchar" MaxLength="50" />
+          <Property Name="StrImpuesto2" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="TblParametrosContabilidadNom">
           <Key>
@@ -6335,7 +6335,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntPorcentajeProduccion" Type="numeric" Precision="17" Scale="5" Nullable="false" />
           <Property Name="IntImpPlastico" Type="smallint" Nullable="false" />
           <Property Name="IntProductoExcluido" Type="smallint" Nullable="false" />
-          <Property Name="IntImpuesto2" Type="varchar" MaxLength="50" />
+          <Property Name="IntImpuesto2" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="TblProductosEquivalentes">
           <Key>
@@ -13192,6 +13192,53 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Function Name="Sp_Cartera" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="periodo" Type="varchar" Mode="In" />
+          <Parameter Name="ano" Type="varchar" Mode="In" />
+          <Parameter Name="codigo_empresa" Type="varchar" Mode="In" />
+          <Parameter Name="codigo_tercero" Type="varchar" Mode="In" />
+          <Parameter Name="codigo_local" Type="varchar" Mode="In" />
+          <Parameter Name="tipo_cartera" Type="varchar" Mode="In" />
+          <Parameter Name="codigo_grupo" Type="varchar" Mode="In" />
+          <Parameter Name="codigo_clase" Type="varchar" Mode="In" />
+          <Parameter Name="cuenta_por_cobrar" Type="varchar" Mode="In" />
+          <Parameter Name="cuenta_por_pagar" Type="varchar" Mode="In" />
+          <Parameter Name="modo_cartera" Type="smallint" Mode="In" />
+          <Parameter Name="codigo_documento" Type="int" Mode="In" />
+          <Parameter Name="codigo_transaccion" Type="varchar" Mode="In" />
+          <Parameter Name="codigo_Vendedor" Type="varchar" Mode="In" />
+          <Parameter Name="sql" Type="varchar(max)" Mode="In" />
+          <Parameter Name="condicion" Type="varchar(max)" Mode="In" />
+        </Function>
+        <Function Name="Sp_EntradasProductos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="StrProducto" Type="varchar" Mode="In" />
+          <Parameter Name="IntEmpresa" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Sp_Inventario" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="codigo_empresa" Type="varchar" Mode="In" />
+          <Parameter Name="Intano" Type="int" Mode="In" />
+          <Parameter Name="Intperiodo" Type="int" Mode="In" />
+          <Parameter Name="codigo_producto" Type="varchar" Mode="In" />
+          <Parameter Name="codigo_bodega" Type="varchar" Mode="In" />
+          <Parameter Name="codigo_lote" Type="varchar" Mode="In" />
+          <Parameter Name="codigo_talla" Type="varchar" Mode="In" />
+          <Parameter Name="codigo_color" Type="varchar" Mode="In" />
+          <Parameter Name="sku" Type="varchar" Mode="In" />
+          <Parameter Name="ean" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="Sp_SaldosBancos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="StrBanco" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="Sp_SaldosProductos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="StrProducto" Type="varchar" Mode="In" />
+          <Parameter Name="IntAno" Type="int" Mode="In" />
+          <Parameter Name="IntPeriodo" Type="int" Mode="In" />
+          <Parameter Name="IntEmpresa" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Sp_SalidasProductos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="StrProducto" Type="varchar" Mode="In" />
+          <Parameter Name="IntEmpresa" Type="int" Mode="In" />
+        </Function>
         <EntityContainer Name="ModeloStoreContainer">
           <EntitySet Name="__MigrationHistory" EntityType="Self.__MigrationHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DblParametrosContabilidad" EntityType="Self.DblParametrosContabilidad" Schema="dbo" store:Type="Tables" />
@@ -14989,36 +15036,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
       <Schema Namespace="Modelo" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
         <EntityContainer Name="ModeloConexion" annotation:LazyLoadingEnabled="true">
           <FunctionImport Name="Sp_AcumularVariables" />
-          <FunctionImport Name="Sp_Cartera" ReturnType="Collection(Modelo.Sp_Cartera_Result)">
-            <Parameter Name="periodo" Mode="In" Type="String" />
-            <Parameter Name="ano" Mode="In" Type="String" />
-            <Parameter Name="codigo_empresa" Mode="In" Type="String" />
-            <Parameter Name="codigo_tercero" Mode="In" Type="String" />
-            <Parameter Name="codigo_local" Mode="In" Type="String" />
-            <Parameter Name="tipo_cartera" Mode="In" Type="String" />
-            <Parameter Name="codigo_grupo" Mode="In" Type="String" />
-            <Parameter Name="codigo_clase" Mode="In" Type="String" />
-            <Parameter Name="cuenta_por_cobrar" Mode="In" Type="String" />
-            <Parameter Name="cuenta_por_pagar" Mode="In" Type="String" />
-            <Parameter Name="modo_cartera" Mode="In" Type="Int16" />
-            <Parameter Name="codigo_documento" Mode="In" Type="Int32" />
-            <Parameter Name="codigo_transaccion" Mode="In" Type="String" />
-            <Parameter Name="codigo_Vendedor" Mode="In" Type="String" />
-            <Parameter Name="sql" Mode="In" Type="String" />
-            <Parameter Name="condicion" Mode="In" Type="String" />
-          </FunctionImport>
-          <FunctionImport Name="Sp_Inventario" ReturnType="Collection(Modelo.Sp_Inventario_Result)">
-            <Parameter Name="codigo_empresa" Mode="In" Type="String" />
-            <Parameter Name="Intano" Mode="In" Type="Int32" />
-            <Parameter Name="Intperiodo" Mode="In" Type="Int32" />
-            <Parameter Name="codigo_producto" Mode="In" Type="String" />
-            <Parameter Name="codigo_bodega" Mode="In" Type="String" />
-            <Parameter Name="codigo_lote" Mode="In" Type="String" />
-            <Parameter Name="codigo_talla" Mode="In" Type="String" />
-            <Parameter Name="codigo_color" Mode="In" Type="String" />
-            <Parameter Name="sku" Mode="In" Type="String" />
-            <Parameter Name="ean" Mode="In" Type="String" />
-          </FunctionImport>
           <FunctionImport Name="uspGetEmployeesTest2" ReturnType="Collection(Modelo.uspGetEmployeesTest2_Result)">
             <Parameter Name="LastName" Mode="In" Type="String" />
             <Parameter Name="FirstName" Mode="In" Type="String" />
@@ -15026,23 +15043,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <FunctionImport Name="sp_GetErrorInfo" ReturnType="Collection(Modelo.sp_GetErrorInfo_Result)">
             <Parameter Name="textoSQL" Mode="In" Type="String" />
             <Parameter Name="tablaSQL" Mode="In" Type="String" />
-          </FunctionImport>
-          <FunctionImport Name="Sp_EntradasProductos" ReturnType="Collection(Modelo.Sp_EntradasProductos_Result)">
-            <Parameter Name="StrProducto" Mode="In" Type="String" />
-            <Parameter Name="IntEmpresa" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="Sp_SaldosProductos" ReturnType="Collection(Modelo.Sp_SaldosProductos_Result)">
-            <Parameter Name="StrProducto" Mode="In" Type="String" />
-            <Parameter Name="IntAno" Mode="In" Type="Int32" />
-            <Parameter Name="IntPeriodo" Mode="In" Type="Int32" />
-            <Parameter Name="IntEmpresa" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="Sp_SalidasProductos" ReturnType="Collection(Modelo.Sp_SalidasProductos_Result)">
-            <Parameter Name="StrProducto" Mode="In" Type="String" />
-            <Parameter Name="IntEmpresa" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="Sp_SaldosBancos" ReturnType="Collection(Modelo.Sp_SaldosBancos_Result)">
-          <Parameter Name="StrBanco" Mode="In" Type="String" />
           </FunctionImport>
           <EntitySet Name="C__MigrationHistory" EntityType="Modelo.C__MigrationHistory" />
           <EntitySet Name="DblParametrosContabilidad" EntityType="Modelo.DblParametrosContabilidad" />
@@ -15296,7 +15296,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySet Name="TblParametrosCia" EntityType="Modelo.TblParametrosCia" />
           <EntitySet Name="TblParametrosComisiones" EntityType="Modelo.TblParametrosComisiones" />
           <EntitySet Name="TblParametrosComisionFPago" EntityType="Modelo.TblParametrosComisionFPago" />
-          <EntitySet Name="TblParametrosContabilidadAdm" EntityType="Modelo.TblParametrosContabilidadAdm" />
           <EntitySet Name="TblParametrosContabilidadNom" EntityType="Modelo.TblParametrosContabilidadNom" />
           <EntitySet Name="TblParametrosContraseña" EntityType="Modelo.TblParametrosContraseña" />
           <EntitySet Name="TblParametrosCorreo" EntityType="Modelo.TblParametrosCorreo" />
@@ -15343,7 +15342,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySet Name="TblProdParametro4" EntityType="Modelo.TblProdParametro4" />
           <EntitySet Name="TblProdParametro5" EntityType="Modelo.TblProdParametro5" />
           <EntitySet Name="TblProdParametro6" EntityType="Modelo.TblProdParametro6" />
-          <EntitySet Name="TblProductos" EntityType="Modelo.TblProductos" />
           <EntitySet Name="TblProductosEquivalentes" EntityType="Modelo.TblProductosEquivalentes" />
           <EntitySet Name="TblProductosModelo" EntityType="Modelo.TblProductosModelo" />
           <EntitySet Name="TblProductosTercero" EntityType="Modelo.TblProductosTercero" />
@@ -15752,10 +15750,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblClases" EntitySet="TblClases" />
             <End Role="TblDocumentos" EntitySet="TblDocumentos" />
           </AssociationSet>
-          <AssociationSet Name="FK_TblProductos_TblClases" Association="Modelo.FK_TblProductos_TblClases">
-            <End Role="TblClases" EntitySet="TblClases" />
-            <End Role="TblProductos" EntitySet="TblProductos" />
-          </AssociationSet>
           <AssociationSet Name="FK_TblConDocumentos_TblComprobantes" Association="Modelo.FK_TblConDocumentos_TblComprobantes">
             <End Role="TblComprobantes" EntitySet="TblComprobantes" />
             <End Role="TblConDocumentos" EntitySet="TblConDocumentos" />
@@ -15918,10 +15912,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           </AssociationSet>
           <AssociationSet Name="FK_TblDetalleDocumentos_TblPresentacion" Association="Modelo.FK_TblDetalleDocumentos_TblPresentacion">
             <End Role="TblPresentacion" EntitySet="TblPresentacion" />
-            <End Role="TblDetalleDocumentos" EntitySet="TblDetalleDocumentos" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblDetalleDocumentos_TblProductos" Association="Modelo.FK_TblDetalleDocumentos_TblProductos">
-            <End Role="TblProductos" EntitySet="TblProductos" />
             <End Role="TblDetalleDocumentos" EntitySet="TblDetalleDocumentos" />
           </AssociationSet>
           <AssociationSet Name="FK_TblDetalleDocumentos_TblSubCCosto" Association="Modelo.FK_TblDetalleDocumentos_TblSubCCosto">
@@ -16284,14 +16274,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblEncTipoEncuestas" EntitySet="TblEncTipoEncuestas" />
             <End Role="TblEncuestas" EntitySet="TblEncuestas" />
           </AssociationSet>
-          <AssociationSet Name="FK_TblEnsamble_TblProductos" Association="Modelo.FK_TblEnsamble_TblProductos">
-            <End Role="TblProductos" EntitySet="TblProductos" />
-            <End Role="TblEnsamble" EntitySet="TblEnsamble" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblEnsamble2_TblProductos1" Association="Modelo.FK_TblEnsamble2_TblProductos1">
-            <End Role="TblProductos" EntitySet="TblProductos" />
-            <End Role="TblEnsamble" EntitySet="TblEnsamble" />
-          </AssociationSet>
           <AssociationSet Name="FK_TblEstacionesPos_TblEstablecimientos" Association="Modelo.FK_TblEstacionesPos_TblEstablecimientos">
             <End Role="TblEstablecimientos" EntitySet="TblEstablecimientos" />
             <End Role="TblEstacionesPos" EntitySet="TblEstacionesPos" />
@@ -16340,20 +16322,12 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblLocales" EntitySet="TblLocales" />
             <End Role="TblFacturaSerie" EntitySet="TblFacturaSerie" />
           </AssociationSet>
-          <AssociationSet Name="FK_TblFacturaSerie_TblProductos" Association="Modelo.FK_TblFacturaSerie_TblProductos">
-            <End Role="TblProductos" EntitySet="TblProductos" />
-            <End Role="TblFacturaSerie" EntitySet="TblFacturaSerie" />
-          </AssociationSet>
           <AssociationSet Name="FK_TblFacturaSerie_TblTerceros" Association="Modelo.FK_TblFacturaSerie_TblTerceros">
             <End Role="TblTerceros" EntitySet="TblTerceros" />
             <End Role="TblFacturaSerie" EntitySet="TblFacturaSerie" />
           </AssociationSet>
           <AssociationSet Name="FK_TblFisico_TblLotes" Association="Modelo.FK_TblFisico_TblLotes">
             <End Role="TblLotes" EntitySet="TblLotes" />
-            <End Role="TblFisico" EntitySet="TblFisico" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblFisico_TblProductos" Association="Modelo.FK_TblFisico_TblProductos">
-            <End Role="TblProductos" EntitySet="TblProductos" />
             <End Role="TblFisico" EntitySet="TblFisico" />
           </AssociationSet>
           <AssociationSet Name="FK_TblFisicoTmp_TblLotes" Association="Modelo.FK_TblFisicoTmp_TblLotes">
@@ -16376,29 +16350,13 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblFuentes" EntitySet="TblFuentes" />
             <End Role="TblOportunidadesEntradas" EntitySet="TblOportunidadesEntradas" />
           </AssociationSet>
-          <AssociationSet Name="FK_TblProductos_TblGrupos" Association="Modelo.FK_TblProductos_TblGrupos">
-            <End Role="TblGrupos" EntitySet="TblGrupos" />
-            <End Role="TblProductos" EntitySet="TblProductos" />
-          </AssociationSet>
           <AssociationSet Name="FK_TblHistoricoClics_TblUsuarios" Association="Modelo.FK_TblHistoricoClics_TblUsuarios">
             <End Role="TblUsuarios" EntitySet="TblUsuarios" />
             <End Role="TblHistoricoClics" EntitySet="TblHistoricoClics" />
           </AssociationSet>
-          <AssociationSet Name="FK_TblProductos_TblImpuesto1" Association="Modelo.FK_TblProductos_TblImpuesto1">
-            <End Role="TblImpuesto1" EntitySet="TblImpuesto1" />
-            <End Role="TblProductos" EntitySet="TblProductos" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblProductos_TblIvas" Association="Modelo.FK_TblProductos_TblIvas">
-            <End Role="TblIvas" EntitySet="TblIvas" />
-            <End Role="TblProductos" EntitySet="TblProductos" />
-          </AssociationSet>
           <AssociationSet Name="FK_TblListaChequeo_TblLineas" Association="Modelo.FK_TblListaChequeo_TblLineas">
             <End Role="TblLineas" EntitySet="TblLineas" />
             <End Role="TblListaChequeo" EntitySet="TblListaChequeo" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblProductos_TblLineas" Association="Modelo.FK_TblProductos_TblLineas">
-            <End Role="TblLineas" EntitySet="TblLineas" />
-            <End Role="TblProductos" EntitySet="TblProductos" />
           </AssociationSet>
           <AssociationSet Name="FK_TblLocalesApertura_TblLocales" Association="Modelo.FK_TblLocalesApertura_TblLocales">
             <End Role="TblLocales" EntitySet="TblLocales" />
@@ -16411,10 +16369,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <AssociationSet Name="FK_TblLocalesPropietarios_TblTerceros" Association="Modelo.FK_TblLocalesPropietarios_TblTerceros">
             <End Role="TblTerceros" EntitySet="TblTerceros" />
             <End Role="TblLocalesPropietarios" EntitySet="TblLocalesPropietarios" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblMaximoMinimo_TblProductos" Association="Modelo.FK_TblMaximoMinimo_TblProductos">
-            <End Role="TblProductos" EntitySet="TblProductos" />
-            <End Role="TblMaximoMinimo" EntitySet="TblMaximoMinimo" />
           </AssociationSet>
           <AssociationSet Name="FK_TblMaximoMinimo_TblUbicaciones" Association="Modelo.FK_TblMaximoMinimo_TblUbicaciones">
             <End Role="TblUbicaciones" EntitySet="TblUbicaciones" />
@@ -16435,14 +16389,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <AssociationSet Name="FK_TblMMParametros_TblMMFormatos" Association="Modelo.FK_TblMMParametros_TblMMFormatos">
             <End Role="TblMMFormatos" EntitySet="TblMMFormatos" />
             <End Role="TblMMParametros" EntitySet="TblMMParametros" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblProductos_TblMonedas" Association="Modelo.FK_TblProductos_TblMonedas">
-            <End Role="TblMonedas" EntitySet="TblMonedas" />
-            <End Role="TblProductos" EntitySet="TblProductos" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblNovedadesDocumentos_TblProductos" Association="Modelo.FK_TblNovedadesDocumentos_TblProductos">
-            <End Role="TblProductos" EntitySet="TblProductos" />
-            <End Role="TblNovedadesDocumentos" EntitySet="TblNovedadesDocumentos" />
           </AssociationSet>
           <AssociationSet Name="FK_TblNovedadesDocumentos_TblTerceros" Association="Modelo.FK_TblNovedadesDocumentos_TblTerceros">
             <End Role="TblTerceros" EntitySet="TblTerceros" />
@@ -16504,10 +16450,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblVendedores" EntitySet="TblVendedores" />
             <End Role="TblParametrosComisiones" EntitySet="TblParametrosComisiones" />
           </AssociationSet>
-          <AssociationSet Name="FK_TblParametrosContabilidadAdm_TblTransacciones" Association="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones">
-            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
-            <End Role="TblParametrosContabilidadAdm" EntitySet="TblParametrosContabilidadAdm" />
-          </AssociationSet>
           <AssociationSet Name="FK_TblParametrosCorreo_TblTiposCorreo" Association="Modelo.FK_TblParametrosCorreo_TblTiposCorreo">
             <End Role="TblTiposCorreo" EntitySet="TblTiposCorreo" />
             <End Role="TblParametrosCorreo" EntitySet="TblParametrosCorreo" />
@@ -16524,10 +16466,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblPlanContablePCGA" EntitySet="TblPlanContablePCGA" />
             <End Role="TblPresupuesto" EntitySet="TblPresupuesto" />
           </AssociationSet>
-          <AssociationSet Name="FK_TblPresentacion_TblProductos" Association="Modelo.FK_TblPresentacion_TblProductos">
-            <End Role="TblProductos" EntitySet="TblProductos" />
-            <End Role="TblPresentacion" EntitySet="TblPresentacion" />
-          </AssociationSet>
           <AssociationSet Name="FK_TblSaldosNom_TblPrestamos" Association="Modelo.FK_TblSaldosNom_TblPrestamos">
             <End Role="TblPrestamos" EntitySet="TblPrestamos" />
             <End Role="TblSaldosNom" EntitySet="TblSaldosNom" />
@@ -16539,58 +16477,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <AssociationSet Name="FK_TblPresupuesto_TblSucursales" Association="Modelo.FK_TblPresupuesto_TblSucursales">
             <End Role="TblSucursales" EntitySet="TblSucursales" />
             <End Role="TblPresupuesto" EntitySet="TblPresupuesto" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblProductos_TblProdParametro1" Association="Modelo.FK_TblProductos_TblProdParametro1">
-            <End Role="TblProdParametro1" EntitySet="TblProdParametro1" />
-            <End Role="TblProductos" EntitySet="TblProductos" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblProductos_TblProdParametro2" Association="Modelo.FK_TblProductos_TblProdParametro2">
-            <End Role="TblProdParametro2" EntitySet="TblProdParametro2" />
-            <End Role="TblProductos" EntitySet="TblProductos" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblProductos_TblProdParametro3" Association="Modelo.FK_TblProductos_TblProdParametro3">
-            <End Role="TblProdParametro3" EntitySet="TblProdParametro3" />
-            <End Role="TblProductos" EntitySet="TblProductos" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblProductos_TblProdParametro4" Association="Modelo.FK_TblProductos_TblProdParametro4">
-            <End Role="TblProdParametro4" EntitySet="TblProdParametro4" />
-            <End Role="TblProductos" EntitySet="TblProductos" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblProductos_TblProdParametro5" Association="Modelo.FK_TblProductos_TblProdParametro5">
-            <End Role="TblProdParametro5" EntitySet="TblProdParametro5" />
-            <End Role="TblProductos" EntitySet="TblProductos" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblProductos_TblProdParametro6" Association="Modelo.FK_TblProductos_TblProdParametro6">
-            <End Role="TblProdParametro6" EntitySet="TblProdParametro6" />
-            <End Role="TblProductos" EntitySet="TblProductos" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblProductos_TblRetencionFte" Association="Modelo.FK_TblProductos_TblRetencionFte">
-            <End Role="TblRetencionFte" EntitySet="TblRetencionFte" />
-            <End Role="TblProductos" EntitySet="TblProductos" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblProductos_TblTipos" Association="Modelo.FK_TblProductos_TblTipos">
-            <End Role="TblTipos" EntitySet="TblTipos" />
-            <End Role="TblProductos" EntitySet="TblProductos" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblProductos_TblUnidades" Association="Modelo.FK_TblProductos_TblUnidades">
-            <End Role="TblUnidades" EntitySet="TblUnidades" />
-            <End Role="TblProductos" EntitySet="TblProductos" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblProductosEquivalentes_TblProductos" Association="Modelo.FK_TblProductosEquivalentes_TblProductos">
-            <End Role="TblProductos" EntitySet="TblProductos" />
-            <End Role="TblProductosEquivalentes" EntitySet="TblProductosEquivalentes" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblProductosXCategoria_TblProductos" Association="Modelo.FK_TblProductosXCategoria_TblProductos">
-            <End Role="TblProductos" EntitySet="TblProductos" />
-            <End Role="TblProductosXCategoria" EntitySet="TblProductosXCategoria" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblRangosPrecio_TblProductos" Association="Modelo.FK_TblRangosPrecio_TblProductos">
-            <End Role="TblProductos" EntitySet="TblProductos" />
-            <End Role="TblRangosPrecio" EntitySet="TblRangosPrecio" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TblSaldoPedidos_TblProductos" Association="Modelo.FK_TblSaldoPedidos_TblProductos">
-            <End Role="TblProductos" EntitySet="TblProductos" />
-            <End Role="TblSaldoPedidos" EntitySet="TblSaldoPedidos" />
           </AssociationSet>
           <AssociationSet Name="FK_TblProductosTercero_TblTerceros" Association="Modelo.FK_TblProductosTercero_TblTerceros">
             <End Role="TblTerceros" EntitySet="TblTerceros" />
@@ -16729,55 +16615,168 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <End Role="TblVinculados" EntitySet="TblVinculados" />
           </AssociationSet>
           <EntitySet Name="QrySaldoPedidos" EntityType="Modelo.QrySaldoPedidos" />
+          <FunctionImport Name="Sp_Cartera" ReturnType="Collection(Modelo.Sp_Cartera_Result)">
+            <Parameter Name="periodo" Mode="In" Type="String" />
+            <Parameter Name="ano" Mode="In" Type="String" />
+            <Parameter Name="codigo_empresa" Mode="In" Type="String" />
+            <Parameter Name="codigo_tercero" Mode="In" Type="String" />
+            <Parameter Name="codigo_local" Mode="In" Type="String" />
+            <Parameter Name="tipo_cartera" Mode="In" Type="String" />
+            <Parameter Name="codigo_grupo" Mode="In" Type="String" />
+            <Parameter Name="codigo_clase" Mode="In" Type="String" />
+            <Parameter Name="cuenta_por_cobrar" Mode="In" Type="String" />
+            <Parameter Name="cuenta_por_pagar" Mode="In" Type="String" />
+            <Parameter Name="modo_cartera" Mode="In" Type="Int16" />
+            <Parameter Name="codigo_documento" Mode="In" Type="Int32" />
+            <Parameter Name="codigo_transaccion" Mode="In" Type="String" />
+            <Parameter Name="codigo_Vendedor" Mode="In" Type="String" />
+            <Parameter Name="sql" Mode="In" Type="String" />
+            <Parameter Name="condicion" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Sp_EntradasProductos" ReturnType="Collection(Modelo.Sp_EntradasProductos_Result)">
+            <Parameter Name="StrProducto" Mode="In" Type="String" />
+            <Parameter Name="IntEmpresa" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Sp_Inventario" ReturnType="Collection(Modelo.Sp_Inventario_Result)">
+            <Parameter Name="codigo_empresa" Mode="In" Type="String" />
+            <Parameter Name="Intano" Mode="In" Type="Int32" />
+            <Parameter Name="Intperiodo" Mode="In" Type="Int32" />
+            <Parameter Name="codigo_producto" Mode="In" Type="String" />
+            <Parameter Name="codigo_bodega" Mode="In" Type="String" />
+            <Parameter Name="codigo_lote" Mode="In" Type="String" />
+            <Parameter Name="codigo_talla" Mode="In" Type="String" />
+            <Parameter Name="codigo_color" Mode="In" Type="String" />
+            <Parameter Name="sku" Mode="In" Type="String" />
+            <Parameter Name="ean" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Sp_SaldosBancos" ReturnType="Collection(Modelo.Sp_SaldosBancos_Result)">
+          <Parameter Name="StrBanco" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Sp_SaldosProductos" ReturnType="Collection(Modelo.Sp_SaldosProductos_Result)">
+            <Parameter Name="StrProducto" Mode="In" Type="String" />
+            <Parameter Name="IntAno" Mode="In" Type="Int32" />
+            <Parameter Name="IntPeriodo" Mode="In" Type="Int32" />
+            <Parameter Name="IntEmpresa" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Sp_SalidasProductos" ReturnType="Collection(Modelo.Sp_SalidasProductos_Result)">
+            <Parameter Name="StrProducto" Mode="In" Type="String" />
+            <Parameter Name="IntEmpresa" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <EntitySet Name="TblProductos" EntityType="Modelo.TblProductos" />
+          <AssociationSet Name="FK_TblProductos_TblClases" Association="Modelo.FK_TblProductos_TblClases">
+            <End Role="TblClases" EntitySet="TblClases" />
+            <End Role="TblProductos" EntitySet="TblProductos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblDetalleDocumentos_TblProductos" Association="Modelo.FK_TblDetalleDocumentos_TblProductos">
+            <End Role="TblProductos" EntitySet="TblProductos" />
+            <End Role="TblDetalleDocumentos" EntitySet="TblDetalleDocumentos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblEnsamble_TblProductos" Association="Modelo.FK_TblEnsamble_TblProductos">
+            <End Role="TblProductos" EntitySet="TblProductos" />
+            <End Role="TblEnsamble" EntitySet="TblEnsamble" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblEnsamble2_TblProductos1" Association="Modelo.FK_TblEnsamble2_TblProductos1">
+            <End Role="TblProductos" EntitySet="TblProductos" />
+            <End Role="TblEnsamble" EntitySet="TblEnsamble" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblFacturaSerie_TblProductos" Association="Modelo.FK_TblFacturaSerie_TblProductos">
+            <End Role="TblProductos" EntitySet="TblProductos" />
+            <End Role="TblFacturaSerie" EntitySet="TblFacturaSerie" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblFisico_TblProductos" Association="Modelo.FK_TblFisico_TblProductos">
+            <End Role="TblProductos" EntitySet="TblProductos" />
+            <End Role="TblFisico" EntitySet="TblFisico" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblProductos_TblGrupos" Association="Modelo.FK_TblProductos_TblGrupos">
+            <End Role="TblGrupos" EntitySet="TblGrupos" />
+            <End Role="TblProductos" EntitySet="TblProductos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblProductos_TblImpuesto1" Association="Modelo.FK_TblProductos_TblImpuesto1">
+            <End Role="TblImpuesto1" EntitySet="TblImpuesto1" />
+            <End Role="TblProductos" EntitySet="TblProductos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblProductos_TblIvas" Association="Modelo.FK_TblProductos_TblIvas">
+            <End Role="TblIvas" EntitySet="TblIvas" />
+            <End Role="TblProductos" EntitySet="TblProductos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblProductos_TblLineas" Association="Modelo.FK_TblProductos_TblLineas">
+            <End Role="TblLineas" EntitySet="TblLineas" />
+            <End Role="TblProductos" EntitySet="TblProductos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblMaximoMinimo_TblProductos" Association="Modelo.FK_TblMaximoMinimo_TblProductos">
+            <End Role="TblProductos" EntitySet="TblProductos" />
+            <End Role="TblMaximoMinimo" EntitySet="TblMaximoMinimo" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblProductos_TblMonedas" Association="Modelo.FK_TblProductos_TblMonedas">
+            <End Role="TblMonedas" EntitySet="TblMonedas" />
+            <End Role="TblProductos" EntitySet="TblProductos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblNovedadesDocumentos_TblProductos" Association="Modelo.FK_TblNovedadesDocumentos_TblProductos">
+            <End Role="TblProductos" EntitySet="TblProductos" />
+            <End Role="TblNovedadesDocumentos" EntitySet="TblNovedadesDocumentos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblPresentacion_TblProductos" Association="Modelo.FK_TblPresentacion_TblProductos">
+            <End Role="TblProductos" EntitySet="TblProductos" />
+            <End Role="TblPresentacion" EntitySet="TblPresentacion" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblProductos_TblProdParametro1" Association="Modelo.FK_TblProductos_TblProdParametro1">
+            <End Role="TblProdParametro1" EntitySet="TblProdParametro1" />
+            <End Role="TblProductos" EntitySet="TblProductos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblProductos_TblProdParametro2" Association="Modelo.FK_TblProductos_TblProdParametro2">
+            <End Role="TblProdParametro2" EntitySet="TblProdParametro2" />
+            <End Role="TblProductos" EntitySet="TblProductos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblProductos_TblProdParametro3" Association="Modelo.FK_TblProductos_TblProdParametro3">
+            <End Role="TblProdParametro3" EntitySet="TblProdParametro3" />
+            <End Role="TblProductos" EntitySet="TblProductos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblProductos_TblProdParametro4" Association="Modelo.FK_TblProductos_TblProdParametro4">
+            <End Role="TblProdParametro4" EntitySet="TblProdParametro4" />
+            <End Role="TblProductos" EntitySet="TblProductos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblProductos_TblProdParametro5" Association="Modelo.FK_TblProductos_TblProdParametro5">
+            <End Role="TblProdParametro5" EntitySet="TblProdParametro5" />
+            <End Role="TblProductos" EntitySet="TblProductos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblProductos_TblProdParametro6" Association="Modelo.FK_TblProductos_TblProdParametro6">
+            <End Role="TblProdParametro6" EntitySet="TblProdParametro6" />
+            <End Role="TblProductos" EntitySet="TblProductos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblProductos_TblRetencionFte" Association="Modelo.FK_TblProductos_TblRetencionFte">
+            <End Role="TblRetencionFte" EntitySet="TblRetencionFte" />
+            <End Role="TblProductos" EntitySet="TblProductos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblProductos_TblTipos" Association="Modelo.FK_TblProductos_TblTipos">
+            <End Role="TblTipos" EntitySet="TblTipos" />
+            <End Role="TblProductos" EntitySet="TblProductos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblProductos_TblUnidades" Association="Modelo.FK_TblProductos_TblUnidades">
+            <End Role="TblUnidades" EntitySet="TblUnidades" />
+            <End Role="TblProductos" EntitySet="TblProductos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblProductosEquivalentes_TblProductos" Association="Modelo.FK_TblProductosEquivalentes_TblProductos">
+            <End Role="TblProductos" EntitySet="TblProductos" />
+            <End Role="TblProductosEquivalentes" EntitySet="TblProductosEquivalentes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblProductosXCategoria_TblProductos" Association="Modelo.FK_TblProductosXCategoria_TblProductos">
+            <End Role="TblProductos" EntitySet="TblProductos" />
+            <End Role="TblProductosXCategoria" EntitySet="TblProductosXCategoria" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblRangosPrecio_TblProductos" Association="Modelo.FK_TblRangosPrecio_TblProductos">
+            <End Role="TblProductos" EntitySet="TblProductos" />
+            <End Role="TblRangosPrecio" EntitySet="TblRangosPrecio" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TblSaldoPedidos_TblProductos" Association="Modelo.FK_TblSaldoPedidos_TblProductos">
+            <End Role="TblProductos" EntitySet="TblProductos" />
+            <End Role="TblSaldoPedidos" EntitySet="TblSaldoPedidos" />
+          </AssociationSet>
+          <EntitySet Name="TblParametrosContabilidadAdm" EntityType="Modelo.TblParametrosContabilidadAdm" />
+          <AssociationSet Name="FK_TblParametrosContabilidadAdm_TblTransacciones" Association="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones">
+            <End Role="TblTransacciones" EntitySet="TblTransacciones" />
+            <End Role="TblParametrosContabilidadAdm" EntitySet="TblParametrosContabilidadAdm" />
+          </AssociationSet>
           </EntityContainer>
-        <ComplexType Name="Sp_Cartera_Result">
-          <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
-          <Property Type="Int16" Name="IntAno" Nullable="false" />
-          <Property Type="Int16" Name="IntPeriodo" Nullable="false" />
-          <Property Type="String" Name="IntTransaccion" Nullable="false" MaxLength="50" />
-          <Property Type="Int32" Name="IntDocumento" Nullable="false" />
-          <Property Type="String" Name="StrTercero" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="IntCuota" Nullable="true" MaxLength="50" />
-          <Property Type="DateTime" Name="DatVencimiento" Nullable="true" Precision="23" />
-          <Property Type="DateTime" Name="DatFecha" Nullable="true" Precision="23" />
-          <Property Type="Int32" Name="IntEdadDoc" Nullable="true" />
-          <Property Type="Int32" Name="IntEdadDocDoc" Nullable="true" />
-          <Property Type="String" Name="StrGrupo" Nullable="true" MaxLength="50" />
-          <Property Type="Decimal" Name="IntSaldoI" Nullable="true" Precision="38" Scale="5" />
-          <Property Type="Decimal" Name="IntSaldoF" Nullable="true" Precision="38" Scale="5" />
-          <Property Type="String" Name="StrTipoCartera" Nullable="true" MaxLength="50" />
-          <Property Type="Int32" Name="IntDocRef" Nullable="false" />
-          <Property Type="String" Name="StrClase" Nullable="false" MaxLength="50" />
-          <Property Type="Decimal" Name="IntVrDocumento" Nullable="true" Precision="38" Scale="5" />
-          <Property Type="Decimal" Name="IntIngresos" Nullable="true" Precision="38" Scale="5" />
-          <Property Type="Decimal" Name="IntPagos" Nullable="true" Precision="38" Scale="5" />
-          <Property Type="String" Name="StrLocal" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="StrDescripcionLocal" Nullable="true" MaxLength="150" />
-          <Property Type="Decimal" Name="IntIntereses" Nullable="true" Precision="38" Scale="5" />
-          <Property Type="String" Name="StrIdVendedor" Nullable="false" MaxLength="50" />
-        </ComplexType>
-        <ComplexType Name="Sp_Inventario_Result">
-          <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
-          <Property Type="String" Name="StrIdProducto" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="IntBodega" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="StrLote" Nullable="false" MaxLength="50" />
-          <Property Type="Int16" Name="IntAno" Nullable="false" />
-          <Property Type="Int16" Name="IntPeriodo" Nullable="false" />
-          <Property Type="String" Name="StrTalla" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="StrColor" Nullable="false" MaxLength="50" />
-          <Property Type="Decimal" Name="IntCantidadFinal" Nullable="true" Precision="38" Scale="8" />
-          <Property Type="Decimal" Name="IntValorFinal" Nullable="true" Precision="38" Scale="5" />
-          <Property Type="String" Name="StrSKU" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="StrEAN" Nullable="true" MaxLength="50" />
-          <Property Type="DateTime" Name="VencimientoLote" Nullable="true" Precision="23" />
-          <Property Type="String" Name="ColorDescripcion" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="TallaDescripcion" Nullable="true" MaxLength="50" />
-          <Property Type="Decimal" Name="PrecioLote" Nullable="false" Precision="17" Scale="5" />
-          <Property Type="Int16" Name="Estado" Nullable="false" />
-          <Property Type="Int32" Name="OrdenLote" Nullable="false" />
-          <Property Type="Int32" Name="OrdenColor" Nullable="false" />
-          <Property Type="Int32" Name="OrdenTalla" Nullable="false" />
-        </ComplexType>
         <ComplexType Name="uspGetEmployeesTest2_Result">
           <Property Type="String" Name="strpapellido" Nullable="true" MaxLength="50" />
           <Property Type="String" Name="strpnombre" Nullable="true" MaxLength="50" />
@@ -16791,54 +16790,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Type="String" Name="ErrorProcedure" Nullable="true" MaxLength="128" />
           <Property Type="Int32" Name="ErrorLine" Nullable="true" />
           <Property Type="String" Name="ErrorMessage" Nullable="true" MaxLength="4000" />
-        </ComplexType>
-        <ComplexType Name="Sp_EntradasProductos_Result">
-          <Property Type="String" Name="Tr" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="50" />
-          <Property Type="Int32" Name="Doc" Nullable="false" />
-          <Property Type="DateTime" Name="Fecha" Nullable="false" Precision="23" />
-          <Property Type="String" Name="Tercero" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="150" />
-          <Property Type="Decimal" Name="Cantidad" Nullable="false" Precision="17" Scale="8" />
-          <Property Type="Decimal" Name="Valor" Nullable="false" Precision="17" Scale="5" />
-          <Property Type="Decimal" Name="Costo" Nullable="true" Precision="38" Scale="15" />
-          <Property Type="String" Name="Serie" Nullable="false" MaxLength="100" />
-          <Property Type="String" Name="Lote" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Producto" Nullable="false" MaxLength="50" />
-        </ComplexType>
-        <ComplexType Name="Sp_SaldosProductos_Result">
-          <Property Type="Int16" Name="Empresa" Nullable="false" />
-          <Property Type="String" Name="Producto" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Bodega" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Lote" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Talla" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Color" Nullable="false" MaxLength="50" />
-          <Property Type="Decimal" Name="Saldo" Nullable="true" Precision="38" Scale="8" />
-          <Property Type="Decimal" Name="Costo" Nullable="true" Precision="38" Scale="5" />
-          <Property Type="String" Name="Ubicacion" Nullable="true" MaxLength="50" />
-        </ComplexType>
-        <ComplexType Name="Sp_SalidasProductos_Result">
-          <Property Type="String" Name="Tr" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="50" />
-          <Property Type="Int32" Name="Doc" Nullable="false" />
-          <Property Type="DateTime" Name="Fecha" Nullable="false" Precision="23" />
-          <Property Type="String" Name="Tercero" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="150" />
-          <Property Type="Decimal" Name="Cantidad" Nullable="false" Precision="17" Scale="8" />
-          <Property Type="Decimal" Name="Valor" Nullable="false" Precision="17" Scale="5" />
-          <Property Type="String" Name="Serie" Nullable="false" MaxLength="100" />
-          <Property Type="Decimal" Name="Costo" Nullable="true" Precision="38" Scale="15" />
-          <Property Type="String" Name="Lote" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Talla" Nullable="false" MaxLength="50" />
-          <Property Type="String" Name="Color" Nullable="false" MaxLength="50" />
-        </ComplexType>
-        <ComplexType Name="Sp_SaldosBancos_Result">
-          <Property Type="String" Name="Banco" Nullable="false" MaxLength="50" />
-          <Property Type="Int16" Name="Empresa" Nullable="false" />
-          <Property Type="Int16" Name="Ano" Nullable="false" />
-          <Property Type="Int16" Name="Periodo" Nullable="false" />
-          <Property Type="Decimal" Name="SaldoI" Nullable="true" Precision="17" Scale="5" />
-          <Property Type="Decimal" Name="SaldoF" Nullable="true" Precision="17" Scale="5" />
         </ComplexType>
         <EntityType Name="C__MigrationHistory">
           <Key>
@@ -18403,10 +18354,10 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblDocumentos" Relationship="Modelo.FK_TblDetalleDocumentos_TblDocumentos" FromRole="TblDetalleDocumentos" ToRole="TblDocumentos" />
           <NavigationProperty Name="TblLotes" Relationship="Modelo.FK_TblDetalleDocumentos_TblLotes" FromRole="TblDetalleDocumentos" ToRole="TblLotes" />
           <NavigationProperty Name="TblPresentacion" Relationship="Modelo.FK_TblDetalleDocumentos_TblPresentacion" FromRole="TblDetalleDocumentos" ToRole="TblPresentacion" />
-          <NavigationProperty Name="TblProductos" Relationship="Modelo.FK_TblDetalleDocumentos_TblProductos" FromRole="TblDetalleDocumentos" ToRole="TblProductos" />
           <NavigationProperty Name="TblSubCCosto" Relationship="Modelo.FK_TblDetalleDocumentos_TblSubCCosto" FromRole="TblDetalleDocumentos" ToRole="TblSubCCosto" />
           <NavigationProperty Name="TblSucursales" Relationship="Modelo.FK_TblDetalleDocumentos_TblSucursales" FromRole="TblDetalleDocumentos" ToRole="TblSucursales" />
           <NavigationProperty Name="TblDetalleListaChequeo" Relationship="Modelo.FK_TblDetalleListaChequeo_TblDetalleDocumentos" FromRole="TblDetalleDocumentos" ToRole="TblDetalleListaChequeo" />
+          <NavigationProperty Name="TblProductos" Relationship="Modelo.FK_TblDetalleDocumentos_TblProductos" FromRole="TblDetalleDocumentos" ToRole="TblProductos" />
         </EntityType>
         <EntityType Name="TblDetalleDocumentosGastos">
           <Key>
@@ -20553,8 +20504,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntDescuento" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="StrDetalle" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="TblLocales" Relationship="Modelo.FK_TblFacturaSerie_TblLocales" FromRole="TblFacturaSerie" ToRole="TblLocales" />
-          <NavigationProperty Name="TblProductos" Relationship="Modelo.FK_TblFacturaSerie_TblProductos" FromRole="TblFacturaSerie" ToRole="TblProductos" />
           <NavigationProperty Name="TblTerceros" Relationship="Modelo.FK_TblFacturaSerie_TblTerceros" FromRole="TblFacturaSerie" ToRole="TblTerceros" />
+          <NavigationProperty Name="TblProductos" Relationship="Modelo.FK_TblFacturaSerie_TblProductos" FromRole="TblFacturaSerie" ToRole="TblProductos" />
         </EntityType>
         <EntityType Name="TblFEListaItems">
           <Key>
@@ -21414,8 +21365,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrUbicacion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblBodegas" Relationship="Modelo.FK_TblMaximoMinimo_TblBodegas" FromRole="TblMaximoMinimo" ToRole="TblBodegas" />
-          <NavigationProperty Name="TblProductos" Relationship="Modelo.FK_TblMaximoMinimo_TblProductos" FromRole="TblMaximoMinimo" ToRole="TblProductos" />
           <NavigationProperty Name="TblUbicaciones" Relationship="Modelo.FK_TblMaximoMinimo_TblUbicaciones" FromRole="TblMaximoMinimo" ToRole="TblUbicaciones" />
+          <NavigationProperty Name="TblProductos" Relationship="Modelo.FK_TblMaximoMinimo_TblProductos" FromRole="TblMaximoMinimo" ToRole="TblProductos" />
         </EntityType>
         <EntityType Name="TblMaxMinInf">
           <Key>
@@ -21872,8 +21823,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrVendedorExterno" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IntSubTotal" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntIva" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <NavigationProperty Name="TblProductos" Relationship="Modelo.FK_TblNovedadesDocumentos_TblProductos" FromRole="TblNovedadesDocumentos" ToRole="TblProductos" />
           <NavigationProperty Name="TblTerceros" Relationship="Modelo.FK_TblNovedadesDocumentos_TblTerceros" FromRole="TblNovedadesDocumentos" ToRole="TblTerceros" />
+          <NavigationProperty Name="TblProductos" Relationship="Modelo.FK_TblNovedadesDocumentos_TblProductos" FromRole="TblNovedadesDocumentos" ToRole="TblProductos" />
         </EntityType>
         <EntityType Name="TblNovedadesG">
           <Key>
@@ -22390,54 +22341,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntValor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IntComision" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
-        </EntityType>
-        <EntityType Name="TblParametrosContabilidadAdm">
-          <Key>
-            <PropertyRef Name="IntEmpresa" />
-            <PropertyRef Name="IntTransaccion" />
-            <PropertyRef Name="IntCabeza" />
-            <PropertyRef Name="IntId" />
-          </Key>
-          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
-          <Property Name="IntTransaccion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntCabeza" Type="Int32" Nullable="false" />
-          <Property Name="IntId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="IntTipo" Type="Int16" Nullable="false" />
-          <Property Name="IntValor" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrFPago" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntTipoTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntRegimenTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntResp05" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrParametro1Tercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrTarActividad" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrCartera" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrVendedor" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrLinea" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="StrIva" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrImpuesto1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrIRetFte" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrSucursalF" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrCCostoF" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="IntPorcentaje" Type="Decimal" Nullable="false" Precision="17" Scale="6" />
-          <Property Name="StrNaturaleza" Type="Int32" />
-          <Property Name="StrCuentaPCGA" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrCuentaNIIF" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrSucursal" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntOriCCosto" Type="Int32" />
-          <Property Name="StrCCosto" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="StrSubCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDocumento" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDocRef" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrNit" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrTercero2" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrAgrupar" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDetalle" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntBase" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntBase2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntVigente" Type="Int32" Nullable="false" />
-          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
-          <NavigationProperty Name="TblTransacciones" Relationship="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones" FromRole="TblParametrosContabilidadAdm" ToRole="TblTransacciones" />
-          <Property Name="StrImpuesto2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblParametrosContabilidadNom">
           <Key>
@@ -23429,142 +23332,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <NavigationProperty Name="TblProductos" Relationship="Modelo.FK_TblProductos_TblProdParametro6" FromRole="TblProdParametro6" ToRole="TblProductos" />
         </EntityType>
-        <EntityType Name="TblProductos">
-          <Key>
-            <PropertyRef Name="StrIdProducto" />
-          </Key>
-          <Property Name="StrIdProducto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDescripcion" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="Strauxiliar" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrCodAlterno" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrProductoPpal" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrLinea" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrGrupo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrClase" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrTipo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrUnidad" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
-          <Property Name="StrUndCompra" Type="String" Nullable="false" MaxLength="6" FixedLength="false" Unicode="false" />
-          <Property Name="StrMoneda" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrProveedor" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntPrecio1" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPrecio2" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPrecio3" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPrecio4" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPrecio5" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPrecio6" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPrecio7" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPrecio8" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPorDesc1" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPorDesc2" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPorDesc3" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPorDesc4" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPorDesc5" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPorDesc6" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPorDesc7" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPorDesc8" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntImpConsumo" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPrecioSug" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPrecioCompra" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntKardex" Type="Int16" Nullable="false" />
-          <Property Name="IntMovil" Type="Int16" Nullable="false" />
-          <Property Name="IntListaChequeo" Type="Int16" Nullable="false" />
-          <Property Name="IntManLote" Type="Int16" Nullable="false" />
-          <Property Name="IntIva" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntIvaMonofasico" Type="Int16" Nullable="false" />
-          <Property Name="IntRetencion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntImpuesto1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntIca" Type="Int16" Nullable="false" />
-          <Property Name="IntVigente" Type="Int16" Nullable="false" />
-          <Property Name="IntMarcado" Type="Int16" Nullable="false" />
-          <Property Name="IntAIU" Type="Int16" Nullable="false" />
-          <Property Name="IntPorcentaje" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPFactor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntActualizaDescripcion" Type="Int16" Nullable="false" />
-          <Property Name="IntActualizaPrecio" Type="Int16" Nullable="false" />
-          <Property Name="IntCapturaCantidad" Type="Int16" Nullable="false" />
-          <Property Name="StrDescripcion1" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="StrOrden" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrParam1" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="StrParam2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrParam3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrPParametro1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrPParametro2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrPParametro3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrPParametro4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrPParametro5" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrPParametro6" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="IntPuntos" Type="Int16" />
-          <Property Name="IntPresupuesto" Type="Int32" Nullable="false" />
-          <Property Name="IntTotalCoef" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntDescuento" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntDescuentoMax" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntDescPromocion" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="DatFechaIPromocion" Type="DateTime" Precision="3" />
-          <Property Name="DatFechaFPromocion" Type="DateTime" Precision="3" />
-          <Property Name="IntControl" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntPeso" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="StrDescripcionCorta" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="DatFechaIProdHab" Type="DateTime" Precision="3" />
-          <Property Name="DatFechaFProdHab" Type="DateTime" Precision="3" />
-          <Property Name="DatFechaIProdNuevo" Type="DateTime" Precision="3" />
-          <Property Name="DatFechaFProdNuevo" Type="DateTime" Precision="3" />
-          <Property Name="IntHabilitar" Type="Int16" Nullable="false" />
-          <Property Name="IntBajoPedido" Type="Int16" Nullable="false" />
-          <Property Name="IntMostrarPedido" Type="Int16" Nullable="false" />
-          <Property Name="IntVisibilidad" Type="Int16" Nullable="false" />
-          <Property Name="IntMaximos" Type="Int16" Nullable="false" />
-          <Property Name="IntMinimos" Type="Int16" Nullable="false" />
-          <Property Name="IntHabilitarProd" Type="Int16" Nullable="false" />
-          <Property Name="DatFechaAct" Type="DateTime" Precision="3" />
-          <Property Name="DatFechaActMovil" Type="DateTime" Precision="3" />
-          <Property Name="DatFechaSmart" Type="DateTime" Precision="3" />
-          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
-          <Property Name="IntIncentivo" Type="Int16" Nullable="false" />
-          <Property Name="StrConceptoPago" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrParam4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrParam5" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrParam6" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrParam7" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrParam8" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrParam9" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="StrDescripcionUrlEcomerce" Type="String" MaxLength="355" FixedLength="false" Unicode="false" />
-          <Property Name="IntAncho" Type="Int32" Nullable="false" />
-          <Property Name="IntAlto" Type="Int32" Nullable="false" />
-          <Property Name="IntLargo" Type="Int32" Nullable="false" />
-          <Property Name="IntEmbalajeIndividual" Type="Int16" Nullable="false" />
-          <Property Name="IntFormaEmpaque" Type="Int16" Nullable="false" />
-          <Property Name="IntPorcentajeProduccion" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
-          <Property Name="IntImpPlastico" Type="Int16" Nullable="false" />
-          <Property Name="IntProductoExcluido" Type="Int16" Nullable="false" />
-          <Property Name="IntImpuesto2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="TblClases" Relationship="Modelo.FK_TblProductos_TblClases" FromRole="TblProductos" ToRole="TblClases" />
-          <NavigationProperty Name="TblDetalleDocumentos" Relationship="Modelo.FK_TblDetalleDocumentos_TblProductos" FromRole="TblProductos" ToRole="TblDetalleDocumentos" />
-          <NavigationProperty Name="TblEnsamble" Relationship="Modelo.FK_TblEnsamble_TblProductos" FromRole="TblProductos" ToRole="TblEnsamble" />
-          <NavigationProperty Name="TblEnsamble1" Relationship="Modelo.FK_TblEnsamble2_TblProductos1" FromRole="TblProductos" ToRole="TblEnsamble" />
-          <NavigationProperty Name="TblFacturaSerie" Relationship="Modelo.FK_TblFacturaSerie_TblProductos" FromRole="TblProductos" ToRole="TblFacturaSerie" />
-          <NavigationProperty Name="TblFisico" Relationship="Modelo.FK_TblFisico_TblProductos" FromRole="TblProductos" ToRole="TblFisico" />
-          <NavigationProperty Name="TblGrupos" Relationship="Modelo.FK_TblProductos_TblGrupos" FromRole="TblProductos" ToRole="TblGrupos" />
-          <NavigationProperty Name="TblImpuesto1" Relationship="Modelo.FK_TblProductos_TblImpuesto1" FromRole="TblProductos" ToRole="TblImpuesto1" />
-          <NavigationProperty Name="TblIvas" Relationship="Modelo.FK_TblProductos_TblIvas" FromRole="TblProductos" ToRole="TblIvas" />
-          <NavigationProperty Name="TblLineas" Relationship="Modelo.FK_TblProductos_TblLineas" FromRole="TblProductos" ToRole="TblLineas" />
-          <NavigationProperty Name="TblMaximoMinimo" Relationship="Modelo.FK_TblMaximoMinimo_TblProductos" FromRole="TblProductos" ToRole="TblMaximoMinimo" />
-          <NavigationProperty Name="TblMonedas" Relationship="Modelo.FK_TblProductos_TblMonedas" FromRole="TblProductos" ToRole="TblMonedas" />
-          <NavigationProperty Name="TblNovedadesDocumentos" Relationship="Modelo.FK_TblNovedadesDocumentos_TblProductos" FromRole="TblProductos" ToRole="TblNovedadesDocumentos" />
-          <NavigationProperty Name="TblPresentacion" Relationship="Modelo.FK_TblPresentacion_TblProductos" FromRole="TblProductos" ToRole="TblPresentacion" />
-          <NavigationProperty Name="TblProdParametro1" Relationship="Modelo.FK_TblProductos_TblProdParametro1" FromRole="TblProductos" ToRole="TblProdParametro1" />
-          <NavigationProperty Name="TblProdParametro2" Relationship="Modelo.FK_TblProductos_TblProdParametro2" FromRole="TblProductos" ToRole="TblProdParametro2" />
-          <NavigationProperty Name="TblProdParametro3" Relationship="Modelo.FK_TblProductos_TblProdParametro3" FromRole="TblProductos" ToRole="TblProdParametro3" />
-          <NavigationProperty Name="TblProdParametro4" Relationship="Modelo.FK_TblProductos_TblProdParametro4" FromRole="TblProductos" ToRole="TblProdParametro4" />
-          <NavigationProperty Name="TblProdParametro5" Relationship="Modelo.FK_TblProductos_TblProdParametro5" FromRole="TblProductos" ToRole="TblProdParametro5" />
-          <NavigationProperty Name="TblProdParametro6" Relationship="Modelo.FK_TblProductos_TblProdParametro6" FromRole="TblProductos" ToRole="TblProdParametro6" />
-          <NavigationProperty Name="TblRetencionFte" Relationship="Modelo.FK_TblProductos_TblRetencionFte" FromRole="TblProductos" ToRole="TblRetencionFte" />
-          <NavigationProperty Name="TblTipos" Relationship="Modelo.FK_TblProductos_TblTipos" FromRole="TblProductos" ToRole="TblTipos" />
-          <NavigationProperty Name="TblUnidades" Relationship="Modelo.FK_TblProductos_TblUnidades" FromRole="TblProductos" ToRole="TblUnidades" />
-          <NavigationProperty Name="TblProductosEquivalentes" Relationship="Modelo.FK_TblProductosEquivalentes_TblProductos" FromRole="TblProductos" ToRole="TblProductosEquivalentes" />
-          <NavigationProperty Name="TblProductosXCategoria" Relationship="Modelo.FK_TblProductosXCategoria_TblProductos" FromRole="TblProductos" ToRole="TblProductosXCategoria" />
-          <NavigationProperty Name="TblRangosPrecio" Relationship="Modelo.FK_TblRangosPrecio_TblProductos" FromRole="TblProductos" ToRole="TblRangosPrecio" />
-          <NavigationProperty Name="TblSaldoPedidos" Relationship="Modelo.FK_TblSaldoPedidos_TblProductos" FromRole="TblProductos" ToRole="TblSaldoPedidos" />
-        </EntityType>
         <EntityType Name="TblProductosEquivalentes">
           <Key>
             <PropertyRef Name="StrProducto" />
@@ -24171,8 +23938,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntValorTotal" Type="Decimal" Precision="17" Scale="5" />
           <Property Name="IntFactor" Type="Decimal" Precision="17" Scale="5" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
-          <NavigationProperty Name="TblProductos" Relationship="Modelo.FK_TblSaldoPedidos_TblProductos" FromRole="TblSaldoPedidos" ToRole="TblProductos" />
           <NavigationProperty Name="TblTransacciones" Relationship="Modelo.FK_TblSaldoPedidos_TblTransacciones" FromRole="TblSaldoPedidos" ToRole="TblTransacciones" />
+          <NavigationProperty Name="TblProductos" Relationship="Modelo.FK_TblSaldoPedidos_TblProductos" FromRole="TblSaldoPedidos" ToRole="TblProductos" />
         </EntityType>
         <EntityType Name="TblSaldosBancos">
           <Key>
@@ -25331,13 +25098,13 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblDocPagos" Relationship="Modelo.FK_TblDocPagos_TblTransacciones" FromRole="TblTransacciones" ToRole="TblDocPagos" />
           <NavigationProperty Name="TblDocumentos" Relationship="Modelo.FK_TblDocumentos_TblTransacciones" FromRole="TblTransacciones" ToRole="TblDocumentos" />
           <NavigationProperty Name="TblFormatosTransaccion" Relationship="Modelo.FK_TblFormatosTransaccion_TblTransacciones" FromRole="TblTransacciones" ToRole="TblFormatosTransaccion" />
-          <NavigationProperty Name="TblParametrosContabilidadAdm" Relationship="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones" FromRole="TblTransacciones" ToRole="TblParametrosContabilidadAdm" />
           <NavigationProperty Name="TblRecaudos" Relationship="Modelo.FK_TblRecaudos_TblTransacciones" FromRole="TblTransacciones" ToRole="TblRecaudos" />
           <NavigationProperty Name="TblRetRegimen" Relationship="Modelo.FK_TblRetRegimen_TblTransacciones" FromRole="TblTransacciones" ToRole="TblRetRegimen" />
           <NavigationProperty Name="TblSaldoPedidos" Relationship="Modelo.FK_TblSaldoPedidos_TblTransacciones" FromRole="TblTransacciones" ToRole="TblSaldoPedidos" />
           <NavigationProperty Name="TblTransaccionesCaja" Relationship="Modelo.FK_TblTransaccionesCaja_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesCaja" />
           <NavigationProperty Name="TblTransaccionesRestriccion" Relationship="Modelo.FK_TblTransaccionesRestriccion_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesRestriccion" />
           <NavigationProperty Name="TblTransaccionUsuario" Relationship="Modelo.FK_TblTransaccionUsuario_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionUsuario" />
+          <NavigationProperty Name="TblParametrosContabilidadAdm" Relationship="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones" FromRole="TblTransacciones" ToRole="TblParametrosContabilidadAdm" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -27340,18 +27107,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TblProductos_TblClases">
-          <End Type="Modelo.TblClases" Role="TblClases" Multiplicity="0..1" />
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblClases">
-              <PropertyRef Name="StrIdClase" />
-            </Principal>
-            <Dependent Role="TblProductos">
-              <PropertyRef Name="StrClase" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_TblConDocumentos_TblComprobantes">
           <End Type="Modelo.TblComprobantes" Role="TblComprobantes" Multiplicity="1" />
           <End Type="Modelo.TblConDocumentos" Role="TblConDocumentos" Multiplicity="*" />
@@ -27891,18 +27646,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <Dependent Role="TblDetalleDocumentos">
               <PropertyRef Name="StrProducto" />
               <PropertyRef Name="StrUnidad" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblDetalleDocumentos_TblProductos">
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1" />
-          <End Type="Modelo.TblDetalleDocumentos" Role="TblDetalleDocumentos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProductos">
-              <PropertyRef Name="StrIdProducto" />
-            </Principal>
-            <Dependent Role="TblDetalleDocumentos">
-              <PropertyRef Name="StrProducto" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -29124,30 +28867,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TblEnsamble_TblProductos">
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1" />
-          <End Type="Modelo.TblEnsamble" Role="TblEnsamble" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProductos">
-              <PropertyRef Name="StrIdProducto" />
-            </Principal>
-            <Dependent Role="TblEnsamble">
-              <PropertyRef Name="StrProductoPPal" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblEnsamble2_TblProductos1">
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1" />
-          <End Type="Modelo.TblEnsamble" Role="TblEnsamble" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProductos">
-              <PropertyRef Name="StrIdProducto" />
-            </Principal>
-            <Dependent Role="TblEnsamble">
-              <PropertyRef Name="StrProductoSecundario" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_TblEstacionesPos_TblEstablecimientos">
           <End Type="Modelo.TblEstablecimientos" Role="TblEstablecimientos" Multiplicity="1" />
           <End Type="Modelo.TblEstacionesPos" Role="TblEstacionesPos" Multiplicity="*" />
@@ -29296,20 +29015,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TblFacturaSerie_TblProductos">
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblFacturaSerie" Role="TblFacturaSerie" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProductos">
-              <PropertyRef Name="StrIdProducto" />
-            </Principal>
-            <Dependent Role="TblFacturaSerie">
-              <PropertyRef Name="StrProducto" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_TblFacturaSerie_TblTerceros">
           <End Type="Modelo.TblTerceros" Role="TblTerceros" Multiplicity="1">
             <OnDelete Action="Cascade" />
@@ -29341,20 +29046,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
               <PropertyRef Name="StrLote" />
               <PropertyRef Name="StrTalla" />
               <PropertyRef Name="StrColor" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblFisico_TblProductos">
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblFisico" Role="TblFisico" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProductos">
-              <PropertyRef Name="StrIdProducto" />
-            </Principal>
-            <Dependent Role="TblFisico">
-              <PropertyRef Name="StrProducto" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -29430,18 +29121,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TblProductos_TblGrupos">
-          <End Type="Modelo.TblGrupos" Role="TblGrupos" Multiplicity="0..1" />
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblGrupos">
-              <PropertyRef Name="StrIdGrupo" />
-            </Principal>
-            <Dependent Role="TblProductos">
-              <PropertyRef Name="StrGrupo" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_TblHistoricoClics_TblUsuarios">
           <End Type="Modelo.TblUsuarios" Role="TblUsuarios" Multiplicity="1" />
           <End Type="Modelo.TblHistoricoClics" Role="TblHistoricoClics" Multiplicity="*" />
@@ -29454,30 +29133,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TblProductos_TblImpuesto1">
-          <End Type="Modelo.TblImpuesto1" Role="TblImpuesto1" Multiplicity="0..1" />
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblImpuesto1">
-              <PropertyRef Name="IntIdCodigo" />
-            </Principal>
-            <Dependent Role="TblProductos">
-              <PropertyRef Name="IntImpuesto1" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblProductos_TblIvas">
-          <End Type="Modelo.TblIvas" Role="TblIvas" Multiplicity="1" />
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblIvas">
-              <PropertyRef Name="IntIdIva" />
-            </Principal>
-            <Dependent Role="TblProductos">
-              <PropertyRef Name="IntIva" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_TblListaChequeo_TblLineas">
           <End Type="Modelo.TblLineas" Role="TblLineas" Multiplicity="1" />
           <End Type="Modelo.TblListaChequeo" Role="TblListaChequeo" Multiplicity="*" />
@@ -29486,18 +29141,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
               <PropertyRef Name="StrIdLinea" />
             </Principal>
             <Dependent Role="TblListaChequeo">
-              <PropertyRef Name="StrLinea" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblProductos_TblLineas">
-          <End Type="Modelo.TblLineas" Role="TblLineas" Multiplicity="0..1" />
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblLineas">
-              <PropertyRef Name="StrIdLinea" />
-            </Principal>
-            <Dependent Role="TblProductos">
               <PropertyRef Name="StrLinea" />
             </Dependent>
           </ReferentialConstraint>
@@ -29539,20 +29182,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Principal>
             <Dependent Role="TblLocalesPropietarios">
               <PropertyRef Name="StrPropietario" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblMaximoMinimo_TblProductos">
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblMaximoMinimo" Role="TblMaximoMinimo" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProductos">
-              <PropertyRef Name="StrIdProducto" />
-            </Principal>
-            <Dependent Role="TblMaximoMinimo">
-              <PropertyRef Name="StrProducto" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -29623,32 +29252,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Principal>
             <Dependent Role="TblMMParametros">
               <PropertyRef Name="StrFormato" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblProductos_TblMonedas">
-          <End Type="Modelo.TblMonedas" Role="TblMonedas" Multiplicity="1" />
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblMonedas">
-              <PropertyRef Name="StrIdMoneda" />
-            </Principal>
-            <Dependent Role="TblProductos">
-              <PropertyRef Name="StrMoneda" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblNovedadesDocumentos_TblProductos">
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblNovedadesDocumentos" Role="TblNovedadesDocumentos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProductos">
-              <PropertyRef Name="StrIdProducto" />
-            </Principal>
-            <Dependent Role="TblNovedadesDocumentos">
-              <PropertyRef Name="StrProducto" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -29844,22 +29447,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TblParametrosContabilidadAdm_TblTransacciones">
-          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblParametrosContabilidadAdm" Role="TblParametrosContabilidadAdm" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblTransacciones">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntIdTransaccion" />
-            </Principal>
-            <Dependent Role="TblParametrosContabilidadAdm">
-              <PropertyRef Name="IntEmpresa" />
-              <PropertyRef Name="IntTransaccion" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_TblParametrosCorreo_TblTiposCorreo">
           <End Type="Modelo.TblTiposCorreo" Role="TblTiposCorreo" Multiplicity="1" />
           <End Type="Modelo.TblParametrosCorreo" Role="TblParametrosCorreo" Multiplicity="*" />
@@ -29912,20 +29499,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_TblPresentacion_TblProductos">
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblPresentacion" Role="TblPresentacion" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProductos">
-              <PropertyRef Name="StrIdProducto" />
-            </Principal>
-            <Dependent Role="TblPresentacion">
-              <PropertyRef Name="StrProducto" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_TblSaldosNom_TblPrestamos">
           <End Type="Modelo.TblPrestamos" Role="TblPrestamos" Multiplicity="1" />
           <End Type="Modelo.TblSaldosNom" Role="TblSaldosNom" Multiplicity="*" />
@@ -29969,168 +29542,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
             <Dependent Role="TblPresupuesto">
               <PropertyRef Name="IntEmpresa" />
               <PropertyRef Name="StrSucursal" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblProductos_TblProdParametro1">
-          <End Type="Modelo.TblProdParametro1" Role="TblProdParametro1" Multiplicity="0..1" />
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProdParametro1">
-              <PropertyRef Name="StrIdPParametro1" />
-            </Principal>
-            <Dependent Role="TblProductos">
-              <PropertyRef Name="StrPParametro1" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblProductos_TblProdParametro2">
-          <End Type="Modelo.TblProdParametro2" Role="TblProdParametro2" Multiplicity="0..1" />
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProdParametro2">
-              <PropertyRef Name="StrIdPParametro" />
-            </Principal>
-            <Dependent Role="TblProductos">
-              <PropertyRef Name="StrPParametro2" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblProductos_TblProdParametro3">
-          <End Type="Modelo.TblProdParametro3" Role="TblProdParametro3" Multiplicity="0..1" />
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProdParametro3">
-              <PropertyRef Name="StrIdPParametro" />
-            </Principal>
-            <Dependent Role="TblProductos">
-              <PropertyRef Name="StrPParametro3" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblProductos_TblProdParametro4">
-          <End Type="Modelo.TblProdParametro4" Role="TblProdParametro4" Multiplicity="0..1" />
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProdParametro4">
-              <PropertyRef Name="StrIdPParametro" />
-            </Principal>
-            <Dependent Role="TblProductos">
-              <PropertyRef Name="StrPParametro4" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblProductos_TblProdParametro5">
-          <End Type="Modelo.TblProdParametro5" Role="TblProdParametro5" Multiplicity="0..1" />
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProdParametro5">
-              <PropertyRef Name="StrIdPParametro" />
-            </Principal>
-            <Dependent Role="TblProductos">
-              <PropertyRef Name="StrPParametro5" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblProductos_TblProdParametro6">
-          <End Type="Modelo.TblProdParametro6" Role="TblProdParametro6" Multiplicity="0..1" />
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProdParametro6">
-              <PropertyRef Name="StrIdPParametro" />
-            </Principal>
-            <Dependent Role="TblProductos">
-              <PropertyRef Name="StrPParametro6" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblProductos_TblRetencionFte">
-          <End Type="Modelo.TblRetencionFte" Role="TblRetencionFte" Multiplicity="0..1" />
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblRetencionFte">
-              <PropertyRef Name="IntIdRetencion" />
-            </Principal>
-            <Dependent Role="TblProductos">
-              <PropertyRef Name="IntRetencion" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblProductos_TblTipos">
-          <End Type="Modelo.TblTipos" Role="TblTipos" Multiplicity="0..1" />
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblTipos">
-              <PropertyRef Name="StrIdTipo" />
-            </Principal>
-            <Dependent Role="TblProductos">
-              <PropertyRef Name="StrTipo" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblProductos_TblUnidades">
-          <End Type="Modelo.TblUnidades" Role="TblUnidades" Multiplicity="0..1" />
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblUnidades">
-              <PropertyRef Name="StrIdUnidad" />
-            </Principal>
-            <Dependent Role="TblProductos">
-              <PropertyRef Name="StrUnidad" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblProductosEquivalentes_TblProductos">
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblProductosEquivalentes" Role="TblProductosEquivalentes" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProductos">
-              <PropertyRef Name="StrIdProducto" />
-            </Principal>
-            <Dependent Role="TblProductosEquivalentes">
-              <PropertyRef Name="StrProducto" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblProductosXCategoria_TblProductos">
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblProductosXCategoria" Role="TblProductosXCategoria" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProductos">
-              <PropertyRef Name="StrIdProducto" />
-            </Principal>
-            <Dependent Role="TblProductosXCategoria">
-              <PropertyRef Name="StrProducto" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblRangosPrecio_TblProductos">
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1" />
-          <End Type="Modelo.TblRangosPrecio" Role="TblRangosPrecio" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProductos">
-              <PropertyRef Name="StrIdProducto" />
-            </Principal>
-            <Dependent Role="TblRangosPrecio">
-              <PropertyRef Name="StrProducto" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TblSaldoPedidos_TblProductos">
-          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1">
-            <OnDelete Action="Cascade" />
-          </End>
-          <End Type="Modelo.TblSaldoPedidos" Role="TblSaldoPedidos" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="TblProductos">
-              <PropertyRef Name="StrIdProducto" />
-            </Principal>
-            <Dependent Role="TblSaldoPedidos">
-              <PropertyRef Name="StrProducto" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -30635,6 +30046,643 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="IntCancelado" Type="Decimal" Precision="38" Scale="8" />
           <Property Name="IntSaldoFinal" Type="Decimal" Precision="38" Scale="5" />
         </EntityType>
+        <ComplexType Name="Sp_Cartera_Result">
+          <Property Type="Int16" Name="IntEmpresa" Nullable="false" />
+          <Property Type="Int16" Name="IntAno" Nullable="false" />
+          <Property Type="Int16" Name="IntPeriodo" Nullable="false" />
+          <Property Type="String" Name="IntTransaccion" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="IntDocumento" Nullable="false" />
+          <Property Type="String" Name="StrTercero" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="IntCuota" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="DatVencimiento" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="DatFecha" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="IntEdadDoc" Nullable="true" />
+          <Property Type="Int32" Name="IntEdadDocDoc" Nullable="true" />
+          <Property Type="String" Name="StrGrupo" Nullable="true" MaxLength="50" />
+          <Property Type="Decimal" Name="IntSaldoI" Nullable="true" Precision="38" Scale="5" />
+          <Property Type="Decimal" Name="IntSaldoF" Nullable="true" Precision="38" Scale="5" />
+          <Property Type="String" Name="StrTipoCartera" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="IntDocRef" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="StrClase" Nullable="false" MaxLength="50" />
+          <Property Type="Decimal" Name="IntVrDocumento" Nullable="true" Precision="38" Scale="5" />
+          <Property Type="Decimal" Name="IntIngresos" Nullable="true" Precision="38" Scale="5" />
+          <Property Type="Decimal" Name="IntPagos" Nullable="true" Precision="38" Scale="5" />
+          <Property Type="String" Name="StrLocal" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="StrDescripcionLocal" Nullable="true" MaxLength="150" />
+          <Property Type="Decimal" Name="IntIntereses" Nullable="true" Precision="38" Scale="5" />
+          <Property Type="String" Name="StrIdVendedor" Nullable="false" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="Sp_EntradasProductos_Result">
+          <Property Type="String" Name="Tr" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Doc" Nullable="false" />
+          <Property Type="DateTime" Name="Fecha" Nullable="false" Precision="23" />
+          <Property Type="String" Name="Tercero" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="150" />
+          <Property Type="Decimal" Name="Cantidad" Nullable="false" Precision="17" Scale="8" />
+          <Property Type="Decimal" Name="Valor" Nullable="false" Precision="17" Scale="5" />
+          <Property Type="Decimal" Name="Costo" Nullable="true" Precision="38" Scale="15" />
+          <Property Type="String" Name="Serie" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="Lote" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Producto" Nullable="false" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="Sp_Inventario_Result">
+          <Property Type="Int16" Name="IntEmpresa" Nullable="true" />
+          <Property Type="String" Name="StrIdProducto" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="IntBodega" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="StrLote" Nullable="false" MaxLength="50" />
+          <Property Type="Int16" Name="IntAno" Nullable="true" />
+          <Property Type="Int16" Name="IntPeriodo" Nullable="true" />
+          <Property Type="String" Name="StrTalla" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="StrColor" Nullable="false" MaxLength="50" />
+          <Property Type="Decimal" Name="IntCantidadFinal" Nullable="true" Precision="38" Scale="8" />
+          <Property Type="Decimal" Name="IntValorFinal" Nullable="true" Precision="38" Scale="5" />
+          <Property Type="String" Name="StrSKU" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="StrEAN" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="VencimientoLote" Nullable="true" Precision="23" />
+          <Property Type="Decimal" Name="PrecioLote" Nullable="false" Precision="17" Scale="5" />
+          <Property Type="String" Name="ColorDescripcion" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="TallaDescripcion" Nullable="true" MaxLength="50" />
+          <Property Type="Decimal" Name="PrecioLote1" Nullable="false" Precision="17" Scale="5" />
+          <Property Type="Int32" Name="OrdenLote" Nullable="false" />
+          <Property Type="Int16" Name="Estado" Nullable="false" />
+          <Property Type="Int32" Name="OrdenColor" Nullable="false" />
+          <Property Type="Int32" Name="OrdenTalla" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Sp_SaldosBancos_Result">
+          <Property Type="String" Name="Banco" Nullable="false" MaxLength="50" />
+          <Property Type="Int16" Name="Empresa" Nullable="false" />
+          <Property Type="Int16" Name="Ano" Nullable="false" />
+          <Property Type="Int16" Name="Periodo" Nullable="false" />
+          <Property Type="Decimal" Name="SaldoI" Nullable="true" Precision="17" Scale="5" />
+          <Property Type="Decimal" Name="SaldoF" Nullable="true" Precision="17" Scale="5" />
+        </ComplexType>
+        <ComplexType Name="Sp_SaldosProductos_Result">
+          <Property Type="Int16" Name="Empresa" Nullable="false" />
+          <Property Type="String" Name="Producto" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Bodega" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Lote" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Talla" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Color" Nullable="false" MaxLength="50" />
+          <Property Type="Decimal" Name="Saldo" Nullable="true" Precision="38" Scale="8" />
+          <Property Type="Decimal" Name="Costo" Nullable="true" Precision="38" Scale="5" />
+          <Property Type="String" Name="Ubicacion" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="Sp_SalidasProductos_Result">
+          <Property Type="String" Name="Tr" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Doc" Nullable="false" />
+          <Property Type="DateTime" Name="Fecha" Nullable="false" Precision="23" />
+          <Property Type="String" Name="Tercero" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Nombre" Nullable="false" MaxLength="150" />
+          <Property Type="Decimal" Name="Cantidad" Nullable="false" Precision="17" Scale="8" />
+          <Property Type="Decimal" Name="Valor" Nullable="false" Precision="17" Scale="5" />
+          <Property Type="String" Name="Serie" Nullable="false" MaxLength="100" />
+          <Property Type="Decimal" Name="Costo" Nullable="true" Precision="38" Scale="15" />
+          <Property Type="String" Name="Lote" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Talla" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Color" Nullable="false" MaxLength="50" />
+        </ComplexType>
+        <EntityType Name="TblProductos">
+          <Key>
+            <PropertyRef Name="StrIdProducto" />
+          </Key>
+          <Property Name="StrIdProducto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDescripcion" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Strauxiliar" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCodAlterno" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrProductoPpal" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrLinea" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrGrupo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrClase" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTipo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrUnidad" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="StrUndCompra" Type="String" Nullable="false" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Name="StrMoneda" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrProveedor" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntPrecio1" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPrecio2" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPrecio3" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPrecio4" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPrecio5" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPrecio6" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPrecio7" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPrecio8" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPorDesc1" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPorDesc2" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPorDesc3" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPorDesc4" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPorDesc5" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPorDesc6" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPorDesc7" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPorDesc8" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntImpConsumo" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPrecioSug" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPrecioCompra" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntKardex" Type="Int16" Nullable="false" />
+          <Property Name="IntMovil" Type="Int16" Nullable="false" />
+          <Property Name="IntListaChequeo" Type="Int16" Nullable="false" />
+          <Property Name="IntManLote" Type="Int16" Nullable="false" />
+          <Property Name="IntIva" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntIvaMonofasico" Type="Int16" Nullable="false" />
+          <Property Name="IntRetencion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntImpuesto1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntIca" Type="Int16" Nullable="false" />
+          <Property Name="IntVigente" Type="Int16" Nullable="false" />
+          <Property Name="IntMarcado" Type="Int16" Nullable="false" />
+          <Property Name="IntAIU" Type="Int16" Nullable="false" />
+          <Property Name="IntPorcentaje" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPFactor" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntActualizaDescripcion" Type="Int16" Nullable="false" />
+          <Property Name="IntActualizaPrecio" Type="Int16" Nullable="false" />
+          <Property Name="IntCapturaCantidad" Type="Int16" Nullable="false" />
+          <Property Name="StrDescripcion1" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="StrOrden" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrParam1" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="StrParam2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrParam3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrPParametro1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrPParametro2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrPParametro3" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrPParametro4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrPParametro5" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrPParametro6" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntPuntos" Type="Int16" />
+          <Property Name="IntPresupuesto" Type="Int32" Nullable="false" />
+          <Property Name="IntTotalCoef" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntDescuento" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntDescuentoMax" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntDescPromocion" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="DatFechaIPromocion" Type="DateTime" Precision="3" />
+          <Property Name="DatFechaFPromocion" Type="DateTime" Precision="3" />
+          <Property Name="IntControl" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntPeso" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="StrDescripcionCorta" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="DatFechaIProdHab" Type="DateTime" Precision="3" />
+          <Property Name="DatFechaFProdHab" Type="DateTime" Precision="3" />
+          <Property Name="DatFechaIProdNuevo" Type="DateTime" Precision="3" />
+          <Property Name="DatFechaFProdNuevo" Type="DateTime" Precision="3" />
+          <Property Name="IntHabilitar" Type="Int16" Nullable="false" />
+          <Property Name="IntBajoPedido" Type="Int16" Nullable="false" />
+          <Property Name="IntMostrarPedido" Type="Int16" Nullable="false" />
+          <Property Name="IntVisibilidad" Type="Int16" Nullable="false" />
+          <Property Name="IntMaximos" Type="Int16" Nullable="false" />
+          <Property Name="IntMinimos" Type="Int16" Nullable="false" />
+          <Property Name="IntHabilitarProd" Type="Int16" Nullable="false" />
+          <Property Name="DatFechaAct" Type="DateTime" Precision="3" />
+          <Property Name="DatFechaActMovil" Type="DateTime" Precision="3" />
+          <Property Name="DatFechaSmart" Type="DateTime" Precision="3" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="IntIncentivo" Type="Int16" Nullable="false" />
+          <Property Name="StrConceptoPago" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrParam4" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrParam5" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrParam6" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrParam7" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrParam8" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrParam9" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDescripcionUrlEcomerce" Type="String" MaxLength="355" FixedLength="false" Unicode="false" />
+          <Property Name="IntAncho" Type="Int32" Nullable="false" />
+          <Property Name="IntAlto" Type="Int32" Nullable="false" />
+          <Property Name="IntLargo" Type="Int32" Nullable="false" />
+          <Property Name="IntEmbalajeIndividual" Type="Int16" Nullable="false" />
+          <Property Name="IntFormaEmpaque" Type="Int16" Nullable="false" />
+          <Property Name="IntPorcentajeProduccion" Type="Decimal" Nullable="false" Precision="17" Scale="5" />
+          <Property Name="IntImpPlastico" Type="Int16" Nullable="false" />
+          <Property Name="IntProductoExcluido" Type="Int16" Nullable="false" />
+          <Property Name="IntImpuesto2" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="TblClases" Relationship="Modelo.FK_TblProductos_TblClases" FromRole="TblProductos" ToRole="TblClases" />
+          <NavigationProperty Name="TblDetalleDocumentos" Relationship="Modelo.FK_TblDetalleDocumentos_TblProductos" FromRole="TblProductos" ToRole="TblDetalleDocumentos" />
+          <NavigationProperty Name="TblEnsamble" Relationship="Modelo.FK_TblEnsamble_TblProductos" FromRole="TblProductos" ToRole="TblEnsamble" />
+          <NavigationProperty Name="TblEnsamble1" Relationship="Modelo.FK_TblEnsamble2_TblProductos1" FromRole="TblProductos" ToRole="TblEnsamble" />
+          <NavigationProperty Name="TblFacturaSerie" Relationship="Modelo.FK_TblFacturaSerie_TblProductos" FromRole="TblProductos" ToRole="TblFacturaSerie" />
+          <NavigationProperty Name="TblFisico" Relationship="Modelo.FK_TblFisico_TblProductos" FromRole="TblProductos" ToRole="TblFisico" />
+          <NavigationProperty Name="TblGrupos" Relationship="Modelo.FK_TblProductos_TblGrupos" FromRole="TblProductos" ToRole="TblGrupos" />
+          <NavigationProperty Name="TblImpuesto1" Relationship="Modelo.FK_TblProductos_TblImpuesto1" FromRole="TblProductos" ToRole="TblImpuesto1" />
+          <NavigationProperty Name="TblIvas" Relationship="Modelo.FK_TblProductos_TblIvas" FromRole="TblProductos" ToRole="TblIvas" />
+          <NavigationProperty Name="TblLineas" Relationship="Modelo.FK_TblProductos_TblLineas" FromRole="TblProductos" ToRole="TblLineas" />
+          <NavigationProperty Name="TblMaximoMinimo" Relationship="Modelo.FK_TblMaximoMinimo_TblProductos" FromRole="TblProductos" ToRole="TblMaximoMinimo" />
+          <NavigationProperty Name="TblMonedas" Relationship="Modelo.FK_TblProductos_TblMonedas" FromRole="TblProductos" ToRole="TblMonedas" />
+          <NavigationProperty Name="TblNovedadesDocumentos" Relationship="Modelo.FK_TblNovedadesDocumentos_TblProductos" FromRole="TblProductos" ToRole="TblNovedadesDocumentos" />
+          <NavigationProperty Name="TblPresentacion" Relationship="Modelo.FK_TblPresentacion_TblProductos" FromRole="TblProductos" ToRole="TblPresentacion" />
+          <NavigationProperty Name="TblProdParametro1" Relationship="Modelo.FK_TblProductos_TblProdParametro1" FromRole="TblProductos" ToRole="TblProdParametro1" />
+          <NavigationProperty Name="TblProdParametro2" Relationship="Modelo.FK_TblProductos_TblProdParametro2" FromRole="TblProductos" ToRole="TblProdParametro2" />
+          <NavigationProperty Name="TblProdParametro3" Relationship="Modelo.FK_TblProductos_TblProdParametro3" FromRole="TblProductos" ToRole="TblProdParametro3" />
+          <NavigationProperty Name="TblProdParametro4" Relationship="Modelo.FK_TblProductos_TblProdParametro4" FromRole="TblProductos" ToRole="TblProdParametro4" />
+          <NavigationProperty Name="TblProdParametro5" Relationship="Modelo.FK_TblProductos_TblProdParametro5" FromRole="TblProductos" ToRole="TblProdParametro5" />
+          <NavigationProperty Name="TblProdParametro6" Relationship="Modelo.FK_TblProductos_TblProdParametro6" FromRole="TblProductos" ToRole="TblProdParametro6" />
+          <NavigationProperty Name="TblRetencionFte" Relationship="Modelo.FK_TblProductos_TblRetencionFte" FromRole="TblProductos" ToRole="TblRetencionFte" />
+          <NavigationProperty Name="TblTipos" Relationship="Modelo.FK_TblProductos_TblTipos" FromRole="TblProductos" ToRole="TblTipos" />
+          <NavigationProperty Name="TblUnidades" Relationship="Modelo.FK_TblProductos_TblUnidades" FromRole="TblProductos" ToRole="TblUnidades" />
+          <NavigationProperty Name="TblProductosEquivalentes" Relationship="Modelo.FK_TblProductosEquivalentes_TblProductos" FromRole="TblProductos" ToRole="TblProductosEquivalentes" />
+          <NavigationProperty Name="TblProductosXCategoria" Relationship="Modelo.FK_TblProductosXCategoria_TblProductos" FromRole="TblProductos" ToRole="TblProductosXCategoria" />
+          <NavigationProperty Name="TblRangosPrecio" Relationship="Modelo.FK_TblRangosPrecio_TblProductos" FromRole="TblProductos" ToRole="TblRangosPrecio" />
+          <NavigationProperty Name="TblSaldoPedidos" Relationship="Modelo.FK_TblSaldoPedidos_TblProductos" FromRole="TblProductos" ToRole="TblSaldoPedidos" />
+        </EntityType>
+        <Association Name="FK_TblProductos_TblClases">
+          <End Type="Modelo.TblClases" Role="TblClases" Multiplicity="0..1" />
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblClases">
+              <PropertyRef Name="StrIdClase" />
+            </Principal>
+            <Dependent Role="TblProductos">
+              <PropertyRef Name="StrClase" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblDetalleDocumentos_TblProductos">
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1" />
+          <End Type="Modelo.TblDetalleDocumentos" Role="TblDetalleDocumentos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProductos">
+              <PropertyRef Name="StrIdProducto" />
+            </Principal>
+            <Dependent Role="TblDetalleDocumentos">
+              <PropertyRef Name="StrProducto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblEnsamble_TblProductos">
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1" />
+          <End Type="Modelo.TblEnsamble" Role="TblEnsamble" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProductos">
+              <PropertyRef Name="StrIdProducto" />
+            </Principal>
+            <Dependent Role="TblEnsamble">
+              <PropertyRef Name="StrProductoPPal" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblEnsamble2_TblProductos1">
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1" />
+          <End Type="Modelo.TblEnsamble" Role="TblEnsamble" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProductos">
+              <PropertyRef Name="StrIdProducto" />
+            </Principal>
+            <Dependent Role="TblEnsamble">
+              <PropertyRef Name="StrProductoSecundario" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblFacturaSerie_TblProductos">
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblFacturaSerie" Role="TblFacturaSerie" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProductos">
+              <PropertyRef Name="StrIdProducto" />
+            </Principal>
+            <Dependent Role="TblFacturaSerie">
+              <PropertyRef Name="StrProducto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblFisico_TblProductos">
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblFisico" Role="TblFisico" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProductos">
+              <PropertyRef Name="StrIdProducto" />
+            </Principal>
+            <Dependent Role="TblFisico">
+              <PropertyRef Name="StrProducto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblProductos_TblGrupos">
+          <End Type="Modelo.TblGrupos" Role="TblGrupos" Multiplicity="0..1" />
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblGrupos">
+              <PropertyRef Name="StrIdGrupo" />
+            </Principal>
+            <Dependent Role="TblProductos">
+              <PropertyRef Name="StrGrupo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblProductos_TblImpuesto1">
+          <End Type="Modelo.TblImpuesto1" Role="TblImpuesto1" Multiplicity="0..1" />
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblImpuesto1">
+              <PropertyRef Name="IntIdCodigo" />
+            </Principal>
+            <Dependent Role="TblProductos">
+              <PropertyRef Name="IntImpuesto1" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblProductos_TblIvas">
+          <End Type="Modelo.TblIvas" Role="TblIvas" Multiplicity="1" />
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblIvas">
+              <PropertyRef Name="IntIdIva" />
+            </Principal>
+            <Dependent Role="TblProductos">
+              <PropertyRef Name="IntIva" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblProductos_TblLineas">
+          <End Type="Modelo.TblLineas" Role="TblLineas" Multiplicity="0..1" />
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblLineas">
+              <PropertyRef Name="StrIdLinea" />
+            </Principal>
+            <Dependent Role="TblProductos">
+              <PropertyRef Name="StrLinea" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblMaximoMinimo_TblProductos">
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblMaximoMinimo" Role="TblMaximoMinimo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProductos">
+              <PropertyRef Name="StrIdProducto" />
+            </Principal>
+            <Dependent Role="TblMaximoMinimo">
+              <PropertyRef Name="StrProducto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblProductos_TblMonedas">
+          <End Type="Modelo.TblMonedas" Role="TblMonedas" Multiplicity="1" />
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblMonedas">
+              <PropertyRef Name="StrIdMoneda" />
+            </Principal>
+            <Dependent Role="TblProductos">
+              <PropertyRef Name="StrMoneda" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblNovedadesDocumentos_TblProductos">
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblNovedadesDocumentos" Role="TblNovedadesDocumentos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProductos">
+              <PropertyRef Name="StrIdProducto" />
+            </Principal>
+            <Dependent Role="TblNovedadesDocumentos">
+              <PropertyRef Name="StrProducto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblPresentacion_TblProductos">
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblPresentacion" Role="TblPresentacion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProductos">
+              <PropertyRef Name="StrIdProducto" />
+            </Principal>
+            <Dependent Role="TblPresentacion">
+              <PropertyRef Name="StrProducto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblProductos_TblProdParametro1">
+          <End Type="Modelo.TblProdParametro1" Role="TblProdParametro1" Multiplicity="0..1" />
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProdParametro1">
+              <PropertyRef Name="StrIdPParametro1" />
+            </Principal>
+            <Dependent Role="TblProductos">
+              <PropertyRef Name="StrPParametro1" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblProductos_TblProdParametro2">
+          <End Type="Modelo.TblProdParametro2" Role="TblProdParametro2" Multiplicity="0..1" />
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProdParametro2">
+              <PropertyRef Name="StrIdPParametro" />
+            </Principal>
+            <Dependent Role="TblProductos">
+              <PropertyRef Name="StrPParametro2" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblProductos_TblProdParametro3">
+          <End Type="Modelo.TblProdParametro3" Role="TblProdParametro3" Multiplicity="0..1" />
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProdParametro3">
+              <PropertyRef Name="StrIdPParametro" />
+            </Principal>
+            <Dependent Role="TblProductos">
+              <PropertyRef Name="StrPParametro3" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblProductos_TblProdParametro4">
+          <End Type="Modelo.TblProdParametro4" Role="TblProdParametro4" Multiplicity="0..1" />
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProdParametro4">
+              <PropertyRef Name="StrIdPParametro" />
+            </Principal>
+            <Dependent Role="TblProductos">
+              <PropertyRef Name="StrPParametro4" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblProductos_TblProdParametro5">
+          <End Type="Modelo.TblProdParametro5" Role="TblProdParametro5" Multiplicity="0..1" />
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProdParametro5">
+              <PropertyRef Name="StrIdPParametro" />
+            </Principal>
+            <Dependent Role="TblProductos">
+              <PropertyRef Name="StrPParametro5" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblProductos_TblProdParametro6">
+          <End Type="Modelo.TblProdParametro6" Role="TblProdParametro6" Multiplicity="0..1" />
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProdParametro6">
+              <PropertyRef Name="StrIdPParametro" />
+            </Principal>
+            <Dependent Role="TblProductos">
+              <PropertyRef Name="StrPParametro6" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblProductos_TblRetencionFte">
+          <End Type="Modelo.TblRetencionFte" Role="TblRetencionFte" Multiplicity="0..1" />
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblRetencionFte">
+              <PropertyRef Name="IntIdRetencion" />
+            </Principal>
+            <Dependent Role="TblProductos">
+              <PropertyRef Name="IntRetencion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblProductos_TblTipos">
+          <End Type="Modelo.TblTipos" Role="TblTipos" Multiplicity="0..1" />
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblTipos">
+              <PropertyRef Name="StrIdTipo" />
+            </Principal>
+            <Dependent Role="TblProductos">
+              <PropertyRef Name="StrTipo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblProductos_TblUnidades">
+          <End Type="Modelo.TblUnidades" Role="TblUnidades" Multiplicity="0..1" />
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblUnidades">
+              <PropertyRef Name="StrIdUnidad" />
+            </Principal>
+            <Dependent Role="TblProductos">
+              <PropertyRef Name="StrUnidad" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblProductosEquivalentes_TblProductos">
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblProductosEquivalentes" Role="TblProductosEquivalentes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProductos">
+              <PropertyRef Name="StrIdProducto" />
+            </Principal>
+            <Dependent Role="TblProductosEquivalentes">
+              <PropertyRef Name="StrProducto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblProductosXCategoria_TblProductos">
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblProductosXCategoria" Role="TblProductosXCategoria" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProductos">
+              <PropertyRef Name="StrIdProducto" />
+            </Principal>
+            <Dependent Role="TblProductosXCategoria">
+              <PropertyRef Name="StrProducto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblRangosPrecio_TblProductos">
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1" />
+          <End Type="Modelo.TblRangosPrecio" Role="TblRangosPrecio" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProductos">
+              <PropertyRef Name="StrIdProducto" />
+            </Principal>
+            <Dependent Role="TblRangosPrecio">
+              <PropertyRef Name="StrProducto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TblSaldoPedidos_TblProductos">
+          <End Type="Modelo.TblProductos" Role="TblProductos" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblSaldoPedidos" Role="TblSaldoPedidos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblProductos">
+              <PropertyRef Name="StrIdProducto" />
+            </Principal>
+            <Dependent Role="TblSaldoPedidos">
+              <PropertyRef Name="StrProducto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TblParametrosContabilidadAdm">
+          <Key>
+            <PropertyRef Name="IntEmpresa" />
+            <PropertyRef Name="IntTransaccion" />
+            <PropertyRef Name="IntCabeza" />
+            <PropertyRef Name="IntId" />
+          </Key>
+          <Property Name="IntEmpresa" Type="Int16" Nullable="false" />
+          <Property Name="IntTransaccion" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntCabeza" Type="Int32" Nullable="false" />
+          <Property Name="IntId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IntTipo" Type="Int16" Nullable="false" />
+          <Property Name="IntValor" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrFPago" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntTipoTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntRegimenTercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntResp05" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrParametro1Tercero" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTarActividad" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCartera" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrVendedor" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrLinea" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="StrIva" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrImpuesto1" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrIRetFte" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrSucursalF" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCCostoF" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="IntPorcentaje" Type="Decimal" Nullable="false" Precision="17" Scale="6" />
+          <Property Name="StrNaturaleza" Type="Int32" />
+          <Property Name="StrCuentaPCGA" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrCuentaNIIF" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrSucursal" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntOriCCosto" Type="Int32" />
+          <Property Name="StrCCosto" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="StrSubCCosto" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDocumento" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDocRef" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrNit" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrTercero2" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrAgrupar" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrDetalle" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntBase" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntBase2" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntVigente" Type="Int32" Nullable="false" />
+          <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
+          <Property Name="StrImpuesto2" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="TblTransacciones" Relationship="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones" FromRole="TblParametrosContabilidadAdm" ToRole="TblTransacciones" />
+        </EntityType>
+        <Association Name="FK_TblParametrosContabilidadAdm_TblTransacciones">
+          <End Type="Modelo.TblTransacciones" Role="TblTransacciones" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="Modelo.TblParametrosContabilidadAdm" Role="TblParametrosContabilidadAdm" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TblTransacciones">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntIdTransaccion" />
+            </Principal>
+            <Dependent Role="TblParametrosContabilidadAdm">
+              <PropertyRef Name="IntEmpresa" />
+              <PropertyRef Name="IntTransaccion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -35708,51 +35756,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="TblParametrosContabilidadAdm">
-            <EntityTypeMapping TypeName="Modelo.TblParametrosContabilidadAdm">
-              <MappingFragment StoreEntitySet="TblParametrosContabilidadAdm">
-                <ScalarProperty Name="StrImpuesto2" ColumnName="StrImpuesto2" />
-                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="IntVigente" ColumnName="IntVigente" />
-                <ScalarProperty Name="IntBase2" ColumnName="IntBase2" />
-                <ScalarProperty Name="IntBase" ColumnName="IntBase" />
-                <ScalarProperty Name="StrDetalle" ColumnName="StrDetalle" />
-                <ScalarProperty Name="StrAgrupar" ColumnName="StrAgrupar" />
-                <ScalarProperty Name="StrTercero2" ColumnName="StrTercero2" />
-                <ScalarProperty Name="StrNit" ColumnName="StrNit" />
-                <ScalarProperty Name="StrDocRef" ColumnName="StrDocRef" />
-                <ScalarProperty Name="StrDocumento" ColumnName="StrDocumento" />
-                <ScalarProperty Name="StrSubCCosto" ColumnName="StrSubCCosto" />
-                <ScalarProperty Name="StrCCosto" ColumnName="StrCCosto" />
-                <ScalarProperty Name="IntOriCCosto" ColumnName="IntOriCCosto" />
-                <ScalarProperty Name="StrSucursal" ColumnName="StrSucursal" />
-                <ScalarProperty Name="StrCuentaNIIF" ColumnName="StrCuentaNIIF" />
-                <ScalarProperty Name="StrCuentaPCGA" ColumnName="StrCuentaPCGA" />
-                <ScalarProperty Name="StrNaturaleza" ColumnName="StrNaturaleza" />
-                <ScalarProperty Name="IntPorcentaje" ColumnName="IntPorcentaje" />
-                <ScalarProperty Name="StrCCostoF" ColumnName="StrCCostoF" />
-                <ScalarProperty Name="StrSucursalF" ColumnName="StrSucursalF" />
-                <ScalarProperty Name="StrIRetFte" ColumnName="StrIRetFte" />
-                <ScalarProperty Name="StrImpuesto1" ColumnName="StrImpuesto1" />
-                <ScalarProperty Name="StrIva" ColumnName="StrIva" />
-                <ScalarProperty Name="StrLinea" ColumnName="StrLinea" />
-                <ScalarProperty Name="StrVendedor" ColumnName="StrVendedor" />
-                <ScalarProperty Name="StrCartera" ColumnName="StrCartera" />
-                <ScalarProperty Name="StrTarActividad" ColumnName="StrTarActividad" />
-                <ScalarProperty Name="StrParametro1Tercero" ColumnName="StrParametro1Tercero" />
-                <ScalarProperty Name="IntResp05" ColumnName="IntResp05" />
-                <ScalarProperty Name="IntRegimenTercero" ColumnName="IntRegimenTercero" />
-                <ScalarProperty Name="IntTipoTercero" ColumnName="IntTipoTercero" />
-                <ScalarProperty Name="StrFPago" ColumnName="StrFPago" />
-                <ScalarProperty Name="IntValor" ColumnName="IntValor" />
-                <ScalarProperty Name="IntTipo" ColumnName="IntTipo" />
-                <ScalarProperty Name="IntId" ColumnName="IntId" />
-                <ScalarProperty Name="IntCabeza" ColumnName="IntCabeza" />
-                <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
-                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="TblParametrosContabilidadNom">
             <EntityTypeMapping TypeName="Modelo.TblParametrosContabilidadNom">
               <MappingFragment StoreEntitySet="TblParametrosContabilidadNom">
@@ -36674,116 +36677,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
                 <ScalarProperty Name="StrIdPParametro" ColumnName="StrIdPParametro" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="TblProductos">
-            <EntityTypeMapping TypeName="Modelo.TblProductos">
-              <MappingFragment StoreEntitySet="TblProductos">
-                <ScalarProperty Name="IntImpuesto2" ColumnName="IntImpuesto2" />
-                <ScalarProperty Name="IntProductoExcluido" ColumnName="IntProductoExcluido" />
-                <ScalarProperty Name="IntImpPlastico" ColumnName="IntImpPlastico" />
-                <ScalarProperty Name="IntPorcentajeProduccion" ColumnName="IntPorcentajeProduccion" />
-                <ScalarProperty Name="IntFormaEmpaque" ColumnName="IntFormaEmpaque" />
-                <ScalarProperty Name="IntEmbalajeIndividual" ColumnName="IntEmbalajeIndividual" />
-                <ScalarProperty Name="IntLargo" ColumnName="IntLargo" />
-                <ScalarProperty Name="IntAlto" ColumnName="IntAlto" />
-                <ScalarProperty Name="IntAncho" ColumnName="IntAncho" />
-                <ScalarProperty Name="StrDescripcionUrlEcomerce" ColumnName="StrDescripcionUrlEcomerce" />
-                <ScalarProperty Name="StrParam9" ColumnName="StrParam9" />
-                <ScalarProperty Name="StrParam8" ColumnName="StrParam8" />
-                <ScalarProperty Name="StrParam7" ColumnName="StrParam7" />
-                <ScalarProperty Name="StrParam6" ColumnName="StrParam6" />
-                <ScalarProperty Name="StrParam5" ColumnName="StrParam5" />
-                <ScalarProperty Name="StrParam4" ColumnName="StrParam4" />
-                <ScalarProperty Name="StrConceptoPago" ColumnName="StrConceptoPago" />
-                <ScalarProperty Name="IntIncentivo" ColumnName="IntIncentivo" />
-                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
-                <ScalarProperty Name="DatFechaSmart" ColumnName="DatFechaSmart" />
-                <ScalarProperty Name="DatFechaActMovil" ColumnName="DatFechaActMovil" />
-                <ScalarProperty Name="DatFechaAct" ColumnName="DatFechaAct" />
-                <ScalarProperty Name="IntHabilitarProd" ColumnName="IntHabilitarProd" />
-                <ScalarProperty Name="IntMinimos" ColumnName="IntMinimos" />
-                <ScalarProperty Name="IntMaximos" ColumnName="IntMaximos" />
-                <ScalarProperty Name="IntVisibilidad" ColumnName="IntVisibilidad" />
-                <ScalarProperty Name="IntMostrarPedido" ColumnName="IntMostrarPedido" />
-                <ScalarProperty Name="IntBajoPedido" ColumnName="IntBajoPedido" />
-                <ScalarProperty Name="IntHabilitar" ColumnName="IntHabilitar" />
-                <ScalarProperty Name="DatFechaFProdNuevo" ColumnName="DatFechaFProdNuevo" />
-                <ScalarProperty Name="DatFechaIProdNuevo" ColumnName="DatFechaIProdNuevo" />
-                <ScalarProperty Name="DatFechaFProdHab" ColumnName="DatFechaFProdHab" />
-                <ScalarProperty Name="DatFechaIProdHab" ColumnName="DatFechaIProdHab" />
-                <ScalarProperty Name="StrDescripcionCorta" ColumnName="StrDescripcionCorta" />
-                <ScalarProperty Name="IntPeso" ColumnName="IntPeso" />
-                <ScalarProperty Name="IntControl" ColumnName="IntControl" />
-                <ScalarProperty Name="DatFechaFPromocion" ColumnName="DatFechaFPromocion" />
-                <ScalarProperty Name="DatFechaIPromocion" ColumnName="DatFechaIPromocion" />
-                <ScalarProperty Name="IntDescPromocion" ColumnName="IntDescPromocion" />
-                <ScalarProperty Name="IntDescuentoMax" ColumnName="IntDescuentoMax" />
-                <ScalarProperty Name="IntDescuento" ColumnName="IntDescuento" />
-                <ScalarProperty Name="IntTotalCoef" ColumnName="IntTotalCoef" />
-                <ScalarProperty Name="IntPresupuesto" ColumnName="IntPresupuesto" />
-                <ScalarProperty Name="IntPuntos" ColumnName="IntPuntos" />
-                <ScalarProperty Name="StrPParametro6" ColumnName="StrPParametro6" />
-                <ScalarProperty Name="StrPParametro5" ColumnName="StrPParametro5" />
-                <ScalarProperty Name="StrPParametro4" ColumnName="StrPParametro4" />
-                <ScalarProperty Name="StrPParametro3" ColumnName="StrPParametro3" />
-                <ScalarProperty Name="StrPParametro2" ColumnName="StrPParametro2" />
-                <ScalarProperty Name="StrPParametro1" ColumnName="StrPParametro1" />
-                <ScalarProperty Name="StrParam3" ColumnName="StrParam3" />
-                <ScalarProperty Name="StrParam2" ColumnName="StrParam2" />
-                <ScalarProperty Name="StrParam1" ColumnName="StrParam1" />
-                <ScalarProperty Name="StrOrden" ColumnName="StrOrden" />
-                <ScalarProperty Name="StrDescripcion1" ColumnName="StrDescripcion1" />
-                <ScalarProperty Name="IntCapturaCantidad" ColumnName="IntCapturaCantidad" />
-                <ScalarProperty Name="IntActualizaPrecio" ColumnName="IntActualizaPrecio" />
-                <ScalarProperty Name="IntActualizaDescripcion" ColumnName="IntActualizaDescripcion" />
-                <ScalarProperty Name="IntPFactor" ColumnName="IntPFactor" />
-                <ScalarProperty Name="IntPorcentaje" ColumnName="IntPorcentaje" />
-                <ScalarProperty Name="IntAIU" ColumnName="IntAIU" />
-                <ScalarProperty Name="IntMarcado" ColumnName="IntMarcado" />
-                <ScalarProperty Name="IntVigente" ColumnName="IntVigente" />
-                <ScalarProperty Name="IntIca" ColumnName="IntIca" />
-                <ScalarProperty Name="IntImpuesto1" ColumnName="IntImpuesto1" />
-                <ScalarProperty Name="IntRetencion" ColumnName="IntRetencion" />
-                <ScalarProperty Name="IntIvaMonofasico" ColumnName="IntIvaMonofasico" />
-                <ScalarProperty Name="IntIva" ColumnName="IntIva" />
-                <ScalarProperty Name="IntManLote" ColumnName="IntManLote" />
-                <ScalarProperty Name="IntListaChequeo" ColumnName="IntListaChequeo" />
-                <ScalarProperty Name="IntMovil" ColumnName="IntMovil" />
-                <ScalarProperty Name="IntKardex" ColumnName="IntKardex" />
-                <ScalarProperty Name="IntPrecioCompra" ColumnName="IntPrecioCompra" />
-                <ScalarProperty Name="IntPrecioSug" ColumnName="IntPrecioSug" />
-                <ScalarProperty Name="IntImpConsumo" ColumnName="IntImpConsumo" />
-                <ScalarProperty Name="IntPorDesc8" ColumnName="IntPorDesc8" />
-                <ScalarProperty Name="IntPorDesc7" ColumnName="IntPorDesc7" />
-                <ScalarProperty Name="IntPorDesc6" ColumnName="IntPorDesc6" />
-                <ScalarProperty Name="IntPorDesc5" ColumnName="IntPorDesc5" />
-                <ScalarProperty Name="IntPorDesc4" ColumnName="IntPorDesc4" />
-                <ScalarProperty Name="IntPorDesc3" ColumnName="IntPorDesc3" />
-                <ScalarProperty Name="IntPorDesc2" ColumnName="IntPorDesc2" />
-                <ScalarProperty Name="IntPorDesc1" ColumnName="IntPorDesc1" />
-                <ScalarProperty Name="IntPrecio8" ColumnName="IntPrecio8" />
-                <ScalarProperty Name="IntPrecio7" ColumnName="IntPrecio7" />
-                <ScalarProperty Name="IntPrecio6" ColumnName="IntPrecio6" />
-                <ScalarProperty Name="IntPrecio5" ColumnName="IntPrecio5" />
-                <ScalarProperty Name="IntPrecio4" ColumnName="IntPrecio4" />
-                <ScalarProperty Name="IntPrecio3" ColumnName="IntPrecio3" />
-                <ScalarProperty Name="IntPrecio2" ColumnName="IntPrecio2" />
-                <ScalarProperty Name="IntPrecio1" ColumnName="IntPrecio1" />
-                <ScalarProperty Name="StrProveedor" ColumnName="StrProveedor" />
-                <ScalarProperty Name="StrMoneda" ColumnName="StrMoneda" />
-                <ScalarProperty Name="StrUndCompra" ColumnName="StrUndCompra" />
-                <ScalarProperty Name="StrUnidad" ColumnName="StrUnidad" />
-                <ScalarProperty Name="StrTipo" ColumnName="StrTipo" />
-                <ScalarProperty Name="StrClase" ColumnName="StrClase" />
-                <ScalarProperty Name="StrGrupo" ColumnName="StrGrupo" />
-                <ScalarProperty Name="StrLinea" ColumnName="StrLinea" />
-                <ScalarProperty Name="StrProductoPpal" ColumnName="StrProductoPpal" />
-                <ScalarProperty Name="StrCodAlterno" ColumnName="StrCodAlterno" />
-                <ScalarProperty Name="Strauxiliar" ColumnName="Strauxiliar" />
-                <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
-                <ScalarProperty Name="StrIdProducto" ColumnName="StrIdProducto" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -39456,6 +39349,282 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
                 <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
                 <ScalarProperty Name="IntAno" ColumnName="IntAno" />
                 <ScalarProperty Name="intEmpresa" ColumnName="intEmpresa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="Sp_Cartera" FunctionName="Modelo.Store.Sp_Cartera">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Modelo.Sp_Cartera_Result">
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
+                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
+                <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
+                <ScalarProperty Name="IntDocumento" ColumnName="IntDocumento" />
+                <ScalarProperty Name="StrTercero" ColumnName="StrTercero" />
+                <ScalarProperty Name="IntCuota" ColumnName="IntCuota" />
+                <ScalarProperty Name="DatVencimiento" ColumnName="DatVencimiento" />
+                <ScalarProperty Name="DatFecha" ColumnName="DatFecha" />
+                <ScalarProperty Name="IntEdadDoc" ColumnName="IntEdadDoc" />
+                <ScalarProperty Name="IntEdadDocDoc" ColumnName="IntEdadDocDoc" />
+                <ScalarProperty Name="StrGrupo" ColumnName="StrGrupo" />
+                <ScalarProperty Name="IntSaldoI" ColumnName="IntSaldoI" />
+                <ScalarProperty Name="IntSaldoF" ColumnName="IntSaldoF" />
+                <ScalarProperty Name="StrTipoCartera" ColumnName="StrTipoCartera" />
+                <ScalarProperty Name="IntDocRef" ColumnName="IntDocRef" />
+                <ScalarProperty Name="StrClase" ColumnName="StrClase" />
+                <ScalarProperty Name="IntVrDocumento" ColumnName="IntVrDocumento" />
+                <ScalarProperty Name="IntIngresos" ColumnName="IntIngresos" />
+                <ScalarProperty Name="IntPagos" ColumnName="IntPagos" />
+                <ScalarProperty Name="StrLocal" ColumnName="StrLocal" />
+                <ScalarProperty Name="StrDescripcionLocal" ColumnName="StrDescripcionLocal" />
+                <ScalarProperty Name="IntIntereses" ColumnName="IntIntereses" />
+                <ScalarProperty Name="StrIdVendedor" ColumnName="StrIdVendedor" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Sp_EntradasProductos" FunctionName="Modelo.Store.Sp_EntradasProductos">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Modelo.Sp_EntradasProductos_Result">
+                <ScalarProperty Name="Tr" ColumnName="Tr" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Doc" ColumnName="Doc" />
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+                <ScalarProperty Name="Tercero" ColumnName="Tercero" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Cantidad" ColumnName="Cantidad" />
+                <ScalarProperty Name="Valor" ColumnName="Valor" />
+                <ScalarProperty Name="Costo" ColumnName="Costo" />
+                <ScalarProperty Name="Serie" ColumnName="Serie" />
+                <ScalarProperty Name="Lote" ColumnName="Lote" />
+                <ScalarProperty Name="Producto" ColumnName="Producto" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Sp_Inventario" FunctionName="Modelo.Store.Sp_Inventario">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Modelo.Sp_Inventario_Result">
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
+                <ScalarProperty Name="StrIdProducto" ColumnName="StrIdProducto" />
+                <ScalarProperty Name="IntBodega" ColumnName="IntBodega" />
+                <ScalarProperty Name="StrLote" ColumnName="StrLote" />
+                <ScalarProperty Name="IntAno" ColumnName="IntAno" />
+                <ScalarProperty Name="IntPeriodo" ColumnName="IntPeriodo" />
+                <ScalarProperty Name="StrTalla" ColumnName="StrTalla" />
+                <ScalarProperty Name="StrColor" ColumnName="StrColor" />
+                <ScalarProperty Name="IntCantidadFinal" ColumnName="IntCantidadFinal" />
+                <ScalarProperty Name="IntValorFinal" ColumnName="IntValorFinal" />
+                <ScalarProperty Name="StrSKU" ColumnName="StrSKU" />
+                <ScalarProperty Name="StrEAN" ColumnName="StrEAN" />
+                <ScalarProperty Name="VencimientoLote" ColumnName="VencimientoLote" />
+                <ScalarProperty Name="PrecioLote" ColumnName="PrecioLote" />
+                <ScalarProperty Name="ColorDescripcion" ColumnName="ColorDescripcion" />
+                <ScalarProperty Name="TallaDescripcion" ColumnName="TallaDescripcion" />
+                <ScalarProperty Name="PrecioLote1" ColumnName="PrecioLote1" />
+                <ScalarProperty Name="OrdenLote" ColumnName="OrdenLote" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="OrdenColor" ColumnName="OrdenColor" />
+                <ScalarProperty Name="OrdenTalla" ColumnName="OrdenTalla" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Sp_SaldosBancos" FunctionName="Modelo.Store.Sp_SaldosBancos">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Modelo.Sp_SaldosBancos_Result">
+                <ScalarProperty Name="Banco" ColumnName="Banco" />
+                <ScalarProperty Name="Empresa" ColumnName="Empresa" />
+                <ScalarProperty Name="Ano" ColumnName="Ano" />
+                <ScalarProperty Name="Periodo" ColumnName="Periodo" />
+                <ScalarProperty Name="SaldoI" ColumnName="SaldoI" />
+                <ScalarProperty Name="SaldoF" ColumnName="SaldoF" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Sp_SaldosProductos" FunctionName="Modelo.Store.Sp_SaldosProductos">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Modelo.Sp_SaldosProductos_Result">
+                <ScalarProperty Name="Empresa" ColumnName="Empresa" />
+                <ScalarProperty Name="Producto" ColumnName="Producto" />
+                <ScalarProperty Name="Bodega" ColumnName="Bodega" />
+                <ScalarProperty Name="Lote" ColumnName="Lote" />
+                <ScalarProperty Name="Talla" ColumnName="Talla" />
+                <ScalarProperty Name="Color" ColumnName="Color" />
+                <ScalarProperty Name="Saldo" ColumnName="Saldo" />
+                <ScalarProperty Name="Costo" ColumnName="Costo" />
+                <ScalarProperty Name="Ubicacion" ColumnName="Ubicacion" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Sp_SalidasProductos" FunctionName="Modelo.Store.Sp_SalidasProductos">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Modelo.Sp_SalidasProductos_Result">
+                <ScalarProperty Name="Tr" ColumnName="Tr" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Doc" ColumnName="Doc" />
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+                <ScalarProperty Name="Tercero" ColumnName="Tercero" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Cantidad" ColumnName="Cantidad" />
+                <ScalarProperty Name="Valor" ColumnName="Valor" />
+                <ScalarProperty Name="Serie" ColumnName="Serie" />
+                <ScalarProperty Name="Costo" ColumnName="Costo" />
+                <ScalarProperty Name="Lote" ColumnName="Lote" />
+                <ScalarProperty Name="Talla" ColumnName="Talla" />
+                <ScalarProperty Name="Color" ColumnName="Color" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="TblProductos">
+            <EntityTypeMapping TypeName="Modelo.TblProductos">
+              <MappingFragment StoreEntitySet="TblProductos">
+                <ScalarProperty Name="IntImpuesto2" ColumnName="IntImpuesto2" />
+                <ScalarProperty Name="IntProductoExcluido" ColumnName="IntProductoExcluido" />
+                <ScalarProperty Name="IntImpPlastico" ColumnName="IntImpPlastico" />
+                <ScalarProperty Name="IntPorcentajeProduccion" ColumnName="IntPorcentajeProduccion" />
+                <ScalarProperty Name="IntFormaEmpaque" ColumnName="IntFormaEmpaque" />
+                <ScalarProperty Name="IntEmbalajeIndividual" ColumnName="IntEmbalajeIndividual" />
+                <ScalarProperty Name="IntLargo" ColumnName="IntLargo" />
+                <ScalarProperty Name="IntAlto" ColumnName="IntAlto" />
+                <ScalarProperty Name="IntAncho" ColumnName="IntAncho" />
+                <ScalarProperty Name="StrDescripcionUrlEcomerce" ColumnName="StrDescripcionUrlEcomerce" />
+                <ScalarProperty Name="StrParam9" ColumnName="StrParam9" />
+                <ScalarProperty Name="StrParam8" ColumnName="StrParam8" />
+                <ScalarProperty Name="StrParam7" ColumnName="StrParam7" />
+                <ScalarProperty Name="StrParam6" ColumnName="StrParam6" />
+                <ScalarProperty Name="StrParam5" ColumnName="StrParam5" />
+                <ScalarProperty Name="StrParam4" ColumnName="StrParam4" />
+                <ScalarProperty Name="StrConceptoPago" ColumnName="StrConceptoPago" />
+                <ScalarProperty Name="IntIncentivo" ColumnName="IntIncentivo" />
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="DatFechaSmart" ColumnName="DatFechaSmart" />
+                <ScalarProperty Name="DatFechaActMovil" ColumnName="DatFechaActMovil" />
+                <ScalarProperty Name="DatFechaAct" ColumnName="DatFechaAct" />
+                <ScalarProperty Name="IntHabilitarProd" ColumnName="IntHabilitarProd" />
+                <ScalarProperty Name="IntMinimos" ColumnName="IntMinimos" />
+                <ScalarProperty Name="IntMaximos" ColumnName="IntMaximos" />
+                <ScalarProperty Name="IntVisibilidad" ColumnName="IntVisibilidad" />
+                <ScalarProperty Name="IntMostrarPedido" ColumnName="IntMostrarPedido" />
+                <ScalarProperty Name="IntBajoPedido" ColumnName="IntBajoPedido" />
+                <ScalarProperty Name="IntHabilitar" ColumnName="IntHabilitar" />
+                <ScalarProperty Name="DatFechaFProdNuevo" ColumnName="DatFechaFProdNuevo" />
+                <ScalarProperty Name="DatFechaIProdNuevo" ColumnName="DatFechaIProdNuevo" />
+                <ScalarProperty Name="DatFechaFProdHab" ColumnName="DatFechaFProdHab" />
+                <ScalarProperty Name="DatFechaIProdHab" ColumnName="DatFechaIProdHab" />
+                <ScalarProperty Name="StrDescripcionCorta" ColumnName="StrDescripcionCorta" />
+                <ScalarProperty Name="IntPeso" ColumnName="IntPeso" />
+                <ScalarProperty Name="IntControl" ColumnName="IntControl" />
+                <ScalarProperty Name="DatFechaFPromocion" ColumnName="DatFechaFPromocion" />
+                <ScalarProperty Name="DatFechaIPromocion" ColumnName="DatFechaIPromocion" />
+                <ScalarProperty Name="IntDescPromocion" ColumnName="IntDescPromocion" />
+                <ScalarProperty Name="IntDescuentoMax" ColumnName="IntDescuentoMax" />
+                <ScalarProperty Name="IntDescuento" ColumnName="IntDescuento" />
+                <ScalarProperty Name="IntTotalCoef" ColumnName="IntTotalCoef" />
+                <ScalarProperty Name="IntPresupuesto" ColumnName="IntPresupuesto" />
+                <ScalarProperty Name="IntPuntos" ColumnName="IntPuntos" />
+                <ScalarProperty Name="StrPParametro6" ColumnName="StrPParametro6" />
+                <ScalarProperty Name="StrPParametro5" ColumnName="StrPParametro5" />
+                <ScalarProperty Name="StrPParametro4" ColumnName="StrPParametro4" />
+                <ScalarProperty Name="StrPParametro3" ColumnName="StrPParametro3" />
+                <ScalarProperty Name="StrPParametro2" ColumnName="StrPParametro2" />
+                <ScalarProperty Name="StrPParametro1" ColumnName="StrPParametro1" />
+                <ScalarProperty Name="StrParam3" ColumnName="StrParam3" />
+                <ScalarProperty Name="StrParam2" ColumnName="StrParam2" />
+                <ScalarProperty Name="StrParam1" ColumnName="StrParam1" />
+                <ScalarProperty Name="StrOrden" ColumnName="StrOrden" />
+                <ScalarProperty Name="StrDescripcion1" ColumnName="StrDescripcion1" />
+                <ScalarProperty Name="IntCapturaCantidad" ColumnName="IntCapturaCantidad" />
+                <ScalarProperty Name="IntActualizaPrecio" ColumnName="IntActualizaPrecio" />
+                <ScalarProperty Name="IntActualizaDescripcion" ColumnName="IntActualizaDescripcion" />
+                <ScalarProperty Name="IntPFactor" ColumnName="IntPFactor" />
+                <ScalarProperty Name="IntPorcentaje" ColumnName="IntPorcentaje" />
+                <ScalarProperty Name="IntAIU" ColumnName="IntAIU" />
+                <ScalarProperty Name="IntMarcado" ColumnName="IntMarcado" />
+                <ScalarProperty Name="IntVigente" ColumnName="IntVigente" />
+                <ScalarProperty Name="IntIca" ColumnName="IntIca" />
+                <ScalarProperty Name="IntImpuesto1" ColumnName="IntImpuesto1" />
+                <ScalarProperty Name="IntRetencion" ColumnName="IntRetencion" />
+                <ScalarProperty Name="IntIvaMonofasico" ColumnName="IntIvaMonofasico" />
+                <ScalarProperty Name="IntIva" ColumnName="IntIva" />
+                <ScalarProperty Name="IntManLote" ColumnName="IntManLote" />
+                <ScalarProperty Name="IntListaChequeo" ColumnName="IntListaChequeo" />
+                <ScalarProperty Name="IntMovil" ColumnName="IntMovil" />
+                <ScalarProperty Name="IntKardex" ColumnName="IntKardex" />
+                <ScalarProperty Name="IntPrecioCompra" ColumnName="IntPrecioCompra" />
+                <ScalarProperty Name="IntPrecioSug" ColumnName="IntPrecioSug" />
+                <ScalarProperty Name="IntImpConsumo" ColumnName="IntImpConsumo" />
+                <ScalarProperty Name="IntPorDesc8" ColumnName="IntPorDesc8" />
+                <ScalarProperty Name="IntPorDesc7" ColumnName="IntPorDesc7" />
+                <ScalarProperty Name="IntPorDesc6" ColumnName="IntPorDesc6" />
+                <ScalarProperty Name="IntPorDesc5" ColumnName="IntPorDesc5" />
+                <ScalarProperty Name="IntPorDesc4" ColumnName="IntPorDesc4" />
+                <ScalarProperty Name="IntPorDesc3" ColumnName="IntPorDesc3" />
+                <ScalarProperty Name="IntPorDesc2" ColumnName="IntPorDesc2" />
+                <ScalarProperty Name="IntPorDesc1" ColumnName="IntPorDesc1" />
+                <ScalarProperty Name="IntPrecio8" ColumnName="IntPrecio8" />
+                <ScalarProperty Name="IntPrecio7" ColumnName="IntPrecio7" />
+                <ScalarProperty Name="IntPrecio6" ColumnName="IntPrecio6" />
+                <ScalarProperty Name="IntPrecio5" ColumnName="IntPrecio5" />
+                <ScalarProperty Name="IntPrecio4" ColumnName="IntPrecio4" />
+                <ScalarProperty Name="IntPrecio3" ColumnName="IntPrecio3" />
+                <ScalarProperty Name="IntPrecio2" ColumnName="IntPrecio2" />
+                <ScalarProperty Name="IntPrecio1" ColumnName="IntPrecio1" />
+                <ScalarProperty Name="StrProveedor" ColumnName="StrProveedor" />
+                <ScalarProperty Name="StrMoneda" ColumnName="StrMoneda" />
+                <ScalarProperty Name="StrUndCompra" ColumnName="StrUndCompra" />
+                <ScalarProperty Name="StrUnidad" ColumnName="StrUnidad" />
+                <ScalarProperty Name="StrTipo" ColumnName="StrTipo" />
+                <ScalarProperty Name="StrClase" ColumnName="StrClase" />
+                <ScalarProperty Name="StrGrupo" ColumnName="StrGrupo" />
+                <ScalarProperty Name="StrLinea" ColumnName="StrLinea" />
+                <ScalarProperty Name="StrProductoPpal" ColumnName="StrProductoPpal" />
+                <ScalarProperty Name="StrCodAlterno" ColumnName="StrCodAlterno" />
+                <ScalarProperty Name="Strauxiliar" ColumnName="Strauxiliar" />
+                <ScalarProperty Name="StrDescripcion" ColumnName="StrDescripcion" />
+                <ScalarProperty Name="StrIdProducto" ColumnName="StrIdProducto" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TblParametrosContabilidadAdm">
+            <EntityTypeMapping TypeName="Modelo.TblParametrosContabilidadAdm">
+              <MappingFragment StoreEntitySet="TblParametrosContabilidadAdm">
+                <ScalarProperty Name="StrImpuesto2" ColumnName="StrImpuesto2" />
+                <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
+                <ScalarProperty Name="IntVigente" ColumnName="IntVigente" />
+                <ScalarProperty Name="IntBase2" ColumnName="IntBase2" />
+                <ScalarProperty Name="IntBase" ColumnName="IntBase" />
+                <ScalarProperty Name="StrDetalle" ColumnName="StrDetalle" />
+                <ScalarProperty Name="StrAgrupar" ColumnName="StrAgrupar" />
+                <ScalarProperty Name="StrTercero2" ColumnName="StrTercero2" />
+                <ScalarProperty Name="StrNit" ColumnName="StrNit" />
+                <ScalarProperty Name="StrDocRef" ColumnName="StrDocRef" />
+                <ScalarProperty Name="StrDocumento" ColumnName="StrDocumento" />
+                <ScalarProperty Name="StrSubCCosto" ColumnName="StrSubCCosto" />
+                <ScalarProperty Name="StrCCosto" ColumnName="StrCCosto" />
+                <ScalarProperty Name="IntOriCCosto" ColumnName="IntOriCCosto" />
+                <ScalarProperty Name="StrSucursal" ColumnName="StrSucursal" />
+                <ScalarProperty Name="StrCuentaNIIF" ColumnName="StrCuentaNIIF" />
+                <ScalarProperty Name="StrCuentaPCGA" ColumnName="StrCuentaPCGA" />
+                <ScalarProperty Name="StrNaturaleza" ColumnName="StrNaturaleza" />
+                <ScalarProperty Name="IntPorcentaje" ColumnName="IntPorcentaje" />
+                <ScalarProperty Name="StrCCostoF" ColumnName="StrCCostoF" />
+                <ScalarProperty Name="StrSucursalF" ColumnName="StrSucursalF" />
+                <ScalarProperty Name="StrIRetFte" ColumnName="StrIRetFte" />
+                <ScalarProperty Name="StrImpuesto1" ColumnName="StrImpuesto1" />
+                <ScalarProperty Name="StrIva" ColumnName="StrIva" />
+                <ScalarProperty Name="StrLinea" ColumnName="StrLinea" />
+                <ScalarProperty Name="StrVendedor" ColumnName="StrVendedor" />
+                <ScalarProperty Name="StrCartera" ColumnName="StrCartera" />
+                <ScalarProperty Name="StrTarActividad" ColumnName="StrTarActividad" />
+                <ScalarProperty Name="StrParametro1Tercero" ColumnName="StrParametro1Tercero" />
+                <ScalarProperty Name="IntResp05" ColumnName="IntResp05" />
+                <ScalarProperty Name="IntRegimenTercero" ColumnName="IntRegimenTercero" />
+                <ScalarProperty Name="IntTipoTercero" ColumnName="IntTipoTercero" />
+                <ScalarProperty Name="StrFPago" ColumnName="StrFPago" />
+                <ScalarProperty Name="IntValor" ColumnName="IntValor" />
+                <ScalarProperty Name="IntTipo" ColumnName="IntTipo" />
+                <ScalarProperty Name="IntId" ColumnName="IntId" />
+                <ScalarProperty Name="IntCabeza" ColumnName="IntCabeza" />
+                <ScalarProperty Name="IntTransaccion" ColumnName="IntTransaccion" />
+                <ScalarProperty Name="IntEmpresa" ColumnName="IntEmpresa" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

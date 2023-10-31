@@ -13,12 +13,12 @@ namespace HGIData.Modelo
     
     public partial class Sp_Inventario_Result
     {
-        public short IntEmpresa { get; set; }
+        public Nullable<short> IntEmpresa { get; set; }
         public string StrIdProducto { get; set; }
         public string IntBodega { get; set; }
         public string StrLote { get; set; }
-        public short IntAno { get; set; }
-        public short IntPeriodo { get; set; }
+        public Nullable<short> IntAno { get; set; }
+        public Nullable<short> IntPeriodo { get; set; }
         public string StrTalla { get; set; }
         public string StrColor { get; set; }
         public Nullable<decimal> IntCantidadFinal { get; set; }
@@ -26,11 +26,12 @@ namespace HGIData.Modelo
         public string StrSKU { get; set; }
         public string StrEAN { get; set; }
         public Nullable<System.DateTime> VencimientoLote { get; set; }
+        public decimal PrecioLote { get; set; }
         public string ColorDescripcion { get; set; }
         public string TallaDescripcion { get; set; }
-        public decimal PrecioLote { get; set; }
-        public short Estado { get; set; }
+        public decimal PrecioLote1 { get; set; }
         public int OrdenLote { get; set; }
+        public short Estado { get; set; }
         public int OrdenColor { get; set; }
         public int OrdenTalla { get; set; }
     }

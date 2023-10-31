@@ -22,7 +22,7 @@ namespace HGIData.Modelo
         public System.Guid IdSeguridad { get; set; }
     
         public virtual TblBodegas TblBodegas { get; set; }
-        public virtual TblProductos TblProductos { get; set; }
         public virtual TblUbicaciones TblUbicaciones { get; set; }
+        public virtual TblProductos TblProductos { get; set; }
     }
 }

@@ -44,7 +44,7 @@ namespace HGIData.Modelo
         public decimal IntSubTotal { get; set; }
         public decimal IntIva { get; set; }
     
-        public virtual TblProductos TblProductos { get; set; }
         public virtual TblTerceros TblTerceros { get; set; }
+        public virtual TblProductos TblProductos { get; set; }
     }
 }

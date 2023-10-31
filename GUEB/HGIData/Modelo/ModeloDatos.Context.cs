@@ -279,7 +279,6 @@ namespace HGIData.Modelo
         public virtual DbSet<TblParametrosCia> TblParametrosCia { get; set; }
         public virtual DbSet<TblParametrosComisiones> TblParametrosComisiones { get; set; }
         public virtual DbSet<TblParametrosComisionFPago> TblParametrosComisionFPago { get; set; }
-        public virtual DbSet<TblParametrosContabilidadAdm> TblParametrosContabilidadAdm { get; set; }
         public virtual DbSet<TblParametrosContabilidadNom> TblParametrosContabilidadNom { get; set; }
         public virtual DbSet<TblParametrosContraseña> TblParametrosContraseña { get; set; }
         public virtual DbSet<TblParametrosCorreo> TblParametrosCorreo { get; set; }
@@ -326,7 +325,6 @@ namespace HGIData.Modelo
         public virtual DbSet<TblProdParametro4> TblProdParametro4 { get; set; }
         public virtual DbSet<TblProdParametro5> TblProdParametro5 { get; set; }
         public virtual DbSet<TblProdParametro6> TblProdParametro6 { get; set; }
-        public virtual DbSet<TblProductos> TblProductos { get; set; }
         public virtual DbSet<TblProductosEquivalentes> TblProductosEquivalentes { get; set; }
         public virtual DbSet<TblProductosModelo> TblProductosModelo { get; set; }
         public virtual DbSet<TblProductosTercero> TblProductosTercero { get; set; }
@@ -472,10 +470,38 @@ namespace HGIData.Modelo
         public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
         public virtual DbSet<QrySaldoPedidos> QrySaldoPedidos { get; set; }
+        public virtual DbSet<TblProductos> TblProductos { get; set; }
+        public virtual DbSet<TblParametrosContabilidadAdm> TblParametrosContabilidadAdm { get; set; }
     
         public virtual int Sp_AcumularVariables()
         {
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Sp_AcumularVariables");
+        }
+    
+        public virtual ObjectResult<uspGetEmployeesTest2_Result> uspGetEmployeesTest2(string lastName, string firstName)
+        {
+            var lastNameParameter = lastName != null ?
+                new ObjectParameter("LastName", lastName) :
+                new ObjectParameter("LastName", typeof(string));
+    
+            var firstNameParameter = firstName != null ?
+                new ObjectParameter("FirstName", firstName) :
+                new ObjectParameter("FirstName", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<uspGetEmployeesTest2_Result>("uspGetEmployeesTest2", lastNameParameter, firstNameParameter);
+        }
+    
+        public virtual ObjectResult<sp_GetErrorInfo_Result> sp_GetErrorInfo(string textoSQL, string tablaSQL)
+        {
+            var textoSQLParameter = textoSQL != null ?
+                new ObjectParameter("textoSQL", textoSQL) :
+                new ObjectParameter("textoSQL", typeof(string));
+    
+            var tablaSQLParameter = tablaSQL != null ?
+                new ObjectParameter("tablaSQL", tablaSQL) :
+                new ObjectParameter("tablaSQL", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_GetErrorInfo_Result>("sp_GetErrorInfo", textoSQLParameter, tablaSQLParameter);
         }
     
         public virtual ObjectResult<Sp_Cartera_Result> Sp_Cartera(string periodo, string ano, string codigo_empresa, string codigo_tercero, string codigo_local, string tipo_cartera, string codigo_grupo, string codigo_clase, string cuenta_por_cobrar, string cuenta_por_pagar, Nullable<short> modo_cartera, Nullable<int> codigo_documento, string codigo_transaccion, string codigo_Vendedor, string sql, string condicion)
@@ -547,6 +573,19 @@ namespace HGIData.Modelo
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_Cartera_Result>("Sp_Cartera", periodoParameter, anoParameter, codigo_empresaParameter, codigo_terceroParameter, codigo_localParameter, tipo_carteraParameter, codigo_grupoParameter, codigo_claseParameter, cuenta_por_cobrarParameter, cuenta_por_pagarParameter, modo_carteraParameter, codigo_documentoParameter, codigo_transaccionParameter, codigo_VendedorParameter, sqlParameter, condicionParameter);
         }
     
+        public virtual ObjectResult<Sp_EntradasProductos_Result> Sp_EntradasProductos(string strProducto, Nullable<int> intEmpresa)
+        {
+            var strProductoParameter = strProducto != null ?
+                new ObjectParameter("StrProducto", strProducto) :
+                new ObjectParameter("StrProducto", typeof(string));
+    
+            var intEmpresaParameter = intEmpresa.HasValue ?
+                new ObjectParameter("IntEmpresa", intEmpresa) :
+                new ObjectParameter("IntEmpresa", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_EntradasProductos_Result>("Sp_EntradasProductos", strProductoParameter, intEmpresaParameter);
+        }
+    
         public virtual ObjectResult<Sp_Inventario_Result> Sp_Inventario(string codigo_empresa, Nullable<int> intano, Nullable<int> intperiodo, string codigo_producto, string codigo_bodega, string codigo_lote, string codigo_talla, string codigo_color, string sku, string ean)
         {
             var codigo_empresaParameter = codigo_empresa != null ?
@@ -592,43 +631,13 @@ namespace HGIData.Modelo
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_Inventario_Result>("Sp_Inventario", codigo_empresaParameter, intanoParameter, intperiodoParameter, codigo_productoParameter, codigo_bodegaParameter, codigo_loteParameter, codigo_tallaParameter, codigo_colorParameter, skuParameter, eanParameter);
         }
     
-        public virtual ObjectResult<uspGetEmployeesTest2_Result> uspGetEmployeesTest2(string lastName, string firstName)
+        public virtual ObjectResult<Sp_SaldosBancos_Result> Sp_SaldosBancos(string strBanco)
         {
-            var lastNameParameter = lastName != null ?
-                new ObjectParameter("LastName", lastName) :
-                new ObjectParameter("LastName", typeof(string));
+            var strBancoParameter = strBanco != null ?
+                new ObjectParameter("StrBanco", strBanco) :
+                new ObjectParameter("StrBanco", typeof(string));
     
-            var firstNameParameter = firstName != null ?
-                new ObjectParameter("FirstName", firstName) :
-                new ObjectParameter("FirstName", typeof(string));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<uspGetEmployeesTest2_Result>("uspGetEmployeesTest2", lastNameParameter, firstNameParameter);
-        }
-    
-        public virtual ObjectResult<sp_GetErrorInfo_Result> sp_GetErrorInfo(string textoSQL, string tablaSQL)
-        {
-            var textoSQLParameter = textoSQL != null ?
-                new ObjectParameter("textoSQL", textoSQL) :
-                new ObjectParameter("textoSQL", typeof(string));
-    
-            var tablaSQLParameter = tablaSQL != null ?
-                new ObjectParameter("tablaSQL", tablaSQL) :
-                new ObjectParameter("tablaSQL", typeof(string));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<sp_GetErrorInfo_Result>("sp_GetErrorInfo", textoSQLParameter, tablaSQLParameter);
-        }
-    
-        public virtual ObjectResult<Sp_EntradasProductos_Result> Sp_EntradasProductos(string strProducto, Nullable<int> intEmpresa)
-        {
-            var strProductoParameter = strProducto != null ?
-                new ObjectParameter("StrProducto", strProducto) :
-                new ObjectParameter("StrProducto", typeof(string));
-    
-            var intEmpresaParameter = intEmpresa.HasValue ?
-                new ObjectParameter("IntEmpresa", intEmpresa) :
-                new ObjectParameter("IntEmpresa", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_EntradasProductos_Result>("Sp_EntradasProductos", strProductoParameter, intEmpresaParameter);
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_SaldosBancos_Result>("Sp_SaldosBancos", strBancoParameter);
         }
     
         public virtual ObjectResult<Sp_SaldosProductos_Result> Sp_SaldosProductos(string strProducto, Nullable<int> intAno, Nullable<int> intPeriodo, Nullable<int> intEmpresa)
@@ -663,15 +672,6 @@ namespace HGIData.Modelo
                 new ObjectParameter("IntEmpresa", typeof(int));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_SalidasProductos_Result>("Sp_SalidasProductos", strProductoParameter, intEmpresaParameter);
-        }
-    
-        public virtual ObjectResult<Sp_SaldosBancos_Result> Sp_SaldosBancos(string strBanco)
-        {
-            var strBancoParameter = strBanco != null ?
-                new ObjectParameter("StrBanco", strBanco) :
-                new ObjectParameter("StrBanco", typeof(string));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Sp_SaldosBancos_Result>("Sp_SaldosBancos", strBancoParameter);
         }
     }
 }

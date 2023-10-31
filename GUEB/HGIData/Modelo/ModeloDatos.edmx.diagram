@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="37d075148b6942638c9672c4c7716ea1" Name="Diagram1" ZoomLevel="25">
+      <Diagram DiagramId="37d075148b6942638c9672c4c7716ea1" Name="Diagram1" ZoomLevel="59">
         <EntityTypeShape EntityType="Modelo.C__MigrationHistory" Width="1.5" PointX="0.75" PointY="40.25" />
         <EntityTypeShape EntityType="Modelo.DblParametrosContabilidad" Width="1.5" PointX="17.75" PointY="50.25" />
         <EntityTypeShape EntityType="Modelo.DblTiposLiquidacionNom" Width="1.5" PointX="2.75" PointY="40.25" />
@@ -257,7 +257,6 @@
         <EntityTypeShape EntityType="Modelo.TblParametrosCia" Width="1.5" PointX="29.75" PointY="71.25" />
         <EntityTypeShape EntityType="Modelo.TblParametrosComisiones" Width="1.5" PointX="13.5" PointY="93.375" />
         <EntityTypeShape EntityType="Modelo.TblParametrosComisionFPago" Width="1.5" PointX="37.75" PointY="66.25" />
-        <EntityTypeShape EntityType="Modelo.TblParametrosContabilidadAdm" Width="1.5" PointX="12.75" PointY="281.75" />
         <EntityTypeShape EntityType="Modelo.TblParametrosContabilidadNom" Width="1.5" PointX="37.75" PointY="69.25" />
         <EntityTypeShape EntityType="Modelo.TblParametrosContraseña" Width="1.5" PointX="27.75" PointY="82.125" />
         <EntityTypeShape EntityType="Modelo.TblParametrosCorreo" Width="1.5" PointX="27.75" PointY="61.25" />
@@ -304,7 +303,6 @@
         <EntityTypeShape EntityType="Modelo.TblProdParametro4" Width="1.5" PointX="6" PointY="82.5" />
         <EntityTypeShape EntityType="Modelo.TblProdParametro5" Width="1.5" PointX="6" PointY="91.375" />
         <EntityTypeShape EntityType="Modelo.TblProdParametro6" Width="1.5" PointX="6" PointY="123.125" />
-        <EntityTypeShape EntityType="Modelo.TblProductos" Width="1.5" PointX="8.25" PointY="87.625" />
         <EntityTypeShape EntityType="Modelo.TblProductosEquivalentes" Width="1.5" PointX="10.5" PointY="95.75" />
         <EntityTypeShape EntityType="Modelo.TblProductosModelo" Width="1.5" PointX="43.75" PointY="37.25" />
         <EntityTypeShape EntityType="Modelo.TblProductosTercero" Width="1.5" PointX="7.5" PointY="253.5" />
@@ -515,7 +513,6 @@
         <AssociationConnector Association="Modelo.FK_TblFletes_TblCiudades" />
         <AssociationConnector Association="Modelo.FK_TblTerceros_TblCiudades" />
         <AssociationConnector Association="Modelo.FK_TblDocumentos_TblClases" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblClases" />
         <AssociationConnector Association="Modelo.FK_TblConDocumentos_TblComprobantes" />
         <AssociationConnector Association="Modelo.FK_TblConActivos_TblGrupoActivos" />
         <AssociationConnector Association="Modelo.FK_TblConActivos_TblTerceros" />
@@ -557,7 +554,6 @@
         <AssociationConnector Association="Modelo.FK_TblDetalleDocumentos_TblDocumentos" />
         <AssociationConnector Association="Modelo.FK_TblDetalleDocumentos_TblLotes" />
         <AssociationConnector Association="Modelo.FK_TblDetalleDocumentos_TblPresentacion" />
-        <AssociationConnector Association="Modelo.FK_TblDetalleDocumentos_TblProductos" />
         <AssociationConnector Association="Modelo.FK_TblDetalleDocumentos_TblSubCCosto" />
         <AssociationConnector Association="Modelo.FK_TblDetalleDocumentos_TblSucursales" />
         <AssociationConnector Association="Modelo.FK_TblDetalleListaChequeo_TblDetalleDocumentos" />
@@ -648,8 +644,6 @@
         <AssociationConnector Association="Modelo.FK_TblEncDetalle_TblEncCabeza" />
         <AssociationConnector Association="Modelo.FK_TblEncPreguntas_TblEncTipoPreguntas" />
         <AssociationConnector Association="Modelo.FK_TblEncuestas_TblEncTipoEncuestas" />
-        <AssociationConnector Association="Modelo.FK_TblEnsamble_TblProductos" />
-        <AssociationConnector Association="Modelo.FK_TblEnsamble2_TblProductos1" />
         <AssociationConnector Association="Modelo.FK_TblEstacionesPos_TblEstablecimientos" />
         <AssociationConnector Association="Modelo.FK_TblEstadosXTipoEvento_TblEstado" />
         <AssociationConnector Association="Modelo.FK_TblEventos_TblEstado" />
@@ -662,32 +656,23 @@
         <AssociationConnector Association="Modelo.FK_TblEventos_TblTiposEvento" />
         <AssociationConnector Association="Modelo.FK_TblEventos_TblVersiones" />
         <AssociationConnector Association="Modelo.FK_TblFacturaSerie_TblLocales" />
-        <AssociationConnector Association="Modelo.FK_TblFacturaSerie_TblProductos" />
         <AssociationConnector Association="Modelo.FK_TblFacturaSerie_TblTerceros" />
         <AssociationConnector Association="Modelo.FK_TblFisico_TblLotes" />
-        <AssociationConnector Association="Modelo.FK_TblFisico_TblProductos" />
         <AssociationConnector Association="Modelo.FK_TblFisicoTmp_TblLotes" />
         <AssociationConnector Association="Modelo.FK_TblFletes_TblTransportadores" />
         <AssociationConnector Association="Modelo.FK_TblForPagos_TblFormasdePago" />
         <AssociationConnector Association="Modelo.FK_TblFormatosTransaccion_TblTransacciones" />
         <AssociationConnector Association="Modelo.FK_TblOportunidadesEntradas_TblFuentes" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblGrupos" />
         <AssociationConnector Association="Modelo.FK_TblHistoricoClics_TblUsuarios" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblImpuesto1" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblIvas" />
         <AssociationConnector Association="Modelo.FK_TblListaChequeo_TblLineas" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblLineas" />
         <AssociationConnector Association="Modelo.FK_TblLocalesApertura_TblLocales" />
         <AssociationConnector Association="Modelo.FK_TblLocalesPropietarios_TblLocales" />
         <AssociationConnector Association="Modelo.FK_TblLocalesPropietarios_TblTerceros" />
-        <AssociationConnector Association="Modelo.FK_TblMaximoMinimo_TblProductos" />
         <AssociationConnector Association="Modelo.FK_TblMaximoMinimo_TblUbicaciones" />
         <AssociationConnector Association="Modelo.FK_TblMMConceptosFormato_TblMMConceptos" />
         <AssociationConnector Association="Modelo.FK_TblMMParametros_TblMMConceptos" />
         <AssociationConnector Association="Modelo.FK_TblMMConceptosFormato_TblMMFormatos" />
         <AssociationConnector Association="Modelo.FK_TblMMParametros_TblMMFormatos" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblMonedas" />
-        <AssociationConnector Association="Modelo.FK_TblNovedadesDocumentos_TblProductos" />
         <AssociationConnector Association="Modelo.FK_TblNovedadesDocumentos_TblTerceros" />
         <AssociationConnector Association="Modelo.FK_TblNovedadesTurnoG_TblTurnos" />
         <AssociationConnector Association="Modelo.FK_TblNovedadesTurnoP_TblTurnos" />
@@ -703,28 +688,13 @@
         <AssociationConnector Association="Modelo.FK_TblOportunidadesEntradas_TblTerceros" />
         <AssociationConnector Association="Modelo.FK_TblOportunidadesEntradas_TblVendedores" />
         <AssociationConnector Association="Modelo.FK_TblParametrosComisiones_TblVendedores" />
-        <AssociationConnector Association="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones" />
         <AssociationConnector Association="Modelo.FK_TblParametrosCorreo_TblTiposCorreo" />
         <AssociationConnector Association="Modelo.FK_TblParDiferidos_TblTerceros" />
         <AssociationConnector Association="Modelo.FK_TblPresupuesto_TblPlanContableNiif" />
         <AssociationConnector Association="Modelo.FK_TblPresupuesto_TblPlanContablePCGA" />
-        <AssociationConnector Association="Modelo.FK_TblPresentacion_TblProductos" />
         <AssociationConnector Association="Modelo.FK_TblSaldosNom_TblPrestamos" />
         <AssociationConnector Association="Modelo.FK_TblPresupuesto_TblSubCCosto" />
         <AssociationConnector Association="Modelo.FK_TblPresupuesto_TblSucursales" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro1" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro2" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro3" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro4" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro5" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro6" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblRetencionFte" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblTipos" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblUnidades" />
-        <AssociationConnector Association="Modelo.FK_TblProductosEquivalentes_TblProductos" />
-        <AssociationConnector Association="Modelo.FK_TblProductosXCategoria_TblProductos" />
-        <AssociationConnector Association="Modelo.FK_TblRangosPrecio_TblProductos" />
-        <AssociationConnector Association="Modelo.FK_TblSaldoPedidos_TblProductos" />
         <AssociationConnector Association="Modelo.FK_TblProductosTercero_TblTerceros" />
         <AssociationConnector Association="Modelo.FK_TblTurnoLaboradoPeriodo_TblPuesto" />
         <AssociationConnector Association="Modelo.FK_TblRecaudos_TblTransacciones" />
@@ -760,6 +730,36 @@
         <AssociationConnector Association="Modelo.FK_TblVendedoresCaja_TblVendedores" />
         <AssociationConnector Association="Modelo.FK_TblVinculados_TblVendedores" />
         <EntityTypeShape EntityType="Modelo.QrySaldoPedidos" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblProductos" Width="1.5" PointX="8.25" PointY="87.625" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblClases" />
+        <AssociationConnector Association="Modelo.FK_TblDetalleDocumentos_TblProductos" />
+        <AssociationConnector Association="Modelo.FK_TblEnsamble_TblProductos" />
+        <AssociationConnector Association="Modelo.FK_TblEnsamble2_TblProductos1" />
+        <AssociationConnector Association="Modelo.FK_TblFacturaSerie_TblProductos" />
+        <AssociationConnector Association="Modelo.FK_TblFisico_TblProductos" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblGrupos" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblImpuesto1" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblIvas" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblLineas" />
+        <AssociationConnector Association="Modelo.FK_TblMaximoMinimo_TblProductos" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblMonedas" />
+        <AssociationConnector Association="Modelo.FK_TblNovedadesDocumentos_TblProductos" />
+        <AssociationConnector Association="Modelo.FK_TblPresentacion_TblProductos" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro1" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro2" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro3" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro4" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro5" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro6" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblRetencionFte" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblTipos" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblUnidades" />
+        <AssociationConnector Association="Modelo.FK_TblProductosEquivalentes_TblProductos" />
+        <AssociationConnector Association="Modelo.FK_TblProductosXCategoria_TblProductos" />
+        <AssociationConnector Association="Modelo.FK_TblRangosPrecio_TblProductos" />
+        <AssociationConnector Association="Modelo.FK_TblSaldoPedidos_TblProductos" />
+        <EntityTypeShape EntityType="Modelo.TblParametrosContabilidadAdm" Width="1.5" PointX="12.75" PointY="298" />
+        <AssociationConnector Association="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

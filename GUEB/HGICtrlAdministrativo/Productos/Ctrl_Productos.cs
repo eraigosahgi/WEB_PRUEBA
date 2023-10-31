@@ -916,12 +916,12 @@ namespace HGICtrlAdministrativo.Productos
 							foreach (var item_inv in saldos_producto)
 							{
 								Inventario item_saldo = new Inventario();
-								item_saldo.IntEmpresa = item_inv.IntEmpresa;
+								item_saldo.IntEmpresa = item_inv.IntEmpresa.Value;
 								item_saldo.StrIdProducto = item_inv.StrIdProducto;
 								item_saldo.IntBodega = item_inv.IntBodega;
 								item_saldo.StrLote = (!string.IsNullOrWhiteSpace(item_inv.StrLote)) ? item_inv.StrLote : "0";
-								item_saldo.IntAno = item_inv.IntAno;
-								item_saldo.IntPeriodo = item_inv.IntPeriodo;
+								item_saldo.IntAno = item_inv.IntAno.Value;
+								item_saldo.IntPeriodo = item_inv.IntPeriodo.Value;
 								item_saldo.StrTalla = (!string.IsNullOrWhiteSpace(item_inv.StrTalla)) ? item_inv.StrTalla : "0";
 								item_saldo.StrColor = (!string.IsNullOrWhiteSpace(item_inv.StrColor)) ? item_inv.StrColor : "0";
 								item_saldo.IntCantidadFinal = item_inv.IntCantidadFinal;
@@ -1407,8 +1407,8 @@ namespace HGICtrlAdministrativo.Productos
 									if (inv_producto != null)
 									{
 										consulta_datos = false;
-										item_saldo.IntAno = inv_producto.IntAno;
-										item_saldo.IntPeriodo = inv_producto.IntPeriodo;
+										item_saldo.IntAno = inv_producto.IntAno.Value;
+										item_saldo.IntPeriodo = inv_producto.IntPeriodo.Value;
 										item_saldo.TallaDescripcion = inv_producto.TallaDescripcion;
 										item_saldo.ColorDescripcion = inv_producto.ColorDescripcion;
 										item_saldo.IntCantidadFinal = inv_producto.IntCantidadFinal;
@@ -1498,12 +1498,12 @@ namespace HGICtrlAdministrativo.Productos
 							if (inv_producto != null)
 							{
 								item_saldo.IntCantidadFinal = inv_producto_list.Where(x => x.IntCantidadFinal > 0).Sum(x => (x.IntCantidadFinal.HasValue) ? x.IntCantidadFinal.Value : 0);
-								item_saldo.IntEmpresa = inv_producto.IntEmpresa;
+								item_saldo.IntEmpresa = inv_producto.IntEmpresa.Value;
 								item_saldo.StrIdProducto = inv_producto.StrIdProducto;
 								item_saldo.IntBodega = inv_producto.IntBodega;
 								item_saldo.StrLote = (!string.IsNullOrWhiteSpace(inv_producto.StrLote)) ? inv_producto.StrLote : "0";
-								item_saldo.IntAno = inv_producto.IntAno;
-								item_saldo.IntPeriodo = inv_producto.IntPeriodo;
+								item_saldo.IntAno = inv_producto.IntAno.Value;
+								item_saldo.IntPeriodo = inv_producto.IntPeriodo.Value;
 								item_saldo.StrTalla = (!string.IsNullOrWhiteSpace(inv_producto.StrTalla)) ? inv_producto.StrTalla : "0";
 								item_saldo.StrColor = (!string.IsNullOrWhiteSpace(inv_producto.StrColor)) ? inv_producto.StrColor : "0";
 								item_saldo.IntValorFinal = inv_producto.IntValorFinal;
