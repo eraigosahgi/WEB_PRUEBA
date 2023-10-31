@@ -36,90 +36,94 @@ namespace HGICtrlGeneral.Usuarios
                 //Obtengo los datos de la tabla para crear el Menu            
                 var DatosMenu = _opiones.ConsultarPorUsuario(Usuario, "*");
 
-
-                if ((authentication.Empresa_Identificacion.Equals("8890") || authentication.Empresa_Identificacion.Equals("900802574")) && authentication.App_Codigo == 23)
+                //Esto solo se muestra si es happgi
+                if (authentication.App_Edicion_Codigo <= 1)
                 {
-                    HGICtrlUtilidades.Objetos.PermisoUsuario item_registro = new HGICtrlUtilidades.Objetos.PermisoUsuario();
-                    item_registro.Aplicacion = "23";
-                    item_registro.Opcion = "231069";
-                    item_registro.OpcionPadre = "23106";
-                    item_registro.Descripcion = "Hgi";
-                    item_registro.StrClaseCss = "icon-primitive-dot";
-                    item_registro.StrUrl = "";
-                    DatosMenu.Add(item_registro);
 
-                    item_registro = new HGICtrlUtilidades.Objetos.PermisoUsuario();
-                    item_registro.Aplicacion = "23";
-                    item_registro.Opcion = "2310691";
-                    item_registro.OpcionPadre = "231069";
-                    item_registro.Descripcion = "Registro";
-                    item_registro.StrClaseCss = "icon-display";
-                    item_registro.StrUrl = "Registro";
-                    DatosMenu.Add(item_registro);
-
-                    //Si el nit es 8890, es el usuario para crear reportes y documentacion, 
-                    //por lo que ahora se usara tambien para crear los clientes de happgi
-                    if (authentication.Empresa_Identificacion.Equals("8890"))
+                    if ((authentication.Empresa_Identificacion.Equals("8890") || authentication.Empresa_Identificacion.Equals("900802574")) && authentication.App_Codigo == 23)
                     {
+                        HGICtrlUtilidades.Objetos.PermisoUsuario item_registro = new HGICtrlUtilidades.Objetos.PermisoUsuario();
+                        item_registro.Aplicacion = "23";
+                        item_registro.Opcion = "231069";
+                        item_registro.OpcionPadre = "23106";
+                        item_registro.Descripcion = "Hgi";
+                        item_registro.StrClaseCss = "icon-primitive-dot";
+                        item_registro.StrUrl = "";
+                        DatosMenu.Add(item_registro);
+
                         item_registro = new HGICtrlUtilidades.Objetos.PermisoUsuario();
                         item_registro.Aplicacion = "23";
-                        item_registro.Opcion = "2310692";
+                        item_registro.Opcion = "2310691";
                         item_registro.OpcionPadre = "231069";
-                        item_registro.Descripcion = "Crear Nuevo Cliente";
-                        item_registro.StrClaseCss = "icon-user";
-                        item_registro.StrUrl = "NuevoCliente";
+                        item_registro.Descripcion = "Registro";
+                        item_registro.StrClaseCss = "icon-display";
+                        item_registro.StrUrl = "Registro";
                         DatosMenu.Add(item_registro);
+
+                        //Si el nit es 8890, es el usuario para crear reportes y documentacion, 
+                        //por lo que ahora se usara tambien para crear los clientes de happgi
+                        if (authentication.Empresa_Identificacion.Equals("8890"))
+                        {
+                            item_registro = new HGICtrlUtilidades.Objetos.PermisoUsuario();
+                            item_registro.Aplicacion = "23";
+                            item_registro.Opcion = "2310692";
+                            item_registro.OpcionPadre = "231069";
+                            item_registro.Descripcion = "Crear Nuevo Cliente";
+                            item_registro.StrClaseCss = "icon-user";
+                            item_registro.StrUrl = "NuevoCliente";
+                            DatosMenu.Add(item_registro);
+                        }
                     }
-                }
 
-                //objeto_ayuda
-                #region Ayuda
-                try
-                {
-                    StreamReader reader2;
-                    List<TblOpcionesAyuda> datos = new List<TblOpcionesAyuda>();
-                    string ruta_archivo_documentacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion");
-                    string archivo_ayuda = string.Empty;
-                    string ayuda = string.Empty;
 
-                    archivo_ayuda = string.Format(@"{0}/DocumentacionMenu/Documentacion.json", ruta_archivo_documentacion);
-
-                    WebClient client = new WebClient();
-                    Stream stream = client.OpenRead(archivo_ayuda);
-                    reader2 = new StreamReader(stream);
-                    ayuda = reader2.ReadToEnd();
-
+                    //objeto_ayuda
+                    #region Ayuda
                     try
                     {
-                        if (!string.IsNullOrEmpty(ayuda))
-                        {
-                            datos = JsonConvert.DeserializeObject<List<TblOpcionesAyuda>>(ayuda);
-                            lista_objeto_ayuda = datos.Where(x => !string.IsNullOrEmpty(x.StrAyuda)).ToList();
-                        }
+                        StreamReader reader2;
+                        List<TblOpcionesAyuda> datos = new List<TblOpcionesAyuda>();
+                        string ruta_archivo_documentacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion");
+                        string archivo_ayuda = string.Empty;
+                        string ayuda = string.Empty;
+
+                        archivo_ayuda = string.Format(@"{0}/DocumentacionMenu/Documentacion.json", ruta_archivo_documentacion);
+
+                        WebClient client = new WebClient();
+                        Stream stream = client.OpenRead(archivo_ayuda);
+                        reader2 = new StreamReader(stream);
+                        ayuda = reader2.ReadToEnd();
+
                         try
                         {
-                            reader2.Close();
+                            if (!string.IsNullOrEmpty(ayuda))
+                            {
+                                datos = JsonConvert.DeserializeObject<List<TblOpcionesAyuda>>(ayuda);
+                                lista_objeto_ayuda = datos.Where(x => !string.IsNullOrEmpty(x.StrAyuda)).ToList();
+                            }
+                            try
+                            {
+                                reader2.Close();
+                            }
+                            catch (Exception)
+                            {
+                            }
+
                         }
                         catch (Exception)
                         {
+                            reader2.Close();
                         }
 
+
                     }
-                    catch (Exception)
+                    catch (Exception ex)
                     {
-                        reader2.Close();
+                        string s = ex.Message;
                     }
-
+                    #endregion
+                    //***************
 
                 }
-                catch (Exception ex)
-                {
-                    string s = ex.Message;
-                }
-                #endregion
-                //***************
-
-
                 List<ObjMenu> ListMenu = new List<ObjMenu>();
                 int i = 0;
                 foreach (var item in DatosMenu)
@@ -260,16 +264,14 @@ namespace HGICtrlGeneral.Usuarios
 
                 var Resultado = Menu + CerrarTagSubMenu();
 
-                //
-                //" <ul class='nav-item nav-item-levels mega-menu-full'><a class='navbar-nav-link dropdown-toggle' data-toggle='dropdown'><i class='font-size-icon icon-primitive-dot mr-2'></i>Ayuda</a>  <div class='dropdown-menu dropdown-content'> <div class='dropdown-content-body'><div class='row'><div class='col-md-3'><div class='font-size-menu line-height-sm font-weight-semibold text-uppercase mt-1'>Ayuda<div><div class='dropdown-divider mb-2'></div><div class='dropdown-item-group mb-3 mb-md-0'><ul class='list-unstyled'><li id='menu_2530421'><a id='link_2530421' class='dropdown-item rounded' href='https://www.youtube.com/channel/UCeHqR2JPESYPk_zCy2EmlGw' target='_blank'><i class='font-size-icon icon-youtube'></i><span style='margin: -10px; font-size: 14px !important'>Canal YouTube</span></a></li><li id='menu_2530422'><a id='link_Manual_Usuario_Menu' class='dropdown-item rounded' href='https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf' target='_blank'><i class='font-size-icon icon-address-book2'></i><span style='margin: -10px; font-size: 14px !important'>Manual Usuario</span></a><li id='LinkManualUsuarioApp2'><a class='dropdown-item rounded' href='https://zoom.us/join?descargar=+Ingresar' target='_blank'><i class='font-size-icon icon-video-camera2'></i><span style='margin: -10px; font-size: 14px !important'>Soporte Remoto</span></a></li></ul></div></div></div></div></div></div></div></ul>"
-                // string menu_ayuda = "</div></div></div></li><li class='nav-item nav-item-levels mega-menu-full'><a class='navbar-nav-link dropdown-toggle' data-toggle='dropdown'><i class='font-size-icon icon-primitive-dot mr-2'></i>Ayuda</a>  <div class='dropdown-menu dropdown-content'> <div class='dropdown-content-body'><div class='row'><div class='col-md-3'><div class='font-size-menu line-height-sm font-weight-semibold text-uppercase mt-1'>Ayuda<div><div class='dropdown-divider mb-2'></div><div class='dropdown-item-group mb-3 mb-md-0'><ul class='list-unstyled'><li id='menu_2530421'><a id='link_2530421' class='dropdown-item rounded' href='https://www.youtube.com/channel/UCeHqR2JPESYPk_zCy2EmlGw' target='_blank'><i class='font-size-icon icon-youtube'></i><span style='margin: -10px; font-size: 14px !important'> Canal YouTube</span></a></li><li><a id='link_Manual_Usuario_Menu' class='dropdown-item rounded' href='https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf' target='_blank'><i class='font-size-icon icon-address-book2'></i><span style='margin: -10px; font-size: 14px !important'> Manual Usuario</span></a><li id='LinkManualUsuarioApp2'><a class='dropdown-item rounded' href='https://anydesk.com/es/downloads/windows?descargar=Ingresar' target='_blank'><i class='font-size-icon icon-video-camera2'></i><span style='margin: -10px; font-size: 14px !important'> Soporte Remoto</span></a></li></ul></div></div></div></div></div></div></div></li>";
-                //string menu_ayuda = "</div></div></div></li><li class='nav-item nav-item-levels mega-menu-full'><a class='navbar-nav-link dropdown-toggle' data-toggle='dropdown'><i class='font-size-icon icon-primitive-dot mr-2'></i>Ayuda</a>	<div class='dropdown-menu dropdown-content'>		<div class='dropdown-content-body'>			<div class='row'>				<div class='col-md-3'>					<div class='line-height-sm font-weight-semibold text-uppercase mt-1'>Ayuda<div>						<div class='dropdown-divider mb-2'></div>						<div class='dropdown-item-group mb-3 mb-md-0'>							<ul class='list-unstyled'>							<li id='menu_2530421'><a id='link_2530421' class='dropdown-item rounded' href='https://www.youtube.com/channel/UCeHqR2JPESYPk_zCy2EmlGw' target='_blank'><i class='font-size-icon icon-youtube'></i><span style='margin: -10px; font-size: 14px !important'>Canal YouTube</span></a></li>								<li><a id='link_Manual_Usuario_Menu' style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' href='https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf' target='_blank'><i class='font-size-icon icon-address-book2'></i><span style='margin: -10px; font-size: 14px !important'>Manual Usuario</span></a>													<li id='LinkManualUsuarioApp3'><a style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' data-ng-click=\"ListaTabsMenu('LinkManualUsuarioApp3','Documentación Happgi','DocAyuda',false)\"><i class='font-size-icon icon-info22'></i><span style='margin: -10px; font-size: 14px !important'>Documentación</span></a></li>							</ul>						</div>					</div>					</div>				</div>			</div>		</div>	</div></li>";
-                string menu_ayuda = "</div></div></div></li><li class='nav-item nav-item-levels mega-menu-full'><a class='navbar-nav-link dropdown-toggle' data-toggle='dropdown'><i class='font-size-icon icon-primitive-dot mr-2'></i>Ayuda</a>	<div class='dropdown-menu dropdown-content'>		<div class='dropdown-content-body'>			<div class='row'>				<div class='col-md-3'>					<div class='line-height-sm font-weight-semibold text-uppercase mt-1'>Ayuda<div>						<div class='dropdown-divider mb-2'></div>						<div class='dropdown-item-group mb-3 mb-md-0'>							<ul class='list-unstyled'>							<li id='menu_2530421'><a id='link_2530421' class='dropdown-item rounded' href='https://www.youtube.com/channel/UCeHqR2JPESYPk_zCy2EmlGw' target='_blank'><i class='font-size-icon icon-youtube'></i><span style='margin: -10px; font-size: 14px !important'>Canal YouTube</span></a></li>								<li><a id='link_Manual_Usuario_Menu' style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' href='https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf' target='_blank'><i class='font-size-icon icon-address-book2'></i><span style='margin: -10px; font-size: 14px !important'>Manual Usuario</span></a>								<li id='LinkManualUsuarioApp2'><a style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' href='https://www.happgi.com/conexion-remota/' target='_blank'><i class='font-size-icon icon-video-camera2'></i><span style='margin: -10px; font-size: 14px !important'>Soporte Remoto</span></a></li>								<li id='LinkManualUsuarioApp3'><a style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' data-ng-click=\"ListaTabsMenu('LinkManualUsuarioApp3','Documentación Happgi','DocAyuda',false)\"><i class='font-size-icon icon-info22'></i><span style='margin: -10px; font-size: 14px !important'>Documentación</span></a></li>							</ul>						</div>					</div>					</div>				</div>			</div>		</div>	</div></li>";
+                string menu_ayuda = "";
+                //Se muestra solo si es happgi
+                if (authentication.App_Edicion_Codigo <= 1)
+                {
+                    menu_ayuda = "</div></div></div></li><li class='nav-item nav-item-levels mega-menu-full'><a class='navbar-nav-link dropdown-toggle' data-toggle='dropdown'><i class='font-size-icon icon-primitive-dot mr-2'></i>Ayuda</a>	<div class='dropdown-menu dropdown-content'>		<div class='dropdown-content-body'>			<div class='row'>				<div class='col-md-3'>					<div class='line-height-sm font-weight-semibold text-uppercase mt-1'>Ayuda<div>						<div class='dropdown-divider mb-2'></div>						<div class='dropdown-item-group mb-3 mb-md-0'>							<ul class='list-unstyled'>							<li id='menu_2530421'><a id='link_2530421' class='dropdown-item rounded' href='https://www.youtube.com/channel/UCeHqR2JPESYPk_zCy2EmlGw' target='_blank'><i class='font-size-icon icon-youtube'></i><span style='margin: -10px; font-size: 14px !important'>Canal YouTube</span></a></li>								<li><a id='link_Manual_Usuario_Menu' style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' href='https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf' target='_blank'><i class='font-size-icon icon-address-book2'></i><span style='margin: -10px; font-size: 14px !important'>Manual Usuario</span></a>								<li id='LinkManualUsuarioApp2'><a style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' href='https://www.happgi.com/conexion-remota/' target='_blank'><i class='font-size-icon icon-video-camera2'></i><span style='margin: -10px; font-size: 14px !important'>Soporte Remoto</span></a></li>								<li id='LinkManualUsuarioApp3'><a style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' data-ng-click=\"ListaTabsMenu('LinkManualUsuarioApp3','Documentación Happgi','DocAyuda',false)\"><i class='font-size-icon icon-info22'></i><span style='margin: -10px; font-size: 14px !important'>Documentación</span></a></li>							</ul>						</div>					</div>					</div>				</div>			</div>		</div>	</div></li>";
+                }
                 Resultado = Menu + menu_ayuda + "</div></div></div></div></div></div></div></li></ul>";
-                //Resultado = Menu + "</div></div></div></div></div></div></div></li></ul>";
-                ////Guardo el Menu en un Cookies para no tener que crear nuevamente el Menu
-                //string NuevoCokkies = Menu + "</ul> </li> </ul>";
-                //NuevoCokkies = NuevoCokkies.Replace("<", "xxx").Replace(">", "zzz");
+
                 return Resultado;
             }
             catch (Exception ex)
