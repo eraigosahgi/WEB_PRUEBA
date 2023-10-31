@@ -29,6 +29,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HGICtrlGeneral", "HGICtrlGe
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HGIDataMigraciones", "HGIDataMigraciones\HGIDataMigraciones.csproj", "{D08AC494-ECE0-441E-A0ED-75F0A9D0F5B0}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HGICtrlPos", "HGICtrlPos\HGICtrlPos.csproj", "{3DFD572A-46D4-4C97-8395-169A33A57646}"
+EndProject
 Global
 	GlobalSection(SubversionScc) = preSolution
 		Svn-Managed = True
@@ -91,6 +93,10 @@ Global
 		{D08AC494-ECE0-441E-A0ED-75F0A9D0F5B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D08AC494-ECE0-441E-A0ED-75F0A9D0F5B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D08AC494-ECE0-441E-A0ED-75F0A9D0F5B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3DFD572A-46D4-4C97-8395-169A33A57646}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3DFD572A-46D4-4C97-8395-169A33A57646}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3DFD572A-46D4-4C97-8395-169A33A57646}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3DFD572A-46D4-4C97-8395-169A33A57646}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
