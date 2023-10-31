@@ -627,4 +627,34 @@
   <data name="PosTipos" xml:space="preserve">
     <value>2640114</value>
   </data>
+  <data name="PosActividadesEco" xml:space="preserve">
+    <value>2640127</value>
+  </data>
+  <data name="PosBodegas" xml:space="preserve">
+    <value>2640131</value>
+  </data>
+  <data name="PosCalendario" xml:space="preserve">
+    <value>2640152</value>
+  </data>
+  <data name="PosCiudades" xml:space="preserve">
+    <value>2640133</value>
+  </data>
+  <data name="PosEmpresas" xml:space="preserve">
+    <value>2640151</value>
+  </data>
+  <data name="PosTerceros" xml:space="preserve">
+    <value>2640122</value>
+  </data>
+  <data name="PosTiposTerceros" xml:space="preserve">
+    <value>2640121</value>
+  </data>
+  <data name="PosTomaFisica" xml:space="preserve">
+    <value>2640221</value>
+  </data>
+  <data name="PosVendedores" xml:space="preserve">
+    <value>2640123</value>
+  </data>
+  <data name="PosZonas" xml:space="preserve">
+    <value>2640132</value>
+  </data>
 </root>

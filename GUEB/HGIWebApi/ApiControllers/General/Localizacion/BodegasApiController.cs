@@ -19,17 +19,38 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 	{
 		private string CodigoOpcion = CodigosPermisos.Bodegas;
 
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
-		#region Consultar
-		// GET: api/BodegasApi
-		[JwtAuthentication]
+            switch (aplicacion)
+            {
+
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosBodegas;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Bodegas; //Permiso administrativo
+                    break;
+            }
+        }
+
+        #region Consultar
+        // GET: api/BodegasApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Bodegas/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Bodegas _bodega = new Ctrl_Bodegas(auth);
 
@@ -98,7 +119,10 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Bodegas _bodega = new Ctrl_Bodegas(auth);
 
@@ -119,7 +143,10 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 				Ctrl_Bodegas _bodega = new Ctrl_Bodegas(auth);
 
@@ -144,7 +171,10 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_Bodegas _bodega = new Ctrl_Bodegas(auth);
 
@@ -195,7 +225,10 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				Ctrl_Bodegas _objeto = new Ctrl_Bodegas(auth);
 
@@ -247,7 +280,10 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				Ctrl_Bodegas _objeto = new Ctrl_Bodegas(auth);
 
@@ -311,8 +347,10 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 		{
 			try
 			{
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
 				Ctrl_Bodegas _objeto = new Ctrl_Bodegas(auth);
 

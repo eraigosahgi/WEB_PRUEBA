@@ -19,16 +19,38 @@ namespace HGIWebApi.ApiControllers
 	{
 		private string CodigoOpcion = CodigosPermisos.ActividadesEco;
 
-		#region Consultar
-		// GET: api/ActividadesEconomicasApi
-		[JwtAuthentication]
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosActividadesEco;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.ActividadesEco; //Permiso administrativo
+                    break;
+            }
+        }
+
+        #region Consultar
+        // GET: api/ActividadesEconomicasApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/ActividadesEconomicas/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_ActividadesEconomicas _actividad = new Ctrl_ActividadesEconomicas(auth);
 
@@ -92,8 +114,13 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
                 Ctrl_ActividadesEconomicas _actividadEco = new Ctrl_ActividadesEconomicas(auth);
+
                 var resultado = _actividadEco.Obtener(loadOptions);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -115,8 +142,13 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
                 Ctrl_ActividadesEconomicas _actividadEco = new Ctrl_ActividadesEconomicas(auth);
+
                 var resultado = _actividadEco.Obtener(loadOptions);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -135,7 +167,10 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				HGICtrlGeneral.Terceros.Ctrl_ActividadesEconomicas _actividad = new HGICtrlGeneral.Terceros.Ctrl_ActividadesEconomicas(auth);
 
@@ -183,7 +218,10 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				Ctrl_ActividadesEconomicas _objeto = new Ctrl_ActividadesEconomicas(auth);
 
@@ -231,7 +269,10 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				Ctrl_ActividadesEconomicas _objeto = new Ctrl_ActividadesEconomicas(auth);
 
@@ -276,7 +317,10 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
 				Ctrl_ActividadesEconomicas _objeto = new Ctrl_ActividadesEconomicas(auth);
 

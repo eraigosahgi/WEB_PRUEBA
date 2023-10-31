@@ -1249,11 +1249,56 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2640127.
+        /// </summary>
+        internal static string PosActividadesEco {
+            get {
+                return ResourceManager.GetString("PosActividadesEco", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640131.
+        /// </summary>
+        internal static string PosBodegas {
+            get {
+                return ResourceManager.GetString("PosBodegas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640152.
+        /// </summary>
+        internal static string PosCalendario {
+            get {
+                return ResourceManager.GetString("PosCalendario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640133.
+        /// </summary>
+        internal static string PosCiudades {
+            get {
+                return ResourceManager.GetString("PosCiudades", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2640113.
         /// </summary>
         internal static string PosClases {
             get {
                 return ResourceManager.GetString("PosClases", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640151.
+        /// </summary>
+        internal static string PosEmpresas {
+            get {
+                return ResourceManager.GetString("PosEmpresas", resourceCulture);
             }
         }
         
@@ -1285,11 +1330,56 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2640122.
+        /// </summary>
+        internal static string PosTerceros {
+            get {
+                return ResourceManager.GetString("PosTerceros", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2640114.
         /// </summary>
         internal static string PosTipos {
             get {
                 return ResourceManager.GetString("PosTipos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640121.
+        /// </summary>
+        internal static string PosTiposTerceros {
+            get {
+                return ResourceManager.GetString("PosTiposTerceros", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640221.
+        /// </summary>
+        internal static string PosTomaFisica {
+            get {
+                return ResourceManager.GetString("PosTomaFisica", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640123.
+        /// </summary>
+        internal static string PosVendedores {
+            get {
+                return ResourceManager.GetString("PosVendedores", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640132.
+        /// </summary>
+        internal static string PosZonas {
+            get {
+                return ResourceManager.GetString("PosZonas", resourceCulture);
             }
         }
         

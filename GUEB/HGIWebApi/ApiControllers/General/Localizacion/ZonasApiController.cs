@@ -18,6 +18,25 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
     {
         private string CodigoOpcion = CodigosPermisos.Zonas;
 
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosZonas;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Zonas; //Permiso administrativo
+                    break;
+            }
+        }
+
         #region Consultar
         // GET: api/ZonasApi
         [JwtAuthentication]
@@ -27,6 +46,9 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Zonas _zona = new Ctrl_Zonas(auth);
@@ -88,6 +110,9 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Zonas _zona = new Ctrl_Zonas(auth);
                 var resultado = _zona.Obtener(loadOptions);
@@ -111,6 +136,9 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
                 Ctrl_Zonas _zona = new Ctrl_Zonas(auth);
                 var resultado = _zona.Obtener(loadOptions);
@@ -133,6 +161,9 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_Zonas _zona = new Ctrl_Zonas(auth);
@@ -177,6 +208,9 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_Zonas _objeto = new Ctrl_Zonas(auth);
@@ -223,6 +257,9 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 Ctrl_Zonas _objeto = new Ctrl_Zonas(auth);
@@ -268,6 +305,8 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 

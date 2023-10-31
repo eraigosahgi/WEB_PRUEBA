@@ -27,7 +27,10 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 			switch (aplicacion)
 			{
-				case 24:
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosCalendario;//Permiso POS
+                    break;
+                case 24:
 					CodigoOpcion = CodigosPermisos.ConCalendario;//Permiso Contable
 					break;
 				default:

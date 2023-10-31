@@ -29,8 +29,10 @@ namespace HGIWebApi.ApiControllers
 
 			switch (aplicacion)
 			{
-
-				case 25:
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosCiudades;//Permiso POS
+                    break;
+                case 25:
 					CodigoOpcion = CodigosPermisos.NomCiudades;//Permiso Nomina
 					break;
 				default:

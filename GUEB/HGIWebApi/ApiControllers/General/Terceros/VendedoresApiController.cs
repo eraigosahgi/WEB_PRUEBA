@@ -22,6 +22,25 @@ namespace HGIWebApi.ApiControllers
 
         private string CodigoOpcion = CodigosPermisos.Vendedores;
 
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosVendedores;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Vendedores; //Permiso administrativo
+                    break;
+            }
+        }
+
         #region Consultar
         // GET: api/VendedoresApi
         [JwtAuthentication]
@@ -31,6 +50,9 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 HGICtrlGeneral.Terceros.Ctrl_Vendedores _objeto = new HGICtrlGeneral.Terceros.Ctrl_Vendedores(auth);
@@ -100,8 +122,13 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
                 HGICtrlGeneral.Terceros.Ctrl_Vendedores _vendedor = new HGICtrlGeneral.Terceros.Ctrl_Vendedores(auth);
+
                 var resultado = _vendedor.Obtener(loadOptions);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -123,8 +150,13 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
                 HGICtrlGeneral.Terceros.Ctrl_Vendedores _vendedor = new HGICtrlGeneral.Terceros.Ctrl_Vendedores(auth);
+
                 var resultado = _vendedor.Obtener(loadOptions);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -146,6 +178,9 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 HGICtrlGeneral.Terceros.Ctrl_Vendedores _objeto = new HGICtrlGeneral.Terceros.Ctrl_Vendedores(auth);
@@ -201,6 +236,9 @@ namespace HGIWebApi.ApiControllers
 
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 HGICtrlGeneral.Terceros.Ctrl_Vendedores _objeto = new HGICtrlGeneral.Terceros.Ctrl_Vendedores(auth);
@@ -254,6 +292,8 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
@@ -306,6 +346,8 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 

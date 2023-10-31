@@ -22,6 +22,25 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
 
         private string CodigoOpcion = CodigosPermisos.TomaFisica;
 
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosTomaFisica;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.TomaFisica; //Permiso administrativo
+                    break;
+            }
+        }
+
         #region Consultar
         // GET: api/TomaFisica
         [JwtAuthentication]
@@ -31,6 +50,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_TomaFisica _TomaFisica = new Ctrl_TomaFisica(auth);
@@ -104,6 +126,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
@@ -161,6 +185,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
 
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_TomaFisica _TomaFisica = new Ctrl_TomaFisica(auth);
@@ -214,6 +241,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 Ctrl_TomaFisica _TblFisico = new Ctrl_TomaFisica(auth);
@@ -270,6 +300,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
@@ -323,6 +355,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
@@ -361,6 +395,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos.Herramientas
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 Ctrl_Procesos proceso_admin = new Ctrl_Procesos(auth);

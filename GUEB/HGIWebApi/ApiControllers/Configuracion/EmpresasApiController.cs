@@ -30,7 +30,10 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
 			switch (aplicacion)
 			{
-				case 24:
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosEmpresas;//Permiso POS
+                    break;
+                case 24:
 					CodigoOpcion = CodigosPermisos.ConEmpresas;//Permiso Contable
 					break;
 				case 25:

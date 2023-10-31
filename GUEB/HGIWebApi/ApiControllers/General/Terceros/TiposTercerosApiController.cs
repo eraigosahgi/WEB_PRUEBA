@@ -19,6 +19,26 @@ namespace HGIWebApi.ApiControllers
 
 		private string CodigoOpcion = CodigosPermisos.TiposTerceros;
 
+
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosTiposTerceros;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.TiposTerceros; //Permiso administrativo
+                    break;
+            }
+        }
+
         #region Consultar
         // GET: api/TiposTercerosApi
         [JwtAuthentication]
@@ -28,7 +48,10 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
 
@@ -93,8 +116,13 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
                 HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
+
                 var resultado = _objeto.Obtener(loadOptions);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -116,8 +144,12 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
                 HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
+
                 var resultado = _objeto.Obtener(loadOptions);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -136,7 +168,10 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
 
@@ -184,7 +219,10 @@ namespace HGIWebApi.ApiControllers
 
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
 				HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
 
@@ -229,8 +267,10 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
 
@@ -274,8 +314,10 @@ namespace HGIWebApi.ApiControllers
 		{
 			try
 			{
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
 				HGICtrlGeneral.Terceros.Ctrl_TiposTercero _objeto = new HGICtrlGeneral.Terceros.Ctrl_TiposTercero(auth);
 
