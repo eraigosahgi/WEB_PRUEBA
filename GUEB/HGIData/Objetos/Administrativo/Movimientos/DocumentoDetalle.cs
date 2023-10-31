@@ -31,7 +31,8 @@ namespace HGIData.Objetos
 		public decimal VrTotal { get; set; }
 		public decimal VrIva { get; set; }
 		public decimal VrImpuesto1 { get; set; }
-		public decimal VrDescuento { get; set; }
+        public decimal VrImpuesto2 { get; set; }
+        public decimal VrDescuento { get; set; }
 		public decimal PorDescuento { get; set; }
 		public decimal VrCostoAgregado { get; set; }
 		public decimal VrCosto { get; set; }

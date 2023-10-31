@@ -547,6 +547,9 @@ namespace HGICtrlAdministrativo.Movimientos
                             resta_procentaje += producto.TblIvas.intValor.Value;
                         }
 
+
+
+
                         if (producto.TblImpuesto1.intValor.Value > 0 && transaccion.IntManImpuesto1 == 1)
                         {
                             resta_procentaje += producto.TblImpuesto1.intValor.Value;
@@ -555,6 +558,25 @@ namespace HGICtrlAdministrativo.Movimientos
                         {
                             resta_valor = producto.IntImpConsumo * objeto.IntCantidad;
                         }
+
+
+                        if (transaccion.IntManImpuesto2 == 1)
+                        {
+                            Ctrl_TarifasImpto1 _ctrtarfias = new Ctrl_TarifasImpto1(autenticacion);
+                            TblImpuesto1 impuesto = _ctrtarfias.Consultar(producto.IntImpuesto2);
+                            if (impuesto != null)
+                            {
+                                if (impuesto.intValor.Value > 0)
+                                {
+                                    resta_procentaje += impuesto.intValor.Value;
+                                }
+                            }
+
+
+                        }
+
+
+
                         objeto.IntValorTotal = ((objeto.IntCantidad * objeto.IntValorUnitario) - resta_valor) / (1 + resta_procentaje);
                         val_unit_siniva = objeto.IntValorTotal / objeto.IntCantidad;
                         val_unit_siniva = decimal.Round(val_unit_siniva, decimales_detalle, MidpointRounding.AwayFromZero);
