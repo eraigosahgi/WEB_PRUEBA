@@ -20,8 +20,27 @@ namespace HGIWebApi.ApiControllers.Administrativo.Procesos
 
 		private string CodigoOpcion = CodigosPermisos.Inventario;
 
-		// GET: api/DocumentosApi
-		[JwtAuthentication]
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosInventario;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Inventario; //Permiso administrativo
+                    break;
+            }
+        }
+
+        // GET: api/DocumentosApi
+        [JwtAuthentication]
 		[HttpPut]
 		[Route("api/Inventarios/ProcesarInvetario")]
 		public HttpResponseMessage ProcesarInvetario(byte saldo_anterior = 0)
@@ -35,7 +54,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Procesos
 					CodigoOpcion = CodigosPermisos.InventarioConSaldoInicial;
 				}
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				//Proceso Inventario
 				try

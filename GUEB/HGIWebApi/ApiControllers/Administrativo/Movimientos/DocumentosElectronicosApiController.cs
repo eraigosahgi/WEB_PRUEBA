@@ -29,15 +29,40 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		private string CodigoOpcion = CodigosPermisos.FacturaE;
 		private string CodigoOpcionAdquiriente = CodigosPermisos.AdquirienteFE;
 
-		// GET: api/DocumentosApi
-		[JwtAuthentication]
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosFacturaE;//Permiso POS
+                    CodigoOpcionAdquiriente = CodigosPermisos.PosAdquirienteFE;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.FacturaE; //Permiso administrativo
+                    CodigoOpcionAdquiriente = CodigosPermisos.AdquirienteFE;
+                    break;
+            }
+        }
+
+
+        // GET: api/DocumentosApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DocumentosElectronicos/ConsultarPendientes")]
 		public HttpResponseMessage ConsultarPendientes(string codigo_transaccion)
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
 
@@ -93,7 +118,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
 
@@ -204,7 +232,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 				Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
 
@@ -282,7 +313,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 				Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
 
@@ -339,7 +373,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
 
@@ -401,7 +438,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
 
@@ -487,7 +527,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 				}
 				catch (Exception ex)
 				{
-					ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                    //Metodo para actualizar el permiso según la aplicación
+                    ActualizarPermisoAplicacion();
+
+                    ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 					Ctrl_DocumentosElectronicos _documento = new Ctrl_DocumentosElectronicos(auth);
 
@@ -543,7 +586,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionAdquiriente, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionAdquiriente, true, Crud.Consultar, User);
 
 				Ctrl_DocumentosElectronicos ctrl_documento = new Ctrl_DocumentosElectronicos(auth);
 				DataTable dt = ctrl_documento.Adquiriente(tipo_documento, fecha_inicio, fecha_fin, estado, url_fe);
@@ -570,7 +616,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionAdquiriente, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionAdquiriente, true, Crud.Consultar, User);
 
 				//Consulta
 				Ctrl_DocumentosElectronicos ctrl_documento = new Ctrl_DocumentosElectronicos(auth);
@@ -598,7 +647,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionAdquiriente, true, Crud.Actualizar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionAdquiriente, true, Crud.Actualizar, User);
 
 				Ctrl_DocumentosElectronicos ctrl_documento = new Ctrl_DocumentosElectronicos(auth);
 				DataTable dt = ctrl_documento.MarcarDocsProcesadosAdquiriente(datos, tipo_documento, fecha_inicio, fecha_fin);
@@ -625,7 +677,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionAdquiriente, true, Crud.Insertar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionAdquiriente, true, Crud.Insertar, User);
 
 				Ctrl_DocumentosElectronicos ctrl_documento = new Ctrl_DocumentosElectronicos(auth);
 				bool respuesta = ctrl_documento.ProcesarDocumentosAdquiriente(datos, codigo_transaccion);

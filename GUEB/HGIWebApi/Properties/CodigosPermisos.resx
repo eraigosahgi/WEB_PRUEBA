@@ -657,4 +657,25 @@
   <data name="PosZonas" xml:space="preserve">
     <value>2640132</value>
   </data>
+  <data name="PosAdquirienteFE" xml:space="preserve">
+    <value>2640232</value>
+  </data>
+  <data name="PosCartera" xml:space="preserve">
+    <value>2640312</value>
+  </data>
+  <data name="PosFacturaE" xml:space="preserve">
+    <value>26402311</value>
+  </data>
+  <data name="PosInformesCartera" xml:space="preserve">
+    <value>2640412</value>
+  </data>
+  <data name="PosInformesInventario" xml:space="preserve">
+    <value>2640413</value>
+  </data>
+  <data name="PosInformesMovimiento" xml:space="preserve">
+    <value>264041</value>
+  </data>
+  <data name="PosInventario" xml:space="preserve">
+    <value>2640311</value>
+  </data>
 </root>

@@ -19,15 +19,50 @@ namespace HGIWebApi
 	public class InformeDocumentosController : ApiController
 	{
 		private string CodigoOpcion = CodigosPermisos.InformesMovimiento;
+        private string CodigoOpcionCostos = CodigosPermisos.InformesCostos;
+        private string CodigoOpcionInventario = CodigosPermisos.InformesInventario;
+        private string CodigoOpcionCartera = CodigosPermisos.InformesCartera;
+        private string CodigoOpcionTesoreria = CodigosPermisos.InformesTesoreria;
+        private string CodigoOpcionPedidos = CodigosPermisos.InformesPedidos;
 
-		[JwtAuthentication]
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosInformesMovimiento;//Permiso POS
+                    CodigoOpcionCartera = CodigosPermisos.PosInformesCartera;//Permiso POS
+                    CodigoOpcionInventario = CodigosPermisos.PosInformesInventario;//Permiso POS
+
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.InformesMovimiento; //Permiso administrativo
+                    CodigoOpcionCostos = CodigosPermisos.InformesCostos;
+                    CodigoOpcionInventario = CodigosPermisos.InformesInventario;
+                    CodigoOpcionCartera = CodigosPermisos.InformesCartera;
+                    CodigoOpcionTesoreria = CodigosPermisos.InformesTesoreria;
+                    CodigoOpcionPedidos = CodigosPermisos.InformesPedidos;
+                    break;
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/InformeDocumentos/ConsultarCampos")]
 		public HttpResponseMessage ConsultarCampos(string Informe, bool valida_permiso = true)
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 
 				var resultado = Ctrl_IDocumentos.ListaCampos(Informe);
@@ -54,7 +89,10 @@ namespace HGIWebApi
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigosPermisos.InformesCostos, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionCostos, true, Crud.Consultar, User);
 				var resultado = Ctrl_ICostos.ListaCampos(Informe, auth);
 
 				//Respuesta exitosa
@@ -74,7 +112,10 @@ namespace HGIWebApi
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigosPermisos.InformesInventario, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionInventario, true, Crud.Consultar, User);
 				var resultado = Ctrl_IInventarios.ListaCampos(Informe);
 
 				//Respuesta exitosa
@@ -95,7 +136,10 @@ namespace HGIWebApi
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigosPermisos.InformesCartera, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionCartera, true, Crud.Consultar, User);
 				var resultado = Ctrl_ICartera.ListaCampos(Informe);
 
 				//Respuesta exitosa
@@ -116,7 +160,10 @@ namespace HGIWebApi
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigosPermisos.InformesTesoreria, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionTesoreria, true, Crud.Consultar, User);
 				var resultado = Ctrl_ITesoreria.ListaCampos(Informe);
 
 				//Respuesta exitosa
@@ -136,7 +183,10 @@ namespace HGIWebApi
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigosPermisos.InformesPedidos, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcionPedidos, true, Crud.Consultar, User);
 				var resultado = Ctrl_IPedidos.ListaCampos(Informe);
 
 				//Respuesta exitosa
@@ -157,7 +207,10 @@ namespace HGIWebApi
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 				Ctrl_Permisos controlador_permisos = new Ctrl_Permisos(auth);
 
 				var resultado = controlador_permisos.ConsultarListaInformes(auth.App_Usuario, informe);

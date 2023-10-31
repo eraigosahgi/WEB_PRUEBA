@@ -1258,6 +1258,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2640232.
+        /// </summary>
+        internal static string PosAdquirienteFE {
+            get {
+                return ResourceManager.GetString("PosAdquirienteFE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2640131.
         /// </summary>
         internal static string PosBodegas {
@@ -1272,6 +1281,15 @@ namespace HGIWebApi.Properties {
         internal static string PosCalendario {
             get {
                 return ResourceManager.GetString("PosCalendario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640312.
+        /// </summary>
+        internal static string PosCartera {
+            get {
+                return ResourceManager.GetString("PosCartera", resourceCulture);
             }
         }
         
@@ -1303,11 +1321,56 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 26402311.
+        /// </summary>
+        internal static string PosFacturaE {
+            get {
+                return ResourceManager.GetString("PosFacturaE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2640112.
         /// </summary>
         internal static string PosGrupos {
             get {
                 return ResourceManager.GetString("PosGrupos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640412.
+        /// </summary>
+        internal static string PosInformesCartera {
+            get {
+                return ResourceManager.GetString("PosInformesCartera", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640413.
+        /// </summary>
+        internal static string PosInformesInventario {
+            get {
+                return ResourceManager.GetString("PosInformesInventario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 264041.
+        /// </summary>
+        internal static string PosInformesMovimiento {
+            get {
+                return ResourceManager.GetString("PosInformesMovimiento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640311.
+        /// </summary>
+        internal static string PosInventario {
+            get {
+                return ResourceManager.GetString("PosInventario", resourceCulture);
             }
         }
         

@@ -20,6 +20,25 @@ namespace HGIWebApi.ApiControllers.Administrativo.Procesos
 
         private string CodigoOpcion = CodigosPermisos.Cartera;
 
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosCartera;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Cartera; //Permiso administrativo
+                    break;
+            }
+        }
+
         // GET: api/DocumentosApi
         [JwtAuthentication]
         [HttpPut]
@@ -28,9 +47,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Procesos
         {
             try
             {
-                //Si es Cartera es el permiso original
-
-                CodigoOpcion = CodigosPermisos.Cartera;
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
