@@ -1,0 +1,200 @@
+using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
+using HGICtrlUtilidades.Funciones;
+using HGIData.ControllerSql;
+using HGIData.Modelo;
+using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+
+//MODIFICAR EL NAMESPACE DEPENDIENTO DEL PROYECTO
+namespace HGICtrlAdministrativo
+{
+	public class Ctrl_Cajas : BaseObject<TblCajas>
+	{
+
+		#region Constructores 
+
+		public Ctrl_Cajas(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+
+		#endregion
+
+        #region Insertar
+        /// <summary>
+        /// Agrega un nuevo registro en TblCajas
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+		public TblCajas Insertar(TblCajas objeto)
+		{
+			TblCajas objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto_retorno = this.Add(objeto);
+			}
+			catch (Exception e)
+			{
+				throw new ApplicationException(e.Message, e.InnerException);	
+			}
+
+			return objeto_retorno;
+		}
+		#endregion
+
+        #region Actualizar
+        /// <summary>
+        /// Actualiza un registro existente en TblCajas
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+		public TblCajas Actualizar(TblCajas objeto)
+		{
+			TblCajas objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				objeto_retorno = Consultar(objeto.StrIdCaja);
+				
+				if (objeto_retorno == null)
+					throw new ApplicationException("Registro No encontrado.");
+				
+				//QUITAR CAMPOS NO DESEADOS
+				objeto_retorno.StrIdCaja = objeto.StrIdCaja;
+objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+objeto_retorno.IntActiva = objeto.IntActiva;
+objeto_retorno.IntEstado = objeto.IntEstado;
+objeto_retorno.IntActivaTope = objeto.IntActivaTope;
+objeto_retorno.IntValorTope = objeto.IntValorTope;
+objeto_retorno.IntBase = objeto.IntBase;
+objeto_retorno.IntVentas = objeto.IntVentas;
+objeto_retorno.IntRecaudos = objeto.IntRecaudos;
+objeto_retorno.IntRetiros = objeto.IntRetiros;
+objeto_retorno.IntSaldo = objeto.IntSaldo;
+objeto_retorno.DatFechaA = objeto.DatFechaA;
+objeto_retorno.StrIdUsuarioA = objeto.StrIdUsuarioA;
+objeto_retorno.DatFechaC = objeto.DatFechaC;
+objeto_retorno.StrIdUsuarioC = objeto.StrIdUsuarioC;
+objeto_retorno.IntEstado2 = objeto.IntEstado2;
+objeto_retorno.StrIdUsuarioO = objeto.StrIdUsuarioO;
+objeto_retorno.Intturno = objeto.Intturno;
+objeto_retorno.DatFechaO = objeto.DatFechaO;
+objeto_retorno.IntPermiteCierreSaldo = objeto.IntPermiteCierreSaldo;
+objeto_retorno.IdSeguridad = objeto.IdSeguridad;
+objeto_retorno.IntTopeRetiro = objeto.IntTopeRetiro;
+				
+				objeto_retorno = this.Edit(objeto_retorno);
+
+			}
+			catch (Exception e)
+			{
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
+
+			return objeto_retorno;
+		}
+		#endregion
+
+        #region Eliminar
+        /// <summary>
+		/// Elimina un registro en TblCajas
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto_retorno</returns>
+		public TblCajas Eliminar(TblCajas objeto)
+		{
+			TblCajas objeto_retorno = null;
+
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				this.Delete(objeto);
+				objeto_retorno = objeto;
+			}
+			catch (Exception e)
+			{
+				throw new ApplicationException(e.Message, e.InnerException);
+			}
+
+			return objeto_retorno;
+		}
+		#endregion
+
+        #region Consultar
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>datos</returns>
+		public List<TblCajas> Consultar()
+		{
+			var datos = (from item in context.TblCajas
+						 select item).ToList();
+
+			return datos;
+		}
+		
+		
+		/// <summary>
+		/// Consulta Generica por devexpress de filtros y paginacion
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <returns>resultado</returns>
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblCajas, loadOptions);
+                    return resultado;
+                }
+                catch (Exception e)
+                {
+                    throw new ApplicationException(e.Message, e.InnerException);
+                }
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+        }
+		
+		/// <summary>
+        /// Obtiene datos por cÃ³digo
+        /// </summary>
+        /// <param name="codigo">cÃ³digo</param>
+        /// <returns>datos</returns>
+        public TblCajas Consultar(string codigo)
+        {
+            if (codigo == null)
+                throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
+
+            var datos = (from item in context.TblCajas
+						//MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
+                         where item.StrIdCaja == codigo
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+		#endregion		
+	
+	}
+}
+
