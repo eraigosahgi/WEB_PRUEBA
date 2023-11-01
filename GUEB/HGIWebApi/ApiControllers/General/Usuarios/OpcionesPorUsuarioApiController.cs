@@ -35,7 +35,10 @@ namespace HGIWebApi.ApiControllers.General.Usuarios
 				case 25:
 					CodigoOpcion = CodigosPermisos.NomPermisosXUsuario;//Permiso Nomina
 					break;
-				default:
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosPermisosxUsuario;//Permiso POS
+                    break;
+                default:
 					CodigoOpcion = CodigosPermisos.PermisosxUsuario; //Permiso administrativo
 					break;
 			}

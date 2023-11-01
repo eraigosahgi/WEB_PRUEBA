@@ -30,16 +30,19 @@ namespace HGIWebApi.ApiControllers.General.Perfiles
 
             switch (aplicacion)
             {
-
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosPerfiles;//Permiso POS
+                    break;
                 case 25:
                     CodigoOpcion = CodigosPermisos.NomPerfiles;//Permiso Nomina
-                    break;
-                default:
-                    CodigoOpcion = CodigosPermisos.Perfiles; //Permiso administrativo
                     break;
                 case 24:
                     CodigoOpcion = CodigosPermisos.ConPerfiles; //Permiso Contabilidad
                     break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Perfiles; //Permiso administrativo
+                    break;
+                
             }
         }
         #endregion

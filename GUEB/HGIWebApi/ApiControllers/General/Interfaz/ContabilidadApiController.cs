@@ -18,6 +18,25 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
         private string CodigoOpcion = CodigosPermisos.AdminContabilidad;
 
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosContabilidad;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.AdminContabilidad; //Permiso administrativo
+                    break;
+            }
+        }
+
         [JwtAuthentication]
         [HttpPost]
         [Route("api/Contabilidad/InterfazContable")]
@@ -25,6 +44,8 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 

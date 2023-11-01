@@ -31,16 +31,19 @@ namespace HGIWebApi.ApiControllers.General.Interfaz
 
             switch (aplicacion)
             {
-
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosArchivos;//Permiso POS
+                    break;
                 case 25:
                     CodigoOpcion = CodigosPermisos.NomArchivos;//Permiso Nomina
-                    break;
-                default:
-                    CodigoOpcion = CodigosPermisos.AdminArchivos; //Permiso administrativo
                     break;
                 case 24:
                     CodigoOpcion = CodigosPermisos.ConArchivos; //Permiso Contabilidad
                     break;
+                default:
+                    CodigoOpcion = CodigosPermisos.AdminArchivos; //Permiso administrativo
+                    break;
+                
             }
         }
         #endregion

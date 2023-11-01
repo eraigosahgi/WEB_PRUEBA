@@ -31,9 +31,11 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 case 24:
                     CodigoOpcion = CodigosPermisos.ConParametrosGenerales; //Permiso Contable
                     break;
-
                 case 25:
                     CodigoOpcion = CodigosPermisos.ParametrosGeneralesNom; // Permiso de Nómina
+                    break;
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosParametros;//Permiso POS
                     break;
                 default:
                     CodigoOpcion = CodigosPermisos.Parametros; //Permiso administrativo

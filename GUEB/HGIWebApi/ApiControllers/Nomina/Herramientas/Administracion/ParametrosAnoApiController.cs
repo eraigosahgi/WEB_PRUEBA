@@ -33,6 +33,9 @@ namespace HGIWebApi.ApiControllers.Nomina.Herramientas
                 case 25:
                     CodigoOpcion = CodigosPermisos.ParametrosAñoNom; // Permiso de Nómina
                     break;
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosParametrosAno;//Permiso POS
+                    break;
                 default:
                     CodigoOpcion = CodigosPermisos.ParametrosAno; //Permiso administrativo
                     break;

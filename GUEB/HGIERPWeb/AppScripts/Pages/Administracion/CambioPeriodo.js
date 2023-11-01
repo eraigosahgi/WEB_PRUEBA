@@ -279,6 +279,10 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 					//Nómina
 					codigo_permiso = "2530531";
 					break;
+			    case "26":
+			        //POS
+			        codigo_permiso = "2640531";
+			        break;
 			}
 
 			$rootScope.ListaTabsMenu(codigo_permiso, 'Cambio Periodo', 'CambioPeriodo', true);

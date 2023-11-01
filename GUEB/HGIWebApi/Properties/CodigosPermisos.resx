@@ -678,4 +678,37 @@
   <data name="PosInventario" xml:space="preserve">
     <value>2640311</value>
   </data>
+  <data name="PosAbrirPeriodo" xml:space="preserve">
+    <value>2640531</value>
+  </data>
+  <data name="PosArchivos" xml:space="preserve">
+    <value>2640542</value>
+  </data>
+  <data name="PosContabilidad" xml:space="preserve">
+    <value>2640541</value>
+  </data>
+  <data name="PosFormatos" xml:space="preserve">
+    <value>2640534</value>
+  </data>
+  <data name="PosParametros" xml:space="preserve">
+    <value>2640532</value>
+  </data>
+  <data name="PosParametrosAno" xml:space="preserve">
+    <value>2640533</value>
+  </data>
+  <data name="PosPerfiles" xml:space="preserve">
+    <value>2640521</value>
+  </data>
+  <data name="PosPermisosxPerfil" xml:space="preserve">
+    <value>2640522</value>
+  </data>
+  <data name="PosPermisosxUsuario" xml:space="preserve">
+    <value>2640512</value>
+  </data>
+  <data name="PosUsuarios" xml:space="preserve">
+    <value>2640511</value>
+  </data>
+  <data name="PosUsuariosxPerfil" xml:space="preserve">
+    <value>2640523</value>
+  </data>
 </root>
