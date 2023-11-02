@@ -30103,7 +30103,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Type="Decimal" Name="PrecioLote" Nullable="false" Precision="17" Scale="5" />
           <Property Type="String" Name="ColorDescripcion" Nullable="true" MaxLength="50" />
           <Property Type="String" Name="TallaDescripcion" Nullable="true" MaxLength="50" />
-          <Property Type="Decimal" Name="PrecioLote1" Nullable="false" Precision="17" Scale="5" />
           <Property Type="Int32" Name="OrdenLote" Nullable="false" />
           <Property Type="Int16" Name="Estado" Nullable="false" />
           <Property Type="Int32" Name="OrdenColor" Nullable="false" />
@@ -39419,7 +39418,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
                 <ScalarProperty Name="PrecioLote" ColumnName="PrecioLote" />
                 <ScalarProperty Name="ColorDescripcion" ColumnName="ColorDescripcion" />
                 <ScalarProperty Name="TallaDescripcion" ColumnName="TallaDescripcion" />
-                <ScalarProperty Name="PrecioLote1" ColumnName="PrecioLote1" />
                 <ScalarProperty Name="OrdenLote" ColumnName="OrdenLote" />
                 <ScalarProperty Name="Estado" ColumnName="Estado" />
                 <ScalarProperty Name="OrdenColor" ColumnName="OrdenColor" />
