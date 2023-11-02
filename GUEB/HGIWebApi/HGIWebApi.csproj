@@ -631,6 +631,10 @@
       <Project>{e888c7af-71f0-4ed6-8a2c-571f43cbf48f}</Project>
       <Name>HGICtrlNomina</Name>
     </ProjectReference>
+    <ProjectReference Include="..\HGICtrlPos\HGICtrlPos.csproj">
+      <Project>{3DFD572A-46D4-4C97-8395-169A33A57646}</Project>
+      <Name>HGICtrlPos</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HGICtrlUtilidades\HGICtrlUtilidades.csproj">
       <Project>{4c1f6a31-da22-4274-aafb-d158ed00c22a}</Project>
       <Name>HGICtrlUtilidades</Name>

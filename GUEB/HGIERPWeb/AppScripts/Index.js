@@ -53,7 +53,15 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
         } catch (e) {
         }
 
-        document.getElementById('cuerpo').src = '../../assets/img/LogoAplicacionERP.png';
+        document.getElementById('cuerpo').src = '../../../assets/img/FondoLoginERP.jpg';
+
+
+
+        document.getElementById('cuerpo').style.opacity = '1';
+        document.getElementById('cuerpo').style.width = '100%';
+        document.getElementById('cuerpo').style.marginLeft = '0px';
+        document.getElementById('cuerpo').style.marginRight = '0px';
+        document.getElementById('cuerpo').style.maxHeight = '500px';
 
         document.getElementById('divpanelmaster').style.background = '#001689';
 
@@ -66,6 +74,14 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
         document.getElementById('divImgLoading').src = '../../assets/img/LoadingERP.gif';
 
         document.getElementById('ImgLogoApp').src = '../../../assets/img/LogoAplicacionERP.png';
+
+
+        //**** Cambiar imagen de la empresa
+        document.getElementById('cuerpoimgCliente').style.margin = '0%';
+        document.getElementById('cuerpoimgCliente').style.maxWidth = '300px';
+        document.getElementById('cuerpoimgCliente').style.opacity = '1';
+        //****
+
     }
 
 
@@ -1011,6 +1027,16 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 $('#LblUsuarioNombre').text(datos_usuario[0].StrNombre);
                 $('#LblUsuarioCodigo').text(datos_usuario[0].StrIdUsuario);
                 $('#LblUsuarioMail').text(datos_usuario[0].StrMail);
+
+                //***En caso de que sea erp, va a mostrar la imagen del cliente
+
+                if (!happgi) {
+                    try {
+                        document.getElementById('cuerpoimgCliente').src = "data:image/png;base64, " + lista_empresas[0].Logo;
+                    } catch (e) {
+
+                    }
+                }
 
                 for (var i = 0; i < lista_empresas.length; i++) {
                     if (datos_usuario[0].IntEmpresaAd == lista_empresas[i].IntIdEmpresa)

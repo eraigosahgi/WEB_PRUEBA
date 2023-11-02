@@ -259,7 +259,8 @@ namespace WebApi.Jwt
                         item.IntIdEmpresa,
                         item.StrEmpresa,
                         item.StrTipoId,
-                        item.StrNit
+                        item.StrNit,
+                        item.Logo
                     }));
 
                     respuesta_token.ListadoEmpresas = json_empresas;

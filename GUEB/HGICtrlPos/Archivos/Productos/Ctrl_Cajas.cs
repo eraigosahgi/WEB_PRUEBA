@@ -1,8 +1,6 @@
 using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
-using HGICtrlUtilidades;
-using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -14,7 +12,7 @@ using System.Threading.Tasks;
 
 
 //MODIFICAR EL NAMESPACE DEPENDIENTO DEL PROYECTO
-namespace HGICtrlAdministrativo
+namespace HGICtrlPos
 {
 	public class Ctrl_Cajas : BaseObject<TblCajas>
 	{
