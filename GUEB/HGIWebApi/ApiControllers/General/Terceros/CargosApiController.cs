@@ -1,156 +1,59 @@
-﻿using DevExtreme.AspNet.Mvc;
-using HGICtrlGeneral.Terceros;
+using DevExtreme.AspNet.Mvc;
+using HGICtrlAdministrativo.Informes;
+using HGICtrlAdministrativo.Movimientos;
+using HGICtrlAdministrativo.Movimientos.Herramientas;
+using HGICtrlAdministrativo;
+using HGICtrlGeneral;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
-using HGIWebApi.Objects;
 using HGIWebApi.Properties;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 
+
 namespace HGIWebApi.ApiControllers
 {
+	[Route("api/Cargos/{action}")]
     public class CargosApiController : ApiController
     {
 
+		//VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
+		//En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.Cargos;
 
-        #region Consultar
-        // GET: api/CargosApi
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/Cargos/Consultar")]
-        public HttpResponseMessage Consultar(bool valida_permiso = true)
-        {
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-
-                HGICtrlGeneral.Terceros.Ctrl_Cargos _objeto = new HGICtrlGeneral.Terceros.Ctrl_Cargos(auth);
-
-                List<TblCargos> datos = _objeto.Consultar();
-
-                object resultado;
-                //Resultado de validación con permisos
-                if (valida_permiso)
-                {
-                    resultado = new
-                    {
-                        auth.App_Opcion_Usuario.Ingresar,
-                        auth.App_Opcion_Usuario.Editar,
-                        auth.App_Opcion_Usuario.Eliminar,
-                        Datos = datos.Select(d => new
-                        {
-                            d.StrIdCargo,
-                            d.StrNombre,
-                            d.TxtFunciones,
-                            d.TxtPerfil,
-                            d.IdSeguridad
-
-                        })
-                    };
-                }
-                else
-                {
-                    //Resultado de validación sin permisos
-                    resultado = datos.Select(d => new
-                    {
-                        Codigo = d.StrIdCargo,
-                        Descripcion = d.StrNombre
-                    });
-
-                }
-
-                //Respuesta exitosa
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
-            catch (Exception e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-            }
-
-
-        }
-
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/Cargos/ObtenerLista")]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
-        {
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-                HGICtrlGeneral.Terceros.Ctrl_Cargos _objeto = new HGICtrlGeneral.Terceros.Ctrl_Cargos(auth);
-                var resultado = _objeto.Obtener(loadOptions);
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
-
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/Cargos/ObtenerLista")]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
-        {
-            try
-            {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-                HGICtrlGeneral.Terceros.Ctrl_Cargos _objeto = new HGICtrlGeneral.Terceros.Ctrl_Cargos(auth);
-                var resultado = _objeto.Obtener(loadOptions);
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
-        #endregion
 
         #region Insertar
         [JwtAuthentication]
-        [HttpPost]
-        [Route("api/Cargos/Insertar")]
-        public HttpResponseMessage Insertar(TblCargos TblCargos)
+        [HttpPost]        
+        public HttpResponseMessage Insertar(TblCargos Objeto)
         {
 
             try
             {
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-                Ctrl_Cargos _Cargos = new Ctrl_Cargos(auth);
+                Ctrl_Cargos _ctrl = new Ctrl_Cargos(auth);
+                
 
                 //Guardamos registro
-                TblCargos TblCargo = _Cargos.Insertar(TblCargos);
-
+                TblCargos tabla = _ctrl.Insertar(Objeto);
+               
                 //Generamos respuesta de la petición
                 var resultado = new
                 {
                     auth.App_Opcion_Usuario.Ingresar,
                     auth.App_Opcion_Usuario.Editar,
                     auth.App_Opcion_Usuario.Eliminar,
-                    auth.App_Opcion_Usuario.Imprimir,
-                    Datos = new
-                    {
-                        TblCargos.IdSeguridad,
-                        TblCargos.StrIdCargo,
-                        TblCargos.StrNombre,
-                        TblCargos.TxtFunciones,
-                        TblCargos.TxtPerfil
-                    }
+                    Datos = Convertir(tabla)
                 };
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -170,36 +73,25 @@ namespace HGIWebApi.ApiControllers
         #endregion
 
         #region Actualizar
-        /// <summary>
-        /// Método para actualizar cargos.
-        /// </summary>
-        /// <param name="TblCargos"></param>
-        /// <returns></returns>
         [JwtAuthentication]
-        [HttpPut]
-        [Route("api/Cargos/Actualizar")]
-        public HttpResponseMessage Actualizar(TblCargos TblCargos)
+        [HttpPut]        
+        public HttpResponseMessage Actualizar(TblCargos Objeto)
         {
             try
             {
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
-                Ctrl_Cargos _objeto = new Ctrl_Cargos(auth);
+                Ctrl_Cargos _ctrl = new Ctrl_Cargos(auth);
 
-                TblCargos datos = _objeto.Actualizar(TblCargos);
+                TblCargos tabla = _ctrl.Actualizar(Objeto);
 
                 var resultado = new
                 {
                     auth.App_Opcion_Usuario.Ingresar,
                     auth.App_Opcion_Usuario.Editar,
                     auth.App_Opcion_Usuario.Eliminar,
-                    Datos = new
-                    {
-                        datos.StrIdCargo,
-                        datos.StrNombre,
-                        datos.TxtFunciones,
-                        datos.TxtPerfil,
-            }
+                    Datos = Convertir(tabla)
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -214,42 +106,33 @@ namespace HGIWebApi.ApiControllers
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
+
         }
         #endregion
 
         #region Eliminar
-        /// <summary>
-        /// Método para eliminar cargos.
-        /// </summary>
-        /// <param name="StrIdCargo">ID del cargo a eliminar</param>
-        /// <returns></returns>
         [JwtAuthentication]
-        [HttpDelete]
-        [Route("api/Cargos/Eliminar")]
-        public HttpResponseMessage Eliminar(string StrIdCargo)
+        [HttpDelete]        
+		//VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        public HttpResponseMessage Eliminar(string codigo_ctrl)
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
-                Ctrl_Cargos _objeto = new Ctrl_Cargos(auth);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-                TblCargos datos = _objeto.Consultar(StrIdCargo);
+                Ctrl_Cargos _ctrl = new Ctrl_Cargos(auth);
 
-                datos = _objeto.Eliminar(datos);
+                TblCargos tabla = _ctrl.Consultar(codigo_ctrl);
+
+                tabla = _ctrl.Eliminar(tabla);
 
                 var resultado = new
                 {
                     auth.App_Opcion_Usuario.Ingresar,
                     auth.App_Opcion_Usuario.Editar,
                     auth.App_Opcion_Usuario.Eliminar,
-                    Datos = new
-                    {
-                        datos.StrIdCargo,
-                        datos.StrNombre,
-                        datos.TxtFunciones,
-                        datos.TxtPerfil,
-                    }
+                    Datos = Convertir(tabla)
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -267,5 +150,129 @@ namespace HGIWebApi.ApiControllers
 
         }
         #endregion
+
+        #region Consultar
+        [JwtAuthentication]
+        [HttpGet]        
+        public HttpResponseMessage Consultar(bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Cargos _ctrl = new Ctrl_Cargos(auth);
+
+                List<TblCargos> datos = _ctrl.Consultar();
+
+				object resultado;
+
+				resultado = new
+				{
+					auth.App_Opcion_Usuario.Ingresar,
+					auth.App_Opcion_Usuario.Editar,
+					auth.App_Opcion_Usuario.Eliminar,
+					Datos = Convertir(datos)
+				};
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+       
+		[JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Cargos _objeto = new Ctrl_Cargos(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+     
+	 
+		[JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Cargos _objeto = new Ctrl_Cargos(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+		#endregion
+		
+        //Convertir
+        #region Convertir
+
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">Lista de TblCargos</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(List<TblCargos> result)
+        {
+
+            object resultado = result.Select(res => new
+            {
+                res.StrIdCargo,
+                res.StrNombre,
+                res.TxtFunciones,
+                res.TxtPerfil,
+                res.IdSeguridad,                
+            });
+
+            return resultado;
+        }
+
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">TblCargos</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(TblCargos res)
+        {
+
+            object resultado = new
+            {
+                res.StrIdCargo,
+                res.StrNombre,
+                res.TxtFunciones,
+                res.TxtPerfil,
+                res.IdSeguridad,               
+            };
+
+            return resultado;
+        }
+
+        #endregion
+
     }
+
 }

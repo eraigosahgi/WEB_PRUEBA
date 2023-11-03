@@ -1,56 +1,56 @@
-﻿app.config(function ($httpProvider) {
+app.config(function ($httpProvider) {
     $httpProvider.interceptors.push(myInterceptorToken);
 })
 app.service('SrvCargos', function ($http, $location, $q) {
 
-	// Obtener todo
+    // Obtener todo
     this.Obtener = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Cargos/Consultar').then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Cargos/Consultar').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
-	// Obtener lista de cargos
-	this.ObtenerSinPermiso = function () {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Cargos/Consultar?valida_permiso=false').then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+    // Obtener lista de Cargos
+    this.ObtenerSinPermiso = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Cargos/Consultar?valida_permiso=false').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
-	//Insertar
-	this.Guardar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Cargos/Insertar/', data: datos, method: 'Post' }).then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+    //Insertar
+    this.Guardar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Cargos/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
-    // Editar cargo
-	this.Editar = function (datos) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Cargos/Actualizar', data: datos, method: 'Put' }).then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+    // Editar Cargos
+    this.Editar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Cargos/Actualizar', data: datos, method: 'Put' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
-	// Eliminar cargo
-	this.Eliminar = function (datos) {
-	    return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Cargos/Eliminar?StrIdCargo=' + datos, method: 'DELETE' }).then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+    // Eliminar Cargos
+    this.Eliminar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Cargos/Eliminar?codigo_ctrl=' + datos, method: 'DELETE' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
 });

@@ -142,8 +142,8 @@
     <Compile Include="Reportes\Ctrl_PlantillasReportes.cs" />
     <Compile Include="Reportes\Ctrl_Reportes.cs" />
     <Compile Include="Reportes\Ctrl_ReportesCampos.cs" />
-    <Compile Include="Terceros\Ctl_Cargos.cs" />
     <Compile Include="Terceros\Ctrl_ActividadesEconomicas.cs" />
+    <Compile Include="Terceros\Ctrl_Cargos.cs" />
     <Compile Include="Terceros\Ctrl_Causas.cs" />
     <Compile Include="Terceros\Ctrl_EmpresasTerceros.cs" />
     <Compile Include="Terceros\Ctrl_EstadoTerceros.cs" />

@@ -1,4 +1,4 @@
-﻿
+
 //DevExpress.localization.locale(navigator.language);
 
 var Cargos = [];
@@ -6,6 +6,7 @@ var Agregar = false;
 var Editar = false;
 var Eliminar = false;
 var CodigoCargosGlobal;
+var codpermiso_Cargos = "2330114";
 
 Cargos_Storage = [];
 AlmacenCargos = new DevExpress.data.ArrayStore({
@@ -119,8 +120,9 @@ app.controller('ConsultaCargosController', function ConsultaCargosController($sc
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: 50,
+			        width: 51,
 			        showInColumnChooser: false,
+			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
@@ -150,28 +152,24 @@ app.controller('ConsultaCargosController', function ConsultaCargosController($sc
 						    .appendTo(container);
 			        }
 			    },
-			    {
-			        caption: "Código",
-			        dataField: "StrIdCargo",
-			        dataType: "string"
-			    },
+				{
+				    caption: 'Código',
+				    dataField: 'StrIdCargo'
+				},
                 {
-			        caption: "Descripción",
-			        dataField: "StrNombre",
-			        dataType: "string"
-			    },
+                    caption: 'Descripción',
+                    dataField: 'StrNombre'
+                },
                 {
-			        caption: "Funciones",
-			        dataField: "TxtFunciones",
-			        dataType: "string",
+                    caption: 'Funciones',
+                    dataField: 'TxtFunciones',
                     visible: false,
                 },
                 {
-                    caption: "Perfil",
-                    dataField: "TxtPerfil",
-                    dataType: "string",
+                    caption: 'Perfil',
+                    dataField: 'TxtPerfil',
                     visible: false,
-                }
+                },
             ]
         });
     }
@@ -212,9 +210,9 @@ app.controller('ConsultaCargosController', function ConsultaCargosController($sc
 app.controller('GestionCargosController', function GestionCargosController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvCargos) {
 
     var Datos_Cargos_StrIdCargo,
-		Datos_Cargos_StrDescripcion,
-        Datos_Cargos_StrFunciones,
-        Datos_Cargos_StrPerfil,
+        Datos_Cargos_StrNombre,
+        Datos_Cargos_TxtFunciones,
+        Datos_Cargos_TxtPerfil,
 		Proceso = "Nuevo";
 
     var ValidarGestionCargos = "ValidarGestionCargos";
@@ -224,21 +222,22 @@ app.controller('GestionCargosController', function GestionCargosController($scop
 	});
 
     // Código
-    $("#txtCargos_Id").dxTextBox({
-        tabIndex: 23301141,
-        accessKey: "StrIdCargo",
+    $('#txtCargos_StrIdCargo').dxTextBox({
+        tabIndex: codpermiso_Cargos + '0',
+        accessKey: 'Cargos_StrIdCargo',
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_Cargos_StrIdCargo = data.value;
 
             // Validar campo vacío
             if (Datos_Cargos_StrIdCargo == '' || Datos_Cargos_StrIdCargo == null) {
-                $("#txtCargos_Id").dxTextBox({}).dxValidator({
+                $('#txtCargos_StrIdCargo').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionCargos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                         {
-                            type: "required",
-                            message: "Código requerido(a)"
+                            type: 'required',
+                            message: 'Código requerido(a)'
                         },
                         {
                             type: "stringLength",
@@ -250,17 +249,18 @@ app.controller('GestionCargosController', function GestionCargosController($scop
                 });
             }
         },
+        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
         onFocusOut: function (data) {
-            if (Proceso == "Nuevo") {
-                MaestroExiste(AlmacenCargos, "StrIdCargo", "StrNombre", data.component._changedValue);
+            if (Proceso == 'Nuevo') {
+                MaestroExiste_v2(AlmacenCargos, 'StrIdCargo', data.component._changedValue, 'Cargos');
             }
         }
     }).dxValidator({
         validationGroup: ValidarGestionCargos,
         validationRules: [
             {
-                type: "required",
-                message: "Código requerido(a)"
+                type: 'required',
+                message: 'Código requerido(a)'
             },
             {
                 type: "stringLength",
@@ -271,21 +271,22 @@ app.controller('GestionCargosController', function GestionCargosController($scop
         ]
     });
 
-    // Descripción
-    $("#txtCargos_Descripcion").dxTextBox({
-        tabIndex: 23301142,
+    $('#txtCargos_StrNombre').dxTextBox({
+        tabIndex: codpermiso_Cargos + '1',
+        accessKey: 'Cargos_StrNombre',
         onValueChanged: function (data) {
             // Obtener valor campo
-            Datos_Cargos_StrDescripcion = data.value;
+            Datos_Cargos_StrNombre = data.value;
 
             // Validar campo vacío
-            if (!Datos_Cargos_StrDescripcion) {
-                $("#txtCargos_Descripcion").dxTextBox({}).dxValidator({
+            if (Datos_Cargos_StrNombre == '' || Datos_Cargos_StrNombre == null) {
+                $('#txtCargos_StrNombre').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionCargos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                         {
-                            type: "required",
-                            message: "Descripción requerido(a)"
+                            type: 'required',
+                            message: 'Descripción requerido(a)'
                         },
                         {
                             type: "stringLength",
@@ -296,13 +297,13 @@ app.controller('GestionCargosController', function GestionCargosController($scop
                     ]
                 });
             }
-        }
+        },
     }).dxValidator({
         validationGroup: ValidarGestionCargos,
         validationRules: [
             {
-                type: "required",
-                message: "Descripción requerido(a)"
+                type: 'required',
+                message: 'Descripción requerido(a)'
             },
             {
                 type: "stringLength",
@@ -313,42 +314,41 @@ app.controller('GestionCargosController', function GestionCargosController($scop
         ]
     });
 
-    // Funciones
-    $("#txtCargos_Funciones").dxTextArea({
-        tabIndex: 23301143,
-        height: 90,
-        inputAttr: { 'aria-label': 'Funciones' },
+    $('#txtCargos_TxtFunciones').dxTextArea({
+        tabIndex: codpermiso_Cargos + '2',
+        accessKey: 'Cargos_TxtFunciones',
         onValueChanged: function (data) {
-            Datos_Cargos_StrFunciones = data.value;
-        }
+            // Obtener valor campo
+            Datos_Cargos_TxtFunciones = data.value;
+        },
     });
 
-    // Perfil
-    $("#txtCargos_Perfil").dxTextArea({
-        tabIndex: 23301144,
-        height: 90,
-        inputAttr: { 'aria-label': 'Perfil' },
+    $('#txtCargos_TxtPerfil').dxTextArea({
+        tabIndex: codpermiso_Cargos + '3',
+        accessKey: 'Cargos_TxtPerfil',
         onValueChanged: function (data) {
-            Datos_Cargos_StrPerfil = data.value;
-        }
+            // Obtener valor campo
+            Datos_Cargos_TxtPerfil = data.value;
+        },
     });
 
     // Botón Guardar
     $("#BtnGuardarCargos").dxButton({
-        tabIndex: 23301145,
+        tabIndex: codpermiso_Cargos + '4',
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionCargos,
         onClick: function (e) {
-            // Validar si el Código está vacío
+            // Validar campo vacío
             if (Datos_Cargos_StrIdCargo == '' || Datos_Cargos_StrIdCargo == null) {
-                $("#txtCargos_Id").dxTextBox({}).dxValidator({
+                $('#txtCargos_StrIdCargo').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionCargos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                         {
-                            type: "required",
-                            message: "Código requerido(a)"
+                            type: 'required',
+                            message: 'Código requerido(a)'
                         },
                         {
                             type: "stringLength",
@@ -360,14 +360,15 @@ app.controller('GestionCargosController', function GestionCargosController($scop
                 });
             }
 
-            // Validar si Descripción está vacía
-            if (!Datos_Cargos_StrDescripcion) {
-                $("#txtCargos_Descripcion").dxTextBox({}).dxValidator({
+            // Validar campo vacío
+            if (Datos_Cargos_StrNombre == '' || Datos_Cargos_StrNombre == null) {
+                $('#txtCargos_StrNombre').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionCargos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                         {
-                            type: "required",
-                            message: "Descripción requerido(a)"
+                            type: 'required',
+                            message: 'Descripción requerido(a)'
                         },
                         {
                             type: "stringLength",
@@ -386,17 +387,6 @@ app.controller('GestionCargosController', function GestionCargosController($scop
         }
     });
 
-    // Botón Cancelar
-    $("#BtnCancelarCargos").dxButton({
-        tabIndex: 23301146,
-        icon: "close",
-        text: "Cerrar",
-        type: "normal",
-        onClick: function (e) {
-            CargosIrAConsulta();
-        }
-    });
-
     // Guardar Cargos
     function GuardarCargos() {
         //Nuevo
@@ -404,9 +394,9 @@ app.controller('GestionCargosController', function GestionCargosController($scop
 
             var ObjCargos = ({
                 StrIdCargo: Datos_Cargos_StrIdCargo,
-                StrNombre: Datos_Cargos_StrDescripcion,
-                TxtFunciones: Datos_Cargos_StrFunciones,
-                TxtPerfil: Datos_Cargos_StrPerfil,
+                StrNombre: Datos_Cargos_StrNombre,
+                TxtFunciones: Datos_Cargos_TxtFunciones,
+                TxtPerfil: Datos_Cargos_TxtPerfil,
             });
 
             SrvCargos.Guardar(ObjCargos).then(function (data) {
@@ -427,8 +417,8 @@ app.controller('GestionCargosController', function GestionCargosController($scop
                 CargosIrAConsulta();
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }, function (response) {
-                $('#txtStrIdCargo').focus();
-            });
+			    $('#Cargos_StrIdCargo').focus();
+			});
         }
 
         //Editar
@@ -436,9 +426,9 @@ app.controller('GestionCargosController', function GestionCargosController($scop
 
             var ObjCargos = ({
                 StrIdCargo: Datos_Cargos_StrIdCargo,
-                StrNombre: Datos_Cargos_StrDescripcion,
-                TxtFunciones: Datos_Cargos_StrFunciones,
-                TxtPerfil: Datos_Cargos_StrPerfil,
+                StrNombre: Datos_Cargos_StrNombre,
+                TxtFunciones: Datos_Cargos_TxtFunciones,
+                TxtPerfil: Datos_Cargos_TxtPerfil,
             });
 
             SrvCargos.Editar(ObjCargos, CodigoCargosGlobal).then(function (data) {
@@ -466,7 +456,7 @@ app.controller('GestionCargosController', function GestionCargosController($scop
 
                 CargosIrAConsulta();
             }, function (response) {
-                $('#txtStrIdCargo').focus();
+                $('#Cargos_StrIdCargo').focus();
             });
         }
 
@@ -484,39 +474,46 @@ app.controller('GestionCargosController', function GestionCargosController($scop
         limpiarCargos();
 
         Proceso = "Nuevo";
-        $('input[accesskey="StrIdCargo"]').attr('id', 'txtStrIdCargo');
-        setTimeout(function () {
-            $('#txtStrIdCargo').focus();
-        }, 500);
+
+        $('input[accesskey="Cargos_StrIdCargo"]').attr('id', 'Cargos_StrIdCargo');
+        $('#Cargos_StrIdCargo').focus();
     }
 
     //Editar
     $rootScope.editarCargos = function (data) {
         CodigoCargosGlobal = data.StrIdCargo;
-
-        Set_CargosID(data.StrIdCargo, true);
-        Set_CargosDescripcion(data.StrNombre);
-        Set_CargosFunciones(data.TxtFunciones);
-        Set_CargosPerfil(data.TxtPerfil);
+        //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
+        Set_Cargos_StrIdCargo(data.StrIdCargo, true);
+        Set_Cargos_StrNombre(data.StrNombre, false);
+        Set_Cargos_TxtFunciones(data.TxtFunciones, false);
+        Set_Cargos_TxtPerfil(data.TxtPerfil, false);
 
         Proceso = "Editar";
-        //$('input[accesskey="controltxtCargos_Descripcion"]').attr('id', 'txtStrIdCargo');
 
-        setTimeout(function () {
-            $('input[name="controltxtCargos_Descripcion"]').focus();
-        }, 1000);
+        $('input[accesskey="Cargos_StrNombre"]').attr('id', 'Cargos_StrNombre');
+        $('#Cargos_StrNombre').focus();
     }
 
     // Función para limpiar el formulario de Cargos
-    limpiarCargos = function () {        
-        Set_CargosID('', false);
-        Set_CargosDescripcion('');
-        Set_CargosFunciones('');
-        Set_CargosPerfil('');
-              
+    limpiarCargos = function () {
+        Set_Cargos_StrIdCargo('', false);
+        Set_Cargos_StrNombre('', false);
+        Set_Cargos_TxtFunciones('', false);
+        Set_Cargos_TxtPerfil('', false);
+
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
     }
+
+    $("#BtnCancelarCargos").dxButton({
+        tabIndex: codpermiso_Cargos + '5',
+        icon: "close",
+        text: "Cerrar",
+        type: "normal",
+        onClick: function (e) {
+            CargosIrAConsulta();
+        }
+    });
 
     document.addEventListener('keyup', function (evt) {
         //Validamos tecla F2 para actualizar
@@ -535,17 +532,20 @@ app.controller('GestionCargosController', function GestionCargosController($scop
 });
 
 // Funciones para asignar valores a los campos
-function Set_CargosID(id_cargo, deshabilitado) {
-    $("#txtCargos_Id").dxTextBox({ value: id_cargo, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+function Set_Cargos_StrIdCargo(StrIdCargo_Cargos, deshabilitado) {
+    $('#txtCargos_StrIdCargo').dxTextBox({ value: StrIdCargo_Cargos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
-function Set_CargosDescripcion(descripcion) {
-    $("#txtCargos_Descripcion").dxTextBox({ value: descripcion }).dxValidator({validationRules: []});
+
+function Set_Cargos_StrNombre(StrNombre_Cargos, deshabilitado) {
+    $('#txtCargos_StrNombre').dxTextBox({ value: StrNombre_Cargos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
-function Set_CargosFunciones(funciones) {
-    $("#txtCargos_Funciones").dxTextArea({ value: funciones });
+
+function Set_Cargos_TxtFunciones(TxtFunciones_Cargos, deshabilitado) {
+    $('#txtCargos_TxtFunciones').dxTextArea({ value: TxtFunciones_Cargos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
-function Set_CargosPerfil(perfil) {
-    $("#txtCargos_Perfil").dxTextArea({ value: perfil });
+
+function Set_Cargos_TxtPerfil(TxtPerfil_Cargos, deshabilitado) {
+    $('#txtCargos_TxtPerfil').dxTextArea({ value: TxtPerfil_Cargos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 // Mostrar lista de Cargos
