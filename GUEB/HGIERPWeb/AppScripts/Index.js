@@ -53,7 +53,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
         } catch (e) {
         }
 
-        document.getElementById('cuerpo').src = '../../../assets/img/FondoLoginERP.jpg';
+        document.getElementById('cuerpo').src = '../../../assets/img/FondoERPWeb.png';
 
 
 
