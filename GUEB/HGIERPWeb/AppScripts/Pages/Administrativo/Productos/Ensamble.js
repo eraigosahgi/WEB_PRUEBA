@@ -25,8 +25,8 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
     var txt_hgi_Empresa = JSON.parse(sessionStorage.getItem("DatosUsuario"))[0].IntEmpresaAd;
 
     // Cargar lista locales
-    var listaLookupProdPpal = CargarListaLookup("/api/Productos/Obtener?valida_permiso=false", "Filtro_Ensamble_ProdPpal", "Productos", "StrIdProducto", "StrDescripcion", 1);
-    var listaDocumentoProdPpal = $("#Filtro_Ensamble_ProdPpal").dxLookup({
+    var listaLookupProductos = CargarListaLookup("/api/Productos/Obtener?valida_permiso=false", "Filtro_Ensamble_ProdPpal", "Productos", "StrIdProducto", "StrDescripcion", 1);
+    var listaEnsambleProdPpal = $("#Filtro_Ensamble_ProdPpal").dxLookup({
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -88,8 +88,14 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                 reshapeOnPush: true,
                 pushAggregationTimeout: 100,
             },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
             editing: {
                 mode: "row",
+                startEditAction: 'dblClick',
                 allowUpdating: true,
                 allowAdding: true,
                 allowDeleting: true,
@@ -106,6 +112,9 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                     undeleteRow: "Recuperar",
                     validationCancelChanges: "Cancelar cambios"
                 },
+            },
+            onFocusedCellChanging(e) {
+                e.isHighlighted = true;
             },
             rowAlternationEnabled: true,
             showRowLines: true,
@@ -250,6 +259,22 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                 {
                     caption: 'Producto E',
                     dataField: 'StrProductoSecundario',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdProducto',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Productos/Obtener`,
+                            onBeforeSend(method, ajaxOptions) 
+                            {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdProducto',
+                        displayExpr: 'StrDescripcion',
+                        searchExpr: ['StrIdProducto', 'StrDescripcion']
+                    }
+                    
                 },
                 {
                     caption: 'Unidad',
