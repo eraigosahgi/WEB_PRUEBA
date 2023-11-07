@@ -23,23 +23,23 @@ app.controller('GestionRegistroController', function GestionRegistroController($
 
 
 
-
+    let planesSuscripcion;
     let lista_planes = [];
 
     // Obtener detalle consumo documentos plan con AJAX
     $.ajax({
-        url: '/api/planes/consultar',
+        url: url_aplicacion_web_happgi + '/api/planes/consultar',
         dataType: 'JSON',
         async: false,
         success: function (planes) {
             // Validar que se haga obtenido datos desde servicio
             if (planes) {
                 lista_planes = planes;
-                planesSuscripcion=planes;
+                planesSuscripcion = planes;
             }
-       
-              
-         
+
+
+
 
 
             $scope.IdRegistro = "";
@@ -329,10 +329,10 @@ app.controller('GestionRegistroController', function GestionRegistroController($
                     $("#BtnContinuarRegistroDatos").dxButton({ disabled: true });
                 }
 
-       
 
-       
-    
+
+
+
 
                 //FORMULARIO DATOS PLAN
                 $('#listaPlanes').dxLookup({
@@ -710,7 +710,7 @@ app.controller('GestionRegistroController', function GestionRegistroController($
         }
     });
 
-    
+
 
 
 });
