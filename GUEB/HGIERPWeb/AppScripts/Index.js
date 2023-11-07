@@ -344,6 +344,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "Lineas":
                 PageInfo = { templateUrl: "../Pages/Administrativo/Productos/LineasConsulta.html", tituloPagina: "Maestro de Líneas", rutaPagina: "Líneas" };
                 break;
+            case "Ensamble":
+                PageInfo = { templateUrl: "../Pages/Administrativo/Productos/EnsambleConsulta.html", tituloPagina: "Productos Ensamblados", rutaPagina: "Ensamble" };
+                break;
             case "Clases":
                 PageInfo = { templateUrl: "../Pages/Administrativo/Productos/ClasesConsulta.html", tituloPagina: "Maestro de Clases", rutaPagina: "Clases" };
                 break;

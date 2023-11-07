@@ -577,9 +577,9 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 				var abriendo = true;
 
 				if (e.component._customClass == undefined) {
-					console.log("Va a crear evento");
+					//console.log("Va a crear evento");
 					$("#" + e.component._popupContentId + " > div.dx-lookup-search-wrapper > div > div > div.dx-texteditor-input-container > input").keyup(function (event) {
-						console.log("e.component._customClass: ", e.component._customClass);
+						//console.log("e.component._customClass: ", e.component._customClass);
 						if (event.char == undefined) {
 							event.char = false;
 						} else {
@@ -648,9 +648,9 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 				var abriendo = true;
 
 				if (e.component._customClass == undefined) {
-					console.log("Va a crear evento");
+					//console.log("Va a crear evento");
 					$("#" + e.component._popupContentId + " > div.dx-lookup-search-wrapper > div > div > div.dx-texteditor-input-container > input").keyup(function (event) {
-						console.log("e.component._customClass: ", e.component._customClass);
+						//console.log("e.component._customClass: ", e.component._customClass);
 						if (event.char == undefined) {
 							event.char = false;
 						} else {

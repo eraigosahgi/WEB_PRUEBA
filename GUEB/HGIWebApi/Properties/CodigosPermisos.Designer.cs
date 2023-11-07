@@ -610,6 +610,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2310116.
+        /// </summary>
+        internal static string Ensamble {
+            get {
+                return ResourceManager.GetString("Ensamble", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2310148.
         /// </summary>
         internal static string EntidadesFinancieras {
@@ -1353,6 +1362,15 @@ namespace HGIWebApi.Properties {
         internal static string PosEmpresas {
             get {
                 return ResourceManager.GetString("PosEmpresas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640116.
+        /// </summary>
+        internal static string PosEnsamble {
+            get {
+                return ResourceManager.GetString("PosEnsamble", resourceCulture);
             }
         }
         

@@ -376,6 +376,7 @@
     <Compile Include="ApiControllers\Administrativo\Procesos\InventariosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Procesos\PedidosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ClasesApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Productos\EnsambleApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProdParametro3ApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ColoresApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\Generales\CategoriasProdApiController.cs" />
@@ -681,7 +682,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60522/</IISUrl>
+          <IISUrl>http://localhost:60626/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

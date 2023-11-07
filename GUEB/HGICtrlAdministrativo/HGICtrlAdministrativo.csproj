@@ -146,6 +146,7 @@
     <Compile Include="Productos\Ctrl_Productos.cs" />
     <Compile Include="Productos\Ctrl_ProductosCategoria.cs" />
     <Compile Include="Productos\Ctrl_ProductosClase.cs" />
+    <Compile Include="Productos\Ctrl_ProductosEnsamble.cs" />
     <Compile Include="Productos\Ctrl_ProductosGrupos.cs" />
     <Compile Include="Productos\Ctrl_ProductosLinea.cs" />
     <Compile Include="Productos\Ctrl_ProductosLote.cs" />
