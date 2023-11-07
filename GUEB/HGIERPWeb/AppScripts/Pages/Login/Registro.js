@@ -5,20 +5,20 @@ var app = angular.module("app_registro", ["AppSrvComboTabla", "AppSrvTerceros"])
 app.controller('GestionRegistroController', function GestionRegistroController($scope, $http, $rootScope, $location, SrvComboTabla, SrvTerceros) {
 
     //******Produccion
-    //sessionStorage.setItem("RutaServicios", "https://srvmigracion.happgi.com:8109/HAPPGI_REPORTES_AYUDA/"); //Servicio Crea Base de datos
-    //sessionStorage.setItem("RutaServiciosIPCliente", "https://srvmigracion.happgi.com:8109/"); //Servicio generico para todos los clientes de happgi
+    sessionStorage.setItem("RutaServicios", "https://srvmigracion.happgi.com:8109/HAPPGI_REPORTES_AYUDA/"); //Servicio Crea Base de datos
+    sessionStorage.setItem("RutaServiciosIPCliente", "https://srvmigracion.happgi.com:8109/"); //Servicio generico para todos los clientes de happgi
 
-    //var url_pagina_web_happgi = "https://pruebas.happgi.com/";
-    //var url_aplicacion_web_happgi = "https://demo.happgi.com/";
-    //var url_servicio_portal_registro = "https://srvregistro.hgi.com.co/"; //Url Del servicio de registro
+    var url_pagina_web_happgi = "https://happgi.com/";
+    var url_aplicacion_web_happgi = "https://mi.happgi.com/";
+    var url_servicio_portal_registro = "https://srvregistro.hgi.com.co/"; //Url Del servicio de registro
     //************************************
     //*****Pruebas
-    sessionStorage.setItem("RutaServicios", "http://localhost:60000/"); //Servicio Crea Base de datos
-    sessionStorage.setItem("RutaServiciosIPCliente", "http://localhost:60000/"); //Servicio generico para todos los clientes de happgi
+    //sessionStorage.setItem("RutaServicios", "http://localhost:60000/"); //Servicio Crea Base de datos
+    ///sessionStorage.setItem("RutaServiciosIPCliente", "http://localhost:60000/"); //Servicio generico para todos los clientes de happgi
 
-    var url_pagina_web_happgi = "https://pruebas.happgi.com/";
-    var url_aplicacion_web_happgi = "http://localhost:53538/";
-    var url_servicio_portal_registro = "http://localhost:60002/"; //Url Del servicio de registro
+    //var url_pagina_web_happgi = "https://pruebas.happgi.com/";
+    //var url_aplicacion_web_happgi = "http://localhost:53538/";
+    //var url_servicio_portal_registro = "http://localhost:60002/"; //Url Del servicio de registro
     //***********************************
 
 
