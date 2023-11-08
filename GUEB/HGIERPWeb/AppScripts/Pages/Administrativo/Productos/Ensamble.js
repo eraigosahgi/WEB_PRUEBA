@@ -94,7 +94,7 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                 editOnKeyPress: true,
             },
             editing: {
-                mode: "row",
+                mode: "batch",
                 startEditAction: 'dblClick',
                 allowUpdating: true,
                 allowAdding: true,
@@ -115,6 +115,28 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
             },
             onFocusedCellChanging(e) {
                 e.isHighlighted = true;
+                //var columnas = $("#gridEnsamble").dxDataGrid("instance").getVisibleColumns();
+                //var filas = $("#gridEnsamble").dxDataGrid("instance").getVisibleRows();
+                //console.log(columnas)
+                //console.log(filas)
+
+
+            },
+            onFocusedRowChanged: function (e) {
+                try {
+                    CodigoEnsambleGlobal = e.row.key;
+
+                    if (e.isNewRow) {
+                        var edito = $("#gridEnsamble").dxDataGrid("instance").hasEditData();
+                        if (edito) {
+                            $("#gridEnsamble").dxDataGrid("instance").saveEditData();
+                        }
+                    } else {
+                        $("#gridEnsamble").dxDataGrid("instance").saveEditData();
+                    }
+                } catch (e) {
+                    $("#gridEnsamble").dxDataGrid("instance").refresh();
+                }
             },
             rowAlternationEnabled: true,
             showRowLines: true,
@@ -129,14 +151,14 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
             headerFilter: {
                 visible: true
             },
-            paging: {
-                pageSize: 10
-            },
-            pager: {
-                showPageSizeSelector: true,
-                allowedPageSizes: [15, 20, 25],
-                showInfo: true
-            },
+            //paging: {
+            //    pageSize: 10
+            //},
+            //pager: {
+            //    showPageSizeSelector: true,
+            //    allowedPageSizes: [15, 20, 25],
+            //    showInfo: true
+            //},
             //columnChooser: {
             //    enabled: true,
             //    mode: "select",
@@ -237,13 +259,6 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                         }
                     }
                 })
-            },
-            onFocusedRowChanged: function (e) {
-                try {
-                    CodigoEnsambleGlobal = e.row.key;
-                } catch (e) {
-                    $("#gridEnsamble").dxDataGrid("instance").refresh();
-                }
             },
             columns: [
 				{
