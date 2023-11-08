@@ -183,7 +183,8 @@ namespace HGICtrlGeneral.Configuracion
 				objeto_bd.IntRegimenTercero = objeto.IntRegimenTercero;
 				objeto_bd.StrIva = objeto.StrIva;
 				objeto_bd.StrImpuesto1 = objeto.StrImpuesto1;
-				objeto_bd.StrIRetFte = objeto.StrIRetFte;
+                objeto_bd.StrImpuesto2 = objeto.StrImpuesto2;
+                objeto_bd.StrIRetFte = objeto.StrIRetFte;
 				objeto_bd.IntResp05 = objeto.IntResp05;
 				objeto_bd.IntValor = objeto.IntValor;
 				objeto_bd.StrAgrupar = objeto.StrAgrupar;
@@ -262,7 +263,8 @@ namespace HGICtrlGeneral.Configuracion
 				objeto.StrSucursalF = (string.IsNullOrEmpty(objeto.StrSucursalF)) ? "*" : objeto.StrSucursalF;
 				objeto.StrIRetFte = (string.IsNullOrEmpty(objeto.StrIRetFte)) ? "*" : objeto.StrIRetFte;
 				objeto.StrImpuesto1 = (string.IsNullOrEmpty(objeto.StrImpuesto1)) ? "*" : objeto.StrImpuesto1;
-				objeto.StrIva = (string.IsNullOrEmpty(objeto.StrIva)) ? "*" : objeto.StrIva;
+                objeto.StrImpuesto2 = (string.IsNullOrEmpty(objeto.StrImpuesto2)) ? "*" : objeto.StrImpuesto2;
+                objeto.StrIva = (string.IsNullOrEmpty(objeto.StrIva)) ? "*" : objeto.StrIva;
 				objeto.StrLinea = (string.IsNullOrEmpty(objeto.StrLinea)) ? "*" : objeto.StrLinea;
 				objeto.StrVendedor = (string.IsNullOrEmpty(objeto.StrVendedor)) ? "*" : objeto.StrVendedor;
 				objeto.StrCartera = (string.IsNullOrEmpty(objeto.StrCartera)) ? "*" : objeto.StrCartera;

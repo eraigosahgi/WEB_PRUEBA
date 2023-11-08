@@ -82,11 +82,18 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
         data = data.Datos;
         Ensamble = data;
         $rootScope.cargarEnsamble(Ensamble);
+
+        //
+
         $("#gridEnsamble").dxDataGrid({
             dataSource: {
                 store: AlmacenEnsamble,
                 reshapeOnPush: true,
                 pushAggregationTimeout: 100,
+            },
+            onFocusedRowChanging(e) {
+                console.log("Prueba :", e);
+                //$("#gridEnsamble").dxDataGrid("instance").saveEditData();
             },
             keyboardNavigation: {
                 enterKeyAction: 'startEdit',
@@ -245,7 +252,6 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
             onRowRemoved: function (e) {
                 $rootScope.EliminarRegistro(e.data.IdSeguridad)
             },
-
             onToolbarPreparing: function (e) {
                 var dataGrid = e.component;
 
@@ -264,7 +270,7 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
 				{
 				    caption: 'IntEmpresa',
 				    dataField: 'IntEmpresa',
-                    visible: false
+				    visible: false
 				},
                 {
                     caption: 'StrProductoPPal',
@@ -278,8 +284,7 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'StrIdProducto',
                             loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Productos/Obtener`,
-                            onBeforeSend(method, ajaxOptions) 
-                            {
+                            onBeforeSend(method, ajaxOptions) {
                                 ajaxOptions.headers = {
                                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                                 };
@@ -289,7 +294,7 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                         displayExpr: 'StrDescripcion',
                         searchExpr: ['StrIdProducto', 'StrDescripcion']
                     }
-                    
+
                 },
                 {
                     caption: 'Unidad',

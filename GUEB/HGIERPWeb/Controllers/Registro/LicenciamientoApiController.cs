@@ -285,7 +285,8 @@ namespace HGIERPWeb.Controllers.Registro
             catch (Exception ex)
             {
                 //var cod = cliente_rest.CodHttp;
-                throw new ApplicationException(ex.Message, ex.InnerException);
+                //throw new ApplicationException(ex.Message, ex.InnerException);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
 

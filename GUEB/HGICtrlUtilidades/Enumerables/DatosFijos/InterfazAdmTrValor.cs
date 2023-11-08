@@ -50,6 +50,8 @@ namespace HGICtrlUtilidades
 		[Description("Descuento Fin")]
 		DescuentoFin = 19,
 		[Description("Cambio")]
-		Cambio = 20			
-	}
+		Cambio = 20,
+        [Description("Impuesto2")]
+        Impuesto2 = 21,
+    }
 }
