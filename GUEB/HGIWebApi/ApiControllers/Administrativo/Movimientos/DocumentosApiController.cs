@@ -24,6 +24,24 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
         private string CodigoOpcion = CodigosPermisos.Documentos;
 
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosDocumentos;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Documentos; //Permiso administrativo
+                    break;
+            }
+        }
+
         // GET: api/DocumentosApi
         [JwtAuthentication]
         [HttpGet]
@@ -32,6 +50,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
@@ -86,6 +106,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
@@ -179,6 +201,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
@@ -221,6 +245,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
@@ -290,6 +316,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
@@ -336,6 +364,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
@@ -373,6 +403,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
@@ -409,6 +441,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
@@ -504,6 +538,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
@@ -699,6 +735,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_QrySaldoPedidos _QrySaldoPedidos = new Ctrl_QrySaldoPedidos(auth);
@@ -740,6 +778,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin _controlador = new HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin(auth);
@@ -817,6 +857,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin _controlador = new HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin(auth);
@@ -892,6 +934,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 //Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
@@ -952,6 +996,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
@@ -1024,6 +1070,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
@@ -1092,6 +1140,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
@@ -1189,6 +1239,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
@@ -1231,6 +1283,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
@@ -1320,6 +1374,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
@@ -1363,6 +1419,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
@@ -1405,6 +1463,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
@@ -1464,6 +1524,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);

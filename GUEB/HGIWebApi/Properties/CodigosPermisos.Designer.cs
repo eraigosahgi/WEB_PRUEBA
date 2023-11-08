@@ -1357,6 +1357,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 2640211.
+        /// </summary>
+        internal static string PosDocumentos {
+            get {
+                return ResourceManager.GetString("PosDocumentos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2640151.
         /// </summary>
         internal static string PosEmpresas {
