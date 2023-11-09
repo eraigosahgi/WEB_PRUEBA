@@ -628,6 +628,24 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 23101114.
+        /// </summary>
+        internal static string Establecimientos {
+            get {
+                return ResourceManager.GetString("Establecimientos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 23101113.
+        /// </summary>
+        internal static string Estaciones {
+            get {
+                return ResourceManager.GetString("Estaciones", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 231023.
         /// </summary>
         internal static string FacturaciónElectrónica {
@@ -1380,6 +1398,24 @@ namespace HGIWebApi.Properties {
         internal static string PosEnsamble {
             get {
                 return ResourceManager.GetString("PosEnsamble", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 26401191.
+        /// </summary>
+        internal static string PosEstablecimientos {
+            get {
+                return ResourceManager.GetString("PosEstablecimientos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640118.
+        /// </summary>
+        internal static string PosEstaciones {
+            get {
+                return ResourceManager.GetString("PosEstaciones", resourceCulture);
             }
         }
         

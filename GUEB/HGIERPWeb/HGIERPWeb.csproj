@@ -201,6 +201,8 @@
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\Herramientas\TomaFisica.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Clases.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Ensamble.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Productos\Establecimientos.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Productos\EstacionesPos.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Grupos.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\ProdParametro3.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Lineas.js" />
@@ -323,6 +325,8 @@
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentosElectronicos.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\Generales\SrvCategoriasProd.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvEnsamble.js" />
+    <Content Include="AppScripts\Services\Administrativo\Productos\SrvEstablecimientos.js" />
+    <Content Include="AppScripts\Services\Administrativo\Productos\SrvEstacionesPos.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProdParametro3.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvClases.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvGrupos.js" />
@@ -3358,6 +3362,10 @@
     <Content Include="Views\Pages\Administrativo\Productos\ClasesConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ClasesGestion.html" />
     <Content Include="Views\Pages\Administrativo\Productos\EnsambleConsulta.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\EstablecimientosConsulta.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\EstablecimientosGestion.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\EstacionesPosConsulta.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\EstacionesPosGestion.html" />
     <Content Include="Views\Pages\Administrativo\Productos\GruposConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\GruposGestion.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ProdParametro3Gestion.html" />

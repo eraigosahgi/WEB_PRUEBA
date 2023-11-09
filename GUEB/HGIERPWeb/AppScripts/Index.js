@@ -353,6 +353,12 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "Grupos":
                 PageInfo = { templateUrl: "../Pages/Administrativo/Productos/GruposConsulta.html", tituloPagina: "Maestro de Grupos de Productos", rutaPagina: "Grupos de Productos" };
                 break;
+            case "Estaciones":
+                PageInfo = { templateUrl: "../Pages/Administrativo/Productos/EstacionesPosConsulta.html", tituloPagina: "Maestro de Estaciones", rutaPagina: "Estaciones" };
+                break;
+            case "Establecimientos":
+                PageInfo = { templateUrl: "../Pages/Administrativo/Productos/EstablecimientosConsulta.html", tituloPagina: "Maestro de Establecimientos", rutaPagina: "Establecimientos" };
+                break;
             case "ProdParametro1":
                 PageInfo = { templateUrl: "../Pages/Administrativo/Productos/ProdParametro1Consulta.html", tituloPagina: "Maestro de Producto Parametro1", rutaPagina: "Producto Parametro1" };
                 break;

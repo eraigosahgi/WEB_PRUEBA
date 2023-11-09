@@ -17,7 +17,27 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 	{
 		private string CodigoOpcion = CodigosPermisos.Productos;
 
-		private void ActualizarPermisoMaestro(int maestro)
+
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosProductos;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Productos; //Permiso administrativo
+                    break;
+            }
+        }
+
+        private void ActualizarPermisoMaestro(int maestro)
 		{
 			/*
 			 1 = PRODUCTOS
@@ -27,8 +47,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 			switch (maestro)
 			{
 				case 1:
-					CodigoOpcion = CodigosPermisos.Productos;
-					break;
+                    //Metodo para actualizar el permiso según la aplicación
+                    ActualizarPermisoAplicacion();
+                    break;
 				case 2:
 					CodigoOpcion = CodigosPermisos.Terceros;
 					break;

@@ -137,6 +137,8 @@
     <Compile Include="Movimientos\Ctrl_QrySaldoPedidos.cs" />
     <Compile Include="Movimientos\Herramientas\Ctrl_TomaFisica.cs" />
     <Compile Include="Movimientos\Ctrl_ProcesosAdmin.cs" />
+    <Compile Include="Productos\Ctrl_Establecimientos.cs" />
+    <Compile Include="Productos\Ctrl_EstacionesPos.cs" />
     <Compile Include="Productos\Ctrl_ProdParametro4.cs" />
     <Compile Include="Productos\Ctrl_ProdParametro3.cs" />
     <Compile Include="Productos\Ctrl_ProdParametro1.cs" />

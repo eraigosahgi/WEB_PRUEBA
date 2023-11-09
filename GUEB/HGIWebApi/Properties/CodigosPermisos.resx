@@ -723,4 +723,16 @@
   <data name="PosDocumentos" xml:space="preserve">
     <value>2640211</value>
   </data>
+  <data name="Establecimientos" xml:space="preserve">
+    <value>23101114</value>
+  </data>
+  <data name="PosEstablecimientos" xml:space="preserve">
+    <value>26401191</value>
+  </data>
+  <data name="Estaciones" xml:space="preserve">
+    <value>23101113</value>
+  </data>
+  <data name="PosEstaciones" xml:space="preserve">
+    <value>2640118</value>
+  </data>
 </root>
