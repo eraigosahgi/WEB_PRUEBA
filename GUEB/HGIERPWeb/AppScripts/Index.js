@@ -549,7 +549,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 PageInfo = { templateUrl: "../Pages/General/Localizacion/ZonasConsulta.html", tituloPagina: "Maestro de Zonas", rutaPagina: "Zonas" };
                 break;
 
-
                 /*TERCEROS*/
             case "ActividadesEconomicas":
                 PageInfo = { templateUrl: "../Pages/General/Terceros/ActividadesEconomicasConsulta.html", tituloPagina: "Maestro de Actividades Económicas", rutaPagina: "Actividades Económicas" };
@@ -737,6 +736,17 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "Suscripcion":
                 PageInfo = { templateUrl: "../Pages/Suscripcion/Planes.html", tituloPagina: "Mis servicios", rutaPagina: "Mis servicios" };
                 break;
+            
+                /**
+                * POS
+                */
+                // Movimientos
+            case "MovimientosDeCaja":
+                PageInfo = { templateUrl: "../Pages/Pos/Movimiento/Movimientos/MovimientosCajaConsulta.html", tituloPagina: "Movimientos de caja", rutaPagina: "Movimientos de caja" };
+                break;
+            //case "PuntoDeVenta":
+            //    PageInfo = { templateUrl: "../Pages/Suscripcion/Planes.html", tituloPagina: "Mis servicios", rutaPagina: "Mis servicios" };
+            //    break;
 
             default:
                 //window.location.assign("Master.html");

@@ -63,11 +63,10 @@
     <Compile Include="Archivos\Productos\Ctrl_TransaccionesCaja.cs" />
     <Compile Include="Archivos\Productos\Ctrl_UsuariosCaja.cs" />
     <Compile Include="Archivos\Productos\Ctrl_VendedoresCaja.cs" />
+    <Compile Include="Movimiento\Movimientos\Ctrl_MovimientosCaja.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Movimientos\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <None Include="App.config" />
     <None Include="packages.config" />

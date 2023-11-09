@@ -486,6 +486,7 @@
     <Compile Include="ApiControllers\Pos\Archivos\Productos\TransaccionesCajaApiController.cs" />
     <Compile Include="ApiControllers\Pos\Archivos\Productos\UsuariosCajaApiController.cs" />
     <Compile Include="ApiControllers\Pos\Archivos\Productos\VendedoresCajaApiController.cs" />
+    <Compile Include="ApiControllers\Pos\Movimiento\Movimientos\MovimientosCajaApiController.cs" />
     <Compile Include="ApiControllers\Reportes\ReportesController.cs" />
     <Compile Include="Controllers\HGIServiciosWeb\Ctrl_ValidacionesAplicativo.cs" />
     <Compile Include="ApiControllers\Nomina\Configuracion\CalendarioNomApiController.cs" />
@@ -687,7 +688,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60626/</IISUrl>
+          <IISUrl>http://localhost:51131/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
