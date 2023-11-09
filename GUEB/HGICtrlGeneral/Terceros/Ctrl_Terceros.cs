@@ -429,8 +429,7 @@ namespace HGICtrlGeneral.Terceros
 					objeto.IntTipoCuenta = 1;
 					objeto.StrEntidad = "0";
 					objeto.StrCiudadBanco = "0";
-					objeto.StrCodigoBanco = "0";
-					objeto.IntRetenedorIca = 0;
+					objeto.StrCodigoBanco = "0";					
 					objeto.DatFechaRetiro = Convert.ToDateTime("1900-01-01 00:00:00.000");
 					objeto.StrCausaRetiro = "0";
 
