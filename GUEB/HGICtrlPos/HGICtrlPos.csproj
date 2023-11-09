@@ -60,6 +60,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Archivos\Productos\Ctrl_Cajas.cs" />
+    <Compile Include="Archivos\Productos\Ctrl_TransaccionesCaja.cs" />
+    <Compile Include="Archivos\Productos\Ctrl_UsuariosCaja.cs" />
+    <Compile Include="Archivos\Productos\Ctrl_VendedoresCaja.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -28,7 +28,7 @@ namespace HGIWebApi.ApiControllers
 
 		//VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
 		//En caso de no existir crearlo con el nombre del controlador
-        private string CodigoOpcion = CodigosPermisos.Cajas;
+        private string CodigoOpcion = CodigosPermisos.PosCajas;
 
 
         #region Insertar

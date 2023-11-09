@@ -713,6 +713,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 PageInfo = { templateUrl: "../Pages/Administrativo/PropiedadHorizontal/Generales/NovedadesDocumentosConsulta.html", tituloPagina: "Novedades", rutaPagina: "NovedadesDocumentos" };
                 break;
 
+                //POS/ARCHIVOS
+            case "Cajas":
+                PageInfo = { templateUrl: "../Pages/Pos/Archivos/Productos/CajasConsulta.html", tituloPagina: "Maestro de Cajas", rutaPagina: "Cajas" };
+                break;
 
                 //DocAyuda
             case "Demo":

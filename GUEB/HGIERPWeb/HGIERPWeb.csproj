@@ -433,6 +433,9 @@
     <Content Include="AppScripts\Services\Nomina\Procesos\SrvLiquidarPeriodo.js" />
     <Content Include="AppScripts\Services\Nomina\Utilitarios\SrvDispersionFondos.js" />
     <Content Include="AppScripts\Services\Pos\Archivos\Productos\SrvCajas.js" />
+    <Content Include="AppScripts\Services\Pos\Archivos\Productos\SrvTransaccionesCaja.js" />
+    <Content Include="AppScripts\Services\Pos\Archivos\Productos\SrvUsuariosCaja.js" />
+    <Content Include="AppScripts\Services\Pos\Archivos\Productos\SrvVendedoresCaja.js" />
     <Content Include="AppScripts\Services\Registro\SrvLicenciamiento.js" />
     <Content Include="assets\css\app-material.min.css" />
     <Content Include="assets\css\bootstrap-material.min.css" />
