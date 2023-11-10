@@ -1,796 +1,818 @@
 ﻿<div class="demo-container" ng-app="app" ng-controller="ParametrosGeneralesController" id="ParametrosGeneralesController">
 
-	<style>
-		.nav-tabs-bottom .nav-link.active:before {
-			background-color: #FF7043 !important;
-		}
-	</style>
+    <style>
+        .nav-tabs-bottom .nav-link.active:before {
+            background-color: #FF7043 !important;
+        }
+    </style>
 
-	<form id="frmParametrosGenerales">
-		<div class="card" id="PanelParametrosGenerales">
+    <form id="frmParametrosGenerales">
+        <div class="card" id="PanelParametrosGenerales">
 
-			<div class="card-header text-right">
-				<div id="BtnEditar"></div>
-				<div id="BtnGuardar"></div>
-				<hr />
-			</div>
+            <div class="card-header text-right">
+                <div id="BtnEditar"></div>
+                <div id="BtnGuardar"></div>
+                <hr />
+            </div>
 
-			<div class="card-body">
-				<div class="menu dropdown-content wmin-xl- show">
-					<ul class="nav nav-tabs ">
-						<li class="nav-item"><a href="!#tabs_parametros_content_General" id="tabs_parametros_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
-						<li class="nav-item"><a href="!#tabs_parametros_content_Admin" id="tabs_parametros_Admin" class="nav-link border-right-0" data-toggle="tab"><i class="icon-cogs mr-2"></i> Administrativo</a></li>
-						<li class="nav-item"><a href="!#tabs_parametros_content_Contable" id="tabs_parametros_Contable" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Contable</a></li>
-						<li class="nav-item"><a href="!#tabs_parametros_content_Nomina" id="tabs_parametros_Nomina" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Nómina</a></li>
-						<li class="nav-item"><a href="!#tabs_parametros_content_Mensajes" id="tabs_parametros_Mensajes" class="nav-link border-right-0" data-toggle="tab"><i class="icon-bubble-dots3 mr-2"></i> Mensajes</a></li>
-						<li class="nav-item"><a href="!#tabs_parametros_content_Plantilla" id="tabs_parametros_Plantilla" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Plantillas</a></li>
-						<li class="nav-item"><a href="!#tabs_parametros_content_Defecto" id="tabs_parametros_Defecto" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Defecto</a></li>
-					</ul>
+            <div class="card-body">
+                <div class="menu dropdown-content wmin-xl- show">
+                    <ul class="nav nav-tabs ">
+                        <li class="nav-item"><a href="!#tabs_parametros_content_General" id="tabs_parametros_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+                        <li class="nav-item"><a href="!#tabs_parametros_content_Admin" id="tabs_parametros_Admin" class="nav-link border-right-0" data-toggle="tab"><i class="icon-cogs mr-2"></i> Administrativo</a></li>
+                        <li class="nav-item"><a href="!#tabs_parametros_content_Contable" id="tabs_parametros_Contable" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Contable</a></li>
+                        <li class="nav-item"><a href="!#tabs_parametros_content_Nomina" id="tabs_parametros_Nomina" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Nómina</a></li>
+                        <li class="nav-item"><a href="!#tabs_parametros_content_Mensajes" id="tabs_parametros_Mensajes" class="nav-link border-right-0" data-toggle="tab"><i class="icon-bubble-dots3 mr-2"></i> Mensajes</a></li>
+                        <li class="nav-item"><a href="!#tabs_parametros_content_Plantilla" id="tabs_parametros_Plantilla" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Plantillas</a></li>
+                        <li class="nav-item"><a href="!#tabs_parametros_content_Defecto" id="tabs_parametros_Defecto" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Defecto</a></li>
+                    </ul>
 
-					<div class="tab-content">
-						<!--General-->
-						<div class="tab-pane p-0 active" id="tabs_parametros_content_General">
-							<div class="row">
-								<div class="col-md-2">
-									<label class="font-weight-semibold">Maestros</label>
-									<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-									<div class="dx-field">
-										<label style="color:#8899a8;">Modo</label>
-										<div id="TxtPrm_General_IntModoGral"></div>
-									</div>
-								</div>
+                    <div class="tab-content">
+                        <!--General-->
+                        <div class="tab-pane p-0 active" id="tabs_parametros_content_General">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <label class="font-weight-semibold">Maestros</label>
+                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                    <div class="dx-field">
+                                        <label style="color:#8899a8;">Modo</label>
+                                        <div id="TxtPrm_General_IntModoGral"></div>
+                                    </div>
+                                </div>
 
-								<div class="col-md-2">
-									<label class="font-weight-semibold">Formatos</label>
-									<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                <div class="col-md-2">
+                                    <label class="font-weight-semibold">Formatos</label>
+                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
-									<div class="dx-field">
-										<div class="dx-field-label">Valor</div>
-										<div class="dx-field-value">
-											<div id="TxtPrm_General_StrFormatoIValor"></div>
-										</div>
-									</div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Valor</div>
+                                        <div class="dx-field-value">
+                                            <div id="TxtPrm_General_StrFormatoIValor"></div>
+                                        </div>
+                                    </div>
 
-									<div class="dx-field">
-										<div class="dx-field-label">Cantidad</div>
-										<div class="dx-field-value">
-											<div id="TxtPrm_General_StrFormatoICantidad"></div>
-										</div>
-									</div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Cantidad</div>
+                                        <div class="dx-field-value">
+                                            <div id="TxtPrm_General_StrFormatoICantidad"></div>
+                                        </div>
+                                    </div>
 
-									<div class="dx-field">
-										<div class="dx-field-label">Precio</div>
-										<div class="dx-field-value">
-											<div id="TxtPrm_General_StrFormatoIPrecio"></div>
-										</div>
-									</div>
-								</div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Precio</div>
+                                        <div class="dx-field-value">
+                                            <div id="TxtPrm_General_StrFormatoIPrecio"></div>
+                                        </div>
+                                    </div>
+                                </div>
 
-							</div>
-						</div>
+                            </div>
+                        </div>
 
-						<!--Administrativo-->
-						<div class="tab-pane p-0" id="tabs_parametros_content_Admin">
+                        <!--Administrativo-->
+                        <div class="tab-pane p-0" id="tabs_parametros_content_Admin">
 
                             <!--Happgi Plus edición > 1-->
-                            <!--<div ng-show="Edicion>1">
+                            <br />
+                            <div ng-show="Edicion>1">
                                 <div class="menu dropdown-content wmin-xl- show">
                                     <ul class="nav nav-tabs ">
-                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Inventarios" id="tabs_parametrosAdmin_Inventarios" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Inventarios" id="tabs_parametrosAdmin_Inventarios" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
                                     </ul>
                                 </div>
-                            </div>-->
-
-							<!--Happgi Plus edición 1-->
-							<div ng-show="Edicion==1">
-								<div class="menu dropdown-content wmin-xl- show">
-									<ul class="nav nav-tabs ">
-										<li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
-										<li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Inventarios" id="tabs_parametrosAdmin_Inventarios" class="nav-link border-right-0" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
-										<li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Formato" id="tabs_parametrosAdmin_Formato" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Formato</a></li>
-										<li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Pos" id="tabs_parametrosAdmin_Pos" class="nav-link border-right-0" data-toggle="tab"><i class="mi-store-mall-directory mr-2"></i> POS</a></li>
-									</ul>
-								</div>
-							</div>
-
-							<!--Pestaña Formato para las dos ediciones Happgi Plus y Happgi Lite-->
-							<div ng-show="Edicion==-1">
-								<div class="menu dropdown-content wmin-xl- show">
-									<ul class="nav nav-tabs ">
-										<li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
-										<li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Formato" id="tabs_parametrosAdmin_Formato" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Formato</a></li>
-									</ul>
-								</div>
-							</div>
-
-							<div class="tab-content">
-								<!--General-->
-								<div class="tab-pane p-0 active" id="tabs_parametrosAdmin_content_General">
-									<div class="row">
-										<div class="col-md-2">
-											<label class="font-weight-semibold">Formatos</label>
-											<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-
-											<div class="dx-field">
-												<div class="dx-field-label">Valor</div>
-												<div class="dx-field-value">
-													<div id="TxtPrm_AdminGeneral_StrFormatoValor"></div>
-												</div>
-											</div>
-
-											<div class="dx-field">
-												<div class="dx-field-label">Valor D</div>
-												<div class="dx-field-value">
-													<div id="TxtPrm_AdminGeneral_StrFormatoValorD"></div>
-												</div>
-											</div>
-
-											<div class="dx-field">
-												<div class="dx-field-label">Precio</div>
-												<div class="dx-field-value">
-													<div id="TxtPrm_AdminGeneral_StrFormatoPrecio"></div>
-												</div>
-											</div>
-
-											<div class="dx-field">
-												<div class="dx-field-label">Cantidad</div>
-												<div class="dx-field-value">
-													<div id="TxtPrm_AdminGeneral_StrFormatoCantidad"></div>
-												</div>
-											</div>
-
-											<div class="dx-field">
-												<div class="dx-field-label">Porcentaje</div>
-												<div class="dx-field-value">
-													<div id="TxtPrm_AdminGeneral_StrFormatoPorcentaje"></div>
-												</div>
-											</div>
-										</div>
-
-										<div class="col-md-2" style="margin-left: 15px;">
-											<label class="font-weight-semibold">Decimales</label>
-											<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-
-											<div class="dx-field">
-												<div class="dx-field-label">Valor</div>
-												<div class="dx-field-value">
-													<div id="TxtPrm_AdminGeneral_IntDecimalesAdm"></div>
-												</div>
-											</div>
-
-											<div class="dx-field">
-												<div class="dx-field-label">Valor D</div>
-												<div class="dx-field-value">
-													<div id="TxtPrm_AdminGeneral_IntDecimalesAdmD"></div>
-												</div>
-											</div>
-
-											<div class="dx-field">
-												<div class="dx-field-label">Precio</div>
-												<div class="dx-field-value">
-													<div id="TxtPrm_AdminGeneral_IntDecimalesPrecio"></div>
-												</div>
-											</div>
-
-											<div class="dx-field">
-												<div class="dx-field-label">Cantidad</div>
-												<div class="dx-field-value">
-													<div id="TxtPrm_AdminGeneral_IntDecimalesCan"></div>
-												</div>
-											</div>
-
-											<div class="dx-field">
-												<div class="dx-field-label">Porcentaje</div>
-												<div class="dx-field-value">
-													<div id="TxtPrm_AdminGeneral_IntDecimalesPorcentaje"></div>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-
-								<!--Inventarios tab edición Happgi Plus-->
-								<div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Inventarios" ng-show="Edicion>=1">
-									<div class="row">
-										<div class="col-md-2">
-											<label class="font-weight-semibold">Inventarios</label>
-											<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-
-											<div class="dx-field">
-												<div id="TxtParametrosGenerales_KardexPorDefecto"></div>
-											</div>
-
-											<div class="dx-field">
-												<div id="TxtParametrosGenerales_PrimeroEntradas"></div>
-											</div>
-
-											<div class="dx-field">
-												<div id="TxtParametrosGenerales_Saldos"></div>
-											</div>
-
-											<div class="dx-field">
-												<div id="TxtParametrosGenerales_ValidaCosteoSalidas"></div>
-											</div>
-
-											<div class="dropdown-divider"></div>
-										</div>
-
-										<div class="col-md-2">
-											<label class="font-weight-semibold">Valuación</label>
-											<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-
-											<div class="dx-field">
-												<div id="TxtParametrosGenerales_Valuacion"></div>
-											</div>
-										</div>
-
-										<div class="col-md-2">
-											<label class="font-weight-semibold">Costeo</label>
-											<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-
-											<div class="dx-field">
-												<div id="TxtParametrosGenerales_Costeo"></div>
-											</div>
-										</div>
-
-										<div class="col-md-2">
-											<label class="font-weight-semibold">Costeo</label>
-											<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-
-											<div class="dx-field">
-												<div id="TxtParametrosGenerales_IncluyeDescuento"></div>
-											</div>
-
-											<div class="dx-field">
-												<div id="TxtParametrosGenerales_PorDivision"></div>
-											</div>
-
-											<div class="dx-field">
-												<div id="TxtParametrosGenerales_UtilidadVenta"></div>
-											</div>
-										</div>
-
-										<div class="col-md-2">
-											<br />
-											<br />
-											<div class="dx-field">
-												<div id="TxtParametrosGenerales_PrecioCosto"></div>
-											</div>
-
-											<div class="dx-field">
-												<div id="TxtParametrosGenerales_ActualizacionAutomatica"></div>
-											</div>
-
-											<div class="dx-field">
-												<div class="dx-field-label">Redondear</div>
-												<div class="dx-field-value">
-													<div id="TxtParametrosGenerales_Redondear"></div>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-
-								<!--Formato-->
-								<!-- <div class="tab-pane p-0" ng-show="Edicion>=-1" id="tabs_parametrosAdmin_content_Formatos">
-									<div class="row">
-										<div class="col-md-5">
-											<!--<div class="dx-field">
-												<div class="dx-field-label">
-													Tipo Tercero.
-												</div>
-												<div class="dx-field-value">
-													<div data-hgi-combo="txtTercero_TipoTercero"></div>
-												</div>
-											</div>-
-
-											<div>
-												<label style="color:#8899a8; margin-bottom:-1%">Campo 1</label>
-												<div id="TxtPrm_AdminFormato_StrCampo1"></div>
-											</div>
-											<br />
-
-											<div>
-												<label style="color:#8899a8; margin-bottom:-1%">Campo 2</label>
-												<div id="TxtPrm_AdminFormato_StrCampo2"></div>
-											</div>
-										</div>
-
-									</div>
-
-								</div>-->
-
-								<div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Formato">
-									<div class="row">
-										<div class="col-md-3">
-											<div class="dx-field">
-												<div class="dx-field-label">Campo 1</div>
-												<div class="dx-field-value">
-													<div id="TxtPrm_AdminFormato_StrCampo1"></div>
-												</div>
-											</div>
-
-											<div class="dx-field">
-												<div class="dx-field-label">Campo 2</div>
-												<div class="dx-field-value">
-													<div id="TxtPrm_AdminFormato_StrCampo2"></div>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-
-								<!--POS tab edición Happgi Plus-->
-								<div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Pos" ng-show="Edicion>=1">
-									<div class="row">
-										<div class="col-md-5">
-											<label class="font-weight-semibold">Punto de Venta</label>
-											<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-
-											<div class="dx-field">
-												<div id="TxtPrm_AdminPos_Banco"></div>
-											</div>
-
-											<div class="dropdown-divider" style="margin: 12px 0;"></div>
-										</div>
-									</div>
-								</div>
-							</div>
-
-						</div>
-
-						<!--Contable-->
-						<div class="tab-pane p-0" id="tabs_parametros_content_Contable">
-							<div class="row">
-								<div class="col-md-4">
-									<div>
-										<div id="TxtPrm_Contable_IntInterfazLinea"></div>
-									</div>
-									<div style="margin-top:2%">
-										<div id="TxtPrm_Contable_IntConCuadra"></div>
-									</div>
-									<div style="margin-top:2%">
-										<div id="TxtPrm_Contable_IntDescuadreInterfaz"></div>
-									</div>
-								</div>
-
-								<div class="col-md-4">
-									<label class="font-weight-semibold">Valores</label>
-									<div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
-									<div>
-										<label style="color:#8899a8; margin-bottom:-1%">Decimales</label>
-										<div id="TxtPrm_Contable_IntDecimalesCon"></div>
-									</div>
-									<div>
-										<label style="color:#8899a8; margin-bottom:-1%">Formato</label>
-										<div id="TxtPrm_Contable_StrFormatoValorContable"></div>
-									</div>
-								</div>
-
-								<div class="col-md-4">
-									<div class="dx-field">
-										<div class="dx-field-label">Formato de impresión</div>
-										<div class="dx-field-value">
-											<div data-hgi-combo="TxtPrm_Contable_IntFormatoDocumentoCon"></div>
-											<!--<div id="TxtPrm_Contable_IntFormatoDocumentoCon"></div>-->
-										</div>
-									</div>
-								</div>
-
-							</div>
-						</div>
-
-						<!-- Pestaña Nómina -->
-						<div class="tab-pane p-0" id="tabs_parametros_content_Nomina">
-
-							<div class="menu dropdown-content wmin-xl- show">
-								<ul class="nav nav-tabs ">
-									<li class="nav-item"><a href="!#tabs_parametrosNom_content_General" id="tabs_parametrosNom_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
-									<li class="nav-item"><a href="!#tabs_parametrosNom_content_Conceptos" id="tabs_parametrosNom_Conceptos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-vcard mr-2"></i> Conceptos</a></li>
-								</ul>
-
-								<div class="tab-content">
-									<!--Nómina General-->
-									<div class="tab-pane p-0 active" id="tabs_parametrosNom_content_General">
-										<div class="row">
-											<div class="col-md-3">
-												<label class="font-weight-semibold">Intervalo</label>
-												<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-
-												<div class="dx-field">
-													<div id="TxtPrm_Nomina_IntInTerValo"></div>
-												</div>
-											</div>
-
-											<div class="col-md-3" style="margin-top: 35px;">
-												<div class="dx-field">
-													<div class="dx-field-label">Períodos</div>
-													<div class="dx-field-value">
-														<div id="TxtPrm_Nomina_IntPeriodosNom"></div>
-													</div>
-												</div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Decimales</div>
-													<div class="dx-field-value">
-														<div id="TxtPrm_Nomina_IntDecimalesNom"></div>
-													</div>
-												</div>
-											</div>
-
-											<div class="col-md-4">
-												<label class="font-weight-semibold">Formatos de impresión</label>
-												<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Formato planilla</div>
-													<div class="dx-field-value">
-														<div data-hgi-combo="TxtPrm_Nomina_IntFormatoDocumentoNom"></div>
-													</div>
-												</div>
-											</div>
-
-											<div class="col-md-2">
-												<label class="font-weight-semibold">Formatos</label>
-												<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Cantidad</div>
-													<div class="dx-field-value">
-														<div id="TxtPrm_Nomina_StrFormatoCantidadN"></div>
-													</div>
-												</div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Valor</div>
-													<div class="dx-field-value">
-														<div id="TxtPrm_Nomina_StrFormatoValorN"></div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-
-									<!--Nómina Conceptos-->
-									<div class="tab-pane p-0" id="tabs_parametrosNom_content_Conceptos">
-										<div class="row">
-											<div class="col-md-6">
-												<div class="dx-field">
-													<div class="dx-field-label">Básico</div>
-													<div class="dx-field-value">
-														<div data-hgi-combo="TxtPrm_Nomina_StrConceptoBasico"></div>
-													</div>
-												</div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Básico</div>
-													<div class="dx-field-value">
-														<div data-hgi-combo="TxtPrm_Nomina_StrConceptoBasicoTurno"></div>
-													</div>
-												</div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Horas OD</div>
-													<div class="dx-field-value">
-														<div data-hgi-combo="TxtPrm_Nomina_StrCHorasOD"></div>
-													</div>
-												</div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Horas ON</div>
-													<div class="dx-field-value">
-														<div data-hgi-combo="TxtPrm_Nomina_StrCHorasON"></div>
-													</div>
-												</div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Horas FD</div>
-													<div class="dx-field-value">
-														<div data-hgi-combo="TxtPrm_Nomina_StrCHorasFD"></div>
-													</div>
-												</div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Horas FN</div>
-													<div class="dx-field-value">
-														<div data-hgi-combo="TxtPrm_Nomina_StrCHorasFN"></div>
-													</div>
-												</div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Horas ED</div>
-													<div class="dx-field-value">
-														<div data-hgi-combo="TxtPrm_Nomina_StrCHorasED"></div>
-													</div>
-												</div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Horas EN</div>
-													<div class="dx-field-value">
-														<div data-hgi-combo="TxtPrm_Nomina_StrCHorasEN"></div>
-													</div>
-												</div>
-											</div>
-
-											<div class="col-md-6">
-												<div class="dx-field">
-													<div class="dx-field-label">Horas EFD</div>
-													<div class="dx-field-value">
-														<div data-hgi-combo="TxtPrm_Nomina_StrCHorasEFD"></div>
-													</div>
-												</div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Horas EFN</div>
-													<div class="dx-field-value">
-														<div data-hgi-combo="TxtPrm_Nomina_StrCHorasEFN"></div>
-													</div>
-												</div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Cesantías</div>
-													<div class="dx-field-value">
-														<div data-hgi-combo="TxtPrm_Nomina_StrConceptoCesantias"></div>
-													</div>
-												</div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Int Cesantías</div>
-													<div class="dx-field-value">
-														<div data-hgi-combo="TxtPrm_Nomina_StrConceptoIntCesantias"></div>
-													</div>
-												</div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Prima</div>
-													<div class="dx-field-value">
-														<div data-hgi-combo="TxtPrm_Nomina_StrConceptoPrima"></div>
-													</div>
-												</div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Vacaciones</div>
-													<div class="dx-field-value">
-														<div data-hgi-combo="TxtPrm_Nomina_StrConceptoVacaciones"></div>
-													</div>
-												</div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Vacaciones C.</div>
-													<div class="dx-field-value">
-														<div data-hgi-combo="TxtPrm_Nomina_StrConceptoVacacionesCom"></div>
-													</div>
-												</div>
-
-												<div class="dx-field">
-													<div class="dx-field-label">Apoyo Sostenimiento</div>
-													<div class="dx-field-value">
-														<div data-hgi-combo="TxtPrm_Nomina_StrConceptoApoyoSostenimiento"></div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-
-						<!--Mensajes-->
-						<div class="tab-pane p-0" id="tabs_parametros_content_Mensajes">
-							<div class="row">
-								<div class="col-md-12">
-									<!--Grid de Mensajes-->
-									<div id="Panel_ParametrosGeneralesCorreos">
-										<div id="card-body">
-											<div id="ParametrosGeneralesCorreos"></div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-
-						<!--Plantilla-->
-						<div class="tab-pane p-0" id="tabs_parametros_content_Plantilla">
-							<div class="row">
-								<div class="col-md-12">
-									<!--Grid Planilla-->
-									<div id="Panel_ParametrosGeneralesPlantilla">
-										<div id="card-body">
-											<div id="gridParametrosGeneralesPlantillas"></div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-
-						<!--Pestaña Defecto, campos agregados para valores por defecto en maestros Terceros y Productos-->
-						<div class="tab-pane p-0" id="tabs_parametros_content_Defecto">
-							<div class="row">
-								<div class="col-md-5">
-									<label class="font-weight-semibold">Tercero</label>
-									<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-									<div class="dx-field">
-										<div class="dx-field-label">Tipo de tercero</div>
-										<div class="dx-field-value">
-											<div data-hgi-combo="txtPG_TipoTercero"></div>
-										</div>
-									</div>
-									<div class="dx-field">
-										<div class="dx-field-label">Tipo de identificación</div>
-										<div class="dx-field-value">
-											<div data-hgi-combo="PG_TipoIdDefecto"></div>
-										</div>
-									</div>
-
-									<div class="dx-field">
-										<div class="dx-field-label">Teléfono</div>
-										<div class="dx-field-value">
-
-											<div class="row">
-												<div class="col-md-9">
-													<div id="PG_TelefonoDef"></div>
-												</div>
-												<div class="col-md-3 text-right">
-													<div id="TxtParametrosGenerales_IntTerTelefonoDef" style="margin-top: 5px;"></div>
-												</div>
-											</div>
-										</div>
-									</div>
-
-									<div class="dx-field">
-										<div class="dx-field-label">Dirección</div>
-										<div class="dx-field-value">
-											<div class="row">
-												<div class="col-md-9">
-													<div id="PG_DireccionDef"></div>
-												</div>
-												<div class="col-md-3 text-right">
-													<div id="TxtParametrosGenerales_IntTerDireccionDef" style="margin-top: 5px;"></div>
-												</div>
-											</div>
-										</div>
-									</div>
-
-									<div class="dx-field">
-										<div class="dx-field-label">Código postal</div>
-										<div class="dx-field-value">
-
-											<div class="row">
-												<div class="col-md-9">
-													<div data-hgi-combo="txtPG_CodPostalDIANDef"></div>
-												</div>
-												<div class="col-md-3 text-right">
-													<div id="TxtParametrosGenerales_IntTerCodPostalDef" style="margin-top: 5px;"></div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="dx-field">
-										<div class="dx-field-label">Email Factura Electrónica</div>
-										<div class="dx-field-value">
-
-											<div class="row">
-												<div class="col-md-9">
-													<div id="txtPG_EmailFE"></div>
-												</div>
-												<div class="col-md-3 text-right">
-													<div id="TxtParametrosGenerales_IntTerMailDef" style="margin-top: 5px;"></div>
-												</div>
-											</div>
-										</div>
-									</div>
-
-									<div class="dx-field">
-										<div class="dx-field-label">Vendedor</div>
-										<div class="dx-field-value">
-											<div data-hgi-combo="txtPG_Vendedor"></div>
-										</div>
-									</div>
-
-									<div class="dx-field">
-										<div class="dx-field-label">Ciudad</div>
-										<div class="dx-field-value">
-											<div data-hgi-combo="txtPG_Ciudad"></div>
-										</div>
-									</div>
-
-									<div class="dx-field">
-										<div class="dx-field-label">Sector</div>
-										<div class="dx-field-value">
-											<div data-hgi-combo="txtPG_Sector"></div>
-										</div>
-									</div>
-
-									<div class="dx-field">
-										<div class="dx-field-label">Barrio</div>
-										<div class="dx-field-value">
-											<div data-hgi-combo="txtPG_Barrio"></div>
-										</div>
-									</div>
-
-									<div class="dx-field">
-										<div class="dx-field-label">Entidad financiera</div>
-										<div class="dx-field-value">
-											<div data-hgi-combo="txtPG_Entidad"></div>
-										</div>
-									</div>
-
-									
-
-									
-
-								</div>
-
-								<div class="col-md-5">
-									<label class="font-weight-semibold" style="color:white">.</label>
-									<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-									<div class="dx-field">
-										<div class="dx-field-label">Sucursal</div>
-										<div class="dx-field-value">
-											<div data-hgi-combo="txtPG_Sucursal"></div>
-										</div>
-									</div>
-									<div class="dx-field">
-										<div class="dx-field-label">Centro de costo</div>
-										<div class="dx-field-value">
-											<div data-hgi-combo="txtPG_CCosto"></div>
-										</div>
-									</div>
-
-									<div class="dx-field">
-										<div class="dx-field-label">Subcentro de costo</div>
-										<div class="dx-field-value">
-											<div data-hgi-combo="txtPG_SubCCosto"></div>
-										</div>
-									</div>
-
-									<label class="font-weight-semibold">Productos</label>
-									<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-									<div class="dx-field">
-										<div class="dx-field-label">Línea</div>
-										<div class="dx-field-value">
-											<div data-hgi-combo="txtPG_Lineas"></div>
-										</div>
-									</div>
-
-									<div class="dx-field">
-										<div class="dx-field-label">Grupo</div>
-										<div class="dx-field-value">
-											<div data-hgi-combo="txtPG_Grupo"></div>
-										</div>
-									</div>
-
-									<div class="dx-field">
-										<div class="dx-field-label">Unidad</div>
-										<div class="dx-field-value">
-											<div data-hgi-combo="txtPG_Unidad"></div>
-										</div>
-									</div>
-
-									<div class="dx-field">
-										<div class="dx-field-label">Tarifa IVA</div>
-										<div class="dx-field-value">
-											<div data-hgi-combo="txtPG_TarifaIva"></div>
-										</div>
-									</div>
-
-									<!--<div class="dx-field">
-										<div class="dx-field-label">
-											Retención Fte.
-										</div>
-										<div class="dx-field-value">
-											<div data-hgi-combo="txtTercero_RetencionFte"></div>
-										</div>
-									</div>-->
-
-									
-									
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</form>
+                            </div>
+
+                            <!--Happgi Plus edición 1-->
+                            <div ng-show="Edicion==1">
+                                <div class="menu dropdown-content wmin-xl- show">
+                                    <ul class="nav nav-tabs ">
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Inventarios" id="tabs_parametrosAdmin_Inventarios" class="nav-link border-right-0" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Formato" id="tabs_parametrosAdmin_Formato" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Formato</a></li>
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Pos" id="tabs_parametrosAdmin_Pos" class="nav-link border-right-0" data-toggle="tab"><i class="mi-store-mall-directory mr-2"></i> POS</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!--Pestaña Formato para las dos ediciones Happgi Plus y Happgi Lite-->
+                            <div ng-show="Edicion==-1">
+                                <div class="menu dropdown-content wmin-xl- show">
+                                    <ul class="nav nav-tabs ">
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Formato" id="tabs_parametrosAdmin_Formato" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Formato</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="tab-content">
+                                <!--General-->
+                                <div class="tab-pane p-0 active" id="tabs_parametrosAdmin_content_General">
+                                    <div class="row">
+                                        <div class="col-md-2">
+                                            <label class="font-weight-semibold">Formatos</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Valor</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtPrm_AdminGeneral_StrFormatoValor"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Valor D</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtPrm_AdminGeneral_StrFormatoValorD"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Precio</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtPrm_AdminGeneral_StrFormatoPrecio"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Cantidad</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtPrm_AdminGeneral_StrFormatoCantidad"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Porcentaje</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtPrm_AdminGeneral_StrFormatoPorcentaje"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-2" style="margin-left: 15px;">
+                                            <label class="font-weight-semibold">Decimales</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Valor</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtPrm_AdminGeneral_IntDecimalesAdm"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Valor D</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtPrm_AdminGeneral_IntDecimalesAdmD"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Precio</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtPrm_AdminGeneral_IntDecimalesPrecio"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Cantidad</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtPrm_AdminGeneral_IntDecimalesCan"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Porcentaje</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtPrm_AdminGeneral_IntDecimalesPorcentaje"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--Inventarios tab edición Happgi Plus-->
+                                <div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Inventarios" ng-show="Edicion>=1">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label class="font-weight-semibold">Inventarios</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="dx-field">
+                                                        <div id="TxtParametrosGenerales_KardexPorDefecto"></div>
+                                                    </div>
+
+                                                    <div class="dx-field">
+                                                        <div id="TxtParametrosGenerales_PrimeroEntradas"></div>
+                                                    </div>
+
+                                                    <div class="dx-field">
+                                                        <div id="TxtParametrosGenerales_Saldos"></div>
+                                                    </div>
+
+                                                    <div class="dx-field">
+                                                        <div id="TxtParametrosGenerales_ValidaCosteoSalidas"></div>
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="col-md-4">
+                                                    <label class="font-weight-semibold">Valuación</label>
+                                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                                    <div class="dx-field">
+                                                        <div id="TxtParametrosGenerales_Valuacion"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-4">
+                                                    <label class="font-weight-semibold">Costeo</label>
+                                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                                    <div class="dx-field">
+                                                        <div id="TxtParametrosGenerales_Costeo"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <label class="font-weight-semibold">Saldos</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                            <div class="row">
+                                                <div class="dx-field col-md-2">
+                                                    <div class="mb-1" id="TxtParametrosGenerales_IntInventarioLote"></div>
+                                                    <div id="TxtParametrosGenerales_StrNombreLote"></div>
+                                                </div>
+                                                <div class="dx-field col-md-2">
+                                                    <div class="mb-1" id="TxtParametrosGenerales_IntInvTalla"></div>
+                                                    <div id="TxtParametrosGenerales_StrInvDesTalla"></div>
+                                                </div>
+                                                <div class="dx-field col-md-2">
+                                                    <div class="mb-1" id="TxtParametrosGenerales_IntInvColor"></div>
+                                                    <div id="TxtParametrosGenerales_StrInvDesColor"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-md-2">
+                                            <label class="font-weight-semibold">Costeo</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                            <div class="dx-field">
+                                                <div id="TxtParametrosGenerales_IncluyeDescuento"></div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div id="TxtParametrosGenerales_PorDivision"></div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div id="TxtParametrosGenerales_UtilidadVenta"></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-2">
+                                            <br />
+                                            <br />
+                                            <div class="dx-field">
+                                                <div id="TxtParametrosGenerales_PrecioCosto"></div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div id="TxtParametrosGenerales_ActualizacionAutomatica"></div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Redondear</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtParametrosGenerales_Redondear"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--Formato-->
+                                <!-- <div class="tab-pane p-0" ng-show="Edicion>=-1" id="tabs_parametrosAdmin_content_Formatos">
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <!--<div class="dx-field">
+                                                <div class="dx-field-label">
+                                                    Tipo Tercero.
+                                                </div>
+                                                <div class="dx-field-value">
+                                                    <div data-hgi-combo="txtTercero_TipoTercero"></div>
+                                                </div>
+                                            </div>-
+
+                                            <div>
+                                                <label style="color:#8899a8; margin-bottom:-1%">Campo 1</label>
+                                                <div id="TxtPrm_AdminFormato_StrCampo1"></div>
+                                            </div>
+                                            <br />
+
+                                            <div>
+                                                <label style="color:#8899a8; margin-bottom:-1%">Campo 2</label>
+                                                <div id="TxtPrm_AdminFormato_StrCampo2"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>-->
+
+                                <div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Formato">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Campo 1</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtPrm_AdminFormato_StrCampo1"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Campo 2</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtPrm_AdminFormato_StrCampo2"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--POS tab edición Happgi Plus-->
+                                <div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Pos" ng-show="Edicion>=1">
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <label class="font-weight-semibold">Punto de Venta</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                            <div class="dx-field">
+                                                <div id="TxtPrm_AdminPos_Banco"></div>
+                                            </div>
+
+                                            <div class="dropdown-divider" style="margin: 12px 0;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!--Contable-->
+                        <div class="tab-pane p-0" id="tabs_parametros_content_Contable">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div>
+                                        <div id="TxtPrm_Contable_IntInterfazLinea"></div>
+                                    </div>
+                                    <div style="margin-top:2%">
+                                        <div id="TxtPrm_Contable_IntConCuadra"></div>
+                                    </div>
+                                    <div style="margin-top:2%">
+                                        <div id="TxtPrm_Contable_IntDescuadreInterfaz"></div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="font-weight-semibold">Valores</label>
+                                    <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
+                                    <div>
+                                        <label style="color:#8899a8; margin-bottom:-1%">Decimales</label>
+                                        <div id="TxtPrm_Contable_IntDecimalesCon"></div>
+                                    </div>
+                                    <div>
+                                        <label style="color:#8899a8; margin-bottom:-1%">Formato</label>
+                                        <div id="TxtPrm_Contable_StrFormatoValorContable"></div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Formato de impresión</div>
+                                        <div class="dx-field-value">
+                                            <div data-hgi-combo="TxtPrm_Contable_IntFormatoDocumentoCon"></div>
+                                            <!--<div id="TxtPrm_Contable_IntFormatoDocumentoCon"></div>-->
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Pestaña Nómina -->
+                        <div class="tab-pane p-0" id="tabs_parametros_content_Nomina">
+
+                            <div class="menu dropdown-content wmin-xl- show">
+                                <ul class="nav nav-tabs ">
+                                    <li class="nav-item"><a href="!#tabs_parametrosNom_content_General" id="tabs_parametrosNom_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+                                    <li class="nav-item"><a href="!#tabs_parametrosNom_content_Conceptos" id="tabs_parametrosNom_Conceptos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-vcard mr-2"></i> Conceptos</a></li>
+                                </ul>
+
+                                <div class="tab-content">
+                                    <!--Nómina General-->
+                                    <div class="tab-pane p-0 active" id="tabs_parametrosNom_content_General">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <label class="font-weight-semibold">Intervalo</label>
+                                                <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                                <div class="dx-field">
+                                                    <div id="TxtPrm_Nomina_IntInTerValo"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3" style="margin-top: 35px;">
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Períodos</div>
+                                                    <div class="dx-field-value">
+                                                        <div id="TxtPrm_Nomina_IntPeriodosNom"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Decimales</div>
+                                                    <div class="dx-field-value">
+                                                        <div id="TxtPrm_Nomina_IntDecimalesNom"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <label class="font-weight-semibold">Formatos de impresión</label>
+                                                <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Formato planilla</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_IntFormatoDocumentoNom"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-2">
+                                                <label class="font-weight-semibold">Formatos</label>
+                                                <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Cantidad</div>
+                                                    <div class="dx-field-value">
+                                                        <div id="TxtPrm_Nomina_StrFormatoCantidadN"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Valor</div>
+                                                    <div class="dx-field-value">
+                                                        <div id="TxtPrm_Nomina_StrFormatoValorN"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!--Nómina Conceptos-->
+                                    <div class="tab-pane p-0" id="tabs_parametrosNom_content_Conceptos">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Básico</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrConceptoBasico"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Básico</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrConceptoBasicoTurno"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Horas OD</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrCHorasOD"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Horas ON</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrCHorasON"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Horas FD</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrCHorasFD"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Horas FN</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrCHorasFN"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Horas ED</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrCHorasED"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Horas EN</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrCHorasEN"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Horas EFD</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrCHorasEFD"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Horas EFN</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrCHorasEFN"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Cesantías</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrConceptoCesantias"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Int Cesantías</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrConceptoIntCesantias"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Prima</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrConceptoPrima"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Vacaciones</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrConceptoVacaciones"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Vacaciones C.</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrConceptoVacacionesCom"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="dx-field">
+                                                    <div class="dx-field-label">Apoyo Sostenimiento</div>
+                                                    <div class="dx-field-value">
+                                                        <div data-hgi-combo="TxtPrm_Nomina_StrConceptoApoyoSostenimiento"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Mensajes-->
+                        <div class="tab-pane p-0" id="tabs_parametros_content_Mensajes">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <!--Grid de Mensajes-->
+                                    <div id="Panel_ParametrosGeneralesCorreos">
+                                        <div id="card-body">
+                                            <div id="ParametrosGeneralesCorreos"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Plantilla-->
+                        <div class="tab-pane p-0" id="tabs_parametros_content_Plantilla">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <!--Grid Planilla-->
+                                    <div id="Panel_ParametrosGeneralesPlantilla">
+                                        <div id="card-body">
+                                            <div id="gridParametrosGeneralesPlantillas"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Pestaña Defecto, campos agregados para valores por defecto en maestros Terceros y Productos-->
+                        <div class="tab-pane p-0" id="tabs_parametros_content_Defecto">
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <label class="font-weight-semibold">Tercero</label>
+                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Tipo de tercero</div>
+                                        <div class="dx-field-value">
+                                            <div data-hgi-combo="txtPG_TipoTercero"></div>
+                                        </div>
+                                    </div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Tipo de identificación</div>
+                                        <div class="dx-field-value">
+                                            <div data-hgi-combo="PG_TipoIdDefecto"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Teléfono</div>
+                                        <div class="dx-field-value">
+
+                                            <div class="row">
+                                                <div class="col-md-9">
+                                                    <div id="PG_TelefonoDef"></div>
+                                                </div>
+                                                <div class="col-md-3 text-right">
+                                                    <div id="TxtParametrosGenerales_IntTerTelefonoDef" style="margin-top: 5px;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Dirección</div>
+                                        <div class="dx-field-value">
+                                            <div class="row">
+                                                <div class="col-md-9">
+                                                    <div id="PG_DireccionDef"></div>
+                                                </div>
+                                                <div class="col-md-3 text-right">
+                                                    <div id="TxtParametrosGenerales_IntTerDireccionDef" style="margin-top: 5px;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Código postal</div>
+                                        <div class="dx-field-value">
+
+                                            <div class="row">
+                                                <div class="col-md-9">
+                                                    <div data-hgi-combo="txtPG_CodPostalDIANDef"></div>
+                                                </div>
+                                                <div class="col-md-3 text-right">
+                                                    <div id="TxtParametrosGenerales_IntTerCodPostalDef" style="margin-top: 5px;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Email Factura Electrónica</div>
+                                        <div class="dx-field-value">
+
+                                            <div class="row">
+                                                <div class="col-md-9">
+                                                    <div id="txtPG_EmailFE"></div>
+                                                </div>
+                                                <div class="col-md-3 text-right">
+                                                    <div id="TxtParametrosGenerales_IntTerMailDef" style="margin-top: 5px;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Vendedor</div>
+                                        <div class="dx-field-value">
+                                            <div data-hgi-combo="txtPG_Vendedor"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Ciudad</div>
+                                        <div class="dx-field-value">
+                                            <div data-hgi-combo="txtPG_Ciudad"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Sector</div>
+                                        <div class="dx-field-value">
+                                            <div data-hgi-combo="txtPG_Sector"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Barrio</div>
+                                        <div class="dx-field-value">
+                                            <div data-hgi-combo="txtPG_Barrio"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Entidad financiera</div>
+                                        <div class="dx-field-value">
+                                            <div data-hgi-combo="txtPG_Entidad"></div>
+                                        </div>
+                                    </div>
+
+
+
+
+
+                                </div>
+
+                                <div class="col-md-5">
+                                    <label class="font-weight-semibold" style="color:white">.</label>
+                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Sucursal</div>
+                                        <div class="dx-field-value">
+                                            <div data-hgi-combo="txtPG_Sucursal"></div>
+                                        </div>
+                                    </div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Centro de costo</div>
+                                        <div class="dx-field-value">
+                                            <div data-hgi-combo="txtPG_CCosto"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Subcentro de costo</div>
+                                        <div class="dx-field-value">
+                                            <div data-hgi-combo="txtPG_SubCCosto"></div>
+                                        </div>
+                                    </div>
+
+                                    <label class="font-weight-semibold">Productos</label>
+                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Línea</div>
+                                        <div class="dx-field-value">
+                                            <div data-hgi-combo="txtPG_Lineas"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Grupo</div>
+                                        <div class="dx-field-value">
+                                            <div data-hgi-combo="txtPG_Grupo"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Unidad</div>
+                                        <div class="dx-field-value">
+                                            <div data-hgi-combo="txtPG_Unidad"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Tarifa IVA</div>
+                                        <div class="dx-field-value">
+                                            <div data-hgi-combo="txtPG_TarifaIva"></div>
+                                        </div>
+                                    </div>
+
+                                    <!--<div class="dx-field">
+                                        <div class="dx-field-label">
+                                            Retención Fte.
+                                        </div>
+                                        <div class="dx-field-value">
+                                            <div data-hgi-combo="txtTercero_RetencionFte"></div>
+                                        </div>
+                                    </div>-->
+
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
 </div>

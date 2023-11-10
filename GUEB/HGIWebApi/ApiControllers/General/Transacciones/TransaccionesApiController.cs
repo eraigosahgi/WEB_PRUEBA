@@ -43,10 +43,10 @@ namespace HGIWebApi.ApiControllers
             {
 
                 case 26:
-                    CodigoOpcion = CodigosPermisos.PosLineas;//Permiso POS
+                    CodigoOpcion = CodigosPermisos.PosTransacciones;//Permiso POS
                     break;
                 default:
-                    CodigoOpcion = CodigosPermisos.Lineas; //Permiso administrativo
+                    CodigoOpcion = CodigosPermisos.Transacciones; //Permiso administrativo
                     break;
             }
         }

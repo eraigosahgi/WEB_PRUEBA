@@ -1232,6 +1232,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 ptro_gen_IntInvTalla = d.IntInvTalla;
                 ptro_gen_IntInvColor = d.IntInvColor;
                 ptro_gen_IntDecimalesNom = d.IntDecimalesNom;
+
                 sessionStorage.setItem("Valores_Defecto", JSON.stringify(data.Datos));
 
                 if (d.Logo != undefined && d.Logo != "") {

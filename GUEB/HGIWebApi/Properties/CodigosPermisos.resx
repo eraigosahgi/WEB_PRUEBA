@@ -738,4 +738,7 @@
   <data name="PosMovimientosCaja" xml:space="preserve">
     <value>2640212</value>
   </data>
+  <data name="PosTransacciones" xml:space="preserve">
+    <value>2640153</value>
+  </data>
 </root>

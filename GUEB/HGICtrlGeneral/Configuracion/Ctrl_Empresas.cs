@@ -271,9 +271,9 @@ namespace HGICtrlGeneral
 				objeto.StrDescSerie2 = "Serie2";
 				objeto.StrDescSerie3 = "Serie2";
 				objeto.StrDesAutoRetencion = "Aut. Rete Fte";
-				objeto.StrNombreLote = "Lote";
-				objeto.StrInvDesTalla = "Talla";
-				objeto.StrInvDesColor = "Color";
+				//objeto.StrNombreLote = "Lote";
+				//objeto.StrInvDesTalla = "Talla";
+				//objeto.StrInvDesColor = "Color";
 				objeto.IntCasoAuto = 1;
 				objeto.StrIvaGeneral = "1";
 				objeto.IntPCajon = 1;
@@ -500,7 +500,7 @@ namespace HGICtrlGeneral
 				objeto_retorno.StrFormatoICantidad = objeto.StrFormatoICantidad;
 				objeto_retorno.StrFormatoIPrecio = objeto.StrFormatoIPrecio;
 
-				if (this.autenticacion.App_Codigo == 23)
+				if (this.autenticacion.App_Codigo == 23 || this.autenticacion.App_Codigo == 26)
 				{
 					//Campos pestaña Admin/General
 					objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;
@@ -538,25 +538,33 @@ namespace HGICtrlGeneral
 					objeto_retorno.IntTerCodPostalDef = objeto.IntTerCodPostalDef;
 					objeto_retorno.IntTerMailDef = objeto.IntTerMailDef;
 
-					#region Happgi Plus
+                    #region Happgi Plus
 
-					if (autenticacion.App_Edicion_Codigo >= 1)
-					{
+                    if (autenticacion.App_Edicion_Codigo >= 1)
+                    {
 
-						objeto_retorno.KardexDef = objeto.KardexDef;
-						objeto_retorno.IntProcesaPEntradas = objeto.IntProcesaPEntradas;
-						objeto_retorno.IntSaldoCero = objeto.IntSaldoCero;
-						objeto_retorno.IntValidaCosteoSalidas = objeto.IntValidaCosteoSalidas;
-						objeto_retorno.IntValuacionInventario = objeto.IntValuacionInventario;
-						objeto_retorno.IntKardexAut = objeto.IntKardexAut;
-						objeto_retorno.IntIncluyeDescuentoEnCosto = objeto.IntIncluyeDescuentoEnCosto;
-						objeto_retorno.IntFormaCosteo = objeto.IntFormaCosteo;
-						objeto_retorno.IntPorUtilidadSobreVenta = objeto.IntPorUtilidadSobreVenta;
-						objeto_retorno.IntActualizaConPrecio1 = objeto.IntActualizaConPrecio1;
-						objeto_retorno.IntActualizaPrecioAuto = objeto.IntActualizaPrecioAuto;
-						objeto_retorno.IntReordenar = objeto.IntReordenar;
-						objeto_retorno.IntMostrarBanco = objeto.IntMostrarBanco;
-					}
+                        objeto_retorno.KardexDef = objeto.KardexDef;
+                        objeto_retorno.IntProcesaPEntradas = objeto.IntProcesaPEntradas;
+                        objeto_retorno.IntSaldoCero = objeto.IntSaldoCero;
+                        objeto_retorno.IntValidaCosteoSalidas = objeto.IntValidaCosteoSalidas;
+                        objeto_retorno.IntValuacionInventario = objeto.IntValuacionInventario;
+                        objeto_retorno.IntKardexAut = objeto.IntKardexAut;
+                        objeto_retorno.IntIncluyeDescuentoEnCosto = objeto.IntIncluyeDescuentoEnCosto;
+                        objeto_retorno.IntFormaCosteo = objeto.IntFormaCosteo;
+                        objeto_retorno.IntPorUtilidadSobreVenta = objeto.IntPorUtilidadSobreVenta;
+                        objeto_retorno.IntActualizaConPrecio1 = objeto.IntActualizaConPrecio1;
+                        objeto_retorno.IntActualizaPrecioAuto = objeto.IntActualizaPrecioAuto;
+                        objeto_retorno.IntReordenar = objeto.IntReordenar;
+                        objeto_retorno.IntMostrarBanco = objeto.IntMostrarBanco;
+                        //Nuevo campos edicion > 1
+                        objeto_retorno.IntInventarioLote = objeto.IntInventarioLote;
+                        objeto_retorno.IntInvTalla = objeto.IntInvTalla;
+                        objeto_retorno.IntInvColor = objeto.IntInvColor;
+                        objeto_retorno.StrNombreLote = objeto.StrNombreLote;
+                        objeto_retorno.StrInvDesTalla = objeto.StrInvDesTalla;
+                        objeto_retorno.StrInvDesColor = objeto.StrInvDesColor;
+
+                    }
 
 					#endregion
 				}
