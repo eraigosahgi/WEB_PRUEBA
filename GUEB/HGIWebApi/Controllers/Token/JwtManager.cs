@@ -159,6 +159,7 @@ namespace WebApi.Jwt
                         switch (Modulo)
                         {
                             case 23:
+                            case 27:
                                 periodo_actual_modulo = datos_usuarios.IntPeriodoAd;
                                 anyo_actual_modulo = datos_usuarios.IntAnoAd;
                                 empresa_actual_modulo = datos_usuarios.IntEmpresaAd;
@@ -186,6 +187,7 @@ namespace WebApi.Jwt
                                 datos_usuarios.IntEstadoPo = 1;
                                 datos_usuarios.DatUaPo = Cl_Fecha.GetFecha();
                                 break;
+
                             default:
                                 break;
                         }
@@ -205,6 +207,7 @@ namespace WebApi.Jwt
                                 case 23:
                                 case 24:
                                 case 26:
+                                case 27:
                                     {
                                         datos_calendario_ad = ctrl_calendario_ad.Consultar(anyo_actual_modulo, periodo_actual_modulo);
 
@@ -276,7 +279,8 @@ namespace WebApi.Jwt
                         AplicacionIcono = (item.AplicacionCodigo.Equals(CodigosAplicativo.Happgi.GetHashCode().ToString())) ? "icon-cogs"
                         : (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiContable.GetHashCode().ToString())) ? "icon-stats-growth"
                         : (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiNomina.GetHashCode().ToString())) ? "icon-coins"
-                        : (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiPos.GetHashCode().ToString())) ? "icon-coins" : "",
+                        : (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiPos.GetHashCode().ToString())) ? "icon-typewriter"
+                        : (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiCRM.GetHashCode().ToString())) ? "icon-users4" : ""
                     }));
 
                     respuesta_token.ListadoModulos = json_modulos;

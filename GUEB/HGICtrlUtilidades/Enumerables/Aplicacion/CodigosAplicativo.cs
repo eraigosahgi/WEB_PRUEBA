@@ -7,61 +7,63 @@ using System.Threading.Tasks;
 
 namespace HGICtrlUtilidades
 {
-	public enum CodigosAplicativo
-	{
-		[Description("HGInet Administrativo")]
-		HGInetAdministrativ = 1,
+    public enum CodigosAplicativo
+    {
+        [Description("HGInet Administrativo")]
+        HGInetAdministrativ = 1,
 
-		[Description("HGInet Contable")]
-		HGInetContable = 2,
+        [Description("HGInet Contable")]
+        HGInetContable = 2,
 
-		[Description("HGInet Nómina")]
-		HGInetNomina = 3,
+        [Description("HGInet Nómina")]
+        HGInetNomina = 3,
 
-		[Description("HGInet POS")]
-		HGInetPOS = 4,
+        [Description("HGInet POS")]
+        HGInetPOS = 4,
 
-		[Description("HGInet Ganadero")]
-		HGInetGanadero = 6,
+        [Description("HGInet Ganadero")]
+        HGInetGanadero = 6,
 
-		[Description("HGInet Móvil")]
-		HGInetMovil = 10,
+        [Description("HGInet Móvil")]
+        HGInetMovil = 10,
 
-		[Description("HGInet Servicios Web")]
-		HGInetServiciosWeb = 11,
+        [Description("HGInet Servicios Web")]
+        HGInetServiciosWeb = 11,
 
-		[Description("HGInet Smart")]
-		HGInetSmart = 12,
+        [Description("HGInet Smart")]
+        HGInetSmart = 12,
 
-		[Description("HGInet Facturación Electrónica")]
-		HGInetFacturacionElectronica = 13,
+        [Description("HGInet Facturación Electrónica")]
+        HGInetFacturacionElectronica = 13,
 
-		[Description("HGInet Backup")]
-		HGInetBackup = 18,
+        [Description("HGInet Backup")]
+        HGInetBackup = 18,
 
-		[Description("HGInet Email")]
-		HGInetEmail = 19,
+        [Description("HGInet Email")]
+        HGInetEmail = 19,
 
-		[Description("HGInet SMS")]
-		HGInetSMS = 20,
+        [Description("HGInet SMS")]
+        HGInetSMS = 20,
 
-		[Description("HGInet Pagos Electrónicos")]
-		HGInetPagosElectronicos = 21,
+        [Description("HGInet Pagos Electrónicos")]
+        HGInetPagosElectronicos = 21,
 
-		[Description("Happgi")]
-		Happgi = 23,
+        [Description("Happgi")]
+        Happgi = 23,
 
-		[Description("Happgi Contable")]
-		HappgiContable = 24,
+        [Description("Happgi Contable")]
+        HappgiContable = 24,
 
-		[Description("Happgi Nómina")]
-		HappgiNomina = 25,
+        [Description("Happgi Nómina")]
+        HappgiNomina = 25,
 
         [Description("Happgi Pos")]
         HappgiPos = 26,
+        [Description("Happgi CRM")]
+        HappgiCRM = 27,
 
         [Description("HGI Store")]
-		HGIEcommerce = 30,
+        HGIEcommerce = 30,
 
-	}
+    }
 }

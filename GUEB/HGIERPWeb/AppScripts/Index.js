@@ -164,6 +164,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 //POS
                 lista_tabs = sessionStorage.getItem("TabsPos");
                 break;
+            case "27":
+                //CRM
+                lista_tabs = sessionStorage.getItem("TabsCrm");
+                break;
         }
 
         lista_tabs = JSON.parse(lista_tabs);
@@ -239,6 +243,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                     //Pos
                     sessionStorage.removeItem("TabsPos"), agrega_item = true;
                     break;
+                case "27":
+                    //Crm
+                    sessionStorage.removeItem("TabsCrm"), agrega_item = true;
+                    break;
             }
 
         } else {
@@ -261,6 +269,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 case "26":
                     //Pos
                     sessionStorage.setItem("TabsPos", JSON.stringify(lista_tabs));
+                    break;
+                case "27":
+                    //Crm
+                    sessionStorage.setItem("TabsCrm", JSON.stringify(lista_tabs));
                     break;
             }
         }
@@ -300,6 +312,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "26":
                 //POS
                 lista_tabs = sessionStorage.getItem("TabsPos");
+                break;
+            case "27":
+                //Crm
+                lista_tabs = sessionStorage.getItem("TabsCrm");
                 break;
         }
 
@@ -754,6 +770,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             //    PageInfo = { templateUrl: "../Pages/Suscripcion/Planes.html", tituloPagina: "Mis servicios", rutaPagina: "Mis servicios" };
             //    break;
 
+                //Crm
+            case "VisorGerencial":
+                PageInfo = { templateUrl: "../Pages/Crm/VisorGerencial/VisorGerencial.html", tituloPagina: "Visor Gerencial", rutaPagina: "VisorGerencial" };
+                break;
             default:
                 //window.location.assign("Master.html");
                 break;

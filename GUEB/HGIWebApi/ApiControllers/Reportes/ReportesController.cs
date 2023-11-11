@@ -31,9 +31,27 @@ namespace HGIWebApi.ApiControllers.Reportes
 		private string CodigoOpcion = CodigosPermisos.Happgi;
 
 
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
-		#region Insertar
-		[JwtAuthentication]
+            switch (aplicacion)
+            {
+
+                case 27:
+                    CodigoOpcion = CodigosPermisos.Crm;//Permiso Crm
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Happgi; //Permiso administrativo
+                    break;
+            }
+        }
+
+        #region Insertar
+        [JwtAuthentication]
 		[HttpPost]
 		[Route("api/Reportes/Insertar")]
 		public HttpResponseMessage Insertar(TblReportes reportes)
@@ -200,7 +218,8 @@ namespace HGIWebApi.ApiControllers.Reportes
 			try
 			{
 
-				string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
+               
+                string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
 
 				object obj_retorno;
 
@@ -349,7 +368,9 @@ namespace HGIWebApi.ApiControllers.Reportes
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				////ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 				//ModeloAutenticacion auth = ObtenerModeloReportes();
@@ -848,7 +869,9 @@ namespace HGIWebApi.ApiControllers.Reportes
 			try
 			{
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 
 				Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
@@ -884,8 +907,9 @@ namespace HGIWebApi.ApiControllers.Reportes
 			try
 			{
 
+                ActualizarPermisoAplicacion();
 
-				if (plantilla_usuario == null)
+                if (plantilla_usuario == null)
 				{
 					throw new ApplicationException("No se encontraron datos");
 				}
@@ -969,7 +993,9 @@ namespace HGIWebApi.ApiControllers.Reportes
 			try
 			{
 
-				if (plantilla_usuario == null)
+                ActualizarPermisoAplicacion();
+
+                if (plantilla_usuario == null)
 				{
 					throw new ApplicationException("No se encontraron datos");
 				}
@@ -1042,7 +1068,10 @@ namespace HGIWebApi.ApiControllers.Reportes
 		{
 			try
 			{
-				if (plantilla_usuario == null)
+
+                ActualizarPermisoAplicacion();
+
+                if (plantilla_usuario == null)
 				{
 					throw new ApplicationException("No se encontraron datos");
 				}
@@ -1088,7 +1117,10 @@ namespace HGIWebApi.ApiControllers.Reportes
 		{
 			try
 			{
-				string campos = string.Empty;
+
+                ActualizarPermisoAplicacion();
+
+                string campos = string.Empty;
 				foreach (var item in datos)
 				{
 					var s = item;
@@ -1141,7 +1173,9 @@ namespace HGIWebApi.ApiControllers.Reportes
 			try
 			{
 
-				if (plantilla_usuario != null)
+                ActualizarPermisoAplicacion();
+
+                if (plantilla_usuario != null)
 				{
 
 					ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
@@ -1222,7 +1256,10 @@ namespace HGIWebApi.ApiControllers.Reportes
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 				string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
 
@@ -1380,9 +1417,10 @@ namespace HGIWebApi.ApiControllers.Reportes
 		{
 			try
 			{
+                ActualizarPermisoAplicacion();
 
-				//Conexion Datos QA
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                //Conexion Datos QA
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 				Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
 

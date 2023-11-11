@@ -529,6 +529,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 27.
+        /// </summary>
+        internal static string Crm {
+            get {
+                return ResourceManager.GetString("Crm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 23104113.
         /// </summary>
         internal static string Detalle {
