@@ -873,6 +873,8 @@ var formImprimirDocsLote = "formImprimirDocsLote";
 //Controlador de gestión del documento(Crear, Editar)
 app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros) {
 
+    console.log("Ejecucion");
+
     var url_pdf = '';
     var url_xml = '';
     var url_auditoria = '';
@@ -3916,25 +3918,25 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     });
 
     // Cargar campo Formato de impresión
-    SrvComboTabla.ObtenerFiltro({
-        Titulo: "Formatos de impresión",
-        Nombre: 'formato_impresion_lote',
-        urlapi: '/api/FormatosNet/ConsultarTodo?valida_permiso=false',
-        ValidarVacio: true,
-        //index: 2000,
-        //LargoCodigo: 3,
-        //LargoTexto: 9,
-        //Nombre_Function: "TeclaEnterFormatosImpresionCarga();",
-        elementAttr: {
-            id: "formato_impresion_lote",
-            title: "Elige el formato de impresión",
-            style: "margin-bottom: 10px;",
-            //  class: "class-name"
-        },
-        Grupo_Validacion: "formImprimirDocsLote"
-    }).then(function (Datos) {
-        $scope.formato_impresion_lote = Datos;
-    });
+    //SrvComboTabla.ObtenerFiltro({
+    //    Titulo: "Formatos de impresión",
+    //    Nombre: 'formato_impresion_lote',
+    //    urlapi: '/api/FormatosNet/ConsultarTodo?valida_permiso=false',
+    //    ValidarVacio: true,
+    //    //index: 2000,
+    //    //LargoCodigo: 3,
+    //    //LargoTexto: 9,
+    //    //Nombre_Function: "TeclaEnterFormatosImpresionCarga();",
+    //    elementAttr: {
+    //        id: "formato_impresion_lote",
+    //        title: "Elige el formato de impresión",
+    //        style: "margin-bottom: 10px;",
+    //        //  class: "class-name"
+    //    },
+    //    Grupo_Validacion: "formImprimirDocsLote"
+    //}).then(function (Datos) {
+    //    $scope.formato_impresion_lote = Datos;
+    //});
 
     $("#summaryImpresionLote").dxValidationSummary({
         validationGroup: formImprimirDocsLote

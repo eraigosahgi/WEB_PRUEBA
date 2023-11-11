@@ -55,7 +55,7 @@ namespace HGIWebApi.ApiControllers.General.Formatos
 				//Metodo para actualizar el permiso según la aplicación
 				ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
 

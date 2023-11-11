@@ -463,6 +463,7 @@
     <Content Include="assets\css\zoomy.css" />
     <Content Include="assets\img\BienvenidaInicioEcommerce.png" />
     <Content Include="assets\img\fondo.jpg" />
+    <Content Include="assets\img\FondoERPWeb.png" />
     <Content Include="assets\img\FondoLogin.jpg" />
     <Content Include="assets\img\FondoLoginERP.jpg" />
     <Content Include="assets\img\happgi-lite-1.png" />
@@ -3661,7 +3662,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53332/</IISUrl>
+          <IISUrl>http://localhost:53538/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

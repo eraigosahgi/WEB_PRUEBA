@@ -331,6 +331,7 @@
     <script src="../../../assets/js/bootstrap.min.js"></script>
 
     <style>
+
         .dx-invalid-message-content {
             max-width: none !important;
         }
@@ -462,7 +463,7 @@
 </head>
 <body data-ng-app="app" data-ng-controller="indexController">
 
-    <div id="divpanelmaster" class="navbar navbar-expand-md navbar-dark">
+    <div id="divpanelmaster" class="navbar navbar-expand-md navbar-dark" style="height:50px">
         <div class="wmin-0 mr-0">
             <a href="Master.html" class="d-inline-block">
                 <!--<img src="../../assets/img/LogoAppBlanco.png" class="img-responsive" style="margin-top:3%; width:100% !important;" />-->
@@ -506,7 +507,7 @@
 
             </span>
 
-            <ul id="divpanelmaster" class="navbar-nav ml-md-auto">
+            <ul id="divpanelmaster" class="navbar-nav ml-md-auto" style="height:50px">
                 <li class="nav-item" style="margin-top:14px;margin-right:14px">
                     <label id="lbl_titulo_modoc"></label>
                 </li>
@@ -610,11 +611,12 @@
         </div>
 
         <!--Contenido de las paginas-->
-        <div class="content">
+        <div class="content" style="background-color:white">
             <div id="TabsMenu"></div>
             <div id="FondoIndex">
                 <img id="cuerpoimgCliente" style="position: absolute;" />
                 <img id="cuerpo" class="img-responsive" style="width: 60%; height: 60%; margin-left: 25%; margin-right: 15%; opacity: 0.1;" />
+                <img id="cuerpoERP" align="right" style="display:none" class="img-responsive"  />
             </div>
             <!--<div ng-view></div>-->
         </div>
