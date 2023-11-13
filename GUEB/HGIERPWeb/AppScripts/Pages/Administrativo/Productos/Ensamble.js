@@ -19,7 +19,7 @@ AlmacenEnsamble = new DevExpress.data.ArrayStore({
     key: "IdSeguridad",
     data: Ensamble_Storage
 });
-
+var llego_al_ultimo = false;
 app.controller('ConsultaEnsambleController', function ConsultaEnsambleController($scope, $rootScope, $location, SrvEnsamble) {
 
     var txt_hgi_Empresa = JSON.parse(sessionStorage.getItem("DatosUsuario"))[0].IntEmpresaAd;
@@ -91,9 +91,45 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                 reshapeOnPush: true,
                 pushAggregationTimeout: 100,
             },
+            onFocusedCellChanging(e) {
+                //  console.log('onFocusedCellChanging ', e);
+                // e.isHighlighted = true;
+            },
+            onRowClick: function (e) {
+                //console.log('onRowClick ', e);
+                //if (e.rowType === "data") {
+                //    e.component.editRow(e.rowIndex);
+                //}
+            },
             onFocusedRowChanging(e) {
-                console.log("Prueba :", e);
+                //  console.log("Prueba :", e);
                 //$("#gridEnsamble").dxDataGrid("instance").saveEditData();
+
+            },
+            onKeyDown: function (e) {
+                //batch
+                //if (e.event.key == "Enter") {
+                //    if (llego_al_ultimo) {
+                //        console.log(llego_al_ultimo);
+                //        $("#gridEnsamble").dxDataGrid("instance").saveEditData();
+                //        setTimeout(function () {
+
+                //            $("#gridEnsamble").dxDataGrid("instance").addRow();
+                //        }, 100);
+                //        llego_al_ultimo = false;
+                //    }
+                //}
+                 if (e.event.key == "Enter") {
+                    if (llego_al_ultimo) {
+                        console.log(llego_al_ultimo);
+                        $("#gridEnsamble").dxDataGrid("instance").saveEditData();
+                        setTimeout(function () {
+
+                            $("#gridEnsamble").dxDataGrid("instance").addRow();
+                        }, 100);
+                        llego_al_ultimo = false;
+                    }
+                }
             },
             keyboardNavigation: {
                 enterKeyAction: 'startEdit',
@@ -107,6 +143,7 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                 allowAdding: true,
                 allowDeleting: true,
                 useIcons: true,
+                newRowPosition: 'last',
                 "texts": {
                     addRow: "Agregar una fila",
                     cancelAllChanges: "Descartar cambios",
@@ -121,19 +158,33 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                 },
             },
             onFocusedCellChanging(e) {
+
                 e.isHighlighted = true;
                 //var columnas = $("#gridEnsamble").dxDataGrid("instance").getVisibleColumns();
                 //var filas = $("#gridEnsamble").dxDataGrid("instance").getVisibleRows();
                 //console.log(columnas)
                 //console.log(filas)
 
+                llego_al_ultimo = false;
+                if (e.columns.length == (e.newColumnIndex + 2)) {
+                    console.log('11: ', e);
+                    if (e.newRowIndex == (e.rows.length - 1)) {
+                        console.log('2: ', e);
 
+                        if (e.prevColumnIndex == e.newColumnIndex) {
+                            llego_al_ultimo = true;
+                            console.log('3: ', e);
+
+                        }
+                    }
+                }
             },
             onFocusedRowChanged: function (e) {
                 try {
                     CodigoEnsambleGlobal = e.row.key;
 
                     if (e.isNewRow) {
+                        console.log(e);
                         var edito = $("#gridEnsamble").dxDataGrid("instance").hasEditData();
                         if (edito) {
                             $("#gridEnsamble").dxDataGrid("instance").saveEditData();
@@ -175,77 +226,82 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
             // Insertar
             onRowInserting: function (e) {
 
-                var ObjEnsamble = ({
-                    IntEmpresa: txt_hgi_Empresa,
-                    StrProductoPPal: txt_hgi_Producto_Ppal,
-                    StrProductoSecundario: e.data.StrProductoSecundario,
-                    IntTipo: e.data.IntTipo,
-                    StrUnidad: e.data.StrUnidad,
-                    StrBodega: e.data.StrBodega,
-                    IntCantidad: e.data.IntCantidad,
-                    StrDetalle: e.data.StrDetalle,
-                    IntId: e.data.IntId,
-                    IntOrden: e.data.IntOrden,
-                });
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
+                //var ObjEnsamble = ({
+                //    IntEmpresa: txt_hgi_Empresa,
+                //    StrProductoPPal: txt_hgi_Producto_Ppal,
+                //    StrProductoSecundario: e.data.StrProductoSecundario,
+                //    IntTipo: e.data.IntTipo,
+                //    StrUnidad: e.data.StrUnidad,
+                //    StrBodega: e.data.StrBodega,
+                //    IntCantidad: e.data.IntCantidad,
+                //    StrDetalle: e.data.StrDetalle,
+                //    IntId: e.data.IntId,
+                //    IntOrden: e.data.IntOrden,
+                //});
 
-                SrvEnsamble.Guardar(ObjEnsamble).then(function (data) {
-                    var nuevoEnsamble = [{
-                        IntEmpresa: txt_hgi_Empresa,
-                        StrProductoPPal: txt_hgi_Producto_Ppal,
-                        StrProductoSecundario: data.StrProductoSecundario,
-                        IntTipo: data.IntTipo,
-                        StrUnidad: data.StrUnidad,
-                        StrBodega: data.StrBodega,
-                        IntCantidad: data.IntCantidad,
-                        StrDetalle: data.StrDetalle,
-                        IntId: data.IntId,
-                        IntOrden: data.IntOrden,
-                        IdSeguridad: data.IdSeguridad
-                    }];
+                //SrvEnsamble.Guardar(ObjEnsamble).then(function (data) {
+                //    var nuevoEnsamble = [{
+                //        IntEmpresa: txt_hgi_Empresa,
+                //        StrProductoPPal: txt_hgi_Producto_Ppal,
+                //        StrProductoSecundario: data.StrProductoSecundario,
+                //        IntTipo: data.IntTipo,
+                //        StrUnidad: data.StrUnidad,
+                //        StrBodega: data.StrBodega,
+                //        IntCantidad: data.IntCantidad,
+                //        StrDetalle: data.StrDetalle,
+                //        IntId: data.IntId,
+                //        IntOrden: data.IntOrden,
+                //        IdSeguridad: data.IdSeguridad
+                //    }];
 
-                    Maestro_Ensamble_Obtener(txt_hgi_Producto_Ppal)
-                    FocoRegistro(data.Datos.IdSeguridad);
-                    LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-                }).catch(Maestro_Ensamble_Obtener(txt_hgi_Producto_Ppal));
+                //    Maestro_Ensamble_Obtener(txt_hgi_Producto_Ppal)
+                //    FocoRegistro(data.Datos.IdSeguridad);
+                //    LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                //}).catch(Maestro_Ensamble_Obtener(txt_hgi_Producto_Ppal));
+
             },
+            //onRowInserted() {
+            //    $("#gridEnsamble").dxDataGrid("instance").addRow();
+            //},
 
             //Actualizar
             onRowUpdating: function (e) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+                //var ObjEnsamble = ({
 
-                var ObjEnsamble = ({
+                //    IntEmpresa: txt_hgi_Empresa,
+                //    StrProductoPPal: txt_hgi_Producto_Ppal,
+                //    StrProductoSecundario: (e.newData.StrProductoSecundario == undefined) ? e.oldData.StrProductoSecundario : e.newData.StrProductoSecundario,
+                //    IntTipo: (e.newData.IntTipo == undefined) ? e.oldData.IntTipo : e.newData.IntTipo,
+                //    StrUnidad: (e.newData.StrUnidad == undefined) ? e.oldData.StrUnidad : e.newData.StrUnidad,
+                //    StrBodega: (e.newData.StrBodega == undefined) ? e.oldData.StrBodega : e.newData.StrBodega,
+                //    IntCantidad: (e.newData.IntCantidad == undefined) ? e.oldData.IntCantidad : e.newData.IntCantidad,
+                //    StrDetalle: (e.newData.StrDetalle == undefined) ? e.oldData.StrDetalle : e.newData.StrDetalle,
+                //    IntId: (e.newData.IntId == undefined) ? e.oldData.IntId : e.newData.IntId,
+                //    IntOrden: (e.newData.IntOrden == undefined) ? e.oldData.IntOrden : e.newData.IntOrden,
+                //    IdSeguridad: e.oldData.IdSeguridad
+                //});
 
-                    IntEmpresa: txt_hgi_Empresa,
-                    StrProductoPPal: txt_hgi_Producto_Ppal,
-                    StrProductoSecundario: (e.newData.StrProductoSecundario == undefined) ? e.oldData.StrProductoSecundario : e.newData.StrProductoSecundario,
-                    IntTipo: (e.newData.IntTipo == undefined) ? e.oldData.IntTipo : e.newData.IntTipo,
-                    StrUnidad: (e.newData.StrUnidad == undefined) ? e.oldData.StrUnidad : e.newData.StrUnidad,
-                    StrBodega: (e.newData.StrBodega == undefined) ? e.oldData.StrBodega : e.newData.StrBodega,
-                    IntCantidad: (e.newData.IntCantidad == undefined) ? e.oldData.IntCantidad : e.newData.IntCantidad,
-                    StrDetalle: (e.newData.StrDetalle == undefined) ? e.oldData.StrDetalle : e.newData.StrDetalle,
-                    IntId: (e.newData.IntId == undefined) ? e.oldData.IntId : e.newData.IntId,
-                    IntOrden: (e.newData.IntOrden == undefined) ? e.oldData.IntOrden : e.newData.IntOrden,
-                    IdSeguridad: e.oldData.IdSeguridad
-                });
+                //SrvEnsamble.Editar(ObjEnsamble).then(function (data) {
+                //    var EnsambleActualizado = [{
+                //        IntEmpresa: txt_hgi_Empresa,
+                //        StrProductoPPal: txt_hgi_Producto_Ppal,
+                //        StrProductoSecundario: data.StrProductoSecundario,
+                //        IntTipo: data.IntTipo,
+                //        StrUnidad: data.StrUnidad,
+                //        StrBodega: data.StrBodega,
+                //        IntCantidad: data.IntCantidad,
+                //        StrDetalle: data.StrDetalle,
+                //        IntId: data.IntId,
+                //        IntOrden: data.IntOrden,
+                //        IdSeguridad: data.IdSeguridad
+                //    }]
 
-                SrvEnsamble.Editar(ObjEnsamble).then(function (data) {
-                    var EnsambleActualizado = [{
-                        IntEmpresa: txt_hgi_Empresa,
-                        StrProductoPPal: txt_hgi_Producto_Ppal,
-                        StrProductoSecundario: data.StrProductoSecundario,
-                        IntTipo: data.IntTipo,
-                        StrUnidad: data.StrUnidad,
-                        StrBodega: data.StrBodega,
-                        IntCantidad: data.IntCantidad,
-                        StrDetalle: data.StrDetalle,
-                        IntId: data.IntId,
-                        IntOrden: data.IntOrden,
-                        IdSeguridad: data.IdSeguridad
-                    }]
-
-                    Maestro_Ensamble_Obtener(txt_hgi_Producto_Ppal)
-                    FocoRegistro(data.Datos.IdSeguridad);
-                    LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
-                }).catch(Maestro_Ensamble_Obtener(txt_hgi_Producto_Ppal));
+                //    Maestro_Ensamble_Obtener(txt_hgi_Producto_Ppal)
+                //    FocoRegistro(data.Datos.IdSeguridad);
+                //    LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                //}).catch(Maestro_Ensamble_Obtener(txt_hgi_Producto_Ppal));
             },
 
             //Eliminar
