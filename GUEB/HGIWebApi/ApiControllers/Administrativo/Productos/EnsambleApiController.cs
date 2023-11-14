@@ -18,7 +18,7 @@ using System.Net.Http;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
-
+using System.Net.Http.Formatting;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -116,6 +116,43 @@ namespace HGIWebApi.ApiControllers
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage ActualizarNew(FormDataCollection form)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Guid key = Guid.Parse(form.Get("key"));
+                var values = form.Get("values");
+
+                Ctrl_ProductosEnsamble _ctrl = new Ctrl_ProductosEnsamble(auth);
+
+                var registro = _ctrl.Consultar(key);
+
+                JsonConvert.PopulateObject(values, registro);
+
+                TblEnsamble tabla = _ctrl.Actualizar(registro);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
             }
             catch (ExcepcionHgi e)
             {

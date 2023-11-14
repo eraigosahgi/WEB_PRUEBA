@@ -36,6 +36,8 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
             txt_hgi_Producto_Ppal = e.value;
             var index = $("#Filtro_Ensamble_ProdPpal").dxLookup("instance").option().tabIndex;
 
+            $rootScope.consultarEnsamble(txt_hgi_Producto_Ppal);
+
             if (txt_hgi_Producto_Ppal == undefined || txt_hgi_Producto_Ppal == '') {
                 // Enfocar Local
                 envia_foco_al_siguiente_campo(0);
@@ -66,31 +68,47 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                 $("#gridEnsamble").dxDataGrid("instance").refresh();
             },
         });
-        SrvEnsamble.ObtenerXProducto(Producto, txt_hgi_Empresa).then(function (response) {
-            $rootScope.consultarEnsamble(response);
-        });
+        //SrvEnsamble.ObtenerXProducto(Producto, txt_hgi_Empresa).then(function (response) {
+        //    $rootScope.consultarEnsamble(response);
+        //});
     }
+
+
 
     $scope.CodigoEnsamble;
     //Consultar Ensamble
-    $rootScope.consultarEnsamble = function (data) {
+    $rootScope.consultarEnsamble = function (parametro_filtro) {
 
-        Agregar = data.Ingresar;
-        Editar = data.Editar;
-        Eliminar = data.Eliminar;
+        Agregar = true;//data.Ingresar;
+        Editar = true;//data.Editar;
+        Eliminar = true;// data.Eliminar;
 
-        data = data.Datos;
-        Ensamble = data;
-        $rootScope.cargarEnsamble(Ensamble);
+        //data = data.Datos;
+        //Ensamble = data;
+        //$rootScope.cargarEnsamble(Ensamble);
 
         //
 
         $("#gridEnsamble").dxDataGrid({
-            dataSource: {
-                store: AlmacenEnsamble,
-                reshapeOnPush: true,
-                pushAggregationTimeout: 100,
-            },
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Ensamble/ConsultarNew',
+                updateUrl: sessionStorage.getItem("RutaServicios") + 'Api/Ensamble/ActualizarNew',
+                onBeforeSend: function (method, ajaxOptions) {
+
+                    ajaxOptions.data.filter = "['StrProductoPPal','" + parametro_filtro + "']"
+
+
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            //dataSource: {
+            //    store: AlmacenEnsamble,
+            //    reshapeOnPush: true,
+            //    pushAggregationTimeout: 100,
+            //},
             onFocusedCellChanging(e) {
                 //  console.log('onFocusedCellChanging ', e);
                 // e.isHighlighted = true;
@@ -119,7 +137,7 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                 //        llego_al_ultimo = false;
                 //    }
                 //}
-                 if (e.event.key == "Enter") {
+                if (e.event.key == "Enter") {
                     if (llego_al_ultimo) {
                         console.log(llego_al_ultimo);
                         $("#gridEnsamble").dxDataGrid("instance").saveEditData();
@@ -323,11 +341,11 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                 })
             },
             columns: [
-				{
-				    caption: 'IntEmpresa',
-				    dataField: 'IntEmpresa',
-				    visible: false
-				},
+                {
+                    caption: 'IntEmpresa',
+                    dataField: 'IntEmpresa',
+                    visible: false
+                },
                 {
                     caption: 'StrProductoPPal',
                     dataField: 'StrProductoPPal',
@@ -385,6 +403,10 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
             ]
         });
     }
+
+    //carga la grid vacia y bloqueada para mostrar al usuario los datos del grid
+    $rootScope.consultarEnsamble("");
+
 
     //Eliminar Ensamble
     $rootScope.EliminarRegistro = function (Ensamble) {
