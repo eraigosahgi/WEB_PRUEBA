@@ -6,8 +6,8 @@
 var empresa_identificacion = "", usuario_codigo = "", usuario_clave = "";
 app_registro.controller("ControllerAutenticacion", function ($scope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvRestablecerClave, SrvUsuarios) {
 
-  
-       
+
+
     function RegistrarIngreso(empresa_identificacion, usuario_codigo) {
         return new Promise(function (resolve, reject) {
             $.ajax({
@@ -21,7 +21,7 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
             resolve("");
         });
     }
-   
+
 
     //Validacion ERP o happgi
     //#ff5100 -> Happgi
@@ -172,8 +172,9 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
                                     } else {
                                         if (response.JwtToken != null && response.JwtToken != "") {
                                             SessionStorageToken(response);
-                                            RegistrarIngreso(empresa_identificacion, usuario_codigo);
-
+                                            if (happgi) {
+                                                RegistrarIngreso(empresa_identificacion, usuario_codigo);
+                                            }
                                             window.location.assign("../../Masters/Master.html");
 
                                         } else

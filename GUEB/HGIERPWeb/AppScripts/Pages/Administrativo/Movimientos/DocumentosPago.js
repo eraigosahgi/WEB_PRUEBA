@@ -289,14 +289,14 @@ app.controller('DocumentosPagoConsultaController', function DocumentosPagoConsul
                 headerFilter: {
                     visible: Agregar
                 },
-                paging: {
-                    pageSize: 10
-                },
-                pager: {
-                    showPageSizeSelector: true,
-                    allowedPageSizes: [10, 15, 20],
-                    showInfo: true
-                },
+                //paging: {
+                //    pageSize: 10
+                //},
+                //pager: {
+                //    showPageSizeSelector: true,
+                //    allowedPageSizes: [10, 15, 20],
+                //    showInfo: true
+                //},
                 columnChooser: {
                     enabled: true,
                     mode: "select",
@@ -815,9 +815,9 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
             store: DocumentosPago_Storage,
             reshapeOnPush: true
         },
-        paging: {
-            enabled: false
-        },
+        //paging: {
+        //    enabled: false
+        //},
         onCellPrepared: function (options) {
             var fieldData = options.value,
 				fieldHtml = "";
@@ -1251,6 +1251,7 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 
         consecutivoPago = 0;
         $("#gridDocumentos_DetallePago").dxDataGrid({
+            paging: { enabled: false },
             dataSource: {
                 store: AlmacenDocumentosPagos,
                 reshapeOnPush: true

@@ -96,8 +96,8 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                 updateUrl: sessionStorage.getItem("RutaServicios") + 'Api/Ensamble/ActualizarNew',
                 onBeforeSend: function (method, ajaxOptions) {
 
-                    ajaxOptions.data.filter = "['StrProductoPPal','" + parametro_filtro + "']"
-
+                    //ajaxOptions.data.filter = "[{'StrProductoPPal','=','" + parametro_filtro + "'},'and',{'IntEmpresa','=',1}]"
+                    //ajaxOptions.data.filter = JSON.parse("[['StrProductoPPal','=','" + parametro_filtro + "'],'and',['IntEmpresa','=','3']]");
 
                     ajaxOptions.headers = {
                         'Authorization': 'Bearer ' + sessionStorage.getItem('Token')

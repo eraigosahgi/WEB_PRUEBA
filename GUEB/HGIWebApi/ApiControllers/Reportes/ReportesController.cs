@@ -62,7 +62,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 				ModeloAutenticacion auth = ObtenerModeloReportes();// ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				reportes.IdSeguridad = Guid.NewGuid();
-				reportes.Activado = 1;
+				//reportes.Activado = 1;
 
 				Ctrl_Reportes _reporte = new Ctrl_Reportes(auth);
 
@@ -210,7 +210,8 @@ namespace HGIWebApi.ApiControllers.Reportes
 		}
 
 
-		[JwtAuthentication]
+        //Este metodo es el que llama cualquier usuario desde su servicio, y este llama a ConsultarListaReportes, que es el centralizado que es anonimo
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Reportes/ConsultarReportes")]
 		public HttpResponseMessage ConsultarReportes()

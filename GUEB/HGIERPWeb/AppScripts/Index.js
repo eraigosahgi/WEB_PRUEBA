@@ -41,7 +41,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
         document.getElementById('divImgLoading').src = '../../assets/img/Loading.gif';
 
-        
+
         document.getElementById('cuerpoimgCliente').style.display = 'none';
 
     } else {
@@ -758,7 +758,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "Suscripcion":
                 PageInfo = { templateUrl: "../Pages/Suscripcion/Planes.html", tituloPagina: "Mis servicios", rutaPagina: "Mis servicios" };
                 break;
-            
+
                 /**
                 * POS
                 */
@@ -766,9 +766,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "MovimientosDeCaja":
                 PageInfo = { templateUrl: "../Pages/Pos/Movimiento/Movimientos/MovimientosCajaConsulta.html", tituloPagina: "Movimientos de caja", rutaPagina: "Movimientos de caja" };
                 break;
-            //case "PuntoDeVenta":
-            //    PageInfo = { templateUrl: "../Pages/Suscripcion/Planes.html", tituloPagina: "Mis servicios", rutaPagina: "Mis servicios" };
-            //    break;
+                //case "PuntoDeVenta":
+                //    PageInfo = { templateUrl: "../Pages/Suscripcion/Planes.html", tituloPagina: "Mis servicios", rutaPagina: "Mis servicios" };
+                //    break;
 
                 //Crm
             case "VisorGerencial":
@@ -1120,8 +1120,11 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
         }
 
         CargarAlertaNofificacion();
-
-        CargarAlertaPlan();
+        if (happgi) {
+            CargarAlertaPlan();
+        } else {
+            $('#LinkSpanAlertaPlan').hide();
+        }
     };
 
     function CargarAlertaPlan() {
@@ -2312,23 +2315,23 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 //VALIDACIÓN USUARIOS NUEVOS
                 var usuarios_contratados = $('#cantUsuariosPlan').dxNumberBox("instance").option().value;
 
-				var cantidad_usuarios_excedente = datos_plan_actual.UsuariosContratados - datos_plan_actual.PlanActual.usuariosPlan.numUsuarios;
-				var valor_excedente_usuario = ((plan_seleccionado.usuariosPlan.valorUsuarioAdd - datos_plan_actual.PlanActual.usuariosPlan.valorUsuarioAdd) * cantidad_usuarios_excedente) * meses_pendientes;
-				valor_plan_pago += valor_excedente_usuario;
+                var cantidad_usuarios_excedente = datos_plan_actual.UsuariosContratados - datos_plan_actual.PlanActual.usuariosPlan.numUsuarios;
+                var valor_excedente_usuario = ((plan_seleccionado.usuariosPlan.valorUsuarioAdd - datos_plan_actual.PlanActual.usuariosPlan.valorUsuarioAdd) * cantidad_usuarios_excedente) * meses_pendientes;
+                valor_plan_pago += valor_excedente_usuario;
 
-				var valor_usuarios = 0;
+                var valor_usuarios = 0;
 
                 if (usuarios_contratados > datos_plan_actual.UsuariosContratados) {
 
                     var usuarios_comprados = usuarios_contratados - datos_plan_actual.UsuariosContratados;
 
                     if (usuarios_contratados > plan_seleccionado.usuariosPlan.numUsuarios) {
-						valor_usuarios = (usuarios_comprados * plan_seleccionado.usuariosPlan.valorUsuarioAdd) * meses_pendientes
+                        valor_usuarios = (usuarios_comprados * plan_seleccionado.usuariosPlan.valorUsuarioAdd) * meses_pendientes
                         valor_plan_pago += valor_usuarios;
                     }
                 }
 
-				$('#LblUsuariosTotal').text("$ " + FormatoHgi.monto(valor_usuarios + valor_excedente_usuario));
+                $('#LblUsuariosTotal').text("$ " + FormatoHgi.monto(valor_usuarios + valor_excedente_usuario));
 
                 //VALIDACIÓN MODULOS NUEVOS
                 var modulos_contratados = $('#modulosPlan').dxList("instance").option().selectedItems;
@@ -2346,16 +2349,16 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                         var valor_modulo = modulos_contratados[i].valorModuloAdd * meses_pendientes;
                         valor_plan_pago += valor_modulo;
                         $('#LblModuloTotal' + modulos_contratados[i].AplicacionCodigo).text("$ " + FormatoHgi.monto(valor_modulo));
-					} else {
-						//realiza el calculo de la diferencia de valores según el plan
-						for (var o = 1; o < datos_plan_actual.PlanActual.modulosPlan.detallesModulo.length; o++) {
-							if (modulos_contratados[i].AplicacionCodigo == datos_plan_actual.PlanActual.modulosPlan.detallesModulo[o].AplicacionCodigo) {
-								var valor_excedente_modulo = (modulos_contratados[i].valorModuloAdd - datos_plan_actual.PlanActual.modulosPlan.detallesModulo[o].valorModuloAdd) * meses_pendientes;
-								$('#LblModuloTotal' + modulos_contratados[i].AplicacionCodigo).text("$ " + FormatoHgi.monto(valor_excedente_modulo));
-								valor_plan_pago += valor_excedente_modulo;
-								break;
-							}
-						}
+                    } else {
+                        //realiza el calculo de la diferencia de valores según el plan
+                        for (var o = 1; o < datos_plan_actual.PlanActual.modulosPlan.detallesModulo.length; o++) {
+                            if (modulos_contratados[i].AplicacionCodigo == datos_plan_actual.PlanActual.modulosPlan.detallesModulo[o].AplicacionCodigo) {
+                                var valor_excedente_modulo = (modulos_contratados[i].valorModuloAdd - datos_plan_actual.PlanActual.modulosPlan.detallesModulo[o].valorModuloAdd) * meses_pendientes;
+                                $('#LblModuloTotal' + modulos_contratados[i].AplicacionCodigo).text("$ " + FormatoHgi.monto(valor_excedente_modulo));
+                                valor_plan_pago += valor_excedente_modulo;
+                                break;
+                            }
+                        }
                     }
                 }
 
@@ -2734,8 +2737,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
         resultadoTotalPlan = resultadoTotalPlan + (cantidadUsuarios * datos_plan_seleccionado.usuariosPlan.valorUsuarioAdd);
         return resultadoTotalPlan * meses_plan;
     }
-
-    $scope.ObtenerMisServicios(false);
+    ///En el caso de que sea happgi, es que si debe ir a consultar los planes
+    if (happgi) {
+        $scope.ObtenerMisServicios(false);
+    }
     //Inicializamos una de las rutas de la documentacion, para que muestre mas rapidamente
 
     function valormodulo(modulos_plan, modulo_contratado) {
