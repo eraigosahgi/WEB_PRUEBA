@@ -237,5 +237,29 @@ namespace HGIDataMigraciones
 
 			return sql;
 		}
+
+
+		/// <summary>
+		/// Script versión 2023.3
+		/// Código Versión: 20233100
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20234103()
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2023.4 Rev3 ****************************************/
+
+				/********** CASO 740274 Nuevo Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntTipoCalculo' AND TABLE_NAME = 'TblReportesCampos')
+				BEGIN
+					ALTER TABLE TblReportesCampos
+					ADD IntTipoCalculo int NOT NULL default(0);
+				END
+				";
+
+			return sql;
+		}
 	}
 }

@@ -19,5 +19,6 @@ namespace HGIData.Modelo
         public string StrTipo { get; set; }
         public bool IntTotaliza { get; set; }
         public int IntOrden { get; set; }
+        public int IntTipoCalculo { get; set; }
     }
 }

@@ -6744,6 +6744,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrTipo" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="IntTotaliza" Type="bit" Nullable="false" />
           <Property Name="IntOrden" Type="int" Nullable="false" />
+          <Property Name="IntTipoCalculo" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="TblResponsabilidadesDIAN">
           <Key>
@@ -9054,7 +9055,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrLote" Type="int" Nullable="false" />
           <Property Name="StrTalla" Type="int" Nullable="false" />
           <Property Name="StrColor" Type="int" Nullable="false" />
-          <Property Name="StrSerie" Type="int" Nullable="false" />
+          <Property Name="StrSerie" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="IntDocumentoRef" Type="int" Nullable="false" />
           <Property Name="StrVinculado" Type="int" Nullable="false" />
           <Property Name="IntValor" Type="numeric" Precision="17" Scale="5" />
@@ -23766,6 +23767,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrTipo" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="IntTotaliza" Type="Boolean" Nullable="false" />
           <Property Name="IntOrden" Type="Int32" Nullable="false" />
+          <Property Name="IntTipoCalculo" Type="Int32" Nullable="false" />
         </EntityType>
         <EntityType Name="TblResponsabilidadesDIAN">
           <Key>
@@ -37068,6 +37070,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblReportesCampos">
             <EntityTypeMapping TypeName="Modelo.TblReportesCampos">
               <MappingFragment StoreEntitySet="TblReportesCampos">
+                <ScalarProperty Name="IntTipoCalculo" ColumnName="IntTipoCalculo" />
                 <ScalarProperty Name="IntOrden" ColumnName="IntOrden" />
                 <ScalarProperty Name="IntTotaliza" ColumnName="IntTotaliza" />
                 <ScalarProperty Name="StrTipo" ColumnName="StrTipo" />
