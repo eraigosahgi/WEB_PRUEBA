@@ -233,7 +233,7 @@ namespace HGIDataMigraciones
 				string sql = Version20234100.GetScript_20234103();
 				if (!string.IsNullOrEmpty(sql))
 				{
-					EjcutarMigracion(empresa_identificacion, string.Empty, "20234103", conexion_sql, Version);
+					EjcutarMigracion(empresa_identificacion, sql, "20234103", conexion_sql, Version);
 					GestionVistas.QryAcumulados(auth);
 				}				
 			}
