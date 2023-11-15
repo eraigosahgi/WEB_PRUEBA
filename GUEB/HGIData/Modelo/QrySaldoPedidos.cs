@@ -30,7 +30,7 @@ namespace HGIData.Modelo
         public int StrLote { get; set; }
         public int StrTalla { get; set; }
         public int StrColor { get; set; }
-        public int StrSerie { get; set; }
+        public string StrSerie { get; set; }
         public int IntDocumentoRef { get; set; }
         public int StrVinculado { get; set; }
         public Nullable<decimal> IntValor { get; set; }
