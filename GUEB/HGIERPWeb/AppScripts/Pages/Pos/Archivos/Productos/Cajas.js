@@ -156,7 +156,7 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
 				{
 				    caption: 'Código',
 				    dataField: 'StrIdCaja',
-                    dataType: 'string'
+				    dataType: 'string'
 				},
                 {
                     caption: 'Descripción',
@@ -166,19 +166,19 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
                 {
                     caption: 'Activa',
                     dataField: 'IntActiva',
-                    dataType: 'number',
+                    dataType: 'boolean',
                     visible: false
                 },
                 {
                     caption: 'Estado',
                     dataField: 'IntEstado',
-                    dataType: 'number',
+                    dataType: 'boolean',
                     visible: false
                 },
                 {
                     caption: 'ActivaTope',
                     dataField: 'IntActivaTope',
-                    dataType: 'number',
+                    dataType: 'boolean',
                     visible: false
                 },
                 {
@@ -244,7 +244,7 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
                 {
                     caption: 'Estado2',
                     dataField: 'IntEstado2',
-                    dataType: 'number',
+                    dataType: 'boolean',
                     visible: false
                 },
                 {
@@ -317,26 +317,26 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
 app.controller('GestionCajasController', function GestionCajasController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvCajas) {
 
     var Datos_Cajas_StrIdCaja,
-Datos_Cajas_StrDescripcion,
-Datos_Cajas_IntActiva,
-Datos_Cajas_IntEstado,
-Datos_Cajas_IntActivaTope,
-Datos_Cajas_IntValorTope,
-Datos_Cajas_IntBase,
-Datos_Cajas_IntVentas,
-Datos_Cajas_IntRecaudos,
-Datos_Cajas_IntRetiros,
-Datos_Cajas_IntSaldo,
-Datos_Cajas_DatFechaA,
-Datos_Cajas_StrIdUsuarioA,
-Datos_Cajas_DatFechaC,
-Datos_Cajas_StrIdUsuarioC,
-Datos_Cajas_IntEstado2,
-Datos_Cajas_StrIdUsuarioO,
-Datos_Cajas_Intturno,
-Datos_Cajas_DatFechaO,
-Datos_Cajas_IntPermiteCierreSaldo,
-Datos_Cajas_IntTopeRetiro,
+        Datos_Cajas_StrDescripcion,
+        Datos_Cajas_IntActiva,
+        Datos_Cajas_IntEstado,
+        Datos_Cajas_IntActivaTope,
+        Datos_Cajas_IntValorTope,
+        Datos_Cajas_IntBase,
+        Datos_Cajas_IntVentas,
+        Datos_Cajas_IntRecaudos,
+        Datos_Cajas_IntRetiros,
+        Datos_Cajas_IntSaldo,
+        Datos_Cajas_DatFechaA,
+        Datos_Cajas_StrIdUsuarioA,
+        Datos_Cajas_DatFechaC,
+        Datos_Cajas_StrIdUsuarioC,
+        Datos_Cajas_IntEstado2,
+        Datos_Cajas_StrIdUsuarioO,
+        Datos_Cajas_Intturno,
+        Datos_Cajas_DatFechaO,
+        Datos_Cajas_IntPermiteCierreSaldo,
+        Datos_Cajas_IntTopeRetiro,
 
 
 		Proceso = "Nuevo";
@@ -426,12 +426,6 @@ Datos_Cajas_IntTopeRetiro,
                 });
             }
         },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'StrDescripcion', data.component._changedValue, 'Cajas');
-            }
-        }
     }).dxValidator({
         validationGroup: ValidarGestionCajas,
         validationRules: [
@@ -487,12 +481,6 @@ Datos_Cajas_IntTopeRetiro,
                 });
             }
         },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'IntTopeRetiro', data.component._changedValue, 'Cajas');
-            }
-        }
     }).dxValidator({
         validationGroup: ValidarGestionCajas,
         validationRules: [
@@ -537,12 +525,6 @@ Datos_Cajas_IntTopeRetiro,
                 });
             }
         },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'IntValorTope', data.component._changedValue, 'Cajas');
-            }
-        }
     }).dxValidator({
         validationGroup: ValidarGestionCajas,
         validationRules: [
@@ -568,7 +550,7 @@ Datos_Cajas_IntTopeRetiro,
             // Obtener valor campo
             Datos_Cajas_IntPermiteCierreSaldo = data.value;
         },
-     });
+    });
 
     $('#txtCajas_IntEstado').dxSwitch({
         width: 80,
@@ -641,21 +623,13 @@ Datos_Cajas_IntTopeRetiro,
     function GuardarCajas() {
         //Nuevo
         if (Proceso == "Nuevo") {
-            if (Datos_Cajas_IntBase == null || Datos_Cajas_IntBase == undefined) {
-                Datos_Cajas_IntBase = 0;
+
+            if (Datos_Cajas_IntPermiteCierreSaldo == true){
+                Datos_Cajas_IntPermiteCierreSaldo = 1;
+            } else {
+                Datos_Cajas_IntPermiteCierreSaldo = 0;
             }
-            if (Datos_Cajas_IntVentas == null || Datos_Cajas_IntVentas == undefined) {
-                Datos_Cajas_IntVentas = 0;
-            }
-            if (Datos_Cajas_IntRecaudos == null || Datos_Cajas_IntRecaudos == undefined) {
-                Datos_Cajas_IntRecaudos = 0;
-            }
-            if (Datos_Cajas_IntRetiros == null || Datos_Cajas_IntRetiros == undefined) {
-                Datos_Cajas_IntRetiros = 0;
-            }
-            if (Datos_Cajas_IntSaldo == null || Datos_Cajas_IntSaldo == undefined) {
-                Datos_Cajas_IntSaldo = 0;
-            }
+
             var ObjCajas = ({
                 StrIdCaja: Datos_Cajas_StrIdCaja,
                 StrDescripcion: Datos_Cajas_StrDescripcion,
@@ -725,6 +699,12 @@ Datos_Cajas_IntTopeRetiro,
 
         //Editar
         if (Proceso == "Editar") {
+
+            if (Datos_Cajas_IntPermiteCierreSaldo == true) {
+                Datos_Cajas_IntPermiteCierreSaldo = 1;
+            } else {
+                Datos_Cajas_IntPermiteCierreSaldo = 0;
+            }
 
             var ObjCajas = ({
                 StrIdCaja: Datos_Cajas_StrIdCaja,
