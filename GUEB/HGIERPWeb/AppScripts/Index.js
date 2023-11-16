@@ -766,9 +766,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "MovimientosDeCaja":
                 PageInfo = { templateUrl: "../Pages/Pos/Movimiento/Movimientos/MovimientosCajaConsulta.html", tituloPagina: "Movimientos de caja", rutaPagina: "Movimientos de caja" };
                 break;
-                //case "PuntoDeVenta":
-                //    PageInfo = { templateUrl: "../Pages/Suscripcion/Planes.html", tituloPagina: "Mis servicios", rutaPagina: "Mis servicios" };
-                //    break;
+            case "PuntoDeVenta":
+                PageInfo = { templateUrl: "../Pages/Pos/Movimiento/Movimientos/PuntoDeVenta.html", tituloPagina: "Punto de venta", rutaPagina: "Punto de venta" };
+                break;
 
                 //Crm
             case "VisorGerencial":

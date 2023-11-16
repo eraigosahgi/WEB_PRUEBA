@@ -1,0 +1,630 @@
+﻿<!--//Se deben mover estas clases al dx global una vez se terminen de validar las clases que se necesitan-->
+<style>
+    .dx-state-disabled.dx-widget, .dx-state-disabled .dx-widget {
+        opacity: 0.8;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        zoom: 1;
+        cursor: default;
+    }
+    .dx-field-label {
+        width: 30% !important;
+    }
+    .dx-field-value:not(.dx-switch):not(.dx-checkbox):not(.dx-button), .dx-field-value-static {
+        width: 70% !important;
+    }
+
+    /*.row {
+        flex-wrap: nowrap;
+    }*/
+
+    /* Anexos */
+    .dx-drawer-panel-content.dx-drawer-panel-content-initial,
+    .dx-widget.dx-filemanager-breadcrumbs {
+        display: none !important;
+    }
+    .dx-dialog-message {
+        font-size: 14px;
+    }
+    .dx-fileuploader-input-wrapper::before {
+        margin-top: -4px;
+    }
+    #formAnexosId .dx-datagrid-edit-form-item .dx-item label[for$="StrArchivo"],
+    #formAnexosId .dx-datagrid-edit-form-item .dx-item label[for$="StrNombreArchivo"],
+    #formAnexosId .dx-datagrid-edit-form-item #StrNombreArchivo,
+    #formAnexosId .dx-datagrid-edit-form-item .dx-item label[for$="StrTipoArchivo"],
+    #formAnexosId .dx-datagrid-edit-form-item #StrTipoArchivo{
+        display: none;
+    }
+    #formAnexosId .dx-datagrid-edit-form-item .dx-fileuploader-wrapper {
+        padding-left: 0;
+    }
+    #formAnexosId .dx-datagrid-edit-form-item .dx-fileuploader-input-wrapper {
+        border-left: 0;
+    }
+    #formAnexosId div#StrArchivo {
+        margin-top: 9px;
+    }
+
+    /* Encabezado documento */
+    form#frmDocumento .encabezado .menu .tab-pane .col-md-12{
+        display: flex;
+        flex-wrap: wrap;
+        align-content: space-between;
+    }
+    #Documento_Tercero, #Documento_Bodega, #Documento_Pedido, #txtDocumento_Fecha, #Documento_Vendedor,
+    #Documento_Bodega_D, #txtDocumento_Referencia, #txtDocumento_Fecha_Vence, #Documento_CboDocumentoClase,
+    #Documento_FormasPagoDIAN, #txtDocumento_Plazo, #txtDocumento_Cartera, #Documento_transaccion_ref, #txtDocumento_Descuento,
+    #Documento_Sucursal, #Documento_Ccosto, #Documento_NotasDIAN, #Documento_SubCcosto, #txtDocumento_Referencia1, #Documento_Moneda,
+    #Documento_Cpto_Doc_Adicional, #txtDocumento_Fecha1, #txtDocumento_Fecha2, #txtDocumento_Fecha3, #txtDocumento_Fecha4 {
+        width: 33%;
+        margin: 5px 10px;
+        min-width: 236px;
+        max-width: 300px;
+    }
+    form#frmDocumento .encabezado .dx-editor-outlined.dx-texteditor-with-label.dx-invalid .dx-texteditor-label .dx-label span,
+    form#frmDocumento .encabezado .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span,
+    form#frmDocumento .encabezado .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span {
+        font-size: 12px;
+        margin-top: -2px;
+        top: -2px;
+    }
+
+    /* Grid documentos */
+    td.centrarTextoVerticalmente {
+        vertical-align: middle !important;
+    }
+    #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding{
+        padding: 0;
+    }
+    #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
+    #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
+        border: none;
+        border-radius: 0;
+        background-color: transparent;
+        border-style: none !important;
+        text-align: right !important;
+    }
+    #gridDocumentos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
+    #gridDocumentos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input {
+        color: #fff;
+    }    
+</style>
+
+<div class="card" ng-app="app" ng-controller="PuntoDeVentaController" id="PuntoDeVentaController">
+
+    <form id="frmDocumento">
+        <div>
+            <div data-ng-include="'/Views/Pages/General/F4_Productos.html'"></div>
+        </div>
+        <div class="card-body">
+            <!-- Panel de selección de transacción -->
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="dx-field">
+                        <div class="dx-field-label">Transacciones</div>
+                        <div class="dx-field-value">
+                            <div id="Documento_Transaccion"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-2 offset-1">
+                    <div class="dx-field">
+                        <div class="dx-field-label" style="width: 114px !important;">Último documento</div>
+                        <div class="dx-field-value" style="width: auto !important; float: left;">
+                            <label style="cursor: pointer; margin-top: 5px;" title="Copiar documento" ng-click="AsignarUltimoDocumento()" id="lbl_documento_ultimo_documento"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="dx-field">
+                        <div class="dx-field-label">Documento</div>
+                        <div class="dx-field-value">
+                            <input id="txtDocumento" type="number" class="form-control" style="font-weight: bold;font-size: 14Px;" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--/ Panel de selección de transacción -->
+
+            <hr />
+
+            <!-- Botones superior de gestión -->
+            <div class="row">
+                <!--id="BtnPDF" class='icon-file-pdf' title="ver PDF"-->
+                <!--Panel de botones-->
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="dx-field">
+                                <div class="dx-field-label">Estado DIAN</div>
+                                <div class="dx-field-value">
+                                    <label style="margin-top: 8px;" id="lbl_documento_estado_Dian"></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-9 text-right">
+                            <div style="margin-bottom:-10px; z-index:9999;">
+                                <div id="BtnXML"></div>
+                                <div id="BtnPDF"></div>
+                                <div id="BtnAtrasDocumento"></div>
+                                <div id="BtnNuevoDocumento"></div>
+                                <div id="BtnEliminarDocumento"></div>
+                                <div id="BtnImprimirDocumento"></div>
+                                <!--<div id="BtnImprimirDocumentoLote"></div> Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad -->
+                                <div id="BtnGuardarDocumento"></div>
+                                <div id="BtnDian"></div>
+                                <div id="BtnPago"></div>
+                                <div id="BtnAjuste"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--/ Botones superior de gestión -->
+
+            <!-- Enzabezado documento -->
+            <div class="row encabezado">
+                <div class="col-md-12">
+                    <!-- Panel Encabezado del documento -->
+                    <div class="menu dropdown-content wmin-xl- show">
+                        <ul class="nav nav-tabs">
+                            <li class="nav-item"><a href="!#tabs_documento_content_General" id="tabs_documento_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+                            <li class="nav-item"><a href="!#tabs_documento_content_Ubicacion" id="tabs_documento_Ubicacion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Ubicación</a></li>
+                            <li class="nav-item"><a href="!#tabs_documento_content_Anexos" id="tabs_documento_Anexos" class="nav-link border-right-0" data-toggle="tab" style="display: none;"><i class="icon-list3 mr-2"></i> Anexos</a></li>
+                            <!--<li class="nav-item"><a href="!#Produccion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Producción</a></li>-->
+                        </ul>
+
+                        <div class="tab-content">
+                            <!-- Pestaña General -->
+                            <div class="tab-pane p-0 active" id="tabs_documento_content_General">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div id="Documento_Tercero"></div>
+
+                                        <div id="Documento_Vendedor"></div>
+                                        
+                                        <div id="Documento_Bodega"></div>
+
+                                        <div id="Documento_Bodega_D"></div>
+
+                                        <div id="txtDocumento_Cartera"></div>
+                                        
+                                        <div id="Documento_Pedido"></div>
+
+                                        <div id="Documento_transaccion_ref"></div>
+
+                                        <div id="txtDocumento_Referencia"></div>
+
+                                        <div id="Documento_CboDocumentoClase"></div>
+
+                                        <div id="txtDocumento_Fecha"></div>
+
+                                        <div id="txtDocumento_Fecha_Vence"></div>
+
+                                        <div id="txtDocumento_Plazo"></div>
+
+                                        <div id="txtDocumento_Descuento"></div>
+
+                                        <div id="Documento_FormasPagoDIAN"></div>
+
+                                        <!--<div class="dx-field" style="margin: 4px 9px !important;">
+                                            <div class="dx-field-label">Cartera</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtDocumento_Cartera"></div>
+                                            </div>
+                                        </div>-->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pestaña Ubicación -->
+                            <div class="tab-pane p-0" id="tabs_documento_content_Ubicacion">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div id="Documento_Sucursal"></div>
+
+                                        <div id="Documento_Ccosto"></div>
+
+                                        <div id="Documento_SubCcosto"></div>
+
+                                        <div id="Documento_NotasDIAN"></div>
+
+                                        <div id="txtDocumento_Referencia1"></div>
+
+                                        <div id="Documento_Moneda"></div>
+
+                                        <div id="Documento_Cpto_Doc_Adicional"></div>
+
+                                        <div id="txtDocumento_Fecha1"></div>
+
+                                        <div id="txtDocumento_Fecha2"></div>
+
+                                        <div id="txtDocumento_Fecha3"></div>
+
+                                        <div id="txtDocumento_Fecha4"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pestaña Anexos -->
+                            <div class="tab-pane p-0" id="tabs_documento_content_Anexos">
+                                <div class="dx-viewport demo-container">
+                                    <div id="gridAnexos"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--/ Panel Encabezado del documento -->
+                </div>
+            </div>
+            <!--/ Enzabezado documento -->
+
+            <hr />
+
+            <!-- Grid documentos -->
+            <div class="row">
+                <div class="col-md-12">                    
+                    <div id="panel_Documento_Detalle"></div>
+                    <div id="gridDocumentos" class="gridDocumentos"></div>                  
+                </div>
+            </div>
+            <!--/ Grid documentos -->
+
+            <hr />
+
+            <!-- Lista de precio -->
+            <div class="row">
+                <div class="col-md-12">
+                    <div id="lista_precio"></div>
+                </div>
+            </div>
+            <!--/ Lista de precio -->
+
+            <!-- Panel de Totales -->
+            <div class="row">
+                <div class="col-md-12">                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="dx-field">
+                                <div>
+                                    <label id="lbldocumento_existencia" style="display:none">Existencia</label>
+
+                                    <div id="txtDocumento_Observaciones"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4" style="margin-bottom: -35px;">
+                            <div>
+                                <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
+                                <div>
+                                    <div id="txtDocumento_Totales_Manuales"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="dx-field">
+                                    <div class="dx-field-label">Rte Fte</div>
+                                    <div class="dx-field-value">
+                                        <div id="txtDocumento_RteFte"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="dx-field">
+                                    <div class="dx-field-label">Ret Iva</div>
+                                    <div class="dx-field-value">
+                                        <div id="txtDocumento_RetIva"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="dx-field">
+                                    <div class="dx-field-label">Aut. Rete F.</div>
+                                    <div class="dx-field-value">
+                                        <div id="txtDocumento_AutReteF"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="dx-field">
+                                    <div class="dx-field-label">Ret Ica</div>
+                                    <div class="dx-field-value">
+                                        <div id="txtDocumento_RetIca"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--<div>
+                                <div class="dx-field">
+                                    <div class="dx-field-label"></div>
+                                    <div class="dx-field-value">
+
+                                    </div>
+                                </div>
+                            </div>-->
+                            <div>
+                                <div class="dx-field">
+                                    <div class="dx-field-label">Neto</div>
+                                    <div class="dx-field-value">
+                                        <div id="txtDocumento_Neto"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 ">
+                            <div>
+                                <div class="dx-field">
+                                    <div class="dx-field-label">Valor</div>
+                                    <div class="dx-field-value">
+                                        <div id="txtDocumento_Valor"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="dx-field">
+                                    <div class="dx-field-label">Descuento</div>
+                                    <div class="dx-field-value">
+                                        <div id="txt_documento_totales_Descuento"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="dx-field">
+                                    <div class="dx-field-label">Sub Total</div>
+                                    <div class="dx-field-value">
+                                        <div id="txtDocumento_SubTotal"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="dx-field">
+                                    <div class="dx-field-label">Iva</div>
+                                    <div class="dx-field-value">
+                                        <div id="txtDocumento_Iva"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="dx-field">
+                                    <div class="dx-field-label">Imp Con</div>
+                                    <div class="dx-field-value">
+                                        <div id="txtDocumento_ImpCon"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="dx-field">
+                                    <div class="dx-field-label">Total</div>
+                                    <div class="dx-field-value">
+                                        <div id="txtDocumento_Total"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                    
+                </div>
+            </div>
+            <!--/ Panel de Totales -->
+        </div>
+    </form>
+
+    <div id="modal_Documento_validacion" class="modal fade" style="display: none;">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div id="EncabezadoModal" class="modal-header">
+                    <h5 style="margin-bottom: 10px;">Observaciones del Documento</h5>
+                    <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_validacion');">×</button>
+
+                </div>
+
+                <div>
+                    <hr />
+                    <div class="card-body">
+                        <div id="summary_documento"></div>
+                        <hr />
+                        <div id="summary_documento_detalle"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal_Documento_Pedidos" class="modal fade" style="display: none;">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div id="EncabezadoModal" class="modal-header">
+                    <h5 style="margin-bottom: 10px;">CARGAR PEDIDO</h5>
+                    <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_Pedidos');">x</button>
+                </div>
+
+                <div>
+                    <hr />
+                    <div class="card-body">
+                        <div class="dx-field">
+                            <div class="dx-field-label">Transacción</div>
+                            <div class="dx-field-value">
+                                <div id="Documento_Transaccion_Pedido"></div>
+                            </div>
+                        </div>
+
+                        <div class="dx-field">
+                            <div class="dx-field-label">Documento inicial</div>
+                            <div class="dx-field-value">
+                                <div id="Documento_Inicial_Pedido"></div>
+                            </div>
+                        </div>
+
+                        <div id="summary_documento_pedido"></div>
+
+                        <div class="col-md-12 text-right">
+                            <div style="margin: 10px -10px; z-index:9999;">
+                                <div id="Btn_Documento_Pedido_Aceptar"></div>
+                                <div id="Btn_Documento_Pedido_Cancelar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal_Documento_Pagos" class="modal fade" style="display: none;">
+
+        <div class="modal-dialog">
+            <div class="modal-content" style="min-width:800px">
+                <div id="EncabezadoModal" class="modal-header">
+                    <h5 style="margin-bottom: 10px;">PAGO DOCUMENTO</h5>
+                    <!--<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_Pagos');">x</button>-->
+
+                </div>
+
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-1" style="margin-top: 10px; FONT-SIZE: medium;">
+                            <label>TOTAL</label>
+                        </div>
+                        <div class="col-md-4">
+                            <div id="txtdocumento_banco_pago_Total_doc" style="font-size: medium;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <hr style="margin-top: -10px;" />
+                    <div class="card-body" style="margin-top: -50px;">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="card-body">
+                                    <center><p style="font-size: large;">Detalle de Pagos</p></center>
+                                    <div id="gridMovimiento_Pagos" style="max-height:350px"></div>
+                                    <div class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important">
+                                        <!--<div id="CambioPos" class="col-md-12 text-right" style="margin-top: 20px;margin-left: -10px !important"></div>-->
+                                        <!--<label id="TotalBanco" class="text-semibold text-right" style="font-size: medium;"></label>-->
+                                        <div class="card-body" style="margin-top: -30px;">
+                                            <div class="row">
+                                                <div class="col-md-2 offset-5" style="margin-top: 10px; FONT-SIZE: medium;">
+                                                    <label>PAGO</label>
+                                                </div>
+                                                <div class="col-md-4" style="text-align:right;">
+                                                    <div id="TotalBanco" style="font-size: medium;"></div>
+                                                </div>
+                                                <div class="col-md-2 offset-5" style="margin-top: 10px; FONT-SIZE: medium;">
+                                                    <label>CAMBIO</label>
+                                                </div>
+                                                <div class="col-md-4" style="text-align:right;">
+                                                    <div id="CambioPos" style="font-size: medium;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 text-right">
+                                        <div style="margin-bottom:-10px; z-index:9999 ">
+                                            <div id="Btn_Documento_Pos_Aceptar"></div>
+                                            <div id="Btn_Documento_Pos_Cancelar"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal_Documento_Carga" class="modal fade" style="display: none;">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div id="EncabezadoModal" class="modal-header">
+                    <h5 style="margin-bottom: 10px;">CARGAR DOCUMENTO</h5>
+                    <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_Carga');">x</button>
+
+                </div>
+
+                <div>
+                    <hr />
+                    <div class="card-body">
+                        <div class="dx-field">
+                            <div class="dx-field-label">Transacción</div>
+                            <div class="dx-field-value">
+                                <div id="Documento_Transaccion_Carga"></div>
+                            </div>
+                        </div>
+                        <div class="dx-field">
+                            <div class="dx-field-label">Documento</div>
+                            <div class="dx-field-value">
+                                <div id="Documento_Carga"></div>
+                            </div>
+                        </div>
+                        <div id="summary_documento_carga"></div>
+                        <div class="col-md-12 text-right">
+                            <div style="margin-bottom:-10px; z-index:9999 ">
+                                <div id="Btn_Documento_Carga_Aceptar"></div>
+                                <div id="Btn_Documento_Carga_Cancelar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ventana modal Impresión en Lote -->
+    <div id="modal_Impresion_Lote" class="modal fade" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div id="EncabezadoModal" class="modal-header">
+                    <h5 style="margin-bottom: 10px;">IMPRIMIR DOCUMENTOS POR LOTE</h5>
+                    <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Impresion_Lote');">x</button>
+                </div>
+                <div>
+                    <hr />
+                    <div class="card-body" style="padding-top: 0;">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="dx-field-label">Desde</div>
+                                <div class="dx-field-value">
+                                    <div id="imprimir_lote_desde"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="dx-field-label">Hasta</div>
+                                <div class="dx-field-value">
+                                    <div id="imprimir_lote_hasta"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-12" style="margin-bottom: 10px;">
+                                <div class="dx-field-label">Formato de impresión</div>
+                                <div class="dx-field-value">
+                                    <div data-hgi-combo="formato_impresion_lote"></div>
+                                </div>
+                            </div>
+                            <div id="summaryImpresionLote"></div>
+                            <div class="col-md-12 text-right">
+                                <div style="margin-bottom:-10px; z-index:9999;">
+                                    <div id="Btn_Imprimir_Lote_Aceptar"></div>
+                                    <div id="Btn_Imprimir_Lote_Cancelar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- // Ventana modal Impresión en Lote -->
+    </div>
+</div>
