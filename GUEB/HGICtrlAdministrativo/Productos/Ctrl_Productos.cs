@@ -2347,7 +2347,7 @@ namespace HGICtrlAdministrativo.Productos
 						presentacion.StrProducto = objeto_retorno.StrIdProducto;
 						presentacion.StrUnidad = objeto.StrUnidad;
 						presentacion.IntCantidad = 1;
-						HGICtrlAdministrativo.Productos.Ctrl_ProductosPresentacion _presentacion = new HGICtrlAdministrativo.Productos.Ctrl_ProductosPresentacion(autenticacion);
+						HGICtrlAdministrativo.Ctrl_ProductosPresentacion _presentacion = new HGICtrlAdministrativo.Ctrl_ProductosPresentacion(autenticacion);
 						presentacion = _presentacion.Insertar(presentacion);
 					}
 				}

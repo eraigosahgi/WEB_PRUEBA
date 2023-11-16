@@ -73,7 +73,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                     presentacion.StrProducto = TblProducto.StrIdProducto;
                     presentacion.StrUnidad = TblProducto.StrUnidad;
                     presentacion.IntCantidad = 1;
-                    HGICtrlAdministrativo.Productos.Ctrl_ProductosPresentacion _presentacion = new HGICtrlAdministrativo.Productos.Ctrl_ProductosPresentacion(auth);
+                    HGICtrlAdministrativo.Ctrl_ProductosPresentacion _presentacion = new HGICtrlAdministrativo.Ctrl_ProductosPresentacion(auth);
                     presentacion = _presentacion.Insertar(presentacion);
 
                     TblProducto.TblPresentacion = new List<TblPresentacion>();

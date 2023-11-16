@@ -23,16 +23,6 @@ app.service('SrvEnsamble', function ($http, $location, $q) {
         });
     }
 
-    //Obtener por Producto Ppal
-    this.ObtenerXProducto = function (Producto, Empresa) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Ensamble/ConsultaXProducto?Producto=' + Producto + '&Empresa=' + Empresa).then(function (response) {
-            return response.data;
-        }, function (response) {
-            ErrorGeneral(response.data);
-            return $q.reject(response.data);
-        });
-    }
-
     //Insertar
     this.Guardar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Ensamble/Insertar/', data: datos, method: 'Post' }).then(function (response) {
@@ -44,8 +34,8 @@ app.service('SrvEnsamble', function ($http, $location, $q) {
     }
 
     // Editar Ensamble
-    this.Editar = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Ensamble/Actualizar', data: datos, method: 'Put' }).then(function (response) {
+    this.Editar = function (datos, codigo) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Ensamble/Actualizar?codigo='+ codigo, data: datos, method: 'Put' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

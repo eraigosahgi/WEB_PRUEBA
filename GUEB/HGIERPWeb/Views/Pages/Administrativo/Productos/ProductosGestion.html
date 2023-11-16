@@ -23,9 +23,9 @@
 
                     <ul class="nav nav-tabs ">
                         <li class="nav-item"><a id="Tab_Maestro_Productos_General_link" href="!#Tab_Maestro_Productos_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+                        <li class="nav-item" ng-show="Edicion>=1"><a id="Tab_Maestro_Productos_Control_link" href="!#Tab_Maestro_Productos_Control" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Control</a></li>
                         <li class="nav-item" ng-show="Edicion>=1"><a id="Tab_Maestro_Productos_Movimientos_link" href="!#Tab_Maestro_Productos_Movimientos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Movimientos</a></li>
                         <li class="nav-item" ng-show="Edicion>=1"><a id="Tab_Maestro_Productos_Proveedores_link" href="!#Tab_Maestro_Productos_Proveedores" class="nav-link border-right-0" data-toggle="tab"><i class="fas fa-people-carry mr-2"></i> Proveedores</a></li>
-                        <!--<li class="nav-item"><a href="!#Control" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Control</a></li>-->
                     </ul>
 
                     <div class="tab-content">
@@ -300,6 +300,18 @@
                         </div>
                         <!--/General-->
 
+                        <!--Control-->
+                        <div ng-show="Edicion>=1" class="tab-pane p-0" id="Tab_Maestro_Productos_Control">
+                            <div class="demo-container">
+                                <div style="text-align:center"><h5>Lotes</h5></div>
+                                <div class="card-body" style="margin-top:-20px;">
+                                    <div id="gridProductosLotes"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--/Control-->
+
+                        <!--Movimientos-->
                         <div ng-show="Edicion>=1" class="tab-pane p-0" id="Tab_Maestro_Productos_Movimientos">
                             <div class="demo-container">
                                 <div style="text-align:center"><h5>Entradas</h5></div>
@@ -317,6 +329,7 @@
                                 </div>
                             </div>
                         </div>
+                        <!--/Movimientos-->
 
                         <!--Proveedores-->
                         <div ng-show="Edicion>=1" class="tab-pane p-0" id="Tab_Maestro_Productos_Proveedores">

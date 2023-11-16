@@ -5,6 +5,7 @@ using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -56,6 +57,7 @@ namespace HGICtrlAdministrativo
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
+        /// 
         public TblEnsamble Actualizar(TblEnsamble objeto)
         {
             TblEnsamble objeto_retorno = null;
@@ -65,26 +67,41 @@ namespace HGICtrlAdministrativo
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                objeto_retorno = Consultar(objeto.IdSeguridad);
+                if (objeto.StrDetalle == null)
+                    objeto.StrDetalle = "";
 
-                if (objeto_retorno == null)
-                    throw new ApplicationException("Registro No encontrado.");
+                //Se crea lista de parametros	
+                List<SqlParameter> sql_parametros = new List<SqlParameter>()
+                {
+                    new SqlParameter("@IdSeguridad", objeto.IdSeguridad),
+                    new SqlParameter("@IntEmpresa", objeto.IntEmpresa),
+                    new SqlParameter("@StrProductoPPal", objeto.StrProductoPPal),
+                    new SqlParameter("@StrProductoSecundario", objeto.StrProductoSecundario),
+                    new SqlParameter("@IntTipo", objeto.IntTipo),
+					new SqlParameter("@StrUnidad", objeto.StrUnidad),
+                    new SqlParameter("@StrBodega", objeto.StrBodega),
+                    new SqlParameter("@IntCantidad", objeto.IntCantidad),
+                    new SqlParameter("@StrDetalle", objeto.StrDetalle),                   
+                    new SqlParameter("@IntOrden", objeto.IntOrden),
+                };
 
-                //QUITAR CAMPOS NO DESEADOS
-                objeto_retorno.IntEmpresa = objeto.IntEmpresa;
-                objeto_retorno.StrProductoPPal = objeto.StrProductoPPal;
-                objeto_retorno.StrProductoSecundario = objeto.StrProductoSecundario;
-                objeto_retorno.IntTipo = objeto.IntTipo;
-                objeto_retorno.StrUnidad = objeto.StrUnidad;
-                objeto_retorno.StrBodega = objeto.StrBodega;
-                objeto_retorno.IntCantidad = objeto.IntCantidad;
-                objeto_retorno.StrDetalle = objeto.StrDetalle;
-                objeto_retorno.IntId = objeto.IntId;
-                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
-                objeto_retorno.IntOrden = objeto.IntOrden;
+                //string cambio_codigo = (codigo != objeto.StrProductoSecundario) ? "StrProductoSecundario = @StrProductoSecundario," : string.Empty;
 
-                objeto_retorno = this.Edit(objeto_retorno);
+                string sql_script = string.Format("UPDATE TblEnsamble set ")
+                + "IntEmpresa = @IntEmpresa, "
+                + "StrProductoPPal = @StrProductoPPal, "
+                + "StrProductoSecundario = @StrProductoSecundario, "
+                + "IntTipo = @IntTipo, "
+                + "StrUnidad = @StrUnidad, "
+                + "StrBodega = @StrBodega, "
+                + "IntCantidad = @IntCantidad, "
+                + "StrDetalle = @StrDetalle, "
+                + "IntOrden = @IntOrden "
+                + "WHERE IdSeguridad = @IdSeguridad";
 
+                var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
+
+                //objeto_retorno = Consultar(objeto.StrProductoSecundario);
             }
             catch (Exception e)
             {
@@ -101,17 +118,19 @@ namespace HGICtrlAdministrativo
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
-        public TblEnsamble Eliminar(TblEnsamble objeto)
+        public TblEnsamble Eliminar(Guid StrIdSeguridad)
         {
             TblEnsamble objeto_retorno = null;
 
             try
             {
-                if (objeto == null)
+
+                objeto_retorno = Consultar(StrIdSeguridad);
+
+                if (objeto_retorno == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                this.Delete(objeto);
-                objeto_retorno = objeto;
+                this.Delete(objeto_retorno);
             }
             catch (Exception e)
             {
@@ -135,6 +154,22 @@ namespace HGICtrlAdministrativo
             return datos;
         }
 
+        /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <returns>objeto</returns>
+        public TblEnsamble Consultar(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblEnsamble
+                         where item.StrProductoSecundario.Equals(codigo)
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
 
         /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion
@@ -145,6 +180,18 @@ namespace HGICtrlAdministrativo
         {
             try
             {
+                // Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
+                var internalFilter = new JArray(loadOptions.Filter);
+                JArray customFilter = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
+                JArray combinedFilter = new JArray();
+                if (loadOptions.Filter != null)
+                {
+                    combinedFilter.Add(internalFilter);
+                    combinedFilter.Add("and");
+                }
+                combinedFilter.Add(customFilter);
+                loadOptions.Filter = combinedFilter;
+
                 LoadResult resultado = new LoadResult();
                 context.Configuration.LazyLoadingEnabled = false;
                 try
@@ -180,21 +227,6 @@ namespace HGICtrlAdministrativo
             return datos;
         }
 
-
-        /// <summary>
-        /// Consulta por producto Ppal y empresa
-        /// </summary>
-        /// <param name="producto"></param>
-        /// <param name="empresa"></param>
-        /// <returns>datos</returns>
-        public List<TblEnsamble> ConsultaXProducto(string producto, int empresa)
-        {
-            var datos = (from item in context.TblEnsamble
-                         where item.StrProductoPPal.Equals(producto) && item.IntEmpresa == empresa
-                         select item).ToList();
-
-            return datos;
-        }
         #endregion
 
     }

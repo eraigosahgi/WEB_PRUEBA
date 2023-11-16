@@ -379,6 +379,7 @@
     <Compile Include="ApiControllers\Administrativo\Productos\EnsambleApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\EstablecimientosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\EstacionesPosApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Productos\PresentacionApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProdParametro3ApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ColoresApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\Generales\CategoriasProdApiController.cs" />
@@ -688,7 +689,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60000/</IISUrl>
+          <IISUrl>http://localhost:60626/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
