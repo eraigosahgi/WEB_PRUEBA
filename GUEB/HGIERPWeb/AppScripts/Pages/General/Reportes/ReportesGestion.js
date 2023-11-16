@@ -14,9 +14,9 @@ AlmacenReportesColumnas = new DevExpress.data.ArrayStore({
 //Cotrolador de Consulta de Grid
 app.controller('ConsultaReportesController', function ConsultaReportesController($scope, $rootScope, $location, SrvReportes) {
 
-    ObtenerReportes();
 
-    function ObtenerReportes() {
+
+    $rootScope.ObtenerReportes = function () {
         Reportes_Storage = [];
 
         SrvReportes.ObtenerReportesTodos().then(function (response) {
@@ -148,12 +148,7 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
                                     elementAttr: { title: "Editar" },
                                     onClick: function () {
                                         ReportesIrAGestion();
-                                        var data =
-                                        {
-                                            StrIdReporte: options.data.StrIdReporte,
-                                            StrDescripcion: options.data.StrDescripcion
-                                            //IdSeguridad:
-                                        };
+
                                         $rootScope.editarReporte(options.data);
                                     }
                                 }).removeClass("dx-button dx-button-normal dx-widget")
@@ -199,6 +194,7 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
 
     }
 
+    $rootScope.ObtenerReportes();
     function CargarReportes(data) {
         if (data != "") {
             data.forEach(function (d) {
@@ -228,12 +224,13 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
     //Eliminar Reporte
     $rootScope.EliminarReporte = function (Reporte) {
         SrvReportes.Eliminar(Reporte).then(function (data) {
-            AlmacenReportes.push([{
-                type: "remove",
-                key: Reporte
-            }]);
+            //AlmacenReportes.push([{
+            //    type: "remove",
+            //    key: Reporte
+            //}]);
 
-            $("#gridReportes").dxDataGrid("instance").refresh();
+            //$("#gridReportes").dxDataGrid("instance").refresh();
+            $rootScope.ObtenerReportes();
         });
     }
     //Boton actualizar
@@ -366,7 +363,15 @@ app.controller('GestionReportesController', function GestionReportesController($
         onClick: function (e) {
             var result = e.validationGroup.validate();
             if (result.isValid) {
-                GuardarReportes();
+
+                $("#dataGridColumnas").dxDataGrid("instance").saveEditData();
+
+                setTimeout(function () {
+                    GuardarReportes();
+                }, 500);
+
+                
+
             }
         }
     });
@@ -385,19 +390,21 @@ app.controller('GestionReportesController', function GestionReportesController($
             SrvReportes.Guardar(ObjReporte).then(function (data) {
 
 
-                var nuevoReporte = [
-								{
-								    StrIdReporte: DatosReporte_StrIdReporte,
-								    StrDescripcion: DatosReporte_StrDescripcion,
-								    Activado: data.Datos.Activado,
+                //var nuevoReporte = [
+                //				{
+                //				    StrIdReporte: DatosReporte_StrIdReporte,
+                //				    StrDescripcion: DatosReporte_StrDescripcion,
+                //				    Activado: data.Datos.Activado,
 
-								}];
-                CodigoReporteGlobal = data.Datos.StrIdReporte;
-                $rootScope.cargarReportes(nuevoReporte);
-                FocoRegistro(data.Datos.StrIdReporte);
-                $("#gridReportes").dxDataGrid("instance").refresh();
-                $("#gridReportes").dxDataGrid("instance").focus();
+                //				}];
+                //CodigoReporteGlobal = data.Datos.StrIdReporte;
+                //$rootScope.cargarReportes(nuevoReporte);
 
+                //$("#gridReportes").dxDataGrid("instance").refresh();
+                //$("#gridReportes").dxDataGrid("instance").focus();
+
+                limpiarReporte();
+                $rootScope.ObtenerReportes();
                 //Cierro la vista modal
                 //cerrarModal('modal_Reportes');
                 $("#PnlGridReportes").show();
@@ -407,47 +414,55 @@ app.controller('GestionReportesController', function GestionReportesController($
             }, function (response) {
                 $('#txtStrIdReporte').focus();
             });
+
+            FocoRegistro(data.Datos.StrIdReporte);
         }
         //Editar
         if (Proceso == "Editar") {
 
             var ObjReporte = ({
                 StrIdReporte: DatosReporte_StrIdReporte,
-                StrDescripcion: DatosReporte_StrDescripcion
+                StrDescripcion: DatosReporte_StrDescripcion,
+                Activado: ($("#txtReporte_Estado_Activo").dxCheckBox("instance").option().value) ? 1 : 0
             });
 
             SrvReportes.Editar(ObjReporte, CodigoReporteGlobal).then(function (data) {
 
-                var ReporteActualizado =
+                //var ReporteActualizado =
 
 
-								{
-								    StrIdReporte: DatosReporte_StrIdReporte,
-								    StrDescripcion: DatosReporte_StrDescripcion,
-								    Activado: data.Datos.Activado,
-								}
+                //				{
+                //				    StrIdReporte: DatosReporte_StrIdReporte,
+                //				    StrDescripcion: DatosReporte_StrDescripcion,
+                //				    Activado: data.Datos.Activado,
+                //				}
 
 
 
-                //Si solo cambio datos del Reporte, entonces solo hacemos update
-                AlmacenReportes.push([{
-                    type: "update",
-                    key: data.Datos.StrIdReporte,
-                    data: ReporteActualizado
-                }]);
+                ////Si solo cambio datos del Reporte, entonces solo hacemos update
+                //AlmacenReportes.push([{
+                //    type: "update",
+                //    key: data.Datos.StrIdReporte,
+                //    data: ReporteActualizado
+                //}]);
 
                 limpiarReporte();
-                FocoRegistro(data.Datos.StrIdReporte);
-                $("#gridReportes").dxDataGrid("instance").refresh();
-                $("#gridReportes").dxDataGrid("instance").focus();
+                //FocoRegistro(data.Datos.StrIdReporte);
+                //$("#gridReportes").dxDataGrid("instance").refresh();
+                //$("#gridReportes").dxDataGrid("instance").focus();
+
+                $rootScope.ObtenerReportes();
+
                 //Cierro la vista modal				
                 //cerrarModal('modal_Reportes');
                 $("#PnlGridReportes").show();
                 $("#PnlGestionReportes").hide();
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                FocoRegistro(data.Datos.StrIdReporte);
                 //ObtenerReportes();
             }, function (response) {
                 $('#txtStrIdReporte').focus();
+
             });
         }
 
@@ -479,6 +494,7 @@ app.controller('GestionReportesController', function GestionReportesController($
         $("#btnreporte_disenio").dxButton({ disabled: false });
         $("#txtIdReporte").dxTextBox({ value: data.StrIdReporte });
         $("#txtReporte_Descripcion").dxTextBox({ value: data.StrDescripcion });
+        $("#txtReporte_Estado_Activo").dxCheckBox({ value: (data.Activado) ? true : false });
         Proceso = "Editar";
         //Deshabilitamos el control de cogido
         $("#txtIdReporte").dxTextBox({ disabled: true });
@@ -495,8 +511,10 @@ app.controller('GestionReportesController', function GestionReportesController($
         $("#txtIdReporte").dxTextBox({ disabled: false });
         $("#txtIdReporte").dxTextBox({ value: "" });
         $("#txtReporte_Descripcion").dxTextBox({ value: "" });
+        $("#txtReporte_Estado_Activo").dxCheckBox({ value: false });
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+        $("#dataGridColumnas").dxDataGrid({ dataSource: null });
     }
 
     $("#BtnCancelarReportes").dxButton({
@@ -601,11 +619,21 @@ app.controller('GestionReportesController', function GestionReportesController($
 			    },
 
 			},
-			{
-			    caption: "Suma?",
-			    dataField: "IntTotaliza",
+            {
+			    caption: "Tipo Operación",
+			    dataField: "IntTipoCalculo",			   
+			    lookup: {
+			        dataSource: Tipos_de_Operacion,
+			        displayExpr: 'Name',
+			        valueExpr: 'ID',
+			    },
 
 			},
+			//{
+			//    caption: "Suma?",
+			//    dataField: "IntTotaliza",
+
+			//},
 			{
 			    caption: "Orden",
 			    dataField: "IntOrden",
@@ -655,6 +683,35 @@ app.controller('GestionReportesController', function GestionReportesController($
 
     ]
     //***********************
+    Tipos_de_Operacion = [
+	{
+	    ID: 0,
+	    Name: '',
+	},
+	{
+	    ID: 1,
+	    Name: 'SUMA',
+	},
+	{
+	    ID: 2,
+	    Name: 'MAXIMO',
+	},
+	{
+	    ID: 3,
+	    Name: 'MINIMO',
+	},
+	{
+	    ID: 4,
+	    Name: 'CUENTA',
+	}
+	,
+	{
+	    ID: 5,
+	    Name: 'PROMEDIO',
+	}
+
+
+    ]
 
 
 });

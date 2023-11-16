@@ -158,80 +158,80 @@ namespace HGIWebApi.Views
 		{
 
 			//Se debe quitar el comentario, una vez se agregue la tabla tblreportescampos
-			//ReportesController _ctrl = new ReportesController();
-			//ModeloAutenticacion auth = _ctrl.ObtenerModeloReportes();
+			ReportesController _ctrl = new ReportesController();
+			ModeloAutenticacion auth = _ctrl.ObtenerModeloReportes();
 
-			//Ctrl_ReportesCampos ctrl_RC = new Ctrl_ReportesCampos(auth);
+			Ctrl_ReportesCampos ctrl_RC = new Ctrl_ReportesCampos(auth);
 
-			////MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, MsSqlAuthorizationType.SqlServer);
+			//MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, MsSqlAuthorizationType.SqlServer);
+			MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
+
 			//MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
-
-			////MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
-			//DevExpress.DataAccess.Sql.SqlDataSource ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
+			DevExpress.DataAccess.Sql.SqlDataSource ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
 
 
-			//List<ColumnasReporte> lista_columnas_manejador_reporte = new List<ColumnasReporte>();
-			/////***************************************************************			
-			//if (!string.IsNullOrEmpty(sql_query))
-			//{
-			//	ds.LoadFromXml(XElement.Parse(sql_query));
-			//	SelectQuery query = ds.Queries[0] as SelectQuery;
+			List<ColumnasReporte> lista_columnas_manejador_reporte = new List<ColumnasReporte>();
+			///***************************************************************			
+			if (!string.IsNullOrEmpty(sql_query))
+			{
+				ds.LoadFromXml(XElement.Parse(sql_query));
+				SelectQuery query = ds.Queries[0] as SelectQuery;
 
 
-			//	//Agregar las columnas nuevas al reporte
-			//	foreach (DevExpress.DataAccess.Sql.Column item in query.Columns)
-			//	{
-			//		///Agregamos la columna a este objeto para luego consultar las columnas 
-			//		///que no estan en el manejador de reporte y si estan en la tabla
-			//		ColumnasReporte columna_manejador_reporte = new ColumnasReporte();
-			//		columna_manejador_reporte.nombre_columna = item.ActualName;
-			//		lista_columnas_manejador_reporte.Add(columna_manejador_reporte);
+				//Agregar las columnas nuevas al reporte
+				foreach (DevExpress.DataAccess.Sql.Column item in query.Columns)
+				{
+					///Agregamos la columna a este objeto para luego consultar las columnas 
+					///que no estan en el manejador de reporte y si estan en la tabla
+					ColumnasReporte columna_manejador_reporte = new ColumnasReporte();
+					columna_manejador_reporte.nombre_columna = item.ActualName;
+					lista_columnas_manejador_reporte.Add(columna_manejador_reporte);
 
-			//		try
-			//		{
-			//			var columna = ctrl_RC.ConsultarColumnaReporte(reporte, item.ActualName);
+					try
+					{
+						var columna = ctrl_RC.ConsultarColumnaReporte(reporte, item.ActualName);
 
-			//			if (columna == null)
-			//			{
-			//				TblReportesCampos campo = new TblReportesCampos();
+						if (columna == null)
+						{
+							TblReportesCampos campo = new TblReportesCampos();
 
-			//				campo.StrIdReporte = reporte;
-			//				campo.StrColumna = item.ActualName;
-			//				campo.StrTipo = "";
-			//				campo.IntTotaliza = false;
-			//				campo.IntOrden = 0;
-			//				ctrl_RC.Insertar(campo);
-			//			}
-			//		}
-			//		catch (Exception)
-			//		{
+							campo.StrIdReporte = reporte;
+							campo.StrColumna = item.ActualName;
+							campo.StrTipo = "";
+							campo.IntTotaliza = false;
+							campo.IntOrden = 0;
+							ctrl_RC.Insertar(campo);
+						}
+					}
+					catch (Exception)
+					{
 
-			//		}
-			//	}
+					}
+				}
 
-			//	//Eliminar las columnas de la tabla que ya no estan en base de datos
-			//	List<TblReportesCampos> campos = new List<TblReportesCampos>();
+				//Eliminar las columnas de la tabla que ya no estan en base de datos
+				List<TblReportesCampos> campos = new List<TblReportesCampos>();
 
-			//	campos = ctrl_RC.Consultar(reporte);
+				campos = ctrl_RC.Consultar(reporte);
 
-			//	foreach (TblReportesCampos campo in campos)
-			//	{
-			//		try
-			//		{
-			//			var columna = lista_columnas_manejador_reporte.Where(x => x.nombre_columna.Equals(campo.StrColumna)).FirstOrDefault();
+				foreach (TblReportesCampos campo in campos)
+				{
+					try
+					{
+						var columna = lista_columnas_manejador_reporte.Where(x => x.nombre_columna.Equals(campo.StrColumna)).FirstOrDefault();
 
-			//			if (columna == null)
-			//			{
-			//				ctrl_RC.Eliminar(campo);
-			//			}
-			//		}
-			//		catch (Exception)
-			//		{
+						if (columna == null)
+						{
+							ctrl_RC.Eliminar(campo);
+						}
+					}
+					catch (Exception)
+					{
 
-			//		}
-			//	}
+					}
+				}
 
-			//}
+			}
 
 			return true;
 

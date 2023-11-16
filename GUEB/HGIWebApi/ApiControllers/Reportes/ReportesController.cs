@@ -25,10 +25,10 @@ using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.Reportes
 {
-	public class ReportesController : ApiController
-	{
+    public class ReportesController : ApiController
+    {
 
-		private string CodigoOpcion = CodigosPermisos.Happgi;
+        private string CodigoOpcion = CodigosPermisos.Happgi;
 
 
         /// <summary>
@@ -52,1509 +52,1557 @@ namespace HGIWebApi.ApiControllers.Reportes
 
         #region Insertar
         [JwtAuthentication]
-		[HttpPost]
-		[Route("api/Reportes/Insertar")]
-		public HttpResponseMessage Insertar(TblReportes reportes)
-		{
+        [HttpPost]
+        [Route("api/Reportes/Insertar")]
+        public HttpResponseMessage Insertar(TblReportes reportes)
+        {
 
-			try
-			{
-				ModeloAutenticacion auth = ObtenerModeloReportes();// ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+            try
+            {
+                ModeloAutenticacion auth = ObtenerModeloReportes();// ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				reportes.IdSeguridad = Guid.NewGuid();
-				//reportes.Activado = 1;
+                reportes.IdSeguridad = Guid.NewGuid();
+                //reportes.Activado = 1;
 
-				Ctrl_Reportes _reporte = new Ctrl_Reportes(auth);
+                Ctrl_Reportes _reporte = new Ctrl_Reportes(auth);
 
-				//Guardamos registro
-				TblReportes t_reporte = _reporte.Insertar(reportes);
+                //Guardamos registro
+                TblReportes t_reporte = _reporte.Insertar(reportes);
 
-				//Generamos respuesta de la petición
-				var resultado = new
-				{
-					Ingresar = true,
-					Editar = true,
-					Eliminar = true,
-					Imprimir = true,
-					Datos = new
-					{
-						t_reporte.IdSeguridad,
-						t_reporte.StrIdReporte,
-						t_reporte.StrDescripcion,
-						t_reporte.StrReporte,
-						t_reporte.Activado
-					}
-				};
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    Ingresar = true,
+                    Editar = true,
+                    Eliminar = true,
+                    Imprimir = true,
+                    Datos = new
+                    {
+                        t_reporte.IdSeguridad,
+                        t_reporte.StrIdReporte,
+                        t_reporte.StrDescripcion,
+                        t_reporte.StrReporte,
+                        t_reporte.Activado
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-		}
-
-
-		#endregion
-
-		#region Actualizar
-		[JwtAuthentication]
-		[HttpPut]
-		[Route("api/Reportes/Actualizar")]
-		public HttpResponseMessage Actualizar(TblReportes reportes)
-		{
-
-			try
-			{
-				ModeloAutenticacion auth = ObtenerModeloReportes();// ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-				Ctrl_Reportes _reporte = new Ctrl_Reportes(auth);
+        }
 
 
-				var datos = _reporte.Consultar(reportes.StrIdReporte);
+        #endregion
 
-				datos.StrDescripcion = reportes.StrDescripcion;
-				//datos.Activado = reportes.Activado;
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/Reportes/Actualizar")]
+        public HttpResponseMessage Actualizar(TblReportes reportes)
+        {
 
-				//Actualizamos el  registro
-				TblReportes t_reporte = _reporte.Actualizar(datos);
+            try
+            {
+                ModeloAutenticacion auth = ObtenerModeloReportes();// ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				//Generamos respuesta de la petición
-				var resultado = new
-				{
-					Ingresar = true,
-					Editar = true,
-					Eliminar = true,
-					Imprimir = true,
-					Datos = new
-					{
-						t_reporte.IdSeguridad,
-						t_reporte.StrIdReporte,
-						t_reporte.StrDescripcion,
-						t_reporte.StrReporte,
-						t_reporte.Activado
-					}
-				};
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
-
-		#endregion
-
-		[JwtAuthentication]
-		[HttpDelete]
-		[Route("api/Reportes/Eliminar")]
-		public HttpResponseMessage Eliminar(string reporte)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ObtenerModeloReportes();// ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-				Ctrl_Reportes _reporte = new Ctrl_Reportes(auth);
+                Ctrl_Reportes _reporte = new Ctrl_Reportes(auth);
 
 
-				var datos = _reporte.Consultar(reporte);
+                var datos = _reporte.Consultar(reportes.StrIdReporte);
+
+                datos.StrDescripcion = reportes.StrDescripcion;
+                datos.Activado = reportes.Activado;
+
+                //Actualizamos el  registro
+                TblReportes t_reporte = _reporte.Actualizar(datos);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    Ingresar = true,
+                    Editar = true,
+                    Eliminar = true,
+                    Imprimir = true,
+                    Datos = new
+                    {
+                        t_reporte.IdSeguridad,
+                        t_reporte.StrIdReporte,
+                        t_reporte.StrDescripcion,
+                        t_reporte.StrReporte,
+                        t_reporte.Activado
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        #endregion
+
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/Reportes/Eliminar")]
+        public HttpResponseMessage Eliminar(string reporte)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ObtenerModeloReportes();// ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_Reportes _reporte = new Ctrl_Reportes(auth);
 
 
-				TblReportes t_reporte = _reporte.Eliminar(datos);
+                var datos = _reporte.Consultar(reporte);
 
-				//Generamos respuesta de la petición
-				var resultado = new
-				{
-					Ingresar = true,
-					Editar = true,
-					Eliminar = true,
-					Imprimir = true,
-					Datos = new
-					{
-						t_reporte.IdSeguridad,
-						t_reporte.StrIdReporte,
-						t_reporte.StrDescripcion,
-						t_reporte.StrReporte,
-						t_reporte.Activado
-					}
-				};
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
 
-		}
+                TblReportes t_reporte = _reporte.Eliminar(datos);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    Ingresar = true,
+                    Editar = true,
+                    Eliminar = true,
+                    Imprimir = true,
+                    Datos = new
+                    {
+                        t_reporte.IdSeguridad,
+                        t_reporte.StrIdReporte,
+                        t_reporte.StrDescripcion,
+                        t_reporte.StrReporte,
+                        t_reporte.Activado
+                    }
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
 
 
         //Este metodo es el que llama cualquier usuario desde su servicio, y este llama a ConsultarListaReportes, que es el centralizado que es anonimo
         [JwtAuthentication]
-		[HttpGet]
-		[Route("api/Reportes/ConsultarReportes")]
-		public HttpResponseMessage ConsultarReportes()
-		{
-			try
-			{
+        [HttpGet]
+        [Route("api/Reportes/ConsultarReportes")]
+        public HttpResponseMessage ConsultarReportes()
+        {
+            try
+            {
 
-               
+
                 string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
 
-				object obj_retorno;
+                object obj_retorno;
 
-				Cl_ClienteRest<object> cliente_rest = new Cl_ClienteRest<object>(string.Format("{0}/api/Reportes/ConsultarListaReportes", reporte_url), 1, "");
-				try
-				{
-					obj_retorno = cliente_rest.GET();
-				}
-				catch (Exception ex)
-				{
-					var cod = cliente_rest.CodHttp;
-					throw new ApplicationException(ex.Message, ex.InnerException);
-				}
+                Cl_ClienteRest<object> cliente_rest = new Cl_ClienteRest<object>(string.Format("{0}/api/Reportes/ConsultarListaReportes", reporte_url), 1, "");
+                try
+                {
+                    obj_retorno = cliente_rest.GET();
+                }
+                catch (Exception ex)
+                {
+                    var cod = cliente_rest.CodHttp;
+                    throw new ApplicationException(ex.Message, ex.InnerException);
+                }
 
-				if (obj_retorno == null)
-					throw new ApplicationException("Error en la respuesta de ");
+                if (obj_retorno == null)
+                    throw new ApplicationException("Error en la respuesta de ");
 
-				return Request.CreateResponse(HttpStatusCode.OK, obj_retorno);
+                return Request.CreateResponse(HttpStatusCode.OK, obj_retorno);
 
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
 
-		[AllowAnonymous]
-		[HttpGet]
-		[Route("api/Reportes/ConsultarListaReportes")]
-		public HttpResponseMessage ConsultarListaReportes()
-		{
+        [AllowAnonymous]
+        [HttpGet]
+        [Route("api/Reportes/ConsultarListaReportes")]
+        public HttpResponseMessage ConsultarListaReportes()
+        {
 
-			try
-			{
+            try
+            {
 
-				//ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-				ModeloAutenticacion auth = ObtenerModeloReportes();
+                //ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ObtenerModeloReportes();
 
-				Ctrl_Reportes Ctrl = new Ctrl_Reportes(auth);
-				var reportes = Ctrl.ConsultarActivos();
-
-
-				var resultado = new
-				{
-					Ingresar = true,
-					Editar = true,
-					Eliminar = true,
-					Imprimir = true,
-					Datos = reportes.Select(d => new
-					{
-						d.IdSeguridad,
-						d.StrIdReporte,
-						d.StrDescripcion,
-						d.StrReporte,
-						d.Activado
-					})
-				};
-
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
+                Ctrl_Reportes Ctrl = new Ctrl_Reportes(auth);
+                var reportes = Ctrl.ConsultarActivos();
 
 
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Reportes/ConsultarReportesTodos")]
-		public HttpResponseMessage ConsultarReportesTodos()
-		{
-			try
-			{
+                var resultado = new
+                {
+                    Ingresar = true,
+                    Editar = true,
+                    Eliminar = true,
+                    Imprimir = true,
+                    Datos = reportes.Select(d => new
+                    {
+                        d.IdSeguridad,
+                        d.StrIdReporte,
+                        d.StrDescripcion,
+                        d.StrReporte,
+                        d.Activado
+                    })
+                };
 
-				//ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-				ModeloAutenticacion auth = ObtenerModeloReportes();
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
 
-				Ctrl_Reportes Ctrl = new Ctrl_Reportes(auth);
-				var reportes = Ctrl.Consultar();
-
-
-				var resultado = new
-				{
-					Ingresar = true,
-					Editar = true,
-					Eliminar = true,
-					Imprimir = true,
-					Datos = reportes.Select(d => new
-					{
-						d.IdSeguridad,
-						d.StrIdReporte,
-						d.StrDescripcion,
-						d.StrReporte,
-						d.Activado
-					})
-				};
-
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
 
 
-		[AllowAnonymous]
-		[HttpGet]
-		[Route("api/Reportes/ConsultarStrReporte")]
-		public HttpResponseMessage ConsultarStrReporte(string reporte)
-		{
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Reportes/ConsultarReportesTodos")]
+        public HttpResponseMessage ConsultarReportesTodos()
+        {
+            try
+            {
 
-			try
-			{
+                //ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ObtenerModeloReportes();
 
-				ModeloAutenticacion auth = ObtenerModeloReportes();
-
-				var resultado = string.Empty;
-
-				Ctrl_Reportes _ctrl = new Ctrl_Reportes(auth);
-				string script_sql = _ctrl.Consultar(reporte).StrReporte;
-
-				return Request.CreateResponse(HttpStatusCode.OK, script_sql);
-
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
+                Ctrl_Reportes Ctrl = new Ctrl_Reportes(auth);
+                var reportes = Ctrl.Consultar();
 
 
+                var resultado = new
+                {
+                    Ingresar = true,
+                    Editar = true,
+                    Eliminar = true,
+                    Imprimir = true,
+                    Datos = reportes.Select(d => new
+                    {
+                        d.IdSeguridad,
+                        d.StrIdReporte,
+                        d.StrDescripcion,
+                        d.StrReporte,
+                        d.Activado
+                    })
+                };
 
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Reportes/Consultar")]
-		public HttpResponseMessage Consultar(string parametros, string tipo_fecha, DateTime fecha_desde, DateTime fecha_hasta, string reporte)
-		{
-			try
-			{
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+
+        [AllowAnonymous]
+        [HttpGet]
+        [Route("api/Reportes/ConsultarStrReporte")]
+        public HttpResponseMessage ConsultarStrReporte(string reporte)
+        {
+
+            try
+            {
+
+                ModeloAutenticacion auth = ObtenerModeloReportes();
+
+                var resultado = string.Empty;
+
+                Ctrl_Reportes _ctrl = new Ctrl_Reportes(auth);
+                string script_sql = _ctrl.Consultar(reporte).StrReporte;
+
+                return Request.CreateResponse(HttpStatusCode.OK, script_sql);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Reportes/Consultar")]
+        public HttpResponseMessage Consultar(string parametros, string tipo_fecha, DateTime fecha_desde, DateTime fecha_hasta, string reporte)
+        {
+            try
+            {
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				////ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-				//ModeloAutenticacion auth = ObtenerModeloReportes();
+                ////ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                //ModeloAutenticacion auth = ObtenerModeloReportes();
 
-				//var resultado = string.Empty;
+                //var resultado = string.Empty;
 
-				//Ctrl_Reportes _ctrl = new Ctrl_Reportes(auth);
-				//string script_sql = _ctrl.Consultar(reporte).StrReporte;
+                //Ctrl_Reportes _ctrl = new Ctrl_Reportes(auth);
+                //string script_sql = _ctrl.Consultar(reporte).StrReporte;
 
 
-				string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
+                string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
 
-				string script_sql;
+                string script_sql;
 
-				Cl_ClienteRest<string> cliente_rest = new Cl_ClienteRest<string>(string.Format("{0}/api/Reportes/ConsultarStrReporte?reporte={1}", reporte_url, reporte), 1, "");
-				try
-				{
-					script_sql = cliente_rest.GET();
-				}
-				catch (Exception ex)
-				{
-					var cod = cliente_rest.CodHttp;
-					throw new ApplicationException(ex.Message, ex.InnerException);
-				}
+                Cl_ClienteRest<string> cliente_rest = new Cl_ClienteRest<string>(string.Format("{0}/api/Reportes/ConsultarStrReporte?reporte={1}", reporte_url, reporte), 1, "");
+                try
+                {
+                    script_sql = cliente_rest.GET();
+                }
+                catch (Exception ex)
+                {
+                    var cod = cliente_rest.CodHttp;
+                    throw new ApplicationException(ex.Message, ex.InnerException);
+                }
 
-				if (script_sql == null)
-					throw new ApplicationException("Este reporte aún no tiene origen de datos configurados");
+                if (script_sql == null)
+                    throw new ApplicationException("Este reporte aún no tiene origen de datos configurados");
 
 
-				if (string.IsNullOrEmpty(script_sql))
-				{
-					return Request.CreateResponse(HttpStatusCode.InternalServerError, "Este reporte aún no tiene origen de datos configurados");
-				}
+                if (string.IsNullOrEmpty(script_sql))
+                {
+                    return Request.CreateResponse(HttpStatusCode.InternalServerError, "Este reporte aún no tiene origen de datos configurados");
+                }
 
-				//string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
-				//string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
-				//string reporte_bd_nombre = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_nombre");
-				//string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
-				//string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
+                //string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
+                //string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
+                //string reporte_bd_nombre = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_nombre");
+                //string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
+                //string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
 
-				//MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, MsSqlAuthorizationType.SqlServer);
-				MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
+                //MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, MsSqlAuthorizationType.SqlServer);
+                MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
 
-				//MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
-				DevExpress.DataAccess.Sql.SqlDataSource ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
+                //MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
+                DevExpress.DataAccess.Sql.SqlDataSource ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
 
-				///***************************************************************
-				//string sql_query = _ctrl.Consultar(reporte).StrReporte;
-				if (!string.IsNullOrEmpty(script_sql))
-				{
-					ds.LoadFromXml(XElement.Parse(script_sql));
-					SelectQuery query = ds.Queries[0] as SelectQuery;
+                ///***************************************************************
+                //string sql_query = _ctrl.Consultar(reporte).StrReporte;
+                if (!string.IsNullOrEmpty(script_sql))
+                {
+                    ds.LoadFromXml(XElement.Parse(script_sql));
+                    SelectQuery query = ds.Queries[0] as SelectQuery;
 
-					ds.Connection.Open();
+                    ds.Connection.Open();
 
-					DBSchema schema = ds.Connection.GetDBSchema();
-					string sql = query.GetSql(schema);
+                    DBSchema schema = ds.Connection.GetDBSchema();
+                    string sql = query.GetSql(schema);
 
-					parametros = parametros.Replace(",and,", "º");
-					var param = parametros.Split('º');
+                    parametros = parametros.Replace(",and,", "º");
+                    var param = parametros.Split('º');
 
-					try
-					{
-						foreach (string item in param)
-						{
-							var datos = item.Split(',');
-							string nombre_parametro = datos[0].ToString();
-							string operador_logico = datos[1].ToString();
-							string valor_parametro = datos[2].ToString();
+                    try
+                    {
+                        foreach (string item in param)
+                        {
+                            var datos = item.Split(',');
+                            string nombre_parametro = datos[0].ToString();
+                            string operador_logico = datos[1].ToString();
+                            string valor_parametro = datos[2].ToString();
 
-							sql = RetornarScriptConParametros(sql, query.Parameters, nombre_parametro, valor_parametro);
-						}
-					}
-					catch (Exception ex)
-					{
-						string ee = ex.Message;
+                            sql = RetornarScriptConParametros(sql, query.Parameters, nombre_parametro, valor_parametro);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        string ee = ex.Message;
 
-					}
+                    }
 
 
-					sql = RetornarScriptSinParametros(sql, query.Parameters, auth, tipo_fecha, fecha_desde, fecha_hasta);
+                    sql = RetornarScriptSinParametros(sql, query.Parameters, auth, tipo_fecha, fecha_desde, fecha_hasta);
 
-					ds.Connection.Close();
+                    ds.Connection.Close();
 
-					HGIErp.Ctrl_Administrativo admin = new HGIErp.Ctrl_Administrativo();
+                    HGIErp.Ctrl_Administrativo admin = new HGIErp.Ctrl_Administrativo();
 
-					try
-					{
-						//Se llena variables globales necesarias para los procesos del ERP
-						admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+                    try
+                    {
+                        //Se llena variables globales necesarias para los procesos del ERP
+                        admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
-					}
-					catch (ExcepcionHgi e)
-					{
-						string mensaje_adicional = string.Format("No fue posible generar las variables globales. Detalle: {0}", e.Excepcion.Message);
+                    }
+                    catch (ExcepcionHgi e)
+                    {
+                        string mensaje_adicional = string.Format("No fue posible generar las variables globales. Detalle: {0}", e.Excepcion.Message);
 
-						Cl_RegistroLog.Guardar(string.Format("{0}-{1}", auth.Empresa_Identificacion, auth.App_Parametros.UsuarioNombre), "Config-Nomina", e.MensajeAdicional, e.Excepcion.Message);
+                        Cl_RegistroLog.Guardar(string.Format("{0}-{1}", auth.Empresa_Identificacion, auth.App_Parametros.UsuarioNombre), "Config-Nomina", e.MensajeAdicional, e.Excepcion.Message);
 
-						ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-					}
+                        ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                    }
 
-					FworkHgi.Cl_EjecutarSQL ctrl_datos = new FworkHgi.Cl_EjecutarSQL();
+                    FworkHgi.Cl_EjecutarSQL ctrl_datos = new FworkHgi.Cl_EjecutarSQL();
 
-					DataTable result = ctrl_datos.SelectSql(sql);
+                    DataTable result = ctrl_datos.SelectSql(sql);
 
-					//Respuesta exitosa
-					return Request.CreateResponse(HttpStatusCode.OK, result);
-				}
+                    //Respuesta exitosa
+                    return Request.CreateResponse(HttpStatusCode.OK, result);
+                }
 
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se encontraron los datos para la consulta");
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se encontraron los datos para la consulta");
 
-			}
-			catch (OutOfMemoryException e)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, "La información que intenta consultar tiene muchos registros, por favor intente colocar algunos filtros.");
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+            }
+            catch (OutOfMemoryException e)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "La información que intenta consultar tiene muchos registros, por favor intente colocar algunos filtros.");
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-		}
+        }
 
 
-
-
+
+
 
-		public string RetornarScriptSinParametros(string script, List<DevExpress.DataAccess.Sql.QueryParameter> lista_parametros, ModeloAutenticacion auth, string tipo_fecha, DateTime fecha_desde, DateTime fecha_hasta)
-		{
+        public string RetornarScriptSinParametros(string script, List<DevExpress.DataAccess.Sql.QueryParameter> lista_parametros, ModeloAutenticacion auth, string tipo_fecha, DateTime fecha_desde, DateTime fecha_hasta)
+        {
 
-			fecha_desde = fecha_desde.Date;
+            fecha_desde = fecha_desde.Date;
 
-			fecha_hasta = new DateTime(fecha_hasta.Year, fecha_hasta.Month, fecha_hasta.Day, 23, 59, 59, 999);
+            fecha_hasta = new DateTime(fecha_hasta.Year, fecha_hasta.Month, fecha_hasta.Day, 23, 59, 59, 999);
 
-			string FechaInicio = fecha_desde.ToString(Cl_Fecha.formato_fecha_hora);
-			string FechaFin = fecha_hasta.ToString(Cl_Fecha.formato_fecha_hora);
+            string FechaInicio = fecha_desde.ToString(Cl_Fecha.formato_fecha_hora);
+            string FechaFin = fecha_hasta.ToString(Cl_Fecha.formato_fecha_hora);
 
 
 
-			if (tipo_fecha == "Periodo")
-			{
-				Ctrl_Calendario calendario = new Ctrl_Calendario(auth);
+            if (tipo_fecha == "Periodo")
+            {
+                Ctrl_Calendario calendario = new Ctrl_Calendario(auth);
 
-				var periodo = calendario.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
+                var periodo = calendario.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
 
-				FechaInicio = periodo.DatFechaInicial.Value.ToString(Cl_Fecha.formato_fecha_hora);
+                FechaInicio = periodo.DatFechaInicial.Value.ToString(Cl_Fecha.formato_fecha_hora);
 
-				FechaFin = new DateTime(periodo.DatFechaFinal.Value.Year, periodo.DatFechaFinal.Value.Month, periodo.DatFechaFinal.Value.Day, 23, 59, 59, 999).ToString(Cl_Fecha.formato_fecha_hora);
+                FechaFin = new DateTime(periodo.DatFechaFinal.Value.Year, periodo.DatFechaFinal.Value.Month, periodo.DatFechaFinal.Value.Day, 23, 59, 59, 999).ToString(Cl_Fecha.formato_fecha_hora);
 
-			}
+            }
 
-			if (tipo_fecha == "Fecha")
-			{
-				FechaFin = new DateTime(fecha_desde.Year, fecha_desde.Month, fecha_desde.Day, 23, 59, 59, 999).ToString(Cl_Fecha.formato_fecha_hora);
-			}
+            if (tipo_fecha == "Fecha")
+            {
+                FechaFin = new DateTime(fecha_desde.Year, fecha_desde.Month, fecha_desde.Day, 23, 59, 59, 999).ToString(Cl_Fecha.formato_fecha_hora);
+            }
 
-			foreach (DevExpress.DataAccess.Sql.QueryParameter item in lista_parametros)
-			{
+            foreach (DevExpress.DataAccess.Sql.QueryParameter item in lista_parametros)
+            {
 
-				if (item.Name.ToLower().ToString() == "empresa")
-				{
-					script = script.Replace(string.Format("@{0}", item.Name), auth.App_Parametros.UsuarioCodigoEmpresa.ToString());
-					//break;
-				}
-				else
-				{
-					string tipo_dato = ObtenerTipoDato((item.Type).Name);
+                if (item.Name.ToLower().ToString() == "empresa")
+                {
+                    script = script.Replace(string.Format("@{0}", item.Name), auth.App_Parametros.UsuarioCodigoEmpresa.ToString());
+                    //break;
+                }
+                else
+                {
+                    string tipo_dato = ObtenerTipoDato((item.Type).Name);
 
-					switch (tipo_dato)
-					{
-						case "string":
-							script = script.Replace(string.Format("@{0}", item.Name), " '' or 1=1 ");
-							break;
-						case "date":
-							if (item.Name.ToLower().ToString() == "fechadesde")
-							{
-								script = script.Replace(string.Format("@{0}", item.Name), "'" + FechaInicio + "'");
-							}
-							if (item.Name.ToLower().ToString() == "fechahasta")
-							{
-								script = script.Replace(string.Format("@{0}", item.Name), "'" + FechaFin + "'");
-							}
+                    switch (tipo_dato)
+                    {
+                        case "string":
+                            script = script.Replace(string.Format("@{0}", item.Name), " '' or 1=1 ");
+                            break;
+                        case "date":
+                            if (item.Name.ToLower().ToString() == "fechadesde")
+                            {
+                                script = script.Replace(string.Format("@{0}", item.Name), "'" + FechaInicio + "'");
+                            }
+                            if (item.Name.ToLower().ToString() == "fechahasta")
+                            {
+                                script = script.Replace(string.Format("@{0}", item.Name), "'" + FechaFin + "'");
+                            }
 
-							break;
-						case "number":
-							script = script.Replace(string.Format("@{0}", item.Name), " 0 or 1=1 ");
-							break;
-						case "boolean":
-							script = script.Replace(string.Format("@{0}", item.Name), " 0 or 1=1 ");
-							break;
-						default:
-							break;
-					}
-				}
+                            break;
+                        case "number":
+                            script = script.Replace(string.Format("@{0}", item.Name), " 0 or 1=1 ");
+                            break;
+                        case "boolean":
+                            script = script.Replace(string.Format("@{0}", item.Name), " 0 or 1=1 ");
+                            break;
+                        default:
+                            break;
+                    }
+                }
 
-			}
+            }
 
-			return script;
-		}
+            return script;
+        }
 
-		public string RetornarScriptConParametros(string script, List<DevExpress.DataAccess.Sql.QueryParameter> lista_parametros, string parametro, string valor)
-		{
+        public string RetornarScriptConParametros(string script, List<DevExpress.DataAccess.Sql.QueryParameter> lista_parametros, string parametro, string valor)
+        {
 
-			foreach (DevExpress.DataAccess.Sql.QueryParameter item in lista_parametros)
-			{
+            foreach (DevExpress.DataAccess.Sql.QueryParameter item in lista_parametros)
+            {
 
-				if (parametro == item.Name)
-				{
-					string tipo_dato = ObtenerTipoDato((item.Type).Name);
+                if (parametro == item.Name)
+                {
+                    string tipo_dato = ObtenerTipoDato((item.Type).Name);
 
-					switch (tipo_dato)
-					{
-						case "string":
-							return script.Replace(string.Format("@{0}", parametro), string.Format("'{0}' ", valor));
+                    switch (tipo_dato)
+                    {
+                        case "string":
+                            return script.Replace(string.Format("@{0}", parametro), string.Format("'{0}' ", valor));
 
-						case "datetime":
-							return script.Replace(string.Format("@{0}", parametro), string.Format("'{0}' ", Convert.ToDateTime(valor)));
-						case "number":
-							return script.Replace(string.Format("@{0}", parametro), string.Format("{0} ", valor));
-						case "boolean":
-							return script.Replace(string.Format("@{0}", parametro), string.Format("{0} ", valor));
-						default:
-							break;
-					}
-				}
+                        case "datetime":
+                            return script.Replace(string.Format("@{0}", parametro), string.Format("'{0}' ", Convert.ToDateTime(valor)));
+                        case "number":
+                            return script.Replace(string.Format("@{0}", parametro), string.Format("{0} ", valor));
+                        case "boolean":
+                            return script.Replace(string.Format("@{0}", parametro), string.Format("{0} ", valor));
+                        default:
+                            break;
+                    }
+                }
 
-			}
+            }
 
-			return script;
+            return script;
 
-		}
+        }
 
 
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Reportes/ConsultarFiltros")]
-		public HttpResponseMessage ConsultarFiltros(string reporte)
-		{
-			try
-			{
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Reportes/ConsultarFiltros")]
+        public HttpResponseMessage ConsultarFiltros(string reporte)
+        {
+            try
+            {
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
-				//ModeloAutenticacion auth = ObtenerModeloReportes();
+                //ModeloAutenticacion auth = ObtenerModeloReportes();
 
-				//var resultado = string.Empty;
+                //var resultado = string.Empty;
 
-				//Ctrl_Reportes _ctrl = new Ctrl_Reportes(auth);
+                //Ctrl_Reportes _ctrl = new Ctrl_Reportes(auth);
 
-				//string script_sql = _ctrl.Consultar(reporte).StrReporte;
+                //string script_sql = _ctrl.Consultar(reporte).StrReporte;
 
-				//if (string.IsNullOrEmpty(script_sql))
-				//{
-				//	return Request.CreateResponse(HttpStatusCode.OK, "");
-				//}
-
-				string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
-
-				string sql_query;
-
-				Cl_ClienteRest<string> cliente_rest = new Cl_ClienteRest<string>(string.Format("{0}/api/Reportes/ConsultarStrReporte?reporte={1}", reporte_url, reporte), 1, "");
-				try
-				{
-					sql_query = cliente_rest.GET();
-				}
-				catch (Exception ex)
-				{
-					var cod = cliente_rest.CodHttp;
-					throw new ApplicationException(ex.Message, ex.InnerException);
-				}
-
-				if (sql_query == null)
-					throw new ApplicationException("Este reporte aún no tiene origen de datos configurados");
-
-
-				if (string.IsNullOrEmpty(sql_query))
-				{
-					return Request.CreateResponse(HttpStatusCode.InternalServerError, "Este reporte aún no tiene origen de datos configurados");
-				}
-
-
-				//string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
-				//string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
-				//string reporte_bd_nombre = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_nombre");
-				//string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
-				//string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
-
-				//MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, MsSqlAuthorizationType.SqlServer);
-				MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
-
-				//MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
-				DevExpress.DataAccess.Sql.SqlDataSource ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
-
-				///***************************************************************
-				//string sql_query = _ctrl.Consultar(reporte).StrReporte;
-				if (!string.IsNullOrEmpty(sql_query))
-				{
-					//ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
-					ds.LoadFromXml(XElement.Parse(sql_query));
-					SelectQuery query = ds.Queries[0] as SelectQuery;
-
-					List<Campo> campos = new List<Campo>();
-
-					string[] tipo_condicion = { "=" };
-					foreach (DevExpress.DataAccess.Sql.QueryParameter item in query.Parameters)
-					{
-						if (item.Name.ToLower() != "empresa" && item.Name.ToLower() != "fechadesde" && item.Name.ToLower() != "fechahasta")
-						{
-							Campo campo = new Campo();
-							campo.dataField = item.Name;// string.Format("{0}.{1}", ((DevExpress.DataAccess.Sql.ColumnExpression)item.Expression).Table.ActualName, ((DevExpress.DataAccess.Sql.ColumnExpression)item.Expression).ColumnName);
-							campo.caption = item.Name;
-							campo.dataType = ObtenerTipoDato((item.Type).Name); //(item.Type).Name.ToLower();
-							campo.filterOperations = tipo_condicion;
-							campos.Add(campo);
-						}
-
-					}
-
-					//Respuesta exitosa
-					return Request.CreateResponse(HttpStatusCode.OK, campos);
-				}
-
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se encontraron los datos para la consulta");
-
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
-
-
-		/// <summary>
-		/// Obtiene el tipo de dato de los paremtros de los reportes
-		/// </summary>
-		/// <param name="tipo"></param>
-		/// <returns></returns>
-		public string ObtenerTipoDato(string tipo)
-		{
-
-			switch (tipo)
-			{
-				case "Expression":
-				case "String":
-					return "string";
-				case "DateTime":
-					return "date";
-				case "Int16":
-				case "Int32":
-				case "Int64":
-				case "Single":
-				case "Double":
-				case "Decimal":
-					return "number";
-				case "Boolean":
-					return "boolean";
-				default:
-					break;
-			}
-			return "string";
-		}
-
-
-
-		#region Objetos
-
-
-		public class Columnas
-		{
-			public List<Campo> Lista_Columna { get; set; }
-			public summary summary { get; set; }
-		}
-
-		public class Campo
-		{
-			public string caption { get; set; }
-			public string dataField { get; set; }
-			public string dataType { get; set; }
-			public dynamic format { get; set; }
-			public string alignment { get; set; }
-			public string[] filterOperations { get; set; }
-			//public lookup lookup { get; set; }
-		}
-
-		public class formato
-		{
-			public string type { get; set; }
-			public int precision { get; set; }
-		}
-
-
-		public class lookup
-		{
-			public string dataSource { get; set; }
-		}
-
-
-		public class summary
-		{
-			public List<groupItems> groupItems { get; set; }
-			public List<totalItems> totalItems { get; set; }
-		}
-
-		public class groupItems
-		{
-			public string column { get; set; }
-			public string summaryType { get; set; }
-			public formato valueFormat { get; set; }
-			public bool showInGroupFooter { get; set; }
-			public string displayFormat { get; set; }
-			public bool alignByColumn { get; set; }
-		}
-
-		public class totalItems
-		{
-			public string column { get; set; }
-			public string summaryType { get; set; }
-			public formato valueFormat { get; set; }
-			public bool showInGroupFooter { get; set; }
-			public string displayFormat { get; set; }
-			public bool alignByColumn { get; set; }
-		}
-
-
-
-		#endregion
-
-
-		private DataSet ToDataSet(SqlDataSource sds)
-		{
-			sds.RebuildResultSchema();
-			DataSet ds = new DataSet();
-			DataTable dt = new DataTable("Data");
-			ResultSet rs = (sds as IListSource).GetList() as ResultSet;
-			ResultTable rt = rs.Tables.First();
-			List<String> columnList = new List<string>();
-
-			dt.Clear();
-
-			if (rt != null)
-			{
-				//Add columns  
-				foreach (ResultColumn rc in rt.Columns)
-				{
-					DataColumn dc = new DataColumn(rc.DisplayName);
-					dc.DataType = rc.PropertyType;
-					dt.Columns.Add(rc.DisplayName);
-					columnList.Add(rc.DisplayName);
-				}
-
-				//Add rows  
-				for (int i = 0; i < rt.Count; i++)
-				{
-					DataRow dr = dt.NewRow();
-					ArrayList rowVals = new ArrayList();
-
-					foreach (ResultColumn rc in rt.Columns)
-					{
-						rowVals.Add(rc.GetValue((ResultRow)((IList)rt)[i]));
-					}
-
-					dr.ItemArray = rowVals.ToArray();
-					dt.Rows.Add(dr);
-					dr.AcceptChanges();
-				}
-
-				ds.Tables.Add(dt);
-			}
-
-			return ds;
-		}
-
-
-		//***************************************************PLANTILLAS
-
-
-
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/PlantillaReportes/ConsultarReportesPlantillas")]
-		public HttpResponseMessage ConsultarReportesPlantillas(string reporte)
-		{
-			try
-			{
+                //if (string.IsNullOrEmpty(script_sql))
+                //{
+                //	return Request.CreateResponse(HttpStatusCode.OK, "");
+                //}
+
+                string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
+
+                string sql_query;
+
+                Cl_ClienteRest<string> cliente_rest = new Cl_ClienteRest<string>(string.Format("{0}/api/Reportes/ConsultarStrReporte?reporte={1}", reporte_url, reporte), 1, "");
+                try
+                {
+                    sql_query = cliente_rest.GET();
+                }
+                catch (Exception ex)
+                {
+                    var cod = cliente_rest.CodHttp;
+                    throw new ApplicationException(ex.Message, ex.InnerException);
+                }
+
+                if (sql_query == null)
+                    throw new ApplicationException("Este reporte aún no tiene origen de datos configurados");
+
+
+                if (string.IsNullOrEmpty(sql_query))
+                {
+                    return Request.CreateResponse(HttpStatusCode.InternalServerError, "Este reporte aún no tiene origen de datos configurados");
+                }
+
+
+                //string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
+                //string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
+                //string reporte_bd_nombre = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_nombre");
+                //string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
+                //string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
+
+                //MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, MsSqlAuthorizationType.SqlServer);
+                MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
+
+                //MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
+                DevExpress.DataAccess.Sql.SqlDataSource ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
+
+                ///***************************************************************
+                //string sql_query = _ctrl.Consultar(reporte).StrReporte;
+                if (!string.IsNullOrEmpty(sql_query))
+                {
+                    //ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
+                    ds.LoadFromXml(XElement.Parse(sql_query));
+                    SelectQuery query = ds.Queries[0] as SelectQuery;
+
+                    List<Campo> campos = new List<Campo>();
+
+                    string[] tipo_condicion = { "=" };
+                    foreach (DevExpress.DataAccess.Sql.QueryParameter item in query.Parameters)
+                    {
+                        if (item.Name.ToLower() != "empresa" && item.Name.ToLower() != "fechadesde" && item.Name.ToLower() != "fechahasta")
+                        {
+                            Campo campo = new Campo();
+                            campo.dataField = item.Name;// string.Format("{0}.{1}", ((DevExpress.DataAccess.Sql.ColumnExpression)item.Expression).Table.ActualName, ((DevExpress.DataAccess.Sql.ColumnExpression)item.Expression).ColumnName);
+                            campo.caption = item.Name;
+                            campo.dataType = ObtenerTipoDato((item.Type).Name); //(item.Type).Name.ToLower();
+                            campo.filterOperations = tipo_condicion;
+                            campos.Add(campo);
+                        }
+
+                    }
+
+                    //Respuesta exitosa
+                    return Request.CreateResponse(HttpStatusCode.OK, campos);
+                }
+
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se encontraron los datos para la consulta");
+
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+
+        /// <summary>
+        /// Obtiene el tipo de dato de los paremtros de los reportes
+        /// </summary>
+        /// <param name="tipo"></param>
+        /// <returns></returns>
+        public string ObtenerTipoDato(string tipo)
+        {
+
+            switch (tipo)
+            {
+                case "Expression":
+                case "String":
+                    return "string";
+                case "DateTime":
+                    return "date";
+                case "Int16":
+                case "Int32":
+                case "Int64":
+                case "Single":
+                case "Double":
+                case "Decimal":
+                    return "number";
+                case "Boolean":
+                    return "boolean";
+                default:
+                    break;
+            }
+            return "string";
+        }
+
+
+
+        #region Objetos
+
+
+        public class Columnas
+        {
+            public List<Campo> Lista_Columna { get; set; }
+            public summary summary { get; set; }
+        }
+
+        public class Campo
+        {
+            public string caption { get; set; }
+            public string dataField { get; set; }
+            public string dataType { get; set; }
+            public dynamic format { get; set; }
+            public string alignment { get; set; }
+            public string[] filterOperations { get; set; }
+            //public lookup lookup { get; set; }
+        }
+
+        public class formato
+        {
+            public string type { get; set; }
+            public int precision { get; set; }
+        }
+
+
+        public class lookup
+        {
+            public string dataSource { get; set; }
+        }
+
+
+        public class summary
+        {
+            public List<groupItems> groupItems { get; set; }
+            public List<totalItems> totalItems { get; set; }
+        }
+
+        public class groupItems
+        {
+            public string column { get; set; }
+            public string summaryType { get; set; }
+            public formato valueFormat { get; set; }
+            public bool showInGroupFooter { get; set; }
+            public string displayFormat { get; set; }
+            public bool alignByColumn { get; set; }
+        }
+
+        public class totalItems
+        {
+            public string column { get; set; }
+            public string summaryType { get; set; }
+            public formato valueFormat { get; set; }
+            public bool showInGroupFooter { get; set; }
+            public string displayFormat { get; set; }
+            public bool alignByColumn { get; set; }
+        }
+
+
+
+        #endregion
+
+
+        private DataSet ToDataSet(SqlDataSource sds)
+        {
+            sds.RebuildResultSchema();
+            DataSet ds = new DataSet();
+            DataTable dt = new DataTable("Data");
+            ResultSet rs = (sds as IListSource).GetList() as ResultSet;
+            ResultTable rt = rs.Tables.First();
+            List<String> columnList = new List<string>();
+
+            dt.Clear();
+
+            if (rt != null)
+            {
+                //Add columns  
+                foreach (ResultColumn rc in rt.Columns)
+                {
+                    DataColumn dc = new DataColumn(rc.DisplayName);
+                    dc.DataType = rc.PropertyType;
+                    dt.Columns.Add(rc.DisplayName);
+                    columnList.Add(rc.DisplayName);
+                }
+
+                //Add rows  
+                for (int i = 0; i < rt.Count; i++)
+                {
+                    DataRow dr = dt.NewRow();
+                    ArrayList rowVals = new ArrayList();
+
+                    foreach (ResultColumn rc in rt.Columns)
+                    {
+                        rowVals.Add(rc.GetValue((ResultRow)((IList)rt)[i]));
+                    }
+
+                    dr.ItemArray = rowVals.ToArray();
+                    dt.Rows.Add(dr);
+                    dr.AcceptChanges();
+                }
+
+                ds.Tables.Add(dt);
+            }
+
+            return ds;
+        }
+
+
+        //***************************************************PLANTILLAS
+
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/PlantillaReportes/ConsultarReportesPlantillas")]
+        public HttpResponseMessage ConsultarReportesPlantillas(string reporte)
+        {
+            try
+            {
 
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 
-				Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
+                Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
 
-				var reportes = Ctrl.Consultar(reporte, auth.App_Usuario);
+                var reportes = Ctrl.Consultar(reporte, auth.App_Usuario);
 
-				var resultado = reportes.Select(d => new
-				{
-					d.StrIdReporte,
-					Plantilla = d.StrPlantilla,
-					d.StrUsuario,
-					d.StrPlantillaCampos,
-					d.StrPlantillaFiltros,
-					d.IdSeguridad
-				});
+                var resultado = reportes.Select(d => new
+                {
+                    d.StrIdReporte,
+                    Plantilla = d.StrPlantilla,
+                    d.StrUsuario,
+                    d.StrPlantillaCampos,
+                    d.StrPlantillaFiltros,
+                    d.IdSeguridad
+                });
 
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
 
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-		}
+        }
 
-		[JwtAuthentication]
-		[HttpPost]
-		[Route("api/PlantillaReportes/GuardarReportesPlantillas")]
-		public HttpResponseMessage GuardarReportesPlantillas(TblPlantillasReportes plantilla_usuario)
-		{
-			try
-			{
-
-                ActualizarPermisoAplicacion();
-
-                if (plantilla_usuario == null)
-				{
-					throw new ApplicationException("No se encontraron datos");
-				}
-
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-
-				Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
-
-				TblPlantillasReportes plantilla = new TblPlantillasReportes();
-
-				plantilla.Aplicacion = auth.App_Codigo;
-				plantilla.IdSeguridad = Guid.NewGuid();
-				plantilla.StrUsuario = auth.App_Usuario;
-				plantilla.StrIdReporte = plantilla_usuario.StrIdReporte;
-				plantilla.StrPlantilla = plantilla_usuario.StrPlantilla;
-				plantilla.StrPlantillaFiltros = plantilla_usuario.StrPlantillaFiltros;
-				plantilla.StrPlantillaCampos = plantilla_usuario.StrPlantillaCampos;
-
-
-				try
-				{
-					plantilla = Ctrl.Insertar(plantilla);
-				}
-				catch (Exception ex)
-				{
-					//Validamos si estan intentanto actualizar la plantilla
-					if (ex.InnerException.InnerException.Message.Contains("Cannot insert duplicate key"))
-					{
-						try
-						{
-							Ctrl.Delete(plantilla);
-						}
-						catch (Exception)
-						{
-						}
-
-						var plantilla2 = Ctrl.Consultar(plantilla_usuario.StrIdReporte, plantilla_usuario.StrPlantilla, auth.App_Usuario, auth.App_Codigo);
-
-						try
-						{
-							Ctrl.Delete(plantilla2);
-						}
-						catch (Exception)
-						{
-						}
-						//Actualizamos la plantilla
-						plantilla = Ctrl.Insertar(plantilla);
-					}
-				}
-
-				var reportes = Ctrl.Consultar(plantilla.StrIdReporte, auth.App_Usuario);
-
-				var resultado = reportes.Select(d => new
-				{
-					d.StrIdReporte,
-					Plantilla = d.StrPlantilla,
-					d.StrUsuario,
-					d.StrPlantillaCampos,
-					d.StrPlantillaFiltros,
-					d.IdSeguridad
-				});
-
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
-
-		[JwtAuthentication]
-		[HttpPost]
-		[Route("api/PlantillaReportes/CopiarPlantilla")]
-		public HttpResponseMessage CopiarPlantilla(string reporte, string plantilla_usuario, string usuario)
-		{
-
-			try
-			{
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/PlantillaReportes/GuardarReportesPlantillas")]
+        public HttpResponseMessage GuardarReportesPlantillas(TblPlantillasReportes plantilla_usuario)
+        {
+            try
+            {
 
                 ActualizarPermisoAplicacion();
 
                 if (plantilla_usuario == null)
-				{
-					throw new ApplicationException("No se encontraron datos");
-				}
+                {
+                    throw new ApplicationException("No se encontraron datos");
+                }
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-
-
-				Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
-
-				TblPlantillasReportes plantilla = new TblPlantillasReportes();
-
-				plantilla = Ctrl.Consultar(reporte, plantilla_usuario, auth.App_Usuario, auth.App_Codigo);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 
-				TblPlantillasReportes copia_plantilla = new TblPlantillasReportes();
+                Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
 
-				copia_plantilla.Aplicacion = plantilla.Aplicacion;
-				copia_plantilla.StrIdReporte = plantilla.StrIdReporte;
-				copia_plantilla.StrPlantilla = plantilla.StrPlantilla;
-				copia_plantilla.StrPlantillaCampos = plantilla.StrPlantillaCampos;
-				copia_plantilla.StrPlantillaFiltros = plantilla.StrPlantillaFiltros;
-				copia_plantilla.StrUsuario = usuario;
+                TblPlantillasReportes plantilla = new TblPlantillasReportes();
 
-
-				try
-				{
-					plantilla = Ctrl.Insertar(copia_plantilla);
-				}
-				catch (Exception ex)
-				{
-					//Validamos si estan intentanto actualizar la plantilla
-					if (ex.InnerException.InnerException.Message.Contains("Cannot insert duplicate key"))
-					{
-						return Request.CreateResponse(HttpStatusCode.InternalServerError, "El usuario ya tiene una plantilla con este nombre");
-					}
-					else
-					{
-						return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-					}
-				}
-
-				var reportes = Ctrl.Consultar(plantilla.StrIdReporte, auth.App_Usuario);
-
-				var resultado = reportes.Select(d => new
-				{
-					d.StrIdReporte,
-					Plantilla = d.StrPlantilla,
-					d.StrUsuario,
-					d.StrPlantillaCampos,
-					d.StrPlantillaFiltros,
-					d.IdSeguridad
-				});
-
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
+                plantilla.Aplicacion = auth.App_Codigo;
+                plantilla.IdSeguridad = Guid.NewGuid();
+                plantilla.StrUsuario = auth.App_Usuario;
+                plantilla.StrIdReporte = plantilla_usuario.StrIdReporte;
+                plantilla.StrPlantilla = plantilla_usuario.StrPlantilla;
+                plantilla.StrPlantillaFiltros = plantilla_usuario.StrPlantillaFiltros;
+                plantilla.StrPlantillaCampos = plantilla_usuario.StrPlantillaCampos;
 
 
-		[JwtAuthentication]
-		[HttpDelete]
-		[Route("api/PlantillaReportes/EliminarReportesPlantillas")]
-		public HttpResponseMessage EliminarReportesPlantillas(string reporte, string plantilla_usuario)
-		{
-			try
-			{
+                try
+                {
+                    plantilla = Ctrl.Insertar(plantilla);
+                }
+                catch (Exception ex)
+                {
+                    //Validamos si estan intentanto actualizar la plantilla
+                    if (ex.InnerException.InnerException.Message.Contains("Cannot insert duplicate key"))
+                    {
+                        try
+                        {
+                            Ctrl.Delete(plantilla);
+                        }
+                        catch (Exception)
+                        {
+                        }
+
+                        var plantilla2 = Ctrl.Consultar(plantilla_usuario.StrIdReporte, plantilla_usuario.StrPlantilla, auth.App_Usuario, auth.App_Codigo);
+
+                        try
+                        {
+                            Ctrl.Delete(plantilla2);
+                        }
+                        catch (Exception)
+                        {
+                        }
+                        //Actualizamos la plantilla
+                        plantilla = Ctrl.Insertar(plantilla);
+                    }
+                }
+
+                var reportes = Ctrl.Consultar(plantilla.StrIdReporte, auth.App_Usuario);
+
+                var resultado = reportes.Select(d => new
+                {
+                    d.StrIdReporte,
+                    Plantilla = d.StrPlantilla,
+                    d.StrUsuario,
+                    d.StrPlantillaCampos,
+                    d.StrPlantillaFiltros,
+                    d.IdSeguridad
+                });
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/PlantillaReportes/CopiarPlantilla")]
+        public HttpResponseMessage CopiarPlantilla(string reporte, string plantilla_usuario, string usuario)
+        {
+
+            try
+            {
 
                 ActualizarPermisoAplicacion();
 
                 if (plantilla_usuario == null)
-				{
-					throw new ApplicationException("No se encontraron datos");
-				}
+                {
+                    throw new ApplicationException("No se encontraron datos");
+                }
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 
-				Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
+                Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
 
-				TblPlantillasReportes plantilla = new TblPlantillasReportes();
+                TblPlantillasReportes plantilla = new TblPlantillasReportes();
 
-				plantilla = Ctrl.Consultar(reporte, plantilla_usuario, auth.App_Usuario, auth.App_Codigo);
+                plantilla = Ctrl.Consultar(reporte, plantilla_usuario, auth.App_Usuario, auth.App_Codigo);
 
-				Ctrl.Delete(plantilla);
 
-				var reportes = Ctrl.Consultar(plantilla.StrIdReporte, auth.App_Usuario);
+                TblPlantillasReportes copia_plantilla = new TblPlantillasReportes();
 
-				var resultado = reportes.Select(d => new
-				{
-					d.StrIdReporte,
-					Plantilla = d.StrPlantilla,
-					d.StrUsuario,
-					d.StrPlantillaCampos,
-					d.StrPlantillaFiltros,
-					d.IdSeguridad
-				});
+                copia_plantilla.Aplicacion = plantilla.Aplicacion;
+                copia_plantilla.StrIdReporte = plantilla.StrIdReporte;
+                copia_plantilla.StrPlantilla = plantilla.StrPlantilla;
+                copia_plantilla.StrPlantillaCampos = plantilla.StrPlantillaCampos;
+                copia_plantilla.StrPlantillaFiltros = plantilla.StrPlantillaFiltros;
+                copia_plantilla.StrUsuario = usuario;
 
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+                try
+                {
+                    plantilla = Ctrl.Insertar(copia_plantilla);
+                }
+                catch (Exception ex)
+                {
+                    //Validamos si estan intentanto actualizar la plantilla
+                    if (ex.InnerException.InnerException.Message.Contains("Cannot insert duplicate key"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "El usuario ya tiene una plantilla con este nombre");
+                    }
+                    else
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+                    }
+                }
 
-		}
+                var reportes = Ctrl.Consultar(plantilla.StrIdReporte, auth.App_Usuario);
 
-		[JwtAuthentication]
-		[HttpPut]
-		[Route("api/PlantillaReportes/Storage")]
-		public HttpResponseMessage PUT(string reporte, string plantilla_usuario, FormDataCollection datos)
-		{
-			try
-			{
+                var resultado = reportes.Select(d => new
+                {
+                    d.StrIdReporte,
+                    Plantilla = d.StrPlantilla,
+                    d.StrUsuario,
+                    d.StrPlantillaCampos,
+                    d.StrPlantillaFiltros,
+                    d.IdSeguridad
+                });
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/PlantillaReportes/EliminarReportesPlantillas")]
+        public HttpResponseMessage EliminarReportesPlantillas(string reporte, string plantilla_usuario)
+        {
+            try
+            {
+
+                ActualizarPermisoAplicacion();
+
+                if (plantilla_usuario == null)
+                {
+                    throw new ApplicationException("No se encontraron datos");
+                }
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+
+                Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
+
+                TblPlantillasReportes plantilla = new TblPlantillasReportes();
+
+                plantilla = Ctrl.Consultar(reporte, plantilla_usuario, auth.App_Usuario, auth.App_Codigo);
+
+                Ctrl.Delete(plantilla);
+
+                var reportes = Ctrl.Consultar(plantilla.StrIdReporte, auth.App_Usuario);
+
+                var resultado = reportes.Select(d => new
+                {
+                    d.StrIdReporte,
+                    Plantilla = d.StrPlantilla,
+                    d.StrUsuario,
+                    d.StrPlantillaCampos,
+                    d.StrPlantillaFiltros,
+                    d.IdSeguridad
+                });
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/PlantillaReportes/Storage")]
+        public HttpResponseMessage PUT(string reporte, string plantilla_usuario, FormDataCollection datos)
+        {
+            try
+            {
 
                 ActualizarPermisoAplicacion();
 
                 string campos = string.Empty;
-				foreach (var item in datos)
-				{
-					var s = item;
-					campos = s.Key;
-				}
+                foreach (var item in datos)
+                {
+                    var s = item;
+                    campos = s.Key;
+                }
 
-				if (plantilla_usuario == null)
-				{
-					throw new ApplicationException("No se encontraron datos");
-				}
+                if (plantilla_usuario == null)
+                {
+                    throw new ApplicationException("No se encontraron datos");
+                }
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 
-				Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
+                Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
 
-				TblPlantillasReportes plantilla = new TblPlantillasReportes();
+                TblPlantillasReportes plantilla = new TblPlantillasReportes();
 
-				plantilla = Ctrl.Consultar(reporte, plantilla_usuario, auth.App_Usuario, auth.App_Codigo);
+                plantilla = Ctrl.Consultar(reporte, plantilla_usuario, auth.App_Usuario, auth.App_Codigo);
 
-				plantilla.StrPlantillaCampos = campos;
+                plantilla.StrPlantillaCampos = campos;
 
-				Ctrl.Actualizar(plantilla);
+                Ctrl.Actualizar(plantilla);
 
-				return Request.CreateResponse(HttpStatusCode.OK, "");
+                return Request.CreateResponse(HttpStatusCode.OK, "");
 
-			}
-			catch (OutOfMemoryException e)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, "La información que intenta consultar tiene muchos registros, por favor intente colocar algunos filtros.");
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+            }
+            catch (OutOfMemoryException e)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "La información que intenta consultar tiene muchos registros, por favor intente colocar algunos filtros.");
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-		}
+        }
 
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/PlantillaReportes/Storage")]
-		public HttpResponseMessage GET(string reporte, string plantilla_usuario)
-		{
-			try
-			{
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/PlantillaReportes/Storage")]
+        public HttpResponseMessage GET(string reporte, string plantilla_usuario)
+        {
+            try
+            {
 
                 ActualizarPermisoAplicacion();
 
                 if (plantilla_usuario != null)
-				{
+                {
 
-					ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                    ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-					Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
+                    Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
 
-					TblPlantillasReportes plantilla = new TblPlantillasReportes();
+                    TblPlantillasReportes plantilla = new TblPlantillasReportes();
 
-					plantilla = Ctrl.Consultar(reporte, plantilla_usuario, auth.App_Usuario, auth.App_Codigo);
+                    plantilla = Ctrl.Consultar(reporte, plantilla_usuario, auth.App_Usuario, auth.App_Codigo);
 
-					if (plantilla != null)
-					{
-						return Request.CreateResponse(HttpStatusCode.OK, plantilla.StrPlantillaCampos);
-					}
+                    if (plantilla != null)
+                    {
+                        return Request.CreateResponse(HttpStatusCode.OK, plantilla.StrPlantillaCampos);
+                    }
 
-					return Request.CreateResponse(HttpStatusCode.OK, "");
-				}
-				return Request.CreateResponse(HttpStatusCode.OK, "");
+                    return Request.CreateResponse(HttpStatusCode.OK, "");
+                }
+                return Request.CreateResponse(HttpStatusCode.OK, "");
 
-			}
-			catch (OutOfMemoryException e)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, "La información que intenta consultar tiene muchos registros, por favor intente colocar algunos filtros.");
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+            }
+            catch (OutOfMemoryException e)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, "La información que intenta consultar tiene muchos registros, por favor intente colocar algunos filtros.");
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-		}
-
-
-		/// <summary>
-		/// Retorna el modelo de autenticacion para el manejo de los reportes
-		/// </summary>
-		/// <returns>ModeloAutenticacion</returns>
-		public ModeloAutenticacion ObtenerModeloReportes()
-		{
-
-			string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
-			string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
-			string reporte_bd_nombre = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_nombre");
-			string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
-			string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
-
-			ModeloAutenticacion auth;
-			MotorBd motor = new MotorBd();
-			auth = new ModeloAutenticacion(reporte_empresa_identificacion, reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, 1, 1, "1", motor);
-
-			return auth;
-
-		}
+        }
 
 
+        /// <summary>
+        /// Retorna el modelo de autenticacion para el manejo de los reportes
+        /// </summary>
+        /// <returns>ModeloAutenticacion</returns>
+        public ModeloAutenticacion ObtenerModeloReportes()
+        {
+
+            string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
+            string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
+            string reporte_bd_nombre = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_nombre");
+            string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
+            string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
+
+            ModeloAutenticacion auth;
+            MotorBd motor = new MotorBd();
+            auth = new ModeloAutenticacion(reporte_empresa_identificacion, reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, 1, 1, "1", motor);
+
+            return auth;
+
+        }
 
 
 
 
 
 
-		#region Campos Reportes
 
-		/// <summary>
-		/// Obtiene los campos del Origen de datos (Aqui aun no se han cargado en la tabla TblReportesCampos)
-		/// </summary>
-		/// <param name="reporte"></param>
-		/// <returns></returns>
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/ReportesCampos/ObtenerCamposdelReporte")]
-		public HttpResponseMessage ObtenerCamposdelReporte(string reporte)
-		{
-			try
-			{
+
+        #region Campos Reportes
+
+        /// <summary>
+        /// Obtiene los campos del Origen de datos (Aqui aun no se han cargado en la tabla TblReportesCampos)
+        /// </summary>
+        /// <param name="reporte"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ReportesCampos/ObtenerCamposdelReporte")]
+        public HttpResponseMessage ObtenerCamposdelReporte(string reporte)
+        {
+            try
+            {
 
                 ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
-				string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
+                string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
 
-				Columnas campos = null;
+                Columnas campos = null;
 
-				Cl_ClienteRest<Columnas> cliente_rest = new Cl_ClienteRest<Columnas>(string.Format("{0}/api/srvReportesCampos/srvObtenerCamposDelReporte?reporte={1}", reporte_url, reporte), 1, "");
-				try
-				{
-					campos = cliente_rest.GET();
-				}
-				catch (Exception ex)
-				{
-					var cod = cliente_rest.CodHttp;
-					throw new ApplicationException(ex.Message, ex.InnerException);
-				}
+                Cl_ClienteRest<Columnas> cliente_rest = new Cl_ClienteRest<Columnas>(string.Format("{0}/api/srvReportesCampos/srvObtenerCamposDelReporte?reporte={1}", reporte_url, reporte), 1, "");
+                try
+                {
+                    campos = cliente_rest.GET();
+                }
+                catch (Exception ex)
+                {
+                    var cod = cliente_rest.CodHttp;
+                    throw new ApplicationException(ex.Message, ex.InnerException);
+                }
 
-				return Request.CreateResponse(HttpStatusCode.OK, campos);
+                return Request.CreateResponse(HttpStatusCode.OK, campos);
 
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
-
-
-
-
-		/// <summary>
-		/// Retorna el tipo de dato segun el formato
-		/// </summary>
-		/// <param name="tipo"></param>
-		/// <returns></returns>
-		public dynamic ObtenerFormatoSegunTipo(string tipo)
-		{
-			formato f = new formato();
-			switch (tipo)
-			{
-
-				case "number":
-					return "";
-				case "price":
-				case "currency":
-					f = new formato();
-					f.type = "fixedPoint";
-					f.precision = 0;
-					return f;
-				case "percent":
-					f = new formato();
-					f.type = "percent";
-					f.precision = 0;
-					return f;
-				case "date":
-					return "yyyy-MM-dd";
-				case "string":
-					return "";
-				default:
-					return "";
-			}
-
-		}
-
-
-		public string ObtenerTipoDatoSegunTipo(string tipo)
-		{
-			switch (tipo)
-			{
-				case "currency":
-				case "percent":
-				case "number":
-				case "price":
-					return "number";
-				case "date":
-					return "date";
-				case "string":
-					return "string";
-				default:
-					return "string";
-			}
-
-		}
-
-
-		public string ObtenerAlineacionSegunTipoDato(string tipo)
-		{
-			switch (tipo)
-			{
-				case "price":
-				case "number":
-				case "currency":
-				case "percent":
-					return "right";
-				case "date":
-				case "string":
-					return "left";
-				default:
-					return "left";
-			}
-
-		}
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
 
 
 
-		//Se debe quitar el comentario, una vez se agregue la tabla tblreportescampos
 
-		/// <summary>
-		/// Obtiene las columnas del reporte, directamente directamente desde el origen de datos (QA)
-		/// </summary>
-		/// <param name="reporte"></param>
-		/// <returns></returns>
-		[AllowAnonymous]
-		[HttpGet]
-		[Route("api/srvReportesCampos/srvObtenerColumnasdelReporte")]
-		public HttpResponseMessage srvObtenerColumnasdelReporte(string reporte)
-		{
-			try
-			{
+        /// <summary>
+        /// Retorna el tipo de dato segun el formato
+        /// </summary>
+        /// <param name="tipo"></param>
+        /// <returns></returns>
+        public dynamic ObtenerFormatoSegunTipo(string tipo)
+        {
+            formato f = new formato();
+            switch (tipo)
+            {
+                case "string":
+                    f = new formato();
+                    f.type = "";
+                    f.precision = 0;
+                    return f;
+                case "number":
+                    f = new formato();
+                    f.type = "number";
+                    f.precision = 0;
+                    return f;
+                case "price":
+                    f = new formato();
+                    f.type = "fixedPoint";
+                    f.precision = 0;
+                    return f;
+                case "currency":
+                    f = new formato();
+                    f.type = "fixedPoint";
+                    f.precision = 0;
+                    return f;
+                case "percent":
+                    f = new formato();
+                    f.type = "percent";
+                    f.precision = 0;
+                    return f;
+                case "date":
+                    f = new formato();
+                    f.type = "date";
+                    f.precision = 0;
+                    return f;
 
-				//Conexion Datos QA
-				ModeloAutenticacion auth = ObtenerModeloReportes();
+                default:
+                    f = new formato();
+                    f.type = "";
+                    f.precision = 0;
+                    return f;
+            }
+
+        }
+
+        public string ObtenerTipoOperacion(int tipo)
+        {
+
+            switch (tipo)
+            {
+
+                case 1:
+                    return "sum";
+                case 2:
+                    return "max";
+                case 3:
+                    return "min";
+                case 4:
+                    return "count";
+                case 5:
+                    return "avg";
+                default:
+                    return "sum";
+            }
+
+        }
 
 
-				Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
+        public string ObtenerTipoDatoSegunTipo(string tipo)
+        {
+            switch (tipo)
+            {
+                case "currency":
+                case "percent":
+                case "number":
+                case "price":
+                    return "number";
+                case "date":
+                    return "date";
+                case "string":
+                    return "string";
+                default:
+                    return "string";
+            }
 
-				List<TblReportesCampos> tabla_reporte = ctrl.Consultar(reporte);
+        }
 
 
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, tabla_reporte);
+        public string ObtenerAlineacionSegunTipoDato(string tipo)
+        {
+            switch (tipo)
+            {
+                case "price":
+                case "number":
+                case "currency":
+                case "percent":
+                    return "right";
+                case "date":
+                case "string":
+                    return "left";
+                default:
+                    return "left";
+            }
 
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+        }
 
-		}
 
-		[JwtAuthentication]
-		[HttpPut]
-		[Route("api/srvReportesCampos/srvActualizarColumnadelReporte")]
-		public HttpResponseMessage srvActualizarColumnadelReporte(FormDataCollection form, string reporte)
-		{
-			try
-			{
+
+        //Se debe quitar el comentario, una vez se agregue la tabla tblreportescampos
+
+        /// <summary>
+        /// Obtiene las columnas del reporte, directamente directamente desde el origen de datos (QA)
+        /// </summary>
+        /// <param name="reporte"></param>
+        /// <returns></returns>
+        [AllowAnonymous]
+        [HttpGet]
+        [Route("api/srvReportesCampos/srvObtenerColumnasdelReporte")]
+        public HttpResponseMessage srvObtenerColumnasdelReporte(string reporte)
+        {
+            try
+            {
+
+                //Conexion Datos QA
+                ModeloAutenticacion auth = ObtenerModeloReportes();
+
+
+                Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
+
+                List<TblReportesCampos> tabla_reporte = ctrl.Consultar(reporte);
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, tabla_reporte);
+
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/srvReportesCampos/srvActualizarColumnadelReporte")]
+        public HttpResponseMessage srvActualizarColumnadelReporte(FormDataCollection form, string reporte)
+        {
+            try
+            {
                 ActualizarPermisoAplicacion();
 
                 //Conexion Datos QA
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
-				Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
+                Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
 
-				var key = form.Get("key");
-				var values = form.Get("values");
+                var key = form.Get("key");
+                var values = form.Get("values");
 
-				var campo = ctrl.ConsultarColumnaReporte(reporte, key);
+                var campo = ctrl.ConsultarColumnaReporte(reporte, key);
 
-				JsonConvert.PopulateObject(values, campo);
+                JsonConvert.PopulateObject(values, campo);
 
-				campo = ctrl.Actualizar(campo);
+                campo = ctrl.Actualizar(campo);
 
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, campo);
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, campo);
 
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-		}
-
-
-
-		[AllowAnonymous]
-		[HttpGet]
-		[Route("api/srvReportesCampos/srvObtenerCamposDelReporte")]
-		public HttpResponseMessage srvObtenerCamposDelReporte(string reporte)
-		{
-			try
-			{
-
-				//Conexion Datos QA
-				ModeloAutenticacion auth = ObtenerModeloReportes();
-
-
-				Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
-
-				List<TblReportesCampos> tabla_reporte = ctrl.Consultar(reporte);
-
-
-				Columnas lista_columna = new Columnas();
-
-
-				summary summary = new summary();
-				List<groupItems> lista_groupItems = new List<groupItems>();
-				groupItems groupItems = new groupItems();
-
-				List<totalItems> lista_totalItems = new List<totalItems>();
-				totalItems totalItems = new totalItems();
-
-				List<Campo> campos = new List<Campo>();
-
-				foreach (TblReportesCampos item in tabla_reporte)
-				{
-					//Campos
-					//*******************
-					Campo campo = new Campo();
-					campo.dataField = item.StrColumna;
-					campo.caption = item.StrColumna;
-					campo.dataType = ObtenerTipoDatoSegunTipo(item.StrTipo);
-					campo.alignment = ObtenerAlineacionSegunTipoDato(item.StrTipo);
-					campo.format = ObtenerFormatoSegunTipo(item.StrTipo);
-
-
-					campos.Add(campo);
-
-					//Summary
-					//*******************
-
-					if (item.IntTotaliza)
-					{
-						groupItems = new groupItems();
-						groupItems.column = item.StrColumna;
-						groupItems.summaryType = "sum";
-						groupItems.valueFormat = ObtenerFormatoSegunTipo("currency");
-						groupItems.showInGroupFooter = false;
-						groupItems.alignByColumn = true;
-						groupItems.displayFormat = "{0}";
-						lista_groupItems.Add(groupItems);
-
-						totalItems = new totalItems();
-						totalItems.column = item.StrColumna;
-						totalItems.summaryType = "sum";
-						totalItems.valueFormat = ObtenerFormatoSegunTipo("currency");
-						totalItems.showInGroupFooter = false;
-						totalItems.alignByColumn = true;
-						totalItems.displayFormat = "{0}";
-						lista_totalItems.Add(totalItems);
-					}
-
-				}
-
-				summary.groupItems = lista_groupItems;
-				summary.totalItems = lista_totalItems;
-
-				lista_columna.Lista_Columna = campos;
-				lista_columna.summary = summary;
+        }
 
 
 
+        [AllowAnonymous]
+        [HttpGet]
+        [Route("api/srvReportesCampos/srvObtenerCamposDelReporte")]
+        public HttpResponseMessage srvObtenerCamposDelReporte(string reporte)
+        {
+            try
+            {
 
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, lista_columna);
-
-
-
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-
-		}
+                //Conexion Datos QA
+                ModeloAutenticacion auth = ObtenerModeloReportes();
 
 
-		#endregion
+                Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
+
+                List<TblReportesCampos> tabla_reporte = ctrl.Consultar(reporte);
+
+
+                Columnas lista_columna = new Columnas();
+
+
+                summary summary = new summary();
+                List<groupItems> lista_groupItems = new List<groupItems>();
+                groupItems groupItems = new groupItems();
+
+                List<totalItems> lista_totalItems = new List<totalItems>();
+                totalItems totalItems = new totalItems();
+
+                List<Campo> campos = new List<Campo>();
+
+                foreach (TblReportesCampos item in tabla_reporte)
+                {
+                    //Campos
+                    //*******************
+                    Campo campo = new Campo();
+                    campo.dataField = item.StrColumna;
+                    campo.caption = item.StrColumna;
+                    campo.dataType = ObtenerTipoDatoSegunTipo(item.StrTipo);
+                    campo.alignment = ObtenerAlineacionSegunTipoDato(item.StrTipo);
+                    if (item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
+                    {
+                        campo.format = ObtenerFormatoSegunTipo(item.StrTipo);
+                    }
+
+                    campos.Add(campo);
+
+                    //Summary
+                    //*******************
+
+                    if (item.IntTipoCalculo > 0)
+                    {
+                        groupItems = new groupItems();
+                        groupItems.column = item.StrColumna;
+                        groupItems.summaryType = ObtenerTipoOperacion(item.IntTipoCalculo);
+                        if (item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
+                        {
+                            groupItems.valueFormat = ObtenerFormatoSegunTipo(item.StrTipo);
+                        }
+
+
+                        groupItems.showInGroupFooter = false;
+                        groupItems.alignByColumn = true;
+                        groupItems.displayFormat = "{0}";
+                        lista_groupItems.Add(groupItems);
+
+                        totalItems = new totalItems();
+                        totalItems.column = item.StrColumna;
+                        totalItems.summaryType = ObtenerTipoOperacion(item.IntTipoCalculo);
+                        if (item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
+                        {
+                            totalItems.valueFormat = ObtenerFormatoSegunTipo(item.StrTipo);
+                        }
+                        totalItems.showInGroupFooter = false;
+                        totalItems.alignByColumn = true;
+                        totalItems.displayFormat = "{0}";
+                        lista_totalItems.Add(totalItems);
+                    }
+
+                }
+
+                summary.groupItems = lista_groupItems;
+                summary.totalItems = lista_totalItems;
+
+                lista_columna.Lista_Columna = campos;
+                lista_columna.summary = summary;
 
 
 
 
-	}
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, lista_columna);
+
+
+
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+
+        #endregion
+
+
+
+
+    }
 }
