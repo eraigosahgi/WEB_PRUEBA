@@ -689,7 +689,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60626/</IISUrl>
+          <IISUrl>http://localhost:60522/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

@@ -347,6 +347,8 @@ Datos_Cajas_IntTopeRetiro,
 	    validationGroup: ValidarGestionCajas
 	});
 
+
+
     // Código
     $('#txtCajas_StrIdCaja').dxTextBox({
         tabIndex: codpermiso_Cajas + '0',
@@ -388,6 +390,12 @@ Datos_Cajas_IntTopeRetiro,
             type: 'required',
             message: 'StrIdCaja requerido(a)'
         },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código permite máximo 50 caracteres."
+        }
         ]
     });
 
@@ -431,684 +439,36 @@ Datos_Cajas_IntTopeRetiro,
             type: 'required',
             message: 'StrDescripcion requerido(a)'
         },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Descripción permite máximo 50 caracteres."
+        }
         ]
     });
 
-    $('#txtCajas_IntActiva').dxTextBox({
+    $('#txtCajas_IntActiva').dxCheckBox({
         tabIndex: codpermiso_Cajas + '2',
-        accessKey: 'Cajas_IntActiva',
+        value: true,
+        iconSize: 20,
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_Cajas_IntActiva = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntActiva == '' || Datos_Cajas_IntActiva == null) {
-                $('#txtCajas_IntActiva').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntActiva requerido(a)'
-                    },
-                    ]
-                });
-            }
         },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'IntActiva', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntActiva requerido(a)'
-        },
-        ]
     });
 
-    $('#txtCajas_IntEstado').dxTextBox({
-        tabIndex: codpermiso_Cajas + '3',
-        accessKey: 'Cajas_IntEstado',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Cajas_IntEstado = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntEstado == '' || Datos_Cajas_IntEstado == null) {
-                $('#txtCajas_IntEstado').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntEstado requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'IntEstado', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntEstado requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtCajas_IntActivaTope').dxTextBox({
-        tabIndex: codpermiso_Cajas + '4',
-        accessKey: 'Cajas_IntActivaTope',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Cajas_IntActivaTope = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntActivaTope == '' || Datos_Cajas_IntActivaTope == null) {
-                $('#txtCajas_IntActivaTope').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntActivaTope requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'IntActivaTope', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntActivaTope requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtCajas_IntValorTope').dxTextBox({
-        tabIndex: codpermiso_Cajas + '5',
-        accessKey: 'Cajas_IntValorTope',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Cajas_IntValorTope = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntValorTope == '' || Datos_Cajas_IntValorTope == null) {
-                $('#txtCajas_IntValorTope').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntValorTope requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'IntValorTope', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntValorTope requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtCajas_IntBase').dxTextBox({
-        tabIndex: codpermiso_Cajas + '6',
-        accessKey: 'Cajas_IntBase',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Cajas_IntBase = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntBase == '' || Datos_Cajas_IntBase == null) {
-                $('#txtCajas_IntBase').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntBase requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'IntBase', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntBase requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtCajas_IntVentas').dxTextBox({
-        tabIndex: codpermiso_Cajas + '7',
-        accessKey: 'Cajas_IntVentas',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Cajas_IntVentas = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntVentas == '' || Datos_Cajas_IntVentas == null) {
-                $('#txtCajas_IntVentas').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntVentas requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'IntVentas', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntVentas requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtCajas_IntRecaudos').dxTextBox({
-        tabIndex: codpermiso_Cajas + '8',
-        accessKey: 'Cajas_IntRecaudos',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Cajas_IntRecaudos = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntRecaudos == '' || Datos_Cajas_IntRecaudos == null) {
-                $('#txtCajas_IntRecaudos').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntRecaudos requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'IntRecaudos', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntRecaudos requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtCajas_IntRetiros').dxTextBox({
-        tabIndex: codpermiso_Cajas + '9',
-        accessKey: 'Cajas_IntRetiros',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Cajas_IntRetiros = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntRetiros == '' || Datos_Cajas_IntRetiros == null) {
-                $('#txtCajas_IntRetiros').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntRetiros requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'IntRetiros', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntRetiros requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtCajas_IntSaldo').dxTextBox({
-        tabIndex: codpermiso_Cajas + '10',
-        accessKey: 'Cajas_IntSaldo',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Cajas_IntSaldo = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntSaldo == '' || Datos_Cajas_IntSaldo == null) {
-                $('#txtCajas_IntSaldo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntSaldo requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'IntSaldo', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntSaldo requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtCajas_DatFechaA').dxTextBox({
-        tabIndex: codpermiso_Cajas + '11',
-        accessKey: 'Cajas_DatFechaA',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Cajas_DatFechaA = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_DatFechaA == '' || Datos_Cajas_DatFechaA == null) {
-                $('#txtCajas_DatFechaA').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaA requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'DatFechaA', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'DatFechaA requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtCajas_StrIdUsuarioA').dxTextBox({
-        tabIndex: codpermiso_Cajas + '12',
-        accessKey: 'Cajas_StrIdUsuarioA',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Cajas_StrIdUsuarioA = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_StrIdUsuarioA == '' || Datos_Cajas_StrIdUsuarioA == null) {
-                $('#txtCajas_StrIdUsuarioA').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrIdUsuarioA requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'StrIdUsuarioA', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'StrIdUsuarioA requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtCajas_DatFechaC').dxTextBox({
-        tabIndex: codpermiso_Cajas + '13',
-        accessKey: 'Cajas_DatFechaC',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Cajas_DatFechaC = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_DatFechaC == '' || Datos_Cajas_DatFechaC == null) {
-                $('#txtCajas_DatFechaC').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaC requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'DatFechaC', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'DatFechaC requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtCajas_StrIdUsuarioC').dxTextBox({
-        tabIndex: codpermiso_Cajas + '14',
-        accessKey: 'Cajas_StrIdUsuarioC',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Cajas_StrIdUsuarioC = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_StrIdUsuarioC == '' || Datos_Cajas_StrIdUsuarioC == null) {
-                $('#txtCajas_StrIdUsuarioC').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrIdUsuarioC requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'StrIdUsuarioC', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'StrIdUsuarioC requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtCajas_IntEstado2').dxTextBox({
-        tabIndex: codpermiso_Cajas + '15',
-        accessKey: 'Cajas_IntEstado2',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Cajas_IntEstado2 = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntEstado2 == '' || Datos_Cajas_IntEstado2 == null) {
-                $('#txtCajas_IntEstado2').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntEstado2 requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'IntEstado2', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntEstado2 requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtCajas_StrIdUsuarioO').dxTextBox({
-        tabIndex: codpermiso_Cajas + '16',
-        accessKey: 'Cajas_StrIdUsuarioO',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Cajas_StrIdUsuarioO = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_StrIdUsuarioO == '' || Datos_Cajas_StrIdUsuarioO == null) {
-                $('#txtCajas_StrIdUsuarioO').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrIdUsuarioO requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'StrIdUsuarioO', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'StrIdUsuarioO requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtCajas_Intturno').dxTextBox({
-        tabIndex: codpermiso_Cajas + '17',
-        accessKey: 'Cajas_Intturno',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Cajas_Intturno = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_Intturno == '' || Datos_Cajas_Intturno == null) {
-                $('#txtCajas_Intturno').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Intturno requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'Intturno', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Intturno requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtCajas_DatFechaO').dxTextBox({
-        tabIndex: codpermiso_Cajas + '18',
-        accessKey: 'Cajas_DatFechaO',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Cajas_DatFechaO = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_DatFechaO == '' || Datos_Cajas_DatFechaO == null) {
-                $('#txtCajas_DatFechaO').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaO requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'DatFechaO', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'DatFechaO requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtCajas_IntPermiteCierreSaldo').dxTextBox({
-        tabIndex: codpermiso_Cajas + '19',
-        accessKey: 'Cajas_IntPermiteCierreSaldo',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Cajas_IntPermiteCierreSaldo = data.value;
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntPermiteCierreSaldo == '' || Datos_Cajas_IntPermiteCierreSaldo == null) {
-                $('#txtCajas_IntPermiteCierreSaldo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntPermiteCierreSaldo requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenCajas, 'IntPermiteCierreSaldo', data.component._changedValue, 'Cajas');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCajas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntPermiteCierreSaldo requerido(a)'
-        },
-        ]
-    });
 
     $('#txtCajas_IntTopeRetiro').dxTextBox({
-        tabIndex: codpermiso_Cajas + '21',
+        tabIndex: codpermiso_Cajas + '3',
         accessKey: 'Cajas_IntTopeRetiro',
+        placeholder: "0.00",
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_Cajas_IntTopeRetiro = data.value;
 
             // Validar campo vacío
-            if (Datos_Cajas_IntTopeRetiro == '' || Datos_Cajas_IntTopeRetiro == null) {
+            if (Datos_Cajas_IntTopeRetiro == '' || Datos_Cajas_IntTopeRetiro == null || Datos_Cajas_IntTopeRetiro > 18.0) {
                 $('#txtCajas_IntTopeRetiro').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionCajas,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -1117,6 +477,12 @@ Datos_Cajas_IntTopeRetiro,
                         type: 'required',
                         message: 'IntTopeRetiro requerido(a)'
                     },
+                    {
+                        type: "numeric",
+                        max: 18.0,
+                        min: 1,
+                        message: "Tope Retiro permite máximo 18 caracteres."
+                    }
                     ]
                 });
             }
@@ -1134,14 +500,91 @@ Datos_Cajas_IntTopeRetiro,
             type: 'required',
             message: 'IntTopeRetiro requerido(a)'
         },
+        {
+            type: "numeric",
+            max: 18.0,
+            min: 1,
+            message: "Tope Retiro permite máximo 18 caracteres."
+        }
         ]
     });
 
+    $('#txtCajas_IntValorTope').dxTextBox({
+        tabIndex: codpermiso_Cajas + '4',
+        accessKey: 'Cajas_IntValorTope',
+        placeholder: "0.00",
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Cajas_IntValorTope = data.value;
 
+            // Validar campo vacío
+            if (Datos_Cajas_IntValorTope == '' || Datos_Cajas_IntValorTope == null) {
+                $('#txtCajas_IntValorTope').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionCajas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'IntValorTope requerido(a)'
+                    },
+                    {
+                        type: "numeric",
+                        max: 18.0,
+                        min: 1,
+                        message: "Tope Venta permite máximo 18 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+        onFocusOut: function (data) {
+            if (Proceso == 'Nuevo') {
+                MaestroExiste_v2(AlmacenCajas, 'IntValorTope', data.component._changedValue, 'Cajas');
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionCajas,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'IntValorTope requerido(a)'
+        },
+        {
+            type: "numeric",
+            max: 18.0,
+            min: 1,
+            message: "Tope Venta permite máximo 18 caracteres."
+        }
+        ]
+    });
+
+    $('#txtCajas_IntPermiteCierreSaldo').dxCheckBox({
+        value: true,
+        iconSize: 20,
+        tabIndex: codpermiso_Cajas + '5',
+        accessKey: 'Cajas_IntPermiteCierreSaldo',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Cajas_IntPermiteCierreSaldo = data.value;
+        },
+     });
+
+    $('#txtCajas_IntEstado').dxSwitch({
+        width: 80,
+        value: true,
+        iconSize: 50,
+        tabIndex: codpermiso_Cajas + '6',
+        accessKey: 'Cajas_IntEstado',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Cajas_IntEstado = data.value;
+        },
+    });
 
     // Botón Guardar
     $("#BtnGuardarCajas").dxButton({
-        tabIndex: codpermiso_Cajas + '21',
+        tabIndex: codpermiso_Cajas + '7',
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -1155,8 +598,14 @@ Datos_Cajas_IntTopeRetiro,
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrIdCaja requerido(a)'
+                        message: 'Código requerido'
                     },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
                     ]
                 });
             }
@@ -1169,279 +618,17 @@ Datos_Cajas_IntTopeRetiro,
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrDescripcion requerido(a)'
+                        message: 'Descripción requerida'
                     },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntActiva == '' || Datos_Cajas_IntActiva == null) {
-                $('#txtCajas_IntActiva').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
                     {
-                        type: 'required',
-                        message: 'IntActiva requerido(a)'
-                    },
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
                     ]
                 });
             }
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntEstado == '' || Datos_Cajas_IntEstado == null) {
-                $('#txtCajas_IntEstado').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntEstado requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntActivaTope == '' || Datos_Cajas_IntActivaTope == null) {
-                $('#txtCajas_IntActivaTope').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntActivaTope requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntValorTope == '' || Datos_Cajas_IntValorTope == null) {
-                $('#txtCajas_IntValorTope').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntValorTope requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntBase == '' || Datos_Cajas_IntBase == null) {
-                $('#txtCajas_IntBase').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntBase requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntVentas == '' || Datos_Cajas_IntVentas == null) {
-                $('#txtCajas_IntVentas').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntVentas requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntRecaudos == '' || Datos_Cajas_IntRecaudos == null) {
-                $('#txtCajas_IntRecaudos').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntRecaudos requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntRetiros == '' || Datos_Cajas_IntRetiros == null) {
-                $('#txtCajas_IntRetiros').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntRetiros requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntSaldo == '' || Datos_Cajas_IntSaldo == null) {
-                $('#txtCajas_IntSaldo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntSaldo requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_DatFechaA == '' || Datos_Cajas_DatFechaA == null) {
-                $('#txtCajas_DatFechaA').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaA requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_StrIdUsuarioA == '' || Datos_Cajas_StrIdUsuarioA == null) {
-                $('#txtCajas_StrIdUsuarioA').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrIdUsuarioA requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_DatFechaC == '' || Datos_Cajas_DatFechaC == null) {
-                $('#txtCajas_DatFechaC').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaC requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_StrIdUsuarioC == '' || Datos_Cajas_StrIdUsuarioC == null) {
-                $('#txtCajas_StrIdUsuarioC').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrIdUsuarioC requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntEstado2 == '' || Datos_Cajas_IntEstado2 == null) {
-                $('#txtCajas_IntEstado2').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntEstado2 requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_StrIdUsuarioO == '' || Datos_Cajas_StrIdUsuarioO == null) {
-                $('#txtCajas_StrIdUsuarioO').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrIdUsuarioO requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_Intturno == '' || Datos_Cajas_Intturno == null) {
-                $('#txtCajas_Intturno').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Intturno requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_DatFechaO == '' || Datos_Cajas_DatFechaO == null) {
-                $('#txtCajas_DatFechaO').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaO requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntPermiteCierreSaldo == '' || Datos_Cajas_IntPermiteCierreSaldo == null) {
-                $('#txtCajas_IntPermiteCierreSaldo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntPermiteCierreSaldo requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Cajas_IntTopeRetiro == '' || Datos_Cajas_IntTopeRetiro == null) {
-                $('#txtCajas_IntTopeRetiro').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCajas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntTopeRetiro requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
@@ -1454,7 +641,21 @@ Datos_Cajas_IntTopeRetiro,
     function GuardarCajas() {
         //Nuevo
         if (Proceso == "Nuevo") {
-
+            if (Datos_Cajas_IntBase == null || Datos_Cajas_IntBase == undefined) {
+                Datos_Cajas_IntBase = 0;
+            }
+            if (Datos_Cajas_IntVentas == null || Datos_Cajas_IntVentas == undefined) {
+                Datos_Cajas_IntVentas = 0;
+            }
+            if (Datos_Cajas_IntRecaudos == null || Datos_Cajas_IntRecaudos == undefined) {
+                Datos_Cajas_IntRecaudos = 0;
+            }
+            if (Datos_Cajas_IntRetiros == null || Datos_Cajas_IntRetiros == undefined) {
+                Datos_Cajas_IntRetiros = 0;
+            }
+            if (Datos_Cajas_IntSaldo == null || Datos_Cajas_IntSaldo == undefined) {
+                Datos_Cajas_IntSaldo = 0;
+            }
             var ObjCajas = ({
                 StrIdCaja: Datos_Cajas_StrIdCaja,
                 StrDescripcion: Datos_Cajas_StrDescripcion,
@@ -1622,11 +823,11 @@ Datos_Cajas_IntTopeRetiro,
         CodigoCajasGlobal = data.StrIdCaja;
         //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_Cajas_StrIdCaja(data.StrIdCaja, true);
-        Set_Cajas_StrDescripcion(data.StrDescripcion, true);
-        Set_Cajas_IntActiva(data.IntActiva, true);
-        Set_Cajas_IntEstado(data.IntEstado, true);
+        Set_Cajas_StrDescripcion(data.StrDescripcion, false);
+        Set_Cajas_IntActiva(data.IntActiva, false);
+        Set_Cajas_IntEstado(data.IntEstado, false);
         Set_Cajas_IntActivaTope(data.IntActivaTope, true);
-        Set_Cajas_IntValorTope(data.IntValorTope, true);
+        Set_Cajas_IntValorTope(data.IntValorTope, false);
         Set_Cajas_IntBase(data.IntBase, true);
         Set_Cajas_IntVentas(data.IntVentas, true);
         Set_Cajas_IntRecaudos(data.IntRecaudos, true);
@@ -1640,8 +841,8 @@ Datos_Cajas_IntTopeRetiro,
         Set_Cajas_StrIdUsuarioO(data.StrIdUsuarioO, true);
         Set_Cajas_Intturno(data.Intturno, true);
         Set_Cajas_DatFechaO(data.DatFechaO, true);
-        Set_Cajas_IntPermiteCierreSaldo(data.IntPermiteCierreSaldo, true);
-        Set_Cajas_IntTopeRetiro(data.IntTopeRetiro, true);
+        Set_Cajas_IntPermiteCierreSaldo(data.IntPermiteCierreSaldo, false);
+        Set_Cajas_IntTopeRetiro(data.IntTopeRetiro, false);
 
 
         Proceso = "Editar";
@@ -1683,7 +884,7 @@ Datos_Cajas_IntTopeRetiro,
     }
 
     $("#BtnCancelarCajas").dxButton({
-        tabIndex: codpermiso_Cajas + '22',
+        tabIndex: codpermiso_Cajas + '8',
         icon: "close",
         text: "Cerrar",
         type: "normal",
@@ -1718,11 +919,11 @@ function Set_Cajas_StrDescripcion(StrDescripcion_Cajas, deshabilitado) {
 }
 
 function Set_Cajas_IntActiva(IntActiva_Cajas, deshabilitado) {
-    $('#txtCajas_IntActiva').dxTextBox({ value: IntActiva_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtCajas_IntActiva').dxCheckBox({ value: IntActiva_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_Cajas_IntEstado(IntEstado_Cajas, deshabilitado) {
-    $('#txtCajas_IntEstado').dxTextBox({ value: IntEstado_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtCajas_IntEstado').dxSwitch({ value: IntEstado_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_Cajas_IntActivaTope(IntActivaTope_Cajas, deshabilitado) {
@@ -1786,7 +987,7 @@ function Set_Cajas_DatFechaO(DatFechaO_Cajas, deshabilitado) {
 }
 
 function Set_Cajas_IntPermiteCierreSaldo(IntPermiteCierreSaldo_Cajas, deshabilitado) {
-    $('#txtCajas_IntPermiteCierreSaldo').dxTextBox({ value: IntPermiteCierreSaldo_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtCajas_IntPermiteCierreSaldo').dxCheckBox({ value: IntPermiteCierreSaldo_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_Cajas_IntTopeRetiro(IntTopeRetiro_Cajas, deshabilitado) {

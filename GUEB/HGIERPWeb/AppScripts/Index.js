@@ -378,6 +378,12 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "Estaciones":
                 PageInfo = { templateUrl: "../Pages/Administrativo/Productos/EstacionesPosConsulta.html", tituloPagina: "Maestro de Estaciones", rutaPagina: "Estaciones" };
                 break;
+            case "Colores":
+                PageInfo = { templateUrl: "../Pages/Administrativo/Productos/ColoresConsulta.html", tituloPagina: "Maestro de Colores", rutaPagina: "Colores" };
+                break;
+            case "Tallas":
+                PageInfo = { templateUrl: "../Pages/Administrativo/Productos/TallasConsulta.html", tituloPagina: "Maestro de Tallas", rutaPagina: "Tallas" };
+                break;
             case "Establecimientos":
                 PageInfo = { templateUrl: "../Pages/Administrativo/Productos/EstablecimientosConsulta.html", tituloPagina: "Maestro de Establecimientos", rutaPagina: "Establecimientos" };
                 break;

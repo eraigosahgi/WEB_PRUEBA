@@ -1,269 +1,315 @@
-﻿using HGICtrlAdministrativo;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlAdministrativo.Informes;
+using HGICtrlAdministrativo.Movimientos;
+using HGICtrlAdministrativo.Movimientos.Herramientas;
+using HGICtrlAdministrativo;
+using HGICtrlGeneral;
+using HGICtrlGeneral.Usuarios;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 
-namespace HGIWebApi.ApiControllers.Administrativo.Productos
+
+namespace HGIWebApi.ApiControllers
 {
-	public class ColoresApiController : ApiController
-	{
-		private string CodigoOpcion = CodigosPermisos.Productos;
+    [Route("api/Colores/{action}")]
+    public class ColoresApiController : ApiController
+    {
 
-		#region Consultar
+        //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
+        //En caso de no existir crearlo con el nombre del controlador
+        private string CodigoOpcion = CodigosPermisos.Colores;
 
-		// GET: api/ColoresApi
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Colores/Consultar")]
-		public HttpResponseMessage Consultar(bool valida_permiso = true)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, valida_permiso, Crud.Consultar, User);
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
-				Ctrl_Colores ctr_color = new Ctrl_Colores(auth);
-				List<TblColores> categorias = ctr_color.Consultar();
+            switch (aplicacion)
+            {
 
-				object resultado;
-				//Resultado de validación con permisos
-				if (valida_permiso)
-				{
-					resultado = new
-					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-						Datos = categorias.Select(item => new
-						{
-							item.StrIdColor,
-							item.IdSeguridad,
-							item.StrDescripcion,
-							item.Color,
-							item.IntOrden
-						})
-					};
-				}
-				else
-				{
-					//Resultado de validación sin permisos
-					resultado = categorias.Select(item => new
-					{
-						item.StrIdColor,
-						item.IdSeguridad,
-						item.StrDescripcion,
-						item.Color,
-						item.IntOrden
-					});
-				}
-
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosColores;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Colores; //Permiso administrativo
+                    break;
+            }
+        }
 
 
+        #region Insertar
+        [JwtAuthentication]
+        [HttpPost]
+        public HttpResponseMessage Insertar(TblColores Objeto)
+        {
 
-		#endregion
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
-		#region Insertar
-		[JwtAuthentication]
-		[HttpPost]
-		[Route("api/Colores/Insertar")]
-		public HttpResponseMessage Insertar(TblColores TblColores, bool valida_permiso = true)
-		{
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Colores _ctrl = new Ctrl_Colores(auth);
 
-				Ctrl_Colores _Cateroria = new Ctrl_Colores(auth);
 
-				//Guardamos registro
-				TblColores item = _Cateroria.Insertar(TblColores);
+                //Guardamos registro
+                TblColores tabla = _ctrl.Insertar(Objeto);
 
-				//Generamos respuesta de la petición
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-				object resultado;
-				//Resultado de validación con permisos
-				if (valida_permiso)
-				{
-					resultado = new
-					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-						auth.App_Opcion_Usuario.Imprimir,
-						Datos = new
-						{
+        }
+        #endregion
 
-							item.StrIdColor,
-							item.IdSeguridad,
-							item.StrDescripcion,
-							item.Color,
-							item.IntOrden
-						}
-					};
-				}
-				else
-				{
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage Actualizar(TblColores Objeto)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
-					//Resultado de validación sin permisos
-					resultado = new
-					{
-						item.StrIdColor,
-						item.IdSeguridad,
-						item.StrDescripcion,
-						item.Color,
-						item.IntOrden
-					};
-				}
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
-		}
-		#endregion
+                Ctrl_Colores _ctrl = new Ctrl_Colores(auth);
 
-		#region Actualizar
-		[JwtAuthentication]
-		[HttpPut]
-		[Route("api/Colores/Actualizar")]
-		public HttpResponseMessage Actualizar(TblColores TblColores, bool valida_permiso = true)
-		{
+                TblColores tabla = _ctrl.Actualizar(Objeto);
 
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
 
-				Ctrl_Colores _Cateroria = new Ctrl_Colores(auth);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-				//Guardamos registro
-				TblColores item = _Cateroria.Actualizar(TblColores);
+        }
+        #endregion
 
-				object resultado;
-				//Resultado de validación con permisos
-				if (valida_permiso)
-				{
-					resultado = new
-					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-						auth.App_Opcion_Usuario.Imprimir,
-						Datos = new
-						{
-							item.StrIdColor,
-							item.IdSeguridad,
-							item.StrDescripcion,
-							item.Color,
-							item.IntOrden
-						}
-					};
-				}
-				else
-				{
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        public HttpResponseMessage Eliminar(string codigo_ctrl)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
-					//Resultado de validación sin permisos
-					resultado = new
-					{
-						item.StrIdColor,
-						item.IdSeguridad,
-						item.StrDescripcion,
-						item.Color,
-						item.IntOrden
-					};
-				}
-				//Respuesta correcta
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-		}
-		#endregion
+                Ctrl_Colores _ctrl = new Ctrl_Colores(auth);
 
-		#region Eliminar
-		[JwtAuthentication]
-		[HttpDelete]
-		[Route("api/Colores/Eliminar")]
-		public HttpResponseMessage Eliminar(string StrIdCategoria, bool valida_permiso = true)
-		{
-			try
-			{
+                TblColores tabla = _ctrl.Consultar(codigo_ctrl);
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                tabla = _ctrl.Eliminar(tabla);
 
-				Ctrl_Colores _TblColores = new Ctrl_Colores(auth);
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
 
-				TblColores item = _TblColores.Consultar(StrIdCategoria);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-				item = _TblColores.Eliminar(item);
+        }
+        #endregion
 
-				object resultado;
-				//Resultado de validación con permisos
-				if (valida_permiso)
-				{
-					resultado = new
-					{
-						auth.App_Opcion_Usuario.Ingresar,
-						auth.App_Opcion_Usuario.Editar,
-						auth.App_Opcion_Usuario.Eliminar,
-						auth.App_Opcion_Usuario.Imprimir,
-						Datos = new
-						{
-							item.StrIdColor,
-							item.IdSeguridad,
-							item.StrDescripcion,
-							item.Color,
-							item.IntOrden
-						}
-					};
-				}
-				else
-				{
+        #region Consultar
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage Consultar(bool valida_permiso = true)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
-					//Resultado de validación sin permisos
-					resultado = new
-					{
-						item.StrIdColor,
-						item.IdSeguridad,
-						item.StrDescripcion,
-						item.Color,
-						item.IntOrden
-					};
-				}
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+                Ctrl_Colores _ctrl = new Ctrl_Colores(auth);
 
-		}
-		#endregion
-	}
+                List<TblColores> datos = _ctrl.Consultar();
+
+                object resultado;
+
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Colores _objeto = new Ctrl_Colores(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Colores _objeto = new Ctrl_Colores(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+        #endregion
+
+        //Convertir
+        #region Convertir
+
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">Lista de TblColores</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(List<TblColores> result)
+        {
+
+            object resultado = result.Select(res => new
+            {
+                res.StrIdColor,
+                res.StrDescripcion,
+                res.IdSeguridad,
+                res.Color,
+                res.IntOrden,
+            });
+
+            return resultado;
+        }
+
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">TblColores</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(TblColores res)
+        {
+
+            object resultado = new
+            {
+                res.StrIdColor,
+                res.StrDescripcion,
+                res.IdSeguridad,
+                res.Color,
+                res.IntOrden,
+            };
+
+            return resultado;
+        }
+
+        #endregion
+
+
+
+    }
+
 }

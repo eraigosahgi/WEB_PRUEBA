@@ -200,6 +200,7 @@
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\DocumentosPago.js" />
     <Content Include="AppScripts\Pages\Administrativo\Movimientos\Herramientas\TomaFisica.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Clases.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Productos\Colores.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Ensamble.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Establecimientos.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\EstacionesPos.js" />
@@ -212,6 +213,7 @@
     <Content Include="AppScripts\Pages\Administrativo\Productos\ProdParametro5.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\ProdParametro6.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Productos.js" />
+    <Content Include="AppScripts\Pages\Administrativo\Productos\Tallas.js" />
     <Content Include="AppScripts\Pages\Administrativo\Productos\Tipos.js" />
     <Content Include="AppScripts\Pages\Administrativo\PropiedadHorizontal\General\FacturaSerie.js" />
     <Content Include="AppScripts\Pages\Administrativo\PropiedadHorizontal\General\Locales.js" />
@@ -327,6 +329,7 @@
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentosCausaciones.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvDocumentosElectronicos.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\Generales\SrvCategoriasProd.js" />
+    <Content Include="AppScripts\Services\Administrativo\Productos\SrvColores.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvEnsamble.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvEstablecimientos.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvEstacionesPos.js" />
@@ -343,6 +346,7 @@
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProdParametro6.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProductos.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvProductosTercero.js" />
+    <Content Include="AppScripts\Services\Administrativo\Productos\SrvTallas.js" />
     <Content Include="AppScripts\Services\Administrativo\Productos\SrvTipos.js" />
     <Content Include="AppScripts\Services\Administrativo\PropiedadHorizontal\Generales\SrvFacturaSerie.js" />
     <Content Include="AppScripts\Services\Administrativo\PropiedadHorizontal\Generales\SrvLocales.js" />
@@ -3370,6 +3374,8 @@
     <Content Include="Views\Pages\Administrativo\Movimientos\DocumentosElectronicosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ClasesConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\ClasesGestion.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\ColoresConsulta.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\ColoresGestion.html" />
     <Content Include="Views\Pages\Administrativo\Productos\EnsambleConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\EstablecimientosConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\EstablecimientosGestion.html" />
@@ -3393,6 +3399,8 @@
     <Content Include="Views\Pages\Administrativo\Productos\ProductosGestion.html" />
     <Content Include="Views\Pages\Administrativo\Productos\LineasConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\LineasGestion.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\TallasConsulta.html" />
+    <Content Include="Views\Pages\Administrativo\Productos\TallasGestion.html" />
     <Content Include="Views\Pages\Administrativo\Productos\TiposConsulta.html" />
     <Content Include="Views\Pages\Administrativo\Productos\TiposGestion.html" />
     <Content Include="Views\Pages\Administrativo\PropiedadHorizontal\Generales\FacturaSerieConsulta.html" />
@@ -3667,7 +3675,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53332/</IISUrl>
+          <IISUrl>http://localhost:53522/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

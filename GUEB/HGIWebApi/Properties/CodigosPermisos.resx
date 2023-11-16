@@ -744,4 +744,16 @@
   <data name="Crm" xml:space="preserve">
     <value>27</value>
   </data>
+  <data name="Colores" xml:space="preserve">
+    <value>231011901</value>
+  </data>
+  <data name="PosColores" xml:space="preserve">
+    <value>26401193</value>
+  </data>
+  <data name="PosTallas" xml:space="preserve">
+    <value>26401192</value>
+  </data>
+  <data name="Tallas" xml:space="preserve">
+    <value>2310119</value>
+  </data>
 </root>

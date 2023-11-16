@@ -19,138 +19,39 @@
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>IntActiva</div>
+                    <div class='dx-field-label'>Activa</div>
                     <div class='dx-field-value'>
                         <div id='txtCajas_IntActiva'></div>
                     </div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>IntEstado</div>
+                    <div class='dx-field-label'>Tope Retiro</div>
                     <div class='dx-field-value'>
-                        <div id='txtCajas_IntEstado'></div>
+                        <div id='txtCajas_IntTopeRetiro'></div>
                     </div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>IntActivaTope</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCajas_IntActivaTope'></div>
-                    </div>
-                </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntValorTope</div>
+                    <div class='dx-field-label'>Tope Venta</div>
                     <div class='dx-field-value'>
                         <div id='txtCajas_IntValorTope'></div>
                     </div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>IntBase</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCajas_IntBase'></div>
-                    </div>
-                </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntVentas</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCajas_IntVentas'></div>
-                    </div>
-                </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntRecaudos</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCajas_IntRecaudos'></div>
-                    </div>
-                </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntRetiros</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCajas_IntRetiros'></div>
-                    </div>
-                </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntSaldo</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCajas_IntSaldo'></div>
-                    </div>
-                </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>DatFechaA</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCajas_DatFechaA'></div>
-                    </div>
-                </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrIdUsuarioA</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCajas_StrIdUsuarioA'></div>
-                    </div>
-                </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>DatFechaC</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCajas_DatFechaC'></div>
-                    </div>
-                </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrIdUsuarioC</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCajas_StrIdUsuarioC'></div>
-                    </div>
-                </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntEstado2</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCajas_IntEstado2'></div>
-                    </div>
-                </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrIdUsuarioO</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCajas_StrIdUsuarioO'></div>
-                    </div>
-                </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>Intturno</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCajas_Intturno'></div>
-                    </div>
-                </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>DatFechaO</div>
-                    <div class='dx-field-value'>
-                        <div id='txtCajas_DatFechaO'></div>
-                    </div>
-                </div>
-
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntPermiteCierreSaldo</div>
+                    <div class='dx-field-label'>Permite Cierre caja con saldo</div>
                     <div class='dx-field-value'>
                         <div id='txtCajas_IntPermiteCierreSaldo'></div>
                     </div>
                 </div>
 
                 <div class='dx-field'>
-                    <div class='dx-field-label'>IntTopeRetiro</div>
+                    <div class='dx-field-label'>Estado Caja</div>
                     <div class='dx-field-value'>
-                        <div id='txtCajas_IntTopeRetiro'></div>
+                        <div id='txtCajas_IntEstado'></div>
                     </div>
-                </div>
-
+                </div> 
 
                 <div id="validacion_Cajas"></div>
 
@@ -161,6 +62,45 @@
                     </div>
                 </div>
             </div>
+
+            <hr />
+
+            <div class="row">
+                <div class="col-md-12">
+                    <!--Panel Encabezado de la caja-->
+                    <div class="menu dropdown-content wmin-xl- show">
+                            <ul class="nav nav-tabs">
+                                <li class="nav-item"><a href="!#tabs_Cajas_content_Transacciones" id="tabs_Cajas_Transacciones" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-wallet mr-2"></i>Transacciones</a></li>
+                                <li class="nav-item"><a href="!#tabs_Cajas_content_Usuarios" id="tabs_Cajas_Usuarios" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-users4 mr-2"></i>Usuarios</a></li>
+                                <li class="nav-item"><a href="!#tabs_Cajas_content_Vendedores" id="tabs_Cajas_Vendedores" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-user-tie mr-2"></i>Vendedores</a></li>
+                            </ul>
+                            
+                            <div class="tab-content">
+
+                                <!-- Pestaña Transacciones -->
+                                <div class="tab-pane p-0 active" id="tabs_Cajas_content_Transacciones">
+
+                                    <div class="row">
+
+                                    </div>
+
+                                </div>
+
+                                <!-- Pestaña Usuarios -->
+                                <div class="tab-pane p-0 active" id="tabs_Cajas_content_Usuarios">
+
+                                </div>
+
+                                <!-- Pestaña Vendedores -->
+                                <div class="tab-pane p-0 active" id="tabs_Cajas_content_Vendedores">
+
+                                </div>
+
+                            </div>
+                    </div>
+                </div>
+            </div>
+            
         </div>
     </form>
 </div>
