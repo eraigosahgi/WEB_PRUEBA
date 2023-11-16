@@ -160,11 +160,36 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
 			}
 		}
 
-		#endregion
 
-		#region ConsultarCodigo
-		// GET: api/BodegasApi
-		[JwtAuthentication]
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Bodegas/ObtenerListaNew")]
+        public HttpResponseMessage ObtenerListaNew(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_Bodegas _bodega = new Ctrl_Bodegas(auth);
+
+                var resultado = _bodega.Obtener(loadOptions, true);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        #endregion
+
+        #region ConsultarCodigo
+        // GET: api/BodegasApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Bodegas/ConsultarPorCodigo")]
 		public HttpResponseMessage ConsultarPorCodigo(string codigo_bodega)

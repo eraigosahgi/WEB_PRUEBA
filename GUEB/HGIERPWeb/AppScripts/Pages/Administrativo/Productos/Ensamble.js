@@ -25,6 +25,8 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
         },
         onValueChanged: function (e) {
 
+            filtro_sec = "";
+
             txt_hgi_Producto_Ppal = e.value;
 
             $rootScope.consultarEnsamble(txt_hgi_Producto_Ppal);
@@ -119,10 +121,26 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
             
             onEditorPreparing: function (e) {
 
-                if (e.dataField === 'StrProductoSecundario') {
-                    filtro_sec = e.value
+                if (e.parentType === 'dataRow' && e.dataField === 'StrProductoSecundario') {
+                    filtro_sec = e.row.data.StrProductoSecundario
                     console.log("filtro sec: " + filtro_sec)
                 }
+            },
+
+            onCellPrepared: function (options) {
+                var fieldData = options.value,
+                    fieldHtml = "";
+                try {
+
+                    if (options.column.dataField == "IntCantidad") {
+                        if (fieldData != undefined) {
+                            var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+                            options.cellElement.html(resultado);
+                        }
+                    }
+                } catch (err) {
+                }
+
             },
 
             // Insertar
@@ -148,6 +166,7 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                     options: {
                         icon: "refresh", elementAttr: { title: "Actualizar" },
                         onClick: function () {
+                            filtro_sec = "";
                             $("#gridEnsamble").dxDataGrid("instance").refresh();
                         }
                     }
@@ -167,6 +186,10 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                 {
                     caption: 'Producto E',
                     dataField: 'StrProductoSecundario',
+                    setCellValue(rowData, value) {
+                        rowData.StrProductoSecundario = value;
+                        rowData.StrUnidad = null;
+                    },
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'StrIdProducto',
@@ -193,33 +216,22 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'StrUnidad',
+
                             loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Presentacion/ConsultarNew',
 
                             onBeforeSend(method, ajaxOptions) {
-
-                                ajaxOptions.data.filter = "['StrProducto','" + filtro_sec + "']"
+                                if (filtro_sec != null && filtro_sec != "" && filtro_sec != undefined) {
+                                    ajaxOptions.data.filter = "['StrProducto','" + filtro_sec + "']"
+                                }
 
                                 ajaxOptions.headers = {
                                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                                 };
                             },
                         }),
-
-
-                        //dataSource(options) {
-                        //    return {
-                        //        store: DevExpress.data.AspNet.createStore({
-                        //            key: 'StrUnidad',
-                        //            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Presentacion/ConsultarNew'
-                        //        }),
-                        //        filter: options.data ? ['StrProducto', '=', options.data.StrProductoSecundario] : null,
-                        //    };
-                        //},
-
-
                         valueExpr: 'StrUnidad',
                         displayExpr: 'StrUnidad',
-                        //searchExpr: ['StrIdProducto', 'StrDescripcion']
+                        searchExpr: ['StrUnidad']
                     },
                     validationRules: [{
                         type: 'required',
@@ -270,6 +282,22 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                 {
                     caption: 'Bodega',
                     dataField: 'StrBodega',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IntIdBodega',
+                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Bodegas/ObtenerListaNew',
+
+                            onBeforeSend(method, ajaxOptions) {
+
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IntIdBodega',
+                        displayExpr: 'StrBodega',
+                        searchExpr: ['IntIdBodega', 'StrBodega']
+                    },
                     validationRules: [{
                         type: 'required',
                         message: 'Este campo es requerido',
