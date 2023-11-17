@@ -47,6 +47,29 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ObtenerPermisos()
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_Permisos ctrl = new Ctrl_Permisos(auth);
+
+                var resultado = ctrl.ConsultarPorUsuario(auth.App_Usuario, CodigoOpcion, auth.Periodo_de_gracia);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
         #region Insertar
         [JwtAuthentication]
         [HttpPost]
@@ -299,6 +322,53 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ObtenerCopiar(string producto_copia, string producto_ppal)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_ProductosEnsamble _ctrl = new Ctrl_ProductosEnsamble(auth);
+
+                List<TblEnsamble> datos = _ctrl.ObtenerXPPal(producto_copia);
+
+                foreach (var item in datos)
+                {
+                    TblEnsamble nuevo_producto = new TblEnsamble();
+
+                    nuevo_producto.StrProductoPPal = producto_ppal;
+                    nuevo_producto.IdSeguridad = Guid.NewGuid();
+                    nuevo_producto.StrProductoSecundario = item.StrProductoSecundario;
+                    nuevo_producto.IntTipo = item.IntTipo;
+                    nuevo_producto.StrUnidad = item.StrUnidad;
+                    nuevo_producto.StrBodega = item.StrBodega;
+                    nuevo_producto.IntCantidad = item.IntCantidad;
+                    nuevo_producto.StrDetalle = item.StrDetalle;
+                    nuevo_producto.IntOrden = item.IntOrden;
+                    nuevo_producto.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
+
+                    _ctrl.Insertar(nuevo_producto);
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
 
         #endregion
 

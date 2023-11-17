@@ -172,6 +172,24 @@ namespace HGICtrlAdministrativo
         }
 
         /// <summary>
+        /// Obtiene productos a copiar
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <returns>objeto</returns>
+        public List<TblEnsamble> ObtenerXPPal(string producto)
+        {
+            if (string.IsNullOrEmpty(producto))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblEnsamble
+                         where item.StrProductoPPal.Equals(producto)
+                         && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion
         /// </summary>
         /// <param name="loadOptions"></param>
