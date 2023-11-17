@@ -158,6 +158,7 @@ var detalle_en_blanco = {
         "IntValorUnitario": 0,
         "IntValorUnitarioSin": 0,
         "IntValorTotal": 0,
+        "IntTotal": 0,
         "IntValorIva": 0,
         "IdSeguridad": "",
         "IntValorDescuento": 0,
@@ -2678,7 +2679,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
 			    //Vr Total
 			    {
-			        caption: "Valor total",
+			        caption: "Valor",
 			        dataField: "IntValorTotal",
 			        width: "12%",
 			        allowFiltering: false,
@@ -3138,6 +3139,21 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			        }
 			    },
 
+                // Total
+			    {
+			        caption: "Total",
+			        dataField: "IntTotal",
+			        width: "12%",
+			        allowFiltering: false,
+			        allowSorting: false,
+			        cssClass: "centrarTextoVerticalmente",
+			        //disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false,
+			        cellTemplate: function (container, options) {
+			            var titulo = "title = '" + FormatoHgi.monto(options.data.IntTotal, ptro_gen_valor_decimales) + "'";
+			            $('<span type="text"  ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty"  id="txtDocumento_Detalle_totalF_' + consecutivoProducto + '">' + FormatoHgi.monto(options.data.IntTotal, ptro_gen_valor_decimales) + '</span>').appendTo(container);
+			        },
+			    },
+
 			    //Botón Guardar
 			    {
 			        width: "7%",
@@ -3238,7 +3254,82 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 					    ).appendTo(container);
 			        }
 			    },
-            ]
+            ],
+            //Totales
+			summary: {
+				totalItems: [
+				    {
+				        column: "IntCantidad",
+					    summaryType: "sum",
+					    displayFormat: "{0}",
+					    customizeText: function (data) {
+					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+					    }
+				    },
+				    {
+				        column: "IntValorTotal",
+					    summaryType: "sum",
+					    displayFormat: "{0}",
+					    customizeText: function (data) {
+					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+					    }
+				    },
+                    {
+				        column: "IntValorIva",
+					    summaryType: "sum",
+					    displayFormat: "{0}",
+					    customizeText: function (data) {
+					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+					    }
+                    },
+                    {
+                        column: "IntVrImpuesto1",
+                        summaryType: "sum",
+                        displayFormat: "{0}",
+                        customizeText: function (data) {
+                            return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+                        }
+                    },
+				    {
+					    name: "diferencia",
+					    column: "IntTotal",
+					    summaryType: "sum",
+					    displayFormat: "$ {0}",
+					    cssClass: "DifenciaPagoDocumentos",
+					    customizeText: function (data) {
+					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+					    }
+				    },
+				]
+			}
+            //summary: {
+            //    totalItems: [
+            //        { name: "customSummary1", summaryType: "custom" },
+            //        { name: "customSummary2", summaryType: "custom" }
+            //    ],
+            //    //calculateCustomSummary: function(options) {
+            //    //    // Calculating "customSummary1"
+            //    //    if(options.name == "customSummary1") {
+            //    //        switch(options.summaryProcess) {
+            //    //            case "start":
+            //    //                // Initializing "totalValue" here
+            //    //                break;
+            //    //            case "calculate":
+            //    //                // Modifying "totalValue" here
+            //    //                break;
+            //    //            case "finalize":
+            //    //                // Assigning the final value to "totalValue" here
+            //    //                break;
+            //    //        }
+            //    //    }
+ 
+            //    //    // Calculating "customSummary2"
+            //    //    if(options.name == "customSummary2") {
+            //    //        // ...
+            //    //        // Same "switch" statement here
+            //    //    }
+            //    //}
+            //}
         });
 
         //Crear Nueva linea en blanco
@@ -3640,7 +3731,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             precision: ptro_gen_valor_decimales
         },
         inputAttr: {
-            style: "width: 100%; text-align:right;",
+            style: "width: 100%; text-align: right; font-weight: bold;",
         },
     });
 
@@ -4396,7 +4487,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 precision: ptro_gen_valor_decimales
             },
             inputAttr: {
-                style: "width: 100%; text-align:right;",
+                style: "width: 100%; text-align: right; font-weight: bold;",
             },
         });
 
@@ -4741,7 +4832,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 		        precision: ptro_gen_valor_decimales
 		    },
 		    inputAttr: {
-		        style: "width: 100%; text-align:right;",
+		        style: "width: 100%; text-align: right; font-weight: bold;",
 		    },
 		});
         //**********************Totales
@@ -5794,7 +5885,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 		        precision: ptro_gen_valor_decimales
 		    },
 		    inputAttr: {
-		        style: "width: 100%; text-align:right;",
+		        style: "width: 100%; text-align: right; font-weight: bold;",
 		    },
 		});
         //**********************Totales
@@ -5998,6 +6089,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 $("#txtDocumento_Detalle_ValorUnitario_" + index).dxNumberBox({ value: documento_detalle_pendiente[i].IntValorUnitario });
                 $("#txtDocumento_Detalle_ValorUnitario_Sin_" + index).dxNumberBox({ value: documento_detalle_pendiente[i].IntValorUnitarioSin });
                 $("#txtDocumento_Detalle_total_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntValorTotal, ptro_gen_valor_decimales));
+                $("#txtDocumento_Detalle_totalF_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntTotal, ptro_gen_valor_decimales));
                 $("#txtDocumento_Detalle_Porcentaje_Des_" + index).dxNumberBox({ value: documento_detalle_pendiente[i].IntPorDescuento });
                 $("#txtDocumento_Detalle_VrDes_" + index).dxNumberBox({ value: documento_detalle_pendiente[i].IntValorDescuento });
                 $("#txtDocumento_Detalle_VrIva_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntValorIva, ptro_gen_valor_decimales));
@@ -8747,6 +8839,7 @@ function CrearNuevoDetalle(data) {
             d.IntValorUnitario = 0;
             d.IntValorUnitarioSin = 0;
             d.IntValorTotal = 0;
+            d.IntTotal = 0;
             d.IntValorIva = 0;
             d.IdSeguridad = "";
             d.IntValorDescuento = 0;

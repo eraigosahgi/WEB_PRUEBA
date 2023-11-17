@@ -10,12 +10,12 @@
         zoom: 1;
         cursor: default;
     }
-    .dx-field-label {
+    /*.dx-field-label {
         width: 30% !important;
     }
     .dx-field-value:not(.dx-switch):not(.dx-checkbox):not(.dx-button), .dx-field-value-static {
         width: 70% !important;
-    }
+    }*/
 
     /*.row {
         flex-wrap: nowrap;
@@ -296,127 +296,109 @@
                     <div class="row">
                         <div class="col-md-5">
                             <div class="dx-field">
-                                <div>
-                                    <label id="lbldocumento_existencia" style="display: none;">Existencia</label>
+                                <label id="lbldocumento_existencia" style="display: none;">Existencia</label>
+                            </div>
 
-                                    <div id="txtDocumento_Observaciones"></div>
+                            <div class="dx-field">
+                                <div id="txtDocumento_Observaciones"></div>
+                            </div>
 
-                                    <div class="row">
-                                        <div class="col-md-12" style="margin-top: 15px;">
-                                            <div id="BtnEstadoCaja"></div>
-                                            <div id="BtnRecaudos"></div>
-                                            <div id="BtnRetiroParcial"></div>
-                                            <div id="BtnCerrarCaja"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4">
-                            <div>
-                                <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
-                                <div>
-                                    <div id="txtDocumento_Totales_Manuales"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="dx-field">
-                                    <div class="dx-field-label">Rte Fte</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_RteFte"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="dx-field">
-                                    <div class="dx-field-label">Ret Iva</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_RetIva"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="dx-field">
-                                    <div class="dx-field-label">Aut. Rete F.</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_AutReteF"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="dx-field">
-                                    <div class="dx-field-label">Ret Ica</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_RetIca"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!--<div>
-                                <div class="dx-field">
-                                    <div class="dx-field-label"></div>
-                                    <div class="dx-field-value">
-
-                                    </div>
-                                </div>
-                            </div>-->
-                            <div>
-                                <div class="dx-field">
-                                    <div class="dx-field-label">Neto</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_Neto"></div>
+                            <div class="dx-field">
+                                <div class="row">
+                                    <div class="col-md-12" style="margin-top: 10px;">
+                                        <div id="BtnEstadoCaja"></div>
+                                        <div id="BtnRecaudos"></div>
+                                        <div id="BtnRetiroParcial"></div>
+                                        <div id="BtnCerrarCaja"></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
                         <div class="col-md-3">
-                            <div>
-                                <div class="dx-field">
-                                    <div class="dx-field-label">Valor</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_Valor"></div>
-                                    </div>
+                            <!--<div>
+                                <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
+                                <div>
+                                    <div id="txtDocumento_Totales_Manuales"></div>
+                                </div>
+                            </div>-->
+                            
+                            <div class="dx-field">
+                                <div class="dx-field-label">RETE Fuente</div>
+                                <div class="dx-field-value">
+                                    <div id="txtDocumento_RteFte"></div>
                                 </div>
                             </div>
-                            <div>
-                                <div class="dx-field">
-                                    <div class="dx-field-label">Descuento</div>
-                                    <div class="dx-field-value">
-                                        <div id="txt_documento_totales_Descuento"></div>
-                                    </div>
+                            
+                            <div class="dx-field">
+                                <div class="dx-field-label">RETE IVA</div>
+                                <div class="dx-field-value">
+                                    <div id="txtDocumento_RetIva"></div>
                                 </div>
                             </div>
-                            <div>
-                                <div class="dx-field">
-                                    <div class="dx-field-label">Sub Total</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_SubTotal"></div>
-                                    </div>
+                            
+                            <div class="dx-field">
+                                <div class="dx-field-label">Auto RETE Fuente</div>
+                                <div class="dx-field-value">
+                                    <div id="txtDocumento_AutReteF"></div>
                                 </div>
                             </div>
-                            <div>
-                                <div class="dx-field">
-                                    <div class="dx-field-label">Iva</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_Iva"></div>
-                                    </div>
+
+                            <!--<div class="dx-field">
+                                <div class="dx-field-label">RETE ICA</div>
+                                <div class="dx-field-value">
+                                    <div id="txtDocumento_RetIca"></div>
+                                </div>
+                            </div>-->
+
+                            <!--<div class="dx-field">
+                                <div class="dx-field-label">Neto</div>
+                                <div class="dx-field-value">
+                                    <div id="txtDocumento_Neto"></div>
+                                </div>
+                            </div>-->
+
+                            <div class="dx-field">
+                                <div class="dx-field-label">Valor</div>
+                                <div class="dx-field-value">
+                                    <div id="txtDocumento_Valor"></div>
                                 </div>
                             </div>
-                            <div>
-                                <div class="dx-field">
-                                    <div class="dx-field-label">Imp Con</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_ImpCon"></div>
-                                    </div>
+                        </div>
+
+                        <div class="col-md-4">                            
+                            <div class="dx-field">
+                                <div class="dx-field-label">Descuento</div>
+                                <div class="dx-field-value">
+                                    <div id="txt_documento_totales_Descuento"></div>
                                 </div>
                             </div>
-                            <div>
-                                <div class="dx-field">
-                                    <div class="dx-field-label">Total</div>
-                                    <div class="dx-field-value">
-                                        <div id="txtDocumento_Total"></div>
-                                    </div>
+
+                            <div class="dx-field">
+                                <div class="dx-field-label">Subtotal</div>
+                                <div class="dx-field-value">
+                                    <div id="txtDocumento_SubTotal"></div>
+                                </div>
+                            </div>
+
+                            <div class="dx-field">
+                                <div class="dx-field-label">IVA</div>
+                                <div class="dx-field-value">
+                                    <div id="txtDocumento_Iva"></div>
+                                </div>
+                            </div>
+
+                            <div class="dx-field">
+                                <div class="dx-field-label">Impuesto al consumo</div>
+                                <div class="dx-field-value">
+                                    <div id="txtDocumento_ImpCon"></div>
+                                </div>
+                            </div>
+
+                            <div class="dx-field">
+                                <div class="dx-field-label" style="font-size: 0.95rem;"><strong>Total</strong></div>
+                                <div class="dx-field-value">
+                                    <div id="txtDocumento_Total" style="font-size: 0.95rem;"></div>
                                 </div>
                             </div>
                         </div>
