@@ -482,6 +482,10 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
         console.log("Si paso por aqui");
         gridDatos = $('#dataGridReporte').dxDataGrid({
+            calculateSortValue: function(row){  
+                console.log('sorting property being checked');      ///<----- never gets printed  
+                return row.HeadingSortValue;  
+            }  ,
             dataSource: datos,
             filterRow: {
                 visible: true,

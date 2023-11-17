@@ -365,7 +365,7 @@ namespace HGIWebApi.ApiControllers.Reportes
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Reportes/Consultar")]
-        public HttpResponseMessage Consultar(string parametros, string tipo_fecha, DateTime fecha_desde, DateTime fecha_hasta, string reporte)
+        public HttpResponseMessage Consultar(string parametros, string tipo_fecha, DateTime fecha_desde, DateTime fecha_hasta, string reporte, bool visor_gerencial = false)
         {
             try
             {
@@ -475,8 +475,15 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                     FworkHgi.Cl_EjecutarSQL ctrl_datos = new FworkHgi.Cl_EjecutarSQL();
 
-                    DataTable result = ctrl_datos.SelectSql(sql);
+                    DataTable result = new DataTable();
+                    result = ctrl_datos.SelectSql(sql);
 
+                    if (visor_gerencial)
+                    {
+
+
+                        return Request.CreateResponse(HttpStatusCode.OK, result);
+                    }
                     //Respuesta exitosa
                     return Request.CreateResponse(HttpStatusCode.OK, result);
                 }
@@ -766,6 +773,7 @@ namespace HGIWebApi.ApiControllers.Reportes
             public dynamic format { get; set; }
             public string alignment { get; set; }
             public string[] filterOperations { get; set; }
+            public string summaryType { get; set; }
             //public lookup lookup { get; set; }
         }
 
@@ -1534,6 +1542,10 @@ namespace HGIWebApi.ApiControllers.Reportes
                         campo.format = ObtenerFormatoSegunTipo(item.StrTipo);
                     }
 
+                    if (item.IntTipoCalculo > 0)
+                    {
+                        campo.summaryType = ObtenerTipoOperacion(item.IntTipoCalculo);
+                    }
                     campos.Add(campo);
 
                     //Summary

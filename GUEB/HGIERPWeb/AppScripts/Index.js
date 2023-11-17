@@ -59,9 +59,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 
 
-        document.getElementById('cuerpo').style.display = 'none';
-        document.getElementById('cuerpoERP').style.display = 'block';
-        document.getElementById('cuerpoERP').src = '../../../assets/img/FondoERPWeb.png';
+        //document.getElementById('cuerpo').style.display = 'none';
+        document.getElementById('cuerpo').style.display = 'block';
+        document.getElementById('cuerpo').src = '../../../assets/img/FondoERPWeb.png';
 
         document.getElementById('cuerpo').style.opacity = '1';
         document.getElementById('cuerpo').style.width = '100%';
@@ -79,7 +79,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
         document.getElementById('divImgLoading').src = '../../assets/img/LoadingERP.gif';
 
-        document.getElementById('ImgLogoApp').src = '../../../assets/img/LogoAplicacionERP.png';
+        document.getElementById('ImgLogoApp').src = '../../../assets/img/LogoAplicacionBlanco.png';
 
 
         //**** Cambiar imagen de la empresa
@@ -1175,7 +1175,11 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
         else if (edicion_app == 1) {
             imgtag.src = "../../assets/img/LogoAppBlancoPlus.png";
         } else {
-            imgtag.src = "../../assets/img/LogoAppBlanco.png";
+            if (edicion_app == 3) {
+                imgtag.src = "../../assets/img/LogoAplicacionBlanco.png";
+            } else {
+                imgtag.src = "../../assets/img/LogoAppBlanco.png";
+            }
         }
     }
 

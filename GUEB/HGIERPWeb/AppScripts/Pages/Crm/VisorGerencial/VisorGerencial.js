@@ -37,7 +37,11 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
     function LimpiarConsultaReportes() {
 
-        $('#dataGridReporte').dxPivotGrid({ dataSource: null });
+        $('#dataGridReporte').dxPivotGrid({
+            dataSource: {
+                store: null
+            }
+        });
         //try {
         //	$('#filterBuilder').dxFilterBuilder('instance').option('value', null);
         //} catch (e) {
@@ -195,7 +199,11 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             else {
                 SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros).then(function (result) {
                     Evento_Reportes_Lista_Reportes();
-                    $('#dataGridReporte').dxPivotGrid({ dataSource: null });
+                    $('#dataGridReporte').dxPivotGrid({
+                        dataSource: {
+                            store: null
+                        }
+                    });
                     $('#Reportes_Lista_Plantillas').dxSelectBox({ value: '' });
                 });
             }
@@ -342,8 +350,10 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
 
                         $('#dataGridReporte').dxPivotGrid({
-                            columns: datos.Lista_Columna,
-                            summary: datos.summary
+                            dataSource: {
+                                fields: datos.Lista_Columna,
+                                //summary: datos.summary
+                            }
                         });
 
 
@@ -420,7 +430,11 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
         $('#filterBuilder').dxFilterBuilder('instance').option('value', datos);
 
-        $('#dataGridReporte').dxPivotGrid({ dataSource: '' });
+        $('#dataGridReporte').dxPivotGrid({
+            dataSource: {
+                store: null
+            }
+        });
 
 
     }
@@ -480,9 +494,42 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
     function consultadatos(datos, filtros_columnas) {
 
-        console.log("Si paso por aqui");
+        const pivotGridChart = $('#pivotgrid-chart').dxChart({
+            commonSeriesSettings: {
+                type: 'bar',
+            },
+            tooltip: {
+                enabled: true,
+                format: 'currency',
+                customizeTooltip(args) {
+                    return {
+                        html: `${args.seriesName} | Total<div class='currency'>${args.valueText}</div>`,
+                    };
+                },
+            },
+            size: {
+                height: 200,
+            },
+            adaptiveLayout: {
+                width: 450,
+            },
+        }).dxChart('instance');
+
+        
         gridDatos = $('#dataGridReporte').dxPivotGrid({
-            dataSource: datos,
+            allowColumnResizing: true,
+            columnAutoWidth: true,
+            allowSortingBySummary: true,
+            allowFiltering: true,
+            showBorders: true,
+            showColumnGrandTotals: false,
+            showRowGrandTotals: false,
+            showRowTotals: false,
+            showColumnTotals: true,
+            dataSource: {
+                store: datos
+                //summary: datos.summary
+            },
             filterRow: {
                 visible: true,
                 applyFilter: 'auto'
@@ -536,15 +583,15 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 								, allowColumnResizing: true
 								, allowColumnReordering: true,
             scrolling: {
-            	///columnRenderingMode: "virtual",
-            	//mode: "infinite",
-            	//preloadEnabled: true,
-            	//renderAsync: undefined,
-            	//rowRenderingMode: "virtual",
-            	scrollByContent: true,
-            	scrollByThumb: true,
-            	showScrollbar: "always",
-            	useNative: "auto"
+                ///columnRenderingMode: "virtual",
+                //mode: "infinite",
+                //preloadEnabled: true,
+                //renderAsync: undefined,
+                //rowRenderingMode: "virtual",
+                scrollByContent: true,
+                scrollByThumb: true,
+                showScrollbar: "always",
+                useNative: "auto"
             },
             columnChooser: {
                 enabled: true,
@@ -560,14 +607,14 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             searchPanel: {
                 visible: true,
             },
-            paging: {
-                pageSize: 20,
-            },
-            pager: {
-                showPageSizeSelector: true,
-                allowedPageSizes: [100, 200, 1000],
-                showInfo: true
-            },
+            //paging: {
+            //    pageSize: 20,
+            //},
+            //pager: {
+            //    showPageSizeSelector: true,
+            //    allowedPageSizes: [100, 200, 1000],
+            //    showInfo: true
+            //},
 
             onToolbarPreparing: function (e) {
                 e.toolbarOptions.items.unshift(
@@ -606,6 +653,11 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
             //*************************************
         }).dxPivotGrid('instance');
+
+        gridDatos.bindChart(pivotGridChart, {
+            dataFieldsDisplayMode: 'splitPanes',
+            alternateDataFields: false,
+        });
     }
 
 
@@ -626,7 +678,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                 deferred.resolve(data);
                 console.log("Se guardan cambios ");
                 reporte_guardar_cambios = false;
-                $('#dataGridReporte').dxPivotGrid({ paging: { pageSize: 10 } });
+                //$('#dataGridReporte').dxPivotGrid({ paging: { pageSize: 10 } });
                 $('#wait2').hide();
                 reporte_cambios_pendientes = false;
             },
@@ -635,7 +687,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                 console.log("Error al guardar cambios ");
                 reporte_guardar_cambios = false;
                 reporte_cambios_pendientes = false;
-                $('#dataGridReporte').dxPivotGrid({ paging: { pageSize: 10 } });
+                //$('#dataGridReporte').dxPivotGrid({ paging: { pageSize: 10 } });
                 $('#wait2').hide();
             }
         };
