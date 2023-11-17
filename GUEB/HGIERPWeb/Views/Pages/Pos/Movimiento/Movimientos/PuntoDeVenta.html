@@ -103,7 +103,7 @@
         <div class="card-body">
             <!-- Panel de selección de transacción -->
             <div class="row">
-                <div class="col-md-5">
+                <div class="col-md-4">
                     <div class="dx-field">
                         <div class="dx-field-label">Transacciones</div>
                         <div class="dx-field-value">
@@ -121,13 +121,17 @@
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <div class="dx-field">
                         <div class="dx-field-label">Documento</div>
                         <div class="dx-field-value">
                             <input id="txtDocumento" type="number" class="form-control" style="font-weight: bold;font-size: 14Px;" />
                         </div>
-                    </div>
+                    </div>                    
+                </div>
+
+                <div class="col-md-2">
+                    <div id="txtDocumento_Fecha" style="width: 100%;max-width: 100%;min-width: 100%;"></div>
                 </div>
             </div>
             <!--/ Panel de selección de transacción -->
@@ -157,6 +161,7 @@
                                 <div id="BtnNuevoDocumento"></div>
                                 <div id="BtnEliminarDocumento"></div>
                                 <div id="BtnImprimirDocumento"></div>
+                                <div id="BtnAbrirCajon"></div>
                                 <!--<div id="BtnImprimirDocumentoLote"></div> Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad -->
                                 <div id="BtnGuardarDocumento"></div>
                                 <div id="BtnDian"></div>
@@ -174,10 +179,10 @@
                 <div class="col-md-12">
                     <!-- Panel Encabezado del documento -->
                     <div class="menu dropdown-content wmin-xl- show">
-                        <ul class="nav nav-tabs">
-                            <li class="nav-item"><a href="!#tabs_documento_content_General" id="tabs_documento_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
-                            <li class="nav-item"><a href="!#tabs_documento_content_Ubicacion" id="tabs_documento_Ubicacion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Ubicación</a></li>
-                            <li class="nav-item"><a href="!#tabs_documento_content_Anexos" id="tabs_documento_Anexos" class="nav-link border-right-0" data-toggle="tab" style="display: none;"><i class="icon-list3 mr-2"></i> Anexos</a></li>
+                        <ul class="nav nav-tabs" style="margin-top: 10px;">
+                            <!--<li class="nav-item"><a href="!#tabs_documento_content_General" id="tabs_documento_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>-->
+                            <!--<li class="nav-item"><a href="!#tabs_documento_content_Ubicacion" id="tabs_documento_Ubicacion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Ubicación</a></li>
+                            <li class="nav-item"><a href="!#tabs_documento_content_Anexos" id="tabs_documento_Anexos" class="nav-link border-right-0" data-toggle="tab" style="display: none;"><i class="icon-list3 mr-2"></i> Anexos</a></li>-->
                             <!--<li class="nav-item"><a href="!#Produccion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Producción</a></li>-->
                         </ul>
 
@@ -192,23 +197,21 @@
                                         
                                         <div id="Documento_Bodega"></div>
 
-                                        <div id="Documento_Bodega_D"></div>
+                                        <!--<div id="Documento_Bodega_D"></div>-->
 
                                         <div id="txtDocumento_Cartera"></div>
                                         
-                                        <div id="Documento_Pedido"></div>
+                                        <!--<div id="Documento_Pedido"></div>
 
                                         <div id="Documento_transaccion_ref"></div>
 
                                         <div id="txtDocumento_Referencia"></div>
 
-                                        <div id="Documento_CboDocumentoClase"></div>
-
-                                        <div id="txtDocumento_Fecha"></div>
+                                        <div id="Documento_CboDocumentoClase"></div>-->
 
                                         <div id="txtDocumento_Fecha_Vence"></div>
 
-                                        <div id="txtDocumento_Plazo"></div>
+                                        <!--<div id="txtDocumento_Plazo"></div>-->
 
                                         <div id="txtDocumento_Descuento"></div>
 
@@ -225,7 +228,7 @@
                             </div>
 
                             <!-- Pestaña Ubicación -->
-                            <div class="tab-pane p-0" id="tabs_documento_content_Ubicacion">
+                            <!--<div class="tab-pane p-0" id="tabs_documento_content_Ubicacion">
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div id="Documento_Sucursal"></div>
@@ -251,7 +254,7 @@
                                         <div id="txtDocumento_Fecha4"></div>
                                     </div>
                                 </div>
-                            </div>
+                            </div>-->
 
                             <!-- Pestaña Anexos -->
                             <div class="tab-pane p-0" id="tabs_documento_content_Anexos">
@@ -291,17 +294,26 @@
             <div class="row">
                 <div class="col-md-12">                    
                     <div class="row">
-                        <div class="col-md-4">
+                        <div class="col-md-5">
                             <div class="dx-field">
                                 <div>
-                                    <label id="lbldocumento_existencia" style="display:none">Existencia</label>
+                                    <label id="lbldocumento_existencia" style="display: none;">Existencia</label>
 
                                     <div id="txtDocumento_Observaciones"></div>
+
+                                    <div class="row">
+                                        <div class="col-md-12" style="margin-top: 15px;">
+                                            <div id="BtnEstadoCaja"></div>
+                                            <div id="BtnRecaudos"></div>
+                                            <div id="BtnRetiroParcial"></div>
+                                            <div id="BtnCerrarCaja"></div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="col-md-4" style="margin-bottom: -35px;">
+                        <div class="col-md-4">
                             <div>
                                 <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
                                 <div>
@@ -358,7 +370,7 @@
                             </div>
                         </div>
 
-                        <div class="col-md-4 ">
+                        <div class="col-md-3">
                             <div>
                                 <div class="dx-field">
                                     <div class="dx-field-label">Valor</div>

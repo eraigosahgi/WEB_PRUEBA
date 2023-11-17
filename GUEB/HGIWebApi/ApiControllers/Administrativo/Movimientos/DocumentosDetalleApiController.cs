@@ -17,11 +17,28 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 {
 	public class DocumentosDetalleApiController : ApiController
 	{
-
+        // Obtener código permiso
 		private string CodigoOpcion = CodigosPermisos.Documentos;
 
+        /// <summary>
+        /// Método para actualizr el permiso según aplicativo
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
 
-		[JwtAuthentication]
+            switch (aplicacion)
+            {
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosEnsamble; // POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Ensamble; // Administrativo
+                    break;
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpPost]
 		[Route("api/DocumentosDetalle/InsertarPedidoDetalle")]
 		public HttpResponseMessage InsertarPedidoDetalle(TblDetalleDocumentos TblDocumentosDetalle)
@@ -29,8 +46,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 			try
 			{
+                // Actualizar permiso
+                ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = null;
+                ModeloAutenticacion auth = null;
 				try
 				{
 					auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
@@ -71,7 +90,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 		}
 
-
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("api/DocumentosDetalle/Insertar")]
@@ -80,8 +98,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 			try
 			{
+                // Actualizar permiso
+                ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = null;
+                ModeloAutenticacion auth = null;
 				try
 				{
 					auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
@@ -197,7 +217,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 		}
 
-
 		[JwtAuthentication]
 		[HttpPut]
 		[Route("api/DocumentosDetalle/Actualizar")]
@@ -205,8 +224,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		{
 			try
 			{
+                // Actualizar permiso
+                ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = null;
+                ModeloAutenticacion auth = null;
 				try
 				{
 					auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
@@ -326,8 +347,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		{
 			try
 			{
+                // Actualizar permiso
+                ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = null;
+                ModeloAutenticacion auth = null;
 				try
 				{
 					auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
@@ -462,7 +485,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                // Actualizar permiso
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 				Ctrl_ProcesosAdmin _controlador = new Ctrl_ProcesosAdmin(auth);
 
@@ -500,8 +526,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
 		#region Pedidos
-
-
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DocumentosDetalle/CargarPedido")]
@@ -509,7 +533,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                // Actualizar permiso
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 				HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin _controlador = new HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin(auth);
 
@@ -542,7 +569,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 			}
 		}
 		#endregion
-
 
 		private static object Convertir(TblDocumentos documento, bool habilitar_documento, ModeloAutenticacion auth)
 		{

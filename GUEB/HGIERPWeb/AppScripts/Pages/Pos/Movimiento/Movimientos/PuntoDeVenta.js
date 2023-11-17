@@ -2,16 +2,17 @@
 var txt_hgi_Documento_Transaccion;
 var txt_hgi_Documento_Tercero;
 var txt_hgi_Documento_Bodega;
-var txt_hgi_Documento_Pedido;
-var txt_hgi_Documento_Bodega_D;
-var txt_hgi_Documento_Ccosto;
-var txt_hgi_Documento_SubCcosto;
-var txt_hgi_Documento_CboDocumentoClase;
-var txt_hgi_Documento_transaccion_ref;
+var txt_hgi_Documento_Pedido = '0';
+var txt_hgi_Documento_Bodega_D = '0';
+var txt_hgi_Documento_Ccosto = '0';
+var txt_hgi_Documento_SubCcosto = '0';
+var txt_hgi_Documento_CboDocumentoClase = '0';
+var txt_hgi_Documento_transaccion_ref = '0';
+var txt_hgi_Documento_Moneda = '0';
 var txt_hgi_Documento_FormasPagoDIAN;
-var txt_hgi_Documento_Sucursal;
-var txt_hgi_Documento_NotasDIAN;
-var txt_hgi_Documento_CptoDocAdicional;
+var txt_hgi_Documento_Sucursal = '0';
+var txt_hgi_Documento_NotasDIAN = '0';
+var txt_hgi_Documento_CptoDocAdicional = '0';
 var txt_hgi_Documento_Transaccion_Pedido;
 
 var documento_idControlProducto = "";
@@ -3659,7 +3660,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 abrirModal("modal_Documento_validacion");
             }
         },
-
     });
 
     $("#BtnEliminarDocumento").dxButton({
@@ -3698,11 +3698,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         text: "Atras",
         type: "default",
         onClick: function (e) {
-            DocumentosIrAConsulta();
-            $rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
+            //DocumentosIrAConsulta();
+            //$rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
         }
     });
 
+    // Botón Nuevo documento
     $("#BtnNuevoDocumento").dxButton({
         icon: "add",
         text: "Nuevo",
@@ -3722,6 +3723,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
     });
 
+    // Botón Imprimir documento
     $("#BtnImprimirDocumento").dxButton({
         icon: "print",
         text: "Imprimir",
@@ -3793,6 +3795,123 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             }
 
         }
+    });
+
+    // Botón Abrir cajón
+    $("#BtnAbrirCajon").dxButton({
+        icon: "print",
+        text: "Abrir cajón",
+        visible: true,
+        onClick: function (e) {
+            //Documento_impreso = true;
+            //Actualizar Documento antes de enviar a la DIAN
+            //try {
+            //    SrvDocumentos.RecalcularValores(txt_hgi_Documento_idSeguridad).then(function (data) {
+            //        if (configuracion_transaccion_documento.tipo_documento > 0) {
+
+            //            if (url_pdf != "" && url_pdf != undefined && url_pdf != null) {
+            //                $.ajax({
+            //                    url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo', type: 'POST',
+            //                    data: {
+            //                        id_transaccion: txt_hgi_Documento_Transaccion,
+            //                        doc_idSeguridad: txt_hgi_Documento_idSeguridad,
+            //                        url_archivo: url_pdf,
+            //                        tipo: 0
+            //                    },
+            //                    headers:
+			//					{
+			//					    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+			//					},
+            //                    success: function (datos) {
+            //                        //Abrimos url del archivo
+            //                        window.open(datos);
+            //                    }
+            //                });
+            //            } else {
+            //                SrvDocumentosElectronicos.ObtenerDocumento(txt_hgi_Documento_idSeguridad, txt_hgi_Documento_Transaccion).then(function (data) {
+
+            //                    //ConsultarDocumento(txt_hgi_Documento_idSeguridad);
+            //                    if (data.Ruta_Plataforma != "No se encontró una configuración para el ambiente y la versión solicitados.") {
+            //                        window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
+            //                    } else {
+            //                        LoadSwalBasic('error', 'Proceso', "Debe configurar un ambiente en la transacción", 'btn btn-danger', 'Aceptar');
+            //                    }
+            //                });
+
+            //            }
+            //            //$('<form method="post" action="http://habilitacion.mifacturaenlinea.com.co/Views/ReportDesigner/ReportViewer.aspx" target="TheWindow"> <input type="hidden" name="Documento" value="' + data + '"></form>').appendTo('body').submit().remove();			
+            //        }
+            //        else {
+
+            //            $.ajax({
+            //                url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+            //                headers:
+			//				{
+			//				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+			//				},
+            //                success: function (datos) {
+
+            //                    OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
+            //                        auth: JSON.stringify(datos),
+            //                        id_seguridad: txt_hgi_Documento_idSeguridad,
+            //                        tipo_documento: configuracion_transaccion_documento.tipo_transaccion,
+            //                        codigo_transaccion: txt_hgi_Documento_Transaccion,
+            //                        numero_documento: txt_hgi_Documento
+            //                    });
+
+
+            //                }
+            //            });
+            //        }
+            //    });
+            //} catch (e) {
+            //    console.log(" Error en proceso RecalcularValores : ", e);
+            //}
+        }
+    });
+
+    // Botón Estado caja
+    $("#BtnEstadoCaja").dxButton({
+        icon: "print",
+        text: "Estado caja",
+        type: "default",
+        visible: true,
+        onClick: function (e) { }
+    });
+
+    // Botón Recaudos
+    $("#BtnRecaudos").dxButton({
+        icon: "print",
+        text: "Recaudos",
+        type: "success",
+        visible: true,
+        onClick: function (e) { }
+    });
+
+    // Botón Retiro parcial
+    $("#BtnRetiroParcial").dxButton({
+        icon: "print",
+        text: "Retiro parcial",
+        visible: true,
+        onClick: function (e) { }
+    });
+
+    //Botón Cerrar caja
+    $("#BtnCerrarCaja").dxButton({
+        icon: "save",
+        text: "Cerrar caja",
+        type: "danger",
+        //validationGroup: ValidarGestionDocumento,
+        onClick: function (e) {
+            //var result = e.validationGroup.validate();
+            //if (result.isValid) {
+            //    GuardarEncabezado();
+            //    //Se debe Validar si se va a colocar dentro del tecla enter del tercero
+            //    $rootScope.ConsultarProductos();
+            //} else {
+            //    abrirModal("modal_Documento_validacion");
+            //}
+        },
     });
 
     // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
