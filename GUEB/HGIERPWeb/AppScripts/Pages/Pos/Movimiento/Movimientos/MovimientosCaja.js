@@ -6,7 +6,6 @@ var Agregar = false;
 var Editar = false;
 var Eliminar = false;
 var CodigoMovimientosCajaGlobal;
-//MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
 var codpermiso_MovimientosCaja = "2640212";
 
 MovimientosCaja_Storage = [];
@@ -15,21 +14,328 @@ AlmacenMovimientosCaja = new DevExpress.data.ArrayStore({
     data: MovimientosCaja_Storage
 });
 
-app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja) {
+app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja, SrvCajas) {
+
+    // Instanciar variables
+    var Datos_MovimientosCaja_StrIdCaja,
+        //Datos_MovimientosCaja_IntIdRegistroCaja,
+        //Datos_MovimientosCaja_IntBase,
+        //Datos_MovimientosCaja_IntVentas,
+        //Datos_MovimientosCaja_IntRecaudos,
+        //Datos_MovimientosCaja_IntRetiros,
+        //Datos_MovimientosCaja_IntSaldo,
+        //Datos_MovimientosCaja_IntEstado,
+    	Proceso = "Nuevo";
+
+    // Obtener fecha y hora actual
+    let Datos_MovimientosCaja_DatFechaA = new Date(),
+        Datos_MovimientosCaja_DatFechaC = new Date();
+
+    // Obtener datos usuario actual
+    const datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+
+    // Usuario de apertura
+    let Datos_MovimientosCaja_StrIdUsuarioA = datos_usuario[0].StrIdUsuario;
+
+    // Usuario de cierre
+    let Datos_MovimientosCaja_StrIdUsuarioC = datos_usuario[0].StrIdUsuario;
+
+    var ValidarGestionMovimientosCaja = "ValidarGestionMovimientosCaja";
+    $("#validacion_MovimientosCaja").dxValidationSummary(
+    {
+        validationGroup: ValidarGestionMovimientosCaja
+    });
+
+    /**
+     * Campos filtros
+     */
+    // Caja
+    var listaLookupMovimientosDeCaja_Caja = CargarListaLookup("/api/Cajas/ConsultarNew?valida_permiso=false", "txtMovimientosCaja_StrIdCaja", "Cajas", "StrIdCaja", "StrDescripcion", codpermiso_MovimientosCaja);
+    var listaLookupMovimientosDeCaja_Caja = $("#txtMovimientosCaja_StrIdCaja").dxLookup({
+        tabIndex: codpermiso_MovimientosCaja + '1',
+        accessKey: 'MovimientosCaja_StrIdCaja',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            // A function that is executed after slecct is changed.
+            Datos_MovimientosCaja_StrIdCaja = e.value;
+            var index = $("#txtMovimientosCaja_StrIdCaja").dxLookup("instance").option().tabIndex;
+
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_StrIdCaja == null || Datos_MovimientosCaja_StrIdCaja == '') {
+                // Enfocar Caja
+                envia_foco_al_siguiente_campo(index - 1);
+
+                // Limpiar grid
+                //Maestro_MovimientosCaja_Obtener();
+
+                // Agregar validación
+                $('#txtMovimientosCaja_StrIdCaja').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Caja requerido(a)'
+                        },
+                    ]
+                });
+            } else {
+                //Maestro_MovimientosCaja_Obtener(Datos_MovimientosCaja_StrIdCaja);
+                Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_MovimientosCaja_StrIdCaja)
+            }
+
+            // Enfocar siguiente campo			
+            envia_foco_al_siguiente_campo(index);
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionMovimientosCaja,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'Caja requerido(a)'
+            },
+            //{
+            //    type: "stringLength",
+            //    max: 50,
+            //    min: 1,
+            //    message: "Caja permite máximo 50 caracteres."
+            //}
+        ]
+    });
+
+    // Usuario
+    var listaLookupMovimientosDeCaja_Usuario = CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", "txtMovimientosCaja_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", -1);
+    var listaLookupMovimientosDeCaja_Usuario = $("#txtMovimientosCaja_Usuario").dxLookup({
+        tabIndex: codpermiso_MovimientosCaja + '2',
+        accessKey: 'MovimientosCaja_Usuario',
+        value: Datos_MovimientosCaja_StrIdUsuarioA,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            // A function that is executed after slecct is changed.
+            Datos_MovimientosCaja_StrIdUsuarioA = e.value;
+            var index = $("#txtMovimientosCaja_Usuario").dxLookup("instance").option().tabIndex;
+
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_StrIdUsuarioA == '' || Datos_MovimientosCaja_StrIdUsuarioA == null) {
+                // Enfocar Usuario
+                envia_foco_al_siguiente_campo(index - 1 );
+
+                // Agregar validación
+                $('#txtMovimientosCaja_Usuario').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Usuario requerido(a)'
+                        },
+                    ]
+                });
+            } else {
+                // Enfocar siguiente campo			
+                envia_foco_al_siguiente_campo(index);
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionMovimientosCaja,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'Usuario requerido(a)'
+            },
+        ]
+    });
+
+    // Fecha de apertura
+    $('#txtMovimientosCaja_DatFechaA').dxDateBox({
+        tabIndex: -1,
+        accessKey: 'MovimientosCaja_DatFechaA',
+        type: 'datetime',
+        value: Datos_MovimientosCaja_DatFechaA,
+        readOnly: true,
+        inputAttr: { 'aria-label': 'Fecha de apertura' },
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_MovimientosCaja_DatFechaA = data.value;
+
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_DatFechaA == '' || Datos_MovimientosCaja_DatFechaA == null) {
+                $('#txtMovimientosCaja_DatFechaA').dxDateBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Fecha de apertura requerido(a)'
+                        },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionMovimientosCaja,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'Fecha de apertura requerido(a)'
+            },
+        ]
+    });
+
+    // Fecha de apertura
+    $('#txtMovimientosCaja_DatFechaC').dxDateBox({
+        tabIndex: -1,
+        accessKey: 'MovimientosCaja_DatFechaC',
+        type: 'datetime',
+        value: Datos_MovimientosCaja_DatFechaC,
+        readOnly: true,
+        inputAttr: { 'aria-label': 'Fecha de cierre' },
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_MovimientosCaja_DatFechaC = data.value;
+
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_DatFechaC == '' || Datos_MovimientosCaja_DatFechaC == null) {
+                $('#txtMovimientosCaja_DatFechaC').dxDateBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Fecha de cierre requerido(a)'
+                        },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionMovimientosCaja,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'Fecha de cierre requerido(a)'
+            },
+        ]
+    });
+
+    // Usuario de apertura
+    $('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({
+        tabIndex: -1,
+        accessKey: 'MovimientosCaja_StrIdUsuarioA',
+        value: Datos_MovimientosCaja_StrIdUsuarioA,
+        readOnly: true,
+        inputAttr: { 'aria-label': 'Usuario de apertura' },
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_MovimientosCaja_StrIdUsuarioA = data.value;
+
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_StrIdUsuarioA == '' || Datos_MovimientosCaja_StrIdUsuarioA == null) {
+                $('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Usuario de apertura requerido(a)'
+                        },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionMovimientosCaja,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'Usuario de apertura requerido(a)'
+            },
+        ]
+    });
+
+    // Usuario de cierre
+    $('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({
+        tabIndex: -1,
+        accessKey: 'MovimientosCaja_StrIdUsuarioC',
+        value: Datos_MovimientosCaja_StrIdUsuarioC,
+        readOnly: true,
+        inputAttr: { 'aria-label': 'Usuario de cierre' },
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_MovimientosCaja_StrIdUsuarioC = data.value;
+
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_StrIdUsuarioC == '' || Datos_MovimientosCaja_StrIdUsuarioC == null) {
+                $('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Usuario de cierre requerido(a)'
+                        },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionMovimientosCaja,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'Usuario de cierre requerido(a)'
+            },
+        ]
+    });
+
+
+    // Consultar el estado de la caja por ID
+    function Maestro_MovimientosCaja_ObtenerEstadoCaja(idCaja) {
+        SrvCajas.ConsultarPorId(idCaja).then(function (resp) {
+            //$rootScope.consultarMovimientosCaja(response);
+            console.log(resp);
+            Maestro_MovimientosCaja_ActualizarEstadoCaja(resp);
+        });
+    }
+
+    // Actualizar estado caja
+    function Maestro_MovimientosCaja_ActualizarEstadoCaja(caja) {
+        // Obtener estado caja
+        const estadoCaja = caja.Datos;
+
+        // Usuarios
+        $("#txtMovimientosCaja_Usuario").dxLookup({ value: estadoCaja.StrIdUsuarioO });
+        $('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({ value: estadoCaja.StrIdUsuarioA });
+        $('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({ value: estadoCaja.StrIdUsuarioC });
+
+        // Fechas
+        $('#txtMovimientosCaja_DatFechaA').dxDateBox({ value: estadoCaja.DatFechaA });
+        $('#txtMovimientosCaja_DatFechaC').dxDateBox({ value: estadoCaja.DatFechaC });
+
+        // Estado caja
+        $("#EstadoMovimientosCaja_Base").text('$' + estadoCaja.IntBase);
+        $("#EstadoMovimientosCaja_Ventas").text('$' + estadoCaja.IntVentas);
+        $("#EstadoMovimientosCaja_Recaudos").text('$' + estadoCaja.IntRecaudos);
+        $("#EstadoMovimientosCaja_VentasCredito").text('$' + 0.00);
+        $("#EstadoMovimientosCaja_Retiros").text('$' + estadoCaja.IntRetiros);
+        $("#EstadoMovimientosCaja_Saldo").text('$' + estadoCaja.IntSaldo);
+    }
 
     Maestro_MovimientosCaja_Obtener();
 
+    // Consultar los movimientos de la caja
     function Maestro_MovimientosCaja_Obtener() {
 
         $("#gridMovimientosCaja").dxDataGrid({});
         MovimientosCaja_Storage = [];
-        AlmacenMovimientosCaja= new DevExpress.data.ArrayStore({
+        AlmacenMovimientosCaja = new DevExpress.data.ArrayStore({
             key: "IntIdRegistroCaja",
             data: MovimientosCaja_Storage,
             onPush: function (changes) {
                 $("#gridMovimientosCaja").dxDataGrid("instance").refresh();
             },
         });
+
         SrvMovimientosCaja.Obtener().then(function (response) {
             $rootScope.consultarMovimientosCaja(response);
         });
@@ -52,12 +358,12 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 reshapeOnPush: true,
                 pushAggregationTimeout: 100,
             },
-            "export": {
-                enabled: true,
-                fileName: "MovimientosCaja",
-                id: "BtnExportar",
-                allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-            },
+            //"export": {
+            //    enabled: true,
+            //    fileName: "MovimientosCaja",
+            //    id: "BtnExportar",
+            //    allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+            //},
             rowAlternationEnabled: true,
             showRowLines: true,
             showColumnLines: true,
@@ -85,123 +391,202 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 title: "Selector de columnas"
             },
             onContentReady: function (e) { },
-            onToolbarPreparing: function (e) {
-                var dataGrid = e.component;
+            //onToolbarPreparing: function (e) {
+            //    var dataGrid = e.component;
 
-                e.toolbarOptions.items.unshift({
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        icon: "refresh", elementAttr: { title: "Actualizar" },
-                        onClick: function () {
-                            Maestro_MovimientosCaja_Obtener();
-                        }
-                    }
-                },
-				{
-				    location: "after",
-				    widget: "dxButton",
-				    visible: Agregar,
-				    options: {
-				        icon: "add", elementAttr: { title: "Nuevo" },
-				        onClick: function () {
-				            MovimientosCajaIrAGestion();
-				            $rootScope.nuevaMovimientosCaja();
-				        }
-				    }
-				})
-            },
-            onFocusedRowChanged: function (e) {
-                try {
-                    CodigoMovimientosCajaGlobal = e.row.key;
-                } catch (e) {
-                    $("#gridMovimientosCaja").dxDataGrid("instance").refresh();
-                }
-            },
+            //    e.toolbarOptions.items.unshift(
+            //        {
+            //            location: "after",
+            //            widget: "dxButton",
+            //            options: {
+            //                icon: "refresh", elementAttr: { title: "Actualizar" },
+            //                onClick: function () {
+            //                    Maestro_MovimientosCaja_Obtener();
+            //                }
+            //            }
+            //        },
+			//	    {
+			//	        location: "after",
+			//	        widget: "dxButton",
+			//	        visible: Agregar,
+			//	        options: {
+			//	            icon: "add", elementAttr: { title: "Nuevo" },
+			//	            onClick: function () {
+			//	                MovimientosCajaIrAGestion();
+			//	                $rootScope.nuevaMovimientosCaja();
+			//	            }
+			//	        }
+			//	    }
+            //    )
+            //},
+            //onFocusedRowChanged: function (e) {
+            //    try {
+            //        CodigoMovimientosCajaGlobal = e.row.key;
+            //    } catch (e) {
+            //        $("#gridMovimientosCaja").dxDataGrid("instance").refresh();
+            //    }
+            //},
             columns: [
-			    {
-			        caption: "Gestión",
-			        width: 51,
-			        showInColumnChooser: false,
-					allowExporting: false,
-			        cellTemplate: function (container, options) {
+			    //{
+			    //    caption: "Gestión",
+			    //    width: 51,
+			    //    showInColumnChooser: false,
+			    //    allowExporting: false,
+			    //    cellTemplate: function (container, options) {
 
-			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-			            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+			    //        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+			    //        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-			            $("<div>")
-						    .append(
-							    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-							        elementAttr: { title: "Editar" },
-							        onClick: function () {
-							            MovimientosCajaIrAGestion();
-							            $rootScope.editarMovimientosCaja(options.data);
-							        }
-							    }).removeClass("dx-button dx-button-normal dx-widget")
-					    )
-					    .append(
-							    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							        elementAttr: { title: "Eliminar" },
-							        elementAttr: { title: "Eliminar" },
-							        onClick: function () {
-							            //Eliminar
-							            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdRegistroCaja + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarMovimientosCaja, options.data.IntIdRegistroCaja);
-							        }
-							    }).removeClass("dx-button dx-button-normal dx-widget")
-					    )
-						    .append($(""))
-						    .appendTo(container);
-			        }
-			    },
-				{
-caption:'IntIdRegistroCaja',
-dataField:'IntIdRegistroCaja'
-},
-{
-caption:'StrIdCaja',
-dataField:'StrIdCaja'
-},
-{
-caption:'DatFechaA',
-dataField:'DatFechaA'
-},
-{
-caption:'StrIdUsuarioA',
-dataField:'StrIdUsuarioA'
-},
-{
-caption:'DatFechaC',
-dataField:'DatFechaC'
-},
-{
-caption:'StrIdUsuarioC',
-dataField:'StrIdUsuarioC'
-},
-{
-caption:'IntBase',
-dataField:'IntBase'
-},
-{
-caption:'IntVentas',
-dataField:'IntVentas'
-},
-{
-caption:'IntRecaudos',
-dataField:'IntRecaudos'
-},
-{
-caption:'IntRetiros',
-dataField:'IntRetiros'
-},
-{
-caption:'IntSaldo',
-dataField:'IntSaldo'
-},
-{
-caption:'IntEstado',
-dataField:'IntEstado'
-},
+			    //        $("<div>")
+				//		    .append(
+				//			    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+				//			        elementAttr: { title: "Editar" },
+				//			        onClick: function () {
+				//			            MovimientosCajaIrAGestion();
+				//			            $rootScope.editarMovimientosCaja(options.data);
+				//			        }
+				//			    }).removeClass("dx-button dx-button-normal dx-widget")
+				//	    )
+				//	    .append(
+				//			    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+				//			        elementAttr: { title: "Eliminar" },
+				//			        elementAttr: { title: "Eliminar" },
+				//			        onClick: function () {
+				//			            //Eliminar
+				//			            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdRegistroCaja + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarMovimientosCaja, options.data.IntIdRegistroCaja);
+				//			        }
+				//			    }).removeClass("dx-button dx-button-normal dx-widget")
+				//	    )
+				//		    .append($(""))
+				//		    .appendTo(container);
+			    //    }
+			    //},
 
+				//{
+				//    caption: 'IntIdRegistroCaja',
+				//    dataField: 'IntIdRegistroCaja'
+				//},
+
+                {
+                    caption: 'Caja',
+                    dataField: 'StrIdCaja',
+                    width: 70,
+                    alignment: 'center',
+                },
+                {
+                    caption: 'Fecha de apertura',
+                    dataField: 'DatFechaA',
+                    dataType: "date",
+                    format: "yyyy-MM-dd",
+                },
+                {
+                    caption: 'Usuario de apertura',
+                    dataField: 'StrIdUsuarioA'
+                },
+                {
+                    caption: 'Fecha de cierre',
+                    dataField: 'DatFechaC',
+                    dataType: "date",
+                    format: "yyyy-MM-dd",
+                },
+                {
+                    caption: 'Usuario de cierre',
+                    dataField: 'StrIdUsuarioC'
+                },
+                {
+                    caption: 'Base',
+                    dataField: 'IntBase',
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales_d
+                    },
+                },
+                {
+                    caption: 'Ventas',
+                    dataField: 'IntVentas',
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales_d
+                    },
+                },
+                {
+                    caption: 'Recaudos',
+                    dataField: 'IntRecaudos',
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales_d
+                    },
+                },
+                {
+                    caption: 'Retiros',
+                    dataField: 'IntRetiros',
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales_d
+                    },
+                },
+                {
+                    caption: 'Saldo',
+                    dataField: 'IntSaldo',
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales_d
+                    },
+                },
+                {
+                    caption: 'Estado',
+                    dataField: 'IntEstado',
+                    dataType: "text",
+                    width: 90,
+                    alignment: 'center',
+                    customizeText: function (cellInfo) {
+                        // Obtener estado caja
+                        const estado_caja = cellInfo.value;
+
+                        if (estado_caja) {
+                            cellInfo.value = "Abierta";
+                        } else {
+                            cellInfo.value = "Cerrada";
+                        }
+
+                        return cellInfo.value;
+                    }
+
+                    //cellTemplate: function (container, cellInfo) {
+                    //    // Obtener estado caja
+                    //    const caja_activa = cellInfo.value;
+
+                    //    // Modificar contenedor celda
+                    //    $('<div />').dxSparkline({
+                    //        dataSource: options.data.dayClose,
+                    //        argumentField: 'date',
+                    //        valueField: 'close',
+                    //        type: 'line',
+                    //        showMinMax: true,
+                    //        minColor: '#f00',
+                    //        maxColor: '#2ab71b',
+                    //        pointSize: 6,
+                    //        size: {
+                    //            width: 290,
+                    //            height: 40,
+                    //        },
+                    //        tooltip: {
+                    //            enabled: false,
+                    //        },
+                    //    }).appendTo(container);
+
+                    //    if (caja_activa) {
+                    //        //valueDiv.css({ "color": "white", "background-color": "red" });
+                    //        estadoCaja.css({ "color": "white", "background-color": "red" });
+                    //        //return "Abierta";
+                    //    } else {
+                    //        estadoCaja.css({ "color": "white", "background-color": "red" });
+                    //        estadoCaja.innerText( "Cerrada" );
+                    //    }
+
+                    //    return estadoCaja;
+                    //}
+                },
             ]
         });
     }
@@ -238,644 +623,191 @@ dataField:'IntEstado'
     }
 });
 
+
+
+
+
 //Controlador de gestión de la MovimientosCaja
 app.controller('GestionMovimientosCajaController', function GestionMovimientosCajaController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvMovimientosCaja) {
 
-    var Datos_MovimientosCaja_IntIdRegistroCaja,
-Datos_MovimientosCaja_StrIdCaja,
-Datos_MovimientosCaja_DatFechaA,
-Datos_MovimientosCaja_StrIdUsuarioA,
-Datos_MovimientosCaja_DatFechaC,
-Datos_MovimientosCaja_StrIdUsuarioC,
-Datos_MovimientosCaja_IntBase,
-Datos_MovimientosCaja_IntVentas,
-Datos_MovimientosCaja_IntRecaudos,
-Datos_MovimientosCaja_IntRetiros,
-Datos_MovimientosCaja_IntSaldo,
-Datos_MovimientosCaja_IntEstado,
-
-
-		Proceso = "Nuevo";
-
-    var ValidarGestionMovimientosCaja = "ValidarGestionMovimientosCaja";
-    $("#validacion_MovimientosCaja").dxValidationSummary(
-	{
-	    validationGroup: ValidarGestionMovimientosCaja
-	});
-
-    // Código
-	$('#txtMovimientosCaja_IntIdRegistroCaja').dxTextBox({
-tabIndex: codpermiso_MovimientosCaja + '0',
-accessKey:'MovimientosCaja_IntIdRegistroCaja',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_MovimientosCaja_IntIdRegistroCaja = data.value;
-
-// Validar campo vacío
-if (Datos_MovimientosCaja_IntIdRegistroCaja == '' || Datos_MovimientosCaja_IntIdRegistroCaja == null){
-$('#txtMovimientosCaja_IntIdRegistroCaja').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntIdRegistroCaja requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenMovimientosCaja, 'IntIdRegistroCaja', data.component._changedValue, 'MovimientosCaja');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionMovimientosCaja,
-validationRules: [
-{
-type: 'required',
-message: 'IntIdRegistroCaja requerido(a)'
-},
-]
-});
-
-$('#txtMovimientosCaja_StrIdCaja').dxTextBox({
-tabIndex: codpermiso_MovimientosCaja + '1',
-accessKey:'MovimientosCaja_StrIdCaja',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_MovimientosCaja_StrIdCaja = data.value;
-
-// Validar campo vacío
-if (Datos_MovimientosCaja_StrIdCaja == '' || Datos_MovimientosCaja_StrIdCaja == null){
-$('#txtMovimientosCaja_StrIdCaja').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdCaja requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenMovimientosCaja, 'StrIdCaja', data.component._changedValue, 'MovimientosCaja');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionMovimientosCaja,
-validationRules: [
-{
-type: 'required',
-message: 'StrIdCaja requerido(a)'
-},
-]
-});
-
-$('#txtMovimientosCaja_DatFechaA').dxTextBox({
-tabIndex: codpermiso_MovimientosCaja + '2',
-accessKey:'MovimientosCaja_DatFechaA',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_MovimientosCaja_DatFechaA = data.value;
-
-// Validar campo vacío
-if (Datos_MovimientosCaja_DatFechaA == '' || Datos_MovimientosCaja_DatFechaA == null){
-$('#txtMovimientosCaja_DatFechaA').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'DatFechaA requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenMovimientosCaja, 'DatFechaA', data.component._changedValue, 'MovimientosCaja');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionMovimientosCaja,
-validationRules: [
-{
-type: 'required',
-message: 'DatFechaA requerido(a)'
-},
-]
-});
-
-$('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({
-tabIndex: codpermiso_MovimientosCaja + '3',
-accessKey:'MovimientosCaja_StrIdUsuarioA',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_MovimientosCaja_StrIdUsuarioA = data.value;
-
-// Validar campo vacío
-if (Datos_MovimientosCaja_StrIdUsuarioA == '' || Datos_MovimientosCaja_StrIdUsuarioA == null){
-$('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdUsuarioA requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenMovimientosCaja, 'StrIdUsuarioA', data.component._changedValue, 'MovimientosCaja');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionMovimientosCaja,
-validationRules: [
-{
-type: 'required',
-message: 'StrIdUsuarioA requerido(a)'
-},
-]
-});
-
-$('#txtMovimientosCaja_DatFechaC').dxTextBox({
-tabIndex: codpermiso_MovimientosCaja + '4',
-accessKey:'MovimientosCaja_DatFechaC',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_MovimientosCaja_DatFechaC = data.value;
-
-// Validar campo vacío
-if (Datos_MovimientosCaja_DatFechaC == '' || Datos_MovimientosCaja_DatFechaC == null){
-$('#txtMovimientosCaja_DatFechaC').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'DatFechaC requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenMovimientosCaja, 'DatFechaC', data.component._changedValue, 'MovimientosCaja');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionMovimientosCaja,
-validationRules: [
-{
-type: 'required',
-message: 'DatFechaC requerido(a)'
-},
-]
-});
-
-$('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({
-tabIndex: codpermiso_MovimientosCaja + '5',
-accessKey:'MovimientosCaja_StrIdUsuarioC',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_MovimientosCaja_StrIdUsuarioC = data.value;
-
-// Validar campo vacío
-if (Datos_MovimientosCaja_StrIdUsuarioC == '' || Datos_MovimientosCaja_StrIdUsuarioC == null){
-$('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdUsuarioC requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenMovimientosCaja, 'StrIdUsuarioC', data.component._changedValue, 'MovimientosCaja');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionMovimientosCaja,
-validationRules: [
-{
-type: 'required',
-message: 'StrIdUsuarioC requerido(a)'
-},
-]
-});
-
-$('#txtMovimientosCaja_IntBase').dxTextBox({
-tabIndex: codpermiso_MovimientosCaja + '6',
-accessKey:'MovimientosCaja_IntBase',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_MovimientosCaja_IntBase = data.value;
-
-// Validar campo vacío
-if (Datos_MovimientosCaja_IntBase == '' || Datos_MovimientosCaja_IntBase == null){
-$('#txtMovimientosCaja_IntBase').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntBase requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenMovimientosCaja, 'IntBase', data.component._changedValue, 'MovimientosCaja');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionMovimientosCaja,
-validationRules: [
-{
-type: 'required',
-message: 'IntBase requerido(a)'
-},
-]
-});
-
-$('#txtMovimientosCaja_IntVentas').dxTextBox({
-tabIndex: codpermiso_MovimientosCaja + '7',
-accessKey:'MovimientosCaja_IntVentas',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_MovimientosCaja_IntVentas = data.value;
-
-// Validar campo vacío
-if (Datos_MovimientosCaja_IntVentas == '' || Datos_MovimientosCaja_IntVentas == null){
-$('#txtMovimientosCaja_IntVentas').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntVentas requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenMovimientosCaja, 'IntVentas', data.component._changedValue, 'MovimientosCaja');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionMovimientosCaja,
-validationRules: [
-{
-type: 'required',
-message: 'IntVentas requerido(a)'
-},
-]
-});
-
-$('#txtMovimientosCaja_IntRecaudos').dxTextBox({
-tabIndex: codpermiso_MovimientosCaja + '8',
-accessKey:'MovimientosCaja_IntRecaudos',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_MovimientosCaja_IntRecaudos = data.value;
-
-// Validar campo vacío
-if (Datos_MovimientosCaja_IntRecaudos == '' || Datos_MovimientosCaja_IntRecaudos == null){
-$('#txtMovimientosCaja_IntRecaudos').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntRecaudos requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenMovimientosCaja, 'IntRecaudos', data.component._changedValue, 'MovimientosCaja');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionMovimientosCaja,
-validationRules: [
-{
-type: 'required',
-message: 'IntRecaudos requerido(a)'
-},
-]
-});
-
-$('#txtMovimientosCaja_IntRetiros').dxTextBox({
-tabIndex: codpermiso_MovimientosCaja + '9',
-accessKey:'MovimientosCaja_IntRetiros',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_MovimientosCaja_IntRetiros = data.value;
-
-// Validar campo vacío
-if (Datos_MovimientosCaja_IntRetiros == '' || Datos_MovimientosCaja_IntRetiros == null){
-$('#txtMovimientosCaja_IntRetiros').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntRetiros requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenMovimientosCaja, 'IntRetiros', data.component._changedValue, 'MovimientosCaja');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionMovimientosCaja,
-validationRules: [
-{
-type: 'required',
-message: 'IntRetiros requerido(a)'
-},
-]
-});
-
-$('#txtMovimientosCaja_IntSaldo').dxTextBox({
-tabIndex: codpermiso_MovimientosCaja + '10',
-accessKey:'MovimientosCaja_IntSaldo',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_MovimientosCaja_IntSaldo = data.value;
-
-// Validar campo vacío
-if (Datos_MovimientosCaja_IntSaldo == '' || Datos_MovimientosCaja_IntSaldo == null){
-$('#txtMovimientosCaja_IntSaldo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntSaldo requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenMovimientosCaja, 'IntSaldo', data.component._changedValue, 'MovimientosCaja');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionMovimientosCaja,
-validationRules: [
-{
-type: 'required',
-message: 'IntSaldo requerido(a)'
-},
-]
-});
-
-$('#txtMovimientosCaja_IntEstado').dxTextBox({
-tabIndex: codpermiso_MovimientosCaja + '11',
-accessKey:'MovimientosCaja_IntEstado',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_MovimientosCaja_IntEstado = data.value;
-
-// Validar campo vacío
-if (Datos_MovimientosCaja_IntEstado == '' || Datos_MovimientosCaja_IntEstado == null){
-$('#txtMovimientosCaja_IntEstado').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntEstado requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenMovimientosCaja, 'IntEstado', data.component._changedValue, 'MovimientosCaja');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionMovimientosCaja,
-validationRules: [
-{
-type: 'required',
-message: 'IntEstado requerido(a)'
-},
-]
-});
-
-
-
     // Botón Guardar
     $("#BtnGuardarMovimientosCaja").dxButton({
-        tabIndex: codpermiso_MovimientosCaja+'12',
+        tabIndex: codpermiso_MovimientosCaja + '12',
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionMovimientosCaja,
         onClick: function (e) {
-			// Validar campo vacío
-if (Datos_MovimientosCaja_IntIdRegistroCaja == '' || Datos_MovimientosCaja_IntIdRegistroCaja == null){
-$('#txtMovimientosCaja_IntIdRegistroCaja').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntIdRegistroCaja requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_IntIdRegistroCaja == '' || Datos_MovimientosCaja_IntIdRegistroCaja == null) {
+                $('#txtMovimientosCaja_IntIdRegistroCaja').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'IntIdRegistroCaja requerido(a)'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_MovimientosCaja_StrIdCaja == '' || Datos_MovimientosCaja_StrIdCaja == null){
-$('#txtMovimientosCaja_StrIdCaja').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdCaja requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_StrIdCaja == '' || Datos_MovimientosCaja_StrIdCaja == null) {
+                $('#txtMovimientosCaja_StrIdCaja').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'StrIdCaja requerido(a)'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_MovimientosCaja_DatFechaA == '' || Datos_MovimientosCaja_DatFechaA == null){
-$('#txtMovimientosCaja_DatFechaA').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'DatFechaA requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_DatFechaA == '' || Datos_MovimientosCaja_DatFechaA == null) {
+                $('#txtMovimientosCaja_DatFechaA').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'DatFechaA requerido(a)'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_MovimientosCaja_StrIdUsuarioA == '' || Datos_MovimientosCaja_StrIdUsuarioA == null){
-$('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdUsuarioA requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_StrIdUsuarioA == '' || Datos_MovimientosCaja_StrIdUsuarioA == null) {
+                $('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'StrIdUsuarioA requerido(a)'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_MovimientosCaja_DatFechaC == '' || Datos_MovimientosCaja_DatFechaC == null){
-$('#txtMovimientosCaja_DatFechaC').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'DatFechaC requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_DatFechaC == '' || Datos_MovimientosCaja_DatFechaC == null) {
+                $('#txtMovimientosCaja_DatFechaC').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'DatFechaC requerido(a)'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_MovimientosCaja_StrIdUsuarioC == '' || Datos_MovimientosCaja_StrIdUsuarioC == null){
-$('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdUsuarioC requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_StrIdUsuarioC == '' || Datos_MovimientosCaja_StrIdUsuarioC == null) {
+                $('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'StrIdUsuarioC requerido(a)'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_MovimientosCaja_IntBase == '' || Datos_MovimientosCaja_IntBase == null){
-$('#txtMovimientosCaja_IntBase').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntBase requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_IntBase == '' || Datos_MovimientosCaja_IntBase == null) {
+                $('#txtMovimientosCaja_IntBase').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'IntBase requerido(a)'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_MovimientosCaja_IntVentas == '' || Datos_MovimientosCaja_IntVentas == null){
-$('#txtMovimientosCaja_IntVentas').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntVentas requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_IntVentas == '' || Datos_MovimientosCaja_IntVentas == null) {
+                $('#txtMovimientosCaja_IntVentas').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'IntVentas requerido(a)'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_MovimientosCaja_IntRecaudos == '' || Datos_MovimientosCaja_IntRecaudos == null){
-$('#txtMovimientosCaja_IntRecaudos').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntRecaudos requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_IntRecaudos == '' || Datos_MovimientosCaja_IntRecaudos == null) {
+                $('#txtMovimientosCaja_IntRecaudos').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'IntRecaudos requerido(a)'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_MovimientosCaja_IntRetiros == '' || Datos_MovimientosCaja_IntRetiros == null){
-$('#txtMovimientosCaja_IntRetiros').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntRetiros requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_IntRetiros == '' || Datos_MovimientosCaja_IntRetiros == null) {
+                $('#txtMovimientosCaja_IntRetiros').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'IntRetiros requerido(a)'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_MovimientosCaja_IntSaldo == '' || Datos_MovimientosCaja_IntSaldo == null){
-$('#txtMovimientosCaja_IntSaldo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntSaldo requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_IntSaldo == '' || Datos_MovimientosCaja_IntSaldo == null) {
+                $('#txtMovimientosCaja_IntSaldo').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'IntSaldo requerido(a)'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_MovimientosCaja_IntEstado == '' || Datos_MovimientosCaja_IntEstado == null){
-$('#txtMovimientosCaja_IntEstado').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionMovimientosCaja,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntEstado requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_MovimientosCaja_IntEstado == '' || Datos_MovimientosCaja_IntEstado == null) {
+                $('#txtMovimientosCaja_IntEstado').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionMovimientosCaja,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'IntEstado requerido(a)'
+                    },
+                    ]
+                });
+            }
 
 
-			
+
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarMovimientosCaja();
@@ -890,17 +822,17 @@ message: 'IntEstado requerido(a)'
 
             var ObjMovimientosCaja = ({
                 IntIdRegistroCaja: Datos_MovimientosCaja_IntIdRegistroCaja,
-StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
-DatFechaA: Datos_MovimientosCaja_DatFechaA,
-StrIdUsuarioA: Datos_MovimientosCaja_StrIdUsuarioA,
-DatFechaC: Datos_MovimientosCaja_DatFechaC,
-StrIdUsuarioC: Datos_MovimientosCaja_StrIdUsuarioC,
-IntBase: Datos_MovimientosCaja_IntBase,
-IntVentas: Datos_MovimientosCaja_IntVentas,
-IntRecaudos: Datos_MovimientosCaja_IntRecaudos,
-IntRetiros: Datos_MovimientosCaja_IntRetiros,
-IntSaldo: Datos_MovimientosCaja_IntSaldo,
-IntEstado: Datos_MovimientosCaja_IntEstado,
+                StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
+                DatFechaA: Datos_MovimientosCaja_DatFechaA,
+                StrIdUsuarioA: Datos_MovimientosCaja_StrIdUsuarioA,
+                DatFechaC: Datos_MovimientosCaja_DatFechaC,
+                StrIdUsuarioC: Datos_MovimientosCaja_StrIdUsuarioC,
+                IntBase: Datos_MovimientosCaja_IntBase,
+                IntVentas: Datos_MovimientosCaja_IntVentas,
+                IntRecaudos: Datos_MovimientosCaja_IntRecaudos,
+                IntRetiros: Datos_MovimientosCaja_IntRetiros,
+                IntSaldo: Datos_MovimientosCaja_IntSaldo,
+                IntEstado: Datos_MovimientosCaja_IntEstado,
 
             });
 
@@ -908,17 +840,17 @@ IntEstado: Datos_MovimientosCaja_IntEstado,
                 data = data.Datos;
                 var NuevaMovimientosCaja = [{
                     IntIdRegistroCaja: data.IntIdRegistroCaja,
-StrIdCaja: data.StrIdCaja,
-DatFechaA: data.DatFechaA,
-StrIdUsuarioA: data.StrIdUsuarioA,
-DatFechaC: data.DatFechaC,
-StrIdUsuarioC: data.StrIdUsuarioC,
-IntBase: data.IntBase,
-IntVentas: data.IntVentas,
-IntRecaudos: data.IntRecaudos,
-IntRetiros: data.IntRetiros,
-IntSaldo: data.IntSaldo,
-IntEstado: data.IntEstado,
+                    StrIdCaja: data.StrIdCaja,
+                    DatFechaA: data.DatFechaA,
+                    StrIdUsuarioA: data.StrIdUsuarioA,
+                    DatFechaC: data.DatFechaC,
+                    StrIdUsuarioC: data.StrIdUsuarioC,
+                    IntBase: data.IntBase,
+                    IntVentas: data.IntVentas,
+                    IntRecaudos: data.IntRecaudos,
+                    IntRetiros: data.IntRetiros,
+                    IntSaldo: data.IntSaldo,
+                    IntEstado: data.IntEstado,
 
                 }];
 
@@ -932,8 +864,8 @@ IntEstado: data.IntEstado,
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }
 			, function (response) {
-                $('#MovimientosCaja_IntIdRegistroCaja').focus();
-            }
+			    $('#MovimientosCaja_IntIdRegistroCaja').focus();
+			}
 			);
         }
 
@@ -942,17 +874,17 @@ IntEstado: data.IntEstado,
 
             var ObjMovimientosCaja = ({
                 IntIdRegistroCaja: Datos_MovimientosCaja_IntIdRegistroCaja,
-StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
-DatFechaA: Datos_MovimientosCaja_DatFechaA,
-StrIdUsuarioA: Datos_MovimientosCaja_StrIdUsuarioA,
-DatFechaC: Datos_MovimientosCaja_DatFechaC,
-StrIdUsuarioC: Datos_MovimientosCaja_StrIdUsuarioC,
-IntBase: Datos_MovimientosCaja_IntBase,
-IntVentas: Datos_MovimientosCaja_IntVentas,
-IntRecaudos: Datos_MovimientosCaja_IntRecaudos,
-IntRetiros: Datos_MovimientosCaja_IntRetiros,
-IntSaldo: Datos_MovimientosCaja_IntSaldo,
-IntEstado: Datos_MovimientosCaja_IntEstado,
+                StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
+                DatFechaA: Datos_MovimientosCaja_DatFechaA,
+                StrIdUsuarioA: Datos_MovimientosCaja_StrIdUsuarioA,
+                DatFechaC: Datos_MovimientosCaja_DatFechaC,
+                StrIdUsuarioC: Datos_MovimientosCaja_StrIdUsuarioC,
+                IntBase: Datos_MovimientosCaja_IntBase,
+                IntVentas: Datos_MovimientosCaja_IntVentas,
+                IntRecaudos: Datos_MovimientosCaja_IntRecaudos,
+                IntRetiros: Datos_MovimientosCaja_IntRetiros,
+                IntSaldo: Datos_MovimientosCaja_IntSaldo,
+                IntEstado: Datos_MovimientosCaja_IntEstado,
 
             });
 
@@ -960,17 +892,17 @@ IntEstado: Datos_MovimientosCaja_IntEstado,
                 data = data.Datos;
                 var MovimientosCajaActualizada = {
                     IntIdRegistroCaja: data.IntIdRegistroCaja,
-StrIdCaja: data.StrIdCaja,
-DatFechaA: data.DatFechaA,
-StrIdUsuarioA: data.StrIdUsuarioA,
-DatFechaC: data.DatFechaC,
-StrIdUsuarioC: data.StrIdUsuarioC,
-IntBase: data.IntBase,
-IntVentas: data.IntVentas,
-IntRecaudos: data.IntRecaudos,
-IntRetiros: data.IntRetiros,
-IntSaldo: data.IntSaldo,
-IntEstado: data.IntEstado,
+                    StrIdCaja: data.StrIdCaja,
+                    DatFechaA: data.DatFechaA,
+                    StrIdUsuarioA: data.StrIdUsuarioA,
+                    DatFechaC: data.DatFechaC,
+                    StrIdUsuarioC: data.StrIdUsuarioC,
+                    IntBase: data.IntBase,
+                    IntVentas: data.IntVentas,
+                    IntRecaudos: data.IntRecaudos,
+                    IntRetiros: data.IntRetiros,
+                    IntSaldo: data.IntSaldo,
+                    IntEstado: data.IntEstado,
 
                 };
 
@@ -1008,53 +940,53 @@ IntEstado: data.IntEstado,
         limpiarMovimientosCaja();
 
         Proceso = "Nuevo";
-		
+
         $('input[accesskey="MovimientosCaja_IntIdRegistroCaja"]').attr('id', 'MovimientosCaja_IntIdRegistroCaja');
-		$('#MovimientosCaja_IntIdRegistroCaja').focus();
+        $('#MovimientosCaja_IntIdRegistroCaja').focus();
 
     }
 
     //Editar
     $rootScope.editarMovimientosCaja = function (data) {
         CodigoMovimientosCajaGlobal = data.IntIdRegistroCaja;
-		//MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
+        //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_MovimientosCaja_IntIdRegistroCaja(data.IntIdRegistroCaja, true);
-Set_MovimientosCaja_StrIdCaja(data.StrIdCaja, true);
-Set_MovimientosCaja_DatFechaA(data.DatFechaA, true);
-Set_MovimientosCaja_StrIdUsuarioA(data.StrIdUsuarioA, true);
-Set_MovimientosCaja_DatFechaC(data.DatFechaC, true);
-Set_MovimientosCaja_StrIdUsuarioC(data.StrIdUsuarioC, true);
-Set_MovimientosCaja_IntBase(data.IntBase, true);
-Set_MovimientosCaja_IntVentas(data.IntVentas, true);
-Set_MovimientosCaja_IntRecaudos(data.IntRecaudos, true);
-Set_MovimientosCaja_IntRetiros(data.IntRetiros, true);
-Set_MovimientosCaja_IntSaldo(data.IntSaldo, true);
-Set_MovimientosCaja_IntEstado(data.IntEstado, true);
+        Set_MovimientosCaja_StrIdCaja(data.StrIdCaja, true);
+        Set_MovimientosCaja_DatFechaA(data.DatFechaA, true);
+        Set_MovimientosCaja_StrIdUsuarioA(data.StrIdUsuarioA, true);
+        Set_MovimientosCaja_DatFechaC(data.DatFechaC, true);
+        Set_MovimientosCaja_StrIdUsuarioC(data.StrIdUsuarioC, true);
+        Set_MovimientosCaja_IntBase(data.IntBase, true);
+        Set_MovimientosCaja_IntVentas(data.IntVentas, true);
+        Set_MovimientosCaja_IntRecaudos(data.IntRecaudos, true);
+        Set_MovimientosCaja_IntRetiros(data.IntRetiros, true);
+        Set_MovimientosCaja_IntSaldo(data.IntSaldo, true);
+        Set_MovimientosCaja_IntEstado(data.IntEstado, true);
 
 
         Proceso = "Editar";
-      
-		//MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-		$('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-		$('#CONTROLADOR_CAMPO').focus();
+
+        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
+        $('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
+        $('#CONTROLADOR_CAMPO').focus();
 
     }
 
     // Función para limpiar el formulario de MovimientosCaja
     limpiarMovimientosCaja = function () {
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
-		Set_MovimientosCaja_IntIdRegistroCaja('', false);
-Set_MovimientosCaja_StrIdCaja('', false);
-Set_MovimientosCaja_DatFechaA('', false);
-Set_MovimientosCaja_StrIdUsuarioA('', false);
-Set_MovimientosCaja_DatFechaC('', false);
-Set_MovimientosCaja_StrIdUsuarioC('', false);
-Set_MovimientosCaja_IntBase('', false);
-Set_MovimientosCaja_IntVentas('', false);
-Set_MovimientosCaja_IntRecaudos('', false);
-Set_MovimientosCaja_IntRetiros('', false);
-Set_MovimientosCaja_IntSaldo('', false);
-Set_MovimientosCaja_IntEstado('', false);
+        Set_MovimientosCaja_IntIdRegistroCaja('', false);
+        Set_MovimientosCaja_StrIdCaja('', false);
+        Set_MovimientosCaja_DatFechaA('', false);
+        Set_MovimientosCaja_StrIdUsuarioA('', false);
+        Set_MovimientosCaja_DatFechaC('', false);
+        Set_MovimientosCaja_StrIdUsuarioC('', false);
+        Set_MovimientosCaja_IntBase('', false);
+        Set_MovimientosCaja_IntVentas('', false);
+        Set_MovimientosCaja_IntRecaudos('', false);
+        Set_MovimientosCaja_IntRetiros('', false);
+        Set_MovimientosCaja_IntSaldo('', false);
+        Set_MovimientosCaja_IntEstado('', false);
 
 
         Proceso = "Nuevo";
@@ -1062,13 +994,13 @@ Set_MovimientosCaja_IntEstado('', false);
     }
 
     $("#BtnCancelarMovimientosCaja").dxButton({
-        tabIndex: codpermiso_MovimientosCaja+'13',
+        tabIndex: codpermiso_MovimientosCaja + '13',
         icon: "close",
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-			MovimientosCajaIrAConsulta();
-		}
+            MovimientosCajaIrAConsulta();
+        }
     });
 
     document.addEventListener('keyup', function (evt) {
@@ -1088,55 +1020,53 @@ Set_MovimientosCaja_IntEstado('', false);
 });
 
 // Funciones para asignar valores a los campos
-function Set_MovimientosCaja_IntIdRegistroCaja(IntIdRegistroCaja_MovimientosCaja, deshabilitado){
-$('#txtMovimientosCaja_IntIdRegistroCaja').dxTextBox({value: IntIdRegistroCaja_MovimientosCaja, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_MovimientosCaja_IntIdRegistroCaja(IntIdRegistroCaja_MovimientosCaja, deshabilitado) {
+    $('#txtMovimientosCaja_IntIdRegistroCaja').dxTextBox({ value: IntIdRegistroCaja_MovimientosCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_MovimientosCaja_StrIdCaja(StrIdCaja_MovimientosCaja, deshabilitado){
-$('#txtMovimientosCaja_StrIdCaja').dxTextBox({value: StrIdCaja_MovimientosCaja, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_MovimientosCaja_StrIdCaja(StrIdCaja_MovimientosCaja, deshabilitado) {
+    $('#txtMovimientosCaja_StrIdCaja').dxTextBox({ value: StrIdCaja_MovimientosCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_MovimientosCaja_DatFechaA(DatFechaA_MovimientosCaja, deshabilitado){
-$('#txtMovimientosCaja_DatFechaA').dxTextBox({value: DatFechaA_MovimientosCaja, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_MovimientosCaja_DatFechaA(DatFechaA_MovimientosCaja, deshabilitado) {
+    $('#txtMovimientosCaja_DatFechaA').dxTextBox({ value: DatFechaA_MovimientosCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_MovimientosCaja_StrIdUsuarioA(StrIdUsuarioA_MovimientosCaja, deshabilitado){
-$('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({value: StrIdUsuarioA_MovimientosCaja, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_MovimientosCaja_DatFechaC(DatFechaC_MovimientosCaja, deshabilitado) {
+    $('#txtMovimientosCaja_DatFechaC').dxTextBox({ value: DatFechaC_MovimientosCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_MovimientosCaja_DatFechaC(DatFechaC_MovimientosCaja, deshabilitado){
-$('#txtMovimientosCaja_DatFechaC').dxTextBox({value: DatFechaC_MovimientosCaja, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_MovimientosCaja_StrIdUsuarioA(StrIdUsuarioA_MovimientosCaja, deshabilitado) {
+    $('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({ value: StrIdUsuarioA_MovimientosCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_MovimientosCaja_StrIdUsuarioC(StrIdUsuarioC_MovimientosCaja, deshabilitado){
-$('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({value: StrIdUsuarioC_MovimientosCaja, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_MovimientosCaja_StrIdUsuarioC(StrIdUsuarioC_MovimientosCaja, deshabilitado) {
+    $('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({ value: StrIdUsuarioC_MovimientosCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_MovimientosCaja_IntBase(IntBase_MovimientosCaja, deshabilitado){
-$('#txtMovimientosCaja_IntBase').dxTextBox({value: IntBase_MovimientosCaja, disabled: deshabilitado}).dxValidator({ validationRules: [] });
-}
+//function Set_MovimientosCaja_IntBase(IntBase_MovimientosCaja, deshabilitado) {
+//    $('#txtMovimientosCaja_IntBase').dxTextBox({ value: IntBase_MovimientosCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+//}
 
-function Set_MovimientosCaja_IntVentas(IntVentas_MovimientosCaja, deshabilitado){
-$('#txtMovimientosCaja_IntVentas').dxTextBox({value: IntVentas_MovimientosCaja, disabled: deshabilitado}).dxValidator({ validationRules: [] });
-}
+//function Set_MovimientosCaja_IntVentas(IntVentas_MovimientosCaja, deshabilitado) {
+//    $('#txtMovimientosCaja_IntVentas').dxTextBox({ value: IntVentas_MovimientosCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+//}
 
-function Set_MovimientosCaja_IntRecaudos(IntRecaudos_MovimientosCaja, deshabilitado){
-$('#txtMovimientosCaja_IntRecaudos').dxTextBox({value: IntRecaudos_MovimientosCaja, disabled: deshabilitado}).dxValidator({ validationRules: [] });
-}
+//function Set_MovimientosCaja_IntRecaudos(IntRecaudos_MovimientosCaja, deshabilitado) {
+//    $('#txtMovimientosCaja_IntRecaudos').dxTextBox({ value: IntRecaudos_MovimientosCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+//}
 
-function Set_MovimientosCaja_IntRetiros(IntRetiros_MovimientosCaja, deshabilitado){
-$('#txtMovimientosCaja_IntRetiros').dxTextBox({value: IntRetiros_MovimientosCaja, disabled: deshabilitado}).dxValidator({ validationRules: [] });
-}
+//function Set_MovimientosCaja_IntRetiros(IntRetiros_MovimientosCaja, deshabilitado) {
+//    $('#txtMovimientosCaja_IntRetiros').dxTextBox({ value: IntRetiros_MovimientosCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+//}
 
-function Set_MovimientosCaja_IntSaldo(IntSaldo_MovimientosCaja, deshabilitado){
-$('#txtMovimientosCaja_IntSaldo').dxTextBox({value: IntSaldo_MovimientosCaja, disabled: deshabilitado}).dxValidator({ validationRules: [] });
-}
+//function Set_MovimientosCaja_IntSaldo(IntSaldo_MovimientosCaja, deshabilitado) {
+//    $('#txtMovimientosCaja_IntSaldo').dxTextBox({ value: IntSaldo_MovimientosCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+//}
 
-function Set_MovimientosCaja_IntEstado(IntEstado_MovimientosCaja, deshabilitado){
-$('#txtMovimientosCaja_IntEstado').dxTextBox({value: IntEstado_MovimientosCaja, disabled: deshabilitado}).dxValidator({ validationRules: [] });
-}
-
-
+//function Set_MovimientosCaja_IntEstado(IntEstado_MovimientosCaja, deshabilitado) {
+//    $('#txtMovimientosCaja_IntEstado').dxTextBox({ value: IntEstado_MovimientosCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+//}
 
 // Mostrar lista de MovimientosCaja
 function MovimientosCajaIrAConsulta() {

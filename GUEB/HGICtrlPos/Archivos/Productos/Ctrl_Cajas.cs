@@ -71,27 +71,27 @@ namespace HGICtrlPos
 				
 				//QUITAR CAMPOS NO DESEADOS
 				objeto_retorno.StrIdCaja = objeto.StrIdCaja;
-objeto_retorno.StrDescripcion = objeto.StrDescripcion;
-objeto_retorno.IntActiva = objeto.IntActiva;
-objeto_retorno.IntEstado = objeto.IntEstado;
-objeto_retorno.IntActivaTope = objeto.IntActivaTope;
-objeto_retorno.IntValorTope = objeto.IntValorTope;
-objeto_retorno.IntBase = objeto.IntBase;
-objeto_retorno.IntVentas = objeto.IntVentas;
-objeto_retorno.IntRecaudos = objeto.IntRecaudos;
-objeto_retorno.IntRetiros = objeto.IntRetiros;
-objeto_retorno.IntSaldo = objeto.IntSaldo;
-objeto_retorno.DatFechaA = objeto.DatFechaA;
-objeto_retorno.StrIdUsuarioA = objeto.StrIdUsuarioA;
-objeto_retorno.DatFechaC = objeto.DatFechaC;
-objeto_retorno.StrIdUsuarioC = objeto.StrIdUsuarioC;
-objeto_retorno.IntEstado2 = objeto.IntEstado2;
-objeto_retorno.StrIdUsuarioO = objeto.StrIdUsuarioO;
-objeto_retorno.Intturno = objeto.Intturno;
-objeto_retorno.DatFechaO = objeto.DatFechaO;
-objeto_retorno.IntPermiteCierreSaldo = objeto.IntPermiteCierreSaldo;
-objeto_retorno.IdSeguridad = objeto.IdSeguridad;
-objeto_retorno.IntTopeRetiro = objeto.IntTopeRetiro;
+                objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+                objeto_retorno.IntActiva = objeto.IntActiva;
+                objeto_retorno.IntEstado = objeto.IntEstado;
+                objeto_retorno.IntActivaTope = objeto.IntActivaTope;
+                objeto_retorno.IntValorTope = objeto.IntValorTope;
+                objeto_retorno.IntBase = objeto.IntBase;
+                objeto_retorno.IntVentas = objeto.IntVentas;
+                objeto_retorno.IntRecaudos = objeto.IntRecaudos;
+                objeto_retorno.IntRetiros = objeto.IntRetiros;
+                objeto_retorno.IntSaldo = objeto.IntSaldo;
+                objeto_retorno.DatFechaA = objeto.DatFechaA;
+                objeto_retorno.StrIdUsuarioA = objeto.StrIdUsuarioA;
+                objeto_retorno.DatFechaC = objeto.DatFechaC;
+                objeto_retorno.StrIdUsuarioC = objeto.StrIdUsuarioC;
+                objeto_retorno.IntEstado2 = objeto.IntEstado2;
+                objeto_retorno.StrIdUsuarioO = objeto.StrIdUsuarioO;
+                objeto_retorno.Intturno = objeto.Intturno;
+                objeto_retorno.DatFechaO = objeto.DatFechaO;
+                objeto_retorno.IntPermiteCierreSaldo = objeto.IntPermiteCierreSaldo;
+                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
+                objeto_retorno.IntTopeRetiro = objeto.IntTopeRetiro;
 				
 				objeto_retorno = this.Edit(objeto_retorno);
 
@@ -143,8 +143,7 @@ objeto_retorno.IntTopeRetiro = objeto.IntTopeRetiro;
 						 select item).ToList();
 
 			return datos;
-		}
-		
+		}		
 		
 		/// <summary>
 		/// Consulta Generica por devexpress de filtros y paginacion
@@ -172,16 +171,16 @@ objeto_retorno.IntTopeRetiro = objeto.IntTopeRetiro;
                 throw new ApplicationException(e.Message, e.InnerException);
             }
         }
-		
-		/// <summary>
-        /// Obtiene datos por cÃ³digo
+
+        /// <summary>
+        /// Obtiene datos por código
         /// </summary>
-        /// <param name="codigo">cÃ³digo</param>
+        /// <param name="codigo">código</param>
         /// <returns>datos</returns>
         public TblCajas Consultar(string codigo)
         {
             if (codigo == null)
-                throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
+                throw new ApplicationException("No se encontró el código.");
 
             var datos = (from item in context.TblCajas
 						//MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
@@ -190,7 +189,6 @@ objeto_retorno.IntTopeRetiro = objeto.IntTopeRetiro;
 
             return datos;
         }
-
 		#endregion		
 	
 	}

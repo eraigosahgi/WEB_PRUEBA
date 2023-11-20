@@ -30,7 +30,6 @@ namespace HGIWebApi.ApiControllers
 		//En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.PosCajas;
 
-
         #region Insertar
         [JwtAuthentication]
         [HttpPost]        
@@ -188,11 +187,52 @@ namespace HGIWebApi.ApiControllers
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
-
-
         }
-       
-		[JwtAuthentication]
+
+        /// <summary>
+        /// Consulta el estado de la caja por medio del ID.
+        /// </summary>
+        /// <param name="StrIdCaja"></param>
+        /// <param name="valida_permiso"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarPorId(string StrIdCaja, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Cajas _ctrl = new Ctrl_Cajas(auth);
+
+                TblCajas datos = _ctrl.Consultar(StrIdCaja);
+
+                object resultado;
+
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
         {
@@ -208,8 +248,7 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-     
-	 
+    	 
 		[JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
@@ -306,9 +345,5 @@ res.IntTopeRetiro,
         }
 
         #endregion
-		
-		
-
     }
-
 }

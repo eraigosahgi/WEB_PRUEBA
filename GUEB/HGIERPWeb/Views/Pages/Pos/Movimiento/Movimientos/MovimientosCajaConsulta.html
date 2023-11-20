@@ -1,15 +1,129 @@
+<style>
+    .detalle_caja span {
+        float: right;
+        font-size: 14px;
+    }
+    .detalle_caja {
+        line-height: 26px;
+        border-bottom: 1px #ddd solid;
+        margin: .3rem 0;
+    }
+    .text-danger {
+        color: #d95439 !important;
+    }
+    .detalle_caja.saldo_total,
+    .detalle_caja.saldo_total span {
+        border: 0;
+        font-size: 1.15rem;
+        font-weight: 500;
+    }
+</style>
+
 <div class="row">
     <div class="col-md-12">
         <div class="card" ng-app="app" ng-controller="ConsultaMovimientosCajaController">
 
             <div class="card-body" id="PnlGridMovimientosCaja">
+                <!-- Filtros -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <!--<div class="dx-fieldset">-->
+
+                            <div class='dx-field'>
+                                <div class='dx-field-label'>Caja</div>
+                                <div class='dx-field-value'>
+                                    <div id='txtMovimientosCaja_StrIdCaja'></div>
+                                </div>
+                            </div>
+
+                            <div class='dx-field'>
+                                <div class='dx-field-label'>Usuario</div>
+                                <div class='dx-field-value'>
+                                    <div id='txtMovimientosCaja_Usuario'></div>
+                                </div>
+                            </div>
+
+                            <div class='dx-field'>
+                                <div class='dx-field-label'>Fecha de apertura</div>
+                                <div class='dx-field-value'>
+                                    <div id='txtMovimientosCaja_DatFechaA'></div>
+                                </div>
+                            </div>
+
+                            <div class='dx-field'>
+                                <div class='dx-field-label'>Fecha de cierre</div>
+                                <div class='dx-field-value'>
+                                    <div id='txtMovimientosCaja_DatFechaC'></div>
+                                </div>
+                            </div>
+
+                            <div class='dx-field'>
+                                <div class='dx-field-label'>Usuario de apertura</div>
+                                <div class='dx-field-value'>
+                                    <div id='txtMovimientosCaja_StrIdUsuarioA'></div>
+                                </div>
+                            </div>
+
+                            <div class='dx-field'>
+                                <div class='dx-field-label'>Usuario de cierre</div>
+                                <div class='dx-field-value'>
+                                    <div id='txtMovimientosCaja_StrIdUsuarioC'></div>
+                                </div>
+                            </div>
+
+                            <div id="validacion_MovimientosCaja"></div>
+
+                            <div class="dx-field">
+                                <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                                    <div id="BtnCancelarMovimientosCaja"></div>
+                                    <div id="BtnGuardarMovimientosCaja"></div>
+                                </div>
+                            </div>
+                        <!--</div>-->
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card estado_caja_container" style="padding: 5px 10px;">
+                            <h2>Estado de la caja</h2>
+                            <div class="detalle_caja">
+                                <strong >Base( + )</strong>
+                                <span id="EstadoMovimientosCaja_Base">$0</span>
+                            </div>
+
+                            <div class="detalle_caja">
+                                <strong>Ventas( + )</strong>
+                                <span id="EstadoMovimientosCaja_Ventas">$0</span>
+                            </div>
+
+                            <div class="detalle_caja">
+                                <strong>Recaudos( + )</strong>
+                                <span id="EstadoMovimientosCaja_Recaudos">$0</span>
+                            </div>
+
+                            <div class="detalle_caja">
+                                <strong>Ventas cr&eacute;dito( - )</strong>
+                                <span id="EstadoMovimientosCaja_VentasCredito" class="text-danger">$0</span>
+                            </div>
+
+                            <div class="detalle_caja" style="border-bottom: 2px solid rgb(127, 134, 142);">
+                                <strong>Retiros( - )</strong>
+                                <span id="EstadoMovimientosCaja_Retiros" class="text-danger">$0</span>
+                            </div>
+
+                            <div class="detalle_caja saldo_total">
+                                <strong>Saldo</strong>
+                                <span id="EstadoMovimientosCaja_Saldo">0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Filtros -->
+
                 <div id="gridMovimientosCaja"></div>
             </div>
 
             <!-- Modal Abrir Caja -->
             <!--<div id="PnlGestionMovimientosCaja" style="display:none">
-				//CAMBIAR LA RUTA DONDE SE ENCUENTRE(maestroGestion.hmtl)
-                <div data-ng-include="'/Views/Pages/Administrativo/Productos/MovimientosCajaGestion.html'"></div>
             </div>-->
             <!--// Modal Abrir Caja -->
 
