@@ -174,15 +174,10 @@ namespace HGIWebApi.ApiControllers
 
                 if (registro == null)
                 {
-                    throw new ApplicationException("No se encontro detalle de contrato: " + key);
+                    throw new ApplicationException("No se encontro registro: " + key);
                 }
 
-                ////Eliminamos
-                //_ctrl.Eliminar(key);
-                ////Completamos el objeto
                 JsonConvert.PopulateObject(values, registro);
-                ////Insertamos el nuevo objeto
-                //_ctrl.Insertar(registro);
 
                 _ctrl.Actualizar(registro);
 
@@ -339,20 +334,27 @@ namespace HGIWebApi.ApiControllers
 
                 foreach (var item in datos)
                 {
-                    TblEnsamble nuevo_producto = new TblEnsamble();
+                    try
+                    {
+                        TblEnsamble nuevo_producto = new TblEnsamble();
 
-                    nuevo_producto.StrProductoPPal = producto_ppal;
-                    nuevo_producto.IdSeguridad = Guid.NewGuid();
-                    nuevo_producto.StrProductoSecundario = item.StrProductoSecundario;
-                    nuevo_producto.IntTipo = item.IntTipo;
-                    nuevo_producto.StrUnidad = item.StrUnidad;
-                    nuevo_producto.StrBodega = item.StrBodega;
-                    nuevo_producto.IntCantidad = item.IntCantidad;
-                    nuevo_producto.StrDetalle = item.StrDetalle;
-                    nuevo_producto.IntOrden = item.IntOrden;
-                    nuevo_producto.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
+                        nuevo_producto.StrProductoPPal = producto_ppal;
+                        nuevo_producto.IdSeguridad = Guid.NewGuid();
+                        nuevo_producto.StrProductoSecundario = item.StrProductoSecundario;
+                        nuevo_producto.IntTipo = item.IntTipo;
+                        nuevo_producto.StrUnidad = item.StrUnidad;
+                        nuevo_producto.StrBodega = item.StrBodega;
+                        nuevo_producto.IntCantidad = item.IntCantidad;
+                        nuevo_producto.StrDetalle = item.StrDetalle;
+                        nuevo_producto.IntOrden = item.IntOrden;
+                        nuevo_producto.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
 
-                    _ctrl.Insertar(nuevo_producto);
+                        _ctrl.Insertar(nuevo_producto);
+                    }
+                    catch (Exception)
+                    {
+                       
+                    }
                 }
 
                 //Respuesta exitosa

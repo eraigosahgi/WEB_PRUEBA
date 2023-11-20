@@ -1,12 +1,15 @@
-﻿using HGICtrlAdministrativo.Productos;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlAdministrativo.Productos;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Net.Http.Formatting;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 
@@ -73,7 +76,25 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 		}
 
-		[JwtAuthentication]
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+                Ctrl_ProductosLote _objeto = new Ctrl_ProductosLote(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Lotes/ConsultarPorProducto")]
 		public HttpResponseMessage ConsultarPorProducto(string codigo_producto)
@@ -210,7 +231,121 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 			}
 		}
 
-		#endregion
+        #endregion
 
-	}
+        #region Insertar
+        [JwtAuthentication]
+        [HttpPost]
+        public HttpResponseMessage Insertar(FormDataCollection form, string param_filtro)
+        {
+
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+                Ctrl_ProductosLote _ctrl = new Ctrl_ProductosLote(auth);
+
+                var values = form.Get("values");
+
+                var newRegistro = new TblLotes();
+
+                newRegistro.StrProducto = param_filtro;
+
+                JsonConvert.PopulateObject(values, newRegistro);
+
+                //Guardamos registro
+                _ctrl.Insertar(newRegistro);
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        #endregion
+
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage ActualizarNew(FormDataCollection form)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
+
+                Guid key = Guid.Parse(form.Get("key"));
+                var values = form.Get("values");
+
+                Ctrl_ProductosLote _ctrl = new Ctrl_ProductosLote(auth);
+
+                var registro = _ctrl.Consultar(key);
+
+                if (registro == null)
+                {
+                    throw new ApplicationException("No se encontro registro" + key);
+                }
+
+                JsonConvert.PopulateObject(values, registro);
+
+                _ctrl.Actualizar(registro);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion  
+
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        public HttpResponseMessage Eliminar(FormDataCollection form)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+                Ctrl_ProductosLote _ctrl = new Ctrl_ProductosLote(auth);
+
+                var key = Guid.Parse(form.Get("key"));
+
+                _ctrl.Eliminar(key);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+    }
 }

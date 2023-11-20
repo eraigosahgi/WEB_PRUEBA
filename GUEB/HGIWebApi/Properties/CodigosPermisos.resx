@@ -756,4 +756,28 @@
   <data name="Tallas" xml:space="preserve">
     <value>2310119</value>
   </data>
+  <data name="PosBancos" xml:space="preserve">
+    <value>2640149</value>
+  </data>
+  <data name="PosConceptosdePago" xml:space="preserve">
+    <value>2640144</value>
+  </data>
+  <data name="PosFormasdePago" xml:space="preserve">
+    <value>2640143</value>
+  </data>
+  <data name="PosTabladeRetenciónenlaFte" xml:space="preserve">
+    <value>2640142</value>
+  </data>
+  <data name="PosTarifasCree" xml:space="preserve">
+    <value>26401493</value>
+  </data>
+  <data name="PosTarifasdeImpuesto1" xml:space="preserve">
+    <value>26401491</value>
+  </data>
+  <data name="PosTarifasdeIva" xml:space="preserve">
+    <value>2640141</value>
+  </data>
+  <data name="PosUnidades" xml:space="preserve">
+    <value>2640147</value>
+  </data>
 </root>

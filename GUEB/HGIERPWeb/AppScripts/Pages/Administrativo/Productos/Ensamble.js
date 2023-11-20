@@ -206,6 +206,7 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
 
                     // Insertar
                     onRowInserting: function (e) {
+                        $("#gridEnsamble").dxDataGrid({ focusedRowKey: "" });
                         DevExpress.ui.notify("Registro guardado", 'success', 3000);
                     },
 

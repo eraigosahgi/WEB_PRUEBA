@@ -29,8 +29,10 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 			switch (aplicacion)
 			{
-
-				case 25:
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosBancos;//Permiso POS
+                    break;
+                case 25:
 					CodigoOpcion = CodigosPermisos.NomBancos;//Permiso Nomina
 					break;
 				default:

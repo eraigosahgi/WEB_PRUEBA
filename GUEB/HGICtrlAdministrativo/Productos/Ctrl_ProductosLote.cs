@@ -6,6 +6,10 @@ using System.Text;
 using System.Threading.Tasks;
 using HGIData.Modelo;
 using HGICtrlUtilidades;
+using DevExtreme.AspNet.Mvc;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Data;
+using System.Data.SqlClient;
 
 namespace HGICtrlAdministrativo.Productos
 {
@@ -16,14 +20,15 @@ namespace HGICtrlAdministrativo.Productos
 
 		public Ctrl_ProductosLote(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-		#endregion
+        #endregion
 
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblLotes Insertar(TblLotes objeto)
+        #region Insertar
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblLotes Insertar(TblLotes objeto)
 		{
 			TblLotes objeto_retorno = null;
 
@@ -32,28 +37,170 @@ namespace HGICtrlAdministrativo.Productos
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				//objeto.StrUndCompra = "0";
-				//objeto.StrProveedor = "0";
-				//objeto.StrMoneda = "0";
+                if (objeto.DatProduccion == null)
+                    objeto.DatProduccion = Cl_Fecha.GetFecha();
 
-				objeto_retorno = this.Add(objeto);
+                if (objeto.DatVencimiento == null)
+                    objeto.DatVencimiento = Cl_Fecha.GetFecha();
+
+                if (objeto.StrUbicacion == null)
+                    objeto.StrUbicacion = "0";
+
+                if (objeto.StrUltUbicacion == null)
+                    objeto.StrUltUbicacion = "0";
+
+                if (objeto.StrUsuarioUbico == null)
+                    objeto.StrUsuarioUbico = "0";
+
+                if (objeto.StrDescripcion == null)
+                    objeto.StrDescripcion = "";
+
+                if (objeto.DatVencimiento == null)
+                    objeto.DatVencimiento = Cl_Fecha.GetFecha();
+
+                if (objeto.IntDias == null)
+                    objeto.IntDias = 0;
+
+                if (objeto.IntCotizacion == null)
+                    objeto.IntCotizacion = 0;
+
+                if (objeto.IntProceso == null)
+                    objeto.IntProceso = 0;
+
+                objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
-
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.StrProducto);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
 			return objeto_retorno;
 		}
+        #endregion
+
+        #region Actualizar
+        /// <summary>
+        /// Actualiza un registro existente en TblEnsamble
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        /// 
+        public TblLotes Actualizar(TblLotes objeto)
+        {
+            TblLotes objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                if (objeto.StrDescripcion == null)
+                    objeto.StrDescripcion = "";
+
+                if (objeto.StrEAN == null)
+                    objeto.StrEAN = "";
+
+                if (objeto.StrSKU == null)
+                    objeto.StrSKU = "";
+
+                if (objeto.DatProduccion == null)
+                    objeto.DatProduccion = Cl_Fecha.GetFecha();
 
 
-		#region Consultar
-		public List<TblLotes> Consultar()
+                //Se crea lista de parametros	
+                List<SqlParameter> sql_parametros = new List<SqlParameter>()
+                {
+                    new SqlParameter("@IdSeguridad", objeto.IdSeguridad),
+                    new SqlParameter("@StrProducto", objeto.StrProducto),
+                    new SqlParameter("@StrLote", objeto.StrLote),
+                    new SqlParameter("@StrTalla", objeto.StrTalla),
+                    new SqlParameter("@StrColor", objeto.StrColor),
+                    new SqlParameter("@DatProduccion", objeto.DatProduccion),
+                    new SqlParameter("@IntDescuentoMax", objeto.IntDescuentoMax),
+                    new SqlParameter("@DatVencimiento", objeto.DatVencimiento),
+                    new SqlParameter("@StrDescripcion", objeto.StrDescripcion),
+                    new SqlParameter("@IntFactor", objeto.IntFactor),
+                    new SqlParameter("@StrUbicacion", objeto.StrUbicacion),
+                    new SqlParameter("@StrUltUbicacion", objeto.StrUltUbicacion),
+                    new SqlParameter("@StrUsuarioUbico", objeto.StrUsuarioUbico),
+                    new SqlParameter("@IntPeso", objeto.IntPeso),
+                    new SqlParameter("@StrEAN", objeto.StrEAN),
+                    new SqlParameter("@StrSKU", objeto.StrSKU),
+                    new SqlParameter("@IntDias", objeto.IntDias),
+                    new SqlParameter("@IntCotizacion", objeto.IntCotizacion),
+                    new SqlParameter("@IntProceso", objeto.IntProceso),
+                    new SqlParameter("@IntPrecio", objeto.IntPrecio),
+                    new SqlParameter("@IntOrden", objeto.IntOrden),
+                    new SqlParameter("@IntEstado", objeto.IntEstado)
+                };
+
+                string sql_script = string.Format("UPDATE TblLotes set ")
+                + "StrProducto = @StrProducto, "
+                + "StrLote = @StrLote, "
+                + "StrTalla = @StrTalla, "
+                + "StrColor = @StrColor, "
+                + "DatProduccion = @DatProduccion, "
+                + "IntDescuentoMax = @IntDescuentoMax, "
+                + "DatVencimiento = @DatVencimiento, "
+                + "StrDescripcion = @StrDescripcion, "
+                + "IntFactor = @IntFactor, "
+                + "StrUbicacion = @StrUbicacion, "
+                + "StrUltUbicacion = @StrUltUbicacion, "
+                + "StrUsuarioUbico = @StrUsuarioUbico, "
+                + "IntPeso = @IntPeso, "
+                + "StrEAN = @StrEAN, "
+                + "StrSKU = @StrSKU, "
+                + "IntDias = @IntDias, "
+                + "IntCotizacion = @IntCotizacion, "
+                + "IntProceso = @IntProceso, "
+                + "IntPrecio = @IntPrecio, "
+                + "IntOrden = @IntOrden, "
+                + "IntEstado = @IntEstado "
+                + "WHERE IdSeguridad = @IdSeguridad";
+
+                var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Eliminar
+        /// <summary>
+        /// Elimina un registro en TblLotes
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblLotes Eliminar(Guid IdSeguridad)
+        {
+            TblLotes objeto_retorno = null;
+
+            try
+            {
+
+                objeto_retorno = Consultar(IdSeguridad);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto_retorno);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Consultar
+        public List<TblLotes> Consultar()
 		{
 			var datos = (from item in context.TblLotes
 						 select item).ToList();
@@ -70,7 +217,34 @@ namespace HGICtrlAdministrativo.Productos
 			return datos;
 		}
 
-		public TblLotes Consultar(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblLotes, loadOptions);
+                    return resultado;
+                }
+                catch (Exception e)
+                {
+                    throw new ApplicationException(e.Message, e.InnerException);
+                }
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+        }
+
+        public TblLotes Consultar(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
 		{
 			var datos = (from item in context.TblLotes
 						 where (item.StrProducto.Equals(codigo_producto))
@@ -112,8 +286,23 @@ namespace HGICtrlAdministrativo.Productos
 			}
 		}
 
+        /// <summary>
+        /// Obtiene datos por cÃ³digo
+        /// </summary>
+        /// <param name="codigo">cÃ³digo</param>
+        /// <returns>datos</returns>
+        public TblLotes Consultar(Guid codigo)
+        {
+            if (codigo == null)
+                throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
 
-		#endregion
+            var datos = (from item in context.TblLotes
+                         where item.IdSeguridad == codigo
+                         select item).FirstOrDefault();
 
-	}
+            return datos;
+        }
+        #endregion
+
+    }
 }

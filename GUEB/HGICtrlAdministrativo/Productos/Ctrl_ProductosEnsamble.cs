@@ -85,8 +85,6 @@ namespace HGICtrlAdministrativo
                     new SqlParameter("@IntOrden", objeto.IntOrden),
                 };
 
-                //string cambio_codigo = (codigo != objeto.StrProductoSecundario) ? "StrProductoSecundario = @StrProductoSecundario," : string.Empty;
-
                 string sql_script = string.Format("UPDATE TblEnsamble set ")
                 + "IntEmpresa = @IntEmpresa, "
                 + "StrProductoPPal = @StrProductoPPal, "
@@ -101,7 +99,6 @@ namespace HGICtrlAdministrativo
 
                 var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
 
-                //objeto_retorno = Consultar(objeto.StrProductoSecundario);
             }
             catch (Exception e)
             {

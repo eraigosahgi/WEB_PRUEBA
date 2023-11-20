@@ -29,7 +29,9 @@ namespace HGIWebApi.ApiControllers
 
             switch (aplicacion)
             {
-
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosTabladeRetenciónenlaFte;//Permiso POS
+                    break;
                 case 25:
                     CodigoOpcion = CodigosPermisos.NomTabladeRetenciónenlaFte;//Permiso Nomina
                     break;

@@ -1110,13 +1110,17 @@ app.controller('GestionProductosController', function GestionProductosController
 			$('#txtStrIdProducto').focus();
 		}, 500);
 
-		$("#Tab_Maestro_Productos_Proveedores_link").hide();
-		$("#Tab_Maestro_Productos_Proveedores_link").removeClass("active");
+		$("#Tab_Maestro_Productos_General_link").addClass("active");
+		$("#Tab_Maestro_Productos_General_link").click();
+
+		$("#Tab_Maestro_Productos_Control_link").hide();
+		$("#Tab_Maestro_Productos_Control_link").removeClass("active");
 
 		$("#Tab_Maestro_Productos_Movimientos_link").hide();
 		$("#Tab_Maestro_Productos_Movimientos_link").removeClass("active");
-		$("#Tab_Maestro_Productos_General_link").addClass("active");
-		$("#Tab_Maestro_Productos_General_link").click();
+
+		$("#Tab_Maestro_Productos_Proveedores_link").hide();
+		$("#Tab_Maestro_Productos_Proveedores_link").removeClass("active");
 	}
 
 	//Editar
@@ -1186,16 +1190,22 @@ app.controller('GestionProductosController', function GestionProductosController
 		LimpiarSaldos(data.StrIdProducto);
 		LimpiarEntradas(data.StrIdProducto);
 		LimpiarSalidas(data.StrIdProducto);
+		ConsultarLotes(data.StrIdProducto);
 
 		$('#Panel_MaestroProductos_Saldos').show();
+
+		$("#Tab_Maestro_Productos_General_link").click();
+		$("#Tab_Maestro_Productos_General_link").addClass("active");
+
+        $("#Tab_Maestro_Productos_Control_link").show();
+		$("#Tab_Maestro_Productos_Control_link").removeClass("active");
+
+		$("#Tab_Maestro_Productos_Movimientos_link").show();
+		$("#Tab_Maestro_Productos_Movimientos_link").removeClass("active");
 
 		$("#Tab_Maestro_Productos_Proveedores_link").removeClass("active");
 		$("#Tab_Maestro_Productos_Proveedores_link").show();
 
-		$("#Tab_Maestro_Productos_Movimientos_link").show();
-		$("#Tab_Maestro_Productos_General_link").click();
-		$("#Tab_Maestro_Productos_Movimientos_link").removeClass("active");
-		$("#Tab_Maestro_Productos_General_link").addClass("active");
 	}
 
 	//Limpia la pantalla para crear nuevo registro
@@ -1648,12 +1658,315 @@ app.controller('GestionProductosController', function GestionProductosController
 
 	}
 
+    /// PESTAÑA CONTROL ///
+    //Cargar Grid gridProductos
+	function ConsultarLotes(idProducto) {
+
+	    $("#gridProductosLotes").dxDataGrid({
+	        dataSource: DevExpress.data.AspNet.createStore({
+	            key: 'IdSeguridad',
+	            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Lotes/ConsultarNew',
+	            insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Lotes/Insertar?param_filtro=' + idProducto,
+	            updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Lotes/ActualizarNew',
+	            deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Lotes/Eliminar',
+	            onBeforeSend: function (method, ajaxOptions) {
+
+	                ajaxOptions.data.filter = "['StrProducto','" + idProducto + "']"
+
+	                ajaxOptions.data.sort = "[{ 'selector': 'intId', 'desc': false }]";
+
+	                ajaxOptions.headers = {
+	                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+	                };
+	            }
+	        }),
+	        sorting: {
+	            mode: 'multiple',
+	        },
+	        keyboardNavigation: {
+	            enterKeyAction: 'startEdit',
+	            enterKeyDirection: 'row',
+	            editOnKeyPress: true,
+	        },
+	        editing: {
+	            mode: "row",
+	            startEditAction: 'dblClick',
+	            allowUpdating: true,
+	            allowAdding: true,
+	            allowDeleting: true,
+	            useIcons: true,
+	            newRowPosition: 'last',
+	            "texts": {
+	                addRow: "Agregar una fila",
+	                cancelAllChanges: "Descartar cambios",
+	                cancelRowChanges: "Cancelar",
+	                confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+	                deleteRow: "Eliminar",
+	                editRow: "Editar",
+	                saveAllChanges: "Salvar cambios",
+	                saveRowChanges: "Salvar",
+	                undeleteRow: "Recuperar",
+	                validationCancelChanges: "Cancelar cambios"
+	            },
+	        },
+	        rowAlternationEnabled: true,
+	        showRowLines: true,
+	        showColumnLines: true,
+	        showBorders: true,
+	        focusedRowEnabled: true,
+	        key: ["IdSeguridad"],
+	        filterRow: {
+	            visible: true,
+	            //applyFilter: "auto"
+	        },
+	        headerFilter: {
+	            visible: true
+	        },
+	        // Insertar
+	        onRowInserting: function (e) {
+	            $("#gridProductosLotes").dxDataGrid({ focusedRowKey: "" });
+
+	            DevExpress.ui.notify("Registro guardado", 'success', 3000);
+	            if (e.data.IntEstado != true) {
+	                e.data.IntEstado = 0;
+	            } else {
+	                e.data.IntEstado = 1;
+	            }
+
+	        },
+
+	        //Actualizar
+	        onRowUpdating: function (e) {
+	            DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+	            //console.log(e.newData.IntEstado)
+	            if (e.newData.IntEstado != undefined) {
+	                if (e.newData.IntEstado != true) {
+	                    e.newData.IntEstado = 0;
+	                } else {
+	                    e.newData.IntEstado = 1;
+	                }
+	            }
+	        },
+
+	        //Eliminar
+	        onRowRemoved: function (e) {
+	            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+	        },
+
+	        onToolbarPreparing: function (e) {
+	            var dataGrid = e.component;
+
+	            e.toolbarOptions.items.unshift({
+	                location: "after",
+	                widget: "dxButton",
+	                options: {
+	                    icon: "refresh", elementAttr: { title: "Actualizar" },
+	                    onClick: function () {
+	                        $("#gridProductosLotes").dxDataGrid("instance").refresh();
+	                    }
+	                }
+	            })
+	        },
+
+            onCellPrepared: function (options) {
+                var fieldData = options.value,
+                    fieldHtml = "";
+                try {
+
+                    if (options.column.dataField == "IntPrecio") {
+                        if (fieldData != undefined) {
+                            var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+                            options.cellElement.html(resultado);
+                        }
+                    }
+                } catch (err) {
+                }
+
+            },
+	        columns: [
+                {
+                    caption: 'StrProducto',
+                    dataField: 'StrProducto',
+                    visible: false
+                },
+                {
+                    caption: 'Lote',
+                    dataField: 'StrLote',
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }],
+                },
+	            {
+	                caption: 'Talla',
+	                dataField: 'StrTalla',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdTalla',
+                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Tallas/ConsultarNew',
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdTalla',
+                        displayExpr: 'StrDescripcion',
+                        searchExpr: ['StrIdTalla', 'StrDescripcion']
+                    },
+	                validationRules: [{
+	                    type: 'required',
+	                    message: 'Este campo es requerido',
+	                }],
+	            },
+	            {
+	                caption: 'Color',
+	                dataField: 'StrColor',
+	                lookup: {
+	                    dataSource: DevExpress.data.AspNet.createStore({
+	                        key: 'StrIdColor',
+	                        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Colores/ConsultarNew',
+	                        onBeforeSend(method, ajaxOptions) {
+	                            ajaxOptions.headers = {
+	                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+	                            };
+	                        },
+	                    }),
+	                    valueExpr: 'StrIdColor',
+	                    displayExpr: 'StrDescripcion',
+	                    searchExpr: ['StrIdColor', 'StrDescripcion']
+	                },
+	                validationRules: [{
+	                    type: 'required',
+	                    message: 'Este campo es requerido',
+	                }],
+	            },
+                {
+                	caption: 'Precio',
+                	dataField: 'IntPrecio',
+                	editorOptions: {
+                	    format: {
+                	        type: "fixedPoint",
+                	        precision: ptro_gen_porcentaje_decimales,
+                	    }
+                	},
+                	validationRules: [{
+                	    type: 'required',
+                	    message: 'Este campo es requerido',
+                	}],
+                },
+                {
+                    caption: 'Estado',
+                    dataField: 'IntEstado',
+                    value: 0,
+                    dataType: 'boolean',
+                },
+                {
+                    caption: 'Producción',
+                    dataField: 'DatProduccion',
+                    dataType: 'date',
+                    format: "yyyy-MM-dd",
+                },
+                {
+                    caption: 'Desc. Máximo',
+                    dataField: 'IntDescuentoMax',
+                    format: {
+                        type: "percent",
+                        precision: ptro_gen_porcentaje_decimales,
+                    },
+                    editorOptions: {
+                        format: {
+                            type: "percent",
+                            precision: ptro_gen_porcentaje_decimales,
+                        }
+                    },
+                },
+                {
+                    caption: 'EAN',
+                    dataField: 'StrEAN'
+                },
+                {
+                    caption: 'SKU',
+                    dataField: 'StrSKU'
+                },
+                {
+                    caption: 'Orden',
+                    dataField: 'IntOrden',
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }],
+                },
+                {
+                    caption: 'DatVencimiento',
+                    dataField: 'DatVencimiento',
+                    visible: false
+                },
+                {
+                    caption: 'StrDescripcion',
+                    dataField: 'StrDescripcion',
+                    visible: false
+                },
+                {
+                    caption: 'IntFactor',
+                    dataField: 'IntFactor',
+                    visible: false
+                },
+                {
+                    caption: 'StrUbicacion',
+                    dataField: 'StrUbicacion',
+                    visible: false
+                },
+                {
+                    caption: 'StrUltUbicacion',
+                    dataField: 'StrUltUbicacion',
+                    visible: false
+                },
+                {
+                    caption: 'StrUsuarioUbico',
+                    dataField: 'StrUsuarioUbico',
+                    visible: false
+                },
+                {
+                    caption: 'IntPeso',
+                    dataField: 'IntPeso',
+                    dataType: 'number',
+                    visible: false
+                },
+                {
+                    caption: 'IntId',
+                    dataField: 'IntId',
+                    visible: false
+                },
+                {
+                    caption: 'IntDias',
+                    dataField: 'IntDias',
+                    visible: false
+                },
+                {
+                    caption: 'IntCotizacion',
+                    dataField: 'IntCotizacion',
+                    visible: false
+                },
+                {
+                    caption: 'IntProceso',
+                    dataField: 'IntProceso',
+                    visible: false
+                }
+
+	        ]
+	    });
+	}
+    /// ************** ///
+
+
 	/// Entradas ///
 	function LimpiarEntradas(idProducto) {
 
 		//Cargar Grid gridProductos
 		$("#gridProductosEntradas").dxDataGrid({
-			dataSource: "",
+		    dataSource: "",
+		    showBorders: true,
 			onToolbarPreparing: function (e) {
 				var dataGrid = e.component;
 
@@ -1880,7 +2193,8 @@ app.controller('GestionProductosController', function GestionProductosController
 
 		//Cargar Grid gridProductos
 		$("#gridProductosSalidas").dxDataGrid({
-			dataSource: "",
+		    dataSource: "",
+		    showBorders: true,
 			onToolbarPreparing: function (e) {
 				var dataGrid = e.component;
 
