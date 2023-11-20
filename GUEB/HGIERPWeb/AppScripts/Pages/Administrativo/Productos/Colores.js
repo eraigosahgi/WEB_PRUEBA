@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoColoresGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_Colores = "1";
+var codpermiso_Colores = "1011901";
 
 Colores_Storage = [];
 AlmacenColores = new DevExpress.data.ArrayStore({
@@ -23,7 +23,7 @@ app.controller('ConsultaColoresController', function ConsultaColoresController($
 
         $("#gridColores").dxDataGrid({});
         Colores_Storage = [];
-        AlmacenColores= new DevExpress.data.ArrayStore({
+        AlmacenColores = new DevExpress.data.ArrayStore({
             key: "StrIdColor",
             data: Colores_Storage,
             onPush: function (changes) {
@@ -123,7 +123,7 @@ app.controller('ConsultaColoresController', function ConsultaColoresController($
 			        caption: "Gestión",
 			        width: 51,
 			        showInColumnChooser: false,
-					allowExporting: false,
+			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
@@ -154,21 +154,25 @@ app.controller('ConsultaColoresController', function ConsultaColoresController($
 			        }
 			    },
 				{
-caption:'StrIdColor',
-dataField:'StrIdColor'
-},
-{
-caption:'StrDescripcion',
-dataField:'StrDescripcion'
-},
-{
-caption:'Color',
-dataField:'Color'
-},
-{
-caption:'IntOrden',
-dataField:'IntOrden'
-},
+				    caption: 'Código',
+				    dataField: 'StrIdColor',
+                    dataType: 'string'
+				},
+                {
+                    caption: 'Descripción',
+                    dataField: 'StrDescripcion',
+                    dataType: 'string'
+                },
+                {
+                    caption: 'Color',
+                    dataField: 'Color',
+                    dataType: 'number'
+                },
+                {
+                    caption: 'Orden',
+                    dataField: 'IntOrden',
+                    dataType: 'number'
+                },
 
             ]
         });
@@ -210,9 +214,9 @@ dataField:'IntOrden'
 app.controller('GestionColoresController', function GestionColoresController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvColores) {
 
     var Datos_Colores_StrIdColor,
-Datos_Colores_StrDescripcion,
-Datos_Colores_Color,
-Datos_Colores_IntOrden,
+        Datos_Colores_StrDescripcion,
+        Datos_Colores_Color,
+        Datos_Colores_IntOrden,
 
 
 		Proceso = "Nuevo";
@@ -224,218 +228,259 @@ Datos_Colores_IntOrden,
 	});
 
     // Código
-	$('#txtColores_StrIdColor').dxTextBox({
-tabIndex: codpermiso_Colores + '0',
-accessKey:'Colores_StrIdColor',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Colores_StrIdColor = data.value;
+    $('#txtColores_StrIdColor').dxTextBox({
+        tabIndex: codpermiso_Colores + '0',
+        accessKey: 'Colores_StrIdColor',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Colores_StrIdColor = data.value;
 
-// Validar campo vacío
-if (Datos_Colores_StrIdColor == '' || Datos_Colores_StrIdColor == null){
-$('#txtColores_StrIdColor').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionColores,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdColor requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenColores, 'StrIdColor', data.component._changedValue, 'Colores');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionColores,
-validationRules: [
-{
-type: 'required',
-message: 'StrIdColor requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Colores_StrIdColor == '' || Datos_Colores_StrIdColor == null || Datos_Colores_StrIdColor > 50) {
+                $('#txtColores_StrIdColor').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionColores,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido(a)'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'Código permite máximo 50 caracteres.'
+                    }
+                    ]
+                });
+            }
+        },
+        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+        onFocusOut: function (data) {
+            if (Proceso == 'Nuevo') {
+                MaestroExiste_v2(AlmacenColores, 'StrIdColor', data.component._changedValue, 'Colores');
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionColores,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Código requerido(a)'
+        },
+        {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Código permite máximo 50 caracteres.'
+        }
+        ]
+    });
 
-$('#txtColores_StrDescripcion').dxTextBox({
-tabIndex: codpermiso_Colores + '1',
-accessKey:'Colores_StrDescripcion',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Colores_StrDescripcion = data.value;
+    $('#txtColores_StrDescripcion').dxTextBox({
+        tabIndex: codpermiso_Colores + '1',
+        accessKey: 'Colores_StrDescripcion',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Colores_StrDescripcion = data.value;
 
-// Validar campo vacío
-if (Datos_Colores_StrDescripcion == '' || Datos_Colores_StrDescripcion == null){
-$('#txtColores_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionColores,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenColores, 'StrDescripcion', data.component._changedValue, 'Colores');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionColores,
-validationRules: [
-{
-type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Colores_StrDescripcion == '' || Datos_Colores_StrDescripcion == null || Datos_Colores_StrDescripcion > 50) {
+                $('#txtColores_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionColores,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripcion requerido(a)'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'Descrpición permite máximo 50 caracteres.'
+                    }
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionColores,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripcion requerido(a)'
+        },
+        {
+            type: 'stringLength',
+            max: 50,
+            min: 1,
+            message: 'Descrpición permite máximo 50 caracteres.'
+        }
+        ]
+    });
 
-$('#txtColores_Color').dxTextBox({
-tabIndex: codpermiso_Colores + '3',
-accessKey:'Colores_Color',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Colores_Color = data.value;
+    $('#txtColores_Color').dxColorBox({
+        tabIndex: codpermiso_Colores + '2',
+        accessKey: 'Colores_Color',
+        value: '#f5f5f5',
+        editAlphaChannel: true,
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Colores_Color = data.value;
+            // Validar campo vacío
+            if (Datos_Colores_Color == '' || Datos_Colores_Color == null) {
+                $('#txtColores_Color').dxColorBox({}).dxValidator({
+                    validationGroup: ValidarGestionColores,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Color requerido(a)'
+                    },
+                    {
+                        type: 'numeric'
+                    }
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionColores,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Color requerido(a)'
+        },
+        {
+            type: 'numeric'
+        }
+        ]
+    });
 
-// Validar campo vacío
-if (Datos_Colores_Color == '' || Datos_Colores_Color == null){
-$('#txtColores_Color').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionColores,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Color requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenColores, 'Color', data.component._changedValue, 'Colores');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionColores,
-validationRules: [
-{
-type: 'required',
-message: 'Color requerido(a)'
-},
-]
-});
+    $('#txtColores_IntOrden').dxTextBox({
+        tabIndex: codpermiso_Colores + '3',
+        accessKey: 'Colores_IntOrden',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Colores_IntOrden = data.value;
 
-$('#txtColores_IntOrden').dxTextBox({
-tabIndex: codpermiso_Colores + '4',
-accessKey:'Colores_IntOrden',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Colores_IntOrden = data.value;
-
-// Validar campo vacío
-if (Datos_Colores_IntOrden == '' || Datos_Colores_IntOrden == null){
-$('#txtColores_IntOrden').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionColores,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntOrden requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenColores, 'IntOrden', data.component._changedValue, 'Colores');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionColores,
-validationRules: [
-{
-type: 'required',
-message: 'IntOrden requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Colores_IntOrden == '' || Datos_Colores_IntOrden == null) {
+                $('#txtColores_IntOrden').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionColores,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Orden requerido(a)'
+                    },
+                    {
+                        type: 'numeric'
+                    }
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionColores,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Orden requerido(a)'
+        },
+        {
+            type: 'numeric'
+        }
+        ]
+    });
 
 
 
     // Botón Guardar
     $("#BtnGuardarColores").dxButton({
-        tabIndex: codpermiso_Colores+'4',
+        tabIndex: codpermiso_Colores + '4',
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionColores,
         onClick: function (e) {
-			// Validar campo vacío
-if (Datos_Colores_StrIdColor == '' || Datos_Colores_StrIdColor == null){
-$('#txtColores_StrIdColor').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionColores,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdColor requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Colores_StrIdColor == '' || Datos_Colores_StrIdColor == null) {
+                $('#txtColores_StrIdColor').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionColores,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido(a)'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'Código permite máximo 50 caracteres.'
+                    }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Colores_StrDescripcion == '' || Datos_Colores_StrDescripcion == null){
-$('#txtColores_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionColores,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Colores_StrDescripcion == '' || Datos_Colores_StrDescripcion == null) {
+                $('#txtColores_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionColores,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripcion requerido(a)'
+                    },
+                    {
+                        type: 'stringLength',
+                        max: 50,
+                        min: 1,
+                        message: 'Descripción permite máximo 50 caracteres.'
+                    }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Colores_Color == '' || Datos_Colores_Color == null){
-$('#txtColores_Color').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionColores,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Color requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Colores_Color == '' || Datos_Colores_Color == null) {
+                $('#txtColores_Color').dxColorBox({}).dxValidator({
+                    validationGroup: ValidarGestionColores,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Color requerido(a)'
+                    },
+                    {
+                        type: 'numeric'
+                    }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Colores_IntOrden == '' || Datos_Colores_IntOrden == null){
-$('#txtColores_IntOrden').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionColores,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntOrden requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Colores_IntOrden == '' || Datos_Colores_IntOrden == null) {
+                $('#txtColores_IntOrden').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionColores,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Orden requerido(a)'
+                    },
+                    {
+                        type: 'numeric'
+                    }
+                    ]
+                });
+            }
 
 
-			
+
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarColores();
@@ -450,19 +495,18 @@ message: 'IntOrden requerido(a)'
 
             var ObjColores = ({
                 StrIdColor: Datos_Colores_StrIdColor,
-StrDescripcion: Datos_Colores_StrDescripcion,
-Color: Datos_Colores_Color,
-IntOrden: Datos_Colores_IntOrden,
+                StrDescripcion: Datos_Colores_StrDescripcion,
+                Color: Datos_Colores_Color,
+                IntOrden: Datos_Colores_IntOrden,
 
             });
-
             SrvColores.Guardar(ObjColores).then(function (data) {
                 data = data.Datos;
                 var NuevaColores = [{
                     StrIdColor: data.StrIdColor,
-StrDescripcion: data.StrDescripcion,
-Color: data.Color,
-IntOrden: data.IntOrden,
+                    StrDescripcion: data.StrDescripcion,
+                    Color: data.Color,
+                    IntOrden: data.IntOrden,
 
                 }];
 
@@ -476,8 +520,8 @@ IntOrden: data.IntOrden,
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }
 			, function (response) {
-                $('#Colores_StrIdColor').focus();
-            }
+			    $('#Colores_StrIdColor').focus();
+			}
 			);
         }
 
@@ -486,9 +530,9 @@ IntOrden: data.IntOrden,
 
             var ObjColores = ({
                 StrIdColor: Datos_Colores_StrIdColor,
-StrDescripcion: Datos_Colores_StrDescripcion,
-Color: Datos_Colores_Color,
-IntOrden: Datos_Colores_IntOrden,
+                StrDescripcion: Datos_Colores_StrDescripcion,
+                Color: Datos_Colores_Color,
+                IntOrden: Datos_Colores_IntOrden,
 
             });
 
@@ -496,9 +540,9 @@ IntOrden: Datos_Colores_IntOrden,
                 data = data.Datos;
                 var ColoresActualizada = {
                     StrIdColor: data.StrIdColor,
-StrDescripcion: data.StrDescripcion,
-Color: data.Color,
-IntOrden: data.IntOrden,
+                    StrDescripcion: data.StrDescripcion,
+                    Color: data.Color,
+                    IntOrden: data.IntOrden,
 
                 };
 
@@ -536,37 +580,37 @@ IntOrden: data.IntOrden,
         limpiarColores();
 
         Proceso = "Nuevo";
-		
+
         $('input[accesskey="Colores_StrIdColor"]').attr('id', 'Colores_StrIdColor');
-		$('#Colores_StrIdColor').focus();
+        $('#Colores_StrIdColor').focus();
 
     }
 
     //Editar
     $rootScope.editarColores = function (data) {
         CodigoColoresGlobal = data.StrIdColor;
-		//MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
+        //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_Colores_StrIdColor(data.StrIdColor, true);
-Set_Colores_StrDescripcion(data.StrDescripcion, true);
-Set_Colores_Color(data.Color, true);
-Set_Colores_IntOrden(data.IntOrden, true);
+        Set_Colores_StrDescripcion(data.StrDescripcion, false);
+        Set_Colores_Color(data.Color, false);
+        Set_Colores_IntOrden(data.IntOrden, false);
 
 
         Proceso = "Editar";
-      
-		//MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-		$('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-		$('#CONTROLADOR_CAMPO').focus();
+
+        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
+        $('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
+        $('#CONTROLADOR_CAMPO').focus();
 
     }
 
     // Función para limpiar el formulario de Colores
     limpiarColores = function () {
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
-		Set_Colores_StrIdColor('', false);
-Set_Colores_StrDescripcion('', false);
-Set_Colores_Color('', false);
-Set_Colores_IntOrden('', false);
+        Set_Colores_StrIdColor('', false);
+        Set_Colores_StrDescripcion('', false);
+        Set_Colores_Color('', false);
+        Set_Colores_IntOrden('', false);
 
 
         Proceso = "Nuevo";
@@ -574,13 +618,13 @@ Set_Colores_IntOrden('', false);
     }
 
     $("#BtnCancelarColores").dxButton({
-        tabIndex: codpermiso_Colores+'5',
+        tabIndex: codpermiso_Colores + '5',
         icon: "close",
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-			ColoresIrAConsulta();
-		}
+            ColoresIrAConsulta();
+        }
     });
 
     document.addEventListener('keyup', function (evt) {
@@ -600,20 +644,20 @@ Set_Colores_IntOrden('', false);
 });
 
 // Funciones para asignar valores a los campos
-function Set_Colores_StrIdColor(StrIdColor_Colores, deshabilitado){
-$('#txtColores_StrIdColor').dxTextBox({value: StrIdColor_Colores, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Colores_StrIdColor(StrIdColor_Colores, deshabilitado) {
+    $('#txtColores_StrIdColor').dxTextBox({ value: StrIdColor_Colores, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Colores_StrDescripcion(StrDescripcion_Colores, deshabilitado){
-$('#txtColores_StrDescripcion').dxTextBox({value: StrDescripcion_Colores, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Colores_StrDescripcion(StrDescripcion_Colores, deshabilitado) {
+    $('#txtColores_StrDescripcion').dxTextBox({ value: StrDescripcion_Colores, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Colores_Color(Color_Colores, deshabilitado){
-$('#txtColores_Color').dxTextBox({value: Color_Colores, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Colores_Color(Color_Colores, deshabilitado) {
+    $('#txtColores_Color').dxColorBox({ value: Color_Colores, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Colores_IntOrden(IntOrden_Colores, deshabilitado){
-$('#txtColores_IntOrden').dxTextBox({value: IntOrden_Colores, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Colores_IntOrden(IntOrden_Colores, deshabilitado) {
+    $('#txtColores_IntOrden').dxTextBox({ value: IntOrden_Colores, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 

@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoTallasGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_Tallas = "1";
+var codpermiso_Tallas = "2310119";
 
 Tallas_Storage = [];
 AlmacenTallas = new DevExpress.data.ArrayStore({
@@ -23,7 +23,7 @@ app.controller('ConsultaTallasController', function ConsultaTallasController($sc
 
         $("#gridTallas").dxDataGrid({});
         Tallas_Storage = [];
-        AlmacenTallas= new DevExpress.data.ArrayStore({
+        AlmacenTallas = new DevExpress.data.ArrayStore({
             key: "StrIdTalla",
             data: Tallas_Storage,
             onPush: function (changes) {
@@ -123,7 +123,7 @@ app.controller('ConsultaTallasController', function ConsultaTallasController($sc
 			        caption: "Gestión",
 			        width: 51,
 			        showInColumnChooser: false,
-					allowExporting: false,
+			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
@@ -153,18 +153,21 @@ app.controller('ConsultaTallasController', function ConsultaTallasController($sc
 						    .appendTo(container);
 			        }
 			    },
-				{
-caption:'StrIdTalla',
-dataField:'StrIdTalla'
-},
-{
-caption:'StrDescripcion',
-dataField:'StrDescripcion'
-},
-{
-caption:'IntOrden',
-dataField:'IntOrden'
-},
+				    {
+				        caption: 'Código',
+				        dataField: 'StrIdTalla',
+				        dataType: 'string'
+				    },
+                    {
+                        caption: 'Descripcion',
+                        dataField: 'StrDescripcion',
+                        dataType: 'string'
+                    },
+                    {
+                        caption: 'Orden',
+                        dataField: 'IntOrden',
+                        dataType: 'number'
+                    },
 
             ]
         });
@@ -219,168 +222,204 @@ Datos_Tallas_IntOrden,
 	});
 
     // Código
-	$('#txtTallas_StrIdTalla').dxTextBox({
-tabIndex: codpermiso_Tallas + '0',
-accessKey:'Tallas_StrIdTalla',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Tallas_StrIdTalla = data.value;
+    $('#txtTallas_StrIdTalla').dxTextBox({
+        tabIndex: codpermiso_Tallas + '0',
+        accessKey: 'Tallas_StrIdTalla',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Tallas_StrIdTalla = data.value;
 
-// Validar campo vacío
-if (Datos_Tallas_StrIdTalla == '' || Datos_Tallas_StrIdTalla == null){
-$('#txtTallas_StrIdTalla').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTallas,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdTalla requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenTallas, 'StrIdTalla', data.component._changedValue, 'Tallas');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionTallas,
-validationRules: [
-{
-type: 'required',
-message: 'StrIdTalla requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Tallas_StrIdTalla == '' || Datos_Tallas_StrIdTalla == null || Datos_Tallas_StrIdTalla.length > 50) {
+                $('#txtTallas_StrIdTalla').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionTallas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido(a)'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+        onFocusOut: function (data) {
+            if (Proceso == 'Nuevo') {
+                MaestroExiste_v2(AlmacenTallas, 'StrIdTalla', data.component._changedValue, 'Tallas');
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionTallas,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Código requerido(a)'
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código permite máximo 50 caracteres."
+        }
+        ]
+    });
 
-$('#txtTallas_StrDescripcion').dxTextBox({
-tabIndex: codpermiso_Tallas + '1',
-accessKey:'Tallas_StrDescripcion',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Tallas_StrDescripcion = data.value;
+    $('#txtTallas_StrDescripcion').dxTextBox({
+        tabIndex: codpermiso_Tallas + '1',
+        accessKey: 'Tallas_StrDescripcion',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Tallas_StrDescripcion = data.value;
 
-// Validar campo vacío
-if (Datos_Tallas_StrDescripcion == '' || Datos_Tallas_StrDescripcion == null){
-$('#txtTallas_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTallas,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenTallas, 'StrDescripcion', data.component._changedValue, 'Tallas');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionTallas,
-validationRules: [
-{
-type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Tallas_StrDescripcion == '' || Datos_Tallas_StrDescripcion == null || Datos_Tallas_StrDescripcion.length > 50) {
+                $('#txtTallas_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionTallas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripción requerido(a)'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionTallas,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerido(a)'
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Descripción permite máximo 50 caracteres."
+        }
+        ]
+    });
 
-$('#txtTallas_IntOrden').dxTextBox({
-tabIndex: codpermiso_Tallas + '3',
-accessKey:'Tallas_IntOrden',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Tallas_IntOrden = data.value;
+    $('#txtTallas_IntOrden').dxTextBox({
+        tabIndex: codpermiso_Tallas + '2',
+        accessKey: 'Tallas_IntOrden',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Tallas_IntOrden = data.value;
 
-// Validar campo vacío
-if (Datos_Tallas_IntOrden == '' || Datos_Tallas_IntOrden == null){
-$('#txtTallas_IntOrden').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTallas,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntOrden requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenTallas, 'IntOrden', data.component._changedValue, 'Tallas');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionTallas,
-validationRules: [
-{
-type: 'required',
-message: 'IntOrden requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Tallas_IntOrden == '' || Datos_Tallas_IntOrden == null) {
+                $('#txtTallas_IntOrden').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionTallas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Orden requerido(a)'
+                    },
+                    {
+                        type: 'numeric'
+                    }
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionTallas,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Orden requerido(a)'
+        },
+        {
+            type: 'numeric'
+        }
+        ]
+    });
 
 
 
     // Botón Guardar
     $("#BtnGuardarTallas").dxButton({
-        tabIndex: codpermiso_Tallas+'3',
+        tabIndex: codpermiso_Tallas + '3',
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionTallas,
         onClick: function (e) {
-			// Validar campo vacío
-if (Datos_Tallas_StrIdTalla == '' || Datos_Tallas_StrIdTalla == null){
-$('#txtTallas_StrIdTalla').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTallas,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdTalla requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Tallas_StrIdTalla == '' || Datos_Tallas_StrIdTalla == null) {
+                $('#txtTallas_StrIdTalla').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionTallas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido(a)'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Tallas_StrDescripcion == '' || Datos_Tallas_StrDescripcion == null){
-$('#txtTallas_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTallas,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Tallas_StrDescripcion == '' || Datos_Tallas_StrDescripcion == null) {
+                $('#txtTallas_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionTallas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripción requerido(a)'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Tallas_IntOrden == '' || Datos_Tallas_IntOrden == null){
-$('#txtTallas_IntOrden').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTallas,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntOrden requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Tallas_IntOrden == '' || Datos_Tallas_IntOrden == null) {
+                $('#txtTallas_IntOrden').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionTallas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Orden requerido(a)'
+                    },
+                    {
+                        type: "numeric"
+                    }
+                    ]
+                });
+            }
 
 
-			
+
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarTallas();
@@ -395,8 +434,8 @@ message: 'IntOrden requerido(a)'
 
             var ObjTallas = ({
                 StrIdTalla: Datos_Tallas_StrIdTalla,
-StrDescripcion: Datos_Tallas_StrDescripcion,
-IntOrden: Datos_Tallas_IntOrden,
+                StrDescripcion: Datos_Tallas_StrDescripcion,
+                IntOrden: Datos_Tallas_IntOrden,
 
             });
 
@@ -404,8 +443,8 @@ IntOrden: Datos_Tallas_IntOrden,
                 data = data.Datos;
                 var NuevaTallas = [{
                     StrIdTalla: data.StrIdTalla,
-StrDescripcion: data.StrDescripcion,
-IntOrden: data.IntOrden,
+                    StrDescripcion: data.StrDescripcion,
+                    IntOrden: data.IntOrden,
 
                 }];
 
@@ -419,8 +458,8 @@ IntOrden: data.IntOrden,
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }
 			, function (response) {
-                $('#Tallas_StrIdTalla').focus();
-            }
+			    $('#Tallas_StrIdTalla').focus();
+			}
 			);
         }
 
@@ -429,8 +468,8 @@ IntOrden: data.IntOrden,
 
             var ObjTallas = ({
                 StrIdTalla: Datos_Tallas_StrIdTalla,
-StrDescripcion: Datos_Tallas_StrDescripcion,
-IntOrden: Datos_Tallas_IntOrden,
+                StrDescripcion: Datos_Tallas_StrDescripcion,
+                IntOrden: Datos_Tallas_IntOrden,
 
             });
 
@@ -438,8 +477,8 @@ IntOrden: Datos_Tallas_IntOrden,
                 data = data.Datos;
                 var TallasActualizada = {
                     StrIdTalla: data.StrIdTalla,
-StrDescripcion: data.StrDescripcion,
-IntOrden: data.IntOrden,
+                    StrDescripcion: data.StrDescripcion,
+                    IntOrden: data.IntOrden,
 
                 };
 
@@ -477,35 +516,35 @@ IntOrden: data.IntOrden,
         limpiarTallas();
 
         Proceso = "Nuevo";
-		
+
         $('input[accesskey="Tallas_StrIdTalla"]').attr('id', 'Tallas_StrIdTalla');
-		$('#Tallas_StrIdTalla').focus();
+        $('#Tallas_StrIdTalla').focus();
 
     }
 
     //Editar
     $rootScope.editarTallas = function (data) {
         CodigoTallasGlobal = data.StrIdTalla;
-		//MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
+        //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_Tallas_StrIdTalla(data.StrIdTalla, true);
-Set_Tallas_StrDescripcion(data.StrDescripcion, true);
-Set_Tallas_IntOrden(data.IntOrden, true);
+        Set_Tallas_StrDescripcion(data.StrDescripcion, false);
+        Set_Tallas_IntOrden(data.IntOrden, false);
 
 
         Proceso = "Editar";
-      
-		//MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-		$('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-		$('#CONTROLADOR_CAMPO').focus();
+
+        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
+        $('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
+        $('#CONTROLADOR_CAMPO').focus();
 
     }
 
     // Función para limpiar el formulario de Tallas
     limpiarTallas = function () {
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
-		Set_Tallas_StrIdTalla('', false);
-Set_Tallas_StrDescripcion('', false);
-Set_Tallas_IntOrden('', false);
+        Set_Tallas_StrIdTalla('', false);
+        Set_Tallas_StrDescripcion('', false);
+        Set_Tallas_IntOrden('', false);
 
 
         Proceso = "Nuevo";
@@ -513,13 +552,13 @@ Set_Tallas_IntOrden('', false);
     }
 
     $("#BtnCancelarTallas").dxButton({
-        tabIndex: codpermiso_Tallas+'4',
+        tabIndex: codpermiso_Tallas + '4',
         icon: "close",
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-			TallasIrAConsulta();
-		}
+            TallasIrAConsulta();
+        }
     });
 
     document.addEventListener('keyup', function (evt) {
@@ -539,16 +578,16 @@ Set_Tallas_IntOrden('', false);
 });
 
 // Funciones para asignar valores a los campos
-function Set_Tallas_StrIdTalla(StrIdTalla_Tallas, deshabilitado){
-$('#txtTallas_StrIdTalla').dxTextBox({value: StrIdTalla_Tallas, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Tallas_StrIdTalla(StrIdTalla_Tallas, deshabilitado) {
+    $('#txtTallas_StrIdTalla').dxTextBox({ value: StrIdTalla_Tallas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Tallas_StrDescripcion(StrDescripcion_Tallas, deshabilitado){
-$('#txtTallas_StrDescripcion').dxTextBox({value: StrDescripcion_Tallas, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Tallas_StrDescripcion(StrDescripcion_Tallas, deshabilitado) {
+    $('#txtTallas_StrDescripcion').dxTextBox({ value: StrDescripcion_Tallas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Tallas_IntOrden(IntOrden_Tallas, deshabilitado){
-$('#txtTallas_IntOrden').dxTextBox({value: IntOrden_Tallas, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Tallas_IntOrden(IntOrden_Tallas, deshabilitado) {
+    $('#txtTallas_IntOrden').dxTextBox({ value: IntOrden_Tallas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 
