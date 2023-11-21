@@ -740,11 +740,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 PageInfo = { templateUrl: "../Pages/Administrativo/PropiedadHorizontal/Generales/NovedadesDocumentosConsulta.html", tituloPagina: "Novedades", rutaPagina: "NovedadesDocumentos" };
                 break;
 
-                //POS/ARCHIVOS
-            case "Cajas":
-                PageInfo = { templateUrl: "../Pages/Pos/Archivos/Productos/CajasConsulta.html", tituloPagina: "Maestro de Cajas", rutaPagina: "Cajas" };
-                break;
-
                 //DocAyuda
             case "Demo":
                 PageInfo = { templateUrl: "../Pages/Demo/Demo.html", tituloPagina: "", rutaPagina: "" };
@@ -768,6 +763,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 /**
                 * POS
                 */
+                // Productos
+            case "Cajas":
+                PageInfo = { templateUrl: "../Pages/Pos/Archivos/Productos/CajasConsulta.html", tituloPagina: "Maestro de Cajas", rutaPagina: "Cajas" };
+                break;
                 // Movimientos
             case "MovimientosDeCaja":
                 PageInfo = { templateUrl: "../Pages/Pos/Movimiento/Movimientos/MovimientosCajaConsulta.html", tituloPagina: "Movimientos de caja", rutaPagina: "Movimientos de caja" };
@@ -775,8 +774,11 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "PuntoDeVenta":
                 PageInfo = { templateUrl: "../Pages/Pos/Movimiento/Movimientos/PuntoDeVenta.html", tituloPagina: "Punto de venta", rutaPagina: "Punto de venta" };
                 break;
+            case "DocParametro1":
+                PageInfo = { templateUrl: "../Pages/General/Localizacion/DocParametro1Consulta.html", tituloPagina: "Parámetro 1", rutaPagina: "Parámetro 1" };
+                break;
 
-                //Crm
+                // CRM
             case "VisorGerencial":
                 PageInfo = { templateUrl: "../Pages/Crm/VisorGerencial/VisorGerencial.html", tituloPagina: "Visor Gerencial", rutaPagina: "VisorGerencial" };
                 break;

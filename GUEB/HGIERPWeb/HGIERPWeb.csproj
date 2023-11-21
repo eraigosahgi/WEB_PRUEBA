@@ -275,6 +275,7 @@
     <Content Include="AppScripts\Pages\General\Localizacion\Bodegas.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\CentrosCostos.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Ciudades.js" />
+    <Content Include="AppScripts\Pages\General\Localizacion\DocParametro1.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Sectores.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Sucursales.js" />
     <Content Include="AppScripts\Pages\General\Localizacion\Zonas.js" />
@@ -391,6 +392,7 @@
     <Content Include="AppScripts\Services\General\Localizacion\SrvBarrios.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvCentrosCostos.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvCiudades.js" />
+    <Content Include="AppScripts\Services\General\Localizacion\SrvDocParametro1.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvSectores.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvSubCentrosCostos.js" />
     <Content Include="AppScripts\Services\General\Localizacion\SrvSucursales.js" />
@@ -3491,6 +3493,8 @@
     <Content Include="Views\Pages\General\Localizacion\CentrosCostosGestion.html" />
     <Content Include="Views\Pages\General\Localizacion\CiudadesConsulta.html" />
     <Content Include="Views\Pages\General\Localizacion\CiudadesGestion.html" />
+    <Content Include="Views\Pages\General\Localizacion\DocParametro1Consulta.html" />
+    <Content Include="Views\Pages\General\Localizacion\DocParametro1Gestion.html" />
     <Content Include="Views\Pages\General\Localizacion\SectoresConsulta.html" />
     <Content Include="Views\Pages\General\Localizacion\SectoresGestion.html" />
     <Content Include="Views\Pages\General\Localizacion\SubCentrosCostosConsulta.html" />
@@ -3676,7 +3680,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53338/</IISUrl>
+          <IISUrl>http://localhost:53332/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

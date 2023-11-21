@@ -117,6 +117,7 @@
     <Compile Include="ImpuestosUnidades\Ctrl_ConceptosPago.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_EntidadesFinancieras.cs" />
     <Compile Include="Localizacion\Ctrl_Barrios.cs" />
+    <Compile Include="Localizacion\Ctrl_DocParametro1.cs" />
     <Compile Include="Localizacion\Ctrl_Sectores.cs" />
     <Compile Include="Localizacion\Ctrl_Zonas.cs" />
     <Compile Include="PagosElectronicos\Ctrl_Pagos.cs" />

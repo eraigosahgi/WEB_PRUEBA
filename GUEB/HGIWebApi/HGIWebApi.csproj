@@ -445,6 +445,7 @@
     <Compile Include="ApiControllers\General\ImpuestosUnidades\TarifasRetencionesApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\UnidadesApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\DepartamentosApiController.cs" />
+    <Compile Include="ApiControllers\General\Localizacion\DocParametro1ApiController.cs" />
     <Compile Include="ApiControllers\General\Perfiles\PerfilesApiController.cs" />
     <Compile Include="ApiControllers\General\Perfiles\PermisosPerfilApiController.cs" />
     <Compile Include="ApiControllers\General\Perfiles\UsuariosPerfilApiController.cs" />
@@ -689,7 +690,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60522/</IISUrl>
+          <IISUrl>http://localhost:51131/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
