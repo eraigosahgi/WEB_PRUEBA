@@ -101,10 +101,30 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
     });
 
 
-    $("#TxtUsuarioClave").dxTextBox({
+
+
+   
+
+
+
+
+    const passwordEditor = $("#TxtUsuarioClave").dxTextBox({
         tabIndex: 1002,
         mode: "password",
         placeholder: "Contraseña",
+          inputAttr: { 'aria-label': 'Password' },
+        stylingMode: 'filled',
+        buttons: [{
+            name: 'password',
+            location: 'after',
+            options: {
+                icon: '../../../assets/img/eye.png',
+                type: 'default',
+                onClick() {
+                    passwordEditor.option('mode', passwordEditor.option('mode') === 'text' ? 'password' : 'text');
+                },
+            },
+        }],
         onValueChanged: function (data) {
             usuario_clave = data.value;
         }
@@ -113,7 +133,7 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
             type: "required",
             message: "La contraseña es requerida."
         }]
-    });
+    }).dxTextBox('instance');
 
 
     $("#buttonAutenticar").dxButton({
