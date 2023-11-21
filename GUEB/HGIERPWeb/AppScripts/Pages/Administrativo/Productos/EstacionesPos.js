@@ -121,7 +121,7 @@ app.controller('ConsultaEstacionesPosController', function ConsultaEstacionesPos
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: 51,
+			        width: "auto",
 			        showInColumnChooser: false,
 			        allowExporting: false,
 			        cellTemplate: function (container, options) {
@@ -340,7 +340,7 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
             Datos_EstacionesPos_StrSerial = data.value;
 
             // Validar campo
-            if (Datos_EstacionesPos_StrSerial.length > 50) {
+            if (Datos_EstacionesPos_StrSerial != null && Datos_EstacionesPos_StrSerial.length > 50) {
                 $('#txtEstacionesPos_StrSerial').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionEstacionesPos,
                     validationRules: [
@@ -371,7 +371,7 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
             Datos_EstacionesPos_StrUbicacion = data.value;
 
             // Validar campo
-            if (Datos_EstacionesPos_StrUbicacion.length > 50) {
+            if (Datos_EstacionesPos_StrUbicacion != null && Datos_EstacionesPos_StrUbicacion.length > 50) {
                 $('#txtEstacionesPos_StrUbicacion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionEstacionesPos,
                     validationRules: [
@@ -581,32 +581,34 @@ app.controller('GestionEstacionesPosController', function GestionEstacionesPosCo
         Proceso = "Nuevo";
 
         $('input[accesskey="EstacionesPos_StrIdEstacion"]').attr('id', 'EstacionesPos_StrIdEstacion');
-        $('#EstacionesPos_StrIdEstacion').focus();
+        setTimeout(function () {
+            $('#EstacionesPos_StrIdEstacion').focus();
+        }, 300);
+        
 
     }
 
     //Editar
     $rootScope.editarEstacionesPos = function (data) {
         CodigoEstacionesPosGlobal = data.StrIdEstacion;
-        //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_EstacionesPos_StrIdEstacion(data.StrIdEstacion, true);
         Set_EstacionesPos_StrDescripcion(data.StrDescripcion, false);
         Set_EstacionesPos_StrSerial(data.StrSerial, false);
         Set_EstacionesPos_StrUbicacion(data.StrUbicacion, false);
         Set_EstacionesPos_StrEstablecimiento(data.StrEstablecimiento, false);
 
-
         Proceso = "Editar";
 
-        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
         $('input[accesskey="EstacionesPos_StrDescripcion"]').attr('id', 'EstacionesPos_StrDescripcion');
-        $('#EstacionesPos_StrDescripcion').focus();
+        setTimeout(function () {
+            $('#EstacionesPos_StrDescripcion').focus();
+        }, 300);
+        
 
     }
 
     // Función para limpiar el formulario de EstacionesPos
     limpiarEstacionesPos = function () {
-        //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
         Set_EstacionesPos_StrIdEstacion('', false);
         Set_EstacionesPos_StrDescripcion('', false);
         Set_EstacionesPos_StrSerial('', false);

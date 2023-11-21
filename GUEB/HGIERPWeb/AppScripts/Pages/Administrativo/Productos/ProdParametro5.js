@@ -119,7 +119,7 @@ app.controller('ConsultaProdParametro5Controller', function ConsultaProdParametr
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: 50,
+			        width: "auto",
 			        showInColumnChooser: false,
 			        cellTemplate: function (container, options) {
 
@@ -213,7 +213,7 @@ app.controller('GestionProdParametro5Controller', function GestionProdParametro5
     // Código
     $("#txtProdParametro5_Id").dxTextBox({
         tabIndex: 231011741,
-        accessKey: "StrIdPParametro",
+        accessKey: "StrIdPParametro5",
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_ProdParametro5_StrIdPParametro = data.value;
@@ -261,6 +261,7 @@ app.controller('GestionProdParametro5Controller', function GestionProdParametro5
     // Descripción
     $("#txtProdParametro5_Descripcion").dxTextBox({
         tabIndex: 231011742,
+        accessKey: "ProdParametro5_Descripcion",
         onValueChanged: function (data) {
             Datos_ProdParametro5_StrDescripcion = data.value;
 
@@ -431,10 +432,9 @@ app.controller('GestionProdParametro5Controller', function GestionProdParametro5
         limpiarProdParametro5();
 
         Proceso = "Nuevo";
-        $('input[accesskey="StrIdPParametro"]').attr('id', 'txtStrIdPParametro');
-        setTimeout(function () {
-            $('#txtStrIdPParametro').focus();
-        }, 500);
+        $('input[accesskey="StrIdPParametro5"]').attr('id', 'txtStrIdPParametro5');
+        $('#txtStrIdPParametro5').focus();
+
     }
 
     //Editar
@@ -445,11 +445,9 @@ app.controller('GestionProdParametro5Controller', function GestionProdParametro5
         Set_ProdParametro5Descripcion(data.StrDescripcion);
 
         Proceso = "Editar";
-        //$('input[accesskey="controltxtProdParametro5_Descripcion"]').attr('id', 'txtStrIdPParametro');
 
-        setTimeout(function () {
-            $('input[name="controltxtProdParametro5_Descripcion"]').focus();
-        }, 1000);
+        $('input[accesskey="ProdParametro5_Descripcion"]').attr('id', 'ProdParametro5_Descripcion');
+        $('#ProdParametro5_Descripcion').focus();
     }
 
     // Función para limpiar el formulario de ProdParametro5

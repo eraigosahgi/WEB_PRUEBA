@@ -121,7 +121,7 @@ app.controller('ConsultaEstablecimientosController', function ConsultaEstablecim
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: 51,
+			        width: "auto",
 			        showInColumnChooser: false,
 			        allowExporting: false,
 			        cellTemplate: function (container, options) {
@@ -429,9 +429,10 @@ app.controller('GestionEstablecimientosController', function GestionEstablecimie
 
         Proceso = "Nuevo";
 
-        $('input[accesskey="Establecimientos_StrIdEstablecimiento"]').attr('id', 'Establecimientos_StrIdEstablecimiento');
-        $('#Establecimientos_StrIdEstablecimiento').focus();
-
+        $('input[accesskey="Establecimientos_StrIdEstablecimiento"]').attr('id', 'Establecimientos_StrIdEstablecimiento');        
+        setTimeout(function () {
+            $('#Establecimientos_StrIdEstablecimiento').focus();
+        }, 300);
     }
 
     //Editar
@@ -444,8 +445,10 @@ app.controller('GestionEstablecimientosController', function GestionEstablecimie
         Proceso = "Editar";
 
         //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-        $('input[accesskey="Establecimientos_StrDescripcion"]').attr('id', 'Establecimientos_StrDescripcion');
-        $('#Establecimientos_StrDescripcion').focus();
+        $('input[accesskey="Establecimientos_StrDescripcion"]').attr('id', 'Establecimientos_StrDescripcion');       
+        setTimeout(function () {
+            $('#Establecimientos_StrDescripcion').focus();
+        }, 300);
 
     }
 

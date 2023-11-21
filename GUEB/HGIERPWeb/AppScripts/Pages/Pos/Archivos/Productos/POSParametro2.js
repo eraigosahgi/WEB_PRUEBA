@@ -6,8 +6,8 @@ var Agregar = false;
 var Editar = false;
 var Eliminar = false;
 var CodigoPOSParametro2Global;
-//MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_POSParametro2 = "1";
+
+var codpermiso_POSParametro2 = "26401197";
 
 POSParametro2_Storage = [];
 AlmacenPOSParametro2 = new DevExpress.data.ArrayStore({
@@ -23,7 +23,7 @@ app.controller('ConsultaPOSParametro2Controller', function ConsultaPOSParametro2
 
         $("#gridPOSParametro2").dxDataGrid({});
         POSParametro2_Storage = [];
-        AlmacenPOSParametro2= new DevExpress.data.ArrayStore({
+        AlmacenPOSParametro2 = new DevExpress.data.ArrayStore({
             key: "StrIdParametro",
             data: POSParametro2_Storage,
             onPush: function (changes) {
@@ -121,9 +121,9 @@ app.controller('ConsultaPOSParametro2Controller', function ConsultaPOSParametro2
             columns: [
 			    {
 			        caption: "Gestión",
-			        width: 51,
+			        width: "auto",
 			        showInColumnChooser: false,
-					allowExporting: false,
+			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
@@ -154,13 +154,13 @@ app.controller('ConsultaPOSParametro2Controller', function ConsultaPOSParametro2
 			        }
 			    },
 				{
-caption:'StrIdParametro',
-dataField:'StrIdParametro'
-},
-{
-caption:'StrDescripcion',
-dataField:'StrDescripcion'
-},
+				    caption: 'Código',
+				    dataField: 'StrIdParametro'
+				},
+                {
+                    caption: 'Descripción',
+                    dataField: 'StrDescripcion'
+                },
 
             ]
         });
@@ -214,118 +214,133 @@ Datos_POSParametro2_StrDescripcion,
 	});
 
     // Código
-	$('#txtPOSParametro2_StrIdParametro').dxTextBox({
-tabIndex: codpermiso_POSParametro2 + '0',
-accessKey:'POSParametro2_StrIdParametro',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_POSParametro2_StrIdParametro = data.value;
+    $('#txtPOSParametro2_StrIdParametro').dxTextBox({
+        tabIndex: codpermiso_POSParametro2 + '0',
+        accessKey: 'POSParametro2_StrIdParametro',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_POSParametro2_StrIdParametro = data.value;
 
-// Validar campo vacío
-if (Datos_POSParametro2_StrIdParametro == '' || Datos_POSParametro2_StrIdParametro == null){
-$('#txtPOSParametro2_StrIdParametro').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionPOSParametro2,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdParametro requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenPOSParametro2, 'StrIdParametro', data.component._changedValue, 'POSParametro2');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionPOSParametro2,
-validationRules: [
-{
-type: 'required',
-message: 'StrIdParametro requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_POSParametro2_StrIdParametro == '' || Datos_POSParametro2_StrIdParametro == null || Datos_POSParametro2_StrIdParametro.length > 50) {
+                $('#txtPOSParametro2_StrIdParametro').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionPOSParametro2,
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido(a)'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+        onFocusOut: function (data) {
+            if (Proceso == 'Nuevo') {
+                MaestroExiste_v2(AlmacenPOSParametro2, 'StrIdParametro', data.component._changedValue, 'POSParametro2');
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionPOSParametro2,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Código requerido(a)'
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código permite máximo 50 caracteres."
+        }
+        ]
+    });
 
-$('#txtPOSParametro2_StrDescripcion').dxTextBox({
-tabIndex: codpermiso_POSParametro2 + '1',
-accessKey:'POSParametro2_StrDescripcion',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_POSParametro2_StrDescripcion = data.value;
+    $('#txtPOSParametro2_StrDescripcion').dxTextBox({
+        tabIndex: codpermiso_POSParametro2 + '1',
+        accessKey: 'POSParametro2_StrDescripcion',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_POSParametro2_StrDescripcion = data.value;
 
-// Validar campo vacío
-if (Datos_POSParametro2_StrDescripcion == '' || Datos_POSParametro2_StrDescripcion == null){
-$('#txtPOSParametro2_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionPOSParametro2,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenPOSParametro2, 'StrDescripcion', data.component._changedValue, 'POSParametro2');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionPOSParametro2,
-validationRules: [
-{
-type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_POSParametro2_StrDescripcion == '' || Datos_POSParametro2_StrDescripcion == null || Datos_POSParametro2_StrDescripcion.length > 50) {
+                $('#txtPOSParametro2_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionPOSParametro2,
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripción requerido(a)'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionPOSParametro2,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerido(a)'
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Descripción permite máximo 50 caracteres."
+        }
+        ]
+    });
 
 
 
     // Botón Guardar
     $("#BtnGuardarPOSParametro2").dxButton({
-        tabIndex: codpermiso_POSParametro2+'2',
+        tabIndex: codpermiso_POSParametro2 + '2',
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionPOSParametro2,
         onClick: function (e) {
-			// Validar campo vacío
-if (Datos_POSParametro2_StrIdParametro == '' || Datos_POSParametro2_StrIdParametro == null){
-$('#txtPOSParametro2_StrIdParametro').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionPOSParametro2,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdParametro requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_POSParametro2_StrIdParametro == '' || Datos_POSParametro2_StrIdParametro == null) {
+                $('#txtPOSParametro2_StrIdParametro').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionPOSParametro2,
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido(a)'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_POSParametro2_StrDescripcion == '' || Datos_POSParametro2_StrDescripcion == null){
-$('#txtPOSParametro2_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionPOSParametro2,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_POSParametro2_StrDescripcion == '' || Datos_POSParametro2_StrDescripcion == null) {
+                $('#txtPOSParametro2_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionPOSParametro2,
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripción requerido(a)'
+                    },
+                    ]
+                });
+            }
 
 
-			
+
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarPOSParametro2();
@@ -340,7 +355,7 @@ message: 'StrDescripcion requerido(a)'
 
             var ObjPOSParametro2 = ({
                 StrIdParametro: Datos_POSParametro2_StrIdParametro,
-StrDescripcion: Datos_POSParametro2_StrDescripcion,
+                StrDescripcion: Datos_POSParametro2_StrDescripcion,
 
             });
 
@@ -348,22 +363,20 @@ StrDescripcion: Datos_POSParametro2_StrDescripcion,
                 data = data.Datos;
                 var NuevaPOSParametro2 = [{
                     StrIdParametro: data.StrIdParametro,
-StrDescripcion: data.StrDescripcion,
+                    StrDescripcion: data.StrDescripcion,
 
                 }];
 
                 CodigoPOSParametro2Global = data.StrIdParametro;
                 $rootScope.cargarPOSParametro2(NuevaPOSParametro2);
                 FocoRegistro(data.StrIdParametro);
-                //$("#gridPOSParametro2").dxDataGrid("instance").refresh();
-                //$("#gridPOSParametro2").dxDataGrid("instance").focus();
 
                 POSParametro2IrAConsulta();
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }
 			, function (response) {
-                $('#POSParametro2_StrIdParametro').focus();
-            }
+			    $('#POSParametro2_StrIdParametro').focus();
+			}
 			);
         }
 
@@ -372,7 +385,7 @@ StrDescripcion: data.StrDescripcion,
 
             var ObjPOSParametro2 = ({
                 StrIdParametro: Datos_POSParametro2_StrIdParametro,
-StrDescripcion: Datos_POSParametro2_StrDescripcion,
+                StrDescripcion: Datos_POSParametro2_StrDescripcion,
 
             });
 
@@ -380,7 +393,7 @@ StrDescripcion: Datos_POSParametro2_StrDescripcion,
                 data = data.Datos;
                 var POSParametro2Actualizada = {
                     StrIdParametro: data.StrIdParametro,
-StrDescripcion: data.StrDescripcion,
+                    StrDescripcion: data.StrDescripcion,
 
                 };
 
@@ -394,8 +407,6 @@ StrDescripcion: data.StrDescripcion,
                 CodigoPOSParametro2Global = data.StrIdParametro;
                 limpiarPOSParametro2();
                 FocoRegistro(data.StrIdParametro);
-                //$("#gridPOSParametro2").dxDataGrid("instance").refresh();
-                //$("#gridPOSParametro2").dxDataGrid("instance").focus();
                 LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
 
                 POSParametro2IrAConsulta();
@@ -418,33 +429,29 @@ StrDescripcion: data.StrDescripcion,
         limpiarPOSParametro2();
 
         Proceso = "Nuevo";
-		
+
         $('input[accesskey="POSParametro2_StrIdParametro"]').attr('id', 'POSParametro2_StrIdParametro');
-		$('#POSParametro2_StrIdParametro').focus();
+        $('#POSParametro2_StrIdParametro').focus();
 
     }
 
     //Editar
     $rootScope.editarPOSParametro2 = function (data) {
         CodigoPOSParametro2Global = data.StrIdParametro;
-		//MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_POSParametro2_StrIdParametro(data.StrIdParametro, true);
-Set_POSParametro2_StrDescripcion(data.StrDescripcion, true);
-
+        Set_POSParametro2_StrDescripcion(data.StrDescripcion, false);
 
         Proceso = "Editar";
-      
-		//MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-		$('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-		$('#CONTROLADOR_CAMPO').focus();
+
+        $('input[accesskey="POSParametro2_StrDescripcion"]').attr('id', 'POSParametro2_StrDescripcion');
+        $('#POSParametro2_StrDescripcion').focus();
 
     }
 
     // Función para limpiar el formulario de POSParametro2
     limpiarPOSParametro2 = function () {
-        //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
-		Set_POSParametro2_StrIdParametro('', false);
-Set_POSParametro2_StrDescripcion('', false);
+        Set_POSParametro2_StrIdParametro('', false);
+        Set_POSParametro2_StrDescripcion('', false);
 
 
         Proceso = "Nuevo";
@@ -452,13 +459,13 @@ Set_POSParametro2_StrDescripcion('', false);
     }
 
     $("#BtnCancelarPOSParametro2").dxButton({
-        tabIndex: codpermiso_POSParametro2+'3',
+        tabIndex: codpermiso_POSParametro2 + '3',
         icon: "close",
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-			POSParametro2IrAConsulta();
-		}
+            POSParametro2IrAConsulta();
+        }
     });
 
     document.addEventListener('keyup', function (evt) {
@@ -478,12 +485,12 @@ Set_POSParametro2_StrDescripcion('', false);
 });
 
 // Funciones para asignar valores a los campos
-function Set_POSParametro2_StrIdParametro(StrIdParametro_POSParametro2, deshabilitado){
-$('#txtPOSParametro2_StrIdParametro').dxTextBox({value: StrIdParametro_POSParametro2, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_POSParametro2_StrIdParametro(StrIdParametro_POSParametro2, deshabilitado) {
+    $('#txtPOSParametro2_StrIdParametro').dxTextBox({ value: StrIdParametro_POSParametro2, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_POSParametro2_StrDescripcion(StrDescripcion_POSParametro2, deshabilitado){
-$('#txtPOSParametro2_StrDescripcion').dxTextBox({value: StrDescripcion_POSParametro2, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_POSParametro2_StrDescripcion(StrDescripcion_POSParametro2, deshabilitado) {
+    $('#txtPOSParametro2_StrDescripcion').dxTextBox({ value: StrDescripcion_POSParametro2, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 

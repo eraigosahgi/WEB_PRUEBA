@@ -136,7 +136,7 @@ app.controller('ConsultaProdParametro1Controller', function ConsultaProdParametr
                     [
                         {
                 	        caption: "Gestión",
-                	        width: 50,
+                	        width: "auto",
                 	        showInColumnChooser: false,
                 	        cellTemplate: function (container, options) {
 
@@ -300,6 +300,7 @@ app.controller('GestionProdParametro1Controller', function GestionProdParametro1
     // Descripción
     $("#txtProdParametro1_Descripcion").dxTextBox({
         tabIndex: 23101172,
+        accessKey: 'ProdParametro1_StrDescripcion',
         onValueChanged: function (data) {
             // Obtener valor campo
 			Datos_ProdParametro1_Descripcion = data.value;
@@ -475,25 +476,25 @@ app.controller('GestionProdParametro1Controller', function GestionProdParametro1
 	    // Limpiar formulario
         limpiarProdParametro1();
 
+        Proceso = "Nuevo";
+
 		$('input[accesskey="StrIdPParametro1"]').attr('id', 'txtStrIdPParametro1');
-		setTimeout(function () {
-			$('#txtStrIdPParametro1').focus();
-		}, 500);
+		$('#txtStrIdPParametro1').focus();
+
 	}
 
 	//Editar
 	$rootScope.editarProdParametro1 = function (data) {
-		CodigoProdParametro1Global = data.Producto;
-
+	    CodigoProdParametro1Global = data.StrIdPParametro1;
 		Set_ProdParametro1_ID(data.StrIdPParametro1, true);
 		Set_ProdParametro1_Descripcion(data.StrDescripcion);
 
-		setTimeout(function () {
-			//Enviamos el foco a la descripción del registro
-			$('input[name="controlDescripcion"]').focus();
-		}, 500);
+        Proceso = "Editar";
 
-		Proceso = "Editar";
+        $('input[accesskey="ProdParametro1_StrDescripcion"]').attr('id', 'ProdParametro1_StrDescripcion');
+		$('#ProdParametro1_StrDescripcion').focus();
+
+
 	}
 
 	// Limpia formulario de gestión
