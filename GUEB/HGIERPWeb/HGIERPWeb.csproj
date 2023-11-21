@@ -299,6 +299,8 @@
     <Content Include="AppScripts\Pages\Login\Registro.js" />
     <Content Include="AppScripts\Pages\Login\RestablecerClave.js" />
     <Content Include="AppScripts\Pages\Pos\Archivos\Productos\Cajas.js" />
+    <Content Include="AppScripts\Pages\Pos\Archivos\Productos\POSParametro1.js" />
+    <Content Include="AppScripts\Pages\Pos\Archivos\Productos\POSParametro2.js" />
     <Content Include="AppScripts\Pages\Pos\Movimiento\Movimientos\MovimientosCaja.js" />
     <Content Include="AppScripts\Pages\Pos\Movimiento\Movimientos\PuntoDeVenta.js" />
     <Content Include="AppScripts\Pages\Suscripcion\Planes.js" />
@@ -443,6 +445,8 @@
     <Content Include="AppScripts\Services\Nomina\Procesos\SrvLiquidarPeriodo.js" />
     <Content Include="AppScripts\Services\Nomina\Utilitarios\SrvDispersionFondos.js" />
     <Content Include="AppScripts\Services\Pos\Archivos\Productos\SrvCajas.js" />
+    <Content Include="AppScripts\Services\Pos\Archivos\Productos\SrvPOSParametro1.js" />
+    <Content Include="AppScripts\Services\Pos\Archivos\Productos\SrvPOSParametro2.js" />
     <Content Include="AppScripts\Services\Pos\Archivos\Productos\SrvTransaccionesCaja.js" />
     <Content Include="AppScripts\Services\Pos\Archivos\Productos\SrvUsuariosCaja.js" />
     <Content Include="AppScripts\Services\Pos\Archivos\Productos\SrvVendedoresCaja.js" />
@@ -3536,6 +3540,10 @@
     <Content Include="Views\Pages\PagosElectronicos\PagoExterno_old.html" />
     <Content Include="Views\Pages\Pos\Archivos\Productos\CajasConsulta.html" />
     <Content Include="Views\Pages\Pos\Archivos\Productos\CajasGestion.html" />
+    <Content Include="Views\Pages\Pos\Archivos\Productos\POSParametro1Consulta.html" />
+    <Content Include="Views\Pages\Pos\Archivos\Productos\POSParametro1Gestion.html" />
+    <Content Include="Views\Pages\Pos\Archivos\Productos\POSParametro2Consulta.html" />
+    <Content Include="Views\Pages\Pos\Archivos\Productos\POSParametro2Gestion.html" />
     <Content Include="Views\Pages\Pos\Movimiento\Movimientos\MovimientosCajaConsulta.html" />
     <Content Include="Views\Pages\Pos\Movimiento\Movimientos\PuntoDeVenta.html" />
     <Content Include="Views\Pages\Suscripcion\Planes.html" />
@@ -3680,7 +3688,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53332/</IISUrl>
+          <IISUrl>http://localhost:53626/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
