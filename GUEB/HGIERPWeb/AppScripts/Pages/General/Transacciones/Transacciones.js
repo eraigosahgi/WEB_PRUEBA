@@ -52,6 +52,7 @@ Datos_Doc_VendedorUsuario = 0,
 //Datos_Doc_Casos = 0,
 Datos_Doc_ManejaDocRef = 0,
 Datos_Doc_ManejaMoneda = 0,
+Datos_Doc_ManejaParametro1 = 0,
 //Datos_Doc_Pagos = 0
 Datos_Doc_CptoAdicional = 0,
 Datos_Doc_Bodega = 0,
@@ -508,7 +509,6 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			IntImpresionLote: datos.IntImpresionLote,
 			IntValidaEstado: datos.IntValidaEstado,
 
-
 			//Documentos
 			IntManSucursal: datos.IntManSucursal,
 			IntManCCosto: datos.IntManCCosto,
@@ -521,6 +521,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			IntCasos: datos.IntCasos,
 			IntDctoRef: datos.IntDctoRef,
 			IntManMoneda: datos.IntManMoneda,
+			IntParametro1: data.IntParametro1,
 			IntPagos: datos.IntPagos,
 			IntConceptoDocAdicional: datos.IntConceptoDocAdicional,
 			IntForPagoDIAN: datos.IntForPagoDIAN,
@@ -556,10 +557,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			StrObservaciones: datos.StrObservaciones,
 			IntObservacionTercero: datos.IntObservacionTercero,
 
-
 			//Cartera
-
-
 			IntCxC: datos.IntCxC,
 			IntCxP: datos.IntCxP,
 			IntCapCartera: datos.IntCapCartera,
@@ -626,7 +624,6 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			IntRegrabaDoc: datos.IntRegrabaDoc,
 
 			//Pedidos
-
 			IntTipoTransaccion: datos.IntTipoTransaccion,
 			IntTipoCosteo: datos.IntTipoCosteo,
 			IntControlExistencias: datos.IntControlExistencias,
@@ -669,8 +666,6 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			IntReceiptDocument: datos.IntReceiptDocument,
 
 			//Parametros
-
-
 			IntManReferencia1: datos.IntManReferencia1,
 			StrTextoReferencia1: datos.StrTextoReferencia1,
 			IntAlfaRef1: datos.IntAlfaRef1,
@@ -696,7 +691,6 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			IntAplicaValParametro3: datos.IntAplicaValParametro3,
 			IntAplicaValParametro4: datos.IntAplicaValParametro4,
 
-
 			//Pagos
 			IntTipoPago: datos.IntTipoPago,
 			IntNit: datos.IntNit,
@@ -721,13 +715,11 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			StrTipoCarteraDiferencia: datos.StrTipoCarteraDiferencia,
 
 			//Impuestos
-
 			IntBaseReteFteXTercero: datos.IntBaseReteFteXTercero,
 			IntBaseReteIvaXTercero: datos.IntBaseReteIvaXTercero,
 			IntBaseReteCreeAIU: datos.IntBaseReteCreeAIU,
 
 			//Defecto
-
 			StrTerceroDef: datos.StrTerceroDef,
 			StrClaseDef: datos.StrClaseDef,
 			StrFPAnticiposDef: datos.StrFPAnticiposDef,
@@ -739,7 +731,6 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			StrTransaccionDef: datos.StrTransaccionDef,
 			StrFormaDePagoDef: datos.StrFormaDePagoDef,
 			StrConceptoDocAdicionalDef: datos.StrConceptoDocAdicionalDef
-
 		});
 
 		SrvTransacciones.Guardar(ObjTransacciones).then(function (data) {
@@ -752,17 +743,11 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 
 			TransaccionesIrAConsulta();
 			LoadSwalBasic('success', 'Notificación', 'Registro duplicado correctamente.', 'btn btn-success', 'Aceptar');
-
-
 		}, function (response) {
 			$('#txtIntIdTransaccion').focus();
 		});
-
 	}
-
 });
-
-
 
 var transaccion_impuestos = [];
 
@@ -773,7 +758,6 @@ var AlmacenImpuestos = new DevExpress.data.ArrayStore({
 var Lista_Impuestos_Transaccion = [];
 
 //var Impuestos_Indice = 100;
-
 
 var impuestos_en_blanco = [{
 	"IntEmpresa": null,
@@ -795,7 +779,6 @@ var impuestos_en_blanco = [{
 	"IntRestaRetIca": null,
 	"IntPersonaReg": null,
 }];
-
 
 
 app.controller('TransaccionesGestionController', function TransaccionesGestionController($scope, $rootScope, $routeParams, $location, SrvComboTabla, SrvListaGenerica, SrvTransacciones, SrvRegimenTrib, SrvFEResolucion, SrvDatosFijos, SrvTiposTerceros, SrvTerceros, SrvClases, SrvFormasPago, SrvBodegas, SrvSucursales, SrvCentrosCostos, SrvSubCentrosCostos, SrvConceptosDocAdicionalDIAN, SrvFormatosNet, SrvConceptosPago) {
@@ -1999,7 +1982,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		}
 	});
 
-
+    // Moneda
 	$("#TxtTransaccion_Doc_ManejaMoneda").dxCheckBox({
 		tabIndex: 8,
 		text: 'Maneja Moneda',
@@ -2014,6 +1997,18 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 	//Happgi Plus
 
+    // Parámetro 1
+	$("#TxtTransaccion_Doc_Parametro1").dxCheckBox({
+	    tabIndex: 9,
+	    text: 'Parámetro 1',
+	    onValueChanged: function (data) {
+	        if (data.value == true)
+	            data.value = 1;
+	        else
+	            data.value = 0;
+	        Datos_Doc_ManejaParametro1 = data.value;
+	    }
+	});
 
 	$("#TxtTransaccion_Doc_Pagos").dxCheckBox({
 		// tabIndex: 1007,
@@ -4262,7 +4257,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		if (datos_usuario != undefined)
 			cod_empresa = datos_usuario[0].IntEmpresaAd;
 
-
 		Lista_Impuestos_Transaccion = [];
 		AlmacenImpuestos.load().done(function (result) {
 			result.forEach(function callback(item) {
@@ -4292,11 +4286,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			});
 		});
 
-
 		//Nuevo
 		if (Proceso == "Nuevo") {
-
-
 			var ObjTransacciones = ({
 				//General
 				IntEmpresa: cod_empresa,
@@ -4336,6 +4327,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				//IntCasos: Datos_Doc_Casos,
 				IntDctoRef: Datos_Doc_ManejaDocRef,
 				IntManMoneda: Datos_Doc_ManejaMoneda,
+				IntParametro1: Datos_Doc_ManejaParametro1,
 				//IntPagos: Datos_Doc_Pagos,
 				IntConceptoDocAdicional: Datos_Doc_CptoAdicional,
 				IntBodega: Datos_Doc_Bodega,
@@ -4375,8 +4367,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntCapturaDescuento: Datos_Cartera_Captura_Descuento,
 
 				//Cartera
-
-
 				IntDescuento: Datos_Cartera_Maneja_Descuento,
 				IntCapPorDescuento: Datos_Cartera_Captura_Porcentaje_Descuento,
 				IntCapturaDescuento: Datos_Cartera_Captura_Descuento,
@@ -4401,11 +4391,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntCargarF8: Datos_Cartera_CargarConF8,
 				//IntAjuste: Datos_Cartera_Ajuste,
 
-
-
-
 				//Inventarios
-
 				IntTipoTransaccion: Datos_Tipo_Mvto,
 				IntTipoCosteo: Datos_Costeo,
 				IntControlExistencias: Datos_Control_Existencias,
@@ -4420,7 +4406,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntValidaCosto: Datos_Valida_Costo,
 
 				//Pedidos
-
 				IntPedido: Datos_ManejaPedido,
 				IntTransaccionPedido: txt_hgi_TxtTransaccion_Transaccion,
 				IntTipoPedido: Datos_Pedido,
@@ -4431,7 +4416,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntGenDocumentoCar: Datos_DocAuxCartera,
 				IntTransaccionGenDocumento: txt_hgi_TxtTransaccion_TransaccionPedidos,
 				IntPorcentajeGen: Datos_porcentaje,
-
 
 				//Dian
 				StrNumResolucion: Datos_Dian_NroResolucion,
@@ -4458,7 +4442,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntAdditionalReference: txt_hgi_AdditionalDocumentReference,
 				IntFechaAdditionalReference: txt_hgi_FechaAdditionalDocument,
 
-
 				//Parametros
 				IntManReferencia1: Datos_Parametros_TReferencia1,
 				StrTextoReferencia1: Datos_Texto1,
@@ -4481,11 +4464,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				////StrTipoTerceroRef: txt_hgi_TipoTercero,
 				//IntSmartPdfAdjunto: Datos_Parametros_AdjuntaFormatoPDF,
 
-
-
-
 				//Pagos
-
 				IntTipoPago: Datos_Pagos_AplicaA,
 				IntNit: Datos_Pagos_TerceroDetalle,
 				IntTercero2Detalle: Datos_Pagos_Tercero2Detalle,
@@ -4507,8 +4486,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				//StrPagoAbr: Datos_Pagos_Abrev,
 				//IntFormaPagoCap: Datos_Pagos_FormaPago,
 
-
-
 				//Impuestos
 				IntBaseReteFteXTercero: Datos_Impto_ReteFteTercero,
 				IntBaseReteIvaXTercero: Datos_Impto_ReteIvaTercero,
@@ -4516,7 +4493,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				TblRetRegimen: Lista_Impuestos_Transaccion,
 
 				//Defecto
-
 				StrTerceroDef: txt_hgi_TerceroDef,
 				//StrClaseDef: txt_hgi_ClaseDef,
 				StrFPAnticiposDef: txt_hgi_FPAnticipos,
@@ -4528,14 +4504,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				StrTransaccionDef: txt_hgi_TransaccionDef,
 				StrFormaDePagoDef: txt_hgi_FPagoDef,
 				StrConceptoDocAdicionalDef: txt_hgi_TxtTransaccion_CboCptoDocAdicional,
-
-
-
 			});
 
-
 			SrvTransacciones.Guardar(ObjTransacciones).then(function (data) {
-
 				//var NuevaTransaccion = [];
 
 				//NuevaTransaccion.push(ContruirObjeto(data));
@@ -4560,7 +4531,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		//Editar
 		if (Proceso == "Editar") {
 
-
 			var ObjTransacciones = ({
 				//General
 				IntEmpresa: cod_empresa,
@@ -4600,6 +4570,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				//IntCasos: Datos_Doc_Casos,
 				IntDctoRef: Datos_Doc_ManejaDocRef,
 				IntManMoneda: Datos_Doc_ManejaMoneda,
+				IntParametro1: Datos_Doc_ManejaParametro1,
 				//IntPagos: Datos_Doc_Pagos,
 				IntConceptoDocAdicional: Datos_Doc_CptoAdicional,
 				IntBodega: Datos_Doc_Bodega,
@@ -4660,9 +4631,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntCargarF8: Datos_Cartera_CargarConF8,
 				//IntAjuste: Datos_Cartera_Ajuste,
 
-
 				//Inventarios
-
 				IntTipoTransaccion: Datos_Tipo_Mvto,
 				IntTipoCosteo: Datos_Costeo,
 				IntControlExistencias: Datos_Control_Existencias,
@@ -4677,7 +4646,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntValidaCosto: Datos_Valida_Costo,
 
 				//Pedidos
-
 				IntPedido: Datos_ManejaPedido,
 				IntTipoPedido: Datos_Pedido,
 				IntTransaccionPedido: txt_hgi_TxtTransaccion_Transaccion,
@@ -4688,8 +4656,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntGenDocumentoCar: Datos_DocAuxCartera,
 				IntTransaccionGenDocumento: txt_hgi_TxtTransaccion_TransaccionPedidos,
 				IntPorcentajeGen: Datos_porcentaje,
-
-
 
 				//Dian
 				StrNumResolucion: Datos_Dian_NroResolucion,
@@ -4716,7 +4682,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				IntAdditionalReference: txt_hgi_AdditionalDocumentReference,
 				IntFechaAdditionalReference: txt_hgi_FechaAdditionalDocument,
 
-
 				//Parametros
 				IntManReferencia1: Datos_Parametros_TReferencia1,
 				StrTextoReferencia1: Datos_Texto1,
@@ -4740,8 +4705,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				//IntSmartPdfAdjunto: Datos_Parametros_AdjuntaFormatoPDF,
 
 				//pagos
-
-
 				IntTipoPago: Datos_Pagos_AplicaA,
 				IntNit: Datos_Pagos_TerceroDetalle,
 				IntTercero2Detalle: Datos_Pagos_Tercero2Detalle,
@@ -4782,9 +4745,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 				StrFormaDePagoDef: txt_hgi_FPagoDef,
 				StrConceptoDocAdicionalDef: txt_hgi_TxtTransaccion_CboCptoDocAdicional,
 			});
-
-
-
 
 			SrvTransacciones.Editar(ObjTransacciones).then(function (data) {
 
@@ -4812,12 +4772,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			}, function (response) {
 				$('#txtIntIdTransaccion').focus();
 			});
-
 		}
-
 	}
-
-
 
 	function limpiarImpuesto() {
 		NuevoImpuesto = {
@@ -4874,8 +4830,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			//Enviamos el foco a la descripción del registro
 			$('input[name="controlTxtTransaccion_Descripcion"]').focus();
 		}, 500);
-
-
 
 		//Si la Edición es mayor a 1, entonces se toman en cuenta los siguientes campos
 		if ($rootScope.Edicion >= 1) {
@@ -4978,7 +4932,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			$("#TxtTransaccion_Observacion_Tercero").dxCheckBox({ value: data.IntObservacionTercero });
 
 			//cartera
-
 			$("#TxtTransaccion_Cartera_CuentaCobrar").dxCheckBox({ value: data.IntCxC });
 			$("#TxtTransaccion_Cartera_CuentaPagar").dxCheckBox({ value: data.IntCxP });
 			$("#TxtTransaccion_Cartera_CapturaCartera").dxCheckBox({ value: data.IntCapCartera });
@@ -5000,10 +4953,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			$("#TxtTransaccion_Cartera_CargarConF8").dxCheckBox({ value: data.IntCargarF8 });
 			//$("#TxtTransaccion_Cartera_Ajuste").dxCheckBox({ value: data.IntAjuste });
 
-
-
 			//Inventarios
-
 			try {
 				$("#txtTransaccion_TipoMvto").dxSelectBox({ value: Lista_Datos_Tipo_Mvto[SeleccionarItem(Lista_Datos_Tipo_Mvto, data.IntTipoTransaccion)].Codigo });
 
@@ -5027,7 +4977,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			$("#TxtTransaccion_Valida_Costo").dxRadioGroup({ value: datos_valida_costo[SeleccionarItem(datos_valida_costo, data.IntValidaCosto)].Codigo });
 
 			//  Pedidos
-
 			$("#TxtTransaccion_ManejaPedido").dxCheckBox({ value: data.IntPedido });
 			Set_TxtTransaccion_Transaccion(data.IntTransaccionPedido);
 			$("#TxtTransaccion_Pedido").dxSelectBox({ value: data.IntTipoPedido });
@@ -5091,9 +5040,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			////Set_TipoTercero(data.StrTipoTerceroRef);
 			//$("#TxtTransaccion_AdjuntaFormatoPDF").dxCheckBox({ value: data.IntSmartPdfAdjunto });
 
-
-
-
 			//pagos
 			try {
 				$("#TxtTransaccion_Pagos_AplicaA").dxRadioGroup({ value: datos_AplicaA[SeleccionarItem(datos_AplicaA, data.IntTipoPago)].Codigo });
@@ -5138,12 +5084,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			value: data.IntFormatoFactura
 		});
 
-
 		$("#TxtTransaccion_Codigo").dxTextBox({ disabled: true, value: data.IntIdTransaccion });
 		$("#TxtTransaccion_Descripcion").dxTextBox({ value: data.StrDescripcion });
 
 		//GENERAL
-
 		//$("#TxtTransaccion_Cuadre").dxRadioGroup({ value: datos_operaciones[SeleccionarItem(datos_operaciones, data.IntCuadre)].Codigo });
 		//$("#TxtTransaccion_OperacionDoc").dxRadioGroup({ value: datos_operaciones[SeleccionarItem(datos_operaciones, data.IntOperacionDoc)].Codigo });
 		Set_Cuadre((data.IntCuadre == 0) ? "0" : data.IntCuadre.toString());
@@ -5158,6 +5102,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		//DOCUMENTOS
 		$("#TxtTransaccion_Doc_ManejaDocRef").dxCheckBox({ value: data.IntDctoRef });
 		$("#TxtTransaccion_Doc_ManejaMoneda").dxCheckBox({ value: data.IntManMoneda });
+		$("#TxtTransaccion_Doc_Parametro1").dxCheckBox({ value: data.IntParametro1 });
 
 		$("#TxtTransaccion_Doc_Cpto_Doc_Adicional").dxCheckBox({ value: data.IntConceptoDocAdicional });
 		$("#TxtTransaccion_Doc_Forma_Pago_Documento").dxCheckBox({ value: data.IntForPagoDIAN });
@@ -5201,8 +5146,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		$("#TxtTransaccion_Parametros_Referencia1").dxCheckBox({ value: data.IntManReferencia1 });
 		$("#TxtTransaccion_Texto1").dxTextBox({ value: data.StrTextoReferencia1 });
 		$("#TxtTransaccion_Parametros_AlfaRef1").dxCheckBox({ value: data.IntAlfaRef1 });
-
-
 
 		//IMPUESTOS
 		$("#TxtTransaccion_Impto_ReteFteTercero").dxCheckBox({ value: data.IntBaseReteFteXTercero });
@@ -5257,11 +5200,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			CargarGridImpuestos(Datos);
 		}
 
-
-
 		CambiarTab("General", $rootScope.Edicion);
-
-
 	}
 
 	limpiarTransaccion = function () {
@@ -5269,18 +5208,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		//Si la Edición es mayor a 1, entonces se toman en cuenta los siguientes campos
 		if ($rootScope.Edicion >= 1) {
 
-
 			try {
-
 				$("#txtTransaccion_Tipo").dxSelectBox({ value: "1" });
+			} catch (e) {}
 
-
-			} catch (e) {
-
-			}
 			//Campos General
-
-
 			Set_Formato("");
 			$("#TxtTransaccion_Formato").dxNumberBox({ value: "" });
 
@@ -5328,7 +5260,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			$("#TxtTransaccion_Observacion_Tercero").dxCheckBox({ value: "" });
 
 			//Cartera
-
 			$("#TxtTransaccion_Cartera_CuentaCobrar").dxCheckBox({ value: "" });
 			$("#TxtTransaccion_Cartera_CuentaPagar").dxCheckBox({ value: "" });
 			$("#TxtTransaccion_Cartera_CapturaCartera").dxCheckBox({ value: "" });
@@ -5365,7 +5296,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			$("#TxtTransaccion_Valida_Costo").dxRadioGroup({ value: datos_valida_costo[0].Codigo });
 
 			//  Pedidos
-
 			$("#TxtTransaccion_ManejaPedido").dxCheckBox({ value: "" });
 			Set_TxtTransaccion_Transaccion("0");
 			$("#TxtTransaccion_Pedido").dxSelectBox({ value: 0 });
@@ -5392,8 +5322,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			Set_AdditionalDocumentReference("0");
 			Set_FechaAdditionalDocument("0");
 
-
-
 			//$("#TxtTransaccion_Parametros_Referencia2").dxCheckBox({ value: "" });
 			//$("#TxtTransaccion_Texto2").dxTextBox({ value: "" });
 			//$("#TxtTransaccion_Parametros_AlfaRef2").dxCheckBox({ value: "" });
@@ -5414,11 +5342,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			////Set_TipoTercero("*");
 			//$("#TxtTransaccion_AdjuntaFormatoPDF").dxCheckBox({ value: "" });
 
-
-
 			//pagos
-
-
 			$("#TxtTransaccion_Pagos_AplicaA").dxRadioGroup({ value: "" });
 			$("#TxtTransaccion_Pagos_TerceroDetalle").dxCheckBox({ value: "" });
 			$("#TxtTransaccion_Pagos_Tercero2Detalle").dxCheckBox({ value: "" });
@@ -5437,8 +5361,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 			$("#TxtTransaccion_DocRefF9").dxSelectBox({ value: "0" });
 			//$("#TxtTransaccion_Pagos_Abrev").dxCheckBox({ value: "" });
 			//$("#TxtTransaccion_Pagos_FormaPago").dxCheckBox({ value: "" });
-
-
 
 			//Defecto
 			Set_TerceroDef("0");
@@ -5460,7 +5382,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		$("#TxtTransaccion_Doc_Formato_Factura").dxNumberBox({ value: "" });
 
 		//GENERAL
-
 		//$("#TxtTransaccion_Cuadre").dxRadioGroup({ value: datos_operaciones[0].Codigo });
 		//$("#TxtTransaccion_OperacionDoc").dxRadioGroup({ value: datos_operaciones[0].Codigo });
 		Set_Cuadre("1");
@@ -5552,8 +5473,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		}, 500);
 	}
 
-
-
 	function ConsultarDatosDian() {
 
 		var cod_empresa = 1;
@@ -5601,7 +5520,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		}, function (response) {
 			//$('#txtIntIdTransaccion').focus();
 		});
-
 	}
 
 	function CargarGridImpuestos(data) {
@@ -6109,8 +6027,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 		}]);
 	}
 
-
-
 	//Tecla Enter Tipo Doc Electrónico
 	//Tecla Enter Tipo Doc Electrónico
 	$scope.TeclaEnterTransacciones_TipoDocElectronicoCtrl = function (data) {
@@ -6134,19 +6050,14 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 			$("#PnlFormatosTXT").hide();
 		}
-
 	}
-
 });
-
 
 //Tecla Enter TipoDocElectronico
 function TeclaEnterTransacciones_TipoDocElectronico() {
 	console.log("Prueba Tecla Enter TipoDoc Electronico");
 	angular.element('#TransaccionesGestionController').scope().TeclaEnterTransacciones_TipoDocElectronicoCtrl(txt_hgi_TipoDocElectronico);
 }
-
-
 
 //Tecla Enter Documento Adicional
 function TeclaEnterTransaccionDocAdicional() {
@@ -6178,6 +6089,7 @@ function ContruirObjeto(data) {
 		//Documentos
 		IntDctoRef: data.IntDctoRef,
 		IntManMoneda: data.IntManMoneda,
+		IntParametro1: data.IntParametro1,
 		IntConceptoDocAdicional: data.IntConceptoDocAdicional,
 		IntForPagoDIAN: data.IntForPagoDIAN,
 		IntGratis: data.IntGratis,
@@ -6198,7 +6110,6 @@ function ContruirObjeto(data) {
 		IntCapturaDescuento: 0,
 
 		IntCasos: 0,
-		IntParametro1: 0,
 		IntOpControlReferencia: 0,
 		IntPagos: 0,
 		IntForPagoDIAN: 0,
@@ -6272,7 +6183,6 @@ function ContruirObjeto(data) {
 		IntAplicaValParametro3: 0,
 		IntAplicaValParametro4: 0,
 
-
 		//Pagos
 		//StrConceptoPago: 0,
 		StrTipoCarteraDiferencia: 0,
@@ -6342,7 +6252,6 @@ var datos_totalneto = [
 ]
 
 
-
 var data_cartera_cantidadMinima = [
     { ID: 0, Descripcion: "0" },
     { ID: 1, Descripcion: "1" },
@@ -6353,37 +6262,25 @@ var data_cartera_cantidadMinima = [
     { ID: 6, Descripcion: "6" },
     { ID: 7, Descripcion: "7" },
     { ID: 8, Descripcion: "8" },
-
 ];
 
-
-
 var datos_tipo_costeo = [
-
     { ID: 1, Descripcion: "Valor documento" },
     { ID: 2, Descripcion: "Costo" },
     { ID: 3, Descripcion: "Valor costo" },
-
-
 ];
 
-
 var datos_pedido = [
-
     { ID: 0, Descripcion: "No aplica" },
     { ID: 1, Descripcion: "Pedido/O.C" },
     { ID: 2, Descripcion: "Cancelación" },
     { ID: 3, Descripcion: "Descarga" },
 ];
 
-
 var datos_texto_doc = [
-
     { ID: 0, Descripcion: "Ninguno" },
     { ID: 1, Descripcion: "Dirección Tercero" },
     { ID: 2, Descripcion: "Ciudad Tercero" },
-
-
 ];
 
 //Gestionar consulta y edición
@@ -6396,10 +6293,6 @@ function TransaccionesIrAGestion() {
 	$("#PnlGridTransacciones").hide();
 	$("#PnlGestionTransacciones").show();
 }
-
-
-
-
 
 function CambiarTab(Tab, $rootScope) {
 	cerrarModal("panelfondoComboTabla");
@@ -6425,9 +6318,7 @@ function CambiarTab(Tab, $rootScope) {
 	$("#tabs_transaccion_content_" + Tab).addClass("active");
 	$("#tabs_documento_" + Tab).click();
 
-
 	//Tabs de Happi Plus
-
 	$("#tabs_documento_Inventarios").removeClass("active");
 	$("#tabs_transaccion_content_Inventarios").removeClass("active");
 
@@ -6437,23 +6328,13 @@ function CambiarTab(Tab, $rootScope) {
 	$("#tabs_documento_Parametros").removeClass("active");
 	$("#tabs_transaccion_content_Parametros").removeClass("active");
 
-
 	$("#tabs_documento_Pagos").removeClass("active");
 	$("#tabs_transaccion_content_Pagos").removeClass("active");
 
 	$("#tabs_documento_" + Tab).addClass("active");
 	$("#tabs_transaccion_content_" + Tab).addClass("active");
 	$("#tabs_documento_" + Tab).click();
-
-
-
-
-
-
-
 }
-
-
 
 function Cambio_Impuesto_Por_Actualizar(index, data) {
 	//$("#txtImpuesto_Item_Boton_" + index).show();
@@ -6466,9 +6347,6 @@ function Cambio_Impuesto_Por_Actualizar(index, data) {
 	}]);
 	$("#gridTransaccionesImpuestos").dxDataGrid("instance").refresh();
 }
-
-
-
 
 function SeleccionarItem(miArray, ID) {
 	for (var i = 0; i < miArray.length; i += 1) {

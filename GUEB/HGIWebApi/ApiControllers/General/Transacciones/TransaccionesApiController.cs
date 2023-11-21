@@ -1150,49 +1150,51 @@ namespace HGIWebApi.ApiControllers
 				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
 				proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
-				var resultado = new
-				{
-					//habilita la opcion en el encabezado para ingresar el codigo de la transaccion a usar - debe ser asi por defecto
-					codigo_transaccion = true,
-					//retorna el ultimo consecutivo de la transaccion selecciona y permite mostrarlo en el formulario
-					ultimo_consecutivo = consecutivo,
-					maneja_consecutivo = (transaccion.IntManConsecutivo == 1) ? true : false,
-					//habilita la opcion en el encabezado para ingresar o consultar el tercero a usar - debe ser asi por defecto
-					codigo_tercero = true,
-					//depende del resultado indica si el DocRef del encabezado esta permitido para ingresar informacion solo numerica
-					documento_referencia = (transaccion.IntDctoRef == 1) ? true : false,
+                var resultado = new
+                {
+                    //habilita la opcion en el encabezado para ingresar el codigo de la transaccion a usar - debe ser asi por defecto
+                    codigo_transaccion = true,
+                    //retorna el ultimo consecutivo de la transaccion selecciona y permite mostrarlo en el formulario
+                    ultimo_consecutivo = consecutivo,
+                    maneja_consecutivo = (transaccion.IntManConsecutivo == 1) ? true : false,
+                    //habilita la opcion en el encabezado para ingresar o consultar el tercero a usar - debe ser asi por defecto
+                    codigo_tercero = true,
+                    //depende del resultado indica si el DocRef del encabezado esta permitido para ingresar informacion solo numerica
+                    documento_referencia = (transaccion.IntDctoRef == 1) ? true : false,
 
-					//impuestos_incluidos = (transaccion.IntIvaIncluido == 1) ? true : false,
+                    //impuestos_incluidos = (transaccion.IntIvaIncluido == 1) ? true : false,
 
-					//habilita el campo referencia1 en el encabezado y permite el ingreso de información numerica o alfanumerica según el campo IntAlfaRef1
-					encabezado_referencia1_maneja = (transaccion.IntManReferencia1 == 1) ? true : false,
-					//indica si el campo referencia1 permite valores numericos o alfanumericos
-					encabezado_referencia1_alfa = (transaccion.IntAlfaRef1 == 1) ? true : false,
-					//titulo del campo referencia1 en el encabezado
-					encabezado_referencia1_texto = transaccion.StrTextoReferencia1,
+                    //habilita el campo referencia1 en el encabezado y permite el ingreso de información numerica o alfanumerica según el campo IntAlfaRef1
+                    encabezado_referencia1_maneja = (transaccion.IntManReferencia1 == 1) ? true : false,
+                    //indica si el campo referencia1 permite valores numericos o alfanumericos
+                    encabezado_referencia1_alfa = (transaccion.IntAlfaRef1 == 1) ? true : false,
+                    //titulo del campo referencia1 en el encabezado
+                    encabezado_referencia1_texto = transaccion.StrTextoReferencia1,
 
-					//habilita los campos de sucursal, centro y sub centro de costo
-					encabezado_maneja_sucursal = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSucursal == 1) ? true : false,
-					encabezado_maneja_ccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManCCosto == 1) ? true : false,
-					encabezado_maneja_Subccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSubCCosto == 1) ? true : false,
-					//Clase
-					encabezado_maneja_clase = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManClase == 1) ? true : false,
+                    //habilita los campos de sucursal, centro y sub centro de costo
+                    encabezado_maneja_sucursal = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSucursal == 1) ? true : false,
+                    encabezado_maneja_ccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManCCosto == 1) ? true : false,
+                    encabezado_maneja_Subccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSubCCosto == 1) ? true : false,
+                    //Clase
+                    encabezado_maneja_clase = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManClase == 1) ? true : false,
 
-					//habilita el vendedor en el documento
-					encabezado_maneja_Vendedor = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntVendedor == 1) ? true : false,
+                    //habilita el vendedor en el documento
+                    encabezado_maneja_Vendedor = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntVendedor == 1) ? true : false,
 
-					//Si es una Nota habilita el campo para que ingrese la transaccion donde se hizo la Factura.
-					codigo_transaccion_aux = (transaccion.IntRevCartera == 1) || (transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4 || transaccion.IntTipoDocumentoElectronico == 8) ? true : false, //(transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4) ? true : false,
-																																																											  //Permite ingresar la fecha del documento en el encabezado - por defecto siempre debe mostrar la fecha actual
-					fecha_doc = true,
-					//Permite ingresar la fecha de vencimiento del documento en el encabezado - por defecto siempre debe mostrar la fecha actual
-					fecha_vence = true,
-					//Permite ingresar los dias de plazo y al digitar un valor mayor a cero afecta el valor de la fecha_vence - por defecto debe ser 0
-					plazo_doc = true,
-					//Permite ingresar un porcentaje del descuento en el encabezado que afecta cada linea del detalle - por defecto es 0
-					descuento = (transaccion.IntDescuento == 1) ? true : false,
-					//Maneja Moneda en el documento
-					maneja_moneda = (transaccion.IntManMoneda == 1) ? true : false,
+                    //Si es una Nota habilita el campo para que ingrese la transaccion donde se hizo la Factura.
+                    codigo_transaccion_aux = (transaccion.IntRevCartera == 1) || (transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4 || transaccion.IntTipoDocumentoElectronico == 8) ? true : false, //(transaccion.IntTipoDocumentoElectronico > 1 && transaccion.IntTipoDocumentoElectronico < 4) ? true : false,
+                                                                                                                                                                                                                                              //Permite ingresar la fecha del documento en el encabezado - por defecto siempre debe mostrar la fecha actual
+                    fecha_doc = true,
+                    //Permite ingresar la fecha de vencimiento del documento en el encabezado - por defecto siempre debe mostrar la fecha actual
+                    fecha_vence = true,
+                    //Permite ingresar los dias de plazo y al digitar un valor mayor a cero afecta el valor de la fecha_vence - por defecto debe ser 0
+                    plazo_doc = true,
+                    //Permite ingresar un porcentaje del descuento en el encabezado que afecta cada linea del detalle - por defecto es 0
+                    descuento = (transaccion.IntDescuento == 1) ? true : false,
+                    // Parámetro 1
+                    parametro1 = (transaccion.IntParametro1 == 1) ? true : false,
+                    //Maneja Moneda en el documento
+                    maneja_moneda = (transaccion.IntManMoneda == 1) ? true : false,
 					//Permite ingresar en el encabezado el tipo de documento referencia que esta generando, no afecta la funcionalidad del documento - es para FE
 					concepto_adicional = (transaccion.IntConceptoDocAdicional == 1) ? true : false,
 					//Permite habilitar 4 Fechas en el encabezado se usan para FE - por defecto las 4 fechas deben mostrar la fecha actual
@@ -1772,7 +1774,8 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntCasos,
 							transaccion.IntDctoRef,
 							transaccion.IntManMoneda,
-							transaccion.IntPagos,
+                            transaccion.IntParametro1,
+                            transaccion.IntPagos,
 							transaccion.IntForPagoDIAN,
 							transaccion.IntConceptoDocAdicional,
 							transaccion.IntBodega,
