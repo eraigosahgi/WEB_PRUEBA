@@ -18,7 +18,7 @@ using System.Net.Http;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
-
+using System.Net.Http.Formatting;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -51,7 +51,7 @@ namespace HGIWebApi.ApiControllers
         #region Insertar
         [JwtAuthentication]
         [HttpPost]
-        public HttpResponseMessage Insertar(TblPresentacion Objeto)
+        public HttpResponseMessage Insertar(FormDataCollection form, string param_filtro)
         {
 
             try
@@ -63,20 +63,19 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_ProductosPresentacion _ctrl = new Ctrl_ProductosPresentacion(auth);
 
+                var values = form.Get("values");
+
+                var newRegistro = new TblPresentacion();
+
+                newRegistro.StrProducto = param_filtro;
+
+                JsonConvert.PopulateObject(values, newRegistro);
 
                 //Guardamos registro
-                TblPresentacion tabla = _ctrl.Insertar(Objeto);
+                _ctrl.Insertar(newRegistro);
 
-                //Generamos respuesta de la petición
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    Datos = Convertir(tabla)
-                };
                 //Respuesta correcta
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                return Request.CreateResponse(HttpStatusCode.OK);
             }
             catch (ExcepcionHgi e)
             {
@@ -90,6 +89,7 @@ namespace HGIWebApi.ApiControllers
             }
 
         }
+
         #endregion
 
         #region Actualizar
@@ -130,13 +130,55 @@ namespace HGIWebApi.ApiControllers
             }
 
         }
+
+
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage ActualizarNew(FormDataCollection form)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Guid key = Guid.Parse(form.Get("key"));
+                var values = form.Get("values");
+
+                Ctrl_ProductosPresentacion _ctrl = new Ctrl_ProductosPresentacion(auth);
+
+                var registro = _ctrl.Consultar(key);
+
+                if (registro == null)
+                {
+                    throw new ApplicationException("No se encontro registro" + key);
+                }
+
+                JsonConvert.PopulateObject(values, registro);
+
+                _ctrl.Actualizar(registro);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
         #endregion
 
         #region Eliminar
         [JwtAuthentication]
         [HttpDelete]
-        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
-        public HttpResponseMessage Eliminar(Guid codigo_ctrl)
+        public HttpResponseMessage Eliminar(FormDataCollection form)
         {
             try
             {
@@ -147,19 +189,11 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_ProductosPresentacion _ctrl = new Ctrl_ProductosPresentacion(auth);
 
-                TblPresentacion tabla = _ctrl.Consultar(codigo_ctrl);
+                var key = Guid.Parse(form.Get("key"));
 
-                tabla = _ctrl.Eliminar(tabla);
+                _ctrl.Eliminar(key);
 
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    Datos = Convertir(tabla)
-                };
-
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                return Request.CreateResponse(HttpStatusCode.OK);
             }
             catch (ExcepcionHgi e)
             {
@@ -168,6 +202,11 @@ namespace HGIWebApi.ApiControllers
             }
             catch (Exception e)
             {
+                if (e.InnerException.InnerException.Message.Contains("conflict"))
+                {
+                    return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se pudo eliminar el registro, es posible que ya este asociado a un producto");
+                }
+
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }

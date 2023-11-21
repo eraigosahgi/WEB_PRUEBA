@@ -9,6 +9,7 @@ using HGICtrlUtilidades;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
 using DevExtreme.AspNet.Data;
+using System.Data.SqlClient;
 
 namespace HGICtrlAdministrativo
 {
@@ -59,18 +60,10 @@ namespace HGICtrlAdministrativo
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                //objeto.StrUndCompra = "0";
-                //objeto.StrProveedor = "0";
-                //objeto.StrMoneda = "0";
-
                 objeto_retorno = this.Add(objeto);
             }
             catch (Exception e)
             {
-                string mensaje_adicional = string.Empty;
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.StrProducto);
-
                 throw new ApplicationException(e.Message, e.InnerException);
             }
 
@@ -90,29 +83,39 @@ namespace HGICtrlAdministrativo
 
             try
             {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
 
-                objeto_retorno = Consultar(objeto.IdSeguridad);
+                //Se crea lista de parametros	
+                List<SqlParameter> sql_parametros = new List<SqlParameter>()
+                {
+                    new SqlParameter("@IdSeguridad", objeto.IdSeguridad),
+                    new SqlParameter("@StrProducto", objeto.StrProducto),
+                    new SqlParameter("@StrUnidad", objeto.StrUnidad),
+                    new SqlParameter("@IntCantidad", objeto.IntCantidad),
+                    new SqlParameter("@IntPrecio1", objeto.IntPrecio1),
+                    new SqlParameter("@IntPrecio2", objeto.IntPrecio2),
+                    new SqlParameter("@IntPrecio3", objeto.IntPrecio3),
+                    new SqlParameter("@IntPrecio4", objeto.IntPrecio4),
+                    new SqlParameter("@IntPrecio5", objeto.IntPrecio5),
+                    new SqlParameter("@IntPrecio6", objeto.IntPrecio6),
+                    new SqlParameter("@IntPrecio7", objeto.IntPrecio7),
+                    new SqlParameter("@IntPrecio8", objeto.IntPrecio8)
+                };
 
-                if (objeto_retorno == null)
-                    throw new ApplicationException("Registro No encontrado.");
+                string sql_script = string.Format("UPDATE TblPresentacion set ")
+                + "StrProducto = @StrProducto, "
+                + "StrUnidad = @StrUnidad, "
+                + "IntCantidad = @IntCantidad, "
+                + "IntPrecio1 = @IntPrecio1, "
+                + "IntPrecio2 = @IntPrecio2, "
+                + "IntPrecio3 = @IntPrecio3, "
+                + "IntPrecio4 = @IntPrecio4, "
+                + "IntPrecio5 = @IntPrecio5, "
+                + "IntPrecio6 = @IntPrecio6, "
+                + "IntPrecio7 = @IntPrecio7, "
+                + "IntPrecio8 = @IntPrecio8 "
+                + "WHERE IdSeguridad = @IdSeguridad";
 
-                //QUITAR CAMPOS NO DESEADOS
-                objeto_retorno.StrProducto = objeto.StrProducto;
-                objeto_retorno.StrUnidad = objeto.StrUnidad;
-                objeto_retorno.IntCantidad = objeto.IntCantidad;
-                objeto_retorno.IntPrecio1 = objeto.IntPrecio1;
-                objeto_retorno.IntPrecio2 = objeto.IntPrecio2;
-                objeto_retorno.IntPrecio3 = objeto.IntPrecio3;
-                objeto_retorno.IntPrecio4 = objeto.IntPrecio4;
-                objeto_retorno.IntPrecio5 = objeto.IntPrecio5;
-                objeto_retorno.IntPrecio6 = objeto.IntPrecio6;
-                objeto_retorno.IntPrecio7 = objeto.IntPrecio7;
-                objeto_retorno.IntPrecio8 = objeto.IntPrecio8;
-                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
-
-                objeto_retorno = this.Edit(objeto_retorno);
+                var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
 
             }
             catch (Exception e)
@@ -128,19 +131,20 @@ namespace HGICtrlAdministrativo
         /// <summary>
         /// Elimina un registro en TblPresentacion
         /// </summary>
-        /// <param name="objeto">datos del objeto</param>
+        /// <param name="IdSeguridad">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
-        public TblPresentacion Eliminar(TblPresentacion objeto)
+        public TblPresentacion Eliminar(Guid IdSeguridad)
         {
             TblPresentacion objeto_retorno = null;
 
             try
             {
-                if (objeto == null)
+                objeto_retorno = Consultar(IdSeguridad);
+
+                if (objeto_retorno == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                this.Delete(objeto);
-                objeto_retorno = objeto;
+                this.Delete(objeto_retorno);
             }
             catch (Exception e)
             {

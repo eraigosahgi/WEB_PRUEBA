@@ -174,7 +174,7 @@ namespace HGICtrlAdministrativo.Productos
         /// <summary>
         /// Elimina un registro en TblLotes
         /// </summary>
-        /// <param name="objeto">datos del objeto</param>
+        /// <param name="IdSeguridad">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
         public TblLotes Eliminar(Guid IdSeguridad)
         {
