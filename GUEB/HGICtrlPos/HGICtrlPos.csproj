@@ -60,6 +60,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Archivos\Productos\Ctrl_Cajas.cs" />
+    <Compile Include="Archivos\Productos\Ctrl_POSParametro1.cs" />
+    <Compile Include="Archivos\Productos\Ctrl_POSParametro2.cs" />
     <Compile Include="Archivos\Productos\Ctrl_TransaccionesCaja.cs" />
     <Compile Include="Archivos\Productos\Ctrl_UsuariosCaja.cs" />
     <Compile Include="Archivos\Productos\Ctrl_VendedoresCaja.cs" />

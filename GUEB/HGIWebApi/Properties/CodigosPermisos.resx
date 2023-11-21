@@ -783,4 +783,22 @@
   <data name="PosDocParametro1" xml:space="preserve">
     <value>2640135</value>
   </data>
+  <data name="PosParametro1Pos" xml:space="preserve">
+    <value>26401196</value>
+  </data>
+  <data name="PosParametro2Pos" xml:space="preserve">
+    <value>26401197</value>
+  </data>
+  <data name="PosProdParametro1" xml:space="preserve">
+    <value>2640119</value>
+  </data>
+  <data name="PosProdParametro2" xml:space="preserve">
+    <value>26401194</value>
+  </data>
+  <data name="PosProdParametro3" xml:space="preserve">
+    <value>26401195</value>
+  </data>
+  <data name="ProdParametro1" xml:space="preserve">
+    <value>2310117</value>
+  </data>
 </root>

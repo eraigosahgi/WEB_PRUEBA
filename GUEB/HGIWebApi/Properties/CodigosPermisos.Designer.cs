@@ -1564,6 +1564,24 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a 26401196.
+        /// </summary>
+        internal static string PosParametro1Pos {
+            get {
+                return ResourceManager.GetString("PosParametro1Pos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 26401197.
+        /// </summary>
+        internal static string PosParametro2Pos {
+            get {
+                return ResourceManager.GetString("PosParametro2Pos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a 2640532.
         /// </summary>
         internal static string PosParametros {
@@ -1605,6 +1623,33 @@ namespace HGIWebApi.Properties {
         internal static string PosPermisosxUsuario {
             get {
                 return ResourceManager.GetString("PosPermisosxUsuario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2640119.
+        /// </summary>
+        internal static string PosProdParametro1 {
+            get {
+                return ResourceManager.GetString("PosProdParametro1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 26401194.
+        /// </summary>
+        internal static string PosProdParametro2 {
+            get {
+                return ResourceManager.GetString("PosProdParametro2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 26401195.
+        /// </summary>
+        internal static string PosProdParametro3 {
+            get {
+                return ResourceManager.GetString("PosProdParametro3", resourceCulture);
             }
         }
         
@@ -1749,6 +1794,15 @@ namespace HGIWebApi.Properties {
         internal static string PosZonas {
             get {
                 return ResourceManager.GetString("PosZonas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a 2310117.
+        /// </summary>
+        internal static string ProdParametro1 {
+            get {
+                return ResourceManager.GetString("ProdParametro1", resourceCulture);
             }
         }
         

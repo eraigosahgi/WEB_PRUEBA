@@ -12,16 +12,35 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 
-namespace HGIWebApi.ApiControllers.Administrativo.ProdParametro1
+namespace HGIWebApi.ApiControllers.Administrativo.Productos
 {
 	public class ProdParametro1ApiController : ApiController
 	{
 		//Se debe ubicar el permiso real
-		private string CodigoOpcion = CodigosPermisos.Productos;
+		private string CodigoOpcion = CodigosPermisos.ProdParametro1;
+
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosProdParametro1;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.ProdParametro1; //Permiso administrativo
+                    break;
+            }
+        }
 
 
-		#region Insertar
-		[JwtAuthentication]
+        #region Insertar
+        [JwtAuthentication]
 		[HttpPost]
 		[Route("api/ProdParametro1/Insertar")]
 		public HttpResponseMessage Insertar(TblProdParametro1 TblProdParametro1)
@@ -29,7 +48,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.ProdParametro1
 
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_ProdParametro1 _prodparametro1 = new Ctrl_ProdParametro1(auth);
 
@@ -74,8 +96,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.ProdParametro1
 		{
 			try
 			{
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
 				Ctrl_ProdParametro1 _prodparametro1 = new Ctrl_ProdParametro1(auth);
 
@@ -118,8 +142,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.ProdParametro1
 		{
 			try
 			{
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_ProdParametro1 _prodparametro1 = new Ctrl_ProdParametro1(auth);
 
@@ -164,7 +190,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.ProdParametro1
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_ProdParametro1 _prodparametro1 = new Ctrl_ProdParametro1(auth);
 
@@ -224,7 +253,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.ProdParametro1
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				Ctrl_ProdParametro1 _prodparametro1 = new Ctrl_ProdParametro1(auth);
 
@@ -266,7 +298,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.ProdParametro1
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
 
 				Ctrl_ProdParametro1 ctrl_prm1 = new Ctrl_ProdParametro1(auth);
 				List<TblProdParametro1> datos = ctrl_prm1.ConsultarPorProductos(lista_productos);

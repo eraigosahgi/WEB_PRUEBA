@@ -20,6 +20,25 @@ namespace HGIWebApi.ApiControllers
 
         private string CodigoOpcion = CodigosPermisos.ProdParametro3;
 
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosProdParametro3;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.ProdParametro3; //Permiso administrativo
+                    break;
+            }
+        }
+
         #region Consultar
         // GET: api/ProdParametro3Api
         [JwtAuthentication]
@@ -29,6 +48,9 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 HGICtrlGeneral.Terceros.Ctrl_ProdParametro3 _objeto = new HGICtrlGeneral.Terceros.Ctrl_ProdParametro3(auth);
@@ -88,6 +110,9 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 HGICtrlGeneral.Terceros.Ctrl_ProdParametro3 _objeto = new HGICtrlGeneral.Terceros.Ctrl_ProdParametro3(auth);
                 var resultado = _objeto.Obtener(loadOptions);
@@ -106,6 +131,9 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 HGICtrlGeneral.Terceros.Ctrl_ProdParametro3 _objeto = new HGICtrlGeneral.Terceros.Ctrl_ProdParametro3(auth);
                 var resultado = _objeto.Obtener(loadOptions);
@@ -127,6 +155,9 @@ namespace HGIWebApi.ApiControllers
 
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_ProdParametro3 _ProdParametro3 = new Ctrl_ProdParametro3(auth);
@@ -178,6 +209,9 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 Ctrl_ProdParametro3 _objeto = new Ctrl_ProdParametro3(auth);
@@ -224,6 +258,9 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 Ctrl_ProdParametro3 _objeto = new Ctrl_ProdParametro3(auth);

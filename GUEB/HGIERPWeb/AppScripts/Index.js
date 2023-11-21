@@ -777,6 +777,12 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "DocParametro1":
                 PageInfo = { templateUrl: "../Pages/General/Localizacion/DocParametro1Consulta.html", tituloPagina: "Parámetro 1", rutaPagina: "Parámetro 1" };
                 break;
+            case "PosParametro1":
+                PageInfo = { templateUrl: "../Pages/Pos/Archivos/Productos/POSParametro1Consulta.html", tituloPagina: "Maestro de Producto Parametro1", rutaPagina: "POS Parametro1" };
+                break;
+            case "PosParametro2":
+                PageInfo = { templateUrl: "../Pages/Pos/Archivos/Productos/POSParametro2Consulta.html", tituloPagina: "Maestro de Producto Parametro2", rutaPagina: "POS Parametro2" };
+                break;
 
                 // CRM
             case "VisorGerencial":

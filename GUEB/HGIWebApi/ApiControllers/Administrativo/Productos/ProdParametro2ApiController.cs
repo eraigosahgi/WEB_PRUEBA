@@ -20,6 +20,25 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
         private string CodigoOpcion = CodigosPermisos.ProdParametro2;
 
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosProdParametro2;//Permiso POS
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.ProdParametro2; //Permiso administrativo
+                    break;
+            }
+        }
+
         #region Consultar
         // GET: api/ProdParametro2Api
         [JwtAuthentication]
@@ -29,6 +48,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Productos.Ctrl_ProdParametro2 _objeto = new HGICtrlAdministrativo.Productos.Ctrl_ProdParametro2(auth);
@@ -88,6 +110,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 HGICtrlAdministrativo.Productos.Ctrl_ProdParametro2 _objeto = new HGICtrlAdministrativo.Productos.Ctrl_ProdParametro2(auth);
                 var resultado = _objeto.Obtener(loadOptions);
@@ -106,6 +131,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 HGICtrlAdministrativo.Productos.Ctrl_ProdParametro2 _objeto = new HGICtrlAdministrativo.Productos.Ctrl_ProdParametro2(auth);
                 var resultado = _objeto.Obtener(loadOptions);
@@ -127,6 +155,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_ProdParametro2 _ProdParametro2 = new Ctrl_ProdParametro2(auth);
@@ -178,6 +209,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
                 Ctrl_ProdParametro2 _objeto = new Ctrl_ProdParametro2(auth);
@@ -224,6 +258,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 Ctrl_ProdParametro2 _objeto = new Ctrl_ProdParametro2(auth);
