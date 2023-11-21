@@ -221,7 +221,7 @@ app.controller('GestionPOSParametro1Controller', function GestionPOSParametro1Co
             // Obtener valor campo
             Datos_POSParametro1_StrIdParametro = data.value;
 
-            // Validar campo vacío
+            // Validar campos
             if (Datos_POSParametro1_StrIdParametro == '' || Datos_POSParametro1_StrIdParametro == null || Datos_POSParametro1_StrIdParametro.length > 50) {
                 $('#txtPOSParametro1_StrIdParametro').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionPOSParametro1,

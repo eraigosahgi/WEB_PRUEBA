@@ -230,7 +230,7 @@ app.controller('GestionCargosController', function GestionCargosController($scop
             Datos_Cargos_StrIdCargo = data.value;
 
             // Validar campo vacío
-            if (Datos_Cargos_StrIdCargo == '' || Datos_Cargos_StrIdCargo == null) {
+            if (Datos_Cargos_StrIdCargo == '' || Datos_Cargos_StrIdCargo == null || Datos_Cargos_StrIdCargo.length > 50) {
                 $('#txtCargos_StrIdCargo').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionCargos,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
@@ -279,7 +279,7 @@ app.controller('GestionCargosController', function GestionCargosController($scop
             Datos_Cargos_StrNombre = data.value;
 
             // Validar campo vacío
-            if (Datos_Cargos_StrNombre == '' || Datos_Cargos_StrNombre == null) {
+            if (Datos_Cargos_StrNombre == '' || Datos_Cargos_StrNombre == null || Datos_Cargos_StrNombre.length > 50) {
                 $('#txtCargos_StrNombre').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionCargos,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO

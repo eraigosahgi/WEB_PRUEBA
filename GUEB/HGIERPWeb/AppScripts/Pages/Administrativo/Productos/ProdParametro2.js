@@ -219,7 +219,7 @@ app.controller('GestionProdParametro2Controller', function GestionProdParametro2
             Datos_ProdParametro2_StrIdPParametro = data.value;
 
             // Validar campo vacío
-            if (Datos_ProdParametro2_StrIdPParametro == '' || Datos_ProdParametro2_StrIdPParametro == null) {
+            if (Datos_ProdParametro2_StrIdPParametro == '' || Datos_ProdParametro2_StrIdPParametro == null || Datos_ProdParametro2_StrIdPParametro.length > 50) {
                 $("#txtProdParametro2_Id").dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionProdParametro2,
                     validationRules: [
@@ -266,7 +266,7 @@ app.controller('GestionProdParametro2Controller', function GestionProdParametro2
             Datos_ProdParametro2_StrDescripcion = data.value;
 
             // Validar campo vacío
-            if (!Datos_ProdParametro2_StrDescripcion) {
+            if (Datos_ProdParametro2_StrDescripcion == '' || Datos_ProdParametro2_StrDescripcion == null || Datos_ProdParametro2_StrDescripcion.length > 50) {
                 $("#txtProdParametro2_Descripcion").dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionProdParametro2,
                     validationRules: [

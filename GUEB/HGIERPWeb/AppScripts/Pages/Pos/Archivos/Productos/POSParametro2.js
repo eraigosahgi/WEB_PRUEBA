@@ -268,7 +268,7 @@ Datos_POSParametro2_StrDescripcion,
             // Obtener valor campo
             Datos_POSParametro2_StrDescripcion = data.value;
 
-            // Validar campo vacío
+            // Validar campos
             if (Datos_POSParametro2_StrDescripcion == '' || Datos_POSParametro2_StrDescripcion == null || Datos_POSParametro2_StrDescripcion.length > 50) {
                 $('#txtPOSParametro2_StrDescripcion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionPOSParametro2,
