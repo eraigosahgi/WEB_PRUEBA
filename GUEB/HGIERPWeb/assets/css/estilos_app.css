@@ -1,3 +1,13 @@
 ﻿.nav-tabs {
     margin-bottom: 14px;
 }
+.dx-datagrid-content .dx-datagrid-table .dx-row > td,
+.dx-datagrid-content .dx-datagrid-table .dx-row > tr > td {
+    vertical-align: middle !important;
+}
+.dx-datagrid-content .dx-datagrid-table .dx-row > td a {
+    margin-top: 4px;
+}
+.dx-datagrid .dx-datagrid-rowsview table tr.dx-row > td {
+    line-height: 0;
+}
