@@ -355,59 +355,52 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 				cellTemplate: function (container, options) {
 
 					//Agregar = options.data.Permiso.Ingresar;
+				    Editar = (Editar == true || Editar == "visible") ? "visible" : "hidden";
+				    Eliminar = (Eliminar == true || Eliminar == "visible") ? "visible" : "hidden";
 
-					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+				    $("<div>").append(
+						$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility: " + Editar + "' class='dx-link dx-link-edit dx-icon-edit'></a>").dxButton({
+						    hint: 'Editar',
+							onClick: function () {
+								TransaccionesIrAGestion();
+								$rootScope.editarTransaccion(options.data);
+							}
+						}).removeClass("dx-button dx-button-normal dx-widget")
+				    ).append(
+						$("<a title='Eliminar' style='display: inline-block; text-decoration: none; margin-right:10px; visibility: " + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>").dxButton({
+						    hint: 'Eliminar',
+							onClick: function () {
+								LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdTransaccion + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTransaccion, options.data.IntIdTransaccion);
+							}
+						}).removeClass("dx-button dx-button-normal dx-widget")
+					).append(
+						$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility: true;' title='Copiar' class='dx-link dx-link-delete dx-icon-columnchooser'></a>").dxButton({
+						    hint: 'Copiar',
+							onClick: function () {
 
-					$("<div>")
-						.append(
-							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-								elementAttr: { title: "Editar" },
-								onClick: function () {
-									TransaccionesIrAGestion();
-									$rootScope.editarTransaccion(options.data);
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-					.append(
-							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-								elementAttr: { title: "Eliminar" },
-								onClick: function () {
-									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdTransaccion + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTransaccion, options.data.IntIdTransaccion);
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-					.append(
-							$("<a text='Copiar' style='display: inline-block; text-decoration: none; margin-right:10px; visibility:true;' class='dx-link dx-link-delete dx-icon-columnchooser'></a>").dxButton({
-								elementAttr: { title: "Duplicar" },
-								onClick: function () {
-
-									swal.fire({
-										title: 'Nueva Transacción',
-										text: 'Por favor ingrese el código para el nuevo registro.',
-										input: 'text',
-										showCancelButton: true,
-										inputClass: 'form-control',
-										confirmButtonClass: 'btn btn-warning',
-										confirmButtonText: 'Aceptar',
-										cancelButtonClass: 'btn btn-light',
-										cancelButtonText: 'Cerrar',
-										inputValidator: function (value) {
-											return !value && 'El código es requerido.'
-										}
-									}).then(function (result) {
-										if (result.value) {
-											CopiarTransaccion(options.data, result.value);
-										} else {
-											swal.close
-										}
-									});
-								}
-							}).removeClass("dx-button dx-button-normal dx-widget")
-					)
-
-						.append($(""))
-						.appendTo(container);
+								swal.fire({
+									title: 'Nueva Transacción',
+									text: 'Por favor ingrese el código para el nuevo registro.',
+									input: 'text',
+									showCancelButton: true,
+									inputClass: 'form-control',
+									confirmButtonClass: 'btn btn-warning',
+									confirmButtonText: 'Aceptar',
+									cancelButtonClass: 'btn btn-light',
+									cancelButtonText: 'Cerrar',
+									inputValidator: function (value) {
+										return !value && 'El código es requerido.'
+									}
+								}).then(function (result) {
+									if (result.value) {
+										CopiarTransaccion(options.data, result.value);
+									} else {
+										swal.close
+									}
+								});
+							}
+						}).removeClass("dx-button dx-button-normal dx-widget")
+					).append($("")).appendTo(container);
 				}
 			},
 			{
