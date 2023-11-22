@@ -1399,7 +1399,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 producto.IntIvaMonofasico,
                 producto.IntActualizaPrecio,
                 producto.IntListaChequeo,
-                producto.IntDescuento
+                producto.IntDescuento,
+                producto.StrPParametro1,
+                producto.StrPParametro2,
+                producto.StrPParametro3,
+                producto.StrPParametro4,
+                producto.StrPParametro5,
+                producto.StrPParametro6,
+                producto.StrConceptoPago
 
             };
 

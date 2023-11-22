@@ -2317,16 +2317,23 @@ namespace HGICtrlAdministrativo.Productos
 					objeto_retorno.IntActualizaPrecio = objeto.IntActualizaPrecio;
 					objeto_retorno.IntListaChequeo = objeto.IntListaChequeo;
 					objeto_retorno.IntDescuento = objeto.IntDescuento;
+                    objeto_retorno.StrPParametro1 = objeto.StrPParametro1;
+                    objeto_retorno.StrPParametro2 = objeto.StrPParametro2;
+                    objeto_retorno.StrPParametro3 = objeto.StrPParametro3;
+                    objeto_retorno.StrPParametro4 = objeto.StrPParametro4;
+                    objeto_retorno.StrPParametro5 = objeto.StrPParametro5;
+                    objeto_retorno.StrPParametro6 = objeto.StrPParametro6;
+                    objeto_retorno.StrConceptoPago = objeto.StrConceptoPago;
 
-				}
+                }
 
-				#endregion
+                #endregion
 
 
 
-				#region Creacion Informacion Adicional
+                #region Creacion Informacion Adicional
 
-				if (objeto_retorno.StrUnidad != objeto.StrUnidad)
+                if (objeto_retorno.StrUnidad != objeto.StrUnidad)
 				{
 					if (objeto_retorno.TblPresentacion != null)
 					{

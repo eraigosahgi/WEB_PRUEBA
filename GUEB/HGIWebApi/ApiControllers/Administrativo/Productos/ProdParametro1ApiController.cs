@@ -1,4 +1,5 @@
-﻿using HGICtrlAdministrativo.Productos;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlAdministrativo.Productos;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -328,8 +329,27 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 			}
 		}
 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/ProdParametro1/ObtenerLista")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
-		#endregion
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_ProdParametro1 _objeto = new Ctrl_ProdParametro1(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+        #endregion
 
-	}
+    }
 }

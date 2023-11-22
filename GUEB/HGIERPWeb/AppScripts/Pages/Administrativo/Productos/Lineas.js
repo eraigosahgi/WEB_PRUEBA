@@ -250,7 +250,6 @@ app.controller('GestionLineasController', function GestionLineasController($scop
             Datos_Lineas_StrIdLinea = data.value;
         }
 		, onFocusOut: function (data) {
-		    console.log(Proceso);
 		    if (Proceso == "Nuevo") {
 		        MaestroExiste(AlmacenLineas, "StrIdLinea", "StrDescripcion", data.component._changedValue);
 		    }
