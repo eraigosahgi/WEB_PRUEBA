@@ -6,8 +6,7 @@ var Agregar = false;
 var Editar = false;
 var Eliminar = false;
 var CodigoDocParametro1Global;
-//MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_DocParametro1 = "1";
+var codpermiso_DocParametro1 = "2640135";
 
 DocParametro1_Storage = [];
 AlmacenDocParametro1 = new DevExpress.data.ArrayStore({
@@ -23,13 +22,14 @@ app.controller('ConsultaDocParametro1Controller', function ConsultaDocParametro1
 
         $("#gridDocParametro1").dxDataGrid({});
         DocParametro1_Storage = [];
-        AlmacenDocParametro1= new DevExpress.data.ArrayStore({
+        AlmacenDocParametro1 = new DevExpress.data.ArrayStore({
             key: "StrIdCodigo",
             data: DocParametro1_Storage,
             onPush: function (changes) {
                 $("#gridDocParametro1").dxDataGrid("instance").refresh();
             },
         });
+
         SrvDocParametro1.Obtener().then(function (response) {
             $rootScope.consultarDocParametro1(response);
         });
@@ -123,49 +123,71 @@ app.controller('ConsultaDocParametro1Controller', function ConsultaDocParametro1
 			        caption: "Gestión",
 			        width: 51,
 			        showInColumnChooser: false,
-					allowExporting: false,
+			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
 			            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-			            $("<div>")
-						    .append(
-							    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-							        elementAttr: { title: "Editar" },
-							        onClick: function () {
-							            DocParametro1IrAGestion();
-							            $rootScope.editarDocParametro1(options.data);
-							        }
-							    }).removeClass("dx-button dx-button-normal dx-widget")
-					    )
-					    .append(
-							    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							        elementAttr: { title: "Eliminar" },
-							        elementAttr: { title: "Eliminar" },
-							        onClick: function () {
-							            //Eliminar
-							            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdCodigo + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarDocParametro1, options.data.StrIdCodigo);
-							        }
-							    }).removeClass("dx-button dx-button-normal dx-widget")
-					    )
-						    .append($(""))
-						    .appendTo(container);
+			            $("<div>").append(
+							$("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+							    elementAttr: { title: "Editar" },
+							    onClick: function () {
+							        DocParametro1IrAGestion();
+							        $rootScope.editarDocParametro1(options.data);
+							    }
+							}).removeClass("dx-button dx-button-normal dx-widget")
+					    ).append(
+							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+							    elementAttr: { title: "Eliminar" },
+							    elementAttr: { title: "Eliminar" },
+							    onClick: function () {
+							        //Eliminar
+							        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdCodigo + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarDocParametro1, options.data.StrIdCodigo);
+							    }
+							}).removeClass("dx-button dx-button-normal dx-widget")
+					    ).append($("")).appendTo(container);
 			        }
 			    },
 				{
-caption:'StrIdCodigo',
-dataField:'StrIdCodigo'
-},
-{
-caption:'StrDescripcion',
-dataField:'StrDescripcion'
-},
-{
-caption:'StrTercero',
-dataField:'StrTercero'
-},
-
+				    caption: 'Código',
+				    dataField: 'StrIdCodigo',
+				    width: 100,
+				},
+                {
+                    caption: 'Descripción',
+                    dataField: 'StrDescripcion'
+                },
+                {
+                    caption: 'Tercero',
+                    dataField: 'StrTercero',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdTercero',
+                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Terceros/Obtener?valida_permiso=false',
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdTercero',
+                        displayExpr: 'StrNombre',
+                        searchExpr: ['StrIdTercero', 'StrNombre']
+                    },
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Tercero requerido(a)',
+                        },
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            min: 1,
+                            message: "Tercero permite máximo 50 caracteres."
+                        }
+                    ],
+                },
             ]
         });
     }
@@ -206,10 +228,8 @@ dataField:'StrTercero'
 app.controller('GestionDocParametro1Controller', function GestionDocParametro1Controller($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvDocParametro1) {
 
     var Datos_DocParametro1_StrIdCodigo,
-Datos_DocParametro1_StrDescripcion,
-Datos_DocParametro1_StrTercero,
-
-
+        Datos_DocParametro1_StrDescripcion,
+        Datos_DocParametro1_StrTercero,
 		Proceso = "Nuevo";
 
     var ValidarGestionDocParametro1 = "ValidarGestionDocParametro1";
@@ -219,168 +239,201 @@ Datos_DocParametro1_StrTercero,
 	});
 
     // Código
-	$('#txtDocParametro1_StrIdCodigo').dxTextBox({
-tabIndex: codpermiso_DocParametro1 + '0',
-accessKey:'DocParametro1_StrIdCodigo',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_DocParametro1_StrIdCodigo = data.value;
+    $('#txtDocParametro1_StrIdCodigo').dxTextBox({
+        tabIndex: codpermiso_DocParametro1 + '0',
+        accessKey: 'DocParametro1_StrIdCodigo',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_DocParametro1_StrIdCodigo = data.value;
 
-// Validar campo vacío
-if (Datos_DocParametro1_StrIdCodigo == '' || Datos_DocParametro1_StrIdCodigo == null){
-$('#txtDocParametro1_StrIdCodigo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionDocParametro1,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdCodigo requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenDocParametro1, 'StrIdCodigo', data.component._changedValue, 'DocParametro1');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionDocParametro1,
-validationRules: [
-{
-type: 'required',
-message: 'StrIdCodigo requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_DocParametro1_StrIdCodigo == '' || Datos_DocParametro1_StrIdCodigo == null || Datos_DocParametro1_StrIdCodigo.length > 50) {
+                $('#txtDocParametro1_StrIdCodigo').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionDocParametro1,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Código requerido(a)'
+                        },
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            min: 1,
+                            message: "Código permite máximo 50 caracteres."
+                        }
+                    ]
+                });
+            }
+        },
+        onFocusOut: function (data) {
+            if (Proceso == 'Nuevo') {
+                MaestroExiste_v2(AlmacenDocParametro1, 'StrIdCodigo', data.component._changedValue, 'DocParametro1');
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionDocParametro1,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'Código requerido(a)'
+            },
+            {
+                type: "stringLength",
+                max: 50,
+                min: 1,
+                message: "Código permite máximo 50 caracteres."
+            }
+        ]
+    });
 
-$('#txtDocParametro1_StrDescripcion').dxTextBox({
-tabIndex: codpermiso_DocParametro1 + '1',
-accessKey:'DocParametro1_StrDescripcion',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_DocParametro1_StrDescripcion = data.value;
+    // Descripción
+    $('#txtDocParametro1_StrDescripcion').dxTextBox({
+        tabIndex: codpermiso_DocParametro1 + '1',
+        accessKey: 'DocParametro1_StrDescripcion',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_DocParametro1_StrDescripcion = data.value;
 
-// Validar campo vacío
-if (Datos_DocParametro1_StrDescripcion == '' || Datos_DocParametro1_StrDescripcion == null){
-$('#txtDocParametro1_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionDocParametro1,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenDocParametro1, 'StrDescripcion', data.component._changedValue, 'DocParametro1');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionDocParametro1,
-validationRules: [
-{
-type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_DocParametro1_StrDescripcion == '' || Datos_DocParametro1_StrDescripcion == null || Datos_DocParametro1_StrDescripcion.length > 50) {
+                $('#txtDocParametro1_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionDocParametro1,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Descripción requerido(a)'
+                        },
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            min: 1,
+                            message: "Descripción permite máximo 50 caracteres."
+                        }
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionDocParametro1,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'Descripción requerido(a)'
+            },
+            {
+                type: "stringLength",
+                max: 50,
+                min: 1,
+                message: "Descripción permite máximo 50 caracteres."
+            }
+        ]
+    });
 
-$('#txtDocParametro1_StrTercero').dxTextBox({
-tabIndex: codpermiso_DocParametro1 + '2',
-accessKey:'DocParametro1_StrTercero',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_DocParametro1_StrTercero = data.value;
+    // Tercero
+    var listaDocParametro1_Tercero = CargarListaLookup("/api/Terceros/Obtener?valida_permiso=false", "txtDocParametro1_StrTercero", "Terceros", "StrIdTercero", "StrNombre", 26401352);
+    $('#txtDocParametro1_StrTercero').dxLookup({
+        tabIndex: codpermiso_DocParametro1 + '2',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        accessKey: 'EstacionesPos_StrEstablecimiento',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_DocParametro1_StrTercero = data.value;
 
-// Validar campo vacío
-if (Datos_DocParametro1_StrTercero == '' || Datos_DocParametro1_StrTercero == null){
-$('#txtDocParametro1_StrTercero').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionDocParametro1,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrTercero requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenDocParametro1, 'StrTercero', data.component._changedValue, 'DocParametro1');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionDocParametro1,
-validationRules: [
-{
-type: 'required',
-message: 'StrTercero requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_DocParametro1_StrTercero == '' || Datos_DocParametro1_StrTercero == null) {
+                $('#txtDocParametro1_StrTercero').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionDocParametro1,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Tercero requerido(a)'
+                        }
+                    ]
+                });
+            }
 
-
+            //Se obtiene el index actual
+            var index = $("#txtDocParametro1_StrTercero").dxLookup("instance").option().tabIndex;
+            envia_foco_al_siguiente_campo(Number(index));
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionDocParametro1,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'Tercero requerido(a)'
+            }
+        ]
+    });
 
     // Botón Guardar
     $("#BtnGuardarDocParametro1").dxButton({
-        tabIndex: codpermiso_DocParametro1+'3',
+        tabIndex: codpermiso_DocParametro1 + '3',
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionDocParametro1,
         onClick: function (e) {
-			// Validar campo vacío
-if (Datos_DocParametro1_StrIdCodigo == '' || Datos_DocParametro1_StrIdCodigo == null){
-$('#txtDocParametro1_StrIdCodigo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionDocParametro1,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdCodigo requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_DocParametro1_StrIdCodigo == '' || Datos_DocParametro1_StrIdCodigo == null || Datos_DocParametro1_StrIdCodigo.length > 50) {
+                $('#txtDocParametro1_StrIdCodigo').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionDocParametro1,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Código requerido(a)'
+                        },
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            min: 1,
+                            message: "Código permite máximo 50 caracteres."
+                        }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_DocParametro1_StrDescripcion == '' || Datos_DocParametro1_StrDescripcion == null){
-$('#txtDocParametro1_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionDocParametro1,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_DocParametro1_StrDescripcion == '' || Datos_DocParametro1_StrDescripcion == null || Datos_DocParametro1_StrDescripcion.length > 50) {
+                $('#txtDocParametro1_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionDocParametro1,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Descripción requerido(a)'
+                        },
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            min: 1,
+                            message: "Descripción permite máximo 50 caracteres."
+                        }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_DocParametro1_StrTercero == '' || Datos_DocParametro1_StrTercero == null){
-$('#txtDocParametro1_StrTercero').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionDocParametro1,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrTercero requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_DocParametro1_StrTercero == '' || Datos_DocParametro1_StrTercero == null || Datos_DocParametro1_StrTercero.length > 50) {
+                $('#txtDocParametro1_StrTercero').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionDocParametro1,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Tercero requerido(a)'
+                        },
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            min: 1,
+                            message: "Tercero permite máximo 50 caracteres."
+                        }
+                    ]
+                });
+            }
 
-
-			
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarDocParametro1();
@@ -392,21 +445,18 @@ message: 'StrTercero requerido(a)'
     function GuardarDocParametro1() {
         //Nuevo
         if (Proceso == "Nuevo") {
-
             var ObjDocParametro1 = ({
                 StrIdCodigo: Datos_DocParametro1_StrIdCodigo,
-StrDescripcion: Datos_DocParametro1_StrDescripcion,
-StrTercero: Datos_DocParametro1_StrTercero,
-
+                StrDescripcion: Datos_DocParametro1_StrDescripcion,
+                StrTercero: Datos_DocParametro1_StrTercero,
             });
 
             SrvDocParametro1.Guardar(ObjDocParametro1).then(function (data) {
                 data = data.Datos;
                 var NuevaDocParametro1 = [{
                     StrIdCodigo: data.StrIdCodigo,
-StrDescripcion: data.StrDescripcion,
-StrTercero: data.StrTercero,
-
+                    StrDescripcion: data.StrDescripcion,
+                    StrTercero: data.StrTercero,
                 }];
 
                 CodigoDocParametro1Global = data.StrIdCodigo;
@@ -417,30 +467,26 @@ StrTercero: data.StrTercero,
 
                 DocParametro1IrAConsulta();
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-            }
-			, function (response) {
+            },
+            function (response) {
                 $('#DocParametro1_StrIdCodigo').focus();
-            }
-			);
+            });
         }
 
         //Editar
         if (Proceso == "Editar") {
-
             var ObjDocParametro1 = ({
                 StrIdCodigo: Datos_DocParametro1_StrIdCodigo,
-StrDescripcion: Datos_DocParametro1_StrDescripcion,
-StrTercero: Datos_DocParametro1_StrTercero,
-
+                StrDescripcion: Datos_DocParametro1_StrDescripcion,
+                StrTercero: Datos_DocParametro1_StrTercero,
             });
 
             SrvDocParametro1.Editar(ObjDocParametro1, CodigoDocParametro1Global).then(function (data) {
                 data = data.Datos;
                 var DocParametro1Actualizada = {
                     StrIdCodigo: data.StrIdCodigo,
-StrDescripcion: data.StrDescripcion,
-StrTercero: data.StrTercero,
-
+                    StrDescripcion: data.StrDescripcion,
+                    StrTercero: data.StrTercero,
                 };
 
                 //Si solo cambio datos de la DocParametro1, entonces solo hacemos update
@@ -462,7 +508,6 @@ StrTercero: data.StrTercero,
                 $('#DocParametro1_StrIdCodigo').focus();
             });
         }
-
     }
 
     function FocoRegistro(registro) {
@@ -477,49 +522,47 @@ StrTercero: data.StrTercero,
         limpiarDocParametro1();
 
         Proceso = "Nuevo";
-		
-        $('input[accesskey="DocParametro1_StrIdCodigo"]').attr('id', 'DocParametro1_StrIdCodigo');
-		$('#DocParametro1_StrIdCodigo').focus();
 
+        $('input[accesskey="DocParametro1_StrIdCodigo"]').attr('id', 'DocParametro1_StrIdCodigo');
+        $('#DocParametro1_StrIdCodigo').focus();
     }
 
     //Editar
     $rootScope.editarDocParametro1 = function (data) {
         CodigoDocParametro1Global = data.StrIdCodigo;
-		//MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
-        Set_DocParametro1_StrIdCodigo(data.StrIdCodigo, true);
-Set_DocParametro1_StrDescripcion(data.StrDescripcion, true);
-Set_DocParametro1_StrTercero(data.StrTercero, true);
 
+        // Bloquear campos
+        Set_DocParametro1_StrIdCodigo(data.StrIdCodigo, true);
+        // Desbloquear campos
+        Set_DocParametro1_StrDescripcion(data.StrDescripcion, false);
+        Set_DocParametro1_StrTercero(data.StrTercero, false);
 
         Proceso = "Editar";
-      
-		//MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-		$('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-		$('#CONTROLADOR_CAMPO').focus();
 
+        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
+        $('input[accesskey="DocParametro1_StrDescripcion"]').attr('id', 'DocParametro1_StrDescripcion');
+        $('#DocParametro1_StrDescripcion').focus();
     }
 
     // Función para limpiar el formulario de DocParametro1
     limpiarDocParametro1 = function () {
-        //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
-		Set_DocParametro1_StrIdCodigo('', false);
-Set_DocParametro1_StrDescripcion('', false);
-Set_DocParametro1_StrTercero('', false);
-
+        // Desbloquear campos
+        Set_DocParametro1_StrIdCodigo('', false);
+        Set_DocParametro1_StrDescripcion('', false);
+        Set_DocParametro1_StrTercero('', false);
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
     }
 
     $("#BtnCancelarDocParametro1").dxButton({
-        tabIndex: codpermiso_DocParametro1+'4',
+        tabIndex: codpermiso_DocParametro1 + '4',
         icon: "close",
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-			DocParametro1IrAConsulta();
-		}
+            DocParametro1IrAConsulta();
+        }
     });
 
     document.addEventListener('keyup', function (evt) {
@@ -539,19 +582,17 @@ Set_DocParametro1_StrTercero('', false);
 });
 
 // Funciones para asignar valores a los campos
-function Set_DocParametro1_StrIdCodigo(StrIdCodigo_DocParametro1, deshabilitado){
-$('#txtDocParametro1_StrIdCodigo').dxTextBox({value: StrIdCodigo_DocParametro1, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_DocParametro1_StrIdCodigo(StrIdCodigo_DocParametro1, deshabilitado) {
+    $('#txtDocParametro1_StrIdCodigo').dxTextBox({ value: StrIdCodigo_DocParametro1, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_DocParametro1_StrDescripcion(StrDescripcion_DocParametro1, deshabilitado){
-$('#txtDocParametro1_StrDescripcion').dxTextBox({value: StrDescripcion_DocParametro1, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_DocParametro1_StrDescripcion(StrDescripcion_DocParametro1, deshabilitado) {
+    $('#txtDocParametro1_StrDescripcion').dxTextBox({ value: StrDescripcion_DocParametro1, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_DocParametro1_StrTercero(StrTercero_DocParametro1, deshabilitado){
-$('#txtDocParametro1_StrTercero').dxTextBox({value: StrTercero_DocParametro1, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_DocParametro1_StrTercero(StrTercero_DocParametro1, deshabilitado) {
+    $('#txtDocParametro1_StrTercero').dxLookup({ value: StrTercero_DocParametro1, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
-
-
 
 // Mostrar lista de DocParametro1
 function DocParametro1IrAConsulta() {
