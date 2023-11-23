@@ -261,5 +261,41 @@ namespace HGIDataMigraciones
 
 			return sql;
 		}
+
+
+		public static string GetScript_20234104()
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2023.4 Rev4 ****************************************/
+
+				/********** CASO 717717 Nuevo Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntNoPermite0' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD IntNoPermite0 smallint NOT NULL default(0);
+				END
+
+
+				/********** CASO 727568 - Nuevo Permiso ERP **********/
+				IF  not exists 
+				(SELECT * FROM TblOpciones where IdOpcion = '102117')
+				BEGIN
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+
+					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
+					VALUES (1,	'102117', 'Detalle Produccion', 'DetalleProduccion', 3, 'DetalleProduccion', '10211', 1, 0,	1, 0, NULL,	NULL, 0, NEWID())
+
+					/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
+				END"
+				+ ProcesosGenerales.PermisoPerfilAdmin(1, "102117") + ProcesosGenerales.PermisosXPerfil(1, "102117") + ProcesosGenerales.PermisosXUsuario(1, "102117");
+
+			return sql;
+		}
+
+
 	}
 }

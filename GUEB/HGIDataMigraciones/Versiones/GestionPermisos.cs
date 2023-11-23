@@ -173,6 +173,7 @@ namespace HGIDataMigraciones
 				script += ConstruirInsert(1, "102114", "DIAN", "BtnDIAN", "DIAN", -1, "Envia Documento A la DIAN", "10211", 1, 0);
 				script += ConstruirInsert(1, "102115", "Imprimir Lote", "CmdImprimirLote", "Imprimir Lote", 2, "Imprime un rango de documentos", "10211", 1, 0);
 				script += ConstruirInsert(1, "102116", "Gestion", "CmdGestion", "Gestion", 2, "Permite gestionar pedidos", "10211", 1, 0);
+				script += ConstruirInsert(1, "102117", "DetalleProduccion", "DetalleProduccion", "Detalle Produccion", 3, "Permiso Detalle para produccion", "10211", 1, 0);
 				script += ConstruirInsert(1, "10212", "Pagos", "MPagos", "Ppal", 1, "Pago de Documentos", "1021", 1, 1);
 				script += ConstruirInsert(1, "10213", "Causaciones", "MCausaciones", "Ppal", 1, "Causaciones", "1021", 1, 1);
 				script += ConstruirInsert(1, "10214", "Consula de Productos", "MconsultaProducto", "Ppal", 3, "Consulta de productos", "1021", 1, 1);
