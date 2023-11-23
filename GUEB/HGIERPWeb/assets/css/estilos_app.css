@@ -10,4 +10,5 @@
 }
 .dx-datagrid .dx-datagrid-rowsview table tr.dx-row > td {
     line-height: 0;
+    height: 25px;
 }
