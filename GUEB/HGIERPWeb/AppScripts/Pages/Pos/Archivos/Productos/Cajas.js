@@ -438,7 +438,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                 caption: 'Caja',
                 dataField: 'StrIdCaja',
                 dataType: 'string',
-                allow
+                allowEditing: 'false',
                 setCellValue(rowData, value) {
                     rowData.StrIdCaja = value;
                 }
