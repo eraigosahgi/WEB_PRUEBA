@@ -36,7 +36,7 @@ var Datos_Producto_StrIdProducto,
     Datos_Producto_StrConceptoPago,
     ver_control_lote,
     ver_control_talla,
-    ver_contro_color,
+    ver_control_color,
 
 	Proceso = "Nuevo";
 Datos_Producto_IntImpConsumo = 0;

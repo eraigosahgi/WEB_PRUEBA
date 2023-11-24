@@ -927,12 +927,14 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
             $('#Cajas_StrIdCaja').focus();
         }, 300);
 
-        $("#tabs_Cajas_Usuarios").hide();
-        $("#tabs_Cajas_Usuarios").removeClass("active");
 
+        $("#contenedor_tabs_cajas").hide();
+        
         $("#tabs_Cajas_Vendedores").hide();
         $("#tabs_Cajas_Vendedores").removeClass("active");
 
+        $("#tabs_Cajas_Usuarios").hide();
+        $("#tabs_Cajas_Usuarios").removeClass("active");
     }
 
     //Editar
@@ -970,6 +972,8 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         }, 300);
 
         consultarUsuariosCajas(data.StrIdCaja);
+
+        $("#contenedor_tabs_cajas").show();
 
         $("#tabs_Cajas_Usuarios").click();
         $("#tabs_Cajas_Usuarios").show();
