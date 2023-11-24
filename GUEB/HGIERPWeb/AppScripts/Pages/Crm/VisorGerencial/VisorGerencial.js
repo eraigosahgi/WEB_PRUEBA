@@ -12,7 +12,6 @@ var reporte_guardar_cambios = false;
 var reporte_cambios_pendientes = false;
 app.controller('VisorGerencialController', function VisorGerencialController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
-
     //************************************************
 
     $("#ckkcontraerresultadosreportes").dxCheckBox({
@@ -37,16 +36,199 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
     function LimpiarConsultaReportes() {
 
-        $('#dataGridReporte').dxPivotGrid({
+
+
+        // sessionStorage.setItem('dx-widget-gallery-pivotgrid-storing', '');
+
+
+        const gridDatos = $('#dataGridReporte').dxPivotGrid({
+            stateStoring: {
+                enabled: true,
+                type: "custom",
+                customLoad: function () {
+
+                    try {
+
+                        if (sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing') == "" || sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing') == undefined) {
+                            console.log("Reinicio las plantillas");
+                            return '{"fields":[],"columnExpandedPaths":[],"rowExpandedPaths":[]}';
+                        } else {
+                            console.log("Busco de la sesion");
+                            return JSON.parse(sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing'));
+                        }
+
+                    } catch (e) {
+
+                    }
+                    //console.log('Ingreso en customload ');
+                    //try {
+                    //    if ($('#Reportes_Lista_Plantillas').dxSelectBox('instance').option().value != "" && $('#Reportes_Lista_Plantillas').dxSelectBox('instance').option().value != undefined) {
+                    //        if (filtros_columnas != '') {
+                    //            return JSON.parse(filtros_columnas);
+                    //        }
+                    //    }
+                    //} catch (e) {
+                    //    console.log('Error en customload: ', filtros_columnas);
+                    //}
+                },
+                customSave: function (state) {
+                    sessionStorage.setItem('dx-widget-gallery-pivotgrid-storing', JSON.stringify(state));
+
+
+
+                    //console.log('Ingreso en customSave ');
+                    //if ($('#Reportes_Lista_Plantillas').dxSelectBox('instance').option().value != "" && $('#Reportes_Lista_Plantillas').dxSelectBox('instance').option().value != undefined) {
+                    //    try {
+                    //        if (reporte_guardar_cambios) {
+                    //            sendStorageRequest(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros, "text", "PUT", state);
+                    //            sessionStorage.setItem('txt_hgi_Plantilla_Filtros', JSON.stringify(state));
+                    //            if (filtros_columnas == null || filtros_columnas == '') {
+                    //                ActivarAutoguardado();
+                    //            }
+                    //        } else {
+                    //            console.log("No debe permitir guardar");
+                    //            reporte_cambios_pendientes = true;
+                    //        }
+                    //    } catch (e) {
+
+                    //    }
+                    //}
+                }
+            },
+            fieldPanel: {
+                visible: true,
+                showFilterFields: true,
+            },
+            fieldChooser: {
+                allowSearch: true,
+            },
+            allowFiltering: true,
+            allowSorting: true,
+            allowColumnResizing: true,
+            columnAutoWidth: true,
+            allowSortingBySummary: true,
+            allowFiltering: true,
+            showBorders: true,
+            showColumnGrandTotals: true,
+            showRowGrandTotals: true,
+            showRowTotals: true,
+            showColumnTotals: true,
+            filterRow: {
+                visible: true,
+                applyFilter: 'auto'
+            },
             dataSource: {
                 store: null
-            }
-        });
+            },
+            filterRow: {
+                visible: true,
+                applyFilter: 'auto'
+            },
+            grouping: {
+                autoExpandAll: !$('#ckkcontraerresultadosreportes').dxCheckBox('instance').option('value')
+            },
+            //onInitialized(e) {
+            //    e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+            //},
+            //stateStoring: {
+            //    enabled: true,
+            //    type: 'localStorage',
+            //    storageKey: 'dx-widget-gallery-pivotgrid-storing',
+            //},
+
+            groupPanel: {
+                allowColumnDragging: true,
+                visible: true
+            },
+            columnResizingMode: "widget",
+            columnAutoWidth: true,
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true, hoverStateEnabled: true
+                         , headerFilter: {
+                             visible: true
+                         }
+             , allowColumnResizing: true
+             , allowColumnReordering: true,
+            scrolling: {
+                ///columnRenderingMode: "virtual",
+                //mode: "infinite",
+                //preloadEnabled: true,
+                //renderAsync: undefined,
+                //rowRenderingMode: "virtual",
+                scrollByContent: true,
+                scrollByThumb: true,
+                showScrollbar: "always",
+                useNative: "auto"
+            },
+            columnChooser: {
+                enabled: true,
+                mode: "select",
+                title: "Selector de Columnas"
+            },
+            "export": {
+                enabled: true,
+                fileName: "Reporte",
+                id: "BtnExportar",
+                allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+            },
+            searchPanel: {
+                visible: true,
+            },
+            //paging: {
+            //    pageSize: 20,
+            //},
+            //pager: {
+            //    showPageSizeSelector: true,
+            //    allowedPageSizes: [100, 200, 1000],
+            //    showInfo: true
+            //},
+
+            onToolbarPreparing: function (e) {
+                e.toolbarOptions.items.unshift(
+                {
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: 'exportpdf',
+                        text: 'Exportar a PDF',
+                        visible: true,
+                        onClick() {
+                            const doc = new jsPDF();
+                            DevExpress.pdfExporter.exportDataGrid({
+                                jsPDFDocument: doc,
+                                component: gridDatos,
+                            }).then(() => {
+                                doc.save('Customers.pdf');
+                            });
+                        },
+                    }
+                },
+                {
+                    location: "after",
+                    widget: "dxCheckBox",
+                    options: {
+                        ///icon: 'exportpdf',
+                        text: 'Contraer resultados agrupados',
+                        visible: true,
+                        value: true,
+                        onValueChanged: function (data) {
+                            $("#ckkcontraerresultadosreportes").dxCheckBox({ value: data.value });
+                        },
+                    }
+                })
+            },
+
+        }).dxPivotGrid('instance');
         //try {
         //	$('#filterBuilder').dxFilterBuilder('instance').option('value', null);
         //} catch (e) {
 
         //}
+
+        $('#panel_char_visor').hide();
+
     }
 
 
@@ -153,6 +335,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             else {
 
 
+
                 var filstros = "";
 
                 try {
@@ -163,27 +346,30 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
 
                 var plantilla_usuario =
-							  {
-							      StrIdReporte: txt_hgi_Reporte_Documentos,
-							      StrPlantilla: $('#SlbListaPlantillas').val(),
-							      StrPlantillaFiltros: filstros,
-							      StrPlantillaCampos: ''
-							  };
+                              {
+                                  StrIdReporte: txt_hgi_Reporte_Documentos,
+                                  StrPlantilla: $('#SlbListaPlantillas').val(),
+                                  StrPlantillaFiltros: filstros,
+                                  StrPlantillaCampos: ''
+                              };
 
 
                 SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
-                    $('#wait2').show();
+
+                    sendStorageRequest(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing'));
+
+                    //$('#wait2').show();
                     CargarPlantillasReporte();
 
                     $('#Reportes_Lista_Plantillas').dxSelectBox({ value: $('#SlbListaPlantillas').val() });
 
                     reporte_guardar_cambios = true;
-                    //Se envia el cambio de paging para hacer que el grid detecte un cambio y sepa que tiene que ir a actualizar las columnas
-                    $('#dataGridReporte').dxPivotGrid({ paging: { pageSize: Math.floor(Math.random() * 3000) } });
 
-                    if (!reporte_cambios_pendientes) {
-                        $('#wait2').hide();
-                    }
+                    //if (!reporte_cambios_pendientes) {
+                    //    //$('#wait2').hide();
+                    //}
+
+
                 });
             }
         }
@@ -268,8 +454,8 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                 txt_hgi_Fecha_Desde_Reporte_Documentos = new Date(data.value).toDateString();
             }
         }
-		, onKeyDown: function (data) {
-		}
+        , onKeyDown: function (data) {
+        }
     });
     $("#Reportes_FechaHasta").dxDateBox({
         type: "date",
@@ -283,8 +469,8 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                 txt_hgi_Fecha_Hasta_Reporte_Documentos = new Date(data.value).toDateString();
             }
         }
-		, onKeyDown: function (data) {
-		}
+        , onKeyDown: function (data) {
+        }
     });
 
     function Evento_Reportes_Lista_Reportes() {
@@ -298,9 +484,9 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             $.ajax({
                 url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarFiltros?reporte=' + txt_hgi_Reporte_Documentos, type: 'GET',
                 headers:
-				{
-				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-				},
+                {
+                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                },
                 success: function (datos) {
 
                     try {
@@ -328,7 +514,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                         groupOperations: ['and'],
                     });
 
-                    ReporteGenerarReporte();
+                    //ReporteGenerarReporte();
 
                 }, error: function (error) {
                     LoadSwalBasic("error", "Error en el proceso de consulta", error);
@@ -341,21 +527,18 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             $.ajax({
                 url: sessionStorage.getItem("RutaServicios") + '/api/ReportesCampos/ObtenerCamposdelReporte?reporte=' + txt_hgi_Reporte_Documentos, type: 'GET',
                 headers:
-				{
-				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-				},
+                {
+                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                },
                 success: function (datos) {
                     try {
                         //Se agregan los campos a la lista para seleccionar el campo por el que desean sumar en la agrupacion					
 
-
                         $('#dataGridReporte').dxPivotGrid({
                             dataSource: {
                                 fields: datos.Lista_Columna,
-                                //summary: datos.summary
                             }
                         });
-
 
                     } catch (e) {
 
@@ -373,11 +556,6 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
     function CargarPlantillasReporte() {
         SrvPlantillasReportes.ObtenerPlantillaReportes(txt_hgi_Reporte_Documentos).then(function (result) {
-            //$("#BtnGuardarPlantillaReporte").dxButton({ disabled: !Editar});
-            //$("#BtnEliminarPlantillaReporte").dxButton({ disabled: !Eliminar});
-            //$("#BtnCopiarPlantillaReporte").dxButton({ disabled: !Editar });
-
-            //$('#Reportes_Lista_Plantillas').dxSelectBox({ value: '' });
 
             $('#Reportes_Lista_Plantillas').dxSelectBox({
                 placeholder: "Seleccione una Plantilla",
@@ -400,26 +578,190 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                     txt_hgi_Plantilla_Filtros = $('#SlbListaPlantillas').val();
                 },
                 onValueChanged: function (data) {
+
                     if (data.value != undefined && data.value != "") {
+
                         var datos_item = data.component.option('selectedItem');
                         try {
                             txt_hgi_Plantilla_Filtros = datos_item.Plantilla;
+                            //LimpiarConsultaReportes();
+                            //ReporteGenerarReporte();
+
+
+                            ActivarAutoguardado();
+
                         } catch (e) {
 
                         }
                         $("#txtReporteTitulo").dxTextBox({ value: txt_hgi_Plantilla_Filtros });
 
-                        CargarPlantillaReportes(datos_item);
+                        if (datos_item != null) {
+                            CargarPlantillaReportes(datos_item);
+                        }
+
                     } else
                         txt_hgi_Plantilla_Filtros = data.component.option('selectedItem');
                 }
             });
+
+            ActivarAutoguardado();
         });
     }
 
-    function CargarPlantillaReportes(datos_item) {
+    function ActivarAutoguardado() {
+        if (txt_hgi_Plantilla_Filtros != undefined) {
+            SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros).then(function (filtros_columnas) {
+                $('#wait').hide();
 
-        //$('#dataGridReporte').dxPivotGrid({ dataSource: '', stateStoring: { enabled: false } });
+                sessionStorage.setItem('dx-widget-gallery-pivotgrid-storing', filtros_columnas);
+
+                const gridDatos = $('#dataGridReporte').dxPivotGrid({
+                    stateStoring: {
+                        enabled: true,
+                        type: "custom",
+                        customLoad: function () {
+                            try {
+
+                                if (sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing') == "" || sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing') == undefined) {
+                                    console.log("Reinicio las plantillas");
+                                    return '{"fields":[],"columnExpandedPaths":[],"rowExpandedPaths":[]}';
+                                } else {
+                                    console.log("Busco de la sesion");
+                                    return JSON.parse(sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing'));
+                                }
+
+                            } catch (e) {
+
+                            }
+                        },
+                        customSave: function (state) {
+                            sessionStorage.setItem('dx-widget-gallery-pivotgrid-storing', JSON.stringify(state));
+                        }
+                    },
+                    fieldPanel: {
+                        visible: true,
+                        showFilterFields: true,
+                    },
+                    fieldChooser: {
+                        allowSearch: true,
+                    },
+                    allowFiltering: true,
+                    allowSorting: true,
+                    allowColumnResizing: true,
+                    columnAutoWidth: true,
+                    allowSortingBySummary: true,
+                    allowFiltering: true,
+                    showBorders: true,
+                    showColumnGrandTotals: true,
+                    showRowGrandTotals: true,
+                    showRowTotals: true,
+                    showColumnTotals: true,
+                    filterRow: {
+                        visible: true,
+                        applyFilter: 'auto'
+                    },
+                    dataSource: {
+                        store: null
+                    },
+                    filterRow: {
+                        visible: true,
+                        applyFilter: 'auto'
+                    },
+                    grouping: {
+                        autoExpandAll: !$('#ckkcontraerresultadosreportes').dxCheckBox('instance').option('value')
+                    },
+                    //onInitialized(e) {
+                    //    e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+                    //},
+                    //stateStoring: {
+                    //    enabled: true,
+                    //    type: 'localStorage',
+                    //    storageKey: 'dx-widget-gallery-pivotgrid-storing',
+                    //},
+
+                    groupPanel: {
+                        allowColumnDragging: true,
+                        visible: true
+                    },
+                    columnResizingMode: "widget",
+                    columnAutoWidth: true,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    showColumnLines: true,
+                    showBorders: true, hoverStateEnabled: true
+                        , headerFilter: {
+                            visible: true
+                        }
+            , allowColumnResizing: true
+            , allowColumnReordering: true,
+                    scrolling: {
+                        ///columnRenderingMode: "virtual",
+                        //mode: "infinite",
+                        //preloadEnabled: true,
+                        //renderAsync: undefined,
+                        //rowRenderingMode: "virtual",
+                        scrollByContent: true,
+                        scrollByThumb: true,
+                        showScrollbar: "always",
+                        useNative: "auto"
+                    },
+                    columnChooser: {
+                        enabled: true,
+                        mode: "select",
+                        title: "Selector de Columnas"
+                    },
+                    "export": {
+                        enabled: true,
+                        fileName: "Reporte",
+                        id: "BtnExportar",
+                        allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+                    },
+                    searchPanel: {
+                        visible: true,
+                    },
+                    onToolbarPreparing: function (e) {
+                        e.toolbarOptions.items.unshift(
+                        {
+                            location: "after",
+                            widget: "dxButton",
+                            options: {
+                                icon: 'exportpdf',
+                                text: 'Exportar a PDF',
+                                visible: true,
+                                onClick() {
+                                    const doc = new jsPDF();
+                                    DevExpress.pdfExporter.exportDataGrid({
+                                        jsPDFDocument: doc,
+                                        component: gridDatos,
+                                    }).then(() => {
+                                        doc.save('Customers.pdf');
+                                    });
+                                },
+                            }
+                        },
+                        {
+                            location: "after",
+                            widget: "dxCheckBox",
+                            options: {
+                                ///icon: 'exportpdf',
+                                text: 'Contraer resultados agrupados',
+                                visible: true,
+                                value: true,
+                                onValueChanged: function (data) {
+                                    $("#ckkcontraerresultadosreportes").dxCheckBox({ value: data.value });
+                                },
+                            }
+                        })
+                    },
+
+                }).dxPivotGrid('instance');
+
+
+            });
+        }
+    }
+
+    function CargarPlantillaReportes(datos_item) {
 
         try {
             var datos = JSON.parse(datos_item.StrPlantillaFiltros);
@@ -430,11 +772,9 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
         $('#filterBuilder').dxFilterBuilder('instance').option('value', datos);
 
-        $('#dataGridReporte').dxPivotGrid({
-            dataSource: {
-                store: null
-            }
-        });
+
+
+        LimpiarConsultaReportes();
 
 
     }
@@ -463,23 +803,16 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             $.ajax({
                 url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/Consultar?parametros=' + parametros + '&tipo_fecha=' + txt_hgi_Tipo_Fecha_Reporte_Documentos + '&fecha_desde=' + txt_hgi_Fecha_Desde_Reporte_Documentos + '&fecha_hasta=' + txt_hgi_Fecha_Hasta_Reporte_Documentos + "&reporte=" + txt_hgi_Reporte_Documentos, type: 'GET',
                 headers:
-				{
-				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-				},
+                {
+                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                },
                 success: function (datos) {
 
                     LimpiarConsultaReportes();
 
-                    if (txt_hgi_Plantilla_Filtros != "" && txt_hgi_Plantilla_Filtros != undefined) {
-                        SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros).then(function (filtros_columnas) {
-                            $('#wait').hide();
-                            consultadatos(datos, filtros_columnas);
-                        });
-                    } else {
-                        $('#wait').hide();
-                        consultadatos(datos, '');
-                    }
 
+                    consultadatos(datos);
+                    $('#wait').hide();
                 }, error: function (error) {
                     $('#wait').hide();
                     LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-btn-danger', 'Aceptar');
@@ -492,7 +825,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
     }
 
 
-    function consultadatos(datos, filtros_columnas) {
+    function consultadatos(datos) {
 
         const pivotGridChart = $('#pivotgrid-chart').dxChart({
             commonSeriesSettings: {
@@ -515,149 +848,68 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             },
         }).dxChart('instance');
 
-        
+
         gridDatos = $('#dataGridReporte').dxPivotGrid({
-            allowColumnResizing: true,
-            columnAutoWidth: true,
-            allowSortingBySummary: true,
-            allowFiltering: true,
-            showBorders: true,
-            showColumnGrandTotals: false,
-            showRowGrandTotals: false,
-            showRowTotals: false,
-            showColumnTotals: true,
             dataSource: {
                 store: datos
-                //summary: datos.summary
             },
-            filterRow: {
-                visible: true,
-                applyFilter: 'auto'
-            },
-            grouping: {
-                autoExpandAll: !$('#ckkcontraerresultadosreportes').dxCheckBox('instance').option('value')
-            },
-            onInitialized(e) {
-                e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
-            },
-            stateStoring: {
-                enabled: true,
-                type: "custom",
-                customLoad: function () {
-                    try {
-                        if (txt_hgi_Plantilla_Filtros != "" && txt_hgi_Plantilla_Filtros != undefined) {
-                            return JSON.parse(filtros_columnas);
-                        }
-                    } catch (e) {
-
-                    }
-                },
-                customSave: function (state) {
-                    if (txt_hgi_Plantilla_Filtros != "" && txt_hgi_Plantilla_Filtros != undefined) {
-                        try {
-                            if (reporte_guardar_cambios) {
-                                sendStorageRequest(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros, "text", "PUT", state);
-                            } else {
-                                console.log("No debe permitir guardar");
-                                reporte_cambios_pendientes = true;
-                            }
-                        } catch (e) {
-
-                        }
-                    }
-                }
-            },
-            groupPanel: {
-                allowColumnDragging: true,
-                visible: true
-            },
-            columnResizingMode: "widget",
-            columnAutoWidth: true,
-            rowAlternationEnabled: true,
-            showRowLines: true,
-            showColumnLines: true,
-            showBorders: true, hoverStateEnabled: true
-								, headerFilter: {
-								    visible: true
-								}
-								, allowColumnResizing: true
-								, allowColumnReordering: true,
-            scrolling: {
-                ///columnRenderingMode: "virtual",
-                //mode: "infinite",
-                //preloadEnabled: true,
-                //renderAsync: undefined,
-                //rowRenderingMode: "virtual",
-                scrollByContent: true,
-                scrollByThumb: true,
-                showScrollbar: "always",
-                useNative: "auto"
-            },
-            columnChooser: {
-                enabled: true,
-                mode: "select",
-                title: "Selector de Columnas"
-            },
-            "export": {
-                enabled: true,
-                fileName: "Reporte",
-                id: "BtnExportar",
-                allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-            },
-            searchPanel: {
-                visible: true,
-            },
-            //paging: {
-            //    pageSize: 20,
-            //},
-            //pager: {
-            //    showPageSizeSelector: true,
-            //    allowedPageSizes: [100, 200, 1000],
-            //    showInfo: true
-            //},
-
-            onToolbarPreparing: function (e) {
-                e.toolbarOptions.items.unshift(
-				{
-				    location: "after",
-				    widget: "dxButton",
-				    options: {
-				        icon: 'exportpdf',
-				        //text: 'Exportar a PDF',
-				        visible: false,
-				        onClick() {
-				            const doc = new jsPDF();
-				            DevExpress.pdfExporter.exportDataGrid({
-				                jsPDFDocument: doc,
-				                component: gridDatos,
-				            }).then(() => {
-				                doc.save('Customers.pdf');
-				            });
-				        },
-				    }
-				},
-                {
-                    location: "after",
-                    widget: "dxCheckBox",
-                    options: {
-                        ///icon: 'exportpdf',
-                        text: 'Contraer resultados agrupados',
-                        visible: true,
-                        value: true,
-                        onValueChanged: function (data) {
-                            $("#ckkcontraerresultadosreportes").dxCheckBox({ value: data.value });
-                        },
-                    }
-                })
-            },
-
-            //*************************************
         }).dxPivotGrid('instance');
 
         gridDatos.bindChart(pivotGridChart, {
             dataFieldsDisplayMode: 'splitPanes',
-            alternateDataFields: false,
+            alternateDataFields: true,
         });
+
+        $('#panel_char_visor').show();
+        var d = $('#pivotgrid-chart').dxChart('instance').refresh();
+    }
+
+
+
+
+    function contextMenuPreparing(e) {
+        const dataSource = e.component.getDataSource();
+        const sourceField = e.field;
+        if (sourceField) {
+            if (!sourceField.groupName || sourceField.groupIndex === 0) {
+                e.items.push({
+                    text: 'Ocultar',
+                    onItemClick() {
+                        let fieldIndex;
+                        if (sourceField.groupName) {
+                            fieldIndex = dataSource
+                              .getAreaFields(sourceField.area, true)[sourceField.areaIndex]
+                              .index;
+                        } else {
+                            fieldIndex = sourceField.index;
+                        }
+                        dataSource.field(fieldIndex, {
+                            area: null,
+                        });
+                        dataSource.load();
+                    },
+                });
+            }
+            if (sourceField.dataType === 'number') {
+                const setSummaryType = function (args) {
+                    dataSource.field(sourceField.index, {
+                        summaryType: args.itemData.value,
+                    });
+                    dataSource.load();
+                };
+                const menuItems = [];
+                e.items.push({ text: 'Tipo de Calculo', items: menuItems });
+                $.each(['Sum', 'Avg', 'Min', 'Max'], (_, summaryType) => {
+                    const summaryTypeValue = summaryType.toLowerCase();
+                    menuItems.push({
+                        text: summaryType,
+                        value: summaryType.toLowerCase(),
+                        onItemClick: setSummaryType,
+                        selected: e.field.summaryType === summaryTypeValue,
+                    });
+                });
+            }
+        }
     }
 
 
@@ -672,14 +924,15 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                 'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
             },
             method: method,
-            data: data ? JSON.stringify(data) : null,
+            //data: data ? JSON.stringify(data) : null,
+            data: data ? data : null,
             dataType: dataType,
             success: function (data) {
                 deferred.resolve(data);
                 console.log("Se guardan cambios ");
                 reporte_guardar_cambios = false;
                 //$('#dataGridReporte').dxPivotGrid({ paging: { pageSize: 10 } });
-                $('#wait2').hide();
+                //$('#wait2').hide();
                 reporte_cambios_pendientes = false;
             },
             fail: function (error) {
@@ -688,7 +941,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                 reporte_guardar_cambios = false;
                 reporte_cambios_pendientes = false;
                 //$('#dataGridReporte').dxPivotGrid({ paging: { pageSize: 10 } });
-                $('#wait2').hide();
+                //$('#wait2').hide();
             }
         };
         $.ajax(storageRequestSettings);
@@ -711,29 +964,15 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
     //});
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     //******************************Estado del Filtro
     function ConsultarCamposPlantilla(reporte, plantilla_usuario, dataType, method, data) {
         //var deferred = new $.Deferred;
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
             headers:
-				{
-				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-				},
+                {
+                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                },
             method: method,
             dataType: dataType,
             success: function (data) {
@@ -769,9 +1008,9 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
             headers:
-				{
-				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-				},
+                {
+                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                },
             //data: JSON.stringify(datos),
             method: method,
             dataType: dataType,
@@ -789,25 +1028,6 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         return deferred.promise();
     }
 
-    //$(function () {
-    //	$("#dataGridContainer").dxPivotGrid({
-    //		// ...
-    //		stateStoring: {
-    //			enabled: true,
-    //			type: "custom",
-    //			customLoad: function () {
-    //				return sendStorageRequest('storageKey', 'json', 'GET');;
-    //			},
-    //			customSave: function (state) {
-    //				sendStorageRequest('storageKey', 'text', 'PUT', state);
-    //			}
-    //		},
-    //	});
-    //})
-
-
-
-    //***********************************************
 });
 
 
