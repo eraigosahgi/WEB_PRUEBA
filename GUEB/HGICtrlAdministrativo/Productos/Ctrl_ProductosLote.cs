@@ -37,6 +37,15 @@ namespace HGICtrlAdministrativo.Productos
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+                if (objeto.StrLote == null)
+                    objeto.StrLote = "0";
+
+                if (objeto.StrTalla == null)
+                    objeto.StrTalla = "0";
+
+                if (objeto.StrColor == null)
+                    objeto.StrColor = "0";
+
                 if (objeto.DatProduccion == null)
                     objeto.DatProduccion = Cl_Fecha.GetFecha();
 
