@@ -84,7 +84,21 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
                 mode: "select",
                 title: "Selector de columnas"
             },
-            onContentReady: function (e) { },
+            onCellPrepared: function (options) {
+                var fieldData = options.value,
+                    fieldHtml = "";
+                try {
+
+                    if (options.column.dataField == "IntValorTope" || options.column.dataField == "IntTopeRetiro") {
+                        if (fieldData != undefined) {
+                            var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+                            options.cellElement.html(resultado);
+                        }
+                    }
+                } catch (err) {
+                }
+
+            },
             onToolbarPreparing: function (e) {
                 var dataGrid = e.component;
 
@@ -182,62 +196,76 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
                     visible: false
                 },
                 {
-                    caption: 'ValorTope',
+                    caption: 'Tope Venta',
                     dataField: 'IntValorTope',
+                    dataType: 'number'
+                },
+                {
+                    caption: 'Tope Retiro',
+                    dataField: 'IntTopeRetiro',
                     dataType: 'number'
                 },
                 {
                     caption: 'Base',
                     dataField: 'IntBase',
                     dataType: 'number',
+                    showInColumnChooser: false,
                     visible: false
                 },
                 {
                     caption: 'Ventas',
                     dataField: 'IntVentas',
                     dataType: 'number',
+                    showInColumnChooser: false,
                     visible: false
                 },
                 {
                     caption: 'Recaudos',
                     dataField: 'IntRecaudos',
                     dataType: 'number',
+                    showInColumnChooser: false,
                     visible: false
                 },
                 {
                     caption: 'Retiros',
                     dataField: 'IntRetiros',
                     dataType: 'number',
+                    showInColumnChooser: false,
                     visible: false
                 },
                 {
                     caption: 'Saldo',
                     dataField: 'IntSaldo',
                     dataType: 'number',
+                    showInColumnChooser: false,
                     visible: false
                 },
                 {
                     caption: 'FechaA',
                     dataField: 'DatFechaA',
                     dataType: 'date',
+                    showInColumnChooser: false,
                     visible: false
                 },
                 {
                     caption: 'IdUsuarioA',
                     dataField: 'StrIdUsuarioA',
                     dataType: 'String',
+                    showInColumnChooser: false,
                     visible: false
                 },
                 {
                     caption: 'FechaC',
                     dataField: 'DatFechaC',
                     dataType: 'date',
+                    showInColumnChooser: false,
                     visible: false
                 },
                 {
                     caption: 'IdUsuarioC',
                     dataField: 'StrIdUsuarioC',
                     dataType: 'string',
+                    showInColumnChooser: false,
                     visible: false
                 },
                 {
@@ -251,10 +279,11 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
                     caption: 'IdUsuarioO',
                     dataField: 'StrIdUsuarioO',
                     dataType: 'string',
+                    showInColumnChooser: false,
                     visible: false
                 },
                 {
-                    caption: 'turno',
+                    caption: 'Turno',
                     dataField: 'Intturno',
                     dataType: 'number',
                     visible: false
@@ -263,17 +292,13 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
                     caption: 'FechaO',
                     dataField: 'DatFechaO',
                     dataType: 'date',
+                    showInColumnChooser: false,
                     visible: false
                 },
                 {
-                    caption: 'PermiteCierreSaldo',
+                    caption: 'Permite Cierre Saldo',
                     dataField: 'IntPermiteCierreSaldo',
-                    dataType: 'number'
-                },
-                {
-                    caption: 'TopeRetiro',
-                    dataField: 'IntTopeRetiro',
-                    dataType: 'number'
+                    dataType: 'boolean',
                 },
             ]
         });
@@ -440,14 +465,6 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
             })
         },
         columns: [
-            {
-                caption: 'Caja',
-                dataField: 'StrIdCaja',
-                dataType: 'string',
-                setCellValue(rowData, value) {
-                    rowData.StrIdCaja = value;
-                }
-            },
             {
                 caption: 'Usuario',
                 dataField: 'strIdUsuario',
@@ -704,17 +721,20 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
     });
 
 
-    $('#txtCajas_IntTopeRetiro').dxTextBox({
+    $('#txtCajas_IntTopeRetiro').dxNumberBox({
         tabIndex: codpermiso_Cajas + '3',
         accessKey: 'Cajas_IntTopeRetiro',
-        placeholder: "0.00",
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_Cajas_IntTopeRetiro = data.value;
 
             // Validar campo vacío
             if (Datos_Cajas_IntTopeRetiro == '' || Datos_Cajas_IntTopeRetiro == null || Datos_Cajas_IntTopeRetiro > 18.0) {
-                $('#txtCajas_IntTopeRetiro').dxTextBox({}).dxValidator({
+                $('#txtCajas_IntTopeRetiro').dxNumberBox({}).dxValidator({
                     validationGroup: ValidarGestionCajas,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
@@ -748,17 +768,20 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         ]
     });
 
-    $('#txtCajas_IntValorTope').dxTextBox({
+    $('#txtCajas_IntValorTope').dxNumberBox({
         tabIndex: codpermiso_Cajas + '4',
         accessKey: 'Cajas_IntValorTope',
-        placeholder: "0.00",
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_Cajas_IntValorTope = data.value;
 
             // Validar campo vacío
             if (Datos_Cajas_IntValorTope == '' || Datos_Cajas_IntValorTope == null) {
-                $('#txtCajas_IntValorTope').dxTextBox({}).dxValidator({
+                $('#txtCajas_IntValorTope').dxNumberBox({}).dxValidator({
                     validationGroup: ValidarGestionCajas,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
@@ -1203,7 +1226,7 @@ function Set_Cajas_IntActivaTope(IntActivaTope_Cajas, deshabilitado) {
 }
 
 function Set_Cajas_IntValorTope(IntValorTope_Cajas, deshabilitado) {
-    $('#txtCajas_IntValorTope').dxTextBox({ value: IntValorTope_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtCajas_IntValorTope').dxNumberBox({ value: IntValorTope_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_Cajas_IntBase(IntBase_Cajas, deshabilitado) {
@@ -1263,7 +1286,7 @@ function Set_Cajas_IntPermiteCierreSaldo(IntPermiteCierreSaldo_Cajas, deshabilit
 }
 
 function Set_Cajas_IntTopeRetiro(IntTopeRetiro_Cajas, deshabilitado) {
-    $('#txtCajas_IntTopeRetiro').dxTextBox({ value: IntTopeRetiro_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtCajas_IntTopeRetiro').dxNumberBox({ value: IntTopeRetiro_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 

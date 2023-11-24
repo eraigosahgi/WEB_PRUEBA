@@ -201,7 +201,7 @@ app.controller('ConsultaEnsambleController', function ConsultaEnsambleController
                             }
                         } catch (err) {
                         }
-
+                        
                     },
 
                     // Insertar
