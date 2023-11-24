@@ -3,6 +3,16 @@ app.config(function ($httpProvider) {
 })
 app.service('SrvUsuariosCaja', function ($http, $location, $q) {
 
+    //Metodos para obtener permisos del usuario autenticado
+    this.ObtenerPermisos = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/UsuariosCaja/ObtenerPermisos').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     // Obtener todo
     this.Obtener = function () {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/UsuariosCaja/Consultar').then(function (response) {

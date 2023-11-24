@@ -66,19 +66,23 @@ namespace HGICtrlAdministrativo
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = Consultar(objeto.IdSeguridad);
-				
-				if (objeto_retorno == null)
-					throw new ApplicationException("Registro No encontrado.");
-				
-				//QUITAR CAMPOS NO DESEADOS
-				objeto_retorno.StrIdCaja = objeto.StrIdCaja;
-objeto_retorno.strIdUsuario = objeto.strIdUsuario;
-objeto_retorno.IdSeguridad = objeto.IdSeguridad;
-				
-				objeto_retorno = this.Edit(objeto_retorno);
+                //Se crea lista de parametros
+                List<SqlParameter> sql_parametros = new List<SqlParameter>()
+                {
+                    new SqlParameter("@IdSeguridad", objeto.IdSeguridad),
+                    new SqlParameter("@StrIdCaja", objeto.StrIdCaja),
+                    new SqlParameter("@strIdUsuario", objeto.strIdUsuario),
 
-			}
+                };
+
+                string sql_script = string.Format("UPDATE TblUsuariosCaja set ")
+                + "StrIdCaja = @StrIdCaja, "
+                + "strIdUsuario = @strIdUsuario "
+                + "WHERE IdSeguridad = @IdSeguridad";
+
+                var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
+
+            }
 			catch (Exception e)
 			{
 				throw new ApplicationException(e.Message, e.InnerException);
@@ -86,55 +90,74 @@ objeto_retorno.IdSeguridad = objeto.IdSeguridad;
 
 			return objeto_retorno;
 		}
-		#endregion
+        #endregion
 
         #region Eliminar
         /// <summary>
-		/// Elimina un registro en TblUsuariosCaja
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto_retorno</returns>
-		public TblUsuariosCaja Eliminar(TblUsuariosCaja objeto)
-		{
-			TblUsuariosCaja objeto_retorno = null;
+        /// Elimina un registro en TblUsuariosCaja
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblUsuariosCaja Eliminar(Guid StrIdSeguridad)
+        {
+            TblUsuariosCaja objeto_retorno = null;
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+            try
+            {
+                objeto_retorno = Consultar(StrIdSeguridad);
 
-				this.Delete(objeto);
-				objeto_retorno = objeto;
-			}
-			catch (Exception e)
-			{
-				throw new ApplicationException(e.Message, e.InnerException);
-			}
+                if (objeto_retorno == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-			return objeto_retorno;
-		}
-		#endregion
+                this.Delete(objeto_retorno);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Consultar
         /// <summary>
         /// Obtiene todos los datos
         /// </summary>
         /// <returns>datos</returns>
-		public List<TblUsuariosCaja> Consultar()
+        public List<TblUsuariosCaja> Consultar()
 		{
 			var datos = (from item in context.TblUsuariosCaja
 						 select item).ToList();
 
 			return datos;
 		}
-		
-		
-		/// <summary>
-		/// Consulta Generica por devexpress de filtros y paginacion
-		/// </summary>
-		/// <param name="loadOptions"></param>
-		/// <returns>resultado</returns>
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+
+        /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">cÃ³digo</param>
+        /// <returns>datos</returns>
+        public TblUsuariosCaja Consultar(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblUsuariosCaja
+                         where item.strIdUsuario.Equals(codigo)
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+
+
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
         {
             try
             {
@@ -155,8 +178,8 @@ objeto_retorno.IdSeguridad = objeto.IdSeguridad;
                 throw new ApplicationException(e.Message, e.InnerException);
             }
         }
-		
-		/// <summary>
+
+        /// <summary>
         /// Obtiene datos por cÃ³digo
         /// </summary>
         /// <param name="codigo">cÃ³digo</param>
@@ -167,15 +190,14 @@ objeto_retorno.IdSeguridad = objeto.IdSeguridad;
                 throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
 
             var datos = (from item in context.TblUsuariosCaja
-						//MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
                          where item.IdSeguridad == codigo
                          select item).FirstOrDefault();
 
             return datos;
         }
 
-		#endregion		
-	
-	}
+        #endregion
+
+    }
 }
 

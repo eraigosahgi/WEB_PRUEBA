@@ -154,7 +154,7 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
 			        }
 			    },
 				{
-				    caption: 'Código',
+				    caption: 'Caja',
 				    dataField: 'StrIdCaja',
 				    dataType: 'string'
 				},
@@ -166,26 +166,22 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
                 {
                     caption: 'Activa',
                     dataField: 'IntActiva',
-                    dataType: 'boolean',
-                    visible: false
+                    dataType: 'boolean'
                 },
                 {
                     caption: 'Estado',
                     dataField: 'IntEstado',
-                    dataType: 'boolean',
-                    visible: false
+                    dataType: 'boolean'
                 },
                 {
                     caption: 'ActivaTope',
                     dataField: 'IntActivaTope',
-                    dataType: 'boolean',
-                    visible: false
+                    dataType: 'boolean'
                 },
                 {
                     caption: 'ValorTope',
                     dataField: 'IntValorTope',
-                    dataType: 'number',
-                    visible: false
+                    dataType: 'number'
                 },
                 {
                     caption: 'Base',
@@ -244,8 +240,7 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
                 {
                     caption: 'Estado2',
                     dataField: 'IntEstado2',
-                    dataType: 'boolean',
-                    visible: false
+                    dataType: 'boolean'
                 },
                 {
                     caption: 'IdUsuarioO',
@@ -256,8 +251,7 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
                 {
                     caption: 'turno',
                     dataField: 'Intturno',
-                    dataType: 'number',
-                    visible: false
+                    dataType: 'number'
                 },
                 {
                     caption: 'FechaO',
@@ -268,14 +262,12 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
                 {
                     caption: 'PermiteCierreSaldo',
                     dataField: 'IntPermiteCierreSaldo',
-                    dataType: 'number',
-                    visible: false
+                    dataType: 'number'
                 },
                 {
                     caption: 'TopeRetiro',
                     dataField: 'IntTopeRetiro',
-                    dataType: 'number',
-                    visible: false
+                    dataType: 'number'
                 },
             ]
         });
@@ -339,15 +331,148 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         Datos_Cajas_IntTopeRetiro,
 
 
-		Proceso = "Nuevo";
+	Proceso = "Nuevo";
 
     var ValidarGestionCajas = "ValidarGestionCajas";
     $("#validacion_Cajas").dxValidationSummary(
 	{
 	    validationGroup: ValidarGestionCajas
 	});
+  
 
+    //Consultar Usuarios Caja
+    function consultarUsuariosCajas(parametro_filtro) {
 
+    //Grid usuarios caja
+    $("#gridUsuariosCaja").dxDataGrid({
+        dataSource: DevExpress.data.AspNet.createStore({
+            key: 'IdSeguridad',
+            loadUrl: sessionStorage.getItem("RutaServicios") + 'api/UsuariosCaja/ConsultarNew',
+            insertUrl: sessionStorage.getItem("RutaServicios") + 'api/UsuariosCaja/Insertar?param_filtro=' + parametro_filtro,
+            updateUrl: sessionStorage.getItem("RutaServicios") + 'api/UsuariosCaja/ActualizarNew',
+            deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/UsuariosCaja/Eliminar',
+            onBeforeSend: function (method, ajaxOptions) {
+
+                ajaxOptions.data.filter = "['StrIdCaja','" + parametro_filtro + "']"
+
+                ajaxOptions.headers = {
+                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                };
+            }
+        }),
+        sorting: {
+            mode: 'multiple',
+        },
+        keyboardNavigation: {
+            enterKeyAction: 'startEdit',
+            enterKeyDirection: 'row',
+            editOnKeyPress: true,
+        },
+        editing: {
+            mode: "row",
+            startEditAction: 'dblClick',
+            allowUpdating: true,
+            allowAdding: true,
+            allowDeleting: true,
+            useIcons: true,
+            newRowPosition: 'last',
+            "texts": {
+                addRow: "Agregar una fila",
+                cancelAllChanges: "Descartar cambios",
+                cancelRowChanges: "Cancelar",
+                confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                deleteRow: "Eliminar",
+                editRow: "Editar",
+                saveAllChanges: "Salvar cambios",
+                saveRowChanges: "Salvar",
+                undeleteRow: "Recuperar",
+                validationCancelChanges: "Cancelar cambios"
+            },
+        },
+        rowAlternationEnabled: true,
+        showRowLines: true,
+        showColumnLines: true,
+        showBorders: true,
+        focusedRowEnabled: true,
+        key: ["IdSeguridad"],
+        filterRow: {
+            visible: true,
+            //applyFilter: "auto"
+        },
+        headerFilter: {
+            visible: true
+        },
+
+        // Insertar
+        onRowInserting: function (e) {
+            $("#gridUsuariosCaja").dxDataGrid({ focusedRowKey: "" });
+            DevExpress.ui.notify("Registro guardado", 'success', 3000);
+        },
+
+        //Actualizar
+        onRowUpdating: function (e) {
+            DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+        },
+
+        //Eliminar
+        onRowRemoved: function (e) {
+            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+        },
+
+        onToolbarPreparing: function (e) {
+            var dataGrid = e.component;
+
+            e.toolbarOptions.items.unshift({
+                location: "after",
+                widget: "dxButton",
+                options: {
+                    icon: "refresh", elementAttr: { title: "Actualizar" },
+                    onClick: function () {
+                        $("#gridUsuariosCaja").dxDataGrid("instance").refresh();
+                    }
+                }
+            })
+        },
+        columns: [
+            {
+                caption: 'Caja',
+                dataField: 'StrIdCaja',
+                dataType: 'string',
+                allow
+                setCellValue(rowData, value) {
+                    rowData.StrIdCaja = value;
+                }
+            },
+            {
+                caption: 'Usuario',
+                dataField: 'strIdUsuario',
+                setCellValue(rowData, value) {
+                    rowData.strIdUsuario = value;
+                },
+                lookup: {
+                    dataSource: DevExpress.data.AspNet.createStore({
+                        key: 'StrIdUsuario',
+                        loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Usuarios/ConsultarNew`,
+                        onBeforeSend(method, ajaxOptions) {
+                            ajaxOptions.headers = {
+                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                            };
+                        },
+                    }),
+                    valueExpr: 'StrIdUsuario',
+                    displayExpr: 'StrNombre',
+                    searchExpr: ['StrIdUsuario', 'StrNombre'] 
+                },
+                validationRules: [{
+                    type: 'required',
+                    message: 'Este campo es requerido',
+                }],
+            }
+        ]
+    });
+ }
+  
+    //Grid vendedores caja
 
     // Código
     $('#txtCajas_StrIdCaja').dxTextBox({
@@ -542,7 +667,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
     });
 
     $('#txtCajas_IntPermiteCierreSaldo').dxCheckBox({
-        value: true,
+        value:true,
         iconSize: 20,
         tabIndex: codpermiso_Cajas + '5',
         accessKey: 'Cajas_IntPermiteCierreSaldo',
@@ -556,7 +681,6 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         width: 80,
         value: true,
         iconSize: 50,
-        tabIndex: codpermiso_Cajas + '6',
         accessKey: 'Cajas_IntEstado',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -566,7 +690,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
 
     // Botón Guardar
     $("#BtnGuardarCajas").dxButton({
-        tabIndex: codpermiso_Cajas + '7',
+        tabIndex: codpermiso_Cajas + '6',
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -628,6 +752,12 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                 Datos_Cajas_IntPermiteCierreSaldo = 1;
             } else {
                 Datos_Cajas_IntPermiteCierreSaldo = 0;
+            }
+
+            if(Datos_Cajas_IntEstado == true){
+                Datos_Cajas_IntEstado = 1;
+            } else {
+                Datos_Cajas_IntEstado = 0;
             }
 
             var ObjCajas = ({
@@ -790,11 +920,18 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
     $rootScope.nuevaCajas = function () {
         // Limpiar formulario
         limpiarCajas();
-
         Proceso = "Nuevo";
 
         $('input[accesskey="Cajas_StrIdCaja"]').attr('id', 'Cajas_StrIdCaja');
-        $('#Cajas_StrIdCaja').focus();
+        setTimeout(function () {
+            $('#Cajas_StrIdCaja').focus();
+        }, 300);
+
+        $("#tabs_Cajas_Usuarios").hide();
+        $("#tabs_Cajas_Usuarios").removeClass("active");
+
+        $("#tabs_Cajas_Vendedores").hide();
+        $("#tabs_Cajas_Vendedores").removeClass("active");
 
     }
 
@@ -805,7 +942,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         Set_Cajas_StrIdCaja(data.StrIdCaja, true);
         Set_Cajas_StrDescripcion(data.StrDescripcion, false);
         Set_Cajas_IntActiva(data.IntActiva, false);
-        Set_Cajas_IntEstado(data.IntEstado, false);
+        Set_Cajas_IntEstado(data.IntEstado, true);
         Set_Cajas_IntActivaTope(data.IntActivaTope, true);
         Set_Cajas_IntValorTope(data.IntValorTope, false);
         Set_Cajas_IntBase(data.IntBase, true);
@@ -827,9 +964,19 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
 
         Proceso = "Editar";
 
-        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-        $('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-        $('#CONTROLADOR_CAMPO').focus();
+        $('input[accesskey="Cajas_StrDescripcion"]').attr('id', 'Cajas_StrDescripcion');
+        setTimeout(function () {
+            $('#Cajas_StrDescripcion').focus();
+        }, 300);
+
+        consultarUsuariosCajas(data.StrIdCaja);
+
+        $("#tabs_Cajas_Usuarios").click();
+        $("#tabs_Cajas_Usuarios").show();
+        $("#tabs_Cajas_Usuarios").addClass("active");
+
+        $("#tabs_Cajas_Vendedores").show();
+        $("#tabs_Cajas_Vendedores").removeClass("active");
 
     }
 
@@ -839,7 +986,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         Set_Cajas_StrIdCaja('', false);
         Set_Cajas_StrDescripcion('', false);
         Set_Cajas_IntActiva('', false);
-        Set_Cajas_IntEstado('', false);
+        Set_Cajas_IntEstado('', true);
         Set_Cajas_IntActivaTope('', false);
         Set_Cajas_IntValorTope('', false);
         Set_Cajas_IntBase('', false);
@@ -861,10 +1008,11 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
 
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
+   
     }
 
     $("#BtnCancelarCajas").dxButton({
-        tabIndex: codpermiso_Cajas + '8',
+        tabIndex: codpermiso_Cajas + '7',
         icon: "close",
         text: "Cerrar",
         type: "normal",
@@ -987,3 +1135,5 @@ function CajasIrAGestion() {
     $("#PnlGridCajas").hide();
     $("#PnlGestionCajas").show();
 }
+
+

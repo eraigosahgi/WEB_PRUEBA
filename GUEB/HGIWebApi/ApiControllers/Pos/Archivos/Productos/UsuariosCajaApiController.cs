@@ -18,6 +18,7 @@ using System.Net.Http;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
+using System.Net.Http.Formatting;
 
 
 namespace HGIWebApi.ApiControllers
@@ -34,7 +35,7 @@ namespace HGIWebApi.ApiControllers
         #region Insertar
         [JwtAuthentication]
         [HttpPost]        
-        public HttpResponseMessage Insertar(TblUsuariosCaja Objeto)
+        public HttpResponseMessage Insertar(FormDataCollection form, string param_filtro)
         {
 
             try
@@ -42,21 +43,20 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_UsuariosCaja _ctrl = new Ctrl_UsuariosCaja(auth);
-                
+
+                var values = form.Get("values");
+
+                var newRegistro = new TblUsuariosCaja();
+
+                newRegistro.StrIdCaja = param_filtro;
+
+                JsonConvert.PopulateObject(values, newRegistro);
 
                 //Guardamos registro
-                TblUsuariosCaja tabla = _ctrl.Insertar(Objeto);
-               
-                //Generamos respuesta de la petición
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    Datos = Convertir(tabla)
-                };
+                _ctrl.Insertar(newRegistro);
+
                 //Respuesta correcta
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                return Request.CreateResponse(HttpStatusCode.OK);
             }
             catch (ExcepcionHgi e)
             {
@@ -108,13 +108,54 @@ namespace HGIWebApi.ApiControllers
             }
 
         }
+
+
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage ActualizarNew(FormDataCollection form)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Guid key = Guid.Parse(form.Get("key"));
+                var values = form.Get("values");
+
+                Ctrl_UsuariosCaja _ctrl = new Ctrl_UsuariosCaja(auth);
+
+                var registro = _ctrl.Consultar(key);
+
+                if (registro == null)
+                {
+                    throw new ApplicationException("No se encontro registro: " + key);
+                }
+
+                JsonConvert.PopulateObject(values, registro);
+
+                _ctrl.Actualizar(registro);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
         #endregion
 
         #region Eliminar
         [JwtAuthentication]
         [HttpDelete]        
 		//VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
-        public HttpResponseMessage Eliminar(Guid codigo_ctrl)
+        public HttpResponseMessage Eliminar(FormDataCollection form)
         {
             try
             {
@@ -123,19 +164,11 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_UsuariosCaja _ctrl = new Ctrl_UsuariosCaja(auth);
 
-                TblUsuariosCaja tabla = _ctrl.Consultar(codigo_ctrl);
+                var key = Guid.Parse(form.Get("key"));
 
-                tabla = _ctrl.Eliminar(tabla);
+                _ctrl.Eliminar(key);
 
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    Datos = Convertir(tabla)
-                };
-
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                return Request.CreateResponse(HttpStatusCode.OK);
             }
             catch (ExcepcionHgi e)
             {
