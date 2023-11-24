@@ -171,12 +171,15 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
                 {
                     caption: 'Estado',
                     dataField: 'IntEstado',
-                    dataType: 'boolean'
+                    dataType: 'boolean',
+                    showInColumnChooser: false,
+                    visible: false
                 },
                 {
                     caption: 'ActivaTope',
                     dataField: 'IntActivaTope',
-                    dataType: 'boolean'
+                    dataType: 'boolean',
+                    visible: false
                 },
                 {
                     caption: 'ValorTope',
@@ -240,7 +243,9 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
                 {
                     caption: 'Estado2',
                     dataField: 'IntEstado2',
-                    dataType: 'boolean'
+                    dataType: 'boolean',
+                    showInColumnChooser: false,
+                    visible: false
                 },
                 {
                     caption: 'IdUsuarioO',
@@ -251,7 +256,8 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
                 {
                     caption: 'turno',
                     dataField: 'Intturno',
-                    dataType: 'number'
+                    dataType: 'number',
+                    visible: false
                 },
                 {
                     caption: 'FechaO',
@@ -438,7 +444,6 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                 caption: 'Caja',
                 dataField: 'StrIdCaja',
                 dataType: 'string',
-                allowEditing: 'false',
                 setCellValue(rowData, value) {
                     rowData.StrIdCaja = value;
                 }
@@ -472,7 +477,128 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
     });
  }
   
-    //Grid vendedores caja
+    //Consultar Vendedores Caja
+    function consultarVendedoresCajas(parametro_filtro2) {
+
+        //Grid vendedores caja
+        $("#gridVendedoresCaja").dxDataGrid({
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/VendedoresCaja/ConsultarNew',
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/VendedoresCaja/Insertar?param_filtro=' + parametro_filtro2,
+                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/VendedoresCaja/ActualizarNew',
+                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/VendedoresCaja/Eliminar',
+                onBeforeSend: function (method, ajaxOptions) {
+
+                    ajaxOptions.data.filter = "['StrIdCaja','" + parametro_filtro2 + "']"
+
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            sorting: {
+                mode: 'multiple',
+            },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
+            editing: {
+                mode: "row",
+                startEditAction: 'dblClick',
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                useIcons: true,
+                newRowPosition: 'last',
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IdSeguridad"],
+            filterRow: {
+                visible: true,
+                //applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+
+            // Insertar
+            onRowInserting: function (e) {
+                $("#gridVendedoresCaja").dxDataGrid({ focusedRowKey: "" });
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
+            },
+
+            //Actualizar
+            onRowUpdating: function (e) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            },
+
+            //Eliminar
+            onRowRemoved: function (e) {
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            },
+
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            $("#gridVendedoresCaja").dxDataGrid("instance").refresh();
+                        }
+                    }
+                })
+            },
+            columns: [
+                {
+                    caption: 'Vendedor',
+                    dataField: 'StrIdVendedor',
+                    setCellValue(rowData, value) {
+                        rowData.StrIdVendedor = value;
+                    },
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdVendedor',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Vendedores/ObtenerLista`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdVendedor',
+                        displayExpr: 'StrNombre',
+                        searchExpr: ['StrIdVendedor', 'StrNombre']
+                    },
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }],
+                }
+            ]
+        });
+    }
 
     // Código
     $('#txtCajas_StrIdCaja').dxTextBox({
@@ -680,6 +806,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
     $('#txtCajas_IntEstado').dxSwitch({
         width: 80,
         value: true,
+        readOnly: true,
         iconSize: 50,
         accessKey: 'Cajas_IntEstado',
         onValueChanged: function (data) {
@@ -748,7 +875,13 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         //Nuevo
         if (Proceso == "Nuevo") {
 
-            if (Datos_Cajas_IntPermiteCierreSaldo == true){
+            if (Datos_Cajas_IntActiva == true) {
+                Datos_Cajas_IntActiva = 1;
+            } else {
+                Datos_Cajas_IntActiva = 0;
+            }
+
+            if (Datos_Cajas_IntPermiteCierreSaldo == true) {
                 Datos_Cajas_IntPermiteCierreSaldo = 1;
             } else {
                 Datos_Cajas_IntPermiteCierreSaldo = 0;
@@ -834,6 +967,12 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                 Datos_Cajas_IntPermiteCierreSaldo = 1;
             } else {
                 Datos_Cajas_IntPermiteCierreSaldo = 0;
+            }
+
+            if (Datos_Cajas_IntEstado == true) {
+                Datos_Cajas_IntEstado = 1;
+            } else {
+                Datos_Cajas_IntEstado = 0;
             }
 
             var ObjCajas = ({
@@ -944,7 +1083,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         Set_Cajas_StrIdCaja(data.StrIdCaja, true);
         Set_Cajas_StrDescripcion(data.StrDescripcion, false);
         Set_Cajas_IntActiva(data.IntActiva, false);
-        Set_Cajas_IntEstado(data.IntEstado, true);
+        Set_Cajas_IntEstado(data.IntEstado, false);
         Set_Cajas_IntActivaTope(data.IntActivaTope, true);
         Set_Cajas_IntValorTope(data.IntValorTope, false);
         Set_Cajas_IntBase(data.IntBase, true);
@@ -972,6 +1111,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         }, 300);
 
         consultarUsuariosCajas(data.StrIdCaja);
+        consultarVendedoresCajas(data.StrIdCaja);
 
         $("#contenedor_tabs_cajas").show();
 
@@ -990,7 +1130,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         Set_Cajas_StrIdCaja('', false);
         Set_Cajas_StrDescripcion('', false);
         Set_Cajas_IntActiva('', false);
-        Set_Cajas_IntEstado('', true);
+        Set_Cajas_IntEstado('', false);
         Set_Cajas_IntActivaTope('', false);
         Set_Cajas_IntValorTope('', false);
         Set_Cajas_IntBase('', false);

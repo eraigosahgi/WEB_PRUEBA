@@ -109,7 +109,6 @@ namespace HGIWebApi.ApiControllers
 
         }
 
-
         [JwtAuthentication]
         [HttpPut]
         public HttpResponseMessage ActualizarNew(FormDataCollection form)

@@ -71,14 +71,14 @@ namespace HGICtrlAdministrativo
                 {
                     new SqlParameter("@IdSeguridad", objeto.IdSeguridad),
                     new SqlParameter("@StrIdCaja", objeto.StrIdCaja),
-                    new SqlParameter("@strIdUsuario", objeto.StrIdVendedor),
+                    new SqlParameter("@StrIdVendedor", objeto.StrIdVendedor),
 
                 };
 
-                string sql_script = string.Format(" UPDATE TblVendedoresCaja set ")
+                string sql_script = string.Format("UPDATE TblVendedoresCaja set ")
                 + "StrIdCaja = @StrIdCaja, "
-                + "strIdUsuario = @StrIdVendedor, "
-                + "WHERE IdSeguridad = @IdSeguridad, ";
+                + "StrIdVendedor = @StrIdVendedor "
+                + "WHERE IdSeguridad = @IdSeguridad";
 
                 var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
 
@@ -98,17 +98,18 @@ namespace HGICtrlAdministrativo
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
-        public TblVendedoresCaja Eliminar(TblVendedoresCaja objeto)
+        public TblVendedoresCaja Eliminar(Guid StrIdSeguridad)
         {
             TblVendedoresCaja objeto_retorno = null;
 
             try
             {
-                if (objeto == null)
+                objeto_retorno = Consultar(StrIdSeguridad);
+
+                if (objeto_retorno == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                this.Delete(objeto);
-                objeto_retorno = objeto;
+                this.Delete(objeto_retorno);
             }
             catch (Exception e)
             {
