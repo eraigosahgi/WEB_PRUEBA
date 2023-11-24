@@ -55,7 +55,7 @@
         flex-wrap: wrap;
         align-content: space-between;
     }
-    #Documento_Tercero, #Documento_Bodega, #Documento_Pedido, #txtDocumento_Fecha, #Documento_Vendedor,
+    #Documento_Tercero, #Documento_Bodega, #PuntoDeVenta_Parametro1, #Documento_Pedido, #txtDocumento_Fecha, #Documento_Vendedor,
     #Documento_Bodega_D, #txtDocumento_Referencia, #txtDocumento_Fecha_Vence, #Documento_CboDocumentoClase,
     #Documento_FormasPagoDIAN, #txtDocumento_Plazo, #txtDocumento_Cartera, #Documento_transaccion_ref, #txtDocumento_Descuento,
     #Documento_Sucursal, #Documento_Ccosto, #Documento_NotasDIAN, #Documento_SubCcosto, #txtDocumento_Referencia1, #Documento_Moneda,
@@ -77,19 +77,19 @@
     td.centrarTextoVerticalmente {
         vertical-align: middle !important;
     }
-    #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding{
+    #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding{
         padding: 0;
     }
-    #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
-    #gridDocumentos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
+    #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
+    #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
         border: none;
         border-radius: 0;
         background-color: transparent;
         border-style: none !important;
         text-align: right !important;
     }
-    #gridDocumentos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
-    #gridDocumentos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input {
+    #PuntoDeVenta_GridProductos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
+    #PuntoDeVenta_GridProductos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input {
         color: #fff;
     }    
 </style>
@@ -107,7 +107,7 @@
                     <div class="dx-field">
                         <div class="dx-field-label">Transacciones</div>
                         <div class="dx-field-value">
-                            <div id="Documento_Transaccion"></div>
+                            <div id="PuntoDeVenta_Transaccion"></div>
                         </div>
                     </div>
                 </div>
@@ -116,7 +116,7 @@
                     <div class="dx-field">
                         <div class="dx-field-label" style="width: 114px !important;">Último documento</div>
                         <div class="dx-field-value" style="width: auto !important; float: left;">
-                            <label style="cursor: pointer; margin-top: 5px;" title="Copiar documento" ng-click="AsignarUltimoDocumento()" id="lbl_documento_ultimo_documento"></label>
+                            <label style="cursor: pointer; margin-top: 5px;" title="Copiar documento" ng-click="PuntoDeVenta_AsignarUltimoDocumento()" id="lblPuntoDeVenta_UltimoDocumento"></label>
                         </div>
                     </div>
                 </div>
@@ -125,7 +125,7 @@
                     <div class="dx-field">
                         <div class="dx-field-label">Documento</div>
                         <div class="dx-field-value">
-                            <input id="txtDocumento" type="number" class="form-control" style="font-weight: bold;font-size: 14Px;" />
+                            <input id="txtPuntoDeVenta_Documento" type="number" class="form-control" style="font-weight: bold; font-size: 14Px;" />
                         </div>
                     </div>                    
                 </div>
@@ -154,19 +154,19 @@
                         </div>
 
                         <div class="col-md-9 text-right">
-                            <div style="margin-bottom:-10px; z-index:9999;">
-                                <div id="BtnXML"></div>
-                                <div id="BtnPDF"></div>
-                                <div id="BtnAtrasDocumento"></div>
-                                <div id="BtnNuevoDocumento"></div>
-                                <div id="BtnEliminarDocumento"></div>
-                                <div id="BtnImprimirDocumento"></div>
-                                <div id="BtnAbrirCajon"></div>
+                            <div style="margin-bottom: -10px; z-index: 9999;">
+                                <!--<div id="PuntoDeVenta_BtnXML"></div>
+                                <div id="PuntoDeVenta_BtnPDF"></div>-->
+                                <div id="PuntoDeVenta_BtnAtrasDocumento"></div>
+                                <div id="PuntoDeVenta_BtnNuevoDocumento"></div>
+                                <div id="PuntoDeVenta_BtnEliminarDocumento"></div>
+                                <div id="PuntoDeVenta_BtnImprimirDocumento"></div>
+                                <div id="PuntoDeVenta_BtnAbrirCajon"></div>
                                 <!--<div id="BtnImprimirDocumentoLote"></div> Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad -->
-                                <div id="BtnGuardarDocumento"></div>
-                                <div id="BtnDian"></div>
-                                <div id="BtnPago"></div>
-                                <div id="BtnAjuste"></div>
+                                <div id="PuntoDeVenta_BtnGuardarDocumento"></div>
+                                <div id="PuntoDeVenta_BtnDian"></div>
+                                <div id="PuntoDeVenta_BtnPago"></div>
+                                <div id="PuntoDeVenta_BtnAjuste"></div>
                             </div>
                         </div>
                     </div>
@@ -196,6 +196,8 @@
                                         <div id="Documento_Vendedor"></div>
                                         
                                         <div id="Documento_Bodega"></div>
+
+                                        <div id="PuntoDeVenta_Parametro1"></div>
 
                                         <!--<div id="Documento_Bodega_D"></div>-->
 
@@ -275,7 +277,7 @@
             <div class="row">
                 <div class="col-md-12">                    
                     <div id="panel_Documento_Detalle"></div>
-                    <div id="gridDocumentos" class="gridDocumentos"></div>                  
+                    <div id="PuntoDeVenta_GridProductos"></div>               
                 </div>
             </div>
             <!--/ Grid documentos -->
