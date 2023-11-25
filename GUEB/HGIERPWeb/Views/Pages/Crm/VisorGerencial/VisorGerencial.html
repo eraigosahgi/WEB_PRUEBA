@@ -1,5 +1,23 @@
 ﻿<div class="card" ng-app="app" ng-controller="VisorGerencialController" id="VisorGerencialController">
 
+    <style>
+        .options {
+            padding: 20px;
+            margin-top: 20px;
+            background-color: rgba(191, 191, 191, 0.15);
+        }
+
+        .caption {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .option {
+            width: 19%;
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
     <div class="card" style="margin-top:30px;margin-left:30px;margin-right:30px;">
         <div class="card-body">
             <div class="row">
@@ -84,6 +102,42 @@
                 </div>
 
                 <div id="dataGridReporte" style="padding:20px"></div>
+
+                <div class="options">
+                    <div class="caption">Opciones</div>
+                    <div class="option">
+                        <div id="show-data-fields"></div>
+                    </div>
+                    <div class="option">
+                        <div id="show-row-fields"></div>
+                    </div>
+                    <div class="option">
+                        <div id="show-column-fields"></div>
+                    </div>
+                    <div class="option">
+                        <div id="show-filter-fields"></div>
+                    </div>
+                    <div class="option">
+                        <div id="show-data-chart"></div>
+                    </div>
+
+
+                    <div class="option">
+                        <div id="showColumnGrandTotals"></div>
+                    </div>
+                    <div class="option">
+                        <div id="showRowGrandTotals"></div>
+                    </div>
+                    <div class="option">
+                        <div id="showRowTotals"></div>
+                    </div>
+                    <div class="option">
+                        <div id="showColumnTotals"></div>
+                    </div>
+
+
+                </div>
+
             </div>
             <!--<div class="col-md-1" style="margin-top:180px">
                 <div class="col-md-12" style="margin-bottom:40px">
@@ -135,4 +189,3 @@
     </div>
 
 </div>
-
