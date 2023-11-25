@@ -62,7 +62,12 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 
         }
 
-        $rootScope.ValidaEdicionAplicativoProducto($rootScope.Edicion);
+        try {
+            $rootScope.ValidaEdicionAplicativoProducto($rootScope.Edicion);
+        } catch (e) {
+
+        }
+
         if (Permisos_Usuario.Activado) {
             //Cargar Grid
             $("#gridProductos").dxDataGrid({
