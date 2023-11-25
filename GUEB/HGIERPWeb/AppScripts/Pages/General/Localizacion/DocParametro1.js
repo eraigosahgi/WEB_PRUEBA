@@ -131,7 +131,7 @@ app.controller('ConsultaDocParametro1Controller', function ConsultaDocParametro1
 
 			            $("<div>").append(
 							$("<a style='display: inline-block; text-decoration: none; margin-right: 10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-							    elementAttr: { title: "Editar" },
+							    hint: "Editar",
 							    onClick: function () {
 							        DocParametro1IrAGestion();
 							        $rootScope.editarDocParametro1(options.data);
@@ -139,8 +139,7 @@ app.controller('ConsultaDocParametro1Controller', function ConsultaDocParametro1
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					    ).append(
 							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-							    elementAttr: { title: "Eliminar" },
-							    elementAttr: { title: "Eliminar" },
+							    hint: "Eliminar",
 							    onClick: function () {
 							        //Eliminar
 							        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdCodigo + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarDocParametro1, options.data.StrIdCodigo);
@@ -161,32 +160,33 @@ app.controller('ConsultaDocParametro1Controller', function ConsultaDocParametro1
                 {
                     caption: 'Tercero',
                     dataField: 'StrTercero',
-                    lookup: {
-                        dataSource: DevExpress.data.AspNet.createStore({
-                            key: 'StrIdTercero',
-                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Terceros/Obtener?valida_permiso=false',
-                            onBeforeSend(method, ajaxOptions) {
-                                ajaxOptions.headers = {
-                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                };
-                            },
-                        }),
-                        valueExpr: 'StrIdTercero',
-                        displayExpr: 'StrNombre',
-                        searchExpr: ['StrIdTercero', 'StrNombre']
-                    },
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Tercero requerido(a)',
-                        },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            min: 1,
-                            message: "Tercero permite máximo 50 caracteres."
-                        }
-                    ],
+                    visible: false,
+                    //lookup: {
+                    //    dataSource: DevExpress.data.AspNet.createStore({
+                    //        key: 'StrIdTercero',
+                    //        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Terceros/Obtener?valida_permiso=false',
+                    //        onBeforeSend(method, ajaxOptions) {
+                    //            ajaxOptions.headers = {
+                    //                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    //            };
+                    //        },
+                    //    }),
+                    //    valueExpr: 'StrIdTercero',
+                    //    displayExpr: 'StrNombre',
+                    //    searchExpr: ['StrIdTercero', 'StrNombre']
+                    //},
+                    //validationRules: [
+                    //    {
+                    //        type: 'required',
+                    //        message: 'Tercero requerido(a)',
+                    //    },
+                    //    {
+                    //        type: "stringLength",
+                    //        max: 50,
+                    //        min: 1,
+                    //        message: "Tercero permite máximo 50 caracteres."
+                    //    }
+                    //],
                 },
             ]
         });
@@ -229,7 +229,7 @@ app.controller('GestionDocParametro1Controller', function GestionDocParametro1Co
 
     var Datos_DocParametro1_StrIdCodigo,
         Datos_DocParametro1_StrDescripcion,
-        Datos_DocParametro1_StrTercero,
+        Datos_DocParametro1_StrTercero = '0',
 		Proceso = "Nuevo";
 
     var ValidarGestionDocParametro1 = "ValidarGestionDocParametro1";
@@ -330,48 +330,48 @@ app.controller('GestionDocParametro1Controller', function GestionDocParametro1Co
     });
 
     // Tercero
-    var listaDocParametro1_Tercero = CargarListaLookup("/api/Terceros/Obtener?valida_permiso=false", "txtDocParametro1_StrTercero", "Terceros", "StrIdTercero", "StrNombre", 26401352);
-    $('#txtDocParametro1_StrTercero').dxLookup({
-        tabIndex: codpermiso_DocParametro1 + '2',
-        dropDownOptions: {
-            hideOnOutsideClick: true,
-            showTitle: true,
-        },
-        accessKey: 'EstacionesPos_StrEstablecimiento',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_DocParametro1_StrTercero = data.value;
+    //var listaDocParametro1_Tercero = CargarListaLookup("/api/Terceros/Obtener?valida_permiso=false", "txtDocParametro1_StrTercero", "Terceros", "StrIdTercero", "StrNombre", 26401352);
+    //$('#txtDocParametro1_StrTercero').dxLookup({
+    //    tabIndex: codpermiso_DocParametro1 + '2',
+    //    dropDownOptions: {
+    //        hideOnOutsideClick: true,
+    //        showTitle: true,
+    //    },
+    //    accessKey: 'EstacionesPos_StrEstablecimiento',
+    //    onValueChanged: function (data) {
+    //        // Obtener valor campo
+    //        Datos_DocParametro1_StrTercero = data.value;
 
-            // Validar campo vacío
-            if (Datos_DocParametro1_StrTercero == '' || Datos_DocParametro1_StrTercero == null) {
-                $('#txtDocParametro1_StrTercero').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionDocParametro1,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Tercero requerido(a)'
-                        }
-                    ]
-                });
-            }
+    //        // Validar campo vacío
+    //        if (Datos_DocParametro1_StrTercero == '' || Datos_DocParametro1_StrTercero == null) {
+    //            $('#txtDocParametro1_StrTercero').dxLookup({}).dxValidator({
+    //                validationGroup: ValidarGestionDocParametro1,
+    //                validationRules: [
+    //                    {
+    //                        type: 'required',
+    //                        message: 'Tercero requerido(a)'
+    //                    }
+    //                ]
+    //            });
+    //        }
 
-            //Se obtiene el index actual
-            var index = $("#txtDocParametro1_StrTercero").dxLookup("instance").option().tabIndex;
-            envia_foco_al_siguiente_campo(Number(index));
-        },
-    }).dxValidator({
-        validationGroup: ValidarGestionDocParametro1,
-        validationRules: [
-            {
-                type: 'required',
-                message: 'Tercero requerido(a)'
-            }
-        ]
-    });
+    //        //Se obtiene el index actual
+    //        var index = $("#txtDocParametro1_StrTercero").dxLookup("instance").option().tabIndex;
+    //        envia_foco_al_siguiente_campo(Number(index));
+    //    },
+    //}).dxValidator({
+    //    validationGroup: ValidarGestionDocParametro1,
+    //    validationRules: [
+    //        {
+    //            type: 'required',
+    //            message: 'Tercero requerido(a)'
+    //        }
+    //    ]
+    //});
 
     // Botón Guardar
     $("#BtnGuardarDocParametro1").dxButton({
-        tabIndex: codpermiso_DocParametro1 + '3',
+        tabIndex: codpermiso_DocParametro1 + '2',
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -415,24 +415,24 @@ app.controller('GestionDocParametro1Controller', function GestionDocParametro1Co
                 });
             }
 
-            // Validar campo vacío
-            if (Datos_DocParametro1_StrTercero == '' || Datos_DocParametro1_StrTercero == null || Datos_DocParametro1_StrTercero.length > 50) {
-                $('#txtDocParametro1_StrTercero').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionDocParametro1,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Tercero requerido(a)'
-                        },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            min: 1,
-                            message: "Tercero permite máximo 50 caracteres."
-                        }
-                    ]
-                });
-            }
+            //// Validar campo vacío
+            //if (Datos_DocParametro1_StrTercero == '' || Datos_DocParametro1_StrTercero == null || Datos_DocParametro1_StrTercero.length > 50) {
+            //    $('#txtDocParametro1_StrTercero').dxLookup({}).dxValidator({
+            //        validationGroup: ValidarGestionDocParametro1,
+            //        validationRules: [
+            //            {
+            //                type: 'required',
+            //                message: 'Tercero requerido(a)'
+            //            },
+            //            {
+            //                type: "stringLength",
+            //                max: 50,
+            //                min: 1,
+            //                message: "Tercero permite máximo 50 caracteres."
+            //            }
+            //        ]
+            //    });
+            //}
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
