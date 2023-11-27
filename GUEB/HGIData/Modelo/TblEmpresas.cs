@@ -659,6 +659,7 @@ namespace HGIData.Modelo
         public bool IntIncluyeIvaF12 { get; set; }
         public bool IntTempxUsuario { get; set; }
         public bool IntDiasPorTransaccion { get; set; }
+        public short IntDedVacacionesIBC { get; set; }
     
         public virtual TblEmpresasCamposFormato TblEmpresasCamposFormato { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

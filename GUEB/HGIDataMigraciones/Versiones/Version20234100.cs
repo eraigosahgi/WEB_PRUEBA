@@ -297,5 +297,24 @@ namespace HGIDataMigraciones
 		}
 
 
+
+		public static string GetScript_20234106()
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2023.4 Rev6 ****************************************/
+
+				/********** CASO 710413 Nuevo Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntDedVacacionesIBC' AND TABLE_NAME = 'TblEmpresas')
+				BEGIN
+					ALTER TABLE TblEmpresas
+					ADD IntDedVacacionesIBC smallint NOT NULL default(0);
+				END";
+
+			return sql;
+		}
+
+
 	}
 }

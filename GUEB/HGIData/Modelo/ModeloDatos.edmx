@@ -3005,6 +3005,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntIncluyeIvaF12" Type="bit" Nullable="false" />
           <Property Name="IntTempxUsuario" Type="bit" Nullable="false" />
           <Property Name="IntDiasPorTransaccion" Type="bit" Nullable="false" />
+          <Property Name="IntDedVacacionesIBC" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEmpresasCamposFormato">
           <Key>
@@ -19985,6 +19986,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblRetRegimen" Relationship="Modelo.FK_TblRetRegimen_TblEmpresas" FromRole="TblEmpresas" ToRole="TblRetRegimen" />
           <NavigationProperty Name="TblSaldosBancos" Relationship="Modelo.FK_TblSaldosBancos_TblEmpresas" FromRole="TblEmpresas" ToRole="TblSaldosBancos" />
           <NavigationProperty Name="TblVariablesDetalle" Relationship="Modelo.FK_TblVariablesDetalle_TblEmpresas" FromRole="TblEmpresas" ToRole="TblVariablesDetalle" />
+          <Property Name="IntDedVacacionesIBC" Type="Int16" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEmpresasCamposFormato">
           <Key>
@@ -30672,7 +30674,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrLote" Type="Int32" Nullable="false" />
           <Property Name="StrTalla" Type="Int32" Nullable="false" />
           <Property Name="StrColor" Type="Int32" Nullable="false" />
-          <Property Name="StrSerie" Type="String" Nullable="false" />
+          <Property Name="StrSerie" Type="String" Nullable="false" MaxLength="100" Unicode="false" FixedLength="false" />
           <Property Name="IntDocumentoRef" Type="Int32" Nullable="false" />
           <Property Name="StrVinculado" Type="Int32" Nullable="false" />
           <Property Name="IntValor" Type="Decimal" Precision="17" Scale="5" />
@@ -32967,6 +32969,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblEmpresas">
             <EntityTypeMapping TypeName="Modelo.TblEmpresas">
               <MappingFragment StoreEntitySet="TblEmpresas">
+                <ScalarProperty Name="IntDedVacacionesIBC" ColumnName="IntDedVacacionesIBC" />
                 <ScalarProperty Name="IntDiasPorTransaccion" ColumnName="IntDiasPorTransaccion" />
                 <ScalarProperty Name="IntTempxUsuario" ColumnName="IntTempxUsuario" />
                 <ScalarProperty Name="IntIncluyeIvaF12" ColumnName="IntIncluyeIvaF12" />
