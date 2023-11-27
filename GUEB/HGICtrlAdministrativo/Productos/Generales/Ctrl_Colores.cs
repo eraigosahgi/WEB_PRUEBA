@@ -11,6 +11,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Drawing;
 
 
 //MODIFICAR EL NAMESPACE DEPENDIENTO DEL PROYECTO
@@ -177,6 +178,9 @@ namespace HGICtrlAdministrativo
         }
 
         #endregion
+
+
+       
 
     }
 }

@@ -18,7 +18,7 @@ using System.Net.Http;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
-
+using System.Drawing;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -97,7 +97,7 @@ namespace HGIWebApi.ApiControllers
         #region Actualizar
         [JwtAuthentication]
         [HttpPut]
-        public HttpResponseMessage Actualizar(TblColores Objeto)
+        public HttpResponseMessage Actualizar(TblColoresJS Objeto)
         {
             try
             {
@@ -108,7 +108,22 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_Colores _ctrl = new Ctrl_Colores(auth);
 
-                TblColores tabla = _ctrl.Actualizar(Objeto);
+                TblColores tabla_real = new TblColores();
+
+                tabla_real.IdSeguridad = Objeto.IdSeguridad;
+                tabla_real.IntOrden = Objeto.IntOrden;
+                tabla_real.StrDescripcion = Objeto.StrDescripcion;
+                tabla_real.StrIdColor = Objeto.StrIdColor;
+                tabla_real.Color = toInt(Objeto.Color);
+
+                TblColores tabla = _ctrl.Actualizar(tabla_real);
+
+
+                //static Integer gd.rgba(Integer red,    Integer green,    Integer blue,    Number alpha);
+
+                var rr = Color.FromArgb(0, 128, 0);
+
+                var d = rr.ToArgb();
 
                 var resultado = new
                 {
@@ -279,7 +294,7 @@ namespace HGIWebApi.ApiControllers
                 res.StrIdColor,
                 res.StrDescripcion,
                 res.IdSeguridad,
-                res.Color,
+                Color = toRgba(res.Color),
                 res.IntOrden,
             });
 
@@ -299,7 +314,7 @@ namespace HGIWebApi.ApiControllers
                 res.StrIdColor,
                 res.StrDescripcion,
                 res.IdSeguridad,
-                res.Color,
+                Color = toRgba(res.Color),
                 res.IntOrden,
             };
 
@@ -309,6 +324,42 @@ namespace HGIWebApi.ApiControllers
         #endregion
 
 
+        #region ConvertirColor
+
+
+        //Se crea un objeto igual al original, pero se cambia el tipo de datos del color, para que pueda recibir el codigo del color del control de colores de devextreme
+        public partial class TblColoresJS
+        {
+            public string StrIdColor { get; set; }
+            public string StrDescripcion { get; set; }
+            public System.Guid IdSeguridad { get; set; }
+            public string Color { get; set; }
+            public int IntOrden { get; set; }
+        }
+
+        public int toInt(string color)
+        {
+            var rr = Color.FromArgb(0, 128, 0, 0);
+
+            var d = rr.ToArgb();
+
+            return d;
+        }
+
+        public static string toRgba(int color)
+        {
+
+            Color c = Color.FromArgb(color);
+
+            //var rr = Color.FromArgb(0, 128, 0, 0);
+
+            //rr.ToString();
+
+            //var d = rr.ToArgb();
+
+            return c.ToString();
+        }
+        #endregion
 
     }
 
