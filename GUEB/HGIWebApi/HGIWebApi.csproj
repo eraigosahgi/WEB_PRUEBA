@@ -405,6 +405,7 @@
     <Compile Include="ApiControllers\Configuracion\DatosFijosApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\EmpresasApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\ParametrosGeneralesApiController.cs" />
+    <Compile Include="ApiControllers\Configuracion\PendientesApiController.cs" />
     <Compile Include="ApiControllers\Configuracion\PlantillasCorreoApiController.cs" />
     <Compile Include="ApiControllers\Contable\ActivosFijos\ActivosContablesApiController.cs" />
     <Compile Include="ApiControllers\Contable\Configuracion\ComprobantesApiController.cs" />

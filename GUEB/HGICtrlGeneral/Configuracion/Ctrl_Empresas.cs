@@ -459,8 +459,17 @@ namespace HGICtrlGeneral
 				objeto.StrVendedorDocEcommerce = string.Empty;
 				objeto.StrBodegaDocEcommerce = string.Empty;
 				objeto.StrTransaccionDocCRM = string.Empty;
-				objeto.StrPOSParametro1 = string.Empty;
-				objeto.StrPOSParametro2 = string.Empty;
+
+                if (objeto.StrPOSParametro1 == string.Empty)
+                {
+                    objeto.StrPOSParametro1 = "Parametro 1 Pos";
+                }
+
+                if (objeto.StrPOSParametro2 == string.Empty)
+                {
+                    objeto.StrPOSParametro2 = "Parametro 2 Pos";
+                }
+
 				objeto.StrPerfilCrmUsuarioExterno = string.Empty;
 				objeto.StrUrlCrm = string.Empty;
 
@@ -500,7 +509,7 @@ namespace HGICtrlGeneral
 				objeto_retorno.StrFormatoICantidad = objeto.StrFormatoICantidad;
 				objeto_retorno.StrFormatoIPrecio = objeto.StrFormatoIPrecio;
 
-				if (this.autenticacion.App_Codigo == 23 || this.autenticacion.App_Codigo == 26)
+				if (this.autenticacion.App_Codigo == 23)
 				{
 					//Campos pestaña Admin/General
 					objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;
@@ -552,7 +561,7 @@ namespace HGICtrlGeneral
                         objeto_retorno.IntIncluyeDescuentoEnCosto = objeto.IntIncluyeDescuentoEnCosto;
                         objeto_retorno.IntFormaCosteo = objeto.IntFormaCosteo;
                         objeto_retorno.IntPorUtilidadSobreVenta = objeto.IntPorUtilidadSobreVenta;
-                        objeto_retorno.IntActualizaConPrecio1 = objeto.IntActualizaConPrecio1;
+                        objeto_retorno.IntActualizaPrecio1 = objeto.IntActualizaPrecio1;
                         objeto_retorno.IntActualizaPrecioAuto = objeto.IntActualizaPrecioAuto;
                         objeto_retorno.IntReordenar = objeto.IntReordenar;
                         objeto_retorno.IntMostrarBanco = objeto.IntMostrarBanco;
@@ -631,7 +640,87 @@ namespace HGICtrlGeneral
 					objeto_retorno.StrConceptoApoyoSostenimiento = objeto.StrConceptoApoyoSostenimiento;
 				}
 
-				objeto_retorno = this.Edit(objeto_retorno);
+                else if (this.autenticacion.App_Codigo == 26)
+                {
+                    //Campos pestaña Admin/General
+                    objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;
+                    objeto_retorno.StrFormatoValorD = objeto.StrFormatoValorD;
+                    objeto_retorno.StrFormatoPrecio = objeto.StrFormatoPrecio;
+                    objeto_retorno.StrFormatoCantidad = objeto.StrFormatoCantidad;
+                    objeto_retorno.StrFormatoPorcentaje = objeto.StrFormatoPorcentaje;
+                    objeto_retorno.IntDecimalesAdm = objeto.IntDecimalesAdm;
+                    objeto_retorno.IntDecimalesAdmD = objeto.IntDecimalesAdmD;
+                    objeto_retorno.IntDecimalesPrecio = objeto.IntDecimalesPrecio;
+                    objeto_retorno.IntDecimalesCan = objeto.IntDecimalesCan;
+                    objeto_retorno.IntDecimalesPorcentaje = objeto.IntDecimalesPorcentaje;
+
+                    //Campos pestaña Defecto
+                    objeto_retorno.TblTiposDef = objeto.TblTiposDef;
+                    objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
+                    objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
+                    objeto_retorno.TblSectoresDef = objeto.TblSectoresDef;
+                    objeto_retorno.TblBarriosDef = objeto.TblBarriosDef;
+                    objeto_retorno.TblEntidadesDef = objeto.TblEntidadesDef;
+                    objeto_retorno.TblSucursalesDef = objeto.TblSucursalesDef;
+                    objeto_retorno.StrTerTipoIdDef = objeto.StrTerTipoIdDef;
+                    objeto_retorno.StrTerTelefonoDef = objeto.StrTerTelefonoDef;
+                    objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
+                    objeto_retorno.TblSubCCostoDef = objeto.TblSubCCostoDef;
+                    objeto_retorno.TblLineasDef = objeto.TblLineasDef;
+                    objeto_retorno.TblGruposDef = objeto.TblGruposDef;
+                    objeto_retorno.TblUnidadesDef = objeto.TblUnidadesDef;
+                    objeto_retorno.TblIvasDef = objeto.TblIvasDef;
+                    objeto_retorno.StrTerDireccionDef = objeto.StrTerDireccionDef;
+                    objeto_retorno.StrTerCodPostalDef = objeto.StrTerCodPostalDef;
+                    objeto_retorno.StrTerMailDef = objeto.StrTerMailDef;
+                    objeto_retorno.IntTerDireccionDef = objeto.IntTerDireccionDef;
+                    objeto_retorno.IntTerTelefonoDef = objeto.IntTerTelefonoDef;
+                    objeto_retorno.IntTerCodPostalDef = objeto.IntTerCodPostalDef;
+                    objeto_retorno.IntTerMailDef = objeto.IntTerMailDef;
+
+                    #region Happgi Plus
+
+                    if (autenticacion.App_Edicion_Codigo >= 1)
+                    {
+
+                        objeto_retorno.KardexDef = objeto.KardexDef;
+                        objeto_retorno.IntProcesaPEntradas = objeto.IntProcesaPEntradas;
+                        objeto_retorno.IntSaldoCero = objeto.IntSaldoCero;
+                        objeto_retorno.IntValidaCosteoSalidas = objeto.IntValidaCosteoSalidas;
+                        objeto_retorno.IntValuacionInventario = objeto.IntValuacionInventario;
+                        objeto_retorno.IntKardexAut = objeto.IntKardexAut;
+                        objeto_retorno.IntIncluyeDescuentoEnCosto = objeto.IntIncluyeDescuentoEnCosto;
+                        objeto_retorno.IntFormaCosteo = objeto.IntFormaCosteo;
+                        objeto_retorno.IntPorUtilidadSobreVenta = objeto.IntPorUtilidadSobreVenta;
+                        objeto_retorno.IntActualizaPrecio1 = objeto.IntActualizaPrecio1;
+                        objeto_retorno.IntActualizaPrecioAuto = objeto.IntActualizaPrecioAuto;
+                        objeto_retorno.IntReordenar = objeto.IntReordenar;
+                        objeto_retorno.IntMostrarBanco = objeto.IntMostrarBanco;
+                        //Nuevo campos edicion > 1
+                        objeto_retorno.IntInventarioLote = objeto.IntInventarioLote;
+                        objeto_retorno.IntInvTalla = objeto.IntInvTalla;
+                        objeto_retorno.IntInvColor = objeto.IntInvColor;
+                        objeto_retorno.StrNombreLote = objeto.StrNombreLote;
+                        objeto_retorno.StrInvDesTalla = objeto.StrInvDesTalla;
+                        objeto_retorno.StrInvDesColor = objeto.StrInvDesColor;
+
+                    }
+
+                    #endregion
+
+                    //Campos Pestaña Pos
+                    objeto_retorno.IntMostrarBanco = objeto.IntMostrarBanco;
+                    objeto_retorno.IntModificaFPago = objeto.IntModificaFPago;
+                    objeto_retorno.IntCreaMaestroPV = objeto.IntCreaMaestroPV;
+                    objeto_retorno.IntTempxUsuario = objeto.IntTempxUsuario;
+                    objeto_retorno.BitAutoGuardarPos = objeto.BitAutoGuardarPos;
+                    objeto_retorno.StrPOSParametro1 = objeto.StrPOSParametro1;
+                    objeto_retorno.StrPOSParametro2 = objeto.StrPOSParametro2;
+
+
+                }
+
+                objeto_retorno = this.Edit(objeto_retorno);
 			}
 			catch (Exception e)
 			{

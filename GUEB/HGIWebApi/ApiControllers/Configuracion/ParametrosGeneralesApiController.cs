@@ -716,7 +716,12 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				d.IntTerCodPostalDef,
 				d.IntTerMailDef,
 				d.TblEmpresasCamposFormato.StrCampo1,
-                d.TblEmpresasCamposFormato.StrCampo2
+                d.TblEmpresasCamposFormato.StrCampo2,
+                d.IntCreaMaestroPV,
+                d.IntTempxUsuario,
+                d.BitAutoGuardarPos,
+                d.StrPOSParametro1,
+                d.StrPOSParametro2
             };
             return resultado;
         }

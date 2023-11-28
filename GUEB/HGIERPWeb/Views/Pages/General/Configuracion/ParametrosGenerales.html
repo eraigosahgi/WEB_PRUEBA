@@ -22,6 +22,7 @@
                         <li class="nav-item"><a href="!#tabs_parametros_content_Admin" id="tabs_parametros_Admin" class="nav-link border-right-0" data-toggle="tab"><i class="icon-cogs mr-2"></i> Administrativo</a></li>
                         <li class="nav-item"><a href="!#tabs_parametros_content_Contable" id="tabs_parametros_Contable" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Contable</a></li>
                         <li class="nav-item"><a href="!#tabs_parametros_content_Nomina" id="tabs_parametros_Nomina" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Nómina</a></li>
+                        <li class="nav-item"><a href="!#tabs_parametros_content_Pos" id="tabs_parametros_Pos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-typewriter mr-2"></i> Pos</a></li>
                         <li class="nav-item"><a href="!#tabs_parametros_content_Mensajes" id="tabs_parametros_Mensajes" class="nav-link border-right-0" data-toggle="tab"><i class="icon-bubble-dots3 mr-2"></i> Mensajes</a></li>
                         <li class="nav-item"><a href="!#tabs_parametros_content_Plantilla" id="tabs_parametros_Plantilla" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Plantillas</a></li>
                         <li class="nav-item"><a href="!#tabs_parametros_content_Defecto" id="tabs_parametros_Defecto" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Defecto</a></li>
@@ -79,6 +80,8 @@
                                     <ul class="nav nav-tabs ">
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Inventarios" id="tabs_parametrosAdmin_Inventarios" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
+                                        <!--<li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Pos" id="tabs_parametrosAdmin_Pos" class="nav-link border-right-0" data-toggle="tab"><i class="mi-store-mall-directory mr-2"></i> POS</a></li>-->
+
                                     </ul>
                                 </div>
                             </div>
@@ -594,6 +597,62 @@
                                                 </div>
                                             </div>
                                         </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Pos-->
+                        <div class="tab-pane p-0" id="tabs_parametros_content_Pos">
+                            <label class="font-weight-semibold">Punto de Venta</label>
+                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+ 
+
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <!--Grid de Pendientes-->
+                                    <div id="Panel_ParametrosGenerales_Pos_Pendientes">
+                                        <div id="card-body">
+                                            <div id="Grid_ParametrosGenerales_Pos_Pendientes"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <div class="dx-field">
+                                        <div id="TxtParametrosGenerales_Pos_IntMostrarBanco"></div>
+                                    </div>
+                                    <div class="dx-field">
+                                        <div id="TxtParametrosGenerales_Pos_IntModificaFPago"></div>
+                                    </div>
+                                    <div class="dx-field">
+                                        <div id="TxtParametrosGenerales_Pos_IntCreaMaestroPV"></div>
+                                    </div>
+                                    <div class="dx-field">
+                                        <div id="TxtParametrosGenerales_Pos_IntTempxUsuario"></div>
+                                    </div>
+                                    <br />
+                                    <label class="font-weight-semibold">Parámetros Pos</label>
+                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Parámetro 1</div>
+                                        <div class="dx-field-value">
+                                            <div id="TxtParametrosGenerales_Pos_Parametro1"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Parámetro 2</div>
+                                        <div class="dx-field-value">
+                                            <div id="TxtParametrosGenerales_Pos_Parametro2"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <div class="dx-field">
+                                        <div id="TxtParametrosGenerales_Pos_BitAutoGuardarPos"></div>
                                     </div>
                                 </div>
                             </div>
