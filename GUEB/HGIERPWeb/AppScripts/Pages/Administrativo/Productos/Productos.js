@@ -3113,24 +3113,12 @@ app.controller('GestionProductosController', function GestionProductosController
 			    }],
 			},
             {
-                caption: "Linea",
-                dataField: "StrLinea",
-                visible: false
-            },
-            {
-                caption: "Grupo",
-                dataField: "StrGrupo",
-                visible: false
-            },
-            {
-                caption: "Producto",
-                dataField: "StrProducto",
-                visible: false
-            },
-            {
-                caption: "Vinculado",
-                dataField: "StrVinculado",
-                visible: false
+                caption: 'Orden',
+                dataField: 'IntOrden',
+                validationRules: [{
+                    type: 'required',
+                    message: 'Este campo es requerido',
+                }],
             },
             {
                 caption: 'Precio',
@@ -3150,16 +3138,6 @@ app.controller('GestionProductosController', function GestionProductosController
                     message: 'Este campo es requerido',
                 }],
             },
-            {
-                caption: "Lista",
-                dataField: "IntLista",
-                visible: false
-            },
-            {
-                caption: "Descuento",
-                dataField: "IntDescuento",
-                visible: false
-            },
 			{
 			    caption: 'Moneda',
 			    dataField: 'StrMoneda',
@@ -3176,14 +3154,6 @@ app.controller('GestionProductosController', function GestionProductosController
 			        message: 'Este campo es requerido',
 			    }],
 			},
-            {
-                caption: 'Orden',
-                dataField: 'IntOrden',
-                validationRules: [{
-                    type: 'required',
-                    message: 'Este campo es requerido',
-                }],
-            },
 			////Botón Eliminar
 			//{
 			//    caption: "",
