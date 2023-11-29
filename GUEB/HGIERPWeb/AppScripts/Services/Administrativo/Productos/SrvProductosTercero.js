@@ -13,24 +13,44 @@ app.service('SrvProductosTercero', function ($http, $location, $q) {
 	//	});
 	//}
 
-	this.Obtener = function (codigo_tercero, codigo_producto, maestro) {
+	//this.Obtener = function (codigo_tercero, codigo_producto, maestro) {
 
-		var productos_tercero = {
-			codigo_tercero: codigo_tercero,
-			codigo_producto: codigo_producto,
-			maestro: maestro
-		}
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ProductosTercero/Consultar', data: productos_tercero, method: 'Post' }).then(function (response) {
-			return response.data;
-		}, function (response) {
-			ErrorGeneral(response.data);
-			return $q.reject(response.data);
-		});
-	}
+	//	var productos_tercero = {
+	//		codigo_tercero: codigo_tercero,
+	//		codigo_producto: codigo_producto,
+	//		maestro: maestro
+	//	}
+	//	return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ProductosTercero/Consultar', data: productos_tercero, method: 'Post' }).then(function (response) {
+	//		return response.data;
+	//	}, function (response) {
+	//		ErrorGeneral(response.data);
+	//		return $q.reject(response.data);
+	//	});
+	//}
+
+    // Obtener todo
+    this.Obtener = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ProductosTercero/Consultar').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+    // Obtener lista de Productos Tercero
+    this.ObtenerSinPermiso = function () {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ProductosTercero/Consultar?valida_permiso=false').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
 	//Insertar
-	this.Guardar = function (datos, maestro, completar) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ProductosTercero/Insertar?maestro=' + maestro + '&completar=' + completar, data: datos, method: 'Post' }).then(function (response) {
+	this.Guardar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ProductosTercero/Insertar/', data: datos, method: 'Post' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
@@ -39,8 +59,8 @@ app.service('SrvProductosTercero', function ($http, $location, $q) {
 	}
 
 	//Editar
-	this.Editar = function (datos, maestro, completar) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ProductosTercero/Actualizar?maestro=' + maestro + '&completar=' + completar, data: datos, method: 'Put' }).then(function (response) {
+	this.Editar = function (datos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ProductosTercero/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
@@ -49,8 +69,8 @@ app.service('SrvProductosTercero', function ($http, $location, $q) {
 	}
 
 	//Eliminar
-	this.Eliminar = function (IdSeguridad, maestro) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ProductosTercero/Eliminar?IdSeguridad=' + IdSeguridad + '&maestro=' + maestro, method: 'DELETE' }).then(function (response) {
+	this.Eliminar = function (datos) {
+	    return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/ProductosTercero/Eliminar?codigo_ctrl=' + datos, method: 'DELETE' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
