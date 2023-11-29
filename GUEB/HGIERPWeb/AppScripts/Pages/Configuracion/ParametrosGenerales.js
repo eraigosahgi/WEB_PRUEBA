@@ -20,15 +20,17 @@ var opcion_permiso = 2310532, funcion_formulario = "Consultar";
 app.controller('ParametrosGeneralesController', function ParametrosGeneralesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvParametrosGenerales, SrvFormatosNet, SrvCorreos, SrvConceptosNom, SrvPlantillasCorreo, SrvDatosFijos) {
 
 	//Campos Pestaña General
-	var Datos_IntModoGral, Datos_StrFormatoIValor, Datos_StrFormatoICantidad, Datos_StrFormatoIPrecio;
+    var Datos_IntModoGral, Datos_StrFormatoIValor, Datos_StrFormatoICantidad, Datos_StrFormatoIPrecio;
+
+    //Campos Pestaña Parametros
+    var Datos_StrTerceroDato0, Datos_StrTerceroDato1, Datos_StrTerceroDato2, Datos_StrTerceroDato3, Datos_StrTerceroDato4, Datos_StrTerceroDato5, Datos_StrTerceroDato6, Datos_StrTerceroDato7, Datos_StrTerceroDatoN1, Datos_StrTerceroDatoN2, Datos_IntTerceroAnchoDato0, Datos_IntTerceroAnchoDato1, Datos_IntTerceroAnchoDato2, Datos_IntTerceroAnchoDato3, Datos_IntTerceroAnchoDato4, Datos_IntTerceroAnchoDato5, Datos_IntTerceroAnchoDato6, Datos_IntTerceroAnchoDato7, Datos_IntTerceroAnchoDatoN1, Datos_IntTerceroAnchoDatoN2, Datos_StrNombreContactoTecnico1, Datos_StrNombreContactoTecnico2, Datos_StrNombreContactoTecnico3, Datos_StrNombreContactoTecnico4, Datos_StrNombreContactoTecnico5, Datos_StrTerceroParametro1, Datos_StrTerceroParametro2, Datos_StrTerceroParametro3, Datos_StrTerceroParametro4, Datos_StrTerceroParametro5;
 
 	//Campos Pestaña Administrativo
 	var Datos_StrFormatoValor, Datos_StrFormatoValorD, Datos_StrFormatoPrecio, Datos_StrFormatoCantidad, Datos_StrFormatoPorcentaje, Datos_IntDecimalesAdm, Datos_IntDecimalesAdmD,
 	Datos_IntDecimalesPrecio, Datos_IntDecimalesCan, Datos_IntDecimalesPorcentaje;
 
 	//Campos Pestaña Administrativo Happgi Plus
-	var
-    Datos_KardexPorDefecto,
+	var Datos_KardexPorDefecto,
 	Datos_IntPrimeroEntradas,
 	Datos_IntManejaFactor,
 	Datos_IntSaldos,
@@ -59,7 +61,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 	var Datos_IntInTerValo, Datos_IntPeriodosNom, Datos_StrFormatoCantidadN, Datos_StrFormatoValorN, Datos_IntDecimalesNom, Datos_IntFormatoDocumentoNom, Datos_PG_TelefonoDef, Datos_PG_DireccionDef, Datos_PG_EmailFEDef, Datos_PGIntTerDireccionDef, Datos_PGIntTerMailDef, Datos_PGIntTerTelefonoDef, Datos_PGIntTerCodPostalDef;
 
     //Campos Pestaña Pos
-	var Datos_IntMostrarBanco, Datos_IntModificaFPago, Datos_IntCreaMaestroPV, Datos_IntTempxUsuario, Datos_BitAutoGuardarPos, Datos_StrPOSParametro1, Datos_StrPOSParametro2
+	var Datos_IntMostrarBanco, Datos_IntModificaFPago, Datos_IntCreaMaestroPV, Datos_IntTempxUsuario, Datos_BitAutoGuardarPos, Datos_StrPOSParametro1, Datos_StrPOSParametro2, Datos_StrParam1Producto, Datos_StrParam2Producto, Datos_StrParam3Producto, Datos_StrParam4Producto, Datos_StrParam5Producto, Datos_StrParam6Producto, Datos_StrParam7Producto, Datos_StrParam8Producto, Datos_StrParam9Producto, Datos_IntParam1ProductoAncho, Datos_IntParam2ProductoAncho, Datos_IntParam3ProductoAncho, Datos_IntParam4ProductoAncho, Datos_IntParam5ProductoAncho, Datos_IntParam5ProductoAncho, Datos_IntParam6ProductoAncho, Datos_IntParam7ProductoAncho, Datos_IntParam8ProductoAncho, Datos_IntParam9ProductoAncho, Datos_StrProductoParametro1, Datos_StrProductoParametro2, Datos_StrProductoParametro3, Datos_StrProductoParametro4, Datos_StrProductoParametro5, Datos_StrProductoParametro6
 
 	function SeleccionarItem(miArray, ID) {
 		for (var i = 0; i < miArray.length; i += 1) {
@@ -127,6 +129,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 	$("#tabs_parametros_Contable").hide();
 	$("#tabs_parametros_Nomina").hide();
 	$("#tabs_parametros_Pos").hide();
+	$("#tabs_parametros_Params").hide();
+
 
 
 	//Campos Pestaña Contable
@@ -800,9 +804,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 		function CargarCampos(data) {
 
-
-			var datos = data.Datos;
-
+		    var datos = data.Datos;
 
 			$rootScope.Edicion = data.Edicion;
 
@@ -888,6 +890,1014 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 					}
 				}
 			});
+
+		    //Campos Pestaña Parametros
+            //Columna Terceros
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato0").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrTerceroDato0",
+			    accessKey: "TxtParametrosGenerales_Pos_StrTerceroDato0",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrTerceroDato0,
+			    onValueChanged: function (data) {
+			        Datos_StrTerceroDato0 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrTerceroDato0 = datos.StrTerceroDato0;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrTerceroDato0");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato1").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrTerceroDato1",
+			    accessKey: "TxtParametrosGenerales_Pos_StrTerceroDato1",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrTerceroDato1,
+			    onValueChanged: function (data) {
+			        Datos_StrTerceroDato1 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrTerceroDato1 = datos.StrTerceroDato1;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrTerceroDato1");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato2").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrTerceroDato2",
+			    accessKey: "TxtParametrosGenerales_Pos_StrTerceroDato2",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrTerceroDato2,
+			    onValueChanged: function (data) {
+			        Datos_StrTerceroDato2 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrTerceroDato2 = datos.StrTerceroDato2;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrTerceroDato2");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato3").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrTerceroDato3",
+			    accessKey: "TxtParametrosGenerales_Pos_StrTerceroDato3",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrTerceroDato3,
+			    onValueChanged: function (data) {
+			        Datos_StrTerceroDato3 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrTerceroDato3 = datos.StrTerceroDato3;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrTerceroDato3");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato4").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrTerceroDato4",
+			    accessKey: "TxtParametrosGenerales_Pos_StrTerceroDato4",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrTerceroDato4,
+			    onValueChanged: function (data) {
+			        Datos_StrTerceroDato4 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrTerceroDato4 = datos.StrTerceroDato4;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrTerceroDato4");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato5").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrTerceroDato5",
+			    accessKey: "TxtParametrosGenerales_Pos_StrTerceroDato5",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrTerceroDato5,
+			    onValueChanged: function (data) {
+			        Datos_StrTerceroDato5 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrTerceroDato5 = datos.StrTerceroDato5;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrTerceroDato5");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato6").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrTerceroDato6",
+			    accessKey: "TxtParametrosGenerales_Pos_StrTerceroDato6",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrTerceroDato6,
+			    onValueChanged: function (data) {
+			        Datos_StrTerceroDato6 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrTerceroDato6 = datos.StrTerceroDato6;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrTerceroDato6");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato7").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrTerceroDato7",
+			    accessKey: "TxtParametrosGenerales_Pos_StrTerceroDato7",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrTerceroDato7,
+			    onValueChanged: function (data) {
+			        Datos_StrTerceroDato7 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrTerceroDato7 = datos.StrTerceroDato7;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrTerceroDato7");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato0").dxNumberBox({
+			    name: "TxtParametrosGenerales_Pos_IntTerceroAnchoDato0",
+			    accessKey: "TxtParametrosGenerales_Pos_IntTerceroAnchoDato0",
+			    showSpinButtons: true,
+			    min: 0,
+			    disabled: true,
+			    value: datos.IntTerceroAnchoDato0,
+			    onValueChanged: function (data) {
+			        Datos_IntTerceroAnchoDato0 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_IntTerceroAnchoDato0 = datos.IntTerceroAnchoDato0;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntTerceroAnchoDato0");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato1").dxNumberBox({
+			    name: "TxtParametrosGenerales_Pos_IntTerceroAnchoDato1",
+			    accessKey: "TxtParametrosGenerales_Pos_IntTerceroAnchoDato1",
+			    showSpinButtons: true,
+			    min: 0,
+			    disabled: true,
+			    value: datos.IntTerceroAnchoDato1,
+			    onValueChanged: function (data) {
+			        Datos_IntTerceroAnchoDato1 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_IntTerceroAnchoDato1 = datos.IntTerceroAnchoDato1;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntTerceroAnchoDato1");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato2").dxNumberBox({
+			    name: "TxtParametrosGenerales_Pos_IntTerceroAnchoDato2",
+			    accessKey: "TxtParametrosGenerales_Pos_IntTerceroAnchoDato2",
+			    showSpinButtons: true,
+			    min: 0,
+			    disabled: true,
+			    value: datos.IntTerceroAnchoDato2,
+			    onValueChanged: function (data) {
+			        Datos_IntTerceroAnchoDato2 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_IntTerceroAnchoDato0 = datos.IntTerceroAnchoDato2;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntTerceroAnchoDato2");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato3").dxNumberBox({
+			    name: "TxtParametrosGenerales_Pos_IntTerceroAnchoDato3",
+			    accessKey: "TxtParametrosGenerales_Pos_IntTerceroAnchoDato3",
+			    showSpinButtons: true,
+			    min: 0,
+			    disabled: true,
+			    value: datos.IntTerceroAnchoDato3,
+			    onValueChanged: function (data) {
+			        Datos_IntTerceroAnchoDato3 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_IntTerceroAnchoDato3 = datos.IntTerceroAnchoDato3;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntTerceroAnchoDato3");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato4").dxNumberBox({
+			    name: "TxtParametrosGenerales_Pos_IntTerceroAnchoDato4",
+			    accessKey: "TxtParametrosGenerales_Pos_IntTerceroAnchoDato4",
+			    showSpinButtons: true,
+			    min: 0,
+			    disabled: true,
+			    value: datos.IntTerceroAnchoDato4,
+			    onValueChanged: function (data) {
+			        Datos_IntTerceroAnchoDato4 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_IntTerceroAnchoDato4 = datos.IntTerceroAnchoDato4;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntTerceroAnchoDato4");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato5").dxNumberBox({
+			    name: "TxtParametrosGenerales_Pos_IntTerceroAnchoDato5",
+			    accessKey: "TxtParametrosGenerales_Pos_IntTerceroAnchoDato5",
+			    showSpinButtons: true,
+			    min: 0,
+			    disabled: true,
+			    value: datos.IntTerceroAnchoDato5,
+			    onValueChanged: function (data) {
+			        Datos_IntTerceroAnchoDato5 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_IntTerceroAnchoDato5 = datos.IntTerceroAnchoDato5;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntTerceroAnchoDato5");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato6").dxNumberBox({
+			    name: "TxtParametrosGenerales_Pos_IntTerceroAnchoDato6",
+			    accessKey: "TxtParametrosGenerales_Pos_IntTerceroAnchoDato6",
+			    showSpinButtons: true,
+			    min: 0,
+			    disabled: true,
+			    value: datos.IntTerceroAnchoDato6,
+			    onValueChanged: function (data) {
+			        Datos_IntTerceroAnchoDato6 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_IntTerceroAnchoDato6 = datos.IntTerceroAnchoDato6;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntTerceroAnchoDato6");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato7").dxNumberBox({
+			    name: "TxtParametrosGenerales_Pos_IntTerceroAnchoDato7",
+			    accessKey: "TxtParametrosGenerales_Pos_IntTerceroAnchoDato7",
+			    showSpinButtons: true,
+			    min: 0,
+			    disabled: true,
+			    value: datos.IntTerceroAnchoDato7,
+			    onValueChanged: function (data) {
+			        Datos_IntTerceroAnchoDato7 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_IntTerceroAnchoDato7 = datos.IntTerceroAnchoDato7;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntTerceroAnchoDato7");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrTerceroDatoN1").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrTerceroDatoN1",
+			    accessKey: "TxtParametrosGenerales_Pos_StrTerceroDatoN1",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrTerceroDatoN1,
+			    onValueChanged: function (data) {
+			        Datos_StrTerceroDatoN1 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrTerceroDatoN1 = datos.StrTerceroDatoN1;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrTerceroDatoN1");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrTerceroDatoN2").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrTerceroDatoN2",
+			    accessKey: "TxtParametrosGenerales_Pos_StrTerceroDatoN2",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrTerceroDatoN2,
+			    onValueChanged: function (data) {
+			        Datos_StrTerceroDatoN2 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrTerceroDatoN2 = datos.StrTerceroDatoN2;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrTerceroDatoN2");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDatoN1").dxNumberBox({
+			    name: "TxtParametrosGenerales_Pos_IntTerceroAnchoDatoN1",
+			    accessKey: "TxtParametrosGenerales_Pos_IntTerceroAnchoDatoN1",
+			    showSpinButtons: true,
+			    min: 0,
+			    disabled: true,
+			    value: datos.IntTerceroAnchoDatoN1,
+			    onValueChanged: function (data) {
+			        Datos_IntTerceroAnchoDatoN1 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_IntTerceroAnchoDatoN1 = datos.IntTerceroAnchoDatoN1;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntTerceroAnchoDatoN1");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDatoN2").dxNumberBox({
+			    name: "TxtParametrosGenerales_Pos_IntTerceroAnchoDatoN2",
+			    accessKey: "TxtParametrosGenerales_Pos_IntTerceroAnchoDatoN2",
+			    showSpinButtons: true,
+			    min: 0,
+			    disabled: true,
+			    value: datos.IntTerceroAnchoDatoN2,
+			    onValueChanged: function (data) {
+			        Datos_IntTerceroAnchoDatoN2 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_IntTerceroAnchoDatoN2 = datos.IntTerceroAnchoDatoN2;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntTerceroAnchoDatoN2");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrNombreContactoTecnico1").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrNombreContactoTecnico1",
+			    accessKey: "TxtParametrosGenerales_Pos_StrNombreContactoTecnico1",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrNombreContactoTecnico1,
+			    onValueChanged: function (data) {
+			        Datos_StrNombreContactoTecnico1 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrNombreContactoTecnico1 = datos.StrNombreContactoTecnico1;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrNombreContactoTecnico1");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrNombreContactoTecnico2").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrNombreContactoTecnico2",
+			    accessKey: "TxtParametrosGenerales_Pos_StrNombreContactoTecnico2",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrNombreContactoTecnico2,
+			    onValueChanged: function (data) {
+			        Datos_StrNombreContactoTecnico2 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrNombreContactoTecnico2 = datos.StrNombreContactoTecnico2;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrNombreContactoTecnico2");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrNombreContactoTecnico3").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrNombreContactoTecnico3",
+			    accessKey: "TxtParametrosGenerales_Pos_StrNombreContactoTecnico3",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrNombreContactoTecnico3,
+			    onValueChanged: function (data) {
+			        Datos_StrNombreContactoTecnico3 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrNombreContactoTecnico3 = datos.StrNombreContactoTecnico3;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrNombreContactoTecnico3");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrNombreContactoTecnico4").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrNombreContactoTecnico4",
+			    accessKey: "TxtParametrosGenerales_Pos_StrNombreContactoTecnico4",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrNombreContactoTecnico4,
+			    onValueChanged: function (data) {
+			        Datos_StrNombreContactoTecnico4 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrNombreContactoTecnico4 = datos.StrNombreContactoTecnico4;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrNombreContactoTecnico4");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrNombreContactoTecnico5").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrNombreContactoTecnico5",
+			    accessKey: "TxtParametrosGenerales_Pos_StrNombreContactoTecnico5",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrNombreContactoTecnico5,
+			    onValueChanged: function (data) {
+			        Datos_StrNombreContactoTecnico5 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrNombreContactoTecnico5 = datos.StrNombreContactoTecnico5;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrNombreContactoTecnico5");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrTerceroParametro1").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrTerceroParametro1",
+			    accessKey: "TxtParametrosGenerales_Pos_StrTerceroParametro1",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrTerceroParametro1,
+			    onValueChanged: function (data) {
+			        Datos_StrTerceroParametro1 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrTerceroParametro1 = datos.StrTerceroParametro1;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrTerceroParametro1");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrTerceroParametro2").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrTerceroParametro2",
+			    accessKey: "TxtParametrosGenerales_Pos_StrTerceroParametro2",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrTerceroParametro2,
+			    onValueChanged: function (data) {
+			        Datos_StrTerceroParametro2 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrTerceroParametro2 = datos.StrTerceroParametro2;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrTerceroParametro2");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrTerceroParametro3").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrTerceroParametro3",
+			    accessKey: "TxtParametrosGenerales_Pos_StrTerceroParametro3",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrTerceroParametro3,
+			    onValueChanged: function (data) {
+			        Datos_StrTerceroParametro3 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrTerceroParametro3 = datos.StrTerceroParametro3;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrTerceroParametro3");
+			        }
+			    }
+			});
+
+
+			$("#TxtParametrosGenerales_Pos_StrTerceroParametro4").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrTerceroParametro4",
+			    accessKey: "TxtParametrosGenerales_Pos_StrTerceroParametro4",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrTerceroParametro4,
+			    onValueChanged: function (data) {
+			        Datos_StrTerceroParametro4 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrTerceroParametro4 = datos.StrTerceroParametro4;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrTerceroParametro4");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrTerceroParametro5").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrTerceroParametro5",
+			    accessKey: "TxtParametrosGenerales_Pos_StrTerceroParametro5",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrTerceroParametro5,
+			    onValueChanged: function (data) {
+			        Datos_StrTerceroParametro5 = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrTerceroParametro5 = datos.StrTerceroParametro5;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrTerceroParametro5");
+			        }
+			    }
+			});
+
+            //Columna Productos
+			$("#TxtParametrosGenerales_Pos_StrParam1Producto").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrParam1Producto",
+			    accessKey: "TxtParametrosGenerales_Pos_StrParam1Producto",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrParam1Producto,
+			    onValueChanged: function (data) {
+			        Datos_StrParam1Producto = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrParam1Producto = datos.StrParam1Producto;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrParam1Producto");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrParam2Producto").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrParam2Producto",
+			    accessKey: "TxtParametrosGenerales_Pos_StrParam2Producto",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrParam2Producto,
+			    onValueChanged: function (data) {
+			        Datos_StrParam2Producto = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrParam2Producto = datos.StrParam2Producto;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrParam2Producto");
+			        }
+			    }
+			});
+
+			$("#TxtParametrosGenerales_Pos_StrParam3Producto").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrParam3Producto",
+			    accessKey: "TxtParametrosGenerales_Pos_StrParam3Producto",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrParam3Producto,
+			    onValueChanged: function (data) {
+			        Datos_StrParam3Producto = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrParam3Producto = datos.StrParam3Producto;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrParam3Producto");
+			        }
+			    }
+			});
+
+            $("#TxtParametrosGenerales_Pos_StrParam4Producto").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrParam4Producto",
+			    accessKey: "TxtParametrosGenerales_Pos_StrParam4Producto",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrParam4Producto,
+			    onValueChanged: function (data) {
+			        Datos_StrParam4Producto = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrParam4Producto = datos.StrParam4Producto;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrParam4Producto");
+			        }
+			    }
+			});
+
+            $("#TxtParametrosGenerales_Pos_StrParam5Producto").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrParam5Producto",
+			    accessKey: "TxtParametrosGenerales_Pos_StrParam5Producto",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrParam5Producto,
+			    onValueChanged: function (data) {
+			        Datos_StrParam5Producto = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrParam5Producto = datos.StrParam5Producto;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrParam5Producto");
+			        }
+			    }
+			});
+
+            $("#TxtParametrosGenerales_Pos_StrParam6Producto").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrParam6Producto",
+			    accessKey: "TxtParametrosGenerales_Pos_StrParam6Producto",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrParam6Producto,
+			    onValueChanged: function (data) {
+			        Datos_StrParam6Producto = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrParam6Producto = datos.StrParam6Producto;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrParam6Producto");
+			        }
+			    }
+			});
+
+            $("#TxtParametrosGenerales_Pos_StrParam7Producto").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrParam7Producto",
+			    accessKey: "TxtParametrosGenerales_Pos_StrParam7Producto",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrParam7Producto,
+			    onValueChanged: function (data) {
+			        Datos_StrParam7Producto = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrParam7Producto = datos.StrParam7Producto;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrParam7Producto");
+			        }
+			    }
+			});
+
+            $("#TxtParametrosGenerales_Pos_StrParam8Producto").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrParam8Producto",
+			    accessKey: "TxtParametrosGenerales_Pos_StrParam8Producto",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrParam8Producto,
+			    onValueChanged: function (data) {
+			        Datos_StrParam8Producto = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrParam8Producto = datos.StrParam8Producto;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrParam8Producto");
+			        }
+			    }
+			});
+
+            $("#TxtParametrosGenerales_Pos_StrParam9Producto").dxTextBox({
+			    name: "TxtParametrosGenerales_Pos_StrParam9Producto",
+			    accessKey: "TxtParametrosGenerales_Pos_StrParam9Producto",
+			    mode: "text",
+			    disabled: true,
+			    value: datos.StrParam9Producto,
+			    onValueChanged: function (data) {
+			        Datos_StrParam9Producto = data.value;
+			    },
+			    onContentReady: function (data) {
+			        Datos_StrParam9Producto = datos.StrParam9Producto;
+			    }, onKeyDown: function (data) {
+			        if (data.event.key == "Enter") {
+			            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrParam9Producto");
+			        }
+			    }
+            });
+
+            $("#TxtParametrosGenerales_Pos_IntParam1ProductoAncho").dxNumberBox({
+                name: "TxtParametrosGenerales_Pos_IntParam1ProductoAncho",
+                accessKey: "TxtParametrosGenerales_Pos_IntParam1ProductoAncho",
+                showSpinButtons: true,
+                min: 0,
+                //width: "70%",
+                disabled: true,
+                value: datos.IntParam1ProductoAncho,
+                onValueChanged: function (data) {
+                    Datos_IntParam1ProductoAncho = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntParam1ProductoAncho = datos.IntParam1ProductoAncho;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntParam1ProductoAncho");
+                    }
+                }
+            });
+
+            $("#TxtParametrosGenerales_Pos_IntParam2ProductoAncho").dxNumberBox({
+                name: "TxtParametrosGenerales_Pos_IntParam2ProductoAncho",
+                accessKey: "TxtParametrosGenerales_Pos_IntParam2ProductoAncho",
+                showSpinButtons: true,
+                min: 0,
+                //width: "70%",
+                disabled: true,
+                value: datos.IntParam2ProductoAncho,
+                onValueChanged: function (data) {
+                    Datos_IntParam2ProductoAncho = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntParam2ProductoAncho = datos.IntParam2ProductoAncho;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntParam2ProductoAncho");
+                    }
+                }
+            });
+
+            $("#TxtParametrosGenerales_Pos_IntParam3ProductoAncho").dxNumberBox({
+                name: "TxtParametrosGenerales_Pos_IntParam3ProductoAncho",
+                accessKey: "TxtParametrosGenerales_Pos_IntParam3ProductoAncho",
+                showSpinButtons: true,
+                min: 0,
+                //width: "70%",
+                disabled: true,
+                value: datos.IntParam3ProductoAncho,
+                onValueChanged: function (data) {
+                    Datos_IntParam3ProductoAncho = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntParam3ProductoAncho = datos.IntParam3ProductoAncho;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntParam3ProductoAncho");
+                    }
+                }
+            });
+
+            $("#TxtParametrosGenerales_Pos_IntParam4ProductoAncho").dxNumberBox({
+                name: "TxtParametrosGenerales_Pos_IntParam4ProductoAncho",
+                accessKey: "TxtParametrosGenerales_Pos_IntParam4ProductoAncho",
+                showSpinButtons: true,
+                min: 0,
+                //width: "70%",
+                disabled: true,
+                value: datos.IntParam4ProductoAncho,
+                onValueChanged: function (data) {
+                    Datos_IntParam4ProductoAncho = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntParam4ProductoAncho = datos.IntParam4ProductoAncho;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntParam4ProductoAncho");
+                    }
+                }
+            });
+
+
+            $("#TxtParametrosGenerales_Pos_IntParam5ProductoAncho").dxNumberBox({
+                name: "TxtParametrosGenerales_Pos_IntParam5ProductoAncho",
+                accessKey: "TxtParametrosGenerales_Pos_IntParam5ProductoAncho",
+                showSpinButtons: true,
+                min: 0,
+                //width: "70%",
+                disabled: true,
+                value: datos.IntParam5ProductoAncho,
+                onValueChanged: function (data) {
+                    Datos_IntParam5ProductoAncho = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntParam5ProductoAncho = datos.IntParam5ProductoAncho;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntParam5ProductoAncho");
+                    }
+                }
+            });
+
+
+            $("#TxtParametrosGenerales_Pos_IntParam6ProductoAncho").dxNumberBox({
+                name: "TxtParametrosGenerales_Pos_IntParam6ProductoAncho",
+                accessKey: "TxtParametrosGenerales_Pos_IntParam6ProductoAncho",
+                showSpinButtons: true,
+                min: 0,
+                //width: "70%",
+                disabled: true,
+                value: datos.IntParam6ProductoAncho,
+                onValueChanged: function (data) {
+                    Datos_IntParam6ProductoAncho = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntParam6ProductoAncho = datos.IntParam6ProductoAncho;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntParam6ProductoAncho");
+                    }
+                }
+            });
+
+
+            $("#TxtParametrosGenerales_Pos_IntParam7ProductoAncho").dxNumberBox({
+                name: "TxtParametrosGenerales_Pos_IntParam7ProductoAncho",
+                accessKey: "TxtParametrosGenerales_Pos_IntParam7ProductoAncho",
+                showSpinButtons: true,
+                min: 0,
+                //width: "70%",
+                disabled: true,
+                value: datos.IntParam7ProductoAncho,
+                onValueChanged: function (data) {
+                    Datos_IntParam7ProductoAncho = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntParam7ProductoAncho = datos.IntParam7ProductoAncho;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntParam7ProductoAncho");
+                    }
+                }
+            });
+
+            $("#TxtParametrosGenerales_Pos_IntParam8ProductoAncho").dxNumberBox({
+                name: "TxtParametrosGenerales_Pos_IntParam8ProductoAncho",
+                accessKey: "TxtParametrosGenerales_Pos_IntParam8ProductoAncho",
+                showSpinButtons: true,
+                min: 0,
+                //width: "70%",
+                disabled: true,
+                value: datos.IntParam8ProductoAncho,
+                onValueChanged: function (data) {
+                    Datos_IntParam8ProductoAncho = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntParam8ProductoAncho = datos.IntParam8ProductoAncho;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntParam8ProductoAncho");
+                    }
+                }
+            });
+
+            $("#TxtParametrosGenerales_Pos_IntParam9ProductoAncho").dxNumberBox({
+                name: "TxtParametrosGenerales_Pos_IntParam9ProductoAncho",
+                accessKey: "TxtParametrosGenerales_Pos_IntParam9ProductoAncho",
+                showSpinButtons: true,
+                min: 0,
+                //width: "70%",
+                disabled: true,
+                value: datos.IntParam9ProductoAncho,
+                onValueChanged: function (data) {
+                    Datos_IntParam9ProductoAncho = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntParam9ProductoAncho = datos.IntParam9ProductoAncho;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntParam1ProductoAncho");
+                    }
+                }
+            });
+
+            $("#TxtParametrosGenerales_Pos_StrProductoParametro1").dxTextBox({
+                name: "TxtParametrosGenerales_Pos_StrProductoParametro1",
+                accessKey: "TxtParametrosGenerales_Pos_StrProductoParametro1",
+                mode: "text",
+                disabled: true,
+                value: datos.StrProductoParametro1,
+                onValueChanged: function (data) {
+                    Datos_StrProductoParametro1 = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_StrProductoParametro1 = datos.StrProductoParametro1;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrProductoParametro1");
+                    }
+                }
+            });
+
+            $("#TxtParametrosGenerales_Pos_StrProductoParametro2").dxTextBox({
+                name: "TxtParametrosGenerales_Pos_StrProductoParametro2",
+                accessKey: "TxtParametrosGenerales_Pos_StrProductoParametro2",
+                mode: "text",
+                disabled: true,
+                value: datos.StrProductoParametro2,
+                onValueChanged: function (data) {
+                    Datos_StrProductoParametro2 = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_StrProductoParametro2 = datos.StrProductoParametro2;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrProductoParametro2");
+                    }
+                }
+            });
+
+            $("#TxtParametrosGenerales_Pos_StrProductoParametro3").dxTextBox({
+                name: "TxtParametrosGenerales_Pos_StrProductoParametro3",
+                accessKey: "TxtParametrosGenerales_Pos_StrProductoParametro3",
+                mode: "text",
+                disabled: true,
+                value: datos.StrProductoParametro3,
+                onValueChanged: function (data) {
+                    Datos_StrProductoParametro3 = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_StrProductoParametro3 = datos.StrProductoParametro3;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrProductoParametro3");
+                    }
+                }
+            });
+
+            $("#TxtParametrosGenerales_Pos_StrProductoParametro4").dxTextBox({
+                name: "TxtParametrosGenerales_Pos_StrProductoParametro4",
+                accessKey: "TxtParametrosGenerales_Pos_StrProductoParametro4",
+                mode: "text",
+                disabled: true,
+                value: datos.StrProductoParametro4,
+                onValueChanged: function (data) {
+                    Datos_StrProductoParametro4 = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_StrProductoParametro4 = datos.StrProductoParametro4;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrProductoParametro4");
+                    }
+                }
+            });
+
+            $("#TxtParametrosGenerales_Pos_StrProductoParametro5").dxTextBox({
+                name: "TxtParametrosGenerales_Pos_StrProductoParametro5",
+                accessKey: "TxtParametrosGenerales_Pos_StrProductoParametro5",
+                mode: "text",
+                disabled: true,
+                value: datos.StrProductoParametro5,
+                onValueChanged: function (data) {
+                    Datos_StrProductoParametro5 = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_StrProductoParametro5 = datos.StrProductoParametro5;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrProductoParametro5");
+                    }
+                }
+            });
+
+            $("#TxtParametrosGenerales_Pos_StrProductoParametro6").dxTextBox({
+                name: "TxtParametrosGenerales_Pos_StrProductoParametro6",
+                accessKey: "TxtParametrosGenerales_Pos_StrProductoParametro6",
+                mode: "text",
+                disabled: true,
+                value: datos.StrProductoParametro6,
+                onValueChanged: function (data) {
+                    Datos_StrProductoParametro6 = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_StrProductoParametro6 = datos.StrProductoParametro6;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_StrProductoParametro6");
+                    }
+                }
+            });
+
 
 			//Campos Pestaña Administrativo
 			if (sessionStorage.getItem("AplicacionCodigo") == 23 || sessionStorage.getItem("AplicacionCodigo") == 26) {
@@ -2305,6 +3315,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			if (sessionStorage.getItem("AplicacionCodigo") == 26) {
 
 			    $("#tabs_parametros_Pos").show();
+			    $("#tabs_parametros_Params").show();
 
 			    ConsultarPendientes(true)
 
@@ -2510,6 +3521,64 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtPrm_General_StrFormatoICantidad").dxTextBox({ disabled: false });
 			$("#TxtPrm_General_StrFormatoIPrecio").dxTextBox({ disabled: false });
 
+		    //Campos Pestaña Parametros
+            //Parametros Columna Terceros
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato0").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato1").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato2").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato3").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato4").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato5").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato6").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato7").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDatoN1").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDatoN2").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrNombreContactoTecnico1").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrNombreContactoTecnico2").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrNombreContactoTecnico3").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrNombreContactoTecnico4").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrNombreContactoTecnico5").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrTerceroParametro1").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrTerceroParametro2").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrTerceroParametro3").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrTerceroParametro4").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrTerceroParametro5").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato0").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato1").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato2").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato3").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato4").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato5").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato6").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato7").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDatoN1").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDatoN2").dxNumberBox({ disabled: false });
+            //Parametros Columna Productos
+			$("#TxtParametrosGenerales_Pos_StrParam1Producto").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrParam2Producto").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrParam3Producto").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrParam4Producto").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrParam5Producto").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrParam6Producto").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrParam7Producto").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrParam8Producto").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrParam9Producto").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntParam1ProductoAncho").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntParam2ProductoAncho").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntParam3ProductoAncho").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntParam4ProductoAncho").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntParam5ProductoAncho").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntParam6ProductoAncho").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntParam7ProductoAncho").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntParam8ProductoAncho").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_IntParam9ProductoAncho").dxNumberBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrProductoParametro1").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrProductoParametro2").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrProductoParametro3").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrProductoParametro4").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrProductoParametro5").dxTextBox({ disabled: false });
+			$("#TxtParametrosGenerales_Pos_StrProductoParametro6").dxTextBox({ disabled: false });
+
 			//Campos Pestaña Administrativo
 			$("#TxtPrm_AdminGeneral_StrFormatoValor").dxTextBox({ disabled: false });
 			$("#TxtPrm_AdminGeneral_StrFormatoValorD").dxTextBox({ disabled: false });
@@ -2560,10 +3629,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({ disabled: false });
 			$("#TxtParametrosGenerales_Pos_Parametro1").dxTextBox({ disabled: false });
 			$("#TxtParametrosGenerales_Pos_Parametro2").dxTextBox({ disabled: false });
-
-
-
-			
 		
 			//Campos Pestaña Contable
 			$("#TxtPrm_Contable_IntInterfazLinea").dxCheckBox({ disabled: false });
@@ -2987,6 +4052,65 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			$("#TxtPrm_General_StrFormatoICantidad").dxTextBox({ disabled: true });
 			$("#TxtPrm_General_StrFormatoIPrecio").dxTextBox({ disabled: true });
 
+		    //Campos Pestaña Parametros
+		    //Parametros Columna Terceros
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato0").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato1").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato2").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato3").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato4").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato5").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato6").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDato7").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDatoN1").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrTerceroDatoN2").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrNombreContactoTecnico1").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrNombreContactoTecnico2").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrNombreContactoTecnico3").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrNombreContactoTecnico4").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrNombreContactoTecnico5").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrTerceroParametro1").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrTerceroParametro2").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrTerceroParametro3").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrTerceroParametro4").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrTerceroParametro5").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato0").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato1").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato2").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato3").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato4").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato5").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato6").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDato7").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDatoN1").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntTerceroAnchoDatoN2").dxNumberBox({ disabled: true });
+
+		    //Parametros Columna Productos
+			$("#TxtParametrosGenerales_Pos_StrParam1Producto").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrParam2Producto").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrParam3Producto").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrParam4Producto").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrParam5Producto").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrParam6Producto").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrParam7Producto").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrParam8Producto").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrParam9Producto").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntParam1ProductoAncho").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntParam2ProductoAncho").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntParam3ProductoAncho").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntParam4ProductoAncho").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntParam5ProductoAncho").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntParam6ProductoAncho").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntParam7ProductoAncho").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntParam8ProductoAncho").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_IntParam9ProductoAncho").dxNumberBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrProductoParametro1").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrProductoParametro2").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrProductoParametro3").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrProductoParametro4").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrProductoParametro5").dxTextBox({ disabled: true });
+			$("#TxtParametrosGenerales_Pos_StrProductoParametro6").dxTextBox({ disabled: true });
+
 			//Campos Pestaña Administrativo
 			$("#TxtPrm_AdminGeneral_StrFormatoValor").dxTextBox({ disabled: true });
 			$("#TxtPrm_AdminGeneral_StrFormatoValorD").dxTextBox({ disabled: true });
@@ -3209,7 +4333,65 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 				StrFormatoICantidad: Datos_StrFormatoICantidad,
 				StrFormatoIPrecio: Datos_StrFormatoIPrecio,
 
-				//Administrativo
+			    //Parametros
+			    //Columna Terceros
+				StrTerceroDato0: Datos_StrTerceroDato0,
+				StrTerceroDato1: Datos_StrTerceroDato1,
+				StrTerceroDato2: Datos_StrTerceroDato2,
+				StrTerceroDato3: Datos_StrTerceroDato3,
+				StrTerceroDato4: Datos_StrTerceroDato4,
+				StrTerceroDato5: Datos_StrTerceroDato5,
+				StrTerceroDato6: Datos_StrTerceroDato6,
+				StrTerceroDato7: Datos_StrTerceroDato7,
+				StrTerceroDatoN1: Datos_StrTerceroDatoN1,
+				StrTerceroDatoN2: Datos_StrTerceroDatoN2,
+				IntTerceroAnchoDato0: Datos_IntTerceroAnchoDato0,
+				IntTerceroAnchoDato1: Datos_IntTerceroAnchoDato1,
+				IntTerceroAnchoDato2: Datos_IntTerceroAnchoDato2,
+				IntTerceroAnchoDato3: Datos_IntTerceroAnchoDato3,
+				IntTerceroAnchoDato4: Datos_IntTerceroAnchoDato4,
+				IntTerceroAnchoDato5: Datos_IntTerceroAnchoDato5,
+				IntTerceroAnchoDato6: Datos_IntTerceroAnchoDato6,
+				IntTerceroAnchoDato7: Datos_IntTerceroAnchoDato7,
+				IntTerceroAnchoDatoN1: Datos_IntTerceroAnchoDatoN1,
+				IntTerceroAnchoDatoN2: Datos_IntTerceroAnchoDatoN2,
+				StrNombreContactoTecnico1: Datos_StrNombreContactoTecnico1,
+				StrNombreContactoTecnico2: Datos_StrNombreContactoTecnico2,
+				StrNombreContactoTecnico3: Datos_StrNombreContactoTecnico3,
+				StrNombreContactoTecnico4: Datos_StrNombreContactoTecnico4,
+				StrNombreContactoTecnico5: Datos_StrNombreContactoTecnico5,
+				StrTerceroParametro1: Datos_StrTerceroParametro1,
+				StrTerceroParametro2: Datos_StrTerceroParametro2,
+				StrTerceroParametro3: Datos_StrTerceroParametro3,
+				StrTerceroParametro4: Datos_StrTerceroParametro4,
+				StrTerceroParametro5: Datos_StrTerceroParametro5,
+                //Columna Productos
+				StrParam1Producto: Datos_StrParam1Producto,
+				StrParam2Producto: Datos_StrParam2Producto,
+			    StrParam3Producto: Datos_StrParam3Producto,
+		        StrParam4Producto: Datos_StrParam4Producto,
+		        StrParam5Producto: Datos_StrParam5Producto,
+		        StrParam6Producto: Datos_StrParam6Producto,
+		        StrParam7Producto: Datos_StrParam7Producto,
+		        StrParam8Producto: Datos_StrParam8Producto,
+		        StrParam9Producto: Datos_StrParam9Producto,
+		        IntParam1ProductoAncho: Datos_IntParam1ProductoAncho,
+		        IntParam2ProductoAncho: Datos_IntParam2ProductoAncho,
+		        IntParam3ProductoAncho: Datos_IntParam3ProductoAncho,
+		        IntParam4ProductoAncho: Datos_IntParam4ProductoAncho,
+		        IntParam5ProductoAncho: Datos_IntParam5ProductoAncho,
+		        IntParam6ProductoAncho: Datos_IntParam6ProductoAncho,
+		        IntParam7ProductoAncho: Datos_IntParam7ProductoAncho,
+		        IntParam8ProductoAncho: Datos_IntParam8ProductoAncho,
+		        IntParam9ProductoAncho: Datos_IntParam9ProductoAncho,
+		        StrProductoParametro1: Datos_StrProductoParametro1,
+		        StrProductoParametro2: Datos_StrProductoParametro2,
+		        StrProductoParametro3: Datos_StrProductoParametro3,
+		        StrProductoParametro4: Datos_StrProductoParametro4,
+		        StrProductoParametro5: Datos_StrProductoParametro5,
+		        StrProductoParametro6: Datos_StrProductoParametro6,
+
+			    //Administrativo
 				StrFormatoValor: Datos_StrFormatoValor,
 				StrFormatoValorD: Datos_StrFormatoValorD,
 				StrFormatoPrecio: Datos_StrFormatoPrecio,
@@ -3377,6 +4559,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 		function CambiarTab(Tab) {
 			$("#tabs_parametros_General").removeClass("active");
 			$("#tabs_parametros_content_General").removeClass("active");
+
+			$("#tabs_parametros_Params").removeClass("active");
+			$("#tabs_parametros_content_Params").removeClass("active");
 
 			$("#tabs_parametros_Admin").removeClass("active");
 			$("#tabs_parametros_content_Admin").removeClass("active");

@@ -401,31 +401,89 @@ namespace HGICtrlGeneral
 				//objeto.StrFormatoICantidad = "#,###";
 				//objeto.StrFormatoIPrecio = "#,###";
 				objeto.StrDocParametro1 = "Parametro 1";
-				objeto.StrProductoParametro1 = "Parametro 1";
-				objeto.StrProductoParametro2 = "Parametro2";
-				objeto.StrProductoParametro3 = "Parametro3";
-				objeto.StrProductoParametro4 = "Parametro4";
-				objeto.StrProductoParametro5 = "Parametro5";
-				objeto.StrProductoParametro6 = "Parametro6";
-				objeto.StrTerceroParametro1 = "Parametro1";
-				objeto.StrTerceroParametro2 = "Parametro2";
-				objeto.StrTerceroParametro3 = "Parametro3";
-				objeto.StrTerceroParametro4 = "Parametro4";
-				objeto.StrTerceroParametro5 = "Parametro5";
+
+                if (objeto.StrProductoParametro1 == string.Empty)
+                {
+                    objeto.StrProductoParametro1 = "Parametro 1";
+                }
+                if (objeto.StrProductoParametro2 == string.Empty)
+                {
+                    objeto.StrProductoParametro2 = "Parametro 2";
+                }
+                if (objeto.StrProductoParametro3 == string.Empty)
+                {
+                    objeto.StrProductoParametro3 = "Parametro 3";
+                }
+                if (objeto.StrProductoParametro4 == string.Empty)
+                {
+                    objeto.StrProductoParametro4 = "Parametro 4";
+                }
+                if (objeto.StrProductoParametro5 == string.Empty)
+                {
+                    objeto.StrProductoParametro5 = "Parametro 5";
+                }
+                if (objeto.StrProductoParametro6 == string.Empty)
+                {
+                    objeto.StrProductoParametro6 = "Parametro 6";
+                }
+
+
+                if (objeto.StrTerceroParametro1 == string.Empty)
+                {
+                    objeto.StrTerceroParametro1 = "Parametro 1";
+                }
+                if (objeto.StrTerceroParametro2 == string.Empty)
+                {
+                    objeto.StrTerceroParametro2 = "Parametro 2";
+                }
+                if (objeto.StrTerceroParametro3 == string.Empty)
+                {
+                    objeto.StrTerceroParametro3 = "Parametro 3";
+                }
+                if (objeto.StrTerceroParametro4 == string.Empty)
+                {
+                    objeto.StrTerceroParametro4 = "Parametro 4";
+                }
+                if (objeto.StrTerceroParametro5 == string.Empty)
+                {
+                    objeto.StrTerceroParametro5 = "Parametro 5";
+                }
+
 				objeto.StrCrmParametro1 = "Parametro1";
 				objeto.StrCrmParametro2 = "Parametro2";
-				objeto.StrCrmParametro3 = "Parametro1";
+				objeto.StrCrmParametro3 = "Parametro3";
 				objeto.IntFecha1 = 1;
 				objeto.IntFecha2 = 1;
 				objeto.StrDesFecha1 = "FechaPr";
 				objeto.StrDesFecha2 = "Fecha2";
 				objeto.StrDesFecha3 = "Fecha3";
 				objeto.StrDesFecha4 = "Fecha4";
-				objeto.StrNombreContactoTecnico1 = "Tecnico 1";
-				objeto.StrNombreContactoTecnico2 = "Tecnico 2";
-				objeto.StrNombreContactoTecnico3 = "Tecnico 3";
-				objeto.StrNombreContactoTecnico4 = "Tecnico 4";
-				objeto.StrNombreContactoTecnico5 = "Tecnico 5";
+
+                if (objeto.StrNombreContactoTecnico1 == string.Empty)
+                {
+                    objeto.StrNombreContactoTecnico1 = "Tecnico 1";
+                }
+
+                if (objeto.StrNombreContactoTecnico2 == string.Empty)
+                {
+                    objeto.StrNombreContactoTecnico2 = "Tecnico 2";
+                }
+
+                if (objeto.StrNombreContactoTecnico3 == string.Empty)
+                {
+                    objeto.StrNombreContactoTecnico3 = "Tecnico 3";
+                }
+
+                if (objeto.StrNombreContactoTecnico4 == string.Empty)
+                {
+                    objeto.StrNombreContactoTecnico4 = "Tecnico 4";
+                }
+
+                if (objeto.StrNombreContactoTecnico5 == string.Empty)
+                {
+                    objeto.StrNombreContactoTecnico5 = "Tecnico 5";
+                }
+
 				objeto.StrTerceroDian = "Nit de La dian";
 				objeto.IntConcatenaNombreTercero = 1;
 				objeto.PhFacturaxInmueble = 1;
@@ -459,6 +517,8 @@ namespace HGICtrlGeneral
 				objeto.StrVendedorDocEcommerce = string.Empty;
 				objeto.StrBodegaDocEcommerce = string.Empty;
 				objeto.StrTransaccionDocCRM = string.Empty;
+                objeto.StrPerfilCrmUsuarioExterno = string.Empty;
+                objeto.StrUrlCrm = string.Empty;
 
                 if (objeto.StrPOSParametro1 == string.Empty)
                 {
@@ -470,8 +530,7 @@ namespace HGICtrlGeneral
                     objeto.StrPOSParametro2 = "Parametro 2 Pos";
                 }
 
-				objeto.StrPerfilCrmUsuarioExterno = string.Empty;
-				objeto.StrUrlCrm = string.Empty;
+				
 
 				return objeto;
 			}
@@ -509,7 +568,67 @@ namespace HGICtrlGeneral
 				objeto_retorno.StrFormatoICantidad = objeto.StrFormatoICantidad;
 				objeto_retorno.StrFormatoIPrecio = objeto.StrFormatoIPrecio;
 
-				if (this.autenticacion.App_Codigo == 23)
+                //Campos pestaña Parametros
+                //Columna Terceros
+                objeto_retorno.StrTerceroDato0 = objeto.StrTerceroDato0;
+                objeto_retorno.StrTerceroDato1 = objeto.StrTerceroDato1;
+                objeto_retorno.StrTerceroDato2 = objeto.StrTerceroDato2;
+                objeto_retorno.StrTerceroDato3 = objeto.StrTerceroDato3;
+                objeto_retorno.StrTerceroDato4 = objeto.StrTerceroDato4;
+                objeto_retorno.StrTerceroDato5 = objeto.StrTerceroDato5;
+                objeto_retorno.StrTerceroDato6 = objeto.StrTerceroDato6;
+                objeto_retorno.StrTerceroDato7 = objeto.StrTerceroDato7;
+                objeto_retorno.StrTerceroDato7 = objeto.StrTerceroDato7;
+                objeto_retorno.StrTerceroDatoN1 = objeto.StrTerceroDatoN1;
+                objeto_retorno.StrTerceroDatoN2 = objeto.StrTerceroDatoN2;
+                objeto_retorno.IntTerceroAnchoDato0 = objeto.IntTerceroAnchoDato0;
+                objeto_retorno.IntTerceroAnchoDato1 = objeto.IntTerceroAnchoDato1;
+                objeto_retorno.IntTerceroAnchoDato2 = objeto.IntTerceroAnchoDato2;
+                objeto_retorno.IntTerceroAnchoDato3 = objeto.IntTerceroAnchoDato3;
+                objeto_retorno.IntTerceroAnchoDato4 = objeto.IntTerceroAnchoDato4;
+                objeto_retorno.IntTerceroAnchoDato5 = objeto.IntTerceroAnchoDato5;
+                objeto_retorno.IntTerceroAnchoDato6 = objeto.IntTerceroAnchoDato6;
+                objeto_retorno.IntTerceroAnchoDato7 = objeto.IntTerceroAnchoDato7;
+                objeto_retorno.IntTerceroAnchoDatoN1 = objeto.IntTerceroAnchoDatoN1;
+                objeto_retorno.IntTerceroAnchoDatoN2 = objeto.IntTerceroAnchoDatoN2;
+                objeto_retorno.StrNombreContactoTecnico1 = objeto.StrNombreContactoTecnico1;
+                objeto_retorno.StrNombreContactoTecnico2 = objeto.StrNombreContactoTecnico2;
+                objeto_retorno.StrNombreContactoTecnico3 = objeto.StrNombreContactoTecnico3;
+                objeto_retorno.StrNombreContactoTecnico4 = objeto.StrNombreContactoTecnico4;
+                objeto_retorno.StrNombreContactoTecnico5 = objeto.StrNombreContactoTecnico5;
+                objeto_retorno.StrTerceroParametro1 = objeto.StrTerceroParametro1;
+                objeto_retorno.StrTerceroParametro2 = objeto.StrTerceroParametro2;
+                objeto_retorno.StrTerceroParametro3 = objeto.StrTerceroParametro3;
+                objeto_retorno.StrTerceroParametro4 = objeto.StrTerceroParametro4;
+                objeto_retorno.StrTerceroParametro5 = objeto.StrTerceroParametro5;
+
+                //Columna Productos
+                objeto_retorno.StrParam1Producto = objeto.StrParam1Producto;
+                objeto_retorno.StrParam2Producto = objeto.StrParam2Producto;
+                objeto_retorno.StrParam3Producto = objeto.StrParam3Producto;
+                objeto_retorno.StrParam4Producto = objeto.StrParam4Producto;
+                objeto_retorno.StrParam5Producto = objeto.StrParam5Producto;
+                objeto_retorno.StrParam6Producto = objeto.StrParam6Producto;
+                objeto_retorno.StrParam7Producto = objeto.StrParam7Producto;
+                objeto_retorno.StrParam8Producto = objeto.StrParam8Producto;
+                objeto_retorno.StrParam9Producto = objeto.StrParam9Producto;
+                objeto_retorno.IntParam1ProductoAncho = objeto.IntParam1ProductoAncho;
+                objeto_retorno.IntParam2ProductoAncho = objeto.IntParam2ProductoAncho;
+                objeto_retorno.IntParam3ProductoAncho = objeto.IntParam3ProductoAncho;
+                objeto_retorno.IntParam4ProductoAncho = objeto.IntParam4ProductoAncho;
+                objeto_retorno.IntParam5ProductoAncho = objeto.IntParam5ProductoAncho;
+                objeto_retorno.IntParam6ProductoAncho = objeto.IntParam6ProductoAncho;
+                objeto_retorno.IntParam7ProductoAncho = objeto.IntParam7ProductoAncho;
+                objeto_retorno.IntParam8ProductoAncho = objeto.IntParam8ProductoAncho;
+                objeto_retorno.IntParam9ProductoAncho = objeto.IntParam9ProductoAncho;
+                objeto_retorno.StrProductoParametro1 = objeto.StrProductoParametro1;
+                objeto_retorno.StrProductoParametro2 = objeto.StrProductoParametro2;
+                objeto_retorno.StrProductoParametro3 = objeto.StrProductoParametro3;
+                objeto_retorno.StrProductoParametro4 = objeto.StrProductoParametro4;
+                objeto_retorno.StrProductoParametro5 = objeto.StrProductoParametro5;
+                objeto_retorno.StrProductoParametro6 = objeto.StrProductoParametro6;
+
+                if (this.autenticacion.App_Codigo == 23)
 				{
 					//Campos pestaña Admin/General
 					objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;

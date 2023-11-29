@@ -88,12 +88,7 @@ namespace HGICtrlGeneral.Configuracion
         }
         #endregion
 
-
-
-
-
-
-
+        #region Insertar
         public TblEmpresasCamposFormato Insertar(TblEmpresasCamposFormato objeto)
         {
             TblEmpresasCamposFormato objeto_retorno = null;
@@ -117,7 +112,7 @@ namespace HGICtrlGeneral.Configuracion
 
             return objeto_retorno;
         }
-
+        #endregion
 
     }
 }
