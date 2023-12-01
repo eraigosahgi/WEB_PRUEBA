@@ -397,11 +397,14 @@ namespace HGICtrlGeneral
 				objeto.IntGridAltoTit = 30;
 				objeto.IntGridAltoFila = 20;
 				objeto.IntGridAltoAnchar = true;
-				//objeto.StrFormatoIValor = "#,###";
-				//objeto.StrFormatoICantidad = "#,###";
-				//objeto.StrFormatoIPrecio = "#,###";
-				objeto.StrDocParametro1 = "Parametro 1";
-
+                //objeto.StrFormatoIValor = "#,###";
+                //objeto.StrFormatoICantidad = "#,###";
+                //objeto.StrFormatoIPrecio = "#,###";
+                if (objeto.StrDocParametro1 == string.Empty)
+                {
+                    objeto.StrDocParametro1 = "Parametro 1";
+                }
+                
                 if (objeto.StrProductoParametro1 == string.Empty)
                 {
                     objeto.StrProductoParametro1 = "Parametro 1";
@@ -601,6 +604,8 @@ namespace HGICtrlGeneral
                 objeto_retorno.StrTerceroParametro3 = objeto.StrTerceroParametro3;
                 objeto_retorno.StrTerceroParametro4 = objeto.StrTerceroParametro4;
                 objeto_retorno.StrTerceroParametro5 = objeto.StrTerceroParametro5;
+                objeto_retorno.BitTerceroConsultaDato1 = objeto.BitTerceroConsultaDato1;
+                objeto_retorno.IntMaestrosMemoria = objeto.IntMaestrosMemoria;
 
                 //Columna Productos
                 objeto_retorno.StrParam1Producto = objeto.StrParam1Producto;
@@ -627,6 +632,20 @@ namespace HGICtrlGeneral
                 objeto_retorno.StrProductoParametro4 = objeto.StrProductoParametro4;
                 objeto_retorno.StrProductoParametro5 = objeto.StrProductoParametro5;
                 objeto_retorno.StrProductoParametro6 = objeto.StrProductoParametro6;
+                objeto_retorno.BitProductoConsultaCodAlt = objeto.BitProductoConsultaCodAlt;
+                objeto_retorno.IntLabel1Doc = objeto.IntLabel1Doc;
+                objeto_retorno.IntLabel2Doc = objeto.IntLabel2Doc;
+                objeto_retorno.IntLabel3Doc = objeto.IntLabel3Doc;
+                objeto_retorno.StrDocParametro1 = objeto.StrDocParametro1;
+                objeto_retorno.IntF4ListasDePrecio = objeto.IntF4ListasDePrecio;
+                objeto_retorno.StrF4Dato1 = objeto.StrF4Dato1;
+                objeto_retorno.StrF4Dato2 = objeto.StrF4Dato2;
+                objeto_retorno.IntF4TodasListas = objeto.IntF4TodasListas;
+                objeto_retorno.StrF8Dato1 = objeto.StrF8Dato1;
+                objeto_retorno.StrF8Dato2 = objeto.StrF8Dato2;
+                objeto_retorno.IntF8SoloBodega = objeto.IntF8SoloBodega;
+                objeto_retorno.IntF6TodasListas = objeto.IntF6TodasListas;
+                objeto_retorno.IntF6ProdutosSinSaldo = objeto.IntF6ProdutosSinSaldo;
 
                 if (this.autenticacion.App_Codigo == 23)
 				{

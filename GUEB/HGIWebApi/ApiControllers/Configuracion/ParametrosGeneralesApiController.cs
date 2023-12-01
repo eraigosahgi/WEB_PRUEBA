@@ -733,8 +733,13 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 d.IntTempxUsuario,
                 d.BitAutoGuardarPos,
                 d.StrPOSParametro1,
-                d.StrPOSParametro2
-            };
+                d.StrPOSParametro2,
+                d.IntF4ListasDePrecio,
+                d.StrF4Dato1,
+                d.StrF4Dato2,
+                d.IntF4TodasListas,
+                d.IntF6ProdutosSinSaldo
+        };
             return resultado;
         }
     }
