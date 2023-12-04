@@ -1416,6 +1416,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 producto.IntActualizaPrecio,
                 producto.IntListaChequeo,
                 producto.IntDescuento,
+                producto.StrParam1,
                 producto.StrPParametro1,
                 producto.StrPParametro2,
                 producto.StrPParametro3,

@@ -1920,6 +1920,7 @@ namespace HGICtrlAdministrativo.Productos
 					objeto.StrGrupo = "0";
 					objeto.StrClase = "0";
 					objeto.StrTipo = "0";
+                    objeto.StrParam1 = "0";
 					objeto.StrPParametro1 = "0";
 					objeto.StrPParametro2 = "0";
 					objeto.StrPParametro3 = "0";
@@ -2324,6 +2325,7 @@ namespace HGICtrlAdministrativo.Productos
 					objeto_retorno.IntActualizaPrecio = objeto.IntActualizaPrecio;
 					objeto_retorno.IntListaChequeo = objeto.IntListaChequeo;
 					objeto_retorno.IntDescuento = objeto.IntDescuento;
+                    objeto_retorno.StrParam1 = objeto.StrParam1;
                     objeto_retorno.StrPParametro1 = objeto.StrPParametro1;
                     objeto_retorno.StrPParametro2 = objeto.StrPParametro2;
                     objeto_retorno.StrPParametro3 = objeto.StrPParametro3;

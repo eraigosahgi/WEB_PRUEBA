@@ -26,6 +26,7 @@ var Datos_Producto_StrIdProducto,
 	Datos_Producto_StrEAN,
 	Datos_Producto_IntPrecioVenta,
 	Datos_Producto_IntPorcentajeDscto1,
+    Datos_Producto_StrParam1,
     Datos_Producto_StrPParametro1,
     Datos_Producto_StrPParametro2,
     Datos_Producto_StrPParametro3,
@@ -1313,6 +1314,7 @@ app.controller('GestionProductosController', function GestionProductosController
             //$("#txtMaestroProductos_ActualizaPrecio").dxCheckBox({ value: data.IntActualizaPrecio });
             //$("#txtMaestroProductos_ListaChequeo").dxCheckBox({ value: data.IntListaChequeo });
             //$("#txtMaestroProductos_Descuento").dxNumberBox({ value: data.IntDescuento });
+            $("#txtProductos_StrParam1").dxTextBox({ value: data.StrParam1 });
             $("#txtProductos_StrPParametro1").dxLookup({ value: data.StrPParametro1 });
             $("#txtProductos_StrPParametro2").dxLookup({ value: data.StrPParametro2 });
             $("#txtProductos_StrPParametro3").dxLookup({ value: data.StrPParametro3 });
@@ -1456,6 +1458,7 @@ app.controller('GestionProductosController', function GestionProductosController
             //$("#txtMaestroProductos_ActualizaPrecio").dxCheckBox({ value: "" });
             //$("#txtMaestroProductos_ListaChequeo").dxCheckBox({ value: "" });
             //$("#txtMaestroProductos_Descuento").dxNumberBox({ value: "" });
+            $("#txtProductos_StrParam1").dxTextBox({ value: null });
             $("#txtProductos_StrPParametro1").dxLookup({ value: null });
             $("#txtProductos_StrPParametro2").dxLookup({ value: null });
             $("#txtProductos_StrPParametro3").dxLookup({ value: null });
@@ -1557,6 +1560,7 @@ app.controller('GestionProductosController', function GestionProductosController
 			    IntActualizaPrecio: data.IntActualizaPrecio,
 			    IntListaChequeo: data.IntListaChequeo,
 			    IntDescuento: data.IntDescuento,
+                StrParam1 : data.StrParam1,
 			    StrPParametro1: data.StrPParametro1,
 			    StrPParametro2: data.StrPParametro2,
 			    StrPParametro3: data.StrPParametro3,
@@ -1623,6 +1627,7 @@ app.controller('GestionProductosController', function GestionProductosController
             //IntActualizaPrecio: ($("#txtMaestroProductos_ActualizaPrecio").dxCheckBox("instance").option().value) ? 1 : 0,
             //IntListaChequeo: ($("#txtMaestroProductos_ListaChequeo").dxCheckBox("instance").option().value) ? 1 : 0,
             //IntDescuento: $("#txtMaestroProductos_Descuento").dxNumberBox("instance").option().value,
+            StrParam1: Datos_Producto_StrParam1,
             StrPParametro1: Datos_Producto_StrPParametro1,
             StrPParametro2: Datos_Producto_StrPParametro2,
             StrPParametro3: Datos_Producto_StrPParametro3,
@@ -2504,6 +2509,17 @@ app.controller('GestionProductosController', function GestionProductosController
         });
 
     }
+    /// ************** ///
+
+    /// Datos ///
+
+    $("#txtProductos_StrParam1").dxTextBox({
+        tabIndex: '1011540',
+        onValueChanged: function (data) {
+            Datos_Producto_StrParam1 = data.value;
+        }
+    })
+
     /// ************** ///
 
     /// Parametros ///
