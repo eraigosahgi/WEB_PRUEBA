@@ -24,9 +24,9 @@
                         <li class="nav-item"><a href="!#tabs_parametros_content_Contable" id="tabs_parametros_Contable" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Contable</a></li>
                         <li class="nav-item"><a href="!#tabs_parametros_content_Nomina" id="tabs_parametros_Nomina" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Nómina</a></li>
                         <li class="nav-item"><a href="!#tabs_parametros_content_Pos" id="tabs_parametros_Pos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-typewriter mr-2"></i> Pos</a></li>
+                        <li class="nav-item"><a href="!#tabs_parametros_content_Defecto" id="tabs_parametros_Defecto" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Defecto</a></li>
                         <li class="nav-item"><a href="!#tabs_parametros_content_Mensajes" id="tabs_parametros_Mensajes" class="nav-link border-right-0" data-toggle="tab"><i class="icon-bubble-dots3 mr-2"></i> Mensajes</a></li>
                         <li class="nav-item"><a href="!#tabs_parametros_content_Plantilla" id="tabs_parametros_Plantilla" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Plantillas</a></li>
-                        <li class="nav-item"><a href="!#tabs_parametros_content_Defecto" id="tabs_parametros_Defecto" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Defecto</a></li>
                     </ul>
 
                     <div class="tab-content">
@@ -665,22 +665,28 @@
 
                         <!--Administrativo-->
                         <div class="tab-pane p-0" id="tabs_parametros_content_Admin">
-
-                            <!--Happgi Plus edición > 1-->
                             <br />
-                            <div ng-show="Edicion>1">
+                            <div>
                                 <div class="menu dropdown-content wmin-xl- show">
                                     <ul class="nav nav-tabs ">
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Inventarios" id="tabs_parametrosAdmin_Inventarios" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
-                                        <!--<li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Pos" id="tabs_parametrosAdmin_Pos" class="nav-link border-right-0" data-toggle="tab"><i class="mi-store-mall-directory mr-2"></i> POS</a></li>-->
-
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Formato" id="tabs_parametrosAdmin_Formato" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Formato</a></li>
                                     </ul>
                                 </div>
                             </div>
 
+                            <!--Happgi Plus edición > 1-->
+                            <!--<div ng-show="Edicion>1">
+                                <div class="menu dropdown-content wmin-xl- show">
+                                    <ul class="nav nav-tabs ">
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Inventarios" id="tabs_parametrosAdmin_Inventarios" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
+                                    </ul>
+                                </div>
+                            </div>-->
                             <!--Happgi Plus edición 1-->
-                            <div ng-show="Edicion==1">
+                            <!--<div ng-show="Edicion==1">
                                 <div class="menu dropdown-content wmin-xl- show">
                                     <ul class="nav nav-tabs ">
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
@@ -689,17 +695,16 @@
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Pos" id="tabs_parametrosAdmin_Pos" class="nav-link border-right-0" data-toggle="tab"><i class="mi-store-mall-directory mr-2"></i> POS</a></li>
                                     </ul>
                                 </div>
-                            </div>
-
+                            </div>-->
                             <!--Pestaña Formato para las dos ediciones Happgi Plus y Happgi Lite-->
-                            <div ng-show="Edicion==-1">
+                            <!--<div ng-show="Edicion==-1">
                                 <div class="menu dropdown-content wmin-xl- show">
                                     <ul class="nav nav-tabs ">
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Formato" id="tabs_parametrosAdmin_Formato" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Formato</a></li>
                                     </ul>
                                 </div>
-                            </div>
+                            </div>-->
 
                             <div class="tab-content">
                                 <!--General-->
@@ -1000,7 +1005,7 @@
                             </div>
                         </div>
 
-                        <!-- Pestaña Nómina -->
+                        <!--Nómina -->
                         <div class="tab-pane p-0" id="tabs_parametros_content_Nomina">
 
                             <div class="menu dropdown-content wmin-xl- show">
