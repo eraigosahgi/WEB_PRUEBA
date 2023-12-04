@@ -2288,7 +2288,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 //    placeholder: "Seleccione un producto",
                 //    validationRules: [{ type: "required", message: 'Producto requerido.', }],
                 //    //lookup: {
-                //    //    //$rootScope.ConsultarProductos(); 
+                //    //    //$rootScope.PuntoDeVenta_ConsultarProductos(); 
 
                 //    //    dataSource: DevExpress.data.AspNet.createStore({
                 //    //        key: 'StrIdProducto',
@@ -2366,7 +2366,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			                onKeyDown: function (data) {
 			                    if (data.event.key == "F4") {
 			                        documento_detalle_activo = options.data;
-			                        AbrirModalDocumentoDetalleProductos(options.row.rowIndex + 1, "");
+			                        PuntoDeVenta_AbrirModalDocumentoDetalleProductos(options.row.rowIndex + 1, "");
 			                    }
 			                },
 			                buttons: [{
@@ -2375,7 +2375,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			                    options: {
 			                        icon: "search",
 			                        onClick: function () {
-			                            AbrirModalDocumentoDetalleProductos(options.row.rowIndex + 1, "Boton");
+			                            PuntoDeVenta_AbrirModalDocumentoDetalleProductos(options.row.rowIndex + 1, "Boton");
 			                        }
 			                    }
 			                }]
@@ -3781,7 +3781,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             if (result.isValid) {
                 GuardarEncabezado();
                 //Se debe Validar si se va a colocar dentro del tecla enter del tercero
-                $rootScope.ConsultarProductos();
+                $rootScope.PuntoDeVenta_ConsultarProductos();
             } else {
                 abrirModal("modal_Documento_validacion");
             }
@@ -4033,7 +4033,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //if (result.isValid) {
             //    GuardarEncabezado();
             //    //Se debe Validar si se va a colocar dentro del tecla enter del tercero
-            //    $rootScope.ConsultarProductos();
+            //    $rootScope.PuntoDeVenta_ConsultarProductos();
             //} else {
             //    abrirModal("modal_Documento_validacion");
             //}
@@ -4356,7 +4356,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             txt_hgi_Documento_Bodega = data.IntBodega
             txt_hgi_Documento_Bodega_D = data.IntBodegaDes
             txt_hgi_Documento_idSeguridad = data.IdSeguridad
-            $rootScope.ConsultarProductos();
+            $rootScope.PuntoDeVenta_ConsultarProductos();
 
             if (data.facturae.IntEstado == 0) {
                 $("#PuntoDeVenta_BtnDian").dxDropDownButton({
@@ -7472,11 +7472,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         txt_hgi_Documento_idSeguridad = documento.IdSeguridad;
                         txt_hgi_PuntoDeVenta_Documento = documento.IntDocumento;
                         //Se debe Validar si se va a colocar dentro del tecla enter del tercero
-                        txt_hgi_Documento_Tercero = documento.StrTercero
-                        txt_hgi_Documento_Vendedor = documento.StrDVendedor
-                        txt_hgi_Documento_Bodega = documento.IntBodega
-                        txt_hgi_Documento_Bodega_D = documento.IntBodegaDes
-                        $rootScope.ConsultarProductos();
+                        txt_hgi_Documento_Tercero = documento.StrTercero;
+                        txt_hgi_Documento_Vendedor = documento.StrDVendedor;
+                        txt_hgi_Documento_Bodega = documento.IntBodega;
+                        txt_hgi_Documento_Bodega_D = documento.IntBodegaDes;
+
+                        $rootScope.PuntoDeVenta_ConsultarProductos();
 
                         $("#txtPuntoDeVenta_Documento").val(documento.IntDocumento);
                         try {
@@ -8604,9 +8605,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
 //Controlador de Productos
 var foco_campo_actual_ = 1;
-app.controller('F4ProductosController', function F4ProductosController($scope, $rootScope, $location, SrvUnidades, SrvProductos, SrvConceptosNotasDIAN) {
+app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4ProductosController($scope, $rootScope, $location, SrvUnidades, SrvProductos, SrvConceptosNotasDIAN) {
 
-    $rootScope.ConsultarProductos = function () {
+    $rootScope.PuntoDeVenta_ConsultarProductos = function () {
         SrvProductos.ObtenerPorLista(txt_hgi_Documento_Tercero, txt_hgi_Documento_Bodega, txt_hgi_PuntoDeVenta_Transaccion).then(function (data) {
             Datos_F4_Producto = data;
 
@@ -8639,7 +8640,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                 onKeyDown: function (data) {
                     if (data.event.originalEvent.key == 'Enter') {
                         Obtener_F4_Prodcuto(CodigoProductoGlobal);
-                        cerrarModal('modal_F4_Productos');
+                        cerrarModal('PuntoDeVenta_modalF4Productos');
                         if (configuracion_transaccion_documento.det_mostrar_producto_gratis) {
                             setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Gratis_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
                         } else {
@@ -8661,7 +8662,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                 },
                 onRowDblClick: function (e) {
                     Obtener_F4_Prodcuto(e.key);
-                    cerrarModal('modal_F4_Productos');
+                    cerrarModal('PuntoDeVenta_modalF4Productos');
                     if (configuracion_transaccion_documento.det_mostrar_producto_gratis) {
                         setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Gratis_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
                     } else {
@@ -8957,22 +8958,20 @@ function ActualizarDocumentoDetalle(detalle, id) {
     $("#txtDocumento_Detalle_Boton_" + id).trigger("dxclick");
 }
 
-function AbrirModalDocumentoDetalleProductos(control, tipo) {
+function PuntoDeVenta_AbrirModalDocumentoDetalleProductos(control, tipo) {
     //Asignamos el nombre del control que esta solicitando la busqueda del producto
     documento_idControlProducto = control;
 
     if (event.keyCode == "115" || tipo == "Boton") {
 
-
         //Obtener_F4_Prodcuto(0);
-        abrirModal("modal_F4_Productos");
+        abrirModal("PuntoDeVenta_modalF4Productos");
         //Envio el foco al filtro de busqueda
         $('#txtFiltroCodigo_F4Producto').val("");
         var txtconId = $('#txtFiltroCodigo_F4Producto');
         if (txtconId.length == 0) {
             $('#gridF4Productos :input:first').attr('id', 'txtFiltroCodigo_F4Producto');
         }
-
 
         //$('#txtFiltroCodigo_F4Producto').keydown(function (event) {
         //	if (event.keyCode == 40) {
@@ -8987,8 +8986,6 @@ function AbrirModalDocumentoDetalleProductos(control, tipo) {
         //} catch (e) {
 
         //}
-
-
 
         ////*********Se agrega procedimiento para crear funciones de teclas en el grid
         $('#gridF4Productos :input:eq(1)').focus();
@@ -9024,8 +9021,6 @@ function AbrirModalDocumentoDetalleProductos(control, tipo) {
         });
 
         $('#gridF4Productos').dxDataGrid("instance").clearFilter();
-
-
     }
 }
 
