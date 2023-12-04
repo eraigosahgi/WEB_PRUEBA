@@ -401,8 +401,9 @@ app.controller('GestionProductosController', function GestionProductosController
                 $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ tabIndex: 23101157 });
                 $("#txtMaestroProductos_ImpConsumo").dxNumberBox({ tabIndex: 23101158 });
                 Actualiza_TabIndex_AIU(23101159);
-                $("#txtMaestroProductos_Vigentes").dxCheckBox({ tabIndex: 23101160 });
-                $("#BtnGuardarProducto").dxButton({ tabIndex: 23101161 });
+                $("#txtMaestroProductos_Descuento1").dxNumberBox({ tabIndex: 23101160 });
+                $("#txtMaestroProductos_Vigentes").dxCheckBox({ tabIndex: 23101161 });
+                $("#BtnGuardarProducto").dxButton({ tabIndex: 23101162 });
 
                 break;
             case 1://Happgi Plus
@@ -426,6 +427,7 @@ app.controller('GestionProductosController', function GestionProductosController
                     $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ tabIndex: 23101167 });
                     $("#txtMaestroProductos_ImpConsumo").dxNumberBox({ tabIndex: 23101175 });
                     Actualiza_TabIndex_AIU(23101178);
+                    $("#txtMaestroProductos_Descuento1").dxNumberBox({ tabIndex: 23101179 });
                     $("#BtnGuardarProducto").dxButton({ tabIndex: 23101182 });
                 }, 500);
                 break;
@@ -832,6 +834,27 @@ app.controller('GestionProductosController', function GestionProductosController
         }]
     });
 
+    $("#txtMaestroProductos_Descuento1").dxNumberBox({
+        value: 0,
+        tabIndex: 100,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "text-align:right;",
+        },
+        onValueChanged: function (data) {
+            Datos_Producto_IntPorcentajeDscto1 = data.value;
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionProductos,
+        validationRules: [{
+            type: "required",
+            message: "Debe Indicar el valor del descuento o ingresar el valor cero(0)"
+        }]
+    });
+
     //Edición plus
     $("#txtMaestroProductos_PrecioVenta2").dxNumberBox({
         value: 0,
@@ -966,16 +989,100 @@ app.controller('GestionProductosController', function GestionProductosController
         txt_hgi_AIU = "0";
     });
 
+    $("#txtMaestroProductos_Descuento2").dxNumberBox({
+        value: 0,
+        tabIndex: 23101180,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "text-align:right;",
+        },
+    });
+
+    $("#txtMaestroProductos_Descuento3").dxNumberBox({
+        value: 0,
+        tabIndex: 23101181,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "text-align:right;",
+        },
+    });
+
+    $("#txtMaestroProductos_Descuento4").dxNumberBox({
+        value: 0,
+        tabIndex: 23101182,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "text-align:right;",
+        },
+    });
+
+    $("#txtMaestroProductos_Descuento5").dxNumberBox({
+        value: 0,
+        tabIndex: 23101183,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "text-align:right;",
+        },
+    });
+
+    $("#txtMaestroProductos_Descuento6").dxNumberBox({
+        value: 0,
+        tabIndex: 23101184,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "text-align:right;",
+        },
+    });
+
+    $("#txtMaestroProductos_Descuento7").dxNumberBox({
+        value: 0,
+        tabIndex: 23101185,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "text-align:right;",
+        },
+    });
+
+    $("#txtMaestroProductos_Descuento8").dxNumberBox({
+        value: 0,
+        tabIndex: 23101186,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "text-align:right;",
+        },
+    });
+
     $("#txtMaestroProductos_Kardex").dxCheckBox({
         value: false,
         text: "Kardex",
-        tabIndex: 23101179,
+        tabIndex: 23101187,
     });
 
     $("#txtMaestroProductos_Movil").dxCheckBox({
         value: false,
         text: "Móvil",
-        tabIndex: 23101180,
+        tabIndex: 23101188,
     });
 
     //$("#txtMaestroProductos_Marcado").dxCheckBox({
@@ -1009,11 +1116,11 @@ app.controller('GestionProductosController', function GestionProductosController
         tabIndex: 23101181
     });
 
-    //$("#txtMaestroProductos_ManejaLote").dxCheckBox({
-    //	value: false,
-    //	text: "Maneja lote",
-    //	tabIndex: 23101185
-    //});
+    $("#txtMaestroProductos_ManejaLote").dxCheckBox({
+    	value: false,
+    	text: "Maneja lote",
+    	tabIndex: 23101185
+    });
 
     //$("#txtMaestroProductos_IvaMonofasico").dxCheckBox({
     //	value: false,
@@ -1161,6 +1268,7 @@ app.controller('GestionProductosController', function GestionProductosController
         $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ value: data.IntPrecio1 });
         $("#txtMaestroProductos_ImpConsumo").dxNumberBox({ value: data.IntImpConsumo });
         Set_AIU(String(data.IntAIU));
+        $("#txtMaestroProductos_Descuento1").dxNumberBox({ value: data.IntPorDesc1 });
         Proceso = "Editar";
         //Deshabilitamos el control de cogido
         //Si la Ediciòn es mayor a 1, entonces se toman en cuenta los siguientes campos
@@ -1187,13 +1295,20 @@ app.controller('GestionProductosController', function GestionProductosController
             $("#txtMaestroProductos_PrecioVenta8").dxNumberBox({ value: data.IntPrecio8 });
             $("#txtMaestroProductos_PrecioCompra").dxNumberBox({ value: data.IntPrecioCompra });
             $("#txtMaestroProductos_Captura").dxSelectBox({ value: data.IntCapturaCantidad });
+            $("#txtMaestroProductos_Descuento2").dxNumberBox({ value: data.IntPorDesc2 });
+            $("#txtMaestroProductos_Descuento3").dxNumberBox({ value: data.IntPorDesc3 });
+            $("#txtMaestroProductos_Descuento4").dxNumberBox({ value: data.IntPorDesc4 });
+            $("#txtMaestroProductos_Descuento5").dxNumberBox({ value: data.IntPorDesc5 });
+            $("#txtMaestroProductos_Descuento6").dxNumberBox({ value: data.IntPorDesc6 });
+            $("#txtMaestroProductos_Descuento7").dxNumberBox({ value: data.IntPorDesc7 });
+            $("#txtMaestroProductos_Descuento8").dxNumberBox({ value: data.IntPorDesc8 });
             $("#txtMaestroProductos_Kardex").dxCheckBox({ value: data.IntKardex });
             $("#txtMaestroProductos_Movil").dxCheckBox({ value: data.IntMovil });
             //$("#txtMaestroProductos_Marcado").dxCheckBox({ value: data.IntMarcado });
             //$("#txtMaestroProductos_AcumulaPuntos").dxCheckBox({ value: data.IntPuntos });
             //$("#txtMaestroProductos_ReteIca").dxCheckBox({ value: data.IntIca });
             $("#txtMaestroProductos_Vigente").dxCheckBox({ value: data.IntVigente });
-            //$("#txtMaestroProductos_ManejaLote").dxCheckBox({ value: data.IntManLote });
+            $("#txtMaestroProductos_ManejaLote").dxCheckBox({ value: data.IntManLote });
             //$("#txtMaestroProductos_IvaMonofasico").dxCheckBox({ value: data.IntIvaMonofasico });
             //$("#txtMaestroProductos_ActualizaPrecio").dxCheckBox({ value: data.IntActualizaPrecio });
             //$("#txtMaestroProductos_ListaChequeo").dxCheckBox({ value: data.IntListaChequeo });
@@ -1299,6 +1414,7 @@ app.controller('GestionProductosController', function GestionProductosController
         $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ value: "" });
         $("#txtMaestroProductos_ImpConsumo").dxNumberBox({ value: "" });
         Set_AIU("");
+        $("#txtMaestroProductos_Descuento1").dxNumberBox({ value: "" });
         $("#txtMaestroProductos_Vigentes").dxCheckBox({ value: "" });
 
         //Si la Ediciòn es mayor a 1, entonces se toman en cuenta los siguientes campos
@@ -1322,13 +1438,20 @@ app.controller('GestionProductosController', function GestionProductosController
             $("#txtMaestroProductos_PrecioVenta8").dxNumberBox({ value: "" });
             $("#txtMaestroProductos_PrecioCompra").dxNumberBox({ value: "" });
             $("#txtMaestroProductos_Captura").dxSelectBox({ value: "" });
+            $("#txtMaestroProductos_Descuento2").dxNumberBox({ value: "" });
+            $("#txtMaestroProductos_Descuento3").dxNumberBox({ value: "" });
+            $("#txtMaestroProductos_Descuento4").dxNumberBox({ value: "" });
+            $("#txtMaestroProductos_Descuento5").dxNumberBox({ value: "" });
+            $("#txtMaestroProductos_Descuento6").dxNumberBox({ value: "" });
+            $("#txtMaestroProductos_Descuento7").dxNumberBox({ value: "" });
+            $("#txtMaestroProductos_Descuento8").dxNumberBox({ value: "" });
             $("#txtMaestroProductos_Kardex").dxCheckBox({ value: "" });
             $("#txtMaestroProductos_Movil").dxCheckBox({ value: "" });
             //$("#txtMaestroProductos_Marcado").dxCheckBox({ value: "" });
             //$("#txtMaestroProductos_AcumulaPuntos").dxCheckBox({ value: "" });
             //$("#txtMaestroProductos_ReteIca").dxCheckBox({ value: "" });
             $("#txtMaestroProductos_Vigente").dxCheckBox({ value: "" });
-            //$("#txtMaestroProductos_ManejaLote").dxCheckBox({ value: "" });
+            $("#txtMaestroProductos_ManejaLote").dxCheckBox({ value: "" });
             //$("#txtMaestroProductos_IvaMonofasico").dxCheckBox({ value: "" });
             //$("#txtMaestroProductos_ActualizaPrecio").dxCheckBox({ value: "" });
             //$("#txtMaestroProductos_ListaChequeo").dxCheckBox({ value: "" });
@@ -1415,6 +1538,14 @@ app.controller('GestionProductosController', function GestionProductosController
 			    IntPrecioCompra: data.IntPrecioCompra,
 			    IntCapturaCantidad: data.IntCapturaCantidad,
 			    IntAIU: data.IntAIU,
+			    IntPorDesc1: data.IntPorDesc1,
+			    IntPorDesc2: data.IntPorDesc2,
+			    IntPorDesc3: data.IntPorDesc3,
+			    IntPorDesc4: data.IntPorDesc4,
+			    IntPorDesc5: data.IntPorDesc5,
+			    IntPorDesc6: data.IntPorDesc6,
+			    IntPorDesc7: data.IntPorDesc7,
+			    IntPorDesc8: data.IntPorDesc8,
 			    IntKardex: data.IntKardex,
 			    IntMovil: data.IntMovil,
 			    IntMarcado: data.IntMarcado,
@@ -1473,13 +1604,21 @@ app.controller('GestionProductosController', function GestionProductosController
             IntPrecioCompra: $("#txtMaestroProductos_PrecioCompra").dxNumberBox("instance").option().value,
             IntCapturaCantidad: $("#txtMaestroProductos_Captura").dxSelectBox("instance").option().value,
             IntAIU: txt_hgi_AIU,
+            IntPorDesc1: Datos_Producto_IntPorcentajeDscto1,
+            IntPorDesc2: $("#txtMaestroProductos_Descuento2").dxNumberBox("instance").option().value,
+            IntPorDesc3: $("#txtMaestroProductos_Descuento3").dxNumberBox("instance").option().value,
+            IntPorDesc4: $("#txtMaestroProductos_Descuento4").dxNumberBox("instance").option().value,
+            IntPorDesc5: $("#txtMaestroProductos_Descuento5").dxNumberBox("instance").option().value,
+            IntPorDesc6: $("#txtMaestroProductos_Descuento6").dxNumberBox("instance").option().value,
+            IntPorDesc7: $("#txtMaestroProductos_Descuento7").dxNumberBox("instance").option().value,
+            IntPorDesc8: $("#txtMaestroProductos_Descuento8").dxNumberBox("instance").option().value,
             IntKardex: ($("#txtMaestroProductos_Kardex").dxCheckBox("instance").option().value) ? 1 : 0,
             IntMovil: ($("#txtMaestroProductos_Movil").dxCheckBox("instance").option().value) ? 1 : 0,
             //IntMarcado: ($("#txtMaestroProductos_Marcado").dxCheckBox("instance").option().value) ? 1 : 0,
             //IntPuntos: ($("#txtMaestroProductos_AcumulaPuntos").dxCheckBox("instance").option().value) ? 1 : 0,
             //IntIca: ($("#txtMaestroProductos_ReteIca").dxCheckBox("instance").option().value) ? 1 : 0,
             IntVigente: ($("#txtMaestroProductos_Vigente").dxCheckBox("instance").option().value) ? 1 : 0,
-            //IntManLote: ($("#txtMaestroProductos_ManejaLote").dxCheckBox("instance").option().value) ? 1 : 0,
+            IntManLote: ($("#txtMaestroProductos_ManejaLote").dxCheckBox("instance").option().value) ? 1 : 0,
             //IntIvaMonofasico: ($("#txtMaestroProductos_IvaMonofasico").dxCheckBox("instance").option().value) ? 1 : 0,
             //IntActualizaPrecio: ($("#txtMaestroProductos_ActualizaPrecio").dxCheckBox("instance").option().value) ? 1 : 0,
             //IntListaChequeo: ($("#txtMaestroProductos_ListaChequeo").dxCheckBox("instance").option().value) ? 1 : 0,
@@ -1528,13 +1667,21 @@ app.controller('GestionProductosController', function GestionProductosController
                 IntPrecioCompra: $("#txtMaestroProductos_PrecioCompra").dxNumberBox("instance").option().value,
                 IntCapturaCantidad: $("#txtMaestroProductos_Captura").dxSelectBox("instance").option().value,
                 IntAIU: txt_hgi_AIU,
+                IntPorDesc1: Datos_Producto_IntPorcentajeDscto1,
+                IntPorDesc2: $("#txtMaestroProductos_Descuento2").dxNumberBox("instance").option().value,
+                IntPorDesc3: $("#txtMaestroProductos_Descuento3").dxNumberBox("instance").option().value,
+                IntPorDesc4: $("#txtMaestroProductos_Descuento4").dxNumberBox("instance").option().value,
+                IntPorDesc5: $("#txtMaestroProductos_Descuento5").dxNumberBox("instance").option().value,
+                IntPorDesc6: $("#txtMaestroProductos_Descuento6").dxNumberBox("instance").option().value,
+                IntPorDesc7: $("#txtMaestroProductos_Descuento7").dxNumberBox("instance").option().value,
+                IntPorDesc8: $("#txtMaestroProductos_Descuento8").dxNumberBox("instance").option().value,
                 IntKardex: ($("#txtMaestroProductos_Kardex").dxCheckBox("instance").option().value) ? 1 : 0,
                 IntMovil: ($("#txtMaestroProductos_Movil").dxCheckBox("instance").option().value) ? 1 : 0,
                 //IntMarcado: ($("#txtMaestroProductos_Marcado").dxCheckBox("instance").option().value) ? 1 : 0,
                 //IntPuntos: ($("#txtMaestroProductos_AcumulaPuntos").dxCheckBox("instance").option().value) ? 1 : 0,
                 //IntIca: ($("#txtMaestroProductos_ReteIca").dxCheckBox("instance").option().value) ? 1 : 0,
                 IntVigente: ($("#txtMaestroProductos_Vigentes").dxCheckBox("instance").option().value) ? 1 : 0,
-                //IntManLote: ($("#txtMaestroProductos_ManejaLote").dxCheckBox("instance").option().value) ? 1 : 0,
+                IntManLote: ($("#txtMaestroProductos_ManejaLote").dxCheckBox("instance").option().value) ? 1 : 0,
                 //IntIvaMonofasico: ($("#txtMaestroProductos_IvaMonofasico").dxCheckBox("instance").option().value) ? 1 : 0,
                 //IntActualizaPrecio: ($("#txtMaestroProductos_ActualizaPrecio").dxCheckBox("instance").option().value) ? 1 : 0,
                 //IntListaChequeo: ($("#txtMaestroProductos_ListaChequeo").dxCheckBox("instance").option().value) ? 1 : 0,
