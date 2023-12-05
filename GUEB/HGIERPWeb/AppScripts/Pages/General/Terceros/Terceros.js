@@ -41,6 +41,7 @@ Datos_Tercero_Resp09,
 Datos_Tercero_Resp13,
 Datos_Tercero_Resp15,
 Datos_Tercero_Resp35,
+Datos_Tercero_Dato1,
 Datos_Tercero_Observaciones,
 Datos_Tercero_Estado,
 Datos_Tercero_LineaNegocio = "";
@@ -1307,6 +1308,14 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}
 	});
 
+	$("#TxtTerceros_Dato1").dxTextBox({
+	    tabIndex: 19,
+	    name: "parametros_dato1",
+	    onValueChanged: function (data) {
+	        Datos_Tercero_Dato1 = data.value;
+	    },
+	});
+
 	$("#TxtTerceros_Observaciones").dxTextArea({
 		tabIndex: 20,
 		name: "control_Observaciones",
@@ -1481,6 +1490,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				IntNoManejaBasesReteIva: Datos_Tercero_NoManejaBaseReteIva,
 				IntNoManejaBases: Datos_Tercero_NoManejaBaseReteFte,
 				IntContratoEstabilidad: Datos_Tercero_ContratoEstabilidadJuridica,
+				StrDato1: Datos_Tercero_Dato1,
 				StrOtrosDatos: Datos_Tercero_Observaciones,
 				//IdSeguridad: Datos_Tercero_IdSeguridad
 
@@ -1543,6 +1553,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 					IntNoManejaBasesReteIva: data.IntNoManejaBasesReteIva,
 					IntNoManejaBases: data.IntNoManejaBases,
 					IntContratoEstabilidad: data.IntContratoEstabilidad,
+                    StrDato1: dato.StrDato1,
 					StrOtrosDatos: data.StrOtrosDatos,
 
 				}];
@@ -1618,6 +1629,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				IntNoManejaBasesReteIva: Datos_Tercero_NoManejaBaseReteIva,
 				IntNoManejaBases: Datos_Tercero_NoManejaBaseReteFte,
 				IntContratoEstabilidad: Datos_Tercero_ContratoEstabilidadJuridica,
+                StrDato1: Datos_Tercero_Dato1,
 				StrOtrosDatos: Datos_Tercero_Observaciones,
 				//IdSeguridad: Datos_Tercero_IdSeguridad
 
@@ -1681,6 +1693,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 					IntNoManejaBasesReteIva: data.IntNoManejaBasesReteIva,
 					IntNoManejaBases: data.IntNoManejaBases,
 					IntContratoEstabilidad: data.IntContratoEstabilidad,
+                    StrDato1: data.StrDato1,
 					StrOtrosDatos: data.StrOtrosDatos,
 				};
 
@@ -1799,6 +1812,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ value: data.IntNoManejaBasesReteIva });
 			$("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ value: data.IntNoManejaBases });
 			$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: data.IntContratoEstabilidad });
+			$("#TxtTerceros_Dato1").dxTextBox({ value: data.StrDato1 });
 			$("#TxtTerceros_Observaciones").dxTextArea({ value: data.StrOtrosDatos });
 
 			// Validar que hace...
@@ -1891,6 +1905,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ value: 0 });
 			$("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ value: 0 });
 			$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: 0 });
+			$("#TxtTerceros_Dato1").dxTextBox({ value: "" });
 			$("#TxtTerceros_Observaciones").dxTextArea({ value: "" });
 		}
 

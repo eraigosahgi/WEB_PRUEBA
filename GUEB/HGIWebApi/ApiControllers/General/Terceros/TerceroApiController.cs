@@ -229,7 +229,8 @@ namespace HGIWebApi.ApiControllers
 							d.IntNoManejaBasesReteIva,
 							d.IntNoManejaBases,
 							d.IntContratoEstabilidad,
-							d.StrOtrosDatos
+                            d.StrDato1,
+                            d.StrOtrosDatos
 
 						})
 					};
@@ -600,7 +601,8 @@ namespace HGIWebApi.ApiControllers
 							tercero.IntNoManejaBasesReteIva,
 							tercero.IntNoManejaBases,
 							tercero.IntContratoEstabilidad,
-							tercero.StrOtrosDatos
+                            tercero.StrDato1,
+                            tercero.StrOtrosDatos                            
 						}
 					};
 				}
@@ -712,7 +714,8 @@ namespace HGIWebApi.ApiControllers
 						d.IntNoManejaBasesReteIva,
 						d.IntNoManejaBases,
 						d.IntContratoEstabilidad,
-						d.StrOtrosDatos
+                        d.StrDato1,
+                        d.StrOtrosDatos
 
 					})
 				};
@@ -809,7 +812,8 @@ namespace HGIWebApi.ApiControllers
 					d.IntNoManejaBasesReteIva,
 					d.IntNoManejaBases,
 					d.IntContratoEstabilidad,
-					d.StrOtrosDatos
+                    d.StrDato1,
+                    d.StrOtrosDatos
 
 				});
 
@@ -926,7 +930,8 @@ namespace HGIWebApi.ApiControllers
 						tercero.IntNoManejaBasesReteIva,
 						tercero.IntNoManejaBases,
 						tercero.IntContratoEstabilidad,
-						tercero.StrOtrosDatos,
+                        tercero.StrDato1,
+                        tercero.StrOtrosDatos,
 						tercero.IdSeguridad,
 					}
 				};
@@ -1039,7 +1044,8 @@ namespace HGIWebApi.ApiControllers
 						tercero.IntNoManejaBasesReteIva,
 						tercero.IntNoManejaBases,
 						tercero.IntContratoEstabilidad,
-						tercero.StrOtrosDatos,
+                        tercero.StrDato1,
+                        tercero.StrOtrosDatos,
 						tercero.IdSeguridad,
 					}
 				};
@@ -1275,8 +1281,9 @@ namespace HGIWebApi.ApiControllers
 						d.IntNoManejaBasesReteIva,
 						d.IntNoManejaBases,
 						d.IntContratoEstabilidad,
-						d.StrOtrosDatos,
-						d.IdSeguridad,
+                        d.StrDato1,
+                        d.StrOtrosDatos,
+                        d.IdSeguridad,
 
 					})
 				};

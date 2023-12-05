@@ -387,10 +387,12 @@ namespace HGICtrlGeneral.Terceros
 					objeto_retorno.IntNoManejaBases = objeto.IntNoManejaBases;
 					objeto_retorno.IntContratoEstabilidad = objeto.IntContratoEstabilidad;
 
+                    //Datos
+                    objeto_retorno.StrDato1 = objeto.StrDato1;
 
-					//Parámetros
-					objeto_retorno.StrOtrosDatos = objeto.StrOtrosDatos;
-
+                    //Parámetros
+                    objeto_retorno.StrOtrosDatos = objeto.StrOtrosDatos;
+                    
 				}
 
 				#endregion
