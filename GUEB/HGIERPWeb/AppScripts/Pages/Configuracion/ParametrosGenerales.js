@@ -132,7 +132,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_IntInvColor,
         Datos_StrNombreLote,
         Datos_StrInvDesTalla,
-        Datos_StrInvDesColor
+        Datos_StrInvDesColor,
+        Datos_IntDescLista
 
 
     //Campos Pestaña Contable
@@ -2737,7 +2738,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                         $('#TxtParametrosGenerales_Costeo').keydown(function (data) {
                             if (data.keyCode == 13 || data.keyCode == 113) {
-                                $("#TxtParametrosGenerales_IntInventarioLote").focus();
+                                if ($rootScope.Edicion > 1) {
+                                    $("#TxtParametrosGenerales_IntInventarioLote").focus();
+                                } else {
+                                    $("#TxtParametrosGenerales_IncluyeDescuento").focus();
+                                }
                             }
                         });
                     }
@@ -3009,7 +3014,32 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     }
                 });
 
-                //Campos de pestaña Formato
+                //-- Subtab Documentos del tab Administrativo
+                $("#TxtParametrosGenerales_IntDescLista").dxCheckBox({
+                    //tabIndex: opcion_permiso + 1007,
+                    text: 'Descuento Lista',
+                    disabled: true,
+                    tabIndex: 10532229,
+                    value: datos.IntDescLista,
+                    onValueChanged: function (data) {
+                        if (data.value == true)
+                            data.value = 1;
+                        else
+                            data.value = 0;
+                        Datos_IntDescLista = data.value;
+                    },
+                    onContentReady: function (data) {
+                        Datos_IntDescLista = datos.IntDescLista;
+                        $('#TxtParametrosGenerales_IntDescLista').keydown(function (data) {
+                            if (data.keyCode == 13 || data.keyCode == 113) {
+                                TeclaEnterParametrosGenerales("TxtParametrosGenerales_IntDescLista");
+                            }
+                        });
+                    }
+                });
+
+
+                //-- Subtab Formato el tab Administrativo
                 $("#TxtPrm_AdminFormato_StrCampo1").dxTextBox({
                     name: "TxtPrm_AdminFormato_StrCampo1",
                     accessKey: "TxtPrm_AdminFormato_StrCampo1",
@@ -4135,7 +4165,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_AdminFormato_StrCampo2").dxTextBox({ disabled: false });
 
             /// HAPPGI PLUS EDICIÓN 1
-            // Campos pestaña Administrativo
+            // Campos pestaña Administrativo/Inventarios
             $("#TxtParametrosGenerales_KardexPorDefecto").dxCheckBox({ disabled: false });
             $("#TxtParametrosGenerales_PrimeroEntradas").dxCheckBox({ disabled: false });
             $("#TxtParametrosGenerales_Saldos").dxCheckBox({ disabled: false });
@@ -4155,9 +4185,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_StrNombreLote").dxTextBox({ disabled: false });
             $("#TxtParametrosGenerales_StrInvDesTalla").dxTextBox({ disabled: false });
             $("#TxtParametrosGenerales_StrInvDesColor").dxTextBox({ disabled: false });
-
-
-            // Campos pestaña Administrativo - POS
+            $("#TxtParametrosGenerales_IntDescLista").dxCheckBox({ disabled: false });
+     
+            // Campos pestaña Administrativo/POS
             $("#TxtPrm_AdminPos_Banco").dxCheckBox({ disabled: false });
 
             // Campos pestaña POS
@@ -4705,7 +4735,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 $("#TxtParametrosGenerales_StrNombreLote").dxTextBox({ disabled: true });
                 $("#TxtParametrosGenerales_StrInvDesTalla").dxTextBox({ disabled: true });
                 $("#TxtParametrosGenerales_StrInvDesColor").dxTextBox({ disabled: true });
-
+                $("#TxtParametrosGenerales_IntDescLista").dxCheckBox({ disabled: true });
 
                 // Campos pestaña Administrativo - POS
 
@@ -4996,6 +5026,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 StrInvDesTalla: Datos_StrInvDesTalla,
                 IntInvColor: Datos_IntInvColor,
                 StrInvDesColor: Datos_StrInvDesColor,
+                IntDescLista: Datos_IntDescLista,
 
                 //Campos Defecto
                 TblTiposDef: txt_hgi_PG_TipoTercero,
@@ -5164,13 +5195,16 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
         function CambiarTabAdmin(Tab) {
 
-            //if ($rootScope.Edicion >= 1) {
+            if ($rootScope.Edicion > 1) {
 
                 $("#tabs_parametrosAdmin_General").removeClass("active");
                 $("#tabs_parametrosAdmin_content_General").removeClass("active");
 
                 $("#tabs_parametrosAdmin_Inventarios").removeClass("active");
                 $("#tabs_parametrosAdmin_content_Inventarios").removeClass("active");
+
+                $("#tabs_parametrosAdmin_Documentos").removeClass("active");
+                $("#tabs_parametrosAdmin_content_Documentos").removeClass("active");
 
                 $("#tabs_parametrosAdmin_Formato").removeClass("active");
                 $("#tabs_parametrosAdmin_content_Formato").removeClass("active");
@@ -5182,19 +5216,35 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 $("#tabs_parametrosAdmin_content_" + Tab).addClass("active");
                 $("#tabs_parametrosAdmin_" + Tab).click()
 
-            //}
-            //else if ($rootScope.Edicion >= -1) {
+            }
+            else if ($rootScope.Edicion == 1) {
 
-            //    $("#tabs_parametrosAdmin_General").removeClass("active");
-            //    $("#tabs_parametrosAdmin_content_General").removeClass("active");
+                $("#tabs_parametrosAdmin_General").removeClass("active");
+                $("#tabs_parametrosAdmin_content_General").removeClass("active");
 
-            //    $("#tabs_parametrosAdmin_Formato").removeClass("active");
-            //    $("#tabs_parametrosAdmin_content_Formato").removeClass("active");
+                $("#tabs_parametrosAdmin_Inventarios").removeClass("active");
+                $("#tabs_parametrosAdmin_content_Inventarios").removeClass("active");
 
-            //    $("#tabs_parametrosAdmin_" + Tab).addClass("active");
-            //    $("#tabs_parametrosAdmin_content_" + Tab).addClass("active");
-            //    $("#tabs_parametrosAdmin_" + Tab).click()
-            //}
+                $("#tabs_parametrosAdmin_Formato").removeClass("active");
+                $("#tabs_parametrosAdmin_content_Formato").removeClass("active");
+
+                $("#tabs_parametrosAdmin_" + Tab).addClass("active");
+                $("#tabs_parametrosAdmin_content_" + Tab).addClass("active");
+                $("#tabs_parametrosAdmin_" + Tab).click()
+            }
+
+            else if ($rootScope.Edicion == -1) {
+
+                $("#tabs_parametrosAdmin_General").removeClass("active");
+                $("#tabs_parametrosAdmin_content_General").removeClass("active");
+
+                $("#tabs_parametrosAdmin_Formato").removeClass("active");
+                $("#tabs_parametrosAdmin_content_Formato").removeClass("active");
+
+                $("#tabs_parametrosAdmin_" + Tab).addClass("active");
+                $("#tabs_parametrosAdmin_content_" + Tab).addClass("active");
+                $("#tabs_parametrosAdmin_" + Tab).click()
+            }
         }
 
         function CambiarTabNomina(Tab) {
@@ -5541,11 +5591,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                 case "TxtParametrosGenerales_Params_IntF6ProdutosSinSaldo":
                     CambiarTab("Admin");
-                    CambiarTabAdmin("General");
+                    CambiarTabAdmin("General", $rootScope.Edicion);
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_StrFormatoValor"]').focus(); }, intervalo_cambio);
                     break;
 
-                    //Campos Pestaña Administrativo
+                    //Campos Pestaña Administrativo/General
                 case "TxtPrm_AdminGeneral_StrFormatoValor":
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_StrFormatoValorD"]').focus(); }, intervalo_cambio);
                     break;
@@ -5584,19 +5634,15 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                 case "TxtPrm_AdminGeneral_IntDecimalesPorcentaje":
 
-                    //if ($rootScope.Edicion == 1) {
-                        CambiarTabAdmin("Inventarios");
+                    if ($rootScope.Edicion >= 1) {
+                        CambiarTabAdmin("Inventarios", $rootScope.Edicion);
                         setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_KardexPorDefecto"]').focus(); }, intervalo_cambio);
                         break;
-
-
-                    //} else if ($rootScope.Edicion == -1) {
-                        //CambiarTabAdmin("Formato", $rootScope.Edicion);
-                        //setTimeout(function () { $('input[accesskey="TxtPrm_AdminFormato_StrCampo1"]').focus(); }, intervalo_cambio);
-                        //break;
-                    //}
-
-
+                    } else if ($rootScope.Edicion == -1) {
+                        CambiarTabAdmin("Formato", $rootScope.Edicion);
+                        setTimeout(function () { $('input[accesskey="TxtPrm_AdminFormato_StrCampo1"]').focus(); }, intervalo_cambio);
+                        break;
+                    }
 
                     //Campos del tab Administrativo para Happgi plus edición 1
                 case "TxtParametrosGenerales_KardexPorDefecto":
@@ -5621,8 +5667,13 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "TxtParametrosGenerales_Costeo":
-                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_IntInventarioLote"]').focus(); }, intervalo_cambio);
-                    break;
+                    if ($rootScope.Edicion > 1) {
+                        setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_IntInventarioLote"]').focus(); }, intervalo_cambio);
+                        break;
+                    } else if ($rootScope.Edicion == 1) {
+                        setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_IncluyeDescuento"]').focus(); }, intervalo_cambio);
+                        break;
+                    }
 
                 case "TxtParametrosGenerales_IntInventarioLote":
                     setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_IntInvTalla"]').focus(); }, intervalo_cambio);
@@ -5669,22 +5720,21 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "TxtParametrosGenerales_Redondear":
-                    //if ($rootScope.Edicion == 1) {
+                    if ($rootScope.Edicion > 1) {
+                        CambiarTabAdmin("Documentos", $rootScope.Edicion);
+                        setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_IntDescLista"]').focus(); }, intervalo_cambio);
+                        break;
+                    } 
+                    else if ($rootScope.Edicion == 1) {
+                        CambiarTabAdmin("Formato", $rootScope.Edicion);
+                        setTimeout(function () { $('input[accesskey="TxtPrm_AdminFormato_StrCampo1"]').focus(); }, intervalo_cambio);
+                        break;
+                    }
 
-                    CambiarTabAdmin("Formato");
+                case "TxtParametrosGenerales_IntDescLista":
+                    CambiarTabAdmin("Formato", $rootScope.Edicion);
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminFormato_StrCampo1"]').focus(); }, intervalo_cambio);
                     break;
-
-
-                    //} else if ($rootScope.Edicion == -1) {
-
-                    //    CambiarTabAdmin("Formato", $rootScope.Edicion);
-                    //    setTimeout(function () { $('input[accesskey="TxtPrm_AdminFormato_StrCampo1"]').focus(); }, intervalo_cambio);
-                    //    break;
-
-
-                    //}
-
 
                     //Campos pestaña Formato
                 case "TxtPrm_AdminFormato_StrCampo1":

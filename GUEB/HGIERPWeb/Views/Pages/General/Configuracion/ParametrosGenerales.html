@@ -670,32 +670,37 @@
                                 <div class="menu dropdown-content wmin-xl- show">
                                     <ul class="nav nav-tabs ">
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
-                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Inventarios" id="tabs_parametrosAdmin_Inventarios" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
+                                        <li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_parametrosAdmin_content_Inventarios" id="tabs_parametrosAdmin_Inventarios" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
+                                        <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_parametrosAdmin_content_Documentos" id="tabs_parametrosAdmin_Documentos" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-files-empty2 mr-2"></i> Documentos</a></li>                                 
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Formato" id="tabs_parametrosAdmin_Formato" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Formato</a></li>
                                     </ul>
                                 </div>
                             </div>
 
-                            <!--Happgi Plus edición > 1-->
+
                             <!--<div ng-show="Edicion>1">
                                 <div class="menu dropdown-content wmin-xl- show">
                                     <ul class="nav nav-tabs ">
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Inventarios" id="tabs_parametrosAdmin_Inventarios" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Documentos" id="tabs_parametrosAdmin_Documentos" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-files-empty2 mr-2"></i> Documentos</a></li>
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Formato" id="tabs_parametrosAdmin_Formato" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Formato</a></li>
                                     </ul>
                                 </div>
                             </div>-->
+
                             <!--Happgi Plus edición 1-->
                             <!--<div ng-show="Edicion==1">
                                 <div class="menu dropdown-content wmin-xl- show">
                                     <ul class="nav nav-tabs ">
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
-                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Inventarios" id="tabs_parametrosAdmin_Inventarios" class="nav-link border-right-0" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Inventarios" id="tabs_parametrosAdmin_Inventarios" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Formato" id="tabs_parametrosAdmin_Formato" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Formato</a></li>
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Pos" id="tabs_parametrosAdmin_Pos" class="nav-link border-right-0" data-toggle="tab"><i class="mi-store-mall-directory mr-2"></i> POS</a></li>
                                     </ul>
                                 </div>
                             </div>-->
+
                             <!--Pestaña Formato para las dos ediciones Happgi Plus y Happgi Lite-->
                             <!--<div ng-show="Edicion==-1">
                                 <div class="menu dropdown-content wmin-xl- show">
@@ -707,7 +712,7 @@
                             </div>-->
 
                             <div class="tab-content">
-                                <!--General-->
+                                <!--Administrativo/General-->
                                 <div class="tab-pane p-0 active" id="tabs_parametrosAdmin_content_General">
                                     <div class="row">
                                         <div class="col-md-2">
@@ -792,7 +797,7 @@
                                     </div>
                                 </div>
 
-                                <!--Inventarios tab edición Happgi Plus-->
+                                <!--Administrativo/Inventarios-->
                                 <div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Inventarios" ng-show="Edicion>=1">
                                     <div class="row">
                                         <div class="col-md-6">
@@ -837,9 +842,9 @@
                                                 </div>
                                             </div>
 
-                                            <label class="font-weight-semibold">Saldos</label>
-                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-                                            <div class="col-md-12">
+                                            <label class="font-weight-semibold" ng-show="Edicion>1">Saldos</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;" ng-show="Edicion>1"></div>
+                                            <div class="col-md-12" ng-show="Edicion>1">
                                                 <div class="row">
                                                     <div class="dx-field col-md-2">
                                                         <div class="mb-1" id="TxtParametrosGenerales_IntInventarioLote"></div>
@@ -896,7 +901,21 @@
                                     </div>
                                 </div>
 
-                                <!--Formato-->
+                                <!--Administrativo/Documentos-->
+                                <div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Documentos">
+                                    <div class="row">
+                                        <div class="col-md-2">
+                                            <label class="font-weight-semibold">Documentos</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                            <div class="dx-field">
+                                                <div id="TxtParametrosGenerales_IntDescLista"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--Administrativo/Formato-->
                                 <!-- <div class="tab-pane p-0" ng-show="Edicion>=-1" id="tabs_parametrosAdmin_content_Formatos">
                                     <div class="row">
                                         <div class="col-md-5">
@@ -946,7 +965,7 @@
                                 </div>
 
                                 <!--POS tab edición Happgi Plus-->
-                                <div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Pos" ng-show="Edicion>=1">
+                                <div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Pos">
                                     <div class="row">
                                         <div class="col-md-5">
                                             <label class="font-weight-semibold">Punto de Venta</label>
