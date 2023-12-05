@@ -514,7 +514,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			IntCasos: datos.IntCasos,
 			IntDctoRef: datos.IntDctoRef,
 			IntManMoneda: datos.IntManMoneda,
-			IntParametro1: data.IntParametro1,
+			IntParametro1: datos.IntParametro1,
 			IntPagos: datos.IntPagos,
 			IntConceptoDocAdicional: datos.IntConceptoDocAdicional,
 			IntForPagoDIAN: datos.IntForPagoDIAN,
