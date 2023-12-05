@@ -1256,10 +1256,10 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
                 store: AlmacenDocumentosPagos,
                 reshapeOnPush: true
             },
-            columnFixing: {
-                enabled: true
-            },
-            focusedRowEnabled: true,
+            //columnFixing: {
+            //    enabled: true
+            //},
+            //focusedRowEnabled: true,
             //columnAutoWidth: true,
             rowAlternationEnabled: true,
             showRowLines: true,
@@ -2060,10 +2060,10 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
                 store: AlmacenDocumentosbancoPagos,
                 reshapeOnPush: true
             },
-            columnFixing: {
-                enabled: true
-            },
-            focusedRowEnabled: true,
+            //columnFixing: {
+            //    enabled: true
+            //},
+            //focusedRowEnabled: true,
             //columnAutoWidth: true,
             rowAlternationEnabled: true,
             showRowLines: true,
