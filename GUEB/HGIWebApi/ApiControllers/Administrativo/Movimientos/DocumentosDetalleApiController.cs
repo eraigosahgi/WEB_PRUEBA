@@ -30,10 +30,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             switch (aplicacion)
             {
                 case 26:
-                    CodigoOpcion = CodigosPermisos.PosEnsamble; // POS
+                    CodigoOpcion = CodigosPermisos.PosDocumentos; // POS
                     break;
                 default:
-                    CodigoOpcion = CodigosPermisos.Ensamble; // Administrativo
+                    CodigoOpcion = CodigosPermisos.Documentos; // Administrativo
                     break;
             }
         }
