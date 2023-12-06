@@ -292,7 +292,7 @@ namespace HGICtrlGeneral.Configuracion
 				objeto = Convertir(objeto);
 
 				#region Validar_Happgi_Plus
-				//Si la edición es mayor a 1 entonces podemos actualizar ese campo, de lo contrario
+				//Si la edición es mayor o igual a 1 entonces podemos actualizar ese campo, de lo contrario
 				//es mejor dejar el campo con su valor por defecto ya que la vista enviaria un null o undefined
 				if (autenticacion.App_Edicion_Codigo >= 1)
 				{
@@ -418,11 +418,23 @@ namespace HGICtrlGeneral.Configuracion
 					objeto_retorno.StrConceptoDocAdicionalDef = objeto.StrConceptoDocAdicionalDef;
 					objeto_retorno.StrBodegaDDef = objeto.StrBodegaDDef;
 				}
-				#endregion
+                #endregion
 
-				#region General
+                //Para ediciones mayores a 1
+                if (autenticacion.App_Edicion_Codigo > 1)
+                {
+                    //General
+                    objeto_retorno.IntControlFechaLote = objeto.IntControlFechaLote;
 
-				objeto_retorno.IntManConsecutivo = objeto.IntManConsecutivo;
+                    //Documentos
+                    objeto_retorno.IntCampoProdDet = objeto.IntCampoProdDet;
+                    objeto_retorno.IntLote= objeto.IntLote;
+
+                }
+
+                #region General
+
+                objeto_retorno.IntManConsecutivo = objeto.IntManConsecutivo;
 
 				objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
 
@@ -557,7 +569,7 @@ namespace HGICtrlGeneral.Configuracion
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				if (autenticacion.App_Edicion_Codigo >= 1)
+				if (autenticacion.App_Edicion_Codigo > 1)
 				{
 					//General
 					//objeto.IntPuntoVenta = 0;
@@ -652,13 +664,129 @@ namespace HGICtrlGeneral.Configuracion
 					objeto.IntFormaPagoCap = 0;
 				}
 
-				//Documentos
-				objeto.IntOpControlReferencia = 0;
+                if (autenticacion.App_Edicion_Codigo == 1)
+                {
+                    //General
+                    //objeto.IntPuntoVenta = 0;
+                    objeto.IntPagoF3 = 0;
+                    objeto.IntControlPeriodo = 0;
+                    //objeto.IntValidaDocRef = 0;
+                    objeto.IntControlCambios = 0;
+                    objeto.IntImprimeCant0 = 0;
+                    objeto.IntEmailAuto = 0;
+                    //objeto.IntImpresionLote = 0;
+                    objeto.IntValidaEstado = 0;
+
+                    //Documentos
+                    //-- Campos Encabezado
+                    //objeto.IntManSucursal = 0;
+                    //objeto.IntManCCosto = 0;
+                    //objeto.IntManSubCCosto = 0;
+                    //objeto.IntManClase = 0;
+                    //objeto.IntVendedor = 0;
+                    //objeto.IntVendedorUsuario = 0;
+                    objeto.IntVinculado = 0;
+                    objeto.IntImagenes = 0;
+                    objeto.IntCasos = 0;
+                    objeto.IntPagos = 0;
+                    //objeto.IntBodegaDestino = 0;
+                    objeto.IntTipoEvento = 0;
+                    objeto.IntActualizaConsecutivo = 0;
+                    objeto.IntLote = 0;
+
+                    //--Campos Detalle
+                    //objeto.IntSucursalDet = 0;
+                    //objeto.IntCCostoDet = 0;
+                    //objeto.IntSubCCostoDet = 0;
+                    objeto.IntVendedorDet = 0;
+                    objeto.IntTerceroDet = 0;
+                    objeto.IntVinculadoDet = 0;
+                    objeto.IntBodegaDet = 0;
+                    objeto.IntManDocRefD = 0;
+
+                    //-- Tributarios
+                    objeto.IntBasesTerceroReferencia = 0;
+                    objeto.IntIvaMonofasico = 0;
+
+                    //Cartera
+                    objeto.IntCarteraOtroPeriodo = 0;
+                    objeto.IntPermitePago = 0;
+
+                    //-- reglas
+                    objeto.IntCapturaTotal = 0;
+                    objeto.IntMuestraCantidad = 0;
+                    objeto.IntFletes = 0;
+                    objeto.IntFleteNoBases = 0;
+                    objeto.IntFleteXCiudad = 0;
+                    objeto.IntListaPreciosMinimo = 0;
+                    objeto.IntMoneda = 0;
+                    //objeto.IntCargarF8 = 0;
+                    objeto.IntAjuste = 0;
+
+                    //Inventarios
+                    //objeto.IntPermiteAjuste = 0;
+                    objeto.IntUndMedida = 0;
+
+                    //-- costo
+                    objeto.IntIvaenCosto = 0;
+
+                    // Pedidos
+                    //-- documento auxiliar
+                    //objeto.IntGenDocumento = 0;
+                    //objeto.IntBodegaAux = 0;
+                    //objeto.IntDocumentoAuxTerceroAux = 0;
+                    //objeto.IntGenDocumentoCar = 0;
+                    //objeto.IntPorcentajeGen = 0;
+                    //objeto.IntTransaccionGenDocumento = 0;
+
+                    // Parámetros
+                    objeto.IntManReferencia2 = 0;
+                    objeto.StrTextoReferencia2 = "0";
+                    objeto.IntManReferencia3 = 0;
+                    objeto.StrTextoReferencia3 = "0";
+                    objeto.IntReferenciaDatosLote = 0;
+                    objeto.IntAlfaRef2 = 0;
+                    objeto.IntAlfaRef3 = 0;
+                    objeto.IntMuestraTexto1 = 0;
+                    objeto.IntTerceroRfcia = 0;
+                    objeto.StrNombreTerceroRef = "0";
+                    objeto.IntSmartPdfAdjunto = 0;
+
+                    //pagos
+                    objeto.IntBloqueaPagoNoTercero = 0;
+                    objeto.IntMonedaPago = 0;
+                    objeto.IntManCartera = 0;
+                    objeto.StrPagoAbr = "0";
+                    objeto.IntFormaPagoCap = 0;
+
+                };
+
+                if (autenticacion.App_Edicion_Codigo == -1)
+                {
+                    //Documentos
+                    objeto.IntLote = 0;
+
+                    //Defecto
+                    objeto.StrTerceroDef = "0";
+                    objeto.StrFPAnticiposDef = "0";
+                    objeto.StrBodegaDef = "0";
+                    //objeto.IntParametro1 = 0;
+                    objeto.StrBodegaDDef = "0";
+                    objeto.StrSucursalesDef = "0";
+                    objeto.StrCCostoDef = "0";
+                    objeto.StrSubCCostoDef = "0";
+                    objeto.StrTransaccionDef = "0";
+                    objeto.StrFormaDePagoDef = "0";
+                    objeto.IntPrecioUnitario = 1;
+                };
+
+                //Documentos
+                objeto.IntOpControlReferencia = 0;
 				//objeto.IntGratis = 0;
 				objeto.IntVlrBaseImpto = 0;
 				objeto.IntTalla = 0;
 				objeto.IntColor = 0;
-				objeto.IntLote = 0;
+				//objeto.IntLote = 0;
 				objeto.StrClaseDef = "0";
 				objeto.StrValParametro1 = "Valor 1";
 				objeto.StrValParametro2 = "Valor 2";
@@ -708,21 +836,7 @@ namespace HGICtrlGeneral.Configuracion
 				objeto.StrTipoCarteraDiferencia = "0";
 				objeto.IntTipoReciboAux = "0";
 
-				if (autenticacion.App_Edicion_Codigo == -1)
-				{
-					//Defecto
-					objeto.StrTerceroDef = "0";
-					objeto.StrFPAnticiposDef = "0";
-					objeto.StrBodegaDef = "0";
-                    //objeto.IntParametro1 = 0;
-                    objeto.StrBodegaDDef = "0";
-					objeto.StrSucursalesDef = "0";
-					objeto.StrCCostoDef = "0";
-					objeto.StrSubCCostoDef = "0";
-					objeto.StrTransaccionDef = "0";
-					objeto.StrFormaDePagoDef = "0";
-					objeto.IntPrecioUnitario = 1;
-				};
+
 			}
 			catch (Exception e)
 			{

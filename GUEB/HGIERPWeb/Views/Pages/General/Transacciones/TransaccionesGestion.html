@@ -170,6 +170,10 @@
                                                 <div id="TxtTransaccion_ValidaDocRef"></div>
                                             </div>
 
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div id="TxtTransaccion_IntControlFechaLote"></div>
+                                            </div>
+
                                             <!-- Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad -->
                                             <!--<div class="dx-field">
                                                 <div id="TxtTransaccion_ImpresionLote"></div>
@@ -263,7 +267,7 @@
                                             <div id="TxtTransaccion_Doc_ManejaMoneda"></div>
                                         </div>
 
-                                        <div ng-show="Edicion = 3">
+                                        <div ng-show="Edicion == 3">
                                             <div class="dx-field">
                                                 <div id="TxtTransaccion_Doc_Parametro1"></div>
                                             </div>
@@ -334,6 +338,10 @@
                                                 <div id="TxtTransaccion_Detalle_Existencias"></div>
                                             </div>
 
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div id="TxtTransaccion_Detalle_Lote"></div>
+                                            </div>
+
                                             <!--<div class="dx-field">
                                                 <div id="TxtTransaccion_Detalle_Bodega"></div>
                                             </div>-->
@@ -351,6 +359,14 @@
                                         <div class="dx-field">
                                             <div id="TxtTransaccion_Doc_Producto_Gratis"></div>
                                         </div>
+
+                                        <div class="dx-field" ng-show="Edicion>1">
+                                            <div class="dx-field-label">Muestra</div>
+                                            <div class="dx-field-value">
+                                                <div id="TxtTransaccion_Detalle_IntCampoProdDet"></div>
+                                            </div>
+                                        </div>
+
 
                                         <hr>
                                     </div>
