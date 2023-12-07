@@ -447,6 +447,7 @@
     <Compile Include="ApiControllers\General\ImpuestosUnidades\UnidadesApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\DepartamentosApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\DocParametro1ApiController.cs" />
+    <Compile Include="ApiControllers\General\Perfiles\OpcionesExtrasPorPerfilApiController.cs" />
     <Compile Include="ApiControllers\General\Perfiles\PerfilesApiController.cs" />
     <Compile Include="ApiControllers\General\Perfiles\PermisosPerfilApiController.cs" />
     <Compile Include="ApiControllers\General\Perfiles\UsuariosPerfilApiController.cs" />

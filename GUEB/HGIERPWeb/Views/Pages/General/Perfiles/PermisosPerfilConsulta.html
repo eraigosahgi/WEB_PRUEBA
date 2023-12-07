@@ -2,7 +2,7 @@
 
     <div class="card-body">
 
-        <div class="row">
+        <!--<div class="row">
             <div class="col-md-6">
                 <div class="dx-field">
                     <div class="dx-field-label">Perfil</div>
@@ -17,6 +17,26 @@
                 </div>
             </div>
 
+        </div>-->
+
+        <div class="col-12">
+            <div class="row">
+
+                <div class="col-4" style="margin-top:5px ;text-align:right">
+                    <label>Perfil:</label>
+                </div>
+
+                <div class="col-4">
+                    <div data-hgi-combo="PermisosPerfil_Perfil"></div>
+                </div>
+
+                <div class="col-4" style="text-align:left">
+                    <div id="BtnGuardarPermisosPerfil"></div>
+
+                </div>
+
+            </div>
+
         </div>
 
         <hr />
@@ -28,13 +48,14 @@
                 <!--Panel Encabezado del documento-->
                 <div class="menu dropdown-content wmin-xl- show">
                     <ul class="nav nav-tabs ">
-                        <li class="nav-item"><a href="!#tabs_PerfilPermisos_geneal" id="tabs_PerfilPermisos_geneal" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i>Opciones Generales</a></li>
+                        <li class="nav-item"><a href="!#tabs_PerfilPermisos_content_geneal" id="tabs_PerfilPermisos_geneal" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i>Opciones Generales</a></li>
+                        <li class="nav-item"><a href="!#tabs_PerfilPermisos_content_extras" id="tabs_PerfilPermisos_extras" class="nav-link border-right-0" data-toggle="tab"><i class="icon-add-to-list mr-2"></i>Opciones Extras</a></li>
                         <!--<li class="nav-item"><a href="!#Produccion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Producción</a></li>-->
                     </ul>
 
                     <div class="tab-content">
                         <!--General-->
-                        <div class="tab-pane p-0 active" id="tabs_PerfilPermisos_geneal">
+                        <div class="tab-pane p-0 active" id="tabs_PerfilPermisos_content_geneal">
 
                             <div class="col-md-12">
 
@@ -48,6 +69,32 @@
                             </div>
 
                             <div id="summary_permisos_Perfil"></div>
+
+                        </div>
+
+                        <!--Opciones extras perfiles-->
+                        <div class="tab-pane p-0" id="tabs_PerfilPermisos_content_extras">
+                            <br />
+                            <div>
+                                <div class="menu dropdown-content wmin-xl- show">
+                                    <ul class="nav nav-tabs ">
+                                        <li class="nav-item"><a href="!#tabs_PerfilPermisosExtras_content_transacciones" id="tabs_PerfilPermisosExtras_transacciones" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-file-zip mr-2"></i> Transacciones</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="tab-content">
+                                <!--Pestaña transacciones-->
+                                <div class="tab-pane p-0 active" id="tabs_PerfilPermisosExtras_content_transacciones">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="loadpanel"></div>
+                                            <div id="grid_opc_extras_perfil">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
                         </div>
                     </div>

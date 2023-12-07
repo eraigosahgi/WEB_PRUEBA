@@ -122,6 +122,7 @@
     <Compile Include="Localizacion\Ctrl_Sectores.cs" />
     <Compile Include="Localizacion\Ctrl_Zonas.cs" />
     <Compile Include="PagosElectronicos\Ctrl_Pagos.cs" />
+    <Compile Include="Perfiles\Ctrl_OpcionesExtrasPorPerfil.cs" />
     <Compile Include="Perfiles\Ctrl_Perfiles.cs" />
     <Compile Include="Perfiles\Ctrl_PermisosPerfil.cs" />
     <Compile Include="Perfiles\Ctrl_UsuariosPerfil.cs" />

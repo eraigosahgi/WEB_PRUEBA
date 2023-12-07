@@ -52,15 +52,18 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
     //ConsultarPermisos();
     //Consultar Permisos
     function ConsultarPermisos(Perfil) {
-        SrvPermisosPerfil.Obtener(Perfil).then(function (Datos) {
-
-            AlmacenPermisosPerfil = new DevExpress.data.ArrayStore({
-                key: "Codigo",
-                data: Datos
+        if (Perfil != null || Perfil != undefined) {
+            SrvPermisosPerfil.Obtener(Perfil).then(function (Datos) {
+                AlmacenPermisosPerfil = new DevExpress.data.ArrayStore({
+                    key: "Codigo",
+                    data: Datos
+                });
+                GenerarTreeList();
+                GenerarOpcExtrasXPerfil(txt_hgi_Permisos_Perfil);
             });
-
-            GenerarTreeList();
-        });
+        }
+        GenerarTreeList();
+        GenerarOpcExtrasXPerfil("");
     }
 
 
@@ -251,6 +254,230 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
         });
 
     }
+
+    //Grid transacciones opciones extra
+    function GenerarOpcExtrasXPerfil(perfil) {
+
+        if (perfil == undefined || perfil == '') {
+            $("#grid_opc_extras_perfil").dxDataGrid({ disabled: true });
+        } else {
+            $("#grid_opc_extras_perfil").dxDataGrid({ disabled: false });
+        }
+
+        $("#grid_opc_extras_perfil").dxDataGrid({
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXPerfil/ConsultarNew',
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/OpcExtrasXPerfil/Insertar?perfil=' + perfil,
+                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/OpcExtrasXPerfil/ActualizarNew',
+                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/OpcExtrasXPerfil/Eliminar',
+                onBeforeSend: function (method, ajaxOptions) {
+
+                    ajaxOptions.data.filter = "['Perfil','" + perfil + "']"
+
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            sorting: {
+                mode: 'multiple',
+            },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
+            editing: {
+                mode: "row",
+                startEditAction: 'dblClick',
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                useIcons: true,
+                newRowPosition: 'last',
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IdSeguridad"],
+            filterRow: {
+                visible: true,
+                //applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+
+            // Insertar
+            onRowInserting: function (e) {
+                $("#grid_opc_extras_perfil").dxDataGrid({ focusedRowKey: "" });
+                ////console.log(e)
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
+            },
+
+            //onRowInserted: function (e) {
+            //    console.log(e)
+            //},
+
+            //Actualizar
+            onRowUpdating: function (e) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            },
+
+            //Eliminar
+            onRowRemoved: function (e) {
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            },
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            filtro_sec = "";
+                            $("#grid_opc_extras_perfil").dxDataGrid("instance").refresh();
+                        }
+                    }
+                })
+            },
+            columns: [
+                {
+                    caption: 'IntEmpresa',
+                    dataField: 'IntEmpresa',
+                    visible: false
+                },
+                {
+                    caption: 'IntTipo',
+                    dataField: 'IntTipo',
+                    visible: false
+                },
+                {
+                    caption: 'Perfil',
+                    dataField: 'Perfil',
+                    visible: false
+                },
+                {
+                    caption: 'Transacción',
+                    dataField: 'StrValor',
+                    width: "auto",
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IntIdTransaccion',
+                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ObtenerLista',
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IntIdTransaccion',
+                        displayExpr: 'StrDescripcion',
+                        searchExpr: ['IntIdTransaccion', 'StrDescripcion']
+                    },
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }]
+                },
+                {
+                    caption: 'IntValor',
+                    dataField: 'IntValor',
+                    visible: false
+                },
+                {
+                    caption: 'Consultar',
+                    dataField: 'Activado',
+                    value: 0
+                },
+                {
+                    caption: 'Editar',
+                    dataField: 'Editar',
+                    value: 0
+                },
+                {
+                    caption: 'Ingresar',
+                    dataField: 'Ingresar',
+                    value: 0
+                },
+                {
+                    caption: 'Eliminar',
+                    dataField: 'Eliminar',
+                    value: 0
+                },
+                {
+                    caption: 'Anular',
+                    dataField: 'Anular',
+                    value: 0
+                },
+                {
+                    caption: 'Imprimir',
+                    dataField: 'Imprimir',
+                    value: 0
+                },
+                {
+                    caption: 'Gestión',
+                    dataField: 'Gestion',
+                    value: 0
+                },
+                {
+                    caption: 'Seguimiento',
+                    dataField: 'Seguimiento',
+                    value: 0
+                },
+                {
+                    caption: 'Estado',
+                    dataField: 'IntEstadoDoc',
+                    lookup: {
+                        dataSource: {
+
+                            store: {
+                                type: 'array',
+                                data: [
+                                    { Codigo: 0, Descripcion: 'General', },
+                                    { Codigo: 2, Descripcion: 'Anulado', },
+                                    { Codigo: 3, Descripcion: 'Traslado', },
+                                    { Codigo: 4, Descripcion: 'Recibir', },
+                                    { Codigo: 5, Descripcion: 'Terminar', },
+                                ],
+                                key: 'Codigo',
+                            },
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        },
+                        valueExpr: 'Codigo',
+                        displayExpr: 'Descripcion',
+                        searchExpr: ['Codigo', 'Descripcion']
+                    },
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }]
+                },
+            ]
+        });
+    }
+
     //Validar Opcion seleccionada
     function ValidarOpcion(objeto, opcion, valor, accion) {
         try {

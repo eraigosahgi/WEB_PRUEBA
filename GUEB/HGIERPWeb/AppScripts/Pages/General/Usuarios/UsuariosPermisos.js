@@ -352,7 +352,7 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
                         icon: "refresh", elementAttr: { title: "Actualizar" },
                         onClick: function () {
                             filtro_sec = "";
-                            $("#gridEnsamble").dxDataGrid("instance").refresh();
+                            $("#grid_opc_extras_usuario").dxDataGrid("instance").refresh();
                         }
                     }
                 })
