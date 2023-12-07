@@ -5,513 +5,742 @@ var ValidacionHP = false;
 
 Permisos_Storage = [];
 AlmacenPermisos = new DevExpress.data.ArrayStore({
-	key: "Codigo",
-	data: Permisos_Storage
+    key: "Codigo",
+    data: Permisos_Storage
 });
 
 
 AlmacenPermisosActualizados = new DevExpress.data.ArrayStore({
-	key: "Codigo",
-	data: Permisos_Storage
+    key: "Codigo",
+    data: Permisos_Storage
 });
 
 var txt_hgi_UsuariosPermisos_Usuario;
 var loadPanel;
+var usuario;
+
 app.controller('UsuariosPermisosController', function UsuariosPermisosController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvUsuarios, SrvOpcionesPorUsuario) {
 
-	var ValidarGestionPermisos = "ValidarGestionPermisos";
-	$("#summary_permisos_usuarios").dxValidationSummary({
-		validationGroup: ValidarGestionPermisos
-	});
+    var ValidarGestionPermisos = "ValidarGestionPermisos";
+    $("#summary_permisos_usuarios").dxValidationSummary({
+        validationGroup: ValidarGestionPermisos
+    });
 
-	//Carga inicial General******************************************************************************************
-	///Transacción
+    //Carga inicial General******************************************************************************************
+    ///Transacción
     SrvListaGenerica.ObtenerFiltro({
-		Titulo: "Usuario",
-		Nombre: 'UsuariosPermisos_Usuario',
-		urlapi: '/api/Usuarios/ConsultarNew?valida_permiso=false',
-		ValidarVacio: true,
-		index: 0,
-		LargoCodigo: 3,
-		LargoTexto: 9,
-		Campo_Codigo: "StrIdUsuario",
-		Campo_Descripcion: "StrNombre",
-		Nombre_Function: "TeclaEnterPermisosUsuario();",
-		Grupo_Validacion: "ValidarGestionPermisos"
-	}).then(function (Datos) {
-		$scope.UsuariosPermisos_Usuario = Datos;
-		setTimeout(function () {
-			$("#txt_filtro_UsuariosPermisos_Usuario").focus();
-		}, 1000);
-	});
+        Titulo: "Usuario",
+        Nombre: 'UsuariosPermisos_Usuario',
+        urlapi: '/api/Usuarios/ConsultarNew?valida_permiso=false',
+        ValidarVacio: true,
+        index: 0,
+        LargoCodigo: 3,
+        LargoTexto: 9,
+        Campo_Codigo: "StrIdUsuario",
+        Campo_Descripcion: "StrNombre",
+        Nombre_Function: "TeclaEnterPermisosUsuario();",
+        Grupo_Validacion: "ValidarGestionPermisos"
+    }).then(function (Datos) {
+        $scope.UsuariosPermisos_Usuario = Datos;
+        setTimeout(function () {
+            $("#txt_filtro_UsuariosPermisos_Usuario").focus();
+        }, 1000);
+    });
 
-	//ConsultarPermisos();
-	//Consultar Permisos
-	function ConsultarPermisos(usuario) {
-		SrvOpcionesPorUsuario.Obtener(usuario).then(function (Datos) {
-
-			AlmacenPermisos = new DevExpress.data.ArrayStore({
-				key: "Codigo",
-				data: Datos
-			});
-
-			GenerarTreeList();
-		});
-	}
-
-
-	loadPanel = $(".loadpanel").dxLoadPanel({
-		//shadingColor: "rgba(0,0,0,0.4)",
-		position: { of: "#treeListOpcionesPermisos" },
-		visible: false,
-		message: (txt_hgi_UsuariosPermisos_Usuario == "") ? "Seleccione un usuario" : "Actualizando Permisos ",
-		showIndicator: true,
-		showPane: false,
-		shading: false,
-		closeOnOutsideClick: false,
-	}).dxLoadPanel("instance");
+    //ConsultarPermisos();
+    //Consultar Permisos
+    function ConsultarPermisos(usuario) {
+        if (usuario != null || usuario != undefined) {
+            SrvOpcionesPorUsuario.Obtener(usuario).then(function (Datos) {
+                AlmacenPermisos = new DevExpress.data.ArrayStore({
+                    key: "Codigo",
+                    data: Datos
+                });
+                GenerarTreeList();
+                GenerarOpcExtrasXUsuario(txt_hgi_UsuariosPermisos_Usuario);
+            });
+        }
+        GenerarTreeList();
+        GenerarOpcExtrasXUsuario("");
+    }
 
 
-	//Construye el TreeList
-	function GenerarTreeList() {
+    loadPanel = $(".loadpanel").dxLoadPanel({
+        //shadingColor: "rgba(0,0,0,0.4)",
+        position: { of: "#treeListOpcionesPermisos" },
+        visible: false,
+        message: (txt_hgi_UsuariosPermisos_Usuario == "") ? "Seleccione un usuario" : "Actualizando Permisos ",
+        showIndicator: true,
+        showPane: false,
+        shading: false,
+        closeOnOutsideClick: false,
+    }).dxLoadPanel("instance");
 
-		$("#treeListOpcionesPermisos").dxTreeList({
-			dataSource: {
-				store: AlmacenPermisos,
-				reshapeOnPush: true
-			},
-			onContentReady: function (e) {
-				loadPanel.hide();
-			},
-			loadPanel: {
-				enabled: "auto",
-				height: 90,
-				indicatorSrc: "",
-				shading: false,
-				shadingColor: "",
-				showIndicator: true,
-				showPane: true,
-				text: "Actualizando Permisos",
-				width: 200
-			},
-			keyExpr: "Codigo",
-			parentIdExpr: "Dependencia",
-			columnAutoWidth: true,
-			useSubmitBehavior: false,
-			rowAlternationEnabled: true,
-			cacheEnabled: true,
-			rootValue: 0,
-			expandedRowKeys: [1],
-			showRowLines: true,
-			showBorders: true,
-			columns: [
+
+    //Construye el TreeList
+    function GenerarTreeList() {
+
+        $("#treeListOpcionesPermisos").dxTreeList({
+            dataSource: {
+                store: AlmacenPermisos,
+                reshapeOnPush: true
+            },
+            onContentReady: function (e) {
+                loadPanel.hide();
+            },
+            loadPanel: {
+                enabled: "auto",
+                height: 90,
+                indicatorSrc: "",
+                shading: false,
+                shadingColor: "",
+                showIndicator: true,
+                showPane: true,
+                text: "Actualizando Permisos",
+                width: 200
+            },
+            keyExpr: "Codigo",
+            parentIdExpr: "Dependencia",
+            columnAutoWidth: true,
+            useSubmitBehavior: false,
+            rowAlternationEnabled: true,
+            cacheEnabled: true,
+            rootValue: 0,
+            expandedRowKeys: [1],
+            showRowLines: true,
+            showBorders: true,
+            columns: [
 				{
-					dataField: "Descripcion",
-					caption: "Descripción",
-					cssClass: "col-md-3",
+				    dataField: "Descripcion",
+				    caption: "Descripción",
+				    cssClass: "col-md-3",
 				},
 		{
-			caption: "Consultar",
-			cssClass: "col-xs-3 col-md-1",
-			alignment: "center",
-			cellTemplate: function (container, options) {
-				$("<div  id='Consultar_" + options.data.Codigo + "'>")
+		    caption: "Consultar",
+		    cssClass: "col-xs-3 col-md-1",
+		    alignment: "center",
+		    cellTemplate: function (container, options) {
+		        $("<div  id='Consultar_" + options.data.Codigo + "'>")
 					.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
-						value: options.data.Activado,
-						onValueChanged: function (e) {
-							ValidarOpcion(options.data, options.data.Codigo, e.value, 1);
-						}
+					    value: options.data.Activado,
+					    onValueChanged: function (e) {
+					        ValidarOpcion(options.data, options.data.Codigo, e.value, 1);
+					    }
 					}).removeClass("dx-button dx-button-normal dx-widget")
 					.append($(""))
 				  .appendTo(container);
 
-			}
+		    }
 		},
 
 		{
-			caption: "Modificar",
-			cssClass: "col-xs-3 col-md-1",
-			alignment: "center",
-			cellTemplate: function (container, options) {
-				$("<div  id='Editar_" + options.data.Codigo + "'>")
+		    caption: "Modificar",
+		    cssClass: "col-xs-3 col-md-1",
+		    alignment: "center",
+		    cellTemplate: function (container, options) {
+		        $("<div  id='Editar_" + options.data.Codigo + "'>")
 					.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
-						value: options.data.Editar,
-						onValueChanged: function (e) {
-							ValidarOpcion(options.data, options.data.Codigo, e.value, 2);
-						}
+					    value: options.data.Editar,
+					    onValueChanged: function (e) {
+					        ValidarOpcion(options.data, options.data.Codigo, e.value, 2);
+					    }
 					}).removeClass("dx-button dx-button-normal dx-widget")
 					.append($(""))
 					.appendTo(container);
-			}
+		    }
 		},
 
 			{
-				caption: "Crear",
-				cssClass: "col-xs-3 col-md-1",
-				alignment: "center",
-				cellTemplate: function (container, options) {
-					$("<div  id='Crear_" + options.data.Codigo + "'>")
+			    caption: "Crear",
+			    cssClass: "col-xs-3 col-md-1",
+			    alignment: "center",
+			    cellTemplate: function (container, options) {
+			        $("<div  id='Crear_" + options.data.Codigo + "'>")
 						.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
-							value: options.data.Ingresar,
-							onValueChanged: function (e) {
-								ValidarOpcion(options.data, options.data.Codigo, e.value, 3);
-							}
+						    value: options.data.Ingresar,
+						    onValueChanged: function (e) {
+						        ValidarOpcion(options.data, options.data.Codigo, e.value, 3);
+						    }
 						}).removeClass("dx-button dx-button-normal dx-widget")
 						.append($(""))
 						.appendTo(container);
-				}
+			    }
 			},
 
 
 
 		{
-			caption: "Eliminar",
-			cssClass: "col-xs-3 col-md-1",
-			alignment: "center",
-			cellTemplate: function (container, options) {
-				$("<div  id='Eliminar_" + options.data.Codigo + "'>")
+		    caption: "Eliminar",
+		    cssClass: "col-xs-3 col-md-1",
+		    alignment: "center",
+		    cellTemplate: function (container, options) {
+		        $("<div  id='Eliminar_" + options.data.Codigo + "'>")
 				.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
-					value: options.data.Eliminar,
-					onValueChanged: function (e) {
-						ValidarOpcion(options.data, options.data.Codigo, e.value, 4);
-					}
+				    value: options.data.Eliminar,
+				    onValueChanged: function (e) {
+				        ValidarOpcion(options.data, options.data.Codigo, e.value, 4);
+				    }
 				}).removeClass("dx-button dx-button-normal dx-widget")
 				.append($(""))
 				.appendTo(container);
-			}
+		    }
 		},
 		{
-			caption: "Anular",
-			cssClass: "col-xs-3 col-md-1",
-			alignment: "center",
-			cellTemplate: function (container, options) {
-				$("<div  id='Anular_" + options.data.Codigo + "'>")
+		    caption: "Anular",
+		    cssClass: "col-xs-3 col-md-1",
+		    alignment: "center",
+		    cellTemplate: function (container, options) {
+		        $("<div  id='Anular_" + options.data.Codigo + "'>")
 				.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
-					value: options.data.Anular,
-					onValueChanged: function (e) {
-						ValidarOpcion(options.data, options.data.Codigo, e.value, 5);
-					}
+				    value: options.data.Anular,
+				    onValueChanged: function (e) {
+				        ValidarOpcion(options.data, options.data.Codigo, e.value, 5);
+				    }
 				}).removeClass("dx-button dx-button-normal dx-widget")
 				.append($(""))
 				.appendTo(container);
-			}
+		    }
 		},
 		{
-			caption: "Imprimir",
-			cssClass: "col-xs-3 col-md-1",
-			alignment: "center",
-			cellTemplate: function (container, options) {
-				$("<div  id='Imprimir_" + options.data.Codigo + "'>")
+		    caption: "Imprimir",
+		    cssClass: "col-xs-3 col-md-1",
+		    alignment: "center",
+		    cellTemplate: function (container, options) {
+		        $("<div  id='Imprimir_" + options.data.Codigo + "'>")
 				.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
-					value: options.data.Imprimir,
-					onValueChanged: function (e) {
-						ValidarOpcion(options.data, options.data.Codigo, e.value, 6);
-					}
+				    value: options.data.Imprimir,
+				    onValueChanged: function (e) {
+				        ValidarOpcion(options.data, options.data.Codigo, e.value, 6);
+				    }
 				}).removeClass("dx-button dx-button-normal dx-widget")
 				.append($(""))
 				.appendTo(container);
-			}
+		    }
 		},
 		{
-			caption: "Gestión",
-			cssClass: "col-xs-3 col-md-1",
-			alignment: "center",
-			cellTemplate: function (container, options) {
-				$("<div  id='Gestion_" + options.data.Codigo + "'>")
+		    caption: "Gestión",
+		    cssClass: "col-xs-3 col-md-1",
+		    alignment: "center",
+		    cellTemplate: function (container, options) {
+		        $("<div  id='Gestion_" + options.data.Codigo + "'>")
 				.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
-					value: options.data.Gestion,
-					onValueChanged: function (e) {
-						ValidarOpcion(options.data, options.data.Codigo, e.value, 7);
-					}
+				    value: options.data.Gestion,
+				    onValueChanged: function (e) {
+				        ValidarOpcion(options.data, options.data.Codigo, e.value, 7);
+				    }
 				}).removeClass("dx-button dx-button-normal dx-widget")
 				.append($(""))
 				.appendTo(container);
-			}
+		    }
 		},
 		{
-			caption: "Servicios",
-			cssClass: "col-xs-3 col-md-1",
-			alignment: "center",
-			cellTemplate: function (container, options) {
-				$("<div  id='Servicios_" + options.data.Codigo + "'>")
+		    caption: "Servicios",
+		    cssClass: "col-xs-3 col-md-1",
+		    alignment: "center",
+		    cellTemplate: function (container, options) {
+		        $("<div  id='Servicios_" + options.data.Codigo + "'>")
 				.append($("<input type='checkbox' ng-model='fieldView' ng-checked='checked' ng-disabled='checked'>")).dxCheckBox({
-					value: options.data.Servicios,
-					onValueChanged: function (e) {
-						ValidarOpcion(options.data, options.data.Codigo, e.value, 8);
-					}
+				    value: options.data.Servicios,
+				    onValueChanged: function (e) {
+				        ValidarOpcion(options.data, options.data.Codigo, e.value, 8);
+				    }
 				}).removeClass("dx-button dx-button-normal dx-widget")
 				.append($(""))
 				.appendTo(container);
-			}
+		    }
 		}
-			],
-		});
+            ],
+        });
 
-	}
-	//Validar Opcion seleccionada
-	function ValidarOpcion(objeto, opcion, valor, accion) {
-		try {
+    }
 
-			loadPanel.show();
-			var Objeto_actualizado = RectorarOpcion(objeto, valor, accion);
+    //Grid transacciones opciones extra
+    function GenerarOpcExtrasXUsuario(usuario) {
 
-			AlmacenPermisos.push([{
-				type: "update",
-				key: Objeto_actualizado.Codigo,
-				data: Objeto_actualizado
-			}]);
-			AlmacenPermisosActualizados.push([{ type: "remove", key: Objeto_actualizado.Codigo }]);
-			AlmacenPermisosActualizados.push([{ type: "insert", data: Objeto_actualizado }]);
-			MarcarOpcionesEnCascadaHijos(opcion, valor, accion);
+        if (usuario == undefined || usuario == '') {
+            $("#grid_opc_extras_usuario").dxDataGrid({ disabled: true });
+        } else {
+            $("#grid_opc_extras_usuario").dxDataGrid({ disabled: false });
+        }
 
-			//*************************************
-			if (valor) {
-				MarcarOpcionesEnCascadaPadres(objeto.Dependencia, valor, accion);
-			} else {
-				DesmarcarOpcionesEnCascadaPadres(objeto.Dependencia, valor, accion);
-			}
+        $("#grid_opc_extras_usuario").dxDataGrid({
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXUsuario/ConsultarNew',
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/OpcExtrasXUsuario/Insertar?usuario=' + usuario,
+                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/OpcExtrasXUsuario/ActualizarNew',
+                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/OpcExtrasXUsuario/Eliminar',
+                onBeforeSend: function (method, ajaxOptions) {
+
+                    ajaxOptions.data.filter = "['Usuario','" + usuario + "']"
+
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            sorting: {
+                mode: 'multiple',
+            },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
+            editing: {
+                mode: "row",
+                startEditAction: 'dblClick',
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                useIcons: true,
+                newRowPosition: 'last',
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IdSeguridad"],
+            filterRow: {
+                visible: true,
+                //applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+
+            // Insertar
+            onRowInserting: function (e) {
+                $("#grid_opc_extras_usuario").dxDataGrid({ focusedRowKey: "" });
+                ////console.log(e)
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
+            },
+
+            //onRowInserted: function (e) {
+            //    console.log(e)
+            //},
+
+            //Actualizar
+            onRowUpdating: function (e) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            },
+
+            //Eliminar
+            onRowRemoved: function (e) {
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            },
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            filtro_sec = "";
+                            $("#gridEnsamble").dxDataGrid("instance").refresh();
+                        }
+                    }
+                })
+            },
+            columns: [
+                {
+                    caption: 'IntEmpresa',
+                    dataField: 'IntEmpresa',
+                    visible: false
+                },
+                {
+                    caption: 'IntTipo',
+                    dataField: 'IntTipo',
+                    visible: false
+                },
+                {
+                    caption: 'Usuario',
+                    dataField: 'Usuario',
+                    visible: false
+                },
+                {
+                    caption: 'Transacción',
+                    dataField: 'StrValor',
+                    width:"auto",
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IntIdTransaccion',
+                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ObtenerLista',
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IntIdTransaccion',
+                        displayExpr: 'StrDescripcion',
+                        searchExpr: ['IntIdTransaccion', 'StrDescripcion']
+                    },
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }]
+                },
+                {
+                    caption: 'IntValor',
+                    dataField: 'IntValor',
+                    visible: false
+                },
+                {
+                    caption: 'Consultar',
+                    dataField: 'Activado',
+                    value: 0
+                },
+                {
+                    caption: 'Editar',
+                    dataField: 'Editar',
+                    value: 0
+                },
+                {
+                    caption: 'Ingresar',
+                    dataField: 'Ingresar',
+                    value: 0
+                },
+                {
+                    caption: 'Eliminar',
+                    dataField: 'Eliminar',
+                    value: 0
+                },
+                {
+                    caption: 'Anular',
+                    dataField: 'Anular',
+                    value: 0
+                },
+                {
+                    caption: 'Imprimir',
+                    dataField: 'Imprimir',
+                    value: 0
+                },
+                {
+                    caption: 'Gestión',
+                    dataField: 'Gestion',
+                    value: 0
+                },
+                {
+                    caption: 'Seguimiento',
+                    dataField: 'Seguimiento',
+                    value: 0
+                },
+                {
+                    caption: 'Estado',
+                    dataField: 'IntEstadoDoc',
+                    lookup: {
+                        dataSource: {
+                            
+                            store: {
+                                type: 'array',
+                                data: [
+                                    { Codigo: 0, Descripcion: 'General', },
+                                    { Codigo: 2, Descripcion: 'Anulado', },
+                                    { Codigo: 3, Descripcion: 'Traslado', },
+                                    { Codigo: 4, Descripcion: 'Recibir', },
+                                    { Codigo: 5, Descripcion: 'Terminar', },
+                                ],
+                                key: 'Codigo',
+                            },
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        },
+                        valueExpr: 'Codigo',
+                        displayExpr: 'Descripcion',
+                        searchExpr: ['Codigo', 'Descripcion']
+                    },
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }]
+                },
+            ]
+        });
+    }
+
+    //Validar Opcion seleccionada
+    function ValidarOpcion(objeto, opcion, valor, accion) {
+        try {
+
+            loadPanel.show();
+            var Objeto_actualizado = RectorarOpcion(objeto, valor, accion);
+
+            AlmacenPermisos.push([{
+                type: "update",
+                key: Objeto_actualizado.Codigo,
+                data: Objeto_actualizado
+            }]);
+            AlmacenPermisosActualizados.push([{ type: "remove", key: Objeto_actualizado.Codigo }]);
+            AlmacenPermisosActualizados.push([{ type: "insert", data: Objeto_actualizado }]);
+            MarcarOpcionesEnCascadaHijos(opcion, valor, accion);
+
+            //*************************************
+            if (valor) {
+                MarcarOpcionesEnCascadaPadres(objeto.Dependencia, valor, accion);
+            } else {
+                DesmarcarOpcionesEnCascadaPadres(objeto.Dependencia, valor, accion);
+            }
 
 
-		} catch (err) {
-			loadPanel.hide();
-		}
+        } catch (err) {
+            loadPanel.hide();
+        }
 
-	}
-	//Marcar Permisos en cascada
-	function MarcarOpcionesEnCascadaHijos(opcion, valor, accion) {
-		//*********************************************
-		AlmacenPermisos.load().done(function (result) {
+    }
+    //Marcar Permisos en cascada
+    function MarcarOpcionesEnCascadaHijos(opcion, valor, accion) {
+        //*********************************************
+        AlmacenPermisos.load().done(function (result) {
 
-			var dataSource = new DevExpress.data.DataSource({
-				store: {
-					type: "array",
-					key: "Codigo",
-					data: result
-				},
-				pageSize: 10000,
+            var dataSource = new DevExpress.data.DataSource({
+                store: {
+                    type: "array",
+                    key: "Codigo",
+                    data: result
+                },
+                pageSize: 10000,
 
-			});
-			dataSource.filter("Dependencia", "=", opcion);
+            });
+            dataSource.filter("Dependencia", "=", opcion);
 
-			dataSource.load().done(function (result) {
-				result.forEach(function callback(item) {
-					var Objeto_actualizado = RectorarOpcion(item, valor, accion);
-					AlmacenPermisos.push([{
-						type: "update",
-						key: Objeto_actualizado.Codigo,
-						data: Objeto_actualizado
-					}]);
+            dataSource.load().done(function (result) {
+                result.forEach(function callback(item) {
+                    var Objeto_actualizado = RectorarOpcion(item, valor, accion);
+                    AlmacenPermisos.push([{
+                        type: "update",
+                        key: Objeto_actualizado.Codigo,
+                        data: Objeto_actualizado
+                    }]);
 
-					AlmacenPermisosActualizados.push([{ type: "remove", key: Objeto_actualizado.Codigo }]);
-					AlmacenPermisosActualizados.push([{ type: "insert", data: Objeto_actualizado }]);
-					MarcarOpcionesEnCascadaHijos(Objeto_actualizado.Codigo, valor, accion);
-				});
-			});
-		});
+                    AlmacenPermisosActualizados.push([{ type: "remove", key: Objeto_actualizado.Codigo }]);
+                    AlmacenPermisosActualizados.push([{ type: "insert", data: Objeto_actualizado }]);
+                    MarcarOpcionesEnCascadaHijos(Objeto_actualizado.Codigo, valor, accion);
+                });
+            });
+        });
 
-	}
+    }
 
-	//Marcar Permisos en cascada
-	function MarcarOpcionesEnCascadaPadres(opcion, valor, accion) {
-		//*********************************************
+    //Marcar Permisos en cascada
+    function MarcarOpcionesEnCascadaPadres(opcion, valor, accion) {
+        //*********************************************
 
-		AlmacenPermisos.load().done(function (result) {
+        AlmacenPermisos.load().done(function (result) {
 
-			var dataSource = new DevExpress.data.DataSource({
-				store: {
-					type: "array",
-					key: "Codigo",
-					data: result
-				},
-				pageSize: 10000,
+            var dataSource = new DevExpress.data.DataSource({
+                store: {
+                    type: "array",
+                    key: "Codigo",
+                    data: result
+                },
+                pageSize: 10000,
 
-			});
-			dataSource.filter("Codigo", "=", opcion);
+            });
+            dataSource.filter("Codigo", "=", opcion);
 
-			dataSource.load().done(function (result) {
-				result.forEach(function callback(item) {
-					var Objeto_actualizado = RectorarOpcion(item, valor, accion);
-					AlmacenPermisos.push([{
-						type: "update",
-						key: Objeto_actualizado.Codigo,
-						data: Objeto_actualizado
-					}]);
+            dataSource.load().done(function (result) {
+                result.forEach(function callback(item) {
+                    var Objeto_actualizado = RectorarOpcion(item, valor, accion);
+                    AlmacenPermisos.push([{
+                        type: "update",
+                        key: Objeto_actualizado.Codigo,
+                        data: Objeto_actualizado
+                    }]);
 
-					AlmacenPermisosActualizados.push([{ type: "remove", key: Objeto_actualizado.Codigo }]);
-					AlmacenPermisosActualizados.push([{ type: "insert", data: Objeto_actualizado }]);
+                    AlmacenPermisosActualizados.push([{ type: "remove", key: Objeto_actualizado.Codigo }]);
+                    AlmacenPermisosActualizados.push([{ type: "insert", data: Objeto_actualizado }]);
 
-					if (valor) {
-						MarcarOpcionesEnCascadaPadres(Objeto_actualizado.Dependencia, valor, accion);
-					}
+                    if (valor) {
+                        MarcarOpcionesEnCascadaPadres(Objeto_actualizado.Dependencia, valor, accion);
+                    }
 
-				});
+                });
 
-			});
-		});
-	}
+            });
+        });
+    }
 
-	//Desmarcar las opciones del padre
-	function DesmarcarOpcionesEnCascadaPadres(opcion, valor, accion) {
-		//*********************************************
+    //Desmarcar las opciones del padre
+    function DesmarcarOpcionesEnCascadaPadres(opcion, valor, accion) {
+        //*********************************************
 
-		AlmacenPermisos.load().done(function (result) {
+        AlmacenPermisos.load().done(function (result) {
 
-			var dataSource = new DevExpress.data.DataSource({
-				store: {
-					type: "array",
-					key: "Codigo",
-					data: result
-				},
-				pageSize: 10000,
+            var dataSource = new DevExpress.data.DataSource({
+                store: {
+                    type: "array",
+                    key: "Codigo",
+                    data: result
+                },
+                pageSize: 10000,
 
-			});
-			dataSource.filter("Codigo", "=", opcion);
+            });
+            dataSource.filter("Codigo", "=", opcion);
 
-			dataSource.load().done(function (result) {
-				result.forEach(function callback(item) {
+            dataSource.load().done(function (result) {
+                result.forEach(function callback(item) {
 
 
 
-					AlmacenPermisos.load().done(function (result) {
+                    AlmacenPermisos.load().done(function (result) {
 
-						var dataSource = new DevExpress.data.DataSource({
-							store: {
-								type: "array",
-								key: "Codigo",
-								data: result
-							},
-							pageSize: 10000,
+                        var dataSource = new DevExpress.data.DataSource({
+                            store: {
+                                type: "array",
+                                key: "Codigo",
+                                data: result
+                            },
+                            pageSize: 10000,
 
-						});
-						//dataSource.filter("Codigo", "=", opcion);
-						dataSource.filter(["Dependencia", "=", opcion], ["Activado", "=", true]);
+                        });
+                        //dataSource.filter("Codigo", "=", opcion);
+                        dataSource.filter(["Dependencia", "=", opcion], ["Activado", "=", true]);
 
-						dataSource.load().done(function (result) {
-							if (result.length > 0) {
-								return true;
-							} else {
-								//Si no tiene padre, entonces desmarcamos al padre
-								var Objeto_actualizado = RectorarOpcion(item, valor, accion);
-								AlmacenPermisos.push([{
-									type: "update",
-									key: Objeto_actualizado.Codigo,
-									data: Objeto_actualizado
-								}]);
+                        dataSource.load().done(function (result) {
+                            if (result.length > 0) {
+                                return true;
+                            } else {
+                                //Si no tiene padre, entonces desmarcamos al padre
+                                var Objeto_actualizado = RectorarOpcion(item, valor, accion);
+                                AlmacenPermisos.push([{
+                                    type: "update",
+                                    key: Objeto_actualizado.Codigo,
+                                    data: Objeto_actualizado
+                                }]);
 
-								AlmacenPermisosActualizados.push([{ type: "remove", key: Objeto_actualizado.Codigo }]);
-								AlmacenPermisosActualizados.push([{ type: "insert", data: Objeto_actualizado }]);
-								//Seguimos validando si el padre, del padre, tiene hijos
-								DesmarcarOpcionesEnCascadaPadres(item.Dependencia, valor, accion);
-							}
-						});
-					});
+                                AlmacenPermisosActualizados.push([{ type: "remove", key: Objeto_actualizado.Codigo }]);
+                                AlmacenPermisosActualizados.push([{ type: "insert", data: Objeto_actualizado }]);
+                                //Seguimos validando si el padre, del padre, tiene hijos
+                                DesmarcarOpcionesEnCascadaPadres(item.Dependencia, valor, accion);
+                            }
+                        });
+                    });
 
-				});
+                });
 
-			});
-		});
-	}
+            });
+        });
+    }
 
-	function RectorarOpcion(objeto, valor, accion) {
-		switch (accion) {
-			case 1:
-				objeto.Activado = valor;
-				break;
-			case 2:
-				objeto.Editar = valor;
-				break;
-			case 3:
-				objeto.Ingresar = valor;
-				break;
-			case 4:
-				objeto.Eliminar = valor;
-				break;
-			case 5:
-				objeto.Anular = valor;
-				break;
-			case 6:
-				objeto.Imprimir = valor;
-				break;
-			case 7:
-				objeto.Gestion = valor;
-				break;
-			case 8:
-				objeto.Servicios = valor;
-				break;
-		}
-		return objeto;
-	}
+    function RectorarOpcion(objeto, valor, accion) {
+        switch (accion) {
+            case 1:
+                objeto.Activado = valor;
+                break;
+            case 2:
+                objeto.Editar = valor;
+                break;
+            case 3:
+                objeto.Ingresar = valor;
+                break;
+            case 4:
+                objeto.Eliminar = valor;
+                break;
+            case 5:
+                objeto.Anular = valor;
+                break;
+            case 6:
+                objeto.Imprimir = valor;
+                break;
+            case 7:
+                objeto.Gestion = valor;
+                break;
+            case 8:
+                objeto.Servicios = valor;
+                break;
+        }
+        return objeto;
+    }
 
-	$scope.TeclaEnterPermisosUsuarioCtrl = function (usuario) {
-		AlmacenPermisosActualizados.clear();
-		PermisosUsuario = [];
-		OpcionesUsuario = [];
-		ValidacionHP = false;
+    $scope.TeclaEnterPermisosUsuarioCtrl = function (usuario) {
+        AlmacenPermisosActualizados.clear();
+        PermisosUsuario = [];
+        OpcionesUsuario = [];
+        ValidacionHP = false;
 
-		Permisos_Storage = [];
-		AlmacenPermisos = new DevExpress.data.ArrayStore({
-			key: "Codigo",
-			data: Permisos_Storage
-		});
+        Permisos_Storage = [];
+        AlmacenPermisos = new DevExpress.data.ArrayStore({
+            key: "Codigo",
+            data: Permisos_Storage
+        });
 
-		ConsultarPermisos(usuario);
-	}
+        ConsultarPermisos(usuario);
+    }
 
-	//Botoón guardar
-	$("#BtnGuardarPermisosUsuario").dxButton({
-		tabIndex: 1,
-		text: "Guardar",
-		type: "success",
-		validationGroup: ValidarGestionPermisos,
-		onClick: function (e) {
-			var result = e.validationGroup.validate();
-			if (result.isValid) {
+    //Botoón guardar
+    $("#BtnGuardarPermisosUsuario").dxButton({
+        tabIndex: 1,
+        text: "Guardar",
+        type: "success",
+        validationGroup: ValidarGestionPermisos,
+        onClick: function (e) {
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
 
-				AlmacenPermisosActualizados.load().done(function (resultado) {
+                AlmacenPermisosActualizados.load().done(function (resultado) {
 
-					resultado.forEach(function callback(Opcion) {
-						var ObjOpcion = ({
-							Aplicacion: Opcion.Aplicacion,
-							Opcion: Opcion.Codigo,
-							Usuario: txt_hgi_UsuariosPermisos_Usuario,
-							Activado: Opcion.Activado,
-							Editar: Opcion.Editar,
-							Ingresar: Opcion.Ingresar,
-							Eliminar: Opcion.Eliminar,
-							Anular: Opcion.Anular,
-							Imprimir: Opcion.Imprimir,
-							Gestion: Opcion.Gestion,
-							Servicios: Opcion.Servicios,
-						});
+                    resultado.forEach(function callback(Opcion) {
+                        var ObjOpcion = ({
+                            Aplicacion: Opcion.Aplicacion,
+                            Opcion: Opcion.Codigo,
+                            Usuario: txt_hgi_UsuariosPermisos_Usuario,
+                            Activado: Opcion.Activado,
+                            Editar: Opcion.Editar,
+                            Ingresar: Opcion.Ingresar,
+                            Eliminar: Opcion.Eliminar,
+                            Anular: Opcion.Anular,
+                            Imprimir: Opcion.Imprimir,
+                            Gestion: Opcion.Gestion,
+                            Servicios: Opcion.Servicios,
+                        });
 
-						OpcionesUsuario.push(ObjOpcion);
-					});
+                        OpcionesUsuario.push(ObjOpcion);
+                    });
 
-					SrvOpcionesPorUsuario.GestionarOpciones(txt_hgi_UsuariosPermisos_Usuario, OpcionesUsuario).then(function (Datos) {
+                    SrvOpcionesPorUsuario.GestionarOpciones(txt_hgi_UsuariosPermisos_Usuario, OpcionesUsuario).then(function (Datos) {
 
-						LoadSwalBasic('success', 'Notificación', 'Permisos almacenados correctamente.', 'btn btn-success', 'Aceptar');
-						AlmacenPermisosActualizados.clear();
-						PermisosUsuario = [];
-						OpcionesUsuario = [];
-						ValidacionHP = false;
+                        LoadSwalBasic('success', 'Notificación', 'Permisos almacenados correctamente.', 'btn btn-success', 'Aceptar');
+                        AlmacenPermisosActualizados.clear();
+                        PermisosUsuario = [];
+                        OpcionesUsuario = [];
+                        ValidacionHP = false;
 
-						Permisos_Storage = [];
-						AlmacenPermisos = new DevExpress.data.ArrayStore({
-							key: "Codigo",
-							data: Permisos_Storage
-						});
-					});
-				});
-			}
-		},
+                        Permisos_Storage = [];
+                        AlmacenPermisos = new DevExpress.data.ArrayStore({
+                            key: "Codigo",
+                            data: Permisos_Storage
+                        });
+                    });
+                });
+            }
+        },
 
-	});
+    });
 
 });
 
 function TeclaEnterPermisosUsuario() {
-	console.log(txt_hgi_UsuariosPermisos_Usuario);
-	angular.element('#UsuariosPermisosController').scope().TeclaEnterPermisosUsuarioCtrl(txt_hgi_UsuariosPermisos_Usuario);
+    console.log(txt_hgi_UsuariosPermisos_Usuario);
+    angular.element('#UsuariosPermisosController').scope().TeclaEnterPermisosUsuarioCtrl(txt_hgi_UsuariosPermisos_Usuario);
 }
 
 
