@@ -22,17 +22,17 @@ using HGICtrlPos;
 
 namespace HGIWebApi.ApiControllers
 {
-	[Route("api/Cajas/{action}")]
+    [Route("api/Cajas/{action}")]
     public class CajasApiController : ApiController
     {
 
-		//VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
-		//En caso de no existir crearlo con el nombre del controlador
+        //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
+        //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.PosCajas;
 
         #region Insertar
         [JwtAuthentication]
-        [HttpPost]        
+        [HttpPost]
         public HttpResponseMessage Insertar(TblCajas Objeto)
         {
 
@@ -41,11 +41,11 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_Cajas _ctrl = new Ctrl_Cajas(auth);
-                
+
 
                 //Guardamos registro
                 TblCajas tabla = _ctrl.Insertar(Objeto);
-               
+
                 //Generamos respuesta de la petición
                 var resultado = new
                 {
@@ -73,7 +73,7 @@ namespace HGIWebApi.ApiControllers
 
         #region Actualizar
         [JwtAuthentication]
-        [HttpPut]        
+        [HttpPut]
         public HttpResponseMessage Actualizar(TblCajas Objeto)
         {
             try
@@ -111,8 +111,8 @@ namespace HGIWebApi.ApiControllers
 
         #region Eliminar
         [JwtAuthentication]
-        [HttpDelete]        
-		//VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
         public HttpResponseMessage Eliminar(string codigo_ctrl)
         {
             try
@@ -152,7 +152,7 @@ namespace HGIWebApi.ApiControllers
 
         #region Consultar
         [JwtAuthentication]
-        [HttpGet]        
+        [HttpGet]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
         {
             try
@@ -163,15 +163,15 @@ namespace HGIWebApi.ApiControllers
 
                 List<TblCajas> datos = _ctrl.Consultar();
 
-				object resultado;
+                object resultado;
 
-				resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = Convertir(datos)
-				};
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
 
 
                 //Respuesta exitosa
@@ -248,8 +248,8 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-    	 
-		[JwtAuthentication]
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
         {
@@ -265,8 +265,8 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-		#endregion
-		
+        #endregion
+
         //Convertir
         #region Convertir
 
@@ -281,27 +281,27 @@ namespace HGIWebApi.ApiControllers
             object resultado = result.Select(res => new
             {
                 res.StrIdCaja,
-res.StrDescripcion,
-res.IntActiva,
-res.IntEstado,
-res.IntActivaTope,
-res.IntValorTope,
-res.IntBase,
-res.IntVentas,
-res.IntRecaudos,
-res.IntRetiros,
-res.IntSaldo,
-res.DatFechaA,
-res.StrIdUsuarioA,
-res.DatFechaC,
-res.StrIdUsuarioC,
-res.IntEstado2,
-res.StrIdUsuarioO,
-res.Intturno,
-res.DatFechaO,
-res.IntPermiteCierreSaldo,
-res.IdSeguridad,
-res.IntTopeRetiro,                
+                res.StrDescripcion,
+                res.IntActiva,
+                res.IntEstado,
+                res.IntActivaTope,
+                res.IntValorTope,
+                res.IntBase,
+                res.IntVentas,
+                res.IntRecaudos,
+                res.IntRetiros,
+                res.IntSaldo,
+                res.DatFechaA,
+                res.StrIdUsuarioA,
+                res.DatFechaC,
+                res.StrIdUsuarioC,
+                res.IntEstado2,
+                res.StrIdUsuarioO,
+                res.Intturno,
+                res.DatFechaO,
+                res.IntPermiteCierreSaldo,
+                res.IdSeguridad,
+                res.IntTopeRetiro,
             });
 
             return resultado;
@@ -318,27 +318,27 @@ res.IntTopeRetiro,
             object resultado = new
             {
                 res.StrIdCaja,
-res.StrDescripcion,
-res.IntActiva,
-res.IntEstado,
-res.IntActivaTope,
-res.IntValorTope,
-res.IntBase,
-res.IntVentas,
-res.IntRecaudos,
-res.IntRetiros,
-res.IntSaldo,
-res.DatFechaA,
-res.StrIdUsuarioA,
-res.DatFechaC,
-res.StrIdUsuarioC,
-res.IntEstado2,
-res.StrIdUsuarioO,
-res.Intturno,
-res.DatFechaO,
-res.IntPermiteCierreSaldo,
-res.IdSeguridad,
-res.IntTopeRetiro,               
+                res.StrDescripcion,
+                res.IntActiva,
+                res.IntEstado,
+                res.IntActivaTope,
+                res.IntValorTope,
+                res.IntBase,
+                res.IntVentas,
+                res.IntRecaudos,
+                res.IntRetiros,
+                res.IntSaldo,
+                res.DatFechaA,
+                res.StrIdUsuarioA,
+                res.DatFechaC,
+                res.StrIdUsuarioC,
+                res.IntEstado2,
+                res.StrIdUsuarioO,
+                res.Intturno,
+                res.DatFechaO,
+                res.IntPermiteCierreSaldo,
+                res.IdSeguridad,
+                res.IntTopeRetiro,
             };
 
             return resultado;

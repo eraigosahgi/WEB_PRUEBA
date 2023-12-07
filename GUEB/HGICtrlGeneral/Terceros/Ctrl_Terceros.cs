@@ -206,7 +206,7 @@ namespace HGICtrlGeneral.Terceros
 					objeto.IntTEstado = 1;
 					objeto.StrActividadEco = "01";
 
-					if (autenticacion.App_Edicion_Codigo == 1 || this.autenticacion.App_Codigo == 30)
+                    if (autenticacion.App_Edicion_Codigo == 1 || this.autenticacion.App_Codigo == 30)
 					{
 
 						objeto.StrSucursal = "0";
@@ -216,7 +216,7 @@ namespace HGICtrlGeneral.Terceros
 						objeto.IntContratoEstabilidad = 0;
 						objeto.IntNoManejaBases = 0;
 						objeto.IntNoManejaBasesReteIva = 0;
-						objeto.IntTipoCuenta = 1;
+                        objeto.IntTipoCuenta = 1;
 						objeto.StrEntidad = "0";
 						objeto.StrCiudadBanco = "0";
 						objeto.StrCodigoBanco = "0";
@@ -226,7 +226,15 @@ namespace HGICtrlGeneral.Terceros
 
 					}
 
-				}
+                    if (autenticacion.App_Edicion_Codigo > 1 || this.autenticacion.App_Codigo == 30)
+                    {
+
+                        objeto.StrParametro1 = "0";
+                        objeto.StrDato1 = "0";
+
+                    }
+
+                }
 
 
 				objeto_retorno = this.Add(objeto);
@@ -322,7 +330,7 @@ namespace HGICtrlGeneral.Terceros
 				objeto_retorno.DatFechaIngreso = objeto.DatFechaIngreso;
 				objeto_retorno.StrDireccion = objeto.StrDireccion;
 				objeto_retorno.IntTipoTercero = objeto.IntTipoTercero;
-				objeto_retorno.StrTelefono = objeto.StrTelefono;
+                objeto_retorno.StrTelefono = objeto.StrTelefono;
 				objeto_retorno.StrCelular = objeto.StrCelular;
 				objeto_retorno.IntTipoPersona = objeto.IntTipoPersona;
 				objeto_retorno.StrActividadEco = objeto.StrActividadEco;
@@ -356,7 +364,7 @@ namespace HGICtrlGeneral.Terceros
 					objeto_retorno.StrSucursal = objeto.StrSucursal;
 					objeto_retorno.StrBarrio = objeto.StrBarrio;
 					objeto_retorno.StrVendedor = objeto.StrVendedor;
-					objeto_retorno.StrCuenta = objeto.StrCuenta;
+                    objeto_retorno.StrCuenta = objeto.StrCuenta;
 					objeto_retorno.StrEntidad = objeto.StrEntidad;
 					objeto_retorno.StrCiudadBanco = objeto.StrCiudadBanco;
 					objeto_retorno.StrCodigoBanco = objeto.StrCodigoBanco;
@@ -387,13 +395,16 @@ namespace HGICtrlGeneral.Terceros
 					objeto_retorno.IntNoManejaBases = objeto.IntNoManejaBases;
 					objeto_retorno.IntContratoEstabilidad = objeto.IntContratoEstabilidad;
 
-                    //Datos
-                    objeto_retorno.StrDato1 = objeto.StrDato1;
-
                     //Parámetros
                     objeto_retorno.StrOtrosDatos = objeto.StrOtrosDatos;
                     
 				}
+
+                if (autenticacion.App_Edicion_Codigo > 1)
+                {
+                    objeto_retorno.StrDato1 = objeto.StrDato1;
+                    objeto_retorno.StrParametro1 = objeto.StrParametro1;
+                }
 
 				#endregion
 
@@ -437,19 +448,25 @@ namespace HGICtrlGeneral.Terceros
 
 				}
 
-				//Se debe actualizar sin importar la edición
-				objeto.StrTarjetapuntos = "0";
+                if (autenticacion.App_Edicion_Codigo <= 1)
+                {
+
+                    objeto.StrParametro1 = "0";
+                    objeto.StrParametro2 = "0";
+                    objeto.StrParametro3 = "0";
+                    objeto.StrParametro4 = "0";
+                    objeto.StrParametro5 = "0";
+
+                }
+
+                //Se debe actualizar sin importar la edición
+                objeto.StrTarjetapuntos = "0";
 				objeto.IntSms = 0;
 				objeto.IntTelefono = 0;
 				objeto.IntMail = 0;
 				objeto.IntDireccion = 0;
 				objeto.IntMarcado = 0;
 				objeto.IntActualizaNombre = 0;
-				objeto.StrParametro1 = "0";
-				objeto.StrParametro2 = "0";
-				objeto.StrParametro3 = "0";
-				objeto.StrParametro4 = "0";
-				objeto.StrParametro5 = "0";
 				objeto.IntFacturaSerie = 0;
 				objeto.IntPlazo = 0;
 				objeto.IntDiasGracia = 0;

@@ -309,7 +309,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 
 var txt_hgi_Tercero_FechaIng = new Date().toDateString();
 
-app.controller('GestionTercerosController', function GestionTercerosController($scope, $rootScope, $location, SrvTerceros, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvSectores, SrvTiposTerceros, SrvSucursales, SrvBarrios, SrvVendedores, SrvEntidadesFinancieras, SrvCiudades, SrvCausas) {
+app.controller('GestionTercerosController', function GestionTercerosController($scope, $rootScope, $location, SrvTerceros, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvSectores, SrvTiposTerceros, SrvSucursales, SrvBarrios, SrvVendedores, SrvEntidadesFinancieras, SrvCiudades, SrvCausas, SrvTerParametro1) {
 
 	$("#summary_Terceros").dxValidationSummary({
 		validationGroup: GrupoValidarTerceroGestion
@@ -413,6 +413,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 					});
 
 					$("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: 47 });
+					CargarParametro1(48);
 					$("#BtnGuardarTercero").dxButton({
 						tabIndex: 48
 					});
@@ -473,6 +474,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			Campo_Requerido_CausaRetiro("GrupoValidarTerceroGestion");
 			Actualiza_TabIndex_CausaRetiro(index);
 		}
+        //Parametro 1
+		function CargarParametro1(index) {
+		    Campo_Requerido_Parametro1("GrupoValidarTerceroGestion");
+		    Actualiza_TabIndex_Parametro1(index);
+        }
 	}
 
 	//***********************************************
@@ -1324,6 +1330,22 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		},
 	});
 
+    //Campo Parametro 1
+	SrvListaGenerica.ObtenerFiltro({
+	    Titulo: 'Parametro 1',
+	    Nombre: 'Parametro1',
+	    urlapi: '/api/TerParametro1/ConsultarNew?valida_permiso=false',
+	    ValidarVacio: true,
+	    index: 21,
+	    LargoCodigo: 3,
+	    LargoTexto: 9,
+	    Campo_Codigo: "StrIdParametro",
+	    Campo_Descripcion: "StrDescripcion",
+	    Grupo_Validacion: GrupoValidarTerceroGestion
+	}).then(function (Datos) {
+	    $scope.txtTercero_Parametro1 = Datos;
+	});
+
 	// Campos Edición 1 Happgi Plus
 	/**
      * Pestaña Otros
@@ -1479,6 +1501,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				StrEntidad: txt_hgi_EntidadFinanciera,
 				StrCiudadBanco: txt_hgi_CiudadBanco,
 				StrCausaRetiro: txt_hgi_CausaRetiro,
+                StrParametro1: txt_hgi_Parametro1,
 				StrCuenta: Datos_Tercero_Cuenta,
 				IntTipoCuenta: Datos_Tercero_Tipo,
 				StrCodigoBanco: Datos_Tercero_CodigoBanco,
@@ -1554,7 +1577,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 					IntNoManejaBases: data.IntNoManejaBases,
 					IntContratoEstabilidad: data.IntContratoEstabilidad,
                     StrDato1: dato.StrDato1,
-					StrOtrosDatos: data.StrOtrosDatos,
+                    StrOtrosDatos: data.StrOtrosDatos,
+                    SrtParametro1: data.StrParametro1,
 
 				}];
 
@@ -1618,6 +1642,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				StrEntidad: txt_hgi_EntidadFinanciera,
 				StrCiudadBanco: txt_hgi_CiudadBanco,
 				StrCausaRetiro: txt_hgi_CausaRetiro,
+                StrParametro1: txt_hgi_Parametro1,
 				StrCuenta: Datos_Tercero_Cuenta,
 				IntTipoCuenta: Datos_Tercero_Tipo,
 				StrCodigoBanco: Datos_Tercero_CodigoBanco,
@@ -1694,7 +1719,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 					IntNoManejaBases: data.IntNoManejaBases,
 					IntContratoEstabilidad: data.IntContratoEstabilidad,
                     StrDato1: data.StrDato1,
-					StrOtrosDatos: data.StrOtrosDatos,
+                    StrOtrosDatos: data.StrOtrosDatos,
+                    StrParametro1: data.StrParametro1,
 				};
 
 				//Si solo cambio datos de la unidad, entonces solo hacemos update
@@ -1814,6 +1840,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: data.IntContratoEstabilidad });
 			$("#TxtTerceros_Dato1").dxTextBox({ value: data.StrDato1 });
 			$("#TxtTerceros_Observaciones").dxTextArea({ value: data.StrOtrosDatos });
+			Set_Parametro1(data.StrParametro1);
 
 			// Validar que hace...
 			$('#ActividadEconomica').keydown(function (data) {
@@ -1907,6 +1934,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: 0 });
 			$("#TxtTerceros_Dato1").dxTextBox({ value: "" });
 			$("#TxtTerceros_Observaciones").dxTextArea({ value: "" });
+            Set_Parametro1(Valores_Defecto.TblTerParametro1Def)
 		}
 
 		$("#txtTercero_RetenedorIca").dxCheckBox({ value: 0 });

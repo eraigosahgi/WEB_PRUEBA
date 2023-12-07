@@ -230,8 +230,7 @@ namespace HGIWebApi.ApiControllers
 							d.IntNoManejaBases,
 							d.IntContratoEstabilidad,
                             d.StrDato1,
-                            d.StrOtrosDatos
-
+                            d.StrOtrosDatos,
 						})
 					};
 				}
@@ -902,6 +901,7 @@ namespace HGIWebApi.ApiControllers
 						tercero.IntResp35,
 						tercero.IntAutoRetenedor,
 						tercero.IntGranContribuyente,
+                        tercero.StrParametro1,
 						tercero.StrActividadEco,
 						tercero.IntTipoTercero,
 						tercero.StrSector,
@@ -1016,6 +1016,7 @@ namespace HGIWebApi.ApiControllers
 						tercero.IntResp35,
 						tercero.IntAutoRetenedor,
 						tercero.IntGranContribuyente,
+                        tercero.StrParametro1,
 						tercero.StrActividadEco,
 						tercero.IntTipoTercero,
 						tercero.StrSector,
@@ -1130,7 +1131,6 @@ namespace HGIWebApi.ApiControllers
 						tercero.IntResp35,
 						tercero.IntAutoRetenedor,
 						tercero.IntGranContribuyente,
-						tercero.StrParametro1,
 						tercero.IntTEstado,
 						tercero.StrLineaNegocio
 					}
@@ -1253,6 +1253,7 @@ namespace HGIWebApi.ApiControllers
 						d.IntResp35,
 						d.IntAutoRetenedor,
 						d.IntGranContribuyente,
+                        d.StrParametro1,
 						d.StrActividadEco,
 						d.IntTipoTercero,
 						d.StrSector,
