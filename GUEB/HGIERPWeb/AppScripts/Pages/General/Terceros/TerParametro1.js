@@ -231,7 +231,7 @@ Datos_TerParametro1_StrDescripcion,
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrIdParametro requerido(a)'
+                        message: 'Código requerido'
                     },
                     {
                         type: "stringLength",
@@ -254,7 +254,7 @@ Datos_TerParametro1_StrDescripcion,
         validationRules: [
         {
             type: 'required',
-            message: 'StrIdParametro requerido(a)'
+            message: 'Código requerido'
         },
         {
             type: "stringLength",
@@ -280,7 +280,7 @@ Datos_TerParametro1_StrDescripcion,
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrDescripcion requerido(a)'
+                        message: 'Descripción requerida'
                     },
                     {
                         type: "stringLength",
@@ -297,7 +297,7 @@ Datos_TerParametro1_StrDescripcion,
         validationRules: [
         {
             type: 'required',
-            message: 'StrDescripcion requerido(a)'
+            message: 'Descripcion requerida'
         },
         {
             type: "stringLength",
@@ -326,7 +326,7 @@ Datos_TerParametro1_StrDescripcion,
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrIdParametro requerido(a)'
+                        message: 'Código requerido'
                     },
                     {
                         type: "stringLength",
@@ -346,7 +346,7 @@ Datos_TerParametro1_StrDescripcion,
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrDescripcion requerido(a)'
+                        message: 'Descripción requerida'
                     },
                     {
                         type: "stringLength",
