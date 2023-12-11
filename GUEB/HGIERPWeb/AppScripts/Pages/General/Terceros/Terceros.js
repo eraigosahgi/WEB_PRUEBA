@@ -1314,14 +1314,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		}
 	});
 
-	$("#TxtTerceros_Dato1").dxTextBox({
-	    tabIndex: 19,
-	    name: "parametros_dato1",
-	    onValueChanged: function (data) {
-	        Datos_Tercero_Dato1 = data.value;
-	    },
-	});
-
 	$("#TxtTerceros_Observaciones").dxTextArea({
 		tabIndex: 20,
 		name: "control_Observaciones",
@@ -1344,6 +1336,14 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	    Grupo_Validacion: GrupoValidarTerceroGestion
 	}).then(function (Datos) {
 	    $scope.txtTercero_Parametro1 = Datos;
+	});
+
+	$("#TxtTerceros_Dato1").dxTextBox({
+	    tabIndex: 22,
+	    name: "parametros_dato1",
+	    onValueChanged: function (data) {
+	        Datos_Tercero_Dato1 = data.value;
+	    },
 	});
 
 	// Campos Edición 1 Happgi Plus
@@ -1837,11 +1837,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 			$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ value: data.IntNoManejaBasesReteIva });
 			$("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ value: data.IntNoManejaBases });
-			$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: data.IntContratoEstabilidad });
-			$("#TxtTerceros_Dato1").dxTextBox({ value: data.StrDato1 });
+			$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: data.IntContratoEstabilidad });		
 			$("#TxtTerceros_Observaciones").dxTextArea({ value: data.StrOtrosDatos });
-			Set_Parametro1(data.StrParametro1);
-
+			
 			// Validar que hace...
 			$('#ActividadEconomica').keydown(function (data) {
 				if (data.keyCode == 13 || data.keyCode == 113) {
@@ -1853,6 +1851,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 				}
 			});
 
+		}
+
+		if ($rootScope.Edicion > 1) {
+		    $("#TxtTerceros_Dato1").dxTextBox({ value: data.StrDato1 });
+		    Set_Parametro1(data.StrParametro1);
 		}
 
 		//Deshabilitamos el control de cogido
@@ -1932,9 +1935,12 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ value: 0 });
 			$("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ value: 0 });
 			$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ value: 0 });
-			$("#TxtTerceros_Dato1").dxTextBox({ value: "" });
 			$("#TxtTerceros_Observaciones").dxTextArea({ value: "" });
-            Set_Parametro1(Valores_Defecto.TblTerParametro1Def)
+		}
+
+		if ($rootScope.Edicion > 1) {
+		    $("#TxtTerceros_Dato1").dxTextBox({ value: "" });
+		    Set_Parametro1(Valores_Defecto.TblTerParametro1Def)
 		}
 
 		$("#txtTercero_RetenedorIca").dxCheckBox({ value: 0 });

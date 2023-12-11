@@ -229,6 +229,10 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntCargarF8,
 							transaccion.IntAjuste,
 							transaccion.IntDescuentoFin,
+                            transaccion.IntDescuentoAplicacion,
+                            transaccion.IntDescuentoPrioridad1,
+                            transaccion.IntDescuentoPrioridad2,
+                            transaccion.IntDescuentoPrioridad3,
 
 							//INVENTARIOS
 
@@ -888,11 +892,15 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntCargarF8,
 						transaccion.IntAjuste,
 						transaccion.IntDescuentoFin,
+                        transaccion.IntDescuentoAplicacion,
+                        transaccion.IntDescuentoPrioridad1,
+                        transaccion.IntDescuentoPrioridad2,
+                        transaccion.IntDescuentoPrioridad3,
 
 
-						//INVENTARIOS
+                        //INVENTARIOS
 
-						transaccion.IntTipoTransaccion,
+                        transaccion.IntTipoTransaccion,
 						transaccion.IntTipoCosteo,
 						transaccion.IntControlExistencias,
 						transaccion.IntPermiteAjuste,
@@ -1531,11 +1539,15 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntCargarF8,
 							transaccion.IntAjuste,
 							transaccion.IntDescuentoFin,
+                            transaccion.IntDescuentoAplicacion,
+                            transaccion.IntDescuentoPrioridad1,
+                            transaccion.IntDescuentoPrioridad2,
+                            transaccion.IntDescuentoPrioridad3,
 
 
-							//INVENTARIOS
+                            //INVENTARIOS
 
-							transaccion.IntTipoTransaccion,
+                            transaccion.IntTipoTransaccion,
 							transaccion.IntTipoCosteo,
 							transaccion.IntControlExistencias,
 							transaccion.IntPermiteAjuste,
@@ -1859,10 +1871,14 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntCargarF8,
 							transaccion.IntAjuste,
 							transaccion.IntDescuentoFin,
+                            transaccion.IntDescuentoAplicacion,
+                            transaccion.IntDescuentoPrioridad1,
+                            transaccion.IntDescuentoPrioridad2,
+                            transaccion.IntDescuentoPrioridad3,
 
-							//INVENTARIOS
+                            //INVENTARIOS
 
-							transaccion.IntTipoTransaccion,
+                            transaccion.IntTipoTransaccion,
 							transaccion.IntTipoCosteo,
 							transaccion.IntControlExistencias,
 							transaccion.IntPermiteAjuste,
@@ -2181,11 +2197,15 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntCargarF8,
 							transaccion.IntAjuste,
 							transaccion.IntDescuentoFin,
+                            transaccion.IntDescuentoAplicacion,
+                            transaccion.IntDescuentoPrioridad1,
+                            transaccion.IntDescuentoPrioridad2,
+                            transaccion.IntDescuentoPrioridad3,
 
 
-							//INVENTARIOS
+                            //INVENTARIOS
 
-							transaccion.IntTipoTransaccion,
+                            transaccion.IntTipoTransaccion,
 							transaccion.IntTipoCosteo,
 							transaccion.IntControlExistencias,
 							transaccion.IntPermiteAjuste,

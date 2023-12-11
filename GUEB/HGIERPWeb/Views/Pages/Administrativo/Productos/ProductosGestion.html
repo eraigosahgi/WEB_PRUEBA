@@ -26,7 +26,7 @@
                         <li class="nav-item"><a id="Tab_Maestro_Productos_General_link" href="!#Tab_Maestro_Productos_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
                         <li class="nav-item" ng-show="Edicion>1"><a id="Tab_Maestro_Productos_Presentacion_link" href="!#Tab_Maestro_Productos_Presentacion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-images3 mr-2"></i> Presentación</a></li>
                         <li class="nav-item" ng-show="Edicion>1"><a id="Tab_Maestro_Productos_Control_link" href="!#Tab_Maestro_Productos_Control" class="nav-link border-right-0" data-toggle="tab"><i class="icon-diff mr-2"></i> Control</a></li>
-                        <li class="nav-item" ng-show="Edicion>=1"><a id="Tab_Maestro_Productos_Parametros_link" href="!#Tab_Maestro_Productos_Parametros" class="nav-link border-right-0" data-toggle="tab"><i class="icon-equalizer mr-2"></i> Parámetros</a></li>
+                        <li class="nav-item" ng-show="Edicion>1"><a id="Tab_Maestro_Productos_Parametros_link" href="!#Tab_Maestro_Productos_Parametros" class="nav-link border-right-0" data-toggle="tab"><i class="icon-equalizer mr-2"></i> Parámetros</a></li>
                         <li class="nav-item" ng-show="Edicion>=1"><a id="Tab_Maestro_Productos_Movimientos_link" href="!#Tab_Maestro_Productos_Movimientos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Movimientos</a></li>
                         <li class="nav-item" ng-show="Edicion>=1"><a id="Tab_Maestro_Productos_Proveedores_link" href="!#Tab_Maestro_Productos_Proveedores" class="nav-link border-right-0" data-toggle="tab"><i class="fas fa-people-carry mr-2"></i> Proveedores</a></li>
                     </ul>
@@ -244,7 +244,7 @@
                                 </div>
 
                                 <!-- Panel 3 -->
-                                <div ng-class="(Edicion>=1)?'col-md-2':'col-md-6'">
+                                <div ng-class="(Edicion>1)?'col-md-2':'col-md-6'">
                                     <div class="dx-field">
                                         <div class="dx-field-label">Desc. 1</div>
                                         <div class="dx-field-value">
@@ -252,7 +252,7 @@
                                         </div>
                                     </div>
 
-                                    <div ng-show="Edicion>=1">
+                                    <div ng-show="Edicion>1">
                                         <div class="dx-field">
                                             <div class="dx-field-label">Desc. 2</div>
                                             <div class="dx-field-value">
@@ -330,7 +330,7 @@
                                                 <div id="txtMaestroProductos_Vigente"></div>
                                             </div>
 
-                                            <div class="dx-field">
+                                            <div class="dx-field" ng-show="Edicion>1">
                                                 <div id="txtMaestroProductos_ManejaLote"></div>
                                             </div>
 
@@ -378,20 +378,10 @@
                         </div>
                         <!--/Control-->
                         <!--Parámetros-->
-                        <div ng-show="Edicion>=1" class="tab-pane p-0" id="Tab_Maestro_Productos_Parametros">
+                        <div ng-show="Edicion>1" class="tab-pane p-0" id="Tab_Maestro_Productos_Parametros">
                             <div class="card">
                                 <div class="dx-fieldset">
                                     <div class="row">
-                                        <div class="col-md-3">
-
-                                            <div class='dx-field'>
-                                                <div class='dx-field-label'>Dato 1</div>
-                                                <div class='dx-field-value'>
-                                                    <div id='txtProductos_StrParam1'></div>
-                                                </div>
-                                            </div>
-
-                                        </div>
 
                                         <div class="col-md-6">
                                             <div class='dx-field'>
@@ -452,6 +442,18 @@
                                             </div>
 
                                         </div>
+
+                                        <div class="col-md-3">
+
+                                            <div class='dx-field'>
+                                                <div class='dx-field-label'>Dato 1</div>
+                                                <div class='dx-field-value'>
+                                                    <div id='txtProductos_StrParam1'></div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
                                     </div>
                                 </div>
                             </div>

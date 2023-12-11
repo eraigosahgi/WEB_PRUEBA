@@ -2288,7 +2288,6 @@ namespace HGICtrlAdministrativo.Productos
 				if (autenticacion.App_Edicion_Codigo >= 1)
 				{
 					objeto_retorno.StrLinea = objeto.StrLinea;
-
 					objeto_retorno.StrGrupo = objeto.StrGrupo;
 					objeto_retorno.StrClase = objeto.StrClase;
 					objeto_retorno.StrTipo = objeto.StrTipo;
@@ -2307,20 +2306,12 @@ namespace HGICtrlAdministrativo.Productos
 					objeto_retorno.IntPrecio8 = objeto.IntPrecio8;
 					objeto_retorno.IntPrecioCompra = objeto.IntPrecioCompra;
 					objeto_retorno.IntCapturaCantidad = objeto.IntCapturaCantidad;
-                    objeto_retorno.IntPorDesc2 = objeto.IntPorDesc2;
-                    objeto_retorno.IntPorDesc3 = objeto.IntPorDesc3;
-                    objeto_retorno.IntPorDesc4 = objeto.IntPorDesc4;
-                    objeto_retorno.IntPorDesc5 = objeto.IntPorDesc5;
-                    objeto_retorno.IntPorDesc6 = objeto.IntPorDesc6;
-                    objeto_retorno.IntPorDesc7 = objeto.IntPorDesc7;
-                    objeto_retorno.IntPorDesc8 = objeto.IntPorDesc8;
                     objeto_retorno.IntKardex = objeto.IntKardex;
 					objeto_retorno.IntMovil = objeto.IntMovil;
 					objeto_retorno.IntMarcado = objeto.IntMarcado;
 					objeto_retorno.IntPuntos = objeto.IntPuntos;
 					objeto_retorno.IntIca = objeto.IntIca;
 					objeto_retorno.IntVigente = objeto.IntVigente;
-					objeto_retorno.IntManLote = objeto.IntManLote;
 					objeto_retorno.IntIvaMonofasico = objeto.IntIvaMonofasico;
 					objeto_retorno.IntActualizaPrecio = objeto.IntActualizaPrecio;
 					objeto_retorno.IntListaChequeo = objeto.IntListaChequeo;
@@ -2335,6 +2326,19 @@ namespace HGICtrlAdministrativo.Productos
                     objeto_retorno.StrConceptoPago = objeto.StrConceptoPago;
 
                 }
+
+                if (autenticacion.App_Edicion_Codigo > 1)
+                {
+                    objeto_retorno.IntPorDesc2 = objeto.IntPorDesc2;
+                    objeto_retorno.IntPorDesc3 = objeto.IntPorDesc3;
+                    objeto_retorno.IntPorDesc4 = objeto.IntPorDesc4;
+                    objeto_retorno.IntPorDesc5 = objeto.IntPorDesc5;
+                    objeto_retorno.IntPorDesc6 = objeto.IntPorDesc6;
+                    objeto_retorno.IntPorDesc7 = objeto.IntPorDesc7;
+                    objeto_retorno.IntPorDesc8 = objeto.IntPorDesc8;
+                    objeto_retorno.IntManLote = objeto.IntManLote;
+                }
+
 
                 #endregion
 

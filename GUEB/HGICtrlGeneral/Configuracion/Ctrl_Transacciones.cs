@@ -430,6 +430,12 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntCampoProdDet = objeto.IntCampoProdDet;
                     objeto_retorno.IntLote= objeto.IntLote;
 
+                    //Cartera
+                    objeto_retorno.IntDescuentoAplicacion = objeto.IntDescuentoAplicacion;
+                    objeto_retorno.IntDescuentoPrioridad1 = objeto.IntDescuentoPrioridad1;
+                    objeto_retorno.IntDescuentoPrioridad2 = objeto.IntDescuentoPrioridad2;
+                    objeto_retorno.IntDescuentoPrioridad3 = objeto.IntDescuentoPrioridad3;
+
                 }
 
                 #region General
@@ -615,6 +621,10 @@ namespace HGICtrlGeneral.Configuracion
 					//Cartera
 					objeto.IntCarteraOtroPeriodo = 0;
 					objeto.IntPermitePago = 0;
+                    //objeto.IntDescuentoAplicacion = 0;
+                    //objeto.IntDescuentoPrioridad1 = 0;
+                    //objeto.IntDescuentoPrioridad2 = 0;
+                    //objeto.IntDescuentoPrioridad3 = 0;
 
 					//-- reglas
 					objeto.IntCapturaTotal = 0;

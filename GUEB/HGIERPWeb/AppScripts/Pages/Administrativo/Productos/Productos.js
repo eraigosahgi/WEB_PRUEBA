@@ -2511,17 +2511,6 @@ app.controller('GestionProductosController', function GestionProductosController
     }
     /// ************** ///
 
-    /// Datos ///
-
-    $("#txtProductos_StrParam1").dxTextBox({
-        tabIndex: '1011540',
-        onValueChanged: function (data) {
-            Datos_Producto_StrParam1 = data.value;
-        }
-    })
-
-    /// ************** ///
-
     /// Parametros ///
 
     var listaLookupPParametro1 = CargarListaLookup("/api/ProdParametro1/ObtenerLista?valida_permiso=false", "txtProductos_StrPParametro1", "Productos Parametro 1", "StrIdPParametro1", "StrDescripcion", 1);
@@ -2653,7 +2642,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
     var listaLookupConceptoPago = CargarListaLookup("/api/ConceptosPago/ConsultarNew?valida_permiso=false", "txtProductos_StrConceptoPago", "Concepto pago", "StrIdConceptoPago", "StrDescripcion", 1);
     $('#txtProductos_StrConceptoPago').dxLookup({
-        tabIndex: '1011547',
+        tabIndex: '1011548',
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2668,6 +2657,17 @@ app.controller('GestionProductosController', function GestionProductosController
             envia_foco_al_siguiente_campo(23101181);
         },
     });
+
+    /// ************** ///
+
+    /// Datos ///
+
+    $("#txtProductos_StrParam1").dxTextBox({
+        tabIndex: '1011549',
+        onValueChanged: function (data) {
+            Datos_Producto_StrParam1 = data.value;
+        }
+    })
 
     /// ************** ///
 
