@@ -309,7 +309,29 @@ namespace HGIWebApi.ApiControllers.General.Usuarios
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-       
+
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ObtenerListaConPermisos(int tipo, string filtro = "*", bool valida_permiso = true)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_OpcionesExtrasPorUsuario _objeto = new Ctrl_OpcionesExtrasPorUsuario(auth);
+                var resultado = _objeto.ConsultarPermisosExtra(auth.App_Usuario, tipo, filtro);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
 
         #endregion
 

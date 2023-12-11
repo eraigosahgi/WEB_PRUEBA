@@ -380,17 +380,20 @@ app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsul
                     width: "auto",
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
-                            key: 'IntIdTransaccion',
-                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ObtenerLista',
+                            //key: 'IntIdTransaccion',
+                            key: 'Opcion',
+
+                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/OpcExtrasXUsuario/ObtenerListaConPermisos?tipo=' + 1,
+                            //loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ObtenerLista',
                             onBeforeSend(method, ajaxOptions) {
                                 ajaxOptions.headers = {
                                     'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                                 };
                             },
                         }),
-                        valueExpr: 'IntIdTransaccion',
-                        displayExpr: 'StrDescripcion',
-                        searchExpr: ['IntIdTransaccion', 'StrDescripcion']
+                        valueExpr: 'Opcion',
+                        displayExpr: 'Descripcion',
+                        //searchExpr: ['Opcion', 'Descripcion']
                     },
                     validationRules: [{
                         type: 'required',
