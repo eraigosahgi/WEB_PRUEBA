@@ -2662,6 +2662,13 @@ app.controller('GestionProductosController', function GestionProductosController
 
     /// Datos ///
 
+    SrvParametrosGenerales.Obtener().then(function (data) {
+
+        valorIdlabelP = data.Datos.StrParam1Producto;
+        document.querySelector('#dato1IdP').innerText = valorIdlabelP;
+
+    });
+
     $("#txtProductos_StrParam1").dxTextBox({
         tabIndex: '1011549',
         onValueChanged: function (data) {

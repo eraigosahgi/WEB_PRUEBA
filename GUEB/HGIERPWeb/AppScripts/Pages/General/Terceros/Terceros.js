@@ -309,7 +309,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 
 var txt_hgi_Tercero_FechaIng = new Date().toDateString();
 
-app.controller('GestionTercerosController', function GestionTercerosController($scope, $rootScope, $location, SrvTerceros, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvSectores, SrvTiposTerceros, SrvSucursales, SrvBarrios, SrvVendedores, SrvEntidadesFinancieras, SrvCiudades, SrvCausas, SrvTerParametro1) {
+app.controller('GestionTercerosController', function GestionTercerosController($scope, $rootScope, $location, SrvTerceros, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvSectores, SrvTiposTerceros, SrvSucursales, SrvBarrios, SrvVendedores, SrvEntidadesFinancieras, SrvCiudades, SrvCausas, SrvTerParametro1, SrvParametrosGenerales) {
 
 	$("#summary_Terceros").dxValidationSummary({
 		validationGroup: GrupoValidarTerceroGestion
@@ -1336,6 +1336,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	    Grupo_Validacion: GrupoValidarTerceroGestion
 	}).then(function (Datos) {
 	    $scope.txtTercero_Parametro1 = Datos;
+	});
+
+	SrvParametrosGenerales.Obtener().then(function (data) {
+
+	    valorIdlabelT = data.Datos.StrTerceroDato1;
+	    document.querySelector('#dato1IdT').innerText = valorIdlabelT;
+
 	});
 
 	$("#TxtTerceros_Dato1").dxTextBox({
