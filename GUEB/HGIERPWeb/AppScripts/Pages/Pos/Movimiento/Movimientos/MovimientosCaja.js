@@ -14,7 +14,7 @@ AlmacenMovimientosCaja = new DevExpress.data.ArrayStore({
     data: MovimientosCaja_Storage
 });
 
-app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja, SrvCajas) {
+app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja, SrvCajas, SrvUsuariosPerfil) {
 
     // Instanciar variables
     var Datos_MovimientosCaja_StrIdCaja,
@@ -34,6 +34,9 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
     // Obtener datos usuario actual
     const datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
 
+    // Obtener usuario actual
+    let Datos_MovimientosCaja_StrIdUsuario = datos_usuario[0].StrIdUsuario;
+
     // Usuario de apertura
     let Datos_MovimientosCaja_StrIdUsuarioA = datos_usuario[0].StrIdUsuario;
 
@@ -46,12 +49,37 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         validationGroup: ValidarGestionMovimientosCaja
     });
 
+    // Validar si se obtuvo el usuario actual
+    if (Datos_MovimientosCaja_StrIdUsuario != null) {
+        // Consultar permisos del usuario
+        SrvUsuariosPerfil.ObtenerUsuario(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
+            const permisosUsuario = resp;
+
+            // Validar si se obtuvieron permisos del usuario
+            if (permisosUsuario) {
+                // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
+                // Validar permiso de Administrador
+                if (permisosUsuario[0].Perfil == "01") {
+                    // Habilitar campo Usuario
+                    $("#txtMovimientosCaja_Usuario").dxLookup({ disabled: false, readOnly: false });
+
+                    // Obtener Movimientos de Caja
+                    Maestro_MovimientosCaja_Obtener();
+
+
+                    //// Mostrar Estado caja
+                    //$("#estado_caja_container").show();
+                }
+            }
+        });
+    }
+
     /**
      * Campos filtros
      */
     // Caja
     var listaLookupMovimientosDeCaja_Caja = CargarListaLookup("/api/Cajas/ConsultarNew?valida_permiso=false", "txtMovimientosCaja_StrIdCaja", "Cajas", "StrIdCaja", "StrDescripcion", codpermiso_MovimientosCaja);
-    var listaLookupMovimientosDeCaja_Caja = $("#txtMovimientosCaja_StrIdCaja").dxLookup({
+    var listaLookupMovimientosDeCaja_Caja = $("#txtMovimientosCaja_StrIdCaja").dxLookup({        
         tabIndex: codpermiso_MovimientosCaja + '1',
         accessKey: 'MovimientosCaja_StrIdCaja',
         dropDownOptions: {
@@ -108,6 +136,8 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
     // Usuario
     var listaLookupMovimientosDeCaja_Usuario = CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", "txtMovimientosCaja_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", -1);
     var listaLookupMovimientosDeCaja_Usuario = $("#txtMovimientosCaja_Usuario").dxLookup({
+        disabled: true,
+        readOnly: true,
         tabIndex: codpermiso_MovimientosCaja + '2',
         accessKey: 'MovimientosCaja_Usuario',
         value: Datos_MovimientosCaja_StrIdUsuarioA,
@@ -288,7 +318,6 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         ]
     });
 
-
     // Consultar el estado de la caja por ID
     function Maestro_MovimientosCaja_ObtenerEstadoCaja(idCaja) {
         SrvCajas.ConsultarPorId(idCaja).then(function (resp) {
@@ -319,9 +348,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         $("#EstadoMovimientosCaja_VentasCredito").text('$' + 0.00);
         $("#EstadoMovimientosCaja_Retiros").text('$' + estadoCaja.IntRetiros);
         $("#EstadoMovimientosCaja_Saldo").text('$' + estadoCaja.IntSaldo);
-    }
-
-    Maestro_MovimientosCaja_Obtener();
+    }    
 
     // Consultar los movimientos de la caja
     function Maestro_MovimientosCaja_Obtener() {
