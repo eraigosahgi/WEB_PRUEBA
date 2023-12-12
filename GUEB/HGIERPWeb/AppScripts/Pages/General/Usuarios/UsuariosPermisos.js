@@ -407,41 +407,49 @@ app.controller('UsuariosPermisosController', function UsuariosPermisosController
                 {
                     caption: 'Consultar',
                     dataField: 'Activado',
+                    dataType: 'boolean',
                     value: 0
                 },
                 {
                     caption: 'Editar',
                     dataField: 'Editar',
+                    dataType: 'boolean',
                     value: 0
                 },
                 {
                     caption: 'Ingresar',
                     dataField: 'Ingresar',
+                    dataType: 'boolean',
                     value: 0
                 },
                 {
                     caption: 'Eliminar',
                     dataField: 'Eliminar',
+                    dataType: 'boolean',
                     value: 0
                 },
                 {
                     caption: 'Anular',
                     dataField: 'Anular',
+                    dataType: 'boolean',
                     value: 0
                 },
                 {
                     caption: 'Imprimir',
                     dataField: 'Imprimir',
+                    dataType: 'boolean',
                     value: 0
                 },
                 {
                     caption: 'Gestión',
                     dataField: 'Gestion',
+                    dataType: 'boolean',
                     value: 0
                 },
                 {
                     caption: 'Seguimiento',
                     dataField: 'Seguimiento',
+                    dataType: 'boolean',
                     value: 0
                 },
                 {

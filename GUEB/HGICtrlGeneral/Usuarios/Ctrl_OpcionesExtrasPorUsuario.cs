@@ -312,12 +312,62 @@ namespace HGICtrlGeneral.Usuarios
                     }
                 }
 
-                return lista_permisos.OrderBy(x => x.Opcion).ToList();
+                if (lista_permisos != null && lista_permisos.Count != 0)
+                {
+                    return lista_permisos.OrderBy(x => x.Opcion).ToList();
+
+                }
+                else
+                {
+                    lista_permisos = ObtenerTodos(tipo, filtro);
+                    return lista_permisos.OrderBy(x => x.Opcion).ToList();
+                }
 
             }
             catch (Exception exception)
             {
                 throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>listadoPerfil</returns>
+        public List<PermisoUsuario> ObtenerTodos(int tipo, string filtro = "*")
+        {
+            try
+            {
+
+                // obtiene aplicaciones relacionadas
+                //List<int> ids_apps = ObtenerAplicacionesRelacionadas(this.autenticacion.App_Codigo);
+
+                List<PermisoUsuario> listadoUsuario=
+                     
+                    (from transaccion in context.TblTransacciones
+                     where transaccion.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+
+                     select new PermisoUsuario
+                     {
+                         Activado = true,
+                         Editar = true,
+                         Ingresar = true,
+                         Eliminar = true,
+                         Anular = true,
+                         Imprimir = true,
+                         Gestion = true,
+                         Opcion = transaccion.IntIdTransaccion,
+                         Descripcion = transaccion.StrDescripcion,
+                         Tipo = tipo
+                     }).Distinct().ToList();
+
+
+                return listadoUsuario;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
             }
         }
 
