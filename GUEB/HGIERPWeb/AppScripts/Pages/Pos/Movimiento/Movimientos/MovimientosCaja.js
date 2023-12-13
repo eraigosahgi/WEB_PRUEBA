@@ -14,7 +14,7 @@ AlmacenMovimientosCaja = new DevExpress.data.ArrayStore({
     data: MovimientosCaja_Storage
 });
 
-app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja, SrvCajas, SrvUsuariosPerfil) {
+app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja, SrvCajas, SrvUsuariosPerfil, SrvOpcionesPorUsuario) {
 
     // Instanciar variables
     var Datos_MovimientosCaja_StrIdCaja,
@@ -49,31 +49,6 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         validationGroup: ValidarGestionMovimientosCaja
     });
 
-    // Validar si se obtuvo el usuario actual
-    if (Datos_MovimientosCaja_StrIdUsuario != null) {
-        // Consultar permisos del usuario
-        SrvUsuariosPerfil.ObtenerUsuario(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
-            const permisosUsuario = resp;
-
-            // Validar si se obtuvieron permisos del usuario
-            if (permisosUsuario) {
-                // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
-                // Validar permiso de Administrador
-                if (permisosUsuario[0].Perfil == "01") {
-                    // Habilitar campo Usuario
-                    $("#txtMovimientosCaja_Usuario").dxLookup({ disabled: false, readOnly: false });
-
-                    // Obtener Movimientos de Caja
-                    Maestro_MovimientosCaja_Obtener();
-
-
-                    //// Mostrar Estado caja
-                    //$("#estado_caja_container").show();
-                }
-            }
-        });
-    }
-
     /**
      * Campos filtros
      */
@@ -91,13 +66,19 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             Datos_MovimientosCaja_StrIdCaja = e.value;
             var index = $("#txtMovimientosCaja_StrIdCaja").dxLookup("instance").option().tabIndex;
 
-            // Validar campo vacío
+            // Validar si el campo está vacío = no han seleccionado una caja
             if (Datos_MovimientosCaja_StrIdCaja == null || Datos_MovimientosCaja_StrIdCaja == '') {
-                // Enfocar Caja
-                envia_foco_al_siguiente_campo(index - 1);
+                // Limpiar vista
+                limpiarMovimientosCaja();
 
-                // Limpiar grid
-                //Maestro_MovimientosCaja_Obtener();
+                // Ocultar campos
+                $(".campo_encabezado").hide();
+
+                // Ocultar Estado caja
+                $(".estado_caja_container").hide();
+
+                // Ajustar posición contenedores
+                $("#PnlGridMovimientosCaja .row .container_left").removeClass("col-md-6").addClass("col-md-12");
 
                 // Agregar validación
                 $('#txtMovimientosCaja_StrIdCaja').dxTextBox({}).dxValidator({
@@ -109,13 +90,204 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         },
                     ]
                 });
-            } else {
-                //Maestro_MovimientosCaja_Obtener(Datos_MovimientosCaja_StrIdCaja);
-                Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_MovimientosCaja_StrIdCaja)
-            }
 
-            // Enfocar siguiente campo			
-            envia_foco_al_siguiente_campo(index);
+                // Enfocar Caja
+                envia_foco_al_siguiente_campo(index - 1);
+            } else {
+                /**
+                 * Consultar el Estado de la Caja
+                 */
+                // Consultar permisos del usuario
+                SrvOpcionesPorUsuario.Obtener(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
+                    const permisosUsuario = resp;
+
+                    // Validar si se obtuvieron permisos del usuario
+                    if (permisosUsuario) {
+                        // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
+                        if (permisosUsuario[47].Gestion == true) {
+                            // Mostrar Estado caja
+                            $(".estado_caja_container").show();
+
+                            // Ajustar posición contenedores
+                            $("#PnlGridMovimientosCaja .row .container_left").removeClass("col-md-12").addClass("col-md-6");
+
+                            // Obtener el estado de la caja
+                            Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_MovimientosCaja_StrIdCaja);
+                        }
+                    }
+                });
+
+                /**
+                 * Consultar los Movimientos de la Caja
+                 */
+                // Validar si usuario tiene permisos de administrador
+                if (Datos_MovimientosCaja_StrIdUsuario != null) {
+                    // Consultar permisos del usuario
+                    SrvUsuariosPerfil.ObtenerUsuario(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
+                        const permisosUsuario = resp;
+
+                        // Validar si se obtuvieron permisos del usuario
+                        if (permisosUsuario) {
+                            // Validar permiso de Administrador
+                            if (permisosUsuario[0].Perfil == "01") {
+                                // Habilitar campo Usuario
+                                $("#txtMovimientosCaja_Usuario").dxLookup({ disabled: false, readOnly: false });
+
+                                // Obtener Movimientos de Caja
+                                Maestro_MovimientosCaja_Obtener();
+                            }
+                        }
+                    });
+                }
+
+                // Mostrar campos
+                $(".campo_encabezado").show();
+
+                // Fecha de apertura
+                $('#txtMovimientosCaja_DatFechaA').dxDateBox({
+                    tabIndex: -1,
+                    accessKey: 'MovimientosCaja_DatFechaA',
+                    type: 'datetime',
+                    value: Datos_MovimientosCaja_DatFechaA,
+                    readOnly: true,
+                    inputAttr: { 'aria-label': 'Fecha de apertura' },
+                    onValueChanged: function (data) {
+                        // Obtener valor campo
+                        Datos_MovimientosCaja_DatFechaA = data.value;
+
+                        //// Validar campo vacío
+                        //if (Datos_MovimientosCaja_DatFechaA == '' || Datos_MovimientosCaja_DatFechaA == null) {
+                        //    $('#txtMovimientosCaja_DatFechaA').dxDateBox({}).dxValidator({
+                        //        validationGroup: ValidarGestionMovimientosCaja,
+                        //        validationRules: [
+                        //            {
+                        //                type: 'required',
+                        //                message: 'Fecha de apertura requerido(a)'
+                        //            },
+                        //        ]
+                        //    });
+                        //}
+                    },
+                });
+                //.dxValidator({
+                //    validationGroup: ValidarGestionMovimientosCaja,
+                //    validationRules: [
+                //        {
+                //            type: 'required',
+                //            message: 'Fecha de apertura requerido(a)'
+                //        },
+                //    ]
+                //});
+
+                // Fecha de cierre
+                $('#txtMovimientosCaja_DatFechaC').dxDateBox({
+                    tabIndex: -1,
+                    accessKey: 'MovimientosCaja_DatFechaC',
+                    type: 'datetime',
+                    value: Datos_MovimientosCaja_DatFechaC,
+                    readOnly: true,
+                    inputAttr: { 'aria-label': 'Fecha de cierre' },
+                    onValueChanged: function (data) {
+                        // Obtener valor campo
+                        Datos_MovimientosCaja_DatFechaC = data.value;
+
+                        //// Validar campo vacío
+                        //if (Datos_MovimientosCaja_DatFechaC == '' || Datos_MovimientosCaja_DatFechaC == null) {
+                        //    $('#txtMovimientosCaja_DatFechaC').dxDateBox({}).dxValidator({
+                        //        validationGroup: ValidarGestionMovimientosCaja,
+                        //        validationRules: [
+                        //            {
+                        //                type: 'required',
+                        //                message: 'Fecha de cierre requerido(a)'
+                        //            },
+                        //        ]
+                        //    });
+                        //}
+                    },
+                });
+                //.dxValidator({
+                //    validationGroup: ValidarGestionMovimientosCaja,
+                //    validationRules: [
+                //        {
+                //            type: 'required',
+                //            message: 'Fecha de cierre requerido(a)'
+                //        },
+                //    ]
+                //});
+
+                // Usuario de apertura
+                $('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({
+                    tabIndex: -1,
+                    accessKey: 'MovimientosCaja_StrIdUsuarioA',
+                    value: Datos_MovimientosCaja_StrIdUsuarioA,
+                    readOnly: true,
+                    inputAttr: { 'aria-label': 'Usuario de apertura' },
+                    onValueChanged: function (data) {
+                        // Obtener valor campo
+                        Datos_MovimientosCaja_StrIdUsuarioA = data.value;
+
+                        //// Validar campo vacío
+                        //if (Datos_MovimientosCaja_StrIdUsuarioA == '' || Datos_MovimientosCaja_StrIdUsuarioA == null) {
+                        //    $('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({}).dxValidator({
+                        //        validationGroup: ValidarGestionMovimientosCaja,
+                        //        validationRules: [
+                        //            {
+                        //                type: 'required',
+                        //                message: 'Usuario de apertura requerido(a)'
+                        //            },
+                        //        ]
+                        //    });
+                        //}
+                    },
+                });
+                //.dxValidator({
+                //    validationGroup: ValidarGestionMovimientosCaja,
+                //    validationRules: [
+                //        {
+                //            type: 'required',
+                //            message: 'Usuario de apertura requerido(a)'
+                //        },
+                //    ]
+                //});
+
+                // Usuario de cierre
+                $('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({
+                    tabIndex: -1,
+                    accessKey: 'MovimientosCaja_StrIdUsuarioC',
+                    value: Datos_MovimientosCaja_StrIdUsuarioC,
+                    readOnly: true,
+                    inputAttr: { 'aria-label': 'Usuario de cierre' },
+                    onValueChanged: function (data) {
+                        // Obtener valor campo
+                        Datos_MovimientosCaja_StrIdUsuarioC = data.value;
+
+                        //// Validar campo vacío
+                        //if (Datos_MovimientosCaja_StrIdUsuarioC == '' || Datos_MovimientosCaja_StrIdUsuarioC == null) {
+                        //    $('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({}).dxValidator({
+                        //        validationGroup: ValidarGestionMovimientosCaja,
+                        //        validationRules: [
+                        //            {
+                        //                type: 'required',
+                        //                message: 'Usuario de cierre requerido(a)'
+                        //            },
+                        //        ]
+                        //    });
+                        //}
+                    },
+                });
+                //.dxValidator({
+                //    validationGroup: ValidarGestionMovimientosCaja,
+                //    validationRules: [
+                //        {
+                //            type: 'required',
+                //            message: 'Usuario de cierre requerido(a)'
+                //        },
+                //    ]
+                //});
+
+                // Enfocar al siguiente campo			
+                envia_foco_al_siguiente_campo(index);
+            }
         },
     }).dxValidator({
         validationGroup: ValidarGestionMovimientosCaja,
@@ -156,7 +328,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 envia_foco_al_siguiente_campo(index - 1 );
 
                 // Agregar validación
-                $('#txtMovimientosCaja_Usuario').dxTextBox({}).dxValidator({
+                $('#txtMovimientosCaja_Usuario').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionMovimientosCaja,
                     validationRules: [
                         {
@@ -178,160 +350,38 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 message: 'Usuario requerido(a)'
             },
         ]
-    });
-
-    // Fecha de apertura
-    $('#txtMovimientosCaja_DatFechaA').dxDateBox({
-        tabIndex: -1,
-        accessKey: 'MovimientosCaja_DatFechaA',
-        type: 'datetime',
-        value: Datos_MovimientosCaja_DatFechaA,
-        readOnly: true,
-        inputAttr: { 'aria-label': 'Fecha de apertura' },
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_MovimientosCaja_DatFechaA = data.value;
-
-            // Validar campo vacío
-            if (Datos_MovimientosCaja_DatFechaA == '' || Datos_MovimientosCaja_DatFechaA == null) {
-                $('#txtMovimientosCaja_DatFechaA').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionMovimientosCaja,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Fecha de apertura requerido(a)'
-                        },
-                    ]
-                });
-            }
-        },
-    }).dxValidator({
-        validationGroup: ValidarGestionMovimientosCaja,
-        validationRules: [
-            {
-                type: 'required',
-                message: 'Fecha de apertura requerido(a)'
-            },
-        ]
-    });
-
-    // Fecha de apertura
-    $('#txtMovimientosCaja_DatFechaC').dxDateBox({
-        tabIndex: -1,
-        accessKey: 'MovimientosCaja_DatFechaC',
-        type: 'datetime',
-        value: Datos_MovimientosCaja_DatFechaC,
-        readOnly: true,
-        inputAttr: { 'aria-label': 'Fecha de cierre' },
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_MovimientosCaja_DatFechaC = data.value;
-
-            // Validar campo vacío
-            if (Datos_MovimientosCaja_DatFechaC == '' || Datos_MovimientosCaja_DatFechaC == null) {
-                $('#txtMovimientosCaja_DatFechaC').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionMovimientosCaja,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Fecha de cierre requerido(a)'
-                        },
-                    ]
-                });
-            }
-        },
-    }).dxValidator({
-        validationGroup: ValidarGestionMovimientosCaja,
-        validationRules: [
-            {
-                type: 'required',
-                message: 'Fecha de cierre requerido(a)'
-            },
-        ]
-    });
-
-    // Usuario de apertura
-    $('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({
-        tabIndex: -1,
-        accessKey: 'MovimientosCaja_StrIdUsuarioA',
-        value: Datos_MovimientosCaja_StrIdUsuarioA,
-        readOnly: true,
-        inputAttr: { 'aria-label': 'Usuario de apertura' },
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_MovimientosCaja_StrIdUsuarioA = data.value;
-
-            // Validar campo vacío
-            if (Datos_MovimientosCaja_StrIdUsuarioA == '' || Datos_MovimientosCaja_StrIdUsuarioA == null) {
-                $('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionMovimientosCaja,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Usuario de apertura requerido(a)'
-                        },
-                    ]
-                });
-            }
-        },
-    }).dxValidator({
-        validationGroup: ValidarGestionMovimientosCaja,
-        validationRules: [
-            {
-                type: 'required',
-                message: 'Usuario de apertura requerido(a)'
-            },
-        ]
-    });
-
-    // Usuario de cierre
-    $('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({
-        tabIndex: -1,
-        accessKey: 'MovimientosCaja_StrIdUsuarioC',
-        value: Datos_MovimientosCaja_StrIdUsuarioC,
-        readOnly: true,
-        inputAttr: { 'aria-label': 'Usuario de cierre' },
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_MovimientosCaja_StrIdUsuarioC = data.value;
-
-            // Validar campo vacío
-            if (Datos_MovimientosCaja_StrIdUsuarioC == '' || Datos_MovimientosCaja_StrIdUsuarioC == null) {
-                $('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionMovimientosCaja,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Usuario de cierre requerido(a)'
-                        },
-                    ]
-                });
-            }
-        },
-    }).dxValidator({
-        validationGroup: ValidarGestionMovimientosCaja,
-        validationRules: [
-            {
-                type: 'required',
-                message: 'Usuario de cierre requerido(a)'
-            },
-        ]
-    });
-
+    });    
+    
     // Consultar el estado de la caja por ID
     function Maestro_MovimientosCaja_ObtenerEstadoCaja(idCaja) {
         SrvCajas.ConsultarPorId(idCaja).then(function (resp) {
-            //$rootScope.consultarMovimientosCaja(response);
-            console.log(resp);
+
             Maestro_MovimientosCaja_ActualizarEstadoCaja(resp);
         });
     }
 
     // Actualizar estado caja
     function Maestro_MovimientosCaja_ActualizarEstadoCaja(caja) {
-        // Obtener estado caja
-        const estadoCaja = caja.Datos;
+        let estadoCaja;
 
+        // Validar si se enviaron datos
+        if (caja) {
+            // Obtener estado caja
+            estadoCaja = caja.Datos;
+        } else {
+            // Crear objeto con datos vacío
+            estadoCaja = {
+                IntBase: 0,
+                IntVentas: 0,
+                IntRecaudos: 0,
+                IntRetiros: 0,
+                IntSaldo: 0,
+            };
+        }
+        
+        /**
+         * Actualizar estado caja
+         */
         // Usuarios
         $("#txtMovimientosCaja_Usuario").dxLookup({ value: estadoCaja.StrIdUsuarioO });
         $('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({ value: estadoCaja.StrIdUsuarioA });
@@ -368,7 +418,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         });
     }
 
-    $scope.CodigoMovimientosCaja;
+    //$scope.CodigoMovimientosCaja;
     //Consultar MovimientosCaja
     $rootScope.consultarMovimientosCaja = function (data) {
 
@@ -380,6 +430,9 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         MovimientosCaja = data;
         $rootScope.cargarMovimientosCaja(MovimientosCaja);
         $("#gridMovimientosCaja").dxDataGrid({
+            visible: true,
+            disabled: false,
+            readOnly: false,
             dataSource: {
                 store: AlmacenMovimientosCaja,
                 reshapeOnPush: true,
@@ -618,25 +671,61 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         });
     }
 
-    //Eliminar MovimientosCaja
-    $rootScope.EliminarMovimientosCaja = function (MovimientosCaja) {
-        SrvMovimientosCaja.Eliminar(MovimientosCaja).then(function (data) {
-            AlmacenMovimientosCaja.push([{
-                type: "remove",
-                key: MovimientosCaja
-            }]);
+    // Función para limpiar el formulario de MovimientosCaja
+    limpiarMovimientosCaja = function () {
+        
+        /**
+         * Campos
+         */
+        // Fecha de apertura
+        $('#txtMovimientosCaja_DatFechaA').dxDateBox({ value: '' });
 
-            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+        // Fecha de cierre
+        $('#txtMovimientosCaja_DatFechaC').dxDateBox({ value: '' });
+
+        // Usuario de apertura        
+        $('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({ value: '' });
+
+        // Usuario de cierre
+        $('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({ value: '' });
+
+        /**
+         * Grid
+         */
+        $("#gridMovimientosCaja").dxDataGrid({
+            visible: false,
+            disabled: true,
+            readOnly: true,
+            dataSource: null,
         });
+
+        /**
+         * Estado caja
+         */
+        Maestro_MovimientosCaja_ActualizarEstadoCaja('');
+
+        $('.validation-summary-errors').remove();
     }
 
-    // Botón actualizar
-    $("#BtnActualizarMovimientosCaja").dxButton({
-        icon: "refresh", elementAttr: { title: "Actualizar" },
-        onClick: function (e) {
-            Maestro_MovimientosCaja_Obtener();
-        }
-    });
+    ////Eliminar MovimientosCaja
+    //$rootScope.EliminarMovimientosCaja = function (MovimientosCaja) {
+    //    SrvMovimientosCaja.Eliminar(MovimientosCaja).then(function (data) {
+    //        AlmacenMovimientosCaja.push([{
+    //            type: "remove",
+    //            key: MovimientosCaja
+    //        }]);
+
+    //        DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+    //    });
+    //}
+
+    //// Botón actualizar
+    //$("#BtnActualizarMovimientosCaja").dxButton({
+    //    icon: "refresh", elementAttr: { title: "Actualizar" },
+    //    onClick: function (e) {
+    //        Maestro_MovimientosCaja_Obtener();
+    //    }
+    //});
 
     //Carga los Datos al array
     $rootScope.cargarMovimientosCaja = function (data) {
@@ -653,7 +742,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
 
 
-
+/*
 //Controlador de gestión de la MovimientosCaja
 app.controller('GestionMovimientosCajaController', function GestionMovimientosCajaController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvMovimientosCaja) {
 
@@ -997,28 +1086,7 @@ app.controller('GestionMovimientosCajaController', function GestionMovimientosCa
         $('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
         $('#CONTROLADOR_CAMPO').focus();
 
-    }
-
-    // Función para limpiar el formulario de MovimientosCaja
-    limpiarMovimientosCaja = function () {
-        //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
-        Set_MovimientosCaja_IntIdRegistroCaja('', false);
-        Set_MovimientosCaja_StrIdCaja('', false);
-        Set_MovimientosCaja_DatFechaA('', false);
-        Set_MovimientosCaja_StrIdUsuarioA('', false);
-        Set_MovimientosCaja_DatFechaC('', false);
-        Set_MovimientosCaja_StrIdUsuarioC('', false);
-        Set_MovimientosCaja_IntBase('', false);
-        Set_MovimientosCaja_IntVentas('', false);
-        Set_MovimientosCaja_IntRecaudos('', false);
-        Set_MovimientosCaja_IntRetiros('', false);
-        Set_MovimientosCaja_IntSaldo('', false);
-        Set_MovimientosCaja_IntEstado('', false);
-
-
-        Proceso = "Nuevo";
-        $('.validation-summary-errors').remove();
-    }
+    }    
 
     $("#BtnCancelarMovimientosCaja").dxButton({
         tabIndex: codpermiso_MovimientosCaja + '13',
@@ -1106,3 +1174,5 @@ function MovimientosCajaIrAGestion() {
     $("#PnlGridMovimientosCaja").hide();
     $("#PnlGestionMovimientosCaja").show();
 }
+
+*/
