@@ -975,7 +975,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 }
                 else
                 {
-                    Tercero_obj.CodigoTributo = "01";
+                    Tercero_obj.CodigoTributo = "ZZ";
                 }
 
                 //Se agrega esta validacion para que se muestre si es o no responsable de IVA el Facturador
