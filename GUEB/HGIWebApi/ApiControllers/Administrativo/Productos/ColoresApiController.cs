@@ -53,7 +53,7 @@ namespace HGIWebApi.ApiControllers
         #region Insertar
         [JwtAuthentication]
         [HttpPost]
-        public HttpResponseMessage Insertar(TblColores Objeto)
+        public HttpResponseMessage Insertar(TblColoresJS Objeto)
         {
 
             try
@@ -65,9 +65,21 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_Colores _ctrl = new Ctrl_Colores(auth);
 
+                TblColores tabla_real = new TblColores();
+
+                tabla_real.IdSeguridad = Objeto.IdSeguridad;
+                tabla_real.IntOrden = Objeto.IntOrden;
+                tabla_real.StrDescripcion = Objeto.StrDescripcion;
+                tabla_real.StrIdColor = Objeto.StrIdColor;
+
+                var color = validarColor(Objeto.Color);
+                var rr = Color.FromArgb(color.R, color.G, color.B);
+                var d = rr.ToArgb();
+
+                tabla_real.Color = d;
 
                 //Guardamos registro
-                TblColores tabla = _ctrl.Insertar(Objeto);
+                TblColores tabla = _ctrl.Insertar(tabla_real);
 
                 //Generamos respuesta de la petición
                 var resultado = new
@@ -114,16 +126,14 @@ namespace HGIWebApi.ApiControllers
                 tabla_real.IntOrden = Objeto.IntOrden;
                 tabla_real.StrDescripcion = Objeto.StrDescripcion;
                 tabla_real.StrIdColor = Objeto.StrIdColor;
-                tabla_real.Color = toInt(Objeto.Color);
+
+                var color = validarColor(Objeto.Color);
+                var rr = Color.FromArgb(color.R, color.G, color.B);
+                var d = rr.ToArgb();
+
+                tabla_real.Color = d;
 
                 TblColores tabla = _ctrl.Actualizar(tabla_real);
-
-
-                //static Integer gd.rgba(Integer red,    Integer green,    Integer blue,    Number alpha);
-
-                var rr = Color.FromArgb(0, 128, 0);
-
-                var d = rr.ToArgb();
 
                 var resultado = new
                 {
@@ -278,7 +288,6 @@ namespace HGIWebApi.ApiControllers
         }
         #endregion
 
-        //Convertir
         #region Convertir
 
         /// <summary>
@@ -294,7 +303,7 @@ namespace HGIWebApi.ApiControllers
                 res.StrIdColor,
                 res.StrDescripcion,
                 res.IdSeguridad,
-                Color = toRgba(res.Color),
+                Color = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(res.Color).R, System.Drawing.Color.FromArgb(res.Color).G, System.Drawing.Color.FromArgb(res.Color).B, System.Drawing.Color.FromArgb(res.Color).A) + ")",
                 res.IntOrden,
             });
 
@@ -308,13 +317,12 @@ namespace HGIWebApi.ApiControllers
         /// <returns>Objeto de retorno de API</returns>
         private static object Convertir(TblColores res)
         {
-
             object resultado = new
             {
                 res.StrIdColor,
                 res.StrDescripcion,
                 res.IdSeguridad,
-                Color = toRgba(res.Color),
+                Color = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(res.Color).R, System.Drawing.Color.FromArgb(res.Color).G, System.Drawing.Color.FromArgb(res.Color).B, System.Drawing.Color.FromArgb(res.Color).A) + ")",
                 res.IntOrden,
             };
 
@@ -323,10 +331,7 @@ namespace HGIWebApi.ApiControllers
 
         #endregion
 
-
         #region ConvertirColor
-
-
         //Se crea un objeto igual al original, pero se cambia el tipo de datos del color, para que pueda recibir el codigo del color del control de colores de devextreme
         public partial class TblColoresJS
         {
@@ -337,30 +342,52 @@ namespace HGIWebApi.ApiControllers
             public int IntOrden { get; set; }
         }
 
-        public int toInt(string color)
+        private retorno_objeto validarColor(string color)
         {
-            var rr = Color.FromArgb(0, 128, 0, 0);
+            retorno_objeto resultado = new retorno_objeto();
 
-            var d = rr.ToArgb();
+            if (color.Contains("rgba"))
+            {
+                int IndexIni = color.IndexOf("(") + 1;
+                int IndexFin = color.IndexOf(")") - IndexIni;
 
-            return d;
+                string valoresStr = color.Substring(IndexIni, IndexFin);
+                string[] valores = valoresStr.Split(',');
+
+                resultado.R = int.Parse(valores[0]);
+                resultado.G = int.Parse(valores[1]);
+                resultado.B = int.Parse(valores[2]);
+
+            }
+            else
+            {
+                int IndexIni = color.IndexOf("R=") + 2;
+                int IndexFin = color.IndexOf(",", IndexIni) - IndexIni;
+                resultado.R = int.Parse(color.Substring(IndexIni, IndexFin));
+
+                IndexIni = color.IndexOf("G=") + 2;
+                IndexFin = color.IndexOf(",", IndexIni) - IndexIni;
+                resultado.G = int.Parse(color.Substring(IndexIni, IndexFin));
+
+                IndexIni = color.IndexOf("B=") + 2;
+                IndexFin = color.IndexOf("]", IndexIni) - IndexIni;
+                resultado.B = int.Parse(color.Substring(IndexIni, IndexFin));
+
+            }
+
+            return resultado;
+
         }
 
-        public static string toRgba(int color)
+        private class retorno_objeto
         {
-
-            Color c = Color.FromArgb(color);
-
-            //var rr = Color.FromArgb(0, 128, 0, 0);
-
-            //rr.ToString();
-
-            //var d = rr.ToArgb();
-
-            return c.ToString();
+            public int R { get; set; }
+            public int G { get; set; }
+            public int B { get; set; }
         }
+
         #endregion
 
-    }
 
+    }
 }

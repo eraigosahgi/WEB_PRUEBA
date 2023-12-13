@@ -493,6 +493,7 @@ app.controller('GestionColoresController', function GestionColoresController($sc
         //Nuevo
         if (Proceso == "Nuevo") {
 
+            console.log(Datos_Colores_Color)
             var ObjColores = ({
                 StrIdColor: Datos_Colores_StrIdColor,
                 StrDescripcion: Datos_Colores_StrDescripcion,
@@ -500,6 +501,7 @@ app.controller('GestionColoresController', function GestionColoresController($sc
                 IntOrden: Datos_Colores_IntOrden,
 
             });
+
             SrvColores.Guardar(ObjColores).then(function (data) {
                 data = data.Datos;
                 var NuevaColores = [{
