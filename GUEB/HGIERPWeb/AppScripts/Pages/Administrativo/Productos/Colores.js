@@ -166,12 +166,14 @@ app.controller('ConsultaColoresController', function ConsultaColoresController($
                 {
                     caption: 'Color',
                     dataField: 'Color',
-                    dataType: 'number'
+                    alignment: 'center',
+                    cellTemplate: colorcelda
                 },
                 {
                     caption: 'Orden',
                     dataField: 'IntOrden',
-                    dataType: 'number'
+                    dataType: 'number',
+                    visible: false
                 },
 
             ]
@@ -207,6 +209,17 @@ app.controller('ConsultaColoresController', function ConsultaColoresController($
             });
         }
         //$("#gridColores").dxDataGrid("instance").refresh();
+    }
+
+    var colorcelda = function (container, options) {
+
+        var color = options.data.Color;
+
+        $("<div class='d-inline-flex justify-content-center align-items-center'>")
+            .append(
+                $("<div title='"+ color + "' style='height: 20px; width: 20px; border-radius: 50%; background-color:" + color + ";'>")
+            )
+            .appendTo(container);     
     }
 });
 
