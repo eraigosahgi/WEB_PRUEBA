@@ -341,11 +341,95 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             }
         },
     });
-    
+
+    /**
+     * Estado caja
+     */
+    // Base
+    $("#EstadoMovimientosCaja_Base").dxNumberBox({
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right;",
+        },
+    });
+
+    // Ventas
+    $("#EstadoMovimientosCaja_Ventas").dxNumberBox({
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right;",
+            class: 'text-green',
+        },
+    });
+
+    // Recaudos
+    $("#EstadoMovimientosCaja_Recaudos").dxNumberBox({
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right;",
+            class: 'text-green',
+        },
+    });
+
+    // Ventas crédito
+    $("#EstadoMovimientosCaja_VentasCredito").dxNumberBox({
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right;",
+            class: 'text-danger',
+        },
+    });
+
+    // Retiros
+    $("#EstadoMovimientosCaja_Retiros").dxNumberBox({
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; text-align:right;",
+            class: 'text-danger',
+        },
+    });
+
+    // Saldo
+    $("#EstadoMovimientosCaja_Saldo").dxNumberBox({
+        readOnly: true,
+        value: 0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "padding: 0; font-size: 1.15rem; font-weight: 700; text-align: right;",
+        },
+    });
+
     // Consultar el estado de la caja por ID
     function Maestro_MovimientosCaja_ObtenerEstadoCaja(idCaja) {
         SrvCajas.ConsultarPorId(idCaja).then(function (resp) {
-
             Maestro_MovimientosCaja_ActualizarEstadoCaja(resp);
         });
     }
@@ -382,12 +466,18 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         $('#txtMovimientosCaja_DatFechaC').dxDateBox({ value: estadoCaja.DatFechaC });
 
         // Estado caja
-        $("#EstadoMovimientosCaja_Base").text('$' + estadoCaja.IntBase);
-        $("#EstadoMovimientosCaja_Ventas").text('$' + estadoCaja.IntVentas);
-        $("#EstadoMovimientosCaja_Recaudos").text('$' + estadoCaja.IntRecaudos);
-        $("#EstadoMovimientosCaja_VentasCredito").text('$' + 0.00);
-        $("#EstadoMovimientosCaja_Retiros").text('$' + estadoCaja.IntRetiros);
-        $("#EstadoMovimientosCaja_Saldo").text('$' + estadoCaja.IntSaldo);
+        //$("#EstadoMovimientosCaja_Base").text('$' + estadoCaja.IntBase);
+        $("#EstadoMovimientosCaja_Base").dxNumberBox({ value: estadoCaja.IntBase });
+        //$("#EstadoMovimientosCaja_Ventas").text('$' + estadoCaja.IntVentas);
+        $("#EstadoMovimientosCaja_Ventas").dxNumberBox({ value: estadoCaja.IntVentas });
+        //$("#EstadoMovimientosCaja_Recaudos").text('$' + estadoCaja.IntRecaudos);
+        $("#EstadoMovimientosCaja_Recaudos").dxNumberBox({ value: estadoCaja.IntRecaudos });
+        //$("#EstadoMovimientosCaja_VentasCredito").text('$' + 0.00);
+        $("#EstadoMovimientosCaja_VentasCredito").dxNumberBox({ value: 0 });
+        //$("#EstadoMovimientosCaja_Retiros").text('$' + estadoCaja.IntRetiros);
+        $("#EstadoMovimientosCaja_Retiros").dxNumberBox({ value: estadoCaja.IntRetiros });
+        //$("#EstadoMovimientosCaja_Saldo").text('$' + estadoCaja.IntSaldo);
+        $("#EstadoMovimientosCaja_Saldo").dxNumberBox({ value: estadoCaja.IntSaldo });
     }
 
     // Consultar los movimientos de la caja

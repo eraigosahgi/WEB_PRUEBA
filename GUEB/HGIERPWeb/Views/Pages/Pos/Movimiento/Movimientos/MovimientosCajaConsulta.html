@@ -2,6 +2,7 @@
     .detalle_caja span {
         float: right;
         font-size: 14px;
+        border: 0 !important;
     }
     .detalle_caja {
         line-height: 26px;
@@ -11,8 +12,10 @@
     .text-danger {
         color: #d95439 !important;
     }
-    .detalle_caja.saldo_total,
-    .detalle_caja.saldo_total span {
+    .text-green {
+        color: #14d043 !important;
+    }
+    .detalle_caja.saldo_total {
         border: 0;
         font-size: 1.15rem;
         font-weight: 500;
@@ -98,33 +101,33 @@
                         <div class="card estado_caja_container" style="padding: 5px 10px; display: none;">
                             <h2>Estado de la caja</h2>
                             <div class="detalle_caja">
-                                <strong >Base( + )</strong>
-                                <span id="EstadoMovimientosCaja_Base">$0</span>
+                                <strong>Base( + )</strong>
+                                <span id="EstadoMovimientosCaja_Base"></span>
                             </div>
 
                             <div class="detalle_caja">
                                 <strong>Ventas( + )</strong>
-                                <span id="EstadoMovimientosCaja_Ventas">$0</span>
+                                <span id="EstadoMovimientosCaja_Ventas"></span>
                             </div>
 
                             <div class="detalle_caja">
                                 <strong>Recaudos( + )</strong>
-                                <span id="EstadoMovimientosCaja_Recaudos">$0</span>
+                                <span id="EstadoMovimientosCaja_Recaudos"></span>
                             </div>
 
                             <div class="detalle_caja">
                                 <strong>Ventas cr&eacute;dito( - )</strong>
-                                <span id="EstadoMovimientosCaja_VentasCredito" class="text-danger">$0</span>
+                                <span id="EstadoMovimientosCaja_VentasCredito"></span>
                             </div>
 
                             <div class="detalle_caja" style="border-bottom: 2px solid rgb(127, 134, 142);">
                                 <strong>Retiros( - )</strong>
-                                <span id="EstadoMovimientosCaja_Retiros" class="text-danger">$0</span>
+                                <span id="EstadoMovimientosCaja_Retiros"></span>
                             </div>
 
                             <div class="detalle_caja saldo_total">
                                 <strong>Saldo</strong>
-                                <span id="EstadoMovimientosCaja_Saldo">0.00</span>
+                                <span id="EstadoMovimientosCaja_Saldo"></span>
                             </div>
                         </div>
                     </div>
