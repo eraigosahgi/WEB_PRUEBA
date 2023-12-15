@@ -160,6 +160,7 @@
     <Compile Include="Terceros\Ctrl_Terceros.cs" />
     <Compile Include="Terceros\Ctrl_TiposTerceros.cs" />
     <Compile Include="Terceros\Ctrl_Vendedores.cs" />
+    <Compile Include="Terceros\Ctrl_Vinculados.cs" />
     <Compile Include="Usuarios\Ctrl_Menu.cs" />
     <Compile Include="Usuarios\Ctrl_Opciones.cs" />
     <Compile Include="Usuarios\Ctrl_OpcionesAyuda.cs" />

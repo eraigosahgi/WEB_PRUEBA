@@ -42,6 +42,7 @@
 							<li class="nav-item"><a href="!#tabs_tercero_content_Tributaria" id="tabs_tercero_Tributaria" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Información Tributaria</a></li>
 							<li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_tercero_content_Parametros" id="tabs_tercero_Parametros" class="nav-link border-right-0" data-toggle="tab"><i class="icon-hammer-wrench mr-2"></i> Parámetros</a></li>
 							<li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_tercero_content_Mvto" id="tabs_tercero_Mvto" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Movimiento</a></li>
+                            <li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_tercero_content_Otros" id="tabs_tercero_Otros" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users mr-2"></i> Otros</a></li>
 						</ul>
 
 						<div class="tab-content">
@@ -528,7 +529,17 @@
 
 								</div>
 							</div>
-						</div>
+
+                            <!--Otros-->
+                            <div class="tab-pane p-0" id="tabs_tercero_content_Otros">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div id="card-body">
+                                            <div id="gridTercerosVinculados"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 						<!--Cierre de los tabs-->
 					</div>
 

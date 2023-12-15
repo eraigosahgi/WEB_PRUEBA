@@ -1,0 +1,246 @@
+using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
+using HGICtrlUtilidades.Funciones;
+using HGIData.ControllerSql;
+using HGIData.Modelo;
+using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+
+//MODIFICAR EL NAMESPACE DEPENDIENTO DEL PROYECTO
+namespace HGICtrlAdministrativo
+{
+    public class Ctrl_Vinculados : BaseObject<TblVinculados>
+    {
+
+        #region Constructores 
+
+        public Ctrl_Vinculados(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+
+        #endregion
+
+        #region Insertar
+        /// <summary>
+        /// Agrega un nuevo registro en TblVinculados
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblVinculados Insertar(TblVinculados objeto)
+        {
+            TblVinculados objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Actualizar
+        /// <summary>
+        /// Actualiza un registro existente en TblVinculados
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblVinculados Actualizar(TblVinculados objeto)
+        {
+            TblVinculados objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                if (objeto.StrDireccion == null)
+                    objeto.StrDireccion = "";
+
+                if (objeto.StrMail == null)
+                    objeto.StrMail = "";
+
+                if (objeto.StrContacto == null)
+                    objeto.StrContacto = "";
+
+                if (objeto.StrTelefono == null)
+                    objeto.StrTelefono = "";
+
+                if (objeto.StrEan == null)
+                    objeto.StrEan = "";
+
+                if (objeto.IntCupo == null)
+                    objeto.IntCupo = 0;
+
+                //Se crea lista de parámetros
+                List<SqlParameter> sql_parametros = new List<SqlParameter>()
+                {
+                    new SqlParameter("@IdSeguridad", objeto.IdSeguridad),
+                    new SqlParameter("@StrTercero", objeto.StrTercero),
+                    new SqlParameter("@IntIdVinculado", objeto.IntIdVinculado),
+                    new SqlParameter("@StrNombre", objeto.StrNombre),
+                    new SqlParameter("@StrDireccion", objeto.StrDireccion),
+                    new SqlParameter("@StrZona", objeto.StrZona),
+                    new SqlParameter("@StrSector", objeto.StrSector),
+                    new SqlParameter("@StrBarrio", objeto.StrBarrio),
+                    new SqlParameter("@StrTelefono", objeto.StrTelefono),
+                    new SqlParameter("@StrVendedor", objeto.StrVendedor),
+                    new SqlParameter("@IntTipoTercero", objeto.IntTipoTercero),
+                    new SqlParameter("@StrContacto", objeto.StrContacto),
+                    new SqlParameter("@StrEan", objeto.StrEan),
+                    new SqlParameter("@IntCupo", objeto.IntCupo),
+                    new SqlParameter("@StrMail", objeto.StrMail),
+                    new SqlParameter("@IntEstado", objeto.IntEstado),
+                    new SqlParameter("@StrBodega", objeto.StrBodega),
+                };
+
+                string sql_script = string.Format(" UPDATE TblVinculados set ")
+                + "StrTercero = @StrTercero, "
+                + "IntIdVinculado = @IntIdVinculado, "
+                + "StrNombre = @StrNombre, "
+                + "StrDireccion = @StrDireccion, "
+                + "StrZona = @StrZona, "
+                + "StrSector = @StrSector, "
+                + "StrBarrio = @StrBarrio, "
+                + "StrTelefono = @StrTelefono, "
+                + "StrVendedor = @StrVendedor, "
+                + "IntTipoTercero = @IntTipoTercero, "
+                + "StrContacto = @StrContacto, "
+                + "StrEan = @StrEan, "
+                + "IntCupo = @IntCupo, "
+                + "StrMail = @StrMail, "
+                + "IntEstado = @IntEstado, "
+                + "StrBodega = @StrBodega "
+                + "WHERE IdSeguridad = @IdSeguridad";
+
+                var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Eliminar
+        /// <summary>
+        /// Elimina un registro en TblVinculados
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblVinculados Eliminar(Guid StrIdSeguridad)
+        {
+            TblVinculados objeto_retorno = null;
+
+            try
+            {
+                objeto_retorno = Consultar(StrIdSeguridad);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto_retorno);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Consultar
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>datos</returns>
+        public List<TblVinculados> Consultar()
+        {
+            var datos = (from item in context.TblVinculados
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">cÃ³digo</param>
+        /// <returns>datos</returns>
+        public TblVinculados Consultar(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblVinculados
+                         where item.IntIdVinculado.Equals(codigo)
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblVinculados, loadOptions);
+                    return resultado;
+                }
+                catch (Exception e)
+                {
+                    throw new ApplicationException(e.Message, e.InnerException);
+                }
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Obtiene datos por cÃ³digo
+        /// </summary>
+        /// <param name="codigo">cÃ³digo</param>
+        /// <returns>datos</returns>
+        public TblVinculados Consultar(Guid codigo)
+        {
+            if (codigo == null)
+                throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
+
+            var datos = (from item in context.TblVinculados
+                         where item.IdSeguridad == codigo
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        #endregion
+
+    }
+}
+
