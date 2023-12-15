@@ -52,6 +52,10 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
     /**
      * Campos filtros
      */
+    // Obtener permisos del usuario / Datos_MovimientosCaja_StrIdUsuario
+    // Validar si tiene perfil de Administrador
+    // Sino, obtener las cajas que tenga asignadas
+
     // Caja
     var listaLookupMovimientosDeCaja_Caja = CargarListaLookup("/api/Cajas/ConsultarNew?valida_permiso=false", "txtMovimientosCaja_StrIdCaja", "Cajas", "StrIdCaja", "StrDescripcion", codpermiso_MovimientosCaja);
     var listaLookupMovimientosDeCaja_Caja = $("#txtMovimientosCaja_StrIdCaja").dxLookup({        
@@ -93,30 +97,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
                 // Enfocar Caja
                 envia_foco_al_siguiente_campo(index - 1);
-            } else {
-                /**
-                 * Consultar el Estado de la Caja
-                 */
-                // Consultar permisos del usuario
-                SrvOpcionesPorUsuario.Obtener(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
-                    const permisosUsuario = resp;
-
-                    // Validar si se obtuvieron permisos del usuario
-                    if (permisosUsuario) {
-                        // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
-                        if (permisosUsuario[47].Gestion == true) {
-                            // Mostrar Estado caja
-                            $(".estado_caja_container").show();
-
-                            // Ajustar posición contenedores
-                            $("#PnlGridMovimientosCaja .row .container_left").removeClass("col-md-12").addClass("col-md-6");
-
-                            // Obtener el estado de la caja
-                            Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_MovimientosCaja_StrIdCaja);
-                        }
-                    }
-                });
-
+            } else {                
                 /**
                  * Consultar los Movimientos de la Caja
                  */
@@ -135,10 +116,36 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
                                 // Obtener Movimientos de Caja
                                 Maestro_MovimientosCaja_Obtener();
+                            } else {
+                                // Deshabilitar campo Usuario
+                                $("#txtMovimientosCaja_Usuario").dxLookup({ disabled: true, readOnly: true });
                             }
                         }
                     });
                 }
+
+                /**
+                * Consultar el Estado de la Caja
+                */
+                // Consultar permisos del usuario
+                SrvOpcionesPorUsuario.Obtener(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
+                    const permisosUsuario = resp;
+
+                    // Obtener el estado de la caja
+                    Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_MovimientosCaja_StrIdCaja);
+
+                    // Validar si se obtuvieron permisos del usuario
+                    if (permisosUsuario) {
+                        // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
+                        if (permisosUsuario[47].Gestion == true) {
+                            // Ajustar posición contenedores
+                            $("#PnlGridMovimientosCaja .row .container_left").removeClass("col-md-12").addClass("col-md-6");
+
+                            // Mostrar Estado caja
+                            $(".estado_caja_container").show();
+                        }
+                    }
+                });
 
                 // Mostrar campos
                 $(".campo_encabezado").show();
@@ -305,6 +312,8 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         ]
     });
 
+    
+
     // Usuario
     var listaLookupMovimientosDeCaja_Usuario = CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", "txtMovimientosCaja_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", -1);
     var listaLookupMovimientosDeCaja_Usuario = $("#txtMovimientosCaja_Usuario").dxLookup({
@@ -312,45 +321,26 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         readOnly: true,
         tabIndex: codpermiso_MovimientosCaja + '2',
         accessKey: 'MovimientosCaja_Usuario',
-        value: Datos_MovimientosCaja_StrIdUsuarioA,
+        value: Datos_MovimientosCaja_StrIdUsuario,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
         },
         onValueChanged: function (e) {
             // A function that is executed after slecct is changed.
-            Datos_MovimientosCaja_StrIdUsuarioA = e.value;
+            Datos_MovimientosCaja_StrIdUsuario = e.value;
             var index = $("#txtMovimientosCaja_Usuario").dxLookup("instance").option().tabIndex;
 
             // Validar campo vacío
-            if (Datos_MovimientosCaja_StrIdUsuarioA == '' || Datos_MovimientosCaja_StrIdUsuarioA == null) {
+            if (Datos_MovimientosCaja_StrIdUsuario == '' || Datos_MovimientosCaja_StrIdUsuario == null) {
                 // Enfocar Usuario
                 envia_foco_al_siguiente_campo(index - 1 );
-
-                // Agregar validación
-                $('#txtMovimientosCaja_Usuario').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionMovimientosCaja,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Usuario requerido(a)'
-                        },
-                    ]
-                });
             } else {
                 // Enfocar siguiente campo			
                 envia_foco_al_siguiente_campo(index);
             }
         },
-    }).dxValidator({
-        validationGroup: ValidarGestionMovimientosCaja,
-        validationRules: [
-            {
-                type: 'required',
-                message: 'Usuario requerido(a)'
-            },
-        ]
-    });    
+    });
     
     // Consultar el estado de la caja por ID
     function Maestro_MovimientosCaja_ObtenerEstadoCaja(idCaja) {
@@ -383,7 +373,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
          * Actualizar estado caja
          */
         // Usuarios
-        $("#txtMovimientosCaja_Usuario").dxLookup({ value: estadoCaja.StrIdUsuarioO });
+        //$("#txtMovimientosCaja_Usuario").dxLookup({ value: estadoCaja.StrIdUsuarioO });
         $('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({ value: estadoCaja.StrIdUsuarioA });
         $('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({ value: estadoCaja.StrIdUsuarioC });
 
@@ -398,7 +388,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         $("#EstadoMovimientosCaja_VentasCredito").text('$' + 0.00);
         $("#EstadoMovimientosCaja_Retiros").text('$' + estadoCaja.IntRetiros);
         $("#EstadoMovimientosCaja_Saldo").text('$' + estadoCaja.IntSaldo);
-    }    
+    }
 
     // Consultar los movimientos de la caja
     function Maestro_MovimientosCaja_Obtener() {
@@ -704,7 +694,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
          */
         Maestro_MovimientosCaja_ActualizarEstadoCaja('');
 
-        $('.validation-summary-errors').remove();
+        //$('.validation-summary-errors').remove();
     }
 
     ////Eliminar MovimientosCaja
