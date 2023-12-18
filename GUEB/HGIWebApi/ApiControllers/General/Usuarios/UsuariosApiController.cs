@@ -617,7 +617,7 @@ namespace HGIWebApi.ApiControllers
 			catch (ExcepcionHgi e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeAdicional);
 			}
 			catch (Exception e)
 			{

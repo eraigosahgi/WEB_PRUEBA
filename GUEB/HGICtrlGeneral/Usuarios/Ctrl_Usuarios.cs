@@ -971,8 +971,18 @@ namespace HGICtrlGeneral.Usuarios
             {
                 string mensaje_adicional = string.Empty;
 
-                if (IdSeguridad != null)
+                //if (IdSeguridad != null)
+                //    mensaje_adicional = string.Format("Código '{0}'", objeto_retorno);
+
+                if (e.InnerException.InnerException.Message.Contains("TblUsuariosTemporales"))
+                {
+                    mensaje_adicional = "Asegurese de que este usuario no tenga temporales asociados";
+                }
+                else
+                {
                     mensaje_adicional = string.Format("Código '{0}'", objeto_retorno);
+                }
+
 
                 ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_ELIMINAR, mensaje_adicional);
             }

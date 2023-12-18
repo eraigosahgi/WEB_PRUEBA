@@ -82,6 +82,7 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
                     mode: "select",
                     title: "Selector de columnas"
                 },
+                onContentReady: function (e) { },
                 onToolbarPreparing: function (e) {
                     var dataGrid = e.component;
                     e.toolbarOptions.items.unshift({
@@ -185,6 +186,8 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
                 type: "remove",
                 key: Usuario
             }]);
+
+            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
         });
     }
 
@@ -223,8 +226,8 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
     // Resumen validaciones
     var ValidarGestionUsuarios = "ValidarGestionUsuarios";
     $("#summary_Usuarios").dxValidationSummary({
-	    validationGroup: ValidarGestionUsuarios
-	});
+        validationGroup: ValidarGestionUsuarios
+    });
 
     // Código
     $("#txtUsuarios_StrIdUsuario").dxTextBox({
@@ -235,12 +238,6 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         },
         onValueChanged: function (data) {
             txt_hgi_usuario_id = data.value;
-
-            if (txt_hgi_usuario_id == undefined || txt_hgi_usuario_id == '') {
-                $("#gridUsuariosTemporales").dxDataGrid({ disabled: true });
-            } else {
-                $("#gridUsuariosTemporales").dxDataGrid({ disabled: false });
-            }
 
             // Validar campo
             if (txt_hgi_usuario_id == '' || txt_hgi_usuario_id == null || txt_hgi_usuario_id.length > 50) {
@@ -333,11 +330,11 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 		        message: "Dirección de correo inválida"
 		    },
             {
-		        type: "stringLength",
-		        max: 50,
-		        min: 0,
-		        message: "El correo no puede ser mayor a 50 caracteres"
-		    }
+                type: "stringLength",
+                max: 50,
+                min: 0,
+                message: "El correo no puede ser mayor a 50 caracteres"
+            }
         ]
     });
 
@@ -381,6 +378,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
     // Activo
     $("#txtUsuario_Activo").dxCheckBox({
         tabIndex: 10511005,
+        text: "Activo",
         onValueChanged: function (data) {
             txt_hgi_usuario_activo = data.value;
         }
@@ -463,6 +461,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                     StrIdUsuario: data.StrIdUsuario,
                     StrNombre: data.StrNombre,
                     StrVendedor: data.StrVendedor,
+                    StrClave: data.StrClave,
                     StrMail: data.StrMail,
                     IntEstadoUsuario: data.IntEstadoUsuario,
                     Permiso: {
@@ -471,16 +470,28 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                         Eliminar: Eliminar
                     }
                 }];
+
                 CodigoUsuarioGlobal = data.StrIdUsuario;
                 $rootScope.cargarUsuarios(NuevaUsuario);
                 FocoRegistro(data.IdSeguridad);
-                $("#gridUsuarios").dxDataGrid("instance").refresh();
-                $("#gridUsuarios").dxDataGrid("instance").focus();
 
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                //$("#gridUsuarios").dxDataGrid("instance").refresh();
+                //$("#gridUsuarios").dxDataGrid("instance").focus();
+
+                DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
+                //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
                 // Cerrar formulario de gestión y abrir grid con lista Usuarios
-                UsuariosIrAConsulta();
+                //UsuariosIrAConsulta();
+
+                //Habilita pestaña para agregar temporales
+                //$rootScope.HabilitarPestañas(NuevaUsuario[0]);
+                if ($rootScope.Edicion > 1 && CampoTemporalesUsuario == true) {
+                    $rootScope.editarUsuario(data);
+                } else {
+                    UsuariosIrAConsulta();
+                }
+
             }, function (response) {
                 $('#txtStrIdUsuario').focus();
             });
@@ -536,11 +547,12 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                 CodigoUsuarioGlobal = data.StrIdUsuario;
                 limpiarUsuario();
                 FocoRegistro(data.StrIdUsuario);
-                $("#gridUsuarios").dxDataGrid("instance").refresh();
-                $("#gridUsuarios").dxDataGrid("instance").focus();
+                //$("#gridUsuarios").dxDataGrid("instance").refresh();
+                //$("#gridUsuarios").dxDataGrid("instance").focus();
 
-                // Mostrar aviso
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                // Mostrar 
+                DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
+                ////LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
                 // Cerrar formulario de gestión y abrir grid con lista Usuarios
                 UsuariosIrAConsulta();
@@ -570,16 +582,6 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         }, 500);
 
         if ($rootScope.Edicion > 1 && CampoTemporalesUsuario == true) {
-
-            $("#tabs_usuario_General").click();
-            $("#tabs_usuario_General").addClass("active");
-
-            $("#tabs_usuario_Temporales").show();
-            $("#tabs_usuario_Temporales").removeClass("active");
-
-            ConsultarUsuariosTemporales(txt_hgi_usuario_id);
-
-        } else {
 
             $("#tabs_usuario_General").click();
             $("#tabs_usuario_General").addClass("active");
@@ -657,6 +659,8 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         type: "normal",
         onClick: function (e) {
             UsuariosIrAConsulta();
+            $("#gridUsuarios").dxDataGrid("instance").refresh();
+            $("#gridUsuarios").dxDataGrid("instance").focus();
         }
     });
 
@@ -681,12 +685,6 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
     /// PESTAÑA TEMPORALES///
     //Cargar Grid Temporales Usuarios
     function ConsultarUsuariosTemporales(Usuario) {
-
-        if (Usuario == undefined || Usuario == '') {
-            $("#gridUsuariosTemporales").dxDataGrid({ disabled: true });
-        } else {
-            $("#gridUsuariosTemporales").dxDataGrid({ disabled: false });
-        }
 
         $("#gridUsuariosTemporales").dxDataGrid({
             dataSource: DevExpress.data.AspNet.createStore({
@@ -810,7 +808,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                     dataField: 'StrTemporal',
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
-                            key: 'IntDocumento',
+                            key: 'temporal',
                             loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Pendientes/ObtenerLista?Usuario=' + Usuario,
                             onBeforeSend(method, ajaxOptions) {
                                 ajaxOptions.headers = {
@@ -818,8 +816,8 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                                 };
                             },
                         }),
-                        valueExpr: 'IntDocumento',
-                        displayExpr: 'IntDocumento',
+                        valueExpr: 'temporal',
+                        displayExpr: 'temporal',
                     },
                 },
             ]
@@ -840,3 +838,4 @@ function UsuariosIrAGestion() {
     $("#PnlGridUsuarios").hide();
     $("#PnlGestionUsuarios").show();
 }
+
