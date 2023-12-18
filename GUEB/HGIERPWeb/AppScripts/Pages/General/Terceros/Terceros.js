@@ -2857,10 +2857,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	        sorting: {
 	            mode: 'multiple',
 	        },
-            columnAutoWidth: true,
             scrolling: {
-                mode: "standard",
-                showScrollbar: "onHover"
+                mode: 'Standard',
+                showScrollbar: 'onHover'
             },
 	        keyboardNavigation: {
 	            enterKeyAction: 'startEdit',
@@ -2950,6 +2949,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 {
                     caption: 'Codigo',
                     dataField: 'IntIdVinculado',
+                    width: 80,
                     validationRules: [
                         {
                             type: 'required',
@@ -2966,6 +2966,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 {
                     caption: 'Descripcion',
                     dataField: 'StrNombre',
+                    width: 100,
                     validationRules: [
                         {
                             type: "stringLength",
@@ -2978,6 +2979,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	            {   
 	                caption: 'Direccion',
 	                dataField: 'StrDireccion',
+	                width: 100,
 	                validationRules: [
                         {
                             type: "stringLength",
@@ -2990,6 +2992,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 {
                     caption: 'Correo',
                     dataField: 'StrMail',
+                    width: 80,
                     validationRules: [
                         {
                             type: "stringLength",
@@ -3002,6 +3005,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 {
                     caption: 'Contacto',
                     dataField: 'StrContacto',
+                    width: 100,
                     validationRules: [
                         {
                             type: "stringLength",
@@ -3014,6 +3018,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 {
                     caption: 'Telefono',
                     dataField: 'StrTelefono',
+                    width: 100,
                     validationRules: [
                         {
                             type: "stringLength",
@@ -3026,6 +3031,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 {
                     caption: 'Bodega',
                     dataField: 'StrBodega',
+                    width: 80,
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'IntIdBodega',
@@ -3058,6 +3064,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 {
                     caption: 'Ciudad',
                     dataField: 'StrZona',
+                    width: 80,
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'StrIdZona',
@@ -3086,6 +3093,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 {
                     caption: 'Sector',
                     dataField: 'StrSector',
+                    width: 80,
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'StrIdSector',
@@ -3114,6 +3122,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 {
                     caption: 'Barrio',
                     dataField: 'StrBarrio',
+                    width: 80,
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'StrIdBarrio',
@@ -3142,6 +3151,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 {
                     caption: 'Vendedor',
                     dataField: 'StrVendedor',
+                    width: 100,
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'StrIdVendedor',
@@ -3170,6 +3180,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 {
                     caption: 'Ean',
                     dataField: 'StrEan',
+                    width: 60,
                     validationRules: [
                         {
                             type: "stringLength",
@@ -3182,6 +3193,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 {
                     caption: 'Cupo',
                     dataField: 'IntCupo',
+                    width: 80,
                     format: {
                         type: "fixedPoint",
                         precision: ptro_gen_porcentaje_decimales,
@@ -3197,6 +3209,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 {
                     caption: 'Tipo Tercero',
                     dataField: 'IntTipoTercero',
+                    width: 100,
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'IntIdTipoTercero',
@@ -3225,6 +3238,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                 {
                     caption: 'Estado',
                     dataField: 'IntEstado',
+                    width: 80,
                     validationRules: [
                         {
                             type: 'required',
