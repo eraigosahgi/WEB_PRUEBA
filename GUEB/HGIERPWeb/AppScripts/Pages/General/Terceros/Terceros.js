@@ -2857,6 +2857,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	        sorting: {
 	            mode: 'multiple',
 	        },
+            columnAutoWidth: true,
+            scrolling: {
+                mode: "standard",
+                showScrollbar: "onHover"
+            },
 	        keyboardNavigation: {
 	            enterKeyAction: 'startEdit',
 	            enterKeyDirection: 'row',
