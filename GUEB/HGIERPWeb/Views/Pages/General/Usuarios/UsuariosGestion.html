@@ -7,20 +7,23 @@
                 <div class="dx-field">
                     <div class="dx-field-label">Código</div>
                     <div class="dx-field-value">
-                        <div id="txtUsuario_Id"></div>
+                        <div id="txtUsuarios_StrIdUsuario"></div>
                     </div>
                 </div>
 
                 <div class="dx-field">
                     <div class="dx-field-label">Nombre</div>
                     <div class="dx-field-value">
-                        <div id="txtGestion_Usuario_Nombre"></div>
+                        <div id="txtUsuarios_StrNombre"></div>
                     </div>
                 </div>
 
+                <br />
                 <div class="menu dropdown-content wmin-xl- show">
                     <ul class="nav nav-tabs ">
                         <li class="nav-item"><a href="!#tabs_usuario_content_General" id="tabs_usuario_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+                        <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_usuario_content_Temporales" id="tabs_usuario_Temporales" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list-numbered mr-2"></i> Temporales</a></li>
+
                     </ul>
 
                     <div class="tab-content">
@@ -38,14 +41,14 @@
                                     <div class="dx-field">
                                         <div class="dx-field-label">Correo</div>
                                         <div class="dx-field-value">
-                                            <div id="txtUsuario_Correo"></div>
+                                            <div id="txtUsuarios_StrMail"></div>
                                         </div>
                                     </div>
 
                                     <div class="dx-field">
                                         <div class="dx-field-label">Clave</div>
                                         <div class="dx-field-value">
-                                            <div id="txtUsuario_Clave"></div>
+                                            <div id="txtUsuarios_StrClave"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -56,19 +59,28 @@
                                             <div id="txtUsuario_Activo"></div>
                                         </div>
 
-                                        <div class="col-md-10">
+                                        <!--<div class="col-md-10">
                                             <div style="margin-top: 1px;">Activo</div>
-                                        </div>
+                                        </div>-->
                                     </div>
                                 </div>
                             </div>
                         </div>
+
+                        <!--Temporales-->
+                        <div class="tab-pane p-0" id="tabs_usuario_content_Temporales">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <div id="gridUsuariosTemporales"></div>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
 
-                <div class="dx-field" style="z-index: 9; margin-top:20px;">
-                    <div id="summary_Usuarios"></div>
-
+                <div id="summary_Usuarios"></div>
+                <div class="dx-field">
                     <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
                         <div id="BtnCancelarUsuario"></div>
                         <div id="BtnGuardarUsuario"></div>

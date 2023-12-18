@@ -190,6 +190,60 @@ namespace HGICtrlGeneral.Configuracion
             return datos;
         }
 
+        /// <summary>
+        /// Obtiene lista de temporales disponibles
+        /// </summary>
+        /// <returns>datos</returns>
+        public List<TblPendientes> ConsultarLista(string Usuario)
+        {
+
+            List<TblPendientes> datos = (from item in context.TblPendientes         
+                                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                         && !context.TblUsuariosTemporales.Any(u => u.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                         && u.StrTemporal == item.IntDocumento.ToString())                                
+                                         select item).ToList();
+
+            List<TblUsuariosTemporales> datos2 = (from item in context.TblUsuariosTemporales
+                                                  where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                                  && item.StrUsuario == Usuario
+                                                  select item).ToList();
+
+
+            //if (datos2 != null)
+            //{
+            //    datos.AddRange(datos2);
+            //}
+
+            return datos;
+        }
+
+
+
+        //public List<object> ConsultarLista(string Usuario)
+        //{
+        //    var datos = (from item in context.TblPendientes
+        //                 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+        //                 && !context.TblUsuariosTemporales.Any(u => u.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+        //                 && u.StrTemporal == item.IntDocumento.ToString())
+        //                 select item).ToList<object>(); // Convertir los resultados a una lista de tipo object
+
+        //    var datos2 = (from item in context.TblUsuariosTemporales
+        //                  where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+        //                  && item.StrUsuario == Usuario
+        //                  select item).ToList<object>(); // Convertir los resultados a una lista de tipo object
+
+        //    List<object> datosCombinados = new List<object>();
+
+        //    datosCombinados.AddRange(datos); // Agregar datos de la primera lista
+
+        //    if (datos2 != null)
+        //    {
+        //        datosCombinados.AddRange(datos2); // Agregar datos de la segunda lista
+        //    }
+
+        //    return datosCombinados;
+        //}
+
         #endregion
 
     }

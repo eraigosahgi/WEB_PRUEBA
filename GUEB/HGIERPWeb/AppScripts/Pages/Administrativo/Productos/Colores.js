@@ -577,7 +577,7 @@ app.controller('GestionColoresController', function GestionColoresController($sc
 
                 ColoresIrAConsulta();
             }, function (response) {
-                $('#Colores_StrIdColor').focus();
+                $('#Colores_StrDescripcion').focus();
             });
         }
 

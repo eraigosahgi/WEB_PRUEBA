@@ -291,6 +291,26 @@ namespace HGIWebApi.ApiControllers.Configuracion
             }
         }
 
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ObtenerLista(string Usuario, bool valida_permiso = true)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Pendientes _objeto = new Ctrl_Pendientes(auth);
+                var resultado = _objeto.ConsultarLista(Usuario);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
         #endregion
 
         //Convertir

@@ -461,6 +461,7 @@
     <Compile Include="ApiControllers\General\Terceros\VendedoresApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\VinculadosApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\OpcionesExtrasPorUsuarioApiController.cs" />
+    <Compile Include="ApiControllers\General\Usuarios\UsuariosTemporalesApiController.cs" />
     <Compile Include="ApiControllers\General\Utilitarios\ActivarDocumentosApiController.cs" />
     <Compile Include="ApiControllers\General\Utilitarios\UtilidadesGeneralesApiController.cs" />
     <Compile Include="ApiControllers\Herramientas\Interfaz\InterfazContableApiController.cs" />
