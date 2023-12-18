@@ -194,13 +194,13 @@ namespace HGICtrlGeneral.Configuracion
         /// Obtiene lista de temporales disponibles
         /// </summary>
         /// <returns>datos</returns>
-        public List<TblPendientes> ConsultarLista(string Usuario)
+        public List<int> ConsultarLista(string Usuario)
         {
 
-            List<TblPendientes> datos = (from item in context.TblPendientes         
+            List<TblPendientes> datos = (from item in context.TblPendientes
                                          where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
                                          && !context.TblUsuariosTemporales.Any(u => u.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                                         && u.StrTemporal == item.IntDocumento.ToString())                                
+                                         && u.StrTemporal == item.IntDocumento.ToString())
                                          select item).ToList();
 
             List<TblUsuariosTemporales> datos2 = (from item in context.TblUsuariosTemporales
@@ -209,12 +209,21 @@ namespace HGICtrlGeneral.Configuracion
                                                   select item).ToList();
 
 
-            //if (datos2 != null)
-            //{
-            //    datos.AddRange(datos2);
-            //}
+            List<int> lista = new List<int>();
 
-            return datos;
+
+            foreach (var item in datos)
+            {
+                lista.Add(item.IntDocumento);
+            }
+
+
+            foreach (var item in datos2)
+            {
+                lista.Add(Convert.ToInt32(item.StrTemporal));
+            }
+
+            return lista;
         }
 
 

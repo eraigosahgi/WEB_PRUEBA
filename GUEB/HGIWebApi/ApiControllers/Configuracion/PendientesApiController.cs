@@ -303,12 +303,28 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Pendientes _objeto = new Ctrl_Pendientes(auth);
                 var resultado = _objeto.ConsultarLista(Usuario);
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
+                List<ObjTemporales> temp = new List<ObjTemporales>();
+
+                foreach (var item in resultado)
+                {
+                    var temporal = new ObjTemporales();
+                    temporal.temporal = item;
+                    temp.Add(temporal);
+                }
+
+                return Request.CreateResponse(HttpStatusCode.OK, temp);
             }
             catch (Exception ex)
             {
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
+        }
+
+        public class ObjTemporales
+        {
+            public int temporal { get; set; }
+
         }
 
         #endregion
