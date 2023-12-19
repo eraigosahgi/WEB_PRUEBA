@@ -1,10 +1,10 @@
 ﻿//variables globales del documento
 var txt_hgi_PuntoDeVenta_Transaccion;
-var txt_hgi_Documento_Tercero;
-var txt_hgi_Documento_Bodega;
+var txt_hgi_PuntoDeVenta_Tercero;
+var txt_hgi_PuntoDeVenta_Bodega;
 var txt_hgi_PuntoDeVenta_Parametro1;
 var txt_hgi_Documento_Pedido = '0';
-var txt_hgi_Documento_Bodega_D = '0';
+var txt_hgi_PuntoDeVenta_Bodega_D = '0';
 var txt_hgi_Documento_Ccosto = '0';
 var txt_hgi_Documento_SubCcosto = '0';
 var txt_hgi_Documento_CboDocumentoClase = '0';
@@ -49,7 +49,7 @@ var txt_hgi_Documento_fecha3 = new Date().toDateString();
 var txt_hgi_Documento_fecha4 = new Date().toDateString();
 var txt_hgi_documento_observaciones = "";
 var txt_hgi_documento_totales_manuales = 0;
-var txt_hgi_Documento_Vendedor = "0";
+var txt_hgi_PuntoDeVenta_Vendedor = "0";
 var configuracion_transaccion_documento = {
     configuracion_transaccion_documento: 0,
     fecha_inicial_periodo: txt_hgi_Documento_fecha,
@@ -192,7 +192,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
     //Tercero
     SrvListaGenerica.ObtenerFiltro({
         Titulo: "Tercero",
-        Nombre: 'Filtro_Documento_Tercero',
+        Nombre: 'Filtro_PuntoDeVenta_Tercero',
         urlapi: '/api/Terceros/Obtener?valida_permiso=false',
         //urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
         //urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
@@ -205,7 +205,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
         Campo_Seguridad: "IdSeguridad",
         EsFiltro: true
     }).then(function (Datos) {
-        $scope.Filtro_Documento_Tercero = Datos;
+        $scope.Filtro_PuntoDeVenta_Tercero = Datos;
     });
 
     // Fecha Inicial
@@ -246,7 +246,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 
 
-        $("#filtros_Documento_Transaccion").dxDropDownBox({
+        $("#filtros_PuntoDeVenta_Transaccion").dxDropDownBox({
             dropDownOptions: { width: 500 },
             valueExpr: "Codigo",
             placeholder: "Seleccione un Item",
@@ -293,7 +293,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 
 
 
-                    $("#filtros_Documento_Transaccion").dxDropDownBox({
+                    $("#filtros_PuntoDeVenta_Transaccion").dxDropDownBox({
                         buttons: [{
                             name: "btnaceptar",
                             location: "before",
@@ -302,8 +302,8 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
                                 type: "default",
                                 visible: true,
                                 onClick: function () {
-                                    $("#filtros_Documento_Transaccion").dxDropDownBox("instance").close();
-                                    $("#filtros_Documento_Transaccion").dxDropDownBox({
+                                    $("#filtros_PuntoDeVenta_Transaccion").dxDropDownBox("instance").close();
+                                    $("#filtros_PuntoDeVenta_Transaccion").dxDropDownBox({
                                         buttons: [{
                                             options: {
                                                 visible: false,
@@ -341,14 +341,14 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
         type: 'default',
         tabIndex: 5,
         onClick: function (e) {
-            $rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
+            $rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_PuntoDeVenta_Tercero);
 
             var filtros = {
                 transacciones: (txtDocumento_Lista_Transacciones == undefined || txtDocumento_Lista_Transacciones == "") ? "" : txtDocumento_Lista_Transacciones,
                 fecha_inicio: new Date(fecha_inicio).toDateString(),
                 fecha_fin: new Date(fecha_fin).toDateString(),
                 documento: (txtDocumento_Numero_Documento == undefined || txtDocumento_Numero_Documento == "") ? "" : txtDocumento_Numero_Documento,
-                tercero: (txt_hgi_Filtro_Documento_Tercero == undefined || txt_hgi_Filtro_Documento_Tercero == "") ? "" : txt_hgi_Filtro_Documento_Tercero
+                tercero: (txt_hgi_Filtro_PuntoDeVenta_Tercero == undefined || txt_hgi_Filtro_PuntoDeVenta_Tercero == "") ? "" : txt_hgi_Filtro_PuntoDeVenta_Tercero
             };
             var filtrojson = JSON.stringify(filtros);
             sessionStorage.setItem("Filtro_Documentos", filtrojson);
@@ -361,8 +361,8 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
         tabIndex: 6,
         onClick: function (e) {
             sessionStorage.removeItem("Filtro_Documentos");
-            $("#filtros_Documento_Transaccion").dxDropDownBox({ value: "" });
-            Set_Filtro_Documento_Tercero("");
+            $("#filtros_PuntoDeVenta_Transaccion").dxDropDownBox({ value: "" });
+            Set_Filtro_PuntoDeVenta_Tercero("");
             txtDocumento_Lista_Transacciones = "";
             $("#filtros_Documento_NumeroDocumento").dxNumberBox({ value: "" });
             $("#Documento_Consulta_FechaInicial").dxDateBox({ value: new Date().toDateString() });
@@ -430,7 +430,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
                         options: {
                             icon: "refresh", elementAttr: { title: "Actualizar" },
                             onClick: function () {
-                                $rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
+                                $rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_PuntoDeVenta_Tercero);
                             }
                         }
                     },
@@ -801,7 +801,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
                 var datos = JSON.parse(sessionStorage.getItem("Filtro_Documentos"));
                 if (datos.tercero != "") {
                     try {
-                        Set_Filtro_Documento_Tercero(datos.tercero);
+                        Set_Filtro_PuntoDeVenta_Tercero(datos.tercero);
                     } catch (e) {
 
                     }
@@ -820,13 +820,13 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
         setTimeout(function () {
 
             txtDocumento_Lista_Transacciones = datos.transacciones;
-            $("#filtros_Documento_Transaccion").dxDropDownBox({ value: datos.transacciones });
+            $("#filtros_PuntoDeVenta_Transaccion").dxDropDownBox({ value: datos.transacciones });
             $("#Documento_Consulta_FechaInicial").dxDateBox({ value: new Date(datos.fecha_inicio).toDateString() });
             $("#Documento_Consulta_FechaFinal").dxDateBox({ value: new Date(datos.fecha_fin).toDateString() });
             $("#filtros_Documento_NumeroDocumento").dxNumberBox({ value: datos.documento });
             if (datos.tercero != "") {
                 try {
-                    Set_Filtro_Documento_Tercero(datos.tercero);
+                    Set_Filtro_PuntoDeVenta_Tercero(datos.tercero);
                 } catch (e) {
 
                 }
@@ -850,7 +850,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
             } catch (e) {
                 //Se coloca esta validación ya que no siempre llega esta propiedad
             }
-            $rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
+            $rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_PuntoDeVenta_Tercero);
         });
     }
 
@@ -878,8 +878,6 @@ var formImprimirDocsLote = "formImprimirDocsLote";
 //Controlador de gestión del documento(Crear, Editar)
 app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros) {
 
-    console.log("Ejecucion");
-
     var url_pdf = '';
     var url_xml = '';
     var url_auditoria = '';
@@ -903,7 +901,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     ///Transacción
     //SrvComboTabla.ObtenerFiltro({
     //	Titulo: "Transacción",
-    //	Nombre: 'Documento_Transaccion',
+    //	Nombre: 'PuntoDeVenta_Transaccion',
     //	urlapi: '/api/Transacciones/ConsultarDocumentos',
     //	ValidarVacio: true,
     //	index: 0,
@@ -913,10 +911,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //	Grupo_Validacion: "ValidarPuntoDeVenta"
     //}
     //	).then(function (Datos) {
-    //		$scope.Documento_Transaccion = Datos;
+    //		$scope.PuntoDeVenta_Transaccion = Datos;
     //		setTimeout(function () {
     //			if ($routeParams.IdSeguridad == undefined || $routeParams.IdSeguridad == '') {
-    //				$("#txt_filtro_Documento_Transaccion").focus();
+    //				$("#txt_filtro_PuntoDeVenta_Transaccion").focus();
     //			} else {
     //				//Se puede configurar el foco de algún control para la edición
     //			}
@@ -926,7 +924,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //var descripcion = "StrDescripcion";
     //var titulo = "Transacción";
     //var url = '/api/Transacciones/ObtenerLista';
-    //var Nombre = "Documento_Transaccion";
+    //var Nombre = "PuntoDeVenta_Transaccion";
     //var index = 0;
 
     // Cargar lista Transacciones
@@ -1060,7 +1058,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //Tercero
     //SrvComboTabla.ObtenerFiltro({
     //	Titulo: "Tercero",
-    //	Nombre: 'Documento_Tercero',
+    //	Nombre: 'PuntoDeVenta_Tercero',
     //	urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
     //	urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
     //	ValidarVacio: true,
@@ -1072,12 +1070,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //	Grupo_Validacion: "ValidarPuntoDeVenta"
     //}
     //).then(function (Datos) {
-    //	$scope.Documento_Tercero = Datos;
+    //	$scope.PuntoDeVenta_Tercero = Datos;
     //});
 
     // Cargar lista Terceros
-    var listaLookupTercero = CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "Documento_Tercero", "Terceros", "StrIdTercero", "StrNombre", 1);
-    var listaDocumentoTercero = $("#Documento_Tercero").dxLookup({
+    var listaLookupTercero = CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "PuntoDeVenta_Tercero", "Terceros", "StrIdTercero", "StrNombre", 1);
+    var listaDocumentoTercero = $("#PuntoDeVenta_Tercero").dxLookup({
         tabIndex: 2,
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -1086,12 +1084,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         label: 'Tercero',
         onValueChanged: function (e) {
             // A function that is executed after slecct is changed.
-            txt_hgi_Documento_Tercero = e.value;
-            var index = $("#Documento_Tercero").dxLookup("instance").option().tabIndex;
+            txt_hgi_PuntoDeVenta_Tercero = e.value;
+            var index = $("#PuntoDeVenta_Tercero").dxLookup("instance").option().tabIndex;
 
-            if (txt_hgi_Documento_Tercero == undefined || txt_hgi_Documento_Tercero == '') {
+            if (txt_hgi_PuntoDeVenta_Tercero == undefined || txt_hgi_PuntoDeVenta_Tercero == '') {
                 // Agregar validación
-                $("#Documento_Tercero").dxLookup({
+                $("#PuntoDeVenta_Tercero").dxLookup({
                     // ...
                     validationMessagePosition: 'right'
                 }).dxValidator({
@@ -1106,7 +1104,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 //listaLookupTercero.focus();
                 envia_foco_al_siguiente_campo(0);
             } else {
-                $scope.TeclaEnterDocumentoTercerosCtrl(txt_hgi_Documento_Tercero);
+                $scope.TeclaEnterDocumentoTercerosCtrl(txt_hgi_PuntoDeVenta_Tercero);
             }
 
             // Enfocar siguiente campo			
@@ -1117,7 +1115,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //Vendedor
     //SrvComboTabla.ObtenerFiltro({
     //	Titulo: "Vendedor",
-    //	Nombre: 'Documento_Vendedor',
+    //	Nombre: 'PuntoDeVenta_Vendedor',
     //	urlapi: '/api/Vendedores/Consultar?valida_permiso=false',
     //	ValidarVacio: true,
     //	index: 1,
@@ -1128,12 +1126,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //	Grupo_Validacion: "ValidarPuntoDeVenta"
     //}
     //).then(function (Datos) {
-    //	$scope.Documento_Vendedor = Datos;
+    //	$scope.PuntoDeVenta_Vendedor = Datos;
     //});
 
     // Cargar lista Vendedores
-    var listaLookupVendedor = CargarListaLookup("api/Vendedores/ObtenerLista?valida_permiso=false", "Documento_Vendedor", "Vendedores", "StrIdVendedor", "StrNombre", 1);
-    var listaDocumentoVendedor = $("#Documento_Vendedor").dxLookup({
+    var listaLookupVendedor = CargarListaLookup("api/Vendedores/ObtenerLista?valida_permiso=false", "PuntoDeVenta_Vendedor", "Vendedores", "StrIdVendedor", "StrNombre", 1);
+    var listaDocumentoVendedor = $("#PuntoDeVenta_Vendedor").dxLookup({
         tabIndex: 3,
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -1142,13 +1140,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         label: 'Vendedor',
         onValueChanged: function (e) {
             // A function that is executed after slecct is changed.
-            txt_hgi_Documento_Vendedor = e.value;
-            var index = $("#Documento_Vendedor").dxLookup("instance").option().tabIndex;
+            txt_hgi_PuntoDeVenta_Vendedor = e.value;
+            var index = $("#PuntoDeVenta_Vendedor").dxLookup("instance").option().tabIndex;
 
-            if (txt_hgi_Documento_Vendedor == undefined || txt_hgi_Documento_Vendedor == '') {
+            if (txt_hgi_PuntoDeVenta_Vendedor == undefined || txt_hgi_PuntoDeVenta_Vendedor == '') {
 
                 // Agregar validación
-                $("#Documento_Vendedor").dxLookup({
+                $("#PuntoDeVenta_Vendedor").dxLookup({
                     // ...
                     validationMessagePosition: 'right'
                 }).dxValidator({
@@ -1162,7 +1160,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 // Enfocar Vendedor
                 listaDocumentoVendedor.focus();
             } else {
-                $scope.TeclaEnterDocumentoVendedorCtrl(txt_hgi_Documento_Vendedor);
+                $scope.TeclaEnterDocumentoVendedorCtrl(txt_hgi_PuntoDeVenta_Vendedor);
             }
 
             // Enfocar siguiente campo			
@@ -1173,7 +1171,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //Bodega
     //SrvComboTabla.ObtenerFiltro({
     //	Titulo: "Bodega",
-    //	Nombre: 'Documento_Bodega',
+    //	Nombre: 'PuntoDeVenta_Bodega',
     //	urlapi: '/api/Bodegas/Consultar?valida_permiso=false',
     //	ValidarVacio: true,
     //	index: 1,
@@ -1184,12 +1182,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //	Grupo_Validacion: "ValidarPuntoDeVenta"
     //}
     //).then(function (Datos) {
-    //	$scope.Documento_Bodega = Datos;
+    //	$scope.PuntoDeVenta_Bodega = Datos;
     //});
 
     // Cargar lista Bodegas
-    var listaLookupBodega = CargarListaLookup("api/Bodegas/ObtenerLista?valida_permiso=false", "Documento_Bodega", "Bodegas", "IntIdBodega", "StrBodega", 1);
-    var listaDocumentoBodega = $("#Documento_Bodega").dxLookup({
+    var listaLookupBodega = CargarListaLookup("api/Bodegas/ObtenerLista?valida_permiso=false", "PuntoDeVenta_Bodega", "Bodegas", "IntIdBodega", "StrBodega", 1);
+    var listaDocumentoBodega = $("#PuntoDeVenta_Bodega").dxLookup({
         tabIndex: 4,
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -1198,12 +1196,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         label: 'Bodega',
         onValueChanged: function (e) {
             // A function that is executed after slecct is changed.
-            txt_hgi_Documento_Bodega = e.value;
-            var index = $("#Documento_Bodega").dxLookup("instance").option().tabIndex;
+            txt_hgi_PuntoDeVenta_Bodega = e.value;
+            var index = $("#PuntoDeVenta_Bodega").dxLookup("instance").option().tabIndex;
 
-            if (txt_hgi_Documento_Bodega == undefined || txt_hgi_Documento_Bodega == '') {
+            if (txt_hgi_PuntoDeVenta_Bodega == undefined || txt_hgi_PuntoDeVenta_Bodega == '') {
                 // Agregar validación
-                $("#Documento_Bodega").dxLookup({
+                $("#PuntoDeVenta_Bodega").dxLookup({
                     // ...
                     validationMessagePosition: 'right'
                 }).dxValidator({
@@ -1217,7 +1215,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 // Enfocar Bodega
                 listaLookupBodega.focus();
             } else {
-                $scope.TeclaEnterDocumentoBodegaCtrl(txt_hgi_Documento_Bodega);
+                $scope.TeclaEnterDocumentoBodegaCtrl(txt_hgi_PuntoDeVenta_Bodega);
             }
 
             // Enfocar siguiente campo			
@@ -1262,7 +1260,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //Bodega_D
     //SrvComboTabla.ObtenerFiltro({
     //    Titulo: "BodegaD",
-    //    Nombre: 'Documento_Bodega_D',
+    //    Nombre: 'PuntoDeVenta_Bodega_D',
     //    urlapi: '/api/Bodegas/Consultar?valida_permiso=false',
     //    ValidarVacio: true,
     //    index: 1,
@@ -1273,13 +1271,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //    Grupo_Validacion: "ValidarPuntoDeVenta"
     //}
     //).then(function (Datos) {
-    //    $scope.Documento_Bodega_D = Datos;
+    //    $scope.PuntoDeVenta_Bodega_D = Datos;
     //});
 
     // Cargar lista BodegasD
-    //var listaLookupBodegasD = CargarListaLookup("api/Bodegas/ObtenerLista?valida_permiso=false", "Documento_Bodega_D", "BodegaD", "StrIdBodega", "StrNombre", 1);
-    var listaLookupBodegasD = CargarListaLookup("api/Bodegas/ObtenerLista?valida_permiso=false", "Documento_Bodega_D", "Bodegas D", "IntIdBodega", "StrBodega", 1);
-    var listaDocumentoBodegaD = $("#Documento_Bodega_D").dxLookup({
+    //var listaLookupBodegasD = CargarListaLookup("api/Bodegas/ObtenerLista?valida_permiso=false", "PuntoDeVenta_Bodega_D", "BodegaD", "StrIdBodega", "StrNombre", 1);
+    var listaLookupBodegasD = CargarListaLookup("api/Bodegas/ObtenerLista?valida_permiso=false", "PuntoDeVenta_Bodega_D", "Bodegas D", "IntIdBodega", "StrBodega", 1);
+    var listaDocumentoBodegaD = $("#PuntoDeVenta_Bodega_D").dxLookup({
         tabIndex: 5,
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -1288,12 +1286,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         label: 'Bodega D',
         onValueChanged: function (e) {
             // A function that is executed after slecct is changed.
-            txt_hgi_Documento_Bodega_D = e.value;
-            var index = $("#Documento_Bodega_D").dxLookup("instance").option().tabIndex;
+            txt_hgi_PuntoDeVenta_Bodega_D = e.value;
+            var index = $("#PuntoDeVenta_Bodega_D").dxLookup("instance").option().tabIndex;
 
-            if (txt_hgi_Documento_Bodega_D == undefined || txt_hgi_Documento_Bodega_D == '') {
+            if (txt_hgi_PuntoDeVenta_Bodega_D == undefined || txt_hgi_PuntoDeVenta_Bodega_D == '') {
                 // Agregar validación
-                $("#Documento_Bodega_D").dxLookup({
+                $("#PuntoDeVenta_Bodega_D").dxLookup({
                     // ...
                     validationMessagePosition: 'right'
                 }).dxValidator({
@@ -1307,8 +1305,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 // Enfocar Bodega_D
                 listaLookupBodegasD.focus();
             } else {
-                //$scope.TeclaEnterDocumentoBodega_DCtrl(txt_hgi_Documento_Bodega_D); // No existe la función
-                //$scope.TeclaEnterDocumentoBodegaCtrl(txt_hgi_Documento_Bodega_D);
+                //$scope.TeclaEnterDocumentoBodega_DCtrl(txt_hgi_PuntoDeVenta_Bodega_D); // No existe la función
+                //$scope.TeclaEnterDocumentoBodegaCtrl(txt_hgi_PuntoDeVenta_Bodega_D);
             }
 
             // Enfocar siguiente campo			
@@ -1453,15 +1451,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     });
 
     // Cartera
-    $("#txtDocumento_Cartera").dxCheckBox({
+    $("#PuntoDeVenta_Cartera").dxCheckBox({
         value: false,
         tabIndex: 6,
-        accessKey: "txtDocumento_Cartera",
+        accessKey: "PuntoDeVenta_Cartera",
         text: 'Cartera',
         iconSize: 20,
         onKeyDown: function (data) {
             if (data.key == "Enter") {
-                TeclaEnterDocumento("txtDocumento_Cartera");
+                TeclaEnterDocumento("PuntoDeVenta_Cartera");
             }
         }
     });
@@ -1520,7 +1518,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     });
 
     //Fecha del documento
-    $("#txtDocumento_Fecha").dxDateBox({
+    $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({
         value: txt_hgi_Documento_fecha,
         dataType: "date",
         accessKey: "txtDocumento_Fecha",
@@ -2292,7 +2290,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 //    //    dataSource: DevExpress.data.AspNet.createStore({
                 //    //        key: 'StrIdProducto',
-                //    //        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarPorListaP?identificacion_tercero=' + txt_hgi_Documento_Tercero + '&bodega=' + txt_hgi_Documento_Bodega + '&transaccion=' + txt_hgi_PuntoDeVenta_Transaccion + '&codigo_producto=*' + '&vinculado=0',
+                //    //        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarPorListaP?identificacion_tercero=' + txt_hgi_PuntoDeVenta_Tercero + '&bodega=' + txt_hgi_PuntoDeVenta_Bodega + '&transaccion=' + txt_hgi_PuntoDeVenta_Transaccion + '&codigo_producto=*' + '&vinculado=0',
                 //    //        onBeforeSend: function (method, ajaxOptions) {
                 //    //            ajaxOptions.data.sort = '[{"selector":' + "'Codigo'" + ',"desc":false}]'
                 //    //            ajaxOptions.headers = {
@@ -3815,7 +3813,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 //Se coloca esta validación ya que no siempre llega esta propiedad
             }
             DocumentosIrAConsulta();
-            $rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
+            $rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_PuntoDeVenta_Tercero);
         });
     }
 
@@ -3825,7 +3823,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         type: "default",
         onClick: function (e) {
             //DocumentosIrAConsulta();
-            //$rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_Documento_Tercero);
+            //$rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_PuntoDeVenta_Tercero);
         }
     });
 
@@ -4351,10 +4349,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         SrvDocumentos.ObtenerPorDocumento(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (data) {
 
             //Se debe Validar si se va a colocar dentro del tecla enter del tercero
-            txt_hgi_Documento_Tercero = data.StrTercero
-            txt_hgi_Documento_Vendedor = data.StrDVendedor
-            txt_hgi_Documento_Bodega = data.IntBodega
-            txt_hgi_Documento_Bodega_D = data.IntBodegaDes
+            txt_hgi_PuntoDeVenta_Tercero = data.StrTercero
+            txt_hgi_PuntoDeVenta_Vendedor = data.StrDVendedor
+            txt_hgi_PuntoDeVenta_Bodega = data.IntBodega
+            txt_hgi_PuntoDeVenta_Bodega_D = data.IntBodegaDes
             txt_hgi_Documento_idSeguridad = data.IdSeguridad
             $rootScope.PuntoDeVenta_ConsultarProductos();
 
@@ -4610,8 +4608,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
 
         txt_hgi_Documento_idSeguridad = data.IdSeguridad;
-        $('#Documento_Tercero').dxLookup({ disabled: true });
-        Set_Documento_Tercero(data.StrTercero);
+        $('#PuntoDeVenta_Tercero').dxLookup({ disabled: true });
+        Set_PuntoDeVenta_Tercero(data.StrTercero);
 
         $("#txtDocumento_Referencia").dxNumberBox({ value: data.IntDocRef });
         if (configuracion_transaccion_documento.documento_referencia) {
@@ -4619,7 +4617,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
         //mostrar_documento_referencia(!data.habilitar_documento);
 
-        $("#txtDocumento_Fecha").dxDateBox({
+        $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({
             type: "date",
             displayFormat: "yyyy-MM-dd",
             value: new Date(data.DatFecha).toDateString(),
@@ -4656,7 +4654,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             value: (data.StrReferencia1 == null || data.StrReferencia1 == "") ? "" : data.StrReferencia1,
         });
 
-        $("#txtDocumento_Cartera").dxCheckBox({ value: data.IntCartera });
+        $("#PuntoDeVenta_Cartera").dxCheckBox({ value: data.IntCartera });
 
         if (data.StrFormaDePagoDian > 0) {
             Set_Documento_FormasPagoDIAN(data.StrFormaDePagoDian);
@@ -4671,11 +4669,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         } catch (e) { }
 
         try {
-            Set_Documento_Bodega(data.IntBodega);
+            Set_PuntoDeVenta_Bodega(data.IntBodega);
         } catch (e) { }
 
         try {
-            Set_Documento_Bodega_D(data.IntBodegaDes);
+            Set_PuntoDeVenta_Bodega_D(data.IntBodegaDes);
         } catch (e) { }
 
         try {
@@ -4691,7 +4689,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         } catch (e) { }
 
         try {
-            Set_Documento_Vendedor(data.StrDVendedor);
+            Set_PuntoDeVenta_Vendedor(data.StrDVendedor);
         } catch (e) { }
 
 
@@ -4905,16 +4903,16 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //Bloquear todos los combo tabla si el documento esta deshabilitado
         if (!data.habilitar_documento) {
             // Bloquear campos pestaña General
-            $('#Documento_Tercero').dxLookup({ disabled: true });
-            $("#Documento_Vendedor").dxLookup({ disabled: true });
-            $("#Documento_Bodega").dxLookup({ disabled: true });
-            $("#Documento_Bodega_D").dxLookup({ disabled: true });
-            $("#txtDocumento_Cartera").dxCheckBox({ disabled: true, tabIndex: -1 });
+            $('#PuntoDeVenta_Tercero').dxLookup({ disabled: true });
+            $("#PuntoDeVenta_Vendedor").dxLookup({ disabled: true });
+            $("#PuntoDeVenta_Bodega").dxLookup({ disabled: true });
+            $("#PuntoDeVenta_Bodega_D").dxLookup({ disabled: true });
+            $("#PuntoDeVenta_Cartera").dxCheckBox({ disabled: true, tabIndex: -1 });
             $("#Documento_Pedido").dxLookup({ disabled: true });
             $("#Documento_transaccion_ref").dxLookup({ disabled: true });
             $("#txtDocumento_Referencia").dxNumberBox({ disabled: true });
             $("#Documento_CboDocumentoClase").dxLookup({ disabled: true });
-            $("#txtDocumento_Fecha").dxDateBox({ disabled: true });
+            $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({ disabled: true });
             $("#txtDocumento_Fecha_Vence").dxDateBox({ disabled: true });
             $("#txtDocumento_Plazo").dxNumberBox({ disabled: true });
             $("#txtDocumento_Descuento").dxNumberBox({ disabled: true });
@@ -4934,18 +4932,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             $("#txtDocumento_Fecha4").dxDateBox({ disabled: true });
 
             setTimeout(function (e) {
-                //    $('#Documento_Tercero').dxLookup({ disabled: true });
-                //    $("#Documento_Vendedor").dxLookup({ disabled: true });
+                //    $('#PuntoDeVenta_Tercero').dxLookup({ disabled: true });
+                //    $("#PuntoDeVenta_Vendedor").dxLookup({ disabled: true });
 
-
-                //	Bloquear_Documento_Bodega();
-                //	Bloquear_Documento_Bodega_D();
-                //	$("#txtDocumento_Cartera").dxCheckBox({ disabled: true, tabIndex: -1 });
+                //	Bloquear_PuntoDeVenta_Bodega();
+                //	Bloquear_PuntoDeVenta_Bodega_D();
+                //	$("#PuntoDeVenta_Cartera").dxCheckBox({ disabled: true, tabIndex: -1 });
                 //	Bloquear_Documento_Pedido();
                 //	Bloquear_Documento_transaccion_ref();
                 //  $("#txtDocumento_Referencia").dxNumberBox({ disabled: true });
                 //	Bloquear_Documento_CboDocumentoClase();
-                //  $("#txtDocumento_Fecha").dxDateBox({ disabled: true });
+                //  $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({ disabled: true });
 
                 //	Bloquear_Documento_NotasDIAN();
                 $("#Documento_FormasPagoDIAN").dxLookup({ disabled: true });
@@ -4958,14 +4955,14 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             }, 1000);
         } else {
             // Desbloquear campos pestaña General
-            $("#Documento_Vendedor").dxLookup({ disabled: false });
-            $("#Documento_Bodega").dxLookup({ disabled: false });
-            $("#Documento_Bodega_D").dxLookup({ disabled: false });
+            $("#PuntoDeVenta_Vendedor").dxLookup({ disabled: false });
+            $("#PuntoDeVenta_Bodega").dxLookup({ disabled: false });
+            $("#PuntoDeVenta_Bodega_D").dxLookup({ disabled: false });
             $("#Documento_Pedido").dxLookup({ disabled: false });
             $("#Documento_transaccion_ref").dxLookup({ disabled: false });
             $("#txtDocumento_Referencia").dxNumberBox({ disabled: false });
             $("#Documento_CboDocumentoClase").dxLookup({ disabled: false });
-            $("#txtDocumento_Fecha").dxDateBox({ disabled: false });
+            $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({ disabled: false });
             $("#txtDocumento_Fecha_Vence").dxDateBox({ disabled: false });
             $("#txtDocumento_Plazo").dxNumberBox({ disabled: false });
             $("#txtDocumento_Descuento").dxNumberBox({ disabled: false });
@@ -4998,15 +4995,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             }
 
             if (configuracion_transaccion_documento.encabezado_maneja_Vendedor) {
-                Desbloquear_Documento_Vendedor();
+                Desbloquear_PuntoDeVenta_Vendedor();
             }
 
             if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
-                Desbloquear_Documento_Bodega();
+                Desbloquear_PuntoDeVenta_Bodega();
             }
 
             if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
-                Desbloquear_Documento_Bodega_D();
+                Desbloquear_PuntoDeVenta_Bodega_D();
             }
 
             if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
@@ -5100,7 +5097,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     $rootScope.CargarPedido = function () {
         var transaccion_pedido = configuracion_transaccion_documento.encabezado_pedido_transaccion;
         var txt_hgi_PuntoDeVenta_Documento = $('#txtPuntoDeVenta_Documento').val();
-        SrvDocumentos.CargarPedido(transaccion_pedido, txt_hgi_Documento_Pedido, txt_hgi_Documento_Bodega, "119", txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, txt_hgi_Documento_Tercero).then(function (data) {
+        SrvDocumentos.CargarPedido(transaccion_pedido, txt_hgi_Documento_Pedido, txt_hgi_PuntoDeVenta_Bodega, "119", txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, txt_hgi_PuntoDeVenta_Tercero).then(function (data) {
             //Guardamos el documento para recalcularlo
             GuardarEncabezado();
         });
@@ -5114,7 +5111,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (txt_hgi_PuntoDeVenta_Documento == undefined || txt_hgi_PuntoDeVenta_Documento == "") {
             txt_hgi_PuntoDeVenta_Documento = 0;
         }
-        SrvDocumentos.CargarEncabezadoPedido(transaccion_pedido, documento_pedido, txt_hgi_Documento_Bodega, "119", txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, "0").then(function (data) {
+        SrvDocumentos.CargarEncabezadoPedido(transaccion_pedido, documento_pedido, txt_hgi_PuntoDeVenta_Bodega, "119", txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, "0").then(function (data) {
             try {
                 if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
                     LoadSwalBasic('error', 'Proceso', data.mensaje_contable, 'btn btn-danger', 'Aceptar');
@@ -5691,9 +5688,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $("#PuntoDeVenta_BtnPago").dxButton({ visible: false });
         $("#PuntoDeVenta_BtnAjuste").dxButton({ visible: false });
 
-
-
-
+        // Cambiar nombre label parámetro1
+        $("#PuntoDeVenta_Parametro1").dxLookup({ label: 'Parámetro 1' });
 
         // 
         $("#Documento_Descargar_Pedido").dxButton({
@@ -5720,18 +5716,18 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         txt_hgi_Documento_fecha4 = new Date().toDateString();
 
         // Pestaña General
-        Set_Documento_Tercero(configuracion_transaccion_documento.defecto_tercero);
-        Set_Documento_Vendedor("0");
-        Set_Documento_Bodega(configuracion_transaccion_documento.defecto_bodega);
-        Set_Documento_Bodega_D(configuracion_transaccion_documento.defecto_bodega_d);
+        Set_PuntoDeVenta_Tercero(configuracion_transaccion_documento.defecto_tercero);
+        Set_PuntoDeVenta_Vendedor("0");
+        Set_PuntoDeVenta_Bodega(configuracion_transaccion_documento.defecto_bodega);
+        Set_PuntoDeVenta_Bodega_D(configuracion_transaccion_documento.defecto_bodega_d);
         Set_Documento_CboDocumentoClase(configuracion_transaccion_documento.defecto_Clase);
-        $("#txtDocumento_Cartera").dxCheckBox({ value: 0 });
+        $("#PuntoDeVenta_Cartera").dxCheckBox({ value: 0 });
         Set_Documento_Pedido("");
         $("#txtDocumento_Referencia").dxNumberBox({ value: 0 });
         txt_hgi_DocRef = "0";
         Set_Documento_FormasPagoDIAN(configuracion_transaccion_documento.defecto_forma_de_pago);
         Set_Documento_transaccion_ref(configuracion_transaccion_documento.defecto_transaccion);
-        $("#txtDocumento_Fecha").dxDateBox({ value: new Date().toDateString() });
+        $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({ value: new Date().toDateString() });
         $("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date().toDateString() });
         $("#txtDocumento_Plazo").dxNumberBox({ value: "0" });
         $("#txtDocumento_Descuento").dxNumberBox({ value: 0 });
@@ -5753,12 +5749,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
          * Desbloquear campos para su edición
          */
         // Pestaña General
-        Desbloquear_Documento_Tercero();
-        Desbloquear_Documento_Vendedor();
-        Desbloquear_Documento_Bodega();
-        Desbloquear_Documento_Bodega_D();
+        Desbloquear_PuntoDeVenta_Tercero();
+        Desbloquear_PuntoDeVenta_Vendedor();
+        Desbloquear_PuntoDeVenta_Bodega();
+        Desbloquear_PuntoDeVenta_Bodega_D();
         Desbloquear_Documento_CboDocumentoClase();
-        mostrar_documento_cartera(false);
+        mostrar_puntoDeVenta_cartera(false);
         Desbloquear_Documento_Pedido();
         mostrar_documento_referencia(false);
         Desbloquear_Documento_FormasPagoDIAN();
@@ -5945,8 +5941,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             IdSeguridad: txt_hgi_Documento_idSeguridad,
             IntDocumento: txt_hgi_PuntoDeVenta_Documento,
             IntTransaccion: txt_hgi_PuntoDeVenta_Transaccion,
-            StrTercero: txt_hgi_Documento_Tercero,
-            StrDVendedor: txt_hgi_Documento_Vendedor,
+            StrTercero: txt_hgi_PuntoDeVenta_Tercero,
+            StrDVendedor: txt_hgi_PuntoDeVenta_Vendedor,
             IntTranAux: txt_hgi_Documento_transaccion_ref,
             IntDocRef: txt_hgi_DocRef,
             DatFecha: txt_hgi_Documento_fecha,
@@ -5963,10 +5959,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             DatFecha4: txt_hgi_Documento_fecha4,
             StrObservaciones: txt_hgi_documento_observaciones,
             StrReferencia1: txt_hgi_Documento_Referencia1,
-            IntBodega: txt_hgi_Documento_Bodega,
-            IntBodegaDes: txt_hgi_Documento_Bodega_D,
+            IntBodega: txt_hgi_PuntoDeVenta_Bodega,
+            IntBodegaDes: txt_hgi_PuntoDeVenta_Bodega_D,
             IntPedido: txt_hgi_Documento_Pedido,
-            IntCartera: ($("#txtDocumento_Cartera").dxCheckBox("instance").option().value) ? 1 : 0,
+            IntCartera: ($("#PuntoDeVenta_Cartera").dxCheckBox("instance").option().value) ? 1 : 0,
             StrSucursal: txt_hgi_Documento_Sucursal,
             StrCCosto: txt_hgi_Documento_Ccosto,
             StrSubCCosto: txt_hgi_Documento_SubCcosto,
@@ -6159,9 +6155,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         //General
         if (datos.codigo_tercero) {
-            Desbloquear_Documento_Tercero();
+            Desbloquear_PuntoDeVenta_Tercero();
         } else {
-            Bloquear_Documento_Tercero();
+            Bloquear_PuntoDeVenta_Tercero();
         }
 
         $("#txtDocumento_Observaciones").dxTextArea(
@@ -6208,14 +6204,14 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         // Validar si captura cartera está activa para que cargue marcada de forma predeterminada
         if (datos.encabezado_cartera_predeterminada) {
-            $("#txtDocumento_Cartera").dxCheckBox({ value: datos.encabezado_cartera_predeterminada });
+            $("#PuntoDeVenta_Cartera").dxCheckBox({ value: datos.encabezado_cartera_predeterminada });
         } else {
-            $("#txtDocumento_Cartera").dxCheckBox({ value: datos.IntCartera ? datos.IntCartera : false });
+            $("#PuntoDeVenta_Cartera").dxCheckBox({ value: datos.IntCartera ? datos.IntCartera : false });
         }
-        //mostrar_documento_cartera(!datos.encabezado_captura_cartera);
-        $("#txtDocumento_Cartera").dxCheckBox({ disabled: !datos.encabezado_captura_cartera });
+        //mostrar_puntoDeVenta_cartera(!datos.encabezado_captura_cartera);
+        $("#PuntoDeVenta_Cartera").dxCheckBox({ disabled: !datos.encabezado_captura_cartera });
 
-        $("#txtDocumento_Fecha").dxDateBox({
+        $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({
             min: datos.fecha_inicial_periodo,
             max: datos.fecha_final_periodo,
         }).dxValidator({
@@ -6334,24 +6330,24 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
 
         if (configuracion_transaccion_documento.encabezado_maneja_Vendedor) {
-            Desbloquear_Documento_Vendedor();
+            Desbloquear_PuntoDeVenta_Vendedor();
         } else {
-            Bloquear_Documento_Vendedor();
-            Set_Documento_Vendedor("0");
+            Bloquear_PuntoDeVenta_Vendedor();
+            Set_PuntoDeVenta_Vendedor("0");
         }
 
         if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
-            Desbloquear_Documento_Bodega();
+            Desbloquear_PuntoDeVenta_Bodega();
         } else {
-            Bloquear_Documento_Bodega();
-            Set_Documento_Bodega(datos.defecto_bodega);
+            Bloquear_PuntoDeVenta_Bodega();
+            Set_PuntoDeVenta_Bodega(datos.defecto_bodega);
         }
 
         if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
-            Desbloquear_Documento_Bodega_D();
+            Desbloquear_PuntoDeVenta_Bodega_D();
         } else {
-            Bloquear_Documento_Bodega_D();
-            Set_Documento_Bodega_D(datos.defecto_bodega_d);
+            Bloquear_PuntoDeVenta_Bodega_D();
+            Set_PuntoDeVenta_Bodega_D(datos.defecto_bodega_d);
         }
 
         if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
@@ -6379,6 +6375,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             // Habilita pestaña
             ocultar_tab_ubicacion = false;
         }
+
+        // Cambiar nombre label parámetro1
+        $("#PuntoDeVenta_Parametro1").dxLookup({ label: datos.StrDocParametro1 });
 
         if (datos.encabezado_referencia1_alfa == false) {
 
@@ -6413,23 +6412,23 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     function TeclaEnterDocumento(campo) {
         var intervalo_cambio = 100;
         switch (campo) {
-            //case "txt_filtro_Documento_Tercero":
+            //case "txt_filtro_PuntoDeVenta_Tercero":
 
             //	if (configuracion_transaccion_documento.encabezado_maneja_Vendedor) {
-            //		setTimeout(function () { $('#txt_filtro_Documento_Vendedor').focus(); }, intervalo_cambio);
+            //		setTimeout(function () { $('#txt_filtro_PuntoDeVenta_Vendedor').focus(); }, intervalo_cambio);
             //		break;
             //	}
 
             //	if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
-            //		setTimeout(function () { $('#txt_filtro_Documento_Bodega').focus(); }, intervalo_cambio);
+            //		setTimeout(function () { $('#txt_filtro_PuntoDeVenta_Bodega').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
-            //		setTimeout(function () { $('#txt_filtro_Documento_Bodega_D').focus(); }, intervalo_cambio);
+            //		setTimeout(function () { $('#txt_filtro_PuntoDeVenta_Bodega_D').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	if (configuracion_transaccion_documento.encabezado_captura_cartera) {
-            //		setTimeout(function () { $('#txtDocumento_Cartera').focus(); }, intervalo_cambio);
+            //		setTimeout(function () { $('#PuntoDeVenta_Cartera').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
@@ -6468,18 +6467,18 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //	}
 
             //	break;
-            //case "txt_filtro_Documento_Vendedor":
+            //case "txt_filtro_PuntoDeVenta_Vendedor":
 
             //	if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
-            //		setTimeout(function () { $('#txt_filtro_Documento_Bodega').focus(); }, intervalo_cambio);
+            //		setTimeout(function () { $('#txt_filtro_PuntoDeVenta_Bodega').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
-            //		setTimeout(function () { $('#txt_filtro_Documento_Bodega_D').focus(); }, intervalo_cambio);
+            //		setTimeout(function () { $('#txt_filtro_PuntoDeVenta_Bodega_D').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	if (configuracion_transaccion_documento.encabezado_captura_cartera) {
-            //		setTimeout(function () { $('#txtDocumento_Cartera').focus(); }, intervalo_cambio);
+            //		setTimeout(function () { $('#PuntoDeVenta_Cartera').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
@@ -6518,13 +6517,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //	}
 
             //	break;
-            //case "txt_filtro_Documento_Bodega":
+            //case "txt_filtro_PuntoDeVenta_Bodega":
             //	if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
-            //		setTimeout(function () { $('#txt_filtro_Documento_Bodega_D').focus(); }, intervalo_cambio);
+            //		setTimeout(function () { $('#txt_filtro_PuntoDeVenta_Bodega_D').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	if (configuracion_transaccion_documento.encabezado_captura_cartera) {
-            //		setTimeout(function () { $('#txtDocumento_Cartera').focus(); }, intervalo_cambio);
+            //		setTimeout(function () { $('#PuntoDeVenta_Cartera').focus(); }, intervalo_cambio);
             //		break;
             //	}
             //	if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
@@ -6563,7 +6562,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //	}
 
             //	break;
-            //case "txtDocumento_Cartera":
+            //case "PuntoDeVenta_Cartera":
             //	if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
             //		setTimeout(function () { $('#txt_filtro_Documento_Pedido').focus(); }, intervalo_cambio);
             //		break;
@@ -7077,9 +7076,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (Tecla_Enter_Transaccion) {
 
             // Enfocar campo Lista terceros
-            //$('#txt_filtro_Documento_Tercero').focus();                                                           // REMOVED
-            //$("#Documento_Tercero").dxLookup({ focus: true });                                                    // ADD
-            //var listaDocumentoTercero = $("#Documento_Tercero").dxLookup("instance");
+            //$('#txt_filtro_PuntoDeVenta_Tercero').focus();                                                           // REMOVED
+            //$("#PuntoDeVenta_Tercero").dxLookup({ focus: true });                                                    // ADD
+            //var listaDocumentoTercero = $("#PuntoDeVenta_Tercero").dxLookup("instance");
             //listaDocumentoTercero.focus();
             var indexTransacciones = $("#PuntoDeVenta_Transaccion").dxLookup("instance").option().tabIndex;
 
@@ -7111,7 +7110,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     $("#tabs_documento_General").addClass("active");
                     $("#tabs_documento_content_General").addClass("active");
                     $('#tabs_documento_General').click();
-                    $('#txt_filtro_Documento_Tercero').focus();
+                    $('#txt_filtro_PuntoDeVenta_Tercero').focus();
 
                     $("#lblPuntoDeVenta_UltimoDocumento").text(datos.ultimo_consecutivo);
                     //Se valida si manesa control de consecutivo
@@ -7149,20 +7148,20 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     ConfigurarIndexDocumento();
 
                     // Enfocar campo lista Terceros
-                    //$('#txt_filtro_Documento_Tercero').focus();
-                    //setTimeout(function () { $('#txt_filtro_Documento_Tercero').focus(); }, 1000);
+                    //$('#txt_filtro_PuntoDeVenta_Tercero').focus();
+                    //setTimeout(function () { $('#txt_filtro_PuntoDeVenta_Tercero').focus(); }, 1000);
                     var indexTransacciones = $("#PuntoDeVenta_Transaccion").dxLookup("instance").option().tabIndex;
 
                     envia_foco_al_siguiente_campo(indexTransacciones);
                     setTimeout(function () { envia_foco_al_siguiente_campo(indexTransacciones); }, 1000);
 
-                    //$("#Documento_Tercero").dxLookup({ focus: true });
-                    //var listaDocumentoTercero = $("#Documento_Tercero").dxLookup("instance");
+                    //$("#PuntoDeVenta_Tercero").dxLookup({ focus: true });
+                    //var listaDocumentoTercero = $("#PuntoDeVenta_Tercero").dxLookup("instance");
                     //listaDocumentoTercero.focus();
                 });
             }
 
-            //setTimeout(function () { $('#txt_filtro_Documento_Tercero').focus(); }, 1000);
+            //setTimeout(function () { $('#txt_filtro_PuntoDeVenta_Tercero').focus(); }, 1000);
             envia_foco_al_siguiente_campo(indexTransacciones);
         } else {
             //Se coloca nuevamente esta variable en true para que se pueda consultar la transacción
@@ -7174,29 +7173,29 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     function ConfigurarIndexDocumento() {
         var intervalo_cambio = 100;
         var index = 1000;
-        Actualiza_TabIndex_Documento_Transaccion(999);
-        Actualiza_TabIndex_Documento_Tercero(index);
+        Actualiza_TabIndex_PuntoDeVenta_Transaccion(999);
+        Actualiza_TabIndex_PuntoDeVenta_Tercero(index);
 
         index += 1;
 
         // Vendedor
         if (configuracion_transaccion_documento.encabezado_maneja_Vendedor) {
-            Actualiza_TabIndex_Documento_Vendedor(index);
+            Actualiza_TabIndex_PuntoDeVenta_Vendedor(index);
             index += 1;
         }
         // Bodega
         if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
-            Actualiza_TabIndex_Documento_Bodega(index);
+            Actualiza_TabIndex_PuntoDeVenta_Bodega(index);
             index += 1;
         }
         // BodegaD
         if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
-            Actualiza_TabIndex_Documento_Bodega_D(index);
+            Actualiza_TabIndex_PuntoDeVenta_Bodega_D(index);
             index += 1;
         }
         // Cartera
         if (configuracion_transaccion_documento.encabezado_captura_cartera) {
-            $("#txtDocumento_Cartera").dxCheckBox({ tabIndex: index });
+            $("#PuntoDeVenta_Cartera").dxCheckBox({ tabIndex: index });
             index += 1;
         }
         // Pedido
@@ -7222,7 +7221,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
         //fecha documento
         if (configuracion_transaccion_documento.fecha_doc) {
-            $("#txtDocumento_Fecha").dxDateBox({ tabIndex: index });
+            $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({ tabIndex: index });
             index += 1;
         }
         //fecha vence
@@ -7332,15 +7331,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 if (datoss.Datos.IntVendedorUsuario == "1") {
                     SrvUsuarios.ObtenerPorCodigo(datos_usuario[0].StrIdUsuario).then(function (datos) {
-                        txt_hgi_Documento_Vendedor = datos.Datos.StrVendedor;
-                        Set_Documento_Vendedor(datos.Datos.StrVendedor);
-                        Bloquear_Documento_Vendedor();
+                        txt_hgi_PuntoDeVenta_Vendedor = datos.Datos.StrVendedor;
+                        Set_PuntoDeVenta_Vendedor(datos.Datos.StrVendedor);
+                        Bloquear_PuntoDeVenta_Vendedor();
                         Documento();
                     });
                 } else if (data = "0" && txt_hgi_PuntoDeVenta_Documento == "" || txt_hgi_PuntoDeVenta_Documento == undefined || configuracion_transaccion_documento.encabezado_maneja_Vendedor == true) {
-                    SrvTerceros.ObtenerIdentificacion(txt_hgi_Documento_Tercero).then(function (datosv) {
-                        txt_hgi_Documento_Vendedor = datosv[0].StrVendedor;
-                        Set_Documento_Vendedor(datosv[0].StrVendedor);
+                    SrvTerceros.ObtenerIdentificacion(txt_hgi_PuntoDeVenta_Tercero).then(function (datosv) {
+                        txt_hgi_PuntoDeVenta_Vendedor = datosv[0].StrVendedor;
+                        Set_PuntoDeVenta_Vendedor(datosv[0].StrVendedor);
                         Documento();
 
                     });
@@ -7349,8 +7348,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 function Documento() {
                     if (!txt_hgi_PuntoDeVenta_Documento == "") {
                         SrvDocumentos.ObtenerPorDocumento(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (datos) {
-                            txt_hgi_Documento_Vendedor = datos.StrDVendedor;
-                            Set_Documento_Vendedor(datos.StrDVendedor);
+                            txt_hgi_PuntoDeVenta_Vendedor = datos.StrDVendedor;
+                            Set_PuntoDeVenta_Vendedor(datos.StrDVendedor);
                         });
                     }
                 }
@@ -7358,17 +7357,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             //if (data != "0" && txt_hgi_PuntoDeVenta_Documento == "" || txt_hgi_PuntoDeVenta_Documento == undefined) {
 
-            //	SrvTerceros.ObtenerIdentificacion(txt_hgi_Documento_Tercero).then(function (datosv) {
-            //		txt_hgi_Documento_Vendedor = datosv[0].StrVendedor;
-            //		Set_Documento_Vendedor(datosv[0].StrVendedor);
+            //	SrvTerceros.ObtenerIdentificacion(txt_hgi_PuntoDeVenta_Tercero).then(function (datosv) {
+            //		txt_hgi_PuntoDeVenta_Vendedor = datosv[0].StrVendedor;
+            //		Set_PuntoDeVenta_Vendedor(datosv[0].StrVendedor);
             //	});
             //}
 
-            TeclaEnterDocumento("txt_filtro_Documento_Tercero");
+            TeclaEnterDocumento("txt_filtro_PuntoDeVenta_Tercero");
 
             //if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
-            if ((txt_hgi_Documento_Bodega != "" && txt_hgi_Documento_Bodega != undefined) && (txt_hgi_Documento_Tercero != "" && txt_hgi_Documento_Tercero != undefined) && (txt_hgi_PuntoDeVenta_Transaccion != "" && txt_hgi_PuntoDeVenta_Transaccion != undefined)) {
-                SrvDocumentos.ConsultarQrySaldoPedidos(txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, configuracion_transaccion_documento.encabezado_pedido_transaccion).then(function (data) {
+            if ((txt_hgi_PuntoDeVenta_Bodega != "" && txt_hgi_PuntoDeVenta_Bodega != undefined) && (txt_hgi_PuntoDeVenta_Tercero != "" && txt_hgi_PuntoDeVenta_Tercero != undefined) && (txt_hgi_PuntoDeVenta_Transaccion != "" && txt_hgi_PuntoDeVenta_Transaccion != undefined)) {
+                SrvDocumentos.ConsultarQrySaldoPedidos(txt_hgi_PuntoDeVenta_Bodega, txt_hgi_PuntoDeVenta_Tercero, configuracion_transaccion_documento.encabezado_pedido_transaccion).then(function (data) {
                     Actualiza_Maestro_Documento_Pedido(data);
                 });
             }
@@ -7378,15 +7377,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     }
 
     $scope.TeclaEnterDocumentoVendedorCtrl = function (data) {
-        TeclaEnterDocumento("txt_filtro_Documento_Vendedor");
+        TeclaEnterDocumento("txt_filtro_PuntoDeVenta_Vendedor");
     }
 
     $scope.TeclaEnterDocumentoBodegaCtrl = function (data) {
-        TeclaEnterDocumento("txt_filtro_Documento_Bodega");
+        TeclaEnterDocumento("txt_filtro_PuntoDeVenta_Bodega");
 
         //if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
-        if ((txt_hgi_Documento_Bodega != "" && txt_hgi_Documento_Bodega != undefined) && (txt_hgi_Documento_Tercero != "" && txt_hgi_Documento_Tercero != undefined) && (txt_hgi_PuntoDeVenta_Transaccion != "" && txt_hgi_PuntoDeVenta_Transaccion != undefined)) {
-            SrvDocumentos.ConsultarQrySaldoPedidos(txt_hgi_Documento_Bodega, txt_hgi_Documento_Tercero, configuracion_transaccion_documento.encabezado_pedido_transaccion).then(function (data) {
+        if ((txt_hgi_PuntoDeVenta_Bodega != "" && txt_hgi_PuntoDeVenta_Bodega != undefined) && (txt_hgi_PuntoDeVenta_Tercero != "" && txt_hgi_PuntoDeVenta_Tercero != undefined) && (txt_hgi_PuntoDeVenta_Transaccion != "" && txt_hgi_PuntoDeVenta_Transaccion != undefined)) {
+            SrvDocumentos.ConsultarQrySaldoPedidos(txt_hgi_PuntoDeVenta_Bodega, txt_hgi_PuntoDeVenta_Tercero, configuracion_transaccion_documento.encabezado_pedido_transaccion).then(function (data) {
                 Actualiza_Maestro_Documento_Pedido(data);
             });
         }
@@ -7472,10 +7471,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         txt_hgi_Documento_idSeguridad = documento.IdSeguridad;
                         txt_hgi_PuntoDeVenta_Documento = documento.IntDocumento;
                         //Se debe Validar si se va a colocar dentro del tecla enter del tercero
-                        txt_hgi_Documento_Tercero = documento.StrTercero;
-                        txt_hgi_Documento_Vendedor = documento.StrDVendedor;
-                        txt_hgi_Documento_Bodega = documento.IntBodega;
-                        txt_hgi_Documento_Bodega_D = documento.IntBodegaDes;
+                        txt_hgi_PuntoDeVenta_Tercero = documento.StrTercero;
+                        txt_hgi_PuntoDeVenta_Vendedor = documento.StrDVendedor;
+                        txt_hgi_PuntoDeVenta_Bodega = documento.IntBodega;
+                        txt_hgi_PuntoDeVenta_Bodega_D = documento.IntBodegaDes;
 
                         $rootScope.PuntoDeVenta_ConsultarProductos();
 
@@ -7522,7 +7521,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     $("#tabs_documento_content_General").addClass("active");
                     $('#tabs_documento_General').click();
 
-                    //$('#txt_filtro_Documento_Tercero').focus();
+                    //$('#txt_filtro_PuntoDeVenta_Tercero').focus();
                     envia_foco_al_siguiente_campo(indexTransacciones);
 
                     $("#lblPuntoDeVenta_UltimoDocumento").text(datos.ultimo_consecutivo);
@@ -7547,7 +7546,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 });
             }
 
-            //setTimeout(function () { $('#txt_filtro_Documento_Tercero').focus(); }, 1000);
+            //setTimeout(function () { $('#txt_filtro_PuntoDeVenta_Tercero').focus(); }, 1000);
 
 
             envia_foco_al_siguiente_campo(indexTransacciones);
@@ -7600,7 +7599,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (configuracion_transaccion_documento.existencia || configuracion_transaccion_documento.det_valida_cantidad) {
             if (Producto != "") {
                 imagen_de_carga = false;
-                SrvProductos.ConsultarExistencia(Producto, txt_hgi_Documento_Bodega).then(function (data) {
+                SrvProductos.ConsultarExistencia(Producto, txt_hgi_PuntoDeVenta_Bodega).then(function (data) {
                     var existencia = (data == undefined) ? '' : data;
                     $("#lbldocumento_existencia").text("Existencia: " + existencia);
                     $rootScope.ActualizarCantidadMaxima(index, data);
@@ -7616,7 +7615,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (configuracion_transaccion_documento.det_capturar_costo || configuracion_transaccion_documento.det_mostrar_costo || configuracion_transaccion_documento.det_costo_precio_unitario) {
             if (Producto != "") {
                 imagen_de_carga = false;
-                SrvProductos.ConsultarCosto(Producto, txt_hgi_Documento_Bodega).then(function (costo) {
+                SrvProductos.ConsultarCosto(Producto, txt_hgi_PuntoDeVenta_Bodega).then(function (costo) {
                     try {
                         var cantidad_productos = $('#txtDocumento_Detalle_Cantidad_' + index).dxNumberBox("instance").option().value;
 
@@ -7642,9 +7641,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         try {
             if (configuracion_transaccion_documento.control_costo > 0 || valida_precio_minimo == true) {
-                var fecha_doc = $("#txtDocumento_Fecha").dxDateBox("instance").option().value;
+                var fecha_doc = $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox("instance").option().value;
                 imagen_de_carga = false;
-                SrvDocumentos.ValidaVlrUnitario(txt_hgi_PuntoDeVenta_Transaccion, options.data.StrProducto, '0', txt_hgi_Documento_Tercero, fecha_doc, n.value).then(function (data) {
+                SrvDocumentos.ValidaVlrUnitario(txt_hgi_PuntoDeVenta_Transaccion, options.data.StrProducto, '0', txt_hgi_PuntoDeVenta_Tercero, fecha_doc, n.value).then(function (data) {
                     if (data.Resultado > 0) {
 
                         var index = options.rowIndex + 1;
@@ -7689,8 +7688,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             if (Producto != "") {
 
                 //transaccion, producto, bodega, tercero, fecha, valor_unitario
-                var fecha_doc = $("#txtDocumento_Fecha").dxDateBox("instance").option().value;
-                SrvDocumentos.ValidaVlrUnitario(txt_hgi_PuntoDeVenta_Transaccion, Producto, '0', txt_hgi_Documento_Tercero, fecha_doc, Precio).then(function (data) {
+                var fecha_doc = $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox("instance").option().value;
+                SrvDocumentos.ValidaVlrUnitario(txt_hgi_PuntoDeVenta_Transaccion, Producto, '0', txt_hgi_PuntoDeVenta_Tercero, fecha_doc, Precio).then(function (data) {
                     //$("#lbldocumento_existencia").text("Existencia: " + data);
                     //$rootScope.ActualizarPrecioMinimo(index);					
                     return false;
@@ -8608,7 +8607,7 @@ var foco_campo_actual_ = 1;
 app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4ProductosController($scope, $rootScope, $location, SrvUnidades, SrvProductos, SrvConceptosNotasDIAN) {
 
     $rootScope.PuntoDeVenta_ConsultarProductos = function () {
-        SrvProductos.ObtenerPorLista(txt_hgi_Documento_Tercero, txt_hgi_Documento_Bodega, txt_hgi_PuntoDeVenta_Transaccion).then(function (data) {
+        SrvProductos.ObtenerPorLista(txt_hgi_PuntoDeVenta_Tercero, txt_hgi_PuntoDeVenta_Bodega, txt_hgi_PuntoDeVenta_Transaccion).then(function (data) {
             Datos_F4_Producto = data;
 
             $("#gridF4Productos").dxDataGrid({
@@ -8803,21 +8802,21 @@ function TeclaEnterDocumentoTransaccionesCarga() {
 
 ////Tecla Enter Tercero
 //function TeclaEnterDocumentoTerceros() {
-//	angular.element('#PuntoDeVentaController').scope().TeclaEnterDocumentoTercerosCtrl(txt_hgi_Documento_Tercero);
+//	angular.element('#PuntoDeVentaController').scope().TeclaEnterDocumentoTercerosCtrl(txt_hgi_PuntoDeVenta_Tercero);
 //}
 
 //Tecla Enter Bodega
 function TeclaEnterDocumentoVendedor() {
-    angular.element('#PuntoDeVentaController').scope().TeclaEnterDocumentoVendedorCtrl(txt_hgi_Documento_Vendedor);
+    angular.element('#PuntoDeVentaController').scope().TeclaEnterDocumentoVendedorCtrl(txt_hgi_PuntoDeVenta_Vendedor);
 }
 
 //Tecla Enter Bodega
 function TeclaEnterDocumentoBodega() {
-    angular.element('#PuntoDeVentaController').scope().TeclaEnterDocumentoBodegaCtrl(txt_hgi_Documento_Bodega);
+    angular.element('#PuntoDeVentaController').scope().TeclaEnterDocumentoBodegaCtrl(txt_hgi_PuntoDeVenta_Bodega);
 }
 //Tecla Enter Bodega_D
 function TeclaEnterDocumentoBodega_D() {
-    angular.element('#PuntoDeVentaController').scope().TeclaEnterDocumentoBodega_DCtrl(txt_hgi_Documento_Bodega_D);
+    angular.element('#PuntoDeVentaController').scope().TeclaEnterDocumentoBodega_DCtrl(txt_hgi_PuntoDeVenta_Bodega_D);
 }
 //Tecla Enter Transacciones
 function TeclaEnterDocumentoPedido() {
@@ -9054,71 +9053,71 @@ var datos_totales_manuales = [
 ];
 
 /**
- * Funciones para configurar listas en la vista Documentos
+ * Funciones para configurar listas en la vista Punto de Venta
  */
 // GENERAL
 // Lista Transacciones
 function Set_PuntoDeVenta_Transaccion(IntTransaccion) {
     $('#PuntoDeVenta_Transaccion').dxLookup({ value: IntTransaccion });
 }
-function Actualiza_TabIndex_Documento_Transaccion(index) {
+function Actualiza_TabIndex_PuntoDeVenta_Transaccion(index) {
     $("#PuntoDeVenta_Transaccion").dxLookup({ tabIndex: index });
 }
 
 // Lista Terceros
-function Desbloquear_Documento_Tercero() {
-    $('#Documento_Tercero').dxLookup({ disabled: false, visible: true });
+function Desbloquear_PuntoDeVenta_Tercero() {
+    $('#PuntoDeVenta_Tercero').dxLookup({ disabled: false, visible: true });
 }
-function Bloquear_Documento_Tercero() {
-    $('#Documento_Tercero').dxLookup({ disabled: true, visible: false });
+function Bloquear_PuntoDeVenta_Tercero() {
+    $('#PuntoDeVenta_Tercero').dxLookup({ disabled: true, visible: false });
 }
-function Actualiza_TabIndex_Documento_Tercero(index) {
-    $("#Documento_Tercero").dxLookup({ tabIndex: index });
+function Actualiza_TabIndex_PuntoDeVenta_Tercero(index) {
+    $("#PuntoDeVenta_Tercero").dxLookup({ tabIndex: index });
 }
-function Set_Documento_Tercero(Tercero) {
-    $('#Documento_Tercero').dxLookup({ value: Tercero });
+function Set_PuntoDeVenta_Tercero(Tercero) {
+    $('#PuntoDeVenta_Tercero').dxLookup({ value: Tercero });
 }
 
 // Lista Vendedores
-function Desbloquear_Documento_Vendedor() {
-    $("#Documento_Vendedor").dxLookup({ disabled: false, visible: true });
+function Desbloquear_PuntoDeVenta_Vendedor() {
+    $("#PuntoDeVenta_Vendedor").dxLookup({ disabled: false, visible: true });
 }
-function Bloquear_Documento_Vendedor() {
-    $("#Documento_Vendedor").dxLookup({ disabled: true, visible: false });
+function Bloquear_PuntoDeVenta_Vendedor() {
+    $("#PuntoDeVenta_Vendedor").dxLookup({ disabled: true, visible: false });
 }
-function Actualiza_TabIndex_Documento_Vendedor(index) {
-    $("#Documento_Vendedor").dxLookup({ tabIndex: index });
+function Actualiza_TabIndex_PuntoDeVenta_Vendedor(index) {
+    $("#PuntoDeVenta_Vendedor").dxLookup({ tabIndex: index });
 }
-function Set_Documento_Vendedor(Vendedor) {
-    $("#Documento_Vendedor").dxLookup({ value: Vendedor });
+function Set_PuntoDeVenta_Vendedor(Vendedor) {
+    $("#PuntoDeVenta_Vendedor").dxLookup({ value: Vendedor });
 }
 
 // Lista Bodegas
-function Desbloquear_Documento_Bodega() {
-    $("#Documento_Bodega").dxLookup({ disabled: false, visible: true });
+function Desbloquear_PuntoDeVenta_Bodega() {
+    $("#PuntoDeVenta_Bodega").dxLookup({ disabled: false, visible: true });
 }
-function Bloquear_Documento_Bodega() {
-    $("#Documento_Bodega").dxLookup({ disabled: true, visible: false });
+function Bloquear_PuntoDeVenta_Bodega() {
+    $("#PuntoDeVenta_Bodega").dxLookup({ disabled: true, visible: false });
 }
-function Actualiza_TabIndex_Documento_Bodega(index) {
-    $("#Documento_Bodega").dxLookup({ tabIndex: index });
+function Actualiza_TabIndex_PuntoDeVenta_Bodega(index) {
+    $("#PuntoDeVenta_Bodega").dxLookup({ tabIndex: index });
 }
-function Set_Documento_Bodega(Bodega) {
-    $("#Documento_Bodega").dxLookup({ value: Bodega });
+function Set_PuntoDeVenta_Bodega(Bodega) {
+    $("#PuntoDeVenta_Bodega").dxLookup({ value: Bodega });
 }
 
 // Lista BodegasD
-function Desbloquear_Documento_Bodega_D() {
-    $("#Documento_Bodega_D").dxLookup({ disabled: false, visible: true });
+function Desbloquear_PuntoDeVenta_Bodega_D() {
+    $("#PuntoDeVenta_Bodega_D").dxLookup({ disabled: false, visible: true });
 }
-function Bloquear_Documento_Bodega_D() {
-    $("#Documento_Bodega_D").dxLookup({ disabled: true, visible: false });
+function Bloquear_PuntoDeVenta_Bodega_D() {
+    $("#PuntoDeVenta_Bodega_D").dxLookup({ disabled: true, visible: false });
 }
-function Actualiza_TabIndex_Documento_Bodega_D(index) {
-    $("#Documento_Bodega_D").dxLookup({ tabIndex: index });
+function Actualiza_TabIndex_PuntoDeVenta_Bodega_D(index) {
+    $("#PuntoDeVenta_Bodega_D").dxLookup({ tabIndex: index });
 }
-function Set_Documento_Bodega_D(BodegaD) {
-    $("#Documento_Bodega_D").dxLookup({ value: BodegaD });
+function Set_PuntoDeVenta_Bodega_D(BodegaD) {
+    $("#PuntoDeVenta_Bodega_D").dxLookup({ value: BodegaD });
 }
 
 // Documento de referencia
@@ -9166,7 +9165,7 @@ function Set_Documento_CboDocumentoClase(clase) {
 
 // Fecha
 function mostrar_documento_fecha(habilitar_fecha_doc) {
-    $("#txtDocumento_Fecha").dxDateBox({ disabled: habilitar_fecha_doc, visible: !habilitar_fecha_doc, });
+    $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({ disabled: habilitar_fecha_doc, visible: !habilitar_fecha_doc, });
 }
 
 // Lista Formas de pago
@@ -9189,9 +9188,9 @@ function mostrar_documento_plazo(mostrar_plazo) {
 }
 
 // Cartera
-function mostrar_documento_cartera(deshabilitar) {
-    //$("#txtDocumento_Cartera").dxCheckBox({ disabled: mostrar_cartera, visible: !mostrar_cartera });
-    $("#txtDocumento_Cartera").dxCheckBox({ disabled: deshabilitar, tabIndex: -1 });
+function mostrar_puntoDeVenta_cartera(deshabilitar) {
+    //$("#PuntoDeVenta_Cartera").dxCheckBox({ disabled: mostrar_cartera, visible: !mostrar_cartera });
+    $("#PuntoDeVenta_Cartera").dxCheckBox({ disabled: deshabilitar, tabIndex: -1 });
 }
 
 // UBICACIÓN

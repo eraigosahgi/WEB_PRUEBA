@@ -36,7 +36,7 @@
     #formAnexosId .dx-datagrid-edit-form-item .dx-item label[for$="StrNombreArchivo"],
     #formAnexosId .dx-datagrid-edit-form-item #StrNombreArchivo,
     #formAnexosId .dx-datagrid-edit-form-item .dx-item label[for$="StrTipoArchivo"],
-    #formAnexosId .dx-datagrid-edit-form-item #StrTipoArchivo{
+    #formAnexosId .dx-datagrid-edit-form-item #StrTipoArchivo {
         display: none;
     }
     #formAnexosId .dx-datagrid-edit-form-item .dx-fileuploader-wrapper {
@@ -50,14 +50,15 @@
     }
 
     /* Encabezado documento */
-    form#frmDocumento .encabezado .menu .tab-pane .col-md-12{
+    form#frmDocumento .encabezado .menu .tab-pane .col-md-12 {
         display: flex;
         flex-wrap: wrap;
         align-content: space-between;
     }
-    #Documento_Tercero, #Documento_Bodega, #PuntoDeVenta_Parametro1, #Documento_Pedido, #txtDocumento_Fecha, #Documento_Vendedor,
-    #Documento_Bodega_D, #txtDocumento_Referencia, #txtDocumento_Fecha_Vence, #Documento_CboDocumentoClase,
-    #Documento_FormasPagoDIAN, #txtDocumento_Plazo, #txtDocumento_Cartera, #Documento_transaccion_ref, #txtDocumento_Descuento,
+
+    #PuntoDeVenta_Tercero, #PuntoDeVenta_Bodega, #PuntoDeVenta_Parametro1, #Documento_Pedido, #PuntoDeVenta_txtDocumento_Fecha, #PuntoDeVenta_Vendedor,
+    #PuntoDeVenta_Bodega_D, #txtDocumento_Referencia, #txtDocumento_Fecha_Vence, #Documento_CboDocumentoClase,
+    #Documento_FormasPagoDIAN, #txtDocumento_Plazo, #PuntoDeVenta_Cartera, #Documento_transaccion_ref, #txtDocumento_Descuento,
     #Documento_Sucursal, #Documento_Ccosto, #Documento_NotasDIAN, #Documento_SubCcosto, #txtDocumento_Referencia1, #Documento_Moneda,
     #Documento_Cpto_Doc_Adicional, #txtDocumento_Fecha1, #txtDocumento_Fecha2, #txtDocumento_Fecha3, #txtDocumento_Fecha4 {
         width: 33%;
@@ -65,6 +66,7 @@
         min-width: 236px;
         max-width: 300px;
     }
+
     form#frmDocumento .encabezado .dx-editor-outlined.dx-texteditor-with-label.dx-invalid .dx-texteditor-label .dx-label span,
     form#frmDocumento .encabezado .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span,
     form#frmDocumento .encabezado .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span {
@@ -77,7 +79,7 @@
     td.centrarTextoVerticalmente {
         vertical-align: middle !important;
     }
-    #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding{
+    #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding {
         padding: 0;
     }
     #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
@@ -91,7 +93,7 @@
     #PuntoDeVenta_GridProductos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
     #PuntoDeVenta_GridProductos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input {
         color: #fff;
-    }    
+    }
 </style>
 
 <div class="card" ng-app="app" ng-controller="PuntoDeVentaController" id="PuntoDeVentaController">
@@ -127,11 +129,11 @@
                         <div class="dx-field-value">
                             <input id="txtPuntoDeVenta_Documento" type="number" class="form-control" style="font-weight: bold; font-size: 14Px;" />
                         </div>
-                    </div>                    
+                    </div>
                 </div>
 
                 <div class="col-md-2">
-                    <div id="txtDocumento_Fecha" style="width: 100%;max-width: 100%;min-width: 100%;"></div>
+                    <div id="PuntoDeVenta_txtDocumento_Fecha" style="width: 100%;max-width: 100%;min-width: 100%;"></div>
                 </div>
             </div>
             <!--/ Panel de selección de transacción -->
@@ -173,7 +175,6 @@
                 </div>
             </div>
             <!--/ Botones superior de gestión -->
-
             <!-- Enzabezado documento -->
             <div class="row encabezado">
                 <div class="col-md-12">
@@ -191,18 +192,18 @@
                             <div class="tab-pane p-0 active" id="tabs_documento_content_General">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <div id="Documento_Tercero"></div>
+                                        <div id="PuntoDeVenta_Tercero"></div>
 
-                                        <div id="Documento_Vendedor"></div>
-                                        
-                                        <div id="Documento_Bodega"></div>
+                                        <div id="PuntoDeVenta_Vendedor"></div>
+
+                                        <div id="PuntoDeVenta_Bodega"></div>
 
                                         <div id="PuntoDeVenta_Parametro1"></div>
 
-                                        <!--<div id="Documento_Bodega_D"></div>-->
+                                        <!--<div id="PuntoDeVenta_Bodega_D"></div>-->
 
-                                        <div id="txtDocumento_Cartera"></div>
-                                        
+                                        <div id="PuntoDeVenta_Cartera"></div>
+
                                         <!--<div id="Documento_Pedido"></div>
 
                                         <div id="Documento_transaccion_ref"></div>
@@ -222,7 +223,7 @@
                                         <!--<div class="dx-field" style="margin: 4px 9px !important;">
                                             <div class="dx-field-label">Cartera</div>
                                             <div class="dx-field-value">
-                                                <div id="txtDocumento_Cartera"></div>
+                                                <div id="PuntoDeVenta_Cartera"></div>
                                             </div>
                                         </div>-->
                                     </div>
@@ -257,7 +258,6 @@
                                     </div>
                                 </div>
                             </div>-->
-
                             <!-- Pestaña Anexos -->
                             <div class="tab-pane p-0" id="tabs_documento_content_Anexos">
                                 <div class="dx-viewport demo-container">
@@ -275,9 +275,9 @@
 
             <!-- Grid documentos -->
             <div class="row">
-                <div class="col-md-12">                    
+                <div class="col-md-12">
                     <div id="panel_Documento_Detalle"></div>
-                    <div id="PuntoDeVenta_GridProductos"></div>               
+                    <div id="PuntoDeVenta_GridProductos"></div>
                 </div>
             </div>
             <!--/ Grid documentos -->
@@ -291,10 +291,9 @@
                 </div>
             </div>
             <!--/ Lista de precio -->
-
             <!-- Panel de Totales -->
             <div class="row">
-                <div class="col-md-12">                    
+                <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-5">
                             <div class="dx-field">
@@ -324,21 +323,21 @@
                                     <div id="txtDocumento_Totales_Manuales"></div>
                                 </div>
                             </div>-->
-                            
+
                             <div class="dx-field">
                                 <div class="dx-field-label">RETE Fuente</div>
                                 <div class="dx-field-value">
                                     <div id="txtDocumento_RteFte"></div>
                                 </div>
                             </div>
-                            
+
                             <div class="dx-field">
                                 <div class="dx-field-label">RETE IVA</div>
                                 <div class="dx-field-value">
                                     <div id="txtDocumento_RetIva"></div>
                                 </div>
                             </div>
-                            
+
                             <div class="dx-field">
                                 <div class="dx-field-label">Auto RETE Fuente</div>
                                 <div class="dx-field-value">
@@ -352,7 +351,6 @@
                                     <div id="txtDocumento_RetIca"></div>
                                 </div>
                             </div>-->
-
                             <!--<div class="dx-field">
                                 <div class="dx-field-label">Neto</div>
                                 <div class="dx-field-value">
@@ -368,7 +366,7 @@
                             </div>
                         </div>
 
-                        <div class="col-md-4">                            
+                        <div class="col-md-4">
                             <div class="dx-field">
                                 <div class="dx-field-label">Descuento</div>
                                 <div class="dx-field-value">
@@ -404,7 +402,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>                    
+                    </div>
                 </div>
             </div>
             <!--/ Panel de Totales -->

@@ -1154,7 +1154,7 @@ namespace HGIWebApi.ApiControllers
 				Ctrl_ParametrosAnyo ctrl_prm_anyo = new Ctrl_ParametrosAnyo(auth);
 				TblAnos datos_anyo = ctrl_prm_anyo.Consultar(auth.App_Parametros.UsuarioAnyo);
 
-				if (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.Factura.GetHashCode() && dias_siniva == true)
+                if (transaccion.IntTipoDocumentoElectronico != TipoDocumentoElectronico.Factura.GetHashCode() && dias_siniva == true)
 				{
 					dias_siniva = false;
 				}
@@ -1203,8 +1203,15 @@ namespace HGIWebApi.ApiControllers
                     plazo_doc = true,
                     //Permite ingresar un porcentaje del descuento en el encabezado que afecta cada linea del detalle - por defecto es 0
                     descuento = (transaccion.IntDescuento == 1) ? true : false,
+
+                    /**
+                     * Datos empresa
+                     */
                     // Parámetro 1
                     parametro1 = (transaccion.IntParametro1 == 1) ? true : false,
+                    // Label Parámetro
+                    StrDocParametro1 = datos_empresa.StrDocParametro1,
+
                     //Maneja Moneda en el documento
                     maneja_moneda = (transaccion.IntManMoneda == 1) ? true : false,
 					//Permite ingresar en el encabezado el tipo de documento referencia que esta generando, no afecta la funcionalidad del documento - es para FE
