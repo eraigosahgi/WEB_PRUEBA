@@ -244,15 +244,16 @@
                                 </div>
 
                                 <!-- Panel 3 -->
-                                <div ng-class="(Edicion>1)?'col-md-2':'col-md-6'">
-                                    <div class="dx-field">
-                                        <div class="dx-field-label">Desc. 1</div>
-                                        <div class="dx-field-value">
-                                            <div id="txtMaestroProductos_Descuento1"></div>
-                                        </div>
-                                    </div>
+                                <div ng-class="(Edicion>=1)?'col-md-2':'col-md-6'">
 
-                                    <div ng-show="Edicion>1">
+
+                                    <div ng-show="Edicion>=1">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Desc. 1</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtMaestroProductos_Descuento1"></div>
+                                            </div>
+                                        </div>
                                         <div class="dx-field">
                                             <div class="dx-field-label">Desc. 2</div>
                                             <div class="dx-field-value">

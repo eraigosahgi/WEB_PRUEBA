@@ -403,7 +403,7 @@ app.controller('GestionProductosController', function GestionProductosController
                 $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ tabIndex: 23101157 });
                 $("#txtMaestroProductos_ImpConsumo").dxNumberBox({ tabIndex: 23101158 });
                 Actualiza_TabIndex_AIU(23101159);
-                $("#txtMaestroProductos_Descuento1").dxNumberBox({ tabIndex: 23101160 });
+                $("#txtMaestroProductos_Descuento1").dxNumberBox({ tabIndex: 23101160 }).dxValidator({ validationRules: [] });
                 $("#txtMaestroProductos_Vigentes").dxCheckBox({ tabIndex: 23101161 });
                 $("#BtnGuardarProducto").dxButton({ tabIndex: 23101162 });
 
@@ -1191,7 +1191,13 @@ app.controller('GestionProductosController', function GestionProductosController
                 //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
                 DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
-                $rootScope.editarProducto(data.Datos);
+
+                if ($rootScope.Edicion >= 1) {
+                    $rootScope.editarProducto(data.Datos);
+                } else {
+                    ProductosIrAConsulta();
+                }
+                
 
             }, function (response) {
                 $('#txtStrIdProducto').focus();
@@ -1278,7 +1284,7 @@ app.controller('GestionProductosController', function GestionProductosController
         $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ value: data.IntPrecio1 });
         $("#txtMaestroProductos_ImpConsumo").dxNumberBox({ value: data.IntImpConsumo });
         Set_AIU(String(data.IntAIU));
-        $("#txtMaestroProductos_Descuento1").dxNumberBox({ value: data.IntPorDesc1 });
+
         Proceso = "Editar";
         //Deshabilitamos el control de cogido
         //Si la Ediciòn es mayor a 1, entonces se toman en cuenta los siguientes campos
@@ -1305,6 +1311,7 @@ app.controller('GestionProductosController', function GestionProductosController
             $("#txtMaestroProductos_PrecioVenta8").dxNumberBox({ value: data.IntPrecio8 });
             $("#txtMaestroProductos_PrecioCompra").dxNumberBox({ value: data.IntPrecioCompra });
             $("#txtMaestroProductos_Captura").dxSelectBox({ value: data.IntCapturaCantidad });
+            $("#txtMaestroProductos_Descuento1").dxNumberBox({ value: data.IntPorDesc1 });
             $("#txtMaestroProductos_Descuento2").dxNumberBox({ value: data.IntPorDesc2 });
             $("#txtMaestroProductos_Descuento3").dxNumberBox({ value: data.IntPorDesc3 });
             $("#txtMaestroProductos_Descuento4").dxNumberBox({ value: data.IntPorDesc4 });
