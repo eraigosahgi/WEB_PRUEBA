@@ -32,68 +32,78 @@
                     <div class="container_left col-md-12">
                         <!--<div class="dx-fieldset">-->
 
-                            <div class='dx-field'>
-                                <div class='dx-field-label'>Caja</div>
-                                <div class='dx-field-value'>
-                                    <div id='txtMovimientosCaja_StrIdCaja'></div>
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Caja</div>
+                            <div class='dx-field-value'>
+                                <div id='txtMovimientosCaja_StrIdCaja'></div>
+                            </div>
+                        </div>
+
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Usuario</div>
+                            <div class='dx-field-value'>
+                                <div id='txtMovimientosCaja_Usuario'></div>
+                            </div>
+                        </div>
+
+                        <div class="row" style="margin-top: 15px;">
+                            <div class="col-md-6">
+                                <div class='campo_encabezado dx-field' style="display: none;">
+                                    <div class='dx-field-label'>Fecha de apertura</div>
+                                    <div class='dx-field-value'>
+                                        <div id='txtMovimientosCaja_DatFechaA'></div>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class='dx-field'>
-                                <div class='dx-field-label'>Usuario</div>
-                                <div class='dx-field-value'>
-                                    <div id='txtMovimientosCaja_Usuario'></div>
+                            <div class="col-md-6">
+                                <div class='campo_encabezado dx-field' style="display: none;">
+                                    <div class='dx-field-label'>Fecha de cierre</div>
+                                    <div class='dx-field-value'>
+                                        <div id='txtMovimientosCaja_DatFechaC'></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class='campo_encabezado dx-field' style="display: none;">
+                                    <div class='dx-field-label'>Usuario de apertura</div>
+                                    <div class='dx-field-value'>
+                                        <div id='txtMovimientosCaja_StrIdUsuarioA'></div>
+                                    </div>
                                 </div>
                             </div>
 
+                            <div class="col-md-6">
+                                <div class='campo_encabezado dx-field' style="display: none;">
+                                    <div class='dx-field-label'>Usuario de cierre</div>
+                                    <div class='dx-field-value'>
+                                        <div id='txtMovimientosCaja_StrIdUsuarioC'></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="validacion_MovimientosCaja"></div>
+
+                        <!--<div class="dx-field">
+                            <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                                <div id="BtnCancelarMovimientosCaja"></div>
+                                <div id="BtnGuardarMovimientosCaja"></div>
+                            </div>
+                        </div>-->
+                        <div class="dx-field" style="text-align: center; position: relative; height: 143px;">
                             <div class="row">
-                                <div class="col-md-6">
-                                    <div class='campo_encabezado dx-field' style="display: none;">
-                                        <div class='dx-field-label'>Fecha de apertura</div>
-                                        <div class='dx-field-value'>
-                                            <div id='txtMovimientosCaja_DatFechaA'></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <div class='campo_encabezado dx-field' style="display: none;">
-                                        <div class='dx-field-label'>Fecha de cierre</div>
-                                        <div class='dx-field-value'>
-                                            <div id='txtMovimientosCaja_DatFechaC'></div>
-                                        </div>
-                                    </div>
+                                <div class="col-md-12" style="margin-top: 10px; text-align: center; position: absolute; bottom: 0px;">
+                                    <div id="BtnEstadoCaja"></div>
+                                    <div id="BtnRecaudos"></div>
+                                    <div id="BtnRetiroParcial"></div>
+                                    <div id="BtnCerrarCaja"></div>
                                 </div>
                             </div>
-                            
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class='campo_encabezado dx-field' style="display: none;">
-                                        <div class='dx-field-label'>Usuario de apertura</div>
-                                        <div class='dx-field-value'>
-                                            <div id='txtMovimientosCaja_StrIdUsuarioA'></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <div class='campo_encabezado dx-field' style="display: none;">
-                                        <div class='dx-field-label'>Usuario de cierre</div>
-                                        <div class='dx-field-value'>
-                                            <div id='txtMovimientosCaja_StrIdUsuarioC'></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div id="validacion_MovimientosCaja"></div>
-
-                            <div class="dx-field">
-                                <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-                                    <div id="BtnCancelarMovimientosCaja"></div>
-                                    <div id="BtnGuardarMovimientosCaja"></div>
-                                </div>
-                            </div>
+                        </div>
                         <!--</div>-->
                     </div>
 

@@ -58,7 +58,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
     // Caja
     var listaLookupMovimientosDeCaja_Caja = CargarListaLookup("/api/Cajas/ConsultarNew?valida_permiso=false", "txtMovimientosCaja_StrIdCaja", "Cajas", "StrIdCaja", "StrDescripcion", codpermiso_MovimientosCaja);
-    var listaLookupMovimientosDeCaja_Caja = $("#txtMovimientosCaja_StrIdCaja").dxLookup({        
+    var listaLookupMovimientosDeCaja_Caja = $("#txtMovimientosCaja_StrIdCaja").dxLookup({
         tabIndex: codpermiso_MovimientosCaja + '1',
         accessKey: 'MovimientosCaja_StrIdCaja',
         dropDownOptions: {
@@ -97,7 +97,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
                 // Enfocar Caja
                 envia_foco_al_siguiente_campo(index - 1);
-            } else {                
+            } else {
                 /**
                  * Consultar los Movimientos de la Caja
                  */
@@ -312,7 +312,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         ]
     });
 
-    
+
 
     // Usuario
     var listaLookupMovimientosDeCaja_Usuario = CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", "txtMovimientosCaja_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", -1);
@@ -334,7 +334,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             // Validar campo vacío
             if (Datos_MovimientosCaja_StrIdUsuario == '' || Datos_MovimientosCaja_StrIdUsuario == null) {
                 // Enfocar Usuario
-                envia_foco_al_siguiente_campo(index - 1 );
+                envia_foco_al_siguiente_campo(index - 1);
             } else {
                 // Enfocar siguiente campo			
                 envia_foco_al_siguiente_campo(index);
@@ -354,7 +354,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             precision: ptro_gen_valor_decimales
         },
         inputAttr: {
-            style: "padding: 0; text-align:right;",
+            style: "padding: 0; text-align:right; font-size: 16px;",
         },
     });
 
@@ -367,7 +367,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             precision: ptro_gen_valor_decimales
         },
         inputAttr: {
-            style: "padding: 0; text-align:right;",
+            style: "padding: 0; text-align:right; font-size: 16px;",
             class: 'text-green',
         },
     });
@@ -381,7 +381,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             precision: ptro_gen_valor_decimales
         },
         inputAttr: {
-            style: "padding: 0; text-align:right;",
+            style: "padding: 0; text-align:right; font-size: 16px;",
             class: 'text-green',
         },
     });
@@ -395,7 +395,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             precision: ptro_gen_valor_decimales
         },
         inputAttr: {
-            style: "padding: 0; text-align:right;",
+            style: "padding: 0; text-align:right; font-size: 16px;",
             class: 'text-danger',
         },
     });
@@ -409,7 +409,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             precision: ptro_gen_valor_decimales
         },
         inputAttr: {
-            style: "padding: 0; text-align:right;",
+            style: "padding: 0; text-align:right; font-size: 16px;",
             class: 'text-danger',
         },
     });
@@ -426,6 +426,52 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             style: "padding: 0; font-size: 1.15rem; font-weight: 700; text-align: right;",
         },
     });
+
+
+    // Botón Estado caja
+    $("#BtnEstadoCaja").dxButton({
+        icon: "print",
+        text: "Estado caja",
+        type: "default",
+        visible: true,
+        onClick: function (e) { }
+    });
+
+    // Botón Recaudos
+    $("#BtnRecaudos").dxButton({
+        icon: "print",
+        text: "Recaudos",
+        type: "success",
+        visible: true,
+        onClick: function (e) { }
+    });
+
+    // Botón Retiro parcial
+    $("#BtnRetiroParcial").dxButton({
+        icon: "print",
+        text: "Retiro parcial",
+        visible: true,
+        onClick: function (e) { }
+    });
+
+    //Botón Cerrar caja
+    $("#BtnCerrarCaja").dxButton({
+        icon: "save",
+        text: "Cerrar caja",
+        type: "danger",
+        //validationGroup: ValidarPuntoDeVenta,
+        onClick: function (e) {
+            //var result = e.validationGroup.validate();
+            //if (result.isValid) {
+            //    GuardarEncabezado();
+            //    //Se debe Validar si se va a colocar dentro del tecla enter del tercero
+            //    $rootScope.PuntoDeVenta_ConsultarProductos();
+            //} else {
+            //    abrirModal("modal_Documento_validacion");
+            //}
+        },
+    });
+
 
     // Consultar el estado de la caja por ID
     function Maestro_MovimientosCaja_ObtenerEstadoCaja(idCaja) {
@@ -452,7 +498,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 IntSaldo: 0,
             };
         }
-        
+
         /**
          * Actualizar estado caja
          */
@@ -565,18 +611,18 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             //                }
             //            }
             //        },
-			//	    {
-			//	        location: "after",
-			//	        widget: "dxButton",
-			//	        visible: Agregar,
-			//	        options: {
-			//	            icon: "add", elementAttr: { title: "Nuevo" },
-			//	            onClick: function () {
-			//	                MovimientosCajaIrAGestion();
-			//	                $rootScope.nuevaMovimientosCaja();
-			//	            }
-			//	        }
-			//	    }
+            //	    {
+            //	        location: "after",
+            //	        widget: "dxButton",
+            //	        visible: Agregar,
+            //	        options: {
+            //	            icon: "add", elementAttr: { title: "Nuevo" },
+            //	            onClick: function () {
+            //	                MovimientosCajaIrAGestion();
+            //	                $rootScope.nuevaMovimientosCaja();
+            //	            }
+            //	        }
+            //	    }
             //    )
             //},
             //onFocusedRowChanged: function (e) {
@@ -753,7 +799,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
     // Función para limpiar el formulario de MovimientosCaja
     limpiarMovimientosCaja = function () {
-        
+
         /**
          * Campos
          */
