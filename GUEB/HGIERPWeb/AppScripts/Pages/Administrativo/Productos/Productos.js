@@ -93,7 +93,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
                 showColumnLines: true,
                 showBorders: true,
                 focusedRowEnabled: true,
-                key: ["IdSeguridad"],
+                key: "IdSeguridad",
                 filterRow: {
                     visible: true,
                     applyFilter: "auto"
@@ -360,6 +360,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
                 type: "remove",
                 key: Producto
             }]);
+            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
         });
     }
 
@@ -1177,17 +1178,21 @@ app.controller('GestionProductosController', function GestionProductosController
 
             ObjProducto = $rootScope.convertir_producto_a_Servicio();
 
-            SrvProductos.Guardar(ObjProducto).then(function (data) {
+            SrvProductos.Guardar(ObjProducto).then(function (data) {                
 
                 NuevoProducto = $rootScope.convertir_producto_a_formulario(data.Datos);
 
-                CodigoProductoGlobal = data.Datos.StrIdProducto;
+                CodigoProductoGlobal = data.Datos.IdSeguridad;
                 $rootScope.CargarProducto(NuevoProducto);
-                FocoRegistro(data.Datos.StrIdProducto);
+                FocoRegistro(data.Datos.IdSeguridad);
 
-                $("#PnlGridProducctos").show();
-                $("#PnlGestionProducctos").hide();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                //$("#PnlGridProducctos").show();
+                //$("#PnlGestionProducctos").hide();
+                //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+
+                DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
+                $rootScope.editarProducto(data.Datos);
+
             }, function (response) {
                 $('#txtStrIdProducto').focus();
             });
@@ -1211,9 +1216,13 @@ app.controller('GestionProductosController', function GestionProductosController
                 limpiarProducto();
                 FocoRegistro(data.Datos.StrIdProducto);
 
-                $("#PnlGridProducctos").show();
-                $("#PnlGestionProducctos").hide();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                //$("#PnlGridProducctos").show();
+                //$("#PnlGestionProducctos").hide();
+                //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
+
+                ProductosIrAConsulta();
+
             }, function (response) {
                 $('#txtStrIdProducto').focus();
             });
@@ -1483,8 +1492,11 @@ app.controller('GestionProductosController', function GestionProductosController
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-            $("#PnlGridProducctos").show();
-            $("#PnlGestionProducctos").hide();
+            ProductosIrAConsulta();
+            $("#gridProductos").dxDataGrid("instance").refresh();
+            $("#gridProductos").dxDataGrid("instance").focus();
+            //$("#PnlGridProducctos").show();
+            //$("#PnlGestionProducctos").hide();
         }
     });
 
