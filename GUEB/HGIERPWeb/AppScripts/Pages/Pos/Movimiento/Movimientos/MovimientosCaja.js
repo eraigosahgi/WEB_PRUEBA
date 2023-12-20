@@ -14,7 +14,10 @@ AlmacenMovimientosCaja = new DevExpress.data.ArrayStore({
     data: MovimientosCaja_Storage
 });
 
+var PerfilAdmin = false;
+
 app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja, SrvCajas, SrvUsuariosPerfil, SrvOpcionesPorUsuario) {
+
 
     // Instanciar variables
     var Datos_MovimientosCaja_StrIdCaja,
@@ -49,6 +52,18 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         validationGroup: ValidarGestionMovimientosCaja
     });
 
+
+    SrvUsuariosPerfil.ObtenerPerfilAdmin(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
+        PerfilAdmin = resp;
+        if (PerfilAdmin) {
+            //Consulta todas las cajas
+            var listaLookupMovimientosDeCaja_Caja = CargarListaLookup("/api/Cajas/ConsultarNew?valida_permiso=false", "txtMovimientosCaja_StrIdCaja", "Cajas", "StrIdCaja", "StrDescripcion", codpermiso_MovimientosCaja);
+        } else {
+            // Consulta las cajas asignadas a ese usuario
+            var listaLookupMovimientosDeCaja_Caja = CargarListaLookup("/api/Cajas/ConsultarAsignado?valida_permiso=false", "txtMovimientosCaja_StrIdCaja", "Cajas", "StrIdCaja", "StrDescripcion", codpermiso_MovimientosCaja);
+        }
+    });
+
     /**
      * Campos filtros
      */
@@ -57,7 +72,6 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
     // Sino, obtener las cajas que tenga asignadas
 
     // Caja
-    var listaLookupMovimientosDeCaja_Caja = CargarListaLookup("/api/Cajas/ConsultarNew?valida_permiso=false", "txtMovimientosCaja_StrIdCaja", "Cajas", "StrIdCaja", "StrDescripcion", codpermiso_MovimientosCaja);
     var listaLookupMovimientosDeCaja_Caja = $("#txtMovimientosCaja_StrIdCaja").dxLookup({
         tabIndex: codpermiso_MovimientosCaja + '1',
         accessKey: 'MovimientosCaja_StrIdCaja',
@@ -104,19 +118,20 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 // Validar si usuario tiene permisos de administrador
                 if (Datos_MovimientosCaja_StrIdUsuario != null) {
                     // Consultar permisos del usuario
-                    SrvUsuariosPerfil.ObtenerPerfilAdmin(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
-                        console.log(resp);
-                        if (resp == "OK") {
+                        if (PerfilAdmin) {
                             // Habilitar campo Usuario
                             $("#txtMovimientosCaja_Usuario").dxLookup({ disabled: false, readOnly: false });
                             // Obtener Movimientos de Caja
                             Maestro_MovimientosCaja_Obtener();
+                            // Ajustar posición contenedores
+                            $("#PnlGridMovimientosCaja .row .container_left").removeClass("col-md-12").addClass("col-md-6");
+
+                            // Mostrar Estado caja
+                            $(".estado_caja_container").show();
                         } else {
                             // Deshabilitar campo Usuario
                             $("#txtMovimientosCaja_Usuario").dxLookup({ disabled: true, readOnly: true });
                         }
-
-                    });
                 }
 
                 /**

@@ -189,8 +189,26 @@ namespace HGICtrlPos
 
             return datos;
         }
-		#endregion		
-	
-	}
+
+        /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <returns>datos</returns>
+        public List<TblCajas> ObtenerAsignado(string Usuario)
+        {
+            if (Usuario == null)
+                throw new ApplicationException("Usuario no encontrado");
+
+            var datos = (from item in context.TblCajas
+                         join asignado in context.TblUsuariosCaja on item.StrIdCaja equals asignado.StrIdCaja
+                         where asignado.strIdUsuario == Usuario
+                         select item).ToList();
+
+            return datos;
+        }
+        #endregion
+
+    }
 }
 

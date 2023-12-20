@@ -220,7 +220,7 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
 
                 List<TblUsuariosXPerfil> usuario = _Usuario.Consultar_Usuario(codigo);
 
-                var resp = "";
+                var resp = false;
 
                 if (usuario.Count != 0)
                 {
@@ -228,37 +228,12 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
                     {
                         if (item.Perfil == "01")
                         {
-                            resp = "OK";
+                            resp = true;
                         }
                     }
                 }
-                else
-                {
-                    resp = "SP";
-                }
 
                 return Request.CreateResponse(HttpStatusCode.OK, resp);
-
-                //object resultado;
-                ////Resultado de validación con permisos
-                //if (usuario.Count != 0)
-                //{
-                //    resultado = usuario.Select(d => new
-                //    {
-                //        d.IdSeguridad,
-                //        d.Perfil,
-                //        d.Usuario,
-                //        d.Activado,
-
-                //    });
-
-                //    //Respuesta exitosa
-                //    return Request.CreateResponse(HttpStatusCode.OK, resultado);
-                //}
-                //else
-                //{
-                //    return Request.CreateResponse(HttpStatusCode.OK, "SP");
-                //}
 
             }
             catch (ExcepcionHgi e)
