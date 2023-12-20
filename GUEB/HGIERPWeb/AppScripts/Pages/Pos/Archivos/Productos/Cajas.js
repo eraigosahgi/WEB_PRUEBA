@@ -339,6 +339,17 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
 //Controlador de gestión de la Cajas
 app.controller('GestionCajasController', function GestionCajasController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvCajas) {
 
+    var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+    if (lista_modulos != undefined || lista_modulos != null) {
+
+        for (var i = 0; i < lista_modulos.length; i++) {
+            if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
+                $rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
+                break;
+            }
+        }
+    }
+
     var Datos_Cajas_StrIdCaja,
         Datos_Cajas_StrDescripcion,
         Datos_Cajas_IntActiva,
@@ -974,8 +985,13 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                 //$("#gridCajas").dxDataGrid("instance").refresh();
                 //$("#gridCajas").dxDataGrid("instance").focus();
 
-                CajasIrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
+
+                if ($rootScope.Edicion > 1) {
+                    $rootScope.editarCajas(data);
+                } else {
+                    CajasIrAConsulta();
+                }
             }
 			, function (response) {
 			    $('#Cajas_StrIdCaja').focus();
@@ -1062,7 +1078,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                 FocoRegistro(data.StrIdCaja);
                 //$("#gridCajas").dxDataGrid("instance").refresh();
                 //$("#gridCajas").dxDataGrid("instance").focus();
-                LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
 
                 CajasIrAConsulta();
             }, function (response) {
@@ -1136,15 +1152,28 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         consultarUsuariosCajas(data.StrIdCaja);
         consultarVendedoresCajas(data.StrIdCaja);
 
-        $("#contenedor_tabs_cajas").show();
+        if ($rootScope.Edicion > 1) {
 
-        $("#tabs_Cajas_Usuarios").click();
-        $("#tabs_Cajas_Usuarios").show();
-        $("#tabs_Cajas_Usuarios").addClass("active");
+            $("#contenedor_tabs_cajas").show();
 
-        $("#tabs_Cajas_Vendedores").show();
-        $("#tabs_Cajas_Vendedores").removeClass("active");
+            $("#tabs_Cajas_Usuarios").click();
+            $("#tabs_Cajas_Usuarios").show();
+            $("#tabs_Cajas_Usuarios").addClass("active");
 
+            $("#tabs_Cajas_Vendedores").show();
+            $("#tabs_Cajas_Vendedores").removeClass("active");
+
+        } else {
+
+            $("#contenedor_tabs_cajas").hide();
+
+            $("#tabs_Cajas_Vendedores").hide();
+            $("#tabs_Cajas_Vendedores").removeClass("active");
+
+            $("#tabs_Cajas_Usuarios").hide();
+            $("#tabs_Cajas_Usuarios").removeClass("active");
+
+        }
     }
 
     // Función para limpiar el formulario de Cajas
