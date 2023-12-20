@@ -261,7 +261,19 @@ namespace HGIWebApi.ApiControllers.Reportes
                 ModeloAutenticacion auth = ObtenerModeloReportes();
 
                 Ctrl_Reportes Ctrl = new Ctrl_Reportes(auth);
-                var reportes = Ctrl.ConsultarActivos();
+
+
+                var reportes = new List<TblReportes>();
+
+                if (auth.Empresa_Identificacion == Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion"))
+                {
+                    reportes = Ctrl.Consultar();
+                }
+                else
+                {
+                    reportes = Ctrl.ConsultarActivos();
+                }
+
 
 
                 var resultado = new
@@ -276,7 +288,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                         d.StrIdReporte,
                         d.StrDescripcion,
                         d.StrReporte,
-                        d.Activado
+                        Activado = (d.Activado == 1) ? true : false
                     })
                 };
 
@@ -318,7 +330,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                         d.StrIdReporte,
                         d.StrDescripcion,
                         d.StrReporte,
-                        d.Activado
+                        Activado = (d.Activado == 1) ? true : false
                     })
                 };
 
@@ -373,15 +385,6 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-                ////ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
-                //ModeloAutenticacion auth = ObtenerModeloReportes();
-
-                //var resultado = string.Empty;
-
-                //Ctrl_Reportes _ctrl = new Ctrl_Reportes(auth);
-                //string script_sql = _ctrl.Consultar(reporte).StrReporte;
-
-
                 string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
 
                 string script_sql;
@@ -406,20 +409,11 @@ namespace HGIWebApi.ApiControllers.Reportes
                     return Request.CreateResponse(HttpStatusCode.InternalServerError, "Este reporte aún no tiene origen de datos configurados");
                 }
 
-                //string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
-                //string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
-                //string reporte_bd_nombre = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_nombre");
-                //string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
-                //string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
-
-                //MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, MsSqlAuthorizationType.SqlServer);
                 MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
 
-                //MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
                 DevExpress.DataAccess.Sql.SqlDataSource ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
 
-                ///***************************************************************
-                //string sql_query = _ctrl.Consultar(reporte).StrReporte;
+                ///***************************************************************               
                 if (!string.IsNullOrEmpty(script_sql))
                 {
                     ds.LoadFromXml(XElement.Parse(script_sql));
@@ -457,6 +451,24 @@ namespace HGIWebApi.ApiControllers.Reportes
                     ds.Connection.Close();
 
                     HGIErp.Ctrl_Administrativo admin = new HGIErp.Ctrl_Administrativo();
+
+                    //Obtenemos los campos calculados
+                    Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
+                    List<TblReportesCampos> lista_campos = new List<TblReportesCampos>();
+
+                    lista_campos = ctrl.ConsultarCamposCalculados(reporte);
+
+                    string lista_campos_calculados = string.Empty;
+
+                    foreach (var item in lista_campos)
+                    {
+                        lista_campos_calculados += string.Format("{0},", item.StrColumna);
+                    }
+
+                    if (!string.IsNullOrEmpty(lista_campos_calculados))
+                    {
+                        sql = sql.Replace("select", "select " + lista_campos_calculados);
+                    }
 
                     try
                     {
@@ -519,6 +531,9 @@ namespace HGIWebApi.ApiControllers.Reportes
 
             fecha_hasta = new DateTime(fecha_hasta.Year, fecha_hasta.Month, fecha_hasta.Day, 23, 59, 59, 999);
 
+            int Periodo = 0;
+            int Anio = 0;
+
             string FechaInicio = fecha_desde.ToString(Cl_Fecha.formato_fecha_hora);
             string FechaFin = fecha_hasta.ToString(Cl_Fecha.formato_fecha_hora);
 
@@ -529,6 +544,9 @@ namespace HGIWebApi.ApiControllers.Reportes
                 Ctrl_Calendario calendario = new Ctrl_Calendario(auth);
 
                 var periodo = calendario.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
+
+                Periodo = periodo.IntPeriodo;
+                Anio = periodo.IntAno;
 
                 FechaInicio = periodo.DatFechaInicial.Value.ToString(Cl_Fecha.formato_fecha_hora);
 
@@ -559,18 +577,47 @@ namespace HGIWebApi.ApiControllers.Reportes
                             script = script.Replace(string.Format("@{0}", item.Name), " '' or 1=1 ");
                             break;
                         case "date":
+
                             if (item.Name.ToLower().ToString() == "fechadesde")
                             {
-                                script = script.Replace(string.Format("@{0}", item.Name), "'" + FechaInicio + "'");
+                                if (tipo_fecha == "Periodo")
+                                {
+                                    script = script.Replace(string.Format("@{0}", item.Name), " 1=1 or '1900-01-01'");
+                                }
+                                else
+                                {
+                                    script = script.Replace(string.Format("@{0}", item.Name), "'" + FechaInicio + "'");
+                                }
                             }
                             if (item.Name.ToLower().ToString() == "fechahasta")
                             {
-                                script = script.Replace(string.Format("@{0}", item.Name), "'" + FechaFin + "'");
+                                if (tipo_fecha == "Periodo")
+                                {
+                                    script = script.Replace(string.Format("@{0}", item.Name), " '1900-01-01' or 1=1 ");
+                                }
+                                else
+                                {
+                                    script = script.Replace(string.Format("@{0}", item.Name), "'" + FechaFin + "'");
+                                }
                             }
 
                             break;
                         case "number":
-                            script = script.Replace(string.Format("@{0}", item.Name), " 0 or 1=1 ");
+                            if (item.Name.ToLower() == "periodo" || item.Name.ToLower() == "anio")
+                            {
+                                if (tipo_fecha == "Periodo")
+                                {
+                                    script = script.Replace(string.Format("@{0}", item.Name), (item.Name == "Periodo") ? Periodo.ToString() : Anio.ToString());
+                                }
+                                else
+                                {
+                                    script = script.Replace(string.Format("@{0}", item.Name), " 0 or 1=1 ");
+                                }
+                            }
+                            else
+                            {
+                                script = script.Replace(string.Format("@{0}", item.Name), " 0 or 1=1 ");
+                            }
                             break;
                         case "boolean":
                             script = script.Replace(string.Format("@{0}", item.Name), " 0 or 1=1 ");
@@ -628,19 +675,6 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
-                //ModeloAutenticacion auth = ObtenerModeloReportes();
-
-                //var resultado = string.Empty;
-
-                //Ctrl_Reportes _ctrl = new Ctrl_Reportes(auth);
-
-                //string script_sql = _ctrl.Consultar(reporte).StrReporte;
-
-                //if (string.IsNullOrEmpty(script_sql))
-                //{
-                //	return Request.CreateResponse(HttpStatusCode.OK, "");
-                //}
-
                 string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
 
                 string sql_query;
@@ -665,24 +699,11 @@ namespace HGIWebApi.ApiControllers.Reportes
                     return Request.CreateResponse(HttpStatusCode.InternalServerError, "Este reporte aún no tiene origen de datos configurados");
                 }
 
-
-                //string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
-                //string reporte_bd_servidor = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_servidor");
-                //string reporte_bd_nombre = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_nombre");
-                //string reporte_bd_usuario = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_usuario");
-                //string reporte_bd_clave = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_bd_clave");
-
-                //MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, MsSqlAuthorizationType.SqlServer);
                 MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
 
-                //MsSqlConnectionParameters connectionParameters = new MsSqlConnectionParameters(auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, MsSqlAuthorizationType.SqlServer);
                 DevExpress.DataAccess.Sql.SqlDataSource ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
-
-                ///***************************************************************
-                //string sql_query = _ctrl.Consultar(reporte).StrReporte;
                 if (!string.IsNullOrEmpty(sql_query))
                 {
-                    //ds = new DevExpress.DataAccess.Sql.SqlDataSource(connectionParameters);
                     ds.LoadFromXml(XElement.Parse(sql_query));
                     SelectQuery query = ds.Queries[0] as SelectQuery;
 
@@ -691,7 +712,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                     string[] tipo_condicion = { "=" };
                     foreach (DevExpress.DataAccess.Sql.QueryParameter item in query.Parameters)
                     {
-                        if (item.Name.ToLower() != "empresa" && item.Name.ToLower() != "fechadesde" && item.Name.ToLower() != "fechahasta")
+                        if (item.Name.ToLower() != "empresa" && item.Name.ToLower() != "fechadesde" && item.Name.ToLower() != "fechahasta" && item.Name.ToLower() != "anio" && item.Name.ToLower() != "periodo")
                         {
                             Campo campo = new Campo();
                             campo.dataField = item.Name;// string.Format("{0}.{1}", ((DevExpress.DataAccess.Sql.ColumnExpression)item.Expression).Table.ActualName, ((DevExpress.DataAccess.Sql.ColumnExpression)item.Expression).ColumnName);
@@ -1476,9 +1497,49 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 var campo = ctrl.ConsultarColumnaReporte(reporte, key);
 
+                //Si se esta cambiando la clave primaria, se debe eliminar el registro y luego insertar el nuevo, ya que entityframework no permite hacer update si esta involucrada la clave primaria              
+                ctrl.Delete(campo);
+                //Preaparamos el registro para insertar el nuevo registro
                 JsonConvert.PopulateObject(values, campo);
 
-                campo = ctrl.Actualizar(campo);
+                campo.StrColumna = campo.StrColumna.Trim();
+                ctrl.Insertar(campo);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, campo);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/srvReportesCampos/srvInsertarColumnadelReporte")]
+        public HttpResponseMessage srvInsertarColumnadelReporte(FormDataCollection form, string reporte)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                //Conexion Datos QA
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
+
+                //var key = form.Get("key");
+                var values = form.Get("values");
+
+                TblReportesCampos campo = new TblReportesCampos();
+
+                JsonConvert.PopulateObject(values, campo);
+                campo.StrIdReporte = reporte;
+
+                campo = ctrl.Insertar(campo);
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, campo);
@@ -1533,8 +1594,22 @@ namespace HGIWebApi.ApiControllers.Reportes
                     //Campos
                     //*******************
                     Campo campo = new Campo();
-                    campo.dataField = item.StrColumna;
-                    campo.caption = item.StrColumna;
+
+                    item.StrColumna = item.StrColumna.Trim();
+                    string StrColumna = item.StrColumna;
+
+                    if (item.StrColumna.ToUpper().Contains(" AS "))
+                    {
+                        var d = item.StrColumna.Split(' ');
+                        campo.dataField = d.Last().ToString();
+                        campo.caption = d.Last().ToString();
+                        StrColumna = campo.dataField;
+                    }
+                    else
+                    {
+                        campo.dataField = item.StrColumna;
+                        campo.caption = item.StrColumna;
+                    }
                     campo.dataType = ObtenerTipoDatoSegunTipo(item.StrTipo);
                     campo.alignment = ObtenerAlineacionSegunTipoDato(item.StrTipo);
                     if (item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
@@ -1554,13 +1629,12 @@ namespace HGIWebApi.ApiControllers.Reportes
                     if (item.IntTipoCalculo > 0)
                     {
                         groupItems = new groupItems();
-                        groupItems.column = item.StrColumna;
+                        groupItems.column = StrColumna;
                         groupItems.summaryType = ObtenerTipoOperacion(item.IntTipoCalculo);
                         if (item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
                         {
                             groupItems.valueFormat = ObtenerFormatoSegunTipo(item.StrTipo);
                         }
-
 
                         groupItems.showInGroupFooter = false;
                         groupItems.alignByColumn = true;
@@ -1568,7 +1642,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                         lista_groupItems.Add(groupItems);
 
                         totalItems = new totalItems();
-                        totalItems.column = item.StrColumna;
+                        totalItems.column = StrColumna;
                         totalItems.summaryType = ObtenerTipoOperacion(item.IntTipoCalculo);
                         if (item.StrTipo == "price" || item.StrTipo == "currency" || item.StrTipo == "number" || item.StrTipo == "percent")
                         {

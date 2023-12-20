@@ -480,12 +480,11 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
     function consultadatos(datos, filtros_columnas) {
 
-        console.log("Si paso por aqui");
         gridDatos = $('#dataGridReporte').dxDataGrid({
-            calculateSortValue: function(row){  
+            calculateSortValue: function (row) {
                 console.log('sorting property being checked');      ///<----- never gets printed  
-                return row.HeadingSortValue;  
-            }  ,
+                return row.HeadingSortValue;
+            },
             dataSource: datos,
             filterRow: {
                 visible: true,
@@ -515,7 +514,6 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                             if (reporte_guardar_cambios) {
                                 sendStorageRequest(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros, "text", "PUT", state);
                             } else {
-                                console.log("No debe permitir guardar");
                                 reporte_cambios_pendientes = true;
                             }
                         } catch (e) {
@@ -533,22 +531,18 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
             rowAlternationEnabled: true,
             showRowLines: true,
             showColumnLines: true,
-            showBorders: true, hoverStateEnabled: true
-								, headerFilter: {
-								    visible: true
-								}
-								, allowColumnResizing: true
-								, allowColumnReordering: true,
-            scrolling: {
-            	///columnRenderingMode: "virtual",
-            	//mode: "infinite",
-            	//preloadEnabled: true,
-            	//renderAsync: undefined,
-            	//rowRenderingMode: "virtual",
-            	scrollByContent: true,
-            	scrollByThumb: true,
-            	showScrollbar: "always",
-            	useNative: "auto"
+            showBorders: true,
+            hoverStateEnabled: true,
+            headerFilter: {
+                visible: true
+            },
+			allowColumnResizing: true,
+			allowColumnReordering: true,
+            scrolling: {               
+                scrollByContent: true,
+                scrollByThumb: true,
+                showScrollbar: "always",
+                useNative: "auto"
             },
             columnChooser: {
                 enabled: true,
@@ -627,16 +621,14 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
             data: data ? JSON.stringify(data) : null,
             dataType: dataType,
             success: function (data) {
-                deferred.resolve(data);
-                console.log("Se guardan cambios ");
+                deferred.resolve(data);                
                 reporte_guardar_cambios = false;
                 $('#dataGridReporte').dxDataGrid({ paging: { pageSize: 10 } });
                 $('#wait2').hide();
                 reporte_cambios_pendientes = false;
             },
             fail: function (error) {
-                deferred.reject();
-                console.log("Error al guardar cambios ");
+                deferred.reject();                
                 reporte_guardar_cambios = false;
                 reporte_cambios_pendientes = false;
                 $('#dataGridReporte').dxDataGrid({ paging: { pageSize: 10 } });

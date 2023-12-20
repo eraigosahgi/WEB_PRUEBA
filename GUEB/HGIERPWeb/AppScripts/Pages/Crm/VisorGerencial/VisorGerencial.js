@@ -208,18 +208,14 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             rowAlternationEnabled: true,
             showRowLines: true,
             showColumnLines: true,
-            showBorders: true, hoverStateEnabled: true
+            showBorders: true,
+            hoverStateEnabled: true
                         , headerFilter: {
                             visible: true
                         }
             , allowColumnResizing: true
             , allowColumnReordering: true,
             scrolling: {
-                ///columnRenderingMode: "virtual",
-                //mode: "infinite",
-                //preloadEnabled: true,
-                //renderAsync: undefined,
-                //rowRenderingMode: "virtual",
                 scrollByContent: true,
                 scrollByThumb: true,
                 showScrollbar: "always",
@@ -754,17 +750,12 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                         }
             , allowColumnResizing: true
             , allowColumnReordering: true,
-                    scrolling: {
-                        ///columnRenderingMode: "virtual",
-                        //mode: "infinite",
-                        //preloadEnabled: true,
-                        //renderAsync: undefined,
-                        //rowRenderingMode: "virtual",
-                        scrollByContent: true,
-                        scrollByThumb: true,
-                        showScrollbar: "always",
-                        useNative: "auto"
-                    },
+            scrolling: {
+                scrollByContent: true,
+                scrollByThumb: true,
+                showScrollbar: "always",
+                useNative: "auto"
+            },
                     columnChooser: {
                         enabled: true,
                         mode: "select",

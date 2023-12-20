@@ -370,7 +370,7 @@ app.controller('GestionReportesController', function GestionReportesController($
                     GuardarReportes();
                 }, 500);
 
-                
+
 
             }
         }
@@ -564,12 +564,14 @@ app.controller('GestionReportesController', function GestionReportesController($
             editing: {
                 mode: 'batch',
                 allowUpdating: true,
-                allowDeleting: false,
+                allowDeleting: true,
+                allowAdding: true,
             },
             dataSource: DevExpress.data.AspNet.createStore({
                 key: 'StrColumna',
                 loadUrl: sessionStorage.getItem("RutaServicios") + "/api/srvReportesCampos/srvObtenerColumnasdelReporte?reporte=" + reporte,
                 updateUrl: sessionStorage.getItem("RutaServicios") + "api/srvReportesCampos/srvActualizarColumnadelReporte?reporte=" + reporte,
+                insertUrl: sessionStorage.getItem("RutaServicios") + "api/srvReportesCampos/srvInsertarColumnadelReporte?reporte=" + reporte,
                 onBeforeSend(method, ajaxOptions) {
                     ajaxOptions.headers = {
                         'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
@@ -599,8 +601,6 @@ app.controller('GestionReportesController', function GestionReportesController($
                 showInfo: true
             },
             columns: [
-
-
 			{
 			    dataField: "StrColumna",
 			    caption: "Columna",
@@ -620,15 +620,15 @@ app.controller('GestionReportesController', function GestionReportesController($
 
 			},
             {
-			    caption: "Tipo Operación",
-			    dataField: "IntTipoCalculo",			   
-			    lookup: {
-			        dataSource: Tipos_de_Operacion,
-			        displayExpr: 'Name',
-			        valueExpr: 'ID',
-			    },
+                caption: "Tipo Operación",
+                dataField: "IntTipoCalculo",
+                lookup: {
+                    dataSource: Tipos_de_Operacion,
+                    displayExpr: 'Name',
+                    valueExpr: 'ID',
+                },
 
-			},
+            },
 			//{
 			//    caption: "Suma?",
 			//    dataField: "IntTotaliza",
