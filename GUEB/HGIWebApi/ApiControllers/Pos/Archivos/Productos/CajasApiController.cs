@@ -121,10 +121,25 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_Cajas _ctrl = new Ctrl_Cajas(auth);
+                Ctrl_UsuariosCaja _ctrluc = new Ctrl_UsuariosCaja(auth);
+                Ctrl_VendedoresCaja _ctrlvc = new Ctrl_VendedoresCaja(auth);
+
+
+                var existe_usuario = _ctrluc.Consultar(codigo_ctrl);
+                var existe_vendedor = _ctrlvc.Consultar(codigo_ctrl);
+
 
                 TblCajas tabla = _ctrl.Consultar(codigo_ctrl);
 
-                tabla = _ctrl.Eliminar(tabla);
+
+                if (existe_usuario != null || existe_vendedor != null)
+                {
+                    return Request.CreateResponse(HttpStatusCode.InternalServerError, "Asegurese de que esta caja no tenga usuario o vendedor asociado");
+                }
+                else
+                {
+                    tabla = _ctrl.Eliminar(tabla);
+                }
 
                 var resultado = new
                 {

@@ -144,7 +144,7 @@ namespace HGICtrlAdministrativo
                 throw new ApplicationException("No se encontró el código.");
 
             var datos = (from item in context.TblUsuariosCaja
-                         where item.strIdUsuario.Equals(codigo)
+                         where item.StrIdCaja.Equals(codigo)
                          select item).FirstOrDefault();
 
             return datos;
