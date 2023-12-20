@@ -164,6 +164,20 @@ app.controller('ConsultaVendedoresController', function ConsultaVendedoresContro
                 	caption: "Sucursal",
                 	dataField: "StrSucursal",
                 	dataType: "string",
+                	lookup: {
+                	    dataSource: DevExpress.data.AspNet.createStore({
+                	        key: 'StrIdSucursal',
+                	        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Sucursales/ObtenerLista?cuenta_movimiento=true&valida_permiso=false',
+                	        loadParams: { select: "['StrIdSucursal','StrDescripcion']" },
+                	        onBeforeSend: function (method, ajaxOptions) {
+                	            ajaxOptions.headers = {
+                	                'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                	            };
+                	        }
+                	    }),
+                	    valueExpr: 'StrIdSucursal',
+                	    displayExpr: 'StrDescripcion'
+                	}
                 }
 				]
 
