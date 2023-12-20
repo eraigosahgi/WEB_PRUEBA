@@ -157,6 +157,9 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
 
         }
 
+        #endregion
+
+
         #region Consultar_Usuario
         [JwtAuthentication]
         [HttpGet]
@@ -201,9 +204,76 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
 
         }
 
-
         #endregion
 
+        #region ConsultarPerfilAdmin
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/UsuariosPerfil/ConsultarPerfilAdmin")]
+        public HttpResponseMessage ConsultarPerfilAdmin(string codigo)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_UsuariosPerfil _Usuario = new Ctrl_UsuariosPerfil(auth);
+
+                List<TblUsuariosXPerfil> usuario = _Usuario.Consultar_Usuario(codigo);
+
+                var resp = "";
+
+                if (usuario.Count != 0)
+                {
+                    foreach (var item in usuario)
+                    {
+                        if (item.Perfil == "01")
+                        {
+                            resp = "OK";
+                        }
+                    }
+                }
+                else
+                {
+                    resp = "SP";
+                }
+
+                return Request.CreateResponse(HttpStatusCode.OK, resp);
+
+                //object resultado;
+                ////Resultado de validación con permisos
+                //if (usuario.Count != 0)
+                //{
+                //    resultado = usuario.Select(d => new
+                //    {
+                //        d.IdSeguridad,
+                //        d.Perfil,
+                //        d.Usuario,
+                //        d.Activado,
+
+                //    });
+
+                //    //Respuesta exitosa
+                //    return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                //}
+                //else
+                //{
+                //    return Request.CreateResponse(HttpStatusCode.OK, "SP");
+                //}
+
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
 
         #endregion
 

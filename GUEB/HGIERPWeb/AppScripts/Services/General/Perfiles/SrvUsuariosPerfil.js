@@ -33,6 +33,15 @@ app.service('SrvUsuariosPerfil', function ($http, $location, $q) {
     }
 
 
+    this.ObtenerPerfilAdmin = function (codigo) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/UsuariosPerfil/ConsultarPerfilAdmin?codigo=' + codigo).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
 
     //Guardar Usuario
     this.Guardar = function (datos) {

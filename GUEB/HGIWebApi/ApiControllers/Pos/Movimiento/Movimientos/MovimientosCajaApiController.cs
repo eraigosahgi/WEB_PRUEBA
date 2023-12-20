@@ -171,7 +171,7 @@ namespace HGIWebApi.ApiControllers
 					auth.App_Opcion_Usuario.Eliminar,
 					Datos = Convertir(datos)
 				};
-
+                
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);

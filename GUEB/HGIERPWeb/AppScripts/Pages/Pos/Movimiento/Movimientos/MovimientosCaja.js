@@ -104,23 +104,18 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 // Validar si usuario tiene permisos de administrador
                 if (Datos_MovimientosCaja_StrIdUsuario != null) {
                     // Consultar permisos del usuario
-                    SrvUsuariosPerfil.ObtenerUsuario(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
-                        const permisosUsuario = resp;
-
-                        // Validar si se obtuvieron permisos del usuario
-                        if (permisosUsuario) {
-                            // Validar permiso de Administrador
-                            if (permisosUsuario[0].Perfil == "01") {
-                                // Habilitar campo Usuario
-                                $("#txtMovimientosCaja_Usuario").dxLookup({ disabled: false, readOnly: false });
-
-                                // Obtener Movimientos de Caja
-                                Maestro_MovimientosCaja_Obtener();
-                            } else {
-                                // Deshabilitar campo Usuario
-                                $("#txtMovimientosCaja_Usuario").dxLookup({ disabled: true, readOnly: true });
-                            }
+                    SrvUsuariosPerfil.ObtenerPerfilAdmin(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
+                        console.log(resp);
+                        if (resp == "OK") {
+                            // Habilitar campo Usuario
+                            $("#txtMovimientosCaja_Usuario").dxLookup({ disabled: false, readOnly: false });
+                            // Obtener Movimientos de Caja
+                            Maestro_MovimientosCaja_Obtener();
+                        } else {
+                            // Deshabilitar campo Usuario
+                            $("#txtMovimientosCaja_Usuario").dxLookup({ disabled: true, readOnly: true });
                         }
+
                     });
                 }
 
