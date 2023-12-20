@@ -561,7 +561,8 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 				if (sessionStorage.getItem("AplicacionCodigo") == 25) {
 					$("#gridEmpresas_Terceros").dxDataGrid("instance").saveEditData();
 				}
-				GuardarEmpresa();
+				GuardarEmpresa
+				();
 			}
 		}
 	});
