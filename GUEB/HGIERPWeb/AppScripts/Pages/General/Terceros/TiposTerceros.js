@@ -169,18 +169,27 @@ app.controller('ConsultaTiposTercerosController', function ConsultaTiposTerceros
                 	caption: "Código",
                 	dataField: "IntIdTipoTercero",
                 	dataType: "string",
-                	width: "20%",
+                	width: "20%"
                 },
                 {
                 	caption: "Descripción",
                 	dataField: "StrDescripcion",
-                	dataType: "string"
+                	dataType: "string",
+                	width: "20%"
                 },
                 {
-                	caption: "Lista Precio",
+                	caption: "Lista Precios",
                 	dataField: "IntPrecio",
-                	dataType: "int"
-                }]
+                	dataType: "int",
+                	width: "20%"
+                },
+                {
+                    caption: "Dias",
+                    dataField: "IntDiasBloqueoCartera",
+                    dataType: "int",
+                    width: "20%"
+                }
+				]
 			});
 		});
 
@@ -301,7 +310,7 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
 
 	SrvDatosFijos.ConsultarTiposTerceros().then(function (Datos) {
 		Datos_TipoTercero_IntPrecio = Datos;
-		$("#txtTipoTerceros_Tipo").dxSelectBox({
+		$("#txtTipoTerceros_ListaPrecios").dxSelectBox({
 			tabIndex: 23101212,
 			//index: 101431002,
 			dataSource: Datos,
@@ -463,7 +472,7 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
 		CodigoTiposTercerosGlobal = data.IntIdTipoTercero;
 		$("#txtIntIdTipoTercero").dxTextBox({ value: data.IntIdTipoTercero });
 		$("#txtTipoTerceros_Descripcion").dxTextBox({ value: data.StrDescripcion });
-		$("#txtTipoTerceros_Tipo").dxSelectBox({ value: data.IntPrecio });
+		$("#txtTipoTerceros_ListaPrecios").dxSelectBox({ value: data.IntPrecio });
 		$("#txtTipoTerceros_Dias").dxNumberBox({ value: data.IntDiasBloqueoCartera });
 
 		Proceso = "Editar";
@@ -482,7 +491,7 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
 		$("#txtIntIdTipoTercero").dxTextBox({ value: "" });
 		$("#txtIntIdTipoTercero").dxTextBox({ disabled: false });
 		$("#txtTipoTerceros_Descripcion").dxTextBox({ value: false });
-		$("#txtTipoTerceros_Tipo").dxSelectBox({ value: "" });
+		$("#txtTipoTerceros_ListaPrecios").dxSelectBox({ value: "" });
 		$("#txtTipoTerceros_Dias").dxNumberBox({ value: "" });
 
 		Proceso = "Nuevo";
