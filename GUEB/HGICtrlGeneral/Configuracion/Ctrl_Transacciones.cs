@@ -37,25 +37,35 @@ namespace HGICtrlGeneral.Configuracion
 			return datos;
 		}
 
-		/// <summary>
-		/// Obtener lista transacciones
-		/// </summary>
-		/// <returns></returns>
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        /// <summary>
+        /// Obtiene lista de transacciones
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="transaccion_tipo_pos"></param>
+        /// <returns></returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool transaccion_tipo_pos)
 		{
 			try
 			{
-				// Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
-				var internalFilter = new JArray(loadOptions.Filter);
-				JArray customFilter = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
+                // Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
+                var internalFilter = new JArray(loadOptions.Filter);
+				JArray customFilterEmpresa = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
 				JArray combinedFilter = new JArray();
 				if (loadOptions.Filter != null)
 				{
 					combinedFilter.Add(internalFilter);
 					combinedFilter.Add("and");
 				}
-				combinedFilter.Add(customFilter);
-				loadOptions.Filter = combinedFilter;
+
+                // Agregar filtro para obtener solo las transacciones disponibles para POS
+                if (transaccion_tipo_pos)   // Validar si se debe de consultar solo transacciones para POS
+                {
+                    JArray customFilterTrans = new JArray(new object[] { "IntPuntoVenta", "=", 1 });
+				    combinedFilter.Add(customFilterTrans);
+                }
+
+                combinedFilter.Add(customFilterEmpresa);
+                loadOptions.Filter = combinedFilter;
 
 				LoadResult resultado = new LoadResult();
 				context.Configuration.LazyLoadingEnabled = false;

@@ -419,8 +419,6 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
-
-
 		// GET: api/TransaccionesApi
 		[JwtAuthentication]
 		[HttpGet]
@@ -465,10 +463,19 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
-		[JwtAuthentication]
+        /// <summary>
+        /// Consulta lista de transacciones.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <param name="valida_permiso"></param>
+        /// <param name="tipo_pos">Para consultar solo transacciones disponibles para POS (Punto de venta)</param>
+        /// <returns>Objeto con lista de transacciones.</returns>
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Transacciones/ObtenerLista")]
-		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false, bool transaccion_tipo_pos = false)
 		{
 			try
 			{
@@ -479,7 +486,7 @@ namespace HGIWebApi.ApiControllers
 
 				HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
 
-				var resultado = _transaccion.Obtener(loadOptions);
+				var resultado = _transaccion.Obtener(loadOptions, transaccion_tipo_pos);
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -492,7 +499,7 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Transacciones/ObtenerLista")]
-		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, bool transaccion_tipo_pos = false)
 		{
 			try
 			{
@@ -503,7 +510,7 @@ namespace HGIWebApi.ApiControllers
 
 				HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
 
-				var resultado = _transaccion.Obtener(loadOptions);
+				var resultado = _transaccion.Obtener(loadOptions, transaccion_tipo_pos);
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -1066,12 +1073,10 @@ namespace HGIWebApi.ApiControllers
 				//Aqui debemos colocar el objeto con el que se va a responder
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-
-
 		}
-
-		// GET: api/TransaccionesApi
-		[JwtAuthentication]
+        
+        // GET: api/TransaccionesApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Transacciones/ConsultarConfiguracion")]
 		public HttpResponseMessage ConsultarConfiguracion(string codigo_transaccion)
@@ -2382,7 +2387,5 @@ namespace HGIWebApi.ApiControllers
 
 		}
 		#endregion
-
-
 	}
 }

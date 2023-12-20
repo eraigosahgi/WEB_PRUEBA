@@ -928,7 +928,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //var index = 0;
 
     // Cargar lista Transacciones
-    CargarListaLookup("/api/Transacciones/ObtenerLista", "PuntoDeVenta_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
+    CargarListaLookup("/api/Transacciones/ObtenerLista?transaccion_tipo_pos=true", "PuntoDeVenta_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
     $("#PuntoDeVenta_Transaccion").dxLookup({
         tabIndex: 1,
         dropDownOptions: {
