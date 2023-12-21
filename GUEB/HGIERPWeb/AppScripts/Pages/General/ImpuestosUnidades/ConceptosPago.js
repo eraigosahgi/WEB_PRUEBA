@@ -363,7 +363,7 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		    precision: ptro_gen_valor_decimales
 		},
 		inputAttr: {
-			style: "text-align: right;",
+			style: "text-align: left;",
 		},
 		onValueChanged: function (data) {
 			Datos_ConceptoPago_IntValor = data.value;
