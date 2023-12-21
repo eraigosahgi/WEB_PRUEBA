@@ -15,6 +15,7 @@ var txt_hgi_Documento_Sucursal = '0';
 var txt_hgi_Documento_NotasDIAN = '0';
 var txt_hgi_Documento_CptoDocAdicional = '0';
 var txt_hgi_Documento_Transaccion_Pedido;
+var codPermiso_PuntoDeVenta = "2640213";
 
 var documento_idControlProducto = "";
 var documento_detalle_activo = {};
@@ -875,8 +876,172 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 var ValidarGestionDocumentoDetalle = "ValidarGestionDocumentoDetalle";
 var formImprimirDocsLote = "formImprimirDocsLote";
 
-//Controlador de gestión del documento(Crear, Editar)
+// Definir variables
+let Datos_PuntoDeVenta_StrIdCaja,
+    Datos_PuntoDeVenta_StrIdUsuario;
+
+// Controlador de gestión de Punto de venta
 app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros) {
+
+    var validar_modalPuntoDeVenta = "validar_modalPuntoDeVenta";
+    $("#validar_modalPuntoDeVenta").dxValidationSummary({
+        validationGroup: validar_modalPuntoDeVenta
+    });
+
+    // Obtener datos usuario actual
+    const usuario_actual = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+
+    // Obtener usuario actual
+    Datos_PuntoDeVenta_StrIdUsuario = usuario_actual[0].StrIdUsuario;
+
+    /**
+     * Popup Seleccionar caja
+     */
+    // Caja
+    var puntoDeVenta_listaCajas = CargarListaLookup("/api/Cajas/ConsultarNew?valida_permiso=false", "modalPuntoDeVenta_Caja", "Lista de cajas", "StrIdCaja", "StrDescripcion", codPermiso_PuntoDeVenta);
+    $("#modalPuntoDeVenta_Caja").dxLookup({
+        tabIndex: codPermiso_PuntoDeVenta + '1',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            // A function that is executed after slecct is changed.
+            Datos_PuntoDeVenta_StrIdCaja = e.value;
+            var index = $("#modalPuntoDeVenta_Caja").dxLookup("instance").option().tabIndex;
+
+            // Validar si el campo está vacío = no han seleccionado una caja
+            if (Datos_PuntoDeVenta_StrIdCaja == null || Datos_PuntoDeVenta_StrIdCaja == '') {
+
+            //    // Agregar validación
+            //    $('#modalPuntoDeVenta_Caja').dxTextBox({}).dxValidator({
+            //        validationGroup: ValidarGestionMovimientosCaja,
+            //        validationRules: [
+            //            {
+            //                type: 'required',
+            //                message: 'Caja requerido(a)'
+            //            },
+            //        ]
+            //    });
+
+                // Enfocar Caja
+                envia_foco_al_siguiente_campo(index - 1);
+            } else {
+            //    /**
+            //     * Consultar los Movimientos de la Caja
+            //     */
+            //    // Validar si usuario tiene permisos de administrador
+            //    if (Datos_PuntoDeVenta_StrIdUsuario != null) {
+            //        // Consultar permisos del usuario
+            //        SrvUsuariosPerfil.ObtenerPerfilAdmin(Datos_PuntoDeVenta_StrIdUsuario).then(function (resp) {
+            //            console.log(resp);
+            //            if (resp == "OK") {
+            //                // Habilitar campo Usuario
+            //                $("#modalPuntoDeVenta_Usuario").dxLookup({ disabled: false, readOnly: false });
+            //                // Obtener Movimientos de Caja
+            //                Maestro_MovimientosCaja_Obtener();
+            //            } else {
+            //                // Deshabilitar campo Usuario
+            //                $("#modalPuntoDeVenta_Usuario").dxLookup({ disabled: true, readOnly: true });
+            //            }
+            //        });
+            //    }
+
+                // Enfocar al siguiente campo			
+                envia_foco_al_siguiente_campo(index);
+            }
+        },
+    }).dxValidator({
+        validationGroup: validar_modalPuntoDeVenta,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'Caja requerido(a)'
+            },
+        ]
+    });
+
+    // Usuario
+    var puntoDeVenta_listaUsuarios = CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", "modalPuntoDeVenta_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", codPermiso_PuntoDeVenta);
+    $("#modalPuntoDeVenta_Usuario").dxLookup({
+        //disabled: true,
+        //readOnly: true,
+        tabIndex: codPermiso_PuntoDeVenta + '2',
+        value: Datos_PuntoDeVenta_StrIdUsuario,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            // A function that is executed after slecct is changed.
+            Datos_PuntoDeVenta_StrIdUsuario = e.value;
+
+            // Obtener index del campo
+            var index = $("#modalPuntoDeVenta_Usuario").dxLookup("instance").option().tabIndex;
+
+            // Validar campo vacío
+            if (Datos_PuntoDeVenta_StrIdUsuario == '' || Datos_PuntoDeVenta_StrIdUsuario == null) {
+                // Enfocar Usuario
+                envia_foco_al_siguiente_campo(index - 1);
+            } else {
+                // Enfocar siguiente campo			
+                envia_foco_al_siguiente_campo(index);
+            }
+        },
+    }).dxValidator({
+        validationGroup: validar_modalPuntoDeVenta,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'Usuario requerido(a)'
+            },
+        ]
+    });
+
+    // Botón Abrir caja
+    $("#modalPuntoDeVenta_BtnAbrirCaja").dxButton({
+        text: "Abrir",
+        type: "success",
+        tabIndex: codPermiso_PuntoDeVenta + '3',
+        validationGroup: validar_modalPuntoDeVenta,
+        onClick: function (e) {
+            // Validar si todos los campos del formulario están llenos
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+
+                // Abrir turno
+                PuntoDeVenta_IrGestion();
+
+
+            //    if (imprimir_lote_desde && imprimir_lote_hasta && txt_hgi_formato_impresion_lote) {
+
+            //        $.ajax({
+            //            url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+            //            headers:
+            //            {
+            //                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+            //            },
+            //            success: function (datos) {
+            //                OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
+            //                    auth: JSON.stringify(datos),
+            //                    impresionLote: true,
+            //                    codigo_transaccion: txt_hgi_PuntoDeVenta_Transaccion,
+            //                    imprimir_lote_desde: imprimir_lote_desde,
+            //                    imprimir_lote_hasta: imprimir_lote_hasta,
+            //                    formato_impresion_lote: txt_hgi_formato_impresion_lote,
+            //                });
+            //            }
+            //        });
+            //    }
+            }
+        },
+    });
+
+
+    // Validar si se muestra la caja
+    if (carga_caja) {
+
+    }
 
     var url_pdf = '';
     var url_xml = '';
@@ -3812,17 +3977,18 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             } catch (e) {
                 //Se coloca esta validación ya que no siempre llega esta propiedad
             }
-            DocumentosIrAConsulta();
+            PuntoDeVenta_IrGestion();
             $rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_PuntoDeVenta_Tercero);
         });
     }
 
-    $("#PuntoDeVenta_BtnAtrasDocumento").dxButton({
-        icon: "undo",
-        text: "Atras",
+    // Botón Cerrar
+    $("#PuntoDeVenta_BtnSalir").dxButton({
+        icon: "close",
+        text: "Cerrar",
         type: "default",
         onClick: function (e) {
-            //DocumentosIrAConsulta();
+            PuntoDeVenta_IrElegirCaja();
             //$rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_PuntoDeVenta_Tercero);
         }
     });
@@ -9336,14 +9502,19 @@ function Set_Documento_Transaccion_Pedido(transaccion) {
     $("#Documento_Transaccion_Pedido").dxLookup({ value: transaccion });
 }
 
-//Gestionar consulta y edición
-function DocumentosIrAConsulta() {
-    sessionStorage.removeItem("DocEdit");
-    $("#PnlConsultaDocumentos").show();
-    $("#PnlGestionDocumentos").hide();
+// Abrir punto de venta
+function PuntoDeVenta_IrGestion() {
+    // Cerrar modal
+    $("#modal_SeleccionarCaja").hide();
+
+    // Abrir Punto de venta
+    $("#frmPuntoDeVenta").show();
 }
 
-function DocumentosIrAGestion() {
-    $("#PnlConsultaDocumentos").hide();
-    $("#PnlGestionDocumentos").show();
+function PuntoDeVenta_IrElegirCaja() {
+    // Cerrar modal
+    $("#modal_SeleccionarCaja").show();
+
+    // Abrir Punto de venta
+    $("#frmPuntoDeVenta").hide();
 }

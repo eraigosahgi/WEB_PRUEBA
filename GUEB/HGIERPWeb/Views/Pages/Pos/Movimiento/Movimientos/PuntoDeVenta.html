@@ -50,12 +50,11 @@
     }
 
     /* Encabezado documento */
-    form#frmDocumento .encabezado .menu .tab-pane .col-md-12 {
+    form#frmPuntoDeVenta .encabezado .menu .tab-pane .col-md-12 {
         display: flex;
         flex-wrap: wrap;
         align-content: space-between;
     }
-
     #PuntoDeVenta_Tercero, #PuntoDeVenta_Bodega, #PuntoDeVenta_Parametro1, #Documento_Pedido, #PuntoDeVenta_txtDocumento_Fecha, #PuntoDeVenta_Vendedor,
     #PuntoDeVenta_Bodega_D, #txtDocumento_Referencia, #txtDocumento_Fecha_Vence, #Documento_CboDocumentoClase,
     #Documento_FormasPagoDIAN, #txtDocumento_Plazo, #PuntoDeVenta_Cartera, #Documento_transaccion_ref, #txtDocumento_Descuento,
@@ -66,10 +65,9 @@
         min-width: 236px;
         max-width: 300px;
     }
-
-    form#frmDocumento .encabezado .dx-editor-outlined.dx-texteditor-with-label.dx-invalid .dx-texteditor-label .dx-label span,
-    form#frmDocumento .encabezado .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span,
-    form#frmDocumento .encabezado .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span {
+    form#frmPuntoDeVenta .encabezado .dx-editor-outlined.dx-texteditor-with-label.dx-invalid .dx-texteditor-label .dx-label span,
+    form#frmPuntoDeVenta .encabezado .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span,
+    form#frmPuntoDeVenta .encabezado .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span {
         font-size: 12px;
         margin-top: -2px;
         top: -2px;
@@ -94,11 +92,66 @@
     #PuntoDeVenta_GridProductos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input {
         color: #fff;
     }
+
+    /**
+     * Modal Punto de venta
+    */
+    #modal_SeleccionarCaja .card-body{
+        padding-top: 0;
+        width: 40%;
+        margin: 10px auto;
+        border: 1px #dbdbdb solid;
+        box-shadow: 0px 0px 35px 5px #cecece;
+    }
 </style>
 
 <div class="card" ng-app="app" ng-controller="PuntoDeVentaController" id="PuntoDeVentaController">
 
-    <form id="frmDocumento">
+    <!-- Ventana modal Seleccionar caja -->
+    <div id="modal_SeleccionarCaja">
+        <div class="card-body">
+            <div id="EncabezadoModal" class="modal-header">
+                <h4 style="margin-bottom: 0; text-align: center; margin: 0 auto;">Seleccionar caja</h4>
+            </div>
+
+            <hr />
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="dx-field">
+                        <div class="dx-field-label">Caja</div>
+                        <div class="dx-field-value">
+                            <div id="modalPuntoDeVenta_Caja"></div>
+                        </div>
+                    </div>
+
+                    <div class="dx-field">
+                        <div class="dx-field-label">Usuario</div>
+                        <div class="dx-field-value">
+                            <div id="modalPuntoDeVenta_Usuario"></div>
+                        </div>
+                    </div>
+
+                    <!--<div class="dx-field">
+                        <div class="dx-field-label">Establecimiento</div>
+                        <div class="dx-field-value">
+                            <div data-hgi-combo="formato_impresion_lote"></div>
+                        </div>
+                    </div>-->
+                        
+                    <div id="validar_modalPuntoDeVenta"></div>
+
+                    <div class="text-right" style="margin-top: 10px;">
+                        <div id="modalPuntoDeVenta_BtnAbrirCaja"></div>
+                        <!--<div id="Btn_Imprimir_Lote_Cancelar"></div>-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--// Ventana modal Seleccionar caja -->
+
+    <form id="frmPuntoDeVenta" style="display: none;">
         <div>
             <div data-ng-include="'/Views/Pages/General/PuntoDeVenta_F4Productos.html'"></div>
         </div>
@@ -159,7 +212,6 @@
                             <div style="margin-bottom: -10px; z-index: 9999;">
                                 <!--<div id="PuntoDeVenta_BtnXML"></div>
                                 <div id="PuntoDeVenta_BtnPDF"></div>-->
-                                <div id="PuntoDeVenta_BtnAtrasDocumento"></div>
                                 <div id="PuntoDeVenta_BtnNuevoDocumento"></div>
                                 <div id="PuntoDeVenta_BtnEliminarDocumento"></div>
                                 <div id="PuntoDeVenta_BtnImprimirDocumento"></div>
@@ -169,6 +221,7 @@
                                 <div id="PuntoDeVenta_BtnDian"></div>
                                 <div id="PuntoDeVenta_BtnPago"></div>
                                 <div id="PuntoDeVenta_BtnAjuste"></div>
+                                <div id="PuntoDeVenta_BtnSalir"></div>
                             </div>
                         </div>
                     </div>
@@ -619,6 +672,6 @@
                 </div>
             </div>
         </div>
-        <!-- // Ventana modal Impresión en Lote -->
+        <!--// Ventana modal Impresión en Lote -->
     </div>
 </div>
