@@ -185,11 +185,33 @@ app.controller('ConsultaConceptosPagoController', function ConsultaConceptosPago
                 	caption: "Tipo",
                 	dataType: "int",
                 	width: "20%",
-
+                	lookup: {
+                	    dataSource: DevExpress.data.AspNet.createStore({
+                	        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/TipoConceptoPago/',
+                	        loadParams: { select: "['Codigo','Descripcion']" },
+                	        onBeforeSend: function (method, ajaxOptions) {
+                	            ajaxOptions.headers = {
+                	                'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                	            };
+                	        }
+                	    }),
+                	    valueExpr: 'Codigo',
+                	    displayExpr: 'Descripcion'
+                	}
                 }, {
                 	caption: "Valor",
                 	dataField: "IntValor",
-                	dataType: "int"
+                	dataType: "int",
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_porcentaje_decimales,
+                    },
+                    editorOptions: {
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_porcentaje_decimales,
+                        }
+                    }
                 }
 				]
 			});
@@ -337,8 +359,8 @@ app.controller('GestionConceptosPagoController', function GestionConceptosPagoCo
 		tabIndex: 23101443,
 		//index: 101431003,
 		format: {
-			name: "Valor",
-			type: "decimal",
+		    type: "fixedPoint",
+		    precision: ptro_gen_valor_decimales
 		},
 		inputAttr: {
 			style: "text-align: right;",
