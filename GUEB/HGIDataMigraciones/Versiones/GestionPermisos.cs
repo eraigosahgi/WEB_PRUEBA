@@ -1216,6 +1216,7 @@ namespace HGIDataMigraciones
 				throw new ApplicationException(exception.Message, exception.InnerException);
 			}
 		}
+
 		#endregion
 
 		#region Permisos HGI Servicios Web
@@ -2276,7 +2277,7 @@ namespace HGIDataMigraciones
 				// Opciones.IdImagen = 1
 				// Opciones.HabAuditoria = 1
 				// CrearOpcion(Opciones)
- 
+
 				// PROCESOS
 				script += ConstruirInsert(25, "25303", "Procesos", "Procesos", "Ppal", -1, "", "25", 0, 0, "icon-primitive-dot");
 				script += ConstruirInsert(25, "253031", "Generales", "Generales", "Ppal", -1, "", "25303", 1, 0, "icon-primitive-dot");
@@ -2336,7 +2337,7 @@ namespace HGIDataMigraciones
 				// script += ConstruirInsert(25, "2530452", "Otros", "IOtros", "Ppal", 1, "Otros Informes", "253045", 1, 0)
 				// script += ConstruirInsert(25, "25304521", "Contratos", "IContratos", "Ppal", 1, "Contratos", "2530452", 1, 0)
 
- 
+
 				// Informes Saldos Contable
 				// script += ConstruirInsert(25, "253046", "Informes Saldos Contable", "IGSaldoContable", "Ppal", 1, "", "25304", 0, 0)
 				// script += ConstruirInsert(25, "2530461", "Saldo Contable", "ISaldoContable", "Ppal", 1, "Saldo Contable", "253046", 1, 0)
@@ -2379,10 +2380,12 @@ namespace HGIDataMigraciones
 				script += ConstruirInsert(25, "2530546", "Archivos", "HInterfaz", "Ppal", 1, "Interfaz de archivos", "253054", 1, 0, "icon-files-empty2", "Archivos");
 
 				// Utilitarios
+
+				//Utilitarios
 				// script += ConstruirInsert(25, "25306", "Utilitarios", "Utilitarios", "Ppal", 1, "", "25", 0, 1)
 				// script += ConstruirInsert(25, "253061", "Exportar Datos", "UGGenerarDatos", "Ppal", 1, "Exportar Datos", "25306", 0, 0)
 				// script += ConstruirInsert(25, "2530611", "Planilla Unica", "UPlanillaU", "Ppal", 1, "Planilla Unica", "253061", 1, 0)
-				// script += ConstruirInsert(25, "2530612", "Pagos Electronicos", "UPagosElectronicos", "Ppal", 3, "Pagos Electronicos", "253061", 1, 0)
+				// script += ConstruirInsert(25, "2530612", "Dispersión de Fondos", "UPagosElectronicos", "Ppal", 3, "Pagos Electronicos", "253061", 1, 0)
 				// script += ConstruirInsert(25, "2530613", "UGPP", "UPlanillaUGPP", "Ppal", 3, "Genera Archivos UGPP", "253061", 1, 0)
 				// script += ConstruirInsert(25, "253062", "Utilitarios", "UGUtilitarios", "Ppal", 3, "Utilitarios", "25306", 0, 0)
 				// script += ConstruirInsert(25, "2530621", "Cambio Movimiento", "UCambioMvto", "Ppal", 1, "Cambio de Movimiento", "253062", 1, 0)
@@ -2405,6 +2408,271 @@ namespace HGIDataMigraciones
 				// script += ConstruirInsert(25, "253991", "Maestros", "UMOtrasAp", "Ppal", 3, "Maestros otras aplicaciones", "25399", 0, 1)
 				// script += ConstruirInsert(25, "25399101", "Plan de Cuentas", "APlanContable", "Ppal", 3, "Maestra PUC", "253991", 1, 1)
 
+
+				return script;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Crea el script de la lista de opciones disponibles para HAPPGI - Modulo Pos
+		/// </summary>
+		/// <param name="auth">objeto con variables de autenticación</param>
+		/// <returns></returns>
+		public static string PermisosHappgiPos(ObjAutenticacion auth)
+		{
+			try
+			{
+				byte seguridad_campos = 0;
+				try
+				{
+					DataTable dt_empresa = ObtenerEmpresaUsuario(auth);
+					seguridad_campos = System.Convert.ToByte(dt_empresa.Rows[0]["IntSeguridadEnCampos"]);
+				}
+				catch (Exception) { seguridad_campos = 0; }
+
+				string script = "";
+
+				//script += ConstruirInsert(26, "0", "Opciones", "Opciones", "Ppal", 1, "", "0", 0, 1);
+
+				//HGI Pos
+				script += ConstruirInsert(0, "0", "Opciones", "Opciones", "Ppal", 1, "", "0", 0, 1);
+				script += ConstruirInsert(26, "26", "HGI POS", "HgiNetPos", "Ppal", 1, "", "0", 0, 1, "icon-primitive-dot");
+				script += ConstruirInsert(26, "26401", "Archivos", "Archivos", "Ppal", 1, "", "26", 0, 1, "icon-primitive-dot");
+
+				//GRUPO DE MAESTROS
+				script += ConstruirInsert(26, "264011", "Productos y/o Servicios", "GProductos", "Ppal", 1, "", "26401", 0, 1, "fas fa-box-open");
+				script += ConstruirInsert(26, "2640111", "Lineas", "ALineas", "Ppal", 1, "Maestra para categorizar los productos", "264011", 1, 1, "icon-list3", "Lineas");
+				script += ConstruirInsert(26, "2640112", "Grupos", "AGrupos", "Ppal", 1, "Maestra para categorizar los productos", "264011", 1, 1, "icon-make-group", "Grupos");
+				script += ConstruirInsert(26, "2640113", "Clases", "AClases", "Ppal", 1, "Maestra para categorizar los productos", "264011", 1, 1, "icon-ungroup", "Clases");
+				script += ConstruirInsert(26, "2640114", "Tipos", "ATipos", "Ppal", 1, "Maestra para categorizar los productos", "264011", 1, 1, "icon-vector2", "Tipos");
+				script += ConstruirInsert(26, "2640115", "Productos", "AProductos", "Ppal", 1, "Maestro de Productos", "264011", 1, 1, "fas fa-box-open", "Productos");
+
+				if (seguridad_campos == 1)
+				{
+					script += ConstruirInsert(26, "264011501", "Costo", "Costo", "Ppal", 1, "Costo", "2640115", 2, 0);
+					script += ConstruirInsert(26, "264011502", "Descuento", "Descuento", "Ppal", 1, "Descuento", "2640115", 2, 0);
+					script += ConstruirInsert(26, "264011503", "DescuentoMax", "DescuentoMax", "Ppal", 1, "DescuentoMax", "2640115", 2, 0);
+					script += ConstruirInsert(26, "264011504", "Margen", "Margen", "Ppal", 1, "Margen", "2640115", 2, 0);
+					script += ConstruirInsert(26, "264011505", "Tipo Tercero", "Tipo Tercero", "Tipo Tercero", 3, "Tipo Tercero", "2640115", 2, 0);
+				}
+
+				script += ConstruirInsert(26, "2640116", "Ensamble", "AEnsamble", "Ppal", 3, "Kits de Productos", "264011", 1, 1, "icon-puzzle3", "Ensamble");
+				script += ConstruirInsert(26, "2640117", "Cajas", "ACajas", "Ppal", 1, "Maestro General Cajas", "264011", 1, 1, "icon-typewriter", "Cajas");
+				script += ConstruirInsert(26, "2640118", "Estaciones", "AEstaciones", "Ppal", 1, "Maestro General Estaciones", "264011", 1, 1, "icon-laptop", "Estaciones");
+				script += ConstruirInsert(26, "26401190", "Parametro 1 Productos", "AProdParametro1", "Ppal", 1, "Maestro Parametro1 de Productos", "264011", 1, 0, "icon-equalizer", "ProdParametro1");
+				script += ConstruirInsert(26, "26401191", "Parametro 2 Productos", "AProdParametro2", "Ppal", 3, "Maestro Parametro2 de Productos", "264011", 1, 0, "icon-equalizer", "ProdParametro2");
+				script += ConstruirInsert(26, "26401192", "Parametro 3 Productos", "AProdParametro3", "Ppal", 3, "Maestro Parametrode Productos", "264011", 1, 0, "icon-equalizer", "ProdParametro3");
+				script += ConstruirInsert(26, "26401193", "Establecimientos", "AEstablecimientos", "Ppal", 1, "Maestro de Establecimientos", "264011", 1, 1, "icon-store", "Establecimientos");
+				script += ConstruirInsert(26, "26401194", "Tallas", "ATallas", "Ppal", 3, "Maestro de Tallas", "264011", 1, 1, "icon-design", "Tallas");
+				script += ConstruirInsert(26, "26401195", "Colores", "AColores", "Ppal", 3, "Maestro de Colores", "264011", 1, 1, "icon-color-sampler", "Colores");
+				script += ConstruirInsert(26, "26401196", "Parametro 1 Pos", "APosParametro1", "Ppal", 3, "Maestro Parametro pos", "264011", 1, 0, "icon-equalizer2", "PosParametro1");
+				script += ConstruirInsert(26, "26401197", "Parametro 2 Pos", "APosParametro2", "Ppal", 3, "Maestro Parametro Pos", "264011", 1, 0, "icon-equalizer2", "PosParametro2");
+
+				//GRUPO DE TERCEROS
+				script += ConstruirInsert(26, "264012", "Terceros", "AGrupo2", "Ppal", 1, "", "26401", 0, 1, "icon-primitive-dot");
+				script += ConstruirInsert(26, "2640121", "Tipos Tercero", "ATiposTercero", "Ppal", 1, "Maestro de Clasificación de terceros", "264012", 1, 1, "icon-gallery", "TiposTercero");
+				script += ConstruirInsert(26, "2640122", "Terceros", "ATerceros", "Ppal", 1, "Maestro de terceros", "264012", 1, 1, "fas fa-people-carry", "Terceros");
+
+				if (seguridad_campos == 1)
+				{
+					script += ConstruirInsert(26, "264012201", "CupoCredito", "CupoCredito", "Ppal", 1, "CupoCredito", "2640122", 2, 0);
+					script += ConstruirInsert(26, "264012202", "Descuento", "Descuento", "Ppal", 1, "Descuento", "2640122", 2, 0);
+					script += ConstruirInsert(26, "264012203", "Plazo", "Plazo", "Ppal", 1, "Plazo", "2640122", 2, 0);
+					script += ConstruirInsert(26, "264012204", "Precios", "Precios", "Ppal", 1, "Precios", "2640122", 2, 0);
+				}
+
+				script += ConstruirInsert(26, "2640123", "Vendedores", "AVendedores", "Ppal", 1, "Maestro de Vendedores", "264012", 1, 1, "icon-user-tie", "Vendedores");
+				script += ConstruirInsert(26, "2640124", "Parametro 1 Tercero", "ATerParametro1", "Ppal", 3, "Maestro Parametro1 de Terceros", "264012", 1, 1, "icon-equalizer", "TerParametro1");
+				script += ConstruirInsert(26, "2640127", "Actividades Eco", "AActividadEco", "Ppal", 1, "Maestro de Actividades Económicas", "264012", 1, 1, "icon-store", "ActividadesEconomicas");
+
+				//GRUPO DE LOCALIZACION
+				script += ConstruirInsert(26, "264013", "Localización", "AGrupo3", "Ppal", 1, "", "26401", 0, 1, "icon-primitive-dot");
+				script += ConstruirInsert(26, "2640131", "Bodegas", "ABodegas", "Ppal", 1, "Maestro de Bodegas", "264013", 1, 1, "icon-home7", "Bodegas");
+				script += ConstruirInsert(26, "2640132", "Zonas", "AZonas", "Ppal", 1, "Maestro de Zonas", "264013", 1, 1, "fas fa-map-marked-alt", "Zonas");
+				script += ConstruirInsert(26, "2640133", "Ciudades", "ACiudades", "Ppal", 1, "Maestro de Ciudades", "264013", 1, 1, "icon-city", "Ciudades");
+				script += ConstruirInsert(26, "2640135", "Parametro 1 documentos", "ADocParametro1", "Ppal", 1, "Maestro de Parametro1", "264013", 1, 1, "icon-equalizer", "DocParametro1");
+
+				//IMPUESTOS Y UNIDADES
+				script += ConstruirInsert(26, "264014", "Impuestos y Unidades", "AGrupo4", "Ppal", 1, "", "26401", 0, 1, "icon-primitive-dot");
+				script += ConstruirInsert(26, "2640141", "Tarifas de Iva", "ATarifasIva", "Ppal", 1, "Tarifas de Clasificación de Iva", "264014", 1, 1, "icon-percent", "TarifasIva");
+				script += ConstruirInsert(26, "2640142", "Tabla de Retención en la Fte", "AReteFte", "Ppal", 1, "Maestro de Retención en la Fte", "264014", 1, 1, "icon-percent", "TarifasRtFte");
+				script += ConstruirInsert(26, "2640143", "Formas de Pago", "AFormaPago", "Ppal", 1, "Maestro Formas de Pago", "264014", 1, 1, "icon-credit-card", "FormasPago");
+				script += ConstruirInsert(26, "2640144", "Conceptos Pago", "AConceptosPago", "Ppal", 3, "Maestro de Conceptos Pago", "264014", 1, 1, "icon-coins", "ConceptosPago");
+				script += ConstruirInsert(26, "2640147", "Unidades", "AUnidades", "Ppal", 1, "Maestro de Unidades para Clasificación de Productos", "264014", 1, 1, "icon-new-tab2", "Unidades");
+				script += ConstruirInsert(26, "2640149", "Bancos", "ABancos", "Ppal", 1, "Maestro de Bancos", "264014", 1, 1, "icon-piggy-bank", "Bancos");
+				script += ConstruirInsert(26, "26401491", "Tarifas de Impuesto", "AImpuesto1", "Ppal", -1, "Tarifas de Impuesto", "264014", 1, 1, "icon-percent", "TarifasImpuesto1");
+				script += ConstruirInsert(26, "26401493", "Tarifas Cree de Impuesto1", "ATarifasCree", "Ppal", 1, "Tarifas del Cree", "264014", 1, 1, "icon-percent", "TarifasCree");
+				script += ConstruirInsert(26, "26401494", "Denominaciones", "ADenominaciones", "Ppal", 1, "Denominaciones de moneda", "264014", 1, 1);
+
+				//Configuración
+				script += ConstruirInsert(26, "264015", "Configuración", "AGrupo5", "Ppal", 1, "", "26401", 0, 1, "icon-primitive-dot");
+				script += ConstruirInsert(26, "2640151", "Empresas", "AEmpresas", "Ppal", 1, "Maestro de Empresas", "264015", 1, 1, "icon-office", "Empresas");
+				script += ConstruirInsert(26, "2640152", "Calendario", "ACalendario", "Ppal", 1, "Calendario del Sistema", "264015", 1, 1, "fas fa-calendar-alt", "Calendario");
+				script += ConstruirInsert(26, "2640153", "Transacciones", "ATransacciones", "Ppal", 1, "Maestro de Transacciones", "264015", 1, 1, "icon-file-zip", "Transacciones");
+
+				//Movimiento
+				script += ConstruirInsert(26, "26402", "Movimiento", "Movimiento", "Ppal", 1, "", "26", 0, 1, "icon-primitive-dot");
+				script += ConstruirInsert(26, "264021", "Movimientos", "Movimientos", "Ppal", 1, "Movimientos", "26402", 0, 1, "icon-primitive-dot");
+				script += ConstruirInsert(26, "2640211", "Documentos", "MDocumentos", "Ppal", 1, "Movimiento de Documentos", "264021", 1, 1, "fas fa-file-invoice-dollar", "Documentos");
+				script += ConstruirInsert(26, "26402111", "DIAN", "BtnDIAN", "DIAN", -1, "Envia Documento A la DIAN", "2640211", 1, 0, "icon-primitive-dot");
+				script += ConstruirInsert(26, "2640212", "Movimientos de Caja", "MMovCaja", "Ppal", 1, "Movimientos de Caja", "264021", 1, 0, "icon-typewriter", "MovimientosDeCaja");
+				script += ConstruirInsert(26, "2640213", "Punto de Venta", "MPtoVenta", "Ppal", 1, "Punto de Venta", "264021", 1, 0, "icon-primitive-dot", "PuntoDeVenta");
+				script += ConstruirInsert(26, "26402131", "DIAN", "BtnDIAN", "DIAN", -1, "Envia Documento A la DIAN", "2640213", 1, 0);
+				script += ConstruirInsert(26, "2640214", "Punto de Venta Tactil", "MPtoVentaTactil", "Ppal", 3, "Punto de Venta Táctil", "264021", 1, 0);
+				script += ConstruirInsert(26, "26402141", "Pago", "CmdPago", "Pago", 3, "Permite mostra laventana depago del F3", "2640214", 1, 0);
+				script += ConstruirInsert(26, "26402142", "Comanda", "CmdComanda", "Comanda", 3, "Permite imprimir la comanda", "2640214", 1, 0);
+				script += ConstruirInsert(26, "26402143", "Abrir cajon", "CmdAbrirCajon", "AbrirCajon", 3, "Abre cajon moneder", "2640214", 1, 0);
+				script += ConstruirInsert(26, "2640215", "Pagos", "MPagos", "Ppal", 3, "Pago de Documentos", "264021", 1, 1);
+				script += ConstruirInsert(26, "2640216", "Consula de Productos", "MconsultaProducto", "Ppal", 1, "Consulta de productos", "264021", 1, 0);
+				script += ConstruirInsert(26, "264022", "Herramientas", "GHerramientas", "Ppal", 1, "Herramientas", "26402", 0, 1, "icon-primitive-dot");
+				script += ConstruirInsert(26, "2640221", "Inventario - Toma Física", "MTomaFisica", "Ppal", 3, "Toma Física de Inventario", "264022", 1, 1, "fas fa-file-invoice", "TomaFisica");
+
+
+				//DIAN
+				script += ConstruirInsert(26, "264023", "Facturación Electrónica", "FacturaE", "Ppal", 1, "", "26", 0, 1, "icon-primitive-dot");
+				script += ConstruirInsert(26, "2640231", "FacturaE", "FGFacturaE", "Ppal", 1, "FacturaE", "264023", 0, 1, "icon-primitive-dot");
+				script += ConstruirInsert(26, "26402311", "Factura E", "MFacturaE", "Ppal", 1, "Facturación Electrónica", "2640231", 1, 1, "icon-file-upload", "FacturaE");
+				script += ConstruirInsert(26, "2640232", "Adquiriente", "FGRecepcion", "Ppal", -1, "Recepción", "2640231", 0, 1, "icon-file-download", "AdquirienteFE");
+				script += ConstruirInsert(26, "26402321", "Recepción", "MAutorizaRecepcion", "Ppal", 1, "Adquiriente", "2640232", 1, 1);
+				script += ConstruirInsert(26, "26402322", "Gestion", "MAdquiriente", "Ppal", 1, "Adquiriente", "2640232", 1, 1);
+
+
+				//PROCESOS
+				script += ConstruirInsert(26, "26403", "Procesos", "Procesos", "Ppal", 1, "", "26", 0, 0, "icon-primitive-dot");
+				script += ConstruirInsert(26, "264031", "Generales", "Generales", "Ppal", 1, "Generales", "26403", 0, 0, "icon-primitive-dot");
+				script += ConstruirInsert(26, "2640311", "Inventario", "PInventario", "Ppal", 1, "Generación de Inventario", "264031", 1, 0, "icon-clipboard5", "Procesos/Inventario");
+				script += ConstruirInsert(26, "2640312", "Cartera", "PCartera", "Ppal", 3, "Generación de Cartera", "264031", 1, 0, "fas fa-file-invoice-dollar", "Cartera");
+				script += ConstruirInsert(26, "2640314", "Puntos", "PPuntos", "Ppal", 3, "Puntos", "264031", 1, 0);
+
+				//Opciones.idOpcion = "1033"
+				//Opciones.nOpcion = "Pedidos"
+				//Opciones.nControl = "PPedidos"
+				//Opciones.nMenu = "Ppal"
+				//Opciones.nEdicion = 1
+				//Opciones.ndescripcion = "Pedidos"
+				//Opciones.OpcionPadre = "103"
+				//Opciones.IdImagen = 1
+				//CrearOpcion(Opciones);
+
+				//INFORMES
+				script += ConstruirInsert(26, "26404", "Informes", "Informes", "Ppal", 1, "Informes", "26", 0, 0, "icon-primitive-dot");
+
+				//Informes mAESTROS
+				script += ConstruirInsert(26, "264040", "Informes Maestros", "IGrupo5", "Ppal", 1, "", "26404", 0, 0);
+				script += ConstruirInsert(26, "2640401", "Maestros", "IMaestros", "Ppal", 1, "Informes de Maestros", "264040", 1, 0);
+				script += ConstruirInsert(26, "26404011", "Productos", "IProductos", "Ppal", 1, "Productos", "2640401", 1, 0);
+				script += ConstruirInsert(26, "26404012", "Terceros", "ITerceros", "Ppal", 1, "Terceros", "2640401", 1, 0);
+
+				//Informes de Movimientos
+				script += ConstruirInsert(26, "264041", "Informes Movimiento", "IGMovimiento", "Ppal", 1, "", "26404", 0, 0, "icon-primitive-dot");
+				script += ConstruirInsert(26, "2640411", "Documentos", "IDocumentos", "Ppal", 1, "Informes de Documentos", "264041", 1, 0, "icon-file-presentation", "InformesDeDocumentos");
+				script += ConstruirInsert(26, "26404111", "Documentos", "IDocumentos", "Ppal", 1, "Documentos", "2640411", 1, 0, "icon-primitive-dot");
+				script += ConstruirInsert(26, "26404112", "DocumentosT", "IDocumentosT", "Ppal", 1, "DocumentosT", "2640411", 1, 0);
+				script += ConstruirInsert(26, "26404113", "Detalle", "IDetalle", "Ppal", 1, "Detalle", "2640411", 1, 0, "icon-primitive-dot");
+				script += ConstruirInsert(26, "26404114", "DetalleT", "IDetalleT", "Ppal", 1, "DetalleT", "2640411", 1, 0);
+				script += ConstruirInsert(26, "26404115", "Comparativo", "IComparativo", "Ppal", 1, "Comparativo", "2640411", 1, 0);
+				script += ConstruirInsert(26, "26404116", "Consecutivos", "IConsecutivos", "Ppal", 1, "Consecutivos", "2640411", 1, 0);
+				script += ConstruirInsert(26, "26404117", "Comprobante Informe Diario", "IComprobanteDiario", "Ppal", 1, "Comprobante Informe Diario", "2640411", 1, 0, "icon-primitive-dot");
+				script += ConstruirInsert(26, "26404118", "Comprobante Informe Diario-T", "IComprobanteDiario-T", "Ppal", 1, "Comprobante Informe Diario", "2640411", 1, 0);
+				script += ConstruirInsert(26, "26404119", "Cuadre", "ICuadre", "Ppal", 1, "Cuadre", "2640411", 1, 0);
+				script += ConstruirInsert(26, "264041191", "Documentos-Pago", "IDocumentos-Pago", "Ppal", 1, "Documentos-Pago", "2640411", 1, 0, "icon-primitive-dot");
+				script += ConstruirInsert(26, "264041192", "Documentos-Detalle", "IDocumentos-Detalle", "Ppal", 1, "Documentos-Detalle", "2640411", 1, 0);
+				script += ConstruirInsert(26, "264041193", "Formas De Pago", "IDocumentos", "Ppal", 1, "Formas De Pago", "2640411", 1, 0);
+				script += ConstruirInsert(26, "2640412", "Cartera", "ICartera", "Ppal", 3, "Informes de Cartera", "264041", 1, 0, "fas fa-file-invoice-dollar", "InformesCartera");
+				script += ConstruirInsert(26, "26404121", "Cartera x Edades", "ICarteraxEdades", "Ppal", 3, "Cartera x Edades", "2640412", 1, 0, "icon-primitive-dot");
+				script += ConstruirInsert(26, "26404122", "Cartera x Tipo", "ICarteraxTipo", "Ppal", 3, "Cartera x Tipo", "2640412", 1, 0);
+				script += ConstruirInsert(26, "26404123", "Extracto", "IExtracto", "Ppal", 3, "Extracto", "2640412", 1, 0);
+				script += ConstruirInsert(26, "26404124", "Pagos", "IPagos", "Ppal", 3, "Pagos", "2640412", 1, 0, "icon-primitive-dot");
+				script += ConstruirInsert(26, "26404125", "PagosDet", "IPagosDet", "Ppal", 3, "PagosDet", "2640412", 1, 0, "icon-primitive-dot");
+				script += ConstruirInsert(26, "26404126", "Pagos Combinados", "IPagosCombinados", "Ppal", 3, "Pagos Combinados", "2640412", 1, 0);
+				script += ConstruirInsert(26, "26404127", "Movimiento", "IMovimiento", "Ppal", 3, "Movimiento", "2640412", 1, 0);
+				script += ConstruirInsert(26, "2640413", "Inventarios", "IInventarios", "Ppal", 1, "Informes de Inventarios", "264041", 1, 0, "icon-clipboard5", "InformesInventario");
+				script += ConstruirInsert(26, "26404131", "Kardex", "IKardex", "Ppal", 1, "Kardex", "2640413", 1, 0, "icon-primitive-dot");
+				script += ConstruirInsert(26, "26404132", "Saldos", "ISaldos", "Ppal", 1, "Saldos", "2640413", 1, 0, "icon-primitive-dot");
+				script += ConstruirInsert(26, "26404133", "Máximos y Mínimos", "IMaximosyMinimos", "Ppal", 2, "Máximos y Mínimos", "2640413", 1, 0);
+				script += ConstruirInsert(26, "26404134", "Diferencias en Físico", "IDiferenciasenFisico", "Ppal", 1, "Diferencias en Físico", "2640413", 1, 0, "icon-primitive-dot");
+				script += ConstruirInsert(26, "26404135", "Rotación de Inventarios", "IRotaciondeInventarios", "Ppal", 1, "Rotación de Inventarios", "2640413", 1, 0);
+				script += ConstruirInsert(26, "26404136", "Productos Sin Movimiento", "IProductosSinMovimiento", "Ppal", 1, "Productos Sin Movimiento", "2640413", 1, 0);
+				script += ConstruirInsert(26, "26404137", "Ensamble", "IEnsamble", "Ppal", 2, "Ensamble", "2640413", 1, 0);
+				script += ConstruirInsert(26, "26404138", "Ultimo Costo", "IUltimoCosto", "Ppal", 1, "Ultimo Costo", "2640413", 3, 0);
+
+				/*if (auth.app_edicion_codigo >= 3)
+					CrearOpcion(Opciones);*/
+
+				script += ConstruirInsert(26, "26404138", "Saldos Vs Pedidos", "ISaldosVsPedidos", "Ppal", 1, "Saldos Vs Pedidos", "2640413", 1, 0);
+				//CrearOpcion(Opciones);
+				script += ConstruirInsert(26, "26404139", "Movimiento", "IMovimiento", "Ppal", 1, "Movimiento de Productos", "2640413", 1, 0);
+
+				//Punto de venta
+				script += ConstruirInsert(26, "2640414", "Punto de Venta", "IPtoVenta", "Ppal", 1, "Informes del Punto de Venta", "264041", 1, 0);
+				script += ConstruirInsert(26, "26404141", "Caja", "ICaja", "Ppal", 1, "Caja", "2640414", 1, 0);
+				script += ConstruirInsert(26, "26404142", "Denominacion", "IDenominacion", "Ppal", 1, "Mvto por Denominacion", "2640414", 1, 0);
+				script += ConstruirInsert(26, "26404143", "Detalle Caja", "IDetalleCaja", "Ppal", 1, "Detalle Caja", "2640414", 1, 0);
+				script += ConstruirInsert(26, "2640415", "Reporte Documentos", "IReporteDocumento", "Ppal", 3, "Reporte Documentos", "264041", 1, 0);
+				//script += ConstruirInsert(26, "26404151", "Reporte Documentos", "IReporteDocumento", "Ppal", 3, "Reporte Documentos", "2640415", 1, 0);
+
+				//Informes de Gestion
+				script += ConstruirInsert(26, "264042", "Informes Gestion", "IGGestion", "Ppal", 1, "Informes Gestion", "26404", 0, 0);
+				//script += ConstruirInsert(26, "2640421", "Comisiones", "IComisiones", "Ppal", 2, "Comisiones", "264042", 1, 1);
+				//script += ConstruirInsert(26, "26404211", "Comisiones", "IComisiones", "Ppal", 2, "Comisiones", "2640421", 1, 1);
+				script += ConstruirInsert(26, "2640422", "Costos", "ICostos", "Ppal", 3, "Informes de Costos", "264042", 1, 0, "icon-coin-dollar", "InformesCostos");
+				script += ConstruirInsert(26, "26404221", "Utilidad Operativa", "IUtilidadOperativa", "Ppal", 3, "Utilidad Operativa", "2640422", 1, 0, "icon-primitive-dot");
+
+				// Informes Seguridad
+				script += ConstruirInsert(26, "264049", "Informes del Sistema", "IGSistema", "Ppal", 1, "Informes del Sistema", "26404", 0, 0);
+				script += ConstruirInsert(26, "2640491", "Seguridad", "ISeguridad", "Ppal", 1, "Informes de Seguridad", "264049", 1, 0);
+				script += ConstruirInsert(26, "26404911", "Usuarios", "IUsuarios", "Ppal", 3, "Informes de Usuarios", "2640491", 1, 0, "icon-users4");
+				script += ConstruirInsert(26, "26404912", "Perfiles", "IPerfiles", "Ppal", 3, "Informes de Perfiles", "2640491", 1, 0);
+				script += ConstruirInsert(26, "26404913", "Permisos Usuario", "IPUsuario", "Ppal", 3, "Informe de Permisos X Usuario", "2640491", 1, 0);
+				script += ConstruirInsert(26, "26404914", "Permisos Perfil", "IPPerfil", "Ppal", 3, "Informe de Permisos X Perfil", "2640491", 1, 0);
+				script += ConstruirInsert(26, "26404915", "Auditoria", "IAuditoria", "Ppal", 1, "Informe de Auditoria", "2640491", 1, 0);
+
+				//Herramientas
+				script += ConstruirInsert(26, "26405", "Herramientas", "Herramientas", "Ppal", 1, "", "26", 0, 1, "icon-primitive-dot");
+				script += ConstruirInsert(26, "264051", "Usuarios", "GUsuarios", "Ppal", 1, "", "26405", 0, 1, "icon-users4");
+				script += ConstruirInsert(26, "2640511", "Usuarios", "HUsuarios", "Ppal", 1, "Maestro de Usuarios", "264051", 1, 1, "icon-users4", "Usuarios");
+				script += ConstruirInsert(26, "2640512", "Permisos x Usuario", "HPermisosUsuario", "Ppal", 1, "Permisos x Usuario", "264051", 1, 1, "icon-user-check", "UsuariosPermisos");
+				script += ConstruirInsert(26, "2640513", "Cambio Clave", "HCambioClave", "Ppal", 1, "Cambio de Clave del Usuario Actual", "264051", 1, 0);
+				script += ConstruirInsert(26, "264052", "Perfiles", "GPerfiles", "Ppal", 1, "Perfiles", "26405", 0, 1, "icon-primitive-dot");
+				script += ConstruirInsert(26, "2640521", "Perfiles", "HPerfiles", "Ppal", 1, "Perfiles de Seguridad del Sistema", "264052", 1, 1, "icon-users2", "Perfiles");
+				script += ConstruirInsert(26, "2640522", "Permisos x Perfil", "HPermisosPerfil", "Ppal", 1, "Permisos x Perfil", "264052", 1, 1, "icon-user-check", "PermisosPerfil");
+				script += ConstruirInsert(26, "2640523", "Usuarios x Perfil", "HUsuariosPerfil", "Ppal", 1, "Usuarios x Perfil", "264052", 1, 1, "icon-users", "UsuariosPerfil");
+				script += ConstruirInsert(26, "2640524", "Cambio Periodo", "HCambioPeriodo", "Ppal", 1, "Cambio Periodo x Perfil", "264052", 1, 0);
+				script += ConstruirInsert(26, "264053", "Administracion", "GAdministracion", "Ppal", 1, "", "26405", 0, 1, "icon-primitive-dot");
+				script += ConstruirInsert(26, "2640531", "Abrir Periodo", "HuCerrado", "Ppal", 1, "Abrir Periodo Actual", "264053", 1, 1, "icon-primitive-dot", "CambioPeriodo");
+				script += ConstruirInsert(26, "2640532", "Parámetros", "HuParametros", "Ppal", 1, "Parámetros Generales del Sistema", "264053", 1, 0, "icon-hammer-wrench", "ParametrosGenerales");
+				script += ConstruirInsert(26, "2640533", "Parametros Año", "HuParametrosAno", "Ppal", 1, "Parámetros x Año", "264053", 1, 1, "icon-calendar", "ParametrosAño");
+				script += ConstruirInsert(26, "2640534", "Formatos", "HaFormatos", "Ppal", 1, "Formatos de impresión de documentos", "264053", 1, 1, "icon-file-spreadsheet", "Formatos");
+				script += ConstruirInsert(26, "2640535", "Auditoría", "HaAuditoria", "Ppal", 1, "Auditoría del Sistema", "264053", 1, 0);
+				script += ConstruirInsert(26, "2640536", "Cambio Clave Compañía", "HACAMBIOCC", "Ppal", 1, "Cambio Clave Compañía", "264053", 1, 0);
+				script += ConstruirInsert(26, "2640537", "Consultas", "HaConsultas", "Ppal", 1, "Consultas a la base de datos", "264053", 1, 0);
+				script += ConstruirInsert(26, "2640538", "Copia Seguridad", "HaCopiasSeg", "Ppal", 1, "Copias de Seguridad de la base de datos", "264053", 1, 0);
+				script += ConstruirInsert(26, "2640539", "Diseñador Local", "HaDisenoLocal", "Ppal", 3, "Diseñador de Locales", "264053", 1, 0);
+				script += ConstruirInsert(26, "264053A", "Parámetros Cia", "HuParametrosCia", "Ppal", 1, "Parámetros Generales de la Compañia", "264053", 1, 0);
+				script += ConstruirInsert(26, "264054", "Interfaz", "GInterfaz", "Ppal", 1, "", "26405", 0, 0, "icon-primitive-dot");
+				script += ConstruirInsert(26, "2640541", "Contabilidad", "HIContabilidad", "Ppal", 1, "Interfaz Contable", "264054", 1, 0, "icon-calculator2", "Contabilidad");
+				script += ConstruirInsert(26, "2640542", "Archivos", "HInterfaz", "Ppal", 1, "Archivos", "264054", 1, 0, "icon-files-empty2", "Archivos");
+
+				//Utilitarios
+				script += ConstruirInsert(26, "26406", "Utilitarios", "Utilitarios", "Ppal", 1, "", "26", 0, 0);
+				script += ConstruirInsert(26, "264061", "Generales", "GGenerales", "Ppal", 1, "Generales", "26406", 0, 0);
+				script += ConstruirInsert(26, "2640611", "Visor Gerencial POS", "UGVisor", "Ppal", 3, "Visor Gerencial Puntos de Venta", "264061", 1, 1);
+				script += ConstruirInsert(26, "2640612", "Transporte Datos", "UTransporteDatos", "Ppal", 3, "Transporte de Datos", "264061", 1, 0);
+				script += ConstruirInsert(26, "2640613", "Activar", "UActivaDocumentos", "Ppal", 1, "Activar de Documentos", "264061", 1, 0);
+				script += ConstruirInsert(26, "2640614", "Generales", "UGenerales", "Ppal", 1, "Generales", "264061", 1, 0);
+				script += ConstruirInsert(26, "2640615", "Asignar Precios", "UAsingnarPreciosVenta", "Ppal", 2, "Asignar Precios de Venta", "264061", 1, 0);
+				script += ConstruirInsert(26, "2640616", "Puntos", "UPuntos", "Ppal", 3, "parametrizacion de Puntos", "264061", 1, 0);
+				script += ConstruirInsert(26, "2640617", "Ofertas", "UOfertas", "Ppal", 3, "parametrizacion de Ofertas", "264061", 1, 0);
+
+				//Otras Aplicaciones
+				script += ConstruirInsert(26, "26499", "Otras Aplicaciones", "UOtrasAP", "Ppal", 3, "", "26", 0, 1);
+				script += ConstruirInsert(26, "264991", "Maestros", "UMOtrasAp", "Ppal", 3, "Maestros otras aplicaciones", "26499", 0, 1);
+				script += ConstruirInsert(26, "26499101", "Plan de Cuentas", "APlanContable", "Ppal", 3, "Maestro Plan Contable", "264991", 1, 1);
+				script += ConstruirInsert(26, "26499102", "Causas", "CRMCausas", "Ppal", 3, "Maestro Causas", "264991", 1, 0);
 
 				return script;
 			}

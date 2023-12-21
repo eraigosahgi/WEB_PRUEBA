@@ -176,50 +176,60 @@ namespace HGIDataMigraciones
 				List<int> permisos_erp = new List<int> { CodigosAplicativo.HGInetAdministrativ.GetHashCode(),
 					CodigosAplicativo.HGInetContable.GetHashCode(),
 					CodigosAplicativo.HGInetNomina.GetHashCode(),
-					CodigosAplicativo.HGInetPOS.GetHashCode()
+					CodigosAplicativo.HGInetPOS.GetHashCode(),
 				};
 
-				if (permisos_erp.Contains(auth.app_codigo))
+				//if (permisos_erp.Contains(auth.app_codigo))
+				//{
+				string script_opciones = "SELECT * FROM TblOpciones WHERE Aplicacion=" + auth.app_codigo;
+
+				Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
+				DataTable dt_opciones = new DataTable();
+				dt_opciones = Cmd.SelectSqlDataSet(script_opciones, "TB1").Tables[0];
+
+				if (dt_opciones.Rows.Count == 0)
 				{
-					string script_opciones = "SELECT * FROM TblOpciones WHERE Aplicacion=" + auth.app_codigo;
+					string script = string.Empty;
 
-					Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
-					DataTable dt_opciones = new DataTable();
-					dt_opciones = Cmd.SelectSqlDataSet(script_opciones, "TB1").Tables[0];
+					if (auth.app_codigo == CodigosAplicativo.HGInetAdministrativ.GetHashCode())
+						script = GestionPermisos.PermisosAdministrativo(auth);
+					else if (auth.app_codigo == CodigosAplicativo.HGInetContable.GetHashCode())
+						script = GestionPermisos.PermisosContable(auth);
+					else if (auth.app_codigo == CodigosAplicativo.HGInetNomina.GetHashCode())
+						script = GestionPermisos.PermisosNomina(auth);
+					else if (auth.app_codigo == CodigosAplicativo.HGInetPOS.GetHashCode())
+						script = GestionPermisos.PermisosPos(auth);
 
-					if (dt_opciones.Rows.Count == 0)
+					//PERMISOS HAPPGI
+					else if (auth.app_codigo == CodigosAplicativo.Happgi.GetHashCode())
+						script = GestionPermisos.PermisosHappgiAdministrativo(auth);
+					else if (auth.app_codigo == CodigosAplicativo.HappgiContable.GetHashCode())
+						script = GestionPermisos.PermisosHappgiContable(auth);
+					else if (auth.app_codigo == CodigosAplicativo.HappgiNomina.GetHashCode())
+						script = GestionPermisos.PermisosHappgiNomina(auth);
+					else if (auth.app_codigo == CodigosAplicativo.HappgiPos.GetHashCode())
+						script = GestionPermisos.PermisosHappgiPos(auth);
+
+					if (!string.IsNullOrWhiteSpace(script))
 					{
-						string script = string.Empty;
-
-						if (auth.app_codigo == CodigosAplicativo.HGInetAdministrativ.GetHashCode())
-							script = GestionPermisos.PermisosAdministrativo(auth);
-						else if (auth.app_codigo == CodigosAplicativo.HGInetContable.GetHashCode())
-							script = GestionPermisos.PermisosContable(auth);
-						else if (auth.app_codigo == CodigosAplicativo.HGInetNomina.GetHashCode())
-							script = GestionPermisos.PermisosNomina(auth);
-						else if (auth.app_codigo == CodigosAplicativo.HGInetPOS.GetHashCode())
-							script = GestionPermisos.PermisosPos(auth);
-
-						if (!string.IsNullOrWhiteSpace(script))
-						{
-							string script_completo = @"
+						string script_completo = @"
 						/*Se Inahiblitan todos los trigger de la tabla*/
 						ALTER TABLE TblOpciones DISABLE TRIGGER ALL;"
-							+ Environment.NewLine + Environment.NewLine + script
-							+ Environment.NewLine + Environment.NewLine +
-							@"/*Se habilitan todos los trigger de la tabla*/
+						+ Environment.NewLine + Environment.NewLine + script
+						+ Environment.NewLine + Environment.NewLine +
+						@"/*Se habilitan todos los trigger de la tabla*/
 						ALTER TABLE TblOpciones ENABLE TRIGGER ALL";
 
-							string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
-							Cl_Funciones.EjecutaInstruccion(script_completo, 1, conexion_sql);
+						string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+						Cl_Funciones.EjecutaInstruccion(script_completo, 1, conexion_sql);
 
-							//Insertar todas las opciones por perfil (activa las del perfil administrador)
-							PermisosXPerfilMasivo(auth);
-							//Insertar todas las opciones por usuario
-							PermisosXUsuarioMasivo(auth);
-						}
+						//Insertar todas las opciones por perfil (activa las del perfil administrador)
+						PermisosXPerfilMasivo(auth);
+						//Insertar todas las opciones por usuario
+						PermisosXUsuarioMasivo(auth);
 					}
 				}
+				//}
 
 			}
 			catch (Exception exception)
