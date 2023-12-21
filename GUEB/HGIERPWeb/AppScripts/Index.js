@@ -19,9 +19,30 @@ UsuariosConectados_Storage = [];
 
 var app = angular.module("app", ["AppSrvMenu", "ngRoute", "AppSrvComboTabla", "AppSrvListaGenerica", "AppSrvUnidades", "AppSrvTarifasIva", "AppSrvTarifasImpto1", "AppSrvMonedas", "AppSrvUsuarios", "AppSrvDocumentos", "AppSrvProductos", "AppSrvTransacciones", "AppSrvEmpresas", "AppSrvConceptosNotasDIAN", "AppSrvConceptosDocAdicionalDIAN", "AppSrvTerceros", "AppSrvDatosFijos", "AppSrvOpcionesPorUsuario", "AppSrvRegimenTrib", "AppSrvTarifasRetenciones", "AppSrvFormasPago", "AppSrvFEResolucion", "AppSrvPSConfiguraciones", "AppSrvCalendario", "AppSrvDocumentosElectronicos", "AppSrvCiudades", "AppSrvActividadesEconomicas", "AppSrvAyuda", "AppSrvFormatosNet", "AppSrvComprobantes", "AppSrvLicenciamiento", "AppSrvConceptosPago", "AppSrvTiposTerceros", "AppSrvEntidadesFinancieras", "AppSrvTarifasCree", "AppSrvBancos", "AppSrvVendedores", "AppSrvTurnos", "AppSrvEmpleadosContratos", "AppSrvNetos", "AppSrvCalendarioNom", "AppSrvFestivos"]);
 const opcionesFormatoFecha = { year: 'numeric', month: 'long', day: 'numeric' };
-//Controlador principal del route
-app.controller("indexController", function ($http, $scope, $compile, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales, SrvEmpresas) {
 
+
+//Controlador principal del route
+app.controller("indexController", function ($http, $scope, $compile, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales, SrvEmpresas, SrvUsuariosPerfil, SrvCajas) {
+
+    var HabilitarMovCajas = false;
+
+    if (sessionStorage.getItem("AplicacionCodigo") == 26) {
+        SrvUsuariosPerfil.ObtenerPerfilAdmin().then(function (resp) {
+            var PerfilAdmin = resp;
+            if (PerfilAdmin) {
+                HabilitarMovCajas = true;
+            } else {
+                // Consulta si tiene cajas asignadas
+                SrvCajas.ObtenerAsignado().then(function (resp2) {
+                    if (resp2.length != 0) {
+                        HabilitarMovCajas = true;
+                    } else {
+                        HabilitarMovCajas = false;
+                    }
+                })
+            }
+        });
+    }
 
     //Validacion ERP o happgi
     //#ff5100 -> Happgi
@@ -142,142 +163,171 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
         var cod_app = sessionStorage.getItem("AplicacionCodigo");
 
-        if (cod_app == null) {
-            var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
-            cod_app = datos_usuario[0].Aplicacion;
-        }
-
-        switch (cod_app) {
-            case "23":
-                //Administración
-                lista_tabs = sessionStorage.getItem("TabsAdm");
-                break;
-            case "24":
-                //Contabilidad
-                lista_tabs = sessionStorage.getItem("TabsCon");
-                break;
-            case "25":
-                //Nómina
-                lista_tabs = sessionStorage.getItem("TabsNom");
-                break;
-            case "26":
-                //POS
-                lista_tabs = sessionStorage.getItem("TabsPos");
-                break;
-            case "27":
-                //CRM
-                lista_tabs = sessionStorage.getItem("TabsCrm");
-                break;
-        }
-
-        lista_tabs = JSON.parse(lista_tabs);
-
-        if (elimina) {
-            for (var i = 0; i < lista_tabs.length; i++) {
-                if (lista_tabs[i].Permiso == permiso) {
-                    lista_tabs.splice(i, 1);
-
-                    const index = TabsMenu.option('dataSource').indexOf(lista_tabs[i]);
-
-                    TabsMenu.option('dataSource', lista_tabs)
-                    if (index >= lista_tabs.length && index > 0)
-                        TabsMenu.option('selectedIndex', index - 1);
-
-                    break;
+        if (ruta == "MovimientosDeCaja") {
+            SrvUsuariosPerfil.ObtenerPerfilAdmin().then(function (resp) {
+                var PerfilAdmin = resp;
+                if (PerfilAdmin) {
+                    HabilitarMovCajas = true;
+                    agregarListaMenu(lista_tabs, agrega_item, cod_app, permiso, titulo, ruta, elimina);
+                } else {
+                    // Consulta si tiene cajas asignadas
+                    SrvCajas.ObtenerAsignado().then(function (resp2) {
+                        if (resp2.length != 0) {
+                            HabilitarMovCajas = true;
+                            agregarListaMenu(lista_tabs, agrega_item, cod_app, permiso, titulo, ruta, elimina);
+                        } else {
+                            HabilitarMovCajas = false;
+                            LoadSwalBasic('warning', 'Notificación', 'El usuario actual no tiene cajas asociadas para realizar movimientos', 'btn btn-warning', 'Aceptar');
+                        }
+                    })
                 }
-            }
+            });
         } else {
-            var item = { Permiso: permiso, Ruta: ruta, Titulo: titulo };
+            agregarListaMenu(lista_tabs, agrega_item, cod_app, permiso, titulo, ruta, elimina);
+        }  
 
-            if (lista_tabs == null || lista_tabs == undefined || lista_tabs == '') {
-                lista_tabs = [];
-                agrega_item = true;
+    };
+
+    function agregarListaMenu(lista_tabs, agrega_item, cod_app, permiso, titulo, ruta, elimina) {
+        if (ruta == "MovimientosDeCaja" && HabilitarMovCajas == false) {
+            LoadSwalBasic('warning', 'Notificación', 'El usuario actual no tiene cajas asociadas para realizar movimientos', 'btn btn-warning', 'Aceptar');
+        } else {
+            if (cod_app == null) {
+                var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+                cod_app = datos_usuario[0].Aplicacion;
             }
-            else {
+
+            switch (cod_app) {
+                case "23":
+                    //Administración
+                    lista_tabs = sessionStorage.getItem("TabsAdm");
+                    break;
+                case "24":
+                    //Contabilidad
+                    lista_tabs = sessionStorage.getItem("TabsCon");
+                    break;
+                case "25":
+                    //Nómina
+                    lista_tabs = sessionStorage.getItem("TabsNom");
+                    break;
+                case "26":
+                    //POS
+                    lista_tabs = sessionStorage.getItem("TabsPos");
+                    break;
+                case "27":
+                    //CRM
+                    lista_tabs = sessionStorage.getItem("TabsCrm");
+                    break;
+            }
+
+            lista_tabs = JSON.parse(lista_tabs);
+
+            if (elimina) {
                 for (var i = 0; i < lista_tabs.length; i++) {
                     if (lista_tabs[i].Permiso == permiso) {
-                        agrega_item = false;
+                        lista_tabs.splice(i, 1);
 
-                        TabsMenu.option('selectedIndex', i);
+                        const index = TabsMenu.option('dataSource').indexOf(lista_tabs[i]);
+
+                        TabsMenu.option('dataSource', lista_tabs)
+                        if (index >= lista_tabs.length && index > 0)
+                            TabsMenu.option('selectedIndex', index - 1);
+
                         break;
                     }
                 }
-            }
+            } else {
+                var item = { Permiso: permiso, Ruta: ruta, Titulo: titulo };
 
-            if (agrega_item) {
-                lista_tabs.push(item);
+                if (lista_tabs == null || lista_tabs == undefined || lista_tabs == '') {
+                    lista_tabs = [];
+                    agrega_item = true;
+                }
+                else {
+                    for (var i = 0; i < lista_tabs.length; i++) {
+                        if (lista_tabs[i].Permiso == permiso) {
+                            agrega_item = false;
 
-                var tabPanelItems = TabsMenu.option('dataSource');
-
-                if (tabPanelItems == null) {
-                    tabPanelItems = [];
+                            TabsMenu.option('selectedIndex', i);
+                            break;
+                        }
+                    }
                 }
 
-                tabPanelItems.push(item);
-                TabsMenu.option('dataSource', tabPanelItems);
-                TabsMenu.option('selectedIndex', tabPanelItems.length - 1);
+                if (agrega_item) {
+                    lista_tabs.push(item);
+
+                    var tabPanelItems = TabsMenu.option('dataSource');
+
+                    if (tabPanelItems == null) {
+                        tabPanelItems = [];
+                    }
+
+                    tabPanelItems.push(item);
+                    TabsMenu.option('dataSource', tabPanelItems);
+                    TabsMenu.option('selectedIndex', tabPanelItems.length - 1);
+                }
+            }
+
+            if (lista_tabs.length == 0) {
+                $('#lbltituloPagina').text("");
+                $('#lblRutaPagina').text("Inicio");
+
+                $('#FondoIndex').show();
+                $('#TabsMenu').hide();
+
+                switch (cod_app) {
+                    case "23":
+                        //Administración
+                        sessionStorage.removeItem("TabsAdm"), agrega_item = true;
+                        break;
+                    case "24":
+                        //Contabilidad
+                        sessionStorage.removeItem("TabsCon"), agrega_item = true;
+                        break;
+                    case "25":
+                        //Nómina
+                        sessionStorage.removeItem("TabsNom"), agrega_item = true;
+                        break;
+                    case "26":
+                        //Pos
+                        sessionStorage.removeItem("TabsPos"), agrega_item = true;
+                        break;
+                    case "27":
+                        //Crm
+                        sessionStorage.removeItem("TabsCrm"), agrega_item = true;
+                        break;
+                }
+
+            } else {
+                $('#FondoIndex').hide();
+                $('#TabsMenu').show();
+
+                switch (cod_app) {
+                    case "23":
+                        //Administración
+                        sessionStorage.setItem("TabsAdm", JSON.stringify(lista_tabs));
+                        break;
+                    case "24":
+                        //Contabilidad
+                        sessionStorage.setItem("TabsCon", JSON.stringify(lista_tabs));
+                        break;
+                    case "25":
+                        //Nómina
+                        sessionStorage.setItem("TabsNom", JSON.stringify(lista_tabs));
+                        break;
+                    case "26":
+                        //Pos
+                        sessionStorage.setItem("TabsPos", JSON.stringify(lista_tabs));
+                        break;
+                    case "27":
+                        //Crm
+                        sessionStorage.setItem("TabsCrm", JSON.stringify(lista_tabs));
+                        break;
+                }
             }
         }
-
-        if (lista_tabs.length == 0) {
-            $('#lbltituloPagina').text("");
-            $('#lblRutaPagina').text("Inicio");
-
-            $('#FondoIndex').show();
-            $('#TabsMenu').hide();
-
-            switch (cod_app) {
-                case "23":
-                    //Administración
-                    sessionStorage.removeItem("TabsAdm"), agrega_item = true;
-                    break;
-                case "24":
-                    //Contabilidad
-                    sessionStorage.removeItem("TabsCon"), agrega_item = true;
-                    break;
-                case "25":
-                    //Nómina
-                    sessionStorage.removeItem("TabsNom"), agrega_item = true;
-                    break;
-                case "26":
-                    //Pos
-                    sessionStorage.removeItem("TabsPos"), agrega_item = true;
-                    break;
-                case "27":
-                    //Crm
-                    sessionStorage.removeItem("TabsCrm"), agrega_item = true;
-                    break;
-            }
-
-        } else {
-            $('#FondoIndex').hide();
-            $('#TabsMenu').show();
-
-            switch (cod_app) {
-                case "23":
-                    //Administración
-                    sessionStorage.setItem("TabsAdm", JSON.stringify(lista_tabs));
-                    break;
-                case "24":
-                    //Contabilidad
-                    sessionStorage.setItem("TabsCon", JSON.stringify(lista_tabs));
-                    break;
-                case "25":
-                    //Nómina
-                    sessionStorage.setItem("TabsNom", JSON.stringify(lista_tabs));
-                    break;
-                case "26":
-                    //Pos
-                    sessionStorage.setItem("TabsPos", JSON.stringify(lista_tabs));
-                    break;
-                case "27":
-                    //Crm
-                    sessionStorage.setItem("TabsCrm", JSON.stringify(lista_tabs));
-                    break;
-            }
-        }
-
-    };
+    }
 
     $rootScope.CargarTabs = function () {
         var lista_tabs = [];
@@ -341,14 +391,14 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
     }
 
     function titleTemplate(itemData, itemIndex, itemElement) {
-
         itemElement.append($('<span>').text(`${itemData.Titulo}`));
         if (!itemData.isLast) {
             itemElement.append(
-				$('<i style="margin-left:8% !important; font-size:14px !important; color: red !important">').addClass('dx-icon').addClass('dx-icon-close').click(() => {
-				    $rootScope.ListaTabsMenu(itemData.Permiso, itemData.Ruta, itemData.Titulo, true);
-				}));
+                $('<i style="margin-left:8% !important; font-size:14px !important; color: red !important">').addClass('dx-icon').addClass('dx-icon-close').click(() => {
+                    $rootScope.ListaTabsMenu(itemData.Permiso, itemData.Ruta, itemData.Titulo, true);
+                }));
         }
+
     };
 
     function GetRutaUrl(pagina) {

@@ -210,7 +210,7 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
         [JwtAuthentication]
         [HttpGet]
         [Route("api/UsuariosPerfil/ConsultarPerfilAdmin")]
-        public HttpResponseMessage ConsultarPerfilAdmin(string codigo)
+        public HttpResponseMessage ConsultarPerfilAdmin()
         {
             try
             {
@@ -218,7 +218,7 @@ namespace HGIWebApi.ApiControllers.General.UsuariosPerfil
 
                 Ctrl_UsuariosPerfil _Usuario = new Ctrl_UsuariosPerfil(auth);
 
-                List<TblUsuariosXPerfil> usuario = _Usuario.Consultar_Usuario(codigo);
+                List<TblUsuariosXPerfil> usuario = _Usuario.Consultar_Usuario(auth.App_Usuario);
 
                 var resp = false;
 

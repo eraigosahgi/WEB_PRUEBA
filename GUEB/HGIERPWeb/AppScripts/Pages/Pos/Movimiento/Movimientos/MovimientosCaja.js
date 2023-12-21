@@ -18,7 +18,6 @@ var PerfilAdmin = false;
 
 app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja, SrvCajas, SrvUsuariosPerfil, SrvOpcionesPorUsuario) {
 
-
     // Instanciar variables
     var Datos_MovimientosCaja_StrIdCaja,
         //Datos_MovimientosCaja_IntIdRegistroCaja,
