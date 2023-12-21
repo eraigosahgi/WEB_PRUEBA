@@ -177,7 +177,7 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 			}, {
 			    caption: "Consulta",
 			    dataField: "IntConsulta",
-                dataType: "Int"
+                dataType: "boolean"
 			}, {
 			    caption: "Código DIAN",
 			    dataField: "StrCodigoDIAN",
