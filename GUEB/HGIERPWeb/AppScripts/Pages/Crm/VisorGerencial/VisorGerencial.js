@@ -149,11 +149,9 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
                     try {
 
-                        if (sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing') == "" || sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing') == undefined) {
-                            console.log("Reinicio las plantillas");
+                        if (sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing') == "" || sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing') == undefined) {                           
                             return '{"fields":[],"columnExpandedPaths":[],"rowExpandedPaths":[]}';
-                        } else {
-                            console.log("Busco de la sesion");
+                        } else {                            
                             return JSON.parse(sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing'));
                         }
 
@@ -402,6 +400,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
                 //Guarda la plantilla en base de datos
                 SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
+                    $('#wait').show();
 
                     //Guarda la configuracion del pivot en base de datos, asociado a la plantilla
                     sendStorageRequest(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-pivotgrid-storing'));
@@ -610,15 +609,11 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                     txt_hgi_Plantilla_Filtros = $('#SlbListaPlantillas').val();
                 },
                 onValueChanged: function (data) {
-
                     if (data.value != undefined && data.value != "") {
-
                         var datos_item = data.component.option('selectedItem');
                         try {
                             txt_hgi_Plantilla_Filtros = datos_item.Plantilla;
-
                             ActivarAutoguardado();
-
                         } catch (e) {
 
                         }

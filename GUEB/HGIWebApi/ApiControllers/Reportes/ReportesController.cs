@@ -580,25 +580,25 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                             if (item.Name.ToLower().ToString() == "fechadesde")
                             {
-                                if (tipo_fecha == "Periodo")
-                                {
-                                    script = script.Replace(string.Format("@{0}", item.Name), " 1=1 or '1900-01-01'");
-                                }
-                                else
-                                {
+                                //if (tipo_fecha == "Periodo")
+                                //{
+                                //    script = script.Replace(string.Format("@{0}", item.Name), " 1=1 or '1900-01-01'");
+                                //}
+                                //else
+                                //{
                                     script = script.Replace(string.Format("@{0}", item.Name), "'" + FechaInicio + "'");
-                                }
+                                //}
                             }
                             if (item.Name.ToLower().ToString() == "fechahasta")
                             {
-                                if (tipo_fecha == "Periodo")
-                                {
-                                    script = script.Replace(string.Format("@{0}", item.Name), " '1900-01-01' or 1=1 ");
-                                }
-                                else
-                                {
+                                //if (tipo_fecha == "Periodo")
+                                //{
+                                //    script = script.Replace(string.Format("@{0}", item.Name), " '1900-01-01' or 1=1 ");
+                                //}
+                                //else
+                                //{
                                     script = script.Replace(string.Format("@{0}", item.Name), "'" + FechaFin + "'");
-                                }
+                                //}
                             }
 
                             break;
