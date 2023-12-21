@@ -158,21 +158,44 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 				dataField: "StrDescripcion",
 				dataType: "string"
 			}, {
-				caption: "% Com.Banco",
-				dataField: "IntComision",
-				visible: false,
-				format: {
-					type: "percent",
-					precision: ptro_gen_porcentaje_decimales,
-				},
+                caption: "Grupo",
+                dataField: "IntFpGrupo",
+                dataType: "int",
+                lookup: {
+                    dataSource: DevExpress.data.AspNet.createStore({
+                        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarFormaPagoNew/',
+                        loadParams: { select: "['Codigo','Descripcion']" },
+                        onBeforeSend: function (method, ajaxOptions) {
+                            ajaxOptions.headers = {
+                                'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                            };
+                        }
+                    }),
+                    valueExpr: 'Codigo',
+                    displayExpr: 'Descripcion'
+                }
 			}, {
-				caption: "% Ret.Banco",
-				dataField: "IntRetencion",
-				visible: false,
-				format: {
-					type: "percent",
-					precision: ptro_gen_porcentaje_decimales,
-				},
+			    caption: "Consulta",
+			    dataField: "IntConsulta",
+                dataType: "Int"
+			}, {
+			    caption: "Código DIAN",
+			    dataField: "StrCodigoDIAN",
+                dataType: "string",
+                lookup: {
+                    dataSource: DevExpress.data.AspNet.createStore({
+                        key: 'StrIdCodigo',
+                        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/FEListasApi/ConsultarListaNew?codigo_lista=2',
+                        loadParams: { select: "['CodigoItem','DescripcionItem']" },
+                        onBeforeSend: function (method, ajaxOptions) {
+                            ajaxOptions.headers = {
+                                'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                            };
+                        }
+                    }),
+                    valueExpr: 'CodigoItem',
+                    displayExpr: 'DescripcionItem'
+                }
 			}]
 		});
 	}
