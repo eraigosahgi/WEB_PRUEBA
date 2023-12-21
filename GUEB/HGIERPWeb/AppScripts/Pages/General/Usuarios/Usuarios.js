@@ -581,14 +581,14 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
             $('#StrIdUsuario').focus();
         }, 500);
 
-        if ($rootScope.Edicion > 1 && CampoTemporalesUsuario == true) {
+        //if ($rootScope.Edicion > 1 && CampoTemporalesUsuario == true) {
 
             $("#tabs_usuario_General").click();
             $("#tabs_usuario_General").addClass("active");
 
             $("#tabs_usuario_Temporales").hide();
             $("#tabs_usuario_Temporales").removeClass("active");
-        }
+        //}
     }
 
     //Editar
