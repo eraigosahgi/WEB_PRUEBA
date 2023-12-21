@@ -9,8 +9,8 @@ namespace HGIDataMigraciones
 	public class Version20234100
 	{
 		/// <summary>
-		/// Script versión 2023.3
-		/// Código Versión: 20233100
+		/// Script versión 2023.4
+		/// Código Versión: 20234100
 		/// </summary>
 		/// <returns></returns>
 		public static string GetScript_20234100()
@@ -240,8 +240,8 @@ namespace HGIDataMigraciones
 
 
 		/// <summary>
-		/// Script versión 2023.3
-		/// Código Versión: 20233100
+		/// Script versión 2023.4 Rev3
+		/// Código Versión: 20234103
 		/// </summary>
 		/// <returns></returns>
 		public static string GetScript_20234103()
@@ -262,7 +262,11 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
-
+		/// <summary>
+		/// Script versión 2023.4 Rev4
+		/// Código Versión: 20234104
+		/// </summary>
+		/// <returns></returns>
 		public static string GetScript_20234104()
 		{
 			string sql = @"
@@ -296,8 +300,11 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
-
-
+		/// <summary>
+		/// Script versión 2023.4 Rev6
+		/// Código Versión: 20234106
+		/// </summary>
+		/// <returns></returns>
 		public static string GetScript_20234106()
 		{
 			string sql = @"
@@ -315,6 +322,91 @@ namespace HGIDataMigraciones
 			return sql;
 		}
 
+		/// <summary>
+		/// Script versión 2023.4 Rev6
+		/// Código Versión: 20234106
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20234108(int app_codigo)
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2023.4 Rev8 ****************************************/
+
+				/********** CASO 731363 Nuevos Campos **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'bitEliminaAuditoria' AND TABLE_NAME = 'TblEmpresas')
+				BEGIN
+				ALTER TABLE TblEmpresas
+					ADD bitEliminaAuditoria bit NOT NULL default(0);
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntMesesEliminacionAu' AND TABLE_NAME = 'TblEmpresas')
+				BEGIN
+				ALTER TABLE TblEmpresas
+					ADD IntMesesEliminacionAu smallint NOT NULL default(1);
+				END
+
+				/********** Nueva Tabla **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.TABLES
+				WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = 'TblAuditoriaEliminacion')
+				BEGIN
+					CREATE TABLE TblAuditoriaEliminacion(
+						StrUsuario varchar(50) NULL,
+						DatFechaInicio date NULL,
+						DatFechaFinal date NULL
+					) ON  [PRIMARY]
+				END
+
+				/********** Nuevo Permiso ERP **********/
+				IF  not exists 
+				(SELECT * FROM TblOpciones where IdOpcion = '402144')
+				BEGIN
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+
+					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
+					VALUES (4,	'402144', 'DIAN', 'DIAN', 3, 'BtnDIAN', '40214', 1, 0, 1, 0, NULL,	NULL, 0, NEWID())
+
+					/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
+				END"
+				+ ProcesosGenerales.PermisoPerfilAdmin(4, "402144") + ProcesosGenerales.PermisosXPerfil(4, "402144") + ProcesosGenerales.PermisosXUsuario(4, "402144")
+				+ @"
+				/********** CASO 739568 Nuevos Permisos **********/
+				IF  not exists 
+				(SELECT * FROM TblOpciones where IdOpcion = '402211')
+				BEGIN
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+
+					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
+					VALUES (4,	'402211', 'Toma Física', 'Ppal', 3, 'MTomaFisica', '40221', 1, 0, 1, 1, NULL,	NULL, 0, NEWID())
+
+					/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
+				END"
+				+ ProcesosGenerales.PermisoPerfilAdmin(4, "402211") + ProcesosGenerales.PermisosXPerfil(4, "402211") + ProcesosGenerales.PermisosXUsuario(4, "402211")
+
+				+ @"IF  not exists 
+				(SELECT * FROM TblOpciones where IdOpcion = '402212')
+				BEGIN
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+
+					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
+					VALUES (4,	'402212', 'Toma Física por fecha', 'Ppal', 3, 'MTomaFisicaFecha', '40221', 1, 0, 1, 1, NULL,	NULL, 0, NEWID())
+
+					/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
+				END"
+				+ ProcesosGenerales.PermisoPerfilAdmin(4, "402212") + ProcesosGenerales.PermisosXPerfil(4, "402212") + ProcesosGenerales.PermisosXUsuario(4, "402212");
+			
+			return sql;
+		}
 
 	}
 }

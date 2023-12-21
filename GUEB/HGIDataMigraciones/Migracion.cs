@@ -204,6 +204,12 @@ namespace HGIDataMigraciones
 				EjcutarMigracion(empresa_identificacion, string.Empty, "20233103", conexion_sql, Version);
 			}
 
+			//Versión 2023.3 RTM (20233200)
+			if (Version < 20233200)
+			{
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20233200", conexion_sql, Version);
+			}
+
 			//Versión 2023.4 (20234100)
 			if (Version < 20234100)
 			{
@@ -235,9 +241,9 @@ namespace HGIDataMigraciones
 				{
 					EjcutarMigracion(empresa_identificacion, sql, "20234103", conexion_sql, Version);
 					GestionVistas.QryAcumulados(auth);
-				}				
+				}
 			}
-			
+
 			//Versión 2023.4 Rev4 (20234104)
 			if (Version < 20234104)
 			{
@@ -261,6 +267,22 @@ namespace HGIDataMigraciones
 				if (!string.IsNullOrEmpty(sql))
 				{
 					EjcutarMigracion(empresa_identificacion, sql, "20234106", conexion_sql, Version);
+				}
+			}
+
+			//Versión 2023.4 Rev7 (20234107)
+			if (Version < 20234107)
+			{
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20234107", conexion_sql, Version);
+			}
+
+			//Versión 2023.4 Rev8 (20234108)
+			if (Version < 20234108)
+			{
+				string sql = Version20234100.GetScript_20234108(app_codigo);
+				if (!string.IsNullOrEmpty(sql))
+				{
+					EjcutarMigracion(empresa_identificacion, sql, "20234108", conexion_sql, Version);
 				}
 			}
 

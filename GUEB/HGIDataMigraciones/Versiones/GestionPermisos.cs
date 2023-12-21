@@ -1064,10 +1064,13 @@ namespace HGIDataMigraciones
 				script += ConstruirInsert(4, "402141", "Pago", "CmdPago", "Pago", 3, "Permite mostra laventana depago del F3", "40214", 1, 0);
 				script += ConstruirInsert(4, "402142", "Comanda", "CmdComanda", "Comanda", 3, "Permite imprimir la comanda", "40214", 1, 0);
 				script += ConstruirInsert(4, "402143", "Abrir cajon", "CmdAbrirCajon", "AbrirCajon", 3, "Abre cajon moneder", "40214", 1, 0);
+				script += ConstruirInsert(4, "402144", "DIAN", "BtnDIAN", "DIAN", 3, "Envia Documento A la DIAN", "40214", 1, 0);
 				script += ConstruirInsert(4, "40215", "Pagos", "MPagos", "Ppal", 3, "Pago de Documentos", "4021", 1, 1);
 				script += ConstruirInsert(4, "40216", "Consula de Productos", "MconsultaProducto", "Ppal", 1, "Consulta de productos", "4021", 1, 0);
 				script += ConstruirInsert(4, "4022", "Herramientas", "GHerramientas", "Ppal", 1, "Herramientas", "402", 0, 1);
 				script += ConstruirInsert(4, "40221", "Inventario - Toma Física", "MTomaFisica", "Ppal", 3, "Toma Física de Inventario", "4022", 1, 1);
+				script += ConstruirInsert(4, "402211", "Toma Física", "MTomaFisica", "Ppal", 3, "Toma Física de Inventario", "40221", 1, 1);
+				script += ConstruirInsert(4, "402212", "Toma Física por fecha", "MTomaFisicaFecha", "Ppal", 3, "Toma Física de Inventario por fecha", "40221", 1, 1);
 				script += ConstruirInsert(4, "4023", "Facturación Electrónica", "FacturaE", "Ppal", 1, "", "4", 0, 1);
 				script += ConstruirInsert(4, "40231", "FacturaE", "FGFacturaE", "Ppal", 1, "FacturaE", "4023", 0, 1);
 				script += ConstruirInsert(4, "402311", "Factura E", "MFacturaE", "Ppal", 1, "Facturación Electrónica", "40231", 1, 1);
