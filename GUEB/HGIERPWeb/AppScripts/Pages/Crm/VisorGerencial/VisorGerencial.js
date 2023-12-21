@@ -1,5 +1,5 @@
 ﻿
-var dataGridReporte;
+var dataPivotVisorGerencial;
 
 var seleccion;
 var indexSeleccionado = 0;
@@ -8,7 +8,7 @@ var IdSeleccionado;
 var gridDatos;
 
 var txt_hgi_Plantilla_Filtros;
-var reporte_guardar_cambios = true;
+var visor_guardar_cambios = true;
 
 app.controller('VisorGerencialController', function VisorGerencialController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
@@ -122,7 +122,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         visible: false,
         text: 'Contraer resultados agrupados',
         onValueChanged: function (data) {
-            $('#dataGridReporte').dxPivotGrid({
+            $('#dataPivotVisorGerencial').dxPivotGrid({
                 grouping: {
                     autoExpandAll: !data.value
                 }
@@ -130,19 +130,17 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         }
     });
 
-    generar_analytics('reporte', 'ingreso');
+    generar_analytics('visor_gerencial', 'ingreso');
 
 
     //************************************************
 
+    function LimpiarConsultaVisorGerencial() {
 
 
-    function LimpiarConsultaReportes() {
+        visor_guardar_cambios = true;
 
-
-        reporte_guardar_cambios = true;
-
-        gridDatos = $('#dataGridReporte').dxPivotGrid({
+        gridDatos = $('#dataPivotVisorGerencial').dxPivotGrid({
             onContextMenuPreparing: contextMenuPreparing,
             stateStoring: {
                 enabled: true,
@@ -234,16 +232,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             },
             searchPanel: {
                 visible: true,
-            },
-            //paging: {
-            //    pageSize: 20,
-            //},
-            //pager: {
-            //    showPageSizeSelector: true,
-            //    allowedPageSizes: [100, 200, 1000],
-            //    showInfo: true
-            //},
-
+            },            
             onToolbarPreparing: function (e) {
                 e.toolbarOptions.items.unshift(
                 {
@@ -280,12 +269,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             },
 
         }).dxPivotGrid('instance');
-        //try {
-        //	$('#filterBuilder').dxFilterBuilder('instance').option('value', null);
-        //} catch (e) {
-
-        //}
-
+    
         $('#panel_char_visor').hide();
 
     }
@@ -303,7 +287,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
     var txt_hgi_Expresado_En = "Pesos";
     var combotablaGenerico;
 
-    $('#Reportes_Lista_Reportes').dxSelectBox({
+    $('#Visor_Gerencial_Lista_Reportes').dxSelectBox({
         placeholder: "",
     });
 
@@ -355,7 +339,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
     //Consultar lista de Reportes a los que tiene permiso	
     SrvReportes.ObtenerReportes("2310411").then(function (result) {
-        $('#Reportes_Lista_Reportes').dxSelectBox({
+        $('#Visor_Gerencial_Lista_Reportes').dxSelectBox({
             placeholder: "Seleccione el Reporte",
             dataSource: new DevExpress.data.ArrayStore({
                 data: result.Datos,
@@ -375,13 +359,13 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                 titulo_Reporte_defecto = datos_item.StrDescripcion;
                 $('#Reportes_Lista_Plantillas').dxSelectBox({ value: '' });
                 //*******************
-                Evento_Reportes_Lista_Reportes();
+                Evento_Visor_Gerencial_Lista_Reportes();
                 //*******************
             }
         })
     });
 
-    //dataGridReporte.option({ disabled: true });
+    //dataPivotVisorGerencial.option({ disabled: true });
     $("#BtnGuardarPlantillaReporte").dxButton({
         icon: "save",
         hint: "Guardar Plantilla",
@@ -444,7 +428,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             else {
                 sessionStorage.setItem('dx-widget-gallery-pivotgrid-storing', '{"fields":[],"columnExpandedPaths":[],"rowExpandedPaths":[]}');
                 SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros).then(function (result) {
-                    Evento_Reportes_Lista_Reportes();
+                    Evento_Visor_Gerencial_Lista_Reportes();
 
                     $('#Reportes_Lista_Plantillas').dxSelectBox({ value: '' });
                 });
@@ -471,7 +455,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             if (!txt_hgi_Reporte_Documentos)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
             else {
-                Evento_Reportes_Lista_Reportes();
+                Evento_Visor_Gerencial_Lista_Reportes();
             }
         }
     });
@@ -529,11 +513,11 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         }
     });
 
-    function Evento_Reportes_Lista_Reportes() {
+    function Evento_Visor_Gerencial_Lista_Reportes() {
 
         $('#panelGenerar').show();
 
-        LimpiarConsultaReportes();
+        LimpiarConsultaVisorGerencial();
 
         if (txt_hgi_Reporte_Documentos) {
             //Consultar Los filtros
@@ -546,16 +530,10 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                 success: function (datos) {
 
                     try {
-
-
                         $('#filterBuilder').dxFilterBuilder('instance').option('value', null);
-
-
                     } catch (e) {
 
                     }
-
-
                     DevExpress.localization.locale('es');
 
                     $("#filterBuilder").dxFilterBuilder({
@@ -590,7 +568,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                     try {
                         //Se agregan los campos a la lista para seleccionar el campo por el que desean sumar en la agrupacion					
 
-                        $('#dataGridReporte').dxPivotGrid({
+                        $('#dataPivotVisorGerencial').dxPivotGrid({
                             dataSource: {
                                 fields: datos.Lista_Columna,
                             }
@@ -670,7 +648,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                 $('#panel_char_visor').hide();
                 sessionStorage.setItem('dx-widget-gallery-pivotgrid-storing', filtros_columnas);
 
-                const gridDatos = $('#dataGridReporte').dxPivotGrid({
+                const gridDatos = $('#dataPivotVisorGerencial').dxPivotGrid({
                     onContextMenuPreparing: contextMenuPreparing,
                     stateStoring: {
                         enabled: true,
@@ -825,7 +803,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
 
 
-        LimpiarConsultaReportes();
+        LimpiarConsultaVisorGerencial();
 
 
     }
@@ -849,7 +827,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
             //window.jsPDF = window.jspdf.jsPDF;
             //applyPlugin(window.jsPDF);
-            generar_analytics('reporte', 'generar reportes');
+            generar_analytics('visor_gerencial', 'generar reportes');
             $('#wait').show();
             $.ajax({
                 url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/Consultar?parametros=' + parametros + '&tipo_fecha=' + txt_hgi_Tipo_Fecha_Reporte_Documentos + '&fecha_desde=' + txt_hgi_Fecha_Desde_Reporte_Documentos + '&fecha_hasta=' + txt_hgi_Fecha_Hasta_Reporte_Documentos + "&reporte=" + txt_hgi_Reporte_Documentos, type: 'GET',
@@ -859,7 +837,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                 },
                 success: function (datos) {
 
-                    LimpiarConsultaReportes();
+                    LimpiarConsultaVisorGerencial();
 
 
                     consultadatos(datos);
@@ -900,7 +878,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         }).dxChart('instance');
 
 
-        gridDatos = $('#dataGridReporte').dxPivotGrid({
+        gridDatos = $('#dataPivotVisorGerencial').dxPivotGrid({
             dataSource: {
                 store: datos
             },
