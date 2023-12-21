@@ -8,7 +8,7 @@ app.service('SrvProdParametro1', function ($http, $location, $q) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ProdParametro1/Consultar').then(function (response) {
 			return response.data;
 		}, function (response) {
-			rrorGeneral(response.data);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}

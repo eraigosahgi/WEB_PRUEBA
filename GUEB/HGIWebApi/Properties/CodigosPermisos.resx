@@ -727,7 +727,7 @@
     <value>23101114</value>
   </data>
   <data name="PosEstablecimientos" xml:space="preserve">
-    <value>26401191</value>
+    <value>26401193</value>
   </data>
   <data name="Estaciones" xml:space="preserve">
     <value>23101113</value>
@@ -748,10 +748,10 @@
     <value>231011901</value>
   </data>
   <data name="PosColores" xml:space="preserve">
-    <value>26401193</value>
+    <value>26401195</value>
   </data>
   <data name="PosTallas" xml:space="preserve">
-    <value>26401192</value>
+    <value>26401194</value>
   </data>
   <data name="Tallas" xml:space="preserve">
     <value>2310119</value>
@@ -790,13 +790,13 @@
     <value>26401197</value>
   </data>
   <data name="PosProdParametro1" xml:space="preserve">
-    <value>2640119</value>
+    <value>26401190</value>
   </data>
   <data name="PosProdParametro2" xml:space="preserve">
-    <value>26401194</value>
+    <value>26401191</value>
   </data>
   <data name="PosProdParametro3" xml:space="preserve">
-    <value>26401195</value>
+    <value>26401192</value>
   </data>
   <data name="ProdParametro1" xml:space="preserve">
     <value>2310117</value>
