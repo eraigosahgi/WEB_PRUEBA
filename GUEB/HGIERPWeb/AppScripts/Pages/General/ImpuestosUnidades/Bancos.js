@@ -224,6 +224,19 @@ app.controller('ConsultaBancosController', function ConsultaBancosController($sc
                 	caption: "Tipo de Cuenta",
                 	dataField: "IntTipoCuenta",
                 	dataType: "Int",
+                	lookup: {
+                	    dataSource: DevExpress.data.AspNet.createStore({
+                	        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoBancos/',
+                	        loadParams: { select: "['Codigo','Descripcion']" },
+                	        onBeforeSend: function (method, ajaxOptions) {
+                	            ajaxOptions.headers = {
+                	                'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                	            };
+                	        }
+                	    }),
+                	    valueExpr: 'Codigo',
+                	    displayExpr: 'Descripcion'
+                	}
                 }, {
                 	caption: "Entidad Financiera",
                 	dataField: "StrEntidad",

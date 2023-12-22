@@ -644,7 +644,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrIdCaja requerido(a)'
+                        message: 'Código requerido(a)'
                     },
                     {
                         type: "stringLength",
@@ -667,7 +667,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         validationRules: [
         {
             type: 'required',
-            message: 'StrIdCaja requerido(a)'
+            message: 'Código requerido(a)'
         },
         {
             type: "stringLength",
@@ -693,7 +693,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrDescripcion requerido(a)'
+                        message: 'Descripcion requerido(a)'
                     },
                     {
                         type: "stringLength",
@@ -723,7 +723,6 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
 
     $('#txtCajas_IntActiva').dxCheckBox({
         tabIndex: codpermiso_Cajas + '2',
-        value: true,
         iconSize: 20,
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -751,7 +750,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'IntTopeRetiro requerido(a)'
+                        message: 'Tope Retiro requerido(a)'
                     },
                     {
                         type: "numeric",
@@ -768,7 +767,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         validationRules: [
         {
             type: 'required',
-            message: 'IntTopeRetiro requerido(a)'
+            message: 'Tope Retiro requerido(a)'
         },
         {
             type: "numeric",
@@ -798,7 +797,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'IntValorTope requerido(a)'
+                        message: 'Tope Venta requerido(a)'
                     },
                     {
                         type: "numeric",
@@ -815,7 +814,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         validationRules: [
         {
             type: 'required',
-            message: 'IntValorTope requerido(a)'
+            message: 'Tope Venta requerido(a)'
         },
         {
             type: "numeric",
@@ -827,7 +826,6 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
     });
 
     $('#txtCajas_IntPermiteCierreSaldo').dxCheckBox({
-        value:true,
         iconSize: 20,
         tabIndex: codpermiso_Cajas + '5',
         accessKey: 'Cajas_IntPermiteCierreSaldo',
@@ -1001,6 +999,12 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
 
         //Editar
         if (Proceso == "Editar") {
+
+            if (Datos_Cajas_IntActiva == true) {
+                Datos_Cajas_IntActiva = 1;
+            } else {
+                Datos_Cajas_IntActiva = 0;
+            }
 
             if (Datos_Cajas_IntPermiteCierreSaldo == true) {
                 Datos_Cajas_IntPermiteCierreSaldo = 1;

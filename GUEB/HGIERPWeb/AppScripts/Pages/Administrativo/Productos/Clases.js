@@ -186,20 +186,42 @@ app.controller('ConsultaClasesController', function ConsultaClasesController($sc
                 	dataType: "string",
                 },
                 {
-                	caption: "Tipo",
-                	dataField: "IntTipo",
-                	dataType: "Int",
-                },
-                {
                 	caption: "Concepto",
                 	dataField: "StrConcepto",
-                	visible: false,
+                	dataType: "String",
                 	lookup: {
-                		dataSource: lista_conceptos,
-                		displayExpr: "Descripcion",
-                		valueExpr: "Codigo"
+                	    dataSource: DevExpress.data.AspNet.createStore({
+                	        key: 'StrIdConceptoPago',
+                	        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/ConceptosPago/ConsultarNew?valida_permiso=false',
+                	        loadParams: { select: "['StrIdConceptoPago','StrDescripcion']" },
+                	        onBeforeSend: function (method, ajaxOptions) {
+                	            ajaxOptions.headers = {
+                	                'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                	            };
+                	        }
+                	    }),
+                	    valueExpr: 'StrIdConceptoPago',
+                	    displayExpr: 'StrDescripcion'
                 	}
-                }
+                },
+				{
+				    caption: "Tipo",
+				    dataField: "IntTipo",
+				    dataType: "Int",
+				    lookup: {
+				        dataSource: DevExpress.data.AspNet.createStore({
+				            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTipoClase/',
+				            loadParams: { select: "['Codigo','Descripcion']" },
+				            onBeforeSend: function (method, ajaxOptions) {
+				                ajaxOptions.headers = {
+				                    'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+				                };
+				            }
+				        }),
+				        valueExpr: 'Codigo',
+				        displayExpr: 'Descripcion'
+				    }
+				}
 				]
 			});
 
@@ -331,12 +353,12 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		Nombre: 'txtMaestroClases_Concepto',
 		urlapi: '/api/ConceptosPago/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
-		//index: 23101132,
+	    index: 23101132,
 		LargoCodigo: 4,
 		LargoTexto: 8,
 		Campo_Codigo: "StrIdConceptoPago",
 		Campo_Descripcion: "StrDescripcion",
-		//Grupo_Validacion: "ValidarGestionClases"
+		Grupo_Validacion: ValidarGestionClases
 	}).then(function (Datos) {
 		$scope.txtMaestroClases_Concepto = Datos;
 	});
@@ -389,25 +411,25 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 		$scope.txtMaestroClases_BancoTCredito = Datos;
 	});
 
+    //Tipo
 	SrvDatosFijos.ConsultarTipoClase().then(function (Datos) {
-		// Datos_Clase_IntTipo = Datos;
+		Datos_Clase_IntTipo = Datos;
 		$("#txtClase_Tipo").dxSelectBox({
-			//tabIndex: 23101132,
+			tabIndex: 23101136,
 			dataSource: Datos,
 			displayExpr: "Descripcion",
 			valueExpr: "Codigo",
 			value: 0,
 			searchEnabled: true,
 			onValueChanged: function (data) {
-			    //Datos_Clase_IntTipo = data.value;
-			    Datos_Clase_IntTipo = "";
+			    Datos_Clase_IntTipo = data.value;
 			}
 		});
 	});
 
 	//Botón guardar
 	$("#BtnActualizarClases").dxButton({
-	    tabIndex: 23101132,
+	    tabIndex: 23101137,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
