@@ -20,5 +20,6 @@ namespace HGIData.Modelo
         public bool IntTotaliza { get; set; }
         public int IntOrden { get; set; }
         public int IntTipoCalculo { get; set; }
+        public System.Guid IdSeguridad { get; set; }
     }
 }

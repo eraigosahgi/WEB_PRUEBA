@@ -4,449 +4,452 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="37d075148b6942638c9672c4c7716ea1" Name="Diagram1" ZoomLevel="77">
-        <EntityTypeShape EntityType="Modelo.C__MigrationHistory" Width="1.5" PointX="0.75" PointY="40.25" />
-        <EntityTypeShape EntityType="Modelo.DblParametrosContabilidad" Width="1.5" PointX="17.75" PointY="50.25" />
-        <EntityTypeShape EntityType="Modelo.DblTiposLiquidacionNom" Width="1.5" PointX="2.75" PointY="40.25" />
-        <EntityTypeShape EntityType="Modelo.DblTransaccionTipoTercero" Width="1.5" PointX="0.75" PointY="52.25" />
-        <EntityTypeShape EntityType="Modelo.DSysAudit" Width="1.5" PointX="2.75" PointY="52.25" />
-        <EntityTypeShape EntityType="Modelo.DTblIntereses" Width="1.5" PointX="18.75" PointY="38.25" />
-        <EntityTypeShape EntityType="Modelo.TblAcciones" Width="1.5" PointX="4.75" PointY="52.25" />
-        <EntityTypeShape EntityType="Modelo.TblActividadEco" Width="1.5" PointX="3" PointY="138.375" />
-        <EntityTypeShape EntityType="Modelo.TblActividadEcoTercero" Width="1.5" PointX="7.5" PointY="138.75" />
-        <EntityTypeShape EntityType="Modelo.TblActividades" Width="1.5" PointX="6.75" PointY="52.25" />
-        <EntityTypeShape EntityType="Modelo.TblActividadTipoEvento" Width="1.5" PointX="18.75" PointY="42.25" />
-        <EntityTypeShape EntityType="Modelo.TblActParametro1" Width="1.5" PointX="14.25" PointY="152" />
-        <EntityTypeShape EntityType="Modelo.TblAcumulado" Width="1.5" PointX="8.75" PointY="53.25" />
-        <EntityTypeShape EntityType="Modelo.TblAgendaEstados" Width="1.5" PointX="15" PointY="51" />
-        <EntityTypeShape EntityType="Modelo.TblAnos" Width="1.5" PointX="19.75" PointY="45.25" />
-        <EntityTypeShape EntityType="Modelo.TblAplicativos" Width="1.5" PointX="8.75" PointY="40.75" />
-        <EntityTypeShape EntityType="Modelo.TblAplicativosActualizacion" Width="1.5" PointX="13.5" PointY="75.25" />
-        <EntityTypeShape EntityType="Modelo.TblAplicativosServidores" Width="1.5" PointX="7.5" PointY="237.375" />
-        <EntityTypeShape EntityType="Modelo.TblAreas" Width="1.5" PointX="12.75" PointY="50.5" />
-        <EntityTypeShape EntityType="Modelo.TblAsambleas" Width="1.5" PointX="5.25" PointY="161.125" />
-        <EntityTypeShape EntityType="Modelo.TblAsambleasDetalle" Width="1.5" PointX="7.5" PointY="134.25" />
-        <EntityTypeShape EntityType="Modelo.TblBalanzaRegistros" Width="1.5" PointX="19.75" PointY="34.25" />
-        <EntityTypeShape EntityType="Modelo.TblBancos" Width="1.5" PointX="3.75" PointY="94" />
-        <EntityTypeShape EntityType="Modelo.TblBarrios" Width="1.5" PointX="3" PointY="130.75" />
-        <EntityTypeShape EntityType="Modelo.TblBodegas" Width="1.5" PointX="10.5" PointY="164.25" />
-        <EntityTypeShape EntityType="Modelo.TblCajas" Width="1.5" PointX="5.75" PointY="34.625" />
-        <EntityTypeShape EntityType="Modelo.TblCalendarioAdm" Width="1.5" PointX="17.25" PointY="158.375" />
-        <EntityTypeShape EntityType="Modelo.TblCalendarioEstado" Width="1.5" PointX="19.75" PointY="51.25" />
-        <EntityTypeShape EntityType="Modelo.TblCalendarioNom" Width="1.5" PointX="27.75" PointY="120.125" />
-        <EntityTypeShape EntityType="Modelo.TblCambioMonedas" Width="1.5" PointX="8.25" PointY="114.625" />
-        <EntityTypeShape EntityType="Modelo.TblCambioTurno" Width="1.5" PointX="20.75" PointY="38.25" />
-        <EntityTypeShape EntityType="Modelo.TblCampos" Width="1.5" PointX="14.75" PointY="54.25" />
-        <EntityTypeShape EntityType="Modelo.TblCaracteristicas" Width="1.5" PointX="10.5" PointY="84.125" />
-        <EntityTypeShape EntityType="Modelo.TblCargoProfesion" Width="1.5" PointX="21.75" PointY="122.5" />
-        <EntityTypeShape EntityType="Modelo.TblCargos" Width="1.5" PointX="19.5" PointY="125.5" />
-        <EntityTypeShape EntityType="Modelo.TblCartera" Width="1.5" PointX="15" PointY="169.875" />
-        <EntityTypeShape EntityType="Modelo.TblCategoriaPuntos" Width="1.5" PointX="19.75" PointY="54.25" />
-        <EntityTypeShape EntityType="Modelo.TblCategoriasEmpl" Width="1.5" PointX="21.75" PointY="34.25" />
-        <EntityTypeShape EntityType="Modelo.TblCategoriasProd" Width="1.5" PointX="11.25" PointY="92.625" />
-        <EntityTypeShape EntityType="Modelo.TblCausas" Width="1.5" PointX="8.25" PointY="212.375" />
-        <EntityTypeShape EntityType="Modelo.TblCCosto" Width="1.5" PointX="19.5" PointY="162.25" />
-        <EntityTypeShape EntityType="Modelo.TblCertificadosRet" Width="1.5" PointX="4.75" PointY="55.25" />
-        <EntityTypeShape EntityType="Modelo.TblCertificadosRetW" Width="1.5" PointX="21.75" PointY="44.25" />
-        <EntityTypeShape EntityType="Modelo.TblCesantiasAno" Width="1.5" PointX="27" PointY="126.75" />
-        <EntityTypeShape EntityType="Modelo.TblCesantiasAnt" Width="1.5" PointX="10.75" PointY="55.25" />
-        <EntityTypeShape EntityType="Modelo.TblCitas" Width="1.5" PointX="7.5" PointY="142" />
-        <EntityTypeShape EntityType="Modelo.TblCiudades" Width="1.5" PointX="3" PointY="151.625" />
-        <EntityTypeShape EntityType="Modelo.TblClases" Width="1.5" PointX="6" PointY="95.375" />
-        <EntityTypeShape EntityType="Modelo.TblClasesDoc" Width="1.5" PointX="21.75" PointY="47.25" />
-        <EntityTypeShape EntityType="Modelo.TblColores" Width="1.5" PointX="21.75" PointY="50.25" />
-        <EntityTypeShape EntityType="Modelo.TblComisiones" Width="1.5" PointX="21.75" PointY="53.25" />
-        <EntityTypeShape EntityType="Modelo.TblComparativo" Width="1.5" PointX="22.75" PointY="37.25" />
-        <EntityTypeShape EntityType="Modelo.TblCompetidores" Width="1.5" PointX="22.75" PointY="40.25" />
-        <EntityTypeShape EntityType="Modelo.TblComprobantes" Width="1.5" PointX="17.25" PointY="154.375" />
-        <EntityTypeShape EntityType="Modelo.TblConActivos" Width="1.5" PointX="16.5" PointY="134.5" />
-        <EntityTypeShape EntityType="Modelo.TblConActivosSeguros" Width="1.5" PointX="0.75" PointY="57.25" />
-        <EntityTypeShape EntityType="Modelo.TblConAdm" Width="1.5" PointX="12.75" PointY="57.25" />
-        <EntityTypeShape EntityType="Modelo.TblConceptoEmpleado" Width="1.5" PointX="30" PointY="146.375" />
-        <EntityTypeShape EntityType="Modelo.TblConceptosDocAdicionalDIAN" Width="1.5" PointX="10.5" PointY="169" />
-        <EntityTypeShape EntityType="Modelo.TblConceptosNom" Width="1.5" PointX="27.75" PointY="161.5" />
-        <EntityTypeShape EntityType="Modelo.TblConceptosNomDIAN" Width="1.5" PointX="14.75" PointY="57.25" />
-        <EntityTypeShape EntityType="Modelo.TblConceptosNotasDIAN" Width="1.5" PointX="16.75" PointY="58.25" />
-        <EntityTypeShape EntityType="Modelo.TblConceptosPago" Width="1.5" PointX="14.25" PointY="161" />
-        <EntityTypeShape EntityType="Modelo.TblConDetalleDocumentos" Width="1.5" PointX="21.75" PointY="136.5" />
-        <EntityTypeShape EntityType="Modelo.TblConDocumentos" Width="1.5" PointX="19.5" PointY="156.75" />
-        <EntityTypeShape EntityType="Modelo.TblConGrupos" Width="1.5" PointX="18.75" PointY="58.25" />
-        <EntityTypeShape EntityType="Modelo.TblConsignacion" Width="1.5" PointX="2.75" PointY="59.25" />
-        <EntityTypeShape EntityType="Modelo.TblConsultas" Width="1.5" PointX="4.75" PointY="59.25" />
-        <EntityTypeShape EntityType="Modelo.TblContactos" Width="1.5" PointX="16.5" PointY="128" />
-        <EntityTypeShape EntityType="Modelo.TblContactosCargo" Width="1.5" PointX="21.75" PointY="129.625" />
-        <EntityTypeShape EntityType="Modelo.TblContactosReferencia" Width="1.5" PointX="18.75" PointY="129.125" />
-        <EntityTypeShape EntityType="Modelo.TblCorreosBloqueados" Width="1.5" PointX="6.75" PointY="59.25" />
-        <EntityTypeShape EntityType="Modelo.TblCorreosCampanias" Width="1.5" PointX="8.75" PointY="59.25" />
-        <EntityTypeShape EntityType="Modelo.TblCorreosEnviados" Width="1.5" PointX="7.5" PointY="241.625" />
-        <EntityTypeShape EntityType="Modelo.TblCorreosEnvio" Width="1.5" PointX="7.5" PointY="249.375" />
-        <EntityTypeShape EntityType="Modelo.TblCorreosPos" Width="1.5" PointX="20.75" PointY="60.25" />
-        <EntityTypeShape EntityType="Modelo.TblCrmParametro1" Width="1.5" PointX="8.25" PointY="200.625" />
-        <EntityTypeShape EntityType="Modelo.TblCrmParametro2" Width="1.5" PointX="8.25" PointY="203.25" />
-        <EntityTypeShape EntityType="Modelo.TblCrmParametro3" Width="1.5" PointX="22.75" PointY="60.25" />
-        <EntityTypeShape EntityType="Modelo.TblCrmParametro4" Width="1.5" PointX="27.75" PointY="34.25" />
-        <EntityTypeShape EntityType="Modelo.TblDeducciones" Width="1.5" PointX="27" PointY="150" />
-        <EntityTypeShape EntityType="Modelo.TblDenominaciones" Width="1.5" PointX="27.75" PointY="38.25" />
-        <EntityTypeShape EntityType="Modelo.TblDepartamento" Width="1.5" PointX="7.75" PointY="49.625" />
-        <EntityTypeShape EntityType="Modelo.TblDescuentoFin" Width="1.5" PointX="15" PointY="207.125" />
-        <EntityTypeShape EntityType="Modelo.TblDescuentos" Width="1.5" PointX="27.75" PointY="41.25" />
-        <EntityTypeShape EntityType="Modelo.TblDescuentosDian" Width="1.5" PointX="27.75" PointY="44.25" />
-        <EntityTypeShape EntityType="Modelo.TblDespacho" Width="1.5" PointX="10.75" PointY="61.25" />
-        <EntityTypeShape EntityType="Modelo.TblDetalleDocumentos" Width="1.5" PointX="18" PointY="184" />
-        <EntityTypeShape EntityType="Modelo.TblDetalleDocumentosGastos" Width="1.5" PointX="19.5" PointY="136.125" />
-        <EntityTypeShape EntityType="Modelo.TblDetalleEventos" Width="1.5" PointX="15.75" PointY="122.625" />
-        <EntityTypeShape EntityType="Modelo.TblDetalleInformes" Width="1.5" PointX="16" PointY="44.625" />
-        <EntityTypeShape EntityType="Modelo.TblDetalleListaChequeo" Width="1.5" PointX="20.25" PointY="187" />
-        <EntityTypeShape EntityType="Modelo.TblDetalleMovCaja" Width="1.5" PointX="10.25" PointY="35.625" />
-        <EntityTypeShape EntityType="Modelo.TblDetalleMovCaja1" Width="1.5" PointX="12.5" PointY="35.875" />
-        <EntityTypeShape EntityType="Modelo.TblDetallePagos" Width="1.5" PointX="16.5" PointY="146" />
-        <EntityTypeShape EntityType="Modelo.TblDetallesPagoE" Width="1.5" PointX="12.75" PointY="61.25" />
-        <EntityTypeShape EntityType="Modelo.TblDetDocumentoValidacion" Width="1.5" PointX="15" PointY="193" />
-        <EntityTypeShape EntityType="Modelo.TblDeterioroCartera" Width="1.5" PointX="27.75" PointY="47.25" />
-        <EntityTypeShape EntityType="Modelo.TblDetPedidosDocumento" Width="1.5" PointX="14.75" PointY="61.25" />
-        <EntityTypeShape EntityType="Modelo.TblDiagnosticos" Width="1.5" PointX="16.75" PointY="61.25" />
-        <EntityTypeShape EntityType="Modelo.TblDiasSinIva" Width="1.5" PointX="27.75" PointY="52.25" />
-        <EntityTypeShape EntityType="Modelo.TblDireccionesComprador" Width="1.5" PointX="27.75" PointY="55.25" />
-        <EntityTypeShape EntityType="Modelo.TblDispositivos" Width="1.5" PointX="4.75" PointY="62.25" />
-        <EntityTypeShape EntityType="Modelo.TblDivipola" Width="1.5" PointX="10" PointY="49.5" />
-        <EntityTypeShape EntityType="Modelo.TblDocPagos" Width="1.5" PointX="9.75" PointY="183.5" />
-        <EntityTypeShape EntityType="Modelo.TblDocParametro1" Width="1.5" PointX="7.5" PointY="246.125" />
-        <EntityTypeShape EntityType="Modelo.TblDocumentos" Width="1.5" PointX="12.75" PointY="176.625" />
-        <EntityTypeShape EntityType="Modelo.TblDocumentosAdquiriente" Width="1.5" PointX="15" PointY="219.75" />
-        <EntityTypeShape EntityType="Modelo.TblDocumentosAnexos" Width="1.5" PointX="27.75" PointY="58.25" />
-        <EntityTypeShape EntityType="Modelo.TblDocumentosCuotas" Width="1.5" PointX="15" PointY="197.125" />
-        <EntityTypeShape EntityType="Modelo.TblDocumentosGestion" Width="1.5" PointX="6.75" PointY="62.25" />
-        <EntityTypeShape EntityType="Modelo.TblDocumentosPago" Width="1.5" PointX="15" PointY="174.625" />
-        <EntityTypeShape EntityType="Modelo.TblDotacionEmpleados" Width="1.5" PointX="29.75" PointY="34.25" />
-        <EntityTypeShape EntityType="Modelo.TblDotaciones" Width="1.5" PointX="29.75" PointY="37.25" />
-        <EntityTypeShape EntityType="Modelo.TblEcommerceComprador" Width="1.5" PointX="29.75" PointY="40.25" />
-        <EntityTypeShape EntityType="Modelo.TblEcommerceDoc" Width="1.5" PointX="29.75" PointY="45.25" />
-        <EntityTypeShape EntityType="Modelo.TblEcommerceEntrega" Width="1.5" PointX="29.75" PointY="50.25" />
-        <EntityTypeShape EntityType="Modelo.TblEdiOc" Width="1.5" PointX="18.75" PointY="63.25" />
-        <EntityTypeShape EntityType="Modelo.TblEducacion" Width="1.5" PointX="12" PointY="119.5" />
-        <EntityTypeShape EntityType="Modelo.TblEmpleadoEvaluacion" Width="1.5" PointX="30" PointY="149.125" />
-        <EntityTypeShape EntityType="Modelo.TblEmpleadoProfesion" Width="1.5" PointX="30" PointY="134.875" />
-        <EntityTypeShape EntityType="Modelo.TblEmpleados" Width="1.5" PointX="24.75" PointY="135.125" />
-        <EntityTypeShape EntityType="Modelo.TblEmpleadosContratos" Width="1.5" PointX="33" PointY="142.875" />
-        <EntityTypeShape EntityType="Modelo.TblEmpParametro1" Width="1.5" PointX="20.75" PointY="63.25" />
-        <EntityTypeShape EntityType="Modelo.TblEmpresas" Width="1.5" PointX="25.5" PointY="0.75" />
-        <EntityTypeShape EntityType="Modelo.TblEmpresasCamposFormato" Width="1.5" PointX="27.75" PointY="79.5" />
-        <EntityTypeShape EntityType="Modelo.TblEmpresasXPerfil" Width="1.5" PointX="29.75" PointY="56.25" />
-        <EntityTypeShape EntityType="Modelo.TblEmpresasXUsuario" Width="1.5" PointX="22.75" PointY="63.25" />
-        <EntityTypeShape EntityType="Modelo.TblEncabezadoPagosE" Width="1.5" PointX="29.75" PointY="59.25" />
-        <EntityTypeShape EntityType="Modelo.TblEncCabeza" Width="1.5" PointX="10.5" PointY="132" />
-        <EntityTypeShape EntityType="Modelo.TblEncDetalle" Width="1.5" PointX="12.75" PointY="124.5" />
-        <EntityTypeShape EntityType="Modelo.TblEncPreguntas" Width="1.5" PointX="5" PointY="48.5" />
-        <EntityTypeShape EntityType="Modelo.TblEncTipoEncuestas" Width="1.5" PointX="6" PointY="157.875" />
-        <EntityTypeShape EntityType="Modelo.TblEncTipoPreguntas" Width="1.5" PointX="2.75" PointY="48.5" />
-        <EntityTypeShape EntityType="Modelo.TblEncuestas" Width="1.5" PointX="8.25" PointY="157.75" />
-        <EntityTypeShape EntityType="Modelo.TblEnsamble" Width="1.5" PointX="10.5" PointY="102.625" />
-        <EntityTypeShape EntityType="Modelo.TblEntidades" Width="1.5" PointX="22.5" PointY="133.25" />
-        <EntityTypeShape EntityType="Modelo.TblEscolaridad" Width="1.5" PointX="0.75" PointY="64.25" />
-        <EntityTypeShape EntityType="Modelo.TblEstablecimientos" Width="1.5" PointX="14.75" PointY="34.75" />
-        <EntityTypeShape EntityType="Modelo.TblEstacionesLic" Width="1.5" PointX="11" PointY="42.375" />
-        <EntityTypeShape EntityType="Modelo.TblEstacionesPos" Width="1.5" PointX="17" PointY="34.5" />
-        <EntityTypeShape EntityType="Modelo.TblEstado" Width="1.5" PointX="8.25" PointY="208.5" />
-        <EntityTypeShape EntityType="Modelo.TblEstadoCivil" Width="1.5" PointX="8.75" PointY="64.25" />
-        <EntityTypeShape EntityType="Modelo.TblEstados" Width="1.5" PointX="31.75" PointY="34.25" />
-        <EntityTypeShape EntityType="Modelo.TblEstadosXTipoEvento" Width="1.5" PointX="18.75" PointY="181" />
-        <EntityTypeShape EntityType="Modelo.TblEvaluacion" Width="1.5" PointX="27.75" PointY="154.5" />
-        <EntityTypeShape EntityType="Modelo.TblEventoParametro4" Width="1.5" PointX="31.75" PointY="37.25" />
-        <EntityTypeShape EntityType="Modelo.TblEventos" Width="1.5" PointX="13.5" PointY="134.125" />
-        <EntityTypeShape EntityType="Modelo.TblEventosAlerta" Width="1.5" PointX="31.75" PointY="40.25" />
-        <EntityTypeShape EntityType="Modelo.TblEventosLlamada" Width="1.5" PointX="31.75" PointY="44.25" />
-        <EntityTypeShape EntityType="Modelo.TblEventosRelacionados" Width="1.5" PointX="10.75" PointY="65.25" />
-        <EntityTypeShape EntityType="Modelo.TblExportacion" Width="1.5" PointX="10.75" PointY="40.25" />
-        <EntityTypeShape EntityType="Modelo.TblExtensionesDian" Width="1.5" PointX="15" PointY="211" />
-        <EntityTypeShape EntityType="Modelo.TblExtracto" Width="1.5" PointX="31.75" PointY="47.25" />
-        <EntityTypeShape EntityType="Modelo.TblExtractoMov" Width="1.5" PointX="31.75" PointY="52.25" />
-        <EntityTypeShape EntityType="Modelo.TblFacturaE" Width="1.5" PointX="15" PointY="201" />
-        <EntityTypeShape EntityType="Modelo.TblFacturaSerie" Width="1.5" PointX="13.5" PointY="146.375" />
-        <EntityTypeShape EntityType="Modelo.TblFEListaItems" Width="1.5" PointX="31.75" PointY="56.25" />
-        <EntityTypeShape EntityType="Modelo.TblFestivos" Width="1.5" PointX="31.75" PointY="59.25" />
-        <EntityTypeShape EntityType="Modelo.TblFisico" Width="1.5" PointX="27.75" PointY="113.875" />
-        <EntityTypeShape EntityType="Modelo.TblFisicoFecha" Width="1.5" PointX="31.75" PointY="62.25" />
-        <EntityTypeShape EntityType="Modelo.TblFisicoInf" Width="1.5" PointX="2.75" PointY="66.25" />
-        <EntityTypeShape EntityType="Modelo.TblFisicoTmp" Width="1.5" PointX="18" PointY="227.375" />
-        <EntityTypeShape EntityType="Modelo.TblFletes" Width="1.5" PointX="27.75" PointY="157.25" />
-        <EntityTypeShape EntityType="Modelo.TblFondos" Width="1.5" PointX="22.5" PointY="158.625" />
-        <EntityTypeShape EntityType="Modelo.TblFormasdePago" Width="1.5" PointX="12.75" PointY="166.375" />
-        <EntityTypeShape EntityType="Modelo.TblFormasdePagoDIAN" Width="1.5" PointX="10.5" PointY="161.625" />
-        <EntityTypeShape EntityType="Modelo.TblFormasUsuario" Width="1.5" PointX="4.75" PointY="66.25" />
-        <EntityTypeShape EntityType="Modelo.TblFormatosNet" Width="1.5" PointX="20.75" PointY="66.25" />
-        <EntityTypeShape EntityType="Modelo.TblFormatosTransaccion" Width="1.5" PointX="12.75" PointY="294.5" />
-        <EntityTypeShape EntityType="Modelo.TblForPagos" Width="1.5" PointX="15" PointY="185.25" />
-        <EntityTypeShape EntityType="Modelo.TblFrecuencias" Width="1.5" PointX="22.75" PointY="66.25" />
-        <EntityTypeShape EntityType="Modelo.TblFuentes" Width="1.5" PointX="8.25" PointY="154.875" />
-        <EntityTypeShape EntityType="Modelo.TblGeneracionInforme" Width="1.5" PointX="33.75" PointY="34.25" />
-        <EntityTypeShape EntityType="Modelo.TblGestionDocumentos" Width="1.5" PointX="27" PointY="202.875" />
-        <EntityTypeShape EntityType="Modelo.TblGrupoActivos" Width="1.5" PointX="14.25" PointY="157.5" />
-        <EntityTypeShape EntityType="Modelo.TblGrupos" Width="1.5" PointX="6" PointY="118.5" />
-        <EntityTypeShape EntityType="Modelo.TblGruposConcepto" Width="1.5" PointX="6.75" PointY="67.25" />
-        <EntityTypeShape EntityType="Modelo.TblGruposUGPP" Width="1.5" PointX="25.5" PointY="168.75" />
-        <EntityTypeShape EntityType="Modelo.TblHistoricoClics" Width="1.5" PointX="10.5" PointY="175.625" />
-        <EntityTypeShape EntityType="Modelo.TblHojas" Width="1.5" PointX="12.75" PointY="67.25" />
-        <EntityTypeShape EntityType="Modelo.TblImagenes" Width="1.5" PointX="33.75" PointY="47.25" />
-        <EntityTypeShape EntityType="Modelo.TblImpresoras" Width="1.5" PointX="14.75" PointY="67.25" />
-        <EntityTypeShape EntityType="Modelo.TblImpuesto1" Width="1.5" PointX="6" PointY="115.75" />
-        <EntityTypeShape EntityType="Modelo.TblIncapacidades" Width="1.5" PointX="33.75" PointY="51.25" />
-        <EntityTypeShape EntityType="Modelo.TblInconsistencias" Width="1.5" PointX="33.75" PointY="57.25" />
-        <EntityTypeShape EntityType="Modelo.TblInformes" Width="1.5" PointX="13.75" PointY="45.375" />
-        <EntityTypeShape EntityType="Modelo.TblInformesMant" Width="1.5" PointX="33.75" PointY="60.25" />
-        <EntityTypeShape EntityType="Modelo.TblInstituciones" Width="1.5" PointX="27.75" PointY="67.25" />
-        <EntityTypeShape EntityType="Modelo.TblInteresesRangos" Width="1.5" PointX="33.75" PointY="63.25" />
-        <EntityTypeShape EntityType="Modelo.TblInterfaz" Width="1.5" PointX="33.75" PointY="66.25" />
-        <EntityTypeShape EntityType="Modelo.TblInventarioPeriodico" Width="1.5" PointX="8.75" PointY="68.25" />
-        <EntityTypeShape EntityType="Modelo.TblIvas" Width="1.5" PointX="6" PointY="79.5" />
-        <EntityTypeShape EntityType="Modelo.TblLineas" Width="1.5" PointX="6" PointY="111.625" />
-        <EntityTypeShape EntityType="Modelo.TblLineasXTercero" Width="1.5" PointX="29.75" PointY="68.25" />
-        <EntityTypeShape EntityType="Modelo.TblLiqConceptos" Width="1.5" PointX="30" PointY="175.75" />
-        <EntityTypeShape EntityType="Modelo.TblLiqDef" Width="1.5" PointX="35.75" PointY="34.25" />
-        <EntityTypeShape EntityType="Modelo.TblLiquidacion" Width="1.5" PointX="30" PointY="153.125" />
-        <EntityTypeShape EntityType="Modelo.TblListaChequeo" Width="1.5" PointX="8.25" PointY="84.25" />
-        <EntityTypeShape EntityType="Modelo.TblLocales" Width="1.5" PointX="5.25" PointY="165.5" />
-        <EntityTypeShape EntityType="Modelo.TblLocalesApertura" Width="1.5" PointX="7.5" PointY="177.375" />
-        <EntityTypeShape EntityType="Modelo.TblLocalesPropietarios" Width="1.5" PointX="7.5" PointY="148.625" />
-        <EntityTypeShape EntityType="Modelo.TblLogCopias" Width="1.5" PointX="35.75" PointY="38.25" />
-        <EntityTypeShape EntityType="Modelo.TblLotes" Width="1.5" PointX="15.75" PointY="226.125" />
-        <EntityTypeShape EntityType="Modelo.TblMarcaciones" Width="1.5" PointX="35.75" PointY="42.25" />
-        <EntityTypeShape EntityType="Modelo.TblMaximoMinimo" Width="1.5" PointX="22.5" PointY="125.625" />
-        <EntityTypeShape EntityType="Modelo.TblMaxMinInf" Width="1.5" PointX="35.75" PointY="45.25" />
-        <EntityTypeShape EntityType="Modelo.TblMMConceptos" Width="1.5" PointX="0.75" PointY="43.75" />
-        <EntityTypeShape EntityType="Modelo.TblMMConceptosFormato" Width="1.5" PointX="3" PointY="43.75" />
-        <EntityTypeShape EntityType="Modelo.TblMMDatos" Width="1.5" PointX="35.75" PointY="50.25" />
-        <EntityTypeShape EntityType="Modelo.TblMMDatosEnca" Width="1.5" PointX="22.75" PointY="69.25" />
-        <EntityTypeShape EntityType="Modelo.TblMMFormatos" Width="1.5" PointX="0.75" PointY="47.375" />
-        <EntityTypeShape EntityType="Modelo.TblMMFormatosValor" Width="1.5" PointX="35.75" PointY="66.25" />
-        <EntityTypeShape EntityType="Modelo.TblMMParametros" Width="1.5" PointX="6" PointY="43" />
-        <EntityTypeShape EntityType="Modelo.TblMMTemporal" Width="1.5" PointX="35.75" PointY="69.25" />
-        <EntityTypeShape EntityType="Modelo.TblModelos" Width="1.5" PointX="4.75" PointY="70.25" />
-        <EntityTypeShape EntityType="Modelo.TblMonedas" Width="1.5" PointX="6" PointY="103.5" />
-        <EntityTypeShape EntityType="Modelo.TblMotivosRechCot" Width="1.5" PointX="10.75" PointY="70.25" />
-        <EntityTypeShape EntityType="Modelo.TblMovimientosCaja" Width="1.5" PointX="8" PointY="35.375" />
-        <EntityTypeShape EntityType="Modelo.TblNetos" Width="1.5" PointX="30" PointY="121.375" />
-        <EntityTypeShape EntityType="Modelo.TblNivelEvento" Width="1.5" PointX="11.25" PointY="171.75" />
-        <EntityTypeShape EntityType="Modelo.TblNoLiquidables" Width="1.5" PointX="30" PointY="178.25" />
-        <EntityTypeShape EntityType="Modelo.TblNominaDian" Width="1.5" PointX="15.75" PointY="70.25" />
-        <EntityTypeShape EntityType="Modelo.TblNominaDianAjuste" Width="1.5" PointX="17.75" PointY="70.25" />
-        <EntityTypeShape EntityType="Modelo.TblNoServicio" Width="1.5" PointX="12.75" PointY="70.25" />
-        <EntityTypeShape EntityType="Modelo.TblNotasEF" Width="1.5" PointX="37.75" PointY="34.25" />
-        <EntityTypeShape EntityType="Modelo.TblNotasUGPP" Width="1.5" PointX="0.75" PointY="71.25" />
-        <EntityTypeShape EntityType="Modelo.TblNovedadesDocumentos" Width="1.5" PointX="10.5" PointY="124.25" />
-        <EntityTypeShape EntityType="Modelo.TblNovedadesG" Width="1.5" PointX="30" PointY="139.625" />
-        <EntityTypeShape EntityType="Modelo.TblNovedadesP" Width="1.5" PointX="36" PointY="144.5" />
-        <EntityTypeShape EntityType="Modelo.TblNovedadesTurnoG" Width="1.5" PointX="33" PointY="165.875" />
-        <EntityTypeShape EntityType="Modelo.TblNovedadesTurnoP" Width="1.5" PointX="30" PointY="169.875" />
-        <EntityTypeShape EntityType="Modelo.TblOpcExtrasXPerfil" Width="1.5" PointX="37.75" PointY="37.25" />
-        <EntityTypeShape EntityType="Modelo.TblOpcExtrasXUsuario" Width="1.5" PointX="6.75" PointY="71.25" />
-        <EntityTypeShape EntityType="Modelo.TblOpciones" Width="1.5" PointX="14.25" PointY="111.25" />
-        <EntityTypeShape EntityType="Modelo.TblOpcionesAyuda" Width="1.5" PointX="37.75" PointY="42.25" />
-        <EntityTypeShape EntityType="Modelo.TblOpcionesAyudaGuiada" Width="1.5" PointX="37.75" PointY="45.25" />
-        <EntityTypeShape EntityType="Modelo.TblOpcRapXUsuario" Width="1.5" PointX="37.75" PointY="49.25" />
-        <EntityTypeShape EntityType="Modelo.TblOpcXPerfil" Width="1.5" PointX="16.5" PointY="111.625" />
-        <EntityTypeShape EntityType="Modelo.TblOpcXUsuario" Width="1.5" PointX="16.5" PointY="164.5" />
-        <EntityTypeShape EntityType="Modelo.TblOperaciones" Width="1.5" PointX="37.75" PointY="52.25" />
-        <EntityTypeShape EntityType="Modelo.TblOportunidades" Width="1.5" PointX="10.5" PointY="203.5" />
-        <EntityTypeShape EntityType="Modelo.TblOportunidadesEdades" Width="1.5" PointX="8.25" PointY="152.375" />
-        <EntityTypeShape EntityType="Modelo.TblOportunidadesEntradas" Width="1.5" PointX="10.5" PointY="143.25" />
-        <EntityTypeShape EntityType="Modelo.TblOportunidadesPresupuesto" Width="1.5" PointX="8.25" PointY="127.375" />
-        <EntityTypeShape EntityType="Modelo.TblPagoEConfirmacion" Width="1.5" PointX="37.75" PointY="55.25" />
-        <EntityTypeShape EntityType="Modelo.TblPagoEDocumentos" Width="1.5" PointX="27.75" PointY="71.25" />
-        <EntityTypeShape EntityType="Modelo.TblPagosEmpleado" Width="1.5" PointX="27" PointY="146" />
-        <EntityTypeShape EntityType="Modelo.TblParAjustesInflacion" Width="1.5" PointX="37.75" PointY="62.25" />
-        <EntityTypeShape EntityType="Modelo.TblParametrosCia" Width="1.5" PointX="29.75" PointY="71.25" />
-        <EntityTypeShape EntityType="Modelo.TblParametrosComisiones" Width="1.5" PointX="13.5" PointY="93.375" />
-        <EntityTypeShape EntityType="Modelo.TblParametrosComisionFPago" Width="1.5" PointX="37.75" PointY="66.25" />
-        <EntityTypeShape EntityType="Modelo.TblParametrosContabilidadNom" Width="1.5" PointX="37.75" PointY="69.25" />
-        <EntityTypeShape EntityType="Modelo.TblParametrosContraseña" Width="1.5" PointX="27.75" PointY="82.125" />
-        <EntityTypeShape EntityType="Modelo.TblParametrosCorreo" Width="1.5" PointX="27.75" PointY="61.25" />
-        <EntityTypeShape EntityType="Modelo.TblParametrosMesas" Width="1.5" PointX="22.75" PointY="72.25" />
-        <EntityTypeShape EntityType="Modelo.TblParametrosSms" Width="1.5" PointX="39.75" PointY="34.25" />
-        <EntityTypeShape EntityType="Modelo.TblParAperturaNIIF" Width="1.5" PointX="2.75" PointY="73.25" />
-        <EntityTypeShape EntityType="Modelo.TblParCierreAnual" Width="1.5" PointX="39.75" PointY="37.25" />
-        <EntityTypeShape EntityType="Modelo.TblParDeterioroCartera" Width="1.5" PointX="39.75" PointY="41.25" />
-        <EntityTypeShape EntityType="Modelo.TblParDiferidos" Width="1.5" PointX="7.5" PointY="223.875" />
-        <EntityTypeShape EntityType="Modelo.TblParDisCosto" Width="1.5" PointX="8.75" PointY="73.25" />
-        <EntityTypeShape EntityType="Modelo.TblParDisValores" Width="1.5" PointX="10.75" PointY="73.25" />
-        <EntityTypeShape EntityType="Modelo.TblParentesco" Width="1.5" PointX="14.25" PointY="116.5" />
-        <EntityTypeShape EntityType="Modelo.TblParIndirectos" Width="1.5" PointX="39.75" PointY="45.25" />
-        <EntityTypeShape EntityType="Modelo.TblParInstrumentosF" Width="1.5" PointX="39.75" PointY="51.25" />
-        <EntityTypeShape EntityType="Modelo.TblPendientes" Width="1.5" PointX="19.75" PointY="73.25" />
-        <EntityTypeShape EntityType="Modelo.TblPendientesDoc" Width="1.5" PointX="39.75" PointY="55.25" />
-        <EntityTypeShape EntityType="Modelo.TblPerfiles" Width="1.5" PointX="39.75" PointY="59.25" />
-        <EntityTypeShape EntityType="Modelo.TblPlanContableNIIF" Width="1.5" PointX="19.5" PointY="144.125" />
-        <EntityTypeShape EntityType="Modelo.TblPlanContablePCGA" Width="1.5" PointX="19.5" PointY="114" />
-        <EntityTypeShape EntityType="Modelo.TblPlantillaCorreo" Width="1.5" PointX="39.75" PointY="62.25" />
-        <EntityTypeShape EntityType="Modelo.TblPlantillas" Width="1.5" PointX="39.75" PointY="65.25" />
-        <EntityTypeShape EntityType="Modelo.TblPlantillasGr" Width="1.5" PointX="31.75" PointY="74.25" />
-        <EntityTypeShape EntityType="Modelo.TblPlantillasReportes" Width="1.5" PointX="41.75" PointY="34.25" />
-        <EntityTypeShape EntityType="Modelo.TblPlu2" Width="1.5" PointX="41.75" PointY="38.25" />
-        <EntityTypeShape EntityType="Modelo.TblPlu4" Width="1.5" PointX="41.75" PointY="60.25" />
-        <EntityTypeShape EntityType="Modelo.TblPlu5" Width="1.5" PointX="41.75" PointY="65.25" />
-        <EntityTypeShape EntityType="Modelo.TblPOSParametro1" Width="1.5" PointX="33.75" PointY="75.25" />
-        <EntityTypeShape EntityType="Modelo.TblPOSParametro2" Width="1.5" PointX="41.75" PointY="69.25" />
-        <EntityTypeShape EntityType="Modelo.TblPreciosXBodegas" Width="1.5" PointX="41.75" PointY="72.25" />
-        <EntityTypeShape EntityType="Modelo.TblPrecioUnitario" Width="1.5" PointX="41.75" PointY="75.25" />
-        <EntityTypeShape EntityType="Modelo.TblPresentacion" Width="1.5" PointX="15.75" PointY="179.875" />
-        <EntityTypeShape EntityType="Modelo.TblPrestaciones" Width="1.5" PointX="0.75" PointY="76.25" />
-        <EntityTypeShape EntityType="Modelo.TblPrestacionesNominaE" Width="1.5" PointX="2.75" PointY="76.25" />
-        <EntityTypeShape EntityType="Modelo.TblPrestamos" Width="1.5" PointX="27" PointY="213.5" />
-        <EntityTypeShape EntityType="Modelo.TblPresupuesto" Width="1.5" PointX="27.75" PointY="136.75" />
-        <EntityTypeShape EntityType="Modelo.TblPresupuestoCon" Width="1.5" PointX="19.75" PointY="76.25" />
-        <EntityTypeShape EntityType="Modelo.TblPresupuestoVentas" Width="1.5" PointX="21.75" PointY="76.25" />
-        <EntityTypeShape EntityType="Modelo.TblPrimaSem" Width="1.5" PointX="27" PointY="192.75" />
-        <EntityTypeShape EntityType="Modelo.TblPrioridadesEventos" Width="1.5" PointX="11.25" PointY="149.625" />
-        <EntityTypeShape EntityType="Modelo.TblProdActividad" Width="1.5" PointX="43.75" PointY="34.25" />
-        <EntityTypeShape EntityType="Modelo.TblProdParametro1" Width="1.5" PointX="6" PointY="109.125" />
-        <EntityTypeShape EntityType="Modelo.TblProdParametro2" Width="1.5" PointX="6" PointY="100.875" />
-        <EntityTypeShape EntityType="Modelo.TblProdParametro3" Width="1.5" PointX="6" PointY="106.625" />
-        <EntityTypeShape EntityType="Modelo.TblProdParametro4" Width="1.5" PointX="6" PointY="82.5" />
-        <EntityTypeShape EntityType="Modelo.TblProdParametro5" Width="1.5" PointX="6" PointY="91.375" />
-        <EntityTypeShape EntityType="Modelo.TblProdParametro6" Width="1.5" PointX="6" PointY="123.125" />
-        <EntityTypeShape EntityType="Modelo.TblProductosEquivalentes" Width="1.5" PointX="10.5" PointY="95.75" />
-        <EntityTypeShape EntityType="Modelo.TblProductosModelo" Width="1.5" PointX="43.75" PointY="37.25" />
-        <EntityTypeShape EntityType="Modelo.TblProductosTercero" Width="1.5" PointX="7.5" PointY="253.5" />
-        <EntityTypeShape EntityType="Modelo.TblProductosXCategoria" Width="1.5" PointX="13.5" PointY="99.625" />
-        <EntityTypeShape EntityType="Modelo.TblProfesiones" Width="1.5" PointX="14.25" PointY="119.25" />
-        <EntityTypeShape EntityType="Modelo.TblProgramacionPagos" Width="1.5" PointX="43.75" PointY="40.25" />
-        <EntityTypeShape EntityType="Modelo.TblPromocion" Width="1.5" PointX="8.75" PointY="77.25" />
-        <EntityTypeShape EntityType="Modelo.TblProvTecnologico" Width="1.5" PointX="10.75" PointY="77.25" />
-        <EntityTypeShape EntityType="Modelo.TblPuesto" Width="1.5" PointX="22.5" PointY="161.75" />
-        <EntityTypeShape EntityType="Modelo.TblPuntos" Width="1.5" PointX="43.75" PointY="45.25" />
-        <EntityTypeShape EntityType="Modelo.TblPuntosColombia" Width="1.5" PointX="43.75" PointY="49.25" />
-        <EntityTypeShape EntityType="Modelo.TblPuntosXFPago" Width="1.5" PointX="15.75" PointY="77.25" />
-        <EntityTypeShape EntityType="Modelo.TblPuntosXProductos" Width="1.5" PointX="43.75" PointY="55.25" />
-        <EntityTypeShape EntityType="Modelo.TblRangosPrecio" Width="1.5" PointX="10.5" PointY="98.875" />
-        <EntityTypeShape EntityType="Modelo.TblRecaudos" Width="1.5" PointX="9.75" PointY="244.625" />
-        <EntityTypeShape EntityType="Modelo.TblReferenciaControl" Width="1.5" PointX="43.75" PointY="59.25" />
-        <EntityTypeShape EntityType="Modelo.TblReferenciaLinea" Width="1.5" PointX="6" PointY="194" />
-        <EntityTypeShape EntityType="Modelo.TblReferenciaMarca" Width="1.5" PointX="6" PointY="196.75" />
-        <EntityTypeShape EntityType="Modelo.TblReferencias" Width="1.5" PointX="8.25" PointY="192.875" />
-        <EntityTypeShape EntityType="Modelo.TblReferenciasPendientes" Width="1.5" PointX="43.75" PointY="62.25" />
-        <EntityTypeShape EntityType="Modelo.TblReferenciasTercero" Width="1.5" PointX="10.5" PointY="137.25" />
-        <EntityTypeShape EntityType="Modelo.TblReferenciaTipoEvento" Width="1.5" PointX="43.75" PointY="65.25" />
-        <EntityTypeShape EntityType="Modelo.TblRegimenLab" Width="1.5" PointX="22.5" PointY="151.25" />
-        <EntityTypeShape EntityType="Modelo.TblRegimenTrib" Width="1.5" PointX="43.75" PointY="69.25" />
-        <EntityTypeShape EntityType="Modelo.TblRegistro" Width="1.5" PointX="35.75" PointY="77.25" />
-        <EntityTypeShape EntityType="Modelo.TblReportes" Width="1.5" PointX="43.75" PointY="72.25" />
-        <EntityTypeShape EntityType="Modelo.TblReportesCampos" Width="1.5" PointX="43.75" PointY="75.25" />
-        <EntityTypeShape EntityType="Modelo.TblResponsabilidadesDIAN" Width="1.5" PointX="5.25" PointY="154.75" />
-        <EntityTypeShape EntityType="Modelo.TblResponsabilidadesTerceros" Width="1.5" PointX="7.5" PointY="130.75" />
-        <EntityTypeShape EntityType="Modelo.TblResultados" Width="1.5" PointX="8.25" PointY="205.75" />
-        <EntityTypeShape EntityType="Modelo.TblRetencionFte" Width="1.5" PointX="6" PointY="85" />
-        <EntityTypeShape EntityType="Modelo.TblRetencionIca" Width="1.5" PointX="12.75" PointY="78.25" />
-        <EntityTypeShape EntityType="Modelo.TblRetenedores" Width="1.5" PointX="29.75" PointY="78.25" />
-        <EntityTypeShape EntityType="Modelo.TblRetFuente" Width="1.5" PointX="31.75" PointY="78.25" />
-        <EntityTypeShape EntityType="Modelo.TblRetMinFuente" Width="1.5" PointX="41.75" PointY="78.25" />
-        <EntityTypeShape EntityType="Modelo.TblRetRegimen" Width="1.5" PointX="30.75" PointY="163.375" />
-        <EntityTypeShape EntityType="Modelo.TblSalarios" Width="1.5" PointX="27" PointY="196.375" />
-        <EntityTypeShape EntityType="Modelo.TblSaldoPedidos" Width="1.5" PointX="12.75" PointY="205.5" />
-        <EntityTypeShape EntityType="Modelo.TblSaldosBancos" Width="1.5" PointX="30.75" PointY="83.5" />
-        <EntityTypeShape EntityType="Modelo.TblSaldosNom" Width="1.5" PointX="29.25" PointY="213.125" />
-        <EntityTypeShape EntityType="Modelo.TblSaldosNomTmp" Width="1.5" PointX="43.75" PointY="78.25" />
-        <EntityTypeShape EntityType="Modelo.TblSectores" Width="1.5" PointX="3" PointY="156.5" />
-        <EntityTypeShape EntityType="Modelo.TblSeguimientoGps" Width="1.5" PointX="45.75" PointY="34.25" />
-        <EntityTypeShape EntityType="Modelo.TblSexos" Width="1.5" PointX="45.75" PointY="40.25" />
-        <EntityTypeShape EntityType="Modelo.TblSmsCampanias" Width="1.5" PointX="45.75" PointY="43.25" />
-        <EntityTypeShape EntityType="Modelo.TblSMSEnviados" Width="1.5" PointX="45.75" PointY="46.25" />
-        <EntityTypeShape EntityType="Modelo.TblSmsEnvio" Width="1.5" PointX="45.75" PointY="50.25" />
-        <EntityTypeShape EntityType="Modelo.TblSocios" Width="1.5" PointX="45.75" PointY="54.25" />
-        <EntityTypeShape EntityType="Modelo.TblSubCCosto" Width="1.5" PointX="19.5" PointY="151" />
-        <EntityTypeShape EntityType="Modelo.TblSucursales" Width="1.5" PointX="19.5" PointY="120.5" />
-        <EntityTypeShape EntityType="Modelo.TblTallas" Width="1.5" PointX="45.75" PointY="57.25" />
-        <EntityTypeShape EntityType="Modelo.TblTareas" Width="1.5" PointX="0.75" PointY="34.875" />
-        <EntityTypeShape EntityType="Modelo.TblTareasEmailTerceros" Width="1.5" PointX="45.75" PointY="60.25" />
-        <EntityTypeShape EntityType="Modelo.TblTareasEmailUsuarios" Width="1.5" PointX="45.75" PointY="63.25" />
-        <EntityTypeShape EntityType="Modelo.TblTareasParametros" Width="1.5" PointX="3" PointY="34.625" />
-        <EntityTypeShape EntityType="Modelo.TblTareasProgramacion" Width="1.5" PointX="3" PointY="37.375" />
-        <EntityTypeShape EntityType="Modelo.TblTareasTipos" Width="1.5" PointX="45.75" PointY="66.25" />
-        <EntityTypeShape EntityType="Modelo.TblTareasTiposParametros" Width="1.5" PointX="45.75" PointY="69.25" />
-        <EntityTypeShape EntityType="Modelo.TblTarifasArp" Width="1.5" PointX="22.5" PointY="155.625" />
-        <EntityTypeShape EntityType="Modelo.TblTarifasCree" Width="1.5" PointX="0.75" PointY="138.75" />
-        <EntityTypeShape EntityType="Modelo.TblTelefonos" Width="1.5" PointX="45.75" PointY="72.25" />
-        <EntityTypeShape EntityType="Modelo.TblTerceros" Width="1.5" PointX="5.25" PointY="126.125" />
-        <EntityTypeShape EntityType="Modelo.TblTercerosXEmpresa" Width="1.5" PointX="45.75" PointY="75.25" />
-        <EntityTypeShape EntityType="Modelo.TblTerParametro1" Width="1.5" PointX="3" PointY="142.875" />
-        <EntityTypeShape EntityType="Modelo.TblTerParametro2" Width="1.5" PointX="45.75" PointY="78.25" />
-        <EntityTypeShape EntityType="Modelo.TblTerParametro3" Width="1.5" PointX="3" PointY="133.375" />
-        <EntityTypeShape EntityType="Modelo.TblTerParametro4" Width="1.5" PointX="3" PointY="128.25" />
-        <EntityTypeShape EntityType="Modelo.TblTerParametro5" Width="1.5" PointX="3" PointY="149.125" />
-        <EntityTypeShape EntityType="Modelo.TblTiempoLabBase" Width="1.5" PointX="14.75" PointY="80.25" />
-        <EntityTypeShape EntityType="Modelo.TblTiempoLaborado" Width="1.5" PointX="27" PointY="199.375" />
-        <EntityTypeShape EntityType="Modelo.TblTiempoLaboradoD" Width="1.5" PointX="16.75" PointY="80.25" />
-        <EntityTypeShape EntityType="Modelo.TblTiempoLaboradoP" Width="1.5" PointX="18.75" PointY="80.25" />
-        <EntityTypeShape EntityType="Modelo.TblTiempoLaboradoR" Width="1.5" PointX="47.75" PointY="34.25" />
-        <EntityTypeShape EntityType="Modelo.TblTiempoXPeriodo" Width="1.5" PointX="0.75" PointY="81.25" />
-        <EntityTypeShape EntityType="Modelo.TblTipoConceptosNom" Width="1.5" PointX="25.5" PointY="166.125" />
-        <EntityTypeShape EntityType="Modelo.TblTipoContrato" Width="1.5" PointX="30.75" PointY="132.25" />
-        <EntityTypeShape EntityType="Modelo.TblTipoProcesoPuntosColombia" Width="1.5" PointX="2.75" PointY="81.25" />
-        <EntityTypeShape EntityType="Modelo.TblTipos" Width="1.5" PointX="6" PointY="88.5" />
-        <EntityTypeShape EntityType="Modelo.TblTiposAnalisis" Width="1.5" PointX="13.75" PointY="40.75" />
-        <EntityTypeShape EntityType="Modelo.TblTiposCalificacionAnalisis" Width="1.5" PointX="16" PointY="40.5" />
-        <EntityTypeShape EntityType="Modelo.TblTiposCartera" Width="1.5" PointX="47.75" PointY="38.25" />
-        <EntityTypeShape EntityType="Modelo.TblTiposCorreo" Width="1.5" PointX="25.5" PointY="161.125" />
-        <EntityTypeShape EntityType="Modelo.TblTiposCotizantes" Width="1.5" PointX="30.75" PointY="160.75" />
-        <EntityTypeShape EntityType="Modelo.TblTiposDoc" Width="1.5" PointX="47.75" PointY="41.25" />
-        <EntityTypeShape EntityType="Modelo.TblTiposEvento" Width="1.5" PointX="10.5" PointY="154.625" />
-        <EntityTypeShape EntityType="Modelo.TblTiposInterfazAdm" Width="1.5" PointX="47.75" PointY="44.25" />
-        <EntityTypeShape EntityType="Modelo.TblTiposInterfazNom" Width="1.5" PointX="10.75" PointY="81.25" />
-        <EntityTypeShape EntityType="Modelo.TblTiposRecibo" Width="1.5" PointX="47.75" PointY="47.25" />
-        <EntityTypeShape EntityType="Modelo.TblTiposTercero" Width="1.5" PointX="3" PointY="145.375" />
-        <EntityTypeShape EntityType="Modelo.TblTransacciones" Width="1.5" PointX="10.5" PointY="251.625" />
-        <EntityTypeShape EntityType="Modelo.TblTransaccionesCaja" Width="1.5" PointX="12.75" PointY="276" />
-        <EntityTypeShape EntityType="Modelo.TblTransaccionesPuntosColombia" Width="1.5" PointX="47.75" PointY="55.25" />
-        <EntityTypeShape EntityType="Modelo.TblTransaccionesRestriccion" Width="1.5" PointX="12.75" PointY="291" />
-        <EntityTypeShape EntityType="Modelo.TblTransaccionUsuario" Width="1.5" PointX="12.75" PointY="278.75" />
-        <EntityTypeShape EntityType="Modelo.TblTransportadoras" Width="1.5" PointX="47.75" PointY="64.25" />
-        <EntityTypeShape EntityType="Modelo.TblTransportadores" Width="1.5" PointX="10.5" PointY="158.5" />
-        <EntityTypeShape EntityType="Modelo.TblTurnoLaborado" Width="1.5" PointX="27" PointY="131.25" />
-        <EntityTypeShape EntityType="Modelo.TblTurnoLaboradoPeriodo" Width="1.5" PointX="24.75" PointY="171.625" />
-        <EntityTypeShape EntityType="Modelo.TblTurnos" Width="1.5" PointX="22.5" PointY="164.625" />
-        <EntityTypeShape EntityType="Modelo.TblUbicaciones" Width="1.5" PointX="14.25" PointY="154.625" />
-        <EntityTypeShape EntityType="Modelo.TblUGPP" Width="1.5" PointX="47.75" PointY="67.25" />
-        <EntityTypeShape EntityType="Modelo.TblUnidades" Width="1.5" PointX="6" PointY="76.625" />
-        <EntityTypeShape EntityType="Modelo.TblUsuarios" Width="1.5" PointX="8.25" PointY="160.625" />
-        <EntityTypeShape EntityType="Modelo.TblUsuariosCaja" Width="1.5" PointX="10.5" PointY="180.25" />
-        <EntityTypeShape EntityType="Modelo.TblUsuariosContraseñas" Width="1.5" PointX="10.5" PointY="195.5" />
-        <EntityTypeShape EntityType="Modelo.TblUsuariosMesas" Width="1.5" PointX="10.5" PointY="198.25" />
-        <EntityTypeShape EntityType="Modelo.TblUsuariosTemporales" Width="1.5" PointX="10.5" PointY="213.125" />
-        <EntityTypeShape EntityType="Modelo.TblUsuariosXPerfil" Width="1.5" PointX="10.5" PointY="192.75" />
-        <EntityTypeShape EntityType="Modelo.TblUsuarioTerceros" Width="1.5" PointX="33.75" PointY="81.25" />
-        <EntityTypeShape EntityType="Modelo.TblVacaciones" Width="1.5" PointX="27" PointY="207.5" />
-        <EntityTypeShape EntityType="Modelo.TblVacacionesDet" Width="1.5" PointX="35.75" PointY="81.25" />
-        <EntityTypeShape EntityType="Modelo.TblValores" Width="1.5" PointX="47.75" PointY="77.25" />
-        <EntityTypeShape EntityType="Modelo.TblValorNetoR" Width="1.5" PointX="45.75" PointY="81.25" />
-        <EntityTypeShape EntityType="Modelo.TblVariables" Width="1.5" PointX="19.5" PointY="166.875" />
-        <EntityTypeShape EntityType="Modelo.TblVariablesDetalle" Width="1.5" PointX="21.75" PointY="144.625" />
-        <EntityTypeShape EntityType="Modelo.TblVendedores" Width="1.5" PointX="11.25" PointY="113.5" />
-        <EntityTypeShape EntityType="Modelo.TblVendedoresCaja" Width="1.5" PointX="13.5" PointY="107.875" />
-        <EntityTypeShape EntityType="Modelo.TblVendedoresTipo" Width="1.5" PointX="47.75" PointY="80.25" />
-        <EntityTypeShape EntityType="Modelo.TblVentasPos" Width="1.5" PointX="20.75" PointY="82.25" />
-        <EntityTypeShape EntityType="Modelo.TblVentasPosDetalle" Width="1.5" PointX="22.75" PointY="82.25" />
-        <EntityTypeShape EntityType="Modelo.TblVersiones" Width="1.5" PointX="11.25" PointY="109.375" />
-        <EntityTypeShape EntityType="Modelo.TblVinculados" Width="1.5" PointX="13.5" PointY="128.375" />
-        <EntityTypeShape EntityType="Modelo.TblVotaciones" Width="1.5" PointX="49.75" PointY="34.25" />
-        <EntityTypeShape EntityType="Modelo.TblVotacionesDetalle" Width="1.5" PointX="49.75" PointY="37.25" />
-        <EntityTypeShape EntityType="Modelo.TblWap" Width="1.5" PointX="49.75" PointY="40.25" />
-        <EntityTypeShape EntityType="Modelo.TblZonas" Width="1.5" PointX="0.75" PointY="152.75" />
-        <EntityTypeShape EntityType="Modelo.TmpAcumulados" Width="1.5" PointX="49.75" PointY="45.25" />
-        <EntityTypeShape EntityType="Modelo.TmpCarteraEnvio" Width="1.5" PointX="12.75" PointY="83.25" />
-        <EntityTypeShape EntityType="Modelo.TmPConActivos" Width="1.5" PointX="49.75" PointY="50.25" />
-        <EntityTypeShape EntityType="Modelo.TmpConsaldo" Width="1.5" PointX="49.75" PointY="53.25" />
-        <EntityTypeShape EntityType="Modelo.TmpExtracto" Width="1.5" PointX="49.75" PointY="56.25" />
-        <EntityTypeShape EntityType="Modelo.TmpInforme" Width="1.5" PointX="49.75" PointY="60.25" />
-        <EntityTypeShape EntityType="Modelo.TmpInforme1" Width="1.5" PointX="49.75" PointY="65.25" />
-        <EntityTypeShape EntityType="Modelo.TmpInforme2" Width="1.5" PointX="49.75" PointY="70.25" />
-        <EntityTypeShape EntityType="Modelo.TMPLiquidacionEmpleados" Width="1.5" PointX="49.75" PointY="75.25" />
-        <EntityTypeShape EntityType="Modelo.TmpMovCaja" Width="1.5" PointX="41.75" PointY="83.25" />
-        <EntityTypeShape EntityType="Modelo.TmpProductos" Width="1.5" PointX="2.75" PointY="84.25" />
-        <EntityTypeShape EntityType="Modelo.TmpRotacionInventario" Width="1.5" PointX="32.75" PointY="84.25" />
-        <EntityTypeShape EntityType="Modelo.TmpVacacionesMasiva" Width="1.5" PointX="51.75" PointY="34.25" />
-        <EntityTypeShape EntityType="Modelo.cdr" Width="1.5" PointX="51.75" PointY="42.25" />
-        <EntityTypeShape EntityType="Modelo.dtproperties" Width="1.5" PointX="51.75" PointY="47.25" />
-        <EntityTypeShape EntityType="Modelo.QryFactor" Width="1.5" PointX="10.75" PointY="47.25" />
-        <EntityTypeShape EntityType="Modelo.TmpSp_Cartera" Width="1.5" PointX="14.75" PointY="85.25" />
-        <EntityTypeShape EntityType="Modelo.TmpTemporal" Width="1.5" PointX="16.75" PointY="85.25" />
+      <Diagram DiagramId="37d075148b6942638c9672c4c7716ea1" Name="Diagram1" ZoomLevel="36">
+        <EntityTypeShape EntityType="Modelo.C__MigrationHistory" Width="1.5" PointX="0.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Modelo.DblParametrosContabilidad" Width="1.5" PointX="17.75" PointY="16.75" />
+        <EntityTypeShape EntityType="Modelo.DblTiposLiquidacionNom" Width="1.5" PointX="2.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Modelo.DblTransaccionTipoTercero" Width="1.5" PointX="0.75" PointY="18.75" />
+        <EntityTypeShape EntityType="Modelo.DSysAudit" Width="1.5" PointX="2.75" PointY="18.75" />
+        <EntityTypeShape EntityType="Modelo.DTblIntereses" Width="1.5" PointX="18.75" PointY="4.75" />
+        <EntityTypeShape EntityType="Modelo.TblAcciones" Width="1.5" PointX="4.75" PointY="18.75" />
+        <EntityTypeShape EntityType="Modelo.TblActividadEco" Width="1.5" PointX="6" PointY="185" />
+        <EntityTypeShape EntityType="Modelo.TblActividadEcoTercero" Width="1.5" PointX="19.5" PointY="174" />
+        <EntityTypeShape EntityType="Modelo.TblActividades" Width="1.5" PointX="6.75" PointY="18.75" />
+        <EntityTypeShape EntityType="Modelo.TblActividadTipoEvento" Width="1.5" PointX="18.75" PointY="8.75" />
+        <EntityTypeShape EntityType="Modelo.TblActParametro1" Width="1.5" PointX="23.25" PointY="141.25" />
+        <EntityTypeShape EntityType="Modelo.TblAcumulado" Width="1.5" PointX="8.75" PointY="19.75" />
+        <EntityTypeShape EntityType="Modelo.TblAgendaEstados" Width="1.5" PointX="15" PointY="17.5" />
+        <EntityTypeShape EntityType="Modelo.TblAnos" Width="1.5" PointX="19.75" PointY="11.75" />
+        <EntityTypeShape EntityType="Modelo.TblAplicativos" Width="1.5" PointX="8.75" PointY="7.125" />
+        <EntityTypeShape EntityType="Modelo.TblAplicativosActualizacion" Width="1.5" PointX="25.5" PointY="97.75" />
+        <EntityTypeShape EntityType="Modelo.TblAplicativosServidores" Width="1.5" PointX="10.5" PointY="255" />
+        <EntityTypeShape EntityType="Modelo.TblAreas" Width="1.5" PointX="12.75" PointY="17" />
+        <EntityTypeShape EntityType="Modelo.TblAsambleas" Width="1.5" PointX="14.25" PointY="121.375" />
+        <EntityTypeShape EntityType="Modelo.TblAsambleasDetalle" Width="1.5" PointX="16.5" PointY="146.375" />
+        <EntityTypeShape EntityType="Modelo.TblBalanzaRegistros" Width="1.5" PointX="19.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblBancos" Width="1.5" PointX="6.75" PointY="118.125" />
+        <EntityTypeShape EntityType="Modelo.TblBarrios" Width="1.5" PointX="6" PointY="167.75" />
+        <EntityTypeShape EntityType="Modelo.TblBodegas" Width="1.5" PointX="5.25" PointY="229.125" />
+        <EntityTypeShape EntityType="Modelo.TblCajas" Width="1.5" PointX="5.75" PointY="1.125" />
+        <EntityTypeShape EntityType="Modelo.TblCalendarioAdm" Width="1.5" PointX="26.25" PointY="133.5" />
+        <EntityTypeShape EntityType="Modelo.TblCalendarioEstado" Width="1.5" PointX="19.75" PointY="17.75" />
+        <EntityTypeShape EntityType="Modelo.TblCalendarioNom" Width="1.5" PointX="14.25" PointY="138.25" />
+        <EntityTypeShape EntityType="Modelo.TblCambioMonedas" Width="1.5" PointX="20.25" PointY="230" />
+        <EntityTypeShape EntityType="Modelo.TblCambioTurno" Width="1.5" PointX="20.75" PointY="4.75" />
+        <EntityTypeShape EntityType="Modelo.TblCampos" Width="1.5" PointX="14.75" PointY="20.75" />
+        <EntityTypeShape EntityType="Modelo.TblCaracteristicas" Width="1.5" PointX="22.5" PointY="225.5" />
+        <EntityTypeShape EntityType="Modelo.TblCargoProfesion" Width="1.5" PointX="19.5" PointY="134.375" />
+        <EntityTypeShape EntityType="Modelo.TblCargos" Width="1.5" PointX="11.25" PointY="144.625" />
+        <EntityTypeShape EntityType="Modelo.TblCartera" Width="1.5" PointX="12.75" PointY="240" />
+        <EntityTypeShape EntityType="Modelo.TblCategoriaPuntos" Width="1.5" PointX="19.75" PointY="20.75" />
+        <EntityTypeShape EntityType="Modelo.TblCategoriasEmpl" Width="1.5" PointX="21.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblCategoriasProd" Width="1.5" PointX="23.25" PointY="205.75" />
+        <EntityTypeShape EntityType="Modelo.TblCausas" Width="1.5" PointX="23.25" PointY="195.25" />
+        <EntityTypeShape EntityType="Modelo.TblCCosto" Width="1.5" PointX="9" PointY="131" />
+        <EntityTypeShape EntityType="Modelo.TblCertificadosRet" Width="1.5" PointX="4.75" PointY="21.75" />
+        <EntityTypeShape EntityType="Modelo.TblCertificadosRetW" Width="1.5" PointX="21.75" PointY="10.75" />
+        <EntityTypeShape EntityType="Modelo.TblCesantiasAno" Width="1.5" PointX="13.5" PointY="210.625" />
+        <EntityTypeShape EntityType="Modelo.TblCesantiasAnt" Width="1.5" PointX="10.75" PointY="21.75" />
+        <EntityTypeShape EntityType="Modelo.TblCitas" Width="1.5" PointX="19.5" PointY="143.25" />
+        <EntityTypeShape EntityType="Modelo.TblCiudades" Width="1.5" PointX="3" PointY="158.875" />
+        <EntityTypeShape EntityType="Modelo.TblClases" Width="1.5" PointX="18" PointY="202" />
+        <EntityTypeShape EntityType="Modelo.TblClasesDoc" Width="1.5" PointX="21.75" PointY="13.75" />
+        <EntityTypeShape EntityType="Modelo.TblColores" Width="1.5" PointX="21.75" PointY="16.75" />
+        <EntityTypeShape EntityType="Modelo.TblComisiones" Width="1.5" PointX="21.75" PointY="19.75" />
+        <EntityTypeShape EntityType="Modelo.TblComparativo" Width="1.5" PointX="22.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Modelo.TblCompetidores" Width="1.5" PointX="22.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Modelo.TblComprobantes" Width="1.5" PointX="26.25" PointY="139.125" />
+        <EntityTypeShape EntityType="Modelo.TblConActivos" Width="1.5" PointX="25.5" PointY="143.625" />
+        <EntityTypeShape EntityType="Modelo.TblConActivosSeguros" Width="1.5" PointX="0.75" PointY="23.75" />
+        <EntityTypeShape EntityType="Modelo.TblConAdm" Width="1.5" PointX="23.75" PointY="9.75" />
+        <EntityTypeShape EntityType="Modelo.TblConceptoEmpleado" Width="1.5" PointX="19.5" PointY="153" />
+        <EntityTypeShape EntityType="Modelo.TblConceptosDocAdicionalDIAN" Width="1.5" PointX="8.25" PointY="190.625" />
+        <EntityTypeShape EntityType="Modelo.TblConceptosNom" Width="1.5" PointX="17.25" PointY="123" />
+        <EntityTypeShape EntityType="Modelo.TblConceptosNomDIAN" Width="1.5" PointX="23.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblConceptosNotasDIAN" Width="1.5" PointX="12.75" PointY="23.75" />
+        <EntityTypeShape EntityType="Modelo.TblConceptosPago" Width="1.5" PointX="19.75" PointY="122.875" />
+        <EntityTypeShape EntityType="Modelo.TblConDetalleDocumentos" Width="1.5" PointX="30.75" PointY="152.875" />
+        <EntityTypeShape EntityType="Modelo.TblConDocumentos" Width="1.5" PointX="28.5" PointY="135.875" />
+        <EntityTypeShape EntityType="Modelo.TblConGrupos" Width="1.5" PointX="23.75" PointY="13.75" />
+        <EntityTypeShape EntityType="Modelo.TblConsignacion" Width="1.5" PointX="14.75" PointY="23.75" />
+        <EntityTypeShape EntityType="Modelo.TblConsultas" Width="1.5" PointX="23.75" PointY="16.75" />
+        <EntityTypeShape EntityType="Modelo.TblContactos" Width="1.5" PointX="5.25" PointY="158.25" />
+        <EntityTypeShape EntityType="Modelo.TblContactosCargo" Width="1.5" PointX="13.5" PointY="159.875" />
+        <EntityTypeShape EntityType="Modelo.TblContactosReferencia" Width="1.5" PointX="7.5" PointY="176.25" />
+        <EntityTypeShape EntityType="Modelo.TblCorreosBloqueados" Width="1.5" PointX="23.75" PointY="19.75" />
+        <EntityTypeShape EntityType="Modelo.TblCorreosCampanias" Width="1.5" PointX="23.75" PointY="22.75" />
+        <EntityTypeShape EntityType="Modelo.TblCorreosEnviados" Width="1.5" PointX="10.5" PointY="244.875" />
+        <EntityTypeShape EntityType="Modelo.TblCorreosEnvio" Width="1.5" PointX="10.5" PointY="238.5" />
+        <EntityTypeShape EntityType="Modelo.TblCorreosPos" Width="1.5" PointX="24.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Modelo.TblCrmParametro1" Width="1.5" PointX="9" PointY="104.5" />
+        <EntityTypeShape EntityType="Modelo.TblCrmParametro2" Width="1.5" PointX="9" PointY="99.25" />
+        <EntityTypeShape EntityType="Modelo.TblCrmParametro3" Width="1.5" PointX="24.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Modelo.TblCrmParametro4" Width="1.5" PointX="16.75" PointY="24.75" />
+        <EntityTypeShape EntityType="Modelo.TblDeducciones" Width="1.5" PointX="13.5" PointY="155.5" />
+        <EntityTypeShape EntityType="Modelo.TblDenominaciones" Width="1.5" PointX="18.75" PointY="24.75" />
+        <EntityTypeShape EntityType="Modelo.TblDepartamento" Width="1.5" PointX="7.75" PointY="16.125" />
+        <EntityTypeShape EntityType="Modelo.TblDescuentoFin" Width="1.5" PointX="12.75" PointY="231.25" />
+        <EntityTypeShape EntityType="Modelo.TblDescuentos" Width="1.5" PointX="25.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblDescuentosDian" Width="1.5" PointX="2.75" PointY="25.75" />
+        <EntityTypeShape EntityType="Modelo.TblDespacho" Width="1.5" PointX="4.75" PointY="25.75" />
+        <EntityTypeShape EntityType="Modelo.TblDetalleDocumentos" Width="1.5" PointX="10.5" PointY="224.75" />
+        <EntityTypeShape EntityType="Modelo.TblDetalleDocumentosGastos" Width="1.5" PointX="18.75" PointY="177" />
+        <EntityTypeShape EntityType="Modelo.TblDetalleEventos" Width="1.5" PointX="27.75" PointY="158.75" />
+        <EntityTypeShape EntityType="Modelo.TblDetalleInformes" Width="1.5" PointX="16" PointY="11" />
+        <EntityTypeShape EntityType="Modelo.TblDetalleListaChequeo" Width="1.5" PointX="12.75" PointY="248.75" />
+        <EntityTypeShape EntityType="Modelo.TblDetalleMovCaja" Width="1.5" PointX="10.25" PointY="2.125" />
+        <EntityTypeShape EntityType="Modelo.TblDetalleMovCaja1" Width="1.5" PointX="12.5" PointY="2.375" />
+        <EntityTypeShape EntityType="Modelo.TblDetallePagos" Width="1.5" PointX="22" PointY="174.875" />
+        <EntityTypeShape EntityType="Modelo.TblDetallesPagoE" Width="1.5" PointX="6.75" PointY="25.75" />
+        <EntityTypeShape EntityType="Modelo.TblDetDocumentoValidacion" Width="1.5" PointX="12.75" PointY="181.25" />
+        <EntityTypeShape EntityType="Modelo.TblDeterioroCartera" Width="1.5" PointX="8.75" PointY="25.75" />
+        <EntityTypeShape EntityType="Modelo.TblDetPedidosDocumento" Width="1.5" PointX="25.75" PointY="9.75" />
+        <EntityTypeShape EntityType="Modelo.TblDiagnosticos" Width="1.5" PointX="25.75" PointY="15.75" />
+        <EntityTypeShape EntityType="Modelo.TblDiasSinIva" Width="1.5" PointX="25.75" PointY="18.75" />
+        <EntityTypeShape EntityType="Modelo.TblDireccionesComprador" Width="1.5" PointX="25.75" PointY="21.75" />
+        <EntityTypeShape EntityType="Modelo.TblDispositivos" Width="1.5" PointX="23.75" PointY="25.75" />
+        <EntityTypeShape EntityType="Modelo.TblDivipola" Width="1.5" PointX="10" PointY="15.875" />
+        <EntityTypeShape EntityType="Modelo.TblDocPagos" Width="1.5" PointX="15.75" PointY="178.875" />
+        <EntityTypeShape EntityType="Modelo.TblDocParametro1" Width="1.5" PointX="10.5" PointY="209.75" />
+        <EntityTypeShape EntityType="Modelo.TblDocumentos" Width="1.5" PointX="10.5" PointY="176.5" />
+        <EntityTypeShape EntityType="Modelo.TblDocumentosAdquiriente" Width="1.5" PointX="12.75" PointY="192.125" />
+        <EntityTypeShape EntityType="Modelo.TblDocumentosAnexos" Width="1.5" PointX="25.75" PointY="24.75" />
+        <EntityTypeShape EntityType="Modelo.TblDocumentosCuotas" Width="1.5" PointX="12.75" PointY="244.875" />
+        <EntityTypeShape EntityType="Modelo.TblDocumentosGestion" Width="1.5" PointX="26.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Modelo.TblDocumentosPago" Width="1.5" PointX="12.75" PointY="235.125" />
+        <EntityTypeShape EntityType="Modelo.TblDotacionEmpleados" Width="1.5" PointX="10.75" PointY="26.75" />
+        <EntityTypeShape EntityType="Modelo.TblDotaciones" Width="1.5" PointX="20.75" PointY="26.75" />
+        <EntityTypeShape EntityType="Modelo.TblEcommerceComprador" Width="1.5" PointX="27.75" PointY="7.75" />
+        <EntityTypeShape EntityType="Modelo.TblEcommerceDoc" Width="1.5" PointX="27.75" PointY="12.75" />
+        <EntityTypeShape EntityType="Modelo.TblEcommerceEntrega" Width="1.5" PointX="27.75" PointY="17.75" />
+        <EntityTypeShape EntityType="Modelo.TblEdiOc" Width="1.5" PointX="27.75" PointY="23.75" />
+        <EntityTypeShape EntityType="Modelo.TblEducacion" Width="1.5" PointX="0.75" PointY="150" />
+        <EntityTypeShape EntityType="Modelo.TblEmpleadoEvaluacion" Width="1.5" PointX="16.5" PointY="164.625" />
+        <EntityTypeShape EntityType="Modelo.TblEmpleadoProfesion" Width="1.5" PointX="16.5" PointY="154.25" />
+        <EntityTypeShape EntityType="Modelo.TblEmpleados" Width="1.5" PointX="11.25" PointY="148.625" />
+        <EntityTypeShape EntityType="Modelo.TblEmpleadosContratos" Width="1.5" PointX="19.5" PointY="156.375" />
+        <EntityTypeShape EntityType="Modelo.TblEmpParametro1" Width="1.5" PointX="27.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblEmpresas" Width="1.5" PointX="5.25" PointY="234" />
+        <EntityTypeShape EntityType="Modelo.TblEmpresasCamposFormato" Width="1.5" PointX="7.5" PointY="307.125" />
+        <EntityTypeShape EntityType="Modelo.TblEmpresasXPerfil" Width="1.5" PointX="0.75" PointY="28.75" />
+        <EntityTypeShape EntityType="Modelo.TblEmpresasXUsuario" Width="1.5" PointX="2.75" PointY="28.75" />
+        <EntityTypeShape EntityType="Modelo.TblEncabezadoPagosE" Width="1.5" PointX="12.75" PointY="28.75" />
+        <EntityTypeShape EntityType="Modelo.TblEncCabeza" Width="1.5" PointX="16.5" PointY="168.125" />
+        <EntityTypeShape EntityType="Modelo.TblEncDetalle" Width="1.5" PointX="18.75" PointY="185.625" />
+        <EntityTypeShape EntityType="Modelo.TblEncPreguntas" Width="1.5" PointX="5" PointY="14.875" />
+        <EntityTypeShape EntityType="Modelo.TblEncTipoEncuestas" Width="1.5" PointX="12" PointY="108" />
+        <EntityTypeShape EntityType="Modelo.TblEncTipoPreguntas" Width="1.5" PointX="2.75" PointY="15" />
+        <EntityTypeShape EntityType="Modelo.TblEncuestas" Width="1.5" PointX="14.25" PointY="107.875" />
+        <EntityTypeShape EntityType="Modelo.TblEnsamble" Width="1.5" PointX="22.5" PointY="209.25" />
+        <EntityTypeShape EntityType="Modelo.TblEntidades" Width="1.5" PointX="9" PointY="213.125" />
+        <EntityTypeShape EntityType="Modelo.TblEscolaridad" Width="1.5" PointX="28.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Modelo.TblEstablecimientos" Width="1.5" PointX="14.75" PointY="1.25" />
+        <EntityTypeShape EntityType="Modelo.TblEstacionesLic" Width="1.5" PointX="11" PointY="8.875" />
+        <EntityTypeShape EntityType="Modelo.TblEstacionesPos" Width="1.5" PointX="17" PointY="1" />
+        <EntityTypeShape EntityType="Modelo.TblEstado" Width="1.5" PointX="23.25" PointY="191.375" />
+        <EntityTypeShape EntityType="Modelo.TblEstadoCivil" Width="1.5" PointX="14.75" PointY="28.75" />
+        <EntityTypeShape EntityType="Modelo.TblEstados" Width="1.5" PointX="16.75" PointY="28.75" />
+        <EntityTypeShape EntityType="Modelo.TblEstadosXTipoEvento" Width="1.5" PointX="25.5" PointY="188.25" />
+        <EntityTypeShape EntityType="Modelo.TblEvaluacion" Width="1.5" PointX="14.25" PointY="135" />
+        <EntityTypeShape EntityType="Modelo.TblEventoParametro4" Width="1.5" PointX="29.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblEventos" Width="1.5" PointX="25.5" PointY="155.375" />
+        <EntityTypeShape EntityType="Modelo.TblEventosAlerta" Width="1.5" PointX="4.75" PointY="29.75" />
+        <EntityTypeShape EntityType="Modelo.TblEventosLlamada" Width="1.5" PointX="29.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Modelo.TblEventosRelacionados" Width="1.5" PointX="29.75" PointY="9.75" />
+        <EntityTypeShape EntityType="Modelo.TblExportacion" Width="1.5" PointX="10.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Modelo.TblExtensionesDian" Width="1.5" PointX="12.75" PointY="197.5" />
+        <EntityTypeShape EntityType="Modelo.TblExtracto" Width="1.5" PointX="29.75" PointY="12.75" />
+        <EntityTypeShape EntityType="Modelo.TblExtractoMov" Width="1.5" PointX="29.75" PointY="17.75" />
+        <EntityTypeShape EntityType="Modelo.TblFacturaE" Width="1.5" PointX="12.75" PointY="185.875" />
+        <EntityTypeShape EntityType="Modelo.TblFacturaSerie" Width="1.5" PointX="16.5" PointY="172.5" />
+        <EntityTypeShape EntityType="Modelo.TblFEListaItems" Width="1.5" PointX="18.75" PointY="29.75" />
+        <EntityTypeShape EntityType="Modelo.TblFestivos" Width="1.5" PointX="20.75" PointY="29.75" />
+        <EntityTypeShape EntityType="Modelo.TblFisico" Width="1.5" PointX="7.5" PointY="223.5" />
+        <EntityTypeShape EntityType="Modelo.TblFisicoFecha" Width="1.5" PointX="29.75" PointY="21.75" />
+        <EntityTypeShape EntityType="Modelo.TblFisicoInf" Width="1.5" PointX="22.75" PointY="29.75" />
+        <EntityTypeShape EntityType="Modelo.TblFisicoTmp" Width="1.5" PointX="7.5" PointY="109.5" />
+        <EntityTypeShape EntityType="Modelo.TblFletes" Width="1.5" PointX="5.25" PointY="154.875" />
+        <EntityTypeShape EntityType="Modelo.TblFondos" Width="1.5" PointX="9" PointY="220.25" />
+        <EntityTypeShape EntityType="Modelo.TblFormasdePago" Width="1.5" PointX="9" PointY="119.25" />
+        <EntityTypeShape EntityType="Modelo.TblFormasdePagoDIAN" Width="1.5" PointX="8.25" PointY="188.125" />
+        <EntityTypeShape EntityType="Modelo.TblFormasUsuario" Width="1.5" PointX="24.75" PointY="29.75" />
+        <EntityTypeShape EntityType="Modelo.TblFormatosNet" Width="1.5" PointX="29.75" PointY="27.75" />
+        <EntityTypeShape EntityType="Modelo.TblFormatosTransaccion" Width="1.5" PointX="15.75" PointY="284.25" />
+        <EntityTypeShape EntityType="Modelo.TblForPagos" Width="1.5" PointX="21" PointY="183.625" />
+        <EntityTypeShape EntityType="Modelo.TblFrecuencias" Width="1.5" PointX="30.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Modelo.TblFuentes" Width="1.5" PointX="11.25" PointY="134.875" />
+        <EntityTypeShape EntityType="Modelo.TblGeneracionInforme" Width="1.5" PointX="6.75" PointY="30.75" />
+        <EntityTypeShape EntityType="Modelo.TblGestionDocumentos" Width="1.5" PointX="13.5" PointY="219.375" />
+        <EntityTypeShape EntityType="Modelo.TblGrupoActivos" Width="1.5" PointX="23.25" PointY="134.625" />
+        <EntityTypeShape EntityType="Modelo.TblGrupos" Width="1.5" PointX="18" PointY="197.25" />
+        <EntityTypeShape EntityType="Modelo.TblGruposConcepto" Width="1.5" PointX="8.75" PointY="30.75" />
+        <EntityTypeShape EntityType="Modelo.TblGruposUGPP" Width="1.5" PointX="15" PointY="131.625" />
+        <EntityTypeShape EntityType="Modelo.TblHistoricoClics" Width="1.5" PointX="19.5" PointY="100.25" />
+        <EntityTypeShape EntityType="Modelo.TblHojas" Width="1.5" PointX="26.75" PointY="30.75" />
+        <EntityTypeShape EntityType="Modelo.TblImagenes" Width="1.5" PointX="0.75" PointY="31.75" />
+        <EntityTypeShape EntityType="Modelo.TblImpresoras" Width="1.5" PointX="31.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblImpuesto1" Width="1.5" PointX="18" PointY="212.625" />
+        <EntityTypeShape EntityType="Modelo.TblIncapacidades" Width="1.5" PointX="31.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Modelo.TblInconsistencias" Width="1.5" PointX="31.75" PointY="12.75" />
+        <EntityTypeShape EntityType="Modelo.TblInformes" Width="1.5" PointX="13.75" PointY="11.875" />
+        <EntityTypeShape EntityType="Modelo.TblInformesMant" Width="1.5" PointX="14.75" PointY="31.75" />
+        <EntityTypeShape EntityType="Modelo.TblInstituciones" Width="1.5" PointX="31.75" PointY="15.75" />
+        <EntityTypeShape EntityType="Modelo.TblInteresesRangos" Width="1.5" PointX="31.75" PointY="18.75" />
+        <EntityTypeShape EntityType="Modelo.TblInterfaz" Width="1.5" PointX="31.75" PointY="21.75" />
+        <EntityTypeShape EntityType="Modelo.TblInventarioPeriodico" Width="1.5" PointX="31.75" PointY="29.75" />
+        <EntityTypeShape EntityType="Modelo.TblIvas" Width="1.5" PointX="18" PointY="226.875" />
+        <EntityTypeShape EntityType="Modelo.TblLineas" Width="1.5" PointX="18" PointY="206" />
+        <EntityTypeShape EntityType="Modelo.TblLineasXTercero" Width="1.5" PointX="32.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Modelo.TblLiqConceptos" Width="1.5" PointX="19.5" PointY="87.75" />
+        <EntityTypeShape EntityType="Modelo.TblLiqDef" Width="1.5" PointX="16.75" PointY="32.75" />
+        <EntityTypeShape EntityType="Modelo.TblLiquidacion" Width="1.5" PointX="13.5" PointY="163.625" />
+        <EntityTypeShape EntityType="Modelo.TblListaChequeo" Width="1.5" PointX="20.25" PointY="225.625" />
+        <EntityTypeShape EntityType="Modelo.TblLocales" Width="1.5" PointX="14.25" PointY="111.625" />
+        <EntityTypeShape EntityType="Modelo.TblLocalesApertura" Width="1.5" PointX="16.5" PointY="101.625" />
+        <EntityTypeShape EntityType="Modelo.TblLocalesPropietarios" Width="1.5" PointX="19.5" PointY="149.875" />
+        <EntityTypeShape EntityType="Modelo.TblLogCopias" Width="1.5" PointX="18.75" PointY="32.75" />
+        <EntityTypeShape EntityType="Modelo.TblLotes" Width="1.5" PointX="5.25" PointY="139.25" />
+        <EntityTypeShape EntityType="Modelo.TblMarcaciones" Width="1.5" PointX="31.75" PointY="32.75" />
+        <EntityTypeShape EntityType="Modelo.TblMaximoMinimo" Width="1.5" PointX="7.5" PointY="229.75" />
+        <EntityTypeShape EntityType="Modelo.TblMaxMinInf" Width="1.5" PointX="2.75" PointY="33.75" />
+        <EntityTypeShape EntityType="Modelo.TblMMConceptos" Width="1.5" PointX="0.75" PointY="10.25" />
+        <EntityTypeShape EntityType="Modelo.TblMMConceptosFormato" Width="1.5" PointX="3" PointY="10.25" />
+        <EntityTypeShape EntityType="Modelo.TblMMDatos" Width="1.5" PointX="33.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Modelo.TblMMDatosEnca" Width="1.5" PointX="33.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblMMFormatos" Width="1.5" PointX="0.75" PointY="13.875" />
+        <EntityTypeShape EntityType="Modelo.TblMMFormatosValor" Width="1.5" PointX="8.75" PointY="33.75" />
+        <EntityTypeShape EntityType="Modelo.TblMMParametros" Width="1.5" PointX="6" PointY="9.5" />
+        <EntityTypeShape EntityType="Modelo.TblMMTemporal" Width="1.5" PointX="33.75" PointY="22.75" />
+        <EntityTypeShape EntityType="Modelo.TblModelos" Width="1.5" PointX="24.75" PointY="33.75" />
+        <EntityTypeShape EntityType="Modelo.TblMonedas" Width="1.5" PointX="18" PointY="229.75" />
+        <EntityTypeShape EntityType="Modelo.TblMotivosRechCot" Width="1.5" PointX="26.75" PointY="33.75" />
+        <EntityTypeShape EntityType="Modelo.TblMovimientosCaja" Width="1.5" PointX="8" PointY="1.875" />
+        <EntityTypeShape EntityType="Modelo.TblNetos" Width="1.5" PointX="16.5" PointY="158.375" />
+        <EntityTypeShape EntityType="Modelo.TblNivelEvento" Width="1.5" PointX="23.25" PointY="201.25" />
+        <EntityTypeShape EntityType="Modelo.TblNoLiquidables" Width="1.5" PointX="19.5" PointY="91.25" />
+        <EntityTypeShape EntityType="Modelo.TblNominaDian" Width="1.5" PointX="33.75" PointY="28.75" />
+        <EntityTypeShape EntityType="Modelo.TblNominaDianAjuste" Width="1.5" PointX="20.75" PointY="34.75" />
+        <EntityTypeShape EntityType="Modelo.TblNoServicio" Width="1.5" PointX="34.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Modelo.TblNotasEF" Width="1.5" PointX="28.75" PointY="34.75" />
+        <EntityTypeShape EntityType="Modelo.TblNotasUGPP" Width="1.5" PointX="35.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblNovedadesDocumentos" Width="1.5" PointX="22.5" PointY="144.5" />
+        <EntityTypeShape EntityType="Modelo.TblNovedadesG" Width="1.5" PointX="22.5" PointY="158.125" />
+        <EntityTypeShape EntityType="Modelo.TblNovedadesP" Width="1.5" PointX="19.5" PointY="167" />
+        <EntityTypeShape EntityType="Modelo.TblNovedadesTurnoG" Width="1.5" PointX="25.5" PointY="127.375" />
+        <EntityTypeShape EntityType="Modelo.TblNovedadesTurnoP" Width="1.5" PointX="25.5" PointY="121.375" />
+        <EntityTypeShape EntityType="Modelo.TblOpcExtrasXPerfil" Width="1.5" PointX="35.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Modelo.TblOpcExtrasXUsuario" Width="1.5" PointX="35.75" PointY="11.75" />
+        <EntityTypeShape EntityType="Modelo.TblOpciones" Width="1.5" PointX="20.25" PointY="94.75" />
+        <EntityTypeShape EntityType="Modelo.TblOpcionesAyuda" Width="1.5" PointX="35.75" PointY="16.75" />
+        <EntityTypeShape EntityType="Modelo.TblOpcionesAyudaGuiada" Width="1.5" PointX="35.75" PointY="19.75" />
+        <EntityTypeShape EntityType="Modelo.TblOpcRapXUsuario" Width="1.5" PointX="35.75" PointY="23.75" />
+        <EntityTypeShape EntityType="Modelo.TblOpcXPerfil" Width="1.5" PointX="22.5" PointY="95.125" />
+        <EntityTypeShape EntityType="Modelo.TblOpcXUsuario" Width="1.5" PointX="22.5" PointY="112.125" />
+        <EntityTypeShape EntityType="Modelo.TblOperaciones" Width="1.5" PointX="35.75" PointY="26.75" />
+        <EntityTypeShape EntityType="Modelo.TblOportunidades" Width="1.5" PointX="11.25" PointY="98.375" />
+        <EntityTypeShape EntityType="Modelo.TblOportunidadesEdades" Width="1.5" PointX="11.25" PointY="141.75" />
+        <EntityTypeShape EntityType="Modelo.TblOportunidadesEntradas" Width="1.5" PointX="13.5" PointY="171.375" />
+        <EntityTypeShape EntityType="Modelo.TblOportunidadesPresupuesto" Width="1.5" PointX="11.25" PointY="138.25" />
+        <EntityTypeShape EntityType="Modelo.TblPagoEConfirmacion" Width="1.5" PointX="35.75" PointY="29.75" />
+        <EntityTypeShape EntityType="Modelo.TblPagoEDocumentos" Width="1.5" PointX="30.75" PointY="35.75" />
+        <EntityTypeShape EntityType="Modelo.TblPagosEmpleado" Width="1.5" PointX="16.5" PointY="150.5" />
+        <EntityTypeShape EntityType="Modelo.TblParAjustesInflacion" Width="1.5" PointX="32.75" PointY="35.75" />
+        <EntityTypeShape EntityType="Modelo.TblParametrosCia" Width="1.5" PointX="8.75" PointY="36.75" />
+        <EntityTypeShape EntityType="Modelo.TblParametrosComisiones" Width="1.5" PointX="22.5" PointY="116.625" />
+        <EntityTypeShape EntityType="Modelo.TblParametrosComisionFPago" Width="1.5" PointX="36.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Modelo.TblParametrosContabilidadAdm" Width="1.5" PointX="15.75" PointY="300.125" />
+        <EntityTypeShape EntityType="Modelo.TblParametrosContabilidadNom" Width="1.5" PointX="10.75" PointY="36.75" />
+        <EntityTypeShape EntityType="Modelo.TblParametrosContraseña" Width="1.5" PointX="7.5" PointY="309.625" />
+        <EntityTypeShape EntityType="Modelo.TblParametrosCorreo" Width="1.5" PointX="7.5" PointY="294.75" />
+        <EntityTypeShape EntityType="Modelo.TblParametrosMesas" Width="1.5" PointX="12.75" PointY="36.75" />
+        <EntityTypeShape EntityType="Modelo.TblParametrosSms" Width="1.5" PointX="14.75" PointY="36.75" />
+        <EntityTypeShape EntityType="Modelo.TblParAperturaNIIF" Width="1.5" PointX="16.75" PointY="36.75" />
+        <EntityTypeShape EntityType="Modelo.TblParCierreAnual" Width="1.5" PointX="22.75" PointY="36.75" />
+        <EntityTypeShape EntityType="Modelo.TblParDeterioroCartera" Width="1.5" PointX="24.75" PointY="36.75" />
+        <EntityTypeShape EntityType="Modelo.TblParDiferidos" Width="1.5" PointX="10.5" PointY="249.375" />
+        <EntityTypeShape EntityType="Modelo.TblParDisCosto" Width="1.5" PointX="34.75" PointY="36.75" />
+        <EntityTypeShape EntityType="Modelo.TblParDisValores" Width="1.5" PointX="36.75" PointY="36.75" />
+        <EntityTypeShape EntityType="Modelo.TblParentesco" Width="1.5" PointX="3" PointY="147.125" />
+        <EntityTypeShape EntityType="Modelo.TblParIndirectos" Width="1.5" PointX="37.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Modelo.TblParInstrumentosF" Width="1.5" PointX="37.75" PointY="12.75" />
+        <EntityTypeShape EntityType="Modelo.TblPendientes" Width="1.5" PointX="37.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblPendientesDoc" Width="1.5" PointX="37.75" PointY="16.75" />
+        <EntityTypeShape EntityType="Modelo.TblPerfiles" Width="1.5" PointX="37.75" PointY="20.75" />
+        <EntityTypeShape EntityType="Modelo.TblPlanContableNIIF" Width="1.5" PointX="28.5" PointY="152.125" />
+        <EntityTypeShape EntityType="Modelo.TblPlanContablePCGA" Width="1.5" PointX="28.5" PointY="164.375" />
+        <EntityTypeShape EntityType="Modelo.TblPlantillaCorreo" Width="1.5" PointX="37.75" PointY="23.75" />
+        <EntityTypeShape EntityType="Modelo.TblPlantillas" Width="1.5" PointX="26.75" PointY="37.75" />
+        <EntityTypeShape EntityType="Modelo.TblPlantillasGr" Width="1.5" PointX="37.75" PointY="26.75" />
+        <EntityTypeShape EntityType="Modelo.TblPlantillasReportes" Width="1.5" PointX="37.75" PointY="30.75" />
+        <EntityTypeShape EntityType="Modelo.TblPlu2" Width="1.5" PointX="0.75" PointY="38.75" />
+        <EntityTypeShape EntityType="Modelo.TblPlu4" Width="1.5" PointX="2.75" PointY="38.75" />
+        <EntityTypeShape EntityType="Modelo.TblPlu5" Width="1.5" PointX="38.75" PointY="34.75" />
+        <EntityTypeShape EntityType="Modelo.TblPOSParametro1" Width="1.5" PointX="38.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Modelo.TblPOSParametro2" Width="1.5" PointX="38.75" PointY="38.75" />
+        <EntityTypeShape EntityType="Modelo.TblPreciosXBodegas" Width="1.5" PointX="39.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblPrecioUnitario" Width="1.5" PointX="39.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Modelo.TblPresentacion" Width="1.5" PointX="8.25" PointY="233.25" />
+        <EntityTypeShape EntityType="Modelo.TblPrestaciones" Width="1.5" PointX="39.75" PointY="9.75" />
+        <EntityTypeShape EntityType="Modelo.TblPrestacionesNominaE" Width="1.5" PointX="39.75" PointY="13.75" />
+        <EntityTypeShape EntityType="Modelo.TblPrestamos" Width="1.5" PointX="13.5" PointY="215.125" />
+        <EntityTypeShape EntityType="Modelo.TblPresupuesto" Width="1.5" PointX="30.75" PointY="241.875" />
+        <EntityTypeShape EntityType="Modelo.TblPresupuestoCon" Width="1.5" PointX="14.75" PointY="39.75" />
+        <EntityTypeShape EntityType="Modelo.TblPresupuestoVentas" Width="1.5" PointX="16.75" PointY="39.75" />
+        <EntityTypeShape EntityType="Modelo.TblPrimaSem" Width="1.5" PointX="13.5" PointY="224.125" />
+        <EntityTypeShape EntityType="Modelo.TblPrioridadesEventos" Width="1.5" PointX="23.25" PointY="198.5" />
+        <EntityTypeShape EntityType="Modelo.TblProdActividad" Width="1.5" PointX="39.75" PointY="18.75" />
+        <EntityTypeShape EntityType="Modelo.TblProdParametro1" Width="1.5" PointX="18" PointY="189.75" />
+        <EntityTypeShape EntityType="Modelo.TblProdParametro2" Width="1.5" PointX="18" PointY="192.25" />
+        <EntityTypeShape EntityType="Modelo.TblProdParametro3" Width="1.5" PointX="18" PointY="218.875" />
+        <EntityTypeShape EntityType="Modelo.TblProdParametro4" Width="1.5" PointX="18" PointY="210.125" />
+        <EntityTypeShape EntityType="Modelo.TblProdParametro5" Width="1.5" PointX="18" PointY="221.375" />
+        <EntityTypeShape EntityType="Modelo.TblProdParametro6" Width="1.5" PointX="18" PointY="194.75" />
+        <EntityTypeShape EntityType="Modelo.TblProductos" Width="1.5" PointX="20.25" PointY="197.875" />
+        <EntityTypeShape EntityType="Modelo.TblProductosEquivalentes" Width="1.5" PointX="22.5" PointY="213.5" />
+        <EntityTypeShape EntityType="Modelo.TblProductosModelo" Width="1.5" PointX="39.75" PointY="21.75" />
+        <EntityTypeShape EntityType="Modelo.TblProductosTercero" Width="1.5" PointX="10.5" PointY="205.5" />
+        <EntityTypeShape EntityType="Modelo.TblProductosXCategoria" Width="1.5" PointX="25.5" PointY="209.875" />
+        <EntityTypeShape EntityType="Modelo.TblProfesiones" Width="1.5" PointX="3" PointY="149.75" />
+        <EntityTypeShape EntityType="Modelo.TblProgramacionPagos" Width="1.5" PointX="39.75" PointY="24.75" />
+        <EntityTypeShape EntityType="Modelo.TblPromocion" Width="1.5" PointX="28.75" PointY="39.75" />
+        <EntityTypeShape EntityType="Modelo.TblProvTecnologico" Width="1.5" PointX="39.75" PointY="29.75" />
+        <EntityTypeShape EntityType="Modelo.TblPuesto" Width="1.5" PointX="9" PointY="143.625" />
+        <EntityTypeShape EntityType="Modelo.TblPuntos" Width="1.5" PointX="30.75" PointY="39.75" />
+        <EntityTypeShape EntityType="Modelo.TblPuntosColombia" Width="1.5" PointX="22.75" PointY="40.75" />
+        <EntityTypeShape EntityType="Modelo.TblPuntosXFPago" Width="1.5" PointX="40.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Modelo.TblPuntosXProductos" Width="1.5" PointX="40.75" PointY="32.75" />
+        <EntityTypeShape EntityType="Modelo.TblRangosPrecio" Width="1.5" PointX="22.5" PointY="216.25" />
+        <EntityTypeShape EntityType="Modelo.TblRecaudos" Width="1.5" PointX="15.75" PointY="208.25" />
+        <EntityTypeShape EntityType="Modelo.TblReferenciaControl" Width="1.5" PointX="32.75" PointY="40.75" />
+        <EntityTypeShape EntityType="Modelo.TblReferenciaLinea" Width="1.5" PointX="21" PointY="127.5" />
+        <EntityTypeShape EntityType="Modelo.TblReferenciaMarca" Width="1.5" PointX="21" PointY="130.25" />
+        <EntityTypeShape EntityType="Modelo.TblReferencias" Width="1.5" PointX="23.25" PointY="126.375" />
+        <EntityTypeShape EntityType="Modelo.TblReferenciasPendientes" Width="1.5" PointX="34.75" PointY="40.75" />
+        <EntityTypeShape EntityType="Modelo.TblReferenciasTercero" Width="1.5" PointX="22.5" PointY="165.375" />
+        <EntityTypeShape EntityType="Modelo.TblReferenciaTipoEvento" Width="1.5" PointX="40.75" PointY="36.75" />
+        <EntityTypeShape EntityType="Modelo.TblRegimenLab" Width="1.5" PointX="9" PointY="114.375" />
+        <EntityTypeShape EntityType="Modelo.TblRegimenTrib" Width="1.5" PointX="40.75" PointY="40.75" />
+        <EntityTypeShape EntityType="Modelo.TblRegistro" Width="1.5" PointX="41.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Modelo.TblReportes" Width="1.5" PointX="41.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblReportesCampos" Width="1.5" PointX="41.75" PointY="10.75" />
+        <EntityTypeShape EntityType="Modelo.TblResponsabilidadesDIAN" Width="1.5" PointX="20.25" PointY="190" />
+        <EntityTypeShape EntityType="Modelo.TblResponsabilidadesTerceros" Width="1.5" PointX="22.5" PointY="172" />
+        <EntityTypeShape EntityType="Modelo.TblResultados" Width="1.5" PointX="9" PointY="101.75" />
+        <EntityTypeShape EntityType="Modelo.TblRetencionFte" Width="1.5" PointX="18" PointY="215.375" />
+        <EntityTypeShape EntityType="Modelo.TblRetencionIca" Width="1.5" PointX="41.75" PointY="14.75" />
+        <EntityTypeShape EntityType="Modelo.TblRetenedores" Width="1.5" PointX="41.75" PointY="17.75" />
+        <EntityTypeShape EntityType="Modelo.TblRetFuente" Width="1.5" PointX="18.75" PointY="41.75" />
+        <EntityTypeShape EntityType="Modelo.TblRetMinFuente" Width="1.5" PointX="41.75" PointY="20.75" />
+        <EntityTypeShape EntityType="Modelo.TblRetRegimen" Width="1.5" PointX="15.75" PointY="294" />
+        <EntityTypeShape EntityType="Modelo.TblSalarios" Width="1.5" PointX="13.5" PointY="150.75" />
+        <EntityTypeShape EntityType="Modelo.TblSaldoPedidos" Width="1.5" PointX="22.5" PointY="259.375" />
+        <EntityTypeShape EntityType="Modelo.TblSaldosBancos" Width="1.5" PointX="28.5" PointY="237.125" />
+        <EntityTypeShape EntityType="Modelo.TblSaldosNom" Width="1.5" PointX="15.75" PointY="214.875" />
+        <EntityTypeShape EntityType="Modelo.TblSaldosNomTmp" Width="1.5" PointX="41.75" PointY="23.75" />
+        <EntityTypeShape EntityType="Modelo.TblSectores" Width="1.5" PointX="6" PointY="165.125" />
+        <EntityTypeShape EntityType="Modelo.TblSeguimientoGps" Width="1.5" PointX="36.75" PointY="41.75" />
+        <EntityTypeShape EntityType="Modelo.TblSexos" Width="1.5" PointX="41.75" PointY="28.75" />
+        <EntityTypeShape EntityType="Modelo.TblSmsCampanias" Width="1.5" PointX="42.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Modelo.TblSMSEnviados" Width="1.5" PointX="42.75" PointY="31.75" />
+        <EntityTypeShape EntityType="Modelo.TblSmsEnvio" Width="1.5" PointX="42.75" PointY="35.75" />
+        <EntityTypeShape EntityType="Modelo.TblSocios" Width="1.5" PointX="42.75" PointY="39.75" />
+        <EntityTypeShape EntityType="Modelo.TblSubCCosto" Width="1.5" PointX="9" PointY="216" />
+        <EntityTypeShape EntityType="Modelo.TblSucursales" Width="1.5" PointX="9" PointY="135.625" />
+        <EntityTypeShape EntityType="Modelo.TblTallas" Width="1.5" PointX="42.75" PointY="42.75" />
+        <EntityTypeShape EntityType="Modelo.TblTareas" Width="1.5" PointX="0.75" PointY="1.375" />
+        <EntityTypeShape EntityType="Modelo.TblTareasEmailTerceros" Width="1.5" PointX="43.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblTareasEmailUsuarios" Width="1.5" PointX="2.75" PointY="43.75" />
+        <EntityTypeShape EntityType="Modelo.TblTareasParametros" Width="1.5" PointX="3" PointY="4" />
+        <EntityTypeShape EntityType="Modelo.TblTareasProgramacion" Width="1.5" PointX="3" PointY="1.125" />
+        <EntityTypeShape EntityType="Modelo.TblTareasTipos" Width="1.5" PointX="4.75" PointY="43.75" />
+        <EntityTypeShape EntityType="Modelo.TblTareasTiposParametros" Width="1.5" PointX="43.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Modelo.TblTarifasArp" Width="1.5" PointX="9" PointY="140.75" />
+        <EntityTypeShape EntityType="Modelo.TblTarifasCree" Width="1.5" PointX="3.75" PointY="185.375" />
+        <EntityTypeShape EntityType="Modelo.TblTelefonos" Width="1.5" PointX="6.75" PointY="43.75" />
+        <EntityTypeShape EntityType="Modelo.TblTerceros" Width="1.5" PointX="8.25" PointY="147.25" />
+        <EntityTypeShape EntityType="Modelo.TblTercerosXEmpresa" Width="1.5" PointX="43.75" PointY="9.75" />
+        <EntityTypeShape EntityType="Modelo.TblTerParametro1" Width="1.5" PointX="6" PointY="173.5" />
+        <EntityTypeShape EntityType="Modelo.TblTerParametro2" Width="1.5" PointX="43.75" PointY="12.75" />
+        <EntityTypeShape EntityType="Modelo.TblTerParametro3" Width="1.5" PointX="6" PointY="146.625" />
+        <EntityTypeShape EntityType="Modelo.TblTerParametro4" Width="1.5" PointX="6" PointY="150.125" />
+        <EntityTypeShape EntityType="Modelo.TblTerParametro5" Width="1.5" PointX="6" PointY="170.25" />
+        <EntityTypeShape EntityType="Modelo.TblTiempoLabBase" Width="1.5" PointX="12.75" PointY="43.75" />
+        <EntityTypeShape EntityType="Modelo.TblTiempoLaborado" Width="1.5" PointX="13.5" PointY="207.125" />
+        <EntityTypeShape EntityType="Modelo.TblTiempoLaboradoD" Width="1.5" PointX="43.75" PointY="15.75" />
+        <EntityTypeShape EntityType="Modelo.TblTiempoLaboradoP" Width="1.5" PointX="43.75" PointY="20.75" />
+        <EntityTypeShape EntityType="Modelo.TblTiempoLaboradoR" Width="1.5" PointX="43.75" PointY="25.75" />
+        <EntityTypeShape EntityType="Modelo.TblTiempoXPeriodo" Width="1.5" PointX="30.75" PointY="43.75" />
+        <EntityTypeShape EntityType="Modelo.TblTipoConceptosNom" Width="1.5" PointX="15" PointY="129.125" />
+        <EntityTypeShape EntityType="Modelo.TblTipoContrato" Width="1.5" PointX="17.25" PointY="143.75" />
+        <EntityTypeShape EntityType="Modelo.TblTipoProcesoPuntosColombia" Width="1.5" PointX="32.75" PointY="43.75" />
+        <EntityTypeShape EntityType="Modelo.TblTipos" Width="1.5" PointX="18" PointY="224" />
+        <EntityTypeShape EntityType="Modelo.TblTiposAnalisis" Width="1.5" PointX="13.75" PointY="7.25" />
+        <EntityTypeShape EntityType="Modelo.TblTiposCalificacionAnalisis" Width="1.5" PointX="16" PointY="7" />
+        <EntityTypeShape EntityType="Modelo.TblTiposCartera" Width="1.5" PointX="38.75" PointY="43.75" />
+        <EntityTypeShape EntityType="Modelo.TblTiposCorreo" Width="1.5" PointX="5.25" PointY="360.625" />
+        <EntityTypeShape EntityType="Modelo.TblTiposCotizantes" Width="1.5" PointX="17.25" PointY="140.25" />
+        <EntityTypeShape EntityType="Modelo.TblTiposDoc" Width="1.5" PointX="44.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Modelo.TblTiposEvento" Width="1.5" PointX="23.25" PointY="184.125" />
+        <EntityTypeShape EntityType="Modelo.TblTiposInterfazAdm" Width="1.5" PointX="8.75" PointY="44.75" />
+        <EntityTypeShape EntityType="Modelo.TblTiposInterfazNom" Width="1.5" PointX="44.75" PointY="29.75" />
+        <EntityTypeShape EntityType="Modelo.TblTiposRecibo" Width="1.5" PointX="44.75" PointY="32.75" />
+        <EntityTypeShape EntityType="Modelo.TblTiposTercero" Width="1.5" PointX="6" PointY="180.75" />
+        <EntityTypeShape EntityType="Modelo.TblTransacciones" Width="1.5" PointX="13.5" PointY="256.875" />
+        <EntityTypeShape EntityType="Modelo.TblTransaccionesCaja" Width="1.5" PointX="15.75" PointY="309.625" />
+        <EntityTypeShape EntityType="Modelo.TblTransaccionesPuntosColombia" Width="1.5" PointX="44.75" PointY="40.75" />
+        <EntityTypeShape EntityType="Modelo.TblTransaccionesRestriccion" Width="1.5" PointX="15.75" PointY="287.25" />
+        <EntityTypeShape EntityType="Modelo.TblTransaccionUsuario" Width="1.5" PointX="15.75" PointY="281.375" />
+        <EntityTypeShape EntityType="Modelo.TblTransportadoras" Width="1.5" PointX="45.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblTransportadores" Width="1.5" PointX="3" PointY="154.75" />
+        <EntityTypeShape EntityType="Modelo.TblTurnoLaborado" Width="1.5" PointX="13.5" PointY="227.75" />
+        <EntityTypeShape EntityType="Modelo.TblTurnoLaboradoPeriodo" Width="1.5" PointX="11.25" PointY="125.625" />
+        <EntityTypeShape EntityType="Modelo.TblTurnos" Width="1.5" PointX="9" PointY="125.5" />
+        <EntityTypeShape EntityType="Modelo.TblUbicaciones" Width="1.5" PointX="23.25" PointY="137.75" />
+        <EntityTypeShape EntityType="Modelo.TblUGPP" Width="1.5" PointX="45.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Modelo.TblUnidades" Width="1.5" PointX="15" PointY="126.25" />
+        <EntityTypeShape EntityType="Modelo.TblUsuarios" Width="1.5" PointX="17.25" PointY="106.25" />
+        <EntityTypeShape EntityType="Modelo.TblUsuariosCaja" Width="1.5" PointX="19.5" PointY="114.75" />
+        <EntityTypeShape EntityType="Modelo.TblUsuariosContraseñas" Width="1.5" PointX="19.5" PointY="105.125" />
+        <EntityTypeShape EntityType="Modelo.TblUsuariosMesas" Width="1.5" PointX="19.5" PointY="107.875" />
+        <EntityTypeShape EntityType="Modelo.TblUsuariosTemporales" Width="1.5" PointX="19.5" PointY="118" />
+        <EntityTypeShape EntityType="Modelo.TblUsuariosXPerfil" Width="1.5" PointX="19.5" PointY="110.75" />
+        <EntityTypeShape EntityType="Modelo.TblUsuarioTerceros" Width="1.5" PointX="14.75" PointY="45.75" />
+        <EntityTypeShape EntityType="Modelo.TblVacaciones" Width="1.5" PointX="13.5" PointY="144.75" />
+        <EntityTypeShape EntityType="Modelo.TblVacacionesDet" Width="1.5" PointX="45.75" PointY="16.75" />
+        <EntityTypeShape EntityType="Modelo.TblValores" Width="1.5" PointX="16.75" PointY="45.75" />
+        <EntityTypeShape EntityType="Modelo.TblValorNetoR" Width="1.5" PointX="18.75" PointY="45.75" />
+        <EntityTypeShape EntityType="Modelo.TblVariables" Width="1.5" PointX="26.25" PointY="243.625" />
+        <EntityTypeShape EntityType="Modelo.TblVariablesDetalle" Width="1.5" PointX="28.5" PointY="242.375" />
+        <EntityTypeShape EntityType="Modelo.TblVendedores" Width="1.5" PointX="20.25" PointY="137.75" />
+        <EntityTypeShape EntityType="Modelo.TblVendedoresCaja" Width="1.5" PointX="22.5" PointY="123" />
+        <EntityTypeShape EntityType="Modelo.TblVendedoresTipo" Width="1.5" PointX="45.75" PointY="23.75" />
+        <EntityTypeShape EntityType="Modelo.TblVentasPos" Width="1.5" PointX="40.75" PointY="45.75" />
+        <EntityTypeShape EntityType="Modelo.TblVentasPosDetalle" Width="1.5" PointX="2.75" PointY="46.75" />
+        <EntityTypeShape EntityType="Modelo.TblVersiones" Width="1.5" PointX="23.25" PointY="188" />
+        <EntityTypeShape EntityType="Modelo.TblVinculados" Width="1.5" PointX="22.5" PointY="152.625" />
+        <EntityTypeShape EntityType="Modelo.TblVotaciones" Width="1.5" PointX="45.75" PointY="26.75" />
+        <EntityTypeShape EntityType="Modelo.TblVotacionesDetalle" Width="1.5" PointX="46.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Modelo.TblWap" Width="1.5" PointX="4.75" PointY="46.75" />
+        <EntityTypeShape EntityType="Modelo.TblZonas" Width="1.5" PointX="0.75" PointY="160" />
+        <EntityTypeShape EntityType="Modelo.TmpAcumulados" Width="1.5" PointX="10.75" PointY="46.75" />
+        <EntityTypeShape EntityType="Modelo.TmpCarteraEnvio" Width="1.5" PointX="20.75" PointY="46.75" />
+        <EntityTypeShape EntityType="Modelo.TmPConActivos" Width="1.5" PointX="22.75" PointY="46.75" />
+        <EntityTypeShape EntityType="Modelo.TmpConsaldo" Width="1.5" PointX="46.75" PointY="29.75" />
+        <EntityTypeShape EntityType="Modelo.TmpExtracto" Width="1.5" PointX="46.75" PointY="32.75" />
+        <EntityTypeShape EntityType="Modelo.TmpInforme" Width="1.5" PointX="32.75" PointY="46.75" />
+        <EntityTypeShape EntityType="Modelo.TmpInforme1" Width="1.5" PointX="46.75" PointY="36.75" />
+        <EntityTypeShape EntityType="Modelo.TmpInforme2" Width="1.5" PointX="46.75" PointY="41.75" />
+        <EntityTypeShape EntityType="Modelo.TMPLiquidacionEmpleados" Width="1.5" PointX="46.75" PointY="46.75" />
+        <EntityTypeShape EntityType="Modelo.TmpMovCaja" Width="1.5" PointX="47.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Modelo.TmpProductos" Width="1.5" PointX="6.75" PointY="47.75" />
+        <EntityTypeShape EntityType="Modelo.TmpRotacionInventario" Width="1.5" PointX="47.75" PointY="10.75" />
+        <EntityTypeShape EntityType="Modelo.TmpVacacionesMasiva" Width="1.5" PointX="47.75" PointY="14.75" />
+        <EntityTypeShape EntityType="Modelo.cdr" Width="1.5" PointX="47.75" PointY="22.75" />
+        <EntityTypeShape EntityType="Modelo.dtproperties" Width="1.5" PointX="28.75" PointY="47.75" />
+        <EntityTypeShape EntityType="Modelo.QryFactor" Width="1.5" PointX="10.75" PointY="13.75" />
+        <EntityTypeShape EntityType="Modelo.TmpSp_Cartera" Width="1.5" PointX="34.75" PointY="47.75" />
+        <EntityTypeShape EntityType="Modelo.TmpTemporal" Width="1.5" PointX="36.75" PointY="47.75" />
+        <EntityTypeShape EntityType="Modelo.QrySaldoPedidos" Width="1.5" PointX="12.75" PointY="48.75" />
         <AssociationConnector Association="Modelo.FK_TblActividadEco_TblTarifasCree" />
         <AssociationConnector Association="Modelo.FK_TblActividadEcoTercero_TblActividadEco" />
         <AssociationConnector Association="Modelo.FK_TblTerceros_TblActividadEco" />
@@ -513,6 +516,7 @@
         <AssociationConnector Association="Modelo.FK_TblFletes_TblCiudades" />
         <AssociationConnector Association="Modelo.FK_TblTerceros_TblCiudades" />
         <AssociationConnector Association="Modelo.FK_TblDocumentos_TblClases" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblClases" />
         <AssociationConnector Association="Modelo.FK_TblConDocumentos_TblComprobantes" />
         <AssociationConnector Association="Modelo.FK_TblConActivos_TblGrupoActivos" />
         <AssociationConnector Association="Modelo.FK_TblConActivos_TblTerceros" />
@@ -554,6 +558,7 @@
         <AssociationConnector Association="Modelo.FK_TblDetalleDocumentos_TblDocumentos" />
         <AssociationConnector Association="Modelo.FK_TblDetalleDocumentos_TblLotes" />
         <AssociationConnector Association="Modelo.FK_TblDetalleDocumentos_TblPresentacion" />
+        <AssociationConnector Association="Modelo.FK_TblDetalleDocumentos_TblProductos" />
         <AssociationConnector Association="Modelo.FK_TblDetalleDocumentos_TblSubCCosto" />
         <AssociationConnector Association="Modelo.FK_TblDetalleDocumentos_TblSucursales" />
         <AssociationConnector Association="Modelo.FK_TblDetalleListaChequeo_TblDetalleDocumentos" />
@@ -644,6 +649,8 @@
         <AssociationConnector Association="Modelo.FK_TblEncDetalle_TblEncCabeza" />
         <AssociationConnector Association="Modelo.FK_TblEncPreguntas_TblEncTipoPreguntas" />
         <AssociationConnector Association="Modelo.FK_TblEncuestas_TblEncTipoEncuestas" />
+        <AssociationConnector Association="Modelo.FK_TblEnsamble_TblProductos" />
+        <AssociationConnector Association="Modelo.FK_TblEnsamble2_TblProductos1" />
         <AssociationConnector Association="Modelo.FK_TblEstacionesPos_TblEstablecimientos" />
         <AssociationConnector Association="Modelo.FK_TblEstadosXTipoEvento_TblEstado" />
         <AssociationConnector Association="Modelo.FK_TblEventos_TblEstado" />
@@ -656,23 +663,32 @@
         <AssociationConnector Association="Modelo.FK_TblEventos_TblTiposEvento" />
         <AssociationConnector Association="Modelo.FK_TblEventos_TblVersiones" />
         <AssociationConnector Association="Modelo.FK_TblFacturaSerie_TblLocales" />
+        <AssociationConnector Association="Modelo.FK_TblFacturaSerie_TblProductos" />
         <AssociationConnector Association="Modelo.FK_TblFacturaSerie_TblTerceros" />
         <AssociationConnector Association="Modelo.FK_TblFisico_TblLotes" />
+        <AssociationConnector Association="Modelo.FK_TblFisico_TblProductos" />
         <AssociationConnector Association="Modelo.FK_TblFisicoTmp_TblLotes" />
         <AssociationConnector Association="Modelo.FK_TblFletes_TblTransportadores" />
         <AssociationConnector Association="Modelo.FK_TblForPagos_TblFormasdePago" />
         <AssociationConnector Association="Modelo.FK_TblFormatosTransaccion_TblTransacciones" />
         <AssociationConnector Association="Modelo.FK_TblOportunidadesEntradas_TblFuentes" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblGrupos" />
         <AssociationConnector Association="Modelo.FK_TblHistoricoClics_TblUsuarios" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblImpuesto1" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblIvas" />
         <AssociationConnector Association="Modelo.FK_TblListaChequeo_TblLineas" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblLineas" />
         <AssociationConnector Association="Modelo.FK_TblLocalesApertura_TblLocales" />
         <AssociationConnector Association="Modelo.FK_TblLocalesPropietarios_TblLocales" />
         <AssociationConnector Association="Modelo.FK_TblLocalesPropietarios_TblTerceros" />
+        <AssociationConnector Association="Modelo.FK_TblMaximoMinimo_TblProductos" />
         <AssociationConnector Association="Modelo.FK_TblMaximoMinimo_TblUbicaciones" />
         <AssociationConnector Association="Modelo.FK_TblMMConceptosFormato_TblMMConceptos" />
         <AssociationConnector Association="Modelo.FK_TblMMParametros_TblMMConceptos" />
         <AssociationConnector Association="Modelo.FK_TblMMConceptosFormato_TblMMFormatos" />
         <AssociationConnector Association="Modelo.FK_TblMMParametros_TblMMFormatos" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblMonedas" />
+        <AssociationConnector Association="Modelo.FK_TblNovedadesDocumentos_TblProductos" />
         <AssociationConnector Association="Modelo.FK_TblNovedadesDocumentos_TblTerceros" />
         <AssociationConnector Association="Modelo.FK_TblNovedadesTurnoG_TblTurnos" />
         <AssociationConnector Association="Modelo.FK_TblNovedadesTurnoP_TblTurnos" />
@@ -688,13 +704,28 @@
         <AssociationConnector Association="Modelo.FK_TblOportunidadesEntradas_TblTerceros" />
         <AssociationConnector Association="Modelo.FK_TblOportunidadesEntradas_TblVendedores" />
         <AssociationConnector Association="Modelo.FK_TblParametrosComisiones_TblVendedores" />
+        <AssociationConnector Association="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones" />
         <AssociationConnector Association="Modelo.FK_TblParametrosCorreo_TblTiposCorreo" />
         <AssociationConnector Association="Modelo.FK_TblParDiferidos_TblTerceros" />
         <AssociationConnector Association="Modelo.FK_TblPresupuesto_TblPlanContableNiif" />
         <AssociationConnector Association="Modelo.FK_TblPresupuesto_TblPlanContablePCGA" />
+        <AssociationConnector Association="Modelo.FK_TblPresentacion_TblProductos" />
         <AssociationConnector Association="Modelo.FK_TblSaldosNom_TblPrestamos" />
         <AssociationConnector Association="Modelo.FK_TblPresupuesto_TblSubCCosto" />
         <AssociationConnector Association="Modelo.FK_TblPresupuesto_TblSucursales" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro1" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro2" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro3" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro4" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro5" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro6" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblRetencionFte" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblTipos" />
+        <AssociationConnector Association="Modelo.FK_TblProductos_TblUnidades" />
+        <AssociationConnector Association="Modelo.FK_TblProductosEquivalentes_TblProductos" />
+        <AssociationConnector Association="Modelo.FK_TblProductosXCategoria_TblProductos" />
+        <AssociationConnector Association="Modelo.FK_TblRangosPrecio_TblProductos" />
+        <AssociationConnector Association="Modelo.FK_TblSaldoPedidos_TblProductos" />
         <AssociationConnector Association="Modelo.FK_TblProductosTercero_TblTerceros" />
         <AssociationConnector Association="Modelo.FK_TblTurnoLaboradoPeriodo_TblPuesto" />
         <AssociationConnector Association="Modelo.FK_TblRecaudos_TblTransacciones" />
@@ -729,37 +760,6 @@
         <AssociationConnector Association="Modelo.FK_TblVariablesDetalle_TblVariables" />
         <AssociationConnector Association="Modelo.FK_TblVendedoresCaja_TblVendedores" />
         <AssociationConnector Association="Modelo.FK_TblVinculados_TblVendedores" />
-        <EntityTypeShape EntityType="Modelo.TblProductos" Width="1.5" PointX="8.25" PointY="87.625" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblClases" />
-        <AssociationConnector Association="Modelo.FK_TblDetalleDocumentos_TblProductos" />
-        <AssociationConnector Association="Modelo.FK_TblEnsamble_TblProductos" />
-        <AssociationConnector Association="Modelo.FK_TblEnsamble2_TblProductos1" />
-        <AssociationConnector Association="Modelo.FK_TblFacturaSerie_TblProductos" />
-        <AssociationConnector Association="Modelo.FK_TblFisico_TblProductos" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblGrupos" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblImpuesto1" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblIvas" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblLineas" />
-        <AssociationConnector Association="Modelo.FK_TblMaximoMinimo_TblProductos" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblMonedas" />
-        <AssociationConnector Association="Modelo.FK_TblNovedadesDocumentos_TblProductos" />
-        <AssociationConnector Association="Modelo.FK_TblPresentacion_TblProductos" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro1" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro2" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro3" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro4" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro5" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblProdParametro6" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblRetencionFte" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblTipos" />
-        <AssociationConnector Association="Modelo.FK_TblProductos_TblUnidades" />
-        <AssociationConnector Association="Modelo.FK_TblProductosEquivalentes_TblProductos" />
-        <AssociationConnector Association="Modelo.FK_TblProductosXCategoria_TblProductos" />
-        <AssociationConnector Association="Modelo.FK_TblRangosPrecio_TblProductos" />
-        <AssociationConnector Association="Modelo.FK_TblSaldoPedidos_TblProductos" />
-        <EntityTypeShape EntityType="Modelo.TblParametrosContabilidadAdm" Width="1.5" PointX="12.75" PointY="298" />
-        <AssociationConnector Association="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones" />
-        <EntityTypeShape EntityType="Modelo.QrySaldoPedidos" Width="1.5" PointX="0.75" PointY="0.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

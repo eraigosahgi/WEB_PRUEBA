@@ -33,7 +33,7 @@ namespace HGIData.Modelo
         public string StrDetalle { get; set; }
     
         public virtual TblLocales TblLocales { get; set; }
-        public virtual TblTerceros TblTerceros { get; set; }
         public virtual TblProductos TblProductos { get; set; }
+        public virtual TblTerceros TblTerceros { get; set; }
     }
 }

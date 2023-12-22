@@ -279,6 +279,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblParametrosCia> TblParametrosCia { get; set; }
         public virtual DbSet<TblParametrosComisiones> TblParametrosComisiones { get; set; }
         public virtual DbSet<TblParametrosComisionFPago> TblParametrosComisionFPago { get; set; }
+        public virtual DbSet<TblParametrosContabilidadAdm> TblParametrosContabilidadAdm { get; set; }
         public virtual DbSet<TblParametrosContabilidadNom> TblParametrosContabilidadNom { get; set; }
         public virtual DbSet<TblParametrosContraseña> TblParametrosContraseña { get; set; }
         public virtual DbSet<TblParametrosCorreo> TblParametrosCorreo { get; set; }
@@ -325,6 +326,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblProdParametro4> TblProdParametro4 { get; set; }
         public virtual DbSet<TblProdParametro5> TblProdParametro5 { get; set; }
         public virtual DbSet<TblProdParametro6> TblProdParametro6 { get; set; }
+        public virtual DbSet<TblProductos> TblProductos { get; set; }
         public virtual DbSet<TblProductosEquivalentes> TblProductosEquivalentes { get; set; }
         public virtual DbSet<TblProductosModelo> TblProductosModelo { get; set; }
         public virtual DbSet<TblProductosTercero> TblProductosTercero { get; set; }
@@ -469,8 +471,6 @@ namespace HGIData.Modelo
         public virtual DbSet<QryFactor> QryFactor { get; set; }
         public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
-        public virtual DbSet<TblProductos> TblProductos { get; set; }
-        public virtual DbSet<TblParametrosContabilidadAdm> TblParametrosContabilidadAdm { get; set; }
         public virtual DbSet<QrySaldoPedidos> QrySaldoPedidos { get; set; }
     
         public virtual int Sp_AcumularVariables()

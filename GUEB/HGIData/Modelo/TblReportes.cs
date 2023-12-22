@@ -19,5 +19,6 @@ namespace HGIData.Modelo
         public string StrReporte { get; set; }
         public short Activado { get; set; }
         public System.Guid IdSeguridad { get; set; }
+        public int IntTipoFiltro { get; set; }
     }
 }

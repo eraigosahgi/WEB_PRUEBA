@@ -20,13 +20,13 @@ namespace HGIData.Modelo
             this.TblDocPagos = new HashSet<TblDocPagos>();
             this.TblDocumentos = new HashSet<TblDocumentos>();
             this.TblFormatosTransaccion = new HashSet<TblFormatosTransaccion>();
+            this.TblParametrosContabilidadAdm = new HashSet<TblParametrosContabilidadAdm>();
             this.TblRecaudos = new HashSet<TblRecaudos>();
             this.TblRetRegimen = new HashSet<TblRetRegimen>();
             this.TblSaldoPedidos = new HashSet<TblSaldoPedidos>();
             this.TblTransaccionesCaja = new HashSet<TblTransaccionesCaja>();
             this.TblTransaccionesRestriccion = new HashSet<TblTransaccionesRestriccion>();
             this.TblTransaccionUsuario = new HashSet<TblTransaccionUsuario>();
-            this.TblParametrosContabilidadAdm = new HashSet<TblParametrosContabilidadAdm>();
         }
     
         public short IntEmpresa { get; set; }
@@ -375,6 +375,7 @@ namespace HGIData.Modelo
         public short IntLotexVencimiento { get; set; }
         public short InrNoPermite0 { get; set; }
         public short IntManImpuesto2 { get; set; }
+        public short IntNoPermite0 { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocPagos> TblDocPagos { get; set; }
@@ -382,6 +383,8 @@ namespace HGIData.Modelo
         public virtual ICollection<TblDocumentos> TblDocumentos { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblFormatosTransaccion> TblFormatosTransaccion { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TblParametrosContabilidadAdm> TblParametrosContabilidadAdm { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblRecaudos> TblRecaudos { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -394,7 +397,5 @@ namespace HGIData.Modelo
         public virtual ICollection<TblTransaccionesRestriccion> TblTransaccionesRestriccion { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblTransaccionUsuario> TblTransaccionUsuario { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TblParametrosContabilidadAdm> TblParametrosContabilidadAdm { get; set; }
     }
 }

@@ -78,10 +78,10 @@ namespace HGIData.Modelo
         public virtual TblDocumentos TblDocumentos { get; set; }
         public virtual TblLotes TblLotes { get; set; }
         public virtual TblPresentacion TblPresentacion { get; set; }
+        public virtual TblProductos TblProductos { get; set; }
         public virtual TblSubCCosto TblSubCCosto { get; set; }
         public virtual TblSucursales TblSucursales { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDetalleListaChequeo> TblDetalleListaChequeo { get; set; }
-        public virtual TblProductos TblProductos { get; set; }
     }
 }
