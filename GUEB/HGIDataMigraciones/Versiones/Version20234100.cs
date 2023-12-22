@@ -323,8 +323,8 @@ namespace HGIDataMigraciones
 		}
 
 		/// <summary>
-		/// Script versión 2023.4 Rev6
-		/// Código Versión: 20234106
+		/// Script versión 2023.4 Rev8
+		/// Código Versión: 20234108
 		/// </summary>
 		/// <returns></returns>
 		public static string GetScript_20234108(int app_codigo)
@@ -404,9 +404,58 @@ namespace HGIDataMigraciones
 					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
 				END"
 				+ ProcesosGenerales.PermisoPerfilAdmin(4, "402212") + ProcesosGenerales.PermisosXPerfil(4, "402212") + ProcesosGenerales.PermisosXUsuario(4, "402212");
-			
+
 			return sql;
 		}
 
+
+		/// <summary>
+		/// Script versión 2023.4 Rev9
+		/// Código Versión: 20234109
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20234109(int app_codigo)
+		{
+			string sql = @"
+				/**************************************** VERSIÓN 2023.4 Rev9 ****************************************/
+
+				/********** CASO 744740 Nuevo Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntTipoFiltro' AND TABLE_NAME = 'TblReportes')
+				BEGIN
+				ALTER TABLE TblReportes
+					ADD IntTipoFiltro int NOT NULL default(0);
+				END
+
+				/********** CASO 744740 Actualización Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IdSeguridad' AND TABLE_NAME = 'TblReportesCampos')
+				BEGIN
+				ALTER TABLE TblReportesCampos
+					ADD IdSeguridad uniqueidentifier NOT NULL default(newid());
+				END
+
+				BEGIN TRY  
+					ALTER TABLE TblReportesCampos 
+					DROP CONSTRAINT PK_TblReportesCampos;
+				END TRY  
+				BEGIN CATCH  
+				END CATCH	
+
+				IF exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrColumna' AND TABLE_NAME = 'TblReportesCampos')
+				BEGIN
+					ALTER TABLE TblReportesCampos
+					ALTER COLUMN StrColumna nvarchar(MAX) NOT NULL;
+				END
+
+				ALTER TABLE TblReportesCampos
+				ADD CONSTRAINT PK_TblReportesCampos PRIMARY KEY (IdSeguridad);";
+
+			return sql;
+		}
 	}
 }
