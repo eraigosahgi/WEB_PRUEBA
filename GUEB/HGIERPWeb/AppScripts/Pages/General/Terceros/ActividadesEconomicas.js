@@ -159,7 +159,25 @@ app.controller('ConsultaActividadesEconomicasController', function ConsultaActiv
 				caption: "Descripción",
 				dataField: "StrDescripcion",
 				dataType: "string"
-			}]
+			}, {
+                caption: "Tarifa Cree",
+                dataField: "IntTarifaCree",
+                dataType: "int",
+                lookup: {
+                    dataSource: DevExpress.data.AspNet.createStore({
+                        key: 'IntIdTarifaCree',
+                        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/TarifasCree/ConsultarNew?valida_permiso=false',
+                        loadParams: { select: "['IntIdTarifaCree','StrDescripcion']" },
+                        onBeforeSend: function (method, ajaxOptions) {
+                            ajaxOptions.headers = {
+                                'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                            };
+                        }
+                    }),
+                    valueExpr: 'IntIdTarifaCree',
+                    displayExpr: 'StrDescripcion'
+                }
+            }]
 		});
 	}
 

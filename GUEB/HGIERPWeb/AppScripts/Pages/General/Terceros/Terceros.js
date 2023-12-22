@@ -484,7 +484,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	//***********************************************
 	// Identificación
 	$("#txtTercero_Id").dxTextBox({
-		tabIndex: 0,
+		tabIndex: 1,
 		name: "controltxtTercero_Id",
 		onValueChanged: function (data) {
 			Datos_Tercero_Codigo = data.value;
@@ -532,7 +532,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	// Nombre
 	$("#txtTercero_Nombre").dxTextBox({
 		//tabIndex: 2,
-		readOnly: true,
+		disabled: true,
 		name: "controltxtTercero_Nombre",
 		onValueChanged: function (data) {
 			Datos_Tercero_Nombre = data.value;
@@ -545,7 +545,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		Nombre: 'TipoIdTercero',
 		urlapi: 'api/DatosFijos/TipoIdentificacionNew/',
 		ValidarVacio: true,
-		index: 1,
+		index: 2,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Campo_Codigo: "Codigo",
@@ -561,7 +561,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		Nombre: 'TipoPersonaTercero',
 		urlapi: '/api/DatosFijos/TipoPersonaNew/',
 		ValidarVacio: true,
-		index: 2,
+		index: 3,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Campo_Codigo: "Codigo",
@@ -574,7 +574,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 	// Primer apellido
 	$("#txtTercero_PApellido").dxTextBox({
-		tabIndex: 3,
+		tabIndex: 4,
 		name: "controltxtTercero_Tercero_PApellido",
 		onValueChanged: function (data) {
 			Datos_Tercero_PApellido = data.value;
@@ -598,7 +598,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 	// Segundo apellido
 	$("#txtTercero_SApellido").dxTextBox({
-		tabIndex: 4,
+		tabIndex: 5,
 		name: "controltxtTercero_Tercero_SApellido",
 		onValueChanged: function (data) {
 			Datos_Tercero_SApellido = data.value;
@@ -617,7 +617,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 	// Primer nombre
 	$("#txtTercero_PNombre").dxTextBox({
-		tabIndex: 5,
+		tabIndex: 6,
 		name: "controltxtTercero_Tercero_PNombre",
 		onValueChanged: function (data) {
 			Datos_Tercero_PNombre = data.value;
@@ -640,7 +640,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 	// Segundo nombre
 	$("#txtTercero_SNombre").dxTextBox({
-		tabIndex: 6,
+		tabIndex: 7,
 		name: "controltxtTercero_Tercero_SNombre",
 		onValueChanged: function (data) {
 			Datos_Tercero_SNombre = data.value;
@@ -658,7 +658,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 	// Nombre comercial
 	$("#txtTercero_NombreComercial").dxTextBox({
-		tabIndex: 7,
+		tabIndex: 8,
 		name: "controltxtTercero_Tercero_NombreComercial",
 		onValueChanged: function (data) {
 			Datos_Tercero_NombreCom = data.value;
@@ -680,7 +680,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		value: now,
 		accessKey: "txtTercero_FechaIng",
 		displayFormat: "yyyy-MM-dd",
-		tabIndex: 8,
+		tabIndex: 9,
 		onValueChanged: function (data) {
 			txt_hgi_Tercero_FechaIng = new Date(data.value).toDateString();
 		}
@@ -688,7 +688,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 	// Dirección
 	$("#txtTercero_Direccion").dxTextBox({
-		tabIndex: 9,
+		tabIndex: 10,
 		name: "controltxtTercero_Direccion",
 		onValueChanged: function (data) {
 			Datos_Tercero_Direccion = data.value;
@@ -705,7 +705,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 	// Celular
 	$("#txtTercero_Celular").dxNumberBox({
-		tabIndex: 10,
+		tabIndex: 11,
 		name: "controltxtTercero_Celular",
 		onValueChanged: function (data) {
 			Datos_Tercero_Celular = data.value;
@@ -722,7 +722,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 	// Correo electrónico
 	$("#txtTercero_Email").dxTextBox({
-		tabIndex: 11,
+		tabIndex: 12,
 		name: "controltxtTercero_Email",
 		onValueChanged: function (data) {
 			Datos_Tercero_Email = data.value;
@@ -743,7 +743,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 	// Teléfono
 	$("#txtTercero_Telefono").dxTextBox({
-		tabIndex: 12,
+		tabIndex: 13,
 		name: "controltxtTercero_Telefono",
 		onValueChanged: function (data) {
 			Datos_Tercero_StrTelefono = data.value;
@@ -761,7 +761,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 	// Fax
 	$("#txtTercero_Fax").dxTextBox({
-		tabIndex: 13,
+		tabIndex: 14,
 		name: "controltxtTercero_Fax",
 		onValueChanged: function (data) {
 			Datos_Tercero_Fax = data.value;
@@ -779,7 +779,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 	// Correo Facturación Electrónica
 	$("#txtTercero_EmailFE").dxTextBox({
-		tabIndex: 14,
+		tabIndex: 15,
 		name: "controltxtTercero_EmailFE",
 		onValueChanged: function (data) {
 			Datos_Tercero_EmailFE = data.value;
@@ -802,7 +802,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 	// Sitio web
 	$("#txtTercero_Web").dxTextBox({
-		tabIndex: 15,
+		tabIndex: 16,
 		placeholder: "www.misitioweb.com",
 		elementAttr: { title: "Ingrese la dirección de su sitio web. Por ejemplo: www.misitioweb.com" },
 		name: "controltxtTercero_Web",
@@ -825,7 +825,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		Nombre: 'TipoTercero',
 		urlapi: '/api/TiposTerceros/ConsultarNew?valida_permiso=false',
 		ValidarVacio: true,
-		index: 16,
+		index: 17,
 		LargoCodigo: 3,
 		LargoTexto: 9,
 		Campo_Codigo: "IntIdTipoTercero",
@@ -1797,7 +1797,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 
 		Proceso = "Editar";
-
+		
 		//Deshabilitamos el control de cógido
 		$("#txtTercero_Id").dxTextBox({ disabled: true });
 

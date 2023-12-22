@@ -25,7 +25,7 @@ app.service('SrvPerfiles', function ($http, $location, $q) {
 
     //Guardar Clase
     this.Guardar = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Perfiles/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Perfiles/Insertar', data: datos, method: 'Post' }).then(function (response) {
             //DevExpress.ui.notify("Producto Creado con exito", 'success', 3000);
             return response.data;
         }, function (response) {
@@ -36,7 +36,7 @@ app.service('SrvPerfiles', function ($http, $location, $q) {
 
     //Editar  Perfiles
     this.Editar = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Perfiles/Actualizar/', data: datos, method: 'Put' }).then(function (response) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Perfiles/Actualizar', data: datos, method: 'Put' }).then(function (response) {
             //DevExpress.ui.notify("Producto Actualizado con exito", 'success', 3000);
             return response.data;
         }, function (response) {
@@ -46,8 +46,8 @@ app.service('SrvPerfiles', function ($http, $location, $q) {
     }
 
     //Eliminar Perfiles
-    this.Eliminar = function (codigo_perfil) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Perfiles/Eliminar?codigo_perfil=' + codigo_perfil, method: 'DELETE' }).then(function (response) {
+    this.Eliminar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Perfiles/Eliminar?codigo_perfil=' + datos, method: 'DELETE' }).then(function (response) {
             //DevExpress.ui.notify("Producto Eliminado con exito", 'success', 3000);
             return response.data;
         }, function (response) {

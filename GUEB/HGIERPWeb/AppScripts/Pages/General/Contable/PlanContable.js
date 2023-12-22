@@ -308,7 +308,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 				key: PlanContable
 			}]);
 
-			$("#gridPlanContable").dxDataGrid("instance").refresh();
+			DevExpress.ui.notify("Registro Eliminado con exito", 'success', 3000);
 		});
 	}
 

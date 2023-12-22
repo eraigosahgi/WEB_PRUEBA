@@ -35,118 +35,144 @@ app.controller('ConsultaBodegasController', function ConsultaBodegasController($
 		Bodegas = data;
 		$rootScope.cargarBodegas(Bodegas);
 		$("#gridBodegas").dxDataGrid({
-			dataSource: {
-				store: AlmacenBodegas,
-				reshapeOnPush: true,
-				pushAggregationTimeout: 100,
-			},
-			"export": {
-				enabled: true,
-				fileName: "Bodegas",
-				id: "BtnExportar",
-				allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-			},
-			rowAlternationEnabled: true,
-			showRowLines: true,
-			showColumnLines: true,
-			showBorders: true,
-			focusedRowEnabled: true,
-			key: ["IntIdBodega"],
-			filterRow: {
-				visible: true,
-				applyFilter: "auto"
-			},
-			headerFilter: {
-				visible: true
-			},
-			paging: {
-				pageSize: 20
-			},
-			pager: {
-				showPageSizeSelector: true,
-				allowedPageSizes: [15, 20, 25],
-				showInfo: true
-			},
-			columnChooser: {
-				enabled: true,
-				mode: "select",
-				title: "Selector de columnas"
-			},
-			onContentReady: function (e) {
-			},
-			onToolbarPreparing: function (e) {
-				var dataGrid = e.component;
+		    dataSource: {
+		        store: AlmacenBodegas,
+		        reshapeOnPush: true,
+		        pushAggregationTimeout: 100,
+		    },
+		    "export": {
+		        enabled: true,
+		        fileName: "Bodegas",
+		        id: "BtnExportar",
+		        allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+		    },
+		    rowAlternationEnabled: true,
+		    showRowLines: true,
+		    showColumnLines: true,
+		    showBorders: true,
+		    focusedRowEnabled: true,
+		    key: ["IntIdBodega"],
+		    filterRow: {
+		        visible: true,
+		        applyFilter: "auto"
+		    },
+		    headerFilter: {
+		        visible: true
+		    },
+		    paging: {
+		        pageSize: 20
+		    },
+		    pager: {
+		        showPageSizeSelector: true,
+		        allowedPageSizes: [15, 20, 25],
+		        showInfo: true
+		    },
+		    columnChooser: {
+		        enabled: true,
+		        mode: "select",
+		        title: "Selector de columnas"
+		    },
+		    onContentReady: function (e) {
+		    },
+		    onToolbarPreparing: function (e) {
+		        var dataGrid = e.component;
 
-				e.toolbarOptions.items.unshift({
-					location: "after",
-					widget: "dxButton",
-					options: {
-						icon: "refresh", elementAttr: { title: "Actualizar" },
-						onClick: function () {
-							Maestro_Bodegas_Obtener();
-						}
-					}
-				},
+		        e.toolbarOptions.items.unshift({
+		            location: "after",
+		            widget: "dxButton",
+		            options: {
+		                icon: "refresh", elementAttr: { title: "Actualizar" },
+		                onClick: function () {
+		                    Maestro_Bodegas_Obtener();
+		                }
+		            }
+		        },
 				{
-					location: "after",
-					widget: "dxButton",
-					visible: Agregar,
-					options: {
-						icon: "add", elementAttr: { title: "Nuevo" },
-						onClick: function () {
-							BodegaIrAGestion();
-							$rootScope.nuevaBodega();
-						}
-					}
+				    location: "after",
+				    widget: "dxButton",
+				    visible: Agregar,
+				    options: {
+				        icon: "add", elementAttr: { title: "Nuevo" },
+				        onClick: function () {
+				            BodegaIrAGestion();
+				            $rootScope.nuevaBodega();
+				        }
+				    }
 				})
-			},
-			onFocusedRowChanged: function (e) {
-				try {
-					CodigoBodegaGlobal = e.row.key;
-				} catch (e) {
-					$("#gridBodegas").dxDataGrid("instance").refresh();
-				}
-			},
-			columns: [
+		    },
+		    onFocusedRowChanged: function (e) {
+		        try {
+		            CodigoBodegaGlobal = e.row.key;
+		        } catch (e) {
+		            $("#gridBodegas").dxDataGrid("instance").refresh();
+		        }
+		    },
+		    columns: [
 			{
-				caption: "Gestión",
-				width: "auto",
-				cellTemplate: function (container, options) {
+			    caption: "Gestión",
+			    width: "auto",
+			    cellTemplate: function (container, options) {
 
-					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-					Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
+			        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
+			        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
 
-					$("<div>")
+			        $("<div>")
 						.append(
 							$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-								elementAttr: { title: "Editar" },
-								onClick: function () {
-									BodegaIrAGestion();
-									$rootScope.editarBodega(options.data);
-								}
+							    elementAttr: { title: "Editar" },
+							    onClick: function () {
+							        BodegaIrAGestion();
+							        $rootScope.editarBodega(options.data);
+							    }
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					)
 					.append(
 							$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-								elementAttr: { title: "Eliminar" },
-								onClick: function () {
-									//Eliminar
-									LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdBodega + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarBodega, options.data.IntIdBodega);
-								}
+							    elementAttr: { title: "Eliminar" },
+							    onClick: function () {
+							        //Eliminar
+							        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdBodega + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarBodega, options.data.IntIdBodega);
+							    }
 							}).removeClass("dx-button dx-button-normal dx-widget")
 					).append($("")).appendTo(container);
-				}
+			    }
 			},
 			{
-				caption: "Bodega",
-				dataField: "IntIdBodega",
-				dataType: "string",
+			    caption: "Bodega",
+			    dataField: "IntIdBodega",
+			    dataType: "string",
 			}, {
 
-				caption: "Descripción",
-				dataField: "StrBodega",
-				dataType: "string",
+			    caption: "Descripción",
+			    dataField: "StrBodega",
+			    dataType: "string",
 
+			}, {
+			    caption: "Lista de Precios",
+			    dataField: "IntListaPrecio",
+			    dataType: "int",
+			    lookup: {
+			        dataSource: DevExpress.data.AspNet.createStore({
+			            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/DatosFijos/ConsultarTiposBodegas',
+			            loadParams: { select: "['Codigo','Descripcion']" },
+			            onBeforeSend: function (method, ajaxOptions) {
+			                ajaxOptions.headers = {
+			                    'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+			                };
+			            }
+			        }),
+			        valueExpr: 'Codigo',
+			        displayExpr: 'Descripcion'
+			    }
+			}, {
+			    caption: "Estado",
+			    dataField: "IntEstado",
+			    dataType: "int",
+			    lookup: {
+			        dataSource: datos_IntEstado,
+			        valueExpr: "Codigo",
+                    displayExpr: "Descripcion"
+		        }
 			}]
 		});
 		$("#gridBodegas").dxDataGrid("instance").refresh();

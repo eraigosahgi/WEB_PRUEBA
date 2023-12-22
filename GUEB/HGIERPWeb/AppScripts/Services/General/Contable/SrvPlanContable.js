@@ -108,7 +108,6 @@ app.service('SrvPlanContable', function ($http, $location, $q) {
 	//Eliminar Documento
 	this.Eliminar = function (datos, modo_contable) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/PlanContable/Eliminar?IdCuenta=' + datos + '&modo_contable=' + modo_contable, method: 'DELETE' }).then(function (response) {
-			DevExpress.ui.notify("Registro Eliminado con exito", 'success', 3000);
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);
