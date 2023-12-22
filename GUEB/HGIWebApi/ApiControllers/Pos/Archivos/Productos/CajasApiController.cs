@@ -258,7 +258,7 @@ namespace HGIWebApi.ApiControllers
         /// <returns>Retorna objeto con lista de cajas</returns>
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true, bool todas = true)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true, bool activas = true, bool estados = true)
         {
             try
             {
@@ -268,7 +268,7 @@ namespace HGIWebApi.ApiControllers
                 // Consultar cajas
                 var resultado = _objeto.Obtener(loadOptions);
 
-                if (!todas)
+                if (activas == false && estados == false)
                 {
                     // Convertir en lista
                     var cajas = resultado.data.OfType<dynamic>().ToList();
@@ -307,6 +307,47 @@ namespace HGIWebApi.ApiControllers
                     }
 
                     return Request.CreateResponse(HttpStatusCode.OK, resulto_filtrado);
+                }
+                else if (activas == false && estados == true)
+                {
+                    // Convertir en lista
+                    var cajas = resultado.data.OfType<dynamic>().ToList();
+
+                    // Definir variable
+                    List<dynamic> resulto_filtrado = new List<dynamic>();
+
+                    // Recorrer lista de cajas
+                    foreach (var item in cajas)
+                    {
+                        // Create a new dynamic ExpandoObject
+                        dynamic nueva_caja = new ExpandoObject();
+
+                        // Validar si la caja está activa o abierta
+                        if (item.IntActiva.Equals(false))
+                        {
+                            // Datos para caja deshabilitada
+                            nueva_caja.StrIdCaja = item.StrIdCaja;
+                            nueva_caja.StrDescripcion = item.StrDescripcion;
+                            nueva_caja.IntActiva = item.IntActiva;
+                            nueva_caja.IntEstado = item.IntEstado;
+                            nueva_caja.disabled = true;
+                        }
+                        else
+                        {
+                            // Datos para caja habilitada
+                            nueva_caja.StrIdCaja = item.StrIdCaja;
+                            nueva_caja.StrDescripcion = item.StrDescripcion;
+                            nueva_caja.IntActiva = item.IntActiva;
+                            nueva_caja.IntEstado = item.IntEstado;
+                            nueva_caja.disabled = false;
+                        }
+
+                        // Agregar caja a la lista
+                        resulto_filtrado.Add(nueva_caja);
+                    }
+
+                    return Request.CreateResponse(HttpStatusCode.OK, resulto_filtrado);
+
                 }
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
