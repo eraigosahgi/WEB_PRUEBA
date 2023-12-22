@@ -185,9 +185,7 @@ app.controller('ConsultaCajasController', function ConsultaCajasController($scop
                 {
                     caption: 'Estado',
                     dataField: 'IntEstado',
-                    dataType: 'boolean',
-                    showInColumnChooser: false,
-                    visible: false
+                    dataType: 'boolean'
                 },
                 {
                     caption: 'ActivaTope',
@@ -837,8 +835,8 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
 
     $('#txtCajas_IntEstado').dxSwitch({
         width: 80,
-        value: true,
         readOnly: true,
+        rtlEnabled: true,
         iconSize: 50,
         accessKey: 'Cajas_IntEstado',
         onValueChanged: function (data) {
