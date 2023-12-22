@@ -878,10 +878,11 @@ var formImprimirDocsLote = "formImprimirDocsLote";
 
 // Definir variables
 let Datos_PuntoDeVenta_StrIdCaja,
-    Datos_PuntoDeVenta_StrIdUsuario;
+    Datos_PuntoDeVenta_StrIdUsuario,
+    puntoDeVenta_listaCajas;
 
 // Controlador de gestión de Punto de venta
-app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros) {
+app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvUsuariosPerfil, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros) {
 
     var validar_modalPuntoDeVenta = "validar_modalPuntoDeVenta";
     $("#validar_modalPuntoDeVenta").dxValidationSummary({
@@ -895,10 +896,177 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     Datos_PuntoDeVenta_StrIdUsuario = usuario_actual[0].StrIdUsuario;
 
     /**
+     * Obtener cajas
+     * 
+     * Se valida el perfil si es administrador para cargar la lista completa de cajas
+     * Sino, solo se cargan las que tenga el usuario asignadas.
+     */
+    SrvUsuariosPerfil.ObtenerPerfilAdmin(Datos_PuntoDeVenta_StrIdUsuario).then(function (resp) {
+        PerfilAdmin = resp;
+        if (PerfilAdmin) {
+            // Consulta todas las cajas disponibles (Activas y abiertas)
+            //puntoDeVenta_listaCajas = CargarListaLookup("/api/Cajas/ConsultarNew?valida_permiso=false", "modalPuntoDeVenta_Caja", "Lista de cajas", "StrIdCaja", "StrDescripcion", codPermiso_PuntoDeVenta);
+
+            $('#modalPuntoDeVenta_Caja').dxLookup({
+                tabIndex: codPermiso_PuntoDeVenta,
+			    dataSource: DevExpress.data.AspNet.createStore({
+				    key: 'StrIdCaja',
+				    loadUrl: sessionStorage.getItem("RutaServicios") + "/api/Cajas/ConsultarNew?valida_permiso=false&todas=false",
+				    //loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+				    loadParams: { select: "[ 'StrIdCaja', 'StrDescripcion', 'IntActiva', 'IntEstado']" },
+				    //loadParams: { select: "[ 'IdSeguridad','" + codigo + "','" + descripcion + "']" },
+				    onBeforeSend: function (method, ajaxOptions) {
+				        ajaxOptions.data.sort = '[{"selector":' + "'StrDescripcion'" + ', "desc":false}]'
+					    ajaxOptions.headers = {
+						    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+					    };
+				    }
+			    }),
+			    onOpened: function (e) {
+				    var abriendo = true;
+
+				    if (e.component._customClass == undefined) {
+					    $("#" + e.component._popupContentId + " > div.dx-lookup-search-wrapper > div > div > div.dx-texteditor-input-container > input").keyup(function (event) {
+						    if (event.char == undefined) {
+							    event.char = false;
+						    } else {
+							    event.char = abriendo;
+						    }
+
+						    if (e.component._customClass != undefined) {
+
+							    if (!event.char) {
+
+								    if (event.key == "Enter") {
+									    var indexTransaccion = $('#' + Nombre).dxLookup("instance").option().tabIndex;
+									    $('#' + Nombre).dxLookup("instance").close();
+									    event.char = false;
+								    }
+							    }
+						    } else {
+							    e.component._customClass = "";
+						    }
+					    });
+				    } else {
+					    e.component._customClass = undefined;
+				    }
+			    },
+			    // Add propiedad ID/class solo si la validación dell focus en Config no funcionó
+			    closeOnOutsideClick: true,
+			    searchMode: "contains",
+			    searchExpr: ['StrIdCaja', 'StrDescripcion'],
+			    //value: (cellInfo.value == undefined) ? valor : cellInfo.value,
+			    valueExpr: 'StrIdCaja',
+			    displayExpr: 'StrDescripcion',
+			    showPopupTitle: false,
+			    placeholder: "Seleccionar caja",
+			    useNativeScrolling: true,
+			    cancelButtonText: "Cancelar",
+			    showClearButton: true,
+			    onClosed: function (e) {
+				    envia_foco_al_siguiente_campo_ComboTabla(e.component._options._optionManager._options.tabIndex);
+			    },
+			    fieldTemplate: function (datos) {
+				    try {
+					    return datos['StrDescripcion'];
+				    } catch (e) { }
+			    },
+			    dropDownOptions: {
+			        title: 'Lista de cajas',
+			    },
+			    itemTemplate: function (datos) {
+				    try {
+					    return datos['StrIdCaja'] + ' - ' + datos['StrDescripcion'];
+				    } catch (e) { }
+			    },
+		    });
+        } else {
+            // Consulta las cajas asignadas a ese usuario
+            puntoDeVenta_listaCajas = CargarListaLookup("/api/Cajas/ConsultarAsignado?valida_permiso=false", "modalPuntoDeVenta_Caja", "Lista de cajas", "StrIdCaja", "StrDescripcion", codPermiso_PuntoDeVenta);
+
+            //$('#modalPuntoDeVenta_Caja').dxLookup({
+            //    tabIndex: codPermiso_PuntoDeVenta,
+			//    dataSource: DevExpress.data.AspNet.createStore({
+			//	    key: 'StrIdCaja',
+			//	    loadUrl: sessionStorage.getItem("RutaServicios") + "/api/Cajas/ConsultarNew?valida_permiso=false&todas=false",
+			//	    //loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+			//	    loadParams: { select: "[ 'StrIdCaja', 'StrDescripcion', 'IntActiva', 'IntEstado']" },
+			//	    //loadParams: { select: "[ 'IdSeguridad','" + codigo + "','" + descripcion + "']" },
+			//	    onBeforeSend: function (method, ajaxOptions) {
+			//	        ajaxOptions.data.sort = '[{"selector":' + "'StrDescripcion'" + ', "desc":false}]'
+			//		    ajaxOptions.headers = {
+			//			    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+			//		    };
+			//	    }
+			//    }),
+			//    onOpened: function (e) {
+			//	    var abriendo = true;
+
+			//	    if (e.component._customClass == undefined) {
+			//		    //console.log("Va a crear evento");
+			//		    $("#" + e.component._popupContentId + " > div.dx-lookup-search-wrapper > div > div > div.dx-texteditor-input-container > input").keyup(function (event) {
+			//			    //console.log("e.component._customClass: ", e.component._customClass);
+			//			    if (event.char == undefined) {
+			//				    event.char = false;
+			//			    } else {
+			//				    event.char = abriendo;
+			//			    }
+
+			//			    if (e.component._customClass != undefined) {
+
+			//				    if (!event.char) {
+
+			//					    if (event.key == "Enter") {
+			//						    var indexTransaccion = $('#' + Nombre).dxLookup("instance").option().tabIndex;
+			//						    $('#' + Nombre).dxLookup("instance").close();
+			//						    event.char = false;
+			//					    }
+			//				    }
+			//			    } else {
+			//				    e.component._customClass = "";
+			//			    }
+			//		    });
+			//	    } else {
+			//		    e.component._customClass = undefined;
+			//	    }
+			//    },
+			//    // Add propiedad ID/class solo si la validación dell focus en Config no funcionó
+			//    closeOnOutsideClick: true,
+			//    //*****************************************************************		
+			//    searchMode: "contains",
+			//    searchExpr: ['StrIdCaja', 'StrDescripcion'],
+			//    valueExpr: 'StrIdCaja',
+			//    displayExpr: 'StrDescripcion',
+			//    showPopupTitle: false,
+			//    placeholder: "Seleccionar caja",
+			//    useNativeScrolling: true,
+			//    cancelButtonText: "Cancelar",
+			//    showClearButton: true,
+			//    onClosed: function (e) {
+			//	    envia_foco_al_siguiente_campo_ComboTabla(e.component._options._optionManager._options.tabIndex);
+			//    },
+			//    fieldTemplate: function (datos) {
+			//	    try {
+			//		    return datos['StrDescripcion']; //datos[codigo] + ' - ' +
+			//	    } catch (e) { }
+			//    },
+			//    dropDownOptions: {
+			//        title: 'Lista de cajas',
+			//    },
+			//    itemTemplate: function (datos) {
+			//	    try {
+			//		    return datos['StrIdCaja'] + ' - ' + datos['StrDescripcion'];
+			//	    } catch (e) { }
+			//    },
+		    //});
+        }
+    });
+
+    /**
      * Popup Seleccionar caja
      */
     // Caja
-    var puntoDeVenta_listaCajas = CargarListaLookup("/api/Cajas/ConsultarNew?valida_permiso=false", "modalPuntoDeVenta_Caja", "Lista de cajas", "StrIdCaja", "StrDescripcion", codPermiso_PuntoDeVenta);
+    //puntoDeVenta_listaCajas = CargarListaLookup("/api/Cajas/ConsultarNew?valida_permiso=false", "modalPuntoDeVenta_Caja", "Lista de cajas", "StrIdCaja", "StrDescripcion", codPermiso_PuntoDeVenta);
     $("#modalPuntoDeVenta_Caja").dxLookup({
         tabIndex: codPermiso_PuntoDeVenta + '1',
         dropDownOptions: {
@@ -1012,7 +1180,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 // Abrir turno
                 PuntoDeVenta_IrGestion();
 
-
             //    if (imprimir_lote_desde && imprimir_lote_hasta && txt_hgi_formato_impresion_lote) {
 
             //        $.ajax({
@@ -1036,12 +1203,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             }
         },
     });
-
-
-    // Validar si se muestra la caja
-    if (carga_caja) {
-
-    }
 
     var url_pdf = '';
     var url_xml = '';

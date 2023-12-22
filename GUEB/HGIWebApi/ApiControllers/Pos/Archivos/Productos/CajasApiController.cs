@@ -19,6 +19,7 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlPos;
+using System.Dynamic;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -247,15 +248,67 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
+        /// <summary>
+        /// Consulta lista de cajas con soporte para filtrar y paginar con dxLookup de DevExtreme.
+        /// </summary>
+        /// <param name="loadOptions">Opción de carga</param>
+        /// <param name="skip">Cantidad de elementos a ignorar</param>
+        /// <param name="take">Cantidad de elementos a obtener</param>
+        /// <param name="valida_permiso"></param>
+        /// <returns>Retorna objeto con lista de cajas</returns>
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true, bool todas = true)
         {
             try
             {
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Cajas _objeto = new Ctrl_Cajas(auth);
+
+                // Consultar cajas
                 var resultado = _objeto.Obtener(loadOptions);
+
+                if (!todas)
+                {
+                    // Convertir en lista
+                    var cajas = resultado.data.OfType<dynamic>().ToList();
+
+                    // Definir variable
+                    List<dynamic> resulto_filtrado = new List<dynamic>();
+
+                    // Recorrer lista de cajas
+                    foreach (var item in cajas)
+                    {
+                        // Create a new dynamic ExpandoObject
+                        dynamic nueva_caja = new ExpandoObject();
+
+                        // Validar si la caja está activa o abierta
+                        if (item.IntActiva.Equals(false) || item.IntEstado.Equals(false))
+                        {
+                            // Datos para caja deshabilitada
+                            nueva_caja.StrIdCaja = item.StrIdCaja;
+                            nueva_caja.StrDescripcion = item.StrDescripcion;
+                            nueva_caja.IntActiva = item.IntActiva;
+                            nueva_caja.IntEstado = item.IntEstado;
+                            nueva_caja.disabled = true;
+                        }
+                        else
+                        {
+                            // Datos para caja habilitada
+                            nueva_caja.StrIdCaja = item.StrIdCaja;
+                            nueva_caja.StrDescripcion = item.StrDescripcion;
+                            nueva_caja.IntActiva = item.IntActiva;
+                            nueva_caja.IntEstado = item.IntEstado;
+                            nueva_caja.disabled = false;
+                        }
+
+                        // Agregar caja a la lista
+                        resulto_filtrado.Add(nueva_caja);
+                    }
+
+                    return Request.CreateResponse(HttpStatusCode.OK, resulto_filtrado);
+                }
+
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception ex)
