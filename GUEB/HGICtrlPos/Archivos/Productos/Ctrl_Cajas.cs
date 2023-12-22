@@ -191,10 +191,10 @@ namespace HGICtrlPos
         }
 
         /// <summary>
-        /// Obtiene datos por código
+        /// Obtiene lista de cajas por usuario.
         /// </summary>
-        /// <param name="codigo">código</param>
-        /// <returns>datos</returns>
+        /// <param name="Usuario">ID del usuario</param>
+        /// <returns>Lista de cajas asignadas al usuario</returns>
         public List<TblCajas> ObtenerAsignado(string Usuario)
         {
             if (Usuario == null)
@@ -208,7 +208,6 @@ namespace HGICtrlPos
             return datos;
         }
         #endregion
-
     }
 }
 
