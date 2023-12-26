@@ -568,23 +568,31 @@ app.controller('GestionReportesController', function GestionReportesController($
                 allowAdding: true,
             },
             dataSource: DevExpress.data.AspNet.createStore({
-                key: 'StrColumna',
+                key: 'IdSeguridad',
                 loadUrl: sessionStorage.getItem("RutaServicios") + "/api/srvReportesCampos/srvObtenerColumnasdelReporte?reporte=" + reporte,
                 updateUrl: sessionStorage.getItem("RutaServicios") + "api/srvReportesCampos/srvActualizarColumnadelReporte?reporte=" + reporte,
                 insertUrl: sessionStorage.getItem("RutaServicios") + "api/srvReportesCampos/srvInsertarColumnadelReporte?reporte=" + reporte,
+                deleteUrl: sessionStorage.getItem("RutaServicios") + "api/srvReportesCampos/srvEliminarColumnadelReporte?reporte=" + reporte,
                 onBeforeSend(method, ajaxOptions) {
                     ajaxOptions.headers = {
                         'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
                     }
                 },
-            }),
-
+            }),            
+            columnAutoWidth: true,
+            showBorders: true,
+            hoverStateEnabled: true,
+            headerFilter: {
+                visible: true
+            },
+            allowColumnResizing: true,
+            allowColumnReordering: true,
             rowAlternationEnabled: true,
             showRowLines: true,
             showColumnLines: true,
             showBorders: true,
             focusedRowEnabled: true,
-            keyExpr: "StrColumna",
+            keyExpr: "IdSeguridad",
             filterRow: {
                 visible: true,
                 applyFilter: "auto"

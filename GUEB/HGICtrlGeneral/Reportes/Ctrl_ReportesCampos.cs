@@ -47,6 +47,17 @@ namespace HGICtrlGeneral.Reportes
             return datos;
         }
 
+
+        public TblReportesCampos ConsultarColumnaReportePorId(string reporte, Guid idseguridad)
+        {
+            var datos = (from item in context.TblReportesCampos
+                         where item.StrIdReporte == reporte
+                         && item.IdSeguridad == idseguridad
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
         //Obtenemos los campos calculados de un reporte
         public List<TblReportesCampos> ConsultarCamposCalculados(string reporte)
         {

@@ -218,13 +218,13 @@ namespace HGIWebApi.ApiControllers.Reportes
         {
             try
             {
-
+                ModeloAutenticacion auth = ObtenerModeloReportes();
 
                 string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
 
                 object obj_retorno;
 
-                Cl_ClienteRest<object> cliente_rest = new Cl_ClienteRest<object>(string.Format("{0}/api/Reportes/ConsultarListaReportes", reporte_url), 1, "");
+                Cl_ClienteRest<object> cliente_rest = new Cl_ClienteRest<object>(string.Format("{0}/api/Reportes/ConsultarListaReportes?empresa_identificacion=" + auth.Empresa_Identificacion, reporte_url), 1, "");
                 try
                 {
                     obj_retorno = cliente_rest.GET();
@@ -251,7 +251,7 @@ namespace HGIWebApi.ApiControllers.Reportes
         [AllowAnonymous]
         [HttpGet]
         [Route("api/Reportes/ConsultarListaReportes")]
-        public HttpResponseMessage ConsultarListaReportes()
+        public HttpResponseMessage ConsultarListaReportes(string empresa_identificacion = "8890")
         {
 
             try
@@ -265,7 +265,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 var reportes = new List<TblReportes>();
 
-                if (auth.Empresa_Identificacion == Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion"))
+                if (empresa_identificacion == Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion"))
                 {
                     reportes = Ctrl.Consultar();
                 }
@@ -452,11 +452,27 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                     HGIErp.Ctrl_Administrativo admin = new HGIErp.Ctrl_Administrativo();
 
-                    //Obtenemos los campos calculados
-                    Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
+                    //Obtenemos los campos calculados                    
                     List<TblReportesCampos> lista_campos = new List<TblReportesCampos>();
+                    ///
+                    try
+                    {
+                        var cliente_rest2 = new Cl_ClienteRest<List<TblReportesCampos>>(string.Format("{0}/api/Reportes/ConsultarCamposCalculados?reporte={1}", reporte_url, reporte), 1, "");
+                        try
+                        {
+                            lista_campos = cliente_rest2.GET();
+                        }
+                        catch (Exception ex)
+                        {
+                            var cod = cliente_rest2.CodHttp;
+                            throw new ApplicationException(ex.Message, ex.InnerException);
+                        }
+                    }
+                    catch (Exception)
+                    {
 
-                    lista_campos = ctrl.ConsultarCamposCalculados(reporte);
+                    }
+                    ///
 
                     string lista_campos_calculados = string.Empty;
 
@@ -520,8 +536,33 @@ namespace HGIWebApi.ApiControllers.Reportes
 
         }
 
+        [AllowAnonymous]
+        [HttpGet]
+        [Route("api/Reportes/ConsultarCamposCalculados")]
+        public HttpResponseMessage ConsultarCamposCalculados(string reporte)
+        {
 
+            try
+            {
+                //ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ObtenerModeloReportes();
 
+                Ctrl_Reportes Ctrl = new Ctrl_Reportes(auth);
+
+                Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
+                List<TblReportesCampos> lista_campos = new List<TblReportesCampos>();
+
+                lista_campos = ctrl.ConsultarCamposCalculados(reporte);
+
+                return Request.CreateResponse(HttpStatusCode.OK, lista_campos);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
 
 
         public string RetornarScriptSinParametros(string script, List<DevExpress.DataAccess.Sql.QueryParameter> lista_parametros, ModeloAutenticacion auth, string tipo_fecha, DateTime fecha_desde, DateTime fecha_hasta)
@@ -586,7 +627,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                                 //}
                                 //else
                                 //{
-                                    script = script.Replace(string.Format("@{0}", item.Name), "'" + FechaInicio + "'");
+                                script = script.Replace(string.Format("@{0}", item.Name), "'" + FechaInicio + "'");
                                 //}
                             }
                             if (item.Name.ToLower().ToString() == "fechahasta")
@@ -597,7 +638,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                                 //}
                                 //else
                                 //{
-                                    script = script.Replace(string.Format("@{0}", item.Name), "'" + FechaFin + "'");
+                                script = script.Replace(string.Format("@{0}", item.Name), "'" + FechaFin + "'");
                                 //}
                             }
 
@@ -1492,18 +1533,16 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
 
-                var key = form.Get("key");
+                Guid key = Guid.Parse(form.Get("key"));
                 var values = form.Get("values");
 
-                var campo = ctrl.ConsultarColumnaReporte(reporte, key);
-
-                //Si se esta cambiando la clave primaria, se debe eliminar el registro y luego insertar el nuevo, ya que entityframework no permite hacer update si esta involucrada la clave primaria              
-                ctrl.Delete(campo);
+                var campo = ctrl.ConsultarColumnaReportePorId(reporte, key);
+             
                 //Preaparamos el registro para insertar el nuevo registro
                 JsonConvert.PopulateObject(values, campo);
 
                 campo.StrColumna = campo.StrColumna.Trim();
-                ctrl.Insertar(campo);
+                ctrl.Actualizar(campo);
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, campo);
@@ -1538,7 +1577,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 JsonConvert.PopulateObject(values, campo);
                 campo.StrIdReporte = reporte;
-
+                campo.IdSeguridad = Guid.NewGuid();
                 campo = ctrl.Insertar(campo);
 
                 //Respuesta exitosa
@@ -1557,6 +1596,48 @@ namespace HGIWebApi.ApiControllers.Reportes
             }
 
         }
+
+
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/srvReportesCampos/srvEliminarColumnadelReporte")]
+        public HttpResponseMessage srvEliminarColumnadelReporte(FormDataCollection form, string reporte)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                //Conexion Datos QA
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
+
+                var key = Guid.Parse(form.Get("key"));
+                //var values = form.Get("values");
+
+                TblReportesCampos campo = new TblReportesCampos();
+
+                campo = ctrl.ConsultarColumnaReportePorId(reporte, key);
+
+                campo = ctrl.Eliminar(campo);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, campo);
+
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
 
 
 
