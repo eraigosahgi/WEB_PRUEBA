@@ -496,6 +496,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "Bancos":
                 PageInfo = { templateUrl: "../Pages/General/ImpuestosUnidades/BancosConsulta.html", tituloPagina: "Maestro de Bancos", rutaPagina: "Bancos" };
                 break;
+            case "Denominaciones":
+                PageInfo = { templateUrl: "../Pages/Pos/Archivos/ImpuestosUnidades/DenominacionesConsulta.html", tituloPagina: "Maestro de Denominaciones", rutaPagina: "Denominaciones" };
+                break;
 
                 /*DOCUMENTOS*/
             case "Documentos":

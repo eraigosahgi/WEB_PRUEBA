@@ -804,4 +804,7 @@
   <data name="PosParametro1Tercero" xml:space="preserve">
     <value>2640124</value>
   </data>
+  <data name="PosDenominaciones" xml:space="preserve">
+    <value>26401494</value>
+  </data>
 </root>

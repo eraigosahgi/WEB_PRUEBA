@@ -489,6 +489,7 @@
     <Compile Include="ApiControllers\Nomina\Movimientos\LiquidacionNomApiController.cs" />
     <Compile Include="ApiControllers\Nomina\NominaE\DocumentosNominaElectronicaApiController.cs" />
     <Compile Include="ApiControllers\Nomina\Procesos\DispersionFondosController.cs" />
+    <Compile Include="ApiControllers\Pos\Archivos\ImpuestosUnidades\DenominacionesApiController.cs" />
     <Compile Include="ApiControllers\Pos\Archivos\Productos\CajasApiController.cs" />
     <Compile Include="ApiControllers\Pos\Archivos\Productos\POSParametro1ApiController.cs" />
     <Compile Include="ApiControllers\Pos\Archivos\Productos\POSParametro2ApiController.cs" />
@@ -697,7 +698,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60524/</IISUrl>
+          <IISUrl>http://localhost:60525/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

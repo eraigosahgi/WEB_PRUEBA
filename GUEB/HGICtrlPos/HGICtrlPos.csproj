@@ -59,6 +59,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Archivos\ImpuestosUnidades\Ctrl_Denominaciones.cs" />
     <Compile Include="Archivos\Productos\Ctrl_Cajas.cs" />
     <Compile Include="Archivos\Productos\Ctrl_POSParametro1.cs" />
     <Compile Include="Archivos\Productos\Ctrl_POSParametro2.cs" />
