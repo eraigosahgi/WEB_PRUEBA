@@ -447,7 +447,16 @@ namespace HGIDataMigraciones
 				IF exists
 				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
 				WHERE COLUMN_NAME = 'StrColumna' AND TABLE_NAME = 'TblReportesCampos')
-				BEGIN
+				BEGIN TRY 
+                    DROP STATISTICS TblReportesCampos.StrColumna					
+				END TRY  
+				BEGIN CATCH  
+				END CATCH
+
+				IF exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrColumna' AND TABLE_NAME = 'TblReportesCampos')
+				BEGIN                    
 					ALTER TABLE TblReportesCampos
 					ALTER COLUMN StrColumna nvarchar(MAX) NOT NULL;
 				END
