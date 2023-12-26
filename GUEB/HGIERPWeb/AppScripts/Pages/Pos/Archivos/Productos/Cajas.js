@@ -837,7 +837,8 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         width: 80,
         readOnly: true,
         rtlEnabled: true,
-        iconSize: 50,
+        switchedOnText: 'Abierta',
+        switchedOffText: 'Cerrada',
         accessKey: 'Cajas_IntEstado',
         onValueChanged: function (data) {
             // Obtener valor campo
