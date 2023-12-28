@@ -25,6 +25,7 @@ var txt_hgi_usuario_id,
 // Controlador para listar Usuarios
 app.controller('ConsultaUsuariosController', function ConsultaUsuariosController($scope, $rootScope, $location, SrvUsuarios, SrvComboTabla) {
 
+    
     MaestroUsuarios_Obtener();
 
     function MaestroUsuarios_Obtener() {
@@ -241,7 +242,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 
             // Validar campo
             if (txt_hgi_usuario_id == '' || txt_hgi_usuario_id == null || txt_hgi_usuario_id.length > 50) {
-                $('#txtUsuarios_StrIdUsuario').dxTextBox({}).dxValidator({
+                $('#txtUsuarios_StrIdUsuario').dxTextBox().dxValidator({
                     validationGroup: ValidarGestionUsuarios,
                     validationRules: [{
                         type: "required",
@@ -255,11 +256,12 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                 });
             }
         },
-        onFocusOut: function (data) {
-            if (txt_hgi_usuario_Proceso == 'Nuevo') {
-                MaestroExiste(AlmacenUsuarios, "StrIdUsuario", "StrNombre", data.component._changedValue);
-            }
-        }
+        //onFocusOut: function (data) {
+        //    if (txt_hgi_usuario_Proceso == 'Nuevo') {
+        //        var usuario = $('#txtUsuarios_StrIdUsuario').dxTextBox('instance').option().value;
+        //        MaestroExiste(AlmacenUsuarios, "StrIdUsuario", "StrNombre", usuario);////data.component._changedValue
+        //    }
+        //}
     }).dxValidator({
         validationGroup: ValidarGestionUsuarios,
         validationRules: [{

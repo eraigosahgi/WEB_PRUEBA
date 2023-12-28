@@ -131,16 +131,11 @@ namespace HGICtrlGeneral.Contable
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = this.Edit(objeto_retorno);
+				objeto_retorno = this.Edit(objeto);
 			}
 			catch (Exception e)
 			{
-				string mensaje_adicional = string.Empty;
-
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdCuenta);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                throw e;
 			}
 
 			return objeto_retorno;

@@ -469,7 +469,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     }
                     catch (Exception e)
                     {
-                        msg_excep = e.Message;
+                        if (e.Message.Contains("Sintaxis incorrecta"))
+                        {
+                            msg_excep = "Favor verifique la parametrización contable";
+                        }
+                        else
+                        {
+                            msg_excep = e.Message;
+                        }
                     }
                 }
 
