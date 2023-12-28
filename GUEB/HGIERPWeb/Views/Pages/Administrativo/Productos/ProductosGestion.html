@@ -225,7 +225,7 @@
                                                 <div id="txtMaestroProductos_PrecioCompra"></div>
                                             </div>
                                         </div>
-                                        <div class="dx-field">
+                                        <div class="dx-field" ng-show="Edicion>1">
                                             <div class="dx-field-label">Captura</div>
                                             <div class="dx-field-value">
                                                 <div id="txtMaestroProductos_Captura"></div>
@@ -244,10 +244,10 @@
                                 </div>
 
                                 <!-- Panel 3 -->
-                                <div ng-class="(Edicion>=1)?'col-md-2':'col-md-6'">
+                                <div ng-class="(Edicion>1)?'col-md-2':''">
 
 
-                                    <div ng-show="Edicion>=1">
+                                    <div ng-show="Edicion>1">
                                         <div class="dx-field">
                                             <div class="dx-field-label">Desc. 1</div>
                                             <div class="dx-field-value">
@@ -313,7 +313,7 @@
                                             <div class="dx-field">
                                                 <div id="txtMaestroProductos_Kardex"></div>
                                             </div>
-                                            <div class="dx-field">
+                                            <div class="dx-field" ng-show="Edicion>1">
                                                 <div id="txtMaestroProductos_Movil"></div>
                                             </div>
 

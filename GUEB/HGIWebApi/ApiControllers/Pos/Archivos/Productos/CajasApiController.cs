@@ -108,6 +108,42 @@ namespace HGIWebApi.ApiControllers
             }
 
         }
+
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage ActualizarEstado(string IdCaja, bool estado, bool valida_permiso = true)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Actualizar, User);
+
+                Ctrl_Cajas _ctrl = new Ctrl_Cajas(auth);
+
+                TblCajas tabla = _ctrl.ActualizarEstado(IdCaja, estado);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
         #endregion
 
         #region Eliminar

@@ -40,7 +40,9 @@ namespace HGICtrlAdministrativo
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = this.Add(objeto);
+                objeto.IntIdRegistroCaja = ObtenerUltimo() + 1;
+
+                objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
 			{
@@ -181,7 +183,30 @@ namespace HGICtrlAdministrativo
             return datos;
         }
 
-		#endregion
-	}
+        public int ObtenerUltimo()
+        {
+            try
+            {
+
+                var ultimo_registro_caja = (from item in context.TblMovimientosCaja
+                                            select item).OrderByDescending(X => X.IntIdRegistroCaja).FirstOrDefault();
+
+                if (ultimo_registro_caja == null)
+                {
+                    return 0;
+                }
+                else
+                {
+                    return ultimo_registro_caja.IntIdRegistroCaja;
+                }
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+        #endregion
+    }
 }
 

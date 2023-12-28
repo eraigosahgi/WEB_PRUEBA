@@ -334,7 +334,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 					}
 				});
-
 				break;
 
 			case 1://Happgi Plus
@@ -413,16 +412,19 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 					});
 
 					$("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: 47 });
-					CargarParametro1(48);
+					//CargarParametro1(48);
 					$("#BtnGuardarTercero").dxButton({
 						tabIndex: 48
 					});
+
+
 
 
 				}, 500);
 				break;
 			case 3:
 				CargarSector(18);
+                CargarParametro1(21);
 			default:
 		}
 
@@ -1333,7 +1335,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	    LargoTexto: 9,
 	    Campo_Codigo: "StrIdParametro",
 	    Campo_Descripcion: "StrDescripcion",
-	    Grupo_Validacion: GrupoValidarTerceroGestion
+	    //Grupo_Validacion: GrupoValidarTerceroGestion
 	}).then(function (Datos) {
 	    $scope.txtTercero_Parametro1 = Datos;
 	});
@@ -1583,7 +1585,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 					IntNoManejaBasesReteIva: data.IntNoManejaBasesReteIva,
 					IntNoManejaBases: data.IntNoManejaBases,
 					IntContratoEstabilidad: data.IntContratoEstabilidad,
-                    StrDato1: dato.StrDato1,
+                    StrDato1: data.StrDato1,
                     StrOtrosDatos: data.StrOtrosDatos,
                     SrtParametro1: data.StrParametro1,
 

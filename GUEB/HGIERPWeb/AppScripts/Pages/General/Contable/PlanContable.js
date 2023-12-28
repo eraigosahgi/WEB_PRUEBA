@@ -60,7 +60,7 @@ app.controller('PlanContableConsultaController', function PlanContableConsultaCo
 		}
 
 		$rootScope.cargarPlanContable(PlanContable);
-		console.log(PlanContable);
+		//console.log(PlanContable);
 		$("#gridPlanContable").dxDataGrid({
 			dataSource: {
 				store: AlmacenPlanContable,

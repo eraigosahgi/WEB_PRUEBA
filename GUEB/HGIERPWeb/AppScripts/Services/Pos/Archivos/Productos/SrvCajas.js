@@ -62,6 +62,15 @@ app.service('SrvCajas', function ($http, $location, $q) {
         });
     }
 
+    this.EditarEstado = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Cajas/ActualizarEstado?IdCaja=' + datos.StrIdCaja + '&estado=' + datos.IntEstado, method: 'Put' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+    
     // Eliminar Cajas
     this.Eliminar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Cajas/Eliminar?codigo_ctrl=' + datos, method: 'DELETE' }).then(function (response) {

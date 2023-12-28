@@ -42,7 +42,7 @@
 							<li class="nav-item"><a href="!#tabs_tercero_content_Tributaria" id="tabs_tercero_Tributaria" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Información Tributaria</a></li>
 							<li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_tercero_content_Parametros" id="tabs_tercero_Parametros" class="nav-link border-right-0" data-toggle="tab"><i class="icon-hammer-wrench mr-2"></i> Parámetros</a></li>
 							<li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_tercero_content_Mvto" id="tabs_tercero_Mvto" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Movimiento</a></li>
-                            <li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_tercero_content_Otros" id="tabs_tercero_Otros" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users mr-2"></i> Otros</a></li>
+                            <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_tercero_content_Otros" id="tabs_tercero_Otros" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users mr-2"></i> Otros</a></li>
 						</ul>
 
 						<div class="tab-content">
@@ -255,7 +255,7 @@
 
 										<br />
 
-										<div ng-show="Edicion>=1">
+										<div ng-show="Edicion>1">
 											<label class="font-weight-semibold">Condiciones comerciales</label>
                                             <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
@@ -273,6 +273,8 @@
 												</div>
 											</div>
 										</div>
+                                        <br />
+                                        <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
 										<div class="dx-field">
 											<div class="dx-field-label">Código postal<span class="text-danger" style="margin-left: 5px">*</span></div>

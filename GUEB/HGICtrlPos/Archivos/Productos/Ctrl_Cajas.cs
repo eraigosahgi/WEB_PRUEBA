@@ -103,7 +103,23 @@ namespace HGICtrlPos
 
 			return objeto_retorno;
 		}
-		#endregion
+        #endregion
+
+
+        public TblCajas ActualizarEstado(string IdCaja, bool estado)
+        {
+            var datos = (from item in context.TblCajas
+                         where item.StrIdCaja == IdCaja
+                         select item).FirstOrDefault();
+
+            if (datos != null)
+            {
+                datos.IntEstado = estado;
+                context.SaveChanges();
+            }
+
+            return datos;
+        }
 
         #region Eliminar
         /// <summary>

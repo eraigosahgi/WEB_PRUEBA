@@ -571,148 +571,96 @@ namespace HGICtrlGeneral
                 objeto_retorno.StrFormatoICantidad = objeto.StrFormatoICantidad;
                 objeto_retorno.StrFormatoIPrecio = objeto.StrFormatoIPrecio;
 
-                //Campos pestaña Parametros
-                //Columna Terceros
-                objeto_retorno.StrTerceroDato0 = objeto.StrTerceroDato0;
-                objeto_retorno.StrTerceroDato1 = objeto.StrTerceroDato1;
-                objeto_retorno.StrTerceroDato2 = objeto.StrTerceroDato2;
-                objeto_retorno.StrTerceroDato3 = objeto.StrTerceroDato3;
-                objeto_retorno.StrTerceroDato4 = objeto.StrTerceroDato4;
-                objeto_retorno.StrTerceroDato5 = objeto.StrTerceroDato5;
-                objeto_retorno.StrTerceroDato6 = objeto.StrTerceroDato6;
-                objeto_retorno.StrTerceroDato7 = objeto.StrTerceroDato7;
-                objeto_retorno.StrTerceroDato7 = objeto.StrTerceroDato7;
-                objeto_retorno.StrTerceroDatoN1 = objeto.StrTerceroDatoN1;
-                objeto_retorno.StrTerceroDatoN2 = objeto.StrTerceroDatoN2;
-                objeto_retorno.IntTerceroAnchoDato0 = objeto.IntTerceroAnchoDato0;
-                objeto_retorno.IntTerceroAnchoDato1 = objeto.IntTerceroAnchoDato1;
-                objeto_retorno.IntTerceroAnchoDato2 = objeto.IntTerceroAnchoDato2;
-                objeto_retorno.IntTerceroAnchoDato3 = objeto.IntTerceroAnchoDato3;
-                objeto_retorno.IntTerceroAnchoDato4 = objeto.IntTerceroAnchoDato4;
-                objeto_retorno.IntTerceroAnchoDato5 = objeto.IntTerceroAnchoDato5;
-                objeto_retorno.IntTerceroAnchoDato6 = objeto.IntTerceroAnchoDato6;
-                objeto_retorno.IntTerceroAnchoDato7 = objeto.IntTerceroAnchoDato7;
-                objeto_retorno.IntTerceroAnchoDatoN1 = objeto.IntTerceroAnchoDatoN1;
-                objeto_retorno.IntTerceroAnchoDatoN2 = objeto.IntTerceroAnchoDatoN2;
-                objeto_retorno.StrNombreContactoTecnico1 = objeto.StrNombreContactoTecnico1;
-                objeto_retorno.StrNombreContactoTecnico2 = objeto.StrNombreContactoTecnico2;
-                objeto_retorno.StrNombreContactoTecnico3 = objeto.StrNombreContactoTecnico3;
-                objeto_retorno.StrNombreContactoTecnico4 = objeto.StrNombreContactoTecnico4;
-                objeto_retorno.StrNombreContactoTecnico5 = objeto.StrNombreContactoTecnico5;
-                objeto_retorno.StrTerceroParametro1 = objeto.StrTerceroParametro1;
-                objeto_retorno.StrTerceroParametro2 = objeto.StrTerceroParametro2;
-                objeto_retorno.StrTerceroParametro3 = objeto.StrTerceroParametro3;
-                objeto_retorno.StrTerceroParametro4 = objeto.StrTerceroParametro4;
-                objeto_retorno.StrTerceroParametro5 = objeto.StrTerceroParametro5;
-                objeto_retorno.BitTerceroConsultaDato1 = objeto.BitTerceroConsultaDato1;
-                objeto_retorno.IntMaestrosMemoria = objeto.IntMaestrosMemoria;
-
-                //Columna Productos
-                objeto_retorno.StrParam1Producto = objeto.StrParam1Producto;
-                objeto_retorno.StrParam2Producto = objeto.StrParam2Producto;
-                objeto_retorno.StrParam3Producto = objeto.StrParam3Producto;
-                objeto_retorno.StrParam4Producto = objeto.StrParam4Producto;
-                objeto_retorno.StrParam5Producto = objeto.StrParam5Producto;
-                objeto_retorno.StrParam6Producto = objeto.StrParam6Producto;
-                objeto_retorno.StrParam7Producto = objeto.StrParam7Producto;
-                objeto_retorno.StrParam8Producto = objeto.StrParam8Producto;
-                objeto_retorno.StrParam9Producto = objeto.StrParam9Producto;
-                objeto_retorno.IntParam1ProductoAncho = objeto.IntParam1ProductoAncho;
-                objeto_retorno.IntParam2ProductoAncho = objeto.IntParam2ProductoAncho;
-                objeto_retorno.IntParam3ProductoAncho = objeto.IntParam3ProductoAncho;
-                objeto_retorno.IntParam4ProductoAncho = objeto.IntParam4ProductoAncho;
-                objeto_retorno.IntParam5ProductoAncho = objeto.IntParam5ProductoAncho;
-                objeto_retorno.IntParam6ProductoAncho = objeto.IntParam6ProductoAncho;
-                objeto_retorno.IntParam7ProductoAncho = objeto.IntParam7ProductoAncho;
-                objeto_retorno.IntParam8ProductoAncho = objeto.IntParam8ProductoAncho;
-                objeto_retorno.IntParam9ProductoAncho = objeto.IntParam9ProductoAncho;
-                objeto_retorno.StrProductoParametro1 = objeto.StrProductoParametro1;
-                objeto_retorno.StrProductoParametro2 = objeto.StrProductoParametro2;
-                objeto_retorno.StrProductoParametro3 = objeto.StrProductoParametro3;
-                objeto_retorno.StrProductoParametro4 = objeto.StrProductoParametro4;
-                objeto_retorno.StrProductoParametro5 = objeto.StrProductoParametro5;
-                objeto_retorno.StrProductoParametro6 = objeto.StrProductoParametro6;
-                objeto_retorno.BitProductoConsultaCodAlt = objeto.BitProductoConsultaCodAlt;
-                objeto_retorno.IntLabel1Doc = objeto.IntLabel1Doc;
-                objeto_retorno.IntLabel2Doc = objeto.IntLabel2Doc;
-                objeto_retorno.IntLabel3Doc = objeto.IntLabel3Doc;
-                objeto_retorno.StrDocParametro1 = objeto.StrDocParametro1;
-                objeto_retorno.IntF4ListasDePrecio = objeto.IntF4ListasDePrecio;
-                objeto_retorno.StrF4Dato1 = objeto.StrF4Dato1;
-                objeto_retorno.StrF4Dato2 = objeto.StrF4Dato2;
-                objeto_retorno.IntF4TodasListas = objeto.IntF4TodasListas;
-                objeto_retorno.StrF8Dato1 = objeto.StrF8Dato1;
-                objeto_retorno.StrF8Dato2 = objeto.StrF8Dato2;
-                objeto_retorno.IntF8SoloBodega = objeto.IntF8SoloBodega;
-                objeto_retorno.IntF6TodasListas = objeto.IntF6TodasListas;
-                objeto_retorno.IntF6ProdutosSinSaldo = objeto.IntF6ProdutosSinSaldo;
-
-                //Campos pestaña Defecto
-                objeto_retorno.TblTiposDef = objeto.TblTiposDef;
-                objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
-                objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
-                objeto_retorno.TblSectoresDef = objeto.TblSectoresDef;
-                objeto_retorno.TblBarriosDef = objeto.TblBarriosDef;
-                objeto_retorno.TblEntidadesDef = objeto.TblEntidadesDef;
-                objeto_retorno.TblSucursalesDef = objeto.TblSucursalesDef;
-                objeto_retorno.StrTerTipoIdDef = objeto.StrTerTipoIdDef;
-                objeto_retorno.StrTerTelefonoDef = objeto.StrTerTelefonoDef;
-                objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
-                objeto_retorno.TblSubCCostoDef = objeto.TblSubCCostoDef;
-                objeto_retorno.TblLineasDef = objeto.TblLineasDef;
-                objeto_retorno.TblGruposDef = objeto.TblGruposDef;
-                objeto_retorno.TblUnidadesDef = objeto.TblUnidadesDef;
-                objeto_retorno.TblIvasDef = objeto.TblIvasDef;
-                objeto_retorno.StrTerDireccionDef = objeto.StrTerDireccionDef;
-                objeto_retorno.StrTerCodPostalDef = objeto.StrTerCodPostalDef;
-                objeto_retorno.StrTerMailDef = objeto.StrTerMailDef;
-                objeto_retorno.IntTerDireccionDef = objeto.IntTerDireccionDef;
-                objeto_retorno.IntTerTelefonoDef = objeto.IntTerTelefonoDef;
-                objeto_retorno.IntTerCodPostalDef = objeto.IntTerCodPostalDef;
-                objeto_retorno.IntTerMailDef = objeto.IntTerMailDef;
-
-                //if (this.autenticacion.App_Codigo == 23)
-                //{
-                //Campos pestaña Admin/General
-                objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;
-                objeto_retorno.StrFormatoValorD = objeto.StrFormatoValorD;
-                objeto_retorno.StrFormatoPrecio = objeto.StrFormatoPrecio;
-                objeto_retorno.StrFormatoCantidad = objeto.StrFormatoCantidad;
-                objeto_retorno.StrFormatoPorcentaje = objeto.StrFormatoPorcentaje;
-                objeto_retorno.IntDecimalesAdm = objeto.IntDecimalesAdm;
-                objeto_retorno.IntDecimalesAdmD = objeto.IntDecimalesAdmD;
-                objeto_retorno.IntDecimalesPrecio = objeto.IntDecimalesPrecio;
-                objeto_retorno.IntDecimalesCan = objeto.IntDecimalesCan;
-                objeto_retorno.IntDecimalesPorcentaje = objeto.IntDecimalesPorcentaje;
-
-                ////Campos pestaña Defecto
-                //objeto_retorno.TblTiposDef = objeto.TblTiposDef;
-                //objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
-                //objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
-                //objeto_retorno.TblSectoresDef = objeto.TblSectoresDef;
-                //objeto_retorno.TblBarriosDef = objeto.TblBarriosDef;
-                //objeto_retorno.TblEntidadesDef = objeto.TblEntidadesDef;
-                //objeto_retorno.TblSucursalesDef = objeto.TblSucursalesDef;
-                //objeto_retorno.StrTerTipoIdDef = objeto.StrTerTipoIdDef;
-                //objeto_retorno.StrTerTelefonoDef = objeto.StrTerTelefonoDef;
-                //objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
-                //objeto_retorno.TblSubCCostoDef = objeto.TblSubCCostoDef;
-                //objeto_retorno.TblLineasDef = objeto.TblLineasDef;
-                //objeto_retorno.TblGruposDef = objeto.TblGruposDef;
-                //objeto_retorno.TblUnidadesDef = objeto.TblUnidadesDef;
-                //objeto_retorno.TblIvasDef = objeto.TblIvasDef;
-                //objeto_retorno.StrTerDireccionDef = objeto.StrTerDireccionDef;
-                //objeto_retorno.StrTerCodPostalDef = objeto.StrTerCodPostalDef;
-                //objeto_retorno.StrTerMailDef = objeto.StrTerMailDef;
-                //objeto_retorno.IntTerDireccionDef = objeto.IntTerDireccionDef;
-                //objeto_retorno.IntTerTelefonoDef = objeto.IntTerTelefonoDef;
-                //objeto_retorno.IntTerCodPostalDef = objeto.IntTerCodPostalDef;
-                //objeto_retorno.IntTerMailDef = objeto.IntTerMailDef;
-
-                #region Happgi Plus
-
-                if (autenticacion.App_Edicion_Codigo >= 1)
+                if (autenticacion.App_Edicion_Codigo > 1)
                 {
+                    //Campos pestaña Parametros
+                    //Columna Terceros
+                    objeto_retorno.StrTerceroDato0 = objeto.StrTerceroDato0;
+                    objeto_retorno.StrTerceroDato1 = objeto.StrTerceroDato1;
+                    objeto_retorno.StrTerceroDato2 = objeto.StrTerceroDato2;
+                    objeto_retorno.StrTerceroDato3 = objeto.StrTerceroDato3;
+                    objeto_retorno.StrTerceroDato4 = objeto.StrTerceroDato4;
+                    objeto_retorno.StrTerceroDato5 = objeto.StrTerceroDato5;
+                    objeto_retorno.StrTerceroDato6 = objeto.StrTerceroDato6;
+                    objeto_retorno.StrTerceroDato7 = objeto.StrTerceroDato7;
+                    objeto_retorno.StrTerceroDato7 = objeto.StrTerceroDato7;
+                    objeto_retorno.StrTerceroDatoN1 = objeto.StrTerceroDatoN1;
+                    objeto_retorno.StrTerceroDatoN2 = objeto.StrTerceroDatoN2;
+                    objeto_retorno.IntTerceroAnchoDato0 = objeto.IntTerceroAnchoDato0;
+                    objeto_retorno.IntTerceroAnchoDato1 = objeto.IntTerceroAnchoDato1;
+                    objeto_retorno.IntTerceroAnchoDato2 = objeto.IntTerceroAnchoDato2;
+                    objeto_retorno.IntTerceroAnchoDato3 = objeto.IntTerceroAnchoDato3;
+                    objeto_retorno.IntTerceroAnchoDato4 = objeto.IntTerceroAnchoDato4;
+                    objeto_retorno.IntTerceroAnchoDato5 = objeto.IntTerceroAnchoDato5;
+                    objeto_retorno.IntTerceroAnchoDato6 = objeto.IntTerceroAnchoDato6;
+                    objeto_retorno.IntTerceroAnchoDato7 = objeto.IntTerceroAnchoDato7;
+                    objeto_retorno.IntTerceroAnchoDatoN1 = objeto.IntTerceroAnchoDatoN1;
+                    objeto_retorno.IntTerceroAnchoDatoN2 = objeto.IntTerceroAnchoDatoN2;
+                    objeto_retorno.StrNombreContactoTecnico1 = objeto.StrNombreContactoTecnico1;
+                    objeto_retorno.StrNombreContactoTecnico2 = objeto.StrNombreContactoTecnico2;
+                    objeto_retorno.StrNombreContactoTecnico3 = objeto.StrNombreContactoTecnico3;
+                    objeto_retorno.StrNombreContactoTecnico4 = objeto.StrNombreContactoTecnico4;
+                    objeto_retorno.StrNombreContactoTecnico5 = objeto.StrNombreContactoTecnico5;
+                    objeto_retorno.StrTerceroParametro1 = objeto.StrTerceroParametro1;
+                    objeto_retorno.StrTerceroParametro2 = objeto.StrTerceroParametro2;
+                    objeto_retorno.StrTerceroParametro3 = objeto.StrTerceroParametro3;
+                    objeto_retorno.StrTerceroParametro4 = objeto.StrTerceroParametro4;
+                    objeto_retorno.StrTerceroParametro5 = objeto.StrTerceroParametro5;
+                    objeto_retorno.BitTerceroConsultaDato1 = objeto.BitTerceroConsultaDato1;
+                    objeto_retorno.IntMaestrosMemoria = objeto.IntMaestrosMemoria;
+
+                    //Columna Productos
+                    objeto_retorno.StrParam1Producto = objeto.StrParam1Producto;
+                    objeto_retorno.StrParam2Producto = objeto.StrParam2Producto;
+                    objeto_retorno.StrParam3Producto = objeto.StrParam3Producto;
+                    objeto_retorno.StrParam4Producto = objeto.StrParam4Producto;
+                    objeto_retorno.StrParam5Producto = objeto.StrParam5Producto;
+                    objeto_retorno.StrParam6Producto = objeto.StrParam6Producto;
+                    objeto_retorno.StrParam7Producto = objeto.StrParam7Producto;
+                    objeto_retorno.StrParam8Producto = objeto.StrParam8Producto;
+                    objeto_retorno.StrParam9Producto = objeto.StrParam9Producto;
+                    objeto_retorno.IntParam1ProductoAncho = objeto.IntParam1ProductoAncho;
+                    objeto_retorno.IntParam2ProductoAncho = objeto.IntParam2ProductoAncho;
+                    objeto_retorno.IntParam3ProductoAncho = objeto.IntParam3ProductoAncho;
+                    objeto_retorno.IntParam4ProductoAncho = objeto.IntParam4ProductoAncho;
+                    objeto_retorno.IntParam5ProductoAncho = objeto.IntParam5ProductoAncho;
+                    objeto_retorno.IntParam6ProductoAncho = objeto.IntParam6ProductoAncho;
+                    objeto_retorno.IntParam7ProductoAncho = objeto.IntParam7ProductoAncho;
+                    objeto_retorno.IntParam8ProductoAncho = objeto.IntParam8ProductoAncho;
+                    objeto_retorno.IntParam9ProductoAncho = objeto.IntParam9ProductoAncho;
+                    objeto_retorno.StrProductoParametro1 = objeto.StrProductoParametro1;
+                    objeto_retorno.StrProductoParametro2 = objeto.StrProductoParametro2;
+                    objeto_retorno.StrProductoParametro3 = objeto.StrProductoParametro3;
+                    objeto_retorno.StrProductoParametro4 = objeto.StrProductoParametro4;
+                    objeto_retorno.StrProductoParametro5 = objeto.StrProductoParametro5;
+                    objeto_retorno.StrProductoParametro6 = objeto.StrProductoParametro6;
+                    objeto_retorno.BitProductoConsultaCodAlt = objeto.BitProductoConsultaCodAlt;
+                    objeto_retorno.IntLabel1Doc = objeto.IntLabel1Doc;
+                    objeto_retorno.IntLabel2Doc = objeto.IntLabel2Doc;
+                    objeto_retorno.IntLabel3Doc = objeto.IntLabel3Doc;
+                    objeto_retorno.StrDocParametro1 = objeto.StrDocParametro1;
+                    objeto_retorno.IntF4ListasDePrecio = objeto.IntF4ListasDePrecio;
+                    objeto_retorno.StrF4Dato1 = objeto.StrF4Dato1;
+                    objeto_retorno.StrF4Dato2 = objeto.StrF4Dato2;
+                    objeto_retorno.IntF4TodasListas = objeto.IntF4TodasListas;
+                    objeto_retorno.StrF8Dato1 = objeto.StrF8Dato1;
+                    objeto_retorno.StrF8Dato2 = objeto.StrF8Dato2;
+                    objeto_retorno.IntF8SoloBodega = objeto.IntF8SoloBodega;
+                    objeto_retorno.IntF6TodasListas = objeto.IntF6TodasListas;
+                    objeto_retorno.IntF6ProdutosSinSaldo = objeto.IntF6ProdutosSinSaldo;
+
+                    //Campos pestaña Admin/General
+                    objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;
+                    objeto_retorno.StrFormatoValorD = objeto.StrFormatoValorD;
+                    objeto_retorno.StrFormatoPrecio = objeto.StrFormatoPrecio;
+                    objeto_retorno.StrFormatoCantidad = objeto.StrFormatoCantidad;
+                    objeto_retorno.StrFormatoPorcentaje = objeto.StrFormatoPorcentaje;
+                    objeto_retorno.IntDecimalesAdm = objeto.IntDecimalesAdm;
+                    objeto_retorno.IntDecimalesAdmD = objeto.IntDecimalesAdmD;
+                    objeto_retorno.IntDecimalesPrecio = objeto.IntDecimalesPrecio;
+                    objeto_retorno.IntDecimalesCan = objeto.IntDecimalesCan;
+                    objeto_retorno.IntDecimalesPorcentaje = objeto.IntDecimalesPorcentaje;
+
                     objeto_retorno.KardexDef = objeto.KardexDef;
                     objeto_retorno.IntProcesaPEntradas = objeto.IntProcesaPEntradas;
                     objeto_retorno.IntSaldoCero = objeto.IntSaldoCero;
@@ -725,13 +673,7 @@ namespace HGICtrlGeneral
                     objeto_retorno.IntActualizaPrecio1 = objeto.IntActualizaPrecio1;
                     objeto_retorno.IntActualizaPrecioAuto = objeto.IntActualizaPrecioAuto;
                     objeto_retorno.IntReordenar = objeto.IntReordenar;
-                    objeto_retorno.IntMostrarBanco = objeto.IntMostrarBanco;
-                }
-                #endregion
 
-                //Nuevo campos edicion > 1
-                if (autenticacion.App_Edicion_Codigo > 1)
-                {                
                     objeto_retorno.IntInventarioLote = objeto.IntInventarioLote;
                     objeto_retorno.IntInvTalla = objeto.IntInvTalla;
                     objeto_retorno.IntInvColor = objeto.IntInvColor;
@@ -739,153 +681,199 @@ namespace HGICtrlGeneral
                     objeto_retorno.StrInvDesTalla = objeto.StrInvDesTalla;
                     objeto_retorno.StrInvDesColor = objeto.StrInvDesColor;
                     objeto_retorno.IntDescLista = objeto.IntDescLista;
-                }
 
+                    //Campos pestaña Contable
+                    objeto_retorno.IntInterfazLinea = objeto.IntInterfazLinea;
+                    objeto_retorno.IntConCuadra = objeto.IntConCuadra;
+                    objeto_retorno.IntDescuadreInterfaz = objeto.IntDescuadreInterfaz;
+                    objeto_retorno.IntDecimalesCon = objeto.IntDecimalesCon;
+                    objeto_retorno.StrFormatoValorContable = objeto.StrFormatoValorContable;
+                    objeto_retorno.IntFormatoDocumentoCon = objeto.IntFormatoDocumentoCon;
 
-                //}
-                //else if (this.autenticacion.App_Codigo == 24)
-                //{
-                //Campos pestaña Contable
-                objeto_retorno.IntInterfazLinea = objeto.IntInterfazLinea;
-                objeto_retorno.IntConCuadra = objeto.IntConCuadra;
-                objeto_retorno.IntDescuadreInterfaz = objeto.IntDescuadreInterfaz;
-                objeto_retorno.IntDecimalesCon = objeto.IntDecimalesCon;
-                objeto_retorno.StrFormatoValorContable = objeto.StrFormatoValorContable;
-                objeto_retorno.IntFormatoDocumentoCon = objeto.IntFormatoDocumentoCon;
+                    //Campos Pestaña Nómina/General
+                    objeto_retorno.IntInTerValo = objeto.IntInTerValo;
+                    objeto_retorno.IntPeriodosNom = objeto.IntPeriodosNom;
+                    objeto_retorno.StrFormatoCantidadN = objeto.StrFormatoCantidadN;
+                    objeto_retorno.StrFormatoValorN = objeto.StrFormatoValorN;
+                    objeto_retorno.IntDecimalesNom = objeto.IntDecimalesNom;
+                    objeto_retorno.IntFormatoDocumentoNom = objeto.IntFormatoDocumentoNom;
 
-                ////Campos pestaña Defecto
-                //objeto_retorno.TblTiposDef = objeto.TblTiposDef;
-                //objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
-                //objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
-                //objeto_retorno.TblSectoresDef = objeto.TblSectoresDef;
-                //objeto_retorno.TblBarriosDef = objeto.TblBarriosDef;
-                //objeto_retorno.TblEntidadesDef = objeto.TblEntidadesDef;
-                //objeto_retorno.TblSucursalesDef = objeto.TblSucursalesDef;
-                //objeto_retorno.StrTerTipoIdDef = objeto.StrTerTipoIdDef;
-                //objeto_retorno.StrTerTelefonoDef = objeto.StrTerTelefonoDef;
-                //objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
-                //objeto_retorno.TblSubCCostoDef = objeto.TblSubCCostoDef;
-                //objeto_retorno.TblLineasDef = objeto.TblLineasDef;
-                //objeto_retorno.TblGruposDef = objeto.TblGruposDef;
-                //objeto_retorno.TblUnidadesDef = objeto.TblUnidadesDef;
-                //objeto_retorno.TblIvasDef = objeto.TblIvasDef;
-                //objeto_retorno.StrTerDireccionDef = objeto.StrTerDireccionDef;
-                //objeto_retorno.StrTerCodPostalDef = objeto.StrTerCodPostalDef;
-                //objeto_retorno.StrTerMailDef = objeto.StrTerMailDef;
-                //objeto_retorno.IntTerDireccionDef = objeto.IntTerDireccionDef;
-                //objeto_retorno.IntTerTelefonoDef = objeto.IntTerTelefonoDef;
-                //objeto_retorno.IntTerCodPostalDef = objeto.IntTerCodPostalDef;
-                //objeto_retorno.IntTerMailDef = objeto.IntTerMailDef;
-                //}
-                //else if (this.autenticacion.App_Codigo == 25)
-                //{
-                //Campos Pestaña Nómina/General
-                objeto_retorno.IntInTerValo = objeto.IntInTerValo;
-                objeto_retorno.IntPeriodosNom = objeto.IntPeriodosNom;
-                objeto_retorno.StrFormatoCantidadN = objeto.StrFormatoCantidadN;
-                objeto_retorno.StrFormatoValorN = objeto.StrFormatoValorN;
-                objeto_retorno.IntDecimalesNom = objeto.IntDecimalesNom;
-                objeto_retorno.IntFormatoDocumentoNom = objeto.IntFormatoDocumentoNom;
+                    //Campos Pestaña Nómina/Conceptos
+                    objeto_retorno.StrConceptoBasico = objeto.StrConceptoBasico;
+                    objeto_retorno.StrConceptoBasicoTurno = objeto.StrConceptoBasicoTurno;
+                    objeto_retorno.StrCHorasOd = objeto.StrCHorasOd;
+                    objeto_retorno.StrCHorasON = objeto.StrCHorasON;
+                    objeto_retorno.StrCHorasFD = objeto.StrCHorasFD;
+                    objeto_retorno.StrCHorasFN = objeto.StrCHorasFN;
+                    objeto_retorno.StrCHorasED = objeto.StrCHorasED;
+                    objeto_retorno.StrCHorasEN = objeto.StrCHorasEN;
+                    objeto_retorno.StrCHorasEFD = objeto.StrCHorasEFD;
+                    objeto_retorno.StrCHorasEFN = objeto.StrCHorasEFN;
+                    objeto_retorno.StrConceptoCesantias = objeto.StrConceptoCesantias;
+                    objeto_retorno.StrConceptoIntCesantias = objeto.StrConceptoIntCesantias;
+                    objeto_retorno.StrConceptoPrima = objeto.StrConceptoPrima;
+                    objeto_retorno.StrConceptoVacaciones = objeto.StrConceptoVacaciones;
+                    objeto_retorno.StrConceptoVacacionesCom = objeto.StrConceptoVacacionesCom;
+                    objeto_retorno.StrConceptoApoyoSostenimiento = objeto.StrConceptoApoyoSostenimiento;
 
-                //Campos Pestaña Nómina/Conceptos
-                objeto_retorno.StrConceptoBasico = objeto.StrConceptoBasico;
-                objeto_retorno.StrConceptoBasicoTurno = objeto.StrConceptoBasicoTurno;
-                objeto_retorno.StrCHorasOd = objeto.StrCHorasOd;
-                objeto_retorno.StrCHorasON = objeto.StrCHorasON;
-                objeto_retorno.StrCHorasFD = objeto.StrCHorasFD;
-                objeto_retorno.StrCHorasFN = objeto.StrCHorasFN;
-                objeto_retorno.StrCHorasED = objeto.StrCHorasED;
-                objeto_retorno.StrCHorasEN = objeto.StrCHorasEN;
-                objeto_retorno.StrCHorasEFD = objeto.StrCHorasEFD;
-                objeto_retorno.StrCHorasEFN = objeto.StrCHorasEFN;
-                objeto_retorno.StrConceptoCesantias = objeto.StrConceptoCesantias;
-                objeto_retorno.StrConceptoIntCesantias = objeto.StrConceptoIntCesantias;
-                objeto_retorno.StrConceptoPrima = objeto.StrConceptoPrima;
-                objeto_retorno.StrConceptoVacaciones = objeto.StrConceptoVacaciones;
-                objeto_retorno.StrConceptoVacacionesCom = objeto.StrConceptoVacacionesCom;
-                objeto_retorno.StrConceptoApoyoSostenimiento = objeto.StrConceptoApoyoSostenimiento;
-                //}
-
-                //else if (this.autenticacion.App_Codigo == 26)
-                //{
-                ////Campos pestaña Admin/General
-                //objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;
-                //objeto_retorno.StrFormatoValorD = objeto.StrFormatoValorD;
-                //objeto_retorno.StrFormatoPrecio = objeto.StrFormatoPrecio;
-                //objeto_retorno.StrFormatoCantidad = objeto.StrFormatoCantidad;
-                //objeto_retorno.StrFormatoPorcentaje = objeto.StrFormatoPorcentaje;
-                //objeto_retorno.IntDecimalesAdm = objeto.IntDecimalesAdm;
-                //objeto_retorno.IntDecimalesAdmD = objeto.IntDecimalesAdmD;
-                //objeto_retorno.IntDecimalesPrecio = objeto.IntDecimalesPrecio;
-                //objeto_retorno.IntDecimalesCan = objeto.IntDecimalesCan;
-                //objeto_retorno.IntDecimalesPorcentaje = objeto.IntDecimalesPorcentaje;
-
-                ////Campos pestaña Defecto
-                //objeto_retorno.TblTiposDef = objeto.TblTiposDef;
-                //objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
-                //objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
-                //objeto_retorno.TblSectoresDef = objeto.TblSectoresDef;
-                //objeto_retorno.TblBarriosDef = objeto.TblBarriosDef;
-                //objeto_retorno.TblEntidadesDef = objeto.TblEntidadesDef;
-                //objeto_retorno.TblSucursalesDef = objeto.TblSucursalesDef;
-                //objeto_retorno.StrTerTipoIdDef = objeto.StrTerTipoIdDef;
-                //objeto_retorno.StrTerTelefonoDef = objeto.StrTerTelefonoDef;
-                //objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
-                //objeto_retorno.TblSubCCostoDef = objeto.TblSubCCostoDef;
-                //objeto_retorno.TblLineasDef = objeto.TblLineasDef;
-                //objeto_retorno.TblGruposDef = objeto.TblGruposDef;
-                //objeto_retorno.TblUnidadesDef = objeto.TblUnidadesDef;
-                //objeto_retorno.TblIvasDef = objeto.TblIvasDef;
-                //objeto_retorno.StrTerDireccionDef = objeto.StrTerDireccionDef;
-                //objeto_retorno.StrTerCodPostalDef = objeto.StrTerCodPostalDef;
-                //objeto_retorno.StrTerMailDef = objeto.StrTerMailDef;
-                //objeto_retorno.IntTerDireccionDef = objeto.IntTerDireccionDef;
-                //objeto_retorno.IntTerTelefonoDef = objeto.IntTerTelefonoDef;
-                //objeto_retorno.IntTerCodPostalDef = objeto.IntTerCodPostalDef;
-                //objeto_retorno.IntTerMailDef = objeto.IntTerMailDef;
-
-                #region Happgi Plus
-
-                if (autenticacion.App_Edicion_Codigo >= 1)
-                {
-
-                    objeto_retorno.KardexDef = objeto.KardexDef;
-                    objeto_retorno.IntProcesaPEntradas = objeto.IntProcesaPEntradas;
-                    objeto_retorno.IntSaldoCero = objeto.IntSaldoCero;
-                    objeto_retorno.IntValidaCosteoSalidas = objeto.IntValidaCosteoSalidas;
-                    objeto_retorno.IntValuacionInventario = objeto.IntValuacionInventario;
-                    objeto_retorno.IntKardexAut = objeto.IntKardexAut;
-                    objeto_retorno.IntIncluyeDescuentoEnCosto = objeto.IntIncluyeDescuentoEnCosto;
-                    objeto_retorno.IntFormaCosteo = objeto.IntFormaCosteo;
-                    objeto_retorno.IntPorUtilidadSobreVenta = objeto.IntPorUtilidadSobreVenta;
-                    objeto_retorno.IntActualizaPrecio1 = objeto.IntActualizaPrecio1;
-                    objeto_retorno.IntActualizaPrecioAuto = objeto.IntActualizaPrecioAuto;
-                    objeto_retorno.IntReordenar = objeto.IntReordenar;
+                    //Campos Pestaña Pos
                     objeto_retorno.IntMostrarBanco = objeto.IntMostrarBanco;
-                    //Nuevo campos edicion > 1
-                    objeto_retorno.IntInventarioLote = objeto.IntInventarioLote;
-                    objeto_retorno.IntInvTalla = objeto.IntInvTalla;
-                    objeto_retorno.IntInvColor = objeto.IntInvColor;
-                    objeto_retorno.StrNombreLote = objeto.StrNombreLote;
-                    objeto_retorno.StrInvDesTalla = objeto.StrInvDesTalla;
-                    objeto_retorno.StrInvDesColor = objeto.StrInvDesColor;
+                    objeto_retorno.IntModificaFPago = objeto.IntModificaFPago;
+                    objeto_retorno.IntCreaMaestroPV = objeto.IntCreaMaestroPV;
+                    objeto_retorno.IntTempxUsuario = objeto.IntTempxUsuario;
+                    objeto_retorno.BitAutoGuardarPos = objeto.BitAutoGuardarPos;
+                    objeto_retorno.StrPOSParametro1 = objeto.StrPOSParametro1;
+                    objeto_retorno.StrPOSParametro2 = objeto.StrPOSParametro2;
 
+                    //Campos pestaña Defecto
+                    objeto_retorno.TblTiposDef = objeto.TblTiposDef;
+                    objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
+                    objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
+                    objeto_retorno.TblSectoresDef = objeto.TblSectoresDef;
+                    objeto_retorno.TblBarriosDef = objeto.TblBarriosDef;
+                    objeto_retorno.TblEntidadesDef = objeto.TblEntidadesDef;
+                    objeto_retorno.TblSucursalesDef = objeto.TblSucursalesDef;
+                    objeto_retorno.StrTerTipoIdDef = objeto.StrTerTipoIdDef;
+                    objeto_retorno.StrTerTelefonoDef = objeto.StrTerTelefonoDef;
+                    objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
+                    objeto_retorno.TblSubCCostoDef = objeto.TblSubCCostoDef;
+                    objeto_retorno.TblLineasDef = objeto.TblLineasDef;
+                    objeto_retorno.TblGruposDef = objeto.TblGruposDef;
+                    objeto_retorno.TblUnidadesDef = objeto.TblUnidadesDef;
+                    objeto_retorno.TblIvasDef = objeto.TblIvasDef;
+                    objeto_retorno.StrTerDireccionDef = objeto.StrTerDireccionDef;
+                    objeto_retorno.StrTerCodPostalDef = objeto.StrTerCodPostalDef;
+                    objeto_retorno.StrTerMailDef = objeto.StrTerMailDef;
+                    objeto_retorno.IntTerDireccionDef = objeto.IntTerDireccionDef;
+                    objeto_retorno.IntTerTelefonoDef = objeto.IntTerTelefonoDef;
+                    objeto_retorno.IntTerCodPostalDef = objeto.IntTerCodPostalDef;
+                    objeto_retorno.IntTerMailDef = objeto.IntTerMailDef;
                 }
+                else
+                {
+                    if (this.autenticacion.App_Codigo == 23)
+                    {
+                        //Campos pestaña Admin/General
+                        objeto_retorno.StrFormatoValor = objeto.StrFormatoValor;
+                        objeto_retorno.StrFormatoValorD = objeto.StrFormatoValorD;
+                        objeto_retorno.StrFormatoPrecio = objeto.StrFormatoPrecio;
+                        objeto_retorno.StrFormatoCantidad = objeto.StrFormatoCantidad;
+                        objeto_retorno.StrFormatoPorcentaje = objeto.StrFormatoPorcentaje;
+                        objeto_retorno.IntDecimalesAdm = objeto.IntDecimalesAdm;
+                        objeto_retorno.IntDecimalesAdmD = objeto.IntDecimalesAdmD;
+                        objeto_retorno.IntDecimalesPrecio = objeto.IntDecimalesPrecio;
+                        objeto_retorno.IntDecimalesCan = objeto.IntDecimalesCan;
+                        objeto_retorno.IntDecimalesPorcentaje = objeto.IntDecimalesPorcentaje;
 
-                #endregion
+                        ////Campos pestaña Defecto
+                        objeto_retorno.TblTiposDef = objeto.TblTiposDef;
+                        objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
+                        objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
+                        objeto_retorno.TblSectoresDef = objeto.TblSectoresDef;
+                        objeto_retorno.TblBarriosDef = objeto.TblBarriosDef;
+                        objeto_retorno.TblEntidadesDef = objeto.TblEntidadesDef;
+                        objeto_retorno.TblSucursalesDef = objeto.TblSucursalesDef;
+                        objeto_retorno.StrTerTipoIdDef = objeto.StrTerTipoIdDef;
+                        objeto_retorno.StrTerTelefonoDef = objeto.StrTerTelefonoDef;
+                        objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
+                        objeto_retorno.TblSubCCostoDef = objeto.TblSubCCostoDef;
+                        objeto_retorno.TblLineasDef = objeto.TblLineasDef;
+                        objeto_retorno.TblGruposDef = objeto.TblGruposDef;
+                        objeto_retorno.TblUnidadesDef = objeto.TblUnidadesDef;
+                        objeto_retorno.TblIvasDef = objeto.TblIvasDef;
+                        objeto_retorno.StrTerDireccionDef = objeto.StrTerDireccionDef;
+                        objeto_retorno.StrTerCodPostalDef = objeto.StrTerCodPostalDef;
+                        objeto_retorno.StrTerMailDef = objeto.StrTerMailDef;
+                        objeto_retorno.IntTerDireccionDef = objeto.IntTerDireccionDef;
+                        objeto_retorno.IntTerTelefonoDef = objeto.IntTerTelefonoDef;
+                        objeto_retorno.IntTerCodPostalDef = objeto.IntTerCodPostalDef;
+                        objeto_retorno.IntTerMailDef = objeto.IntTerMailDef;
 
-                //Campos Pestaña Pos
-                objeto_retorno.IntMostrarBanco = objeto.IntMostrarBanco;
-                objeto_retorno.IntModificaFPago = objeto.IntModificaFPago;
-                objeto_retorno.IntCreaMaestroPV = objeto.IntCreaMaestroPV;
-                objeto_retorno.IntTempxUsuario = objeto.IntTempxUsuario;
-                objeto_retorno.BitAutoGuardarPos = objeto.BitAutoGuardarPos;
-                objeto_retorno.StrPOSParametro1 = objeto.StrPOSParametro1;
-                objeto_retorno.StrPOSParametro2 = objeto.StrPOSParametro2;
+                        #region Happgi Plus
 
+                        if (autenticacion.App_Edicion_Codigo >= 1)
+                        {
+                            objeto_retorno.KardexDef = objeto.KardexDef;
+                            objeto_retorno.IntProcesaPEntradas = objeto.IntProcesaPEntradas;
+                            objeto_retorno.IntSaldoCero = objeto.IntSaldoCero;
+                            objeto_retorno.IntValidaCosteoSalidas = objeto.IntValidaCosteoSalidas;
+                            objeto_retorno.IntValuacionInventario = objeto.IntValuacionInventario;
+                            objeto_retorno.IntKardexAut = objeto.IntKardexAut;
+                            objeto_retorno.IntIncluyeDescuentoEnCosto = objeto.IntIncluyeDescuentoEnCosto;
+                            objeto_retorno.IntFormaCosteo = objeto.IntFormaCosteo;
+                            objeto_retorno.IntPorUtilidadSobreVenta = objeto.IntPorUtilidadSobreVenta;
+                            objeto_retorno.IntActualizaPrecio1 = objeto.IntActualizaPrecio1;
+                            objeto_retorno.IntActualizaPrecioAuto = objeto.IntActualizaPrecioAuto;
+                            objeto_retorno.IntReordenar = objeto.IntReordenar;
+                            objeto_retorno.IntMostrarBanco = objeto.IntMostrarBanco;
+                        }
+                        #endregion
 
-                //}
+                    }
+                    else if (this.autenticacion.App_Codigo == 24)
+                    {
+                        //Campos pestaña Contable
+                        objeto_retorno.IntInterfazLinea = objeto.IntInterfazLinea;
+                        objeto_retorno.IntConCuadra = objeto.IntConCuadra;
+                        objeto_retorno.IntDescuadreInterfaz = objeto.IntDescuadreInterfaz;
+                        objeto_retorno.IntDecimalesCon = objeto.IntDecimalesCon;
+                        objeto_retorno.StrFormatoValorContable = objeto.StrFormatoValorContable;
+                        objeto_retorno.IntFormatoDocumentoCon = objeto.IntFormatoDocumentoCon;
 
+                        ////Campos pestaña Defecto
+                        objeto_retorno.TblTiposDef = objeto.TblTiposDef;
+                        objeto_retorno.TblVendedoresDef = objeto.TblVendedoresDef;
+                        objeto_retorno.TblCiudadesDef = objeto.TblCiudadesDef;
+                        objeto_retorno.TblSectoresDef = objeto.TblSectoresDef;
+                        objeto_retorno.TblBarriosDef = objeto.TblBarriosDef;
+                        objeto_retorno.TblEntidadesDef = objeto.TblEntidadesDef;
+                        objeto_retorno.TblSucursalesDef = objeto.TblSucursalesDef;
+                        objeto_retorno.StrTerTipoIdDef = objeto.StrTerTipoIdDef;
+                        objeto_retorno.StrTerTelefonoDef = objeto.StrTerTelefonoDef;
+                        objeto_retorno.TblCCostoDef = objeto.TblCCostoDef;
+                        objeto_retorno.TblSubCCostoDef = objeto.TblSubCCostoDef;
+                        objeto_retorno.TblLineasDef = objeto.TblLineasDef;
+                        objeto_retorno.TblGruposDef = objeto.TblGruposDef;
+                        objeto_retorno.TblUnidadesDef = objeto.TblUnidadesDef;
+                        objeto_retorno.TblIvasDef = objeto.TblIvasDef;
+                        objeto_retorno.StrTerDireccionDef = objeto.StrTerDireccionDef;
+                        objeto_retorno.StrTerCodPostalDef = objeto.StrTerCodPostalDef;
+                        objeto_retorno.StrTerMailDef = objeto.StrTerMailDef;
+                        objeto_retorno.IntTerDireccionDef = objeto.IntTerDireccionDef;
+                        objeto_retorno.IntTerTelefonoDef = objeto.IntTerTelefonoDef;
+                        objeto_retorno.IntTerCodPostalDef = objeto.IntTerCodPostalDef;
+                        objeto_retorno.IntTerMailDef = objeto.IntTerMailDef;
+                    }
+                    else if (this.autenticacion.App_Codigo == 25)
+                    {
+                        //Campos Pestaña Nómina/General
+                        objeto_retorno.IntInTerValo = objeto.IntInTerValo;
+                        objeto_retorno.IntPeriodosNom = objeto.IntPeriodosNom;
+                        objeto_retorno.StrFormatoCantidadN = objeto.StrFormatoCantidadN;
+                        objeto_retorno.StrFormatoValorN = objeto.StrFormatoValorN;
+                        objeto_retorno.IntDecimalesNom = objeto.IntDecimalesNom;
+                        objeto_retorno.IntFormatoDocumentoNom = objeto.IntFormatoDocumentoNom;
+
+                        //Campos Pestaña Nómina/Conceptos
+                        objeto_retorno.StrConceptoBasico = objeto.StrConceptoBasico;
+                        objeto_retorno.StrConceptoBasicoTurno = objeto.StrConceptoBasicoTurno;
+                        objeto_retorno.StrCHorasOd = objeto.StrCHorasOd;
+                        objeto_retorno.StrCHorasON = objeto.StrCHorasON;
+                        objeto_retorno.StrCHorasFD = objeto.StrCHorasFD;
+                        objeto_retorno.StrCHorasFN = objeto.StrCHorasFN;
+                        objeto_retorno.StrCHorasED = objeto.StrCHorasED;
+                        objeto_retorno.StrCHorasEN = objeto.StrCHorasEN;
+                        objeto_retorno.StrCHorasEFD = objeto.StrCHorasEFD;
+                        objeto_retorno.StrCHorasEFN = objeto.StrCHorasEFN;
+                        objeto_retorno.StrConceptoCesantias = objeto.StrConceptoCesantias;
+                        objeto_retorno.StrConceptoIntCesantias = objeto.StrConceptoIntCesantias;
+                        objeto_retorno.StrConceptoPrima = objeto.StrConceptoPrima;
+                        objeto_retorno.StrConceptoVacaciones = objeto.StrConceptoVacaciones;
+                        objeto_retorno.StrConceptoVacacionesCom = objeto.StrConceptoVacacionesCom;
+                        objeto_retorno.StrConceptoApoyoSostenimiento = objeto.StrConceptoApoyoSostenimiento;
+                    }
+                }
+             
                 objeto_retorno = this.Edit(objeto_retorno);
             }
             catch (Exception e)

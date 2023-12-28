@@ -24,10 +24,15 @@
         font-size: 1.15rem;
         font-weight: 500;
     }
+
+    .dx-datagrid-rowsview .dx-data-row .dx-cell-modified.dx-cell-modified::after, .dx-datagrid-rowsview .dx-data-row .dx-cell-modified.dx-datagrid-invalid::after {
+     border-color: white !important; 
+}
+
 </style>
 
 <div id="popup_abrircaja">
-    <div class="popup-content col-12">
+    <div class="popup-content">
         <br />
         <div class="row">
             <div class="col-12 container_left">
@@ -115,6 +120,9 @@
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="row">
+            <div class="col-12" id='gridDetalleApertura'></div>
         </div>
     </div>
 </div>

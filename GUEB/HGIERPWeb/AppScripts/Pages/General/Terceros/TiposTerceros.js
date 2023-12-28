@@ -7,6 +7,23 @@ AlmacenTiposTerceros = new DevExpress.data.ArrayStore({
 //Controlador de Consulta de Grid
 app.controller('ConsultaTiposTercerosController', function ConsultaTiposTercerosController($scope, $rootScope, $location, SrvTiposTerceros) {
 
+
+    var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+    if (lista_modulos != undefined || lista_modulos != null) {
+
+        for (var i = 0; i < lista_modulos.length; i++) {
+            if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
+                $rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
+                break;
+            }
+        }
+    }
+
+    var mostrar_columna_dias = false;
+    if ($rootScope.Edicion > 1) {
+        mostrar_columna_dias = true;
+    }
+
 	ObtenerTiposTerceros();
 
 	function ObtenerTiposTerceros() {
@@ -169,25 +186,23 @@ app.controller('ConsultaTiposTercerosController', function ConsultaTiposTerceros
                 	caption: "Código",
                 	dataField: "IntIdTipoTercero",
                 	dataType: "string",
-                	width: "20%"
                 },
                 {
                 	caption: "Descripción",
                 	dataField: "StrDescripcion",
                 	dataType: "string",
-                	width: "20%"
                 },
                 {
                 	caption: "Lista Precios",
                 	dataField: "IntPrecio",
                 	dataType: "int",
-                	width: "20%"
                 },
                 {
                     caption: "Dias",
                     dataField: "IntDiasBloqueoCartera",
                     dataType: "int",
-                    width: "20%"
+                    visible: mostrar_columna_dias,
+                    showInColumnChooser: mostrar_columna_dias
                 }
 				]
 			});
@@ -250,6 +265,9 @@ app.controller('ConsultaTiposTercerosController', function ConsultaTiposTerceros
 
 //Controlador de gestión del TiposTerceros
 app.controller('GestionTiposTercerosController', function GestionTiposTercerosController($scope, $rootScope, $location, SrvTiposTerceros, SrvComboTabla, SrvDatosFijos) {
+
+    $scope.Edicion;
+
 	var
         Datos_TipoTercero_IntIdTipoTercero = 0,
         Datos_TipoTercero_StrDescripcion = "",

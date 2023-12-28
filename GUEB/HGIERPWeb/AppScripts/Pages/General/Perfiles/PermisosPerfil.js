@@ -23,6 +23,18 @@ loadPanel;
 
 app.controller('PermisosPerfilConsultaController', function PermisosPerfilConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvPermisosPerfil) {
 
+
+    var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+    if (lista_modulos != undefined || lista_modulos != null) {
+
+        for (var i = 0; i < lista_modulos.length; i++) {
+            if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
+                $rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
+                break;
+            }
+        }
+    }
+
     var ValidarGestionPermisosPerfil = "ValidarGestionPermisosPerfil";
     $("#summary_permisos_Perfil").dxValidationSummary({
         validationGroup: ValidarGestionPermisosPerfil

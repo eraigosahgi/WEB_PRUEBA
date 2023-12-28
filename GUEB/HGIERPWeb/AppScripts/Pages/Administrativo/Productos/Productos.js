@@ -423,13 +423,13 @@ app.controller('GestionProductosController', function GestionProductosController
                     CargarMonedas(23101160);
                     CargarProveedor(23101161);
                     Actualiza_TabIndex_TarifaImpto1(23101162);
-                    Actualiza_TabIndex_TarifaImpto2(23101162);
-                    $("#txtMaestroProductos_EAN").dxTextBox({ tabIndex: 23101163 });
-                    CargarProductoPrincipal(23101166);
+                    Actualiza_TabIndex_TarifaImpto2(23101163);
+                    $("#txtMaestroProductos_EAN").dxTextBox({ tabIndex: 23101164 });
+                    //CargarProductoPrincipal(23101166);
                     $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ tabIndex: 23101167 });
                     $("#txtMaestroProductos_ImpConsumo").dxNumberBox({ tabIndex: 23101175 });
                     Actualiza_TabIndex_AIU(23101178);
-                    $("#txtMaestroProductos_Descuento1").dxNumberBox({ tabIndex: 23101179 });
+                    $("#txtMaestroProductos_Descuento1").dxNumberBox({ tabIndex: 23101179 }).dxValidator({ validationRules: [] });
                     $("#BtnGuardarProducto").dxButton({ tabIndex: 23101182 });
                 }, 500);
                 break;
@@ -509,10 +509,10 @@ app.controller('GestionProductosController', function GestionProductosController
         }
 
         //Producto Principal
-        function CargarProductoPrincipal(index) {
-            Campo_Requerido_Producto_Principal("ValidarGestionProductos");
-            Actualiza_TabIndex_Producto_Principal(index);
-        }
+        //function CargarProductoPrincipal(index) {
+        //    Campo_Requerido_Producto_Principal("ValidarGestionProductos");
+        //    Actualiza_TabIndex_Producto_Principal(index);
+        //}
 
         //***********************************************
 
@@ -836,26 +836,26 @@ app.controller('GestionProductosController', function GestionProductosController
         }]
     });
 
-    $("#txtMaestroProductos_Descuento1").dxNumberBox({
-        value: 0,
-        tabIndex: 100,
-        format: {
-            type: "fixedPoint",
-            precision: ptro_gen_valor_decimales
-        },
-        inputAttr: {
-            style: "text-align:right;",
-        },
-        onValueChanged: function (data) {
-            Datos_Producto_IntPorcentajeDscto1 = data.value;
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionProductos,
-        validationRules: [{
-            type: "required",
-            message: "Debe Indicar el valor del descuento o ingresar el valor cero(0)"
-        }]
-    });
+        $("#txtMaestroProductos_Descuento1").dxNumberBox({
+            value: 0,
+            tabIndex: 100,
+            format: {
+                type: "fixedPoint",
+                precision: ptro_gen_valor_decimales
+            },
+            inputAttr: {
+                style: "text-align:right;",
+            },
+            onValueChanged: function (data) {
+                Datos_Producto_IntPorcentajeDscto1 = data.value;
+            }
+        }).dxValidator({
+            validationGroup: ValidarGestionProductos,
+            validationRules: [{
+                type: "required",
+                message: "Debe Indicar el valor del descuento o ingresar el valor cero(0)"
+            }]
+        });
 
     //Edición plus
     $("#txtMaestroProductos_PrecioVenta2").dxNumberBox({
@@ -1119,9 +1119,9 @@ app.controller('GestionProductosController', function GestionProductosController
     });
 
     $("#txtMaestroProductos_ManejaLote").dxCheckBox({
-    	value: false,
-    	text: "Maneja lote",
-    	tabIndex: 23101185
+        value: false,
+        text: "Maneja lote",
+        tabIndex: 23101185
     });
 
     //$("#txtMaestroProductos_IvaMonofasico").dxCheckBox({
@@ -1178,7 +1178,7 @@ app.controller('GestionProductosController', function GestionProductosController
 
             ObjProducto = $rootScope.convertir_producto_a_Servicio();
 
-            SrvProductos.Guardar(ObjProducto).then(function (data) {                
+            SrvProductos.Guardar(ObjProducto).then(function (data) {
 
                 NuevoProducto = $rootScope.convertir_producto_a_formulario(data.Datos);
 
@@ -1197,7 +1197,7 @@ app.controller('GestionProductosController', function GestionProductosController
                 } else {
                     ProductosIrAConsulta();
                 }
-                
+
 
             }, function (response) {
                 $('#txtStrIdProducto').focus();
@@ -1579,7 +1579,7 @@ app.controller('GestionProductosController', function GestionProductosController
 			    IntActualizaPrecio: data.IntActualizaPrecio,
 			    IntListaChequeo: data.IntListaChequeo,
 			    IntDescuento: data.IntDescuento,
-                StrParam1 : data.StrParam1,
+			    StrParam1: data.StrParam1,
 			    StrPParametro1: data.StrPParametro1,
 			    StrPParametro2: data.StrPParametro2,
 			    StrPParametro3: data.StrPParametro3,
@@ -2329,9 +2329,9 @@ app.controller('GestionProductosController', function GestionProductosController
                 DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
             },
 
-            onEditorPreparing(e) {              
+            onEditorPreparing(e) {
                 if (e.parentType === 'dataRow' && e.dataField === "StrLote") {
-                    $('#gridProductosLotes').dxDataGrid('instance').columnOption('StrLote', 'validationRules', [{type: 'required',message: 'Este campo es requerido'}]);
+                    $('#gridProductosLotes').dxDataGrid('instance').columnOption('StrLote', 'validationRules', [{ type: 'required', message: 'Este campo es requerido' }]);
                 }
 
                 if (e.parentType === 'dataRow' && e.dataField === "StrTalla") {
