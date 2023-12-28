@@ -291,11 +291,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
     }
 
-    //Oculta los Tabs de Params, Admin, Contable, Nómina, Pos
-
-
-
-
     //Campos Pestaña Contable
     // Formato de impresión
     SrvListaGenerica.ObtenerFiltro({
@@ -905,14 +900,13 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         LargoTexto: 9,
         Campo_Codigo: "IntIdIva",
         Campo_Descripcion: "StrDescripcion",
+        Nombre_Function: "TeclaEnterPG_Tarifa",
     }).then(function (Datos) {
         $scope.txtPG_TarifaIva = Datos;
         setTimeout(function () {
             Bloquear_PG_Tarifa();
         }, 1000)
     });
-
-
 
 
     //Códigos Postales DIAN
@@ -5290,6 +5284,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 $("#tabs_parametrosAdmin_Formato").removeClass("active");
                 $("#tabs_parametrosAdmin_content_Formato").removeClass("active");
 
+                $("#tabs_parametrosAdmin_Pos").removeClass("active");
+                $("#tabs_parametrosAdmin_content_Pos").removeClass("active");
+
                 $("#tabs_parametrosAdmin_" + Tab).addClass("active");
                 $("#tabs_parametrosAdmin_content_" + Tab).addClass("active");
                 $("#tabs_parametrosAdmin_" + Tab).click()
@@ -5348,12 +5345,13 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "TxtPrm_General_StrFormatoIPrecio":
-                    if ($rootScope > 1) {
+                    if ($rootScope.Edicion > 1) {
                         CambiarTab("Params");
                         setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Params_StrTerceroDato0"]').focus(); }, intervalo_cambio);
                     } else {
                         if (sessionStorage.getItem("AplicacionCodigo") == 23) {
                             CambiarTab("Admin");
+                            CambiarTabAdmin("General", $rootScope.Edicion);
                             setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_StrFormatoValor"]').focus(); }, intervalo_cambio);
                         }
                         if (sessionStorage.getItem("AplicacionCodigo") == 24) {
@@ -5362,6 +5360,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         }
                         if (sessionStorage.getItem("AplicacionCodigo") == 25) {
                             CambiarTab("Nomina");
+                            CambiarTabNomina("General");
                             setTimeout(function () { $('#TxtPrm_Nomina_IntInTerValo').focus(); }, intervalo_cambio);
                             //CambiarTabNomina("General");
                         }
@@ -5853,12 +5852,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         CambiarTabNomina("General");
                         setTimeout(function () { $('#TxtPrm_Nomina_IntInTerValo').focus(); }, intervalo_cambio);
                     } else {
+                        Actualiza_TabIndex_ContableIntFormatoDocumentoCon(10532801);
                         CambiarTab("Defecto");
                         setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
                     }
-
-
-                    //setTimeout(function () { $("#ParametrosGeneralesCorreos").dxDataGrid("instance").focus(); }, intervalo_cambio);
                     break;
 
                     //Campos Pestaña Nómina
@@ -5897,6 +5894,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         setTimeout(function () { $('#TxtParametrosGenerales_Pos_IntMostrarBanco').focus(); }, intervalo_cambio);
                         break;
                     } else {
+                        CambiarTab("Mensajes");
                         break;
                     }
 
@@ -5914,7 +5912,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 case "txt_filtro_PG_Tarifa":
                     CambiarTab("Mensajes");
                     break;
-
 
                 default:
                     //CambiarTab("General", $rootScope.Edicion);
@@ -6425,6 +6422,13 @@ function TeclaEnterNominaStrConceptoApoyoSostenimiento() {
     angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("NominaStrConceptoApoyoSostenimiento");
 }
 
+function TeclaEnterPG_Tarifa() {
+    try {
+        angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("PG_Tarifa");
+    } catch (e) {
+
+    }
+}
 
 
 
