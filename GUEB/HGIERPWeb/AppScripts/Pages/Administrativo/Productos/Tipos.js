@@ -170,6 +170,25 @@ app.controller('ConsultaTiposController', function ConsultaTiposController($scop
                 	    caption: "Descripción",
                 	    dataField: "StrDescripcion",
                 	    dataType: "string"
+                    },
+                    {
+                        caption: "Concepto",
+                        dataField: "StrConcepto",
+                        dataType: "string",
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'StrIdConceptoPago',
+                                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/ConceptosPago/ConsultarNew?valida_permiso=false',
+                                loadParams: { select: "['StrIdConceptoPago','StrDescripcion']" },
+                                onBeforeSend: function (method, ajaxOptions) {
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                                    };
+                                }
+                            }),
+                            valueExpr: 'StrIdConceptoPago',
+                            displayExpr: 'StrDescripcion'
+                        }
                     }
 				]
 			});
