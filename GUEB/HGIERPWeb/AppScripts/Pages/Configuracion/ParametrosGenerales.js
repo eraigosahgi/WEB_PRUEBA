@@ -18,7 +18,6 @@ var GrupoValidarParametrosGenerales = "GrupoValidarParametrosGenerales";
 var opcion_permiso = 2310532, funcion_formulario = "Consultar";
 
 app.controller('ParametrosGeneralesController', function ParametrosGeneralesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvParametrosGenerales, SrvFormatosNet, SrvCorreos, SrvConceptosNom, SrvPlantillasCorreo, SrvDatosFijos) {
-    
 
     $("#tabs_parametros_General").addClass("active");
     $("#tabs_parametros_General").click();
@@ -161,7 +160,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_IntConCuadra,
         Datos_IntDescuadreInterfaz,
         Datos_IntDecimalesCon,
-        Datos_StrFormatoValorContable;
+        Datos_StrFormatoValorContable,
+        Datos_IntFormatoDocumentoCon;
+
 
     //Campos Pestaña Nómina/General/Conceptos
     var Datos_IntInTerValo,
@@ -176,7 +177,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_PGIntTerDireccionDef,
         Datos_PGIntTerMailDef,
         Datos_PGIntTerTelefonoDef,
-        Datos_PGIntTerCodPostalDef;
+        Datos_PGIntTerCodPostalDef,
+        Datos_StrConceptoApoyoSostenimiento;
 
     //Campos Pestaña Pos
     var Datos_IntMostrarBanco,
@@ -186,6 +188,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_BitAutoGuardarPos,
         Datos_StrPOSParametro1,
         Datos_StrPOSParametro2;
+
+    //Campos Pestaña Defecto
+    var Datos_TblIvasDef;
 
     function SeleccionarItem(miArray, ID) {
         for (var i = 0; i < miArray.length; i += 1) {
@@ -291,25 +296,25 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
     }
 
-    //Campos Pestaña Contable
-    // Formato de impresión
-    SrvListaGenerica.ObtenerFiltro({
-        Nombre: 'ContableIntFormatoDocumentoCon',
-        Titulo: 'Formato de impresión',
-        urlapi: '/api/FormatosNet/ConsultarNew?codigo=*&tipo=4&valida_permiso=false',
-        ValidarVacio: false,
-        index: 1053236,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "IntIdFormato",
-        Campo_Descripcion: "StrNombre",
-        Nombre_Function: "TeclaEnterContableIntFormatoDocumentoCon();",
-    }).then(function (Datos) {
-        $scope.TxtPrm_Contable_IntFormatoDocumentoCon = Datos;
-        setTimeout(function () {
-            Bloquear_ContableIntFormatoDocumentoCon();
-        }, 1400);
-    });
+    ////Campos Pestaña Contable
+    //// Formato de impresión
+    //SrvListaGenerica.ObtenerFiltro({
+    //    Nombre: 'ContableIntFormatoDocumentoCon',
+    //    Titulo: 'Formato de impresión',
+    //    urlapi: '/api/FormatosNet/ConsultarNew?codigo=*&tipo=4&valida_permiso=false',
+    //    ValidarVacio: false,
+    //    index: 1053236,
+    //    LargoCodigo: 3,
+    //    LargoTexto: 9,
+    //    Campo_Codigo: "IntIdFormato",
+    //    Campo_Descripcion: "StrNombre",
+    //    Nombre_Function: "TeclaEnterContableIntFormatoDocumentoCon();",
+    //}).then(function (Datos) {
+    //    $scope.TxtPrm_Contable_IntFormatoDocumentoCon = Datos;
+    //    setTimeout(function () {
+    //        Bloquear_ContableIntFormatoDocumentoCon();
+    //    }, 1400);
+    //});
 
     //Campos Pestaña Nómina
     // Formato planilla
@@ -617,24 +622,24 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
     });
 
     // Apoyo Sostenimiento
-    SrvListaGenerica.ObtenerFiltro({
-        Nombre: 'NominaStrConceptoApoyoSostenimiento',
-        Titulo: 'Apoyo Sostenimiento',
-        urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
-        ValidarVacio: false,
-        index: 10532422,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "StrIdConcepto",
-        Campo_Descripcion: "StrDescripcion",
-        //index: 231053200016,
-        Nombre_Function: "TeclaEnterNominaStrConceptoApoyoSostenimiento();",
-    }).then(function (Datos) {
-        $scope.TxtPrm_Nomina_StrConceptoApoyoSostenimiento = Datos;
-        setTimeout(function () {
-            Bloquear_NominaStrConceptoApoyoSostenimiento();
-        }, 1400);
-    });
+    //SrvListaGenerica.ObtenerFiltro({
+    //    Nombre: 'NominaStrConceptoApoyoSostenimiento',
+    //    Titulo: 'Apoyo Sostenimiento',
+    //    urlapi: '/api/ConceptosNom/ConsultarNew?valida_permiso=false',
+    //    ValidarVacio: false,
+    //    index: 10532422,
+    //    LargoCodigo: 3,
+    //    LargoTexto: 9,
+    //    Campo_Codigo: "StrIdConcepto",
+    //    Campo_Descripcion: "StrDescripcion",
+    //    //index: 231053200016,
+    //    Nombre_Function: "TeclaEnterNominaStrConceptoApoyoSostenimiento();",
+    //}).then(function (Datos) {
+    //    $scope.TxtPrm_Nomina_StrConceptoApoyoSostenimiento = Datos;
+    //    setTimeout(function () {
+    //        Bloquear_NominaStrConceptoApoyoSostenimiento();
+    //    }, 1400);
+    //});
 
     //Campos pestaña Defecto
     // Tipo de tercero
@@ -745,8 +750,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         }, 1000);
     });
 
-
-
     // Tipo de identificación
     SrvListaGenerica.ObtenerFiltro({
         Titulo: 'Tipo de identificación',
@@ -779,7 +782,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             Datos_PG_DireccionDef = data.value;
         }
     });
-
 
     // Sucursal
     SrvListaGenerica.ObtenerFiltro({
@@ -890,24 +892,23 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
     });
 
     // Tarifa IVA
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: 'Tarifa IVA',
-        Nombre: 'PG_Tarifa',
-        urlapi: '/api/TarifasIva/ObtenerLista?true&valida_permiso=false',
-        ValidarVacio: true,
-        index: 10532823,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-        Campo_Codigo: "IntIdIva",
-        Campo_Descripcion: "StrDescripcion",
-        Nombre_Function: "TeclaEnterPG_Tarifa",
-    }).then(function (Datos) {
-        $scope.txtPG_TarifaIva = Datos;
-        setTimeout(function () {
-            Bloquear_PG_Tarifa();
-        }, 1000)
-    });
-
+    //SrvListaGenerica.ObtenerFiltro({
+    //    Titulo: 'Tarifa IVA',
+    //    Nombre: 'PG_Tarifa',
+    //    urlapi: '/api/TarifasIva/ObtenerLista?true&valida_permiso=false',
+    //    ValidarVacio: true,
+    //    index: 10532823,
+    //    LargoCodigo: 3,
+    //    LargoTexto: 9,
+    //    Campo_Codigo: "IntIdIva",
+    //    Campo_Descripcion: "StrDescripcion",
+    //    Nombre_Function: "TeclaEnterPG_Tarifa",
+    //}).then(function (Datos) {
+    //    $scope.txtPG_TarifaIva = Datos;
+    //    setTimeout(function () {
+    //        Bloquear_PG_Tarifa();
+    //    }, 1000)
+    //});
 
     //Códigos Postales DIAN
     SrvListaGenerica.ObtenerFiltro({
@@ -920,10 +921,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         LargoTexto: 9,
         Campo_Codigo: "CodigoItem",
         Campo_Descripcion: "CodigoItem",
-    }
-	).then(function (Datos) {
-	    $scope.txtPG_CodPostalDIANDef = Datos;
-	});
+    }).then(function (Datos) {
+        $scope.txtPG_CodPostalDIANDef = Datos;
+    });
 
     //Email Factura Electronica def
     $("#txtPG_EmailFE").dxTextBox({
@@ -3091,7 +3091,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 }
             });
 
-
             //-- Subtab Formato el tab Administrativo
             $("#TxtPrm_AdminFormato_StrCampo1").dxTextBox({
                 name: "TxtPrm_AdminFormato_StrCampo1",
@@ -3242,11 +3241,29 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 Bloquear_PG_Unidad();
             }, 1400);
 
-            Bloquear_PG_Tarifa();
-            Set_PG_Tarifa(datos.TblIvasDef);
-            setTimeout(function () {
-                Bloquear_PG_Tarifa();
-            }, 1400);
+            //Bloquear_PG_Tarifa();
+            //Set_PG_Tarifa(datos.TblIvasDef);
+            //setTimeout(function () {
+            //    Bloquear_PG_Tarifa();
+            //}, 1400);
+
+            Datos_TblIvasDef = datos.TblIvasDef;
+            CargarListaLookup("/api/TarifasIva/ObtenerLista?true&valida_permiso=false", "txtPG_TarifaIva", "Tarifa IVA", "IntIdIva", "StrDescripcion", 10532823);
+            $("#txtPG_TarifaIva").dxLookup({
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: false,
+                },
+                disabled: true,
+                value: datos.TblIvasDef,
+                onContentReady: function (data) {
+                    Datos_TblIvasDef = datos.TblIvasDef;
+                },
+                onValueChanged: function (e) {
+                    Datos_TblIvasDef = e.value;
+                    TeclaEnterParametrosGenerales("txtPG_TarifaIva");
+                },
+            });
 
             $("#PG_DireccionDef").dxTextBox({ disabled: true });
             $("#PG_DireccionDef").dxTextBox({ value: datos.StrTerDireccionDef });
@@ -3467,15 +3484,37 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 }
             });
 
-            SrvFormatosNet.ConsultarSinPermiso("*", "4").then(function (data) {
-                //Actualiza_Maestro_ContableIntFormatoDocumentoCon(data);
-                Bloquear_ContableIntFormatoDocumentoCon();
-                Set_ContableIntFormatoDocumentoCon(datos.IntFormatoDocumentoCon);
-
-                setTimeout(function () {
-                    Bloquear_ContableIntFormatoDocumentoCon();
-                }, 1400);
+            Datos_IntFormatoDocumentoCon = datos.IntFormatoDocumentoCon;
+            CargarListaLookup("/api/FormatosNet/ConsultarNew?codigo=*&tipo=4&valida_permiso=false", "TxtPrm_Contable_IntFormatoDocumentoCon", "Formato de impresion", "IntIdFormato", "StrNombre", 1053236);
+            $("#TxtPrm_Contable_IntFormatoDocumentoCon").dxLookup({
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: false,
+                },
+                disabled: true,
+                value: datos.IntFormatoDocumentoCon,
+                onContentReady: function (data) {
+                    Datos_IntFormatoDocumentoCon = datos.IntFormatoDocumentoCon;
+                },
+                onValueChanged: function (e) {
+                    Datos_IntFormatoDocumentoCon = e.value;
+                    TeclaEnterParametrosGenerales("TxtPrm_Contable_IntFormatoDocumentoCon");
+                },
             });
+
+
+            //SrvFormatosNet.ConsultarSinPermiso("*", "4").then(function (data) {
+            //    //Actualiza_Maestro_ContableIntFormatoDocumentoCon(data);
+            //    //Bloquear_ContableIntFormatoDocumentoCon();
+            //    $("#TxtPrm_Contable_IntFormatoDocumentoCon").dxLookup({ disabled: true });
+            //    $("#TxtPrm_Contable_IntFormatoDocumentoCon").dxLookup({ value: datos.IntFormatoDocumentoCon });
+            //    //Set_ContableIntFormatoDocumentoCon(datos.IntFormatoDocumentoCon);
+
+            //    //setTimeout(function () {
+            //    //    //Bloquear_ContableIntFormatoDocumentoCon();
+            //    //    $("#TxtPrm_Contable_IntFormatoDocumentoCon").dxLookup({ disabled: true });
+            //    //}, 1400);
+            //});
 
             //Campos combo tabla de pestaña Defecto
             //SE COMENTA YA QUE COMO NO VALIDA APLICATIVO NO ES NECESARIO REPETIR
@@ -3799,6 +3838,24 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             });
 
             //Campos Pestaña Nómina/Conceptos
+            Datos_StrConceptoApoyoSostenimiento = datos.StrConceptoApoyoSostenimiento;
+            CargarListaLookup("/api/ConceptosNom/ConsultarNew?valida_permiso=false", "TxtPrm_Nomina_StrConceptoApoyoSostenimiento", "Apoyo Sostenimiento", "StrIdConcepto", "StrDescripcion", 10532422);
+            $("#TxtPrm_Nomina_StrConceptoApoyoSostenimiento").dxLookup({
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: false,
+                },
+                disabled: true,
+                value: datos.StrConceptoApoyoSostenimiento,
+                onContentReady: function (data) {
+                    Datos_StrConceptoApoyoSostenimiento = datos.StrConceptoApoyoSostenimiento;
+                },
+                onValueChanged: function (e) {
+                    Datos_StrConceptoApoyoSostenimiento = e.value;
+                    TeclaEnterParametrosGenerales("TxtPrm_Nomina_StrConceptoApoyoSostenimiento");
+                },
+            });
+
             SrvConceptosNom.ObtenerSinPermiso().then(function (data) {
 
                 //Actualiza_Maestro_NominaStrConceptoBasico(data);
@@ -3907,11 +3964,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 }, 1400);
 
                 //Actualiza_Maestro_NominaStrConceptoApoyoSostenimiento(data);
-                Bloquear_NominaStrConceptoApoyoSostenimiento();
-                Set_NominaStrConceptoApoyoSostenimiento(datos.StrConceptoApoyoSostenimiento);
-                setTimeout(function () {
-                    Bloquear_NominaStrConceptoApoyoSostenimiento();
-                }, 1400);
+                //Bloquear_NominaStrConceptoApoyoSostenimiento();
+                //Set_NominaStrConceptoApoyoSostenimiento(datos.StrConceptoApoyoSostenimiento);
+                //setTimeout(function () {
+                //    Bloquear_NominaStrConceptoApoyoSostenimiento();
+                //}, 1400);
             });
             //}
 
@@ -4261,10 +4318,12 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_Contable_IntDescuadreInterfaz").dxCheckBox({ disabled: false });
             $("#TxtPrm_Contable_IntDecimalesCon").dxNumberBox({ disabled: false });
             $("#TxtPrm_Contable_StrFormatoValorContable").dxTextBox({ disabled: false });
-            Desbloquear_ContableIntFormatoDocumentoCon();
-            setTimeout(function () {
-                Desbloquear_ContableIntFormatoDocumentoCon();
-            }, 1400);
+            $("#TxtPrm_Contable_IntFormatoDocumentoCon").dxLookup({ disabled: false });
+            //Desbloquear_ContableIntFormatoDocumentoCon();
+            //setTimeout(function () {
+            //    //Desbloquear_ContableIntFormatoDocumentoCon();
+            //    $("#TxtPrm_Contable_IntFormatoDocumentoCon").dxLookup({ disabled: false });
+            //}, 1400);
 
             //Campos Pestaña Nómina/General
             $("#TxtPrm_Nomina_IntInTerValo").dxRadioGroup({ disabled: false });
@@ -4354,10 +4413,12 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 Desbloquear_NominaStrConceptoVacacionesCom();
             }, 1400);
 
-            Desbloquear_NominaStrConceptoApoyoSostenimiento();
-            setTimeout(function () {
-                Desbloquear_NominaStrConceptoApoyoSostenimiento();
-            }, 1400);
+            $("#TxtPrm_Nomina_StrConceptoApoyoSostenimiento").dxLookup({ disabled: false });
+
+            //Desbloquear_NominaStrConceptoApoyoSostenimiento();
+            //setTimeout(function () {
+            //    Desbloquear_NominaStrConceptoApoyoSostenimiento();
+            //}, 1400);
 
             //} else if (sessionStorage.getItem("AplicacionCodigo") == 23) {
             //Desbloquear los campos de la pestaña Defecto
@@ -4431,10 +4492,12 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 Desbloquear_PG_Unidad();
             }, 1400);
 
-            Desbloquear_PG_Tarifa();
-            setTimeout(function () {
-                Desbloquear_PG_Tarifa();
-            }, 1400);
+            //Desbloquear_PG_Tarifa();
+            //setTimeout(function () {
+            //    Desbloquear_PG_Tarifa();
+            //}, 1400);
+            $("#txtPG_TarifaIva").dxLookup({ disabled: false });
+
 
             $("#PG_DireccionDef").dxTextBox({ disabled: false });
             setTimeout(function () {
@@ -4529,10 +4592,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 Desbloquear_PG_Unidad();
             }, 1400);
 
-            Desbloquear_PG_Tarifa();
-            setTimeout(function () {
-                Desbloquear_PG_Tarifa();
-            }, 1400);
+            //Desbloquear_PG_Tarifa();
+            //setTimeout(function () {
+            //    Desbloquear_PG_Tarifa();
+            //}, 1400);
+            $("#txtPG_TarifaIva").dxLookup({ disabled: false });
 
             $("#PG_DireccionDef").dxTextBox({ disabled: false });
             setTimeout(function () {
@@ -4626,10 +4690,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 Desbloquear_PG_Unidad();
             }, 1400);
 
-            Desbloquear_PG_Tarifa();
-            setTimeout(function () {
-                Desbloquear_PG_Tarifa();
-            }, 1400);
+            //Desbloquear_PG_Tarifa();
+            //setTimeout(function () {
+            //    Desbloquear_PG_Tarifa();
+            //}, 1400);
+            $("#txtPG_TarifaIva").dxLookup({ disabled: false });
 
             $("#PG_DireccionDef").dxTextBox({ disabled: false });
             setTimeout(function () {
@@ -4805,7 +4870,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtPrm_Contable_IntDescuadreInterfaz").dxCheckBox({ disabled: true });
             $("#TxtPrm_Contable_IntDecimalesCon").dxNumberBox({ disabled: true });
             $("#TxtPrm_Contable_StrFormatoValorContable").dxTextBox({ disabled: true });
-            Bloquear_ContableIntFormatoDocumentoCon();
+            $("#TxtPrm_Contable_IntFormatoDocumentoCon").dxLookup({ disabled: true });
+            //Bloquear_ContableIntFormatoDocumentoCon();
 
             //Campos Pestaña Nómina/General
             $("#TxtPrm_Nomina_IntInTerValo").dxRadioGroup({ disabled: true });
@@ -4842,7 +4908,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             Bloquear_NominaStrConceptoPrima();
             Bloquear_NominaStrConceptoVacaciones();
             Bloquear_NominaStrConceptoVacacionesCom();
-            Bloquear_NominaStrConceptoApoyoSostenimiento();
+            $("#TxtPrm_Nomina_StrConceptoApoyoSostenimiento").dxLookup({ disabled: true });
+            //Bloquear_NominaStrConceptoApoyoSostenimiento();
 
             //} else if (sessionStorage.getItem("AplicacionCodigo") == 23) {
             //Bloquear los campos de la pestaña Defecto
@@ -4860,7 +4927,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             Bloquear_PG_Linea();
             Bloquear_PG_Grupo();
             Bloquear_PG_Unidad();
-            Bloquear_PG_Tarifa();
+            //Bloquear_PG_Tarifa();
+            $("#txtPG_TarifaIva").dxLookup({ disabled: true });
             $("#PG_DireccionDef").dxTextBox({ disabled: true });
             Bloquear_PG_CodPostalDIANDef();
             $("#txtPG_EmailFE").dxTextBox({ disabled: true });
@@ -4886,7 +4954,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             Bloquear_PG_Linea();
             Bloquear_PG_Grupo();
             Bloquear_PG_Unidad();
-            Bloquear_PG_Tarifa();
+            //Bloquear_PG_Tarifa();
+            $("#txtPG_TarifaIva").dxLookup({ disabled: true });
             $("#PG_DireccionDef").dxTextBox({ disabled: true });
             Bloquear_PG_CodPostalDIANDef();
             $("#txtPG_EmailFE").dxTextBox({ disabled: true });
@@ -4912,7 +4981,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             Bloquear_PG_Linea();
             Bloquear_PG_Grupo();
             Bloquear_PG_Unidad();
-            Bloquear_PG_Tarifa();
+            //Bloquear_PG_Tarifa();
+            $("#txtPG_TarifaIva").dxLookup({ disabled: true });
             $("#PG_DireccionDef").dxTextBox({ disabled: true });
             Bloquear_PG_CodPostalDIANDef();
             $("#txtPG_EmailFE").dxTextBox({ disabled: true });
@@ -5099,7 +5169,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 TblLineasDef: txt_hgi_PG_Linea,
                 TblGruposDef: txt_hgi_PG_Grupo,
                 TblUnidadesDef: txt_hgi_PG_Unidad,
-                TblIvasDef: txt_hgi_PG_Tarifa,
+                //TblIvasDef: txt_hgi_PG_Tarifa,
+                TblIvasDef: Datos_TblIvasDef,
                 StrTerDireccionDef: Datos_PG_DireccionDef,
                 StrTerCodPostalDef: txt_hgi_PG_CodPostalDIANDef,
                 StrTerMailDef: Datos_PG_EmailFEDef,
@@ -5114,7 +5185,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 IntDescuadreInterfaz: Datos_IntDescuadreInterfaz,
                 IntDecimalesCon: Datos_IntDecimalesCon,
                 StrFormatoValorContable: Datos_StrFormatoValorContable,
-                IntFormatoDocumentoCon: txt_hgi_ContableIntFormatoDocumentoCon,
+                //IntFormatoDocumentoCon: txt_hgi_ContableIntFormatoDocumentoCon,
+                IntFormatoDocumentoCon: Datos_IntFormatoDocumentoCon,
 
                 //Nómina/Generales
                 IntInTervalo: Datos_IntInTerValo,
@@ -5140,7 +5212,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 StrConceptoPrima: txt_hgi_NominaStrConceptoPrima,
                 StrConceptoVacaciones: txt_hgi_NominaStrConceptoVacaciones,
                 StrConceptoVacacionesCom: txt_hgi_NominaStrConceptoVacacionesCom,
-                StrConceptoApoyoSostenimiento: txt_hgi_NominaStrConceptoApoyoSostenimiento,
+                StrConceptoApoyoSostenimiento: Datos_StrConceptoApoyoSostenimiento,
 
                 //Pos
                 IntMostrarBanco: Datos_IntMostrarBanco,
@@ -5177,7 +5249,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             };
         }
 
-
         function ActualizarFormato() {
 
 
@@ -5196,7 +5267,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 //GuardarParametros();
 
                 InhabilitarCampos(data);
-
 
                 //    LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
@@ -5323,10 +5393,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#tabs_parametrosNom_" + Tab).click();
         }
 
-
-
-
-
         function TeclaEnterParametrosGenerales(campo) {
             var intervalo_cambio = 100;
 
@@ -5364,7 +5430,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                             setTimeout(function () { $('#TxtPrm_Nomina_IntInTerValo').focus(); }, intervalo_cambio);
                             //CambiarTabNomina("General");
                         }
-                    }           
+                    }
                     break;
 
                     //Campos Pestaña Parametros
@@ -5814,6 +5880,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         setTimeout(function () { $('input[accesskey="TxtPrm_AdminPos_Banco"]').focus(); }, intervalo_cambio);
                         break;
                     } else {
+                        $("#TxtPrm_AdminFormato_StrCampo2").dxTextBox({ tabIndex: 10532801 });
                         CambiarTab("Defecto");
                         setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
                         break;
@@ -5843,16 +5910,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "TxtPrm_Contable_StrFormatoValorContable":
-                    setTimeout(function () { $('#txt_filtro_ContableIntFormatoDocumentoCon').focus(); }, intervalo_cambio);
+                    setTimeout(function () { $('#TxtPrm_Contable_IntFormatoDocumentoCon').focus(); }, intervalo_cambio);
                     break;
 
-                case "txt_filtro_ContableIntFormatoDocumentoCon":
+                case "TxtPrm_Contable_IntFormatoDocumentoCon":
                     if ($rootScope.Edicion > 1) {
                         CambiarTab("Nomina");
                         CambiarTabNomina("General");
                         setTimeout(function () { $('#TxtPrm_Nomina_IntInTerValo').focus(); }, intervalo_cambio);
                     } else {
-                        Actualiza_TabIndex_ContableIntFormatoDocumentoCon(10532801);
+                        $("#TxtPrm_Contable_IntFormatoDocumentoCon").dxLookup({ tabIndex: 10532801 });
+                        //Actualiza_TabIndex_ContableIntFormatoDocumentoCon(10532801);
                         CambiarTab("Defecto");
                         setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
                     }
@@ -5888,7 +5956,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     //    setTimeout(function () { $('#txt_filtro_NominaStrConceptoBasicoTurno').focus(); }, intervalo_cambio);
                     //    break;
 
-                case "txt_filtro_NominaStrConceptoApoyoSostenimiento":
+                case "TxtPrm_Nomina_StrConceptoApoyoSostenimiento":
                     if ($rootScope.Edicion > 1) {
                         CambiarTab("Pos");
                         setTimeout(function () { $('#TxtParametrosGenerales_Pos_IntMostrarBanco').focus(); }, intervalo_cambio);
@@ -5909,7 +5977,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
                     break;
 
-                case "txt_filtro_PG_Tarifa":
+                case "txtPG_TarifaIva":
                     CambiarTab("Mensajes");
                     break;
 
@@ -5919,7 +5987,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     //break;
             }
         }
-
 
         $scope.TeclaEnterComboConCtrl = function (campo) {
             if (funcion_formulario == "Editar")
@@ -6115,8 +6182,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             showColumnLines: true,
             showBorders: true,
             focusedRowEnabled: true,
-            columnMinWidth: 70,
-            columnAutoWidth: true,
+            //columnMinWidth: 70,
+            //columnAutoWidth: true,
             keyExpr: "IdSeguridad",
             filterRow: {
                 visible: true,
@@ -6205,7 +6272,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			 {
 			     caption: "Tipo",
 			     dataField: "StrtipoCorreo",
-			     width: "10%",
+			     width: "15%",
 			     validationRules: [{ type: "required", message: 'Dese seleccionar el tipo de correo', }],
 			     lookup: {
 			         dataSource: Tipos_Correo,
@@ -6216,18 +6283,22 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 			     caption: "Email Remite",
 			     dataField: "StrMailEnvio",
 			     dataType: "string",
+			     width: "20%",
 			 }, {
 			     caption: "Nombre Remite",
 			     dataField: "StrMailEnvioNombre",
 			     dataType: "string",
+			     width: "15%",
 			 }, {
 			     caption: "Cuenta",
 			     dataField: "StrCuentaEnvio",
 			     dataType: "string",
+			     width: "20%",
 			 }, {
 			     caption: "Email CCO",
 			     dataField: "StrMailEnvioCCO",
 			     dataType: "string",
+			     width: "20%",
 			 },
             ]
         });
@@ -6401,7 +6472,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 caption: "Mensaje",
                 dataField: "StrMensaje",
                 dataType: "string",
-                width: "30%",
+                width: "60%",
             },
             ]
         });
@@ -6410,25 +6481,28 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 });
 
-function TeclaEnterContableIntFormatoDocumentoCon() {
-    angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("ContableIntFormatoDocumentoCon");
-}
+//function TeclaEnterContableIntFormatoDocumentoCon() {
+//    angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("ContableIntFormatoDocumentoCon");
+//}
 
 function TeclaEnterNominaIntFormatoDocumentoNom() {
     angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("NominaIntFormatoDocumentoNom");
 }
 
-function TeclaEnterNominaStrConceptoApoyoSostenimiento() {
-    angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("NominaStrConceptoApoyoSostenimiento");
-}
+//function TeclaEnterNominaStrConceptoApoyoSostenimiento() {
+//    console.log("3");
+//    angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("NominaStrConceptoApoyoSostenimiento");
+//}
 
-function TeclaEnterPG_Tarifa() {
-    try {
-        angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("PG_Tarifa");
-    } catch (e) {
+//function TeclaEnterPG_Tarifa() {
+//    console.log("4");
 
-    }
-}
+//    try {
+//        angular.element('#ParametrosGeneralesController').scope().TeclaEnterComboConCtrl("PG_Tarifa");
+//    } catch (e) {
+
+//    }
+//}
 
 
 
