@@ -164,12 +164,19 @@ app.controller('ConsultaCentrosCostosController', function ConsultaCentrosCostos
                 	caption: "Código",
                 	dataField: "StrIdCCosto",
                 	dataType: "string",
-                	width: "50%",
+                	width: "33%",
                 },
                 {
                 	dataField: "StrDescripcion",
                 	caption: "Descripcion",
                 	dataType: "string",
+                	width: "33%"
+                },
+                {
+                    caption: 'Estado',
+                    dataField: 'IntEstado',
+                    dataType: 'boolean',
+                    width: "33%"
                 }
 				]
 			});

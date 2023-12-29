@@ -164,12 +164,19 @@ app.controller('ConsultaSucursalesController', function ConsultaSucursalesContro
                 	caption: "Código",
                 	dataField: "StrIdSucursal",
                 	dataType: "string",
-                	width: "20%",
+                	width: "33%",
                 },
                 {
                 	dataField: "StrDescripcion",
                 	caption: "Descripcion",
                 	dataType: "string",
+                	width: "33%"
+                },
+                {
+                    caption: 'Estado',
+                    dataField: 'IntEstado',
+                    dataType: 'boolean',
+                    width: "33%"
                 }
 				]
 			});

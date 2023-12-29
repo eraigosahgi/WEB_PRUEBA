@@ -164,12 +164,19 @@ app.controller('ConsultaSubCentrosCostosController', function ConsultaSubCentros
                     caption: "Código",
                 	dataField: "StrIdSubCCosto",
                 	dataType: "string",
-                	width: "50%",
+                	width: "33%",
                 },
                 {
                 	dataField: "StrDescripcion",
                 	caption: "Descripción",
                 	dataType: "string",
+                	width: "33%"
+                },
+                {
+                    caption: 'Estado',
+                    dataField: 'IntEstado',
+                    dataType: 'boolean',
+                    width: "33%"
                 }
 				]
 			});

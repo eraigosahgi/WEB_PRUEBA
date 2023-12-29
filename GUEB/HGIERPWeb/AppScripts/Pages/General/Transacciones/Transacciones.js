@@ -1429,7 +1429,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
      **/
     // Código
     $("#TxtTransaccion_Codigo").dxTextBox({
-        tabIndex: 0,
+        tabIndex: 1,
         name: "controlTxtTransaccion_Codigo",
         accessKey: "IntIdTransaccion",
         onValueChanged: function (data) {
@@ -1455,7 +1455,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     // Descripción
     $("#TxtTransaccion_Descripcion").dxTextBox({
-        tabIndex: 1,
+        tabIndex: 2,
         name: "controlTxtTransaccion_Descripcion",
         onValueChanged: function (data) {
             Datos_Descripcion = data.value;
@@ -1582,7 +1582,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     // Estado transacción
     $("#TxtTransaccion_Activa").dxCheckBox({
-        tabIndex: 2,
+        tabIndex: 3,
         text: 'Activa',
         onValueChanged: function (data) {
             if (data.value == true)
