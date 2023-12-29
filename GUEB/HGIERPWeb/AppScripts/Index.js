@@ -52,13 +52,13 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
     if (happgi) {
         newPageTitle = 'Happgi';
         document.title = newPageTitle;
-        $scope.color_aplicativo = "#ff5100";
+        $scope.color_aplicativo = "#f05b41";
         $scope.AplicacionERPHappgi = newPageTitle;
         document.getElementById('estilos').href = 'https://cdn3.devexpress.com/jslib/22.2.4/css/dx.carmine.compact.css';
 
         document.getElementById('cuerpo').src = '../../assets/img/LogoAplicacion.png';
 
-        document.getElementById('divpanelmaster').style.background = '#ff5100';
+        document.getElementById('divpanelmaster').style.background = '#f05b41';
 
         document.getElementById('divImgLoading').src = '../../assets/img/Loading.gif';
 
