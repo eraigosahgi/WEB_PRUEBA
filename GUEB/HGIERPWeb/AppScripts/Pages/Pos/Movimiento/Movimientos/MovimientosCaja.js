@@ -245,7 +245,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 * Consultar el Estado de la Caja
                 */
                 // Consultar permisos del usuario
-                SrvOpcionesPorUsuario.Obtener(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
+                SrvOpcionesPorUsuario.ObtenerSinPermiso(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
 
                     permisosUsuario = resp;
 
@@ -473,7 +473,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 $(".estado_caja_container").show();
                 Maestro_MovimientosCaja_ObtenerEstadoCaja(selectcaja);
             } else {
-                SrvOpcionesPorUsuario.Obtener(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
+                SrvOpcionesPorUsuario.ObtenerSinPermiso(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
 
                     var modal_permisosUsuario = resp;
 

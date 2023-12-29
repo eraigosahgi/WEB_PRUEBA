@@ -47,13 +47,13 @@ namespace HGIWebApi.ApiControllers.General.Usuarios
 		[JwtAuthentication]
 		[HttpGet]
 
-		public HttpResponseMessage Obtener(string usuario)
+		public HttpResponseMessage Obtener(string usuario, bool valida_permiso = true)
 		{
 			try
 			{
 				ActualizarPermisoAplicacion();
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Actualizar, User);
 
 
 				Ctrl_Permisos _opciones = new Ctrl_Permisos(auth);

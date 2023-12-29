@@ -14,6 +14,14 @@
 		});
 	}
 
+	this.ObtenerSinPermiso = function (usuario) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/OpcionesPorUsuario/Consultar?usuario=' + usuario + '&valida_permiso=false').then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
 
 
 	this.GestionarOpciones = function (usuario,datos) {
