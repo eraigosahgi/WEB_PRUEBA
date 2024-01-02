@@ -1,3 +1,72 @@
+<style>
+    .dx-switch-container{
+        overflow: hidden;
+        margin: 0 -6px 0 0;
+        padding: 0 2px;
+        height: 24px;
+        border: 1px solid #dee1e3;
+        background: #fff;
+        border-radius: 0px;
+        height: 34px;
+    }
+
+    .dx-switch-handle {
+    position: relative;
+    float: left;    
+    flex-shrink: 0;
+    width: 14px;
+    height: 18px;
+    margin-top: 2px;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    height: 28px;
+    }
+
+    .dx-switch-on {
+        float: left;
+        -webkit-flex-shrink: 0;
+        -ms-flex-negative: 0;
+        flex-shrink: 0;
+        width: 50%;
+        padding-right: 16px;
+        line-height: 22px;
+        text-align: center;
+        font-size: 14px;
+	    font-family: 'Helvetica Neue', 'Segoe UI', Helvetica, Verdana, sans-serif;
+        color: green;
+        line-height: 1.35715;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+	    margin-top: 4px;
+    }
+
+    .dx-switch-off {
+        float: left;
+        -webkit-flex-shrink: 0;
+        -ms-flex-negative: 0;
+        flex-shrink: 0;
+        width: 50%;
+        padding-right: 16px;
+        line-height: 22px;
+        text-align: center;
+        font-size: 14px;
+	    font-family: 'Helvetica Neue', 'Segoe UI', Helvetica, Verdana, sans-serif;
+        color: red;
+        line-height: 1.35715;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+	    margin-top: 4px;
+    }
+</style>
+
 <div class="demo-container" ng-app="app" ng-controller="GestionCajasController">
 
     <form id="frmCajas">

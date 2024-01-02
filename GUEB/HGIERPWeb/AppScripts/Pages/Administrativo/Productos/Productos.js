@@ -169,6 +169,7 @@ app.controller('ConsultaProductosController', function ConsultaProductosControll
 				    {
 				        caption: "Gestión",
 				        width: "auto",
+				        showInColumnChooser: false,
 				        cellTemplate: function (container, options) {
 
 				            Editar = Permisos_Usuario.Editar;
@@ -553,6 +554,26 @@ app.controller('GestionProductosController', function GestionProductosController
         onValueChanged: function (data) {
             Datos_Producto_StrIdProducto = data.value;// .replace(/ /g, "");
             //$("#txtIdProducto").dxTextBox({ value: Datos_Producto_StrIdProducto });
+
+            // Validar campo vacío
+            if (Datos_Producto_StrIdProducto == '' || Datos_Producto_StrIdProducto == null) {
+                $('#txtIdProducto').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionProductos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: "required",
+                        message: "Debe Indicar el Código del Producto."
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "El código del Producto no puede ser mayor a 50 caracteres."
+                    }
+                    ]
+                });
+            }
         },
         onFocusOut: function (data) {
 
@@ -571,12 +592,12 @@ app.controller('GestionProductosController', function GestionProductosController
         validationGroup: ValidarGestionProductos,
         validationRules: [{
             type: "required",
-            message: "Debe Indicar el Código del Producto"
+            message: "Debe Indicar el Código del Producto."
         }, {
             type: "stringLength",
             max: 50,
             min: 1,
-            message: "El código del Producto no puede ser mayor a 50 caracteres"
+            message: "El código del Producto no puede ser mayor a 50 caracteres."
         }]
     });
 
@@ -586,17 +607,37 @@ app.controller('GestionProductosController', function GestionProductosController
         name: "controlDescripcion",
         onValueChanged: function (data) {
             Datos_Producto_StrDescripcion = data.value;
+
+            // Validar campo vacío
+            if (Datos_Producto_StrDescripcion == '' || Datos_Producto_StrDescripcion == null) {
+                $('#txtProducto_Descripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionProductos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: "required",
+                        message: "Debe Indicar la descripción del Producto."
+                    },
+                    {
+                        type: "stringLength",
+                        max: 255,
+                        min: 1,
+                        message: "La descripción del Producto no puede ser mayor a 255 caracteres."
+                    }
+                    ]
+                });
+            }
         }
     }).dxValidator({
         validationGroup: ValidarGestionProductos,
         validationRules: [{
             type: "required",
-            message: "Debe Indicar la descripción del Producto"
+            message: "Debe Indicar la descripción del Producto."
         }, {
             type: "stringLength",
             max: 255,
-            min: 0,
-            message: "La descripción del Producto no puede ser mayor a 255 caracteres"
+            min: 1,
+            message: "La descripción del Producto no puede ser mayor a 255 caracteres."
         }]
     });
 
@@ -1164,6 +1205,46 @@ app.controller('GestionProductosController', function GestionProductosController
         type: "default",
         validationGroup: ValidarGestionProductos,
         onClick: function (e) {
+            // Validar campo vacío
+            if (Datos_Producto_StrIdProducto == '' || Datos_Producto_StrIdProducto == null) {
+                $('#txtIdProducto').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionProductos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: "required",
+                        message: "Debe Indicar el Código del Producto."
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "El código del Producto no puede ser mayor a 50 caracteres."
+                    }
+                    ]
+                });
+            }
+
+            // Validar campo vacío
+            if (Datos_Producto_StrDescripcion == '' || Datos_Producto_StrDescripcion == null) {
+                $('#txtProducto_Descripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionProductos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: "required",
+                        message: "Debe Indicar la descripción del Producto."
+                    },
+                    {
+                        type: "stringLength",
+                        max: 255,
+                        min: 1,
+                        message: "La descripción del Producto no puede ser mayor a 255 caracteres."
+                    }
+                    ]
+                });
+            }
+
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarProducto();
@@ -1424,10 +1505,10 @@ app.controller('GestionProductosController', function GestionProductosController
         $("#txtIdProducto").dxTextBox({ value: "" });
         $("#txtProducto_Descripcion").dxTextBox({ value: "" });
         Set_Unidad(Valores_Defecto.TblUnidadesDef);
-        Set_TarifaIva("");
-        Set_TarifasRteFte("");
-        Set_TarifaImpto1("");
-        Set_TarifaImpto2("");
+        Set_TarifaIva("0");
+        Set_TarifasRteFte("0");
+        Set_TarifaImpto1("0");
+        Set_TarifaImpto2("0");
         $("#txtMaestroProductos_EAN").dxTextBox({ value: "" });
         $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ value: "" });
         $("#txtMaestroProductos_ImpConsumo").dxNumberBox({ value: "" });
