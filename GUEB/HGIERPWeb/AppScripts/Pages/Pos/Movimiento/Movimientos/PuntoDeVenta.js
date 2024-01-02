@@ -1303,6 +1303,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     // Enter campo Documento
     $("#txtPuntoDeVenta_Documento").off("keydown");
 
+    // Detectar si presionan cualquier tecla en el campo Documento
     $("#txtPuntoDeVenta_Documento").keydown(function (data) {
         // Validar si presionaron la tecla Enter
         if (data.key == "Enter") {
@@ -1347,22 +1348,28 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             }
         }
 
-        // 
+        // Al presionar F8 abrir modal Cargar documento
         if (data.key == "F8") {
             if (txt_hgi_PuntoDeVenta_Transaccion != "" && configuracion_transaccion_documento.encabezado_carga_documento_F8) {
-                abrirModal('modal_Documento_Carga');
-                ///Actualiza_Maestro_Documento_Transaccion_Carga(Datos_hgi_Documento_Transaccion);
-                //Set_Documento_Transaccion_Carga(txt_hgi_PuntoDeVenta_Transaccion);
-                $('#Documento_Transaccion_Carga').dxLookup({ value: txt_hgi_PuntoDeVenta_Transaccion });
+                // Abrir modal
+                abrirModal('PuntoDeVenta_ModalCargarDocumento');
+
+                ///Actualiza_Maestro_PuntoDeVenta_ModalCargarDocumento_Transaccion(Datos_hgi_Documento_Transaccion);
+                //Set_PuntoDeVenta_ModalCargarDocumento_Transaccion(txt_hgi_PuntoDeVenta_Transaccion);
+
+                $('#PuntoDeVenta_ModalCargarDocumento_Transaccion').dxLookup({ value: txt_hgi_PuntoDeVenta_Transaccion });
                 imagen_de_carga = false;
+
+                // Consulta el último documento de la transacción
                 SrvTransacciones.ConsultarDocumentoConsecutivo(txt_hgi_PuntoDeVenta_Transaccion).then(function (ultimo_consecutivo) {
-                    $("#Documento_Carga").dxNumberBox({
-                        value: ultimo_consecutivo
-                    });
+                    $("#PuntoDeVenta_ModalCargarDocumento_Documento").dxNumberBox({ value: ultimo_consecutivo, max: ultimo_consecutivo });
                     txt_hgi_PuntoDeVenta_Documento = ultimo_consecutivo;
                 });
 
-                $('#txt_filtro_Documento_Transaccion_Carga').focus();
+                // Enfocar campo Transacción del modal Cargar documento
+                var indexTransaccion = $("#PuntoDeVenta_ModalCargarDocumento_Transaccion").dxLookup("instance").option().tabIndex;
+                indexTransaccion = indexTransaccion - 1;
+                envia_foco_al_siguiente_campo(indexTransaccion);
             }
         }
     });
@@ -5455,10 +5462,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     }
 
     //Cargar Encabezado del Pedido
-    $rootScope.CargarDocumentoF8 = function () {
-        var documento_carga = $('#Documento_Carga').dxNumberBox("instance").option().value;
-        var transaccion_carga = $('#Documento_Transaccion_Carga').dxLookup("instance").option().value;
-        SrvDocumentos.CargarDocumentoF8(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento + 1, transaccion_carga, documento_carga).then(function (data) {
+    $rootScope.PuntoDeVenta_CargarDocumentoF8 = function () {
+        var PuntoDeVenta_ModalCargarDocumento_Documento = $('#PuntoDeVenta_ModalCargarDocumento_Documento').dxNumberBox("instance").option().value;
+        var transaccion_carga = $('#PuntoDeVenta_ModalCargarDocumento_Transaccion').dxLookup("instance").option().value;
+        SrvDocumentos.CargarDocumentoF8(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento + 1, transaccion_carga, PuntoDeVenta_ModalCargarDocumento_Documento).then(function (data) {
             try {
                 if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
                     LoadSwalBasic('error', 'Proceso', data.mensaje_contable, 'btn btn-danger', 'Aceptar');
@@ -8067,13 +8074,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     }
 
     $scope.TeclaEnterDocumentoTransaccionesCargaCtrl = function (codigo_transaccion) {
-
         if ((codigo_transaccion != "" && codigo_transaccion != undefined) && configuracion_transaccion_documento.encabezado_maneja_pedido) {
             imagen_de_carga = false;
             SrvTransacciones.ConsultarDocumentoConsecutivo(codigo_transaccion).then(function (ultimo_consecutivo) {
-                $("#Documento_Carga").dxNumberBox({
-                    value: ultimo_consecutivo
-                });
+                $("#PuntoDeVenta_ModalCargarDocumento_Documento").dxNumberBox({  value: ultimo_consecutivo });
             });
         }
     }
@@ -8182,66 +8186,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         onClick: function (e) {
             cerrarModal('modal_Documento_Pedidos');
         },
-
     });
 
-    $("#Btn_Documento_Carga_Aceptar").dxButton({
-        text: "Aceptar",
-        type: "success",
-        tabIndex: 2002,
-        validationGroup: ValidarGestionDocumentoPedido,
-        onClick: function (e) {
+    // Obtener número para el tab index
+    let indexPuntoDeVenta = codPermiso_PuntoDeVenta + "01";
+    indexPuntoDeVenta = parseInt(indexPuntoDeVenta);
 
+    // Cargar lista de transacciones
+    CargarListaLookup("/api/Transacciones/ObtenerLista?transaccion_tipo_pos=true", "PuntoDeVenta_ModalCargarDocumento_Transaccion", "Transacción", "IntIdTransaccion", "StrDescripcion", indexPuntoDeVenta);
 
-            //Proceso Cargar documento F8
-            try {
-
-                if (configuracion_transaccion_documento.encabezado_carga_documento_F8) {
-                    var documento = $('#Documento_Carga').dxNumberBox("instance").option().value;
-                    LoadSwalConfirm('warning', 'Cargar Documento', '¿Desea cargar el documento ' + documento + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarDocumentoF8);
-                    cerrarModal('modal_Documento_Carga');
-
-
-                }
-            } catch (e) {
-
-            }
-
-
-        },
-
-    });
-
-    $("#Btn_Documento_Carga_Cancelar").dxButton({
-        text: "Cancelar",
-        type: "danger",
-        tabIndex: 2003,
-        validationGroup: ValidarGestionDocumentoPedido,
-        onClick: function (e) {
-            cerrarModal('modal_Documento_Carga');
-        },
-
-    });
-
-    CargarListaLookup("/api/Transacciones/ObtenerLista", "Documento_Transaccion_Carga", "Transacción", "IntIdTransaccion", "StrDescripcion", 2000);
-    //SrvComboTabla.ObtenerFiltro({
-    //	Titulo: "Transacción",
-    //	Nombre: 'Documento_Transaccion_Carga',
-    //	urlapi: '/api/Transacciones/Consultar?valida_permiso=false',
-    //	ValidarVacio: true,
-    //	index: 2000,
-    //	LargoCodigo: 3,
-    //	LargoTexto: 9,
-    //	Nombre_Function: "TeclaEnterDocumentoTransaccionesCarga();",
-    //	//Grupo_Validacion: "ValidarPuntoDeVenta"
-    //}
-    //).then(function (Datos) {
-    //	$scope.Documento_Transaccion_Carga = Datos;
-    //});
-
-    $("#Documento_Carga").dxNumberBox({
+    // Mostrar campo Documento
+    $("#PuntoDeVenta_ModalCargarDocumento_Documento").dxNumberBox({
         value: 0,
-        tabIndex: 2001,
+        tabIndex: indexPuntoDeVenta + 1,
         inputAttr: {
             style: "text-align:right;",
         }
@@ -8249,12 +8206,41 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         validationGroup: ValidarGestionDocumentoPedido,
         validationRules: [{
             type: "required",
-            message: "Documento Requerido"
+            message: "Documento requerido"
         }, {
             type: "range",
             min: 0,
-            message: "Documento no Valido"
+            message: "Documento no válido"
         }]
+    });
+
+    // Botón para cerrar modal Cargar documento
+    $("#PuntoDeVenta_ModalCargarDocumento_BtnAceptar").dxButton({
+        text: "Aceptar",
+        type: "success",
+        tabIndex: indexPuntoDeVenta + 2,
+        validationGroup: ValidarGestionDocumentoPedido,
+        onClick: function (e) {
+            // Proceso Cargar documento F8
+            try {
+                if (configuracion_transaccion_documento.encabezado_carga_documento_F8) {
+                    var documento = $('#PuntoDeVenta_ModalCargarDocumento_Documento').dxNumberBox("instance").option().value;
+                    LoadSwalConfirm('warning', 'Cargar Documento', '¿Desea cargar el documento ' + documento + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.PuntoDeVenta_CargarDocumentoF8);
+                    cerrarModal('PuntoDeVenta_ModalCargarDocumento');
+                }
+            } catch (e) { }
+        },
+    });
+
+    // Botón para cerrar modal Cargar documento
+    $("#PuntoDeVenta_ModalCargarDocumento_BtnCancelar").dxButton({
+        text: "Cancelar",
+        type: "danger",
+        tabIndex: indexPuntoDeVenta + 3,
+        validationGroup: ValidarGestionDocumentoPedido,
+        onClick: function (e) {
+            cerrarModal('PuntoDeVenta_ModalCargarDocumento');
+        },
     });
 
     //Pago en Documento Tipo Pos
@@ -8801,7 +8787,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //});
     }
 
-
     //Carga nuevo Detalle Banco de Pago en Blanco
     function CrearNuevoDocumentoPago(data) {
         consecutivoPago = 0;
@@ -8834,8 +8819,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             "IntValor": $('#txtdocumento_banco_pagoPos_Valor_' + index).dxNumberBox("instance").option().value,//detalle.Valor,
             "StrObservaciones": ($("#txtdocumento_observacion_pagoPos_cursor_" + index).val() == undefined || $("#txtdocumento_observacion_pagoPos_cursor_" + index).val() == "") ? "" : $("#txtdocumento_observacion_pagoPos_cursor_" + index).val(),//detalle.StrObservaciones//detalle.N
             "StrTransref": "0",
-
         }
+
         //angular.element('#DocumentosPagoController').scope().GuardarDetallePagoDocumentoCtrl(detalle, index);		
         $rootScope.GuardarPagoDocumentoCtrl(detalle, index);
     }
