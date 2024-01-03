@@ -21,7 +21,7 @@ var AlmacenDetalleApertura = new DevExpress.data.ArrayStore({
 });
 
 
-app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja, SrvCajas, SrvUsuariosPerfil, SrvOpcionesPorUsuario, SrvDetalleMovCaja) {
+app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja, SrvCajas, SrvUsuariosPerfil, SrvOpcionesPorUsuario, SrvDetalleMovCaja, SrvDetalleMovCaja1, SrvDenominaciones) {
 
 
     // Instanciar variables
@@ -573,7 +573,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 },
             });
 
-            ConsultarDetalleApertura();
+            ConsultarDetalleApertura(1, 0);
 
 
         }
@@ -863,7 +863,15 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
     //** FINALIZA MODAL ABRIR CAJA **//
 
     //** GRID DETALLE APERTURA **//
-    function ConsultarDetalleApertura() {
+    function ConsultarDetalleApertura(estado_caja, tipo_mov) {
+
+        var bool_estado_caja;
+
+        if (estado_caja == 1) {
+            bool_estado_caja = true;
+        } else {
+            bool_estado_caja = false;
+        }
 
         $("#AbrirCaja_DocRef").dxTextBox({ value: '' });
         $("#AbrirCaja_Observaciones").dxTextArea({ value: '' });
@@ -937,37 +945,36 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 visible: true
             },
             onFocusedCellChanging: function (e) {
-                highlightChanges: false;
                 if (e.newColumnIndex == 3 && e.prevColumnIndex == 3) {
                     if (e.event.key === "Enter") {
                         $("#gridDetalleApertura").dxDataGrid("instance").addRow();
-                    }                 
+                    }
                 }
             },
-            onCellPrepared: function (options) {
-                var fieldData = options.value,
-                fieldHtml = "";
-                try {
-
-                    if (options.column.dataField == "IntCant") {
-                        if (fieldData != undefined) {
-                            var resultado = FormatoHgi.monto(fieldData, ptro_gen_cantidad_decimales);
-                            options.cellElement.html(resultado);
-                        }
-                    }
-
-                    if (options.column.dataField == "IntValorUni") {
-                        if (fieldData != undefined) {
-                            var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
-                            options.cellElement.html(resultado);
-                        }
-                    }
-                } catch (error) {
+            onInitNewRow: function (e) {
+                e.data = {
+                    IntCant: 0,
+                    IntValorUni: 0
                 }
             },
-            // Insertar
-            onRowInserting: function (e) {
-                var ObjMovimientoCaja= ({
+            //onEditorPreparing: function (e) {
+                
+            //    if (e.dataField == "IntDenominacion") {
+            //        e.editorOptions.onValueChanged = function (e) {
+            //            console.log(e)
+            //            //SrvDenominaciones.ObtenerValor(value).then(function (r) {
+            //            //    //rowData.IntValorUni = data;
+            //            //    e.row.data.IntValorUni = r
+            //            //    console.log(r)
+            //            //});
+            //        }
+            //    }
+            //},
+            onSaving: function (e) {
+
+                var lista_rows = e.changes;
+
+                var ObjMovimientoCaja = ({
                     StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
                     DatFechaA: new Date(),
                     StrIdUsuarioA: Datos_MovimientosCaja_StrIdUsuario,
@@ -978,42 +985,78 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
                     IntRetiros: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
                     IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
-                    IntEstado:1
+                    IntEstado: estado_caja
                 });
 
                 var ObjEstadoCaja = ({
                     StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
-                    IntEstado: true
+                    IntEstado: bool_estado_caja
                 });
 
-                console.log(ObjMovimientoCaja)
-
                 SrvMovimientosCaja.Guardar(ObjMovimientoCaja).then(function (data) {
+
+                    var ObjDetalleMovCaja = ({
+                        IntIdRegCaja: data.Datos.IntIdRegistroCaja,
+                        StrIdUsuario: Datos_MovimientosCaja_StrIdUsuario,
+                        DatFecha: new Date(),
+                        IntDocumento: Datos_MovimientosCaja_Detalle_DocRef,
+                        IntTipo: tipo_mov,
+                        IntValor: 0,
+                        StrObs: Datos_MovimientosCaja_Detalle_Observaciones,
+                        IntTurno: 0,
+                    });
+
                     SrvCajas.EditarEstado(ObjEstadoCaja).then(function (data) {
                         $("#BtnAbrirCajaMov").dxButton({ disabled: true });
                         $("#BtnRetiroParcialMov").dxButton({ disabled: false });
                         $("#BtnCerrarCajaMov").dxButton({ disabled: false });
-                        popup_abrircaja.hide();
-                    })
-                })
 
-                var ObjDetalleMovCaja = ({
-                    StrIdUsuario: Datos_MovimientosCaja_StrIdUsuario,
-                    DatFecha: new Date(),
-                    IntDocumento: Datos_MovimientosCaja_Detalle_DocRef,
-                    IntTipo: 0,
-                    IntValor: 0,
-                    StrObs:Datos_MovimientosCaja_Detalle_Observaciones,
-                    IntTurno: 0,
+                        SrvDetalleMovCaja.Guardar(ObjDetalleMovCaja).then(function (data) {
+
+                            lista_rows.forEach(function (e) {
+
+                                //Cierro la vista modal
+                                popup_abrircaja.hide();
+                                //LoadSwalBasic('success', 'Notificación', 'Caja abierta exitosamente', 'btn btn-success', 'Aceptar');
+                                //DevExpress.ui.notify("Caja abierta exitosamente", 'success', 3000);
+
+                                if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
+
+                                    if (e.data.IntFormaPago == null) {
+                                        e.data.IntFormaPago = 0
+                                    }
+
+                                    if (e.data.IntDenominacion == null) {
+                                        e.data.IntDenominacion = ''
+                                    }
+
+                                    if (e.data.IntCant == null) {
+                                        e.data.IntCant = 0
+                                    }
+
+                                    if (e.data.IntValorUni == null) {
+                                        e.data.IntValorUni = 0
+                                    }
+
+                                    var ObjDetalleMovCaja1 = ({
+                                        IdDetReg: data.Datos.IdDetReg,
+                                        IntFormaPago: e.data.IntFormaPago,
+                                        IntDenominacion: e.data.IntDenominacion,
+                                        IntCant: e.data.IntCant,
+                                        IntValorUni: e.data.IntValorUni,
+                                        IntValor: e.data.IntCant * e.data.IntValorUni,
+                                        IntTurno: 0,
+                                    });
+
+                                    SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1)
+                                }
+
+                            });
+
+                        });
+
+                    });
                 });
-
-                //SrvDetalleMovCaja.Guardar(ObjDetalleMovCaja).then(function (data) {
-                //    //Cierro la vista modal
-                //    popup_abrircaja.hide();
-
-                //    //DevExpress.ui.notify("Caja abierta exitosamente", 'success', 3000);
-                //    LoadSwalBasic('success', 'Notificación', 'Caja abierta exitosamente', 'btn btn-success', 'Aceptar');
-                //})
             },
             columns: [
 	            {
@@ -1031,12 +1074,18 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 	                    }),
 	                    valueExpr: 'IntIdFormaPago',
 	                    displayExpr: 'StrDescripcion',
-	                    searchExpr: ['IntIdFormaPago', 'StrDescripcion']
+	                    searchExpr: ['IntIdFormaPago', 'StrDescripcion'],
 	                },
 	            },
 	            {
 	                caption: 'Denominación',
 	                dataField: 'IntDenominacion',
+	                //setCellValue(rowData, value) {
+	                //    rowData.IntDenominacion = value;
+	                //    SrvDenominaciones.ObtenerValor(value).then(function (data) {
+	                //        rowData.IntValorUni = data;
+	                //    });                    
+	                //},
 	                lookup: {
 	                    dataSource: DevExpress.data.AspNet.createStore({
 	                        key: 'StrIdDenominacion',
@@ -1055,6 +1104,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 {
                     caption: 'Cantidad',
                     dataField: 'IntCant',
+                    dataType: 'number',
                     format: {
                         type: "fixedPoint",
                         precision: ptro_gen_cantidad_decimales,
@@ -1069,6 +1119,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 {
                     caption: 'Valor Unitario',
                     dataField: 'IntValorUni',
+                    dataType: 'number',
                     format: {
                         type: "fixedPoint",
                         precision: ptro_gen_valor_decimales,
@@ -1083,6 +1134,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 {
                     caption: 'Total',
                     dataField: 'IntValor',
+                    dataType: 'number',
                     calculateCellValue: function (rowData) {
                         if (rowData.IntCant != null && rowData.IntValorUni != null) {
 
@@ -1098,14 +1150,14 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         format: {
                             type: "fixedPoint",
                             precision: ptro_gen_valor_decimales,
-                        }
+                        },
                     },
                 },
             ]
         });
 
         //setTimeout(function () {
-            $("#gridDetalleApertura").dxDataGrid("instance").addRow();
+        $("#gridDetalleApertura").dxDataGrid("instance").addRow();
         //}, 500);
 
 

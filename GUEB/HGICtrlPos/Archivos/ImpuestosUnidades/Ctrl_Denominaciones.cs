@@ -131,6 +131,20 @@ namespace HGICtrlAdministrativo
 
 
         /// <summary>
+        /// Obtiene valor de la denominacion
+        /// </summary>
+        /// <returns>datos</returns>
+        public float ConsultarValor(string codigo)
+        {
+            var valor = (from item in context.TblDenominaciones
+                         where item.StrIdDenominacion == codigo
+                         select item.IntValor).FirstOrDefault();
+
+            return (float)valor;
+        }
+
+
+        /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion
         /// </summary>
         /// <param name="loadOptions"></param>

@@ -40,7 +40,9 @@ namespace HGICtrlAdministrativo
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = this.Add(objeto);
+                objeto.IdDetReg1 = ObtenerUltimo() + 1;
+
+                objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
 			{
@@ -49,8 +51,32 @@ namespace HGICtrlAdministrativo
 
 			return objeto_retorno;
 		}
-		#endregion
-	
-	}
+        #endregion
+
+        //Captura el ultimo IdDetReg1 de TblDetalleMovCaja1
+        public int ObtenerUltimo()
+        {
+            try
+            {
+
+                var ultimo_detalle1 = (from item in context.TblDetalleMovCaja1
+                                            select item).OrderByDescending(X => X.IdDetReg1).FirstOrDefault();
+
+                if (ultimo_detalle1 == null)
+                {
+                    return 0;
+                }
+                else
+                {
+                    return ultimo_detalle1.IdDetReg1;
+                }
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
+    }
 }
 

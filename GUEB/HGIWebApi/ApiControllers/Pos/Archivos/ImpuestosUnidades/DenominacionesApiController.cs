@@ -26,8 +26,6 @@ namespace HGIWebApi.ApiControllers
     public class DenominacionesApiController : ApiController
     {
 
-        //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
-        //En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.PosDenominaciones;
 
 
@@ -57,11 +55,6 @@ namespace HGIWebApi.ApiControllers
                 };
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -95,11 +88,6 @@ namespace HGIWebApi.ApiControllers
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -137,11 +125,6 @@ namespace HGIWebApi.ApiControllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -178,10 +161,27 @@ namespace HGIWebApi.ApiControllers
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
+            catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarValor(string codigo, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Denominaciones _ctrl = new Ctrl_Denominaciones(auth);
+
+                float valor = _ctrl.ConsultarValor(codigo);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, valor);
             }
             catch (Exception e)
             {
