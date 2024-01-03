@@ -20,6 +20,21 @@ var AlmacenDetalleApertura = new DevExpress.data.ArrayStore({
     data: detalle_apertura_storage,
 });
 
+detalle_cierre_storage = [];
+var AlmacenDetalleCierre = new DevExpress.data.ArrayStore({
+    key: "IdSeguridad",
+    data: detalle_cierre_storage,
+});
+
+detalle_retiro_storage = [];
+var AlmacenDetalleRetiro = new DevExpress.data.ArrayStore({
+    key: "IdSeguridad",
+    data: detalle_retiro_storage,
+});
+
+var saldo_caja = 0;
+var retiro_caja = 0;
+
 
 app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja, SrvCajas, SrvUsuariosPerfil, SrvOpcionesPorUsuario, SrvDetalleMovCaja, SrvDetalleMovCaja1, SrvDenominaciones) {
 
@@ -168,166 +183,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             showTitle: true,
         },
         onValueChanged: function (e) {
-
-            Datos_MovimientosCaja_StrIdCaja = e.value;
-            var index = $("#txtMovimientosCaja_StrIdCaja").dxLookup("instance").option().tabIndex;
-
-            // Validar si el campo está vacío = no han seleccionado una caja
-            if (Datos_MovimientosCaja_StrIdCaja == null || Datos_MovimientosCaja_StrIdCaja == '') {
-                // Limpiar vista
-                limpiarMovimientosCaja();
-
-                // Ocultar campos
-                $(".campo_encabezado").hide();
-
-                // Ocultar Estado caja
-                $(".estado_caja_container").hide();
-
-                // Ajustar posición contenedores
-                $("#PnlGridMovimientosCaja .row .container_left").removeClass("col-md-6").addClass("col-md-12");
-
-                // Agregar validación
-                $('#txtMovimientosCaja_StrIdCaja').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionMovimientosCaja,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Caja requerido(a)'
-                        },
-                    ]
-                });
-
-                $("#BtnAbrirCajaMov").dxButton({ disabled: true });
-                $("#BtnRetiroParcialMov").dxButton({ disabled: true });
-                $("#BtnCerrarCajaMov").dxButton({ disabled: true });
-
-                // Enfocar Caja
-                envia_foco_al_siguiente_campo(index - 1);
-            } else {
-                SrvCajas.ConsultarPorId(Datos_MovimientosCaja_StrIdCaja).then(function (resp) {
-
-                    //Consulta el estado de la caja para habilitar o no los botones
-                    var estado = resp.Datos.IntEstado;
-                    if (estado) {
-                        $("#BtnAbrirCajaMov").dxButton({ disabled: true });
-                        $("#BtnRetiroParcialMov").dxButton({ disabled: false });
-                        $("#BtnCerrarCajaMov").dxButton({ disabled: false });
-                    } else {
-                        $("#BtnAbrirCajaMov").dxButton({ disabled: false });
-                        $("#BtnRetiroParcialMov").dxButton({ disabled: true });
-                        $("#BtnCerrarCajaMov").dxButton({ disabled: true });
-                    }
-                });
-
-                /**
-                 * Consultar los Movimientos de la Caja
-                 */
-                // Validar si usuario tiene permisos de administrador
-                if (Datos_MovimientosCaja_StrIdUsuario != null) {
-                    // Consultar permisos del usuario
-                    if (PerfilAdmin) {
-                        // Habilitar campo Usuario
-                        $("#txtMovimientosCaja_Usuario").dxLookup({ disabled: false, readOnly: false });
-                        // Obtener Movimientos de Caja
-                        Maestro_MovimientosCaja_Obtener();
-                        // Ajustar posición contenedores
-                        $("#PnlGridMovimientosCaja .row .container_left").removeClass("col-md-12").addClass("col-md-6");
-
-                        // Mostrar Estado caja
-                        $(".estado_caja_container").show();
-                    } else {
-                        // Deshabilitar campo Usuario
-                        $("#txtMovimientosCaja_Usuario").dxLookup({ disabled: true, readOnly: true });
-                    }
-                }
-
-                /**
-                * Consultar el Estado de la Caja
-                */
-                // Consultar permisos del usuario
-                SrvOpcionesPorUsuario.ObtenerSinPermiso(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
-
-                    permisosUsuario = resp;
-
-                    // Obtener el estado de la caja
-                    Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_MovimientosCaja_StrIdCaja);
-
-                    // Validar si se obtuvieron permisos del usuario
-                    if (permisosUsuario) {
-                        // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
-                        if (permisosUsuario[47].Gestion == true) {
-                            // Ajustar posición contenedores
-                            $("#PnlGridMovimientosCaja .row .container_left").removeClass("col-md-12").addClass("col-md-6");
-
-                            // Mostrar Estado caja
-                            $(".estado_caja_container").show();
-                        }
-                    }
-                });
-
-                // Mostrar campos
-                $(".campo_encabezado").show();
-
-                // Fecha de apertura
-                $('#txtMovimientosCaja_DatFechaA').dxDateBox({
-                    tabIndex: -1,
-                    accessKey: 'MovimientosCaja_DatFechaA',
-                    type: 'datetime',
-                    value: Datos_MovimientosCaja_DatFechaA,
-                    readOnly: true,
-                    inputAttr: { 'aria-label': 'Fecha de apertura' },
-                    onValueChanged: function (data) {
-                        // Obtener valor campo
-                        Datos_MovimientosCaja_DatFechaA = data.value;
-                    },
-                });
-
-
-                // Fecha de cierre
-                $('#txtMovimientosCaja_DatFechaC').dxDateBox({
-                    tabIndex: -1,
-                    accessKey: 'MovimientosCaja_DatFechaC',
-                    type: 'datetime',
-                    value: Datos_MovimientosCaja_DatFechaC,
-                    readOnly: true,
-                    inputAttr: { 'aria-label': 'Fecha de cierre' },
-                    onValueChanged: function (data) {
-                        // Obtener valor campo
-                        Datos_MovimientosCaja_DatFechaC = data.value;
-                    },
-                });
-
-
-                // Usuario de apertura
-                $('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({
-                    tabIndex: -1,
-                    accessKey: 'MovimientosCaja_StrIdUsuarioA',
-                    value: Datos_MovimientosCaja_StrIdUsuarioA,
-                    readOnly: true,
-                    inputAttr: { 'aria-label': 'Usuario de apertura' },
-                    onValueChanged: function (data) {
-                        // Obtener valor campo
-                        Datos_MovimientosCaja_StrIdUsuarioA = data.value;
-                    },
-                });
-
-                // Usuario de cierre
-                $('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({
-                    tabIndex: -1,
-                    accessKey: 'MovimientosCaja_StrIdUsuarioC',
-                    value: Datos_MovimientosCaja_StrIdUsuarioC,
-                    readOnly: true,
-                    inputAttr: { 'aria-label': 'Usuario de cierre' },
-                    onValueChanged: function (data) {
-                        // Obtener valor campo
-                        Datos_MovimientosCaja_StrIdUsuarioC = data.value;
-                    },
-                });
-
-
-                // Enfocar al siguiente campo			
-                envia_foco_al_siguiente_campo(index);
-            }
+            ConsultarMovimientoCaja();
         },
     }).dxValidator({
         validationGroup: ValidarGestionMovimientosCaja,
@@ -338,6 +194,169 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             },
         ]
     });
+
+
+    function ConsultarMovimientoCaja() {
+        Datos_MovimientosCaja_StrIdCaja = $("#txtMovimientosCaja_StrIdCaja").dxLookup("instance").option().value;
+        var index = $("#txtMovimientosCaja_StrIdCaja").dxLookup("instance").option().tabIndex;
+
+        // Validar si el campo está vacío = no han seleccionado una caja
+        if (Datos_MovimientosCaja_StrIdCaja == null || Datos_MovimientosCaja_StrIdCaja == '') {
+            // Limpiar vista
+            limpiarMovimientosCaja();
+
+            // Ocultar campos
+            $(".campo_encabezado").hide();
+
+            // Ocultar Estado caja
+            $(".estado_caja_container").hide();
+
+            // Ajustar posición contenedores
+            $("#PnlGridMovimientosCaja .row .container_left").removeClass("col-md-6").addClass("col-md-12");
+
+            // Agregar validación
+            $('#txtMovimientosCaja_StrIdCaja').dxTextBox({}).dxValidator({
+                validationGroup: ValidarGestionMovimientosCaja,
+                validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Caja requerido(a)'
+                    },
+                ]
+            });
+
+            $("#BtnAbrirCajaMov").dxButton({ disabled: true });
+            $("#BtnRetiroParcialMov").dxButton({ disabled: true });
+            $("#BtnCerrarCajaMov").dxButton({ disabled: true });
+
+            // Enfocar Caja
+            envia_foco_al_siguiente_campo(index - 1);
+        } else {
+            SrvCajas.ConsultarPorId(Datos_MovimientosCaja_StrIdCaja).then(function (resp) {
+
+                //Consulta el estado de la caja para habilitar o no los botones
+                var estado = resp.Datos.IntEstado;
+                if (estado) {
+                    $("#BtnAbrirCajaMov").dxButton({ disabled: true });
+                    $("#BtnRetiroParcialMov").dxButton({ disabled: false });
+                    $("#BtnCerrarCajaMov").dxButton({ disabled: false });
+                } else {
+                    $("#BtnAbrirCajaMov").dxButton({ disabled: false });
+                    $("#BtnRetiroParcialMov").dxButton({ disabled: true });
+                    $("#BtnCerrarCajaMov").dxButton({ disabled: true });
+                }
+            });
+
+            /**
+             * Consultar los Movimientos de la Caja
+             */
+            // Validar si usuario tiene permisos de administrador
+            if (Datos_MovimientosCaja_StrIdUsuario != null) {
+                // Consultar permisos del usuario
+                if (PerfilAdmin) {
+                    // Habilitar campo Usuario
+                    $("#txtMovimientosCaja_Usuario").dxLookup({ disabled: false, readOnly: false });
+                    // Obtener Movimientos de Caja
+                    Maestro_MovimientosCaja_Obtener();
+                    // Ajustar posición contenedores
+                    $("#PnlGridMovimientosCaja .row .container_left").removeClass("col-md-12").addClass("col-md-6");
+
+                    // Mostrar Estado caja
+                    $(".estado_caja_container").show();
+                } else {
+                    // Deshabilitar campo Usuario
+                    $("#txtMovimientosCaja_Usuario").dxLookup({ disabled: true, readOnly: true });
+                }
+            }
+
+            /**
+            * Consultar el Estado de la Caja
+            */
+            // Consultar permisos del usuario
+            SrvOpcionesPorUsuario.ObtenerSinPermiso(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
+
+                permisosUsuario = resp;
+
+                // Obtener el estado de la caja
+                Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_MovimientosCaja_StrIdCaja);
+
+                // Validar si se obtuvieron permisos del usuario
+                if (permisosUsuario) {
+                    // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
+                    if (permisosUsuario[47].Gestion == true) {
+                        // Ajustar posición contenedores
+                        $("#PnlGridMovimientosCaja .row .container_left").removeClass("col-md-12").addClass("col-md-6");
+
+                        // Mostrar Estado caja
+                        $(".estado_caja_container").show();
+                    }
+                }
+            });
+
+            // Mostrar campos
+            $(".campo_encabezado").show();
+
+            // Fecha de apertura
+            $('#txtMovimientosCaja_DatFechaA').dxDateBox({
+                tabIndex: -1,
+                accessKey: 'MovimientosCaja_DatFechaA',
+                type: 'datetime',
+                value: Datos_MovimientosCaja_DatFechaA,
+                readOnly: true,
+                inputAttr: { 'aria-label': 'Fecha de apertura' },
+                onValueChanged: function (data) {
+                    // Obtener valor campo
+                    Datos_MovimientosCaja_DatFechaA = data.value;
+                },
+            });
+
+
+            // Fecha de cierre
+            $('#txtMovimientosCaja_DatFechaC').dxDateBox({
+                tabIndex: -1,
+                accessKey: 'MovimientosCaja_DatFechaC',
+                type: 'datetime',
+                value: Datos_MovimientosCaja_DatFechaC,
+                readOnly: true,
+                inputAttr: { 'aria-label': 'Fecha de cierre' },
+                onValueChanged: function (data) {
+                    // Obtener valor campo
+                    Datos_MovimientosCaja_DatFechaC = data.value;
+                },
+            });
+
+
+            // Usuario de apertura
+            $('#txtMovimientosCaja_StrIdUsuarioA').dxTextBox({
+                tabIndex: -1,
+                accessKey: 'MovimientosCaja_StrIdUsuarioA',
+                value: Datos_MovimientosCaja_StrIdUsuarioA,
+                readOnly: true,
+                inputAttr: { 'aria-label': 'Usuario de apertura' },
+                onValueChanged: function (data) {
+                    // Obtener valor campo
+                    Datos_MovimientosCaja_StrIdUsuarioA = data.value;
+                },
+            });
+
+            // Usuario de cierre
+            $('#txtMovimientosCaja_StrIdUsuarioC').dxTextBox({
+                tabIndex: -1,
+                accessKey: 'MovimientosCaja_StrIdUsuarioC',
+                value: Datos_MovimientosCaja_StrIdUsuarioC,
+                readOnly: true,
+                inputAttr: { 'aria-label': 'Usuario de cierre' },
+                onValueChanged: function (data) {
+                    // Obtener valor campo
+                    Datos_MovimientosCaja_StrIdUsuarioC = data.value;
+                },
+            });
+
+
+            // Enfocar al siguiente campo
+            envia_foco_al_siguiente_campo(index);
+        }
+    }
 
     // Usuario
     var listaLookupMovimientosDeCaja_Usuario = CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", "txtMovimientosCaja_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", -1);
@@ -461,7 +480,137 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         visible: true,
         onClick: function (e) {
 
+            saldo_caja = $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value;
             popup_abrircaja.show();
+
+            var selectcaja = $("#txtMovimientosCaja_StrIdCaja").dxLookup("instance").option().value;
+
+            if (PerfilAdmin) {
+                // Ajustar posición contenedores
+                $(".container_left").removeClass("col-12").addClass("col-6");
+                $(".container_right").removeClass("col-12").addClass("col-6");
+                // Mostrar Estado caja
+                $(".estado_caja_container").show();
+                Maestro_MovimientosCaja_ObtenerEstadoCaja(selectcaja);
+            } else {
+                SrvOpcionesPorUsuario.ObtenerSinPermiso(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
+
+                    var modal_permisosUsuario = resp;
+
+                    // Obtener el estado de la caja
+                    Maestro_MovimientosCaja_ObtenerEstadoCaja(selectcaja);
+
+                    // Validar si se obtuvieron permisos del usuario
+                    if (modal_permisosUsuario) {
+                        // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
+                        if (modal_permisosUsuario[47].Gestion == true) {
+                            // Ajustar posición contenedores
+                            $(".container_left").removeClass("col-12").addClass("col-6");
+                            $(".container_right").removeClass("col-12").addClass("col-6");
+                            // Mostrar Estado caja
+                            $(".estado_caja_container").show();
+                        }
+                    }
+                });
+            }
+
+            //Se cargan los campos del modal
+            var modal_caja = $(".AbrirCaja_StrIdCaja").dxLookup({
+                disabled: true,
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                value: selectcaja,
+                dataSource: DevExpress.data.AspNet.createStore({
+                    key: 'StrIdCaja',
+                    loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Cajas/ConsultarNew?valida_permiso=false`,
+
+                    onBeforeSend(method, ajaxOptions) {
+                        ajaxOptions.headers = {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        };
+                    },
+                }),
+                valueExpr: 'StrIdCaja',
+                displayExpr: 'StrDescripcion',
+            });
+
+            var modal_usuario = $(".AbrirCaja_StrIdUsuario").dxLookup({
+                disabled: true,
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                value: datos_usuario[0].StrIdUsuario,
+                dataSource: DevExpress.data.AspNet.createStore({
+                    key: 'StrIdUsuario',
+                    loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Usuarios/ConsultarNew?valida_permiso=false`,
+
+                    onBeforeSend(method, ajaxOptions) {
+                        ajaxOptions.headers = {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        };
+                    },
+                }),
+                valueExpr: 'StrIdUsuario',
+                displayExpr: 'StrNombre',
+            });
+
+            $('.AbrirCaja_DocRef').dxTextBox({
+                tabIndex: 402125,
+                onValueChanged: function (data) {
+                    Datos_MovimientosCaja_Detalle_DocRef = data.value;
+                },
+            });
+
+            $('.AbrirCaja_Observaciones').dxTextArea({
+                tabIndex: 402126,
+                height: 100,
+                onValueChanged: function (data) {
+                    Datos_MovimientosCaja_Detalle_Observaciones = data.value;
+                },
+            });
+
+            $("#BtnConfirmarAbrirCajaMov").dxButton({
+                icon: "check",
+                text: "Abrir Caja",
+                type: "success",
+                visible: true,
+                onClick: function (e) {
+                    $("#gridDetalleApertura").dxDataGrid("instance").saveEditData();
+
+                }
+            });
+
+            $("#BtnCancelarAbrirCajaMov").dxButton({
+                icon: "close",
+                text: "Cancelar",
+                type: "danger",
+                onClick: function (e) {
+                    popup_abrircaja.hide();
+                    limpiarmodalapertura();
+                },
+            });
+
+            ConsultarDetalleApertura(1, 0);
+
+
+        }
+    });
+
+    // Botón Retiro parcial
+    $("#BtnRetiroParcialMov").dxButton({
+        disabled: true,
+        icon: "print",
+        text: "Retiro parcial",
+        type: "default",
+        visible: true,
+        onClick: function (e) {
+
+            saldo_caja = $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value;
+            retiro_caja = $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value;
+            popup_retirocaja.show();
 
             var selectcaja = $("#txtMovimientosCaja_StrIdCaja").dxLookup("instance").option().value
 
@@ -495,7 +644,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             }
 
             //Se cargan los campos del modal
-            var modal_caja = $("#AbrirCaja_StrIdCaja").dxLookup({
+            var modal_caja = $(".AbrirCaja_StrIdCaja").dxLookup({
                 disabled: true,
                 dropDownOptions: {
                     hideOnOutsideClick: true,
@@ -516,7 +665,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 displayExpr: 'StrDescripcion',
             });
 
-            var modal_usuario = $("#AbrirCaja_StrIdUsuario").dxLookup({
+            var modal_usuario = $(".AbrirCaja_StrIdUsuario").dxLookup({
                 disabled: true,
                 dropDownOptions: {
                     hideOnOutsideClick: true,
@@ -537,14 +686,14 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 displayExpr: 'StrNombre',
             });
 
-            $('#AbrirCaja_DocRef').dxTextBox({
+            $('.AbrirCaja_DocRef').dxTextBox({
                 tabIndex: 402125,
                 onValueChanged: function (data) {
                     Datos_MovimientosCaja_Detalle_DocRef = data.value;
                 },
             });
 
-            $('#AbrirCaja_Observaciones').dxTextArea({
+            $('.AbrirCaja_Observaciones').dxTextArea({
                 tabIndex: 402126,
                 height: 100,
                 onValueChanged: function (data) {
@@ -552,41 +701,29 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 },
             });
 
-            $("#BtnConfirmarAbrirCajaMov").dxButton({
+            $("#BtnConfirmarRetiroCajaMov").dxButton({
                 icon: "check",
-                text: "Abrir Caja",
+                text: "Retiro Parcial",
                 type: "success",
                 visible: true,
                 onClick: function (e) {
-                    $("#gridDetalleApertura").dxDataGrid("instance").saveEditData();
-                    limpiarmodal();
+                    $("#gridDetalleRetiroParcial").dxDataGrid("instance").saveEditData();
+                    //limpiarmodalretiro();
                 }
             });
 
-            $("#BtnCancelarAbrirCajaMov").dxButton({
+            $("#BtnCancelarRetiroCajaMov").dxButton({
                 icon: "close",
                 text: "Cancelar",
                 type: "danger",
                 onClick: function (e) {
-                    popup_abrircaja.hide();
-                    limpiarmodal();
+                    popup_retirocaja.hide();
+                    limpiarmodalretiro();
                 },
             });
 
-            ConsultarDetalleApertura(1, 0);
-
-
-        }
-    });
-
-    // Botón Retiro parcial
-    $("#BtnRetiroParcialMov").dxButton({
-        disabled: true,
-        icon: "print",
-        text: "Retiro parcial",
-        type: "default",
-        visible: true,
-        onClick: function (e) { }
+            ConsultarDetalleRetiro(1, 1);
+        },
     });
 
     //Botón Cerrar Caja
@@ -595,8 +732,126 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         icon: "close",
         text: "Cerrar caja",
         type: "danger",
-        //validationGroup: ValidarPuntoDeVenta,
-        onClick: function (e) { },
+        onClick: function (e) {
+
+            saldo_caja = $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value;
+            retiro_caja = $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value;
+
+            popup_cerrarcaja.show();
+
+            var selectcaja = $("#txtMovimientosCaja_StrIdCaja").dxLookup("instance").option().value
+
+            if (PerfilAdmin) {
+                // Ajustar posición contenedores
+                $(".container_left").removeClass("col-12").addClass("col-6");
+                $(".container_right").removeClass("col-12").addClass("col-6");
+                // Mostrar Estado caja
+                $(".estado_caja_container").show();
+                Maestro_MovimientosCaja_ObtenerEstadoCaja(selectcaja);
+            } else {
+                SrvOpcionesPorUsuario.ObtenerSinPermiso(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
+
+                    var modal_permisosUsuario = resp;
+
+                    // Obtener el estado de la caja
+                    Maestro_MovimientosCaja_ObtenerEstadoCaja(selectcaja);
+
+                    // Validar si se obtuvieron permisos del usuario
+                    if (modal_permisosUsuario) {
+                        // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
+                        if (modal_permisosUsuario[47].Gestion == true) {
+                            // Ajustar posición contenedores
+                            $(".container_left").removeClass("col-12").addClass("col-6");
+                            $(".container_right").removeClass("col-12").addClass("col-6");
+                            // Mostrar Estado caja
+                            $(".estado_caja_container").show();
+                        }
+                    }
+                });
+            }
+
+            //Se cargan los campos del modal
+            var modal_caja = $(".AbrirCaja_StrIdCaja").dxLookup({
+                disabled: true,
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                value: selectcaja,
+                dataSource: DevExpress.data.AspNet.createStore({
+                    key: 'StrIdCaja',
+                    loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Cajas/ConsultarNew?valida_permiso=false`,
+
+                    onBeforeSend(method, ajaxOptions) {
+                        ajaxOptions.headers = {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        };
+                    },
+                }),
+                valueExpr: 'StrIdCaja',
+                displayExpr: 'StrDescripcion',
+            });
+
+            var modal_usuario = $(".AbrirCaja_StrIdUsuario").dxLookup({
+                disabled: true,
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                value: datos_usuario[0].StrIdUsuario,
+                dataSource: DevExpress.data.AspNet.createStore({
+                    key: 'StrIdUsuario',
+                    loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Usuarios/ConsultarNew?valida_permiso=false`,
+
+                    onBeforeSend(method, ajaxOptions) {
+                        ajaxOptions.headers = {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        };
+                    },
+                }),
+                valueExpr: 'StrIdUsuario',
+                displayExpr: 'StrNombre',
+            });
+
+            $('.AbrirCaja_DocRef').dxTextBox({
+                tabIndex: 402125,
+                onValueChanged: function (data) {
+                    Datos_MovimientosCaja_Detalle_DocRef = data.value;
+                },
+            });
+
+            $('.AbrirCaja_Observaciones').dxTextArea({
+                tabIndex: 402126,
+                height: 100,
+                onValueChanged: function (data) {
+                    Datos_MovimientosCaja_Detalle_Observaciones = data.value;
+                },
+            });
+
+            $("#BtnConfirmarCerrarCajaMov").dxButton({
+                icon: "check",
+                text: "Cerrar Caja",
+                type: "success",
+                visible: true,
+                onClick: function (e) {
+                    $("#gridDetalleCierre").dxDataGrid("instance").saveEditData();
+                    //limpiarmodalcierre();
+                }
+            });
+
+            $("#BtnCancelarCerrarCajaMov").dxButton({
+                icon: "close",
+                text: "Cancelar",
+                type: "danger",
+                onClick: function (e) {
+                    popup_cerrarcaja.hide();
+                    limpiarmodalcierre();
+                },
+            });
+
+            ConsultarDetalleCierre(0, 2);
+
+        },
     });
 
 
@@ -840,7 +1095,6 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
     }
 
     //** MODAL ABRIR CAJA **//
-
     $('#popup_abrircaja').dxScrollView({
         width: '100%',
         height: '100%',
@@ -850,7 +1104,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
     const popup_abrircaja = $('#popup_abrircaja').dxPopup({
         width: 700,
-        height: 540,
+        height: 500,
         container: '.content-wrapper',
         showTitle: true,
         title: 'Abrir Caja',
@@ -859,8 +1113,49 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         hideOnOutsideClick: false,
         showCloseButton: false,
     }).dxPopup('instance');
-
     //** FINALIZA MODAL ABRIR CAJA **//
+
+    //** MODAL CERRAR CAJA **//
+    $('#popup_cerrarcaja').dxScrollView({
+        width: '100%',
+        height: '100%',
+        showScrollbar: 'onScroll',
+        direction: 'vertical',
+    });
+
+    const popup_cerrarcaja = $('#popup_cerrarcaja').dxPopup({
+        width: 700,
+        height: 500,
+        container: '.content-wrapper',
+        showTitle: true,
+        title: 'Cerrar Caja',
+        visible: false,
+        dragEnabled: false,
+        hideOnOutsideClick: false,
+        showCloseButton: false,
+    }).dxPopup('instance');
+    //** FINALIZA MODAL CERRAR CAJA **//
+
+    //** MODAL RETIRO PARCIAL CAJA **//
+    $('#popup_retirocaja').dxScrollView({
+        width: '100%',
+        height: '100%',
+        showScrollbar: 'onScroll',
+        direction: 'vertical',
+    });
+
+    const popup_retirocaja = $('#popup_retirocaja').dxPopup({
+        width: 700,
+        height: 500,
+        container: '.content-wrapper',
+        showTitle: true,
+        title: 'Retiro Parcial',
+        visible: false,
+        dragEnabled: false,
+        hideOnOutsideClick: false,
+        showCloseButton: false,
+    }).dxPopup('instance');
+    //** FINALIZA MODAL RETIRO PARCIAL CAJA **//
 
     //** GRID DETALLE APERTURA **//
     function ConsultarDetalleApertura(estado_caja, tipo_mov) {
@@ -873,8 +1168,8 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             bool_estado_caja = false;
         }
 
-        $("#AbrirCaja_DocRef").dxTextBox({ value: '' });
-        $("#AbrirCaja_Observaciones").dxTextArea({ value: '' });
+        $(".AbrirCaja_DocRef").dxTextBox({ value: '' });
+        $(".AbrirCaja_Observaciones").dxTextArea({ value: '' });
         AlmacenDetalleApertura.clear();
 
         $("#gridDetalleApertura").dxDataGrid({
@@ -947,6 +1242,36 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             onFocusedCellChanging: function (e) {
                 if (e.newColumnIndex == 3 && e.prevColumnIndex == 3) {
                     if (e.event.key === "Enter") {
+                        var total = saldo_caja;
+                        e.rows.forEach(function (valor, indice, array) {
+                            total += (valor.data.IntCant * valor.data.IntValorUni);
+                        });
+
+                        $(".EstadoMovimientosCaja_Base").dxNumberBox({
+                            readOnly: true,
+                            value: total,
+                            format: {
+                                type: "fixedPoint",
+                                precision: ptro_gen_valor_decimales
+                            },
+                            inputAttr: {
+                                style: "padding: 0; text-align:right; font-size: 16px;",
+                            },
+                        });
+
+                        $(".EstadoMovimientosCaja_Saldo").dxNumberBox({
+                            readOnly: true,
+                            value: total,
+                            format: {
+                                type: "fixedPoint",
+                                precision: ptro_gen_valor_decimales
+                            },
+                            inputAttr: {
+                                style: "padding: 0; text-align:right; font-size: 16px;",
+                            },
+                        });
+
+
                         $("#gridDetalleApertura").dxDataGrid("instance").addRow();
                     }
                 }
@@ -958,7 +1283,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 }
             },
             //onEditorPreparing: function (e) {
-                
+
             //    if (e.dataField == "IntDenominacion") {
             //        e.editorOptions.onValueChanged = function (e) {
             //            console.log(e)
@@ -989,8 +1314,17 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 });
 
                 var ObjEstadoCaja = ({
+                    IntEstado: bool_estado_caja,
                     StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
-                    IntEstado: bool_estado_caja
+                    DatFechaA: new Date(),
+                    StrIdUsuarioA: Datos_MovimientosCaja_StrIdUsuario,
+                    DatFechaC: null,
+                    StrIdUsuarioC: null,
+                    IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value,
+                    IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
+                    IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
+                    IntRetiros: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
+                    IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
                 });
 
                 SrvMovimientosCaja.Guardar(ObjMovimientoCaja).then(function (data) {
@@ -1001,7 +1335,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         DatFecha: new Date(),
                         IntDocumento: Datos_MovimientosCaja_Detalle_DocRef,
                         IntTipo: tipo_mov,
-                        IntValor: 0,
+                        IntValor: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
                         StrObs: Datos_MovimientosCaja_Detalle_Observaciones,
                         IntTurno: 0,
                     });
@@ -1017,7 +1351,8 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
                                 //Cierro la vista modal
                                 popup_abrircaja.hide();
-                                //LoadSwalBasic('success', 'Notificación', 'Caja abierta exitosamente', 'btn btn-success', 'Aceptar');
+                                limpiarmodalapertura();
+                                LoadSwalBasic('success', 'Notificación', 'Caja abierta exitosamente', 'btn btn-success', 'Aceptar');
                                 //DevExpress.ui.notify("Caja abierta exitosamente", 'success', 3000);
 
                                 if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
@@ -1048,7 +1383,9 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                                         IntTurno: 0,
                                     });
 
-                                    SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1)
+                                    SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1).then(function (data) {
+                                        
+                                    });
                                 }
 
                             });
@@ -1159,17 +1496,677 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         //setTimeout(function () {
         $("#gridDetalleApertura").dxDataGrid("instance").addRow();
         //}, 500);
-
-
     }
-
     //** FINALIZA GRID DETALLE APERTURA **//
 
-    function limpiarmodal() {
-        $("#AbrirCaja_DocRef").dxTextBox({ value: '' });
-        $("#AbrirCaja_Observaciones").dxTextArea({ value: '' });
+    //** GRID DETALLE CIERRE **//
+    function ConsultarDetalleCierre(estado_caja, tipo_mov) {
+
+        var bool_estado_caja;
+
+        if (estado_caja == 1) {
+            bool_estado_caja = true;
+        } else {
+            bool_estado_caja = false;
+        }
+
+        $(".AbrirCaja_DocRef").dxTextBox({ value: '' });
+        $(".AbrirCaja_Observaciones").dxTextArea({ value: '' });
+        AlmacenDetalleCierre.clear();
+
+        $("#gridDetalleCierre").dxDataGrid({
+            dataSource: {
+                store: AlmacenDetalleCierre,
+                reshapeOnPush: true,
+                pushAggregationTimeout: 100,
+            },
+
+            sorting: {
+                mode: 'multiple',
+            },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
+            toolbar: {
+                items: [
+                  {
+                      location: "after",
+                      widget: "dxButton",
+                      visible: Agregar,
+                      options: {
+                          icon: "add", elementAttr: { title: "Nuevo" },
+                          onClick: function () {
+                              $("#gridDetalleCierre").dxDataGrid("instance").addRow();
+                          }
+                      }
+                  }
+                ]
+            },
+            highlightChanges: false,
+            editing: {
+                mode: "batch",
+                highlightChanges: false,
+                startEditAction: 'click',
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                useIcons: true,
+                newRowPosition: 'last',
+                highlightChanges: false,
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IdSeguridad"],
+            filterRow: {
+                visible: true,
+                //applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            onFocusedCellChanging: function (e) {
+                if (e.newColumnIndex == 3 && e.prevColumnIndex == 3) {
+                    if (e.event.key === "Enter") {
+                        var total = saldo_caja;
+                        var retiro = retiro_caja;
+                        e.rows.forEach(function (valor, indice, array) {
+                            total -= (valor.data.IntCant * valor.data.IntValorUni);
+                            retiro += (valor.data.IntCant * valor.data.IntValorUni);
+                        });
+
+                        $(".EstadoMovimientosCaja_Retiros").dxNumberBox({
+                            readOnly: true,
+                            value: retiro,
+                            format: {
+                                type: "fixedPoint",
+                                precision: ptro_gen_valor_decimales
+                            },
+                            inputAttr: {
+                                style: "padding: 0; text-align:right; font-size: 16px;",
+                            },
+                        });
+
+                        $(".EstadoMovimientosCaja_Saldo").dxNumberBox({
+                            readOnly: true,
+                            value: total,
+                            format: {
+                                type: "fixedPoint",
+                                precision: ptro_gen_valor_decimales
+                            },
+                            inputAttr: {
+                                style: "padding: 0; text-align:right; font-size: 16px;",
+                            },
+                        });
+
+                        $("#gridDetalleCierre").dxDataGrid("instance").addRow();
+                    }
+                }
+            },
+            onInitNewRow: function (e) {
+                e.data = {
+                    IntCant: 0,
+                    IntValorUni: 0
+                }
+            },
+            onSaving: function (e) {
+
+                var lista_rows = e.changes;
+
+                var ObjMovimientoCaja = ({
+                    StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
+                    DatFechaC: new Date(),
+                    StrIdUsuarioC: Datos_MovimientosCaja_StrIdUsuario,
+                    IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value,
+                    IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
+                    IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
+                    IntRetiros: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
+                    IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
+                    IntEstado: estado_caja
+                });
+
+                var ObjEstadoCaja = ({
+                    IntEstado: bool_estado_caja,
+                    StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
+                    DatFechaC: new Date(),
+                    StrIdUsuarioC: Datos_MovimientosCaja_StrIdUsuario,
+                    IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value - $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
+                    IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
+                    IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
+                    IntRetiros: 0,
+                    IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
+                });
+
+                SrvMovimientosCaja.Editar(ObjMovimientoCaja).then(function (data) {
+
+                    var ObjDetalleMovCaja = ({
+                        IntIdRegCaja: data.Datos.IntIdRegistroCaja,
+                        StrIdUsuario: Datos_MovimientosCaja_StrIdUsuario,
+                        DatFecha: new Date(),
+                        IntDocumento: Datos_MovimientosCaja_Detalle_DocRef,
+                        IntTipo: tipo_mov,
+                        IntValor: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
+                        StrObs: Datos_MovimientosCaja_Detalle_Observaciones,
+                        IntTurno: 0,
+                    });
+
+                    SrvCajas.EditarEstadoC(ObjEstadoCaja).then(function (data) {
+                        $("#BtnAbrirCajaMov").dxButton({ disabled: false });
+                        $("#BtnRetiroParcialMov").dxButton({ disabled: true });
+                        $("#BtnCerrarCajaMov").dxButton({ disabled: true });
+
+                        SrvDetalleMovCaja.Guardar(ObjDetalleMovCaja).then(function (data) {
+
+                            lista_rows.forEach(function (e) {
+
+                                //Cierro la vista modal
+                                popup_cerrarcaja.hide();
+                                limpiarmodalcierre();
+                                LoadSwalBasic('success', 'Notificación', 'Caja cerrada exitosamente', 'btn btn-success', 'Aceptar');
+                                //DevExpress.ui.notify("Caja abierta exitosamente", 'success', 3000);
+
+                                if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
+
+                                    if (e.data.IntFormaPago == null) {
+                                        e.data.IntFormaPago = 0
+                                    }
+
+                                    if (e.data.IntDenominacion == null) {
+                                        e.data.IntDenominacion = ''
+                                    }
+
+                                    if (e.data.IntCant == null) {
+                                        e.data.IntCant = 0
+                                    }
+
+                                    if (e.data.IntValorUni == null) {
+                                        e.data.IntValorUni = 0
+                                    }
+
+                                    var ObjDetalleMovCaja1 = ({
+                                        IdDetReg: data.Datos.IdDetReg,
+                                        IntFormaPago: e.data.IntFormaPago,
+                                        IntDenominacion: e.data.IntDenominacion,
+                                        IntCant: e.data.IntCant,
+                                        IntValorUni: e.data.IntValorUni,
+                                        IntValor: e.data.IntCant * e.data.IntValorUni,
+                                        IntTurno: 0,
+                                    });
+
+                                    SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1).then(function (data) {
+                                        
+                                    });
+                                }
+
+                            });
+
+                        });
+
+                    });
+                });
+            },
+            columns: [
+                {
+                    caption: 'Forma de Pago',
+                    dataField: 'IntFormaPago',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IntIdFormaPago',
+                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/FormasPago/ConsultarNew',
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IntIdFormaPago',
+                        displayExpr: 'StrDescripcion',
+                        searchExpr: ['IntIdFormaPago', 'StrDescripcion'],
+                    },
+                },
+                {
+                    caption: 'Denominación',
+                    dataField: 'IntDenominacion',
+                    //setCellValue(rowData, value) {
+                    //    rowData.IntDenominacion = value;
+                    //    SrvDenominaciones.ObtenerValor(value).then(function (data) {
+                    //        rowData.IntValorUni = data;
+                    //    });                    
+                    //},
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdDenominacion',
+                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Denominaciones/ConsultarNew?valida_permiso=false',
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdDenominacion',
+                        displayExpr: 'StrDescripcion',
+                        searchExpr: ['StrIdDenominacion', 'StrDescripcion']
+                    },
+                },
+                {
+                    caption: 'Cantidad',
+                    dataField: 'IntCant',
+                    dataType: 'number',
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_cantidad_decimales,
+                    },
+                    editorOptions: {
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_cantidad_decimales,
+                        }
+                    },
+                },
+                {
+                    caption: 'Valor Unitario',
+                    dataField: 'IntValorUni',
+                    dataType: 'number',
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales,
+                    },
+                    editorOptions: {
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_valor_decimales,
+                        }
+                    },
+                },
+                {
+                    caption: 'Total',
+                    dataField: 'IntValor',
+                    dataType: 'number',
+                    calculateCellValue: function (rowData) {
+                        if (rowData.IntCant != null && rowData.IntValorUni != null) {
+
+                            return rowData.IntCant * rowData.IntValorUni;
+                        }
+                    },
+                    allowEditing: false,
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales,
+                    },
+                    editorOptions: {
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_valor_decimales,
+                        },
+                    },
+                },
+            ]
+        });
+
+        //setTimeout(function () {
+        $("#gridDetalleCierre").dxDataGrid("instance").addRow();
+        //}, 500);
+    }
+    //** FINALIZA GRID DETALLE CIERRE **//
+
+    //** GRID DETALLE RETIRO **//
+    function ConsultarDetalleRetiro(estado_caja, tipo_mov) {
+
+        var bool_estado_caja;
+
+        if (estado_caja == 1) {
+            bool_estado_caja = true;
+        } else {
+            bool_estado_caja = false;
+        }
+
+        $(".AbrirCaja_DocRef").dxTextBox({ value: '' });
+        $(".AbrirCaja_Observaciones").dxTextArea({ value: '' });
+        AlmacenDetalleCierre.clear();
+
+        $("#gridDetalleRetiroParcial").dxDataGrid({
+            dataSource: {
+                store: AlmacenDetalleCierre,
+                reshapeOnPush: true,
+                pushAggregationTimeout: 100,
+            },
+
+            sorting: {
+                mode: 'multiple',
+            },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
+            toolbar: {
+                items: [
+                  {
+                      location: "after",
+                      widget: "dxButton",
+                      visible: Agregar,
+                      options: {
+                          icon: "add", elementAttr: { title: "Nuevo" },
+                          onClick: function () {
+                              $("#gridDetalleRetiroParcial").dxDataGrid("instance").addRow();
+                          }
+                      }
+                  }
+                ]
+            },
+            highlightChanges: false,
+            editing: {
+                mode: "batch",
+                highlightChanges: false,
+                startEditAction: 'click',
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                useIcons: true,
+                newRowPosition: 'last',
+                highlightChanges: false,
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IdSeguridad"],
+            filterRow: {
+                visible: true,
+                //applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            onFocusedCellChanging: function (e) {
+                if (e.newColumnIndex == 3 && e.prevColumnIndex == 3) {
+                    if (e.event.key === "Enter") {
+                        var total = saldo_caja;
+                        var retiro = retiro_caja;
+                        e.rows.forEach(function (valor, indice, array) {
+                            total -= (valor.data.IntCant * valor.data.IntValorUni);
+                            retiro += (valor.data.IntCant * valor.data.IntValorUni);
+                        });
+
+                        $(".EstadoMovimientosCaja_Retiros").dxNumberBox({
+                            readOnly: true,
+                            value: retiro,
+                            format: {
+                                type: "fixedPoint",
+                                precision: ptro_gen_valor_decimales
+                            },
+                            inputAttr: {
+                                style: "padding: 0; text-align:right; font-size: 16px;",
+                            },
+                        });
+
+                        $(".EstadoMovimientosCaja_Saldo").dxNumberBox({
+                            readOnly: true,
+                            value: total,
+                            format: {
+                                type: "fixedPoint",
+                                precision: ptro_gen_valor_decimales
+                            },
+                            inputAttr: {
+                                style: "padding: 0; text-align:right; font-size: 16px;",
+                            },
+                        });
+
+                        $("#gridDetalleRetiroParcial").dxDataGrid("instance").addRow();
+                    }
+                }
+            },
+            onInitNewRow: function (e) {
+                e.data = {
+                    IntCant: 0,
+                    IntValorUni: 0
+                }
+            },
+            onSaving: function (e) {
+
+                var lista_rows = e.changes;
+
+                var ObjMovimientoCaja = ({
+                    StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
+                    IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value,
+                    IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
+                    IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
+                    IntRetiros: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
+                    IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
+                });
+
+                var ObjEstadoCaja = ({
+                    StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
+                    IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value,
+                    IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
+                    IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
+                    IntRetiros: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
+                    IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
+                });
+
+                SrvMovimientosCaja.EditarRetiro(ObjMovimientoCaja).then(function (data) {
+
+                    var ObjDetalleMovCaja = ({
+                        IntIdRegCaja: data.Datos.IntIdRegistroCaja,
+                        StrIdUsuario: Datos_MovimientosCaja_StrIdUsuario,
+                        DatFecha: new Date(),
+                        IntDocumento: Datos_MovimientosCaja_Detalle_DocRef,
+                        IntTipo: tipo_mov,
+                        IntValor: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
+                        StrObs: Datos_MovimientosCaja_Detalle_Observaciones,
+                        IntTurno: 0,
+                    });
+
+                    SrvCajas.EditarEstadoR(ObjEstadoCaja).then(function (data) {
+                        $("#BtnAbrirCajaMov").dxButton({ disabled: false });
+                        $("#BtnRetiroParcialMov").dxButton({ disabled: true });
+                        $("#BtnCerrarCajaMov").dxButton({ disabled: true });
+
+                        SrvDetalleMovCaja.Guardar(ObjDetalleMovCaja).then(function (data) {
+
+                            lista_rows.forEach(function (e) {
+
+                                //Cierro la vista modal
+                                popup_retirocaja.hide();
+                                limpiarmodalretiro();
+                                LoadSwalBasic('success', 'Notificación', 'Retiro parcial exitoso', 'btn btn-success', 'Aceptar');
+                                //DevExpress.ui.notify("Caja abierta exitosamente", 'success', 3000);
+
+                                if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
+
+                                    if (e.data.IntFormaPago == null) {
+                                        e.data.IntFormaPago = 0
+                                    }
+
+                                    if (e.data.IntDenominacion == null) {
+                                        e.data.IntDenominacion = ''
+                                    }
+
+                                    if (e.data.IntCant == null) {
+                                        e.data.IntCant = 0
+                                    }
+
+                                    if (e.data.IntValorUni == null) {
+                                        e.data.IntValorUni = 0
+                                    }
+
+                                    var ObjDetalleMovCaja1 = ({
+                                        IdDetReg: data.Datos.IdDetReg,
+                                        IntFormaPago: e.data.IntFormaPago,
+                                        IntDenominacion: e.data.IntDenominacion,
+                                        IntCant: e.data.IntCant,
+                                        IntValorUni: e.data.IntValorUni,
+                                        IntValor: e.data.IntCant * e.data.IntValorUni,
+                                        IntTurno: 0,
+                                    });
+
+                                    SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1).then(function (data) {
+                                        
+                                    });
+                                }
+
+                            });
+
+                        });
+
+                    });
+                });
+            },
+            columns: [
+                {
+                    caption: 'Forma de Pago',
+                    dataField: 'IntFormaPago',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IntIdFormaPago',
+                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/FormasPago/ConsultarNew',
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IntIdFormaPago',
+                        displayExpr: 'StrDescripcion',
+                        searchExpr: ['IntIdFormaPago', 'StrDescripcion'],
+                    },
+                },
+                {
+                    caption: 'Denominación',
+                    dataField: 'IntDenominacion',
+                    //setCellValue(rowData, value) {
+                    //    rowData.IntDenominacion = value;
+                    //    SrvDenominaciones.ObtenerValor(value).then(function (data) {
+                    //        rowData.IntValorUni = data;
+                    //    });                    
+                    //},
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdDenominacion',
+                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Denominaciones/ConsultarNew?valida_permiso=false',
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdDenominacion',
+                        displayExpr: 'StrDescripcion',
+                        searchExpr: ['StrIdDenominacion', 'StrDescripcion']
+                    },
+                },
+                {
+                    caption: 'Cantidad',
+                    dataField: 'IntCant',
+                    dataType: 'number',
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_cantidad_decimales,
+                    },
+                    editorOptions: {
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_cantidad_decimales,
+                        }
+                    },
+                },
+                {
+                    caption: 'Valor Unitario',
+                    dataField: 'IntValorUni',
+                    dataType: 'number',
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales,
+                    },
+                    editorOptions: {
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_valor_decimales,
+                        }
+                    },
+                },
+                {
+                    caption: 'Total',
+                    dataField: 'IntValor',
+                    dataType: 'number',
+                    calculateCellValue: function (rowData) {
+                        if (rowData.IntCant != null && rowData.IntValorUni != null) {
+
+                            return rowData.IntCant * rowData.IntValorUni;
+                        }
+                    },
+                    allowEditing: false,
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales,
+                    },
+                    editorOptions: {
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_valor_decimales,
+                        },
+                    },
+                },
+            ]
+        });
+
+        //setTimeout(function () {
+        $("#gridDetalleRetiroParcial").dxDataGrid("instance").addRow();
+        //}, 500);
+    }
+    //** FINALIZA GRID DETALLE RETIRO **//
+
+    function limpiarmodalapertura() {
+        $(".AbrirCaja_DocRef").dxTextBox({ value: '' });
+        $(".AbrirCaja_Observaciones").dxTextArea({ value: '' });
         AlmacenDetalleApertura.clear();
         $("#gridDetalleApertura").dxDataGrid("instance").cancelEditData();
+        ConsultarMovimientoCaja();
+    }
+
+    function limpiarmodalcierre() {
+        $(".AbrirCaja_DocRef").dxTextBox({ value: '' });
+        $(".AbrirCaja_Observaciones").dxTextArea({ value: '' });
+        AlmacenDetalleCierre.clear();
+        $("#gridDetalleCierre").dxDataGrid("instance").cancelEditData();
+        ConsultarMovimientoCaja();
+    }
+
+    function limpiarmodalretiro() {
+        $(".AbrirCaja_DocRef").dxTextBox({ value: '' });
+        $(".AbrirCaja_Observaciones").dxTextArea({ value: '' });
+        AlmacenDetalleRetiro.clear();
+        $("#gridDetalleRetiroParcial").dxDataGrid("instance").cancelEditData();
+        ConsultarMovimientoCaja();
     }
 
 

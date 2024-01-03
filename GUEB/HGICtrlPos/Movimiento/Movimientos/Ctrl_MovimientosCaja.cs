@@ -68,16 +68,12 @@ namespace HGICtrlAdministrativo
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = Consultar(objeto.IntIdRegistroCaja);
+				objeto_retorno = Consultar(objeto.StrIdCaja);
 				
 				if (objeto_retorno == null)
 					throw new ApplicationException("Registro No encontrado.");
 				
-				//QUITAR CAMPOS NO DESEADOS
-				objeto_retorno.IntIdRegistroCaja = objeto.IntIdRegistroCaja;
                 objeto_retorno.StrIdCaja = objeto.StrIdCaja;
-                objeto_retorno.DatFechaA = objeto.DatFechaA;
-                objeto_retorno.StrIdUsuarioA = objeto.StrIdUsuarioA;
                 objeto_retorno.DatFechaC = objeto.DatFechaC;
                 objeto_retorno.StrIdUsuarioC = objeto.StrIdUsuarioC;
                 objeto_retorno.IntBase = objeto.IntBase;
@@ -86,7 +82,6 @@ namespace HGICtrlAdministrativo
                 objeto_retorno.IntRetiros = objeto.IntRetiros;
                 objeto_retorno.IntSaldo = objeto.IntSaldo;
                 objeto_retorno.IntEstado = objeto.IntEstado;
-                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
 				
 				objeto_retorno = this.Edit(objeto_retorno);
 
@@ -98,15 +93,53 @@ namespace HGICtrlAdministrativo
 
 			return objeto_retorno;
 		}
-		#endregion
+
+
+        /// <summary>
+        /// Actualiza retiro parcial en TblMovimientosCaja
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblMovimientosCaja ActualizarRetiro(TblMovimientosCaja objeto)
+        {
+            TblMovimientosCaja objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = Consultar(objeto.StrIdCaja);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
+
+                objeto_retorno.StrIdCaja = objeto.StrIdCaja;
+                objeto_retorno.IntBase = objeto.IntBase;
+                objeto_retorno.IntVentas = objeto.IntVentas;
+                objeto_retorno.IntRecaudos = objeto.IntRecaudos;
+                objeto_retorno.IntRetiros = objeto.IntRetiros;
+                objeto_retorno.IntSaldo = objeto.IntSaldo;
+
+                objeto_retorno = this.Edit(objeto_retorno);
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Eliminar
         /// <summary>
-		/// Elimina un registro en TblMovimientosCaja
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto_retorno</returns>
-		public TblMovimientosCaja Eliminar(TblMovimientosCaja objeto)
+        /// Elimina un registro en TblMovimientosCaja
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblMovimientosCaja Eliminar(TblMovimientosCaja objeto)
 		{
 			TblMovimientosCaja objeto_retorno = null;
 
@@ -176,8 +209,16 @@ namespace HGICtrlAdministrativo
         public TblMovimientosCaja Consultar(int codigo)
         {
             var datos = (from item in context.TblMovimientosCaja
-						//MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
                          where item.IntIdRegistroCaja == codigo
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        public TblMovimientosCaja Consultar(string idcaja)
+        {
+            var datos = (from item in context.TblMovimientosCaja
+                         where item.StrIdCaja == idcaja && item.IntEstado == true
                          select item).FirstOrDefault();
 
             return datos;

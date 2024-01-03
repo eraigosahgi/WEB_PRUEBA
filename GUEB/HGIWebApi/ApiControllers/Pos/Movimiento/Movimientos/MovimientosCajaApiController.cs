@@ -96,6 +96,38 @@ namespace HGIWebApi.ApiControllers
             }
 
         }
+
+
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage ActualizarRetiro(TblMovimientosCaja Objeto)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_MovimientosCaja _ctrl = new Ctrl_MovimientosCaja(auth);
+
+                TblMovimientosCaja tabla = _ctrl.ActualizarRetiro(Objeto);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
         #endregion
 
         #region Eliminar

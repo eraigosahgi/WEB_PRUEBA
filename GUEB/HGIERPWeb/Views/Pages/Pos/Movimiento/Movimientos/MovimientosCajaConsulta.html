@@ -41,7 +41,7 @@
                         <div class='dx-field'>
                             <div class='dx-field-label'>Caja</div>
                             <div class='dx-field-value'>
-                                <div id='AbrirCaja_StrIdCaja'></div>
+                                <div class='AbrirCaja_StrIdCaja'></div>
                             </div>
                         </div>
                     </div>
@@ -52,7 +52,7 @@
                         <div class='dx-field'>
                             <div class='dx-field-label'>Usuario</div>
                             <div class='dx-field-value'>
-                                <div id='AbrirCaja_StrIdUsuario'></div>
+                                <div class='AbrirCaja_StrIdUsuario'></div>
                             </div>
                         </div>
                     </div>
@@ -62,7 +62,7 @@
                         <div class='dx-field'>
                             <div class='dx-field-label'>Documento Ref</div>
                             <div class='dx-field-value'>
-                                <div id='AbrirCaja_DocRef'></div>
+                                <div class='AbrirCaja_DocRef'></div>
                             </div>
                         </div>
                     </div>
@@ -72,7 +72,7 @@
                         <div class='dx-field'>
                             <div class='dx-field-label'>Observaciones</div>
                             <div class='dx-field-value'>
-                                <div id='AbrirCaja_Observaciones'></div>
+                                <div class='AbrirCaja_Observaciones'></div>
                             </div>
                         </div>
                     </div>
@@ -127,7 +127,197 @@
     </div>
 </div>
 
+<div id="popup_cerrarcaja">
+    <div class="popup-content">
+        <br />
+        <div class="row">
+            <div class="col-12 container_left">
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Caja</div>
+                            <div class='dx-field-value'>
+                                <div class='AbrirCaja_StrIdCaja'></div>
+                            </div>
+                        </div>
+                    </div>
 
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Usuario</div>
+                            <div class='dx-field-value'>
+                                <div class='AbrirCaja_StrIdUsuario'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Documento Ref</div>
+                            <div class='dx-field-value'>
+                                <div class='AbrirCaja_DocRef'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Observaciones</div>
+                            <div class='dx-field-value'>
+                                <div class='AbrirCaja_Observaciones'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dx-field" style="text-align: center; position: relative; height: 62px;">
+                    <div class="row">
+                        <div class="col-md-12" style="margin-top: 10px; text-align: center; position: absolute; bottom: 0px;">
+                            <div id="BtnConfirmarCerrarCajaMov"></div>
+                            <div id="BtnCancelarCerrarCajaMov"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 container_right">
+                <div class="card estado_caja_container" style="padding: 5px 10px; display: none;">
+                    <h2>Estado de la caja</h2>
+                    <div class="detalle_caja">
+                        <strong>Base( + )</strong>
+                        <span class="EstadoMovimientosCaja_Base"></span>
+                    </div>
+
+                    <div class="detalle_caja">
+                        <strong>Ventas( + )</strong>
+                        <span class="EstadoMovimientosCaja_Ventas"></span>
+                    </div>
+
+                    <div class="detalle_caja">
+                        <strong>Recaudos( + )</strong>
+                        <span class="EstadoMovimientosCaja_Recaudos"></span>
+                    </div>
+
+                    <div class="detalle_caja">
+                        <strong>Ventas cr&eacute;dito( - )</strong>
+                        <span class="EstadoMovimientosCaja_VentasCredito"></span>
+                    </div>
+
+                    <div class="detalle_caja" style="border-bottom: 2px solid rgb(127, 134, 142);">
+                        <strong>Retiros( - )</strong>
+                        <span class="EstadoMovimientosCaja_Retiros"></span>
+                    </div>
+
+                    <div class="detalle_caja saldo_total">
+                        <strong>Saldo</strong>
+                        <span class="EstadoMovimientosCaja_Saldo"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12" id='gridDetalleCierre'></div>
+        </div>
+    </div>
+</div>
+
+<div id="popup_retirocaja">
+    <div class="popup-content">
+        <br />
+        <div class="row">
+            <div class="col-12 container_left">
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Caja</div>
+                            <div class='dx-field-value'>
+                                <div class='AbrirCaja_StrIdCaja'></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Usuario</div>
+                            <div class='dx-field-value'>
+                                <div class='AbrirCaja_StrIdUsuario'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Documento Ref</div>
+                            <div class='dx-field-value'>
+                                <div class='AbrirCaja_DocRef'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Observaciones</div>
+                            <div class='dx-field-value'>
+                                <div class='AbrirCaja_Observaciones'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dx-field" style="text-align: center; position: relative; height: 62px;">
+                    <div class="row">
+                        <div class="col-md-12" style="margin-top: 10px; text-align: center; position: absolute; bottom: 0px;">
+                            <div id="BtnConfirmarRetiroCajaMov"></div>
+                            <div id="BtnCancelarRetiroCajaMov"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 container_right">
+                <div class="card estado_caja_container" style="padding: 5px 10px; display: none;">
+                    <h2>Estado de la caja</h2>
+                    <div class="detalle_caja">
+                        <strong>Base( + )</strong>
+                        <span class="EstadoMovimientosCaja_Base"></span>
+                    </div>
+
+                    <div class="detalle_caja">
+                        <strong>Ventas( + )</strong>
+                        <span class="EstadoMovimientosCaja_Ventas"></span>
+                    </div>
+
+                    <div class="detalle_caja">
+                        <strong>Recaudos( + )</strong>
+                        <span class="EstadoMovimientosCaja_Recaudos"></span>
+                    </div>
+
+                    <div class="detalle_caja">
+                        <strong>Ventas cr&eacute;dito( - )</strong>
+                        <span class="EstadoMovimientosCaja_VentasCredito"></span>
+                    </div>
+
+                    <div class="detalle_caja" style="border-bottom: 2px solid rgb(127, 134, 142);">
+                        <strong>Retiros( - )</strong>
+                        <span class="EstadoMovimientosCaja_Retiros"></span>
+                    </div>
+
+                    <div class="detalle_caja saldo_total">
+                        <strong>Saldo</strong>
+                        <span class="EstadoMovimientosCaja_Saldo"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12" id='gridDetalleRetiroParcial'></div>
+        </div>
+    </div>
+</div>
 
 <div class="row">
     <div class="col-md-12">

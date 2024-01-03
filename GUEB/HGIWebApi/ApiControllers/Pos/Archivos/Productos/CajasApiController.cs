@@ -111,7 +111,7 @@ namespace HGIWebApi.ApiControllers
 
         [JwtAuthentication]
         [HttpPut]
-        public HttpResponseMessage ActualizarEstado(string IdCaja, bool estado, bool valida_permiso = true)
+        public HttpResponseMessage ActualizarEstado(TblCajas Objeto, bool valida_permiso = true)
         {
             try
             {
@@ -120,7 +120,7 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_Cajas _ctrl = new Ctrl_Cajas(auth);
 
-                TblCajas tabla = _ctrl.ActualizarEstado(IdCaja, estado);
+                TblCajas tabla = _ctrl.ActualizarEstado(Objeto);
 
                 var resultado = new
                 {
@@ -132,10 +132,68 @@ namespace HGIWebApi.ApiControllers
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
+            catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage ActualizarEstadoC(TblCajas Objeto, bool valida_permiso = true)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Actualizar, User);
+
+                Ctrl_Cajas _ctrl = new Ctrl_Cajas(auth);
+
+                TblCajas tabla = _ctrl.ActualizarEstadoC(Objeto);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage ActualizarEstadoR(TblCajas Objeto, bool valida_permiso = true)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Actualizar, User);
+
+                Ctrl_Cajas _ctrl = new Ctrl_Cajas(auth);
+
+                TblCajas tabla = _ctrl.ActualizarEstadoR(Objeto);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception e)
             {
@@ -229,11 +287,6 @@ namespace HGIWebApi.ApiControllers
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -271,11 +324,6 @@ namespace HGIWebApi.ApiControllers
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
