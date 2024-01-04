@@ -11,6 +11,15 @@ AlmacenReportesColumnas = new DevExpress.data.ArrayStore({
 
     data: Reportes_Columnas_Storage
 });
+
+const filstrosFechas = [{
+    ID: 0,
+    DESCRIPCION: 'Fechas'
+}, {
+    ID: 1,
+    DESCRIPCION: 'Periodos'
+}]
+
 //Cotrolador de Consulta de Grid
 app.controller('ConsultaReportesController', function ConsultaReportesController($scope, $rootScope, $location, SrvReportes) {
 
@@ -177,6 +186,17 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
                     caption: "Descripción",
                     dataField: "StrDescripcion",
                     dataType: "string"
+                },
+                {
+                    caption: "Tipo Filtro",
+                    dataField: "IntTipoFiltro",
+                    dataType: "string",
+                    lookup: {
+                        dataSource: filstrosFechas,
+                        displayExpr: 'DESCRIPCION',
+                        valueExpr: 'ID',
+                    },
+
                 },
                 {
                     caption: "Activo",
@@ -346,8 +366,23 @@ app.controller('GestionReportesController', function GestionReportesController($
         }]
     });
 
-    $("#txtReporte_Estado_Activo").dxCheckBox({
+
+
+
+
+   
+
+    $('#txtReporte_Tipo_Filtro').dxLookup({
         tabIndex: 23101122,
+        items: filstrosFechas,
+        displayExpr: 'DESCRIPCION',
+        valueExpr: 'ID',
+        //value: employees[0].ID,       
+    });
+
+
+    $("#txtReporte_Estado_Activo").dxCheckBox({
+        tabIndex: 23101123,
         name: "Activo",
         text: 'Activo',
         value: false
@@ -356,7 +391,7 @@ app.controller('GestionReportesController', function GestionReportesController($
 
     //Botón guardar
     $("#BtnGuardarReportes").dxButton({
-        tabIndex: 23101123,
+        tabIndex: 23101124,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -385,24 +420,11 @@ app.controller('GestionReportesController', function GestionReportesController($
             var ObjReporte = ({
                 StrIdReporte: DatosReporte_StrIdReporte,
                 StrDescripcion: DatosReporte_StrDescripcion,
-                Activado: ($("#txtReporte_Estado_Activo").dxCheckBox("instance").option().value) ? 1 : 0
+                Activado: ($("#txtReporte_Estado_Activo").dxCheckBox("instance").option().value) ? 1 : 0,
+                IntTipoFiltro: $('#txtReporte_Tipo_Filtro').dxLookup("instance").option().value
             });
 
             SrvReportes.Guardar(ObjReporte).then(function (data) {
-
-
-                //var nuevoReporte = [
-                //				{
-                //				    StrIdReporte: DatosReporte_StrIdReporte,
-                //				    StrDescripcion: DatosReporte_StrDescripcion,
-                //				    Activado: data.Datos.Activado,
-
-                //				}];
-                //CodigoReporteGlobal = data.Datos.StrIdReporte;
-                //$rootScope.cargarReportes(nuevoReporte);
-
-                //$("#gridReportes").dxDataGrid("instance").refresh();
-                //$("#gridReportes").dxDataGrid("instance").focus();
 
                 limpiarReporte();
                 $rootScope.ObtenerReportes();
@@ -424,33 +446,14 @@ app.controller('GestionReportesController', function GestionReportesController($
             var ObjReporte = ({
                 StrIdReporte: DatosReporte_StrIdReporte,
                 StrDescripcion: DatosReporte_StrDescripcion,
-                Activado: ($("#txtReporte_Estado_Activo").dxCheckBox("instance").option().value) ? 1 : 0
+                Activado: ($("#txtReporte_Estado_Activo").dxCheckBox("instance").option().value) ? 1 : 0,
+                IntTipoFiltro: $('#txtReporte_Tipo_Filtro').dxLookup("instance").option().value
             });
 
             SrvReportes.Editar(ObjReporte, CodigoReporteGlobal).then(function (data) {
 
-                //var ReporteActualizado =
-
-
-                //				{
-                //				    StrIdReporte: DatosReporte_StrIdReporte,
-                //				    StrDescripcion: DatosReporte_StrDescripcion,
-                //				    Activado: data.Datos.Activado,
-                //				}
-
-
-
-                ////Si solo cambio datos del Reporte, entonces solo hacemos update
-                //AlmacenReportes.push([{
-                //    type: "update",
-                //    key: data.Datos.StrIdReporte,
-                //    data: ReporteActualizado
-                //}]);
 
                 limpiarReporte();
-                //FocoRegistro(data.Datos.StrIdReporte);
-                //$("#gridReportes").dxDataGrid("instance").refresh();
-                //$("#gridReportes").dxDataGrid("instance").focus();
 
                 $rootScope.ObtenerReportes();
 
@@ -495,7 +498,9 @@ app.controller('GestionReportesController', function GestionReportesController($
         $("#btnreporte_disenio").dxButton({ disabled: false });
         $("#txtIdReporte").dxTextBox({ value: data.StrIdReporte });
         $("#txtReporte_Descripcion").dxTextBox({ value: data.StrDescripcion });
+        $('#txtReporte_Tipo_Filtro').dxLookup({ value: data.IntTipoFiltro });
         $("#txtReporte_Estado_Activo").dxCheckBox({ value: (data.Activado) ? true : false });
+
         Proceso = "Editar";
         //Deshabilitamos el control de cogido
         $("#txtIdReporte").dxTextBox({ disabled: true });
@@ -512,6 +517,7 @@ app.controller('GestionReportesController', function GestionReportesController($
         $("#txtIdReporte").dxTextBox({ disabled: false });
         $("#txtIdReporte").dxTextBox({ value: "" });
         $("#txtReporte_Descripcion").dxTextBox({ value: "" });
+        $('#txtReporte_Tipo_Filtro').dxLookup({ value: "" });
         $("#txtReporte_Estado_Activo").dxCheckBox({ value: false });
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
@@ -579,7 +585,7 @@ app.controller('GestionReportesController', function GestionReportesController($
                         'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
                     }
                 },
-            }),            
+            }),
             columnAutoWidth: true,
             showBorders: true,
             hoverStateEnabled: true,

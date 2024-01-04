@@ -9,9 +9,14 @@ var gridDatos;
 
 var txt_hgi_Plantilla_Filtros;
 var reporte_cambios_pendientes = false;
+
+var txt_hgi_Fecha_Desde_Reporte_Documentos = new Date().toDateString();
+var txt_hgi_Fecha_Hasta_Reporte_Documentos = new Date().toDateString();
+
+
 app.controller('ReportesController', function ReportesController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
-
+    var datos_item;
     //************************************************
 
     $("#ckkcontraerresultadosreportes").dxCheckBox({
@@ -29,7 +34,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
     generar_analytics('reporte', 'ingreso');
 
-        
+
 
     function LimpiarConsultaReportes() {
 
@@ -157,8 +162,8 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
 
 
-    var txt_hgi_Fecha_Desde_Reporte_Documentos = new Date().toDateString();
-    var txt_hgi_Fecha_Hasta_Reporte_Documentos = new Date().toDateString();
+    //var txt_hgi_Fecha_Desde_Reporte_Documentos = new Date().toDateString();
+    //var txt_hgi_Fecha_Hasta_Reporte_Documentos = new Date().toDateString();
     var txt_hgi_Reporte_Documentos;
 
     var txt_hgi_Titulo_Reporte;
@@ -232,15 +237,118 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
 
                 txt_hgi_Reporte_Documentos = data.value;
-                var datos_item = data.component.option('selectedItem');
+                datos_item = data.component.option('selectedItem');
                 Ingresar = datos_item.Ingresar;
                 Editar = datos_item.Editar;
                 Eliminar = datos_item.Eliminar;
                 titulo_Reporte_defecto = datos_item.StrDescripcion;
                 $('#Reportes_Lista_Plantillas').dxSelectBox({ value: '' });
+
+                //Filtros por Fecha
+                if (datos_item.IntTipoFiltro == 0) {
+                    var data_fechas = ["Periodo", "Rango", "Fecha"];
+                    $("#RBFechas").dxRadioGroup({
+                        items: data_fechas,
+                        value: data_fechas[0],
+                        layout: "horizontal",
+                        onValueChanged: function (data) {
+                            $('#pnl_reporte_filtro_fechas').show();
+                            $('#pnl_reporte_filtro_periodos').hide();
+                            txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
+                            if (data.value == "Periodo") {
+                                $("#Reportes_FechaDesde").dxDateBox({ visible: false });
+                                $("#Reportes_FechaHasta").dxDateBox({ visible: false });
+                            }
+                            if (data.value == "Rango") {
+                                $("#Reportes_FechaDesde").dxDateBox({ visible: true });
+                                $("#Reportes_FechaHasta").dxDateBox({ visible: true });
+                            }
+                            if (data.value == "Fecha") {
+                                $("#Reportes_FechaDesde").dxDateBox({ visible: true });
+                                $("#Reportes_FechaHasta").dxDateBox({ visible: false });
+                            }
+                        }
+                    });
+                }
+                //Filtros por Periodos
+                if (datos_item.IntTipoFiltro == 1) {
+
+                    $.ajax({
+                        url: sessionStorage.getItem("RutaServicios") + 'api/CalendarioAdmin/ConsultarAnyo?valida_permiso=false', type: 'GET',
+                        headers:
+                        {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        },
+                        success: function (datos) {
+
+                            datos.sort((a, b) => b.Codigo - a.Codigo);
+
+                            txt_hgi_Fecha_Desde_Reporte_Documentos = new Date('01-01-' + datos[0].Codigo).toDateString();
+                            txt_hgi_Fecha_Hasta_Reporte_Documentos = new Date('01-01-' + datos[0].Codigo).toDateString();
+
+                            $('#Reportes_AnioDesde').dxLookup({
+                                items: datos,
+                                displayExpr: 'Descripcion',
+                                valueExpr: 'Codigo',
+                                value: datos[0].Codigo,
+                                onValueChanged: function (data) {
+                                    if (data.value == "" || data.value == null) {
+                                        txt_hgi_Fecha_Desde_Reporte_Documentos = null;
+                                    } else {
+                                        txt_hgi_Fecha_Desde_Reporte_Documentos = new Date('01-01-' + data.value).toDateString();
+                                    }
+                                }
+                            });
+
+                            $('#Reportes_AnioHasta').dxLookup({
+                                items: datos,
+                                displayExpr: 'Descripcion',
+                                valueExpr: 'Codigo',
+                                value: datos[0].Codigo,
+                                onValueChanged: function (data) {
+                                    if (data.value == "" || data.value == null) {
+                                        txt_hgi_Fecha_Hasta_Reporte_Documentos = null;
+                                    } else {
+                                        txt_hgi_Fecha_Hasta_Reporte_Documentos = new Date('01-01-' + data.value).toDateString();
+                                    }
+                                }
+                            });
+
+                        }, error: function (error) {
+                            LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
+                        }
+                    });
+
+
+                    var data_fechas = ["Periodo", "Años", "Año"];
+                    $("#RBFechas").dxRadioGroup({
+                        items: data_fechas,
+                        value: data_fechas[0],
+                        layout: "horizontal",
+                        onValueChanged: function (data) {
+                            $('#pnl_reporte_filtro_fechas').hide();
+                            $('#pnl_reporte_filtro_periodos').show();
+                            txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
+                            if (data.value == "Periodo") {
+                                $("#Reportes_AnioDesde").dxLookup({ visible: false });
+                                $("#Reportes_AnioHasta").dxLookup({ visible: false });
+                            }
+                            if (data.value == "Años") {
+                                $("#Reportes_AnioDesde").dxLookup({ visible: true });
+                                $("#Reportes_AnioHasta").dxLookup({ visible: true });
+                            }
+                            if (data.value == "Año") {
+                                $("#Reportes_AnioDesde").dxLookup({ visible: true });
+                                $("#Reportes_AnioHasta").dxLookup({ visible: false });
+                            }
+                        }
+                    });
+                }
+
                 //*******************
                 Evento_Reportes_Lista_Reportes();
                 //*******************
+
             }
         })
     });
@@ -287,7 +395,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                     CargarPlantillasReporte();
 
                     $('#Reportes_Lista_Plantillas').dxSelectBox({ value: $('#SlbListaPlantillas').val() });
-                   
+
                     $('#Reportes_BtnGenerar').click();
                     $('#wait').hide();
                 });
@@ -337,27 +445,8 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
     });
 
 
-    var data_fechas = ["Periodo", "Rango", "Fecha"];
-    $("#RBFechas").dxRadioGroup({
-        items: data_fechas,
-        value: data_fechas[0],
-        layout: "horizontal",
-        onValueChanged: function (data) {
-            txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
-            if (data.value == "Periodo") {
-                $("#Reportes_FechaDesde").dxDateBox({ visible: false });
-                $("#Reportes_FechaHasta").dxDateBox({ visible: false });
-            }
-            if (data.value == "Rango") {
-                $("#Reportes_FechaDesde").dxDateBox({ visible: true });
-                $("#Reportes_FechaHasta").dxDateBox({ visible: true });
-            }
-            if (data.value == "Fecha") {
-                $("#Reportes_FechaDesde").dxDateBox({ visible: true });
-                $("#Reportes_FechaHasta").dxDateBox({ visible: false });
-            }
-        }
-    });
+
+
     $("#Reportes_FechaDesde").dxDateBox({
         type: "date",
         visible: false,
@@ -433,7 +522,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                     //ReporteGenerarReporte();
 
                 }, error: function (error) {
-                    LoadSwalBasic("error", "Error en el proceso de consulta", error);
+                    LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
                 }
             });
 
@@ -461,7 +550,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
                     }
                 }, error: function (error) {
-                    LoadSwalBasic("error", "Error en el proceso de consulta", error);
+                    LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
                 }
             });
 
@@ -494,9 +583,9 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                 onKeyUp: function (data) {
                     txt_hgi_Plantilla_Filtros = $('#SlbListaPlantillas').val();
                 },
-                onValueChanged: function (data) {                    
+                onValueChanged: function (data) {
                     if (data.value != undefined && data.value != "") {
-                        var datos_item = data.component.option('selectedItem');
+                        datos_item = data.component.option('selectedItem');
                         try {
                             txt_hgi_Plantilla_Filtros = datos_item.Plantilla;
                             ActivarAutoguardado();
@@ -520,7 +609,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
     function ActivarAutoguardado() {
         if (txt_hgi_Plantilla_Filtros != undefined) {
             SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros).then(function (filtros_columnas) {
-                $('#wait').hide();                
+                $('#wait').hide();
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
                 gridDatos = $('#dataGridReporte').dxDataGrid({
@@ -680,13 +769,16 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
     function ReporteGenerarReporte() {
         if (txt_hgi_Reporte_Documentos != undefined && txt_hgi_Reporte_Documentos != "") {
             const parametros = $('#filterBuilder').dxFilterBuilder('instance').option('value');
-
+            var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Documentos;
+            if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
+                tipo_fecha = 'AñoPeriodo';
+            }
             //window.jsPDF = window.jspdf.jsPDF;
             //applyPlugin(window.jsPDF);
             generar_analytics('reporte', 'generar reportes');
             $('#wait').show();
             $.ajax({
-                url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/Consultar?parametros=' + parametros + '&tipo_fecha=' + txt_hgi_Tipo_Fecha_Reporte_Documentos + '&fecha_desde=' + txt_hgi_Fecha_Desde_Reporte_Documentos + '&fecha_hasta=' + txt_hgi_Fecha_Hasta_Reporte_Documentos + "&reporte=" + txt_hgi_Reporte_Documentos, type: 'GET',
+                url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/Consultar?parametros=' + parametros + '&tipo_fecha=' + tipo_fecha + '&fecha_desde=' + txt_hgi_Fecha_Desde_Reporte_Documentos + '&fecha_hasta=' + txt_hgi_Fecha_Hasta_Reporte_Documentos + "&reporte=" + txt_hgi_Reporte_Documentos, type: 'GET',
                 headers:
 				{
 				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -735,7 +827,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
             },
             onInitialized(e) {
                 e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
-            },                        
+            },
             groupPanel: {
                 allowColumnDragging: true,
                 visible: true
@@ -835,7 +927,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
             data: data ? data : null,
             dataType: dataType,
             success: function (data) {
-                deferred.resolve(data);                
+                deferred.resolve(data);
             },
             fail: function (error) {
                 deferred.reject();

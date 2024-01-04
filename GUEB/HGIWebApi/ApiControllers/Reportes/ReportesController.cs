@@ -82,7 +82,8 @@ namespace HGIWebApi.ApiControllers.Reportes
                         t_reporte.StrIdReporte,
                         t_reporte.StrDescripcion,
                         t_reporte.StrReporte,
-                        t_reporte.Activado
+                        t_reporte.Activado,
+                        t_reporte.IntTipoFiltro
                     }
                 };
                 //Respuesta correcta
@@ -122,6 +123,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 datos.StrDescripcion = reportes.StrDescripcion;
                 datos.Activado = reportes.Activado;
+                datos.IntTipoFiltro = reportes.IntTipoFiltro;
 
                 //Actualizamos el  registro
                 TblReportes t_reporte = _reporte.Actualizar(datos);
@@ -139,7 +141,8 @@ namespace HGIWebApi.ApiControllers.Reportes
                         t_reporte.StrIdReporte,
                         t_reporte.StrDescripcion,
                         t_reporte.StrReporte,
-                        t_reporte.Activado
+                        t_reporte.Activado,
+                        t_reporte.IntTipoFiltro
                     }
                 };
                 //Respuesta correcta
@@ -190,7 +193,8 @@ namespace HGIWebApi.ApiControllers.Reportes
                         t_reporte.StrIdReporte,
                         t_reporte.StrDescripcion,
                         t_reporte.StrReporte,
-                        t_reporte.Activado
+                        t_reporte.Activado,
+                        t_reporte.IntTipoFiltro
                     }
                 };
                 //Respuesta correcta
@@ -288,7 +292,8 @@ namespace HGIWebApi.ApiControllers.Reportes
                         d.StrIdReporte,
                         d.StrDescripcion,
                         d.StrReporte,
-                        Activado = (d.Activado == 1) ? true : false
+                        Activado = (d.Activado == 1) ? true : false,
+                        d.IntTipoFiltro
                     })
                 };
 
@@ -330,7 +335,8 @@ namespace HGIWebApi.ApiControllers.Reportes
                         d.StrIdReporte,
                         d.StrDescripcion,
                         d.StrReporte,
-                        Activado = (d.Activado == 1) ? true : false
+                        Activado = (d.Activado == 1) ? true : false,
+                        d.IntTipoFiltro
                     })
                 };
 
@@ -573,26 +579,41 @@ namespace HGIWebApi.ApiControllers.Reportes
             fecha_hasta = new DateTime(fecha_hasta.Year, fecha_hasta.Month, fecha_hasta.Day, 23, 59, 59, 999);
 
             int Periodo = 0;
-            int Anio = 0;
+            int AnioDesde = fecha_desde.Year;
+            int AnioHasta = fecha_hasta.Year;
 
             string FechaInicio = fecha_desde.ToString(Cl_Fecha.formato_fecha_hora);
             string FechaFin = fecha_hasta.ToString(Cl_Fecha.formato_fecha_hora);
 
 
 
-            if (tipo_fecha == "Periodo")
+            if (tipo_fecha == "Periodo" || tipo_fecha == "AñoPeriodo")
             {
                 Ctrl_Calendario calendario = new Ctrl_Calendario(auth);
 
                 var periodo = calendario.Consultar(auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo);
 
                 Periodo = periodo.IntPeriodo;
-                Anio = periodo.IntAno;
+                AnioDesde = periodo.IntAno;
+                AnioHasta = periodo.IntAno;
 
                 FechaInicio = periodo.DatFechaInicial.Value.ToString(Cl_Fecha.formato_fecha_hora);
 
                 FechaFin = new DateTime(periodo.DatFechaFinal.Value.Year, periodo.DatFechaFinal.Value.Month, periodo.DatFechaFinal.Value.Day, 23, 59, 59, 999).ToString(Cl_Fecha.formato_fecha_hora);
 
+            }
+
+
+            if (tipo_fecha == "Años")
+            {
+                AnioDesde = fecha_desde.Year;
+                AnioHasta = fecha_hasta.Year;
+            }
+
+            if (tipo_fecha == "Año")
+            {
+                AnioDesde = fecha_desde.Year;
+                AnioHasta = fecha_desde.Year;
             }
 
             if (tipo_fecha == "Fecha")
@@ -644,20 +665,28 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                             break;
                         case "number":
-                            if (item.Name.ToLower() == "periodo" || item.Name.ToLower() == "anio")
+                            if (item.Name.ToLower() == "periodo")
                             {
-                                if (tipo_fecha == "Periodo")
+                                if (item.Name == "Periodo" && (tipo_fecha.Contains("Periodo")))
                                 {
-                                    script = script.Replace(string.Format("@{0}", item.Name), (item.Name == "Periodo") ? Periodo.ToString() : Anio.ToString());
+                                    script = script.Replace(string.Format("@{0}", item.Name), Periodo.ToString());
                                 }
                                 else
                                 {
                                     script = script.Replace(string.Format("@{0}", item.Name), " 0 or 1=1 ");
                                 }
                             }
-                            else
+                            //else
+                            //{
+                            //    script = script.Replace(string.Format("@{0}", item.Name), " 0 or 1=1 ");
+                            //}
+                            if (item.Name.ToLower() == "aniodesde")
                             {
-                                script = script.Replace(string.Format("@{0}", item.Name), " 0 or 1=1 ");
+                                script = script.Replace(string.Format("@{0}", item.Name), AnioDesde.ToString());
+                            }
+                            if (item.Name.ToLower() == "aniohasta")
+                            {
+                                script = script.Replace(string.Format("@{0}", item.Name), AnioHasta.ToString());
                             }
                             break;
                         case "boolean":
@@ -753,7 +782,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                     string[] tipo_condicion = { "=" };
                     foreach (DevExpress.DataAccess.Sql.QueryParameter item in query.Parameters)
                     {
-                        if (item.Name.ToLower() != "empresa" && item.Name.ToLower() != "fechadesde" && item.Name.ToLower() != "fechahasta" && item.Name.ToLower() != "anio" && item.Name.ToLower() != "periodo")
+                        if (item.Name.ToLower() != "empresa" && item.Name.ToLower() != "fechadesde" && item.Name.ToLower() != "fechahasta" && item.Name.ToLower() != "aniodesde" && item.Name.ToLower() != "aniohasta" && item.Name.ToLower() != "periodo")
                         {
                             Campo campo = new Campo();
                             campo.dataField = item.Name;// string.Format("{0}.{1}", ((DevExpress.DataAccess.Sql.ColumnExpression)item.Expression).Table.ActualName, ((DevExpress.DataAccess.Sql.ColumnExpression)item.Expression).ColumnName);
@@ -1537,7 +1566,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                 var values = form.Get("values");
 
                 var campo = ctrl.ConsultarColumnaReportePorId(reporte, key);
-             
+
                 //Preaparamos el registro para insertar el nuevo registro
                 JsonConvert.PopulateObject(values, campo);
 
