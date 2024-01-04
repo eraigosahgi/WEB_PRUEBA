@@ -423,8 +423,8 @@ app.controller('GestionProductosController', function GestionProductosController
                     CargarTarifasRteFte(23101159);
                     CargarMonedas(23101160);
                     CargarProveedor(23101161);
-                    Actualiza_TabIndex_TarifaImpto1(23101162);
-                    Actualiza_TabIndex_TarifaImpto2(23101163);
+                    CargarImpuesto1(23101162);
+                    CargarImpuesto2(23101163);
                     $("#txtMaestroProductos_EAN").dxTextBox({ tabIndex: 23101164 });
                     //CargarProductoPrincipal(23101166);
                     $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ tabIndex: 23101167 });
@@ -436,7 +436,27 @@ app.controller('GestionProductosController', function GestionProductosController
                 break;
             case 3:
                 CargarLineas(23101152);
-            default:
+                CargarGrupos(23101153);
+                CargarClases(23101154);
+                CargarTipos(23101155);
+                Actualiza_TabIndex_Unidad(23101156);
+                CargarUnidades(23101157);
+                //Actualiza_TabIndex_TarifaIva(23101158);
+                //Actualiza_TabIndex_TarifasRteFte(23101159);
+                CargarTarifaIva(23101158);
+                CargarTarifasRteFte(23101159);
+                CargarMonedas(23101160);
+                CargarProveedor(23101161);
+                CargarImpuesto1(23101162);
+                CargarImpuesto2(23101163);
+                $("#txtMaestroProductos_EAN").dxTextBox({ tabIndex: 23101164 });
+                //CargarProductoPrincipal(23101166);
+                $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ tabIndex: 23101167 });
+                $("#txtMaestroProductos_ImpConsumo").dxNumberBox({ tabIndex: 23101175 });
+                Actualiza_TabIndex_AIU(23101178);
+                $("#txtMaestroProductos_Descuento1").dxNumberBox({ tabIndex: 23101179 }).dxValidator({ validationRules: [] });
+                $("#BtnGuardarProducto").dxButton({ tabIndex: 23101182 });
+                break;
         }
 
         //Funciones de Carga de maestros 
@@ -460,7 +480,7 @@ app.controller('GestionProductosController', function GestionProductosController
         function CargarClases(index) {
             //SrvClases.ObtenerSinPermiso().then(function (data) {
             //	Actualiza_Maestro_Clase(data);
-            Campo_Requerido_Clase("ValidarGestionProductos");
+            //Campo_Requerido_Clase("ValidarGestionProductos");
             Actualiza_TabIndex_Clase(index);
             //});
         }
@@ -468,7 +488,7 @@ app.controller('GestionProductosController', function GestionProductosController
         function CargarTipos(index) {
             //SrvTipos.ObtenerSinPermiso().then(function (data) {
             //	Actualiza_Maestro_Tipo(data);
-            Campo_Requerido_Tipo("ValidarGestionProductos");
+            //Campo_Requerido_Tipo("ValidarGestionProductos");
             Actualiza_TabIndex_Tipo(index);
             //});
         }
@@ -485,30 +505,42 @@ app.controller('GestionProductosController', function GestionProductosController
 
         //TarifaIva
         function CargarTarifaIva(index) {
-            Campo_Requerido_TarifaIva("ValidarGestionProductos");
+            //Campo_Requerido_TarifaIva("ValidarGestionProductos");
             Actualiza_TabIndex_TarifaIva(index);
         }
 
         //TarifasRteFte
         function CargarTarifasRteFte(index) {
-            Campo_Requerido_TarifasRteFte("ValidarGestionProductos");
+            //Campo_Requerido_TarifasRteFte("ValidarGestionProductos");
             Actualiza_TabIndex_TarifasRteFte(index);
         }
         //Moneda
         function CargarMonedas(index) {
             //SrvMonedas.ObtenerSinPermiso().then(function (data) {
             //	Actualiza_Maestro_Moneda(data);
-            Campo_Requerido_Moneda("ValidarGestionProductos");
+            //Campo_Requerido_Moneda("ValidarGestionProductos");
             Actualiza_TabIndex_Moneda(index);
             //});
         }
 
         //Proveedor
         function CargarProveedor(index) {
-            Campo_Requerido_Proveedor("ValidarGestionProductos");
+            //Campo_Requerido_Proveedor("ValidarGestionProductos");
             Actualiza_TabIndex_Proveedor(index);
         }
 
+        //Impuesto 1
+        function CargarImpuesto1(index) {
+            //Campo_Requerido_Impuesto1("ValidarGestionProductos");
+            Actualiza_TabIndex_TarifaImpto1(index);
+
+        }
+
+        function CargarImpuesto2(index) {
+            //Campo_Requerido_Impuesto2("ValidarGestionProductos");
+            Actualiza_TabIndex_TarifaImpto2(index);
+
+        }
         //Producto Principal
         //function CargarProductoPrincipal(index) {
         //    Campo_Requerido_Producto_Principal("ValidarGestionProductos");
@@ -741,7 +773,6 @@ app.controller('GestionProductosController', function GestionProductosController
         index: 23101153,
         LargoCodigo: 3,
         LargoTexto: 9,
-        Grupo_Validacion: "ValidarGestionProductos",
         Campo_Codigo: "IntIdIva",
         Campo_Descripcion: "StrDescripcion",
     }).then(function (Datos) {
@@ -758,7 +789,6 @@ app.controller('GestionProductosController', function GestionProductosController
         index: 23101154,
         LargoCodigo: 3,
         LargoTexto: 9,
-        Grupo_Validacion: "ValidarGestionProductos",
         Campo_Codigo: "IntIdRetencion",
         Campo_Descripcion: "StrDescripcion",
     }).then(function (Datos) {
@@ -802,7 +832,6 @@ app.controller('GestionProductosController', function GestionProductosController
         index: 23101155,
         LargoCodigo: 3,
         LargoTexto: 9,
-        Grupo_Validacion: "ValidarGestionProductos",
         Campo_Codigo: "IntIdCodigo",
         Campo_Descripcion: "StrDescripcion",
     }).then(function (Datos) {
@@ -818,7 +847,6 @@ app.controller('GestionProductosController', function GestionProductosController
         index: 23101155,
         LargoCodigo: 3,
         LargoTexto: 9,
-        Grupo_Validacion: "ValidarGestionProductos",
         Campo_Codigo: "IntIdCodigo",
         Campo_Descripcion: "StrDescripcion",
     }).then(function (Datos) {
@@ -1245,6 +1273,50 @@ app.controller('GestionProductosController', function GestionProductosController
                 });
             }
 
+            // Validar campo vacio
+            if (txt_hgi_TarifaIva == '' || txt_hgi_TarifaIva == null) {
+                Campo_Requerido_TarifaIva("ValidarGestionProductos");
+            }
+
+            // Validar campo vacio
+            if (txt_hgi_TarifasRteFte == '' || txt_hgi_TarifasRteFte == null) {
+                Campo_Requerido_TarifasRteFte("ValidarGestionProductos");
+            }
+
+            // Validar campo vacio
+            if (txt_hgi_TarifaImpto1 == '' || txt_hgi_TarifaImpto1 == null) {
+                Campo_Requerido_TarifaImpto1("ValidarGestionProductos");
+            }
+
+            // Validar campo vacio
+            if (txt_hgi_TarifaImpto2 == '' || txt_hgi_TarifaImpto2 == null) {
+                Campo_Requerido_TarifaImpto2("ValidarGestionProductos");
+            }
+
+            if ($rootScope.Edicion >= 1) {
+
+                // Validar campo vacio
+                if (txt_hgi_Clase == '' || txt_hgi_Clase == null) {
+                    Campo_Requerido_Clase("ValidarGestionProductos");
+                }
+
+                // Validar campo vacio
+                if (txt_hgi_Tipo == '' || txt_hgi_Tipo == null) {
+                    Campo_Requerido_Tipo("ValidarGestionProductos");
+                }
+
+                // Validar campo vacio
+                if (txt_hgi_Moneda == '' || txt_hgi_Moneda == null) {
+                    Campo_Requerido_Moneda("ValidarGestionProductos");
+                }
+
+                // Validar campo vacio
+                if (txt_hgi_Proveedor == '' || txt_hgi_Proveedor == null) {
+                    Campo_Requerido_Proveedor("ValidarGestionProductos");
+                }
+
+            }
+
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarProducto();
@@ -1500,15 +1572,15 @@ app.controller('GestionProductosController', function GestionProductosController
     limpiarProducto = function () {
 
         var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
-
+        
         $("#txtIdProducto").dxTextBox({ disabled: false });
         $("#txtIdProducto").dxTextBox({ value: "" });
         $("#txtProducto_Descripcion").dxTextBox({ value: "" });
         Set_Unidad(Valores_Defecto.TblUnidadesDef);
-        Set_TarifaIva("0");
-        Set_TarifasRteFte("0");
-        Set_TarifaImpto1("0");
-        Set_TarifaImpto2("0");
+        Set_TarifaIva("");
+        Set_TarifasRteFte("");
+        Set_TarifaImpto1("");
+        Set_TarifaImpto2("");
         $("#txtMaestroProductos_EAN").dxTextBox({ value: "" });
         $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ value: "" });
         $("#txtMaestroProductos_ImpConsumo").dxNumberBox({ value: "" });

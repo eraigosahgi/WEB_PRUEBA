@@ -129,6 +129,7 @@ app.controller('ConsultaLineasController', function ConsultaLineasController($sc
                     {
                         caption: "Gestión",
                         width: "auto",
+                        showInColumnChooser: false,
                         cellTemplate: function (container, options) {
                             Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
                             Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";

@@ -132,6 +132,7 @@ app.controller('ConsultaGruposController', function ConsultaGruposController($sc
                 {
                     caption: "Gestión",
                     width: "auto",
+                    showInColumnChooser: false,
                     cellTemplate: function (container, options) {
 
                         

@@ -141,6 +141,11 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 				showPageSizeSelector: true,
 				visible: true
 			},
+			columnChooser: {
+			    enabled: true,
+			    mode: "select",
+			    title: "Selector de columnas"
+			},
 			paging: {
 				enabled: true,
 				pageSize: 10
@@ -188,6 +193,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 		{
 			caption: "Gestión",
 			width: "auto",
+            showInColumnChooser: false,
 			cellTemplate: function (container, options) {
 
 				Editar = Permisos_Usuario.Editar;

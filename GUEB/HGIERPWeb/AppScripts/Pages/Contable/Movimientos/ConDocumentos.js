@@ -345,6 +345,7 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
 				{
 					caption: "Gestión",
 					width: "auto",
+					showInColumnChooser: false,
 					cellTemplate: function (container, options) {
 
 
@@ -421,10 +422,6 @@ app.controller('ConDocumentosConsultaController', function ConDocumentosConsulta
 							.append($(""))
 							.appendTo(container);
 					}
-				},
-				{
-					dataField: "IdSeguridad",
-					visible: false
 				},
 				{
 					caption: "Fecha",

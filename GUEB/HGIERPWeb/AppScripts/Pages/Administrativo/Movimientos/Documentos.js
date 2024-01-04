@@ -488,6 +488,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 				{
 				    caption: "Gestión",
 				    width: "auto",
+				    showInColumnChooser: false,
 				    cellTemplate: function (container, options) {
 
 				        ///***********************************************************************
@@ -619,11 +620,6 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 							.append($(""))
 							.appendTo(container);
 				    }
-				},
-
-				{
-				    dataField: "IdSeguridad",
-				    visible: false
 				}, {
 				    caption: "Transacción",
 				    dataField: "IntTransaccion",

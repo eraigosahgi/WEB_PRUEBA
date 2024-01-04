@@ -135,6 +135,7 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
                 {
                     caption: "Gestión",
                     width: "auto",
+                    showInColumnChooser: false,
                     cellTemplate: function (container, options) {
 
 

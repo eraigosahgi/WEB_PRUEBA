@@ -1,27 +1,31 @@
-﻿using HGICtrlGeneral.ImpuestosUnidades;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.ImpuestosUnidades;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Net.Http.Formatting;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 {
+    [Route("api/CambioMonedas/{action}")]
     public class CambioMonedasApiController : ApiController
     {
 
 		private string CodigoOpcion = CodigosPermisos.Monedas;
 
-		[JwtAuthentication]
+        #region Actualizar
+        [JwtAuthentication]
 		[HttpPut]
-		[Route("api/CambioMonedas/Actualizar")]
-		public HttpResponseMessage Actualizar(DateTime fecha_cambio,TblCambioMonedas objeto)
+		public HttpResponseMessage Actualizar(TblCambioMonedas objeto)
 		{
 			try
 			{
@@ -30,19 +34,14 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 				Ctrl_MonedasCambio _objeto = new Ctrl_MonedasCambio(auth);
 
-				TblCambioMonedas datos = _objeto.Actualizar(objeto, fecha_cambio);
+				TblCambioMonedas tabla = _objeto.Actualizar(objeto);
 
 				var resultado = new
 				{
 					auth.App_Opcion_Usuario.Ingresar,
 					auth.App_Opcion_Usuario.Editar,
 					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
-					{
-						datos.StrMoneda,
-						datos.DatFecha,
-						datos.IntCambio
-					}
+					Datos = Convertir(tabla)
 				};
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -60,93 +59,238 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 
 		}
 
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage ActualizarNew(FormDataCollection form)
+        {
+            try
+            {
 
-		[JwtAuthentication]
-		[HttpPost]
-		[Route("api/CambioMonedas/Insertar")]
-		public HttpResponseMessage Insertar(TblCambioMonedas objeto)
-		{
-			try
-			{
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                Guid key = Guid.Parse(form.Get("key"));
+                var values = form.Get("values");
 
-				Ctrl_MonedasCambio _objeto = new Ctrl_MonedasCambio(auth);
+                Ctrl_MonedasCambio _ctrl = new Ctrl_MonedasCambio(auth);
 
-				TblCambioMonedas datos = _objeto.Insertar(objeto);
+                var registro = _ctrl.Consultar(key);
 
-				var resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
-					{
-						datos.StrMoneda,
-						datos.DatFecha,
-						datos.IntCambio
-					}
-				};
+                if (registro == null)
+                {
+                    throw new ApplicationException("No se encontro registro: " + key);
+                }
 
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+                JsonConvert.PopulateObject(values, registro);
 
-		}
+                _ctrl.Actualizar(registro);
 
-		[JwtAuthentication]
-		[HttpDelete]
-		[Route("api/CambioMonedas/Eliminar")]
-		public HttpResponseMessage Eliminar(DateTime fecha_cambio,string moneda)
-		{
-			try
-			{
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+        }
+        #endregion
 
-				Ctrl_MonedasCambio _objeto = new Ctrl_MonedasCambio(auth);
+        #region Insertar
+        [JwtAuthentication]
+        [HttpPost]
+        public HttpResponseMessage Insertar(FormDataCollection form, string param_filtro)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_MonedasCambio _ctrl = new Ctrl_MonedasCambio(auth);
+
+                var values = form.Get("values");
+
+                var newRegistro = new TblCambioMonedas();
+
+                newRegistro.StrMoneda = param_filtro;
+
+                JsonConvert.PopulateObject(values, newRegistro);
+
+                //Guardamos registro
+                _ctrl.Insertar(newRegistro);
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        public HttpResponseMessage Eliminar(FormDataCollection form)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_MonedasCambio _ctrl = new Ctrl_MonedasCambio(auth);
+
+                var key = Guid.Parse(form.Get("key"));
+
+                _ctrl.Eliminar(key);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Consultar
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage Consultar(bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_MonedasCambio _ctrl = new Ctrl_MonedasCambio(auth);
+
+                List<TblCambioMonedas> datos = _ctrl.Consultar();
+
+                object resultado;
+
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
 
 
-				TblCambioMonedas datos = _objeto.Consultar(moneda,fecha_cambio);
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
 
-				datos = _objeto.Eliminar(datos);
 
-				var resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = new
-					{
-						datos.StrMoneda,
-						datos.DatFecha,
-						datos.IntCambio
-					}
-				};
+        }
 
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_MonedasCambio _objeto = new Ctrl_MonedasCambio(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
 
-		}
 
-	}
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_MonedasCambio _objeto = new Ctrl_MonedasCambio(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        #endregion
+
+        #region Convertir
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">Lista de TblUsuariosCaja</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(List<TblCambioMonedas> result)
+        {
+
+            object resultado = result.Select(res => new
+            {
+                res.StrMoneda,
+                res.DatFecha,
+                res.IntCambio,
+                res.IdSeguridad,
+            });
+
+            return resultado;
+        }
+
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">TblUsuariosCaja</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(TblCambioMonedas res)
+        {
+
+            object resultado = new
+            {
+                res.StrMoneda,
+                res.DatFecha,
+                res.IntCambio,
+                res.IdSeguridad,
+            };
+
+            return resultado;
+        }
+        #endregion
+
+    }
 }

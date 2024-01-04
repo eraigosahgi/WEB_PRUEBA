@@ -415,6 +415,7 @@ app.controller('DocumentosCausacionesConsultaController', function DocumentosCau
 				    {
 					    caption: "Gestión",
 					    width: "auto",
+                        showInColumnChooser: false,
 					    cellTemplate: function (container, options) {
 
 						    //var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
@@ -491,10 +492,6 @@ app.controller('DocumentosCausacionesConsultaController', function DocumentosCau
 								    }).removeClass("dx-button dx-button-normal dx-widget")
 						    ).append($("")).appendTo(container);
 					    }
-				    },
-				    {
-					    dataField: "IdSeguridad",
-					    visible: false
 				    },
                     {
 					    caption: "Transacción",

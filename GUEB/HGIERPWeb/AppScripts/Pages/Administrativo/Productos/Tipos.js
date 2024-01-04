@@ -129,6 +129,7 @@ app.controller('ConsultaTiposController', function ConsultaTiposController($scop
                     {
                 	    caption: "Gestión",
                 	    width: "auto",
+                	    showInColumnChooser: false,
                 	    cellTemplate: function (container, options) {
 
                 		    Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";

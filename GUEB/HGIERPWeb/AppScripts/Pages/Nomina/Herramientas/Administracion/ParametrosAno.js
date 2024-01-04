@@ -154,6 +154,7 @@ app.controller('ConsultaParametrosAnoController', function ConsultaParametrosAno
                 {
                     caption: "Gestión",
                     width: "auto",
+                    showInColumnChooser: false,
                     cellTemplate: function (container, options) {
 
 

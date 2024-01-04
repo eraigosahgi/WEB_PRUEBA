@@ -142,6 +142,7 @@ app.controller('ConsultaFormatosController', function ConsultaFormatosController
 			{
 				caption: "Gestión",
 				width: "auto",
+				showInColumnChooser: false,
 				cellTemplate: function (container, options) {
 
 					//Agregar = options.data.Permiso.Ingresar;

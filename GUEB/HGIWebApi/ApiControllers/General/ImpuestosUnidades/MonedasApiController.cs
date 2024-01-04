@@ -129,47 +129,47 @@ namespace HGIWebApi.ApiControllers
 		}
 
 		// GET: api/MonedasApi
-		[JwtAuthentication]
-		[HttpGet]
-		[Route("api/Monedas/ConsultarCambioPorCodigo")]
-		public HttpResponseMessage ConsultarCambioPorCodigo(string codigo)
-		{
-			try
-			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+		//[JwtAuthentication]
+		//[HttpGet]
+		//[Route("api/Monedas/ConsultarCambioPorCodigo")]
+		//public HttpResponseMessage ConsultarCambioPorCodigo(string codigo)
+		//{
+		//	try
+		//	{
+		//		ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-				HGICtrlGeneral.ImpuestosUnidades.Ctrl_MonedasCambio _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_MonedasCambio(auth);
+		//		HGICtrlGeneral.ImpuestosUnidades.Ctrl_MonedasCambio _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_MonedasCambio(auth);
 
-				List<TblCambioMonedas> datos = _objeto.Consultar(codigo);
+		//		List<TblCambioMonedas> datos = _objeto.Consultar(codigo);
 
-				var resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = datos.Select(d => new
-					{
-						d.StrMoneda,
-						d.DatFecha,
-						d.IntCambio
-					}).OrderByDescending(x=>x.DatFecha)
-				};
+		//		var resultado = new
+		//		{
+		//			auth.App_Opcion_Usuario.Ingresar,
+		//			auth.App_Opcion_Usuario.Editar,
+		//			auth.App_Opcion_Usuario.Eliminar,
+		//			Datos = datos.Select(d => new
+		//			{
+		//				d.StrMoneda,
+		//				d.DatFecha,
+		//				d.IntCambio
+		//			}).OrderByDescending(x=>x.DatFecha)
+		//		};
 
 
-				//Respuesta exitosa
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
-			catch (Exception e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
-			}
-		}
+		//		//Respuesta exitosa
+		//		return Request.CreateResponse(HttpStatusCode.OK, resultado);
+		//	}
+		//	catch (ExcepcionHgi e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+		//	}
+		//	catch (Exception e)
+		//	{
+		//		//Aqui debemos colocar el objeto con el que se va a responder
+		//		return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+		//	}
+		//}
 
         /// <summary>
         /// Metodos para obtener listas

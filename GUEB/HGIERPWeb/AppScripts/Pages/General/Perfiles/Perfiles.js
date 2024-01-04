@@ -127,6 +127,7 @@ app.controller('ConsultaPerfilesController', function ConsultaPerfilesController
                     {
                         caption: "Gestión",
                         width: "auto",
+                        showInColumnChooser: false,
                         cellTemplate: function (container, options) {
 
 

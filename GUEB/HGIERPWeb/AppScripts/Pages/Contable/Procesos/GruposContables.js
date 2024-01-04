@@ -111,6 +111,7 @@ app.controller('ConsultaGrupoContableController', function ConsultaGrupoContable
 			        {
 				        caption: "Gestión",
 				        width: "auto",
+                        showInColumnChooser: false,
 				        cellTemplate: function (container, options) {
 
 					        //Agregar = options.data.Permiso.Ingresar;

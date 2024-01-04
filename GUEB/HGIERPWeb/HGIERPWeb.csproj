@@ -378,6 +378,7 @@
     <Content Include="AppScripts\Services\General\Contable\SrvPlanContable.js" />
     <Content Include="AppScripts\Services\General\DatosFijos.js" />
     <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvBancos.js" />
+    <Content Include="AppScripts\Services\General\ImpuestosUnidades\SrvCambioMonedas.js" />
     <Content Include="AppScripts\Services\General\Informes\SrvPlantillas.js" />
     <Content Include="AppScripts\Services\General\Interfaz\SrvArchivos.js" />
     <Content Include="AppScripts\Services\General\Interfaz\SrvContabilidad.js" />
@@ -3701,7 +3702,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53626/</IISUrl>
+          <IISUrl>http://localhost:53524/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

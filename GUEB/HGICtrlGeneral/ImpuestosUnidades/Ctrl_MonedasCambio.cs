@@ -1,4 +1,7 @@
-﻿using HGICtrlUtilidades;
+﻿using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGICtrlUtilidades.Funciones;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
@@ -18,13 +21,14 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 
 		public Ctrl_MonedasCambio(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
-		#endregion
+        #endregion
 
-		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public List<TblCambioMonedas> Consultar()
+        #region Consultar
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public List<TblCambioMonedas> Consultar()
 		{
 			var datos = (from item in context.TblCambioMonedas
 						 select item).ToList();
@@ -32,77 +36,121 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 			return datos;
 		}
 
-		/// <summary>
-		/// Obtiene datos por código
-		/// </summary>
-		/// <param name="codigo">código</param>
-		/// <returns>objeto</returns>
-		public List<TblCambioMonedas> Consultar(string codigo)
-		{
-			if (string.IsNullOrEmpty(codigo))
-				throw new ApplicationException("No se encontró el código.");
+        ///// <summary>
+        ///// Obtiene datos por código
+        ///// </summary>
+        ///// <param name="codigo">código</param>
+        ///// <returns>objeto</returns>
+        //public List<TblCambioMonedas> Consultar(string codigo)
+        //{
+        //    if (string.IsNullOrEmpty(codigo))
+        //        throw new ApplicationException("No se encontró el código.");
 
-			var datos = (from item in context.TblCambioMonedas
-						 where item.StrMoneda.Equals(codigo)
-						 select item).ToList();
+        //    var datos = (from item in context.TblCambioMonedas
+        //                 where item.StrMoneda.Equals(codigo)
+        //                 select item).ToList();
 
-			return datos;
-		}
+        //    return datos;
+        //}
 
-		/// <summary>
-		/// Obtiene datos por código y fecha
-		/// </summary>
-		/// <param name="codigo">código</param>
-		/// <param name="fecha">fecha</param>
-		/// <returns>objeto</returns>
-		public TblCambioMonedas Consultar(string codigo, DateTime fecha)
-		{
-			if (string.IsNullOrEmpty(codigo))
-				throw new ApplicationException("No se encontró el código.");
+        /// <summary>
+        /// Obtiene datos por código y fecha
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <param name="fecha">fecha</param>
+        /// <returns>objeto</returns>
+        public TblCambioMonedas Consultar(string codigo, DateTime fecha)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
 
-			var datos = (from item in context.TblCambioMonedas
-						 where item.StrMoneda.Equals(codigo) && item.DatFecha == fecha.Date
-						 select item).FirstOrDefault();
+            var datos = (from item in context.TblCambioMonedas
+                         where item.StrMoneda.Equals(codigo) && item.DatFecha == fecha.Date
+                         select item).FirstOrDefault();
 
-			return datos;
-		}
+            return datos;
+        }
 
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblCambioMonedas Insertar(TblCambioMonedas objeto)
-		{
-			TblCambioMonedas objeto_retorno = null;
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblCambioMonedas, loadOptions);
+                    return resultado;
+                }
+                catch (Exception e)
+                {
+                    throw new ApplicationException(e.Message, e.InnerException);
+                }
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+        }
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+        /// <summary>
+        /// Obtiene datos por cÃ³digo
+        /// </summary>
+        /// <param name="codigo">cÃ³digo</param>
+        /// <returns>datos</returns>
+        public TblCambioMonedas Consultar(Guid codigo)
+        {
+            if (codigo == null)
+                throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
 
-				objeto_retorno = this.Add(objeto);
-			}
-			catch (Exception e)
-			{
-				string mensaje_adicional = string.Empty;
+            var datos = (from item in context.TblCambioMonedas
+                         where item.IdSeguridad == codigo
+                         select item).FirstOrDefault();
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Fecha '{0}'", objeto.DatFecha.ToString(Cl_Fecha.formato_fecha_hginet));
+            return datos;
+        }
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_AGREGAR, mensaje_adicional);
-			}
+        #endregion
 
-			return objeto_retorno;
-		}
+        #region Insertar
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblCambioMonedas Insertar(TblCambioMonedas objeto)
+        {
+            TblCambioMonedas objeto_retorno = null;
 
-		/// <summary>
-		/// Actualizar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <param name="codigo">código actual</param>
-		/// <returns>objeto</returns>
-		public TblCambioMonedas Actualizar(TblCambioMonedas objeto,DateTime fecha_cambio)
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Actualizar
+        /// <summary>
+        /// Actualizar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <param name="codigo">código actual</param>
+        /// <returns>objeto</returns>
+        public TblCambioMonedas Actualizar(TblCambioMonedas objeto)
 		{
 			TblCambioMonedas objeto_retorno = null;
 
@@ -114,66 +162,60 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 				//Se crea lista de parametros	
 				List<SqlParameter> sql_parametros = new List<SqlParameter>()
 				{
-					new SqlParameter("@StrMoneda", objeto.StrMoneda),
+                    new SqlParameter("@IdSeguridad", objeto.IdSeguridad),
+                    new SqlParameter("@StrMoneda", objeto.StrMoneda),
 					new SqlParameter("@DatFecha", objeto.DatFecha),
 					new SqlParameter("@IntCambio", objeto.IntCambio),
-					new SqlParameter("@FechaCambio", fecha_cambio),
 				};
 				
-				string sql_script = string.Format("UPDATE TblCambioMonedas set DatFecha = @DatFecha, IntCambio = @IntCambio WHERE StrMoneda = @StrMoneda AND DatFecha = @FechaCambio");
+				string sql_script = string.Format("UPDATE TblCambioMonedas set "
+                + "StrMoneda = @StrMoneda, "
+                + "DatFecha = @DatFecha, " 
+                + "IntCambio = @IntCambio " 
+                + "WHERE IdSeguridad = @IdSeguridad");
 
 				var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
 
-				objeto_retorno = Consultar(objeto.StrMoneda, objeto.DatFecha);
 
 			}
-			catch (Exception e)
-			{
-				string mensaje_adicional = string.Empty;
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.StrMoneda);
+            return objeto_retorno;
+        }
+        #endregion
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
+        #region Eliminar
+        /// <summary>
+        /// Elimina un registro en TblUsuariosCaja
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblCambioMonedas Eliminar(Guid StrIdSeguridad)
+        {
+            TblCambioMonedas objeto_retorno = null;
 
-			return objeto_retorno;
-		}
+            try
+            {
+                objeto_retorno = Consultar(StrIdSeguridad);
 
-		/// <summary>
-		/// Eliminar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblCambioMonedas Eliminar(TblCambioMonedas objeto)
-		{
-			TblCambioMonedas objeto_retorno = null;
+                if (objeto_retorno == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+                this.Delete(objeto_retorno);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
 
-				objeto_retorno = Consultar(objeto.StrMoneda, objeto.DatFecha);
-
-				this.Delete(objeto);
-				objeto_retorno = objeto;
-			}
-			catch (Exception e)
-			{
-				string mensaje_adicional = string.Empty;
-
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.StrMoneda);
-
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
-
-			return objeto_retorno;
-		}
+            return objeto_retorno;
+        }
+        #endregion
 
 
-
-	}
+    }
 
 }

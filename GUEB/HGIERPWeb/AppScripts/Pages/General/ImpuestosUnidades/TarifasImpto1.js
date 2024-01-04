@@ -117,6 +117,7 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 			{
 				caption: "Gestión",
 				width: "auto",
+				showInColumnChooser: false,
 				cellTemplate: function (container, options) {
 
 					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";

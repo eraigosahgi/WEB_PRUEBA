@@ -360,6 +360,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			{
 			    caption: "Gestión",
 			    width: "auto",
+			    showInColumnChooser: false,
 			    cellTemplate: function (container, options) {
 
 			        //Agregar = options.data.Permiso.Ingresar;
