@@ -8329,74 +8329,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             DocumentosPagosPos_Storage = data.pago;
             valor_cambio = data.Cambio;
         }
+
         AlmacenDocumentosPagosPos = new DevExpress.data.ArrayStore({
             key: "IdSeguridad",
             data: DocumentosPagosPos_Storage
         });
 
         consecutivoPagoPos = 0;
-
-        // Cambio
-        $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
-        {
-            readOnly: true,
-            //text: "Cambio",
-            value: valor_cambio,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-            inputAttr: {
-                style: "text-align: right;",
-            },
-        });
-
-        // Total
-        $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox(
-        {
-            readOnly: true,
-            //text: "Total Documento",
-            value: $('#txtDocumento_Total').dxNumberBox("instance").option().value,
-            format: {
-                type: "fixedPoint",
-                precision: ptro_gen_valor_decimales
-            },
-            inputAttr: {
-                style: "text-align: right;",
-            },
-        });
-
-        //Botón Aceptar
-        $("#Btn_Documento_Pos_Aceptar").dxButton({
-            icon: "check",
-            text: "Aceptar",
-            type: "success",
-            onClick: function (e) {
-
-                if (valor_cambio < 0) {
-                    ErrorGeneral('El documento no ha sido cancelado en su totalidad');
-                } else {
-                    $("#PuntoDeVenta_BtnImprimirDocumento").click();
-                }
-
-                cerrarModal('PuntoDeVenta_ModalPagoDocumento');
-            },
-        });
-
-        //Botón Cancelar
-        $("#Btn_Documento_Pos_Cancelar").dxButton({
-            icon: "close",
-            text: "Cancelar",
-            type: "danger",
-            onClick: function (e) {
-
-                if (valor_cambio < 0) {
-                    ErrorGeneral('El documento no ha sido cancelado en su totalidad');
-                }
-
-                cerrarModal('PuntoDeVenta_ModalPagoDocumento');
-            },
-        });
 
         //Cargar Grid Movimiento Bancario
         $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid({
@@ -8420,9 +8359,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 var registro_anterior = e.prevRowIndex + 1;
                 var registro_actual = e.newRowIndex + 1;
                 if (registro_anterior != registro_actual) {
-
                     if (registro_anterior > 0) {
-
                         try {
                             var datos = $("#txtdocumento_banco_pago_Boton_" + registro_anterior);
                             if (datos[0].accessKey == "si") {
@@ -8434,9 +8371,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 }
             },
             onContentReady: function (e) {
-
                 $('#txt_filtro_DocumentosPagoPos_Detalle_FPago_' + DocumentosPagosPos_Storage.length).focus();
-
                 $("input[type=text]").focus(function () {
                     this.select();
                 });
@@ -8467,7 +8402,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             columns: [
             //Consecutivo
             {
-
                 width: "auto",
                 visible: true,
                 allowFiltering: false,
@@ -8524,7 +8458,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             options.value = $(this).val();
                             options.data.IntForPago = options.value;
                             documento_banco_pago_pendiente_Por_Actualizar(index);
-
                         });
                     })
                 }
@@ -8560,16 +8493,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             options.value = $(this).val();
                             options.data.StrBanco = options.value;
                             documento_banco_pago_pendiente_Por_Actualizar(index);
-
                         });
-
                         $("#txt_filtro_DocumentosPagoPos_Detalle_Banco_" + index).focus(function (data) {
                             var valor = $("#txt_filtro_DocumentosPagoPos_Detalle_FPago_" + (index)).val();
                             if (options.data.FPago != valor) {
                                 documento_banco_pago_pendiente_Por_Actualizar(index);
                             }
                         });
-
                     })
                 }
             },
@@ -8613,8 +8543,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             documento_banco_pago_pendiente_Por_Actualizar(options.row.rowIndex + 1);
                             //}
                         },
-
-
                     }).dxValidator({
                         validationGroup: "ValidarGestionDocumentoBancoPagos_" + consecutivoPagoPos,
                         validationRules: [
@@ -8635,7 +8563,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 allowSorting: false,
                 cellTemplate: function (container, options) {
                     Documento_Banco_Pago_Indice++;
-
                     $('<div id="txtdocumento_observacion_pagoPos_' + consecutivoPagoPos + '"></div>').dxTextBox({
                         value: options.data.StrObservaciones,
                         name: "txtdocumento_observacion_pagoPos_" + consecutivoPagoPos,
@@ -8644,7 +8571,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             id: "txtdocumento_observacion_pagoPos_cursor_" + consecutivoPagoPos,
                             style: "width: 100%;",
                         },
-
                         tabIndex: Documento_Banco_Pago_Indice,
                         onValueChanged: function (data) {
                             indice = options.row.rowIndex + 1;
@@ -8667,8 +8593,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 irAlSiguienteCampoConDocumento("Detalle", $("#txtdocumento_banco_pagoPos_Valor_cursor_" + (options.row.rowIndex + 1)).val(), (options.row.rowIndex + 1));
                             }
                         }
-
-
                     }).appendTo(container);
                 }
             },
@@ -8689,7 +8613,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             id: "txtdocumento_banco_pagoPos_Valor_cursor_" + consecutivoPagoPos,
                             style: "width: 100%; text-align:right;",
                         },
-
                         tabIndex: Documento_Banco_Pago_Indice,
                         format: {
                             type: "fixedPoint",
@@ -8719,11 +8642,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         },
                         onKeyDown: function (data) {
                             if (data.event.key == "Enter") {
-
                             }
                         }
-
-
                     }).dxValidator({
                         validationGroup: "ValidarGestionDocumentoBancoPagos_" + consecutivoPagoPos,
                         validationRules: [{
@@ -8732,8 +8652,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         }]
                     }).appendTo(container);
                 },
-
-
             },
             //Botón Eliminar
             {
@@ -8745,8 +8663,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     .append(
                             $('<a style="display: inline-block; visibility:' + Eliminar + '; margin-top:10px;" title="Eliminar Cuenta" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
                                 onClick: function () {
-
-
                                     LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar la forma de pago  ' + options.data.IntForPago + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarPagoPos, options.data.IdSeguridad);
                                     //LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarConDetalle, options.data.IdSeguridad);
                                 }
@@ -8778,14 +8694,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         onClick: function (e) {
                             var result = e.validationGroup.validate();
                             if (result.isValid) {
-
                                 var index = (options.row.rowIndex + 1);
-
                                 if ($("#txt_filtro_DocumentosPagoPos_Detalle_FPago_" + index).val() == "" || $("#txt_filtro_DocumentosPagoPos_Detalle_FPago_" + index).val() == undefined) {
                                     DevExpress.ui.notify("Debe indicar la Forma de Pago", 'error', 6000);
                                     $("#txt_filtro_DocumentosPagoPos_Detalle_FPago_" + (options.row.rowIndex + 1)).focus();
                                 } else {
-
                                     //******Para la version actual no es necesario el banco
                                     //if (detalle.StrBanco == "" || detalle.StrBanco == undefined) {
                                     //	DevExpress.ui.notify("Debe indicar el Banco", 'error', 6000);
@@ -8793,22 +8706,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                     //} else {
                                     //	ActualizarDocumentoBancoPago(options.data, (options.row.rowIndex + 1));
                                     //}
-
                                     ActualizarDocumentoBancoPago(options.data, (options.row.rowIndex + 1));
                                 }
-
                             } else {
                                 DevExpress.ui.notify("Debe validar los campos que estan en color rojo para poder guardar", 'error', 3000);
                             }
-
                         },
                         onContentReady: function (e) {
-
                             setTimeout(function () {
                                 $("#txtdocumento_banco_pagoPos_Boton_" + (options.row.rowIndex + 1)).hide();
                             }
                             , 200);
-
                         }
                     }).appendTo(container);
                 }
@@ -8827,7 +8735,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             displayFormat: "{0}",
             valueFormat: "currency",
             summaryType: "custom"
-
         },
         ]
         , calculateCustomSummary: function (options) {
@@ -8849,7 +8756,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             precision: ptro_gen_valor_decimales
                         },
                         inputAttr: {
-                            style: "text-align: right;",
+                            style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.1em;",
                         },
                     });
                 }
@@ -8861,7 +8768,75 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //Crear Nueva linea en blanco
         CrearNuevoDocumentoPago(detalle_pagoPos_en_blanco.pago);
 
-        //});
+
+
+
+
+
+        // Cambio
+        $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
+        {
+            readOnly: true,
+            //text: "Cambio",
+            value: valor_cambio,
+            format: {
+                type: "fixedPoint",
+                precision: ptro_gen_valor_decimales
+            },
+            inputAttr: {
+                style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.1em;",
+            },
+        });
+
+        // Total
+        $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox(
+        {
+            readOnly: true,
+            //text: "Total Documento",
+            value: $('#txtDocumento_Total').dxNumberBox("instance").option().value,
+            format: {
+                type: "fixedPoint",
+                precision: ptro_gen_valor_decimales
+            },
+            inputAttr: {
+                style: "text-align: right; font-weight: bold; font-size: 1.3em;",
+            },
+        });
+
+        //Botón Aceptar
+        $("#PuntoDeVenta_ModalPagoDocumento_BtnAceptar").dxButton({
+            icon: "check",
+            text: "Aceptar",
+            type: "success",
+            onClick: function (e) {
+                // Validar si la factura fue pagada totalmente
+                if (valor_cambio < 0) {
+                    ErrorGeneral('El documento no ha sido cancelado en su totalidad');
+                } else {
+                    // Imprimir factura
+                    $("#PuntoDeVenta_BtnImprimirDocumento").click();
+                }
+
+                // Cerrar ventana de Pagos
+                cerrarModal('PuntoDeVenta_ModalPagoDocumento');
+            },
+        });
+
+        //Botón Cancelar
+        $("#PuntoDeVenta_ModalPagoDocumento_BtnCancelar").dxButton({
+            icon: "close",
+            text: "Cancelar",
+            type: "danger",
+            onClick: function (e) {
+                // Validar si la factura fue pagada totalmente
+                if (valor_cambio < 0) {
+                    ErrorGeneral('El documento no ha sido cancelado en su totalidad');
+                }
+
+                // Cerrar ventana de Pagos
+                cerrarModal('PuntoDeVenta_ModalPagoDocumento');
+            },
+        });        
     }
 
     //Carga nuevo Detalle Banco de Pago en Blanco

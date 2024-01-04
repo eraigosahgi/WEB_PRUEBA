@@ -94,7 +94,7 @@
     }
 
     /**
-     * Modal Punto de venta
+     * Modal Seleccionar Caja
     */
     #modal_SeleccionarCaja .card-body{
         padding-top: 0;
@@ -102,6 +102,26 @@
         margin: 10px auto;
         border: 1px #dbdbdb solid;
         box-shadow: 0px 0px 35px 5px #cecece;
+    }
+
+    /**
+     * Modal Pagos
+    */
+    #PuntoDeVenta_ModalPagoDocumento .modal-dialog{
+        min-width: 800px;
+    }
+    #PuntoDeVenta_ModalPagoDocumento h5{
+        margin: 0 auto;
+        text-align: center;
+    }
+    #PuntoDeVenta_ModalPagoDocumento #EncabezadoModal h5{
+        font-weight: bold;
+    }
+    #PuntoDeVenta_ModalPagoDocumento .card-body{
+        padding-top: 0;
+    }
+    #PuntoDeVenta_ModalPagoDocumento .resumen_pago .dx-field .dx-field-label{
+        font-weight: bold;
     }
 </style>
 
@@ -529,19 +549,19 @@
     <!--// Ventana modal Pago documentos -->
     <div id="PuntoDeVenta_ModalPagoDocumento" class="modal fade" style="display: none;">
 
-        <div class="modal-dialog" style="min-width: 800px;">
+        <div class="modal-dialog">
             <div class="modal-content">
                 <div id="EncabezadoModal" class="modal-header">
-                    <h5 style="margin: 0 auto; font-weight: bold;">PAGOS</h5>
+                    <h5>PAGOS</h5>
                     <!--<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('PuntoDeVenta_ModalPagoDocumento');">x</button>-->
                 </div>
 
                 <div class="col-md-12"><hr></div>
 
-                <div class="card-body" style="padding-top: 0;">
+                <div class="card-body">
                     <div class="row">
                         <div class="col-md-12">
-                            <h5 style="text-align: center;">Historial</h5>
+                            <h5 style="margin-bottom: 15px;">Historial</h5>
                             <div id="PuntoDeVenta_ModalPagoDocumento_gridMovimientos" style="max-height: 350px"></div>
                         </div>
 
@@ -549,7 +569,7 @@
 
                         <div class="col-md-6"></div>
 
-                        <div class="col-md-6">
+                        <div class="col-md-6 resumen_pago">
                             <div class="dx-field">
                                 <div class="dx-field-label">Recibido</div>
                                 <div class="dx-field-value">
@@ -565,16 +585,16 @@
                             </div>
 
                             <div class="dx-field">
-                                <div class="dx-field-label">Total a pagar</div>
+                                <div class="dx-field-label" style="font-size: 1.3em;">Total a pagar</div>
                                 <div class="dx-field-value">
                                     <div id="PuntoDeVenta_ModalPagoDocumento_PagoTotal"></div>
                                 </div>
                             </div>
                         </div>
-                            
+                        
                         <div class="col-md-12 text-right" style="z-index: 9999; margin-top: 10px;">
-                            <div id="Btn_Documento_Pos_Cancelar"></div>
-                            <div id="Btn_Documento_Pos_Aceptar"></div>
+                            <div id="PuntoDeVenta_ModalPagoDocumento_BtnCancelar"></div>
+                            <div id="PuntoDeVenta_ModalPagoDocumento_BtnAceptar"></div>
                         </div>
                     </div>
                 </div>
