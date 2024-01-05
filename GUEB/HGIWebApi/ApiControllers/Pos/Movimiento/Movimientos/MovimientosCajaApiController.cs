@@ -68,12 +68,12 @@ namespace HGIWebApi.ApiControllers
         #region Actualizar
         [JwtAuthentication]
         [HttpPut]        
-        public HttpResponseMessage Actualizar(TblMovimientosCaja Objeto)
+        public HttpResponseMessage Actualizar(TblMovimientosCaja Objeto, bool valida_permiso = true)
         {
             try
             {
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Actualizar, User);
 
                 Ctrl_MovimientosCaja _ctrl = new Ctrl_MovimientosCaja(auth);
 
@@ -100,12 +100,12 @@ namespace HGIWebApi.ApiControllers
 
         [JwtAuthentication]
         [HttpPut]
-        public HttpResponseMessage ActualizarRetiro(TblMovimientosCaja Objeto)
+        public HttpResponseMessage ActualizarRetiro(TblMovimientosCaja Objeto, bool valida_permiso = true)
         {
             try
             {
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Actualizar, User);
 
                 Ctrl_MovimientosCaja _ctrl = new Ctrl_MovimientosCaja(auth);
 

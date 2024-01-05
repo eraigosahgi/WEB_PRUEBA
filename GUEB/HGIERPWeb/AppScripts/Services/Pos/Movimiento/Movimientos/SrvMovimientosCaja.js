@@ -34,8 +34,8 @@ app.service('SrvMovimientosCaja', function ($http, $location, $q) {
     }
 
     // Editar MovimientosCaja
-    this.Editar = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/MovimientosCaja/Actualizar', data: datos, method: 'Put' }).then(function (response) {
+    this.Editar = function (valida, datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/MovimientosCaja/Actualizar?valida_permiso='+ valida, data: datos, method: 'Put' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -45,8 +45,8 @@ app.service('SrvMovimientosCaja', function ($http, $location, $q) {
 
     
     // Editar MovimientosCaja
-    this.EditarRetiro = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/MovimientosCaja/ActualizarRetiro', data: datos, method: 'Put' }).then(function (response) {
+    this.EditarRetiro = function (valida, datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/MovimientosCaja/ActualizarRetiro?valida_permiso=' + valida, data: datos, method: 'Put' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

@@ -6,7 +6,7 @@ var Agregar = false;
 var Editar = false;
 var Eliminar = false;
 var CodigoMovimientosCajaGlobal;
-var codpermiso_MovimientosCaja = "2640212";
+var codpermiso_MovimientosCaja = "40212";
 
 MovimientosCaja_Storage = [];
 AlmacenMovimientosCaja = new DevExpress.data.ArrayStore({
@@ -37,7 +37,6 @@ var retiro_caja = 0;
 
 
 app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja, SrvCajas, SrvUsuariosPerfil, SrvOpcionesPorUsuario, SrvDetalleMovCaja, SrvDetalleMovCaja1, SrvDenominaciones) {
-
 
     // Instanciar variables
     var Datos_MovimientosCaja_StrIdCaja,
@@ -83,16 +82,15 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
     SrvUsuariosPerfil.ObtenerPerfilAdmin(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
         PerfilAdmin = resp;
         if (PerfilAdmin) {
+            
             //Consulta todas las cajas
-            //listaLookupMovimientosDeCaja_Caja = CargarListaLookup("/api/Cajas/ConsultarNew?valida_permiso=false", "txtMovimientosCaja_StrIdCaja", "Cajas", "StrIdCaja", "StrDescripcion", codpermiso_MovimientosCaja);
             $('#txtMovimientosCaja_StrIdCaja').dxLookup({
-                tabIndex: codPermiso_PuntoDeVenta,
+                //tabIndex: codpermiso_MovimientosCaja + '1',
+                accessKey: 'MovimientosCaja_StrIdCaja',
                 dataSource: DevExpress.data.AspNet.createStore({
                     key: 'StrIdCaja',
                     loadUrl: sessionStorage.getItem("RutaServicios") + "/api/Cajas/ConsultarNew?valida_permiso=false&activas=false&estados=true",
-                    //loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
                     loadParams: { select: "[ 'StrIdCaja', 'StrDescripcion', 'IntActiva', 'IntEstado']" },
-                    //loadParams: { select: "[ 'IdSeguridad','" + codigo + "','" + descripcion + "']" },
                     onBeforeSend: function (method, ajaxOptions) {
                         ajaxOptions.data.sort = '[{"selector":' + "'StrIdCaja'" + ', "desc":false}]'
                         ajaxOptions.headers = {
@@ -116,8 +114,91 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                                 if (!event.char) {
 
                                     if (event.key == "Enter") {
-                                        var indexTransaccion = $('#' + Nombre).dxLookup("instance").option().tabIndex;
-                                        $('#' + Nombre).dxLookup("instance").close();
+                                        $('#txtMovimientosCaja_StrIdCaja').dxLookup("instance").close();
+                                        event.char = false;
+                                    }
+                                }
+                            } else {
+                                e.component._customClass = "";
+                            }
+                        });
+                    } else {
+                        e.component._customClass = undefined;
+                    }
+                },
+                // Add propiedad ID/class solo si la validación dell focus en Config no funcionó
+                closeOnOutsideClick: true,
+                searchMode: "contains",
+                searchExpr: ['StrIdCaja', 'StrDescripcion'],
+                valueExpr: 'StrIdCaja',
+                displayExpr: 'StrDescripcion',
+                showPopupTitle: false,
+                placeholder: "Seleccionar caja",
+                useNativeScrolling: true,
+                cancelButtonText: "Cancelar",
+                showClearButton: true,
+                onClosed: function (e) {
+                    // Obtener valor seleccionado en la lista
+                    let itemSeleccionado = e.component._options._optionManager._options.value;
+                    // Validar seleccionaron un item de la lista
+                    if (itemSeleccionado) {
+                        $("#BtnActualizarCajaMov").dxButton({ visible: true });
+                        // Enfocar el siguiente campo
+                        envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
+                        return;
+                    }
+                    $("#BtnActualizarCajaMov").dxButton({ visible: false });
+                    // Enfocar el campo actual
+                    envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex - 1);
+                },
+                fieldTemplate: function (datos) {
+                    try {
+                        return datos['StrDescripcion'];
+                    } catch (e) { }
+                },
+                dropDownOptions: {
+                    title: 'Lista de cajas',
+                },
+                itemTemplate: function (datos) {
+                    try {
+                        return datos['StrIdCaja'] + ' - ' + datos['StrDescripcion'];
+                    } catch (e) { }
+                },
+            });
+        }
+        else {
+            // Consulta las cajas asignadas a ese usuario
+            $('#txtMovimientosCaja_StrIdCaja').dxLookup({
+                //tabIndex: codpermiso_MovimientosCaja + '1',
+                accessKey: 'MovimientosCaja_StrIdCaja',
+                dataSource: DevExpress.data.AspNet.createStore({
+                    key: 'StrIdCaja',
+                    loadUrl: sessionStorage.getItem("RutaServicios") + "/api/Cajas/ConsultarAsignado?valida_permiso=false&activas=false&estados=true",
+                    loadParams: { select: "[ 'StrIdCaja', 'StrDescripcion', 'IntActiva', 'IntEstado']" },
+                    onBeforeSend: function (method, ajaxOptions) {
+                        ajaxOptions.data.sort = '[{"selector":' + "'StrIdCaja'" + ', "desc":false}]'
+                        ajaxOptions.headers = {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        };
+                    }
+                }),
+                onOpened: function (e) {
+                    var abriendo = true;
+
+                    if (e.component._customClass == undefined) {
+                        $("#" + e.component._popupContentId + " > div.dx-lookup-search-wrapper > div > div > div.dx-texteditor-input-container > input").keyup(function (event) {
+                            if (event.char == undefined) {
+                                event.char = false;
+                            } else {
+                                event.char = abriendo;
+                            }
+
+                            if (e.component._customClass != undefined) {
+
+                                if (!event.char) {
+
+                                    if (event.key == "Enter") {
+                                        $('#txtMovimientosCaja_StrIdCaja').dxLookup("instance").close();
                                         event.char = false;
                                     }
                                 }
@@ -142,7 +223,17 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 cancelButtonText: "Cancelar",
                 showClearButton: true,
                 onClosed: function (e) {
-                    envia_foco_al_siguiente_campo_ComboTabla(e.component._options._optionManager._options.tabIndex);
+                    // Obtener valor seleccionado en la lista
+                    let itemSeleccionado = e.component._options._optionManager._options.value;
+                    // Validar seleccionaron un item de la lista
+                    if (itemSeleccionado) {
+                        // Enfocar el siguiente campo
+                        envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
+                        return;
+                    }
+                    $("#BtnActualizarCajaMov").dxButton({ visible: false });
+                    // Enfocar el campo actual
+                    envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex - 1);
                 },
                 fieldTemplate: function (datos) {
                     try {
@@ -158,10 +249,11 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     } catch (e) { }
                 },
             });
-        } else {
-            // Consulta las cajas asignadas a ese usuario
-            listaLookupMovimientosDeCaja_Caja = CargarListaLookup("/api/Cajas/ConsultarAsignado?valida_permiso=false", "txtMovimientosCaja_StrIdCaja", "Cajas", "StrIdCaja", "StrDescripcion", codpermiso_MovimientosCaja);
         }
+
+        // Enfocar caja del modal Seleccionar caja
+        var index = $("#txtMovimientosCaja_StrIdCaja").dxLookup("instance").option().tabIndex;
+        envia_foco_al_siguiente_campo(Number(index - 1));
     });
 
 
@@ -176,7 +268,8 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
     // Caja
     var LookupMovimientosDeCaja_Caja = $("#txtMovimientosCaja_StrIdCaja").dxLookup({
-        tabIndex: codpermiso_MovimientosCaja + '1',
+        tabIndex: codpermiso_MovimientosCaja + '3',
+        //tabIndex: 1,
         accessKey: 'MovimientosCaja_StrIdCaja',
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -194,7 +287,6 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             },
         ]
     });
-
 
     function ConsultarMovimientoCaja() {
         Datos_MovimientosCaja_StrIdCaja = $("#txtMovimientosCaja_StrIdCaja").dxLookup("instance").option().value;
@@ -214,23 +306,15 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             // Ajustar posición contenedores
             $("#PnlGridMovimientosCaja .row .container_left").removeClass("col-md-6").addClass("col-md-12");
 
-            // Agregar validación
-            $('#txtMovimientosCaja_StrIdCaja').dxTextBox({}).dxValidator({
-                validationGroup: ValidarGestionMovimientosCaja,
-                validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Caja requerido(a)'
-                    },
-                ]
-            });
-
             $("#BtnAbrirCajaMov").dxButton({ disabled: true });
             $("#BtnRetiroParcialMov").dxButton({ disabled: true });
             $("#BtnCerrarCajaMov").dxButton({ disabled: true });
+            $("#BtnActualizarCajaMov").dxButton({ disabled: true });
+
 
             // Enfocar Caja
             envia_foco_al_siguiente_campo(index - 1);
+
         } else {
             SrvCajas.ConsultarPorId(Datos_MovimientosCaja_StrIdCaja).then(function (resp) {
 
@@ -240,10 +324,12 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     $("#BtnAbrirCajaMov").dxButton({ disabled: true });
                     $("#BtnRetiroParcialMov").dxButton({ disabled: false });
                     $("#BtnCerrarCajaMov").dxButton({ disabled: false });
+                    $("#BtnActualizarCajaMov").dxButton({ disabled: false });                   
                 } else {
                     $("#BtnAbrirCajaMov").dxButton({ disabled: false });
                     $("#BtnRetiroParcialMov").dxButton({ disabled: true });
                     $("#BtnCerrarCajaMov").dxButton({ disabled: true });
+                    $("#BtnActualizarCajaMov").dxButton({ disabled: true });
                 }
             });
 
@@ -263,6 +349,8 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
                     // Mostrar Estado caja
                     $(".estado_caja_container").show();
+                    // Enfocar Caja
+                    envia_foco_al_siguiente_campo(Number(index));
                 } else {
                     // Deshabilitar campo Usuario
                     $("#txtMovimientosCaja_Usuario").dxLookup({ disabled: true, readOnly: true });
@@ -273,7 +361,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             * Consultar el Estado de la Caja
             */
             // Consultar permisos del usuario
-            SrvOpcionesPorUsuario.ObtenerSinPermiso(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
+            SrvOpcionesPorUsuario.ConsultarPorCodigo('2640212').then(function (resp) {
 
                 permisosUsuario = resp;
 
@@ -283,12 +371,14 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 // Validar si se obtuvieron permisos del usuario
                 if (permisosUsuario) {
                     // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
-                    if (permisosUsuario[47].Gestion == true) {
+                    if (permisosUsuario[0].Gestion == true) {
                         // Ajustar posición contenedores
                         $("#PnlGridMovimientosCaja .row .container_left").removeClass("col-md-12").addClass("col-md-6");
 
                         // Mostrar Estado caja
                         $(".estado_caja_container").show();
+
+                        $("#BtnActualizarCajaMov").dxButton({ visible: true });
                     }
                 }
             });
@@ -359,11 +449,11 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
     }
 
     // Usuario
-    var listaLookupMovimientosDeCaja_Usuario = CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", "txtMovimientosCaja_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", -1);
+    var listaLookupMovimientosDeCaja_Usuario = CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", "txtMovimientosCaja_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", 402124);
     var listaLookupMovimientosDeCaja_Usuario = $("#txtMovimientosCaja_Usuario").dxLookup({
         disabled: true,
         readOnly: true,
-        tabIndex: codpermiso_MovimientosCaja + '2',
+        tabIndex: codpermiso_MovimientosCaja + '4',
         accessKey: 'MovimientosCaja_Usuario',
         value: Datos_MovimientosCaja_StrIdUsuario,
         dropDownOptions: {
@@ -493,7 +583,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 $(".estado_caja_container").show();
                 Maestro_MovimientosCaja_ObtenerEstadoCaja(selectcaja);
             } else {
-                SrvOpcionesPorUsuario.ObtenerSinPermiso(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
+                SrvOpcionesPorUsuario.ConsultarPorCodigo('2640212').then(function (resp) {
 
                     var modal_permisosUsuario = resp;
 
@@ -503,7 +593,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     // Validar si se obtuvieron permisos del usuario
                     if (modal_permisosUsuario) {
                         // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
-                        if (modal_permisosUsuario[47].Gestion == true) {
+                        if (modal_permisosUsuario[0].Gestion == true) {
                             // Ajustar posición contenedores
                             $(".container_left").removeClass("col-12").addClass("col-6");
                             $(".container_right").removeClass("col-12").addClass("col-6");
@@ -622,7 +712,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 $(".estado_caja_container").show();
                 Maestro_MovimientosCaja_ObtenerEstadoCaja(selectcaja);
             } else {
-                SrvOpcionesPorUsuario.ObtenerSinPermiso(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
+                SrvOpcionesPorUsuario.ConsultarPorCodigo('2640212').then(function (resp) {
 
                     var modal_permisosUsuario = resp;
 
@@ -632,7 +722,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     // Validar si se obtuvieron permisos del usuario
                     if (modal_permisosUsuario) {
                         // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
-                        if (modal_permisosUsuario[47].Gestion == true) {
+                        if (modal_permisosUsuario[0].Gestion == true) {
                             // Ajustar posición contenedores
                             $(".container_left").removeClass("col-12").addClass("col-6");
                             $(".container_right").removeClass("col-12").addClass("col-6");
@@ -749,7 +839,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 $(".estado_caja_container").show();
                 Maestro_MovimientosCaja_ObtenerEstadoCaja(selectcaja);
             } else {
-                SrvOpcionesPorUsuario.ObtenerSinPermiso(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
+                SrvOpcionesPorUsuario.ConsultarPorCodigo('2640212').then(function (resp) {
 
                     var modal_permisosUsuario = resp;
 
@@ -759,7 +849,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     // Validar si se obtuvieron permisos del usuario
                     if (modal_permisosUsuario) {
                         // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
-                        if (modal_permisosUsuario[47].Gestion == true) {
+                        if (modal_permisosUsuario[0].Gestion == true) {
                             // Ajustar posición contenedores
                             $(".container_left").removeClass("col-12").addClass("col-6");
                             $(".container_right").removeClass("col-12").addClass("col-6");
@@ -854,6 +944,16 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         },
     });
 
+    $("#BtnActualizarCajaMov").dxButton({
+        disabled: true,
+        icon: "refresh",
+        text: "Actualizar",
+        type: "normal",
+        visible: false,
+        onClick: function (e) {
+            ConsultarMovimientoCaja();
+        }
+    });
 
     // Consultar el estado de la caja por ID
     function Maestro_MovimientosCaja_ObtenerEstadoCaja(idCaja) {
@@ -963,6 +1063,57 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 enabled: true,
                 mode: "select",
                 title: "Selector de columnas"
+            },
+            toolbar: {
+                items: [
+                    {
+                        location: 'before',
+                        template() {
+                            return $('<div>')
+                                .addClass('mr-1')
+                                .append(
+                                $('<span>')
+                                    .text('Desde: ')
+                                );
+                        },
+                    }, 
+                    {
+                        location: 'before',
+                        widget: 'dxDateBox',
+                        options: {
+                            value: now,
+                            width: '100%',
+                            displayFormat: "yyyy-MM-dd",
+                            onValueChanged(data) {
+
+                            },
+                        },
+                    },
+                     {
+                         location: 'before',
+                         template() {
+                             return $('<div>')
+                                 .addClass('mr-1 ml-2')
+                                 .append(
+                                 $('<span>')
+                                     .text('Hasta: ')
+                                 );
+                         },
+                     },
+                    {
+                        location: 'before',
+                        widget: 'dxDateBox',
+                        options: {
+                            value: now,
+                            width: '100%',
+                            displayFormat: "yyyy-MM-dd",
+                            onValueChanged(e) {
+
+                            },
+                        },
+                    },
+                    'columnChooserButton',
+                ]
             },
             columns: [
                 {
@@ -1340,10 +1491,11 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         IntTurno: 0,
                     });
 
-                    SrvCajas.EditarEstado(ObjEstadoCaja).then(function (data) {
+                    SrvCajas.EditarEstado(false, ObjEstadoCaja).then(function (data) {
                         $("#BtnAbrirCajaMov").dxButton({ disabled: true });
                         $("#BtnRetiroParcialMov").dxButton({ disabled: false });
                         $("#BtnCerrarCajaMov").dxButton({ disabled: false });
+                        $("#BtnActualizarCajaMov").dxButton({ disabled: false });
 
                         SrvDetalleMovCaja.Guardar(ObjDetalleMovCaja).then(function (data) {
 
@@ -1384,7 +1536,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                                     });
 
                                     SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1).then(function (data) {
-                                        
+
                                     });
                                 }
 
@@ -1653,7 +1805,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
                 });
 
-                SrvMovimientosCaja.Editar(ObjMovimientoCaja).then(function (data) {
+                SrvMovimientosCaja.Editar(false, ObjMovimientoCaja).then(function (data) {
 
                     var ObjDetalleMovCaja = ({
                         IntIdRegCaja: data.Datos.IntIdRegistroCaja,
@@ -1666,10 +1818,11 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         IntTurno: 0,
                     });
 
-                    SrvCajas.EditarEstadoC(ObjEstadoCaja).then(function (data) {
+                    SrvCajas.EditarEstadoC(false, ObjEstadoCaja).then(function (data) {
                         $("#BtnAbrirCajaMov").dxButton({ disabled: false });
                         $("#BtnRetiroParcialMov").dxButton({ disabled: true });
                         $("#BtnCerrarCajaMov").dxButton({ disabled: true });
+                        $("#BtnActualizarCajaMov").dxButton({ disabled: true });
 
                         SrvDetalleMovCaja.Guardar(ObjDetalleMovCaja).then(function (data) {
 
@@ -1710,7 +1863,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                                     });
 
                                     SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1).then(function (data) {
-                                        
+
                                     });
                                 }
 
@@ -1973,7 +2126,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
                 });
 
-                SrvMovimientosCaja.EditarRetiro(ObjMovimientoCaja).then(function (data) {
+                SrvMovimientosCaja.EditarRetiro(false, ObjMovimientoCaja).then(function (data) {
 
                     var ObjDetalleMovCaja = ({
                         IntIdRegCaja: data.Datos.IntIdRegistroCaja,
@@ -1986,7 +2139,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         IntTurno: 0,
                     });
 
-                    SrvCajas.EditarEstadoR(ObjEstadoCaja).then(function (data) {
+                    SrvCajas.EditarEstadoR(false, ObjEstadoCaja).then(function (data) {
                         $("#BtnAbrirCajaMov").dxButton({ disabled: false });
                         $("#BtnRetiroParcialMov").dxButton({ disabled: true });
                         $("#BtnCerrarCajaMov").dxButton({ disabled: true });
@@ -2030,7 +2183,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                                     });
 
                                     SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1).then(function (data) {
-                                        
+
                                     });
                                 }
 

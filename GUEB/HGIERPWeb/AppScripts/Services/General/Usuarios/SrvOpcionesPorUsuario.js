@@ -42,4 +42,13 @@
 		});
 	}
 
+	this.ConsultarPorCodigo = function (codigo) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Permisos/ConsultarPorCodigo?codigo=' + codigo).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
 });

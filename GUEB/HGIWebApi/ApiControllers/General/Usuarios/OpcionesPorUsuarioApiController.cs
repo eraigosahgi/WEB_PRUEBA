@@ -117,17 +117,35 @@ namespace HGIWebApi.ApiControllers.General.Usuarios
 
 				return Request.CreateResponse(HttpStatusCode.OK, response);
 			}
-			catch (ExcepcionHgi e)
-			{
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
 
-	}
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Permisos/ConsultarPorCodigo")]
+        public HttpResponseMessage ConsultarPorCodigo(string codigo)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
+
+                Ctrl_Permisos ctrl_permisos = new Ctrl_Permisos(auth);
+
+                List<PermisoUsuario> response = ctrl_permisos.ConsultarPorCodigo(auth.App_Usuario, codigo).ToList();
+
+                return Request.CreateResponse(HttpStatusCode.OK, response);
+            }
+            catch (Exception e)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+    }
 
 
 }

@@ -416,6 +416,202 @@ namespace HGICtrlGeneral.Usuarios
             }
         }
 
+        public List<PermisoUsuario> ConsultarPorCodigo(string StrIdUsuario, string codigo)
+        {
+            try
+            {
+
+                List<PermisoUsuario> lista_permisos = (from OpcUsuario in context.TblOpcXUsuario
+                                                       join Opcion in context.TblOpciones on OpcUsuario.Opcion equals Opcion.IdOpcion
+                                                       where OpcUsuario.Usuario.Equals(StrIdUsuario)
+                                                       && OpcUsuario.Activado == true
+                                                       && OpcUsuario.Opcion.Equals(codigo)
+                                                       && Opcion.Aplicacion == this.autenticacion.App_Codigo
+                                                       && Opcion.Edicion <= this.autenticacion.App_Edicion_Codigo
+                                                       select new PermisoUsuario
+                                                       {
+                                                           Activado = OpcUsuario.Activado,
+                                                           Anular = OpcUsuario.Anular,
+                                                           Editar = OpcUsuario.Editar,
+                                                           Eliminar = OpcUsuario.Eliminar,
+                                                           Gestion = OpcUsuario.Gestion,
+                                                           Imprimir = OpcUsuario.Imprimir,
+                                                           Ingresar = OpcUsuario.Ingresar,
+                                                           Opcion = OpcUsuario.Opcion,
+                                                           Aplicacion = Opcion.Aplicacion.ToString(),
+                                                           Usuario = OpcUsuario.Usuario,
+                                                       }).ToList();
+
+                List<PermisoPerfil> listadoPerfil = new List<PermisoPerfil>();
+
+                // obtiene los perfiles del usuario 
+                List<string> perfiles = (from OpcXprofile in context.TblOpcXPerfil
+                                         join usuarioXPerfil in context.TblUsuariosXPerfil on OpcXprofile.Perfil equals usuarioXPerfil.Perfil
+                                         where (usuarioXPerfil.Usuario.Equals(StrIdUsuario))
+                                         && OpcXprofile.Aplicacion == this.autenticacion.App_Codigo
+                                         select usuarioXPerfil.Perfil).Distinct().ToList();
+
+
+                // recorre los perfiles del usuario para obtener permisos por perfil
+                foreach (var item in perfiles)
+                {
+
+                    var permisos_perfil = (from OpcPerfil in context.TblOpcXPerfil
+                                           join Opcion in context.TblOpciones on OpcPerfil.Opcion equals Opcion.IdOpcion
+                                           where (OpcPerfil.Perfil.Equals(item) || item.Equals("*"))
+                                           && OpcPerfil.Opcion.Equals(codigo)
+                                           && Opcion.Aplicacion == this.autenticacion.App_Codigo
+                                           && Opcion.Edicion <= this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
+
+                                           select new PermisoPerfil
+                                           {
+                                               Aplicacion = Opcion.Aplicacion.ToString(),
+                                               Opcion = OpcPerfil.Opcion,
+                                               Activado = OpcPerfil.Activado,
+                                               Editar = OpcPerfil.Editar,
+                                               Ingresar = OpcPerfil.Ingresar,
+                                               Eliminar = OpcPerfil.Eliminar,
+                                               Anular = OpcPerfil.Anular,
+                                               Imprimir = OpcPerfil.Imprimir,
+                                               Gestion = OpcPerfil.Gestion,
+                                               Perfil = OpcPerfil.Perfil,
+                                           }).Distinct().ToList();
+
+                    if (permisos_perfil != null && permisos_perfil.Count > 0)
+                        listadoPerfil.AddRange(permisos_perfil);
+                }
+
+
+                List<PermisoPerfil> listadoPermisoPerfil = new List<PermisoPerfil>();
+
+                // se unen los permisos por usuario y por perfil
+                foreach (var permisoUsuario in lista_permisos)
+                {
+                    //listadoPermisoPerfil = listadoPerfil.Where(_opcion => _opcion.Opcion.Equals(permisoUsuario.Opcion) && _opcion.Aplicacion.Equals(permisoUsuario.Aplicacion)).ToList();
+                    listadoPermisoPerfil = listadoPerfil.Where(_opcion => _opcion.Opcion.Equals(permisoUsuario.Opcion)).ToList();
+
+                    foreach (var permisoPerfil in listadoPermisoPerfil)
+                    {
+                        if (!permisoUsuario.Activado && permisoPerfil.Activado)
+                            permisoUsuario.Activado = true;
+
+                        if (!permisoUsuario.Anular && permisoPerfil.Anular)
+                            permisoUsuario.Anular = true;
+
+                        if (!permisoUsuario.Editar && permisoPerfil.Editar)
+                            permisoUsuario.Editar = true;
+
+                        if (!permisoUsuario.Eliminar && permisoPerfil.Eliminar)
+                            permisoUsuario.Eliminar = true;
+
+                        if (!permisoUsuario.Gestion && permisoPerfil.Gestion)
+                            permisoUsuario.Gestion = true;
+
+                        if (!permisoUsuario.Imprimir && permisoPerfil.Imprimir)
+                            permisoUsuario.Imprimir = true;
+
+                        if (!permisoUsuario.Ingresar && permisoPerfil.Ingresar)
+                            permisoUsuario.Ingresar = true;
+
+                        listadoPerfil.Remove(permisoPerfil);
+                    }
+                }
+
+
+                //Se unen los permisos por perfil en uno solo/////*******************************
+                string permiso_anterior = string.Empty;
+                List<PermisoPerfil> listado_permiso_por_perfil_unificado = new List<PermisoPerfil>();
+                foreach (var permisoUsuario in listadoPerfil.OrderBy(x => x.Opcion))
+                {
+                    if (!permisoUsuario.Opcion.Equals(permiso_anterior))
+                    {
+                        listadoPermisoPerfil = listadoPerfil.Where(_opcion => _opcion.Opcion.Equals(permisoUsuario.Opcion)).ToList();
+
+                        foreach (var permisoPerfil in listadoPermisoPerfil)
+                        {
+                            if (!permisoUsuario.Activado && permisoPerfil.Activado)
+                                permisoUsuario.Activado = true;
+
+                            if (!permisoUsuario.Anular && permisoPerfil.Anular)
+                                permisoUsuario.Anular = true;
+
+                            if (!permisoUsuario.Editar && permisoPerfil.Editar)
+                                permisoUsuario.Editar = true;
+
+                            if (!permisoUsuario.Eliminar && permisoPerfil.Eliminar)
+                                permisoUsuario.Eliminar = true;
+
+                            if (!permisoUsuario.Gestion && permisoPerfil.Gestion)
+                                permisoUsuario.Gestion = true;
+
+                            if (!permisoUsuario.Imprimir && permisoPerfil.Imprimir)
+                                permisoUsuario.Imprimir = true;
+
+                            if (!permisoUsuario.Ingresar && permisoPerfil.Ingresar)
+                                permisoUsuario.Ingresar = true;
+
+                            listadoPerfil.Remove(permisoPerfil);
+                        }
+
+                        listado_permiso_por_perfil_unificado.Add(new PermisoPerfil
+                        {
+                            Activado = permisoUsuario.Activado,
+                            Anular = permisoUsuario.Anular,
+                            Editar = permisoUsuario.Editar,
+                            Eliminar = permisoUsuario.Eliminar,
+                            Gestion = permisoUsuario.Gestion,
+                            Imprimir = permisoUsuario.Imprimir,
+                            Ingresar = permisoUsuario.Ingresar,
+                            Aplicacion = permisoUsuario.Aplicacion,
+                            Opcion = permisoUsuario.Opcion,
+                            Descripcion = permisoUsuario.Descripcion,
+                            StrClaseCss = permisoUsuario.StrClaseCss,
+                            StrUrl = permisoUsuario.StrUrl,
+                            OpcionPadre = permisoUsuario.OpcionPadre
+                        });
+
+                        permiso_anterior = permisoUsuario.Opcion;
+                    }
+
+                }
+                //Se unen los permisos por perfil en uno solo/////***********************************
+
+                if (listado_permiso_por_perfil_unificado.Count() > 0)
+                {
+                    foreach (var permisoPerfil in listado_permiso_por_perfil_unificado)
+                    {
+                        if (permisoPerfil.Activado || permisoPerfil.Anular || permisoPerfil.Editar || permisoPerfil.Eliminar ||
+                            permisoPerfil.Gestion || permisoPerfil.Imprimir || permisoPerfil.Ingresar)
+                        {
+                            // agrega la opción en la lista de permisos del usuario
+                            lista_permisos.Add(new PermisoUsuario
+                            {
+                                Activado = permisoPerfil.Activado,
+                                Anular = permisoPerfil.Anular,
+                                Editar = permisoPerfil.Editar,
+                                Eliminar = permisoPerfil.Eliminar,
+                                Gestion = permisoPerfil.Gestion,
+                                Imprimir = permisoPerfil.Imprimir,
+                                Ingresar = permisoPerfil.Ingresar,
+                                Aplicacion = permisoPerfil.Aplicacion,
+                                Opcion = permisoPerfil.Opcion,
+                                Descripcion = permisoPerfil.Descripcion,
+                                StrClaseCss = permisoPerfil.StrClaseCss,
+                                StrUrl = permisoPerfil.StrUrl,
+                                OpcionPadre = permisoPerfil.OpcionPadre
+                            });
+                        }
+                    }
+                }
+
+                return lista_permisos.OrderBy(x => x.Opcion).ToList();
+            }
+            catch (Exception exception)
+            {
+                throw new ApplicationException(exception.Message, exception.InnerException);
+            }
+        }
+
         public List<PermisoPerfil> ObtenerPorPerfil(string perfil, bool es_servicio = false, string opcion_usuario = "*", bool periodo_de_gracia = false)
         {
             try

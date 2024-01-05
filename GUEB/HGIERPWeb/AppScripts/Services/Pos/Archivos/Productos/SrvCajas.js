@@ -62,8 +62,8 @@ app.service('SrvCajas', function ($http, $location, $q) {
         });
     }
 
-    this.EditarEstado = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Cajas/ActualizarEstado', data: datos, method: 'Put' }).then(function (response) {
+    this.EditarEstado = function (valida, datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Cajas/ActualizarEstado?valida_permiso=' + valida, data: datos, method: 'Put' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -71,8 +71,8 @@ app.service('SrvCajas', function ($http, $location, $q) {
         });
     }
     
-    this.EditarEstadoC = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Cajas/ActualizarEstadoC', data: datos, method: 'Put' }).then(function (response) {
+    this.EditarEstadoC = function (valida, datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Cajas/ActualizarEstadoC?valida_permiso=' + valida, data: datos, method: 'Put' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
@@ -80,8 +80,8 @@ app.service('SrvCajas', function ($http, $location, $q) {
         });
     }
 
-    this.EditarEstadoR = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Cajas/ActualizarEstadoR', data: datos, method: 'Put' }).then(function (response) {
+    this.EditarEstadoR = function (valida, datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Cajas/ActualizarEstadoR?valida_permiso=' + valida, data: datos, method: 'Put' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);
