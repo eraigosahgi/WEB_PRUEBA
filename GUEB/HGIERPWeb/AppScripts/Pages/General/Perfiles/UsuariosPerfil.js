@@ -96,18 +96,6 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 		}, 100);
 	});
 
-    //if(txtUsuariosPerfil_Perfil == undefined || txtUsuariosPerfil_Perfil == ''){
-    //    $("#gridUsuariosPerfil").dxDataGrid({ disabled: true });
-    //} else {
-    //    $("#gridUsuariosPerfil").dxDataGrid({ disabled: false });
-    //}
-
-    //if(txtUsuariosPerfil_Perfil_Usuario == undefined || txtUsuariosPerfil_Perfil_Usuario == ''){
-    //    $("#gridUsuariosPerfil").dxDataGrid({ disabled: true });
-    //} else {
-    //    $("#gridUsuariosPerfil").dxDataGrid({ disabled: false });
-    //}
-
 	function LimpiarUsuariosPerfil() {
 		UsuariosPerfil_Storage = [];
 
@@ -228,12 +216,6 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 			//Obtiene la información buscando por el usuario
 
 		    SrvUsuariosPerfil.ObtenerUsuario(txt_hgi_Usuario).then(function (response) {
-
-		        if (txt_hgi_Usuario == undefined || txt_hgi_Usuario == '') {
-		            $("#gridUsuariosPerfil").dxDataGrid({ disabled: true });
-		        } else {
-		            $("#gridUsuariosPerfil").dxDataGrid({ disabled: false });
-		        }
 
 				//AlmacenUsuariosPerfil = new DevExpress.data.ArrayStore({
 				//    key: "IdSeguridad",
@@ -426,12 +408,6 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 
 			//Obtiene la información buscando por el perfil
 			SrvUsuariosPerfil.ObtenerPerfil(txt_hgi_Perfil).then(function (response) {
-
-			    if (txt_hgi_Perfil == undefined || txt_hgi_Perfil == '') {
-			        $("#gridUsuariosPerfil").dxDataGrid({ disabled: true });
-			    } else {
-			        $("#gridUsuariosPerfil").dxDataGrid({ disabled: false });
-			    }
 
 				//AlmacenUsuariosPerfil = new DevExpress.data.ArrayStore({
 				//    key: "IdSeguridad",
