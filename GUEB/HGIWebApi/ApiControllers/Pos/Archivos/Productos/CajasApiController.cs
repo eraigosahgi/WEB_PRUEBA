@@ -366,24 +366,36 @@ namespace HGIWebApi.ApiControllers
                         // Create a new dynamic ExpandoObject
                         dynamic nueva_caja = new ExpandoObject();
 
-                        // Validar si la caja está activa o abierta
-                        if (item.IntActiva.Equals(false) || item.IntEstado.Equals(false))
+                        try
                         {
-                            // Datos para caja deshabilitada
+                            // Validar si la caja está activa o abierta
+                            if (item.IntActiva.Equals(false) || item.IntEstado.Equals(false))
+                            {
+                                // Datos para caja deshabilitada
+                                nueva_caja.StrIdCaja = item.StrIdCaja;
+                                nueva_caja.StrDescripcion = item.StrDescripcion;
+                                nueva_caja.IntActiva = item.IntActiva;
+                                nueva_caja.IntEstado = item.IntEstado;
+                                nueva_caja.disabled = true;
+                            }
+                            else
+                            {
+                                // Datos para caja habilitada
+                                nueva_caja.StrIdCaja = item.StrIdCaja;
+                                nueva_caja.StrDescripcion = item.StrDescripcion;
+                                nueva_caja.IntActiva = item.IntActiva;
+                                nueva_caja.IntEstado = item.IntEstado;
+                                nueva_caja.disabled = false;
+                            }
+                        }
+                        catch (Exception)
+                        {
+
                             nueva_caja.StrIdCaja = item.StrIdCaja;
                             nueva_caja.StrDescripcion = item.StrDescripcion;
-                            nueva_caja.IntActiva = item.IntActiva;
+                            nueva_caja.IntActiva = false;
                             nueva_caja.IntEstado = item.IntEstado;
                             nueva_caja.disabled = true;
-                        }
-                        else
-                        {
-                            // Datos para caja habilitada
-                            nueva_caja.StrIdCaja = item.StrIdCaja;
-                            nueva_caja.StrDescripcion = item.StrDescripcion;
-                            nueva_caja.IntActiva = item.IntActiva;
-                            nueva_caja.IntEstado = item.IntEstado;
-                            nueva_caja.disabled = false;
                         }
 
                         // Agregar caja a la lista
@@ -407,23 +419,36 @@ namespace HGIWebApi.ApiControllers
                         dynamic nueva_caja = new ExpandoObject();
 
                         // Validar si la caja está activa o abierta
-                        if (item.IntActiva.Equals(false))
+                        try
                         {
-                            // Datos para caja deshabilitada
+                            if (item.IntActiva)
+                            {
+                                // Datos para caja habilitada
+                                nueva_caja.StrIdCaja = item.StrIdCaja;
+                                nueva_caja.StrDescripcion = item.StrDescripcion;
+                                nueva_caja.IntActiva = item.IntActiva;
+                                nueva_caja.IntEstado = item.IntEstado;
+                                nueva_caja.disabled = false;
+                            }
+                            else
+                            {
+                                // Datos para caja deshabilitada
+                                nueva_caja.StrIdCaja = item.StrIdCaja;
+                                nueva_caja.StrDescripcion = item.StrDescripcion;
+                                nueva_caja.IntActiva = item.IntActiva;
+                                nueva_caja.IntEstado = item.IntEstado;
+                                nueva_caja.disabled = true;
+
+                            }
+                        }
+                        catch (Exception)
+                        {
                             nueva_caja.StrIdCaja = item.StrIdCaja;
                             nueva_caja.StrDescripcion = item.StrDescripcion;
-                            nueva_caja.IntActiva = item.IntActiva;
+                            nueva_caja.IntActiva = false;
                             nueva_caja.IntEstado = item.IntEstado;
                             nueva_caja.disabled = true;
-                        }
-                        else
-                        {
-                            // Datos para caja habilitada
-                            nueva_caja.StrIdCaja = item.StrIdCaja;
-                            nueva_caja.StrDescripcion = item.StrDescripcion;
-                            nueva_caja.IntActiva = item.IntActiva;
-                            nueva_caja.IntEstado = item.IntEstado;
-                            nueva_caja.disabled = false;
+
                         }
 
                         // Agregar caja a la lista
