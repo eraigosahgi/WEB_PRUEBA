@@ -8123,7 +8123,7 @@ body:not(.swal2-no-backdrop) .swal2-container.swal2-shown {
         }
 
     .swal2-icon.swal2-error {
-        border-color: #337ab7;
+        border-color: #d9534f;
     }
 
         .swal2-icon.swal2-error .swal2-x-mark {
@@ -8137,7 +8137,7 @@ body:not(.swal2-no-backdrop) .swal2-container.swal2-shown {
             position: absolute;
             height: .25rem;
             width: 3rem;
-            background-color: #337ab7;
+            background-color: #d9534f;
             display: block;
             top: 2.375rem;
         }
