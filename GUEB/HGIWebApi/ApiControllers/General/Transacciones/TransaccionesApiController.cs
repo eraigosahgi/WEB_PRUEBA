@@ -139,7 +139,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntControlUVT,
 
 							//DOCUMENTOS
-
 							transaccion.IntManSucursal,
 							transaccion.IntManCCosto,
 							transaccion.IntManSubCCosto,
@@ -206,7 +205,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntManPresupuesto,
 
 							//CARTERA
-
 							transaccion.IntDefaultCartera,
 							transaccion.IntDescuentoFinProd,
 							transaccion.IntTipoReciboPago,
@@ -235,7 +233,6 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntDescuentoPrioridad3,
 
 							//INVENTARIOS
-
 							transaccion.IntTipoTransaccion,
 							transaccion.IntTipoCosteo,
 							transaccion.IntControlExistencias,
@@ -252,9 +249,7 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntTrEnsamble,
 							transaccion.StrBodegaDDef,
 
-
 							//PEDIDOS
-
 							transaccion.IntPedido,
 							transaccion.IntTransaccionPedido,
 							transaccion.IntTipoPedido,
@@ -268,7 +263,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntTipoComprobante,
 
 							//DIAN
-
 							transaccion.IntControlRangos,
 							transaccion.IntManejaAnexos,
 							transaccion.IntEmailDependencia,
@@ -293,9 +287,7 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntEstadoFacturaE,
 							transaccion.StrIdSetDian,
 
-
 							//PARAMETROS
-
 							transaccion.IntManReferencia1,
 							transaccion.StrTextoReferencia1,
 							transaccion.IntManReferencia2,
@@ -348,7 +340,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntTipoReciboAux,
 
 							//IMPUESTOS
-
 							TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
 							{
 								//IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
@@ -372,8 +363,8 @@ namespace HGIWebApi.ApiControllers
 								regimen.IntRestaRetIca,
 								regimen.IntPersonaReg,
 							}),
-							//DEFECTO
 
+							//DEFECTO
 							transaccion.StrTerceroDef,
 							transaccion.StrClaseDef,
 							transaccion.StrFPAnticiposDef,
@@ -406,11 +397,6 @@ namespace HGIWebApi.ApiControllers
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -450,11 +436,6 @@ namespace HGIWebApi.ApiControllers
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -551,11 +532,6 @@ namespace HGIWebApi.ApiControllers
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -649,11 +625,6 @@ namespace HGIWebApi.ApiControllers
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -690,11 +661,6 @@ namespace HGIWebApi.ApiControllers
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -876,7 +842,6 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntManPresupuesto,
 
 						//CARTERA
-
 						transaccion.IntDefaultCartera,
 						transaccion.IntDescuentoFinProd,
 						transaccion.IntTipoReciboPago,
@@ -904,9 +869,7 @@ namespace HGIWebApi.ApiControllers
                         transaccion.IntDescuentoPrioridad2,
                         transaccion.IntDescuentoPrioridad3,
 
-
                         //INVENTARIOS
-
                         transaccion.IntTipoTransaccion,
 						transaccion.IntTipoCosteo,
 						transaccion.IntControlExistencias,
@@ -923,10 +886,7 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntTrEnsamble,
 						transaccion.StrBodegaDDef,
 
-
-
 						//PEDIDOS
-
 						transaccion.IntPedido,
 						transaccion.IntTipoPedido,
 						transaccion.IntGestionPedidos,
@@ -940,7 +900,6 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntTipoComprobante,
 
 						//DIAN
-
 						transaccion.IntControlRangos,
 						transaccion.IntManejaAnexos,
 						transaccion.IntEmailDependencia,
@@ -965,9 +924,7 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntEstadoFacturaE,
 						transaccion.StrIdSetDian,
 
-
 						//PARAMETROS
-
 						transaccion.IntManReferencia1,
 						transaccion.StrTextoReferencia1,
 						transaccion.IntManReferencia2,
@@ -1017,7 +974,6 @@ namespace HGIWebApi.ApiControllers
 						transaccion.IntTipoReciboAux,
 
 						//IMPUESTOS
-
 						TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
 						{
 							//IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
@@ -1041,6 +997,7 @@ namespace HGIWebApi.ApiControllers
 							regimen.IntRestaRetIca,
 							regimen.IntPersonaReg,
 						}),
+
 						//DEFECTO
 						transaccion.StrTerceroDef,
 						transaccion.StrClaseDef,
@@ -1062,11 +1019,6 @@ namespace HGIWebApi.ApiControllers
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -1318,11 +1270,6 @@ namespace HGIWebApi.ApiControllers
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-			}
 			catch (Exception e)
 			{
 				//Aqui debemos colocar el objeto con el que se va a responder
@@ -1358,11 +1305,6 @@ namespace HGIWebApi.ApiControllers
 				int consecutivo = _documento.ConsultarDocumentoConsecutivo(codigo_transaccion);
 
 				return Request.CreateResponse(HttpStatusCode.OK, consecutivo);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -1528,7 +1470,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntManPresupuesto,
 
 							//CARTERA
-
 							transaccion.IntDefaultCartera,
 							transaccion.IntDescuentoFinProd,
 							transaccion.IntTipoReciboPago,
@@ -1556,9 +1497,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntDescuentoPrioridad2,
                             transaccion.IntDescuentoPrioridad3,
 
-
                             //INVENTARIOS
-
                             transaccion.IntTipoTransaccion,
 							transaccion.IntTipoCosteo,
 							transaccion.IntControlExistencias,
@@ -1575,9 +1514,7 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntTrEnsamble,
 							transaccion.StrBodegaDDef,
 
-
 							//PEDIDOS
-
 							transaccion.IntPedido,
 							transaccion.IntTipoPedido,
 							transaccion.IntGestionPedidos,
@@ -1591,7 +1528,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntTipoComprobante,
 
 							//DIAN
-
 							transaccion.IntControlRangos,
 							transaccion.IntManejaAnexos,
 							transaccion.IntEmailDependencia,
@@ -1616,9 +1552,7 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntEstadoFacturaE,
 							transaccion.StrIdSetDian,
 
-
 							//PARAMETROS
-
 							transaccion.IntManReferencia1,
 							transaccion.StrTextoReferencia1,
 							transaccion.IntManReferencia2,
@@ -1670,7 +1604,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntTipoReciboAux,
 
 							//IMPUESTOS
-
 							TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
 							{
 								//IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
@@ -1694,6 +1627,7 @@ namespace HGIWebApi.ApiControllers
 								regimen.IntRestaRetIca,
 								regimen.IntPersonaReg,
 							}),
+
 							//DEFECTO
 							transaccion.StrTerceroDef,
 							transaccion.StrClaseDef,
@@ -1717,11 +1651,6 @@ namespace HGIWebApi.ApiControllers
 
 				//Respuesta correcta
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -1860,7 +1789,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntManPresupuesto,
 
 							//CARTERA
-
 							transaccion.IntDefaultCartera,
 							transaccion.IntDescuentoFinProd,
 							transaccion.IntTipoReciboPago,
@@ -1889,7 +1817,6 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntDescuentoPrioridad3,
 
                             //INVENTARIOS
-
                             transaccion.IntTipoTransaccion,
 							transaccion.IntTipoCosteo,
 							transaccion.IntControlExistencias,
@@ -1907,7 +1834,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.StrBodegaDDef,
 
 							//PEDIDOS
-
 							transaccion.IntPedido,
 							transaccion.IntTipoPedido,
 							transaccion.IntGestionPedidos,
@@ -1921,7 +1847,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntTipoComprobante,
 
 							//DIAN
-
 							transaccion.IntControlRangos,
 							transaccion.IntManejaAnexos,
 							transaccion.IntEmailDependencia,
@@ -1946,9 +1871,7 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntEstadoFacturaE,
 							transaccion.StrIdSetDian,
 
-
 							//PARAMETROS
-
 							transaccion.IntManReferencia1,
 							transaccion.StrTextoReferencia1,
 							transaccion.IntManReferencia2,
@@ -1999,7 +1922,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntTipoReciboAux,
 
 							//IMPUESTOS
-
 							TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
 							{
 								//string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
@@ -2044,11 +1966,6 @@ namespace HGIWebApi.ApiControllers
 				}
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{
@@ -2186,7 +2103,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntManPresupuesto,
 
 							//CARTERA
-
 							transaccion.IntDefaultCartera,
 							transaccion.IntDescuentoFinProd,
 							transaccion.IntTipoReciboPago,
@@ -2214,9 +2130,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntDescuentoPrioridad2,
                             transaccion.IntDescuentoPrioridad3,
 
-
                             //INVENTARIOS
-
                             transaccion.IntTipoTransaccion,
 							transaccion.IntTipoCosteo,
 							transaccion.IntControlExistencias,
@@ -2233,9 +2147,7 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntTrEnsamble,
 							transaccion.StrBodegaDDef,
 
-
 							//PEDIDOS
-
 							transaccion.IntPedido,
 							transaccion.IntTipoPedido,
 							transaccion.IntGestionPedidos,
@@ -2249,7 +2161,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntTipoComprobante,
 
 							//DIAN
-
 							transaccion.IntControlRangos,
 							transaccion.IntManejaAnexos,
 							transaccion.IntEmailDependencia,
@@ -2274,9 +2185,7 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntEstadoFacturaE,
 							transaccion.StrIdSetDian,
 
-
 							//PARAMETROS
-
 							transaccion.IntManReferencia1,
 							transaccion.StrTextoReferencia1,
 							transaccion.IntManReferencia2,
@@ -2328,7 +2237,6 @@ namespace HGIWebApi.ApiControllers
 							transaccion.IntTipoReciboAux,
 
 							//IMPUESTOS
-
 							TblRetRegimen = transaccion.TblRetRegimen.Select(regimen => new
 							{
 								//IdSeguridad = string.Concat(regimen.IntEmpresa, regimen.IntTransaccion, regimen.IntTerceroReg, regimen.IntTerceroResp05, regimen.IntTerceroResp07, regimen.IntTerceroResp09, regimen.IntTerceroGranC, regimen.IntTerceroAutoR),
@@ -2352,6 +2260,7 @@ namespace HGIWebApi.ApiControllers
 								regimen.IntRestaRetIca,
 								regimen.IntPersonaReg,
 							}),
+
 							//DEFECTO
 							transaccion.StrTerceroDef,
 							transaccion.StrClaseDef,
@@ -2373,11 +2282,6 @@ namespace HGIWebApi.ApiControllers
 				}
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
-			}
-			catch (ExcepcionHgi e)
-			{
-				//Aqui debemos colocar el objeto con el que se va a responder
-				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
 			}
 			catch (Exception e)
 			{

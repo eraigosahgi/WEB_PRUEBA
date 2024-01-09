@@ -731,6 +731,10 @@ namespace HGICtrlGeneral.Configuracion
                     //Cartera
                     objeto.IntCarteraOtroPeriodo = 0;
                     objeto.IntPermitePago = 0;
+                    objeto.IntDescuentoAplicacion = 0;
+                    objeto.IntDescuentoPrioridad1 = 0;
+                    objeto.IntDescuentoPrioridad2 = 0;
+                    objeto.IntDescuentoPrioridad3 = 0;
 
                     //-- reglas
                     objeto.IntCapturaTotal = 0;
@@ -798,6 +802,12 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.StrTransaccionDef = "0";
                     objeto.StrFormaDePagoDef = "0";
                     objeto.IntPrecioUnitario = 1;
+
+                    //Cartera
+                    objeto.IntDescuentoAplicacion = 0;
+                    objeto.IntDescuentoPrioridad1 = 0;
+                    objeto.IntDescuentoPrioridad2 = 0;
+                    objeto.IntDescuentoPrioridad3 = 0;
                 };
 
                 //Documentos
@@ -823,8 +833,9 @@ namespace HGICtrlGeneral.Configuracion
 				objeto.IntDescuentoFinProd = 0;
 				objeto.IntTipoReciboPago = "0";
 
-				//Inventarios
-				objeto.StrFactorTexto = "Factor";
+
+                //Inventarios
+                objeto.StrFactorTexto = "Factor";
 				//objeto.IntTipoTransaccion = 3;
 				//objeto.IntTipoCosteo = 1;
 				//objeto.IntIncrementaSerie = 1;

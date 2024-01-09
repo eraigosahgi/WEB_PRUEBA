@@ -458,12 +458,15 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
     //Eliminar Transacción
     $rootScope.EliminarTransaccion = function (Transaccion) {
         SrvTransacciones.Eliminar(Transaccion).then(function (data) {
+
             AlmacenTransacciones.push([{
                 type: "remove",
                 key: Transaccion
             }]);
 
+            $rootScope.obtenerTransacciones();
             $("#gridTransacciones").dxDataGrid("instance").refresh();
+
         });
     }
 

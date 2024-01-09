@@ -485,8 +485,8 @@
                             <!-- Pestaña Cartera -->
                             <div class="tab-pane p-0" id="tabs_transaccion_content_Cartera">
                                 <div class="row">
-                                    <div class="col-md-3">
-                                        <div ng-show="Edicion>=1">
+                                    <div class="col-md-3" ng-show="Edicion>=1">
+                                        <div>
                                             <label class="font-weight-semibold">Cartera</label>
                                             <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
@@ -530,8 +530,8 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-5">
-                                        <div ng-show="Edicion>=1">
+                                    <div class="col-md-5" ng-show="Edicion>=1">
+                                        <div>
                                             <label class="font-weight-semibold">Reglas</label>
                                             <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
                                             <div class="row">
@@ -620,28 +620,28 @@
                                             <div id="TxtTransaccion_Cartera_Captura_Descuento"></div>
                                         </div>
 
-                                        <div class="dx-field">
+                                        <div class="dx-field" ng-show="Edicion>1">
                                             <div class="dx-field-label">Aplicacion del descuento</div>
                                             <div class="dx-field-value">
                                                 <div id="TxtTransaccion_Cartera_Descuento_Aplicacion"></div>
                                             </div>
                                         </div>
 
-                                        <div class="dx-field">
+                                        <div class="dx-field" ng-show="Edicion>1">
                                             <div class="dx-field-label">Prioridad 1</div>
                                             <div class="dx-field-value">
                                                 <div id="TxtTransaccion_Cartera_Descuento_Prioridad1"></div>
                                             </div>
                                         </div>
 
-                                        <div class="dx-field">
+                                        <div class="dx-field" ng-show="Edicion>1">
                                             <div class="dx-field-label">Prioridad 2</div>
                                             <div class="dx-field-value">
                                                 <div id="TxtTransaccion_Cartera_Descuento_Prioridad2"></div>
                                             </div>
                                         </div>
 
-                                        <div class="dx-field">
+                                        <div class="dx-field" ng-show="Edicion>1">
                                             <div class="dx-field-label">Prioridad 3</div>
                                             <div class="dx-field-value">
                                                 <div id="TxtTransaccion_Cartera_Descuento_Prioridad3"></div>

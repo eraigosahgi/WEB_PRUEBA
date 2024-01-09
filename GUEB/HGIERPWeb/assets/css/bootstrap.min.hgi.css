@@ -2532,7 +2532,7 @@ a.btn.disabled, fieldset:disabled a.btn {
 
 .btn-light {
     color: #333;
-    background-color: #fafafa;
+    background-color: #eee;
 }
 
     .btn-light:hover {
