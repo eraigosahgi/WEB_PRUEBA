@@ -916,10 +916,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
      */
     SrvUsuariosPerfil.ObtenerPerfilAdmin(Datos_PuntoDeVenta_StrIdUsuario).then(function (resp) {
         PerfilAdmin = resp;
+        
+        // Validar si el usuario es administrador
         if (PerfilAdmin) {
             // Consulta todas las cajas disponibles (Activas y abiertas)
             //puntoDeVenta_listaCajas = CargarListaLookup("/api/Cajas/ConsultarNew?valida_permiso=false", "modalPuntoDeVenta_Caja", "Lista de cajas", "StrIdCaja", "StrDescripcion", codPermiso_PuntoDeVenta);
-
             $('#modalPuntoDeVenta_Caja').dxLookup({
                 //tabIndex: 1,
 			    dataSource: DevExpress.data.AspNet.createStore({
@@ -1003,9 +1004,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			    },
 		    });
         } else {
-            // Consulta las cajas asignadas a ese usuario
+            // Consultar cajas asignadas al usuario
             // puntoDeVenta_listaCajas = CargarListaLookup("/api/Cajas/ConsultarAsignado?valida_permiso=false", "modalPuntoDeVenta_Caja", "Lista de cajas", "StrIdCaja", "StrDescripcion", codPermiso_PuntoDeVenta);
-
             $('#modalPuntoDeVenta_Caja').dxLookup({
                 //tabIndex: 1,
 			    dataSource: DevExpress.data.AspNet.createStore({
@@ -1087,7 +1087,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 					    return datos['StrIdCaja'] + ' - ' + datos['StrDescripcion'];
 				    } catch (e) { }
 			    },
-		    });
+            });
+
+            // Deshabilitar campo Usuario
+            $("#modalPuntoDeVenta_Usuario").dxLookup({ disabled: true, readOnly: true, tabIndex: -1 });
+
+            // Actualizar index botón Ingresar
+            $("#PuntoDeVenta_ModalSeleccionarCaja_BtnIngresar").dxButton({ tabIndex: 2 });
         }
 
         // Enfocar caja del modal Seleccionar caja
