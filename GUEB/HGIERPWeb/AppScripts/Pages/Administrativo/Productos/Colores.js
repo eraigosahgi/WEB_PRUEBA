@@ -614,8 +614,8 @@ app.controller('GestionColoresController', function GestionColoresController($sc
         Proceso = "Editar";
 
         //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-        $('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-        $('#CONTROLADOR_CAMPO').focus();
+        $('input[accesskey="Colores_StrDescripcion"]').attr('id', 'Colores_StrDescripcion');
+        $('#Colores_StrDescripcion').focus();
 
     }
 

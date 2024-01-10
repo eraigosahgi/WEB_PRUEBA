@@ -534,8 +534,8 @@ Datos_Tallas_IntOrden,
         Proceso = "Editar";
 
         //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-        $('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-        $('#CONTROLADOR_CAMPO').focus();
+        $('input[accesskey="Tallas_StrDescripcion"]').attr('id', 'Tallas_StrDescripcion');
+        $('#Tallas_StrDescripcion').focus();
 
     }
 
