@@ -210,7 +210,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
         width: '100%',
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (data) {
-            fecha_inicio = new Date(data.value).toISOString();
+            fecha_inicio = new Date(data.value).toDateString();
             $("#Documento_Consulta_FechaFinal").dxDateBox({ min: fecha_inicio });
         }
 
@@ -222,7 +222,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
         width: '100%',
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (data) {
-            fecha_fin = new Date(data.value).toISOString();
+            fecha_fin = new Date(data.value).toDateString();
             $("#Documento_Consulta_FechaInicial").dxDateBox({ max: fecha_fin });
         }
 
