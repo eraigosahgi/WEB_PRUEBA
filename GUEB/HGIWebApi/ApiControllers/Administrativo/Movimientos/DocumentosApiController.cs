@@ -1,10 +1,12 @@
-﻿using HGICtrlAdministrativo.Movimientos;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlAdministrativo.Movimientos;
 using HGICtrlAdministrativo.Productos;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -12,6 +14,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Net.Http.Formatting;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
@@ -733,8 +736,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             return resultado;
         }
 
-
-
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Documentos/ConsultarQrySaldoPedidos")]
@@ -856,7 +857,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         }
         #endregion
 
-
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Documentos/CargarDocumentoF8")]
@@ -932,7 +932,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         }
 
 
-
+        #region Documento pagos
+        #region Consulta
         // GET: api/DocumentosApi
         [JwtAuthentication]
         [HttpGet]
@@ -991,10 +992,118 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
-
-
         }
 
+        /// <summary>
+        /// Consulta lista de pagos por documento
+        /// </summary>
+        /// <param name="loadOptions">Opciones de carga</param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <param name="valida_permiso"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/ConsultarPorDocumentoPagoPosNew")]
+        public HttpResponseMessage ConsultarPorDocumentoPagoPosNew(DataSourceLoadOptions loadOptions, int skip, int take, string codigo_transaccion, string codigo_documento, bool valida_permiso = true)
+        {
+            try
+            {
+                // Actualizar permiso aplicación
+                ActualizarPermisoAplicacion();
+
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                // Instanciar objeto del controlador
+                Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
+
+                // Consultar pagos del documento
+                //List<TblDocumentosPago> documento = _documento.ConsultarPagosPos(codigo_transaccion, codigo_documento);
+                var documento = _documento.ConsultarPagosPos(loadOptions, codigo_transaccion, Int32.Parse(codigo_documento));
+
+                if (documento == null)
+                    return Request.CreateResponse(HttpStatusCode.OK, "");
+
+                //// Instanciar objeto de Ctrl_Documentos
+                //Ctrl_Documentos doc = new Ctrl_Documentos(auth);
+                //TblDocumentos objeto_doc = doc.ConsultarPorCodigo(codigo_transaccion, codigo_documento);
+
+                // Calcular valor pagado
+                //decimal Pagado = documento.Sum(x => x.IntValor);
+
+                // Calcular cambio
+                //decimal Cambio = (objeto_doc.IntTotal - Pagado) * -1;
+
+                //if (Cambio > 0)
+                //{
+                //    objeto_doc.IntPago = Pagado;
+                //    objeto_doc.IntCambio = Cambio;
+                //    doc.Actualizar(objeto_doc);
+                //}
+
+                //// Generar respuesta
+                //object resultado = new
+                //{
+                //    Cambio,
+                //    Pagado,
+                //    pago = documento.Select(pago => new
+                //    {
+                //        IdSeguridad = pago.IdSeguridad,
+                //        IdRegistro = pago.IdRegistro,
+                //        IntTransaccion = pago.IntTransaccion,
+                //        IntDocumento = pago.IntDocumento,
+                //        IntForPago = pago.IntForPago.ToString(),
+                //        StrBanco = pago.StrBanco.ToString(),
+                //        StrDocref = pago.StrDocref,
+                //        IntValor = pago.IntValor,
+                //        StrObservaciones = pago.StrObservaciones
+
+                //    })
+                //};
+
+                return Request.CreateResponse(HttpStatusCode.OK, "OK");
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/ConsultarPorDocumentoPagoPosNew")]
+        public HttpResponseMessage ConsultarPorDocumentoPagoPosNew(DataSourceLoadOptions loadOptions, string codigo_transaccion, string codigo_documento, bool valida_permiso = true)
+        {
+            try
+            {
+                // Actualizar permiso aplicación
+                ActualizarPermisoAplicacion();
+
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                // Instanciar objeto del controlador
+                Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
+
+                // Consultar pagos del documento
+                var resultado = _documento.ConsultarPagosPos(loadOptions, codigo_transaccion, Int32.Parse(codigo_documento));
+                
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+        #endregion Consulta
+
+        #region Insertar
+        /// <summary>
+        /// Agrega pagos al documento
+        /// </summary>
+        /// <param name="DocumentoPago"></param>
+        /// <returns></returns>
         [JwtAuthentication]
         [HttpPost]
         [Route("api/DocumentosPago/Insertar")]
@@ -1069,6 +1178,72 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
         }
 
+        /// <summary>
+        /// Agrega pagos al documento
+        /// </summary>
+        /// <param name="DocumentoPago"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/DocumentosPago/InsertarNew")]
+        public HttpResponseMessage Insertar(FormDataCollection formData, string transaccion, string documento, bool valida_permiso = true)
+        {
+            try
+            {
+                // Actualizar permiso de la aplicación
+                ActualizarPermisoAplicacion();
+
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Insertar, User);
+
+                // Instanciar objeto del controlador
+                Ctrl_DocumentosPago _pagos = new Ctrl_DocumentosPago(auth);
+
+                // Obtener datos del pago desde el formulario
+                var datos = formData.Get("values");
+
+                if (String.IsNullOrEmpty(datos) || datos == "{}")
+                    throw new ApplicationException("No se pudo agregar el registro porque no se recibieron datos.");
+
+                // Instanciar objeto de TblDocumentosPago
+                var newRegistro = new TblDocumentosPago();
+
+                // AGREGAR DATOS AL PAGO
+                // Agregar empresa
+                if (auth.App_Parametros != null)
+                    newRegistro.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
+                else
+                    newRegistro.IntEmpresa = 1;
+                // Agregar transacción
+                newRegistro.IntTransaccion = transaccion;
+                // Agregar documento
+                newRegistro.IntDocumento = Int32.Parse(documento);
+                // Agregar documento
+                newRegistro.StrTransref = "0";
+
+                // Actualizar pago con los nuevos datos
+                JsonConvert.PopulateObject(datos, newRegistro);
+
+                // Guardar registro
+                _pagos.Insertar(newRegistro);
+
+                // Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion Insertar
+
+        #region Actualizar
         [JwtAuthentication]
         [HttpPut]
         [Route("api/DocumentosPago/Actualizar")]
@@ -1139,6 +1314,64 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
         }
 
+        /// <summary>
+        /// Actualiza pagos
+        /// </summary>
+        /// <param name="formData"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/DocumentosPago/ActualizarNew")]
+        public HttpResponseMessage Actualizar(FormDataCollection formData)
+        {
+            try
+            {
+                // Actualizar permiso para la aplicación actual
+                ActualizarPermisoAplicacion();
+
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                // Obtener ID de seguridad
+                Guid key = Guid.Parse(formData.Get("key"));
+
+                // Obtener datos del pago desde el formulario
+                var datos = formData.Get("values");
+
+                // Instanciar objeto del controlador
+                //Ctrl_ProductosPresentacion _ctrl = new Ctrl_ProductosPresentacion(auth);
+                Ctrl_DocumentosPago _registro = new Ctrl_DocumentosPago(auth);
+
+                // Consultar registro
+                var registro = _registro.ConsultarPorCodigo(key);
+
+                if (registro == null)
+                {
+                    throw new ApplicationException("No se encontro registro" + key);
+                }
+
+                // Actualizar registro con los nuevos datos
+                JsonConvert.PopulateObject(datos, registro);
+
+                // Actualizar registro
+                _registro.Actualizar(registro);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion Actualizar
+
+        #region Eliminar
         [JwtAuthentication]
         [HttpDelete]
         [Route("api/DocumentosPago/EliminarPagoPos")]
@@ -1189,6 +1422,54 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
         }
 
+        /// <summary>
+        /// Elimina pagos del documento
+        /// </summary>
+        /// <param name="form"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpDelete]
+        [Route("api/DocumentosPago/EliminarPagoPosNew")]
+        public HttpResponseMessage EliminarPagoPos(FormDataCollection form)
+        {
+            try
+            {
+                // Actualizar permiso para la aplicación actual
+                ActualizarPermisoAplicacion();
+
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+                // Instanciar objeto del controlador
+                Ctrl_DocumentosPago _pagoDocumento = new Ctrl_DocumentosPago(auth);
+
+                // Obtener ID de seguridad
+                var key = Guid.Parse(form.Get("key"));
+
+                // Eliminar registro
+                _pagoDocumento.Eliminar(key);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                if (e.InnerException.InnerException.Message.Contains("conflict"))
+                {
+                    return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se pudo eliminar el registro, es posible que ya este asociado a un producto");
+                }
+
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion Eliminar
+
+        #region Convertir
         public static object ConvertirDocumentoPago(string codigo_transaccion, int codigo_documento, ModeloAutenticacion auth)
         {
 
@@ -1235,7 +1516,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             return resultado;
         }
-
+        #endregion Convertir
+        #endregion Documento pagos
 
         // GET: api/DocumentosApi
         [JwtAuthentication]
@@ -1276,10 +1558,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
         }
-
-
-
-
 
         #region Causaciones
         // GET: api/DocumentosApi
@@ -1731,8 +2009,4 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         #endregion
 
     }
-
-
-
-
 }
