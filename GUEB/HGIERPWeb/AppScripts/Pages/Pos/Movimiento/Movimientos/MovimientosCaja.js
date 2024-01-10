@@ -51,8 +51,8 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
     	Proceso = "Nuevo";
 
     // Obtener fecha y hora actual
-    let Datos_MovimientosCaja_DatFechaA = new Date(),
-        Datos_MovimientosCaja_DatFechaC = new Date();
+    let Datos_MovimientosCaja_DatFechaA = new Date().toDateString(),
+        Datos_MovimientosCaja_DatFechaC = new Date().toDateString();
 
     // Obtener datos usuario actual
     const datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
@@ -1474,7 +1474,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
                 var ObjMovimientoCaja = ({
                     StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
-                    DatFechaA: new Date(),
+                    DatFechaA: new Date().toDateString(),
                     StrIdUsuarioA: Datos_MovimientosCaja_StrIdUsuario,
                     DatFechaC: null,
                     StrIdUsuarioC: null,
@@ -1489,7 +1489,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 var ObjEstadoCaja = ({
                     IntEstado: bool_estado_caja,
                     StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
-                    DatFechaA: new Date(),
+                    DatFechaA: new Date().toDateString(),
                     StrIdUsuarioA: Datos_MovimientosCaja_StrIdUsuario,
                     DatFechaC: null,
                     StrIdUsuarioC: null,
@@ -1505,7 +1505,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     var ObjDetalleMovCaja = ({
                         IntIdRegCaja: data.Datos.IntIdRegistroCaja,
                         StrIdUsuario: Datos_MovimientosCaja_StrIdUsuario,
-                        DatFecha: new Date(),
+                        DatFecha: new Date().toDateString(),
                         IntDocumento: Datos_MovimientosCaja_Detalle_DocRef,
                         IntTipo: tipo_mov,
                         IntValor: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
@@ -1813,7 +1813,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
                 var ObjMovimientoCaja = ({
                     StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
-                    DatFechaC: new Date(),
+                    DatFechaC: new Date().toDateString(),
                     StrIdUsuarioC: Datos_MovimientosCaja_StrIdUsuario,
                     IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value,
                     IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
@@ -1826,10 +1826,10 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 var ObjEstadoCaja = ({
                     IntEstado: bool_estado_caja,
                     StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
-                    DatFechaC: new Date(),
+                    DatFechaC: new Date().toDateString(),
                     StrIdUsuarioC: Datos_MovimientosCaja_StrIdUsuario,
-                    IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value - $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
-                    IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
+                    IntBase: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
+                    IntVentas: 0,
                     IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
                     IntRetiros: 0,
                     IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
@@ -1840,7 +1840,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     var ObjDetalleMovCaja = ({
                         IntIdRegCaja: data.Datos.IntIdRegistroCaja,
                         StrIdUsuario: Datos_MovimientosCaja_StrIdUsuario,
-                        DatFecha: new Date(),
+                        DatFecha: new Date().toDateString(),
                         IntDocumento: Datos_MovimientosCaja_Detalle_DocRef,
                         IntTipo: tipo_mov,
                         IntValor: valor_cierre,
@@ -2172,7 +2172,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     var ObjDetalleMovCaja = ({
                         IntIdRegCaja: data.Datos.IntIdRegistroCaja,
                         StrIdUsuario: Datos_MovimientosCaja_StrIdUsuario,
-                        DatFecha: new Date(),
+                        DatFecha: new Date().toDateString(),
                         IntDocumento: Datos_MovimientosCaja_Detalle_DocRef,
                         IntTipo: tipo_mov,
                         IntValor: valor_retiro,

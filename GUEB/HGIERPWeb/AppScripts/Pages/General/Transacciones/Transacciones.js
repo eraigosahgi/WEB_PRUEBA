@@ -1438,6 +1438,21 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         accessKey: "IntIdTransaccion",
         onValueChanged: function (data) {
             Datos_Codigo = data.value;
+
+            if (Datos_Codigo == '' || Datos_Codigo == null || Datos_Codigo.length > 50) {
+                $('#TxtTransaccion_Codigo').dxTextBox({}).dxValidator({
+                    validationGroup: GrupoValidarTransaccionGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "El código es requerido."
+                    }, {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "El valor en letras no puede ser mayor a 50 caracteres."
+                    }]
+                });
+            }
         },
         onFocusOut: function (data) {
             if (Proceso == "Nuevo") {
@@ -1452,7 +1467,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }, {
             type: "stringLength",
             max: 50,
-            min: 0,
+            min: 1,
             message: "El valor en letras no puede ser mayor a 50 caracteres."
         }]
     });
@@ -1463,6 +1478,21 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         name: "controlTxtTransaccion_Descripcion",
         onValueChanged: function (data) {
             Datos_Descripcion = data.value;
+
+            if (Datos_Descripcion == '' || Datos_Descripcion == null || Datos_Descripcion.length > 50) {
+                $('#TxtTransaccion_Descripcion').dxTextBox({}).dxValidator({
+                    validationGroup: GrupoValidarTransaccionGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "La descripción es requerida."
+                    }, {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "El valor en letras no puede ser mayor a 50 caracteres"
+                    }]
+                });
+            }
         },
         onKeyDown: function (data) {
             if (data.event.keyCode == "13") {
@@ -1478,7 +1508,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }, {
             type: "stringLength",
             max: 50,
-            min: 0,
+            min: 1,
             message: "El valor en letras no puede ser mayor a 50 caracteres"
         }]
     });
@@ -4343,6 +4373,28 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         type: "default",
         validationGroup: GrupoValidarTransaccionGestion,
         onClick: function (e) {
+            // Validar campo vacío
+            if (Datos_Codigo == '' || Datos_Codigo == null) {
+                $('#TxtTransaccion_Codigo').dxTextBox({}).dxValidator({
+                    validationGroup: GrupoValidarTransaccionGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "El código es requerido."
+                    }]
+                });
+            }
+
+            // Validar campo vacío
+            if (Datos_Descripcion == '' || Datos_Descripcion == null) {
+                $('#TxtTransaccion_Descripcion').dxTextBox({}).dxValidator({
+                    validationGroup: GrupoValidarTransaccionGestion,
+                    validationRules: [{
+                        type: "required",
+                        message: "La descripción es requerida."
+                    }]
+                });
+            }
+
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarTransaccion();
@@ -5515,8 +5567,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
         CargarGridImpuestos("");
 
-        $("#TxtTransaccion_Codigo").dxTextBox({ disabled: false, value: "" });
-        $("#TxtTransaccion_Descripcion").dxTextBox({ value: "" });
+        $("#TxtTransaccion_Codigo").dxTextBox({ disabled: false, value: "" }).dxValidator({ validationRules: [] });
+        $("#TxtTransaccion_Descripcion").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
         $("#TxtTransaccion_Doc_Formato_Factura").dxNumberBox({ value: "" });
 
         //GENERAL

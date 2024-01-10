@@ -110,7 +110,7 @@ namespace HGICtrlPos
 
                 objeto_retorno.StrIdCaja = objeto.StrIdCaja;
                 objeto_retorno.IntEstado = objeto.IntEstado;
-                objeto_retorno.DatFechaA = objeto.DatFechaA;
+                objeto_retorno.DatFechaA = DateTime.Now;
                 objeto_retorno.StrIdUsuarioA = objeto.StrIdUsuarioA;
                 objeto_retorno.DatFechaC = objeto.DatFechaC;
                 objeto_retorno.StrIdUsuarioC = objeto.StrIdUsuarioC;
@@ -152,7 +152,7 @@ namespace HGICtrlPos
 
                 objeto_retorno.StrIdCaja = objeto.StrIdCaja;
                 objeto_retorno.IntEstado = objeto.IntEstado;
-                objeto_retorno.DatFechaC = objeto.DatFechaC;
+                objeto_retorno.DatFechaC = DateTime.Now;
                 objeto_retorno.StrIdUsuarioC = objeto.StrIdUsuarioC;
                 objeto_retorno.IntBase = objeto.IntBase;
                 objeto_retorno.IntVentas = objeto.IntVentas;
