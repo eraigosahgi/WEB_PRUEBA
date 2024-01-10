@@ -6384,8 +6384,8 @@ var datos_valida_costo = [
 ]
 
 var datos_AplicaA = [
-{ Codigo: 0, Descripcion: 'CxC', },
-{ Codigo: 1, Descripcion: 'CxP', },
+{ Codigo: 1, Descripcion: 'CxC', },
+{ Codigo: 2, Descripcion: 'CxP', },
 ]
 
 
