@@ -15,7 +15,7 @@ app.service('SrvMovimientosCaja', function ($http, $location, $q) {
 
         // Obtener todo
     this.ObtenerFiltrado = function (caja, usuario, fechaInicio, fechaFin) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/MovimientosCaja/ConsultarFiltrado?caja=' + caja + '&usuario=' + usuario + '&fechaInicio=' + fechaInicio + '&fechaFin=' + fechaFin + '&valida_permiso=false').then(function (response) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/MovimientosCaja/ConsultarFiltrado?caja=' + caja + '&usuario=' + usuario + '&fechaInicio=' + fechaInicio + '&fechaFin=' + fechaFin).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

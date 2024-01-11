@@ -1048,7 +1048,6 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 $("#gridMovimientosCaja").dxDataGrid("instance").refresh();
             },
         });
-
         SrvMovimientosCaja.ObtenerFiltrado(caja, usuario, fechaInicio, fechaFin).then(function (response) {
             $rootScope.consultarMovimientosCaja(response);
         });
@@ -1385,7 +1384,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                   {
                       location: "after",
                       widget: "dxButton",
-                      visible: Agregar,
+                      //visible: Agregar,
                       options: {
                           icon: "add", elementAttr: { title: "Nuevo" },
                           onClick: function () {
@@ -1728,7 +1727,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                   {
                       location: "after",
                       widget: "dxButton",
-                      visible: Agregar,
+                      //visible: Agregar,
                       options: {
                           icon: "add", elementAttr: { title: "Nuevo" },
                           onClick: function () {
@@ -2062,7 +2061,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                   {
                       location: "after",
                       widget: "dxButton",
-                      visible: Agregar,
+                      //visible: Agregar,
                       options: {
                           icon: "add", elementAttr: { title: "Nuevo" },
                           onClick: function () {
