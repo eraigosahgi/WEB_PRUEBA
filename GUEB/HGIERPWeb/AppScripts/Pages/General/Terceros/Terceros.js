@@ -1351,6 +1351,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	    valorIdlabelT = data.Datos.StrTerceroDato1;
 	    document.querySelector('#dato1IdT').innerText = valorIdlabelT;
 
+	    valorIdLabelP1T = data.Datos.StrTerceroParametro1;
+	    document.querySelector('#parametro1IdT').innerText = valorIdLabelP1T;
+
 	});
 
 	$("#TxtTerceros_Dato1").dxTextBox({

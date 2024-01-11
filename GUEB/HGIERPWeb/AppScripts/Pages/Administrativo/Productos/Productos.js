@@ -3261,6 +3261,24 @@ app.controller('GestionProductosController', function GestionProductosController
         valorIdlabelP = data.Datos.StrParam1Producto;
         document.querySelector('#dato1IdP').innerText = valorIdlabelP;
 
+        valorIdLabelP1 = data.Datos.StrProductoParametro1;
+        document.querySelector('#parametro1Id').innerText = valorIdLabelP1;
+
+        valorIdLabelP2 = data.Datos.StrProductoParametro2;
+        document.querySelector('#parametro2Id').innerText = valorIdLabelP2;
+
+        valorIdLabelP3 = data.Datos.StrProductoParametro3;
+        document.querySelector('#parametro3Id').innerText = valorIdLabelP3;
+
+        valorIdLabelP4 = data.Datos.StrProductoParametro4;
+        document.querySelector('#parametro4Id').innerText = valorIdLabelP4;
+
+        valorIdLabelP5 = data.Datos.StrProductoParametro5;
+        document.querySelector('#parametro5Id').innerText = valorIdLabelP5;
+
+        valorIdLabelP6 = data.Datos.StrProductoParametro6;
+        document.querySelector('#parametro6Id').innerText = valorIdLabelP6;
+
     });
 
     $("#txtProductos_StrParam1").dxTextBox({
