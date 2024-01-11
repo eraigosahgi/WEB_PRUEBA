@@ -206,8 +206,43 @@ namespace HGIWebApi.ApiControllers
 
 
         }
-       
-		[JwtAuthentication]
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarFiltrado(string caja, string usuario, DateTime fechaInicio, DateTime fechaFin,  bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_MovimientosCaja _ctrl = new Ctrl_MovimientosCaja(auth);
+
+                List<TblMovimientosCaja> datos = _ctrl.ConsultarFiltrado(caja, usuario, fechaInicio, fechaFin);
+
+                object resultado;
+
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
         {

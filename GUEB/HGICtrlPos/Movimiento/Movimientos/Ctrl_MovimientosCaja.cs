@@ -172,14 +172,31 @@ namespace HGICtrlAdministrativo
 
 			return datos;
 		}
-		
-		
-		/// <summary>
-		/// Consulta Generica por devexpress de filtros y paginacion
-		/// </summary>
-		/// <param name="loadOptions"></param>
-		/// <returns>resultado</returns>
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>datos</returns>
+        public List<TblMovimientosCaja> ConsultarFiltrado(string caja, string usuario, DateTime fechaInicio, DateTime fechaFin)
+        {
+            fechaInicio = fechaInicio.Date;
+            fechaFin = new DateTime(fechaFin.Year, fechaFin.Month, fechaFin.Day, 23, 59, 59, 999);
+
+            var datos = (from item in context.TblMovimientosCaja
+                         where item.StrIdCaja == caja
+                         && (item.DatFechaA >= fechaInicio && item.DatFechaA <= fechaFin)
+                         && (item.StrIdUsuarioA == usuario || item.StrIdUsuarioC == usuario)                        
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
         {
             try
             {

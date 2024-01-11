@@ -13,6 +13,16 @@ app.service('SrvMovimientosCaja', function ($http, $location, $q) {
         });
     }
 
+        // Obtener todo
+    this.ObtenerFiltrado = function (caja, usuario, fechaInicio, fechaFin) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/MovimientosCaja/ConsultarFiltrado?caja=' + caja + '&usuario=' + usuario + '&fechaInicio=' + fechaInicio + '&fechaFin=' + fechaFin + '&valida_permiso=false').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     // Obtener lista de MovimientosCaja
     this.ObtenerSinPermiso = function () {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/MovimientosCaja/Consultar?valida_permiso=false').then(function (response) {

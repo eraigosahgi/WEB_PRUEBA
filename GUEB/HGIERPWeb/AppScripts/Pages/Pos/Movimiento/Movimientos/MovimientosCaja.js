@@ -36,8 +36,18 @@ var saldo_caja = 0;
 var retiro_caja = 0;
 var valor_retiro = 0;
 var valor_cierre = 0;
+var fecha_inicio_filtro = new Date().toDateString();
+var fecha_fin_filtro = new Date().toDateString();
+
 
 app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja, SrvCajas, SrvUsuariosPerfil, SrvOpcionesPorUsuario, SrvDetalleMovCaja, SrvDetalleMovCaja1, SrvDenominaciones) {
+
+    var periodo = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+    var FechaFPeriodo = periodo[0].FechaFPeriodo;
+    var FechaIPeriodo = periodo[0].FechaIPeriodo;
+
+    fecha_inicio_filtro = new Date(FechaIPeriodo).toDateString();
+    fecha_fin_filtro = new Date(FechaFPeriodo).toDateString();
 
     // Instanciar variables
     var Datos_MovimientosCaja_StrIdCaja,
@@ -344,7 +354,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     // Habilitar campo Usuario
                     $("#txtMovimientosCaja_Usuario").dxLookup({ disabled: false, readOnly: false });
                     // Obtener Movimientos de Caja
-                    Maestro_MovimientosCaja_Obtener();
+                    Maestro_MovimientosCaja_Obtener(Datos_MovimientosCaja_StrIdCaja, Datos_MovimientosCaja_StrIdUsuario, fecha_inicio_filtro, fecha_fin_filtro);
                     // Ajustar posición contenedores
                     $("#PnlGridMovimientosCaja .row .container_left").removeClass("col-md-12").addClass("col-md-6");
 
@@ -462,7 +472,6 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             showTitle: true,
         },
         onValueChanged: function (e) {
-            // A function that is executed after slecct is changed.
             Datos_MovimientosCaja_StrIdUsuario = e.value;
             var index = $("#txtMovimientosCaja_Usuario").dxLookup("instance").option().tabIndex;
 
@@ -473,6 +482,8 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             } else {
                 // Enfocar siguiente campo			
                 envia_foco_al_siguiente_campo(index);
+                //ConsultarMovimientoCaja();
+                Maestro_MovimientosCaja_Obtener(Datos_MovimientosCaja_StrIdCaja, Datos_MovimientosCaja_StrIdUsuario, fecha_inicio_filtro, fecha_fin_filtro);
             }
         },
     });
@@ -1024,7 +1035,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
     }
 
     // Consultar los movimientos de la caja
-    function Maestro_MovimientosCaja_Obtener() {
+    function Maestro_MovimientosCaja_Obtener(caja, usuario, fechaInicio, fechaFin) {
 
         $("#gridMovimientosCaja").dxDataGrid({});
         MovimientosCaja_Storage = [];
@@ -1036,7 +1047,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             },
         });
 
-        SrvMovimientosCaja.Obtener().then(function (response) {
+        SrvMovimientosCaja.ObtenerFiltrado(caja, usuario, fechaInicio, fechaFin).then(function (response) {
             $rootScope.consultarMovimientosCaja(response);
         });
     }
@@ -1103,11 +1114,14 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         location: 'before',
                         widget: 'dxDateBox',
                         options: {
-                            value: now,
+                            value: fecha_inicio_filtro,
                             width: '100%',
                             displayFormat: "yyyy-MM-dd",
                             onValueChanged(data) {
-
+                                fecha_inicio_filtro = data.value;
+                                fecha_inicio_filtro = new Date(fecha_inicio_filtro).toDateString()
+                                //ConsultarMovimientoCaja();
+                                Maestro_MovimientosCaja_Obtener(Datos_MovimientosCaja_StrIdCaja, Datos_MovimientosCaja_StrIdUsuario, fecha_inicio_filtro, fecha_fin_filtro);
                             },
                         },
                     },
@@ -1126,10 +1140,14 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         location: 'before',
                         widget: 'dxDateBox',
                         options: {
-                            value: now,
+                            value: fecha_fin_filtro,
                             width: '100%',
                             displayFormat: "yyyy-MM-dd",
-                            onValueChanged(e) {
+                            onValueChanged(data) {
+                                fecha_fin_filtro = data.value;
+                                fecha_fin_filtro = new Date(fecha_fin_filtro).toDateString()
+                                //ConsultarMovimientoCaja();
+                                Maestro_MovimientosCaja_Obtener(Datos_MovimientosCaja_StrIdCaja, Datos_MovimientosCaja_StrIdUsuario, fecha_inicio_filtro, fecha_fin_filtro);
 
                             },
                         },
