@@ -1322,9 +1322,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 //$scope.TeclaEnterDocumentoTransaccionesCtrl(txt_hgi_PuntoDeVenta_Transaccion);
                 $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
 
-                //// Enfocar siguiente campo
-                ////envia_foco_al_siguiente_campo(indexTransaccion);
-                //$("#txtPuntoDeVenta_Documento").focus();
+                // Enfocar siguiente campo
+                //envia_foco_al_siguiente_campo(indexTransaccion);
+                setTimeout(function () {
+                	$("#txtPuntoDeVenta_Documento").focus();
+                }, 1000);
             }
         },
     });
@@ -6128,7 +6130,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $("#PuntoDeVenta_BtnAjuste").dxButton({ visible: false });
 
         // Cambiar nombre label parámetro1
-        $("#PuntoDeVenta_Parametro1").dxLookup({ label: 'Parámetro 1' });
+        $("#PuntoDeVenta_Parametro1").dxLookup({ visivle: true, label: 'Parámetro 1' });
 
         // 
         $("#Documento_Descargar_Pedido").dxButton({
@@ -6821,7 +6823,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
 
         // Cambiar nombre label parámetro1
-        $("#PuntoDeVenta_Parametro1").dxLookup({ label: datos.StrDocParametro1 });
+        $("#PuntoDeVenta_Parametro1").dxLookup({
+            label: datos.StrDocParametro1,
+            visible: datos.parametro1,
+        });
 
         if (datos.encabezado_referencia1_alfa == false) {
 
