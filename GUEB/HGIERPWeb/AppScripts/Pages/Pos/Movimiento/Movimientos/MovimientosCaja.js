@@ -404,6 +404,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 type: 'datetime',
                 value: Datos_MovimientosCaja_DatFechaA,
                 readOnly: true,
+                displayFormat: 'yyyy-MM-dd HH:mm:ss',
                 inputAttr: { 'aria-label': 'Fecha de apertura' },
                 onValueChanged: function (data) {
                     // Obtener valor campo
@@ -419,6 +420,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 type: 'datetime',
                 value: Datos_MovimientosCaja_DatFechaC,
                 readOnly: true,
+                displayFormat: 'yyyy-MM-dd HH:mm:ss',
                 inputAttr: { 'aria-label': 'Fecha de cierre' },
                 onValueChanged: function (data) {
                     // Obtener valor campo
