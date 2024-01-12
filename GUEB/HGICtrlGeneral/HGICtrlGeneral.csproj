@@ -166,6 +166,7 @@
     <Compile Include="Usuarios\Ctrl_OpcionesAyuda.cs" />
     <Compile Include="Usuarios\Ctrl_OpcionesExtrasPorUsuario.cs" />
     <Compile Include="Usuarios\Ctrl_Permisos.cs" />
+    <Compile Include="Usuarios\Ctrl_TblOpcion.cs" />
     <Compile Include="Usuarios\Ctrl_Usuarios.cs" />
     <Compile Include="Usuarios\Ctrl_UsuariosTemporales.cs" />
     <Compile Include="Utilitarios\Ctrl_Generales.cs" />

@@ -688,6 +688,13 @@ namespace HGIWebApi.ApiControllers.Reportes
                             {
                                 script = script.Replace(string.Format("@{0}", item.Name), AnioHasta.ToString());
                             }
+
+                            if (item.Name.ToLower() != "periodo" && item.Name.ToLower() != "aniodesde" && item.Name.ToLower() != "aniohasta")
+                            {
+                                script = script.Replace(string.Format("@{0}", item.Name), " 0 or 1=1 ");
+                            }
+
+
                             break;
                         case "boolean":
                             script = script.Replace(string.Format("@{0}", item.Name), " 0 or 1=1 ");

@@ -61,7 +61,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
 
                 TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
 
-                if(empresa == null)
+                if (empresa == null)
                     empresa = _empresa.Consultar().OrderBy(x => x.IntIdEmpresa).FirstOrDefault();
 
                 Ctrl_Permisos clase_permisos = new Ctrl_Permisos(auth);
@@ -111,6 +111,107 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 Ctrl_Empresas _empresa = new Ctrl_Empresas(auth);
                 TblEmpresa.IntIdEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
                 TblEmpresas empresa = _empresa.ActualizarParametros(TblEmpresa);
+
+                //Proceso para actualizar los parametros en tblopciones para gestionar el menu
+                try
+                {
+                    Ctrl_TblOpcion _opciones = new Ctrl_TblOpcion(auth);
+
+                    ///Administrativo Producto
+                    TblOpciones opcion = _opciones.ObtenerOpcion(auth.App_Codigo, CodigosPermisos.ProdParametro1);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrProductoParametro1;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+                    opcion = _opciones.ObtenerOpcion(auth.App_Codigo, CodigosPermisos.ProdParametro2);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrProductoParametro2;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+                    opcion = _opciones.ObtenerOpcion(auth.App_Codigo, CodigosPermisos.ProdParametro3);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrProductoParametro3;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+                    opcion = _opciones.ObtenerOpcion(auth.App_Codigo, CodigosPermisos.ProdParametro4);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrProductoParametro4;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+                    opcion = _opciones.ObtenerOpcion(auth.App_Codigo, CodigosPermisos.ProdParametro5);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrProductoParametro5;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+                    opcion = _opciones.ObtenerOpcion(auth.App_Codigo, CodigosPermisos.ProdParametro6);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrProductoParametro6;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+
+                    //POS Producto
+                    opcion = _opciones.ObtenerOpcion(26, CodigosPermisos.PosProdParametro1);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrProductoParametro1;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+                    opcion = _opciones.ObtenerOpcion(26, CodigosPermisos.PosProdParametro2);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrProductoParametro2;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+                    opcion = _opciones.ObtenerOpcion(26, CodigosPermisos.PosProdParametro3);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrProductoParametro3;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+                    //POS Parametro POS
+                    opcion = _opciones.ObtenerOpcion(26, CodigosPermisos.PosParametro1Pos);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrPOSParametro1;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+                    opcion = _opciones.ObtenerOpcion(26, CodigosPermisos.PosParametro2Pos);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrPOSParametro2;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+
+
+                    //Parametro 1 de Tercero POS
+                    opcion = _opciones.ObtenerOpcion(26, CodigosPermisos.PosParametro1Tercero);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrTerceroParametro1;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+
+                    //Localizacion -> Parametro 1 documento
+                    opcion = _opciones.ObtenerOpcion(26, CodigosPermisos.PosDocParametro1);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrDocParametro1;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+
+
+                }
+                catch (Exception)
+                {
+                }
+                ///Fin de actualizacion de esos parametros
+
 
                 var resultado = new
                 {
@@ -189,11 +290,11 @@ namespace HGIWebApi.ApiControllers.Configuracion
         private static object Convertir(TblEmpresas d)
         {
 
-			if (d.TblEmpresasCamposFormato == null)
-			{
-				TblEmpresasCamposFormato EmpresasCamposFormato = new TblEmpresasCamposFormato();
-				d.TblEmpresasCamposFormato = EmpresasCamposFormato;
-			}
+            if (d.TblEmpresasCamposFormato == null)
+            {
+                TblEmpresasCamposFormato EmpresasCamposFormato = new TblEmpresasCamposFormato();
+                d.TblEmpresasCamposFormato = EmpresasCamposFormato;
+            }
 
             object resultado = new
             {
@@ -722,12 +823,12 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 d.TblIvasDef,
                 d.StrTerDireccionDef,
                 d.StrTerCodPostalDef,
-				d.StrTerMailDef,
-				d.IntTerDireccionDef,
-				d.IntTerTelefonoDef,
-				d.IntTerCodPostalDef,
-				d.IntTerMailDef,
-				d.TblEmpresasCamposFormato.StrCampo1,
+                d.StrTerMailDef,
+                d.IntTerDireccionDef,
+                d.IntTerTelefonoDef,
+                d.IntTerCodPostalDef,
+                d.IntTerMailDef,
+                d.TblEmpresasCamposFormato.StrCampo1,
                 d.TblEmpresasCamposFormato.StrCampo2,
                 d.IntCreaMaestroPV,
                 d.IntTempxUsuario,
@@ -739,7 +840,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 d.StrF4Dato2,
                 d.IntF4TodasListas,
                 d.IntF6ProdutosSinSaldo
-        };
+            };
             return resultado;
         }
     }

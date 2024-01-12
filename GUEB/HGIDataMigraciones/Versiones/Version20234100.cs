@@ -466,5 +466,19 @@ namespace HGIDataMigraciones
 
 			return sql;
 		}
-	}
+
+        /// <summary>
+        /// Script versión 2023.4 Rev10
+        /// Código Versión: 20234110
+        /// </summary>
+        /// <returns></returns>
+        public static string GetScript_20234110(int app_codigo)
+        {
+            string sql = @"
+				UPDATE TblRegistro SET IntVersionBd = '20234110'				
+				";
+
+            return sql;
+        }
+    }
 }
