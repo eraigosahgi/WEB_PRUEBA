@@ -68,11 +68,22 @@ namespace HGICtrlAdministrativo
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
-				objeto_retorno = Consultar(objeto.StrIdCaja);
+                objeto_retorno = Consultar(objeto.StrIdCaja);
 				
 				if (objeto_retorno == null)
-					throw new ApplicationException("Registro No encontrado.");
-				
+                {
+                    if (objeto.IntEstado == false)
+                    {
+                        throw new ApplicationException("La caja ya se encuentra cerrada.");
+                    }
+                    else
+                    {
+                        throw new ApplicationException("Registro No encontrado.");
+                    }
+                }
+
+
+
                 objeto_retorno.StrIdCaja = objeto.StrIdCaja;
                 objeto_retorno.DatFechaC = objeto.DatFechaC;
                 objeto_retorno.StrIdUsuarioC = objeto.StrIdUsuarioC;
@@ -112,7 +123,16 @@ namespace HGICtrlAdministrativo
                 objeto_retorno = Consultar(objeto.StrIdCaja);
 
                 if (objeto_retorno == null)
-                    throw new ApplicationException("Registro No encontrado.");
+                {
+                    if (objeto.IntEstado == null)
+                    {
+                        throw new ApplicationException("No puede hacer retiros porque la caja ya se encuentra cerrada.");
+                    }
+                    else
+                    {
+                        throw new ApplicationException("Registro No encontrado.");
+                    }
+                }
 
                 objeto_retorno.StrIdCaja = objeto.StrIdCaja;
                 objeto_retorno.IntBase = objeto.IntBase;

@@ -108,6 +108,9 @@ namespace HGICtrlPos
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
 
+                if (objeto_retorno.IntEstado == true)
+                    throw new ApplicationException("Caja ya se encuentra abierta");
+
                 objeto_retorno.StrIdCaja = objeto.StrIdCaja;
                 objeto_retorno.IntEstado = objeto.IntEstado;
                 objeto_retorno.DatFechaA = DateTime.Now;
@@ -149,6 +152,9 @@ namespace HGICtrlPos
 
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
+
+                if (objeto_retorno.IntEstado == false)
+                    throw new ApplicationException("Caja ya se encuentra cerrada");
 
                 objeto_retorno.StrIdCaja = objeto.StrIdCaja;
                 objeto_retorno.IntEstado = objeto.IntEstado;
