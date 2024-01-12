@@ -608,7 +608,19 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 
 			},
 			onClosed: function (e) {
-				envia_foco_al_siguiente_campo_ComboTabla(e.component._options._optionManager._options.tabIndex);
+			    // Obtener valor seleccionado en la lista
+			    let itemSeleccionado = e.component._options._optionManager._options.value;
+
+			    // Validar si seleccionaron un item de la lista
+			    if (itemSeleccionado) {
+			        // Enfocar el siguiente campo
+			        envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
+
+			        return;
+			    }
+
+			    // Enfocar campo actual
+			    envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex - 1);
 			},
 			fieldTemplate: function (datos) {
 				try {
@@ -694,8 +706,20 @@ function CargarListaLookup(url, Nombre, titulo, codigo, descripcion, index) {
 			useNativeScrolling: true,
 			cancelButtonText: "Cancelar",
 			showClearButton: true,
-			onClosed: function (e) {
-				envia_foco_al_siguiente_campo_ComboTabla(e.component._options._optionManager._options.tabIndex);
+			onClosed: function (e) {			    
+			    // Obtener valor seleccionado en la lista
+			    let itemSeleccionado = e.component._options._optionManager._options.value;
+
+			    // Validar si seleccionaron un item de la lista
+			    if (itemSeleccionado) {
+			        // Enfocar el siguiente campo
+			        envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
+
+			        return;
+			    }
+
+			    // Enfocar campo actual
+			    envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex - 1);
 			},
 			fieldTemplate: function (datos) {
 				try {
