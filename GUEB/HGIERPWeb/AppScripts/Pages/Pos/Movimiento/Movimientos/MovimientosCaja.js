@@ -992,8 +992,11 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
     // Consultar el estado de la caja por ID
     function Maestro_MovimientosCaja_ObtenerEstadoCaja(idCaja) {
+        //Esto es para que no muestre el gif animado
+        imagen_de_carga = false;
         SrvCajas.ConsultarPorId(idCaja).then(function (resp) {
             Maestro_MovimientosCaja_ActualizarEstadoCaja(resp);
+            imagen_de_carga = true;
         });
     }
 
@@ -1048,8 +1051,11 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 $("#gridMovimientosCaja").dxDataGrid("instance").refresh();
             },
         });
+        //Esto es para que no muestre el gif animado
+        imagen_de_carga = false;
         SrvMovimientosCaja.ObtenerFiltrado(caja, usuario, fechaInicio, fechaFin).then(function (response) {
             $rootScope.consultarMovimientosCaja(response);
+            imagen_de_carga = true;
         });
     }
 
@@ -1725,7 +1731,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
         setTimeout(function () {
             $("#gridDetalleApertura").dxDataGrid("instance").addRow();
-        }, 500);
+        }, 700);
     }
     //** FINALIZA GRID DETALLE APERTURA **//
 
@@ -2174,7 +2180,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
         setTimeout(function () {
             $("#gridDetalleCierre").dxDataGrid("instance").addRow();
-        }, 500);
+        }, 700);
     }
     //** FINALIZA GRID DETALLE CIERRE **//
 
@@ -2586,7 +2592,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
         setTimeout(function () {
             $("#gridDetalleRetiroParcial").dxDataGrid("instance").addRow();
-        }, 500);
+        }, 700);
     }
     //** FINALIZA GRID DETALLE RETIRO **//
 
