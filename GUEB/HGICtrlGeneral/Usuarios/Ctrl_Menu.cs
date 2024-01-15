@@ -341,7 +341,7 @@ namespace HGICtrlGeneral.Usuarios
                 {
                     datos.StrAyuda = datos.StrAyuda.Replace("'", "");
 
-                    string es_nuevo = (datos.IntNuevo) ? "color:orange;" : "";
+                    string es_nuevo = (datos.IntEstadoAyuda == 1) ? "color:orange;" : "";
                     ayuda = "<div class='col-md-2'>" +
                                     "<i class='icon-info22' style='cursor: pointer; width: 100%; text-align: left; " + es_nuevo + "  '  onclick =\"MostrarAyuda('" + Icono + "', '" + IdMenu + "');\" title='Ver documentación'></i>" +
                                 "</div>";
