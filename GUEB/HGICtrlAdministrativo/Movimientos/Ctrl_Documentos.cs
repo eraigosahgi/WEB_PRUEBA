@@ -136,7 +136,15 @@ namespace HGICtrlAdministrativo.Movimientos
 				objeto.StrConceptoDocAdicional = (!string.IsNullOrWhiteSpace(objeto.StrConceptoDocAdicional)) ? objeto.StrConceptoDocAdicional
 					: (objeto.TblTransacciones != null) ? objeto.TblTransacciones.StrConceptoDocAdicionalDef : "0";
 
-				objeto.StrParametroDoc = "0";
+                if (string.IsNullOrWhiteSpace(objeto.StrParametroDoc))
+                    objeto.StrParametroDoc = "0";
+                //{
+                //    objeto.StrParametroDoc = objeto.StrParametroDoc;
+                //}
+                //else
+                //{
+                    
+                //}			
 				objeto.StrTipoEvento = "0";
 				objeto.IntAno = this.autenticacion.App_Parametros.UsuarioAnyo;
 				objeto.IntPeriodo = this.autenticacion.App_Parametros.UsuarioPeriodo;
@@ -372,6 +380,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd.IntRetIva = (objeto.IntRetIva > 0 && objeto.IntTotalesManual == 1) ? objeto.IntRetIva : 0;
 					objeto_bd.IntTotalesManual = objeto.IntTotalesManual;
 					objeto_bd.StrDVendedor = objeto.StrDVendedor;
+                    objeto_bd.StrParametroDoc = objeto.StrParametroDoc;
 					objeto_bd.StrClase = (objeto.StrClase == "") ? "0" : objeto.StrClase;
 
 					RecalcularValores(objeto_bd);

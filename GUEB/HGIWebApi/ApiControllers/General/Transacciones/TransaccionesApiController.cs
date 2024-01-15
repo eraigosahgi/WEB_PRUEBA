@@ -1166,7 +1166,7 @@ namespace HGIWebApi.ApiControllers
                     /**
                      * Datos empresa
                      */
-                    // Parámetro 1
+                    // habilita Parámetro 1 Doc
                     parametro1 = (transaccion.IntParametro1 == 1) ? true : false,
                     // Label Parámetro
                     StrDocParametro1 = datos_empresa.StrDocParametro1,
@@ -1198,8 +1198,10 @@ namespace HGIWebApi.ApiControllers
 					det_mostrar_vrimpuesto1 = (transaccion.IntManImpuesto1 == 1) ? true : false,
                     det_mostrar_vrimpuesto2 = (transaccion.IntManImpuesto2 == 1) ? true : false,
                     det_mostrar_producto_gratis = (transaccion.IntGratis == 1) ? true : false,
-					det_cantidad_minima = (auth.App_Edicion_Codigo.Equals(1)) ? transaccion.IntCantidadMinima : 0,
-					det_valida_cantidad = ((transaccion.IntValidaCantidad == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
+                    det_asume_cantidad = (auth.App_Edicion_Codigo > 1) ? transaccion.IntCantidadUno : 0,  // se agrega nuevo campo para POS
+                    //det_cantidad_minima = (auth.App_Edicion_Codigo.Equals(1)) ? transaccion.IntCantidadMinima : 0,
+                    det_cantidad_minima = (auth.App_Edicion_Codigo >= 1) ? transaccion.IntCantidadMinima : 0,                  
+                    det_valida_cantidad = ((transaccion.IntValidaCantidad == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
 					//Permite indicar que productos son cubiertos y se habilita siempre y cuando sea el dia que esta en tabla
 					det_producto_cubierto = dias_siniva,
 					//El costo del producto se muestra en Valor unitario solo si tiene la opcion de valor kardex sugerido o fijo y si el producto tiene costo
@@ -1218,8 +1220,8 @@ namespace HGIWebApi.ApiControllers
 					control_costo = auth.App_Edicion_Codigo.Equals(1) ? transaccion.IntValidaCosto : 0,
 					det_mostrar_costo = ((transaccion.IntMuestraCosto == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
 					det_capturar_costo = ((transaccion.IntCapturaCosto == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
-					cantidad_minima = (auth.App_Edicion_Codigo.Equals(1)) ? transaccion.IntCantidadMinima : 0,
-					valida_precio_minimo = ((transaccion.IntValidaPrecio1 == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
+                    cantidad_minima = (auth.App_Edicion_Codigo.Equals(1)) ? transaccion.IntCantidadMinima : 0,
+                    valida_precio_minimo = ((transaccion.IntValidaPrecio1 == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
 					encabezado_maneja_bodega = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntBodega == 1) ? true : false,//Si la edición no es mayor a 0, entonces validamos si esta activa la bodega
 					encabezado_maneja_bodega_d = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntBodegaDestino == 1) ? true : false,//Si la edición no es mayor a 0, entonces validamos si esta activa la bodega
 					encabezado_maneja_pedido = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntPedido == 1) ? true : false,//Si la edición no es mayor a 0, entonces validamos si esta activa el pedido

@@ -26,12 +26,15 @@
     .dx-widget.dx-filemanager-breadcrumbs {
         display: none !important;
     }
+
     .dx-dialog-message {
         font-size: 14px;
     }
+
     .dx-fileuploader-input-wrapper::before {
         margin-top: -4px;
     }
+
     #formAnexosId .dx-datagrid-edit-form-item .dx-item label[for$="StrArchivo"],
     #formAnexosId .dx-datagrid-edit-form-item .dx-item label[for$="StrNombreArchivo"],
     #formAnexosId .dx-datagrid-edit-form-item #StrNombreArchivo,
@@ -39,12 +42,15 @@
     #formAnexosId .dx-datagrid-edit-form-item #StrTipoArchivo {
         display: none;
     }
+
     #formAnexosId .dx-datagrid-edit-form-item .dx-fileuploader-wrapper {
         padding-left: 0;
     }
+
     #formAnexosId .dx-datagrid-edit-form-item .dx-fileuploader-input-wrapper {
         border-left: 0;
     }
+
     #formAnexosId div#StrArchivo {
         margin-top: 9px;
     }
@@ -55,9 +61,10 @@
         flex-wrap: wrap;
         align-content: space-between;
     }
+
     #PuntoDeVenta_Tercero, #PuntoDeVenta_Bodega, #PuntoDeVenta_Parametro1, #Documento_Pedido, #PuntoDeVenta_txtDocumento_Fecha, #PuntoDeVenta_Vendedor,
-    #PuntoDeVenta_Bodega_D, #txtDocumento_Referencia, #txtDocumento_Fecha_Vence, #Documento_CboDocumentoClase,
-    #Documento_FormasPagoDIAN, #txtDocumento_Plazo, #PuntoDeVenta_Cartera, #Documento_transaccion_ref, #txtDocumento_Descuento,
+    #PuntoDeVenta_Bodega_D, #txtDocumento_Referencia, #PuntoDeVenta_Fecha_Vence, #Documento_CboDocumentoClase,
+    #PuntoDeVenta_FormasPagoDIAN, #txtDocumento_Plazo, #PuntoDeVenta_Cartera, #Documento_transaccion_ref, #PuntoDeVenta_Descuento,
     #Documento_Sucursal, #Documento_Ccosto, #Documento_NotasDIAN, #Documento_SubCcosto, #txtDocumento_Referencia1, #Documento_Moneda,
     #Documento_Cpto_Doc_Adicional, #txtDocumento_Fecha1, #txtDocumento_Fecha2, #txtDocumento_Fecha3, #txtDocumento_Fecha4 {
         width: 33%;
@@ -65,6 +72,7 @@
         min-width: 236px;
         max-width: 300px;
     }
+
     form#frmPuntoDeVenta .encabezado .dx-editor-outlined.dx-texteditor-with-label.dx-invalid .dx-texteditor-label .dx-label span,
     form#frmPuntoDeVenta .encabezado .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span,
     form#frmPuntoDeVenta .encabezado .dx-editor-outlined.dx-texteditor-with-label .dx-texteditor-label .dx-label span {
@@ -77,17 +85,20 @@
     td.centrarTextoVerticalmente {
         vertical-align: middle !important;
     }
+
     #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding {
         padding: 0;
     }
-    #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
-    #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
-        border: none;
-        border-radius: 0;
-        background-color: transparent;
-        border-style: none !important;
-        text-align: right !important;
-    }
+
+        #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
+        #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
+            border: none;
+            border-radius: 0;
+            background-color: transparent;
+            border-style: none !important;
+            text-align: right !important;
+        }
+
     #PuntoDeVenta_GridProductos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
     #PuntoDeVenta_GridProductos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input {
         color: #fff;
@@ -96,7 +107,7 @@
     /**
      * Modal Seleccionar Caja
     */
-    #modal_SeleccionarCaja .card-body{
+    #modal_SeleccionarCaja .card-body {
         padding-top: 0;
         width: 40%;
         margin: 10px auto;
@@ -107,20 +118,24 @@
     /**
      * Modal Pagos
     */
-    #PuntoDeVenta_ModalPagoDocumento .modal-dialog{
+    #PuntoDeVenta_ModalPagoDocumento .modal-dialog {
         min-width: 800px;
     }
-    #PuntoDeVenta_ModalPagoDocumento h5{
+
+    #PuntoDeVenta_ModalPagoDocumento h5 {
         margin: 0 auto;
         text-align: center;
     }
-    #PuntoDeVenta_ModalPagoDocumento #EncabezadoModal h5{
+
+    #PuntoDeVenta_ModalPagoDocumento #EncabezadoModal h5 {
         font-weight: bold;
     }
-    #PuntoDeVenta_ModalPagoDocumento .card-body{
+
+    #PuntoDeVenta_ModalPagoDocumento .card-body {
         padding-top: 0;
     }
-    #PuntoDeVenta_ModalPagoDocumento .resumen_pago .dx-field .dx-field-label{
+
+    #PuntoDeVenta_ModalPagoDocumento .resumen_pago .dx-field .dx-field-label {
         font-weight: bold;
     }
 </style>
@@ -158,7 +173,7 @@
                             <div data-hgi-combo="formato_impresion_lote"></div>
                         </div>
                     </div>-->
-                        
+
                     <div id="validar_modalPuntoDeVenta"></div>
 
                     <div class="text-right" style="margin-top: 10px;">
@@ -286,13 +301,13 @@
 
                                         <div id="Documento_CboDocumentoClase"></div>-->
 
-                                        <div id="txtDocumento_Fecha_Vence"></div>
+                                        <div id="PuntoDeVenta_Fecha_Vence"></div>
 
                                         <!--<div id="txtDocumento_Plazo"></div>-->
 
-                                        <div id="txtDocumento_Descuento"></div>
+                                        <div id="PuntoDeVenta_Descuento"></div>
 
-                                        <div id="Documento_FormasPagoDIAN"></div>
+                                        <div id="PuntoDeVenta_FormasPagoDIAN"></div>
 
                                         <!--<div class="dx-field" style="margin: 4px 9px !important;">
                                             <div class="dx-field-label">Cartera</div>
@@ -369,36 +384,35 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="row">
-                        <div class="col-md-5">
+                        <div class="col-lg-5">
                             <div class="dx-field">
-                                <label id="lbldocumento_existencia" style="display: none;">Existencia</label>
+                                <label id="lblPuntoDeVenta_existencia" style="display: none;">Existencia</label>
                             </div>
 
                             <div class="dx-field">
-                                <div id="txtDocumento_Observaciones"></div>
+                                <div id="PuntoDeVenta_Observaciones" style="height: 65px;"></div>
                             </div>
 
                             <div class="dx-field">
                                 <div class="row">
-                                    <div class="col-md-12" style="margin-top: 10px;">
-                                        <div id="BtnEstadoCaja"></div>
-                                        <div id="BtnRecaudos"></div>
-                                        <div id="BtnRetiroParcial"></div>
-                                        <div id="BtnCerrarCaja"></div>
+                                    <div class="col-md-12" style="text-align: center; margin-top: 15px; margin-bottom: 15px;">
+                                        <div id="BtnPuntoDeVenta_EstadoCaja"></div>
+                                        <!--<div id="BtnPuntoDeVenta_Recaudos"></div>-->
+                                        <div id="BtnPuntoDeVenta_RetiroParcial"></div>
+                                        <div id="BtnPuntoDeVenta_CerrarCaja"></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="col-md-3">
+                        <div class="col-lg-3">
                             <!--<div>
                                 <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
                                 <div>
                                     <div id="txtDocumento_Totales_Manuales"></div>
                                 </div>
                             </div>-->
-
-                            <div class="dx-field">
+                            <!--<div class="dx-field">
                                 <div class="dx-field-label">RETE Fuente</div>
                                 <div class="dx-field-value">
                                     <div id="txtDocumento_RteFte"></div>
@@ -417,8 +431,7 @@
                                 <div class="dx-field-value">
                                     <div id="txtDocumento_AutReteF"></div>
                                 </div>
-                            </div>
-
+                            </div>-->
                             <!--<div class="dx-field">
                                 <div class="dx-field-label">RETE ICA</div>
                                 <div class="dx-field-value">
@@ -435,46 +448,48 @@
                             <div class="dx-field">
                                 <div class="dx-field-label">Valor</div>
                                 <div class="dx-field-value">
-                                    <div id="txtDocumento_Valor"></div>
+                                    <div id="PuntoDeVenta_Valor"></div>
                                 </div>
                             </div>
-                        </div>
 
-                        <div class="col-md-4">
                             <div class="dx-field">
                                 <div class="dx-field-label">Descuento</div>
                                 <div class="dx-field-value">
-                                    <div id="txt_documento_totales_Descuento"></div>
+                                    <div id="PuntoDeVenta_totales_Descuento"></div>
                                 </div>
                             </div>
 
                             <div class="dx-field">
                                 <div class="dx-field-label">Subtotal</div>
                                 <div class="dx-field-value">
-                                    <div id="txtDocumento_SubTotal"></div>
+                                    <div id="PuntoDeVenta_SubTotal"></div>
                                 </div>
                             </div>
 
                             <div class="dx-field">
                                 <div class="dx-field-label">IVA</div>
                                 <div class="dx-field-value">
-                                    <div id="txtDocumento_Iva"></div>
+                                    <div id="PuntoDeVenta_Iva"></div>
                                 </div>
                             </div>
 
                             <div class="dx-field">
                                 <div class="dx-field-label">Impuesto al consumo</div>
                                 <div class="dx-field-value">
-                                    <div id="txtDocumento_ImpCon"></div>
+                                    <div id="PuntoDeVenta_ImpCon"></div>
                                 </div>
                             </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="" style="font-size: 2rem;text-align: center;"><strong>Total</strong></div>
+                            <div id="PuntoDeVenta_Total" style="background-color: #ededed; height: 100px;font-size: 3rem;"></div>
 
-                            <div class="dx-field">
+                            <!--<div class="dx-field">
                                 <div class="dx-field-label" style="font-size: 0.95rem;"><strong>Total</strong></div>
                                 <div class="dx-field-value">
-                                    <div id="txtDocumento_Total" style="font-size: 0.95rem;"></div>
+                                    <div id="PuntoDeVenta_Total" style="font-size: 0.95rem;"></div>
                                 </div>
-                            </div>
+                            </div>-->
                         </div>
                     </div>
                 </div>
@@ -553,7 +568,7 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div id="EncabezadoModal" class="modal-header">
-                    <h5>PAGOS</h5>
+                    <h5>PAGO DOCUMENTO</h5>
                     <!--<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('PuntoDeVenta_ModalPagoDocumento');">x</button>-->
                 </div>
 
@@ -562,42 +577,49 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-12">
-                            <h5 style="margin-bottom: 15px;">Historial</h5>
-                            <div id="PuntoDeVenta_ModalPagoDocumento_gridMovimientos"></div>
+                            <!--<h5 style="margin-bottom: 15px;">Historial</h5>-->
+                            <div id="PuntoDeVenta_ModalPagoDocumento_gridMovimientos" style="max-height: 200px"></div>
                             <!--<div id="PuntoDeVenta_ModalPagoDocumento_gridMovimientosNew"></div>-->
                             <!--<div id="PuntoDeVenta_ModalPagoDocumento_gridMovimientosDEL" style="max-height: 350px; margin-top: 15px;"></div>-->
                         </div>
 
                         <div class="col-md-12"><hr></div>
 
-                        <div class="col-md-6"></div>
+                        <div class="col-md-6">
+                            <div class="" style="font-size: 1.5rem;text-align: center; margin-bottom:10px"><strong>Total a pagar</strong></div>
+                            <div id="PuntoDeVenta_ModalPagoDocumento_PagoTotal" style="background-color: #ededed; height: 50px;font-size: 1.5rem;"></div>
+                            <!--<div class="dx-field">
+                                <div class="dx-field-label" style="font-size: 1.3rem;">Total a pagar</div>
+                                <div class="dx-field-value">
+                                    <div id="PuntoDeVenta_ModalPagoDocumento_PagoTotal"></div>
+                                </div>
+                            </div>-->
+                        </div>
 
                         <div class="col-md-6 resumen_pago">
-                            <div class="dx-field">
-                                <div class="dx-field-label">Recibido</div>
+                            <div class="dx-field" style="margin-bottom: 12px !important;margin-top: 4px !important;">
+                                <div class="dx-field-label" style="font-size: 1.2rem;text-align: right;">Recibido</div>
                                 <div class="dx-field-value">
                                     <div id="PuntoDeVenta_ModalPagoDocumento_TotalBanco"></div>
                                 </div>
                             </div>
 
                             <div class="dx-field">
-                                <div class="dx-field-label">Cambio</div>
+                                <div class="dx-field-label" style="font-size: 1.2rem;text-align: right;">Cambio</div>
                                 <div class="dx-field-value">
                                     <div id="PuntoDeVenta_ModalPagoDocumento_CambioPos"></div>
                                 </div>
                             </div>
 
-                            <div class="dx-field">
-                                <div class="dx-field-label" style="font-size: 1.3em;">Total a pagar</div>
-                                <div class="dx-field-value">
-                                    <div id="PuntoDeVenta_ModalPagoDocumento_PagoTotal"></div>
-                                </div>
-                            </div>
+
                         </div>
-                        
-                        <div class="col-md-12 text-right" style="z-index: 9999; margin-top: 10px;">
-                            <div id="PuntoDeVenta_ModalPagoDocumento_BtnCancelar"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 text-center" style="z-index: 9999; margin-top: 20px;">
                             <div id="PuntoDeVenta_ModalPagoDocumento_BtnAceptar"></div>
+                            <div id="PuntoDeVenta_ModalPagoDocumento_BtnImprimir2"></div>
+                            <div id="PuntoDeVenta_ModalPagoDocumento_BtnNoImprimir"></div>
+                            <div id="PuntoDeVenta_ModalPagoDocumento_BtnCancelar"></div>
                         </div>
                     </div>
                 </div>
@@ -605,7 +627,6 @@
         </div>
     </div>
     <!--// Ventana modal Pago documentos -->
-
     <!-- Ventana modal Cargar documento -->
     <div id="PuntoDeVenta_ModalCargarDocumento" class="modal fade" style="display: none;">
 
@@ -646,7 +667,6 @@
         </div>
     </div>
     <!--// Ventana modal Cargar documento -->
-
     <!-- Ventana modal Impresión en Lote -->
     <div id="modal_Impresion_Lote" class="modal fade" style="display: none;">
         <div class="modal-dialog">
