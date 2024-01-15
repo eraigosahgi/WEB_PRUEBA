@@ -240,7 +240,6 @@
         <EntityTypeShape EntityType="Modelo.TblOpcExtrasXPerfil" Width="1.5" PointX="35.75" PointY="6.75" />
         <EntityTypeShape EntityType="Modelo.TblOpcExtrasXUsuario" Width="1.5" PointX="35.75" PointY="11.75" />
         <EntityTypeShape EntityType="Modelo.TblOpciones" Width="1.5" PointX="20.25" PointY="94.75" />
-        <EntityTypeShape EntityType="Modelo.TblOpcionesAyuda" Width="1.5" PointX="35.75" PointY="16.75" />
         <EntityTypeShape EntityType="Modelo.TblOpcionesAyudaGuiada" Width="1.5" PointX="35.75" PointY="19.75" />
         <EntityTypeShape EntityType="Modelo.TblOpcRapXUsuario" Width="1.5" PointX="35.75" PointY="23.75" />
         <EntityTypeShape EntityType="Modelo.TblOpcXPerfil" Width="1.5" PointX="22.5" PointY="95.125" />
@@ -330,7 +329,6 @@
         <EntityTypeShape EntityType="Modelo.TblRegimenLab" Width="1.5" PointX="9" PointY="114.375" />
         <EntityTypeShape EntityType="Modelo.TblRegimenTrib" Width="1.5" PointX="40.75" PointY="40.75" />
         <EntityTypeShape EntityType="Modelo.TblRegistro" Width="1.5" PointX="41.75" PointY="6.75" />
-        <EntityTypeShape EntityType="Modelo.TblReportes" Width="1.5" PointX="41.75" PointY="0.75" />
         <EntityTypeShape EntityType="Modelo.TblReportesCampos" Width="1.5" PointX="41.75" PointY="10.75" />
         <EntityTypeShape EntityType="Modelo.TblResponsabilidadesDIAN" Width="1.5" PointX="20.25" PointY="190" />
         <EntityTypeShape EntityType="Modelo.TblResponsabilidadesTerceros" Width="1.5" PointX="22.5" PointY="172" />
@@ -760,6 +758,8 @@
         <AssociationConnector Association="Modelo.FK_TblVariablesDetalle_TblVariables" />
         <AssociationConnector Association="Modelo.FK_TblVendedoresCaja_TblVendedores" />
         <AssociationConnector Association="Modelo.FK_TblVinculados_TblVendedores" />
+        <EntityTypeShape EntityType="Modelo.TblOpcionesAyuda" Width="1.5" PointX="15.375" PointY="48.75" />
+        <EntityTypeShape EntityType="Modelo.TblReportes" Width="1.5" PointX="49.375" PointY="0.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

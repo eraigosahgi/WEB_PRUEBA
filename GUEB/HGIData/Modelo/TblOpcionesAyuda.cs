@@ -17,6 +17,10 @@ namespace HGIData.Modelo
         public string IdOpcion { get; set; }
         public string Descripcion { get; set; }
         public string StrAyuda { get; set; }
-        public bool IntNuevo { get; set; }
+        public int IntEstadoAyuda { get; set; }
+        public System.DateTime DatFechaAyuda { get; set; }
+        public string StrAyudaHGI { get; set; }
+        public int IntEstadoAyudaHGI { get; set; }
+        public System.DateTime DatFechaAyudaHGI { get; set; }
     }
 }
