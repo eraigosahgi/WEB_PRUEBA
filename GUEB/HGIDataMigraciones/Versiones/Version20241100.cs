@@ -35,8 +35,13 @@ namespace HGIDataMigraciones
 				BEGIN CATCH  
 				END CATCH
 
-				ALTER TABLE TblOpcionesAyuda
-				DROP COLUMN IntNuevo;
+				IF exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntNuevo' AND TABLE_NAME = 'TblOpcionesAyuda')
+				BEGIN                    
+					ALTER TABLE TblOpcionesAyuda
+					DROP COLUMN IntNuevo;
+				END				
 
 
 				/********** CASO 747588 - Nuevos Campos **********/
