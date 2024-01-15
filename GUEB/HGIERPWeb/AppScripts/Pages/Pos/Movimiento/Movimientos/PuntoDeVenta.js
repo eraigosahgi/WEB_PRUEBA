@@ -86,6 +86,7 @@ var configuracion_transaccion_documento = {
     encabezado_maneja_Subccosto: false,
     encabezado_totales_manuales: false,
     encabezado_maneja_Vendedor: false,
+    encabezado_maneja_VendedorUsuario: false,
     parametro1: false,
     //impuestos_incluidos: false,
     defecto_doc_adicional: "",
@@ -5302,7 +5303,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 Desbloquear_Documento_Cpto_Doc_Adicional();
             }
 
-            if (configuracion_transaccion_documento.encabezado_maneja_Vendedor) {
+            if (configuracion_transaccion_documento.encabezado_maneja_Vendedor && configuracion_transaccion_documento.encabezado_maneja_VendedorUsuario == false) {
                 Desbloquear_PuntoDeVenta_Vendedor();
             }
 
@@ -6474,7 +6475,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
 
         // Vendedor
-        if (configuracion_transaccion_documento.encabezado_maneja_Vendedor) {
+        console.log(configuracion_transaccion_documento.encabezado_maneja_Vendedor)
+        if (configuracion_transaccion_documento.encabezado_maneja_Vendedor && configuracion_transaccion_documento.encabezado_maneja_VendedorUsuario == false) {
             Desbloquear_PuntoDeVenta_Vendedor();
         } else {
             Bloquear_PuntoDeVenta_Vendedor();
@@ -7593,7 +7595,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         index += 1;
 
         // Vendedor
-        if (configuracion_transaccion_documento.encabezado_maneja_Vendedor) {
+        if (configuracion_transaccion_documento.encabezado_maneja_Vendedor && configuracion_transaccion_documento.encabezado_maneja_VendedorUsuario == false) {
             Actualiza_TabIndex_PuntoDeVenta_Vendedor(index);
             index += 1;
         }
