@@ -435,6 +435,7 @@ namespace HGICtrlGeneral.Configuracion
                 {
                     //General
                     objeto_retorno.IntControlFechaLote = objeto.IntControlFechaLote;
+                    objeto_retorno.IntCreaEncabezadoDoc = objeto.IntCreaEncabezadoDoc;
 
                     //Documentos
                     objeto_retorno.IntCampoProdDet = objeto.IntCampoProdDet;

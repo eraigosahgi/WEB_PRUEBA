@@ -34,6 +34,7 @@ Datos_BloqueoFecha = 0,
 //Datos_NoControlPeriodo = 0,
 Datos_ValidaDocRef = 0,
 Datos_IntControlFechaLote = 0,
+Datos_IntControlCreaEncabezadoDoc = 0,
 //Datos_ControlCambios = 0,
 Datos_Visible = 1,
 //Datos_ImprimeCantidad = 0,
@@ -1809,6 +1810,17 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
+    $("#TxtTransaccion_IntControlCreaEncabezadoDoc").dxCheckBox({
+        //tabIndex: 1006,
+        text: 'Crea Encabezado POS',
+        onValueChanged: function (data) {
+            if (data.value == true)
+                data.value = 1;
+            else
+                data.value = 0;
+            Datos_IntControlCreaEncabezadoDoc = data.value;
+        }
+    });
     // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
     //// Cargar campo Impresión en Lote valiando primero el tipo del documento
     //$("#TxtTransaccion_ImpresionLote").dxCheckBox({
@@ -4471,6 +4483,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 //IntControlPeriodo: Datos_NoControlPeriodo,
                 IntValidaDocRef: Datos_ValidaDocRef,
                 IntControlFechaLote: Datos_IntControlFechaLote,
+                IntCreaEncabezadoDoc: Datos_IntControlCreaEncabezadoDoc,
                 //IntControlCambios: Datos_ControlCambios,
                 IntVisible: Datos_Visible,
                 //IntImprimeCant0: Datos_ImprimeCantidad,
@@ -4721,6 +4734,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 //IntControlPeriodo: Datos_NoControlPeriodo,
                 IntValidaDocRef: Datos_ValidaDocRef,
                 IntControlFechaLote: Datos_IntControlFechaLote,
+                IntCreaEncabezadoDoc: Datos_IntControlCreaEncabezadoDoc,
                 //IntControlCambios: Datos_ControlCambios,
                 IntVisible: Datos_Visible,
                 //IntImprimeCant0: Datos_ImprimeCantidad,
@@ -5074,6 +5088,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //$("#TxtTransaccion_NoControlPeriodo").dxCheckBox({ value: data.IntControlPeriodo });
             $("#TxtTransaccion_ValidaDocRef").dxCheckBox({ value: data.IntValidaDocRef });
             $("#TxtTransaccion_IntControlFechaLote").dxCheckBox({ value: data.IntControlFechaLote });
+            $("#TxtTransaccion_IntControlCreaEncabezadoDoc").dxCheckBox({ value: data.IntCreaEncabezadoDoc });
             //$("#TxtTransaccion_ControlCambios").dxCheckBox({ value: data.IntControlCambios });
             //$("#TxtTransaccion_ImprimeCantidad").dxCheckBox({ value: data.IntImprimeCant0 });
             //$("#TxtTransaccion_EmailAutomatico").dxCheckBox({ value: data.IntEmailAuto });
@@ -5408,6 +5423,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //$("#TxtTransaccion_NoControlPeriodo").dxCheckBox({ value: "" });
             $("#TxtTransaccion_ValidaDocRef").dxCheckBox({ value: "" });
             $("#TxtTransaccion_IntControlFechaLote").dxCheckBox({ value: "" });
+            $("#TxtTransaccion_IntControlCreaEncabezadoDoc").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_ControlCambios").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_ImprimeCantidad").dxCheckBox({ value: true });
             //$("#TxtTransaccion_EmailAutomatico").dxCheckBox({ value: "" });
