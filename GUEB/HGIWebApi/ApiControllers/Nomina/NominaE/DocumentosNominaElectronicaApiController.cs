@@ -206,24 +206,24 @@ namespace HGIWebApi.ApiControllers.Nomina.NominaE
                     //Se envia a actualizar datos en la tabla 
                     tabla = controlador_nomina.ActualizarAjuste(datos);
 
-                    //Luego como este proceso retorna toda la consulta de la tabla, se debe filtrar solo por los que se necesitan enviar a la DIAN
-                    string condicion = string.Empty;
-                    foreach (DataRow item in datos.Rows)
-                    {
-                        if (!string.IsNullOrEmpty(condicion))
-                        {
-                            //Si ya viene una condicion, se coloca el or para que pueda filtrar por mas registros
-                            condicion += " or ";
-                        }
-                        condicion += string.Format("(Empleado = '{0}' And Documento = {1} ) ", item["Empleado"].ToString(), item["Documento"].ToString());
-                    }
-                    //Se llena la nueva tabla con el filtro de los documentos enviados a Reemplazar
-                    nueva_tabla = tabla.Select(condicion).CopyToDataTable();
+                    ////Luego como este proceso retorna toda la consulta de la tabla, se debe filtrar solo por los que se necesitan enviar a la DIAN
+                    //string condicion = string.Empty;
+                    //foreach (DataRow item in datos.Rows)
+                    //{
+                    //    if (!string.IsNullOrEmpty(condicion))
+                    //    {
+                    //        //Si ya viene una condicion, se coloca el or para que pueda filtrar por mas registros
+                    //        condicion += " or ";
+                    //    }
+                    //    condicion += string.Format("(Empleado = '{0}' And Documento = {1} ) ", item["Empleado"].ToString(), item["Documento"].ToString());
+                    //}
+                    ////Se llena la nueva tabla con el filtro de los documentos enviados a Reemplazar
+                    //nueva_tabla = tabla.Select(condicion).CopyToDataTable();
 
                 }
 
                 //Enviar Ambiente y el set DIAN
-                controlador_nomina.EnviarNominaE(nueva_tabla, tipo_doc, ambiente, IdsetDian);
+                controlador_nomina.EnviarNominaE(datos, tipo_doc, ambiente, IdsetDian);
 
                 if (tipo_doc == 0)
                 {
