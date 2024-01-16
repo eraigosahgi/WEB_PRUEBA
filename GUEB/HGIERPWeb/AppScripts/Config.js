@@ -5,12 +5,12 @@ function MotrarUrl(url) {
 }
 
 //function MostrarAyuda(Icono, Titulo, Descripcion, TextoLink, Link) {
-function MostrarAyuda(Icono, IdMenu) {
+function MostrarAyuda(Icono, IdMenu, edicionApp) {
     $("#lblTextoAyuda").attr("src", '');
    
     // Obtener iten menú por medio del ID
     $.ajax({
-        url: sessionStorage.getItem("RutaServicios") + 'Api/DocumentacionApi/ConsultarXId?IdMenu=' + IdMenu,
+        url: sessionStorage.getItem("RutaServicios") + 'Api/DocumentacionApi/ConsultarXId?IdMenu=' + IdMenu + '&edicionApp=' + edicionApp,
         type: 'GET',
         headers:
         {
@@ -18,44 +18,33 @@ function MostrarAyuda(Icono, IdMenu) {
         },
         success: function (resp) {
 
+            MotrarUrl(resp);
 
-            MotrarUrl(resp.StrAyuda);
+            //if (resp) {
+            //    //$('#lblLinkAyuda').hide();
 
-            if (resp) {
-                //$('#lblLinkAyuda').hide();
+            //    ////Icono
+            //    //$('#lblIconoAyuda').removeClass();
+            //    //$('#lblIconoAyuda').addClass(Icono);
 
-                ////Icono
-                //$('#lblIconoAyuda').removeClass();
-                //$('#lblIconoAyuda').addClass(Icono);
+            //    ////Titulo
+            //    //$('#lblTituloAyuda').text(resp.Descripcion);
 
-                ////Titulo
-                //$('#lblTituloAyuda').text(resp.Descripcion);
+            //    ////Descripcion
+            //    ////$('#lblTextoAyuda').dxHtmlEditor({
+            //    ////	value: resp.StrAyuda,
+            //    ////	readOnly: true,
+            //    ////});
 
-                ////Descripcion
-                ////$('#lblTextoAyuda').dxHtmlEditor({
-                ////	value: resp.StrAyuda,
-                ////	readOnly: true,
-                ////});
-
-                //$("#lblTextoAyuda").attr("src", resp.StrAyuda);
-                ////abrirModal('modal_ayuda_aplicacion');
-                //window.open("https://www.w3schools.com");
-                //var window = window.open(resp.StrAyuda, "_blank");
-                //window.focus();
-             
-
-            }
-
-          
+            //    //$("#lblTextoAyuda").attr("src", resp.StrAyuda);
+            //    ////abrirModal('modal_ayuda_aplicacion');
+            //    //window.open("https://www.w3schools.com");
+            //    //var window = window.open(resp.StrAyuda, "_blank");
+            //    //window.focus();            
+            //}          
         }
     });
-
-    
-
 }
-
-
-
 
 Actualizar_Periodo_Master_Page = function (periodo, anyo, cerrado, modo) {
     var Estado = (cerrado == 0) ? "Abierto" : "Cerrado";
@@ -82,10 +71,6 @@ Actualizar_Periodo_Master_Page = function (periodo, anyo, cerrado, modo) {
 
     $("#icono_estado_calendario_master_page").addClass((cerrado == 0) ? "icon-unlocked" : "icon-lock2");
 }
-
-
-
-
 
 //Validacion para los codigos de maestros existentes ********************************************
 function MaestroExiste(Almacen, campo_clave, campo_descripcion, nuevo_codigo) {
@@ -116,7 +101,6 @@ function MaestroExiste(Almacen, campo_clave, campo_descripcion, nuevo_codigo) {
     });
     return registro;
 }
-
 
 function MaestroExiste_v2(Almacen, campo_clave, nuevo_codigo, maestro) {
     var registro = false;
@@ -159,6 +143,7 @@ function ObtenerAyuda(Etiqueta) {
     });
     return descripcion;
 }
+
 //Creamos el tooltip de ayuda
 function CrearAyuda(Etiqueta) {
     $("#tooltips_" + Etiqueta).dxPopover({
@@ -178,16 +163,6 @@ function CrearAyuda(Etiqueta) {
     });
 }
 
-
-
-
-
-
-
-
-
-
-
 //Parametros Generales
 //Formatos
 var ptro_gen_valor_decimales = 2;
@@ -200,13 +175,10 @@ var ptro_gen_IntInventarioLote = 0;
 var ptro_gen_IntInvColor = 0;
 var ptro_gen_IntDecimalesNom = 2;
 
-
-
 //Elimina la información contenida en la sessión stogare
 function LimpiarSessionStorage() {
     sessionStorage.clear();
 }
-
 
 function ObtenerParametroGet(nombre_parametro) {
     nombre_parametro = nombre_parametro.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
@@ -214,7 +186,6 @@ function ObtenerParametroGet(nombre_parametro) {
 results = regex.exec(location.search);
     return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
 }
-
 
 //Abre ventanas modal
 function abrirModal(ventana) {
@@ -244,8 +215,6 @@ function cerrarModalComboTabla(ventana) {
     $('#' + ventana + '').removeAttr('style');
     $('#panelfondoComboTabla').removeClass("modal-backdrop fade in");
 }
-
-
 
 //Almacena la información del token en la sessionStorage
 function SessionStorageToken(response) {
@@ -317,6 +286,7 @@ document.addEventListener('keyup', function (evt) {
         }
     }
 });
+
 //Fucnión para la Tecla Enter
 document.addEventListener('keypress', function (evt) {
 
@@ -376,7 +346,6 @@ document.addEventListener('keypress', function (evt) {
 
 });
 
-
 //Formatos de Montos HGI
 //var FormatoHgi = {
 //	sepMil: ",", // separador para los miles
@@ -400,7 +369,6 @@ document.addEventListener('keypress', function (evt) {
 //	}
 //}
 
-
 var FormatoHgi = {
     sepMil: ".", // separador para los miles
     sepDec: ',', // separador para los decimales
@@ -423,9 +391,6 @@ var FormatoHgi = {
     }
 }
 
-
-
-
 ////Texto seleccionado al tener Foco
 //$("input[type=text]").focus(function () {
 //	this.select();
@@ -434,7 +399,6 @@ var FormatoHgi = {
 //$("input[type=number]").focus(function () {
 //	this.select();
 //});
-
 
 function LoadSwalBasic(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton, texto_boton) {
     $('#wait').hide();
@@ -448,7 +412,6 @@ function LoadSwalBasic(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton, 
         confirmButtonText: texto_boton,
     });
 }
-
 
 function LoadSwalBasicExist(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton, texto_boton, campo_clave) {
     $('#wait').hide();
@@ -484,7 +447,6 @@ function LoadSwalBasicExist_v2(tipo_alerta, titulo_alerta, mensaje_alerta, clase
     });
 }
 
-
 function LoadSwalRedirect(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton, texto_boton, url_redireccion) {
     $('#wait').hide();
 
@@ -501,7 +463,6 @@ function LoadSwalRedirect(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boto
         }
     });
 }
-
 
 function LoadSwalConfirm(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton_confirm, texto_boton_confirm, clase_boton_cancel, texto_boton_cancel, function_confirm, prm_function_confirm, function_cancel, prm_function_cancel) {
 
@@ -606,9 +567,6 @@ function CerrarMensajeValidaciones() {
     }
 }
 
-
-
-
 function LoadNoty(tipo_alerta, mensaje_alerta) {
     $('#wait').hide();
 
@@ -680,12 +638,8 @@ function ErrorGeneral(response) {
                 LoadSwalBasic('warning', 'Notificación', 'Error no controlado', 'btn btn-warning', 'Aceptar');
             }
         }
-
-
-
     }
 }
-
 
 function OpenNewWindowPost(url, data) {
     var form = document.createElement("form");
@@ -706,7 +660,6 @@ function OpenNewWindowPost(url, data) {
     form.submit();
     document.body.removeChild(form);
 }
-
 
 function ObtenerParametroGet(nombre_parametro) {
     nombre_parametro = nombre_parametro.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
@@ -843,7 +796,7 @@ function EsCaracterEspecial(key) {
             return true;
         }
     }
+
     return false;
 }
-
 

@@ -1,9 +1,25 @@
-﻿
+﻿// Instanciar variables globales
 var editor;
+let estadosOpcionesMenu = [
+    {
+        Codigo: 0,
+        Descripcion: 'Ninguno',
+    },
+    {
+        Codigo: 1,
+        Descripcion: 'Nuevo',
+    },
+    {
+        Codigo: 2,
+        Descripcion: 'Actualización',
+    },
+];
+
+// Controlador Documentación
 app.controller('DocumentacionController', function DocumentacionController($scope, $rootScope, $location) {
 
 	$(() => {
-		$('#gridContainer').dxDataGrid({
+		$('#gridDocumentacion').dxDataGrid({
 			dataSource: DevExpress.data.AspNet.createStore({
 				key: 'IdOpcion',
 				loadUrl: sessionStorage.getItem("RutaServicios") + '/Api/DocumentacionApi/Consultar',
@@ -12,7 +28,6 @@ app.controller('DocumentacionController', function DocumentacionController($scop
 				deleteUrl: sessionStorage.getItem("RutaServicios") + '/Api/DocumentacionApi/Eliminar',
 				onBeforeSend(method, ajaxOptions) {
 					ajaxOptions.headers = { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") }
-
 				}
 			}),
 			rowAlternationEnabled: true,
@@ -35,6 +50,7 @@ app.controller('DocumentacionController', function DocumentacionController($scop
 				allowedPageSizes: [40, 80, 200],
 				showInfo: true
 			},
+            showBorders: true,
 			editing: {
 				refreshMode: 'reshape',
 				mode: 'popup',
@@ -49,7 +65,7 @@ app.controller('DocumentacionController', function DocumentacionController($scop
 				},
 				useIcons: true,
 				"texts": {
-					addRow: "Agregar Ayuda",
+					addRow: "Agregar ayuda",
 					cancelAllChanges: "Descartar cambios",
 					cancelRowChanges: "Cancelar",
 					confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
@@ -62,82 +78,95 @@ app.controller('DocumentacionController', function DocumentacionController($scop
 				},
 				form: {
 					labelLocation: 'top',
-
-					items: [{
-						itemType: 'group',
-						colCount: 2,
-						colSpan: 2,
-						items: [
-							'IdOpcion',
-							'Descripcion',
-							{
-
-								dataField: 'StrAyuda',
-								caption: 'Link de Ayuda',
-							}
-							//{
-
-							//	dataField: 'StrAyuda',
-							//	caption: 'Texto de Ayuda',
-							//	editorType: 'dxHtmlEditor',
-							//	colSpan: 2,
-							//	editorOptions: {									
-							//		height: 300,
-							//		encodeHtml: true,
-							//		//readOnly: true, 
-							//		elementAttr: {
-							//			id: "htmlEditorHGI",
-							//			//class: "html-editor"
-							//		},
-							//		//className: 'html-editor',
-							//		//imageUpload: {
-							//		//    tabs: ['file', 'url'],
-							//		//    fileUploadMode: 'base64',
-							//		//},
-							//		//valueType: "html",
-							//		//variables: {
-							//		//    //dataSource: Edit,
-							//		//    escapeChar: ["{", "}"]
-							//		//},
-							//		toolbar: {																				
-							//			multiline: false,
-							//			items: [
-							//			  'undo', 'redo', 'separator',
-							//			  {
-							//			  	name: 'size',
-							//			  	acceptedValues: ['8pt', '10pt', '12pt', '14pt', '18pt', '24pt', '36pt'],
-							//			  },
-							//			  {
-							//			  	name: 'font',
-							//			  	acceptedValues: ['Arial', 'Courier New', 'Georgia', 'Impact', 'Lucida Console', 'Tahoma', 'Times New Roman', 'Verdana'],
-							//			  },
-							//			  'separator', 'bold', 'italic', 'strike', 'underline', 'separator',
-							//			  'alignLeft', 'alignCenter', 'alignRight', 'alignJustify', 'separator',
-							//			  'orderedList', 'bulletList', 'separator',
-							//			  {
-							//			  	name: 'header',
-							//			  	acceptedValues: [false, 1, 2, 3, 4, 5],
-							//			  }, 'separator',
-							//			  'color', 'background', 'separator',
-							//			  'link', 'image', 'separator',
-							//			  'clear', 'codeBlock', 'blockquote', 'separator',
-							//			  'insertTable', 'deleteTable',
-							//			  'insertRowAbove', 'insertRowBelow', 'deleteRow',
-							//			  'insertColumnLeft', 'insertColumnRight', 'deleteColumn',
-							//			],
-							//		},
-							//		mediaResizing: {
-							//			enabled: true,
-							//		},
-							//	},
-							//}
-						],
-					}, {
-						itemType: 'group',
-						colCount: 1,
-						colSpan: 2,
-						items: ['IntNuevo'],
-					}],
+					items: [
+                        {
+						    itemType: 'group',
+						    colCount: 2,
+						    colSpan: 2,
+						    items: [
+							    'IdOpcion',
+							    'Descripcion',
+							    {
+							        dataField: 'StrAyuda',
+								    caption: 'Link de ayuda Happgi',
+							    },
+                                {
+                                    dataField: 'IntEstadoAyuda',
+                                    caption: 'EstadoH',
+                                },
+							    //{
+							    //	dataField: 'StrAyuda',
+							    //	caption: 'Texto de Ayuda',
+							    //	editorType: 'dxHtmlEditor',
+							    //	colSpan: 2,
+							    //	editorOptions: {									
+							    //		height: 300,
+							    //		encodeHtml: true,
+							    //		//readOnly: true, 
+							    //		elementAttr: {
+							    //			id: "htmlEditorHGI",
+							    //			//class: "html-editor"
+							    //		},
+							    //		//className: 'html-editor',
+							    //		//imageUpload: {
+							    //		//    tabs: ['file', 'url'],
+							    //		//    fileUploadMode: 'base64',
+							    //		//},
+							    //		//valueType: "html",
+							    //		//variables: {
+							    //		//    //dataSource: Edit,
+							    //		//    escapeChar: ["{", "}"]
+							    //		//},
+							    //		toolbar: {																				
+							    //			multiline: false,
+							    //			items: [
+							    //			  'undo', 'redo', 'separator',
+							    //			  {
+							    //			  	name: 'size',
+							    //			  	acceptedValues: ['8pt', '10pt', '12pt', '14pt', '18pt', '24pt', '36pt'],
+							    //			  },
+							    //			  {
+							    //			  	name: 'font',
+							    //			  	acceptedValues: ['Arial', 'Courier New', 'Georgia', 'Impact', 'Lucida Console', 'Tahoma', 'Times New Roman', 'Verdana'],
+							    //			  },
+							    //			  'separator', 'bold', 'italic', 'strike', 'underline', 'separator',
+							    //			  'alignLeft', 'alignCenter', 'alignRight', 'alignJustify', 'separator',
+							    //			  'orderedList', 'bulletList', 'separator',
+							    //			  {
+							    //			  	name: 'header',
+							    //			  	acceptedValues: [false, 1, 2, 3, 4, 5],
+							    //			  }, 'separator',
+							    //			  'color', 'background', 'separator',
+							    //			  'link', 'image', 'separator',
+							    //			  'clear', 'codeBlock', 'blockquote', 'separator',
+							    //			  'insertTable', 'deleteTable',
+							    //			  'insertRowAbove', 'insertRowBelow', 'deleteRow',
+							    //			  'insertColumnLeft', 'insertColumnRight', 'deleteColumn',
+							    //			],
+							    //		},
+							    //		mediaResizing: {
+							    //			enabled: true,
+							    //		},
+							    //	},
+							    //}
+						    ],
+                        },
+                        {
+						    itemType: 'group',
+						    colCount: 2,
+						    colSpan: 2,
+						    items: [
+                                {
+                                    dataField: 'StrAyudaHGI',
+                                    caption: 'Link de ayuda ERP Web',
+                                },
+                                {
+                                    dataField: 'IntEstadoAyudaHGI',
+                                    caption: 'EstadoERP',
+                                },
+						    ]
+                        }
+					],
 				},
 			},
 			columns: [
@@ -153,21 +182,42 @@ app.controller('DocumentacionController', function DocumentacionController($scop
 					dataType: 'string',
 				},
 				{
-					dataField: 'StrAyuda',
-					caption: 'Ayuda',
+				    dataField: 'StrAyuda',
+					caption: 'Link de ayuda Happgi',
 					dataType: 'string',
 					//editorType: 'dxHtmlEditor',
-					visible: false,
+					visible: true,
 				},
 				{
-					dataField: 'IntNuevo',
-					caption: 'Nuevo',
+				    dataField: 'IntEstadoAyuda',
+				    caption: 'Estado link Happgi',
+				    value: 0,
+				    width: 150,
+					lookup: {
+					    dataSource: estadosOpcionesMenu,
+					    valueExpr: 'Codigo',
+					    displayExpr: 'Descripcion',
+					},
 				},
+                {
+                    dataField: 'StrAyudaHGI',
+                    caption: 'Link de ayuda ERP Web',
+					dataType: 'string',
+					//editorType: 'dxHtmlEditor',
+					visible: true,
+				},
+                {
+                    dataField: 'IntEstadoAyudaHGI',
+                    caption: 'Estado link ERP Web',
+                    value: 0,
+                    width: 150,
+                    lookup: {
+                        dataSource: estadosOpcionesMenu,
+                        valueExpr: 'Codigo',
+                        displayExpr: 'Descripcion',
+                    },
+                },
 			],
-			showBorders: true,
-
 		});
-
-
 	});
 });

@@ -42,21 +42,22 @@ namespace HGIWebApi.ApiControllers.Documentacion
 			}
 		}
 
-
 		//Metodo Clientes
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("Api/DocumentacionApi/ConsultarXId")]
-		public HttpResponseMessage ConsultarXId(string IdMenu)
+		public HttpResponseMessage ConsultarXId(string IdMenu, int edicionApp)
 		{
 			StreamReader reader2;
 			List<TblOpcionesAyuda> lista_ayuda = new List<TblOpcionesAyuda>();
 			TblOpcionesAyuda tabla_ayuda = new TblOpcionesAyuda();
+
 			try
 			{
 				string ruta_archivo_documentacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion");
 				string archivo_ayuda = string.Empty;
 				string ayuda = string.Empty;
+                string url_ayuda = "";
 
 				archivo_ayuda = string.Format(@"{0}/DocumentacionMenu/Documentacion.json", ruta_archivo_documentacion);
 
@@ -70,7 +71,18 @@ namespace HGIWebApi.ApiControllers.Documentacion
 					if (!string.IsNullOrEmpty(ayuda))
 					{
 						lista_ayuda = JsonConvert.DeserializeObject<List<TblOpcionesAyuda>>(ayuda);
+
 						tabla_ayuda = lista_ayuda.Where(x => x.IdOpcion == IdMenu).FirstOrDefault();
+
+                        // Validar edición aplicativo
+                        if (edicionApp <= 1)
+                        {
+                            // Obtener URL ayuda Happgi
+                            url_ayuda = tabla_ayuda.StrAyuda;
+                        } else {
+                            // Obtener URL ayuda Happgi
+                            url_ayuda = tabla_ayuda.StrAyudaHGI;
+                        }
 
                         //tabla_ayuda.StrAyuda = "https://hgiteamsupport.notion.site/Maestro-de-L-neas-c780c346542e4546b827eb667bd60713";
                         //HttpWebRequest request = (HttpWebRequest)HttpWebRequest.Create(string.Format(tabla_ayuda.StrAyuda));
@@ -86,27 +98,23 @@ namespace HGIWebApi.ApiControllers.Documentacion
                         //StreamReader reader = new StreamReader(response.GetResponseStream());
 
                         //string html = reader.ReadToEnd();
-
                     }
+
 					try
 					{
 						reader2.Close();
 					}
-					catch (Exception)
-					{
-					}
-
+					catch (Exception) { }
 				}
 				catch (Exception)
 				{
 					reader2.Close();
 				}
 
-				return Request.CreateResponse(HttpStatusCode.OK, tabla_ayuda);
+				return Request.CreateResponse(HttpStatusCode.OK, url_ayuda);
 			}
 			catch (Exception excepcion)
 			{
-
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
 			}
 		}
@@ -137,15 +145,11 @@ namespace HGIWebApi.ApiControllers.Documentacion
 				ActualizarDocumentacionMenu();
 
 				return Request.CreateResponse(HttpStatusCode.Created, ayuda);
-
 			}
 			catch (Exception e)
 			{
-
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
-
-
 		}
 
 		[JwtAuthentication]

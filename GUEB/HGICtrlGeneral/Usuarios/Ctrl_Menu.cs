@@ -74,56 +74,50 @@ namespace HGICtrlGeneral.Usuarios
                             DatosMenu.Add(item_registro);
                         }
                     }
+                }
 
+                // Objeto_ayuda
+                #region Ayuda
+                try
+                {
+                    StreamReader reader2;
+                    List<TblOpcionesAyuda> datos = new List<TblOpcionesAyuda>();
+                    string ruta_archivo_documentacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion");
+                    string archivo_ayuda = string.Empty;
+                    string ayuda = string.Empty;
 
-                    //objeto_ayuda
-                    #region Ayuda
+                    archivo_ayuda = string.Format(@"{0}/DocumentacionMenu/Documentacion.json", ruta_archivo_documentacion);
+
+                    WebClient client = new WebClient();
+                    Stream stream = client.OpenRead(archivo_ayuda);
+                    reader2 = new StreamReader(stream);
+                    ayuda = reader2.ReadToEnd();
+
                     try
                     {
-                        StreamReader reader2;
-                        List<TblOpcionesAyuda> datos = new List<TblOpcionesAyuda>();
-                        string ruta_archivo_documentacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion");
-                        string archivo_ayuda = string.Empty;
-                        string ayuda = string.Empty;
-
-                        archivo_ayuda = string.Format(@"{0}/DocumentacionMenu/Documentacion.json", ruta_archivo_documentacion);
-
-                        WebClient client = new WebClient();
-                        Stream stream = client.OpenRead(archivo_ayuda);
-                        reader2 = new StreamReader(stream);
-                        ayuda = reader2.ReadToEnd();
-
-                        try
+                        if (!string.IsNullOrEmpty(ayuda))
                         {
-                            if (!string.IsNullOrEmpty(ayuda))
-                            {
-                                datos = JsonConvert.DeserializeObject<List<TblOpcionesAyuda>>(ayuda);
-                                lista_objeto_ayuda = datos.Where(x => !string.IsNullOrEmpty(x.StrAyuda)).ToList();
-                            }
-                            try
-                            {
-                                reader2.Close();
-                            }
-                            catch (Exception)
-                            {
-                            }
-
+                            datos = JsonConvert.DeserializeObject<List<TblOpcionesAyuda>>(ayuda);
+                            lista_objeto_ayuda = datos.Where(x => !string.IsNullOrEmpty(x.StrAyuda)).ToList();
                         }
-                        catch (Exception)
+                        try
                         {
                             reader2.Close();
                         }
-
-
+                        catch (Exception) {}
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
-                        string s = ex.Message;
+                        reader2.Close();
                     }
-                    #endregion
-                    //***************
-
                 }
+                catch (Exception ex)
+                {
+                    string s = ex.Message;
+                }
+                #endregion Ayuda
+                //***************
+
                 List<ObjMenu> ListMenu = new List<ObjMenu>();
                 int i = 0;
                 foreach (var item in DatosMenu)
@@ -197,9 +191,6 @@ namespace HGICtrlGeneral.Usuarios
 
                     if (item.Id > 27)
                     {
-
-
-
                         //Validamos si el padre tiene Hijos
                         var Hijo = from LMenu in ListaGlobal
                                    where LMenu.ParentId.Equals(item.Id)
@@ -250,7 +241,7 @@ namespace HGICtrlGeneral.Usuarios
                             //Opción de Menú con opción a redirección
                             if (!string.IsNullOrEmpty(item.Ruta))
                             {
-                                Menu += GenerarTagMenuopt(item.Id, item.Ruta, item.Clase, item.Descripcion);
+                                Menu += GenerarTagMenuopt(item.Id, item.Ruta, item.Clase, item.Descripcion, authentication.App_Edicion_Codigo);
                                 TipoItemAnt = "Opcion";
                             }
 
@@ -258,9 +249,7 @@ namespace HGICtrlGeneral.Usuarios
                             //////////////////////////////////////////////////////////////////////////////////////////////
                         }
                     }
-
                 }
-
 
                 var Resultado = Menu + CerrarTagSubMenu();
 
@@ -278,10 +267,9 @@ namespace HGICtrlGeneral.Usuarios
             {
                 throw ex;
             }
-
         }
 
-        #region Menu Dinamico
+        #region Menú Dinámico
         /// <summary>
         /// Crea un tag de menú para incluir items dentro 
         /// </summary>
@@ -291,15 +279,10 @@ namespace HGICtrlGeneral.Usuarios
         /// <returns></returns>
         public string GenerarTagMenu(int IdMenu, string DescripcionTag, string IconoTag, string Activo)
         {
-
-
             return "<li " + Activo + "  id='menu_" + IdMenu + "'> " +
                         "<a  class='navbar-nav-link dropdown-toggle' data-toggle='dropdown'><i class='font-size-icon " + IconoTag + " mr-2'></i>" + DescripcionTag + "</a>  " +
                             "<div class='dropdown-menu dropdown-content'> <div class='dropdown-content-body'><div class='row'>";
-
         }
-
-
 
         public string GenerarSubTagMenu(int IdMenu, string DescripcionTag, string IconoTag, string Activo)
         {
@@ -319,6 +302,7 @@ namespace HGICtrlGeneral.Usuarios
         {
             return @"</ul></div></div></div></div>";
         }
+
         /// <summary>
         /// Crea una opción en el menú con el parametro url para redirección
         /// </summary>
@@ -327,38 +311,76 @@ namespace HGICtrlGeneral.Usuarios
         /// <param Descripcion="Icono"></param>
         /// <param Descripcion="DescripcionMenu"></param>
         /// <returns></returns>
-        public string GenerarTagMenuopt(int IdMenu, string url, string Icono, string DescripcionMenu)
+        public string GenerarTagMenuopt(int IdMenu, string url, string Icono, string DescripcionMenu, int edicionApp)
         {
-
             string ayuda = "";
 
             var datos = lista_objeto_ayuda.Where(x => x.IdOpcion == IdMenu.ToString()).FirstOrDefault();
 
             if (datos != null)
             {
-
                 try
                 {
-                    datos.StrAyuda = datos.StrAyuda.Replace("'", "");
+                    // Color por defecto
+                    string colorEstado = "rgb(51, 51, 51)";
 
-                    string es_nuevo = (datos.IntEstadoAyuda == 1) ? "color:orange;" : "";
+                    // Enlaces de ayuda para Happgi
+                    if (edicionApp <= 1)
+                    {
+                        // Limpiar enlace
+                        datos.StrAyuda = datos.StrAyuda.Replace("'", "");
+
+                        // Validar si enlace de ayuda está vacío
+                        if (datos.StrAyuda != null)
+                        {
+                            // Asignar color para contenido Nuevo
+                            if (datos.IntEstadoAyuda == 1)
+                            {
+                                colorEstado = "orange";
+                            }
+
+                            // Asignar color para contenido Actualizado
+                            if (datos.IntEstadoAyuda == 2)
+                            {
+                                colorEstado = "rgb(0, 22, 137)";
+                            }
+                        }
+                    }
+                    else // Enlaces de ayuda para ERP Web
+                    {
+                        // Limpiar enlace
+                        datos.StrAyudaHGI = datos.StrAyudaHGI.Replace("'", "");
+
+                        // Validar si enlace de ayuda está vacío
+                        if (datos.StrAyudaHGI != null)
+                        {
+                            // Asignar color para contenido Nuevo
+                            if (datos.IntEstadoAyudaHGI == 1)
+                            {
+                                colorEstado = "orange";
+                            }
+
+                            // Asignar color para contenido Actualizado
+                            if (datos.IntEstadoAyudaHGI == 2)
+                            {
+                                colorEstado = "rgb(0, 22, 137)";
+                            }
+                        }
+                    }
+
                     ayuda = "<div class='col-md-2'>" +
-                                    "<i class='icon-info22' style='cursor: pointer; width: 100%; text-align: left; " + es_nuevo + "  '  onclick =\"MostrarAyuda('" + Icono + "', '" + IdMenu + "');\" title='Ver documentación'></i>" +
-                                "</div>";
+                         "<i class='icon-info22' style='cursor: pointer; width: 100%; text-align: left; color: " + colorEstado + ";'  onclick =\"MostrarAyuda('" + Icono + "', '" + IdMenu + "', " + edicionApp + ");\" title='Ver documentación'></i>" +
+                    "</div>";
                 }
-                catch (Exception)
-                {
-
-                }
-
+                catch (Exception) { }
             }
 
             return @"<li class='row'  id='menu_" + IdMenu + "'>" +
-                        "<div class='col-md-10'>" +
-                            "<a id='link_" + IdMenu + "' style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' data-ng-click=\"ListaTabsMenu('" + IdMenu + "','" + DescripcionMenu + "','" + url + "', false)\"><i class='font-size-icon " + Icono + "'></i><span style = 'margin: -10px; font-size: 12px !important'>" + DescripcionMenu + "</span></a>" +
-                        "</div>" +
-                            ayuda +
-                    "</li>";
+                "<div class='col-md-10'>" +
+                    "<a id='link_" + IdMenu + "' style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' data-ng-click=\"ListaTabsMenu('" + IdMenu + "','" + DescripcionMenu + "','" + url + "', false)\"><i class='font-size-icon " + Icono + "'></i><span style = 'margin: -10px; font-size: 12px !important'>" + DescripcionMenu + "</span></a>" +
+                "</div>" +
+                    ayuda +
+            "</li>";
 
             //return @"<li class='row'  id='menu_" + IdMenu + "'>" +
             //			"<div class='col-md-10'>" +
@@ -381,9 +403,12 @@ namespace HGICtrlGeneral.Usuarios
             public string IdOpcion { get; set; }
             public string Descripcion { get; set; }
             public string StrAyuda { get; set; }
-            public bool IntNuevo { get; set; }
+            public int IntEstadoAyuda { get; set; }
+            public System.DateTime DatFechaAyuda { get; set; }
+            public string StrAyudaHGI { get; set; }
+            public int IntEstadoAyudaHGI { get; set; }
+            public System.DateTime DatFechaAyudaHGI { get; set; }
         }
-
 
         private void NodosHijosPadres(Arbol<ObjMenu> rootArbol, int nivel)
         {
@@ -429,7 +454,6 @@ namespace HGICtrlGeneral.Usuarios
 
         }
 
-
         /// <summary>
         /// Retorna el modelo de autenticacion para el manejo de la Ayuda
         /// </summary>
@@ -450,7 +474,6 @@ namespace HGICtrlGeneral.Usuarios
             return auth;
 
         }
-
     }
 
     /// <summary>
@@ -500,9 +523,6 @@ namespace HGICtrlGeneral.Usuarios
         }
     }
 
-
-    #endregion
-
-
+    #endregion Menú Dinámico
 }
 
