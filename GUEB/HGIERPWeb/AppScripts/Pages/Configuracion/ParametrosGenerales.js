@@ -187,7 +187,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_IntTempxUsuario,
         Datos_BitAutoGuardarPos,
         Datos_StrPOSParametro1,
-        Datos_StrPOSParametro2;
+        Datos_StrPOSParametro2,
+        Datos_IntFormatoRetiroPos;
 
     //Campos Pestaña Defecto
     var Datos_TblIvasDef;
@@ -4128,6 +4129,29 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 }
             });
 
+            CargarListaLookup("api/FormatosNet/ConsultarTodoNew", "TxtParametrosGenerales_Pos_Formato", "Formato", "IntIdFormato", "StrNombre", 10532802);
+            $("#TxtParametrosGenerales_Pos_Formato").dxLookup({
+                name: "TxtParametrosGenerales_Pos_Formato",
+                accessKey: "TxtParametrosGenerales_Pos_Formato",
+                disabled: true,
+                value: datos.IntFormatoRetiroPos,
+                placeholder: '',
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                onValueChanged: function (data) {
+                    Datos_IntFormatoRetiroPos = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntFormatoRetiroPos = datos.IntFormatoRetiroPos;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_Formato");
+                    }
+                }
+            });
+
             //}
 
             //Validar Permiso de Edición para Habilitar Campos y Botón
@@ -4311,6 +4335,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({ disabled: false });
             $("#TxtParametrosGenerales_Pos_Parametro1").dxTextBox({ disabled: false });
             $("#TxtParametrosGenerales_Pos_Parametro2").dxTextBox({ disabled: false });
+            $("#TxtParametrosGenerales_Pos_Formato").dxLookup({disabled: false});
 
             //Campos Pestaña Contable
             $("#TxtPrm_Contable_IntInterfazLinea").dxCheckBox({ disabled: false });
@@ -4889,6 +4914,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({ disabled: true });
             $("#TxtParametrosGenerales_Pos_Parametro1").dxTextBox({ disabled: true });
             $("#TxtParametrosGenerales_Pos_Parametro2").dxTextBox({ disabled: true });
+            $("#TxtParametrosGenerales_Pos_Formato").dxLookup({ disabled: true });
 
 
             //if (sessionStorage.getItem("AplicacionCodigo") == 25) {
@@ -5222,6 +5248,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 BitAutoGuardarPos: Datos_BitAutoGuardarPos,
                 StrPOSParametro1: Datos_StrPOSParametro1,
                 StrPOSParametro2: Datos_StrPOSParametro2,
+                IntFormatoRetiroPos: Datos_IntFormatoRetiroPos,
 
 
             });
@@ -5973,6 +6000,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "TxtParametrosGenerales_Pos_Parametro2":
+                    CambiarTab("Pos");
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Pos_Formato"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_Pos_Formato":
                     CambiarTab("Defecto");
                     setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
                     break;
