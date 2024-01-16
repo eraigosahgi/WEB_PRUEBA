@@ -398,7 +398,11 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 			                type: "fixedPoint",
 			                precision: ptro_gen_porcentaje_decimales,
 			            }
-			        }
+			        },
+			        validationRules: [{
+			            type: 'required',
+			            message: 'Este campo es requerido',
+			        }],
 			    }]
         });
     };
