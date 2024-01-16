@@ -283,6 +283,7 @@
     <Content Include="AppScripts\Pages\General\Perfiles\Perfiles.js" />
     <Content Include="AppScripts\Pages\General\Perfiles\PermisosPerfil.js" />
     <Content Include="AppScripts\Pages\General\Perfiles\UsuariosPerfil.js" />
+    <Content Include="AppScripts\Pages\General\Reportes\POSRDocumentos.js" />
     <Content Include="AppScripts\Pages\General\Reportes\Reportes.js" />
     <Content Include="AppScripts\Pages\General\Reportes\ReportesGestion.js" />
     <Content Include="AppScripts\Pages\General\Terceros\ActividadesEconomicas.js" />
@@ -3524,6 +3525,7 @@
     <Content Include="Views\Pages\General\ProcesosGenerales.html" />
     <Content Include="Views\Pages\General\ProcesosPedidos.html" />
     <Content Include="Views\Pages\General\PuntoDeVenta_F4Productos.html" />
+    <Content Include="Views\Pages\General\Reportes\POSRDocumentos.html" />
     <Content Include="Views\Pages\General\Reportes\Reportes.html" />
     <Content Include="Views\Pages\General\Reportes\ReportesConsulta.html" />
     <Content Include="Views\Pages\General\Reportes\ReportesGestion.html" />
@@ -3702,7 +3704,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53524/</IISUrl>
+          <IISUrl>http://localhost:53638/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
