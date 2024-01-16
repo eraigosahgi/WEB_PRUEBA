@@ -678,7 +678,7 @@ app.controller('GestionMonedasController', function GestionMonedasController($sc
 
 		consultarCambioMonedas(data.StrIdMoneda);
 
-		if ($rootScope.Edicion > 1) {
+		if ($rootScope.Edicion > -1) {
 
 		    $("#contenedor_tabs_monedas").show();
 
