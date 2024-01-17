@@ -13,7 +13,7 @@ namespace HGIDataMigraciones
 		/// Código Versión: 20241100
 		/// </summary>
 		/// <returns></returns>
-		public static string GetScript_20241100()
+		public static string GetScript_20241100(int app_codigo)
 		{
 			string sql = @"
 				/**************************************** VERSIÓN 2024.1 ****************************************/
@@ -112,21 +112,76 @@ namespace HGIDataMigraciones
 				END
 
 
-				/********** CASO 720400 - Nuevo Permiso **********/
-				IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '10640B')
+				/********** CASO 746955 - Nuevo Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntCostoSaldoNegativo' AND TABLE_NAME = 'Tblempresas')
+				BEGIN
+					ALTER TABLE Tblempresas
+					ADD IntCostoSaldoNegativo bit NOT NULL default(0);
+				END";
+
+			if (app_codigo < 23)
+			{
+				sql = sql + @"/********** CASO 720400 - Nuevo Permiso **********/
+				IF not exists
+			   (SELECT * FROM TblOpciones where IdOpcion = '10640B')
 				BEGIN
 					/*Se Inahiblitan todos los trigger de la tabla*/
 					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
 
-					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (1,	'10640B', 'Impresion Lote', 'Impresion Lote', 3, 'UImpresionLote', '1063', 1, 0, 1, 0, NULL, NULL, 0, NEWID())
+				INSERT INTO TblOpciones(Aplicacion, IdOpcion, Descripcion, Menu, Edicion, control, OpcionPadre, IdImagen, Auditoria, IntActual, IntHabAuditoria, StrUrl, StrClaseCss, IntTipo, IdSeguridad)
+					VALUES(1, '10640B', 'Impresion Lote', 'Impresion Lote', 3, 'UImpresionLote', '1063', 1, 0, 1, 0, NULL, NULL, 0, NEWID())
 
 					/*Se habilitan todos los trigger de la tabla*/
 					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
 				END"
 				+ ProcesosGenerales.PermisoPerfilAdmin(1, "10640B") + ProcesosGenerales.PermisosXPerfil(1, "10640B") + ProcesosGenerales.PermisosXUsuario(1, "10640B")
-				+ @"/********** CASO 747595 - Nuevos Permisos Happgi **********/
+				+ @"/********** CASO 747788 Nuevos Permisos **********/
+				IF  not exists 
+				(SELECT * FROM TblOpciones where IdOpcion = '10221')
+				BEGIN
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+
+					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
+					VALUES (1,	'10221', 'Inventario - Toma Física', 'Ppal', 1, 'MTomaFisica', '1022', 1, 0, 1, 1, NULL, NULL, 0, NEWID())
+
+					/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
+				END"
+				+ ProcesosGenerales.PermisoPerfilAdmin(1, "10221") + ProcesosGenerales.PermisosXPerfil(1, "10221") + ProcesosGenerales.PermisosXUsuario(1, "10221")
+				+ @"IF  not exists 
+				(SELECT * FROM TblOpciones where IdOpcion = '102211')
+				BEGIN
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+
+					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
+					VALUES (1,	'102211', 'Toma Física', 'Ppal', 1, 'MTomaFisica', '10221', 1, 0, 1, 1, NULL, NULL, 0, NEWID())
+
+					/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
+				END"
+				+ ProcesosGenerales.PermisoPerfilAdmin(1, "102211") + ProcesosGenerales.PermisosXPerfil(1, "102211") + ProcesosGenerales.PermisosXUsuario(1, "102211")
+				+ @"IF  not exists 
+				(SELECT * FROM TblOpciones where IdOpcion = '102212')
+				BEGIN
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+
+					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
+					VALUES (1,	'102212', 'Toma Física por fecha', 'Ppal', 3, 'MTomaFisicaFecha', '10221', 1, 0, 1, 1, NULL, NULL, 0, NEWID())
+
+					/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
+				END"
+				+ ProcesosGenerales.PermisoPerfilAdmin(1, "102212") + ProcesosGenerales.PermisosXPerfil(1, "102212") + ProcesosGenerales.PermisosXUsuario(1, "102212");
+			}
+
+			if (app_codigo >= 23)
+			{
+				sql = sql + @"/********** CASO 747595 - Nuevos Permisos Happgi **********/
 				IF  not exists 
 				(SELECT * FROM TblOpciones where IdOpcion = '26500')
 				BEGIN
@@ -282,16 +337,8 @@ namespace HGIDataMigraciones
 					/*Se habilitan todos los trigger de la tabla*/
 					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
 				END"
-				+ ProcesosGenerales.PermisoPerfilAdmin(26, "265004") + ProcesosGenerales.PermisosXPerfil(26, "265004") + ProcesosGenerales.PermisosXUsuario(26, "265004")
-				+ @"/********** CASO 746955 - Nuevo Campo **********/
-				IF not exists
-				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
-				WHERE COLUMN_NAME = 'IntCostoSaldoNegativo' AND TABLE_NAME = 'Tblempresas')
-				BEGIN
-					ALTER TABLE Tblempresas
-					ADD IntCostoSaldoNegativo bit NOT NULL default(0);
-				END
-				";
+				+ ProcesosGenerales.PermisoPerfilAdmin(26, "265004") + ProcesosGenerales.PermisosXPerfil(26, "265004") + ProcesosGenerales.PermisosXUsuario(26, "265004");
+			}
 
 			return sql;
 		}
