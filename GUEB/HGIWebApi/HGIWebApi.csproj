@@ -349,6 +349,7 @@
     <Content Include="Views\Query.aspx" />
     <Content Include="Views\ReportDesignerWeb.aspx" />
     <Content Include="Views\ReportViewer.aspx" />
+    <Content Include="Views\SondaAyuda.aspx" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -584,6 +585,13 @@
     <Compile Include="Views\ReportViewer.aspx.designer.cs">
       <DependentUpon>ReportViewer.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Views\SondaAyuda.aspx.cs">
+      <DependentUpon>SondaAyuda.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Views\SondaAyuda.aspx.designer.cs">
+      <DependentUpon>SondaAyuda.aspx</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config">
@@ -701,7 +709,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60000/</IISUrl>
+          <IISUrl>http://localhost:51131/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

@@ -35,15 +35,37 @@ namespace HGICtrlGeneral.Usuarios
 				return (from item in context.TblOpcionesAyuda
 						select item).ToList();
 			}
-
 		}
 
-		/// <summary>
-		/// Obtiene los datos del menu
+        /// <summary>
+		/// Obtiene todos los enlaces por Estado y fecha
 		/// </summary>
-		/// <param name="aplicacion"></param>
-		/// <returns></returns>
-		public List<TblOpcionesAyuda> ConsultarJson(bool aplicacion = true)
+		/// <param name="codigo">Cantidad de días a filtrar</param>
+		/// <returns>Enlaces de ayuda que cumplan con la condición</returns>
+		public List<TblOpcionesAyuda> ConsultarSonda(int dias = 30)
+        {
+            // Convertir número de días en negativo
+            int diasNegativos = dias * (-1);
+
+            // Agregar días a la fecha actual
+            var diasPasados = DateTime.Today.AddDays(diasNegativos);
+
+            // Devolver consulta
+            return (from item in context.TblOpcionesAyuda
+                    where item.DatFechaAyuda < diasPasados
+
+                    //item.IntEstadoAyuda != 0 || item.IntEstadoAyudaHGI != 0
+                    //&& item.DatFechaAyuda > diasPasados && item.DatFechaAyuda <= DateTime.Now
+                    //dateTime > DateTime.Now.AddHours(-24) && dateTime <= DateTime.Now;
+                    select item).ToList();
+        }
+
+        /// <summary>
+        /// Obtiene los datos del menu
+        /// </summary>
+        /// <param name="aplicacion"></param>
+        /// <returns></returns>
+        public List<TblOpcionesAyuda> ConsultarJson(bool aplicacion = true)
 		{
 			StreamReader reader2;
 			List<TblOpcionesAyuda> datos = new List<TblOpcionesAyuda>();
