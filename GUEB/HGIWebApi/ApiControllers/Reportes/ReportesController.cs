@@ -332,6 +332,9 @@ namespace HGIWebApi.ApiControllers.Reportes
                     Datos = reportes.Select(d => new
                     {
                         d.IdSeguridad,
+                        d.Aplicacion,
+                        d.StrGrupo,
+                        d.StrSubGrupo,
                         d.StrIdReporte,
                         d.StrDescripcion,
                         d.StrReporte,
@@ -387,9 +390,9 @@ namespace HGIWebApi.ApiControllers.Reportes
         {
             try
             {
-                ActualizarPermisoAplicacion();
+                //ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                 string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
 
@@ -976,9 +979,9 @@ namespace HGIWebApi.ApiControllers.Reportes
             try
             {
 
-                ActualizarPermisoAplicacion();
+                //ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 
                 Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
@@ -1014,14 +1017,14 @@ namespace HGIWebApi.ApiControllers.Reportes
             try
             {
 
-                ActualizarPermisoAplicacion();
+                //ActualizarPermisoAplicacion();
 
                 if (plantilla_usuario == null)
                 {
                     throw new ApplicationException("No se encontraron datos");
                 }
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 
                 Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
@@ -1225,7 +1228,7 @@ namespace HGIWebApi.ApiControllers.Reportes
             try
             {
 
-                ActualizarPermisoAplicacion();
+                //ActualizarPermisoAplicacion();
 
                 string campos = string.Empty;
                 foreach (var item in datos)
@@ -1239,7 +1242,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                     throw new ApplicationException("No se encontraron datos");
                 }
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 
                 Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
@@ -1280,12 +1283,12 @@ namespace HGIWebApi.ApiControllers.Reportes
             try
             {
 
-                ActualizarPermisoAplicacion();
+                //ActualizarPermisoAplicacion();
 
                 if (plantilla_usuario != null)
                 {
 
-                    ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                    ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
                     Ctrl_PlantillasReportes Ctrl = new Ctrl_PlantillasReportes(auth);
 

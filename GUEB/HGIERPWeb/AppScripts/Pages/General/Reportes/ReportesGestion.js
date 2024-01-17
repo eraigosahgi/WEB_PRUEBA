@@ -86,7 +86,7 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
                                 options: {
                                     icon: "refresh", elementAttr: { title: "Actualizar" },
                                     onClick: function () {
-                                        ObtenerReportes();
+                                        $rootScope.ObtenerReportes();
                                     }
                                 }
                             },
@@ -116,7 +116,7 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
                         options: {
                             icon: "refresh", elementAttr: { title: "Actualizar" },
                             onClick: function () {
-                                ObtenerReportes();
+                                $rootScope.ObtenerReportes();
                             }
                         }
                     },
@@ -208,7 +208,7 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
 
             });
 
-
+            
         });
 
 

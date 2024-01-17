@@ -1,25 +1,26 @@
 ﻿
-var dataGridReporte;
-
-var seleccion;
-var indexSeleccionado = 0;
-var IdSeleccionado;
-
-var gridDatos;
-
-var txt_hgi_Plantilla_Filtros;
-var reporte_cambios_pendientes = false;
-
-var txt_hgi_Fecha_Desde_Reporte_Documentos = new Date().toDateString();
-var txt_hgi_Fecha_Hasta_Reporte_Documentos = new Date().toDateString();
 
 
-app.controller('ReportesController', function ReportesController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
+app.controller('POSRDocumentosController', function POSRDocumentosController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
+
+    var dataGridReporte;
+
+    var seleccion;
+    var indexSeleccionado = 0;
+    var IdSeleccionado;
+
+    var gridDatos;
+
+    var txt_hgi_Plantilla_Filtros;
+    var reporte_cambios_pendientes = false;
+
+    var txt_hgi_Fecha_Desde_Reporte_Documentos = new Date().toDateString();
+    var txt_hgi_Fecha_Hasta_Reporte_Documentos = new Date().toDateString();
     var datos_item;
     //************************************************
 
-    $("#ckkcontraerresultadosreportes").dxCheckBox({
+    $("#ckkcontraerresultadosPOSRDocumentos").dxCheckBox({
         value: true,
         visible: false,
         text: 'Contraer resultados agrupados',
@@ -36,7 +37,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
 
 
-    function LimpiarConsultaReportes() {
+    function LimpiarConsultaPOSRDocumentos() {
 
         gridDatos = $('#dataGridReporte').dxDataGrid({
 
@@ -49,7 +50,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                 applyFilter: 'auto'
             },
             grouping: {
-                autoExpandAll: !$('#ckkcontraerresultadosreportes').dxCheckBox('instance').option('value')
+                autoExpandAll: !$('#ckkcontraerresultadosPOSRDocumentos').dxCheckBox('instance').option('value')
             },
             onInitialized(e) {
                 e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
@@ -60,7 +61,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                 customLoad: function () {
                     try {
 
-                        if (sessionStorage.getItem('dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem('dx-widget-gallery-data-grid-storing') == undefined) {                            
+                        if (sessionStorage.getItem('dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem('dx-widget-gallery-data-grid-storing') == undefined) {
                             return '';
                         } else {
                             return JSON.parse(sessionStorage.getItem('dx-widget-gallery-data-grid-storing'));
@@ -148,7 +149,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                         visible: true,
                         value: true,
                         onValueChanged: function (data) {
-                            $("#ckkcontraerresultadosreportes").dxCheckBox({ value: data.value });
+                            $("#ckkcontraerresultadosPOSRDocumentos").dxCheckBox({ value: data.value });
                         },
                     }
                 })
@@ -166,11 +167,11 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
     var txt_hgi_Expresado_En = "Pesos";
     var combotablaGenerico;
 
-    $('#Reportes_Lista_Reportes').dxSelectBox({
+    $('#POSRDocumentos_Lista_POSRDocumentos').dxSelectBox({
         placeholder: "",
     });
 
-    $('#Reportes_Lista_Plantillas').dxSelectBox({
+    $('#POSRDocumentos_Lista_Plantillas').dxSelectBox({
         placeholder: "Seleccione una Plantilla",
     });
 
@@ -216,9 +217,9 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
         }
     });
 
-    //Consultar lista de Reportes a los que tiene permiso	
+    //Consultar lista de POSRDocumentos a los que tiene permiso	
     SrvReportes.ObtenerReportes("2310411").then(function (result) {
-        $('#Reportes_Lista_Reportes').dxSelectBox({
+        $('#POSRDocumentos_Lista_POSRDocumentos').dxSelectBox({
             placeholder: "Seleccione el Reporte",
             dataSource: new DevExpress.data.ArrayStore({
                 data: result.Datos,
@@ -227,7 +228,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
             displayExpr: "StrDescripcion",
             valueExpr: "StrIdReporte",
             onValueChanged: function (data) {
-                //Reiniciamos la lista de reportes
+                //Reiniciamos la lista de POSRDocumentos
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
 
                 txt_hgi_Reporte_Documentos = data.value;
@@ -236,7 +237,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                 Editar = datos_item.Editar;
                 Eliminar = datos_item.Eliminar;
                 titulo_Reporte_defecto = datos_item.StrDescripcion;
-                $('#Reportes_Lista_Plantillas').dxSelectBox({ value: '' });
+                $('#POSRDocumentos_Lista_Plantillas').dxSelectBox({ value: '' });
 
                 //Filtros por Fecha
                 if (datos_item.IntTipoFiltro == 0) {
@@ -250,16 +251,16 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                             $('#pnl_reporte_filtro_periodos').hide();
                             txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
                             if (data.value == "Periodo") {
-                                $("#Reportes_FechaDesde").dxDateBox({ visible: false });
-                                $("#Reportes_FechaHasta").dxDateBox({ visible: false });
+                                $("#POSRDocumentos_FechaDesde").dxDateBox({ visible: false });
+                                $("#POSRDocumentos_FechaHasta").dxDateBox({ visible: false });
                             }
                             if (data.value == "Rango") {
-                                $("#Reportes_FechaDesde").dxDateBox({ visible: true });
-                                $("#Reportes_FechaHasta").dxDateBox({ visible: true });
+                                $("#POSRDocumentos_FechaDesde").dxDateBox({ visible: true });
+                                $("#POSRDocumentos_FechaHasta").dxDateBox({ visible: true });
                             }
                             if (data.value == "Fecha") {
-                                $("#Reportes_FechaDesde").dxDateBox({ visible: true });
-                                $("#Reportes_FechaHasta").dxDateBox({ visible: false });
+                                $("#POSRDocumentos_FechaDesde").dxDateBox({ visible: true });
+                                $("#POSRDocumentos_FechaHasta").dxDateBox({ visible: false });
                             }
                         }
                     });
@@ -280,7 +281,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                             txt_hgi_Fecha_Desde_Reporte_Documentos = new Date('01-01-' + datos[0].Codigo).toDateString();
                             txt_hgi_Fecha_Hasta_Reporte_Documentos = new Date('01-01-' + datos[0].Codigo).toDateString();
 
-                            $('#Reportes_AnioDesde').dxLookup({
+                            $('#POSRDocumentos_AnioDesde').dxLookup({
                                 items: datos,
                                 displayExpr: 'Descripcion',
                                 valueExpr: 'Codigo',
@@ -294,7 +295,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                                 }
                             });
 
-                            $('#Reportes_AnioHasta').dxLookup({
+                            $('#POSRDocumentos_AnioHasta').dxLookup({
                                 items: datos,
                                 displayExpr: 'Descripcion',
                                 valueExpr: 'Codigo',
@@ -324,29 +325,29 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                             $('#pnl_reporte_filtro_periodos').show();
                             txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
                             if (data.value == "Periodo") {
-                                $("#Reportes_AnioDesde").dxLookup({ visible: false });
-                                $("#Reportes_AnioHasta").dxLookup({ visible: false });
+                                $("#POSRDocumentos_AnioDesde").dxLookup({ visible: false });
+                                $("#POSRDocumentos_AnioHasta").dxLookup({ visible: false });
                             }
                             if (data.value == "Años") {
-                                $("#Reportes_AnioDesde").dxLookup({ visible: true });
-                                $("#Reportes_AnioHasta").dxLookup({ visible: true });
+                                $("#POSRDocumentos_AnioDesde").dxLookup({ visible: true });
+                                $("#POSRDocumentos_AnioHasta").dxLookup({ visible: true });
                             }
                             if (data.value == "Año") {
-                                $("#Reportes_AnioDesde").dxLookup({ visible: true });
-                                $("#Reportes_AnioHasta").dxLookup({ visible: false });
+                                $("#POSRDocumentos_AnioDesde").dxLookup({ visible: true });
+                                $("#POSRDocumentos_AnioHasta").dxLookup({ visible: false });
                             }
                         }
                     });
                 }
 
                 //*******************
-                Evento_Reportes_Lista_Reportes();
+                Evento_POSRDocumentos_Lista_POSRDocumentos();
                 //*******************
 
             }
         })
     });
-    
+
     $("#BtnGuardarPlantillaReporte").dxButton({
         icon: "save",
         hint: "Guardar Plantilla",
@@ -355,7 +356,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
             else if (!$('#SlbListaPlantillas').val()) {
 
-                LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar o digitar el nombre de plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $('#SlbListaPlantillas').focus(), '');                
+                LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar o digitar el nombre de plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $('#SlbListaPlantillas').focus(), '');
             }
             else {
 
@@ -385,9 +386,9 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
                     CargarPlantillasReporte();
 
-                    $('#Reportes_Lista_Plantillas').dxSelectBox({ value: $('#SlbListaPlantillas').val() });
+                    $('#POSRDocumentos_Lista_Plantillas').dxSelectBox({ value: $('#SlbListaPlantillas').val() });
 
-                    $('#Reportes_BtnGenerar').click();
+                    $('#POSRDocumentos_BtnGenerar').click();
                     $('#wait').hide();
                 });
             }
@@ -403,9 +404,9 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
             else {
                 SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros).then(function (result) {
-                    Evento_Reportes_Lista_Reportes();
+                    Evento_POSRDocumentos_Lista_POSRDocumentos();
                     $('#dataGridReporte').dxDataGrid({ dataSource: null });
-                    $('#Reportes_Lista_Plantillas').dxSelectBox({ value: '' });
+                    $('#POSRDocumentos_Lista_Plantillas').dxSelectBox({ value: '' });
                 });
             }
         }
@@ -430,7 +431,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
             if (!txt_hgi_Reporte_Documentos)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
             else {
-                Evento_Reportes_Lista_Reportes();
+                Evento_POSRDocumentos_Lista_POSRDocumentos();
             }
         }
     });
@@ -438,7 +439,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
 
 
-    $("#Reportes_FechaDesde").dxDateBox({
+    $("#POSRDocumentos_FechaDesde").dxDateBox({
         type: "date",
         visible: false,
         value: new Date().toDateString(),
@@ -453,7 +454,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 		, onKeyDown: function (data) {
 		}
     });
-    $("#Reportes_FechaHasta").dxDateBox({
+    $("#POSRDocumentos_FechaHasta").dxDateBox({
         type: "date",
         visible: false,
         value: new Date().toDateString(),
@@ -469,11 +470,11 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 		}
     });
 
-    function Evento_Reportes_Lista_Reportes() {
+    function Evento_POSRDocumentos_Lista_POSRDocumentos() {
 
         $('#panelGenerar').show();
 
-        LimpiarConsultaReportes();
+        LimpiarConsultaPOSRDocumentos();
 
         if (txt_hgi_Reporte_Documentos) {
             //Consultar Los filtros
@@ -508,7 +509,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                         maxGroupLevel: 0,
                         groupOperations: ['and'],
                     });
-                    
+
                 }, error: function (error) {
                     LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
                 }
@@ -549,7 +550,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
     function CargarPlantillasReporte() {
         SrvPlantillasReportes.ObtenerPlantillaReportes(txt_hgi_Reporte_Documentos).then(function (result) {
 
-            $('#Reportes_Lista_Plantillas').dxSelectBox({
+            $('#POSRDocumentos_Lista_Plantillas').dxSelectBox({
                 placeholder: "Seleccione una Plantilla",
                 dataSource: new DevExpress.data.ArrayStore({
                     data: result,
@@ -563,7 +564,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                     id: "SlbListaPlantillas",
                 },
                 onFocusOut: function (data) {
-                    $('#Reportes_Lista_Plantillas').dxSelectBox({ placeholder: "" });
+                    $('#POSRDocumentos_Lista_Plantillas').dxSelectBox({ placeholder: "" });
                     $('#SlbListaPlantillas').val(txt_hgi_Plantilla_Filtros);
                 },
                 onKeyUp: function (data) {
@@ -581,7 +582,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                         $("#txtReporteTitulo").dxTextBox({ value: txt_hgi_Plantilla_Filtros });
 
                         if (datos_item != null) {
-                            CargarPlantillaReportes(datos_item);
+                            CargarPlantillaPOSRDocumentos(datos_item);
                         }
                     } else
                         txt_hgi_Plantilla_Filtros = data.component.option('selectedItem');
@@ -609,7 +610,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                         applyFilter: 'auto'
                     },
                     grouping: {
-                        autoExpandAll: !$('#ckkcontraerresultadosreportes').dxCheckBox('instance').option('value')
+                        autoExpandAll: !$('#ckkcontraerresultadosPOSRDocumentos').dxCheckBox('instance').option('value')
                     },
                     onInitialized(e) {
                         e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
@@ -620,7 +621,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                         customLoad: function () {
                             try {
 
-                                if (sessionStorage.getItem('dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem('dx-widget-gallery-data-grid-storing') == undefined) {                                    
+                                if (sessionStorage.getItem('dx-widget-gallery-data-grid-storing') == "" || sessionStorage.getItem('dx-widget-gallery-data-grid-storing') == undefined) {
                                     return '';
                                 } else {
                                     return JSON.parse(sessionStorage.getItem('dx-widget-gallery-data-grid-storing'));
@@ -708,7 +709,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                                 visible: true,
                                 value: true,
                                 onValueChanged: function (data) {
-                                    $("#ckkcontraerresultadosreportes").dxCheckBox({ value: data.value });
+                                    $("#ckkcontraerresultadosPOSRDocumentos").dxCheckBox({ value: data.value });
                                 },
                             }
                         })
@@ -722,7 +723,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
         }
     }
 
-    function CargarPlantillaReportes(datos_item) {
+    function CargarPlantillaPOSRDocumentos(datos_item) {
 
         try {
             var datos = JSON.parse(datos_item.StrPlantillaFiltros);
@@ -735,11 +736,11 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 
         $('#dataGridReporte').dxDataGrid({ dataSource: '' });
 
-        LimpiarConsultaReportes();
+        LimpiarConsultaPOSRDocumentos();
     }
 
 
-    $("#Reportes_BtnGenerar").dxButton({
+    $("#POSRDocumentos_BtnGenerar").dxButton({
         stylingMode: "contained",
         text: "Generar",
         type: "success",
@@ -755,8 +756,8 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Documentos;
             if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
                 tipo_fecha = 'AñoPeriodo';
-            }            
-            generar_analytics('reporte', 'generar reportes');
+            }
+            generar_analytics('reporte', 'generar POSRDocumentos');
             $('#wait').show();
             $.ajax({
                 url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/Consultar?parametros=' + parametros + '&tipo_fecha=' + tipo_fecha + '&fecha_desde=' + txt_hgi_Fecha_Desde_Reporte_Documentos + '&fecha_hasta=' + txt_hgi_Fecha_Hasta_Reporte_Documentos + "&reporte=" + txt_hgi_Reporte_Documentos, type: 'GET',
@@ -766,7 +767,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 				},
                 success: function (datos) {
 
-                    LimpiarConsultaReportes();
+                    LimpiarConsultaPOSRDocumentos();
 
                     if (txt_hgi_Plantilla_Filtros != "" && txt_hgi_Plantilla_Filtros != undefined) {
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros).then(function (filtros_columnas) {
@@ -804,7 +805,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                 applyFilter: 'auto'
             },
             grouping: {
-                autoExpandAll: !$('#ckkcontraerresultadosreportes').dxCheckBox('instance').option('value')
+                autoExpandAll: !$('#ckkcontraerresultadosPOSRDocumentos').dxCheckBox('instance').option('value')
             },
             onInitialized(e) {
                 e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
@@ -883,7 +884,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                         visible: true,
                         value: true,
                         onValueChanged: function (data) {
-                            $("#ckkcontraerresultadosreportes").dxCheckBox({ value: data.value });
+                            $("#ckkcontraerresultadosPOSRDocumentos").dxCheckBox({ value: data.value });
                         },
                     }
                 })
@@ -898,10 +899,10 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
         var deferred = new $.Deferred;
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
-            headers: {                
+            headers: {
                 'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
             },
-            method: method,            
+            method: method,
             data: data ? data : null,
             dataType: dataType,
             success: function (data) {
@@ -916,7 +917,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
     }
 
     //******************************Estado del Filtro
-    function ConsultarCamposPlantilla(reporte, plantilla_usuario, dataType, method, data) {        
+    function ConsultarCamposPlantilla(reporte, plantilla_usuario, dataType, method, data) {
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
             headers:
@@ -925,26 +926,26 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
 				},
             method: method,
             dataType: dataType,
-            success: function (data) {                
+            success: function (data) {
                 return data;
             },
-            fail: function (error) {                          
+            fail: function (error) {
                 return error;
             }
-        };        
+        };
         $.ajax(storageRequestSettings);
 
     }
 
     function ActualizarCamposPlantilla(reporte, plantilla_usuario, dataType, method, datos) {
-     
+
         var deferred = new $.Deferred;
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
             headers:
 				{
 				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-				},           
+				},
             method: method,
             dataType: dataType,
             success: function (data) {
