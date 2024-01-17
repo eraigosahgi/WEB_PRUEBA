@@ -38,6 +38,8 @@ namespace HGICtrlPos
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+                objeto.Intturno = 0;
+
 				objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
