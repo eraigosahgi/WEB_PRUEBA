@@ -157,8 +157,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
     //	},
     //});
 
-    $rootScope.ListaTabsMenu = function (permiso, titulo, ruta, elimina) {
-
+    $rootScope.ListaTabsMenu = function (permiso, titulo, ruta, elimina, Icono) {
         var lista_tabs = [], agrega_item = true;
 
         var cod_app = sessionStorage.getItem("AplicacionCodigo");
@@ -168,13 +167,13 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 var PerfilAdmin = resp;
                 if (PerfilAdmin) {
                     HabilitarMovCajas = true;
-                    agregarListaMenu(lista_tabs, agrega_item, cod_app, permiso, titulo, ruta, elimina);
+                    agregarListaMenu(lista_tabs, agrega_item, cod_app, permiso, titulo, ruta, elimina, Icono);
                 } else {
                     // Consulta si tiene cajas asignadas
                     SrvCajas.ObtenerAsignado().then(function (resp2) {
                         if (resp2.length != 0) {
                             HabilitarMovCajas = true;
-                            agregarListaMenu(lista_tabs, agrega_item, cod_app, permiso, titulo, ruta, elimina);
+                            agregarListaMenu(lista_tabs, agrega_item, cod_app, permiso, titulo, ruta, elimina, Icono);
                         } else {
                             HabilitarMovCajas = false;
                             LoadSwalBasic('warning', 'Notificación', 'El usuario actual no tiene cajas asociadas para realizar movimientos', 'btn btn-warning', 'Aceptar');
@@ -183,12 +182,12 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 }
             });
         } else {
-            agregarListaMenu(lista_tabs, agrega_item, cod_app, permiso, titulo, ruta, elimina);
+            agregarListaMenu(lista_tabs, agrega_item, cod_app, permiso, titulo, ruta, elimina, Icono);
         }  
 
     };
 
-    function agregarListaMenu(lista_tabs, agrega_item, cod_app, permiso, titulo, ruta, elimina) {
+    function agregarListaMenu(lista_tabs, agrega_item, cod_app, permiso, titulo, ruta, elimina, Icono) {
         if (ruta == "MovimientosDeCaja" && HabilitarMovCajas == false) {
             LoadSwalBasic('warning', 'Notificación', 'El usuario actual no tiene cajas asociadas para realizar movimientos', 'btn btn-warning', 'Aceptar');
         } else {
@@ -237,7 +236,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                     }
                 }
             } else {
-                var item = { Permiso: permiso, Ruta: ruta, Titulo: titulo };
+                var item = { Permiso: permiso, Ruta: ruta, Titulo: titulo, Icon: Icono };
 
                 if (lista_tabs == null || lista_tabs == undefined || lista_tabs == '') {
                     lista_tabs = [];
@@ -391,6 +390,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
     }
 
     function titleTemplate(itemData, itemIndex, itemElement) {
+        itemElement.append($('<i style="margin: -10px 5px -10px -10px; font-size: 14px !important">').addClass(itemData.Icon));     
         itemElement.append($('<span>').text(`${itemData.Titulo}`));
         if (!itemData.isLast) {
             itemElement.append(

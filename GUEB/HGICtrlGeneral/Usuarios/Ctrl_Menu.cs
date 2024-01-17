@@ -377,7 +377,7 @@ namespace HGICtrlGeneral.Usuarios
 
             return @"<li class='row'  id='menu_" + IdMenu + "'>" +
                 "<div class='col-md-10'>" +
-                    "<a id='link_" + IdMenu + "' style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' data-ng-click=\"ListaTabsMenu('" + IdMenu + "','" + DescripcionMenu + "','" + url + "', false)\"><i class='font-size-icon " + Icono + "'></i><span style = 'margin: -10px; font-size: 12px !important'>" + DescripcionMenu + "</span></a>" +
+                    "<a id='link_" + IdMenu + "' style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' data-ng-click=\"ListaTabsMenu('" + IdMenu + "','" + DescripcionMenu + "','" + url + "', false, '"+Icono+"')\"><i class='font-size-icon " + Icono + "'></i><span style = 'margin: -10px; font-size: 12px !important'>" + DescripcionMenu + "</span></a>" +
                 "</div>" +
                     ayuda +
             "</li>";
