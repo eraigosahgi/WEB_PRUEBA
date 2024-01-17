@@ -16,24 +16,30 @@ namespace HGIWebApi.Views
             // Instanciar objeto de Ctrl_OpcionesAyuda
             Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
 
-            // Consultar enlaces de ayuda con Estado diferentes a Ninguno (0) y con fecha de actualización superior a 60 días
-            //TblOpcionesAyuda ayuda = ctrl_ayuda.ConsultarSonda("60");
-            //List<TblOpcionesAyuda> enlacesAyuda = ctrl_ayuda.ConsultarSonda(1);
+            //// Consultar enlaces de ayuda con Estado diferentes a Ninguno (0) y con fecha de actualización superior a 60 días
+            //List<TblOpcionesAyuda> enlacesAyuda = ctrl_ayuda.ConsultarSonda(29);
 
-                        
+            //// Validar si se obtuvieron datos datos
+            //if (enlacesAyuda != null)
+            //{
+            //    // Actualizar estado ayuda a Ninguno (0)
+            //    foreach (TblOpcionesAyuda ayuda in enlacesAyuda)
+            //    {
+            //        // Actualizar estado ayuda Happgi a Ninguno (0)
+            //        ayuda.IntEstadoAyuda = 0;
 
-            // Validar si se obtuvieron datos datos
-            if (enlacesAyuda != null)
-            {
-                // Actualizar estado ayuda a Ninguno (0)
+            //        // Actualizar estado ERP Web a Ninguno (0)
+            //        ayuda.IntEstadoAyudaHGI = 0;
 
-                //// Actualizar registro
-                //ctrl_ayuda.Actualizar(ayuda);
+            //        // Actualizar registro
+            //        ctrl_ayuda.Actualizar(ayuda);
+            //    }
 
-                //// Actualizar archivo json fisico
-                //ActualizarDocumentacionMenu();
-                //ActualizarDocumentacionMenu(JsonConvert.SerializeObject(datos));
-            }
+
+            //    //// Actualizar archivo json fisico
+            //    //ActualizarDocumentacionMenu();
+            //    //ActualizarDocumentacionMenu(JsonConvert.SerializeObject(datos));
+            //}
         }
 
         /// <summary>
