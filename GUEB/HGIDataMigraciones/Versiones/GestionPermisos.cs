@@ -422,6 +422,7 @@ namespace HGIDataMigraciones
 				script += ConstruirInsert(1, "10639", "Rango Intereses", "URangoIntereses", "Ppal", 3, "Control Rango Intereses", "1063", 1, 0);
 				script += ConstruirInsert(1, "10640", "Cambiar Vendedor", "UActualizaVendedor", "Ppal", 3, "Cambiar Vendedor", "1063", 1, 0);
 				script += ConstruirInsert(1, "10640A", "Decreto 551", "UDecreto551", "Ppal", 1, "Decreto 551", "1063", 1, 0);
+				script += ConstruirInsert(1, "10640B", "Impresion Lote", "UImpresionLote", "Ppal", 3, "Impresión Lote", "1063", 1, 0);
 				script += ConstruirInsert(1, "1064", "Intercambio de Datos", "UGIntercambioDatos", "Ppal", 3, "Intercambio De Datos", "106", 0, 0);
 				script += ConstruirInsert(1, "10641", "Documentos Edi", "UIEdi", "Ppal", 3, "Documentos Edi", "1064", 1, 0);
 				script += ConstruirInsert(1, "10642", "Documentos Wap", "UIWap", "Ppal", 3, "Documentos Wap", "1064", 1, 0);
@@ -2676,6 +2677,21 @@ namespace HGIDataMigraciones
 				script += ConstruirInsert(26, "264991", "Maestros", "UMOtrasAp", "Ppal", 3, "Maestros otras aplicaciones", "26499", 0, 1);
 				script += ConstruirInsert(26, "26499101", "Plan de Cuentas", "APlanContable", "Ppal", 3, "Maestro Plan Contable", "264991", 1, 1);
 				script += ConstruirInsert(26, "26499102", "Causas", "CRMCausas", "Ppal", 3, "Maestro Causas", "264991", 1, 0);
+
+				//Reportes
+				script += ConstruirInsert(26, "26500", "Reportes", "Reportes", "Ppal", 3, "", "26", 0, 0);
+				script += ConstruirInsert(26, "265001", "Maestros", "Reportes", "Ppal", 3, "", "26500", 0, 0);
+				script += ConstruirInsert(26, "2650011", "Maestros", "Reportes", "Ppal", 3, "", "265001", 0, 0);
+				script += ConstruirInsert(26, "265002", "Movimientos", "Reportes", "Ppal", 3, "", "26500", 0, 0);
+				script += ConstruirInsert(26, "2650021", "Documentos", "Reportes", "Ppal", 3, "", "265002", 0, 0);
+				script += ConstruirInsert(26, "2650022", "Punto de Venta", "Reportes", "Ppal", 3, "", "265002", 0, 0);
+				script += ConstruirInsert(26, "2650023", "Inventarios", "Reportes", "Ppal", 3, "", "265002", 0, 0);
+				script += ConstruirInsert(26, "2650024", "Cartera", "Reportes", "Ppal", 3, "", "265002", 0, 0);
+				script += ConstruirInsert(26, "265003", "Gestión", "Reportes", "Ppal", 3, "", "26500", 0, 0);
+				script += ConstruirInsert(26, "2650031", "Costos", "Reportes", "Ppal", 3, "", "265003", 0, 0);
+				script += ConstruirInsert(26, "265004", "Sistema", "Reportes", "Ppal", 3, "", "26500", 0, 0);
+				script += ConstruirInsert(26, "2650041", "Seguridad", "Reportes", "Ppal", 3, "", "265004", 0, 0);
+
 
 				return script;
 			}
