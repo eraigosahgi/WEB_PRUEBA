@@ -87,9 +87,6 @@ namespace HGICtrlGeneral.Usuarios
 			return datos;
 		}
 
-
-
-
 		/// <summary>
 		/// Obtiene una opciones especifica del menu
 		/// </summary>
@@ -102,10 +99,7 @@ namespace HGICtrlGeneral.Usuarios
 						 select item).FirstOrDefault();
 
 			return datos;
-
 		}
-
-
 
 		/// <summary>
 		/// Actualiza la opcion de ayuda
@@ -117,10 +111,7 @@ namespace HGICtrlGeneral.Usuarios
 			opcion_ayuda = this.Edit(opcion_ayuda);
 
 			return opcion_ayuda;
-
 		}
-
-
 
 		/// <summary>
 		/// Agrega la nueva opcion de ayuda
@@ -132,7 +123,6 @@ namespace HGICtrlGeneral.Usuarios
 			opcion_ayuda = this.Add(opcion_ayuda);
 
 			return opcion_ayuda;
-
 		}
 
 		/// <summary>
@@ -145,9 +135,6 @@ namespace HGICtrlGeneral.Usuarios
 			this.Delete(opcion_ayuda);
 
 			return opcion_ayuda;
-
 		}
-
-
 	}
 }

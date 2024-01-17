@@ -3,6 +3,7 @@ using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -119,31 +120,49 @@ namespace HGIWebApi.ApiControllers.Documentacion
 			}
 		}
 
-
+        /// <summary>
+        /// Agrega enlaces de ayuda a las opciones del menú
+        /// </summary>
+        /// <param name="form">Objeto con los datos del formulario</param>
+        /// <returns>Objeto con los datos del registro agregado</returns>
 		[JwtAuthentication]
 		[HttpPost]
 		[Route("Api/DocumentacionApi/Insertar")]
 		public HttpResponseMessage Insertar(FormDataCollection form)
 		{
-
 			try
 			{
+                // Obtener datos de autenticación
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Insertar, User);
 
+                // Instanciar objeto de Ctrl_OpcionesAyuda
+                Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
 
-				Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
+                // Instanciar objeto de TblOpcionesAyuda
+                TblOpcionesAyuda ayuda = new TblOpcionesAyuda();
 
-				TblOpcionesAyuda ayuda = new TblOpcionesAyuda();
+                //// Obtener ID del menú
+				//var key = Convert.ToInt32(form.Get("key"));
 
-				var key = Convert.ToInt32(form.Get("key"));
-				var values = form.Get("values");
+                // Obtener datos del formulario
+				var datosAyuda = form.Get("values");
 
-				JsonConvert.PopulateObject(values, ayuda);
+                // Actualizar registro con los nuevos datos del formulario
+                JsonConvert.PopulateObject(datosAyuda, ayuda);
 
-				ctrl_ayuda.Insertar(ayuda);
-				///Actualizamos el json fisico
-				ActualizarDocumentacionMenu();
+                // Actualizar fecha ayuda Happgi por la actual
+                ayuda.DatFechaAyuda = DateTime.Now;
 
+                // Actualizar fecha ayuda ERP Web por la actual
+                ayuda.DatFechaAyudaHGI = DateTime.Now;
+
+                // Insertar registro
+                ctrl_ayuda.Insertar(ayuda);
+
+                // Actualizar archivo json fisico
+                ActualizarDocumentacionMenu();
+
+                // Devolver respuesta
 				return Request.CreateResponse(HttpStatusCode.Created, ayuda);
 			}
 			catch (Exception e)
@@ -152,6 +171,11 @@ namespace HGIWebApi.ApiControllers.Documentacion
 			}
 		}
 
+        /// <summary>
+        /// Actualiza los enlaces de ayuda de las opciones del menú
+        /// </summary>
+        /// <param name="form">Objeto con los datos del formulario</param>
+        /// <returns>Objeto con los datos del registro actualizado</returns>
 		[JwtAuthentication]
 		[HttpPut]
 		[Route("Api/DocumentacionApi/Actualizar")]
@@ -159,34 +183,61 @@ namespace HGIWebApi.ApiControllers.Documentacion
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);
 
-				Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
+                // Instanciar objeto de Ctrl_OpcionesAyuda
+                Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
 
-				TblOpcionesAyuda ayuda = ctrl_ayuda.ConsultarPorId(form.Get("key"));
+                // Consultar ayuda
+                TblOpcionesAyuda ayuda = ctrl_ayuda.ConsultarPorId(form.Get("key"));
 
-				var key = Convert.ToInt32(form.Get("key"));
-				var values = form.Get("values");
-
+                // Validar si el enlace de ayuda existe
 				if (ayuda == null)
 				{
 					return Request.CreateResponse(HttpStatusCode.InternalServerError, "Opcion de menu no encontrada");
 				}
 
-				JsonConvert.PopulateObject(values, ayuda);
+                //// Obtener ID de la ayuda
+				//var key = Convert.ToInt32(form.Get("key"));
 
-				ctrl_ayuda.Actualizar(ayuda);
-				///Actualizamos el json fisico
+                // Obtener datos del formulario
+				var datosAyuda = form.Get("values");
+
+                // Convertir string JSON a objeto TblOpcionesAyuda
+                var _jsonDatosAyuda = JsonConvert.DeserializeObject<TblOpcionesAyuda>(datosAyuda);
+
+                // Validar si debe actualizar la fecha del enlace de ayuda para la opción del menú del ERP Web
+                if (_jsonDatosAyuda.IntEstadoAyuda != 0 && _jsonDatosAyuda.IntEstadoAyuda != ayuda.IntEstadoAyuda)
+                {
+                    // Actualizar fecha ayuda
+                    ayuda.DatFechaAyuda = DateTime.Now;
+                }
+
+                // Validar si debe actualizar la fecha del enlace de ayuda para la opción del menú del ERP Web
+                if (_jsonDatosAyuda.IntEstadoAyudaHGI != 0 && _jsonDatosAyuda.IntEstadoAyudaHGI != ayuda.IntEstadoAyudaHGI)
+                {
+                    // Actualizar fecha ayuda
+                    ayuda.DatFechaAyudaHGI = DateTime.Now;
+                }
+
+                // Actualizar registro con los nuevos datos del formulario
+                JsonConvert.PopulateObject(datosAyuda, ayuda);
+
+                // Actualizar registro
+                ctrl_ayuda.Actualizar(ayuda);
+
+				// Actualizar archivo json fisico
 				ActualizarDocumentacionMenu();
 
-				return Request.CreateResponse(HttpStatusCode.OK, ayuda);
+                // Devolver respuesta
+                return Request.CreateResponse(HttpStatusCode.OK, ayuda);
 			}
 			catch (Exception e)
 			{
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
-
 
 		[JwtAuthentication]
 		[HttpDelete]
@@ -224,7 +275,6 @@ namespace HGIWebApi.ApiControllers.Documentacion
 		public void Delete(FormDataCollection form)
 		{
 			var key = Convert.ToInt32(form.Get("key"));
-
 		}
 
 		public List<TblOpcionesAyuda> ObtenerDocumentacion(ModeloAutenticacion auth)
@@ -244,8 +294,6 @@ namespace HGIWebApi.ApiControllers.Documentacion
 			#endregion
 			//***************
 		}
-
-
 
 		/// <summary>
 		/// Retorna el modelo de autenticacion para el manejo de la Ayuda
@@ -267,7 +315,6 @@ namespace HGIWebApi.ApiControllers.Documentacion
 			return auth;
 
 		}
-
 
 		public void ActualizarDocumentacionMenu()
 		{
@@ -306,15 +353,11 @@ namespace HGIWebApi.ApiControllers.Documentacion
 
 				sw.WriteLine(string.Format("{0}", contenido));
 				sw.Close();
-
 			}
 			catch (Exception excepcion)
 			{
 				sw.Close();
 			}
 		}
-
-
-
 	}
 }
