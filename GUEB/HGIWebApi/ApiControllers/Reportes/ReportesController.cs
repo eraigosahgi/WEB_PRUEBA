@@ -356,10 +356,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                         d.StrDescripcion,
                         d.StrReporte,
                         Activado = (d.Activado == 1) ? true : false,
-                        d.IntTipoFiltro,
-                        d.Aplicacion,
-                        d.StrGrupo,
-                        d.StrSubGrupo
+                        d.IntTipoFiltro
                     })
                 };
 
