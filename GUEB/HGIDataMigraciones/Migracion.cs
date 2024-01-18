@@ -297,15 +297,21 @@ namespace HGIDataMigraciones
 				}
 			}
 
-            //Version 2023.4 Rev10 (20234110)
-            if (Version < 20234110)
-            {
-                string sql = Version20234100.GetScript_20234110(app_codigo);
-                if (!string.IsNullOrEmpty(sql))
-                {
-                    EjcutarMigracion(empresa_identificacion, sql, "20234110", conexion_sql, Version);
-                }
-            }
+			//Version 2023.4 Rev10 (20234110)
+			if (Version < 20234110)
+			{
+				string sql = Version20234100.GetScript_20234110(app_codigo);
+				if (!string.IsNullOrEmpty(sql))
+				{
+					EjcutarMigracion(empresa_identificacion, sql, "20234110", conexion_sql, Version);
+				}
+			}
+
+			//Versión 2023.4 Rev11 (20234111)
+			if (Version < 20234111)
+			{
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20234111", conexion_sql, Version);
+			}
 
 			//Version 2024.1 (20241100)
 			if (Version < 20241100)
