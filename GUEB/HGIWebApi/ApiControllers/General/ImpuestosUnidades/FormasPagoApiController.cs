@@ -190,8 +190,9 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
 						datos.IntPos,
 						datos.IntRetencion,
 						datos.StrCodigoDIAN,
-						datos.StrDescripcion
-					}
+						datos.StrDescripcion,
+                        datos.StrIdBancoFPago
+                    }
 				};
 
 				//Respuesta exitosa

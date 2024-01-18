@@ -201,7 +201,7 @@ let Datos_PuntoDeVenta_StrIdCaja,
 var lectura = true;
 
 // Controlador de gestión de Punto de venta
-app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvUsuariosPerfil, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros, SrvCajas, SrvParametrosGenerales) {
+app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvUsuariosPerfil, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros, SrvCajas, SrvParametrosGenerales, SrvFormasPago) {
 
     SrvParametrosGenerales.Obtener().then(function (resp) {
         detalle_pagoPos_en_blanco.pago.IntForPago = resp.Datos.TblFormasDePAgoDef;
@@ -3880,6 +3880,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     // Botón Pago
     $("#PuntoDeVenta_BtnPago").dxButton({
         disabled: true,
+        accessKey:'+',
         text: "PAGO",
         icon: "money",
         visible: false,
@@ -7763,6 +7764,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         if (rows.length == 1 && (rows[0].values[1] == null || rows[0].values[1] == undefined) && (rows[0].values[3] == null || rows[0].values[3] == undefined) && (rows[0].values[5] == null || rows[0].values[5] == undefined)) {
             //Recibido
+            console.log("debe eliminar")
             $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
             {
                 readOnly: true,
@@ -7794,6 +7796,39 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             });
         }
 
+        if (rows.length == 1 && (rows[0].values[5] == null || rows[0].values[5] == undefined)) {
+            //Recibido
+            console.log("debe eliminar")
+            $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
+            {
+                readOnly: true,
+                //text: "Recibido",
+                value: recibido,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+                inputAttr: {
+                    style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
+                },
+            });
+
+
+            // Cambio
+            $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
+            {
+                readOnly: true,
+                //text: "Cambio",
+                value: (total - recibido) * -1,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+                inputAttr: {
+                    style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
+                },
+            });
+        }
 
         rows.forEach(function (row) {
             if (row.values[5] != null) {
@@ -7833,8 +7868,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         });
     };
 
-
-
     // Consulta y muestra grid con lista de pagos por documento
     function ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento) {
 
@@ -7871,7 +7904,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                   {
                       location: "after",
                       widget: "dxButton",
-                      //visible: Agregar,
+                      visible: false,
                       options: {
                           icon: "add", elementAttr: { title: "Nuevo" },
                           onClick: function () {
@@ -7920,12 +7953,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             onCellClick: function (e) {
                 setTimeout(function () {
                     actualizarPagos();
-                }, 500);
+                }, 1000);
             },
             onFocusedCellChanged: function (e) {
                 setTimeout(function () {
                     actualizarPagos();
-                }, 500);
+                }, 1000);
             },
             onFocusedCellChanging: function (e) {
                 var rowIndex = e.newRowIndex;
@@ -7939,7 +7972,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     if (e.event.key === "Enter") {
                         setTimeout(function () {
                             actualizarPagos();
-                        }, 500);
+                        }, 1000);
 
                         var columnaFormaPago = grid.columnOption("IntForPago");
                         var celdaFormaPago = datosRow.data[columnaFormaPago.dataField];
@@ -7957,7 +7990,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").saveEditData();
                             setTimeout(function () {
                                 $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").addRow();
-                            }, 700);
+                            }, 1500);
                         }
                     }
                 }
@@ -7965,23 +7998,32 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             onInitNewRow: function (e) {
                 var grid = $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance");
                 var datos = grid.getDataSource().load().done(function (g) {
-                    console.log("inicia")
                     if (g.length == 0) {
-                        //lectura = false;
                         e.data = {
                             IntForPago: detalle_pagoPos_en_blanco.pago.IntForPago,
+                            StrBanco: '01',
                             StrDocref: 0
                         }
                     }
                 });
-                //lectura = true;
+
+                try {
+                    if ($("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").totalCount() == 0) {
+                        $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").editCell(0, 5);
+                    }
+                } catch (e) {
+                    setTimeout(function () {
+                        if ($("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").totalCount() == 0) {
+                            $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").editCell(0, 5);
+                        }
+                    }, 1000);
+                }
             },
             onRowInserted: function (e) {
-                lectura = true;
                 if (e.data.IntValor == null || e.data.IntValor == undefined) {
                     setTimeout(function () {
                         $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").addRow();
-                    }, 700);
+                    }, 1000);
                 }
             },
             columns: [
@@ -7994,7 +8036,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     allowEditing: false,
                     allowFiltering: false,
                     allowSorting: false,
-                    //disabled: true,
                 },
                 // Consecutivo
                 {
@@ -8006,14 +8047,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     allowSorting: false,
                     alignment: 'center',
                     disabled: true,
-                    //cellTemplate: function (container, options) {
-                    //    if (!options.row.isNewRow) {
-                    //        // Obtener consecutivo
-                    //        consecutivoPagoPos = (options.row.loadIndex + 1);
-                    //        // Mostrar consecutivo
-                    //        $('<span>' + (consecutivoPagoPos) + '</span>').appendTo(container);
-                    //    }
-                    //},
                     cellTemplate: function (container, options) {
                         consecutivoPagoPos = (options.row.rowIndex + 1);
                         $('<div style="text-align: center;">').append($('<span>' + consecutivoPagoPos + '</span>')).appendTo(container);
@@ -8024,13 +8057,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     dataField: 'IntForPago',
                     caption: 'Forma de pago',
                     allowEditing: lectura,
-                    //allowFiltering: false,
-                    //allowSorting: false,
-                    //disabled: !data.habilitar_documento,
+                    setCellValue(rowData, value) {
+                        rowData.IntForPago = value;
+                        SrvFormasPago.ConsultarPorCodigo(value).then(function (data) {
+                            console.log(data.Datos.StrIdBancoFPago)
+                            rowData.StrBanco = '01';
+                        });     
+                    },
                     disabled: false,
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
-                            key: 'IntIdFormaPago',
+                            key: 'StrDescripcion',
                             loadUrl: sessionStorage.getItem("RutaServicios") + '/api/FormasPago/ConsultarNew?valida_permiso=false',
                             onBeforeSend(method, ajaxOptions) {
                                 ajaxOptions.headers = {
@@ -8042,10 +8079,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         displayExpr: 'StrDescripcion',
                         searchExpr: ['IntIdFormaPago', 'StrDescripcion'],
                     },
-                    //validationRules: [{
-                    //    type: 'required',
-                    //    message: 'Campo requerido',
-                    //}],
                 },
                 // Banco
                 {
@@ -8057,7 +8090,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     visible: configuracion_transaccion_documento.banco_en_pos,
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
-                            key: 'StrIdBanco',
+                            key: 'StrDescripcion',
                             loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Bancos/ConsultarNew?valida_permiso=false',
                             onBeforeSend(method, ajaxOptions) {
                                 ajaxOptions.headers = {
@@ -8069,10 +8102,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         displayExpr: 'StrDescripcion',
                         searchExpr: ['StrIdBanco', 'StrDescripcion'],
                     },
-                    //validationRules: [{
-                    //    type: 'required',
-                    //    message: 'Campo requerido',
-                    //}],
                 },
                 // Documento de referencia
                 {
@@ -8080,17 +8109,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     caption: 'Documento de referencia',
                     dataType: 'number',
                     allowEditing: lectura,
-                    //validationRules: [
-                    //    {
-                    //        type: 'required',
-                    //        message: 'Campo requerido',
-                    //    },
-                    //    {
-                    //        type: "stringLength",
-                    //        max: 50,
-                    //        message: "El documento no puede superar los 50 caractéres"
-                    //    }
-                    //],
                 },
                 // Observaciones
                 {
@@ -8114,16 +8132,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             precision: ptro_gen_valor_decimales,
                         }
                     },
-                    //validationRules: [
-                    //    {
-                    //        type: 'required',
-                    //        message: 'Campo requerido',
-                    //    },
-                    //    {
-                    //        type: "numeric",
-                    //        message: "El campo debe ser numérico"
-                    //    }
-                    //]
                 },
                 {
                     caption: "Gestión",
@@ -8148,14 +8156,14 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                                     grid.refresh();
                                                     setTimeout(function () {
                                                         actualizarPagosEliminar();
-                                                    }, 500);
+                                                    }, 1000);
                                                 });
                                             }
                                             else {
                                                 grid.deleteRow(rowIndex);
                                                 setTimeout(function () {
                                                     actualizarPagosEliminar();
-                                                }, 500);
+                                                }, 1000);
                                             }
                                         }
                                     }).removeClass("dx-button dx-button-normal dx-widget")
@@ -8168,25 +8176,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             ]
         }).dxDataGrid('instance');
 
-        var gridInicio = $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance");
-
-        gridInicio.getDataSource().load().then(function (g) {
-            console.log("entro")
-            if (g.length == 0) {
-                lectura = false;
-            } else {
-                lectura = true;
-            }
-            console.log("debio agregar")
-            //var gridMovimientos = $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance");
-
-            // Agrega una nueva fila a la cuadrícula
-            //gridMovimientos.addRow();
-        });
-
         setTimeout(function () {
             $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").addRow();
-        }, 700);
+        }, 1000);
 
     }
 
@@ -8265,8 +8257,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     $("#PuntoDeVenta_BtnImprimirDocumento").click();
                 }
 
+                $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
                 // Cerrar ventana de Pagos
                 cerrarModal('PuntoDeVenta_ModalPagoDocumento');
+
             },
         });
 
@@ -8284,6 +8278,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     $("#PuntoDeVenta_BtnImprimirDocumento").click();
                     $("#PuntoDeVenta_BtnImprimirDocumento").click();
                 }
+                $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
                 // Cerrar ventana de Pagos
                 cerrarModal('PuntoDeVenta_ModalPagoDocumento');
             },
@@ -8299,6 +8294,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 if (valor_cambio < 0) {
                     ErrorGeneral('El documento no ha sido cancelado en su totalidad');
                 }
+                $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
                 // Cerrar ventana de Pagos
                 cerrarModal('PuntoDeVenta_ModalPagoDocumento');
             },
@@ -8314,7 +8310,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 if (valor_cambio < 0) {
                     ErrorGeneral('El documento no ha sido cancelado en su totalidad');
                 }
-
+                $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
                 // Cerrar ventana de Pagos
                 cerrarModal('PuntoDeVenta_ModalPagoDocumento');
             },
