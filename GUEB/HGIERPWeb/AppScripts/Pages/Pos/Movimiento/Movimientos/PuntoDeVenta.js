@@ -199,12 +199,16 @@ let Datos_PuntoDeVenta_StrIdCaja,
     puntoDeVenta_listaCajas;
 
 var lectura = true;
-
+var bancoForPagoDef = 0;
 // Controlador de gestión de Punto de venta
 app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvUsuariosPerfil, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros, SrvCajas, SrvParametrosGenerales, SrvFormasPago) {
 
     SrvParametrosGenerales.Obtener().then(function (resp) {
         detalle_pagoPos_en_blanco.pago.IntForPago = resp.Datos.TblFormasDePAgoDef;
+        SrvFormasPago.ConsultarPorCodigo(resp.Datos.TblFormasDePAgoDef).then(function (data) {
+            console.log(data.Datos.StrIdBancoFPago)
+            bancoForPagoDef = data.Datos.StrIdBancoFPago;
+        });
     });
 
     var url_pdf = '';
@@ -8001,7 +8005,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     if (g.length == 0) {
                         e.data = {
                             IntForPago: detalle_pagoPos_en_blanco.pago.IntForPago,
-                            StrBanco: '01',
+                            StrBanco: bancoForPagoDef,
                             StrDocref: 0
                         }
                     }
@@ -8059,10 +8063,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     allowEditing: lectura,
                     setCellValue(rowData, value) {
                         rowData.IntForPago = value;
-                        SrvFormasPago.ConsultarPorCodigo(value).then(function (data) {
-                            console.log(data.Datos.StrIdBancoFPago)
-                            rowData.StrBanco = '01';
-                        });     
+                        rowData.StrBanco = '0';
                     },
                     disabled: false,
                     lookup: {
