@@ -3,6 +3,8 @@ using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
 using HGICtrlUtilidades;
+using Newtonsoft.Json;
+using System.IO;
 
 namespace HGIWebApi.Views
 {
@@ -10,36 +12,54 @@ namespace HGIWebApi.Views
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            // Cantidad de días de publicados/actualizados los enlaces de ayuda
+            string StrDiasCaducadosEnlaces = Cl_InfoConfiguracionServer.ObtenerAppSettings("enlaces_ayuda_dias_caducados");
+
+            // Convertir días caducados a entero
+            int diasCaducadosEnlaces = Int32.Parse(StrDiasCaducadosEnlaces);
+
             // Obtener datos de autenticación
             ModeloAutenticacion auth = ObtenerModeloAyuda();
 
             // Instanciar objeto de Ctrl_OpcionesAyuda
             Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
 
-            //// Consultar enlaces de ayuda con Estado diferentes a Ninguno (0) y con fecha de actualización superior a 60 días
-            //List<TblOpcionesAyuda> enlacesAyuda = ctrl_ayuda.ConsultarSonda(29);
+            // Consultar enlaces de ayuda para Happgi con Estado diferentes a Ninguno (0) y con fecha de actualización superior a 60 días
+            List<TblOpcionesAyuda> enlacesAyudaHappgi = ctrl_ayuda.ConsultarAyuda(true, diasCaducadosEnlaces);
 
-            //// Validar si se obtuvieron datos datos
-            //if (enlacesAyuda != null)
-            //{
-            //    // Actualizar estado ayuda a Ninguno (0)
-            //    foreach (TblOpcionesAyuda ayuda in enlacesAyuda)
-            //    {
-            //        // Actualizar estado ayuda Happgi a Ninguno (0)
-            //        ayuda.IntEstadoAyuda = 0;
+            // Validar si se obtuvieron datos
+            if (enlacesAyudaHappgi != null)
+            {
+                // Actualizar estado ayuda a Ninguno (0)
+                foreach (TblOpcionesAyuda ayuda in enlacesAyudaHappgi)
+                {
+                    // Actualizar estado ayuda Happgi a Ninguno (0)
+                    ayuda.IntEstadoAyuda = 0;
 
-            //        // Actualizar estado ERP Web a Ninguno (0)
-            //        ayuda.IntEstadoAyudaHGI = 0;
+                    // Actualizar registro
+                    ctrl_ayuda.Actualizar(ayuda);
+                }
+            }
 
-            //        // Actualizar registro
-            //        ctrl_ayuda.Actualizar(ayuda);
-            //    }
+            // Consultar enlaces de ayuda para ERP Web con Estado diferentes a Ninguno (0) y con fecha de actualización superior a 60 días
+            List<TblOpcionesAyuda> enlacesAyudaERPWeb = ctrl_ayuda.ConsultarAyuda(false, diasCaducadosEnlaces);
 
+            // Validar si se obtuvieron datos
+            if (enlacesAyudaERPWeb != null)
+            {
+                // Actualizar estado ayuda a Ninguno (0)
+                foreach (TblOpcionesAyuda ayuda in enlacesAyudaERPWeb)
+                {
+                    // Actualizar estado ERP Web a Ninguno (0)
+                    ayuda.IntEstadoAyudaHGI = 0;
 
-            //    //// Actualizar archivo json fisico
-            //    //ActualizarDocumentacionMenu();
-            //    //ActualizarDocumentacionMenu(JsonConvert.SerializeObject(datos));
-            //}
+                    // Actualizar registro
+                    ctrl_ayuda.Actualizar(ayuda);
+                }
+            }
+
+            // Actualizar archivo json físico
+            ActualizarDocumentacionMenu();
         }
 
         /// <summary>
@@ -60,6 +80,57 @@ namespace HGIWebApi.Views
             auth = new ModeloAutenticacion(reporte_empresa_identificacion, reporte_bd_servidor, reporte_bd_nombre, reporte_bd_usuario, reporte_bd_clave, 1, 1, "1", motor);
 
             return auth;
+        }
+
+        public void ActualizarDocumentacionMenu()
+        {
+            // Obtener datos de autenticación
+            ModeloAutenticacion auth = ObtenerModeloAyuda();
+
+            // Instanciar objeto de Ctrl_OpcionesAyuda
+            Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
+
+            // Consultar todos los enlaces de ayuda
+            var datos = ctrl_ayuda.Consultar(false);
+
+            // Actualizar archivo JSON
+            ActualizarDocumentacionMenu(JsonConvert.SerializeObject(datos));
+        }
+
+        /// <summary>
+        /// Actualiza la informacion de la documentacion para el menu de Happgi y el ERP Web
+        /// </summary>
+        /// <param name="contenido"></param>
+        public static void ActualizarDocumentacionMenu(string contenido)
+        {
+            StreamWriter sw = null;
+            try
+            {
+                string ruta_archivo_documentacion = string.Format(@"{0}\DocumentacionMenu", Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion"));
+
+                // asegura la existencia del archivo
+                Cl_Directorio.CrearDirectorio(ruta_archivo_documentacion);
+
+                // ruta completa del archivo de documentacion
+                ruta_archivo_documentacion = string.Format(@"{0}\Documentacion.json", ruta_archivo_documentacion);
+
+                Cl_Archivo.Borrar(ruta_archivo_documentacion);
+                // asegura la creación del archivo de documentacion
+                Cl_Archivo.Crear(ruta_archivo_documentacion);
+
+                // valida la existencia del archivo
+                if (!Cl_Archivo.ValidarExistencia(ruta_archivo_documentacion))
+                    throw new ApplicationException("Error al obtener la ruta del archivo de auditoria.");
+
+                sw = new StreamWriter(ruta_archivo_documentacion, true);
+
+                sw.WriteLine(string.Format("{0}", contenido));
+                sw.Close();
+            }
+            catch (Exception excepcion)
+            {
+                sw.Close();
+            }
         }
     }
 }

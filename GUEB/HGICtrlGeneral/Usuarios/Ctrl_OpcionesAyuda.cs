@@ -38,26 +38,39 @@ namespace HGICtrlGeneral.Usuarios
 		}
 
         /// <summary>
-		/// Obtiene todos los enlaces por Estado y fecha
+		/// Obtiene todos los enlaces por aplicativo con Estado diferentes de 0 (Ninguno) y con fecha de actualización superior a 60 días
 		/// </summary>
-		/// <param name="codigo">Cantidad de días a filtrar</param>
+		/// <param name="esHappgi">Edición aplicativo</param>
+		/// <param name="dias">Cantidad de días pasado</param>
 		/// <returns>Enlaces de ayuda que cumplan con la condición</returns>
-		public List<TblOpcionesAyuda> ConsultarSonda(int dias = 30)
+		public List<TblOpcionesAyuda> ConsultarAyuda(bool esHappgi, int dias = 30)
         {
             // Convertir número de días en negativo
             int diasNegativos = dias * (-1);
 
-            // Agregar días a la fecha actual
-            var diasPasados = DateTime.Today.AddDays(diasNegativos);
+            // Instanciar variable
+            List<TblOpcionesAyuda> resultado;
 
-            // Devolver consulta
-            return (from item in context.TblOpcionesAyuda
-                    where item.DatFechaAyuda < diasPasados
+            // Agregar días a la fecha actual para calcular hasta donde consultar
+            var fechaHasta = DateTime.Today.AddDays(diasNegativos);
 
-                    //item.IntEstadoAyuda != 0 || item.IntEstadoAyudaHGI != 0
-                    //&& item.DatFechaAyuda > diasPasados && item.DatFechaAyuda <= DateTime.Now
-                    //dateTime > DateTime.Now.AddHours(-24) && dateTime <= DateTime.Now;
-                    select item).ToList();
+            // Validar edición aplicativo
+            if (esHappgi)
+            {
+                // Consultar enlaces de ayuda
+                resultado = (from item in context.TblOpcionesAyuda
+                        where item.DatFechaAyuda < fechaHasta && item.IntEstadoAyuda != 0
+                        select item).ToList();
+            }
+            else {
+                // Consultar enlaces de ayuda
+                resultado = (from item in context.TblOpcionesAyuda
+                             where item.DatFechaAyudaHGI < fechaHasta && item.IntEstadoAyudaHGI != 0
+                             select item).ToList();
+            }
+            
+            // Devolver resultado
+            return resultado;
         }
 
         /// <summary>
