@@ -839,7 +839,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 d.StrF4Dato1,
                 d.StrF4Dato2,
                 d.IntF4TodasListas,
-                d.IntF6ProdutosSinSaldo
+                d.IntF6ProdutosSinSaldo,
+                d.TblFormasDePAgoDef
             };
             return resultado;
         }

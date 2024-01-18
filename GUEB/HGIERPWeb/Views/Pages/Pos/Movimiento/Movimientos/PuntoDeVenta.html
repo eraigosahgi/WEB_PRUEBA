@@ -138,6 +138,10 @@
     #PuntoDeVenta_ModalPagoDocumento .resumen_pago .dx-field .dx-field-label {
         font-weight: bold;
     }
+
+    .dx-datagrid-rowsview .dx-data-row .dx-cell-modified.dx-cell-modified::after, .dx-datagrid-rowsview .dx-data-row .dx-cell-modified.dx-datagrid-invalid::after {
+    border-color: white !important;
+    }
 </style>
 
 <div class="card" ng-app="app" ng-controller="PuntoDeVentaController" id="PuntoDeVentaController">
@@ -578,7 +582,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <!--<h5 style="margin-bottom: 15px;">Historial</h5>-->
-                            <div id="PuntoDeVenta_ModalPagoDocumento_gridMovimientos" style="max-height: 200px"></div>
+                            <div id="PuntoDeVenta_ModalPagoDocumento_gridMovimientos" ></div>
                             <!--<div id="PuntoDeVenta_ModalPagoDocumento_gridMovimientosNew"></div>-->
                             <!--<div id="PuntoDeVenta_ModalPagoDocumento_gridMovimientosDEL" style="max-height: 350px; margin-top: 15px;"></div>-->
                         </div>
@@ -600,7 +604,7 @@
                             <div class="dx-field" style="margin-bottom: 12px !important;margin-top: 4px !important;">
                                 <div class="dx-field-label" style="font-size: 1.2rem;text-align: right;">Recibido</div>
                                 <div class="dx-field-value">
-                                    <div id="PuntoDeVenta_ModalPagoDocumento_TotalBanco"></div>
+                                    <div class="PuntoDeVenta_ModalPagoDocumento_RecibidoPos"></div>
                                 </div>
                             </div>
 

@@ -231,6 +231,16 @@
 		});
 	}
 
+    //Editar Documento de Pago Pos
+	this.EditarPagoNew = function (datos) {
+	    return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosPago/ActualizarNew/', data: datos, method: 'Put' }).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
 	//Eliminar Detalle del Documento
 	this.EliminarPagoPos = function (IdSeguridad) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosPago/EliminarPagoPos?IdSeguridad=' + IdSeguridad, method: 'DELETE' }).then(function (response) {
@@ -239,6 +249,16 @@
 			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
+	}
+
+    //Eliminar Detalle del Documento
+	this.EliminarPagoPosNew = function (datos) {
+	    return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosPago/EliminarPagoPosNew', data: datos , method: 'DELETE' }).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
 	}
 
 	//Eliminar Detalle del Documento

@@ -37,6 +37,12 @@ var AlmacenDocumentos = new DevExpress.data.ArrayStore({
     data: documento_productos,
 });
 
+var DocumentosPagosPos_Storage = [];
+var AlmacenDocumentosPagosPos = new DevExpress.data.ArrayStore({
+    key: "IdSeguridad",
+    data: DocumentosPagosPos_Storage
+});
+
 var guardando_detalle_en_proceso = false;
 
 //Variables del formulario
@@ -106,12 +112,7 @@ var configuracion_transaccion_documento = {
 var documento_maneja_consecutivo = false;
 var txt_hgi_Documento_Referencia1 = "";
 
-var DocumentosPagosPos_Storage = [];
 
-var AlmacenDocumentosPagosPos = new DevExpress.data.ArrayStore({
-    key: "IdSeguridad",
-    data: DocumentosPagosPos_Storage
-});
 
 var
 Datos_DocumentosPago_Fecha,
@@ -139,6 +140,8 @@ var detalle_pagoPos_en_blanco = {
 
 var guardando_doc_pago_en_proceso = false;
 var valor_cambio = 0;
+var valor_recibido = 0;
+
 
 var opciones_btndian = [
 	//{ id: 1, name: "Enviar", icon: "check" },
@@ -187,700 +190,6 @@ var txtDocumento_Numero_Documento = "";
 var fecha_inicio = new Date().toDateString();
 var fecha_fin = new Date().toDateString();
 
-//Controlador de consulta de documentos
-/*
-app.controller('DocumentosConsultaController', function DocumentosConsultaController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvDocumentos, SrvTransacciones, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvParametrosAno) {
-
-    txtDocumento_Lista_Transacciones = "";
-    txtDocumento_Numero_Documento = "";
-    fecha_inicio = new Date().toDateString();
-    fecha_fin = new Date().toDateString();
-
-    var now = new Date().toDateString();
-    sessionStorage.removeItem("DocEdit");
-    //Tercero
-    SrvListaGenerica.ObtenerFiltro({
-        Titulo: "Tercero",
-        Nombre: 'Filtro_PuntoDeVenta_Tercero',
-        urlapi: '/api/Terceros/Obtener?valida_permiso=false',
-        //urlapi2: '/api/Terceros/Consultar?valida_permiso=false',
-        //urlapi3: '/api/Terceros/ConsultarPorCodigo?codigo_identificacion=',
-        ValidarVacio: true,
-        index: 4,
-        LargoCodigo: 4,
-        LargoTexto: 8,
-        Campo_Codigo: "StrIdTercero",
-        Campo_Descripcion: "StrNombre",
-        Campo_Seguridad: "IdSeguridad",
-        EsFiltro: true
-    }).then(function (Datos) {
-        $scope.Filtro_PuntoDeVenta_Tercero = Datos;
-    });
-
-    // Fecha Inicial
-    $("#Documento_Consulta_FechaInicial").dxDateBox({
-        value: now,
-        width: '100%',
-        displayFormat: "yyyy-MM-dd",
-        onValueChanged: function (data) {
-            fecha_inicio = new Date(data.value).toISOString();
-            $("#Documento_Consulta_FechaFinal").dxDateBox({ min: fecha_inicio });
-        }
-
-    });
-
-    // Fecha Final
-    $("#Documento_Consulta_FechaFinal").dxDateBox({
-        value: now,
-        width: '100%',
-        displayFormat: "yyyy-MM-dd",
-        onValueChanged: function (data) {
-            fecha_fin = new Date(data.value).toISOString();
-            $("#Documento_Consulta_FechaInicial").dxDateBox({ max: fecha_fin });
-        }
-
-    });
-
-    //Carga de transacciones
-    SrvTransacciones.ObtenerSinPermiso().then(function (datos) {
-        var DocumentosDatosTransacciones = function () {
-            return new DevExpress.data.CustomStore({
-                loadMode: "raw",
-                key: "Codigo",
-                load: function () {
-                    return JSON.parse(JSON.stringify(datos));
-                }
-            });
-        };
-
-
-
-        $("#filtros_PuntoDeVenta_Transaccion").dxDropDownBox({
-            dropDownOptions: { width: 500 },
-            valueExpr: "Codigo",
-            placeholder: "Seleccione un Item",
-            displayExpr: "Descripcion",
-            showClearButton: true,
-            dataSource: DocumentosDatosTransacciones(),
-            contentTemplate: function (e) {
-                var value = e.component.option("value"),
-					$dataGrid = $("<div>").dxDataGrid({
-					    dataSource: e.component.option("dataSource"),
-					    allowColumnResizing: true,
-					    columns:
-							[
-								 {
-								     caption: "Id",
-								     dataField: "Codigo",
-								     width: "15%"
-								 },
-								 {
-								     caption: "Descripción",
-								     dataField: "Descripcion",
-								     title: "Descripcion",
-
-								 }],
-					    hoverStateEnabled: true,
-					    paging: { enabled: true, pageSize: 10 },
-					    filterRow: { visible: true },
-					    scrolling: { mode: "virtual" },
-					    height: 300,
-					    selection: { mode: "multiple" },
-					    selectedRowKeys: value,
-					    onSelectionChanged: function (selectedItems) {
-					        var keys = selectedItems.selectedRowKeys;
-					        e.component.option("value", keys);
-					        txtDocumento_Lista_Transacciones = keys;
-					    }
-					});
-
-                dataGrid = $dataGrid.dxDataGrid("instance");
-
-                e.component.on("valueChanged", function (args) {
-                    var value = args.value;
-                    dataGrid.selectRows(value, false);
-
-
-
-                    $("#filtros_PuntoDeVenta_Transaccion").dxDropDownBox({
-                        buttons: [{
-                            name: "btnaceptar",
-                            location: "before",
-                            options: {
-                                icon: "check",
-                                type: "default",
-                                visible: true,
-                                onClick: function () {
-                                    $("#filtros_PuntoDeVenta_Transaccion").dxDropDownBox("instance").close();
-                                    $("#filtros_PuntoDeVenta_Transaccion").dxDropDownBox({
-                                        buttons: [{
-                                            options: {
-                                                visible: false,
-                                            }
-                                        }]
-                                    });
-
-                                }
-                            }
-                        }]
-                    });
-
-
-
-                });
-
-                return $dataGrid;
-            }
-        });
-
-
-        $("#Documento_Consulta_FechaInicial").dxDateBox({ value: new Date().toDateString() });
-        $("#Documento_Consulta_FechaFinal").dxDateBox({ value: new Date().toDateString() });
-    });
-
-
-    $("#filtros_Documento_NumeroDocumento").dxNumberBox({
-        onValueChanged: function (data) {
-            txtDocumento_Numero_Documento = data.value;
-        }
-    });
-
-    $scope.ButtonOptionsConsultar = {
-        text: 'Consultar',
-        type: 'default',
-        tabIndex: 5,
-        onClick: function (e) {
-            $rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_PuntoDeVenta_Tercero);
-
-            var filtros = {
-                transacciones: (txtDocumento_Lista_Transacciones == undefined || txtDocumento_Lista_Transacciones == "") ? "" : txtDocumento_Lista_Transacciones,
-                fecha_inicio: new Date(fecha_inicio).toDateString(),
-                fecha_fin: new Date(fecha_fin).toDateString(),
-                documento: (txtDocumento_Numero_Documento == undefined || txtDocumento_Numero_Documento == "") ? "" : txtDocumento_Numero_Documento,
-                tercero: (txt_hgi_Filtro_PuntoDeVenta_Tercero == undefined || txt_hgi_Filtro_PuntoDeVenta_Tercero == "") ? "" : txt_hgi_Filtro_PuntoDeVenta_Tercero
-            };
-            var filtrojson = JSON.stringify(filtros);
-            sessionStorage.setItem("Filtro_Documentos", filtrojson);
-        }
-    };
-
-
-    $scope.ButtonOptionsLimpiarFiltro = {
-        icon: "clearformat",
-        tabIndex: 6,
-        onClick: function (e) {
-            sessionStorage.removeItem("Filtro_Documentos");
-            $("#filtros_PuntoDeVenta_Transaccion").dxDropDownBox({ value: "" });
-            Set_Filtro_PuntoDeVenta_Tercero("");
-            txtDocumento_Lista_Transacciones = "";
-            $("#filtros_Documento_NumeroDocumento").dxNumberBox({ value: "" });
-            $("#Documento_Consulta_FechaInicial").dxDateBox({ value: new Date().toDateString() });
-            $("#Documento_Consulta_FechaFinal").dxDateBox({ value: new Date().toDateString() });
-
-        },
-        onInitialized: function (e) {
-            setTimeout(function () {
-                $('div[data-dx-button="ButtonOptionsLimpiarFiltro"]').prop('title', 'Limpiar Filtros');
-            }, 1000);
-        }
-    };
-
-
-
-    //Obtener lista de documentos
-    $rootScope.ObtenerDocumentos = function (Transacciones, f_inicio, f_fin, Documento, Tercero) {
-        SrvDocumentos.ObtenerGeneral(Transacciones, f_inicio, f_fin, Documento, Tercero).then(function (Documentos) {
-            Eliminar = Documentos.Eliminar;
-            Editar = Documentos.Editar;
-            Agregar = Documentos.Ingresar;
-            Documentos = Documentos.Datos;
-            $("#ListagridDocumentos").dxDataGrid({
-                "export": {
-                    enabled: true,
-                    fileName: "Documentos",
-                    id: "BtnExportar",
-                    allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-                },
-                dataSource: Documentos,
-                rowAlternationEnabled: true,
-                showRowLines: true,
-                showColumnLines: true,
-                showBorders: true,
-                focusedRowEnabled: true,
-                allowColumnResizing: true,
-                keyExpr: "IdSeguridad",
-                filterRow: {
-                    visible: true,
-                    applyFilter: "auto"
-                },
-                headerFilter: {
-                    visible: Agregar
-                },
-                //paging: {
-                //	pageSize: 10000
-                //},
-                //pager: {
-                //	showPageSizeSelector: true,
-                //	allowedPageSizes: [10000, 15, 20],
-                //	showInfo: true
-                //},
-                columnChooser: {
-                    enabled: true,
-                    mode: "select",
-                    title: "Selector de Columnas"
-                },
-                onToolbarPreparing: function (e) {
-                    var dataGrid = e.component;
-
-                    e.toolbarOptions.items.unshift({
-
-                        location: "after",
-                        widget: "dxButton",
-                        options: {
-                            icon: "refresh", elementAttr: { title: "Actualizar" },
-                            onClick: function () {
-                                $rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_PuntoDeVenta_Tercero);
-                            }
-                        }
-                    },
-					{
-					    location: "after",
-					    widget: "dxButton",
-					    visible: Agregar,
-					    options: {
-					        icon: "add", elementAttr: { title: "Nuevo" },
-					        onClick: function () {
-					            $("#lblPuntoDeVenta_UltimoDocumento").text('');
-					            Set_PuntoDeVenta_Transaccion('');
-					            txt_hgi_PuntoDeVenta_Documento = "";
-					            $("#txtPuntoDeVenta_Documento").val('');
-					            PuntoDeVenta_LimpiarDocumento();
-					            DocumentosIrAGestion();
-
-					            // Enfocar por defecto lista Transacciones
-					            var indexTransaccion = $("#PuntoDeVenta_Transaccion").dxLookup("instance").option().tabIndex;
-					            indexTransaccion = indexTransaccion - 1;
-					            envia_foco_al_siguiente_campo(indexTransaccion);
-					        }
-					    }
-					})
-                },
-                onContentReady: function (e) {
-                    if (Agregar) {
-                        $("#BtnAgregarDocumento").dxButton({
-                            icon: "plus",
-                            onClick: function (e) {
-                                //console.log("Funcion para crear nuevo Documento");
-                            }
-                        });
-                    }
-                },
-                onFocusedRowChanged: function (e) {
-                    try {
-                        CodigoProductoGlobal = e.row.key;
-                    } catch (e) {
-                        $("#ListagridDocumentos").dxDataGrid("instance").refresh();
-                    }
-                }
-                , onCellPrepared: function (options) {
-                    var fieldData = options.value,
-						fieldHtml = "";
-                    try {
-
-                        if (options.column.dataField == "IntTotal" || options.column.dataField == "IntValor" || options.column.dataField == "IntSubtotal" || options.column.dataField == "IntDDescuento" || options.column.dataField == "IntVrImpuesto1" || options.column.dataField == "IntIva" || options.column.dataField == "IntNeto" || options.column.dataField == "IntRetFte") {
-                            if (fieldData != undefined) {
-                                var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
-                                options.cellElement.html(resultado);
-                            }
-                        }
-                    } catch (err) {
-                    }
-
-                }
-				, columns: [
-				{
-				    caption: "Gestión",
-				    width: "auto",
-				    cellTemplate: function (container, options) {
-
-				        ///***********************************************************************
-
-
-				        ///***********************************************************************
-
-
-				        //var linkPDF = (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaPDF + '" target="_blank"; class="icon-file-pdf" title="ver PDF"></a>' : ""
-				        var linkPDF = '<a style="margin-left:10px; display: inline-block; cursor:pointer;" title="Imprimir" class="icon-file-pdf" title="ver PDF"></a>';
-
-				        //var linkXML = (options.data.facturae.StrRutaXML != null && options.data.facturae.StrRutaXML != "") ? '<a style="margin-top:-15px; margin-left:10px; display: inline-block;"   href="' + options.data.facturae.StrRutaXML + '" target="_blank"; class="icon-file-xml" title="ver XML"></a>' : ""
-				        var linkXML = (options.data.facturae.StrRutaXML != null && options.data.facturae.StrRutaXML != "") ? '<a style="margin-left:10px; display: inline-block; cursor:pointer;"    class="icon-file-xml" title="ver XML"></a>' : ""
-
-				        try {
-				            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-				        } catch (e) { }
-
-
-				        try {
-				            Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
-				        } catch (e) { }
-
-
-				        $("<div>")
-							.append(
-								$("<a style=' display: inline-block;  margin-right:10px; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-								    elementAttr: { title: "Editar" },
-								    onClick: function () {
-								        sessionStorage.setItem("DocEdit", options.data.IdSeguridad);
-								        $rootScope.EditarDocumento();
-								    }
-								}).removeClass("dx-button dx-button-normal dx-widget")
-						)
-						.append(
-								$("<a style=' display: inline-block; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-								    elementAttr: { title: "Eliminar" },
-								    onClick: function () {
-								        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarDocumento, options.data.IdSeguridad);
-								    }
-								}).removeClass("dx-button dx-button-normal dx-widget")
-						).append(
-								$(linkPDF).dxButton({
-								    elementAttr: { title: "Vista Previa" },
-								    onClick: function () {
-
-								        if (options.data.tipo_documento > 0) {
-								            if (options.data.facturae.StrRutaPDF != null && options.data.facturae.StrRutaPDF) {
-								                //window.open(options.data.facturae.StrRutaPDF);
-
-								                $.ajax({
-								                    url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo', type: 'POST',
-								                    data: {
-								                        id_transaccion: options.data.StrTransaccion,
-								                        doc_idSeguridad: options.data.facturae.IdSeguridad,
-								                        url_archivo: options.data.facturae.StrRutaPDF,
-								                        tipo: 0
-								                    },
-								                    headers:
-													{
-													    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-													},
-								                    success: function (datos) {
-								                        //Abrimos url del archivo
-								                        window.open(datos);
-								                    }
-								                });
-
-								            } else {
-
-								                if (options.data.IdSeguridad == null) {
-								                    LoadSwalBasic('error', 'Proceso', "Documento sin Id de Seguridad", 'btn btn-danger', 'Aceptar');
-								                } else {
-								                    SrvDocumentosElectronicos.ObtenerDocumento(options.data.IdSeguridad, options.data.StrTransaccion).then(function (data) {
-								                        if (data.Ruta_Plataforma != "No se encontró una configuración para el ambiente y la versión solicitados.") {
-								                            window.open(data.Ruta_Plataforma + "/Views/ReportDesigner/ReportViewer.aspx?Documento=" + data.Documento + "&Configuracion=" + data.Configuracion);
-								                        } else {
-								                            LoadSwalBasic('error', 'Proceso', "Debe configurar un ambiente en la transacción", 'btn btn-danger', 'Aceptar');
-								                        }
-								                    });
-								                }
-								            }
-								        }
-								        else {
-
-								            $.ajax({
-								                url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
-								                headers:
-												{
-												    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-												},
-								                success: function (datos) {
-								                    OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
-								                        auth: JSON.stringify(datos),
-								                        id_seguridad: options.data.IdSeguridad,
-								                        tipo_documento: options.data.tipo_transaccion,
-								                        codigo_transaccion: options.data.StrTransaccion,
-								                        numero_documento: options.data.documento
-								                    });
-								                }
-								            });
-								        }
-
-								    }
-								}).removeClass("dx-button dx-button-normal dx-widget")
-						).append(
-								$(linkXML).dxButton({
-								    onClick: function () {
-								        $.ajax({
-								            url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo', type: 'POST',
-								            data: {
-								                id_transaccion: options.data.StrTransaccion,
-								                doc_idSeguridad: options.data.facturae.IdSeguridad,
-								                url_archivo: options.data.facturae.StrRutaXML,
-								                tipo: 1
-								            },
-								            headers:
-											{
-											    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-											},
-								            success: function (datos) {
-								                //Abrimos url del archivo
-								                window.open(datos);
-								            }
-								        });
-								    }
-								}).removeClass("dx-button dx-button-normal dx-widget")
-						)
-							.append($(""))
-							.appendTo(container);
-				    }
-				},
-
-				{
-				    dataField: "IdSeguridad",
-				    visible: false
-				}, {
-				    caption: "Transacción",
-				    dataField: "IntTransaccion",
-				    dataType: "string",
-				}, {
-				    caption: "Documento",
-				    dataField: "IntDocumento",
-				    dataType: "string",
-				}, {
-				    caption: "Doc. Ref",
-				    dataField: "IntDocRef",
-				    dataType: "string",
-				    visible: false
-				}
-				, {
-				    caption: "Fecha",
-				    dataField: "DatFecha",
-				    dataType: "date",
-				    format: "yyyy-MM-dd",
-				}, {
-				    caption: "Vencimiento",
-				    dataField: "DatVencimiento",
-				    dataType: "date",
-				    format: "yyyy-MM-dd",
-				    visible: false
-				}, {
-				    caption: "Identificación",
-				    dataField: "StrTercero",
-				}, {
-				    caption: "Nombre",
-				    dataField: "Nombre_Tercero",
-				    dataType: "string"
-				},
-				{
-				    caption: "Total",
-				    dataField: "IntTotal",
-
-				}, {
-				    caption: "Valor",
-				    dataField: "IntValor",
-
-				    visible: false
-				},
-				{
-				    caption: "Sub total",
-				    dataField: "IntSubtotal",
-
-				    visible: false
-				},
-				{
-				    caption: "Descuento",
-				    dataField: "IntDDescuento",
-
-				    visible: false
-				},
-				{
-				    caption: "Imp. Consumo",
-				    dataField: "IntVrImpuesto1",
-
-				    visible: false
-				},
-                {
-                    caption: "Impuesto2",
-                    dataField: "IntVrImpuesto2",
-                    visible: false
-                },
-				{
-				    caption: "Iva",
-				    dataField: "IntIva",
-
-				    visible: false
-				},
-				{
-				    caption: "Neto",
-				    dataField: "IntNeto",
-
-				    visible: false
-				},
-				{
-				    caption: "RetFte",
-				    dataField: "IntRetFte",
-
-				    visible: false
-				}
-
-
-				]
-
-                //Totales
-				, summary: {
-				    totalItems: [
-					{
-					    column: "IntTotal",
-					    summaryType: "sum",
-					    displayFormat: "{0}",
-					    customizeText: function (data) {
-					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-					    }
-					},
-					{
-					    column: "IntValor",
-					    summaryType: "sum",
-					    displayFormat: "{0}",
-					    customizeText: function (data) {
-					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-					    }
-					},
-					{
-					    column: "IntSubtotal",
-					    summaryType: "sum",
-					    displayFormat: "{0}",
-					    customizeText: function (data) {
-					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-					    }
-					}, {
-					    column: "IntDDescuento",
-					    summaryType: "sum",
-					    displayFormat: "{0}",
-					    customizeText: function (data) {
-					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-					    }
-					},
-					{
-					    column: "IntVrImpuesto1",
-					    summaryType: "sum",
-					    displayFormat: "{0}",
-					    customizeText: function (data) {
-					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-					    }
-					},
-                    {
-                        column: "IntVrImpuesto2",
-                        summaryType: "sum",
-                        displayFormat: "{0}",
-                        customizeText: function (data) {
-                            return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-                        }
-                    },
-					{
-					    column: "IntIva",
-					    summaryType: "sum",
-					    displayFormat: "{0}",
-					    customizeText: function (data) {
-					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-					    }
-					},
-					{
-					    column: "IntNeto",
-					    summaryType: "sum",
-					    displayFormat: "{0}",
-					    customizeText: function (data) {
-					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-					    }
-					},
-					{
-					    column: "IntRetFte",
-					    summaryType: "sum",
-					    displayFormat: "{0}",
-					    customizeText: function (data) {
-					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-					    }
-					}
-				    ]
-				}
-
-            });
-
-            //Se valida nuevamente porque el proceso se ejcuta mas rapido que la carga del tercero, por lo que se hace una segunda validación al terminar de cargar los datos del filtro
-            if (sessionStorage.getItem("Filtro_Documentos") != undefined) {
-                //Consulta la información guarda en cache
-                var datos = JSON.parse(sessionStorage.getItem("Filtro_Documentos"));
-                if (datos.tercero != "") {
-                    try {
-                        Set_Filtro_PuntoDeVenta_Tercero(datos.tercero);
-                    } catch (e) {
-
-                    }
-                }
-            }
-
-
-        });
-    }
-
-    if (sessionStorage.getItem("Filtro_Documentos") != undefined) {
-        //Consulta la información guarda en cache
-        var datos = JSON.parse(sessionStorage.getItem("Filtro_Documentos"));
-        $rootScope.ObtenerDocumentos(datos.transacciones, datos.fecha_inicio, datos.fecha_fin, datos.documento, datos.tercero);
-
-        setTimeout(function () {
-
-            txtDocumento_Lista_Transacciones = datos.transacciones;
-            $("#filtros_PuntoDeVenta_Transaccion").dxDropDownBox({ value: datos.transacciones });
-            $("#Documento_Consulta_FechaInicial").dxDateBox({ value: new Date(datos.fecha_inicio).toDateString() });
-            $("#Documento_Consulta_FechaFinal").dxDateBox({ value: new Date(datos.fecha_fin).toDateString() });
-            $("#filtros_Documento_NumeroDocumento").dxNumberBox({ value: datos.documento });
-            if (datos.tercero != "") {
-                try {
-                    Set_Filtro_PuntoDeVenta_Tercero(datos.tercero);
-                } catch (e) {
-
-                }
-            }
-        }, 1000);
-    } else {
-        //Consultar con la fecha actual por defecto
-        $rootScope.ObtenerDocumentos("", new Date().toDateString(), new Date().toDateString(), "", "");
-    }
-
-
-
-    //Eliminar Documento
-    function EliminarDocumento(IdSeguridad) {
-        SrvDocumentos.Eliminar(IdSeguridad).then(function (data) {
-            $("#lblPuntoDeVenta_existencia").text("");
-            try {
-                if (data != "" && data != undefined) {
-                    LoadSwalBasic('error', 'Proceso', data, 'btn btn-danger', 'Aceptar');
-                }
-            } catch (e) {
-                //Se coloca esta validación ya que no siempre llega esta propiedad
-            }
-            $rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_PuntoDeVenta_Tercero);
-        });
-    }
-
-    //Ajuste Inventario Documento
-    function AjusteDocumento(IdSeguridad) {
-
-        SrvDocumentos.AjusteDocumento(IdSeguridad).then(function (data) {
-
-            DevExpress.ui.notify("Documento guardado con exito", 'success', 3000);
-            $("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
-            txt_hgi_PuntoDeVenta_Documento = data.IntDocumento;
-            txt_hgi_Documento_idSeguridad = data.IdSeguridad;
-            ConsultarDetalleProductos(data);
-        });
-
-    }
-
-
-});
-*/
-
 var ValidarGestionDocumentoDetalle = "ValidarGestionDocumentoDetalle";
 var formImprimirDocsLote = "formImprimirDocsLote";
 
@@ -889,8 +198,14 @@ let Datos_PuntoDeVenta_StrIdCaja,
     Datos_PuntoDeVenta_StrIdUsuario,
     puntoDeVenta_listaCajas;
 
+var lectura = true;
+
 // Controlador de gestión de Punto de venta
-app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvUsuariosPerfil, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros, SrvCajas) {
+app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvUsuariosPerfil, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros, SrvCajas, SrvParametrosGenerales) {
+
+    SrvParametrosGenerales.Obtener().then(function (resp) {
+        detalle_pagoPos_en_blanco.pago.IntForPago = resp.Datos.TblFormasDePAgoDef;
+    });
 
     var url_pdf = '';
     var url_xml = '';
@@ -933,175 +248,175 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
      */
     SrvUsuariosPerfil.ObtenerPerfilAdmin(Datos_PuntoDeVenta_StrIdUsuario).then(function (resp) {
         PerfilAdmin = resp;
-        
+
         // Validar si el usuario es administrador
         if (PerfilAdmin) {
             // Consulta todas las cajas disponibles (Activas y abiertas)
             //puntoDeVenta_listaCajas = CargarListaLookup("/api/Cajas/ConsultarNew?valida_permiso=false", "modalPuntoDeVenta_Caja", "Lista de cajas", "StrIdCaja", "StrDescripcion", PuntoDeVenta_TabIndex);
             $('#modalPuntoDeVenta_Caja').dxLookup({
-			    dataSource: DevExpress.data.AspNet.createStore({
-				    key: 'StrIdCaja',
-				    loadUrl: sessionStorage.getItem("RutaServicios") + "/api/Cajas/ConsultarNew?valida_permiso=false&activas=false&estados=false",
-				    loadParams: { select: "[ 'StrIdCaja', 'StrDescripcion', 'IntActiva', 'IntEstado']" },
-				    onBeforeSend: function (method, ajaxOptions) {
-				        ajaxOptions.data.sort = '[{"selector":' + "'StrDescripcion'" + ', "desc":false}]'
-					    ajaxOptions.headers = {
-						    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-					    };
-				    }
-			    }),
-			    onOpened: function (e) {
-				    var abriendo = true;
+                dataSource: DevExpress.data.AspNet.createStore({
+                    key: 'StrIdCaja',
+                    loadUrl: sessionStorage.getItem("RutaServicios") + "/api/Cajas/ConsultarNew?valida_permiso=false&activas=false&estados=false",
+                    loadParams: { select: "[ 'StrIdCaja', 'StrDescripcion', 'IntActiva', 'IntEstado']" },
+                    onBeforeSend: function (method, ajaxOptions) {
+                        ajaxOptions.data.sort = '[{"selector":' + "'StrDescripcion'" + ', "desc":false}]'
+                        ajaxOptions.headers = {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        };
+                    }
+                }),
+                onOpened: function (e) {
+                    var abriendo = true;
 
-				    if (e.component._customClass == undefined) {
-					    $("#" + e.component._popupContentId + " > div.dx-lookup-search-wrapper > div > div > div.dx-texteditor-input-container > input").keyup(function (event) {
-						    if (event.char == undefined) {
-							    event.char = false;
-						    } else {
-							    event.char = abriendo;
-						    }
+                    if (e.component._customClass == undefined) {
+                        $("#" + e.component._popupContentId + " > div.dx-lookup-search-wrapper > div > div > div.dx-texteditor-input-container > input").keyup(function (event) {
+                            if (event.char == undefined) {
+                                event.char = false;
+                            } else {
+                                event.char = abriendo;
+                            }
 
-						    if (e.component._customClass != undefined) {
+                            if (e.component._customClass != undefined) {
 
-							    if (!event.char) {
+                                if (!event.char) {
 
-								    if (event.key == "Enter") {
-								        $('#modalPuntoDeVenta_Caja').dxLookup("instance").close();
-									    event.char = false;
-								    }
-							    }
-						    } else {
-							    e.component._customClass = "";
-						    }
-					    });
-				    } else {
-					    e.component._customClass = undefined;
-				    }
-			    },
-			    // Add propiedad ID/class solo si la validación dell focus en Config no funcionó
-			    closeOnOutsideClick: true,
-			    searchMode: "contains",
-			    searchExpr: ['StrIdCaja', 'StrDescripcion'],
-			    //value: (cellInfo.value == undefined) ? valor : cellInfo.value,
-			    valueExpr: 'StrIdCaja',
-			    displayExpr: 'StrDescripcion',
-			    showPopupTitle: false,
-			    placeholder: "Seleccionar caja",
-			    useNativeScrolling: true,
-			    cancelButtonText: "Cancelar",
-			    showClearButton: true,
-			    onClosed: function (e) {
-			        // Obtener valor seleccionado en la lista
-			        let itemSeleccionado = e.component._options._optionManager._options.value;
-                    
-			        // Validar seleccionaron un item de la lista
-			        if (itemSeleccionado) {
+                                    if (event.key == "Enter") {
+                                        $('#modalPuntoDeVenta_Caja').dxLookup("instance").close();
+                                        event.char = false;
+                                    }
+                                }
+                            } else {
+                                e.component._customClass = "";
+                            }
+                        });
+                    } else {
+                        e.component._customClass = undefined;
+                    }
+                },
+                // Add propiedad ID/class solo si la validación dell focus en Config no funcionó
+                closeOnOutsideClick: true,
+                searchMode: "contains",
+                searchExpr: ['StrIdCaja', 'StrDescripcion'],
+                //value: (cellInfo.value == undefined) ? valor : cellInfo.value,
+                valueExpr: 'StrIdCaja',
+                displayExpr: 'StrDescripcion',
+                showPopupTitle: false,
+                placeholder: "Seleccionar caja",
+                useNativeScrolling: true,
+                cancelButtonText: "Cancelar",
+                showClearButton: true,
+                onClosed: function (e) {
+                    // Obtener valor seleccionado en la lista
+                    let itemSeleccionado = e.component._options._optionManager._options.value;
+
+                    // Validar seleccionaron un item de la lista
+                    if (itemSeleccionado) {
                         // Enfocar el siguiente campo
-			            envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
+                        envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
 
-			            return;
-			        }
+                        return;
+                    }
 
-			        // Enfocar el campo actual
-			        envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex -1);
-			    },
-			    fieldTemplate: function (datos) {
-				    try {
-					    return datos['StrDescripcion'];
-				    } catch (e) { }
-			    },
-			    dropDownOptions: {
-			        title: 'Lista de cajas',
-			    },
-			    itemTemplate: function (datos) {
-				    try {
-					    return datos['StrIdCaja'] + ' - ' + datos['StrDescripcion'];
-				    } catch (e) { }
-			    },
-		    });
+                    // Enfocar el campo actual
+                    envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex - 1);
+                },
+                fieldTemplate: function (datos) {
+                    try {
+                        return datos['StrDescripcion'];
+                    } catch (e) { }
+                },
+                dropDownOptions: {
+                    title: 'Lista de cajas',
+                },
+                itemTemplate: function (datos) {
+                    try {
+                        return datos['StrIdCaja'] + ' - ' + datos['StrDescripcion'];
+                    } catch (e) { }
+                },
+            });
         } else {
             // Consultar cajas asignadas al usuario
             // puntoDeVenta_listaCajas = CargarListaLookup("/api/Cajas/ConsultarAsignado?valida_permiso=false", "modalPuntoDeVenta_Caja", "Lista de cajas", "StrIdCaja", "StrDescripcion", PuntoDeVenta_TabIndex);
             $('#modalPuntoDeVenta_Caja').dxLookup({
-			    dataSource: DevExpress.data.AspNet.createStore({
-				    key: 'StrIdCaja',
-				    loadUrl: sessionStorage.getItem("RutaServicios") + "/api/Cajas/ConsultarAsignado?valida_permiso=false&activas=false&estados=false",
-				    loadParams: { select: "[ 'StrIdCaja', 'StrDescripcion', 'IntActiva', 'IntEstado']" },
-				    onBeforeSend: function (method, ajaxOptions) {
-				        ajaxOptions.data.sort = '[{"selector":' + "'StrDescripcion'" + ', "desc":false}]'
-					    ajaxOptions.headers = {
-						    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-					    };
-				    }
-			    }),
-			    onOpened: function (e) {
-				    var abriendo = true;
+                dataSource: DevExpress.data.AspNet.createStore({
+                    key: 'StrIdCaja',
+                    loadUrl: sessionStorage.getItem("RutaServicios") + "/api/Cajas/ConsultarAsignado?valida_permiso=false&activas=false&estados=false",
+                    loadParams: { select: "[ 'StrIdCaja', 'StrDescripcion', 'IntActiva', 'IntEstado']" },
+                    onBeforeSend: function (method, ajaxOptions) {
+                        ajaxOptions.data.sort = '[{"selector":' + "'StrDescripcion'" + ', "desc":false}]'
+                        ajaxOptions.headers = {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        };
+                    }
+                }),
+                onOpened: function (e) {
+                    var abriendo = true;
 
-				    if (e.component._customClass == undefined) {
-					    $("#" + e.component._popupContentId + " > div.dx-lookup-search-wrapper > div > div > div.dx-texteditor-input-container > input").keyup(function (event) {
-						    if (event.char == undefined) {
-							    event.char = false;
-						    } else {
-							    event.char = abriendo;
-						    }
+                    if (e.component._customClass == undefined) {
+                        $("#" + e.component._popupContentId + " > div.dx-lookup-search-wrapper > div > div > div.dx-texteditor-input-container > input").keyup(function (event) {
+                            if (event.char == undefined) {
+                                event.char = false;
+                            } else {
+                                event.char = abriendo;
+                            }
 
-						    if (e.component._customClass != undefined) {
+                            if (e.component._customClass != undefined) {
 
-							    if (!event.char) {
+                                if (!event.char) {
 
-								    if (event.key == "Enter") {
-								        $('#modalPuntoDeVenta_Caja').dxLookup("instance").close();
-									    event.char = false;
-								    }
-							    }
-						    } else {
-							    e.component._customClass = "";
-						    }
-					    });
-				    } else {
-					    e.component._customClass = undefined;
-				    }
-			    },
-			    // Add propiedad ID/class solo si la validación dell focus en Config no funcionó
-			    closeOnOutsideClick: true,
-			    searchMode: "contains",
-			    searchExpr: ['StrIdCaja', 'StrDescripcion'],
-			    //value: (cellInfo.value == undefined) ? valor : cellInfo.value,
-			    valueExpr: 'StrIdCaja',
-			    displayExpr: 'StrDescripcion',
-			    showPopupTitle: false,
-			    placeholder: "Seleccionar caja",
-			    useNativeScrolling: true,
-			    cancelButtonText: "Cancelar",
-			    showClearButton: true,
-			    onClosed: function (e) {
-			        // Obtener valor seleccionado en la lista
-			        let itemSeleccionado = e.component._options._optionManager._options.value;
-                    
-			        // Validar seleccionaron un item de la lista
-			        if (itemSeleccionado) {
+                                    if (event.key == "Enter") {
+                                        $('#modalPuntoDeVenta_Caja').dxLookup("instance").close();
+                                        event.char = false;
+                                    }
+                                }
+                            } else {
+                                e.component._customClass = "";
+                            }
+                        });
+                    } else {
+                        e.component._customClass = undefined;
+                    }
+                },
+                // Add propiedad ID/class solo si la validación dell focus en Config no funcionó
+                closeOnOutsideClick: true,
+                searchMode: "contains",
+                searchExpr: ['StrIdCaja', 'StrDescripcion'],
+                //value: (cellInfo.value == undefined) ? valor : cellInfo.value,
+                valueExpr: 'StrIdCaja',
+                displayExpr: 'StrDescripcion',
+                showPopupTitle: false,
+                placeholder: "Seleccionar caja",
+                useNativeScrolling: true,
+                cancelButtonText: "Cancelar",
+                showClearButton: true,
+                onClosed: function (e) {
+                    // Obtener valor seleccionado en la lista
+                    let itemSeleccionado = e.component._options._optionManager._options.value;
+
+                    // Validar seleccionaron un item de la lista
+                    if (itemSeleccionado) {
                         // Enfocar el siguiente campo
-			            envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
+                        envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
 
-			            return;
-			        }
+                        return;
+                    }
 
-			        // Enfocar el campo actual
-			        envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex -1);
-			    },
-			    fieldTemplate: function (datos) {
-				    try {
-					    return datos['StrDescripcion'];
-				    } catch (e) { }
-			    },
-			    dropDownOptions: {
-			        title: 'Lista de cajas',
-			    },
-			    itemTemplate: function (datos) {
-				    try {
-					    return datos['StrIdCaja'] + ' - ' + datos['StrDescripcion'];
-				    } catch (e) { }
-			    },
+                    // Enfocar el campo actual
+                    envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex - 1);
+                },
+                fieldTemplate: function (datos) {
+                    try {
+                        return datos['StrDescripcion'];
+                    } catch (e) { }
+                },
+                dropDownOptions: {
+                    title: 'Lista de cajas',
+                },
+                itemTemplate: function (datos) {
+                    try {
+                        return datos['StrIdCaja'] + ' - ' + datos['StrDescripcion'];
+                    } catch (e) { }
+                },
             });
 
             // Deshabilitar campo Usuario
@@ -1271,11 +586,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 // Limpiar formulario de gestión
                 $('#txtPuntoDeVenta_Documento').val("");
                 $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
-                txt_hgi_PuntoDeVenta_Documento = "";                
+                txt_hgi_PuntoDeVenta_Documento = "";
 
                 // Cargar configuración de la transacción
                 //$scope.TeclaEnterDocumentoTransaccionesCtrl(txt_hgi_PuntoDeVenta_Transaccion);
-                $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);              
+                $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
 
                 // Enfocar siguiente campo
                 //envia_foco_al_siguiente_campo(indexTransaccion);
@@ -1331,7 +646,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         },
         onKeyDown: function (data) {
             // Obtener evento
-            let teclaPresionada = data.event.key;            
+            let teclaPresionada = data.event.key;
 
             // Validar si presionaron la tecla Enter
             if (teclaPresionada == "Enter") {
@@ -1459,7 +774,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     //        ////Activamos el tab de General
     //        //PuntoDeVenta_ActivarTabGeneral();            
-            
+
     //        // Consultar documento
     //        PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
     //    }
@@ -1587,7 +902,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 });
 
                 // Enfocar Tercero
-                envia_foco_al_siguiente_campo(indexCampo -1);
+                envia_foco_al_siguiente_campo(indexCampo - 1);
             } else {
                 $scope.TeclaEnterDocumentoTercerosCtrl(txt_hgi_PuntoDeVenta_Tercero);
 
@@ -2252,7 +1567,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         onValueChanged: function (e) {
             // Obtener valor campo
             txt_hgi_PuntoDeVenta_FormasPagoDIAN = e.value;
-            
+
             // Obtener index campo
             var indexCampo = $("#PuntoDeVenta_FormasPagoDIAN").dxLookup("instance").option().tabIndex;
 
@@ -2615,7 +1930,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			                onValueChanged: function (data) {
 			                    indice = options.row.rowIndex + 1;
 			                    detalle = options.data;
-                                detalle.StrProducto = data.value;
+			                    detalle.StrProducto = data.value;
 			                    ValidarCodigo(indice);
 			                    if ($('#txtDocumento_Detalle_Descripcion_' + indice).text() != "") {
 			                        //ActualizarDocumentoDetalle(detalle);
@@ -3562,31 +2877,31 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			    },
             ],
             //Totales
-			summary: {
-				totalItems: [
+            summary: {
+                totalItems: [
 				    {
 				        column: "IntCantidad",
-					    summaryType: "sum",
-					    displayFormat: "{0}",
-					    customizeText: function (data) {
-					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-					    }
+				        summaryType: "sum",
+				        displayFormat: "{0}",
+				        customizeText: function (data) {
+				            return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+				        }
 				    },
 				    {
 				        column: "IntValorTotal",
-					    summaryType: "sum",
-					    displayFormat: "{0}",
-					    customizeText: function (data) {
-					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-					    }
+				        summaryType: "sum",
+				        displayFormat: "{0}",
+				        customizeText: function (data) {
+				            return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+				        }
 				    },
                     {
-				        column: "IntValorIva",
-					    summaryType: "sum",
-					    displayFormat: "{0}",
-					    customizeText: function (data) {
-					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-					    }
+                        column: "IntValorIva",
+                        summaryType: "sum",
+                        displayFormat: "{0}",
+                        customizeText: function (data) {
+                            return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+                        }
                     },
                     {
                         column: "IntVrImpuesto1",
@@ -3597,17 +2912,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         }
                     },
 				    {
-					    name: "diferencia",
-					    column: "IntTotal",
-					    summaryType: "sum",
-					    displayFormat: "$ {0}",
-					    cssClass: "DifenciaPagoDocumentos",
-					    customizeText: function (data) {
-					        return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
-					    }
+				        name: "diferencia",
+				        column: "IntTotal",
+				        summaryType: "sum",
+				        displayFormat: "$ {0}",
+				        cssClass: "DifenciaPagoDocumentos",
+				        customizeText: function (data) {
+				            return FormatoHgi.monto(data.value, ptro_gen_valor_decimales);
+				        }
 				    },
-				]
-			}
+                ]
+            }
             //summary: {
             //    totalItems: [
             //        { name: "customSummary1", summaryType: "custom" },
@@ -3628,7 +2943,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //    //                break;
             //    //        }
             //    //    }
- 
+
             //    //    // Calculating "customSummary2"
             //    //    if(options.name == "customSummary2") {
             //    //        // ...
@@ -4231,9 +3546,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //        //                        tipo: 0
     //        //                    },
     //        //                    headers:
-	//		//					{
-	//		//					    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-	//		//					},
+    //		//					{
+    //		//					    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+    //		//					},
     //        //                    success: function (datos) {
     //        //                        //Abrimos url del archivo
     //        //                        window.open(datos);
@@ -4258,9 +3573,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //        //            $.ajax({
     //        //                url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
     //        //                headers:
-	//		//				{
-	//		//				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-	//		//				},
+    //		//				{
+    //		//				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+    //		//				},
     //        //                success: function (datos) {
 
     //        //                    OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/ReportViewer.aspx", {
@@ -4583,7 +3898,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento);
 
             SrvDocumentos.ObtenerPorDocumentoPagoPos(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (data) {
+
                 // Cargar pagos al grid
+                //DocumentosPagosPos_Storage = data.pago;
+
                 ConsultarDocumentosPagoPos(data);
 
                 //// Enfocar...
@@ -4647,7 +3965,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
 
         SrvDocumentos.ObtenerPorDocumento(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (data) {
-          
+
             //Se debe Validar si se va a colocar dentro del tecla enter del tercero
             txt_hgi_PuntoDeVenta_Tercero = data.StrTercero;
             txt_hgi_PuntoDeVenta_Vendedor = data.StrDVendedor;
@@ -4729,30 +4047,30 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //});
 
         //$("#txtDocumento_RetIca").dxNumberBox(
-		//{
-		//    readOnly: true,
-		//    value: data.IntRetIca,
-		//    format: {
-		//        type: "fixedPoint",
-		//        precision: ptro_gen_valor_decimales
-		//    },
-		//    inputAttr: {
-		//        style: "width: 100%; text-align:right;",
-		//    },
-		//});
+        //{
+        //    readOnly: true,
+        //    value: data.IntRetIca,
+        //    format: {
+        //        type: "fixedPoint",
+        //        precision: ptro_gen_valor_decimales
+        //    },
+        //    inputAttr: {
+        //        style: "width: 100%; text-align:right;",
+        //    },
+        //});
 
         //$("#txtDocumento_Neto").dxNumberBox(
-		//{
-		//    readOnly: true,
-		//    value: data.IntNeto,
-		//    format: {
-		//        type: "fixedPoint",
-		//        precision: ptro_gen_valor_decimales
-		//    },
-		//    inputAttr: {
-		//        style: "width: 100%; text-align:right;",
-		//    },
-		//});
+        //{
+        //    readOnly: true,
+        //    value: data.IntNeto,
+        //    format: {
+        //        type: "fixedPoint",
+        //        precision: ptro_gen_valor_decimales
+        //    },
+        //    inputAttr: {
+        //        style: "width: 100%; text-align:right;",
+        //    },
+        //});
 
         $("#PuntoDeVenta_Valor").dxNumberBox(
 		{
@@ -4832,8 +4150,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     //LLenar Encabezado = Cargar documento
     function LlenarEncabezado_Documento(data) {
-
-        console.log(data)
         // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
         //// Anexos
         //// Validar si transacción maneja Anexos
@@ -5036,69 +4352,69 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $("#PuntoDeVenta_Totales_Manuales").dxRadioGroup({ value: datos_totales_manuales[SeleccionarItem(datos_totales_manuales, data.IntTotalesManual)].Codigo });
 
         //$("#txtDocumento_RteFte").dxNumberBox(
-		//{
-		//    readOnly: true,
-		//    value: data.IntRetFte,
-		//    format: {
-		//        type: "fixedPoint",
-		//        precision: ptro_gen_valor_decimales
-		//    },
-		//    inputAttr: {
-		//        style: "width: 100%; text-align:right;",
-		//    },
-		//});
+        //{
+        //    readOnly: true,
+        //    value: data.IntRetFte,
+        //    format: {
+        //        type: "fixedPoint",
+        //        precision: ptro_gen_valor_decimales
+        //    },
+        //    inputAttr: {
+        //        style: "width: 100%; text-align:right;",
+        //    },
+        //});
 
         //$("#txtDocumento_RetIva").dxNumberBox(
-		//{
-		//    readOnly: true,
-		//    value: data.IntRetIva,
-		//    format: {
-		//        type: "fixedPoint",
-		//        precision: ptro_gen_valor_decimales
-		//    },
-		//    inputAttr: {
-		//        style: "width: 100%; text-align:right;",
-		//    },
-		//});
+        //{
+        //    readOnly: true,
+        //    value: data.IntRetIva,
+        //    format: {
+        //        type: "fixedPoint",
+        //        precision: ptro_gen_valor_decimales
+        //    },
+        //    inputAttr: {
+        //        style: "width: 100%; text-align:right;",
+        //    },
+        //});
 
         //$("#txtDocumento_AutReteF").dxNumberBox(
-		//{
-		//    readOnly: true,
-		//    value: data.IntRetCree,
-		//    format: {
-		//        type: "fixedPoint",
-		//        precision: ptro_gen_valor_decimales
-		//    },
-		//    inputAttr: {
-		//        style: "width: 100%; text-align:right;",
-		//    },
-		//});
+        //{
+        //    readOnly: true,
+        //    value: data.IntRetCree,
+        //    format: {
+        //        type: "fixedPoint",
+        //        precision: ptro_gen_valor_decimales
+        //    },
+        //    inputAttr: {
+        //        style: "width: 100%; text-align:right;",
+        //    },
+        //});
 
         //$("#txtDocumento_RetIca").dxNumberBox(
-		//{
-		//    readOnly: true,
-		//    value: data.IntRetIca,
-		//    format: {
-		//        type: "fixedPoint",
-		//        precision: ptro_gen_valor_decimales
-		//    },
-		//    inputAttr: {
-		//        style: "width: 100%; text-align:right;",
-		//    },
-		//});
+        //{
+        //    readOnly: true,
+        //    value: data.IntRetIca,
+        //    format: {
+        //        type: "fixedPoint",
+        //        precision: ptro_gen_valor_decimales
+        //    },
+        //    inputAttr: {
+        //        style: "width: 100%; text-align:right;",
+        //    },
+        //});
 
         //$("#txtDocumento_Neto").dxNumberBox(
-		//{
-		//    readOnly: true,
-		//    value: data.IntNeto,
-		//    format: {
-		//        type: "fixedPoint",
-		//        precision: ptro_gen_valor_decimales
-		//    },
-		//    inputAttr: {
-		//        style: "width: 100%; text-align:right;",
-		//    },
-		//});
+        //{
+        //    readOnly: true,
+        //    value: data.IntNeto,
+        //    format: {
+        //        type: "fixedPoint",
+        //        precision: ptro_gen_valor_decimales
+        //    },
+        //    inputAttr: {
+        //        style: "width: 100%; text-align:right;",
+        //    },
+        //});
 
         $("#PuntoDeVenta_Valor").dxNumberBox(
 		{
@@ -5241,26 +4557,26 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //$("#txtDocumento_Fecha4").dxDateBox({ disabled: true });
 
             //setTimeout(function (e) {
-                //    $('#PuntoDeVenta_Tercero').dxLookup({ disabled: true });
-                //    $("#PuntoDeVenta_Vendedor").dxLookup({ disabled: true });
+            //    $('#PuntoDeVenta_Tercero').dxLookup({ disabled: true });
+            //    $("#PuntoDeVenta_Vendedor").dxLookup({ disabled: true });
 
-                //	Bloquear_PuntoDeVenta_Bodega();
-                //	Bloquear_PuntoDeVenta_Bodega_D();
-                //	$("#PuntoDeVenta_Cartera").dxCheckBox({ disabled: true, tabIndex: -1 });
-                //	Bloquear_Documento_Pedido();
-                //	Bloquear_Documento_transaccion_ref();
-                //  $("#txtDocumento_Referencia").dxNumberBox({ disabled: true });
-                //	Bloquear_Documento_CboDocumentoClase();
-                //  $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({ disabled: true });
+            //	Bloquear_PuntoDeVenta_Bodega();
+            //	Bloquear_PuntoDeVenta_Bodega_D();
+            //	$("#PuntoDeVenta_Cartera").dxCheckBox({ disabled: true, tabIndex: -1 });
+            //	Bloquear_Documento_Pedido();
+            //	Bloquear_Documento_transaccion_ref();
+            //  $("#txtDocumento_Referencia").dxNumberBox({ disabled: true });
+            //	Bloquear_Documento_CboDocumentoClase();
+            //  $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({ disabled: true });
 
-                //	Bloquear_Documento_NotasDIAN();
-                //$("#PuntoDeVenta_FormasPagoDIAN").dxLookup({ disabled: true });
-                //	Bloquear_Documento_Cpto_Doc_Adicional();
-                //	Bloquear_Documento_Sucursal();
-                //	Bloquear_Documento_Ccosto();
-                //	Bloquear_Documento_SubCcosto();
-                //	$("#txtDocumento_Referencia").dxNumberBox({ disabled: true });
-                //	$("#txtDocumento_Referencia1").dxTextBox({ disabled: true });
+            //	Bloquear_Documento_NotasDIAN();
+            //$("#PuntoDeVenta_FormasPagoDIAN").dxLookup({ disabled: true });
+            //	Bloquear_Documento_Cpto_Doc_Adicional();
+            //	Bloquear_Documento_Sucursal();
+            //	Bloquear_Documento_Ccosto();
+            //	Bloquear_Documento_SubCcosto();
+            //	$("#txtDocumento_Referencia").dxNumberBox({ disabled: true });
+            //	$("#txtDocumento_Referencia1").dxTextBox({ disabled: true });
             //}, 1000);
         } else {
             // Desbloquear campos pestaña General
@@ -6034,7 +5350,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         // Pestaña General
         Set_PuntoDeVenta_Tercero(configuracion_transaccion_documento.defecto_tercero);
         Set_PuntoDeVenta_Vendedor("0");
-        Set_PuntoDeVenta_Parametro1Doc("0");       
+        Set_PuntoDeVenta_Parametro1Doc("0");
         Set_PuntoDeVenta_Bodega(configuracion_transaccion_documento.defecto_bodega);
         Set_PuntoDeVenta_Bodega_D(configuracion_transaccion_documento.defecto_bodega_d);
         Set_Documento_CboDocumentoClase(configuracion_transaccion_documento.defecto_Clase);
@@ -6100,69 +5416,69 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $("#PuntoDeVenta_Observaciones").dxTextArea({ value: "" });
         $("#PuntoDeVenta_Totales_Manuales").dxRadioGroup({ value: datos_totales_manuales[SeleccionarItem(datos_totales_manuales, 0)].Codigo });
         //$("#txtDocumento_RteFte").dxNumberBox(
-		//{
-		//    readOnly: true,
-		//    value: 0,
-		//    format: {
-		//        type: "fixedPoint",
-		//        precision: ptro_gen_valor_decimales
-		//    },
-		//    inputAttr: {
-		//        style: "width: 100%; text-align:right;",
-		//    },
-		//});
+        //{
+        //    readOnly: true,
+        //    value: 0,
+        //    format: {
+        //        type: "fixedPoint",
+        //        precision: ptro_gen_valor_decimales
+        //    },
+        //    inputAttr: {
+        //        style: "width: 100%; text-align:right;",
+        //    },
+        //});
 
         //$("#txtDocumento_RetIva").dxNumberBox(
-		//{
-		//    readOnly: true,
-		//    value: 0,
-		//    format: {
-		//        type: "fixedPoint",
-		//        precision: ptro_gen_valor_decimales
-		//    },
-		//    inputAttr: {
-		//        style: "width: 100%; text-align:right;",
-		//    },
-		//});
+        //{
+        //    readOnly: true,
+        //    value: 0,
+        //    format: {
+        //        type: "fixedPoint",
+        //        precision: ptro_gen_valor_decimales
+        //    },
+        //    inputAttr: {
+        //        style: "width: 100%; text-align:right;",
+        //    },
+        //});
 
         //$("#txtDocumento_AutReteF").dxNumberBox(
-		//{
-		//    readOnly: true,
-		//    value: 0,
-		//    format: {
-		//        type: "fixedPoint",
-		//        precision: ptro_gen_valor_decimales
-		//    },
-		//    inputAttr: {
-		//        style: "width: 100%; text-align:right;",
-		//    },
-		//});
+        //{
+        //    readOnly: true,
+        //    value: 0,
+        //    format: {
+        //        type: "fixedPoint",
+        //        precision: ptro_gen_valor_decimales
+        //    },
+        //    inputAttr: {
+        //        style: "width: 100%; text-align:right;",
+        //    },
+        //});
 
         //$("#txtDocumento_RetIca").dxNumberBox(
-		//{
-		//    readOnly: true,
-		//    value: 0,
-		//    format: {
-		//        type: "fixedPoint",
-		//        precision: ptro_gen_valor_decimales
-		//    },
-		//    inputAttr: {
-		//        style: "width: 100%; text-align:right;",
-		//    },
-		//});
+        //{
+        //    readOnly: true,
+        //    value: 0,
+        //    format: {
+        //        type: "fixedPoint",
+        //        precision: ptro_gen_valor_decimales
+        //    },
+        //    inputAttr: {
+        //        style: "width: 100%; text-align:right;",
+        //    },
+        //});
 
         //$("#txtDocumento_Neto").dxNumberBox(
-		//{
-		//    readOnly: true,
-		//    value: 0,
-		//    format: {
-		//        type: "fixedPoint",
-		//        precision: ptro_gen_valor_decimales
-		//    },
-		//    inputAttr: {
-		//        style: "width: 100%; text-align:right;",
-		//    },
-		//});
+        //{
+        //    readOnly: true,
+        //    value: 0,
+        //    format: {
+        //        type: "fixedPoint",
+        //        precision: ptro_gen_valor_decimales
+        //    },
+        //    inputAttr: {
+        //        style: "width: 100%; text-align:right;",
+        //    },
+        //});
 
         $("#PuntoDeVenta_Valor").dxNumberBox(
 		{
@@ -6475,7 +5791,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
 
         // Vendedor
-        console.log(configuracion_transaccion_documento.encabezado_maneja_Vendedor)
         if (configuracion_transaccion_documento.encabezado_maneja_Vendedor && configuracion_transaccion_documento.encabezado_maneja_VendedorUsuario == false) {
             Desbloquear_PuntoDeVenta_Vendedor();
         } else {
@@ -6686,7 +6001,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         } else {
             Bloquear_PuntoDeVenta_FormasPagoDIAN();
             Set_PuntoDeVenta_FormasPagoDIAN(datos.defecto_forma_de_pago);
-        }        
+        }
 
         if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
             Desbloquear_Documento_Pedido()
@@ -7531,7 +6846,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //$("#txtPuntoDeVenta_Documento").val(datos.ultimo_consecutivo + 1); //datos.ultimo_consecutivo
             //txt_hgi_PuntoDeVenta_Documento = datos.ultimo_consecutivo + 1;
             //}					
-                       
+
             configuracion_transaccion_documento = datos;
 
             if (configuracion_transaccion_documento.det_asume_cantidad == 0) {
@@ -7567,7 +6882,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 PuntoDeVenta_Documento.focus();
             }, 1000);
         });
-    }    
+    }
 
     // Función para actualizar índice campos gestión documento
     function PuntoDeVenta_OrdenarIndexCampos() {
@@ -8182,7 +7497,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if ((codigo_transaccion != "" && codigo_transaccion != undefined) && configuracion_transaccion_documento.encabezado_maneja_pedido) {
             imagen_de_carga = false;
             SrvTransacciones.ConsultarDocumentoConsecutivo(codigo_transaccion).then(function (ultimo_consecutivo) {
-                $("#PuntoDeVenta_ModalCargarDocumento_Documento").dxNumberBox({  value: ultimo_consecutivo });
+                $("#PuntoDeVenta_ModalCargarDocumento_Documento").dxNumberBox({ value: ultimo_consecutivo });
             });
         }
     }
@@ -8356,37 +7671,188 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         },
     });
 
-    /**
-     * Grid Pagos del documento
-     */
+    //Grid Pagos del documento
+
+    var actualizarPagos = function () {
+        var grid = $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance");
+        var rows = grid.getVisibleRows();
+
+        var recibido = 0;
+        var total = $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox("instance").option().value;
+
+        rows.forEach(function (row) {
+            if (row.values[1] != null && row.values[3] != null && row.values[5] != null) {
+                recibido += (row.data.IntValor);
+                //Recibido
+                $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
+                {
+                    readOnly: true,
+                    //text: "Recibido",
+                    value: recibido,
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales
+                    },
+                    inputAttr: {
+                        style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
+                    },
+                });
+
+                // Cambio
+                $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
+                {
+                    readOnly: true,
+                    //text: "Cambio",
+                    value: (total - recibido) * -1,
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales
+                    },
+                    inputAttr: {
+                        style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
+                    },
+                });
+            }
+        });
+
+        rows.forEach(function (row) {
+            if ((row.modified || row.isNewRow) && (row.values[1] != null || row.values[1] != undefined) && (row.values[3] != null || row.values[3] != undefined) && (row.values[5] != null || row.values[5] != undefined)) {
+                grid.saveEditData(row.key);
+            }
+        });
+    };
+
+    var actualizarPagosEliminar = function () {
+        var grid = $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance");
+        var rows = grid.getVisibleRows();
+        var recibido = 0;
+        var total = $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox("instance").option().value;
+
+        if (rows.length == 0) {
+            //Recibido
+            $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
+            {
+                readOnly: true,
+                //text: "Recibido",
+                value: recibido,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+                inputAttr: {
+                    style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
+                },
+            });
+
+
+            // Cambio
+            $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
+            {
+                readOnly: true,
+                //text: "Cambio",
+                value: (total - recibido) * -1,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+                inputAttr: {
+                    style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
+                },
+            });
+        }
+
+        if (rows.length == 1 && (rows[0].values[1] == null || rows[0].values[1] == undefined) && (rows[0].values[3] == null || rows[0].values[3] == undefined) && (rows[0].values[5] == null || rows[0].values[5] == undefined)) {
+            //Recibido
+            $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
+            {
+                readOnly: true,
+                //text: "Recibido",
+                value: recibido,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+                inputAttr: {
+                    style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
+                },
+            });
+
+
+            // Cambio
+            $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
+            {
+                readOnly: true,
+                //text: "Cambio",
+                value: (total - recibido) * -1,
+                format: {
+                    type: "fixedPoint",
+                    precision: ptro_gen_valor_decimales
+                },
+                inputAttr: {
+                    style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
+                },
+            });
+        }
+
+
+        rows.forEach(function (row) {
+            if (row.values[5] != null) {
+                recibido += (row.data.IntValor);
+                //console.log(recibido)
+
+                //Recibido
+                $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
+                {
+                    readOnly: true,
+                    //text: "Recibido",
+                    value: recibido,
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales
+                    },
+                    inputAttr: {
+                        style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
+                    },
+                });
+
+                // Cambio
+                $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
+                {
+                    readOnly: true,
+                    //text: "Cambio",
+                    value: (total - recibido) * -1,
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales
+                    },
+                    inputAttr: {
+                        style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
+                    },
+                });
+            }
+        });
+    };
+
+
+
     // Consulta y muestra grid con lista de pagos por documento
     function ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento) {
-        // DATOS QUEMADO: Se debe validar los permisos
-        //data.habilitar_documento = true;
-        //data.Ingresar = true;
-        //data.Editar = true;
-        //data.Eliminar = true;
 
-        //// Obtener permnisos
-        //Agregar = data.Ingresar;
-        //Editar = data.Editar;
-        //Eliminar = data.Eliminar;
+        var PuntoDeVenta_ModalPagoDocumento_gridMovimientos = $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid({
 
-        // Cargar grid
-        let PuntoDeVenta_ModalPagoDocumento_gridMovimientos = $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid({
             dataSource: DevExpress.data.AspNet.createStore({
                 key: 'IdSeguridad',
                 loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Documentos/ConsultarPorDocumentoPagoPosNew?codigo_transaccion=' + txt_hgi_PuntoDeVenta_Transaccion + '&codigo_documento=' + txt_hgi_PuntoDeVenta_Documento + '&valida_permiso=false',
                 insertUrl: sessionStorage.getItem("RutaServicios") + 'api/DocumentosPago/InsertarNew?transaccion=' + txt_hgi_PuntoDeVenta_Transaccion + '&documento=' + txt_hgi_PuntoDeVenta_Documento + '&valida_permiso=false',
                 updateUrl: sessionStorage.getItem("RutaServicios") + 'api/DocumentosPago/ActualizarNew',
-                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/DocumentosPago/EliminarPagoPosNew',
+                //deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/DocumentosPago/EliminarPagoPosNew',
                 onBeforeSend: function (method, ajaxOptions) {
-                    //ajaxOptions.data.filter = "['StrProducto','" + idProducto + "']"
                     ajaxOptions.headers = {
                         'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                     };
                 },
-                reshapeOnPush: true
+                reshapeOnPush: true,
+                pushAggregationTimeout: 100,
             }),
             sorting: {
                 mode: 'multiple',
@@ -8400,24 +7866,40 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 enterKeyDirection: 'row',
                 editOnKeyPress: true,
             },
+            toolbar: {
+                items: [
+                  {
+                      location: "after",
+                      widget: "dxButton",
+                      //visible: Agregar,
+                      options: {
+                          icon: "add", elementAttr: { title: "Nuevo" },
+                          onClick: function () {
+                              $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").addRow();
+                          }
+                      }
+                  }
+                ]
+            },
             editing: {
-                //mode: "row",
                 mode: "batch",
-                newRowPosition: 'last',
-                startEditAction: 'dblClick',
+                highlightChanges: false,
+                startEditAction: 'click',
                 allowUpdating: true,
                 allowAdding: true,
-                allowDeleting: true,
+                //allowDeleting: true,
                 useIcons: true,
+                newRowPosition: 'last',
+                highlightChanges: false,
                 "texts": {
-                    addRow: "Agregar pago",
+                    addRow: "Agregar una fila",
                     cancelAllChanges: "Descartar cambios",
                     cancelRowChanges: "Cancelar",
                     confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
                     deleteRow: "Eliminar",
                     editRow: "Editar",
-                    saveAllChanges: "Guardar cambios",
-                    saveRowChanges: "Guardar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
                     undeleteRow: "Recuperar",
                     validationCancelChanges: "Cancelar cambios"
                 },
@@ -8426,114 +7908,81 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             showRowLines: true,
             showColumnLines: true,
             showBorders: true,
-            focusedRowEnabled: true,
-            // PUEDE SERVIR PARA AGREGAR NUEVA FILA SI LA ÚLTIMA NO HAY / QUE CUANDO LLEGUE AL ÚLTIMO CAMPO, PASE A LA SIGUIENTE FILA SI NO ES LA VACÍA
-            //onFocusedRowChanging(e) {
-            //    const rowsCount = e.component.getVisibleRows().length;
-            //    const pageCount = e.component.pageCount();
-            //    const pageIndex = e.component.pageIndex();
-            //    const key = e.event && e.event.key;
-
-            //    if (key && e.prevRowIndex === e.newRowIndex) {
-            //        if (e.newRowIndex === rowsCount - 1 && pageIndex < pageCount - 1) {
-            //            e.component.pageIndex(pageIndex + 1).done(() => {
-            //                e.component.option('focusedRowIndex', 0);
-            //            });
-            //        } else if (e.newRowIndex === 0 && pageIndex > 0) {
-            //            e.component.pageIndex(pageIndex - 1).done(() => {
-            //                e.component.option('focusedRowIndex', rowsCount - 1);
-            //            });
-            //        }
-            //    }
-            //},
-            //onFocusedRowChanged(e) {
-            //    const taskItem = getTaskDataItem(e.row);
-            //    const focusedRowKey = e.component.option('focusedRowKey');
-            //    $('#taskSubject').html(taskItem.subject);
-            //    $('#taskDetails').html(taskItem.description);
-            //    $('#taskStatus').html(taskItem.status);
-            //    $('#taskProgress').text(taskItem.progress);
-            //    $('#taskId').dxNumberBox('instance').option('value', focusedRowKey);
-            //},
+            focusedRowEnabled: false,
             keyExpr: 'IdSeguridad',
-            //focusedRowKey: 0,
             key: ["IdSeguridad"],
             filterRow: {
                 visible: true,
-                //applyFilter: "auto"
             },
             headerFilter: {
                 visible: true
             },
-            //onContentReady: function (e) {
-            //    console.log(e);                
-            //    //setTimeout(function () {
-            //    //    //$("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();                    
-            //    //    // Agregar fila vacía
-            //    //    //$("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").addRow();
-            //    //    PuntoDeVenta_ModalPagoDocumento_gridMovimientos.addRow();    
-            //    //    // Enfocar línea vacía
-            //    //    PuntoDeVenta_ModalPagoDocumento_gridMovimientos.option('focusedRowKey', "");
-            //    //}, 200);
-            //},
-            // Insertado
-            onRowInserted: function (e) {
-                // Mostrar mensaje
-                DevExpress.ui.notify("Registro guardado exitosamente.", 'success', 3000);
+            onCellClick: function (e) {
+                setTimeout(function () {
+                    actualizarPagos();
+                }, 500);
             },
-            // Actualizando
-            //onRowUpdating: function (e) {
-            //    // Agregar datos al grid
-            //    if (e.newData.IntEstado != undefined) {
-            //        if (e.newData.IntEstado != true) {
-            //            e.newData.IntEstado = 0;
-            //        } else {
-            //            e.newData.IntEstado = 1;
-            //        }
-            //    }
-            //},
-            //Actualizado
-            onRowUpdated: function (e) {
-                // Mostrar mensaje
-                DevExpress.ui.notify("Registro actualizado exitosamente.", 'success', 3000);
+            onFocusedCellChanged: function (e) {
+                setTimeout(function () {
+                    actualizarPagos();
+                }, 500);
             },
-            // Eliminado
-            onRowRemoved: function (e) {
-                // Mostrar mensaje
-                DevExpress.ui.notify("Registro eliminado exitosamente.", 'success', 3000);                
-            },
-            //onEditorPreparing: function (e) {
-            //    if (e.parentType === 'dataRow' && e.dataField === 'StrUnidad') {
-            //        if (!e.row.isNewRow)
-            //            e.editorOptions.disabled = true;
-            //    }
-            //},
-            //onInitNewRow: function(e) {
-            //    //e.data.hireDate = new Date();
-            //    //e.promise = getDefaultData().done(function(data) {
-            //    //    e.data.ID = data.ID;
-            //    //    e.data.position = data.Position;
-            //    //});
-            //    setTimeout(function () {
-            //        //$("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
-            //        // Enfocar línea vacía
-            //        PuntoDeVenta_ModalPagoDocumento_gridMovimientos.option('focusedRowKey', "");
-            //    }, 200);
-            //},
-            onToolbarPreparing: function (e) {
-                var dataGrid = e.component;
+            onFocusedCellChanging: function (e) {
+                var rowIndex = e.newRowIndex;
+                var grid = $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance");
+                var datosRow = grid.getVisibleRows()[rowIndex];
 
-                e.toolbarOptions.items.unshift({
-                    location: "after",
-                    widget: "dxButton",
-                    options: {
-                        icon: "refresh", elementAttr: { title: "Actualizar" },
-                        onClick: function () {
-                            // Refrescar grid
-                            PuntoDeVenta_ModalPagoDocumento_gridMovimientos.refresh();
+                var recibido = 0;
+                var total = $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox("instance").option().value
+
+                if (e.newColumnIndex == 5 && e.prevColumnIndex == 5) {
+                    if (e.event.key === "Enter") {
+                        setTimeout(function () {
+                            actualizarPagos();
+                        }, 500);
+
+                        var columnaFormaPago = grid.columnOption("IntForPago");
+                        var celdaFormaPago = datosRow.data[columnaFormaPago.dataField];
+                        var tieneFormaPago = celdaFormaPago !== null && celdaFormaPago !== "" && celdaFormaPago !== undefined
+
+                        var columnaDocRef = grid.columnOption("StrDocref");
+                        var celdaDocRef = datosRow.data[columnaDocRef.dataField];
+                        var tieneDocRef = celdaDocRef !== null && celdaDocRef !== "" && celdaDocRef !== undefined
+
+                        var columnaValor = grid.columnOption("IntValor");
+                        var celdaValor = datosRow.data[columnaValor.dataField];
+                        var tieneValor = celdaValor !== null && celdaValor !== "" && celdaValor !== undefined
+
+                        if (tieneFormaPago && tieneDocRef && tieneValor) {
+                            $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").saveEditData();
+                            setTimeout(function () {
+                                $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").addRow();
+                            }, 700);
                         }
                     }
-                })
+                }
+            },
+            onInitNewRow: function (e) {
+                var grid = $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance");
+                var datos = grid.getDataSource().load().done(function (g) {
+                    console.log("inicia")
+                    if (g.length == 0) {
+                        //lectura = false;
+                        e.data = {
+                            IntForPago: detalle_pagoPos_en_blanco.pago.IntForPago,
+                            StrDocref: 0
+                        }
+                    }
+                });
+                //lectura = true;
+            },
+            onRowInserted: function (e) {
+                lectura = true;
+                if (e.data.IntValor == null || e.data.IntValor == undefined) {
+                    setTimeout(function () {
+                        $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").addRow();
+                    }, 700);
+                }
             },
             columns: [
                 // ID de seguridad
@@ -8557,6 +8006,14 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     allowSorting: false,
                     alignment: 'center',
                     disabled: true,
+                    //cellTemplate: function (container, options) {
+                    //    if (!options.row.isNewRow) {
+                    //        // Obtener consecutivo
+                    //        consecutivoPagoPos = (options.row.loadIndex + 1);
+                    //        // Mostrar consecutivo
+                    //        $('<span>' + (consecutivoPagoPos) + '</span>').appendTo(container);
+                    //    }
+                    //},
                     cellTemplate: function (container, options) {
                         consecutivoPagoPos = (options.row.rowIndex + 1);
                         $('<div style="text-align: center;">').append($('<span>' + consecutivoPagoPos + '</span>')).appendTo(container);
@@ -8566,6 +8023,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 {
                     dataField: 'IntForPago',
                     caption: 'Forma de pago',
+                    allowEditing: lectura,
                     //allowFiltering: false,
                     //allowSorting: false,
                     //disabled: !data.habilitar_documento,
@@ -8584,16 +8042,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         displayExpr: 'StrDescripcion',
                         searchExpr: ['IntIdFormaPago', 'StrDescripcion'],
                     },
-                    validationRules: [{
-                        type: 'required',
-                        message: 'Campo requerido',
-                    }],
+                    //validationRules: [{
+                    //    type: 'required',
+                    //    message: 'Campo requerido',
+                    //}],
                 },
                 // Banco
                 {
                     dataField: 'StrBanco',
                     caption: 'Banco',
                     //disabled: !data.habilitar_documento,
+                    allowEditing: lectura,
                     disabled: false,
                     visible: configuracion_transaccion_documento.banco_en_pos,
                     lookup: {
@@ -8610,33 +8069,35 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         displayExpr: 'StrDescripcion',
                         searchExpr: ['StrIdBanco', 'StrDescripcion'],
                     },
-                    validationRules: [{
-                        type: 'required',
-                        message: 'Campo requerido',
-                    }],
+                    //validationRules: [{
+                    //    type: 'required',
+                    //    message: 'Campo requerido',
+                    //}],
                 },
                 // Documento de referencia
                 {
                     dataField: 'StrDocref',
                     caption: 'Documento de referencia',
                     dataType: 'number',
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Campo requerido',
-                        },
-                        {
-                            type: "stringLength",
-                            max: 50,
-                            message: "El documento no puede superar los 50 caractéres"
-                        }
-                    ],
+                    allowEditing: lectura,
+                    //validationRules: [
+                    //    {
+                    //        type: 'required',
+                    //        message: 'Campo requerido',
+                    //    },
+                    //    {
+                    //        type: "stringLength",
+                    //        max: 50,
+                    //        message: "El documento no puede superar los 50 caractéres"
+                    //    }
+                    //],
                 },
                 // Observaciones
                 {
                     dataField: 'StrObservaciones',
                     caption: 'Observaciones',
                     dataType: 'string',
+                    allowEditing: lectura,
                 },
                 // Valor
                 {
@@ -8653,31 +8114,80 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             precision: ptro_gen_valor_decimales,
                         }
                     },
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Campo requerido',
-                        },
-                        {
-                            type: "numeric",
-                            message: "El campo debe ser numérico"
+                    //validationRules: [
+                    //    {
+                    //        type: 'required',
+                    //        message: 'Campo requerido',
+                    //    },
+                    //    {
+                    //        type: "numeric",
+                    //        message: "El campo debe ser numérico"
+                    //    }
+                    //]
+                },
+                {
+                    caption: "Gestión",
+                    allowEditing: false,
+                    allowSelection: false,
+                    showInColumnChooser: false,
+                    allowExporting: false,
+                    cellTemplate: function (container, options) {
+                        var grid = $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance");
+                        var rowIndex = options.rowIndex;
+                        var rowKey = options.key;
+                        var newrow = options.row.isNewRow;
+                        if (!newrow) {
+                            $("<div style='text-align: center;'>")
+                            .append(
+                                    $("<a style='display: inline-block; text-decoration: none;' class='dx-link dx-link-delete dx-icon-trash'></a>").dxButton({
+                                        elementAttr: { title: "Eliminar" },
+                                        onClick: function () {
+                                            //Eliminar
+                                            if (rowIndex !== undefined && rowKey !== undefined && newrow !== true) {
+                                                SrvDocumentos.EliminarPagoPos(rowKey).then(function (data) {
+                                                    grid.refresh();
+                                                    setTimeout(function () {
+                                                        actualizarPagosEliminar();
+                                                    }, 500);
+                                                });
+                                            }
+                                            else {
+                                                grid.deleteRow(rowIndex);
+                                                setTimeout(function () {
+                                                    actualizarPagosEliminar();
+                                                }, 500);
+                                            }
+                                        }
+                                    }).removeClass("dx-button dx-button-normal dx-widget")
+                            )
+                                .append($(""))
+                                .appendTo(container);
                         }
-                    ]
+                    }
                 },
             ]
         }).dxDataGrid('instance');
 
-        // Agregar fila vacía
-        //$("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").addRow();
-        //PuntoDeVenta_ModalPagoDocumento_gridMovimientos.addRow();
-    
-        //setTimeout(function () {
-        //    // Enfocar línea vacía
-        //    PuntoDeVenta_ModalPagoDocumento_gridMovimientos.option('focusedRowKey', "");
-        //}, 500);        
-        
-        // Agregar nueva fila y enfocarla
-        $('#PuntoDeVenta_ModalPagoDocumento_gridMovimientos .dx-datagrid-header-panel .dx-toolbar-item .dx-icon-edit-button-addrow').click();
+        var gridInicio = $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance");
+
+        gridInicio.getDataSource().load().then(function (g) {
+            console.log("entro")
+            if (g.length == 0) {
+                lectura = false;
+            } else {
+                lectura = true;
+            }
+            console.log("debio agregar")
+            //var gridMovimientos = $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance");
+
+            // Agrega una nueva fila a la cuadrícula
+            //gridMovimientos.addRow();
+        });
+
+        setTimeout(function () {
+            $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").addRow();
+        }, 700);
+
     }
 
     // Función para mostrar y cargar datos al grid de pagos
@@ -8694,769 +8204,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             valor_cambio = data.Cambio;
         }
 
-        //AlmacenDocumentosPagosPos = new DevExpress.data.ArrayStore({
-        //    key: "IdSeguridad",
-        //    data: DocumentosPagosPos_Storage
-        //});
-
-        //consecutivoPagoPos = 0;
-
-        ////Cargar Grid Movimiento Bancario
-        //$("#PuntoDeVenta_ModalPagoDocumento_gridMovimientosDEL").dxDataGrid({
-        //    dataSource: {
-        //        store: AlmacenDocumentosPagosPos,
-        //        reshapeOnPush: true
-        //    },
-        //    columnFixing: {
-        //        enabled: true
-        //    },
-        //    focusedRowEnabled: true,
-        //    columnAutoWidth: true,
-        //    rowAlternationEnabled: true,
-        //    showRowLines: true,
-        //    showColumnLines: true,
-        //    showBorders: true,
-        //    scrolling: {
-        //        mode: "virtual"
-        //    },
-        //    onFocusedCellChanging: function (e) {
-        //        var registro_anterior = e.prevRowIndex + 1;
-        //        var registro_actual = e.newRowIndex + 1;
-        //        if (registro_anterior != registro_actual) {
-        //            if (registro_anterior > 0) {
-        //                try {
-        //                    var datos = $("#txtdocumento_banco_pago_Boton_" + registro_anterior);
-        //                    if (datos[0].accessKey == "si") {
-        //                        ActualizarDocumentoBancoPago(e.rows[e.prevRowIndex].data, registro_anterior);
-        //                    }
-        //                } catch (e) {
-        //                }
-        //            }
-        //        }
-        //    },
-        //    onContentReady: function (e) {
-        //        $('#txt_filtro_DocumentosPagoPos_Detalle_FPago_' + DocumentosPagosPos_Storage.length).focus();
-        //        $("input[type=text]").focus(function () {
-        //            this.select();
-        //        });
-        //        //Texto seleccionado al tener Foco
-        //        $("input[type=number]").focus(function () {
-        //            this.select();
-        //        });
-        //        $('#PuntoDeVenta_ModalPagoDocumento_gridMovimientos tr td').keydown(function (data) {
-        //            if (data.keyCode == 13 || data.keyCode == 113) {
-        //                var dato = data.target;
-        //                var control = dato.querySelector('.dx-texteditor-input');
-        //                if (control != null) {
-        //                    setTimeout(function () {
-        //                        $('#' + control.id).focus();
-        //                    }, 100);
-        //                } else {
-        //                    control = dato.querySelector('input');
-        //                    if (control != null) {
-        //                        setTimeout(function () {
-        //                            $("input[name=" + control.name + "]").parent().focus()
-        //                        }, 100);
-        //                    }
-        //                }
-        //            }
-        //        });
-        //    },
-        //    allowColumnResizing: true,
-        //    columns: [
-        //    //Consecutivo
-        //    {
-        //        width: "auto",
-        //        visible: true,
-        //        allowFiltering: false,
-        //        allowSorting: false,
-        //        cellTemplate: function (container, options) {
-        //            consecutivoPagoPos = (options.row.rowIndex + 1);
-        //            $('<div style=\"width: "100%"\">')
-        //                .append($('<label class="ng-pristine ng-untouched ng-valid ng-empty"  style=\"width: 100%;" >' + (options.row.rowIndex + 1) + '</label>'))
-        //                .appendTo(container);
-        //        },
-        //    },
-        //    //Id de Seguridad
-        //    {
-        //        caption: "",
-        //        dataField: "IdSeguridad",
-        //        width: "1px;",
-        //        visible: true,
-        //        allowColumnResizing: false,
-        //        cellTemplate: function (container, options) {
-        //            $('<hidden>')
-        //                .append($('<hidden  id="txtIdSeguridad_' + consecutivoPagoPos + '">' + options.data.IdSeguridad + '</hidden>'))
-        //                .appendTo(container);
-        //        },
-        //    },
-        //    //Forma de Pago 
-        //    {
-        //        caption: "Forma de Pago",
-        //        dataField: "IntForPago",
-        //        //fixed: true,
-        //        //width: "160px",
-        //        allowFiltering: false,
-        //        allowSorting: false,
-        //        disabled: !data.habilitar_documento,
-        //        cellTemplate: function (container, options) {
-        //            Documento_Banco_Pago_Indice++;
-        //            SrvComboTabla.ObtenerFiltro({
-        //                Titulo: "FormaPago",
-        //                Nombre: 'DocumentosPagoPos_Detalle_FPago_' + consecutivoPagoPos,
-        //                urlapi2: '/api/FormasPago/Consultar?valida_permiso=false',
-        //                urlapi3: '/api/FormasPago/ConsultarPorCodigo?codigo_objeto=',
-        //                ValidarVacio: true,
-        //                index: Documento_Banco_Pago_Indice,
-        //                LargoCodigo: 12,
-        //                //LargoTexto: 7,
-        //                Ocultar_Lista: true,
-        //                Valor: options.data.IntForPago,
-        //                Contenedor: "PuntoDeVenta_ModalPagoDocumento_gridMovimientos"
-        //                //Nombre_Function: "TeclaEnterDocumentosPago_Detalle_Tercero();",
-        //                //Grupo_Validacion: "ValidarGestionDocumentoDetallePagos_" + consecutivoPagoPos,
-        //            }).then(function (Datos) {
-        //                $('<div>').append(Datos).appendTo(container);
-        //                var index = (options.row.rowIndex + 1);
-        //                $("#txt_filtro_DocumentosPagoPos_Detalle_FPago_" + index).change(function (data) {
-        //                    options.value = $(this).val();
-        //                    options.data.IntForPago = options.value;
-        //                    documento_banco_pago_pendiente_Por_Actualizar(index);
-        //                });
-        //            })
-        //        }
-        //    },
-        //    //Banco
-        //    {
-        //        dataField: "StrBanco",
-        //        caption: "Banco",
-        //        //fixed: true,
-        //        //width: "160px",
-        //        allowFiltering: false,
-        //        allowSorting: false,
-        //        disabled: !data.habilitar_documento,
-        //        visible: configuracion_transaccion_documento.banco_en_pos,
-        //        cellTemplate: function (container, options) {
-        //            Documento_Banco_Pago_Indice++;
-        //            SrvComboTabla.ObtenerFiltro({
-        //                Titulo: "Banco",
-        //                Nombre: 'DocumentosPagoPos_Detalle_Banco_' + consecutivoPagoPos,
-        //                urlapi2: '/api/Bancos/Consultar?valida_permiso=false',
-        //                urlapi3: '/api/Bancos/ConsultarPorCodigo?codigo=',
-        //                ValidarVacio: true,
-        //                index: Documento_Banco_Pago_Indice,
-        //                LargoCodigo: 12,
-        //                //LargoTexto: 7,
-        //                Ocultar_Lista: true,
-        //                Valor: options.data.StrBanco,
-        //                Contenedor: "PuntoDeVenta_ModalPagoDocumento_gridMovimientos"
-        //            }).then(function (Datos) {
-        //                $('<div>').append(Datos).appendTo(container);
-        //                var index = (options.row.rowIndex + 1);
-        //                $("#txt_filtro_DocumentosPagoPos_Detalle_Banco_" + index).change(function (data) {
-        //                    options.value = $(this).val();
-        //                    options.data.StrBanco = options.value;
-        //                    documento_banco_pago_pendiente_Por_Actualizar(index);
-        //                });
-        //                $("#txt_filtro_DocumentosPagoPos_Detalle_Banco_" + index).focus(function (data) {
-        //                    var valor = $("#txt_filtro_DocumentosPagoPos_Detalle_FPago_" + (index)).val();
-        //                    if (options.data.FPago != valor) {
-        //                        documento_banco_pago_pendiente_Por_Actualizar(index);
-        //                    }
-        //                });
-        //            })
-        //        }
-        //    },
-        //    //Documento Referencia
-        //    {
-        //        caption: "Doc Referencia",
-        //        dataField: "StrDocref",
-        //        width: "100px",
-        //        allowFiltering: false,
-        //        allowSorting: false,
-        //        //disabled: !data.habilitar_documento,
-        //        cellTemplate: function (container, options) {
-        //            Documento_Banco_Pago_Indice++;
-        //            $('<div id="txtdocumento_DocRef_pagoPos_DocRef_' + consecutivoPagoPos + '"></div>').dxTextBox({
-        //                value: options.data.StrDocref,
-        //                name: "txtdocumento_DocRef_pagoPos_DocRef_" + consecutivoPagoPos,
-        //                //disabled: !data.habilitar_documento,
-        //                inputAttr: {
-        //                    id: "txtdocumento_DocRef_pagoPos_DocRef_cursor_" + consecutivoPagoPos,
-        //                },
-        //                tabIndex: Documento_Banco_Pago_Indice,
-        //                accessKey: "codigo_DocRef",
-        //                format: {
-        //                    type: "fixedPoint",
-        //                    precision: ptro_gen_cantidad_decimales
-        //                },
-        //                onFocusIn: function (data) {
-        //                    //Valida si cambio
-        //                    var index = options.row.rowIndex + 1;
-        //                    var valor = $("#txt_filtro_DocumentosPagoPos_Detalle_FPago_" + index).val();
-        //                    if (options.data.IntForPago != valor) {
-        //                        documento_banco_pago_pendiente_Por_Actualizar(index);
-        //                    }
-        //                },
-        //                onValueChanged: function (data) {
-        //                    indice = options.row.rowIndex + 1;
-        //                    detalle = options.data;
-        //                    detalle.StrDocref = data.value;
-        //                    //ValidarConDocumentoTercero(indice);
-        //                    //if ($('#txtdocumento_detalle_pago_Descripcion_Tercero_' + indice).text() != "") {
-        //                    documento_banco_pago_pendiente_Por_Actualizar(options.row.rowIndex + 1);
-        //                    //}
-        //                },
-        //            }).dxValidator({
-        //                validationGroup: "ValidarGestionDocumentoBancoPagos_" + consecutivoPagoPos,
-        //                validationRules: [
-        //                {
-        //                    type: "stringLength",
-        //                    max: 50,
-        //                    message: "Documento supera tamaño maximo"
-        //                }]
-        //            }).appendTo(container);
-        //        }
-        //    },
-        //    {
-        //        caption: "Observaciones",
-        //        dataField: "StrObservaciones",
-        //        width: "190px",
-        //        //visible: configuracion_recibo_documento_pago.pagos_maneja_detalle,
-        //        allowFiltering: false,
-        //        allowSorting: false,
-        //        cellTemplate: function (container, options) {
-        //            Documento_Banco_Pago_Indice++;
-        //            $('<div id="txtdocumento_observacion_pagoPos_' + consecutivoPagoPos + '"></div>').dxTextBox({
-        //                value: options.data.StrObservaciones,
-        //                name: "txtdocumento_observacion_pagoPos_" + consecutivoPagoPos,
-        //                //disabled: !data.habilitar_documento,
-        //                inputAttr: {
-        //                    id: "txtdocumento_observacion_pagoPos_cursor_" + consecutivoPagoPos,
-        //                    style: "width: 100%;",
-        //                },
-        //                tabIndex: Documento_Banco_Pago_Indice,
-        //                onValueChanged: function (data) {
-        //                    indice = options.row.rowIndex + 1;
-        //                    detalle = options.data;
-        //                    detalle.StrObservaciones = data.value;
-        //                    //if ($('#txtdocumento_detalle_pago_' + indice).text() != "") {								
-        //                    documento_banco_pago_pendiente_Por_Actualizar(options.row.rowIndex + 1);
-        //                    //}
-        //                },
-        //                //onFocusOut: function (data) {
-        //                //	if (options.value != data.component._parsedValue) {
-        //                //		detalle = options.data;
-        //                //		detalle.StrDetalle = data.component._parsedValue;
-        //                //		options.value = data.component._parsedValue;
-        //                //		documento_detalle_pago_pendiente_Por_Actualizar(options.row.rowIndex + 1);
-        //                //	}
-        //                //},
-        //                onKeyDown: function (data) {
-        //                    if (data.event.key == "Enter") {
-        //                        irAlSiguienteCampoConDocumento("Detalle", $("#txtdocumento_banco_pagoPos_Valor_cursor_" + (options.row.rowIndex + 1)).val(), (options.row.rowIndex + 1));
-        //                    }
-        //                }
-        //            }).appendTo(container);
-        //        }
-        //    },
-        //    {
-        //        caption: "Valor",
-        //        dataField: "IntValor",
-        //        width: "160px",
-        //        allowFiltering: false,
-        //        allowSorting: false,
-        //        //disabled: !data.habilitar_documento,
-        //        cellTemplate: function (container, options) {
-        //            Documento_Banco_Pago_Indice++;
-        //            $('<div id="txtdocumento_banco_pagoPos_Valor_' + consecutivoPagoPos + '"></div>').dxNumberBox({
-        //                value: options.data.IntValor,
-        //                name: "txtdocumento_banco_pagoPos_Valor_" + consecutivoPagoPos,
-        //                //disabled: !data.habilitar_documento,
-        //                inputAttr: {
-        //                    id: "txtdocumento_banco_pagoPos_Valor_cursor_" + consecutivoPagoPos,
-        //                    style: "width: 100%; text-align:right;",
-        //                },
-        //                tabIndex: Documento_Banco_Pago_Indice,
-        //                format: {
-        //                    type: "fixedPoint",
-        //                    precision: ptro_gen_cantidad_decimales
-        //                },
-        //                onValueChanged: function (data) {
-        //                    indice = options.row.rowIndex + 1;
-        //                    detalle = options.data;
-        //                    detalle.IntValor = data.value;
-        //                    documento_banco_pago_pendiente_Por_Actualizar(options.row.rowIndex + 1);
-        //                },
-        //                onFocusOut: function (data) {
-        //                    if (options.value != data.component._parsedValue) {
-        //                        detalle = options.data;
-        //                        detalle.IntValor = data.component._parsedValue;
-        //                        options.value = data.component._parsedValue;
-        //                        documento_banco_pago_pendiente_Por_Actualizar(options.row.rowIndex + 1);
-        //                    }
-        //                },
-        //                onFocusIn: function (data) {
-        //                    //Valida si cambio
-        //                    var index = options.row.rowIndex + 1;
-        //                    var valor = $("#txtdocumento_observacion_pagoPos_cursor_" + index).val();
-        //                    if (options.data.StrObservaciones != valor) {
-        //                        documento_banco_pago_pendiente_Por_Actualizar(index);
-        //                    }
-        //                },
-        //                onKeyDown: function (data) {
-        //                    if (data.event.key == "Enter") {
-        //                    }
-        //                }
-        //            }).dxValidator({
-        //                validationGroup: "ValidarGestionDocumentoBancoPagos_" + consecutivoPagoPos,
-        //                validationRules: [{
-        //                    type: "numeric",
-        //                    message: "El campo debe ser numerico"
-        //                }]
-        //            }).appendTo(container);
-        //        },
-        //    },
-        //    //Botón Eliminar
-        //    {
-        //        caption: "",
-        //        width: "auto",
-        //        cellTemplate: function (container, options) {
-        //            Eliminar = (options.data.IdSeguridad != undefined && options.data.IdSeguridad != "" && data.habilitar_documento) ? "visibility" : "hidden";
-        //            $("<div>")
-        //            .append(
-        //                    $('<a style="display: inline-block; visibility:' + Eliminar + '; margin-top:10px;" title="Eliminar Cuenta" class="dx-link dx-link-delete dx-icon-trash"></a>;').dxButton({
-        //                        onClick: function () {
-        //                            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar la forma de pago  ' + options.data.IntForPago + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarPagoPos, options.data.IdSeguridad);
-        //                            //LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarConDetalle, options.data.IdSeguridad);
-        //                        }
-        //                    }).removeClass("dx-button dx-button-normal dx-widget")
-        //            )
-        //                .append($(""))
-        //                .appendTo(container);
-        //        }
-        //    },
-        //    //Botón
-        //    {
-        //        width: '50px',
-        //        //disabled: !data.habilitar_documento,
-        //        cellTemplate: function (container, options) {
-        //            //Documento_Pago_Indice++;
-        //            $("<div id='txtdocumento_banco_pagoPos_Boton_" + consecutivoPagoPos + "' style='display:none;'></div>").dxButton({
-        //                icon: "check",
-        //                type: "success",
-        //                tabIndex: Documento_Banco_Pago_Indice + 1,
-        //                name: "txtdocumento_banco_pagoPos_Boton" + consecutivoPagoPos,
-        //                id: "txtdocumento_banco_pagoPos_Boton" + consecutivoPagoPos,
-        //                //disabled: !data.habilitar_documento,
-        //                validationGroup: "ValidarGestionDocumentoBancoPagos_" + consecutivoPagoPos,
-        //                inputAttr: {
-        //                    id: "txtdocumento_banco_pagoPos_Boton" + consecutivoPagoPos,
-        //                    style: "width: 100%; text-align:center;",
-        //                },
-        //                accessKey: "No",
-        //                onClick: function (e) {
-        //                    var result = e.validationGroup.validate();
-        //                    if (result.isValid) {
-        //                        var index = (options.row.rowIndex + 1);
-        //                        if ($("#txt_filtro_DocumentosPagoPos_Detalle_FPago_" + index).val() == "" || $("#txt_filtro_DocumentosPagoPos_Detalle_FPago_" + index).val() == undefined) {
-        //                            DevExpress.ui.notify("Debe indicar la Forma de Pago", 'error', 6000);
-        //                            $("#txt_filtro_DocumentosPagoPos_Detalle_FPago_" + (options.row.rowIndex + 1)).focus();
-        //                        } else {
-        //                            //******Para la version actual no es necesario el banco
-        //                            //if (detalle.StrBanco == "" || detalle.StrBanco == undefined) {
-        //                            //	DevExpress.ui.notify("Debe indicar el Banco", 'error', 6000);
-        //                            //	$("#txt_filtro_DocumentosPagoPos_Detalle_Banco_" + (options.row.rowIndex + 1)).focus();
-        //                            //} else {
-        //                            //	ActualizarDocumentoBancoPago(options.data, (options.row.rowIndex + 1));
-        //                            //}
-        //                            ActualizarDocumentoBancoPago(options.data, (options.row.rowIndex + 1));
-        //                        }
-        //                    } else {
-        //                        DevExpress.ui.notify("Debe validar los campos que estan en color rojo para poder guardar", 'error', 3000);
-        //                    }
-        //                },
-        //                onContentReady: function (e) {
-        //                    setTimeout(function () {
-        //                        $("#txtdocumento_banco_pagoPos_Boton_" + (options.row.rowIndex + 1)).hide();
-        //                    }
-        //                    , 200);
-        //                }
-        //            }).appendTo(container);
-        //        }
-        //    }
-        //    ]
-        //    , summary: {
-        //        groupItems: [
-        //        {
-        //            column: "IntValor",
-        //            summaryType: "sum",
-        //            displayFormat: " {0} Total ",
-        //            valueFormat: "currency"
-        //        }]
-        //, totalItems: [{
-        //    name: "Suma",
-        //    displayFormat: "{0}",
-        //    valueFormat: "currency",
-        //    summaryType: "custom"
-        //},
-        //]
-        //, calculateCustomSummary: function (options) {
-        //    if (options.name === "Suma") {
-        //        if (options.summaryProcess === "start") {
-        //            options.totalValue = 0;
-        //            $('#PuntoDeVenta_ModalPagoDocumento_TotalBanco').dxNumberBox(0);
-        //        }
-        //        if (options.summaryProcess === "calculate") {
-        //            options.totalValue = options.totalValue + options.value.IntValor;
-        //            //$('#PuntoDeVenta_ModalPagoDocumento_TotalBanco').text("PAGO:  " + FormatoHgi.monto(options.totalValue).replace("$-", "-$"));
-        //            $("#PuntoDeVenta_ModalPagoDocumento_TotalBanco").dxNumberBox(
-        //            {
-        //                readOnly: true,
-        //                //text: "Cambio",
-        //                value: options.totalValue,
-        //                format: {
-        //                    type: "fixedPoint",
-        //                    precision: ptro_gen_valor_decimales
-        //                },
-        //                inputAttr: {
-        //                    style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.1em;",
-        //                },
-        //            });
-        //        }
-        //    }
-        //}
-        //    }
-        //});
-
-        //$("#PuntoDeVenta_ModalPagoDocumento_gridMovimientosNew").dxDataGrid({
-        //    dataSource: {
-        //        store: AlmacenDocumentosPagosPos,
-        //        reshapeOnPush: true,
-        //        pushAggregationTimeout: 100,
-        //    },
-        //    sorting: {
-        //        mode: 'multiple',
-        //    },
-        //    keyboardNavigation: {
-        //        enterKeyAction: 'startEdit',
-        //        enterKeyDirection: 'row',
-        //        editOnKeyPress: true,
-        //    },
-        //    toolbar: {
-        //        items: [
-        //          {
-        //              location: "after",
-        //              widget: "dxButton",
-        //              visible: Agregar,
-        //              options: {
-        //                  icon: "add", elementAttr: { title: "Nuevo" },
-        //                  onClick: function () {
-        //                      $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientosNew").dxDataGrid("instance").addRow();
-        //                  }
-        //              }
-        //          }
-        //        ]
-        //    },
-        //    highlightChanges: false,
-        //    editing: {
-        //        mode: "batch",
-        //        highlightChanges: false,
-        //        startEditAction: 'click',
-        //        allowUpdating: true,
-        //        allowAdding: true,
-        //        allowDeleting: true,
-        //        useIcons: true,
-        //        newRowPosition: 'last',
-        //        highlightChanges: false,
-        //        "texts": {
-        //            addRow: "Agregar una fila",
-        //            cancelAllChanges: "Descartar cambios",
-        //            cancelRowChanges: "Cancelar",
-        //            confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-        //            deleteRow: "Eliminar",
-        //            editRow: "Editar",
-        //            saveAllChanges: "Salvar cambios",
-        //            saveRowChanges: "Salvar",
-        //            undeleteRow: "Recuperar",
-        //            validationCancelChanges: "Cancelar cambios"
-        //        },
-        //    },
-        //    rowAlternationEnabled: true,
-        //    showRowLines: true,
-        //    showColumnLines: true,
-        //    showBorders: true,
-        //    focusedRowEnabled: true,
-        //    key: ["IdSeguridad"],
-        //    filterRow: {
-        //        visible: true,
-        //        //applyFilter: "auto"
-        //    },
-        //    headerFilter: {
-        //        visible: true
-        //    },
-        //    //onFocusedCellChanging: function (e) {
-        //    //    if (e.newColumnIndex == 3 && e.prevColumnIndex == 3) {
-        //    //        if (e.event.key === "Enter") {
-        //    //            var total = saldo_caja;
-        //    //            var retiro = retiro_caja;
-        //    //            e.rows.forEach(function (valor, indice, array) {
-        //    //                total -= (valor.data.IntCant * valor.data.IntValorUni);
-        //    //                retiro += (valor.data.IntCant * valor.data.IntValorUni);
-        //    //            });
-        //    //            $(".EstadoMovimientosCaja_Retiros").dxNumberBox({
-        //    //                readOnly: true,
-        //    //                value: retiro,
-        //    //                format: {
-        //    //                    type: "fixedPoint",
-        //    //                    precision: ptro_gen_valor_decimales
-        //    //                },
-        //    //                inputAttr: {
-        //    //                    style: "padding: 0; text-align:right; font-size: 16px;",
-        //    //                },
-        //    //            });
-        //    //            $(".EstadoMovimientosCaja_Saldo").dxNumberBox({
-        //    //                readOnly: true,
-        //    //                value: total,
-        //    //                format: {
-        //    //                    type: "fixedPoint",
-        //    //                    precision: ptro_gen_valor_decimales
-        //    //                },
-        //    //                inputAttr: {
-        //    //                    style: "padding: 0; text-align:right; font-size: 16px;",
-        //    //                },
-        //    //            });
-        //    //            $("#gridDetalleCierre").dxDataGrid("instance").addRow();
-        //    //        }
-        //    //    }
-        //    //},
-        //    //onInitNewRow: function (e) {
-        //    //    e.data = {
-        //    //        IntCant: 0,
-        //    //        IntValorUni: 0
-        //    //    }
-        //    //},
-        //    /*onSaving: function (e) {
-        //        var lista_rows = e.changes;
-        //        var ObjMovimientoCaja = ({
-        //            StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
-        //            DatFechaC: new Date(),
-        //            StrIdUsuarioC: Datos_MovimientosCaja_StrIdUsuario,
-        //            IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value,
-        //            IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
-        //            IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
-        //            IntRetiros: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
-        //            IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
-        //            IntEstado: estado_caja
-        //        });
-        //        var ObjEstadoCaja = ({
-        //            IntEstado: bool_estado_caja,
-        //            StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
-        //            DatFechaC: new Date(),
-        //            StrIdUsuarioC: Datos_MovimientosCaja_StrIdUsuario,
-        //            IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value - $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
-        //            IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
-        //            IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
-        //            IntRetiros: 0,
-        //            IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
-        //        });
-        //        SrvMovimientosCaja.Editar(ObjMovimientoCaja).then(function (data) {
-        //            var ObjDetalleMovCaja = ({
-        //                IntIdRegCaja: data.Datos.IntIdRegistroCaja,
-        //                StrIdUsuario: Datos_MovimientosCaja_StrIdUsuario,
-        //                DatFecha: new Date(),
-        //                IntDocumento: Datos_MovimientosCaja_Detalle_DocRef,
-        //                IntTipo: tipo_mov,
-        //                IntValor: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
-        //                StrObs: Datos_MovimientosCaja_Detalle_Observaciones,
-        //                IntTurno: 0,
-        //            });
-        //            SrvCajas.EditarEstadoC(ObjEstadoCaja).then(function (data) {
-        //                $("#BtnAbrirCajaMov").dxButton({ disabled: false });
-        //                $("#BtnPuntoDeVenta_RetiroParcialMov").dxButton({ disabled: true });
-        //                $("#BtnPuntoDeVenta_CerrarCajaMov").dxButton({ disabled: true });
-        //                SrvDetalleMovCaja.Guardar(ObjDetalleMovCaja).then(function (data) {
-        //                    lista_rows.forEach(function (e) {
-        //                        //Cierro la vista modal
-        //                        popup_cerrarcaja.hide();
-        //                        limpiarmodalcierre();
-        //                        LoadSwalBasic('success', 'Notificación', 'Caja cerrada exitosamente', 'btn btn-success', 'Aceptar');
-        //                        //DevExpress.ui.notify("Caja abierta exitosamente", 'success', 3000);
-        //                        if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
-        //                            if (e.data.IntFormaPago == null) {
-        //                                e.data.IntFormaPago = 0
-        //                            }
-        //                            if (e.data.IntDenominacion == null) {
-        //                                e.data.IntDenominacion = ''
-        //                            }
-        //                            if (e.data.IntCant == null) {
-        //                                e.data.IntCant = 0
-        //                            }
-        //                            if (e.data.IntValorUni == null) {
-        //                                e.data.IntValorUni = 0
-        //                            }
-        //                            var ObjDetalleMovCaja1 = ({
-        //                                IdDetReg: data.Datos.IdDetReg,
-        //                                IntFormaPago: e.data.IntFormaPago,
-        //                                IntDenominacion: e.data.IntDenominacion,
-        //                                IntCant: e.data.IntCant,
-        //                                IntValorUni: e.data.IntValorUni,
-        //                                IntValor: e.data.IntCant * e.data.IntValorUni,
-        //                                IntTurno: 0,
-        //                            });
-        //                            SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1).then(function (data) {
-        //                            });
-        //                        }
-        //                    });
-        //                });
-        //            });
-        //        });
-        //    },*/
-        //    columns: [
-        //        // Consecutivo
-        //        {
-        //            caption: 'ID',
-        //            width: 30,
-        //            visible: true,
-        //            allowFiltering: false,
-        //            allowSorting: false,
-        //            alignment: 'center',
-        //            cellTemplate: function (container, options) {
-        //                consecutivoPagoPos = (options.row.rowIndex + 1);
-        //                $('<div style="text-align: center;">').append($('<span>' + consecutivoPagoPos + '</span>')).appendTo(container);
-        //            },
-        //        },
-        //        // Forma de pago
-        //        {
-        //            dataField: 'IntForPago',
-        //            caption: 'Forma de pago',
-        //            //allowFiltering: false,
-        //            //allowSorting: false,
-        //            disabled: !data.habilitar_documento,
-        //            lookup: {
-        //                dataSource: DevExpress.data.AspNet.createStore({
-        //                    key: 'IntIdFormaPago',
-        //                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/FormasPago/ConsultarNew?valida_permiso=false',
-        //                    onBeforeSend(method, ajaxOptions) {
-        //                        ajaxOptions.headers = {
-        //                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-        //                        };
-        //                    },
-        //                }),
-        //                valueExpr: 'IntIdFormaPago',
-        //                displayExpr: 'StrDescripcion',
-        //                searchExpr: ['IntIdFormaPago', 'StrDescripcion'],
-        //            },
-        //            validationRules: [{
-        //                type: 'required',
-        //                message: 'Campo requerido',
-        //            }],
-        //        },
-        //        // Banco
-        //        {
-        //            dataField: 'StrBanco',
-        //            caption: 'Banco',
-        //            disabled: !data.habilitar_documento,
-        //            visible: configuracion_transaccion_documento.banco_en_pos,
-        //            lookup: {
-        //                dataSource: DevExpress.data.AspNet.createStore({
-        //                    key: 'StrIdBanco',
-        //                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Bancos/ConsultarNew?valida_permiso=false',
-        //                    onBeforeSend(method, ajaxOptions) {
-        //                        ajaxOptions.headers = {
-        //                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-        //                        };
-        //                    },
-        //                }),
-        //                valueExpr: 'StrIdBanco',
-        //                displayExpr: 'StrDescripcion',
-        //                searchExpr: ['StrIdBanco', 'StrDescripcion'],
-        //            },
-        //            validationRules: [{
-        //                type: 'required',
-        //                message: 'Campo requerido',
-        //            }],
-        //        },
-        //        // Documento de referencia
-        //        {
-        //            dataField: 'StrDocref',
-        //            caption: 'Documento de referencia',
-        //            dataType: 'number',
-        //            validationRules: [
-        //                {
-        //                    type: 'required',
-        //                    message: 'Campo requerido',
-        //                },
-        //                {
-        //                    type: "stringLength",
-        //                    max: 50,
-        //                    message: "El documento no puede superar los 50 caractéres"
-        //                }
-        //            ],
-        //        },
-        //        // Observaciones
-        //        {
-        //            dataField: 'StrObservaciones',
-        //            caption: 'Observaciones',
-        //            dataType: 'string',
-        //        },                
-        //        // Valor
-        //        {
-        //            caption: 'Valor',
-        //            dataField: 'IntValor',
-        //            dataType: 'number',
-        //            format: {
-        //                type: "fixedPoint",
-        //                precision: ptro_gen_valor_decimales,
-        //            },
-        //            editorOptions: {
-        //                format: {
-        //                    type: "fixedPoint",
-        //                    precision: ptro_gen_valor_decimales,
-        //                }
-        //            },
-        //            validationRules: [
-        //                {
-        //                    type: 'required',
-        //                    message: 'Campo requerido',
-        //                },
-        //                {
-        //                    type: "numeric",
-        //                    message: "El campo debe ser numérico"
-        //                }
-        //            ]
-        //        },
-        //        //{
-        //        //    caption: 'Total',
-        //        //    dataField: 'IntValor',
-        //        //    dataType: 'number',
-        //        //    calculateCellValue: function (rowData) {
-        //        //        if (rowData.IntCant != null && rowData.IntValorUni != null) {
-        //        //            return rowData.IntCant * rowData.IntValorUni;
-        //        //        }
-        //        //    },
-        //        //    allowEditing: false,
-        //        //    format: {
-        //        //        type: "fixedPoint",
-        //        //        precision: ptro_gen_valor_decimales,
-        //        //    },
-        //        //    editorOptions: {
-        //        //        format: {
-        //        //            type: "fixedPoint",
-        //        //            precision: ptro_gen_valor_decimales,
-        //        //        },
-        //        //    },
-        //        //},
-        //    ]
-        //});
-
-        // Agregar fila vacía
-        //CrearNuevoDocumentoPago(detalle_pagoPos_en_blanco.pago);
-        //$("#PuntoDeVenta_ModalPagoDocumento_gridMovimientosDEL").dxDataGrid("instance").addRow();
-        //$("#PuntoDeVenta_ModalPagoDocumento_gridMovimientosNew").dxDataGrid("instance").addRow();
-
         // Recibido
-        $("#PuntoDeVenta_ModalPagoDocumento_TotalBanco").dxNumberBox(
+        $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
         {
             readOnly: true,
             //text: "Recibido",
@@ -9469,6 +8218,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
             },
         });
+
+        valor_recibido = $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox("instance").option().value;
 
         // Cambio
         $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
@@ -9538,7 +8289,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             },
         });
 
-                //Botón Imprimir 2
+        //Botón Imprimir 2
         $("#PuntoDeVenta_ModalPagoDocumento_BtnNoImprimir").dxButton({
             icon: "arrowdown",
             text: "No imprimir",
@@ -9547,7 +8298,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 // Validar si la factura fue pagada totalmente
                 if (valor_cambio < 0) {
                     ErrorGeneral('El documento no ha sido cancelado en su totalidad');
-                }                
+                }
                 // Cerrar ventana de Pagos
                 cerrarModal('PuntoDeVenta_ModalPagoDocumento');
             },
@@ -9567,7 +8318,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 // Cerrar ventana de Pagos
                 cerrarModal('PuntoDeVenta_ModalPagoDocumento');
             },
-        });        
+        });
     }
 
     //Carga nuevo Detalle Banco de Pago en Blanco
@@ -9589,85 +8340,75 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     }
 
     //Actualizar Documento Banco Pago
-    function ActualizarDocumentoBancoPago(detalle, index) {
+    //function ActualizarDocumentoBancoPago(detalle, index) {
+    //    detalle = {
+    //        "IdSeguridad": detalle.IdSeguridad,
+    //        "IntTransaccion": txt_hgi_PuntoDeVenta_Transaccion,
+    //        "IntDocumento": txt_hgi_PuntoDeVenta_Documento,//$("#TxtDocumentosPago_Documento").dxNumberBox("instance").option().value,
+    //        "IdRegistro": index,
+    //        "IntForPago": $("#txt_filtro_DocumentosPagoPos_Detalle_FPago_" + index).val(),//detalle.FPago,
+    //        "StrDocRef": (detalle.DocRef == undefined || detalle.DocRef == "") ? "0" : detalle.DocRef,
+    //        "StrBanco": $("#txt_filtro_DocumentosPagoPos_Detalle_Banco_" + index).val(),//detalle.StrBanco,
+    //        "IntValor": $('#txtdocumento_banco_pagoPos_Valor_' + index).dxNumberBox("instance").option().value,//detalle.Valor,
+    //        "StrObservaciones": ($("#txtdocumento_observacion_pagoPos_cursor_" + index).val() == undefined || $("#txtdocumento_observacion_pagoPos_cursor_" + index).val() == "") ? "" : $("#txtdocumento_observacion_pagoPos_cursor_" + index).val(),//detalle.StrObservaciones//detalle.N
+    //        "StrTransref": "0",
+    //    }
+    //    //angular.element('#DocumentosPagoController').scope().GuardarDetallePagoDocumentoCtrl(detalle, index);		
+    //    $rootScope.GuardarPagoDocumentoCtrl(detalle, index);
+    //}
 
-        detalle = {
-            "IdSeguridad": detalle.IdSeguridad,
-            "IntTransaccion": txt_hgi_PuntoDeVenta_Transaccion,
-            "IntDocumento": txt_hgi_PuntoDeVenta_Documento,//$("#TxtDocumentosPago_Documento").dxNumberBox("instance").option().value,
-            "IdRegistro": index,
-            "IntForPago": $("#txt_filtro_DocumentosPagoPos_Detalle_FPago_" + index).val(),//detalle.FPago,
-            "StrDocRef": (detalle.DocRef == undefined || detalle.DocRef == "") ? "0" : detalle.DocRef,
-            "StrBanco": $("#txt_filtro_DocumentosPagoPos_Detalle_Banco_" + index).val(),//detalle.StrBanco,
-            "IntValor": $('#txtdocumento_banco_pagoPos_Valor_' + index).dxNumberBox("instance").option().value,//detalle.Valor,
-            "StrObservaciones": ($("#txtdocumento_observacion_pagoPos_cursor_" + index).val() == undefined || $("#txtdocumento_observacion_pagoPos_cursor_" + index).val() == "") ? "" : $("#txtdocumento_observacion_pagoPos_cursor_" + index).val(),//detalle.StrObservaciones//detalle.N
-            "StrTransref": "0",
-        }
+    //$rootScope.GuardarPagoDocumentoCtrl = function (detalle, index) {
+    //    if (detalle.IdSeguridad == undefined || detalle.IdSeguridad == "") {
+    //        //validación para que no guarde dos veces el mismo detalle
+    //        if (guardando_doc_pago_en_proceso) {
+    //            DevExpress.ui.notify("El proceso anterior, aun no ha ternimado", 'error', 3000);
+    //            return false;
+    //        } else {
+    //            guardando_doc_pago_en_proceso = true;
+    //        }
+    //        $("#txtdocumento_banco_pago_Boton_" + index).hide();
+    //        SrvDocumentos.GuardarPago(detalle).then(function (data) {
+    //            //$("#txtdocumento_banco_pago_Boton_" + index).hide();
+    //            consecutivoPagoPos = 0;
+    //            valor_cambio = data.Cambio;
+    //            //$('.PuntoDeVenta_ModalPagoDocumento_RecibidoPos').text("PAGO:  " + FormatoHgi.monto(data.Pagado).replace("$-", "-$"));
+    //            $('.PuntoDeVenta_ModalPagoDocumento_RecibidoPos').dxNumberBox({ value: FormatoHgi.monto(data.Pagado) });
+    //            $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox({ value: FormatoHgi.monto(data.Cambio) });
+    //            ConsultarDocumentosPagoPos(data);
+    //            setTimeout(function () {
+    //                $('#txt_filtro_DocumentosPagoPos_Detalle_FPago_' + (index + 1)).focus();
+    //                guardando_doc_pago_en_proceso = false;
+    //            }, 2000);
+    //        }, function (response) {
+    //            guardando_doc_pago_en_proceso = false;
+    //        });
+    //    } else {
+    //        SrvDocumentos.EditarPago(detalle).then(function (data) {
+    //            //$("#txtdocumento_banco_pago_Boton_" + index).hide();
+    //            var lista_detalles_actualizados = data.detalles;
+    //            consecutivoPagoPos = 0;
+    //            valor_cambio = data.Cambio;
+    //            //$('.PuntoDeVenta_ModalPagoDocumento_RecibidoPos').text("PAGO:  " + FormatoHgi.monto(data.Pagado).replace("$-", "-$"));
+    //            $('.PuntoDeVenta_ModalPagoDocumento_RecibidoPos').dxNumberBox({ value: FormatoHgi.monto(data.Pagado) });
+    //            $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox({ value: FormatoHgi.monto(data.Cambio) });
+    //            ConsultarDocumentosPagoPos(data);
+    //            setTimeout(function () {
+    //                $('#txt_filtro_DocumentosPagoPos_Detalle_FPago_' + (index + 1)).focus();
+    //                guardando_doc_pago_en_proceso = false;
+    //            }, 2000);
+    //        });
+    //    }
+    //}
 
-        //angular.element('#DocumentosPagoController').scope().GuardarDetallePagoDocumentoCtrl(detalle, index);		
-        $rootScope.GuardarPagoDocumentoCtrl(detalle, index);
-    }
-
-    $rootScope.GuardarPagoDocumentoCtrl = function (detalle, index) {
-
-        if (detalle.IdSeguridad == undefined || detalle.IdSeguridad == "") {
-            //validación para que no guarde dos veces el mismo detalle
-            if (guardando_doc_pago_en_proceso) {
-                DevExpress.ui.notify("El proceso anterior, aun no ha ternimado", 'error', 3000);
-                return false;
-            } else {
-                guardando_doc_pago_en_proceso = true;
-            }
-            $("#txtdocumento_banco_pago_Boton_" + index).hide();
-            SrvDocumentos.GuardarPago(detalle).then(function (data) {
-                //$("#txtdocumento_banco_pago_Boton_" + index).hide();
-                consecutivoPagoPos = 0;
-                valor_cambio = data.Cambio;
-                //$('#PuntoDeVenta_ModalPagoDocumento_TotalBanco').text("PAGO:  " + FormatoHgi.monto(data.Pagado).replace("$-", "-$"));
-                $('#PuntoDeVenta_ModalPagoDocumento_TotalBanco').dxNumberBox({ value: FormatoHgi.monto(data.Pagado) });
-                $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox({ value: FormatoHgi.monto(data.Cambio) });
-
-                ConsultarDocumentosPagoPos(data);
-
-                setTimeout(function () {
-
-                    $('#txt_filtro_DocumentosPagoPos_Detalle_FPago_' + (index + 1)).focus();
-                    guardando_doc_pago_en_proceso = false;
-                }, 2000);
-
-            }, function (response) {
-                guardando_doc_pago_en_proceso = false;
-            });
-        } else {
-            SrvDocumentos.EditarPago(detalle).then(function (data) {
-                //$("#txtdocumento_banco_pago_Boton_" + index).hide();
-                var lista_detalles_actualizados = data.detalles;
-                consecutivoPagoPos = 0;
-                valor_cambio = data.Cambio;
-                //$('#PuntoDeVenta_ModalPagoDocumento_TotalBanco').text("PAGO:  " + FormatoHgi.monto(data.Pagado).replace("$-", "-$"));
-                $('#PuntoDeVenta_ModalPagoDocumento_TotalBanco').dxNumberBox({ value: FormatoHgi.monto(data.Pagado) });
-                $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox({ value: FormatoHgi.monto(data.Cambio) });
-
-                ConsultarDocumentosPagoPos(data);
-
-                setTimeout(function () {
-                    $('#txt_filtro_DocumentosPagoPos_Detalle_FPago_' + (index + 1)).focus();
-                    guardando_doc_pago_en_proceso = false;
-                }, 2000);
-            });
-        }
-
-    }
-
-    function EliminarPagoPos(IdSeguridad) {
-        SrvDocumentos.EliminarPagoPos(IdSeguridad).then(function (data) {
-            valor_cambio = data.Cambio;
-            //$('#PuntoDeVenta_ModalPagoDocumento_TotalBanco').text("PAGO:  " + FormatoHgi.monto(data.Pagado).replace("$-", "-$"));
-            $('#PuntoDeVenta_ModalPagoDocumento_TotalBanco').dxNumberBox({ value: FormatoHgi.monto(data.Pagado) });
-            $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox({ value: FormatoHgi.monto(data.Cambio) });
-            ConsultarDocumentosPagoPos(data);
-        });
-    }
+    //function EliminarPagoPos(IdSeguridad) {
+    //    SrvDocumentos.EliminarPagoPos(IdSeguridad).then(function (data) {
+    //        valor_cambio = data.Cambio;
+    //        //$('.PuntoDeVenta_ModalPagoDocumento_RecibidoPos').text("PAGO:  " + FormatoHgi.monto(data.Pagado).replace("$-", "-$"));
+    //        $('.PuntoDeVenta_ModalPagoDocumento_RecibidoPos').dxNumberBox({ value: FormatoHgi.monto(data.Pagado) });
+    //        $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox({ value: FormatoHgi.monto(data.Cambio) });
+    //        ConsultarDocumentosPagoPos(data);
+    //    });
+    //}
 
     function ValidaTopeUVT(total_doc) {
         $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: false });

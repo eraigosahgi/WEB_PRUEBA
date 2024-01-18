@@ -1204,7 +1204,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 var datos = formData.Get("values");
 
                 if (String.IsNullOrEmpty(datos) || datos == "{}")
-                    throw new ApplicationException("No se pudo agregar el registro porque no se recibieron datos.");
+                {
+                    return Request.CreateResponse(HttpStatusCode.OK);
+                }
 
                 // Instanciar objeto de TblDocumentosPago
                 var newRegistro = new TblDocumentosPago();
@@ -1383,11 +1385,15 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             {
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
                 Ctrl_DocumentosPago _documento = new Ctrl_DocumentosPago(auth);
                 TblDocumentosPago DocumentoPago = _documento.ConsultarPorCodigo(IdSeguridad);
 
+                if (DocumentoPago == null)
+                {
+                    throw new ApplicationException("Este registro no se encuentra guardado");
+                }
                 //Eliminamos registro
                 _documento.Eliminar(DocumentoPago);
 
@@ -1459,9 +1465,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
             catch (Exception e)
             {
-                if (e.InnerException.InnerException.Message.Contains("conflict"))
+                if (e.InnerException != null)
                 {
-                    return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se pudo eliminar el registro, es posible que ya este asociado a un producto");
+                    if (e.InnerException.InnerException.Message.Contains("conflict"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se pudo eliminar el registro, es posible que ya este asociado.");
+                    }
+
                 }
 
                 //Aqui debemos colocar el objeto con el que se va a responder
