@@ -81,12 +81,26 @@ namespace HGICtrlGeneral.Usuarios
                 try
                 {
                     StreamReader reader2;
+
+                    // Instanciar objeto de TblOpcionesAyuda
                     List<TblOpcionesAyuda> datos = new List<TblOpcionesAyuda>();
-                    string ruta_archivo_documentacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion");
+
+                    // Instanciar variables
                     string archivo_ayuda = string.Empty;
                     string ayuda = string.Empty;
 
-                    archivo_ayuda = string.Format(@"{0}/DocumentacionMenu/Documentacion.json", ruta_archivo_documentacion);
+                    // Obtener ruta física donde está el archivo JSON de la documentación para Happgi
+                    string ruta_archivo_documentacion = string.Format(@"{0}\DocumentacionMenuHappgi", Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion_happgi"));
+
+                    // Si la edición del aplicativo no es Happgi,
+                    // Obtener ruta donde está el archivo JSON de la documentación para el ERP Web
+                    if (authentication.App_Edicion_Codigo > 1) {
+                        // Ruta servicio ERP Web
+                        ruta_archivo_documentacion = string.Format(@"{0}\DocumentacionMenuERPWeb", Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion_erp_web"));
+                    }
+
+                    // Obtener ruta completa archivo
+                    archivo_ayuda = string.Format(@"{0}/Documentacion.json", ruta_archivo_documentacion);
 
                     WebClient client = new WebClient();
                     Stream stream = client.OpenRead(archivo_ayuda);
@@ -98,7 +112,17 @@ namespace HGICtrlGeneral.Usuarios
                         if (!string.IsNullOrEmpty(ayuda))
                         {
                             datos = JsonConvert.DeserializeObject<List<TblOpcionesAyuda>>(ayuda);
-                            lista_objeto_ayuda = datos.Where(x => !string.IsNullOrEmpty(x.StrAyuda)).ToList();
+
+                            // Validar edición aplicativo
+                            if (authentication.App_Edicion_Codigo <= 1)
+                            {
+                                // Consultar enlaces de ayuda Happgi que no estén vacíos
+                                lista_objeto_ayuda = datos.Where(x => !string.IsNullOrEmpty(x.StrAyuda)).ToList();
+                            }
+                            else {
+                                // Consultar enlaces de ayuda ERP Web que no estén vacíos
+                                lista_objeto_ayuda = datos.Where(x => !string.IsNullOrEmpty(x.StrAyudaHGI)).ToList();
+                            }
                         }
                         try
                         {

@@ -93,20 +93,34 @@ namespace HGIWebApi.Views
             // Consultar todos los enlaces de ayuda
             var datos = ctrl_ayuda.Consultar(false);
 
-            // Actualizar archivo JSON
-            ActualizarDocumentacionMenu(JsonConvert.SerializeObject(datos));
+            // Convertir datos a objeto JSON
+            var enlacesAyuda = JsonConvert.SerializeObject(datos);
+
+            // Actualizar archivo JSON con los enlaces de ayuda para Happgi
+            ActualizarDocumentacionMenu(true, enlacesAyuda);
+
+            // Actualizar archivo JSON con los enlaces de ayuda para ERP Web
+            ActualizarDocumentacionMenu(false, enlacesAyuda);
         }
 
         /// <summary>
         /// Actualiza la informacion de la documentacion para el menu de Happgi y el ERP Web
         /// </summary>
         /// <param name="contenido"></param>
-        public static void ActualizarDocumentacionMenu(string contenido)
+        public static void ActualizarDocumentacionMenu(bool esHappgi, string contenido)
         {
             StreamWriter sw = null;
             try
             {
-                string ruta_archivo_documentacion = string.Format(@"{0}\DocumentacionMenu", Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion"));
+                // Obtener ruta donde se guardará el archivo JSON de la documentación para Happgi
+                string ruta_archivo_documentacion = string.Format(@"{0}\DocumentacionMenuHappgi", Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion_happgi"));
+
+                // Si la edición del aplicativo no es Happgi,
+                // Obtener ruta donde se guardará el archivo JSON de la documentación para el ERP Web
+                if (!esHappgi)
+                {
+                    ruta_archivo_documentacion = string.Format(@"{0}\DocumentacionMenuERPWeb", Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion_erp_web"));
+                }
 
                 // asegura la existencia del archivo
                 Cl_Directorio.CrearDirectorio(ruta_archivo_documentacion);

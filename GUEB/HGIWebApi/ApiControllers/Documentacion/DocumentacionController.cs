@@ -22,7 +22,8 @@ namespace HGIWebApi.ApiControllers.Documentacion
 
 		string CodigoOpcion = "239999911";
 
-		[JwtAuthentication]
+        #region Consultas
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("Api/DocumentacionApi/Consultar")]
 		public HttpResponseMessage Consultar()
@@ -55,14 +56,26 @@ namespace HGIWebApi.ApiControllers.Documentacion
 
 			try
 			{
-				string ruta_archivo_documentacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion");
-				string archivo_ayuda = string.Empty;
+                // Instanciar variables
+                string archivo_ayuda = string.Empty;
 				string ayuda = string.Empty;
                 string url_ayuda = "";
 
-				archivo_ayuda = string.Format(@"{0}/DocumentacionMenu/Documentacion.json", ruta_archivo_documentacion);
+                // Obtener ruta física donde está el archivo JSON de la documentación para Happgi
+                string ruta_archivo_documentacion = string.Format(@"{0}\DocumentacionMenuHappgi", Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion_happgi"));
 
-				WebClient client = new WebClient();
+                // Si la edición del aplicativo no es Happgi,
+                // Obtener ruta donde está el archivo JSON de la documentación para el ERP Web
+                if (edicionApp > 1)
+                {
+                    // Ruta servicio ERP Web
+                    ruta_archivo_documentacion = string.Format(@"{0}\DocumentacionMenuERPWeb", Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion_erp_web"));
+                }
+
+                // Obtener ruta completa archivo
+                archivo_ayuda = string.Format(@"{0}/Documentacion.json", ruta_archivo_documentacion);
+
+                WebClient client = new WebClient();
 				Stream stream = client.OpenRead(archivo_ayuda);
 				reader2 = new StreamReader(stream);
 				ayuda = reader2.ReadToEnd();
@@ -81,7 +94,7 @@ namespace HGIWebApi.ApiControllers.Documentacion
                             // Obtener URL ayuda Happgi
                             url_ayuda = tabla_ayuda.StrAyuda;
                         } else {
-                            // Obtener URL ayuda Happgi
+                            // Obtener URL ayuda ERP Web
                             url_ayuda = tabla_ayuda.StrAyudaHGI;
                         }
 
@@ -119,13 +132,15 @@ namespace HGIWebApi.ApiControllers.Documentacion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, excepcion.Message);
 			}
 		}
+        #endregion Consultas
 
+        #region Inserciones
         /// <summary>
         /// Agrega enlaces de ayuda a las opciones del menú
         /// </summary>
         /// <param name="form">Objeto con los datos del formulario</param>
         /// <returns>Objeto con los datos del registro agregado</returns>
-		[JwtAuthentication]
+        [JwtAuthentication]
 		[HttpPost]
 		[Route("Api/DocumentacionApi/Insertar")]
 		public HttpResponseMessage Insertar(FormDataCollection form)
@@ -170,6 +185,7 @@ namespace HGIWebApi.ApiControllers.Documentacion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+        #endregion Inserciones
 
         /// <summary>
         /// Actualiza los enlaces de ayuda de las opciones del menú
@@ -318,28 +334,50 @@ namespace HGIWebApi.ApiControllers.Documentacion
 
 		public void ActualizarDocumentacionMenu()
 		{
-			ModeloAutenticacion auth = ObtenerModeloAyuda();
-			Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
-			var datos = ctrl_ayuda.Consultar(false);
-			ActualizarDocumentacionMenu(JsonConvert.SerializeObject(datos));
-		}
+            // Obtener datos de autenticación
+            ModeloAutenticacion auth = ObtenerModeloAyuda();
+
+            // Instanciar objeto de Ctrl_OpcionesAyuda
+            Ctrl_OpcionesAyuda ctrl_ayuda = new Ctrl_OpcionesAyuda(auth);
+
+            // Consultar todos los enlaces de ayuda
+            var datos = ctrl_ayuda.Consultar(false);
+
+            // Convertir datos a objeto JSON
+            var enlacesAyuda = JsonConvert.SerializeObject(datos);
+
+            // Actualizar archivo JSON con los enlaces de ayuda para Happgi
+            ActualizarDocumentacionMenu(true, enlacesAyuda);
+
+            // Actualizar archivo JSON con los enlaces de ayuda para ERP Web
+            ActualizarDocumentacionMenu(false, enlacesAyuda);
+        }
 
 		/// <summary>
 		/// Actualiza la informacion de la documentacion para el menu de happgi
 		/// </summary>
 		/// <param name="contenido"></param>
-		public static void ActualizarDocumentacionMenu(string contenido)
+		public static void ActualizarDocumentacionMenu(bool esHappgi, string contenido)
 		{
 			StreamWriter sw = null;
 			try
 			{
-				string ruta_archivo_documentacion = string.Format(@"{0}\DocumentacionMenu", Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion"));
+                // Obtener ruta física donde está el archivo JSON de la documentación para Happgi
+                string ruta_archivo_documentacion = string.Format(@"{0}\DocumentacionMenuHappgi", Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion_happgi"));
 
-				// asegura la existencia del archivo
-				Cl_Directorio.CrearDirectorio(ruta_archivo_documentacion);
+                // Si la edición del aplicativo no es Happgi,
+                // Obtener ruta donde está el archivo JSON de la documentación para el ERP Web
+                if (!esHappgi)
+                {
+                    // Ruta servicio ERP Web
+                    ruta_archivo_documentacion = string.Format(@"{0}\DocumentacionMenuERPWeb", Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion_erp_web"));
+                }
 
-				// ruta completa del archivo de documentacion
-				ruta_archivo_documentacion = string.Format(@"{0}\Documentacion.json", ruta_archivo_documentacion);
+                // asegura la existencia del archivo
+                Cl_Directorio.CrearDirectorio(ruta_archivo_documentacion);
+
+                // Obtener ruta completa del archivo de documentación
+                ruta_archivo_documentacion = string.Format(@"{0}\Documentacion.json", ruta_archivo_documentacion);
 
 				Cl_Archivo.Borrar(ruta_archivo_documentacion);
 				// asegura la creación del archivo de documentacion
