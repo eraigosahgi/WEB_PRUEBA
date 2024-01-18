@@ -390,11 +390,11 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
     }
 
     function titleTemplate(itemData, itemIndex, itemElement) {
-        itemElement.append($('<i style="margin: -10px 5px -10px -10px; font-size: 14px !important">').addClass(itemData.Icon));     
+        itemElement.append($('<i style="margin: -10px 5px -10px 0px; font-size: 14px !important">').addClass(itemData.Icon));     
         itemElement.append($('<span>').text(`${itemData.Titulo}`));
         if (!itemData.isLast) {
             itemElement.append(
-                $('<i style="margin-left:8% !important; font-size:14px !important; color: red !important">').addClass('dx-icon').addClass('dx-icon-close').click(() => {
+                $('<i style="margin-left: 5px !important; font-size:14px !important; color: red !important">').addClass('dx-icon').addClass('dx-icon-close').click(() => {
                     $rootScope.ListaTabsMenu(itemData.Permiso, itemData.Ruta, itemData.Titulo, true);
                 }));
         }

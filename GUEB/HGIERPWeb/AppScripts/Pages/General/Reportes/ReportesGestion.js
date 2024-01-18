@@ -12,6 +12,60 @@ AlmacenReportesColumnas = new DevExpress.data.ArrayStore({
     data: Reportes_Columnas_Storage
 });
 
+const Aplicativos = [{
+    ID: 23,
+    DESCRIPCION: 'Administrativo'
+}, {
+    ID: 24,
+    DESCRIPCION: 'Contable'
+}, {
+    ID: 25,
+    DESCRIPCION: 'Nómina'
+}, {
+    ID: 26,
+    DESCRIPCION: 'POS'
+}, {
+    ID: 27,
+    DESCRIPCION: 'CRM'
+}]
+
+const Grupos = [{
+    ID: '0',
+    DESCRIPCION: 'Maestros'
+}, {
+    ID: '1',
+    DESCRIPCION: 'Movimientos'
+}, {
+    ID: '2',
+    DESCRIPCION: 'Gestión'
+}, {
+    ID: '3',
+    DESCRIPCION: 'Sistema'
+}]
+
+const SubGrupos = [{
+    ID: '0',
+    DESCRIPCION: 'Maestros'
+}, {
+    ID: '1',
+    DESCRIPCION: 'Documentos'
+}, {
+    ID: '2',
+    DESCRIPCION: 'Punto de venta'
+}, {
+    ID: '3',
+    DESCRIPCION: 'Inventarios'
+}, {
+    ID: '4',
+    DESCRIPCION: 'Cartera'
+}, {
+    ID: '5',
+    DESCRIPCION: 'Costos'
+}, {
+    ID: '6',
+    DESCRIPCION: 'Seguridad'
+}]
+
 const filstrosFechas = [{
     ID: 0,
     DESCRIPCION: 'Fechas'
@@ -175,7 +229,36 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
                             .appendTo(container);
                     }
                 },
-
+                {
+                    dataField: "Aplicacion",
+                    caption: "Aplicativo",
+                    dataType: "number",
+                    lookup: {
+                        dataSource: Aplicativos,
+                        displayExpr: 'ID',
+                        valueExpr: 'ID',
+                    },
+                },
+                {
+                    dataField: "StrGrupo",
+                    caption: "Grupo",
+                    dataType: "string",
+                    lookup: {
+                        dataSource: Grupos,
+                        displayExpr: 'DESCRIPCION',
+                        valueExpr: 'ID',
+                    },
+                },
+                {
+                    dataField: "StrSubGrupo",
+                    caption: "SubGrupo",
+                    dataType: "string",
+                    lookup: {
+                        dataSource: SubGrupos,
+                        displayExpr: 'DESCRIPCION',
+                        valueExpr: 'ID',
+                    },
+                },
                 {
                     dataField: "StrIdReporte",
                     caption: "Codigo",
@@ -201,6 +284,7 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
                 {
                     caption: "Activo",
                     dataField: "Activado",
+                    dataType: "boolean"
                 }
                 ]
 
@@ -258,7 +342,7 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
     $("#BtnActualizarReporte").dxButton({
         icon: "refresh", elementAttr: { title: "Actualizar" },
         onClick: function (e) {
-            ObtenerReportes();
+            $rootScope.ObtenerReportes();
         }
     });
     //Carga los Datos al array
@@ -284,8 +368,38 @@ app.controller('GestionReportesController', function GestionReportesController($
 	    validationGroup: ValidarGestionReportes
 	});
 
-    $("#txtIdReporte").dxTextBox({
+    $('#txtReporte_Aplicativo').dxLookup({
         tabIndex: 23101120,
+        items: Aplicativos,
+        displayExpr: function (Aplicativos) {
+            return Aplicativos && + Aplicativos.ID + ' - ' + Aplicativos.DESCRIPCION;
+        },
+        valueExpr: 'ID',
+        //value: employees[0].ID,       
+    });
+
+    $('#txtReporte_Grupo').dxLookup({
+        tabIndex: 23101121,
+        items: Grupos,
+        displayExpr: function (Aplicativos) {
+            return Aplicativos && +Aplicativos.ID + ' - ' + Aplicativos.DESCRIPCION;
+        },
+        valueExpr: 'ID',
+        //value: employees[0].ID,       
+    });
+
+    $('#txtReporte_SubGrupo').dxLookup({
+        tabIndex: 23101122,
+        items: SubGrupos,
+        displayExpr: function (Aplicativos) {
+            return Aplicativos && +Aplicativos.ID + ' - ' + Aplicativos.DESCRIPCION;
+        },
+        valueExpr: 'ID',
+        //value: employees[0].ID,       
+    });
+
+    $("#txtIdReporte").dxTextBox({
+        tabIndex: 23101123,
         accessKey: "StrIdReporte",
         onValueChanged: function (data) {
             DatosReporte_StrIdReporte = data.value;
@@ -311,7 +425,7 @@ app.controller('GestionReportesController', function GestionReportesController($
 
 
     $("#btnreporte_disenio").dxButton({
-        tabIndex: 23101122,
+        tabIndex: 23101127,
         icon: 'edit',
         text: "Diseñar",
         type: "normal",
@@ -348,7 +462,7 @@ app.controller('GestionReportesController', function GestionReportesController($
 
     $("#txtIdReporte").focus();
     $("#txtReporte_Descripcion").dxTextBox({
-        tabIndex: 23101121,
+        tabIndex: 23101124,
         name: "Descripcion",
         onValueChanged: function (data) {
             DatosReporte_StrDescripcion = data.value;
@@ -366,14 +480,8 @@ app.controller('GestionReportesController', function GestionReportesController($
         }]
     });
 
-
-
-
-
-   
-
     $('#txtReporte_Tipo_Filtro').dxLookup({
-        tabIndex: 23101122,
+        tabIndex: 23101125,
         items: filstrosFechas,
         displayExpr: 'DESCRIPCION',
         valueExpr: 'ID',
@@ -382,7 +490,7 @@ app.controller('GestionReportesController', function GestionReportesController($
 
 
     $("#txtReporte_Estado_Activo").dxCheckBox({
-        tabIndex: 23101123,
+        tabIndex: 23101126,
         name: "Activo",
         text: 'Activo',
         value: false
@@ -391,7 +499,7 @@ app.controller('GestionReportesController', function GestionReportesController($
 
     //Botón guardar
     $("#BtnGuardarReportes").dxButton({
-        tabIndex: 23101124,
+        tabIndex: 23101128,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -418,6 +526,9 @@ app.controller('GestionReportesController', function GestionReportesController($
         //Nuevo
         if (Proceso == "Nuevo") {
             var ObjReporte = ({
+                Aplicacion: $('#txtReporte_Aplicativo').dxLookup("instance").option().value,
+                StrGrupo: $('#txtReporte_Grupo').dxLookup("instance").option().value,
+                StrSubGrupo: $('#txtReporte_SubGrupo').dxLookup("instance").option().value,
                 StrIdReporte: DatosReporte_StrIdReporte,
                 StrDescripcion: DatosReporte_StrDescripcion,
                 Activado: ($("#txtReporte_Estado_Activo").dxCheckBox("instance").option().value) ? 1 : 0,
@@ -444,6 +555,9 @@ app.controller('GestionReportesController', function GestionReportesController($
         if (Proceso == "Editar") {
 
             var ObjReporte = ({
+                Aplicacion: $('#txtReporte_Aplicativo').dxLookup("instance").option().value,
+                StrGrupo: $('#txtReporte_Grupo').dxLookup("instance").option().value,
+                StrSubGrupo: $('#txtReporte_SubGrupo').dxLookup("instance").option().value,
                 StrIdReporte: DatosReporte_StrIdReporte,
                 StrDescripcion: DatosReporte_StrDescripcion,
                 Activado: ($("#txtReporte_Estado_Activo").dxCheckBox("instance").option().value) ? 1 : 0,
@@ -493,9 +607,13 @@ app.controller('GestionReportesController', function GestionReportesController($
 
     //Editar
     $rootScope.editarReporte = function (data) {
+        console.log(data);
         IdSeguridad_Reporte = data.IdSeguridad;
         CodigoReporteGlobal = data.StrIdReporte;
         $("#btnreporte_disenio").dxButton({ disabled: false });
+        $('#txtReporte_Aplicativo').dxLookup({ value: data.Aplicacion });
+        $('#txtReporte_Grupo').dxLookup({ value: data.StrGrupo });
+        $('#txtReporte_SubGrupo').dxLookup({ value: data.StrSubGrupo });
         $("#txtIdReporte").dxTextBox({ value: data.StrIdReporte });
         $("#txtReporte_Descripcion").dxTextBox({ value: data.StrDescripcion });
         $('#txtReporte_Tipo_Filtro').dxLookup({ value: data.IntTipoFiltro });
@@ -515,6 +633,9 @@ app.controller('GestionReportesController', function GestionReportesController($
     //Limpia la pantalla para crear nuevo registro
     limpiarReporte = function () {
         $("#txtIdReporte").dxTextBox({ disabled: false });
+        $('#txtReporte_Aplicativo').dxLookup({ value: "" });
+        $('#txtReporte_Grupo').dxLookup({ value: "" });
+        $('#txtReporte_SubGrupo').dxLookup({ value: "" });
         $("#txtIdReporte").dxTextBox({ value: "" });
         $("#txtReporte_Descripcion").dxTextBox({ value: "" });
         $('#txtReporte_Tipo_Filtro').dxLookup({ value: "" });
@@ -525,7 +646,7 @@ app.controller('GestionReportesController', function GestionReportesController($
     }
 
     $("#BtnCancelarReportes").dxButton({
-        tabIndex: 4,
+        tabIndex: 29,
         icon: "close",
         text: "Cerrar",
         type: "normal",

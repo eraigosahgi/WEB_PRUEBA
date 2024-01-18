@@ -83,7 +83,10 @@ namespace HGIWebApi.ApiControllers.Reportes
                         t_reporte.StrDescripcion,
                         t_reporte.StrReporte,
                         t_reporte.Activado,
-                        t_reporte.IntTipoFiltro
+                        t_reporte.IntTipoFiltro,
+                        t_reporte.Aplicacion,
+                        t_reporte.StrGrupo,
+                        t_reporte.StrSubGrupo
                     }
                 };
                 //Respuesta correcta
@@ -121,6 +124,9 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 var datos = _reporte.Consultar(reportes.StrIdReporte);
 
+                datos.Aplicacion = reportes.Aplicacion;
+                datos.StrGrupo = reportes.StrGrupo;
+                datos.StrSubGrupo = reportes.StrSubGrupo;
                 datos.StrDescripcion = reportes.StrDescripcion;
                 datos.Activado = reportes.Activado;
                 datos.IntTipoFiltro = reportes.IntTipoFiltro;
@@ -142,7 +148,10 @@ namespace HGIWebApi.ApiControllers.Reportes
                         t_reporte.StrDescripcion,
                         t_reporte.StrReporte,
                         t_reporte.Activado,
-                        t_reporte.IntTipoFiltro
+                        t_reporte.IntTipoFiltro,
+                        t_reporte.Aplicacion,
+                        t_reporte.StrGrupo,
+                        t_reporte.StrSubGrupo
                     }
                 };
                 //Respuesta correcta
@@ -163,6 +172,7 @@ namespace HGIWebApi.ApiControllers.Reportes
 
         #endregion
 
+        #region Eliminar
         [JwtAuthentication]
         [HttpDelete]
         [Route("api/Reportes/Eliminar")]
@@ -194,7 +204,10 @@ namespace HGIWebApi.ApiControllers.Reportes
                         t_reporte.StrDescripcion,
                         t_reporte.StrReporte,
                         t_reporte.Activado,
-                        t_reporte.IntTipoFiltro
+                        t_reporte.IntTipoFiltro,
+                        t_reporte.Aplicacion,
+                        t_reporte.StrGrupo,
+                        t_reporte.StrSubGrupo
                     }
                 };
                 //Respuesta correcta
@@ -212,8 +225,9 @@ namespace HGIWebApi.ApiControllers.Reportes
             }
 
         }
+        #endregion
 
-
+        #region Consultar
         //Este metodo es el que llama cualquier usuario desde su servicio, y este llama a ConsultarListaReportes, que es el centralizado que es anonimo
         [JwtAuthentication]
         [HttpGet]
@@ -293,7 +307,10 @@ namespace HGIWebApi.ApiControllers.Reportes
                         d.StrDescripcion,
                         d.StrReporte,
                         Activado = (d.Activado == 1) ? true : false,
-                        d.IntTipoFiltro
+                        d.IntTipoFiltro,
+                        d.Aplicacion,
+                        d.StrGrupo,
+                        d.StrSubGrupo
                     })
                 };
 
@@ -339,7 +356,10 @@ namespace HGIWebApi.ApiControllers.Reportes
                         d.StrDescripcion,
                         d.StrReporte,
                         Activado = (d.Activado == 1) ? true : false,
-                        d.IntTipoFiltro
+                        d.IntTipoFiltro,
+                        d.Aplicacion,
+                        d.StrGrupo,
+                        d.StrSubGrupo
                     })
                 };
 
@@ -1008,6 +1028,7 @@ namespace HGIWebApi.ApiControllers.Reportes
             }
 
         }
+        #endregion
 
         [JwtAuthentication]
         [HttpPost]

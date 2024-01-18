@@ -124,7 +124,9 @@ namespace HGICtrlGeneral.Reportes
 				if (objeto_retorno == null)
 					throw new ApplicationException("Registro No encontrado.");
 
-				objeto_retorno.Activado = objeto.Activado;
+                objeto_retorno.StrGrupo = objeto.StrGrupo;
+                objeto_retorno.StrSubGrupo = objeto.StrSubGrupo;
+                objeto_retorno.Activado = objeto.Activado;
 				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
 				objeto_retorno.StrReporte = objeto.StrReporte;
 
