@@ -255,6 +255,10 @@ namespace HGICtrlGeneral.Configuracion
 				if (objeto == null)
 					throw new ApplicationException("No se encontraron datos.");
 
+                if (autenticacion.App_Edicion_Codigo < 1) {
+                    objeto.IntCreaEncabezadoDoc = 0;
+                }
+
 				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
 
 				objeto = Convertir(objeto);

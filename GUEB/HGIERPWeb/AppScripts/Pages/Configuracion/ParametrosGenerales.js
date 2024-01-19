@@ -192,6 +192,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
     //Campos Pestaña Defecto
     var Datos_TblIvasDef;
+    var Datos_TblFormasDePAgoDef;
 
     function SeleccionarItem(miArray, ID) {
         for (var i = 0; i < miArray.length; i += 1) {
@@ -3266,6 +3267,29 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 },
             });
 
+            CargarListaLookup("api/FormasPago/ConsultarNew", "txtPG_FormasDePagoDef", "Forma Pago", "IntIdFormaPago", "StrDescripcion", 10532824);
+            $("#txtPG_FormasDePagoDef").dxLookup({
+                name: "txtPG_FormasDePagoDef",
+                accessKey: "txtPG_FormasDePagoDef",
+                disabled: true,
+                value: datos.TblFormasDePAgoDef,
+                placeholder: '',
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                onValueChanged: function (data) {
+                    Datos_TblFormasDePAgoDef = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_TblFormasDePAgoDef = datos.TblFormasDePAgoDef;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("txtPG_FormasDePagoDef");
+                    }
+                }
+            });
+
             $("#PG_DireccionDef").dxTextBox({ disabled: true });
             $("#PG_DireccionDef").dxTextBox({ value: datos.StrTerDireccionDef });
             setTimeout(function () {
@@ -4522,6 +4546,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             //    Desbloquear_PG_Tarifa();
             //}, 1400);
             $("#txtPG_TarifaIva").dxLookup({ disabled: false });
+            $("#txtPG_FormasDePagoDef").dxLookup({ disabled: false });
 
 
             $("#PG_DireccionDef").dxTextBox({ disabled: false });
@@ -4955,6 +4980,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             Bloquear_PG_Unidad();
             //Bloquear_PG_Tarifa();
             $("#txtPG_TarifaIva").dxLookup({ disabled: true });
+            $("#txtPG_FormasDePagoDef").dxLookup({ disabled: true });
             $("#PG_DireccionDef").dxTextBox({ disabled: true });
             Bloquear_PG_CodPostalDIANDef();
             $("#txtPG_EmailFE").dxTextBox({ disabled: true });
@@ -5195,6 +5221,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 TblLineasDef: txt_hgi_PG_Linea,
                 TblGruposDef: txt_hgi_PG_Grupo,
                 TblUnidadesDef: txt_hgi_PG_Unidad,
+                TblFormasDePAgoDef: Datos_TblFormasDePAgoDef,
                 //TblIvasDef: txt_hgi_PG_Tarifa,
                 TblIvasDef: Datos_TblIvasDef,
                 StrTerDireccionDef: Datos_PG_DireccionDef,
@@ -6010,9 +6037,14 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "txtPG_TarifaIva":
-                    CambiarTab("Mensajes");
+                    CambiarTab("Defecto");
+                    setTimeout(function () { $('#txtPG_FormasDePagoDef').focus(); }, intervalo_cambio);
                     break;
 
+                case "txtPG_FormasDePagoDef":
+                    if($rootScope.Edicion > 1){
+                        CambiarTab("Mensajes");
+                    }
                 default:
                     //CambiarTab("General", $rootScope.Edicion);
                     //setTimeout(function () { $('#TxtPrm_General_IntModoGral').focus(); }, intervalo_cambio);

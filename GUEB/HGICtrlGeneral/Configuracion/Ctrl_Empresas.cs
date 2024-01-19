@@ -349,7 +349,7 @@ namespace HGICtrlGeneral
                 //objeto.TblEntidadesDef = "0";
                 objeto.TblEstadosDef = "0";
                 objeto.TblEstadosCierre = "0";
-                objeto.TblFormasDePAgoDef = "0";
+                //objeto.TblFormasDePAgoDef = "0";
                 objeto.TblFormaDefPagoPSE = "0";
                 objeto.TblFormaDefPagoTaCredito = "0";
                 objeto.TblFPAnticipoDef = "0";
@@ -724,6 +724,7 @@ namespace HGICtrlGeneral
                     objeto_retorno.BitAutoGuardarPos = objeto.BitAutoGuardarPos;
                     objeto_retorno.StrPOSParametro1 = objeto.StrPOSParametro1;
                     objeto_retorno.StrPOSParametro2 = objeto.StrPOSParametro2;
+                    objeto_retorno.IntFormatoRetiroPos = objeto.IntFormatoRetiroPos;
 
                     //Campos pestaña Defecto
                     objeto_retorno.TblTiposDef = objeto.TblTiposDef;
@@ -741,6 +742,7 @@ namespace HGICtrlGeneral
                     objeto_retorno.TblGruposDef = objeto.TblGruposDef;
                     objeto_retorno.TblUnidadesDef = objeto.TblUnidadesDef;
                     objeto_retorno.TblIvasDef = objeto.TblIvasDef;
+                    objeto_retorno.TblFormasDePAgoDef = objeto.TblFormasDePAgoDef;
                     objeto_retorno.StrTerDireccionDef = objeto.StrTerDireccionDef;
                     objeto_retorno.StrTerCodPostalDef = objeto.StrTerCodPostalDef;
                     objeto_retorno.StrTerMailDef = objeto.StrTerMailDef;
