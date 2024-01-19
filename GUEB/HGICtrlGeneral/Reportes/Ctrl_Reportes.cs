@@ -34,6 +34,33 @@ namespace HGICtrlGeneral.Reportes
 		}
 
 		/// <summary>
+        /// Obtiene los reportes de un subgrupo
+        /// </summary>
+        /// <param name="sub_grupo"></param>
+        /// <returns></returns>
+        public List<TblReportes> ConsultarXSubGrupo(string sub_grupo)
+        {
+
+            var datos = (from item in context.TblReportes
+                         where item.StrSubGrupo.Equals(sub_grupo)
+                         select item).ToList();
+
+            return datos;
+        }
+
+        //Obtiene los reportes activos de un subgrupo
+        public List<TblReportes> ConsultarActivosXSubGrupo(string sub_grupo)
+        {
+
+            var datos = (from item in context.TblReportes
+                         where item.Activado == 1
+                         && item.StrSubGrupo.Equals(sub_grupo)
+                         select item).ToList();
+
+            return datos;
+        }
+
+        /// <summary>
 		/// obtiene el reporte por Id de Seguridad
 		/// </summary>
 		/// <param name="IdSeguridad">IdSeguridad</param>
@@ -126,7 +153,7 @@ namespace HGICtrlGeneral.Reportes
 
                 objeto_retorno.StrGrupo = objeto.StrGrupo;
                 objeto_retorno.StrSubGrupo = objeto.StrSubGrupo;
-                objeto_retorno.Activado = objeto.Activado;
+				objeto_retorno.Activado = objeto.Activado;
 				objeto_retorno.StrDescripcion = objeto.StrDescripcion;
 				objeto_retorno.StrReporte = objeto.StrReporte;
 

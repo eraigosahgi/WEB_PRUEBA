@@ -228,6 +228,106 @@ namespace HGIWebApi.ApiControllers.Reportes
         #endregion
 
         #region Consultar
+        //Local
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Reportes/ConsultarReportesXSubGrupo")]
+        public HttpResponseMessage ConsultarReportesXSubGrupo(string sub_grupo)
+        {
+            try
+            {
+                string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
+
+                string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
+
+                object obj_retorno;
+
+                Cl_ClienteRest<object> cliente_rest = new Cl_ClienteRest<object>(string.Format("{0}/api/Reportes/ConsultarListaReportesXSubGrupo?sub_grupo={1}&empresa_identificacion={2}", reporte_url, sub_grupo, reporte_empresa_identificacion), 1, "");
+                try
+                {
+                    obj_retorno = cliente_rest.GET();
+                }
+                catch (Exception ex)
+                {
+                    var cod = cliente_rest.CodHttp;
+                    throw new ApplicationException(ex.Message, ex.InnerException);
+                }
+
+                if (obj_retorno == null)
+                    throw new ApplicationException("Error en la respuesta de ");
+
+                return Request.CreateResponse(HttpStatusCode.OK, obj_retorno);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        //Centralizado
+        [AllowAnonymous]
+        [HttpGet]
+        [Route("api/Reportes/ConsultarListaReportesXSubGrupo")]
+        public HttpResponseMessage ConsultarListaReportesXSubGrupo(string sub_grupo, string empresa_identificacion = "8890")
+        {
+
+            try
+            {
+
+                //ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ObtenerModeloReportes();
+
+                Ctrl_Reportes Ctrl = new Ctrl_Reportes(auth);
+
+
+                var reportes = new List<TblReportes>();
+
+                if (empresa_identificacion == Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion"))
+                {
+                    reportes = Ctrl.ConsultarXSubGrupo(sub_grupo);
+                }
+                else
+                {
+                    reportes = Ctrl.ConsultarActivosXSubGrupo(sub_grupo);
+                }
+
+
+
+                var resultado = new
+                {
+                    Ingresar = true,
+                    Editar = true,
+                    Eliminar = true,
+                    Imprimir = true,
+                    Datos = reportes.Select(d => new
+                    {
+                        d.IdSeguridad,
+                        d.StrIdReporte,
+                        d.StrDescripcion,
+                        d.StrReporte,
+                        Activado = (d.Activado == 1) ? true : false,
+                        d.IntTipoFiltro
+                    })
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+
+
+
+
+
+
+
         //Este metodo es el que llama cualquier usuario desde su servicio, y este llama a ConsultarListaReportes, que es el centralizado que es anonimo
         [JwtAuthentication]
         [HttpGet]
@@ -236,13 +336,13 @@ namespace HGIWebApi.ApiControllers.Reportes
         {
             try
             {
-                ModeloAutenticacion auth = ObtenerModeloReportes();
+                string reporte_empresa_identificacion = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_empresa_identificacion");
 
                 string reporte_url = Cl_InfoConfiguracionServer.ObtenerAppSettings("reporte_url");
 
                 object obj_retorno;
 
-                Cl_ClienteRest<object> cliente_rest = new Cl_ClienteRest<object>(string.Format("{0}/api/Reportes/ConsultarListaReportes?empresa_identificacion=" + auth.Empresa_Identificacion, reporte_url), 1, "");
+                Cl_ClienteRest<object> cliente_rest = new Cl_ClienteRest<object>(string.Format("{0}/api/Reportes/ConsultarListaReportes?empresa_identificacion=" + reporte_empresa_identificacion, reporte_url), 1, "");
                 try
                 {
                     obj_retorno = cliente_rest.GET();

@@ -14,6 +14,15 @@ app.service('SrvReportes', function ($http, $location, $q) {
 		});
 	}
 
+     this.ObtenerReportesXSubGrupo = function (SubGrupo) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarReportesXSubGrupo?sub_grupo=' + SubGrupo).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	//Obtener todos los Reportes
 	this.ObtenerReportesTodos = function () {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarReportesTodos').then(function (response) {

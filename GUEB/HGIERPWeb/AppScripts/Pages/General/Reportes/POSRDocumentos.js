@@ -218,7 +218,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
     });
 
     //Consultar lista de POSRDocumentos a los que tiene permiso	
-    SrvReportes.ObtenerReportes("2310411").then(function (result) {
+    SrvReportes.ObtenerReportesXSubGrupo("2650021").then(function (result) {
         $('#POSRDocumentos_Lista_POSRDocumentos').dxSelectBox({
             placeholder: "Seleccione el Reporte",
             dataSource: new DevExpress.data.ArrayStore({
