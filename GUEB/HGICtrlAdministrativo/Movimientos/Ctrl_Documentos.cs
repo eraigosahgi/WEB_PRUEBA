@@ -120,7 +120,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				if (string.IsNullOrWhiteSpace(objeto.IntBodegaDes))
 					objeto.IntBodegaDes = "0";
-				objeto.IntCaja = "0";
+				//objeto.IntCaja = "0";
 				objeto.StrCCosto = (!string.IsNullOrWhiteSpace(objeto.StrCCosto) || !objeto.StrCCosto.Equals("0")) ? objeto.StrCCosto : "0";
 				objeto.StrSubCCosto = (!string.IsNullOrWhiteSpace(objeto.StrSubCCosto) || !objeto.StrSubCCosto.Equals("0")) ? objeto.StrSubCCosto : "0";
 				objeto.StrSucursal = (!string.IsNullOrWhiteSpace(objeto.StrSucursal) || !objeto.StrSucursal.Equals("0")) ? objeto.StrSucursal : "0";
@@ -324,6 +324,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			return objeto;
 		}
+
 		/// <summary>
 		/// Actualizar
 		/// </summary>
@@ -422,13 +423,38 @@ namespace HGICtrlAdministrativo.Movimientos
 		}
 
 
+        /// <summary>
+        /// Actualizar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblDocumentos ActualizarPagoPuntoVenta(TblDocumentos objeto)
+        {
+            TblDocumentos objeto_retorno = null;
 
-		/// <summary>
-		/// Actualiza el codigo de gestión a 2 para indicar que el documento esta contabilizado
-		/// </summary>
-		/// <param name="lista_documentos">Lista de Guid de los documentos</param>
-		/// <returns>Lista de documentos</returns>
-		public List<Guid> ActualizarContabilizados(List<Guid> lista_documentos)
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = this.Edit(objeto);
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+
+
+        /// <summary>
+        /// Actualiza el codigo de gestión a 2 para indicar que el documento esta contabilizado
+        /// </summary>
+        /// <param name="lista_documentos">Lista de Guid de los documentos</param>
+        /// <returns>Lista de documentos</returns>
+        public List<Guid> ActualizarContabilizados(List<Guid> lista_documentos)
 		{
 
 			List<Guid> lista_de_documentos = new List<Guid>();

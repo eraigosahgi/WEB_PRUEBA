@@ -166,16 +166,16 @@ namespace HGICtrlAdministrativo
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                objeto_retorno = Consultar(objeto.StrIdCaja);
+                //objeto_retorno = Consultar(objeto.StrIdCaja);
 
-                if (objeto_retorno == null)
-                    throw new ApplicationException("Registro No encontrado.");
+                //if (objeto_retorno == null)
+                //    throw new ApplicationException("Registro No encontrado.");
 
-                objeto_retorno.StrIdCaja = objeto.StrIdCaja;
-                objeto_retorno.IntVentas = objeto.IntVentas;
-                objeto_retorno.IntSaldo = objeto_retorno.IntSaldo + objeto.IntVentas;
+                //objeto_retorno.StrIdCaja = objeto.StrIdCaja;
+                //objeto_retorno.IntVentas = objeto.IntVentas;
+                //objeto_retorno.IntSaldo = objeto_retorno.IntSaldo + objeto.IntVentas;
 
-                objeto_retorno = this.Edit(objeto_retorno);
+                objeto_retorno = this.Edit(objeto);
 
             }
             catch (Exception e)

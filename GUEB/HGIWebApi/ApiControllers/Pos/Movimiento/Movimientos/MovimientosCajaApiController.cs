@@ -18,7 +18,7 @@ using System.Net.Http;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
-
+using HGICtrlPos;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -131,16 +131,49 @@ namespace HGIWebApi.ApiControllers
 
         [JwtAuthentication]
         [HttpPut]
-        public HttpResponseMessage ActualizarVenta(TblMovimientosCaja Objeto, bool valida_permiso = true)
+        public HttpResponseMessage ActualizarVenta(ObjVenta Objeto, bool valida_permiso = true)
         {
             try
             {
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Actualizar, User);
 
+                //ACTUALIZA EL MOVIMIENTO DE CAJA
                 Ctrl_MovimientosCaja _ctrl = new Ctrl_MovimientosCaja(auth);
+                var movcaja = _ctrl.Consultar(Objeto.StrIdCaja);
 
-                TblMovimientosCaja tabla = _ctrl.ActualizarVenta(Objeto);
+                if (movcaja == null)
+                    throw new ApplicationException("Registro No encontrado. Mov Caja");
+
+                movcaja.StrIdCaja = Objeto.StrIdCaja;
+                movcaja.IntVentas = Objeto.IntVentas;
+                movcaja.IntSaldo = movcaja.IntSaldo + Objeto.IntVentas;
+
+                TblMovimientosCaja tabla = _ctrl.ActualizarVenta(movcaja);
+
+                //ACTUALIZA LA CAJA
+                Ctrl_Cajas _ctrl_cajas = new Ctrl_Cajas(auth);
+                var caja = _ctrl_cajas.Consultar(Objeto.StrIdCaja);
+
+                if (caja == null)
+                    throw new ApplicationException("Registro No encontrado. Caja");
+
+                caja.IntVentas = Objeto.IntVentas;
+                caja.IntSaldo = caja.IntSaldo + Objeto.IntVentas;
+
+                _ctrl_cajas.ActualizarEstadoV(caja);
+
+                //ACTUALIZA DOCUMENTO
+                Ctrl_Documentos _ctrl_doc = new Ctrl_Documentos(auth);
+                var documento = _ctrl_doc.ConsultarPorCodigo(Objeto.IntTransaccion, Objeto.IntDocumento);
+
+                if (documento == null)
+                    throw new ApplicationException("Registro No encontrado. Documento");
+
+                documento.IntPago = Objeto.IntPago;
+                documento.IntCambio = Objeto.IntCambio;
+
+                _ctrl_doc.ActualizarPagoPuntoVenta(documento);
 
                 var resultado = new
                 {
@@ -159,6 +192,18 @@ namespace HGIWebApi.ApiControllers
             }
 
         }
+
+        public class ObjVenta
+        {
+            public decimal IntVentas { get; set; }
+            public string StrIdCaja { get; set; }
+            public int IntDocumento { get; set; }
+            public string IntTransaccion { get; set; }
+            public decimal IntPago { get; set; }
+            public decimal IntCambio { get; set; }
+        }
+
+
         #endregion
 
         #region Eliminar

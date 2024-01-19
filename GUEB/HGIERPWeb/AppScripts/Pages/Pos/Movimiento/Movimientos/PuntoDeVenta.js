@@ -200,6 +200,7 @@ let Datos_PuntoDeVenta_StrIdCaja,
 
 var lectura = true;
 var bancoForPagoDef = 0;
+var puntoDeVenta_turnoCaja = 0;
 // Controlador de gestión de Punto de venta
 app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvUsuariosPerfil, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros, SrvCajas, SrvParametrosGenerales, SrvFormasPago, SrvMovimientosCaja) {
 
@@ -241,7 +242,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     SrvParametrosGenerales.Obtener().then(function (resp) {
         detalle_pagoPos_en_blanco.pago.IntForPago = resp.Datos.TblFormasDePAgoDef;
         SrvFormasPago.ConsultarPorCodigo(resp.Datos.TblFormasDePAgoDef).then(function (data) {
-            console.log(data.Datos.StrIdBancoFPago)
             bancoForPagoDef = data.Datos.StrIdBancoFPago;
         });
     });
@@ -492,6 +492,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 // Enfocar caja del modal Seleccionar caja
                 PuntoDeVenta_ModalSeleccionarCaja_Caja.focus();
             } else {
+                SrvCajas.ConsultarPorId(e.value).then(function (data) {
+                    puntoDeVenta_turnoCaja = data.Datos.Intturno;
+                    console.log(data.Datos.Intturno)
+                });
                 // Enfocar al siguiente campo			
                 envia_foco_al_siguiente_campo(index);
             }
@@ -5680,7 +5684,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             IntTotalesManual: txt_hgi_documento_totales_manuales,
             //IntRetFte: (txt_hgi_documento_totales_manuales == 1) ? $("#txtDocumento_RteFte").dxNumberBox("instance").option().value : 0,
             //IntRetIva: (txt_hgi_documento_totales_manuales == 1) ? $("#txtDocumento_RetIva").dxNumberBox("instance").option().value : 0,
-            StrClase: txt_hgi_Documento_CboDocumentoClase
+            StrClase: txt_hgi_Documento_CboDocumentoClase,
+            IntTurno: puntoDeVenta_turnoCaja,
+            IntCaja: Datos_PuntoDeVenta_StrIdCaja
         });
 
         if (txt_hgi_Documento_idSeguridad == "" || txt_hgi_Documento_idSeguridad == undefined) {
@@ -8332,12 +8338,14 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     var ObjActualizarCaja = ({
                         StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
                         IntVentas: $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox("instance").option().value,
+                        IntDocumento: txt_hgi_PuntoDeVenta_Documento,
+                        IntTransaccion: txt_hgi_PuntoDeVenta_Transaccion,
+                        IntPago: $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox("instance").option().value,
+                        IntCambio: $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value,
                     });
 
                     SrvMovimientosCaja.EditarVenta(false, ObjActualizarCaja).then(function (data) {
-                        SrvCajas.EditarEstadoV(false, ObjActualizarCaja).then(function (data) {
                             $("#PuntoDeVenta_BtnImprimirDocumento").click();
-                        });
                     });
 
                     $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
