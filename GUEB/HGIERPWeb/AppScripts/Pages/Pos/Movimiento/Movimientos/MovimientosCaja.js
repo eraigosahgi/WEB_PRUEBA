@@ -1521,21 +1521,22 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     IntEstado: estado_caja
                 });
 
-                var ObjEstadoCaja = ({
-                    IntEstado: bool_estado_caja,
-                    StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
-                    DatFechaA: new Date().toDateString(),
-                    StrIdUsuarioA: Datos_MovimientosCaja_StrIdUsuario,
-                    DatFechaC: null,
-                    StrIdUsuarioC: null,
-                    IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value,
-                    IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
-                    //IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
-                    IntRetiros: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
-                    IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
-                });
-
                 SrvMovimientosCaja.Guardar(ObjMovimientoCaja).then(function (data) {
+
+                    var ObjEstadoCaja = ({
+                        IntEstado: bool_estado_caja,
+                        StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
+                        DatFechaA: new Date().toDateString(),
+                        StrIdUsuarioA: Datos_MovimientosCaja_StrIdUsuario,
+                        DatFechaC: null,
+                        StrIdUsuarioC: null,
+                        IntBase: $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value,
+                        IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
+                        //IntRecaudos: $(".EstadoMovimientosCaja_Recaudos").dxNumberBox("instance").option().value,
+                        IntRetiros: $(".EstadoMovimientosCaja_Retiros").dxNumberBox("instance").option().value,
+                        IntSaldo: $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value,
+                        Intturno: data.Datos.IntIdRegistroCaja,
+                    });
 
                     var ObjDetalleMovCaja = ({
                         IntIdRegCaja: data.Datos.IntIdRegistroCaja,

@@ -124,6 +124,8 @@ namespace HGICtrlPos
                 objeto_retorno.IntRecaudos = objeto.IntRecaudos;
                 objeto_retorno.IntRetiros = objeto.IntRetiros;
                 objeto_retorno.IntSaldo = objeto.IntSaldo;
+                objeto_retorno.Intturno = objeto.Intturno;
+
 
                 objeto_retorno = this.Edit(objeto_retorno);
 
@@ -204,6 +206,40 @@ namespace HGICtrlPos
                 objeto_retorno.IntRecaudos = objeto.IntRecaudos;
                 objeto_retorno.IntRetiros = objeto.IntRetiros;
                 objeto_retorno.IntSaldo = objeto.IntSaldo;
+
+                objeto_retorno = this.Edit(objeto_retorno);
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+
+        /// <summary>
+        /// Actualiza registro existente en TblCajas al hacer una venta
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblCajas ActualizarEstadoV(TblCajas objeto)
+        {
+            TblCajas objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = Consultar(objeto.StrIdCaja);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
+
+                objeto_retorno.StrIdCaja = objeto.StrIdCaja;
+                objeto_retorno.IntVentas = objeto.IntVentas;
+                objeto_retorno.IntSaldo = objeto_retorno.IntSaldo + objeto.IntVentas;
 
                 objeto_retorno = this.Edit(objeto_retorno);
 

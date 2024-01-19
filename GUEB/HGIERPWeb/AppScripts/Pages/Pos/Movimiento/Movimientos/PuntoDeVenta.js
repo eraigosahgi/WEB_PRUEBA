@@ -201,7 +201,7 @@ let Datos_PuntoDeVenta_StrIdCaja,
 var lectura = true;
 var bancoForPagoDef = 0;
 // Controlador de gestión de Punto de venta
-app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvUsuariosPerfil, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros, SrvCajas, SrvParametrosGenerales, SrvFormasPago) {
+app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvUsuariosPerfil, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros, SrvCajas, SrvParametrosGenerales, SrvFormasPago, SrvMovimientosCaja) {
 
     var Lista_FormasPago = [];
     var Lista_Bancos = [];
@@ -236,10 +236,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     }).fail(function (response) {
         DevExpress.ui.notify(response, 'error', 9000);
     });
-
-
-
-
 
 
     SrvParametrosGenerales.Obtener().then(function (resp) {
@@ -8335,17 +8331,20 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     // Imprimir factura
                     var ObjActualizarCaja = ({
                         StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
-                        IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
+                        IntVentas: $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox("instance").option().value,
                     });
-                    console.log(ObjActualizarCaja)
-                    $("#PuntoDeVenta_BtnImprimirDocumento").click();
+
+                    SrvMovimientosCaja.EditarVenta(false, ObjActualizarCaja).then(function (data) {
+                        SrvCajas.EditarEstadoV(false, ObjActualizarCaja).then(function (data) {
+                            $("#PuntoDeVenta_BtnImprimirDocumento").click();
+                        });
+                    });
+
+                    $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
+                    // Cerrar ventana de Pagos
+                    cerrarModal('PuntoDeVenta_ModalPagoDocumento');
                 }
-
-                $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
-                // Cerrar ventana de Pagos
-                cerrarModal('PuntoDeVenta_ModalPagoDocumento');
-
-            },
+            }
         });
 
         //Botón Imprimir 2

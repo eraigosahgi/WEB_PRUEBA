@@ -64,6 +64,16 @@ app.service('SrvMovimientosCaja', function ($http, $location, $q) {
         });
     }
 
+    // Editar MovimientosCaja
+    this.EditarVenta = function (valida, datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/MovimientosCaja/ActualizarVenta?valida_permiso=' + valida, data: datos, method: 'Put' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     // Eliminar MovimientosCaja
     this.Eliminar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/MovimientosCaja/Eliminar?codigo_ctrl=' + datos, method: 'DELETE' }).then(function (response) {
