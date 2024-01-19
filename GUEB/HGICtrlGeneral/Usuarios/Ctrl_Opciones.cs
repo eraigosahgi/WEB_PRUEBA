@@ -10,7 +10,7 @@ using System.Linq;
 
 namespace HGICtrlGeneral.Usuarios
 {
-    public class Ctrl_Opciones : BaseObject<TblOpcXUsuario>
+    public class Ctrl_Opciones : BaseObject<TblOpciones>
     {
         public Ctrl_Opciones(ModeloAutenticacion autenticacion) : base(autenticacion) { }
 
