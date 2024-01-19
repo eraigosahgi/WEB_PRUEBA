@@ -1991,6 +1991,38 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			                    }
 			                },
 			                onKeyDown: function (data) {
+			                    console.log("data... ", data);
+			                    //**********************************************************************************************************************
+			                    if (data.event.key == "Enter") {
+			                        var producto_gratis = (configuracion_transaccion_documento.det_mostrar_producto_gratis) ? false : true;
+			                        var bien_cubierto = (configuracion_transaccion_documento.det_producto_cubierto) ? false : true;
+			                        var cantidad = (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica || configuracion_transaccion_documento.det_asume_cantidad == 1) ? true : false;
+			                        var valor_unitario = (!data.habilitar_documento) ? true : (!configuracion_transaccion_documento.compra_electronica) ? false : true;
+			                        var valor = (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false;
+			                        var descuento = (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false;
+			                        var valor_descuento = (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false;
+			                        var iva = (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false;
+			                        var Impuesto1 = (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false;
+			                        var Impuesto2 = (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false;
+			                        //var Sucursal = configuracion_transaccion_documento.det_mostrar_sucursal;
+			                        //var Centro_Costo = configuracion_transaccion_documento.det_mostrar_ccosto;
+			                        //var SubCentro = configuracion_transaccion_documento.det_mostrar_subccosto;
+			                        //var Costo = (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false;
+
+
+
+			                        if (producto_gratis && bien_cubierto && cantidad && valor_unitario && valor && descuento && valor_descuento && iva && Impuesto1 && Impuesto2) {
+			                            var index = options.row.rowIndex + 1;
+			                            if (ValidarCodigo(index)) {
+			                                document.getElementById("txtDocumento_Detalle_Boton_" + index).click();
+			                                //document.getElementById("txtDocumento_Detalle_Boton_" + options.row.rowIndex + 1).click();
+			                                //$("#txtDocumento_Detalle_Boton_" + options.row.rowIndex + 1).click();			                                
+			                                //$("#txtDocumento_Detalle_Boton_" + options.row.rowIndex + 1).trigger("dxclick");
+			                            }
+			                        }
+			                    }
+			                    //**********************************************************************************************************************
+
 			                    if (data.event.key == "F4") {
 			                        documento_detalle_activo = options.data;
 			                        PuntoDeVenta_AbrirModalDocumentoDetalleProductos(options.row.rowIndex + 1, "");
@@ -8645,7 +8677,7 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
             //$('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).attr('placeholder', '');
             cant_busquedas = 0;
         }
-        return true;
+        return ProductoExiste;
     }
 
 
@@ -8911,7 +8943,7 @@ function ValidarCodigo(indice) {
     var Producto = $('#txtDocumento_Detalle_Producto_cursor_' + indice).val();
     $('#txtDocumento_Detalle_Descripcion_' + indice).text("");
     if (Producto != undefined && Producto != "") {
-        Obtener_F4_Prodcuto(Producto);
+        return Obtener_F4_Prodcuto(Producto);
     }
 }
 
