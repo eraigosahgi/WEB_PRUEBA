@@ -273,7 +273,7 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
 
             });
 
-            
+
         });
 
 
@@ -355,11 +355,15 @@ app.controller('GestionReportesController', function GestionReportesController($
         accessKey: "ReportesAplicativo",
         items: Aplicativos,
         displayExpr: function (Aplicativos) {
-            return Aplicativos && + Aplicativos.ID + ' - ' + Aplicativos.DESCRIPCION;
+            return Aplicativos && +Aplicativos.ID + ' - ' + Aplicativos.DESCRIPCION;
         },
         onValueChanged: function (Aplicativos) {
+
             $('#txtReporte_Grupo').dxLookup({
+                value: '',
                 tabIndex: 23101121,
+                valueExpr: 'IdOpcion',
+                displayExpr: 'Descripcion',
                 dataSource: DevExpress.data.AspNet.createStore({
                     key: 'IdOpcion',
                     loadUrl: sessionStorage.getItem("RutaServicios") + "api/Opciones/Obtener",
@@ -397,7 +401,10 @@ app.controller('GestionReportesController', function GestionReportesController($
                 }),
                 onValueChanged: function (key) {
                     $('#txtReporte_SubGrupo').dxLookup({
+                        value: '',
                         tabIndex: 23101122,
+                        valueExpr: 'IdOpcion',
+                        displayExpr: 'Descripcion',
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'IdOpcion',
                             loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Opciones/Obtener',
@@ -427,8 +434,6 @@ app.controller('GestionReportesController', function GestionReportesController($
                                 };
                             }
                         }),
-                        valueExpr: 'IdOpcion',
-                        displayExpr: 'Descripcion'
                         //value: employees[0].ID,       
                     });
                 },
@@ -436,8 +441,7 @@ app.controller('GestionReportesController', function GestionReportesController($
                 //    return Aplicativos && +Aplicativos.ID + ' - ' + Aplicativos.DESCRIPCION;
                 //},
                 //valueExpr: 'ID',
-                valueExpr: 'IdOpcion',
-                displayExpr: 'Descripcion'
+
                 //value: employees[0].ID,       
             });
         },
@@ -673,6 +677,9 @@ app.controller('GestionReportesController', function GestionReportesController($
 
     //Editar
     $rootScope.editarReporte = function (data) {
+
+        limpiarReporte();
+
         console.log(data);
         IdSeguridad_Reporte = data.IdSeguridad;
         CodigoReporteGlobal = data.StrIdReporte;

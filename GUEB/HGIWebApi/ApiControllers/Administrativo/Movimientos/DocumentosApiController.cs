@@ -264,7 +264,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos _docFe = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos(auth);
                 TblFacturaE documento_fe = _docFe.ConsultarPorCodigo(documento.IntTransaccion, documento.IntDocumento);
 
-                
+
                 if (documento_fe != null && documento_fe.IntProceso.Equals(94))
                 {
                     if (calcular == true)
@@ -712,6 +712,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     det.StrSucursal,
                     det.StrCCosto,
                     det.StrSubCCosto,
+                    IntTotal = (det.IntValorTotal) + (det.IntValorIva + det.IntVrImpuesto1 + det.IntVrImpuesto2) - det.IntValorDescuento
                 }).OrderBy(d => d.IntId),
                 facturae = new
                 {
@@ -1089,7 +1090,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 // Consultar pagos del documento
                 var resultado = _documento.ConsultarPagosPos(loadOptions, codigo_transaccion, Int32.Parse(codigo_documento));
-                
+
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception ex)
