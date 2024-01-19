@@ -7727,11 +7727,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         var rows = grid.getVisibleRows();
 
         var recibido = 0;
+        var cambio = 0;
         var total = $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox("instance").option().value;
 
         rows.forEach(function (row) {
             if (row.values[1] != null && row.values[3] != null && row.values[5] != null) {
                 recibido += (row.data.IntValor);
+                cambio = total - recibido;
                 //Recibido
                 $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
                 {
@@ -7752,7 +7754,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 {
                     readOnly: true,
                     //text: "Cambio",
-                    value: (total - recibido) * -1,
+                    value: (cambio == 0) ? 0 : (cambio * -1),
                     format: {
                         type: "fixedPoint",
                         precision: ptro_gen_valor_decimales
@@ -8293,11 +8295,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             text: "Aceptar",
             type: "success",
             onClick: function (e) {
+                valor_cambio = $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value;
                 // Validar si la factura fue pagada totalmente
                 if (valor_cambio < 0) {
                     ErrorGeneral('El documento no ha sido cancelado en su totalidad');
                 } else {
                     // Imprimir factura
+                    var ObjActualizarCaja = ({
+                        StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
+                        IntVentas: $(".EstadoMovimientosCaja_Ventas").dxNumberBox("instance").option().value,
+                    });
+                    console.log(ObjActualizarCaja)
                     $("#PuntoDeVenta_BtnImprimirDocumento").click();
                 }
 
@@ -8314,6 +8322,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             text: "Imprimir 2",
             type: "default",
             onClick: function (e) {
+                valor_cambio = $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value;
                 // Validar si la factura fue pagada totalmente
                 if (valor_cambio < 0) {
                     ErrorGeneral('El documento no ha sido cancelado en su totalidad');
@@ -8334,6 +8343,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             text: "No imprimir",
             type: "normal",
             onClick: function (e) {
+                valor_cambio = $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value;
                 // Validar si la factura fue pagada totalmente
                 if (valor_cambio < 0) {
                     ErrorGeneral('El documento no ha sido cancelado en su totalidad');
@@ -8350,6 +8360,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             text: "Cancelar",
             type: "danger",
             onClick: function (e) {
+                valor_cambio = $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value;
                 // Validar si la factura fue pagada totalmente
                 if (valor_cambio < 0) {
                     ErrorGeneral('El documento no ha sido cancelado en su totalidad');
