@@ -1,135 +1,171 @@
-﻿<div class="card" ng-app="app" ng-controller="POSRDocumentosController" id="POSRDocumentosController">
+﻿<style>
+    @media only screen and (max-width: 600px) {
+      #dataGridReporte {
+        margin-top: 35px;
+      }
+      #dataGridReporte .dx-datagrid-header-panel .dx-toolbar-after .dx-item .dx-widget.dx-checkbox{
+        position: absolute;
+        top: -25px;
+        left: 47px;
+      }
+    }
+</style>
+<div class="card" ng-app="app" ng-controller="POSRDocumentosController" id="POSRDocumentosController">
+    <div class="card-body">
+        <!-- Generación de informes -->
+        <div class="row">
+            <!--<div class="col-md-12">
+                <label class="font-weight-semibold" style="font-size: 14px; font-weight: bold;">Generación de informes</label>
+                <div class="dropdown-divider col-md-2" style="margin: 0 0 12px;"></div>                
+            </div>-->
 
-    <div class="card" style="margin-top:30px;margin-left:30px;margin-right:30px;">
-        <div class="card-body">
-            <div class="row">
-
-                <div class="col-md-4">
-                    <div class="dx-field">
-                        <div class="dx-field-label" style="padding-right:-50% !important">Reporte</div>
-                        <div class="dx-field-value">
-                            <div id="POSRDocumentos_Lista_POSRDocumentos"></div>
-                        </div>
+            <div class="col-md-3">
+                <div class="dx-field">
+                    <div class="dx-field-label">Reporte</div>
+                    <div class="dx-field-value">
+                        <div id="POSRDocumentos_Lista_POSRDocumentos"></div>
                     </div>
+                </div>
+            </div>
 
-                    <div class="dx-field">
-                        <div class="dx-field-label">Plantilla</div>
-                        <div class="dx-field-value">
-                            <div id="POSRDocumentos_Lista_Plantillas"></div>
-                        </div>
+            <div class="col-md-3">
+                <div class="dx-field">
+                    <div class="dx-field-label">Plantilla</div>
+                    <div class="dx-field-value">
+                        <div id="POSRDocumentos_Lista_Plantillas"></div>
                     </div>
                 </div>
 
-                <div class="col-md-8" style="margin-top:5px">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div id="RBFechas"></div>
-                        </div>
+                <div class="dx-field">
+                    <!--<div class="dx-field-label">Gestionar plantilla</div>-->
+                    <div class="dx-field-value" style="width: 100%;">
+                        <div id="BtnCargarPlantillaDefectoReporte" style="margin-left: 8px;"></div>
+                        <div id="BtnCopiarPlantillaReporte" style="margin-left: 8px;"></div>
+                        <div id="BtnEliminarPlantillaReporte" style="margin-left: 8px;"></div>
+                        <div id="BtnGuardarPlantillaReporte" style="margin-left: 8px;"></div>
+                    </div>
+                </div>                
+            </div>
 
-                        <div class="col-md-3" style="margin-top: -3px;">
-                            <div class="row" style="margin-top: -3px;" id="pnl_reporte_filtro_fechas">
-                                <div class="col-md-6" style="margin-top: -3px;">
-                                    <div id="POSRDocumentos_FechaDesde"></div>
-                                </div>
-                                <div class="col-md-6" style="margin-top: -3px;">
-                                    <div id="POSRDocumentos_FechaHasta"></div>
-                                </div>
-                            </div>
-                            <div class="row" style="margin-top: -3px; display:none" id="pnl_reporte_filtro_periodos">
-                                <div class="col-md-6" style="margin-top: -3px;">
-                                    <div id="POSRDocumentos_AnioDesde"></div>
-                                </div>
-                                <div class="col-md-6" style="margin-top: -3px;">
-                                    <div id="POSRDocumentos_AnioHasta"></div>
-                                </div>
-                            </div>
-                        </div>
+            <div class="col-md-3">
+                <div class="dx-field">
+                    <div class="dx-field-value" style="float: left;">
+                        <div id="RBFechas"></div>
+                    </div>
+                </div>
+            </div>
 
-
-                        <div class="col-md-3" style="margin-top: -3px;">
-                            <div style="margin-top: 5px;" class="text-right">
-                                <div id="POSRDocumentos_BtnGenerar"></div>
+            <div class="col-md-3">                                
+                <!-- Filtrar por fecha -->
+                <div class="row" id="pnl_reporte_filtro_fechas" style="display: none;">
+                    <div class="col-md-6">
+                        <div class="dx-field">
+                            <div class="dx-field-value" style="width: 100%;">
+                                <div id="POSRDocumentos_FechaDesde"></div>
                             </div>
                         </div>
-
-                        <div class="col-md-8" style="margin-top: -8px;">
-                            <div id="BtnGuardarPlantillaReporte"></div>
-                            <div id="BtnEliminarPlantillaReporte"></div>
-                            <div id="BtnCopiarPlantillaReporte"></div>
-                            <div id="BtnCargarPlantillaDefectoReporte"></div>
-                        </div>
-
                     </div>
 
+                    <div class="col-md-6">
+                        <div class="dx-field">
+                            <div class="dx-field-value" style="width: 100%;">
+                                <div id="POSRDocumentos_FechaHasta"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+                <!--// Filtrar por fecha -->
 
+                <!-- Filtrar por año -->
+                <div class="row" id="pnl_reporte_filtro_periodos" style="display: none;">
+                    <div class="col-md-6">
+                        <div class="dx-field">
+                            <div class="dx-field-value" style="width: 100%;">
+                                <div id="POSRDocumentos_AnioDesde"></div>
+                            </div>
+                        </div>
+                    </div>
 
+                    <div class="col-md-6">
+                        <div class="dx-field">
+                            <div class="dx-field-value" style="width: 100%;">
+                                <div id="POSRDocumentos_AnioHasta"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--// Filtrar por año -->
             </div>
         </div>
-    </div>
+        <!--// Generación de informes -->
 
-    <div class="card" style="margin-left:30px;margin-right:30px; ">
+        <!-- Botón Generar informe -->
+        <div class="row">
+            <div class="col-md-6" id="panelGenerar" style="display: none;">
+                <div class="filter-container">
+                    <div id="filterBuilder"></div>
+                    <div class="dx-clearfix"></div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="dx-field">
+                        <div id="ckkcontraerresultadosPOSRDocumentos"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div style="margin-top: 5px;" class="text-right">
+                    <div id="POSRDocumentos_BtnGenerar"></div>
+                </div>
+            </div>
+        </div>
+        <!--// Botón Generar informe -->
+
+        <!-- Grid reporte -->
         <div class="row">
             <div class="col-md-12">
-
-                <div class="row" id="panelGenerar" style="display:none;">
-                    <div class="col-md-3" style="padding:20px">
-                        <div class="filter-container">
-                            <div id="filterBuilder"></div>
-                            <div class="dx-clearfix"></div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-6" style="padding-top: 20px;">
-                        <div class="dx-field">
-                            <div id="ckkcontraerresultadosPOSRDocumentos"></div>
-                        </div>
-                    </div>
-
-                    <div class="col-md-3 text-right">
-
-                    </div>
-                </div>
-                <div id="dataGridReporte" style="padding:20px"></div>
+                <div id="dataGridReporte"></div>
             </div>
         </div>
-
+        <!-- Grid reporte -->
 
         <div class="form-group">
             <div class="">
                 <div id="Generar Reporte"></div>
             </div>
         </div>
-    </div>
 
-    <div id="modal_CopiaPlantillaFiltros" class="modal fade" style="display: none;">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h6 class="modal-title">Copia Plantilla</h6>
-                    <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_CopiaPlantillaFiltros');">×</button>
-                </div>
+        <!-- Modal Copiar plantila -->
+        <div id="modal_CopiaPlantillaFiltros" class="modal fade" style="display: none;">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h6 class="modal-title">Copia Plantilla</h6>
+                        <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_CopiaPlantillaFiltros');">×</button>
+                    </div>
 
-                <div class="modal-body">
-                    <div class="card-body">
-                        <div class="dx-field">
-                            <div class="dx-field-label">Usuario</div>
-                            <div class="dx-field-value">
-                                <div data-hgi-combo="txtPlantillaFiltros_Usuario"></div>
+                    <div class="modal-body">
+                        <div class="card-body">
+                            <div class="dx-field">
+                                <div class="dx-field-label">Usuario</div>
+                                <div class="dx-field-value">
+                                    <div data-hgi-combo="txtPlantillaFiltros_Usuario"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="modal-footer">
-                    <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-                        <div id="BtnCancelarCopiaPlantillaFiltros" onclick="cerrarModal('modal_CopiaPlantillaFiltros');"></div>
-                        <div id="BtnGuardarCopiaPlantillaFiltros"></div>
+                    <div class="modal-footer">
+                        <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                            <div id="BtnCancelarCopiaPlantillaFiltros" onclick="cerrarModal('modal_CopiaPlantillaFiltros');"></div>
+                            <div id="BtnGuardarCopiaPlantillaFiltros"></div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+        <!--// Modal Copiar plantila -->
     </div>
-
 </div>
 
