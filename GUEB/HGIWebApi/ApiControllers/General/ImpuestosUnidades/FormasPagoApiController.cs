@@ -1,4 +1,5 @@
 ﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.ImpuestosUnidades;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -210,7 +211,6 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
         }
-
         #endregion
 
         #region Insertar

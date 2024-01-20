@@ -192,7 +192,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
     //Campos Pestaña Defecto
     var Datos_TblIvasDef;
-    var Datos_TblFormasDePAgoDef;
+    var Datos_TblFormasDePAgoDef = '';
 
     function SeleccionarItem(miArray, ID) {
         for (var i = 0; i < miArray.length; i += 1) {
@@ -976,7 +976,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
     // Obtener parámetros
     SrvParametrosGenerales.Obtener().then(function (data) {
-
         if (data.Datos != null) {
             CargarCampos(data);
         }
@@ -3250,11 +3249,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             //}, 1400);
 
             Datos_TblIvasDef = datos.TblIvasDef;
-            CargarListaLookup("/api/TarifasIva/ObtenerLista?true&valida_permiso=false", "txtPG_TarifaIva", "Tarifa IVA", "IntIdIva", "StrDescripcion", 10532823);
+            CargarListaLookup("/api/TarifasIva/ObtenerLista?true&valida_permiso=false", "txtPG_TarifaIva", "", "IntIdIva", "StrDescripcion", 10532823);
             $("#txtPG_TarifaIva").dxLookup({
                 dropDownOptions: {
                     hideOnOutsideClick: true,
-                    showTitle: false,
+                    showTitle: true,
                 },
                 disabled: true,
                 value: datos.TblIvasDef,
@@ -3267,27 +3266,23 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 },
             });
 
-            CargarListaLookup("api/FormasPago/ConsultarNew", "txtPG_FormasDePagoDef", "Forma Pago", "IntIdFormaPago", "StrDescripcion", 10532824);
+            Datos_TblFormasDePAgoDef = datos.TblFormasDePAgoDef;
+            CargarListaLookup("/api/FormasPago/ConsultarNew", "txtPG_FormasDePagoDef", "", "IntIdFormaPago", "StrDescripcion", 10532824);
             $("#txtPG_FormasDePagoDef").dxLookup({
-                name: "txtPG_FormasDePagoDef",
-                accessKey: "txtPG_FormasDePagoDef",
-                disabled: true,
-                value: datos.TblFormasDePAgoDef,
-                placeholder: '',
                 dropDownOptions: {
                     hideOnOutsideClick: true,
                     showTitle: true,
                 },
-                onValueChanged: function (data) {
-                    Datos_TblFormasDePAgoDef = data.value;
-                },
+                disabled: true,
+                value: Number(datos.TblFormasDePAgoDef),
                 onContentReady: function (data) {
                     Datos_TblFormasDePAgoDef = datos.TblFormasDePAgoDef;
-                }, onKeyDown: function (data) {
-                    if (data.event.key == "Enter") {
-                        TeclaEnterParametrosGenerales("txtPG_FormasDePagoDef");
-                    }
-                }
+                   
+                },
+                onValueChanged: function (e) {
+                    Datos_TblFormasDePAgoDef = e.value;
+                    TeclaEnterParametrosGenerales("txtPG_FormasDePagoDef");
+                },
             });
 
             $("#PG_DireccionDef").dxTextBox({ disabled: true });
@@ -4153,27 +4148,22 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 }
             });
 
-            CargarListaLookup("api/FormatosNet/ConsultarTodoNew", "TxtParametrosGenerales_Pos_Formato", "Formato", "IntIdFormato", "StrNombre", 10532802);
+            Datos_IntFormatoRetiroPos = datos.IntFormatoRetiroPos
+            CargarListaLookup("api/FormatosNet/ConsultarTodoNew", "TxtParametrosGenerales_Pos_Formato", "", "IntIdFormato", "StrNombre", 10532802);
             $("#TxtParametrosGenerales_Pos_Formato").dxLookup({
-                name: "TxtParametrosGenerales_Pos_Formato",
-                accessKey: "TxtParametrosGenerales_Pos_Formato",
-                disabled: true,
-                value: datos.IntFormatoRetiroPos,
-                placeholder: '',
                 dropDownOptions: {
                     hideOnOutsideClick: true,
                     showTitle: true,
                 },
-                onValueChanged: function (data) {
-                    Datos_IntFormatoRetiroPos = data.value;
-                },
+                disabled: true,
+                value: datos.IntFormatoRetiroPos,
                 onContentReady: function (data) {
                     Datos_IntFormatoRetiroPos = datos.IntFormatoRetiroPos;
-                }, onKeyDown: function (data) {
-                    if (data.event.key == "Enter") {
-                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_Formato");
-                    }
-                }
+                },
+                onValueChanged: function (data) {
+                    Datos_IntFormatoRetiroPos = data.value;
+                    TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_Formato");
+                },
             });
 
             //}

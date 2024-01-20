@@ -94,12 +94,10 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
     SrvDenominaciones.ObtenerSinPermiso().then(function (data) {
         listaDenominaciones = data.Datos;
-        console.log("mov caja deno", listaDenominaciones)
     });
 
     SrvFormasPago.ObtenerSinPermiso().then(function (data) {
         listaFormasPago = data;
-        console.log("mov caja fp", listaFormasPago)
     });
 
     SrvUsuariosPerfil.ObtenerPerfilAdmin(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {

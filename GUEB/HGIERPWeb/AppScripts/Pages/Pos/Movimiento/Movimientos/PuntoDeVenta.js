@@ -241,9 +241,13 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     SrvParametrosGenerales.Obtener().then(function (resp) {
         detalle_pagoPos_en_blanco.pago.IntForPago = resp.Datos.TblFormasDePAgoDef;
-        SrvFormasPago.ConsultarPorCodigo(resp.Datos.TblFormasDePAgoDef).then(function (data) {
-            bancoForPagoDef = data.Datos.StrIdBancoFPago;
-        });
+        if (resp.Datos.TblFormasDePAgoDef) {
+            SrvFormasPago.ConsultarPorCodigo(resp.Datos.TblFormasDePAgoDef).then(function (data) {
+                bancoForPagoDef = data.Datos.StrIdBancoFPago;
+            });
+        } else {
+            bancoForPagoDef = 0;
+        }
     });
 
     var url_pdf = '';
@@ -494,7 +498,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             } else {
                 SrvCajas.ConsultarPorId(e.value).then(function (data) {
                     puntoDeVenta_turnoCaja = data.Datos.Intturno;
-                    console.log(data.Datos.Intturno)
                 });
                 // Enfocar al siguiente campo			
                 envia_foco_al_siguiente_campo(index);
@@ -3477,11 +3480,23 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 if (data != "" && data != undefined) {
                     LoadSwalBasic('error', 'Proceso', data, 'btn btn-danger', 'Aceptar');
                 }
+                $("#lblPuntoDeVenta_UltimoDocumento").text('');
+                Set_PuntoDeVenta_Transaccion('');
+                txt_hgi_PuntoDeVenta_Documento = "";
+                $("#txtPuntoDeVenta_Documento").val('');
+                $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
+
+                // Limpiar formulario
+                PuntoDeVenta_LimpiarDocumento();
             } catch (e) {
                 //Se coloca esta validación ya que no siempre llega esta propiedad
             }
             PuntoDeVenta_IrGestion();
-            $rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_PuntoDeVenta_Tercero);
+
+            // Enfocar campo Transacciones
+            PuntoDeVenta_Transaccion.focus();
+
+            //$rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_PuntoDeVenta_Tercero);
         });
     }
 
@@ -3514,7 +3529,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             // Limpiar formulario
             PuntoDeVenta_LimpiarDocumento();
-
+            console.log("aca")
             // 
             DocumentosIrAGestion();
 
@@ -5650,6 +5665,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (documento_maneja_consecutivo == false) {
             //txt_hgi_PuntoDeVenta_Documento = $("#txtPuntoDeVenta_Documento").val();
         }
+        console.log(txt_hgi_PuntoDeVenta_Parametro1)
 
         var ObjDocumento = ({
             IdSeguridad: txt_hgi_Documento_idSeguridad,

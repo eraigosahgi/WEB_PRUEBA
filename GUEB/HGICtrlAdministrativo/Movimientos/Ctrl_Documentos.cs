@@ -381,7 +381,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto_bd.IntRetIva = (objeto.IntRetIva > 0 && objeto.IntTotalesManual == 1) ? objeto.IntRetIva : 0;
 					objeto_bd.IntTotalesManual = objeto.IntTotalesManual;
 					objeto_bd.StrDVendedor = objeto.StrDVendedor;
-                    objeto_bd.StrParametroDoc = objeto.StrParametroDoc;
+                    objeto_bd.StrParametroDoc = (objeto.StrParametroDoc == null) ? "0" : objeto.StrParametroDoc;
 					objeto_bd.StrClase = (objeto.StrClase == "") ? "0" : objeto.StrClase;
 
 					RecalcularValores(objeto_bd);
