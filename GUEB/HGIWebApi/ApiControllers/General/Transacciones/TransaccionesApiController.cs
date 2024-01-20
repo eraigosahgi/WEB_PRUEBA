@@ -457,20 +457,46 @@ namespace HGIWebApi.ApiControllers
         [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Transacciones/ObtenerLista")]
-		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false, bool transaccion_tipo_pos = false)
+		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false, bool transaccion_tipo_pos = false, bool filtra_permisos_extras = false)
 		{
 			try
 			{
-                //Metodo para actualizar el permiso según la aplicación
+                // Actualizar permisos según aplicación
                 ActualizarPermisoAplicacion();
 
+                // Obtiener datos de autencicación
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                
+                // Validar si las transacciones se consultan validando los permisos extras del usuario
+                if (filtra_permisos_extras)
+                {
+                    // 
+                    Ctrl_OpcionesExtrasPorUsuario _objeto = new Ctrl_OpcionesExtrasPorUsuario(auth);
 
-				HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+                    // Consultar transacciones 
+                    var transacciones = _objeto.ConsultarPermisosExtra(auth.App_Usuario, 1, "*");
 
-				var resultado = _transaccion.Obtener(loadOptions, transaccion_tipo_pos);
+                    // 
+                    var resultado = transacciones.Select(d => new
+                    {
+                        IntIdTransaccion = d.Opcion,
+                        StrDescripcion = d.Descripcion
+                    });
 
-				return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                    return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                }
+                else {
+                    // Instanciar objeto de Ctrl_Transacciones
+                    HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+
+                    // Instanciar variable
+                    LoadResult resultado = new LoadResult();
+
+                    // Consultar transacciones
+                    resultado = _transaccion.Obtener(loadOptions, transaccion_tipo_pos);
+
+                    return Request.CreateResponse(HttpStatusCode.OK, resultado);
+                }
 			}
 			catch (Exception ex)
 			{
