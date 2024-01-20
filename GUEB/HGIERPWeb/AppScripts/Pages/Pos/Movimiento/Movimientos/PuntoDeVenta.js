@@ -582,7 +582,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     /** PESTAÑA GENERAL **/
     // Transacciones
-    let PuntoDeVenta_Transaccion = CargarListaLookup("/api/Transacciones/ObtenerLista?transaccion_tipo_pos=true", "PuntoDeVenta_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", PuntoDeVenta_TabIndex);
+    let PuntoDeVenta_Transaccion = CargarListaLookup("/api/Transacciones/ObtenerLista?transaccion_tipo_pos=true&filtra_permisos_extras=true", "PuntoDeVenta_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", PuntoDeVenta_TabIndex);
     PuntoDeVenta_Transaccion = $("#PuntoDeVenta_Transaccion").dxLookup({
         tabIndex: PuntoDeVenta_TabIndex + 3,
         dropDownOptions: {
@@ -8144,7 +8144,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     setCellValue(rowData, value) {
                         rowData.IntForPago = value;
                         rowData.StrBanco = BuscarBancoDefecto(value);
-                        console.log('setCellValue', value);
                     },
                     disabled: false,
                     lookup: {
@@ -8333,8 +8332,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 // Validar si la factura fue pagada totalmente
                 if (valor_cambio < 0) {
                     ErrorGeneral('El documento no ha sido cancelado en su totalidad');
-                } else {
-                    // Imprimir factura
+                } else {                    
                     var ObjActualizarCaja = ({
                         StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
                         IntVentas: $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox("instance").option().value,
@@ -8345,6 +8343,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     });
 
                     SrvMovimientosCaja.EditarVenta(false, ObjActualizarCaja).then(function (data) {
+                            // Imprimir factura
                             $("#PuntoDeVenta_BtnImprimirDocumento").click();
                     });
 
@@ -8366,9 +8365,21 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 if (valor_cambio < 0) {
                     ErrorGeneral('El documento no ha sido cancelado en su totalidad');
                 } else {
-                    // Imprimir factura
-                    $("#PuntoDeVenta_BtnImprimirDocumento").click();
-                    $("#PuntoDeVenta_BtnImprimirDocumento").click();
+                    var ObjActualizarCaja = ({
+                        StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
+                        IntVentas: $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox("instance").option().value,
+                        IntDocumento: txt_hgi_PuntoDeVenta_Documento,
+                        IntTransaccion: txt_hgi_PuntoDeVenta_Transaccion,
+                        IntPago: $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox("instance").option().value,
+                        IntCambio: $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value,
+                    });
+
+                    SrvMovimientosCaja.EditarVenta(false, ObjActualizarCaja).then(function (data) {
+                        // Imprimir factura
+                        $("#PuntoDeVenta_BtnImprimirDocumento").click();
+                        $("#PuntoDeVenta_BtnImprimirDocumento").click();
+                    });
+
                 }
                 $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
                 // Cerrar ventana de Pagos
@@ -8386,6 +8397,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 // Validar si la factura fue pagada totalmente
                 if (valor_cambio < 0) {
                     ErrorGeneral('El documento no ha sido cancelado en su totalidad');
+                } else {
+                    var ObjActualizarCaja = ({
+                        StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
+                        IntVentas: $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox("instance").option().value,
+                        IntDocumento: txt_hgi_PuntoDeVenta_Documento,
+                        IntTransaccion: txt_hgi_PuntoDeVenta_Transaccion,
+                        IntPago: $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox("instance").option().value,
+                        IntCambio: $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value,
+                    });
+
+                    SrvMovimientosCaja.EditarVenta(false, ObjActualizarCaja)
                 }
                 $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
                 // Cerrar ventana de Pagos

@@ -40,7 +40,7 @@ var fecha_inicio_filtro = new Date().toDateString();
 var fecha_fin_filtro = new Date().toDateString();
 
 
-app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja, SrvCajas, SrvUsuariosPerfil, SrvOpcionesPorUsuario, SrvDetalleMovCaja, SrvDetalleMovCaja1, SrvDenominaciones) {
+app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja, SrvCajas, SrvUsuariosPerfil, SrvOpcionesPorUsuario, SrvDetalleMovCaja, SrvDetalleMovCaja1, SrvDenominaciones, SrvFormasPago) {
 
     var periodo = JSON.parse(sessionStorage.getItem("DatosUsuario"));
     var FechaFPeriodo = periodo[0].FechaFPeriodo;
@@ -83,11 +83,23 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         Datos_MovimientosCaja_Detalle_Observaciones = '';
 
     var listaLookupMovimientosDeCaja_Caja;
+    var listaFormasPago = [];
+    var listaDenominaciones = [];
 
     var ValidarGestionMovimientosCaja = "ValidarGestionMovimientosCaja";
     $("#validacion_MovimientosCaja").dxValidationSummary(
     {
         validationGroup: ValidarGestionMovimientosCaja
+    });
+
+    SrvDenominaciones.ObtenerSinPermiso().then(function (data) {
+        listaDenominaciones = data.Datos;
+        console.log("mov caja deno", listaDenominaciones)
+    });
+
+    SrvFormasPago.ObtenerSinPermiso().then(function (data) {
+        listaFormasPago = data;
+        console.log("mov caja fp", listaFormasPago)
     });
 
     SrvUsuariosPerfil.ObtenerPerfilAdmin(Datos_MovimientosCaja_StrIdUsuario).then(function (resp) {
@@ -1490,19 +1502,6 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     IntValorUni: 0
                 }
             },
-            //onEditorPreparing: function (e) {
-
-            //    if (e.dataField == "IntDenominacion") {
-            //        e.editorOptions.onValueChanged = function (e) {
-            //            console.log(e)
-            //            //SrvDenominaciones.ObtenerValor(value).then(function (r) {
-            //            //    //rowData.IntValorUni = data;
-            //            //    e.row.data.IntValorUni = r
-            //            //    console.log(r)
-            //            //});
-            //        }
-            //    }
-            //},
             onSaving: function (e) {
 
                 var lista_rows = e.changes;
@@ -1610,42 +1609,22 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 	                caption: 'Forma de Pago',
 	                dataField: 'IntFormaPago',
 	                lookup: {
-	                    dataSource: DevExpress.data.AspNet.createStore({
-	                        key: 'IntIdFormaPago',
-	                        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/FormasPago/ConsultarNew',
-	                        onBeforeSend(method, ajaxOptions) {
-	                            ajaxOptions.headers = {
-	                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-	                            };
-	                        },
-	                    }),
-	                    valueExpr: 'IntIdFormaPago',
-	                    displayExpr: 'StrDescripcion',
-	                    searchExpr: ['IntIdFormaPago', 'StrDescripcion'],
+	                    dataSource: listaFormasPago,
+	                    valueExpr: 'Codigo',
+	                    displayExpr: 'Descripcion',
 	                },
 	            },
 	            {
 	                caption: 'Denominación',
 	                dataField: 'IntDenominacion',
-	                //setCellValue(rowData, value) {
-	                //    rowData.IntDenominacion = value;
-	                //    SrvDenominaciones.ObtenerValor(value).then(function (data) {
-	                //        rowData.IntValorUni = data;
-	                //    });                    
-	                //},
+	                setCellValue(rowData, value) {
+	                    rowData.IntDenominacion = value;
+	                    rowData.IntValorUni = BuscarValorDenominacion(value);
+	                },
 	                lookup: {
-	                    dataSource: DevExpress.data.AspNet.createStore({
-	                        key: 'StrIdDenominacion',
-	                        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Denominaciones/ConsultarNew?valida_permiso=false',
-	                        onBeforeSend(method, ajaxOptions) {
-	                            ajaxOptions.headers = {
-	                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-	                            };
-	                        },
-	                    }),
+	                    dataSource: listaDenominaciones,
 	                    valueExpr: 'StrIdDenominacion',
 	                    displayExpr: 'StrDescripcion',
-	                    searchExpr: ['StrIdDenominacion', 'StrDescripcion']
 	                },
 	            },
                 {
@@ -1755,10 +1734,10 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             rows.forEach(function (valor, indice, array) {
                 if (valor.data.IntCant * valor.data.IntValorUni <= $(".EstadoMovimientosCaja_Base").dxNumberBox("instance").option().value && valor.data.IntCant * valor.data.IntValorUni <= total_valido) {
                     //if (total_valido > 0) {
-                        total_valido -= (valor.data.IntCant * valor.data.IntValorUni);
-                        valores_validos += (valor.data.IntCant * valor.data.IntValorUni);
+                    total_valido -= (valor.data.IntCant * valor.data.IntValorUni);
+                    valores_validos += (valor.data.IntCant * valor.data.IntValorUni);
                     //}
-                } 
+                }
             });
 
             $(".EstadoMovimientosCaja_Retiros").dxNumberBox({
@@ -1908,7 +1887,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         e.rows.forEach(function (valor, indice, array) {
                             total -= (valor.data.IntCant * valor.data.IntValorUni);
                             retiro += (valor.data.IntCant * valor.data.IntValorUni);
-                        });                     
+                        });
                         if (total < 0) {
                             LoadSwalBasic('error', 'Notificación', 'La suma de las salidas sobrepasa el total', 'btn btn-danger', 'Aceptar');
                         } else {
@@ -1940,12 +1919,6 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         }
                     }
                 }
-                //if (e.newColumnIndex == 3 && e.prevColumnIndex == 3) {
-                //    if (e.event.key === "Enter") {
-                //        actualizarValoresCerrar();
-                //        $("#gridDetalleCierre").dxDataGrid("instance").addRow();
-                //    }
-                //}
             },
             onInitNewRow: function (e) {
                 e.data = {
@@ -2060,42 +2033,22 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     caption: 'Forma de Pago',
                     dataField: 'IntFormaPago',
                     lookup: {
-                        dataSource: DevExpress.data.AspNet.createStore({
-                            key: 'IntIdFormaPago',
-                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/FormasPago/ConsultarNew',
-                            onBeforeSend(method, ajaxOptions) {
-                                ajaxOptions.headers = {
-                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                };
-                            },
-                        }),
-                        valueExpr: 'IntIdFormaPago',
-                        displayExpr: 'StrDescripcion',
-                        searchExpr: ['IntIdFormaPago', 'StrDescripcion'],
+                        dataSource: listaFormasPago,
+                        valueExpr: 'Codigo',
+                        displayExpr: 'Descripcion',
                     },
                 },
                 {
                     caption: 'Denominación',
                     dataField: 'IntDenominacion',
-                    //setCellValue(rowData, value) {
-                    //    rowData.IntDenominacion = value;
-                    //    SrvDenominaciones.ObtenerValor(value).then(function (data) {
-                    //        rowData.IntValorUni = data;
-                    //    });                    
-                    //},
+                    setCellValue(rowData, value) {
+                        rowData.IntDenominacion = value;
+                        rowData.IntValorUni = BuscarValorDenominacion(value);
+                    },
                     lookup: {
-                        dataSource: DevExpress.data.AspNet.createStore({
-                            key: 'StrIdDenominacion',
-                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Denominaciones/ConsultarNew?valida_permiso=false',
-                            onBeforeSend(method, ajaxOptions) {
-                                ajaxOptions.headers = {
-                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                };
-                            },
-                        }),
+                        dataSource: listaDenominaciones,
                         valueExpr: 'StrIdDenominacion',
                         displayExpr: 'StrDescripcion',
-                        searchExpr: ['StrIdDenominacion', 'StrDescripcion']
                     },
                 },
                 {
@@ -2471,42 +2424,22 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                     caption: 'Forma de Pago',
                     dataField: 'IntFormaPago',
                     lookup: {
-                        dataSource: DevExpress.data.AspNet.createStore({
-                            key: 'IntIdFormaPago',
-                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/FormasPago/ConsultarNew',
-                            onBeforeSend(method, ajaxOptions) {
-                                ajaxOptions.headers = {
-                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                };
-                            },
-                        }),
-                        valueExpr: 'IntIdFormaPago',
-                        displayExpr: 'StrDescripcion',
-                        searchExpr: ['IntIdFormaPago', 'StrDescripcion'],
+                        dataSource: listaFormasPago,
+                        valueExpr: 'Codigo',
+                        displayExpr: 'Descripcion',
                     },
                 },
                 {
                     caption: 'Denominación',
                     dataField: 'IntDenominacion',
-                    //setCellValue(rowData, value) {
-                    //    rowData.IntDenominacion = value;
-                    //    SrvDenominaciones.ObtenerValor(value).then(function (data) {
-                    //        rowData.IntValorUni = data;
-                    //    });                    
-                    //},
+                    setCellValue(rowData, value) {
+                        rowData.IntDenominacion = value;
+                        rowData.IntValorUni = BuscarValorDenominacion(value);
+                    },
                     lookup: {
-                        dataSource: DevExpress.data.AspNet.createStore({
-                            key: 'StrIdDenominacion',
-                            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Denominaciones/ConsultarNew?valida_permiso=false',
-                            onBeforeSend(method, ajaxOptions) {
-                                ajaxOptions.headers = {
-                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                                };
-                            },
-                        }),
+                        dataSource: listaDenominaciones,
                         valueExpr: 'StrIdDenominacion',
                         displayExpr: 'StrDescripcion',
-                        searchExpr: ['StrIdDenominacion', 'StrDescripcion']
                     },
                 },
                 {
@@ -2619,6 +2552,22 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         AlmacenDetalleRetiro.clear();
         $("#gridDetalleRetiroParcial").dxDataGrid("instance").cancelEditData();
         ConsultarMovimientoCaja();
+    }
+
+    function BuscarValorDenominacion(codigo) {
+        var existe = false;
+        var valor = 0;
+        listaDenominaciones.forEach(function (d) {
+            if (d.StrIdDenominacion == codigo) {
+                existe = true;
+                valor = d.IntValor;
+            }
+        });
+        if (existe == true) {
+            return valor;
+        } else {
+            return 0;
+        }
     }
 
 
