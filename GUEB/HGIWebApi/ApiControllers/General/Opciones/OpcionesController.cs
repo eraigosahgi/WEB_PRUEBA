@@ -42,7 +42,7 @@ namespace HGIWebApi.ApiControllers.General.Opciones
         public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
         {
             try
-            {              
+            {
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos("23", valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Opciones _opciones = new Ctrl_Opciones(auth);
@@ -56,6 +56,26 @@ namespace HGIWebApi.ApiControllers.General.Opciones
             }
         }
 
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Opciones/ObtenerXPadre")]
+        public HttpResponseMessage ObtenerXPadre(string padre)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos("23", false, Crud.Consultar, User);
+
+                Ctrl_Opciones _opciones = new Ctrl_Opciones(auth);
+
+                var resultado = _opciones.ConsultarXPadre(padre);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
 
     }
 }

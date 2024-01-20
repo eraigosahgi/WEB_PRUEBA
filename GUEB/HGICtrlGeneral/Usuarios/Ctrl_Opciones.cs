@@ -29,6 +29,16 @@ namespace HGICtrlGeneral.Usuarios
 
         }
 
+
+        public List<TblOpciones> ConsultarXPadre(string padre)
+        {
+            var datos = (from item in context.TblOpciones
+                         where item.OpcionPadre.Equals(padre)
+                         select item).ToList();
+
+            return datos;
+
+        }
         public LoadResult Obtener(DataSourceLoadOptions loadOptions)
         {
             try
