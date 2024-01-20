@@ -196,7 +196,7 @@ namespace HGICtrlUtilidades
 			catch (Exception e)
 			{
 				e.ToString();
-
+				throw new ApplicationException(e.Message, e.InnerException);
 			}
 		}
 

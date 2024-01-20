@@ -1,4 +1,6 @@
 ﻿using HGICtrlUtilidades;
+using HGICtrlUtilidades.Funciones;
+using HGICtrlUtilidades.ManejoDatos;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -9,185 +11,213 @@ using System.Threading.Tasks;
 
 namespace HGICtrlNomina.Movimientos
 {
-    public class Ctrl_Consignacion : BaseObject<TblConsignacion>
-    {
-        #region Constructor
-        public Ctrl_Consignacion(ModeloAutenticacion autenticacion) : base(autenticacion)
-        {
-        }
+	public class Ctrl_Consignacion : BaseObject<TblConsignacion>
+	{
+		#region Constructor
+		public Ctrl_Consignacion(ModeloAutenticacion autenticacion) : base(autenticacion)
+		{
+		}
 
-        #endregion
+		#endregion
 
-        #region Consultar
-        /// <summary>
-        /// Obtiene todas las dispersiones de fondos (consignaciones electrónicas).
-        /// </summary>
-        /// <returns>objetos</returns>
-        public List<TblConsignacion> Consultar()
-        {
-            var datos = (from item in context.TblConsignacion
-                        select item).ToList();
+		#region Consultar
+		/// <summary>
+		/// Obtiene todas las dispersiones de fondos (consignaciones electrónicas).
+		/// </summary>
+		/// <returns>objetos</returns>
+		public List<TblConsignacion> Consultar()
+		{
+			var datos = (from item in context.TblConsignacion
+						 select item).ToList();
 
-            return datos;
-        }
+			return datos;
+		}
 
-        /// <summary>
-        /// Obtiene la dispersión de fondos (consignaciones electrónicas) por origen.
-        /// </summary>
-        /// <param name="origen"></param>
-        /// <returns></returns>
-        public List<TblConsignacion> ConsultarDispersionFondos(short origen)
-        {
-            var datos = (from item in context.TblConsignacion
-                         where item.StrUsuario.Equals(autenticacion.App_Usuario)
-                         && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-                         && item.IntOrigen == origen
-                         select item).OrderBy(x => x.IntId).ToList();
+		/// <summary>
+		/// Obtiene la dispersión de fondos (consignaciones electrónicas) por origen.
+		/// </summary>
+		/// <param name="origen"></param>
+		/// <returns></returns>
+		public List<TblConsignacion> ConsultarDispersionFondos(short origen, string id_registro)
+		{
+			int id_item = 0;
+			int.TryParse(id_registro, out id_item);
 
-            return datos;
-        }
+			var datos = (from item in context.TblConsignacion
+						 where item.StrUsuario.Equals(autenticacion.App_Usuario)
+						 && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+						 && item.IntOrigen == origen
+						 && (item.IntId == id_item || id_registro.Equals("*"))
+						 select item).OrderBy(x => x.IntId).ToList();
 
-        /// <summary>
-        /// Obtiene la dispersión de fondos (consignaciones electrónicas) por código.
-        /// </summary>
-        /// <param name="codigo_pago">Código del pago a consultar.</param>
-        /// <returns>objeto</returns>
-        /// <author>Walter Rodriguez Castro</author>
-        public TblConsignacion ConsultarDispersionFondoCodigo(int codigo_pago)
-        {
-            var datos = (from item in context.TblConsignacion
-                         where item.IntId == codigo_pago
-                         select item).FirstOrDefault();
+			return datos;
+		}
 
-            return datos;
-        }
-        #endregion
+		/// <summary>
+		/// Obtiene la dispersión de fondos (consignaciones electrónicas) por código.
+		/// </summary>
+		/// <param name="codigo_pago">Código del pago a consultar.</param>
+		/// <returns>objeto</returns>
+		/// <author>Walter Rodriguez Castro</author>
+		public TblConsignacion ConsultarDispersionFondoCodigo(int codigo_pago)
+		{
+			var datos = (from item in context.TblConsignacion
+						 where item.IntId == codigo_pago
+						 select item).FirstOrDefault();
 
-        #region Insertar
-        /// <summary>
-        /// Agrega pagos a la dispersión de fondos (consignaciones electrónicas).
-        /// </summary>
-        /// <param name="objeto">Objeto con los datos del nuevo pago.</param>
-        /// <returns>objeto</returns>
-        /// <author>Walter Rodriguez Castro</author>
-        public TblConsignacion Insertar(TblConsignacion objeto)
-        {
-            TblConsignacion objeto_retorno = null;
+			return datos;
+		}
+		#endregion
 
-            //objeto_retorno = Convertir(objeto);
+		#region Insertar
+		/// <summary>
+		/// Agrega pagos a la dispersión de fondos (consignaciones electrónicas).
+		/// </summary>
+		/// <param name="objeto">Objeto con los datos del nuevo pago.</param>
+		/// <returns>objeto</returns>
+		/// <author>Walter Rodriguez Castro</author>
+		public TblConsignacion Insertar(TblConsignacion objeto)
+		{
+			TblConsignacion objeto_retorno = null;
 
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
+			//objeto_retorno = Convertir(objeto);
 
-                objeto_retorno = this.Add(objeto);
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntId);
+				objeto_retorno = this.Add(objeto);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntId);
 
-            return objeto;
-        }
-        #endregion
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
 
-        #region Actualizar
-        /// <summary>
-        /// Actualiza dispersión de fondo (consignación electrónica) por código.
-        /// </summary>
-        /// <param name="intIdPago">Código del pago a actualizar.</param>
-        /// <param name="objeto">Objeto con los datos con los que se actualizará el pago.</param>
-        /// <returns>objeto</returns>
-        /// <author>Walter Rodriguez Castro</author>
-        public TblConsignacion Actualizar(TblConsignacion objeto, int intIdPago)
-        {
-            TblConsignacion objeto_retorno = null;
+			return objeto;
+		}
+		#endregion
 
-            //objeto_retorno = Convertir(objeto);
+		#region Actualizar
+		/// <summary>
+		/// Actualiza dispersión de fondo (consignación electrónica) por código.
+		/// </summary>
+		/// <param name="intIdPago">Código del pago a actualizar.</param>
+		/// <param name="objeto">Objeto con los datos con los que se actualizará el pago.</param>
+		/// <returns>objeto</returns>
+		/// <author>Walter Rodriguez Castro</author>
+		public TblConsignacion Actualizar(TblConsignacion objeto, int intIdPago)
+		{
+			TblConsignacion objeto_retorno = null;
 
-            try
-            {
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
+			//objeto_retorno = Convertir(objeto);
 
-                // Consultar información pago actual
-                objeto_retorno = ConsultarDispersionFondoCodigo(intIdPago);
+			try
+			{
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
 
-                if (objeto_retorno == null)
-                    throw new ApplicationException("Registro no encontrado.");
+				// Consultar información pago actual
+				objeto_retorno = ConsultarDispersionFondoCodigo(intIdPago);
 
-                // Actualizar objeto retorno con datos actualizados
-                objeto_retorno.StrUsuario = objeto.StrUsuario;
-                objeto_retorno.StrTercero = objeto.StrTercero;
-                objeto_retorno.StrNombre = objeto.StrNombre;
-                objeto_retorno.StrEntidad = objeto.StrEntidad;
-                objeto_retorno.IntTipoCuenta = objeto.IntTipoCuenta;
-                objeto_retorno.StrCuenta = objeto.StrCuenta;
-                objeto_retorno.IntValor = objeto.IntValor;
-                objeto_retorno.StrDocumento = objeto.StrDocumento;
-                objeto_retorno.StrObservaciones = objeto.StrObservaciones;
-                objeto_retorno.StrTransaccion = objeto.StrTransaccion;
-                objeto_retorno.IntDocumento = objeto.IntDocumento;
-                objeto_retorno.IntEmpresa = objeto.IntEmpresa;
-                objeto_retorno.IntOrigen = objeto.IntOrigen;
-                objeto_retorno.StrArchivo = objeto.StrArchivo;
-                
-                // 
-                objeto_retorno = this.Edit(objeto_retorno);
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
+				if (objeto_retorno == null)
+					throw new ApplicationException("Registro no encontrado.");
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntId);
+				// Actualizar objeto retorno con datos actualizados
+				objeto_retorno.StrUsuario = objeto.StrUsuario;
+				objeto_retorno.StrTercero = objeto.StrTercero;
+				objeto_retorno.StrNombre = objeto.StrNombre;
+				objeto_retorno.StrEntidad = objeto.StrEntidad;
+				objeto_retorno.IntTipoCuenta = objeto.IntTipoCuenta;
+				objeto_retorno.StrCuenta = objeto.StrCuenta;
+				objeto_retorno.IntValor = objeto.IntValor;
+				objeto_retorno.StrDocumento = objeto.StrDocumento;
+				objeto_retorno.StrObservaciones = objeto.StrObservaciones;
+				objeto_retorno.StrTransaccion = objeto.StrTransaccion;
+				objeto_retorno.IntDocumento = objeto.IntDocumento;
+				objeto_retorno.IntEmpresa = objeto.IntEmpresa;
+				objeto_retorno.IntOrigen = objeto.IntOrigen;
+				objeto_retorno.StrArchivo = objeto.StrArchivo;
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+				// 
+				objeto_retorno = this.Edit(objeto_retorno);
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
 
-            return objeto_retorno;
-        }
-        #endregion
+				if (objeto != null)
+					mensaje_adicional = string.Format("Código '{0}'", objeto.IntId);
 
-        #region Eliminar
-        /// <summary>
-        /// Elimina dispersión de fondo (consignación electrónica) por código.
-        /// </summary>
-        /// <param name="objeto">Objeto con datos del pago a eliminar.</param>
-        /// <returns>objeto</returns>
-        /// <author>Walter Rodriguez Castro</author>
-        public TblConsignacion Eliminar(TblConsignacion objeto)
-        {
-            TblConsignacion objeto_retorno = null;
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
 
-            try
-            {
-                objeto_retorno = ConsultarDispersionFondoCodigo(objeto.IntId);
+			return objeto_retorno;
+		}
 
-                if (objeto == null)
-                    throw new ApplicationException("No se encontraron datos.");
 
-                this.Delete(objeto);
-                objeto_retorno = objeto;
-            }
-            catch (Exception e)
-            {
-                string mensaje_adicional = string.Empty;
+		public bool ActualizarAnexo(int id_registro, string ruta_archivo, short origen, bool actualiza_todos = false)
+		{
+			try
+			{
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(autenticacion.BD_Servidor, autenticacion.BD_Nombre, 1, autenticacion.BD_Usuario, autenticacion.BD_Clave, 1, autenticacion.App_Usuario);
 
-                if (objeto != null)
-                    mensaje_adicional = string.Format("Codigo '{0}''{1}'", objeto.IntId);
+				string script = "UPDATE TblConsignacion SET StrArchivo='" + ruta_archivo + "' WHERE IntOrigen=" + origen;
 
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-            }
+				if (!actualiza_todos)
+					script += Environment.NewLine + " And IntId=" + id_registro;
 
-            return objeto_retorno;
-        }
-        #endregion
-    }
+				Cl_Funciones.EjecutaInstruccion(script, 1, conexion_sql);
+
+				return true;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+
+		#endregion
+
+		#region Eliminar
+		/// <summary>
+		/// Elimina dispersión de fondo (consignación electrónica) por código.
+		/// </summary>
+		/// <param name="objeto">Objeto con datos del pago a eliminar.</param>
+		/// <returns>objeto</returns>
+		/// <author>Walter Rodriguez Castro</author>
+		public TblConsignacion Eliminar(TblConsignacion objeto)
+		{
+			TblConsignacion objeto_retorno = null;
+
+			try
+			{
+				objeto_retorno = ConsultarDispersionFondoCodigo(objeto.IntId);
+
+				if (objeto == null)
+					throw new ApplicationException("No se encontraron datos.");
+
+				this.Delete(objeto);
+				objeto_retorno = objeto;
+			}
+			catch (Exception e)
+			{
+				string mensaje_adicional = string.Empty;
+
+				if (objeto != null)
+					mensaje_adicional = string.Format("Codigo '{0}''{1}'", objeto.IntId);
+
+				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+			}
+
+			return objeto_retorno;
+		}
+		#endregion
+	}
 }

@@ -62,6 +62,24 @@ app.controller('DispersionFondosController', function DispersionFondosController
 		//},
 	});
 
+	//$('#txt_file_archivo_general').dxFileUploader({
+	//	multiple: false,
+	//	selectButtonText: 'Seleccionar archivo',
+	//	labelText: 'o arrástrelo aquí',
+	//	uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/DispersionFondos/GestionarAnexo?id_registro=-1&origen=2",
+	//	uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
+	//	uploadedMessage: "Archivo cargado exitosamente.",
+	//	onUploaded: function (e) {
+	//		SrvDispersionFondos.ObtenerTablaActual(2, "*").then(function (data) {
+	//			DispersionFondo_Storage = [];
+	//			AlmacenDispersionFondo = new DevExpress.data.ArrayStore({
+	//				key: "IntId",
+	//				data: DispersionFondo_Storage
+	//			});				
+	//		});
+	//	},
+	//});
+
 	// Sucursal
 	CargarListaLookupGen("/api/Sucursales/ObtenerLista/?valida_permiso=false", "DispersionFondo_Sucursal", "Sucursales", "StrIdSucursal", "StrDescripcion", 4, "", "", "TODOS");
 	$("#txt_lista_DispersionFondo_Sucursal").dxLookup({
@@ -151,6 +169,71 @@ app.controller('DispersionFondosController', function DispersionFondosController
 
 				DevExpress.ui.notify("Los campos resaltados son obligatorios.", 'error', 3000);
 			}
+		}
+	});
+
+	// Elaboración
+	$("#dispersionFondo_FechaElaboracion").dxDateBox({
+		tabIndex: 12,
+		type: "date",
+		displayFormat: "yyyy-MM-dd",
+		value: Datos_DispersionFondo_FechaElaboracion,
+		onValueChanged: function (data) {
+			Datos_DispersionFondo_FechaElaboracion = new Date(data.value).toISOString();
+		}
+	});
+
+	// Aplica
+	$("#dispersionFondo_FechaAplica").dxDateBox({
+		tabIndex: 13,
+		type: "date",
+		displayFormat: "yyyy-MM-dd",
+		value: Datos_DispersionFondo_FechaAplica,
+		onValueChanged: function (data) {
+			Datos_DispersionFondo_FechaAplica = new Date(data.value).toISOString();
+		}
+	});
+
+	// Matricular cuentas
+	$("#dispersionFondo_MatricularCuentas").dxCheckBox({
+		tabIndex: 14,
+		//value: false,
+		text: 'Matricular cuentas',
+		onValueChanged: function (data) {
+			Datos_DispersionFondo_MatricularCuentas = (data.value) ? 1 : 0;
+		}
+	});
+
+	// Editar archivo
+	$("#dispersionFondo_EditarArchivo").dxCheckBox({
+		tabIndex: 15,
+		//value: false,
+		text: 'Editar archivo',
+		onValueChanged: function (data) {
+			Datos_DispersionFondo_EditarArchivo = (data.value) ? 1 : 0;
+		}
+	});
+
+	// Botón Generar plano
+	$("#DispersionFondo_BtnGenerarPlano").dxButton({
+		tabIndex: 16,
+		icon: 'save',
+		text: "Generar plano",
+		type: "default",
+		onClick: function (e) {
+			// Ejecutar función para generar el archivo plano
+			generarArchivoPlanoDispersionFondo();
+		}
+	});
+	
+	// Botón Enviar correos
+	$("#DispersionFondo_BtnEnviarCorreos").dxButton({
+		tabIndex: 17,
+		icon: 'email',
+		text: "Enviar correos",
+		type: "normal",
+		onClick: function (e) {
+			enviarMails();
 		}
 	});
 
@@ -272,185 +355,185 @@ app.controller('DispersionFondosController', function DispersionFondosController
 			}
 		},
 		columns: [
-            // Consecutivo
-			{
-				caption: "ID",
-				width: 30,
-				visible: true,
-				allowFiltering: false,
-				allowSorting: false,
-				alignment: 'center',
-				cellTemplate: function (container, options) {
-					if (!options.row.isNewRow) {
-						// Obtener consecutivo
-						consecutivoPago = (options.row.loadIndex + 1);
+			// Consecutivo
+		{
+			caption: "ID",
+			width: 30,
+			visible: true,
+			allowFiltering: false,
+			allowSorting: false,
+			alignment: 'center',
+			cellTemplate: function (container, options) {
+				if (!options.row.isNewRow) {
+					// Obtener consecutivo
+					consecutivoPago = (options.row.loadIndex + 1);
 
-						// Mostrar consecutivo
-						$('<span>' + (consecutivoPago) + '</span>').appendTo(container);
-					}
-				},
-				allowEditing: false,
-				cssClass: "centrarTextoVerticalmente"
+					// Mostrar consecutivo
+					$('<span>' + (consecutivoPago) + '</span>').appendTo(container);
+				}
 			},
-            {
-            	dataField: "IntId",
-            	caption: "ID",
-            	dataType: "int",
-            	visible: false,
-            	cssClass: "centrarTextoVerticalmente"
-            },
-            {
-            	dataField: "StrUsuario",
-            	caption: "Usuario",
-            	dataType: "string",
-            	visible: false,
-            	cssClass: "centrarTextoVerticalmente"
-            },
-            {
-            	dataField: "StrTercero",
-            	caption: "Tercero",
-            	dataType: "string",
-            	cssClass: "centrarTextoVerticalmente"
-            },
-    	    {
-    	    	dataField: "StrNombre",
-    	    	caption: "Nombre",
-    	    	dataType: "string",
-    	    	cssClass: "centrarTextoVerticalmente"
-    	    },
-            {
-            	dataField: "StrEntidad",
-            	caption: "Entidad",
-            	//dataType: "int",
-            	dataType: "string",
-            	//width: "10%",
-            	placeholder: "Seleccione una entidad",
-            	validationRules: [{ type: "required", message: 'Entidad requerida.', }],
-            	lookup: {
-            		dataSource: DevExpress.data.AspNet.createStore({
-            			key: 'StrIdEntidad',
-            			loadUrl: sessionStorage.getItem("RutaServicios") + '/api/EntidadesFinancieras/ConsultarNew/?valida_permiso=false',
-            			onBeforeSend: function (method, ajaxOptions) {
-            				ajaxOptions.data.sort = '[{"selector":' + "'StrDescripcion'" + ',"desc":false}]'
-            				ajaxOptions.headers = {
-            					'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-            				};
-            			}
-            		}),
-            		displayExpr: "StrDescripcion",
-            		valueExpr: "StrIdEntidad"
-            	},
-            	cssClass: "centrarTextoVerticalmente"
-            },
-    	    {
-    	    	dataField: "IntTipoCuenta",
-    	    	caption: "Tipo de cuenta",
-    	    	dataType: "string",
-    	    	//dataType: "int",
-    	    	placeholder: "Seleccione el tipo de cuenta",
-    	    	validationRules: [{ type: "required", message: 'Tipo de cuenta requerido.', }],
-    	    	lookup: {
-    	    		dataSource: lista_tipos_cuenta,
-    	    		displayExpr: "Descripcion",
-    	    		valueExpr: "Codigo"
-    	    	},
-    	    	cssClass: "centrarTextoVerticalmente"
-    	    },
-            {
-            	dataField: "StrCuenta",
-            	caption: "Número de cuenta",
-            	dataType: "string",
-            	cssClass: "centrarTextoVerticalmente"
-            },
-            {
-            	dataField: "IntValor",
-            	caption: "Valor",
-            	dataType: "number",
-            	format: "#,##0.00",
-            	//format: { 
-            	//    style: "currency",
-            	//    currency: "COP",
-            	//},
-            	editorOptions: {
-            		format: "#,##0.00",
-            	},
-            	cssClass: "centrarTextoVerticalmente"
-            },
-            {
-            	dataField: "StrDocumento",
-            	caption: "Documento",
-            	dataType: "string",
-            	//visible: false,
-            	cssClass: "centrarTextoVerticalmente"
-            },
-            {
-            	dataField: "StrObservaciones",
-            	caption: "Observaciones",
-            	dataType: "string",
-            	cssClass: "centrarTextoVerticalmente"
-            },
-            {
-            	dataField: "StrTransaccion",
-            	caption: "Transacción",
-            	dataType: "string",
-            	visible: false,
-            	cssClass: "centrarTextoVerticalmente"
-            },
-            {
-            	dataField: "IntDocumento",
-            	caption: "Documento",
-            	dataType: "int",
-            	visible: false,
-            	cssClass: "centrarTextoVerticalmente"
-            },
-            {
-            	dataField: "IdSeguridad",
-            	caption: "ID Seguridad",
-            	dataType: "int",
-            	visible: false,
-            	cssClass: "centrarTextoVerticalmente"
-            },
-            {
-            	dataField: "IntEmpresa",
-            	caption: "Empresa",
-            	dataType: "int",
-            	visible: false,
-            	cssClass: "centrarTextoVerticalmente"
-            },
-            {
-            	dataField: "IntOrigen",
-            	caption: "Origen",
-            	dataType: "int",
-            	visible: false,
-            	cssClass: "centrarTextoVerticalmente"
-            },
-            {
-            	dataField: "StrArchivo",
-            	caption: "Archivo",
-            	dataType: "string",
-            	cssClass: "centrarTextoVerticalmente"
-            },
+			allowEditing: false,
+			cssClass: "centrarTextoVerticalmente"
+		},
+		{
+			dataField: "IntId",
+			caption: "ID",
+			dataType: "int",
+			visible: false,
+			cssClass: "centrarTextoVerticalmente"
+		},
+		{
+			dataField: "StrUsuario",
+			caption: "Usuario",
+			dataType: "string",
+			visible: false,
+			cssClass: "centrarTextoVerticalmente"
+		},
+		{
+			dataField: "StrTercero",
+			caption: "Tercero",
+			dataType: "string",
+			cssClass: "centrarTextoVerticalmente"
+		},
+		{
+			dataField: "StrNombre",
+			caption: "Nombre",
+			dataType: "string",
+			cssClass: "centrarTextoVerticalmente"
+		},
+		{
+			dataField: "StrEntidad",
+			caption: "Entidad",
+			//dataType: "int",
+			dataType: "string",
+			//width: "10%",
+			placeholder: "Seleccione una entidad",
+			validationRules: [{ type: "required", message: 'Entidad requerida.', }],
+			lookup: {
+				dataSource: DevExpress.data.AspNet.createStore({
+					key: 'StrIdEntidad',
+					loadUrl: sessionStorage.getItem("RutaServicios") + '/api/EntidadesFinancieras/ConsultarNew/?valida_permiso=false',
+					onBeforeSend: function (method, ajaxOptions) {
+						ajaxOptions.data.sort = '[{"selector":' + "'StrDescripcion'" + ',"desc":false}]'
+						ajaxOptions.headers = {
+							'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+						};
+					}
+				}),
+				displayExpr: "StrDescripcion",
+				valueExpr: "StrIdEntidad"
+			},
+			cssClass: "centrarTextoVerticalmente"
+		},
+		{
+			dataField: "IntTipoCuenta",
+			caption: "Tipo de cuenta",
+			dataType: "string",
+			//dataType: "int",
+			placeholder: "Seleccione el tipo de cuenta",
+			validationRules: [{ type: "required", message: 'Tipo de cuenta requerido.', }],
+			lookup: {
+				dataSource: lista_tipos_cuenta,
+				displayExpr: "Descripcion",
+				valueExpr: "Codigo"
+			},
+			cssClass: "centrarTextoVerticalmente"
+		},
+		{
+			dataField: "StrCuenta",
+			caption: "Número de cuenta",
+			dataType: "string",
+			cssClass: "centrarTextoVerticalmente"
+		},
+		{
+			dataField: "IntValor",
+			caption: "Valor",
+			dataType: "number",
+			format: "#,##0.00",
+			//format: { 
+			//    style: "currency",
+			//    currency: "COP",
+			//},
+			editorOptions: {
+				format: "#,##0.00",
+			},
+			cssClass: "centrarTextoVerticalmente"
+		},
+		{
+			dataField: "StrDocumento",
+			caption: "Documento",
+			dataType: "string",
+			//visible: false,
+			cssClass: "centrarTextoVerticalmente"
+		},
+		{
+			dataField: "StrObservaciones",
+			caption: "Observaciones",
+			dataType: "string",
+			cssClass: "centrarTextoVerticalmente"
+		},
+		{
+			dataField: "StrTransaccion",
+			caption: "Transacción",
+			dataType: "string",
+			visible: false,
+			cssClass: "centrarTextoVerticalmente"
+		},
+		{
+			dataField: "IntDocumento",
+			caption: "Documento",
+			dataType: "int",
+			visible: false,
+			cssClass: "centrarTextoVerticalmente"
+		},
+		{
+			dataField: "IdSeguridad",
+			caption: "ID Seguridad",
+			dataType: "int",
+			visible: false,
+			cssClass: "centrarTextoVerticalmente"
+		},
+		{
+			dataField: "IntEmpresa",
+			caption: "Empresa",
+			dataType: "int",
+			visible: false,
+			cssClass: "centrarTextoVerticalmente"
+		},
+		{
+			dataField: "IntOrigen",
+			caption: "Origen",
+			dataType: "int",
+			visible: false,
+			cssClass: "centrarTextoVerticalmente"
+		},
+			//{
+			//	dataField: "StrArchivo",
+			//	caption: "Archivo",
+			//	dataType: "string",
+			//	cssClass: "centrarTextoVerticalmente"
+			//},
 		],
 		summary: {
 			recalculateWhileEditing: true,
 			totalItems: [
-                {
-                	column: 'StrCuenta',
-                	summaryType: 'count',
-                	alignment: 'right',
-                	customizeText(data) {
-                		return `${data.value}`;
-                	},
-                },
-                {
-                	column: 'IntValor',
-                	summaryType: 'sum',
-                	//valueFormat: 'currency',
-                	//displayFormat: "Total: {0}",
-                	customizeText(data) {
-                		return `${new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' }).format(data.value)}`;
-                	},
-                }
+				{
+					column: 'StrCuenta',
+					summaryType: 'count',
+					alignment: 'right',
+					customizeText(data) {
+						return `${data.value}`;
+					},
+				},
+				{
+					column: 'IntValor',
+					summaryType: 'sum',
+					//valueFormat: 'currency',
+					//displayFormat: "Total: {0}",
+					customizeText(data) {
+						return `${new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' }).format(data.value)}`;
+					},
+				}
 			],
 		},
 		// Insertar registro
@@ -498,7 +581,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 
 				//enfocorRegistroGrid(respuesta.IntId);
 				//$("#dispersionFondo_GridConsignacionElectronica").dxDataGrid("instance").refresh();
-				//$("#dispersionFondo_GridConsignacionElectronica").dxDataGrid("instance").focus();
+				//$("#dispersionFondo_GridConsignacionElectronica").dxDataGrid("instance").focus();				
 
 				console.log('pagoDispersionFondoAgregado: ', pagoDispersionFondoAgregado);
 			});
@@ -525,14 +608,14 @@ app.controller('DispersionFondosController', function DispersionFondosController
 				"StrArchivo": (e.newData.StrArchivo == undefined) ? e.oldData.StrArchivo : e.newData.StrArchivo,
 			}
 			console.log('objDatosPagoActualizar: ', objDatosPago);
-
+			
 			// Obtener ID pago
 			let intIdPago = e.key;
-
+	
 			// Invocar servicio para actualizar pago Dispersión de Fondos
 			SrvDispersionFondos.Actualizar(intIdPago, objDatosPago).then(function (respuesta) {
 				console.log('respuesta: ', respuesta);
-
+			
 				// 
 				var pagoDispersionFondoActualizado = {
 					IntId: respuesta.IntId,
@@ -559,14 +642,14 @@ app.controller('DispersionFondosController', function DispersionFondosController
 		onRowRemoved: function (e) {
 			// Obtener ID pago
 			let intIdPago = e.key;
-
+			
 			// Invocar función para eliminar pago Dispersión de Fondos
 			SrvDispersionFondos.Eliminar(intIdPago).then(function (respuesta) {
 				AlmacenDispersionFondo.push([{
 					type: "remove",
 					key: respuesta.IdSeguridad
 				}]);
-
+		
 				//LoadSwalBasic('success', 'Notificación', 'Registro eliminado correctamente.', 'btn btn-success', 'Aceptar');
 				//$("#gridEmpleados").dxDataGrid("instance").refresh();
 			})
@@ -586,86 +669,16 @@ app.controller('DispersionFondosController', function DispersionFondosController
 		//    })
 		//},
 	});
-
-	// Elaboración
-	$("#dispersionFondo_FechaElaboracion").dxDateBox({
-		tabIndex: 12,
-		type: "date",
-		displayFormat: "yyyy-MM-dd",
-		value: Datos_DispersionFondo_FechaElaboracion,
-		onValueChanged: function (data) {
-			Datos_DispersionFondo_FechaElaboracion = new Date(data.value).toISOString();
-		}
-	});
-
-	// Aplica
-	$("#dispersionFondo_FechaAplica").dxDateBox({
-		tabIndex: 13,
-		type: "date",
-		displayFormat: "yyyy-MM-dd",
-		value: Datos_DispersionFondo_FechaAplica,
-		onValueChanged: function (data) {
-			Datos_DispersionFondo_FechaAplica = new Date(data.value).toISOString();
-		}
-	});
-
-	// Matricular cuentas
-	$("#dispersionFondo_MatricularCuentas").dxCheckBox({
-		tabIndex: 14,
-		//value: false,
-		text: 'Matricular cuentas',
-		onValueChanged: function (data) {
-			Datos_DispersionFondo_MatricularCuentas = (data.value) ? 1 : 0;
-		}
-	});
-
-	// Editar archivo
-	$("#dispersionFondo_EditarArchivo").dxCheckBox({
-		tabIndex: 15,
-		//value: false,
-		text: 'Editar archivo',
-		onValueChanged: function (data) {
-			Datos_DispersionFondo_EditarArchivo = (data.value) ? 1 : 0;
-		}
-	});
-
-	// Botón Generar plano
-	$("#DispersionFondo_BtnGenerarPlano").dxButton({
-		tabIndex: 16,
-		icon: 'save',
-		text: "Generar plano",
-		type: "default",
-		onClick: function (e) {
-			// Ejecutar función para generar el archivo plano
-			generarArchivoPlanoDispersionFondo();
-		}
-	});
-
-	// Botón Enviar correos
-	$("#DispersionFondo_BtnEnviarCorreos").dxButton({
-		tabIndex: 17,
-		icon: 'email',
-		text: "Enviar correos",
-		type: "normal",
-		//validationGroup: GrupoValidarEmpleadoGestion,
-		onClick: function (e) {
-			//var result = e.validationGroup.validate();
-			//if (result.isValid) {
-			//    GuardarEmpleado();
-			//}
-			console.log('Enviar correos');
-		}
-	});
-
+	
 	// Función para obtener la dispersión de fondo
 	function ObtenerDispersionFondos() {
-
+				
 		DispersionFondo_Storage = [];
 		AlmacenDispersionFondo = new DevExpress.data.ArrayStore({
 			key: "IntId",
 			data: DispersionFondo_Storage
 		});
-
+				
 		// Objeto para consulta de dispersión de fondo
 		objConsultarDispersionFondos = {
 			'Origen': 2,
@@ -676,17 +689,17 @@ app.controller('DispersionFondosController', function DispersionFondosController
 			'CCosto': txt_hgi_DispersionFondo_cCosto,
 			'SubCCosto': txt_hgi_DispersionFondo_subcCosto,
 			'Transaccion': '',
-
+		
 			'PintForPago': '*',
 			'DatFechaI': '',
 			'FechaF': '',
 			'PintDoci': '*',
 			'PintDocf': '*',
-
+		
 			'PGeneral': Datos_DispersionFondo_IntGeneral,
 			'PVacaciones': Datos_DispersionFondo_IntVacaciones,
 			'PRetirados': Datos_DispersionFondo_IntRetirados,
-
+		
 			'PStrNomina': '*',
 			'PParametro1': '*'
 		};
@@ -695,10 +708,10 @@ app.controller('DispersionFondosController', function DispersionFondosController
 			$rootScope.consultarDispersionFondos(response);
 		});
 	}
-
+	
 	// Consultar Dispersión de Fondos
 	$rootScope.consultarDispersionFondos = function (consignacionesElectronicas) {        
-
+			
 		$rootScope.cargarDispersionFondos(consignacionesElectronicas);
 		$("#dispersionFondo_GridConsignacionElectronica").dxDataGrid({
 			dataSource: {
@@ -706,31 +719,31 @@ app.controller('DispersionFondosController', function DispersionFondosController
 				reshapeOnPush: true
 			}
 		});
-
+		
 		$("#dispersionFondo_GridConsignacionElectronica").dxDataGrid("instance").refresh();
-
+	
 		//// Obtener y guardar lista Entidades
 		/* ////let dataSource_DispersionFondo_Entidad = $("#txt_lista_DispersionFondo_Entidad").data("dxLookup");
-        //const dataSource_DispersionFondo_Entidad = $("#txt_lista_DispersionFondo_Entidad").dxLookup("getDataSource");
-        //dataSource_DispersionFondo_Entidad.load();
+		//const dataSource_DispersionFondo_Entidad = $("#txt_lista_DispersionFondo_Entidad").dxLookup("getDataSource");
+		//dataSource_DispersionFondo_Entidad.load();
 
-        //let dispersionFondo_lista_Entidades = dataSource_DispersionFondo_Entidad.items();
-        //console.log('dispersionFondo_lista_Entidades: ', dispersionFondo_lista_Entidades);
+		//let dispersionFondo_lista_Entidades = dataSource_DispersionFondo_Entidad.items();
+		//console.log('dispersionFondo_lista_Entidades: ', dispersionFondo_lista_Entidades);
 
-        //$("#dispersionFondo_GridConsignacionElectronica").dxDataGrid('instance').columnOption('StrEntidad', 'lookup.dataSource', dispersionFondo_lista_Entidades);
+		//$("#dispersionFondo_GridConsignacionElectronica").dxDataGrid('instance').columnOption('StrEntidad', 'lookup.dataSource', dispersionFondo_lista_Entidades);
 
-        //$("#StrEntidad").dxLookup({
-        //    dataSource: new DevExpress.data.ArrayStore({
-        //        data: dispersionFondo_lista_Entidades,
-        //        onLoaded: function () {
-        //            // Event handling commands go here
-        //            console.log('onLoaded...');
-        //        }
-        //    }),
-        //    displayExpr: "StrDescripcion",
-        //    valueExpr: "StrIdEntidad"
-        //});
-        */
+		//$("#StrEntidad").dxLookup({
+		//    dataSource: new DevExpress.data.ArrayStore({
+		//        data: dispersionFondo_lista_Entidades,
+		//        onLoaded: function () {
+		//            // Event handling commands go here
+		//            console.log('onLoaded...');
+		//        }
+		//    }),
+		//    displayExpr: "StrDescripcion",
+		//    valueExpr: "StrIdEntidad"
+		//});
+		*/
 	}
 
 	// Cargar datos al grid
@@ -786,6 +799,25 @@ app.controller('DispersionFondosController', function DispersionFondosController
 			DevExpress.ui.notify("Archivo plano generado exitosamente. Si no empieza la descarga automáticamente en unos segundos, haga click aquí para descargarlo manualmente.", 'success', 3000);
 		});
 	}
+
+	function enviarMails() {
+		// Objeto con datos para el archivo plano
+		objEnviarMails = {
+			'POrigen': 2,
+			'PBanco': txt_hgi_DispersionFondo_Entidad,
+			'PbolMatricula': Datos_DispersionFondo_MatricularCuentas,
+			'PEditar': Datos_DispersionFondo_EditarArchivo,        
+			'PArchivo': '',
+			'PFechaElab': Datos_DispersionFondo_FechaElaboracion,
+			'PFechaApl': Datos_DispersionFondo_FechaAplica,
+		}
+
+		// Invocar servicio para generar plano para la Dispersión de Fondos
+		SrvDispersionFondos.EnvioMails(objEnviarMails).then(function (response) {
+			LoadSwalBasic('success', 'Notificación', 'E-mail enviado correctamente', 'btn btn-success', 'Aceptar');
+		});
+	}
+
 });
 
 // Función para descargar archivo plano
