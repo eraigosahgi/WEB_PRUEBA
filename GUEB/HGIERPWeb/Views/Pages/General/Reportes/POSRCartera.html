@@ -1,0 +1,169 @@
+﻿<style>
+    @media only screen and (max-width: 600px) {
+        #dataGridReporte {
+            margin-top: 35px;
+        }
+
+            #dataGridReporte .dx-datagrid-header-panel .dx-toolbar-after .dx-item .dx-widget.dx-checkbox {
+                position: absolute;
+                top: -25px;
+                left: 47px;
+            }
+    }
+</style>
+<div class="card" ng-app="app" ng-controller="POSRCarteraController" id="POSRCarteraController">
+    <div class="card-body">
+        <!-- Generación de informes -->
+        <div class="row">
+            <!--<div class="col-md-12">
+                <label class="font-weight-semibold" style="font-size: 14px; font-weight: bold;">Generación de informes</label>
+                <div class="dropdown-divider col-md-2" style="margin: 0 0 12px;"></div>
+            </div>-->
+
+            <div class="col-md-3">
+                <div class="dx-field">
+                    <div class="dx-field-label">Reporte</div>
+                    <div class="dx-field-value">
+                        <div id="POSRCartera_Lista_POSRCartera"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="dx-field">
+                    <div class="dx-field-label">Plantilla</div>
+                    <div class="dx-field-value">
+                        <div id="POSRCartera_Lista_Plantillas"></div>
+                    </div>
+                </div>
+
+                <div class="dx-field">
+                    <!--<div class="dx-field-label">Gestionar plantilla</div>-->
+                    <div class="dx-field-value" style="width: 100%;">
+                        <div id="BtnCargarPlantillaDefectoReporte" style="margin-left: 8px;"></div>
+                        <div id="BtnCopiarPlantillaReporte" style="margin-left: 8px;"></div>
+                        <div id="BtnEliminarPlantillaReporte" style="margin-left: 8px;"></div>
+                        <div id="BtnGuardarPlantillaReporte" style="margin-left: 8px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="dx-field">
+                    <div class="dx-field-value" style="float: left;">
+                        <div id="RBFechas"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <!-- Filtrar por fecha -->
+                <div class="row" id="pnl_reporte_filtro_fechas" style="display: none;">
+                    <div class="col-md-6">
+                        <div class="dx-field">
+                            <div class="dx-field-value" style="width: 100%;">
+                                <div id="POSRCartera_FechaDesde"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="dx-field">
+                            <div class="dx-field-value" style="width: 100%;">
+                                <div id="POSRCartera_FechaHasta"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--// Filtrar por fecha -->
+                <!-- Filtrar por año -->
+                <div class="row" id="pnl_reporte_filtro_periodos" style="display: none;">
+                    <div class="col-md-6">
+                        <div class="dx-field">
+                            <div class="dx-field-value" style="width: 100%;">
+                                <div id="POSRCartera_AnioDesde"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="dx-field">
+                            <div class="dx-field-value" style="width: 100%;">
+                                <div id="POSRCartera_AnioHasta"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--// Filtrar por año -->
+            </div>
+        </div>
+        <!--// Generación de informes -->
+        <!-- Botón Generar informe -->
+        <div class="row">
+            <div class="col-md-6" id="panelGenerar" style="display: none;">
+                <div class="filter-container">
+                    <div id="filterBuilder"></div>
+                    <div class="dx-clearfix"></div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="dx-field">
+                        <div id="ckkcontraerresultadosPOSRCartera"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div style="margin-top: 5px;" class="text-right">
+                    <div id="POSRCartera_BtnGenerar"></div>
+                </div>
+            </div>
+        </div>
+        <!--// Botón Generar informe -->
+        <!-- Grid reporte -->
+        <div class="row">
+            <div class="col-md-12">
+                <div id="dataGridReporte" style="margin-top: 10px;"></div>
+            </div>
+        </div>
+        <!-- Grid reporte -->
+
+        <div class="form-group">
+            <div class="">
+                <div id="Generar Reporte"></div>
+            </div>
+        </div>
+
+        <!-- Modal Copiar plantila -->
+        <div id="modal_CopiaPlantillaFiltros" class="modal fade" style="display: none;">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h6 class="modal-title">Copia Plantilla</h6>
+                        <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_CopiaPlantillaFiltros');">×</button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="card-body">
+                            <div class="dx-field">
+                                <div class="dx-field-label">Usuario</div>
+                                <div class="dx-field-value">
+                                    <div data-hgi-combo="txtPlantillaFiltros_Usuario"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                            <div id="BtnCancelarCopiaPlantillaFiltros" onclick="cerrarModal('modal_CopiaPlantillaFiltros');"></div>
+                            <div id="BtnGuardarCopiaPlantillaFiltros"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--// Modal Copiar plantila -->
+    </div>
+</div>
+

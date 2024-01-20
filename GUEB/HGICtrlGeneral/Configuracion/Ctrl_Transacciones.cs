@@ -596,7 +596,6 @@ namespace HGICtrlGeneral.Configuracion
 					//objeto.IntPuntoVenta = 0;
 					objeto.IntPagoF3 = 0;
 					objeto.IntControlPeriodo = 0;
-                    objeto.IntCreaEncabezadoDoc = 0;
                     //objeto.IntValidaDocRef = 0;
                     objeto.IntControlCambios = 0;
 					objeto.IntImprimeCant0 = 0;
@@ -698,6 +697,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntControlPeriodo = 0;
                     //objeto.IntValidaDocRef = 0;
                     objeto.IntControlCambios = 0;
+                    objeto.IntCreaEncabezadoDoc = 0;
                     objeto.IntImprimeCant0 = 0;
                     objeto.IntEmailAuto = 0;
                     //objeto.IntImpresionLote = 0;
@@ -800,6 +800,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.StrTerceroDef = "0";
                     objeto.StrFPAnticiposDef = "0";
                     objeto.StrBodegaDef = "0";
+                    objeto.IntCreaEncabezadoDoc = 0;
                     //objeto.IntParametro1 = 0;
                     objeto.StrBodegaDDef = "0";
                     objeto.StrSucursalesDef = "0";
