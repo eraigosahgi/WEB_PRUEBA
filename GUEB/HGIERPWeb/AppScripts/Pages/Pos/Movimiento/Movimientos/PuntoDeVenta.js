@@ -2039,14 +2039,14 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			                    if (data.event.key == "Enter") {
 			                        var producto_gratis = (configuracion_transaccion_documento.det_mostrar_producto_gratis) ? false : true;
 			                        var bien_cubierto = (configuracion_transaccion_documento.det_producto_cubierto) ? false : true;
-			                        var cantidad = (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica || configuracion_transaccion_documento.det_asume_cantidad == 1) ? true : false;
-			                        var valor_unitario = (!data.habilitar_documento) ? true : (!configuracion_transaccion_documento.compra_electronica) ? false : true;
-			                        var valor = (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false;
-			                        var descuento = (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false;
-			                        var valor_descuento = (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false;
-			                        var iva = (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false;
-			                        var Impuesto1 = (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false;
-			                        var Impuesto2 = (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica) ? true : false;
+			                        var cantidad = (configuracion_transaccion_documento.compra_electronica || configuracion_transaccion_documento.det_asume_cantidad == 1) ? true : false;
+			                        var valor_unitario = (configuracion_transaccion_documento.det_capturar_valor_unitario) ? false : true;
+			                        //var valor =  (configuracion_transaccion_documento.compra_electronica) ? true : false;
+			                        //var descuento = (configuracion_transaccion_documento.compra_electronica) ? true : false;
+			                        var valor_descuento = (configuracion_transaccion_documento.det_capturar_pordesc) ? false : true;
+			                        //var iva = (configuracion_transaccion_documento.compra_electronica) ? true : false;
+			                        //var Impuesto1 = (configuracion_transaccion_documento.det_mostrar_vrimpuesto1) ? true : false;
+			                        //var Impuesto2 =  (configuracion_transaccion_documento.compra_electronica) ? true : false;
 			                        //var Sucursal = configuracion_transaccion_documento.det_mostrar_sucursal;
 			                        //var Centro_Costo = configuracion_transaccion_documento.det_mostrar_ccosto;
 			                        //var SubCentro = configuracion_transaccion_documento.det_mostrar_subccosto;
@@ -2054,7 +2054,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
 
 
-			                        if (producto_gratis && bien_cubierto && cantidad && valor_unitario && valor && descuento && valor_descuento && iva && Impuesto1 && Impuesto2) {
+			                        if (producto_gratis && bien_cubierto && cantidad && valor_unitario && valor_descuento) {
 			                            var index = options.row.rowIndex + 1;
 			                            if (ValidarCodigo(index)) {
 			                                document.getElementById("txtDocumento_Detalle_Boton_" + index).click();
@@ -2064,6 +2064,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			                            }
 			                        }
 			                    }
+
 			                    //**********************************************************************************************************************
 
 			                    if (data.event.key == "F4") {
@@ -2305,22 +2306,22 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			            precision: ptro_gen_valor_decimales_d
 			        },
 			        cellTemplate: function (container, options) {
-			            if (!configuracion_transaccion_documento.det_capturar_valor_unitario) {
+			            if (configuracion_transaccion_documento.det_capturar_valor_unitario) {
 			                Documento_Indice++;
 			            }
 			            $('<div id="txtDocumento_Detalle_ValorUnitario_' + consecutivoProducto + '"></div>').dxNumberBox({
 			                value: options.data.IntValorUnitario,
 			                name: "txtDocumento_Detalle_ValorUnitario_" + consecutivoProducto,
-			                disabled: (!data.habilitar_documento) ? true : (configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) ? true : false,
+			                disabled: (!data.habilitar_documento) ? true : (!configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) ? true : false,
 			                buttons: [{
 			                    name: id = "txtDocumento_Detalle_ValorUnitario_Button_" + consecutivoProducto,
 			                    location: 'after',
-			                    disabled: (!data.habilitar_documento) ? false : (configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) ? true : false,
+			                    disabled: (!data.habilitar_documento) ? false : (!configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) ? true : false,
 			                    options: {
 			                        icon: 'find',
 			                        //type: 'default',
 			                        onClick() {
-			                            var deshabilita = (!data.habilitar_documento) ? true : (configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) ? true : false;
+			                            var deshabilita = (!data.habilitar_documento) ? true : (!configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) ? true : false;
 			                            if (!deshabilita) {
 			                                var index = options.row.rowIndex + 1;
 			                                MostrarlistadePrecio(index, $('#txtDocumento_Detalle_Producto_' + index).dxTextBox('instance').option('value'));

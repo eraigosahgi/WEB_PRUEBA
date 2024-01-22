@@ -1215,7 +1215,7 @@ namespace HGIWebApi.ApiControllers
 					//habilita la columna en el detalle del Valor unitario para mostrar el precio del producto - Por defecto Lista Precio1
 					det_mostrar_valunit = true,
 					//Permite cambiar el precio del producto en el detalle - Por defecto Lista Precio1
-					det_capturar_valor_unitario = (transaccion.IntPrecioUnitario == 1) || (transaccion.IntPrecioUnitario == 2) ? false : true,
+					det_capturar_valor_unitario = (transaccion.IntPrecioUnitario == 1) || (transaccion.IntPrecioUnitario == 2) ? true :false,
 					//Permite mostrar el valor descuento generado en el detalle segun el porcentaje ingresado en el encabezado - por defecto 0
 					det_mostrar_valordesc = (transaccion.IntDescuento == 1) ? true : false,
 					//Permite mostrar el porcentaje de descuento en el detalle segun el porcentaje ingresado en el encabezado - por defecto 0
