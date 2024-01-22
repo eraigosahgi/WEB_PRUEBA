@@ -1,5 +1,36 @@
 ﻿<!--//Se deben mover estas clases al dx global una vez se terminen de validar las clases que se necesitan-->
 <style>
+
+    .detalle_caja_puntoVenta span {
+        float: right;
+        font-size: 14px;
+        border: 0 !important;
+    }
+
+    .detalle_caja_puntoVenta {
+        line-height: 26px;
+        border-bottom: 1px #ddd solid;
+        margin: .4rem 0;
+    }
+
+    .text-danger {
+        color: #d95439 !important;
+    }
+
+    .text-green {
+        color: #14d043 !important;
+    }
+
+    .detalle_caja_puntoVenta.saldo_total {
+        border: 0;
+        font-size: 1.15rem;
+        font-weight: 500;
+    }
+
+    .dx-overlay-wrapper{
+        z-index: 20 !important;
+    }
+
     .dx-state-disabled.dx-widget, .dx-state-disabled .dx-widget {
         opacity: 0.8;
         -webkit-user-select: none;
@@ -714,5 +745,196 @@
             </div>
         </div>
         <!--// Ventana modal Impresión en Lote -->
+    </div>
+</div>
+
+<div id="popup_retirocaja_puntoVenta">
+    <div class="popup-content">
+        <br />
+        <div class="row">
+            <div class="col-12 container_left">
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Caja</div>
+                            <div class='dx-field-value'>
+                                <div class='AbrirCaja_StrIdCaja_puntoVenta'></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Usuario</div>
+                            <div class='dx-field-value'>
+                                <div class='AbrirCaja_StrIdUsuario_puntoVenta'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Documento Ref</div>
+                            <div class='dx-field-value'>
+                                <div class='AbrirCaja_DocRef_puntoVenta'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Observaciones</div>
+                            <div class='dx-field-value'>
+                                <div class='AbrirCaja_Observaciones_puntoVenta'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dx-field" style="text-align: center; position: relative; height: 42px;">
+                    <div class="row">
+                        <div class="col-md-12" style="margin-top: 10px; text-align: center; position: absolute; bottom: 0px;">
+                            <div id="BtnConfirmarRetiroCajaMov_puntoVenta"></div>
+                            <div id="BtnCancelarRetiroCajaMov_puntoVenta"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 container_right">
+                <div class="card estado_caja_container_puntoVenta" style="padding: 5px 10px; display: none;">
+                    <h2>Estado de la caja</h2>
+                    <div class="detalle_caja_puntoVenta">
+                        <strong>Base( + )</strong>
+                        <span class="EstadoMovimientosCaja_Base_puntoVenta"></span>
+                    </div>
+
+                    <div class="detalle_caja_puntoVenta">
+                        <strong>Ventas( + )</strong>
+                        <span class="EstadoMovimientosCaja_Ventas_puntoVenta"></span>
+                    </div>
+
+                    <!--<div class="detalle_caja_puntoVenta">
+                        <strong>Recaudos( + )</strong>
+                        <span class="EstadoMovimientosCaja_Recaudos_puntoVenta"></span>
+                    </div>
+
+                    <div class="detalle_caja_puntoVenta">
+                        <strong>Ventas cr&eacute;dito( - )</strong>
+                        <span class="EstadoMovimientosCaja_VentasCredito_puntoVenta"></span>
+                    </div>-->
+
+                    <div class="detalle_caja_puntoVenta" style="border-bottom: 2px solid rgb(127, 134, 142);">
+                        <strong>Retiros( - )</strong>
+                        <span class="EstadoMovimientosCaja_Retiros_puntoVenta"></span>
+                    </div>
+
+                    <div class="detalle_caja_puntoVenta saldo_total">
+                        <strong>Saldo</strong>
+                        <span class="EstadoMovimientosCaja_Saldo_puntoVenta"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12" id='gridDetalleRetiroParcial_puntoVenta'></div>
+        </div>
+    </div>
+</div>
+
+<div id="popup_cerrarcaja_puntoVenta">
+    <div class="popup-content">
+        <br />
+        <div class="row">
+            <div class="col-12 container_left">
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Caja</div>
+                            <div class='dx-field-value'>
+                                <div class='AbrirCaja_StrIdCaja_puntoVenta'></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Usuario</div>
+                            <div class='dx-field-value'>
+                                <div class='AbrirCaja_StrIdUsuario_puntoVenta'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Documento Ref</div>
+                            <div class='dx-field-value'>
+                                <div class='AbrirCaja_DocRef_puntoVenta'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Observaciones</div>
+                            <div class='dx-field-value'>
+                                <div class='AbrirCaja_Observaciones_puntoVenta'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dx-field" style="text-align: center; position: relative; height: 42px;">
+                    <div class="row">
+                        <div class="col-md-12" style="margin-top: 10px; text-align: center; position: absolute; bottom: 0px;">
+                            <div id="BtnConfirmarCerrarCajaMov_puntoVenta"></div>
+                            <div id="BtnCancelarCerrarCajaMov_puntoVenta"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 container_right">
+                <div class="card estado_caja_container_puntoVenta" style="padding: 5px 10px; display: none;">
+                    <h2>Estado de la caja</h2>
+                    <div class="detalle_caja_puntoVenta">
+                        <strong>Base( + )</strong>
+                        <span class="EstadoMovimientosCaja_Base_puntoVenta"></span>
+                    </div>
+
+                    <div class="detalle_caja_puntoVenta">
+                        <strong>Ventas( + )</strong>
+                        <span class="EstadoMovimientosCaja_Ventas_puntoVenta"></span>
+                    </div>
+
+                    <!--<div class="detalle_caja_puntoVenta">
+                        <strong>Recaudos( + )</strong>
+                        <span class="EstadoMovimientosCaja_Recaudos_puntoVenta"></span>
+                    </div>-->
+                    <!--<div class="detalle_caja_puntoVenta">
+                        <strong>Ventas cr&eacute;dito( - )</strong>
+                        <span class="EstadoMovimientosCaja_Ventas_puntoVentaCredito"></span>
+                    </div>-->
+
+                    <div class="detalle_caja_puntoVenta" style="border-bottom: 2px solid rgb(127, 134, 142);">
+                        <strong>Retiros( - )</strong>
+                        <span class="EstadoMovimientosCaja_Retiros_puntoVenta"></span>
+                    </div>
+
+                    <div class="detalle_caja_puntoVenta saldo_total">
+                        <strong>Saldo</strong>
+                        <span class="EstadoMovimientosCaja_Saldo_puntoVenta"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12" id='gridDetalleCierre_puntoVenta'></div>
+        </div>
     </div>
 </div>
