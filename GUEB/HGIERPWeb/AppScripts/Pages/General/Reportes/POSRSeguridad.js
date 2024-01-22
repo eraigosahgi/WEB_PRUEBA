@@ -4,7 +4,7 @@
 
 app.controller('POSRSeguridadController', function POSRSeguridadController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
-    var dataGridReporte;
+    var dataGridReportePOSRSeguridad;
 
     var seleccion;
     var indexSeleccionado = 0;
@@ -25,7 +25,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
         visible: false,
         text: 'Contraer resultados agrupados',
         onValueChanged: function (data) {
-            $('#dataGridReporte').dxDataGrid({
+            $('#dataGridReportePOSRSeguridad').dxDataGrid({
                 grouping: {
                     autoExpandAll: !data.value
                 }
@@ -39,7 +39,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
 
     function LimpiarConsultaPOSRSeguridad() {
 
-        gridDatos = $('#dataGridReporte').dxDataGrid({
+        gridDatos = $('#dataGridReportePOSRSeguridad').dxDataGrid({
 
             calculateSortValue: function (row) {
                 return row.HeadingSortValue;
@@ -242,7 +242,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                 //Filtros por Fecha
                 if (datos_item.IntTipoFiltro == 0) {
                     var data_fechas = ["Periodo", "Rango", "Fecha"];
-                    $("#RBFechas").dxRadioGroup({
+                    $("#RBFechasPOSRSeguridad").dxRadioGroup({
                         items: data_fechas,
                         value: data_fechas[0],
                         layout: "horizontal",
@@ -316,7 +316,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
 
 
                     var data_fechas = ["Periodo", "Años", "Año"];
-                    $("#RBFechas").dxRadioGroup({
+                    $("#RBFechasPOSRSeguridad").dxRadioGroup({
                         items: data_fechas,
                         value: data_fechas[0],
                         layout: "horizontal",
@@ -405,7 +405,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
             else {
                 SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Seguridad, txt_hgi_Plantilla_Filtros).then(function (result) {
                     Evento_POSRSeguridad_Lista_POSRSeguridad();
-                    $('#dataGridReporte').dxDataGrid({ dataSource: null });
+                    $('#dataGridReportePOSRSeguridad').dxDataGrid({ dataSource: null });
                     $('#POSRSeguridad_Lista_Plantillas').dxSelectBox({ value: '' });
                 });
             }
@@ -527,7 +527,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                 success: function (datos) {
                     try {
                         //Se agregan los campos a la lista para seleccionar el campo por el que desean sumar en la agrupacion					
-                        $('#dataGridReporte').dxDataGrid({
+                        $('#dataGridReportePOSRSeguridad').dxDataGrid({
                             columns: datos.Lista_Columna,
                             summary: datos.summary
                         });
@@ -599,7 +599,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                 $('#wait').hide();
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
-                gridDatos = $('#dataGridReporte').dxDataGrid({
+                gridDatos = $('#dataGridReportePOSRSeguridad').dxDataGrid({
 
                     calculateSortValue: function (row) {
                         return row.HeadingSortValue;
@@ -734,7 +734,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
 
         $('#filterBuilder').dxFilterBuilder('instance').option('value', datos);
 
-        $('#dataGridReporte').dxDataGrid({ dataSource: '' });
+        $('#dataGridReportePOSRSeguridad').dxDataGrid({ dataSource: '' });
 
         LimpiarConsultaPOSRSeguridad();
     }
@@ -793,7 +793,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
 
     function consultadatos(datos, filtros_columnas) {
 
-        gridDatos = $('#dataGridReporte').dxDataGrid({
+        gridDatos = $('#dataGridReportePOSRSeguridad').dxDataGrid({
 
             calculateSortValue: function (row) {
                 console.log('sorting property being checked');      ///<----- never gets printed  

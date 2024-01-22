@@ -4,7 +4,7 @@
 
 app.controller('POSRCarteraController', function POSRCarteraController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
-    var dataGridReporte;
+    var dataGridReportePOSRCartera;
 
     var seleccion;
     var indexSeleccionado = 0;
@@ -25,7 +25,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
         visible: false,
         text: 'Contraer resultados agrupados',
         onValueChanged: function (data) {
-            $('#dataGridReporte').dxDataGrid({
+            $('#dataGridReportePOSRCartera').dxDataGrid({
                 grouping: {
                     autoExpandAll: !data.value
                 }
@@ -39,7 +39,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
 
     function LimpiarConsultaPOSRCartera() {
 
-        gridDatos = $('#dataGridReporte').dxDataGrid({
+        gridDatos = $('#dataGridReportePOSRCartera').dxDataGrid({
 
             calculateSortValue: function (row) {
                 return row.HeadingSortValue;
@@ -184,7 +184,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
         LargoCodigo: 3,
         LargoTexto: 9,
     }).then(function (Datos) {
-        $scope.txtPlantillaFiltros_Usuario = Datos;
+        $scope.txtPlantillaFiltros_UsuarioPOSRCartera = Datos;
     });
 
     $("#BtnCancelarCopiaPlantillaFiltros").dxButton({
@@ -192,7 +192,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-            cerrarModal('modal_CopiaPlantillaFiltros');
+            cerrarModal('modal_CopiaPlantillaFiltrosPOSRCartera');
         }
     });
 
@@ -201,7 +201,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
         text: "Copiar",
         type: "default",
         onClick: function (e) {
-            cerrarModal('modal_CopiaPlantillaFiltros');
+            cerrarModal('modal_CopiaPlantillaFiltrosPOSRCartera');
             SrvPlantillasReportes.CopiarPlantilla(txt_hgi_Reporte_Cartera, txt_hgi_Plantilla_Filtros, txt_hgi_Reporte_Usuario).then(function (result) {
                 LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Reporte_Usuario, 'btn btn-success', 'Aceptar');
             });
@@ -242,7 +242,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                 //Filtros por Fecha
                 if (datos_item.IntTipoFiltro == 0) {
                     var data_fechas = ["Periodo", "Rango", "Fecha"];
-                    $("#RBFechas").dxRadioGroup({
+                    $("#RBFechasPOSRCartera").dxRadioGroup({
                         items: data_fechas,
                         value: data_fechas[0],
                         layout: "horizontal",
@@ -316,7 +316,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
 
 
                     var data_fechas = ["Periodo", "Años", "Año"];
-                    $("#RBFechas").dxRadioGroup({
+                    $("#RBFechasPOSRCartera").dxRadioGroup({
                         items: data_fechas,
                         value: data_fechas[0],
                         layout: "horizontal",
@@ -405,7 +405,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
             else {
                 SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Cartera, txt_hgi_Plantilla_Filtros).then(function (result) {
                     Evento_POSRCartera_Lista_POSRCartera();
-                    $('#dataGridReporte').dxDataGrid({ dataSource: null });
+                    $('#dataGridReportePOSRCartera').dxDataGrid({ dataSource: null });
                     $('#POSRCartera_Lista_Plantillas').dxSelectBox({ value: '' });
                 });
             }
@@ -420,7 +420,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
             else if (!txt_hgi_Plantilla_Filtros)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
             else {
-                abrirModal("modal_CopiaPlantillaFiltros");
+                abrirModal("modal_CopiaPlantillaFiltrosPOSRCartera");
             }
         }
     });
@@ -472,7 +472,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
 
     function Evento_POSRCartera_Lista_POSRCartera() {
 
-        $('#panelGenerar').show();
+        $('#panelGenerarPOSRCartera').show();
 
         LimpiarConsultaPOSRCartera();
 
@@ -527,7 +527,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                 success: function (datos) {
                     try {
                         //Se agregan los campos a la lista para seleccionar el campo por el que desean sumar en la agrupacion					
-                        $('#dataGridReporte').dxDataGrid({
+                        $('#dataGridReportePOSRCartera').dxDataGrid({
                             columns: datos.Lista_Columna,
                             summary: datos.summary
                         });
@@ -599,7 +599,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                 $('#wait').hide();
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
-                gridDatos = $('#dataGridReporte').dxDataGrid({
+                gridDatos = $('#dataGridReportePOSRCartera').dxDataGrid({
 
                     calculateSortValue: function (row) {
                         return row.HeadingSortValue;
@@ -734,7 +734,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
 
         $('#filterBuilder').dxFilterBuilder('instance').option('value', datos);
 
-        $('#dataGridReporte').dxDataGrid({ dataSource: '' });
+        $('#dataGridReportePOSRCartera').dxDataGrid({ dataSource: '' });
 
         LimpiarConsultaPOSRCartera();
     }
@@ -793,7 +793,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
 
     function consultadatos(datos, filtros_columnas) {
 
-        gridDatos = $('#dataGridReporte').dxDataGrid({
+        gridDatos = $('#dataGridReportePOSRCartera').dxDataGrid({
 
             calculateSortValue: function (row) {
                 console.log('sorting property being checked');      ///<----- never gets printed  

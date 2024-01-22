@@ -4,7 +4,7 @@
 
 app.controller('POSRCostosController', function POSRCostosController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
-    var dataGridReporte;
+    var dataGridReportePOSRCostos;
 
     var seleccion;
     var indexSeleccionado = 0;
@@ -25,7 +25,7 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
         visible: false,
         text: 'Contraer resultados agrupados',
         onValueChanged: function (data) {
-            $('#dataGridReporte').dxDataGrid({
+            $('#dataGridReportePOSRCostos').dxDataGrid({
                 grouping: {
                     autoExpandAll: !data.value
                 }
@@ -39,7 +39,7 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
 
     function LimpiarConsultaPOSRCostos() {
 
-        gridDatos = $('#dataGridReporte').dxDataGrid({
+        gridDatos = $('#dataGridReportePOSRCostos').dxDataGrid({
 
             calculateSortValue: function (row) {
                 return row.HeadingSortValue;
@@ -242,7 +242,7 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
                 //Filtros por Fecha
                 if (datos_item.IntTipoFiltro == 0) {
                     var data_fechas = ["Periodo", "Rango", "Fecha"];
-                    $("#RBFechas").dxRadioGroup({
+                    $("#RBFechasPOSRCostos").dxRadioGroup({
                         items: data_fechas,
                         value: data_fechas[0],
                         layout: "horizontal",
@@ -316,7 +316,7 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
 
 
                     var data_fechas = ["Periodo", "Años", "Año"];
-                    $("#RBFechas").dxRadioGroup({
+                    $("#RBFechasPOSRCostos").dxRadioGroup({
                         items: data_fechas,
                         value: data_fechas[0],
                         layout: "horizontal",
@@ -405,7 +405,7 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
             else {
                 SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Costos, txt_hgi_Plantilla_Filtros).then(function (result) {
                     Evento_POSRCostos_Lista_POSRCostos();
-                    $('#dataGridReporte').dxDataGrid({ dataSource: null });
+                    $('#dataGridReportePOSRCostos').dxDataGrid({ dataSource: null });
                     $('#POSRCostos_Lista_Plantillas').dxSelectBox({ value: '' });
                 });
             }
@@ -527,7 +527,7 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
                 success: function (datos) {
                     try {
                         //Se agregan los campos a la lista para seleccionar el campo por el que desean sumar en la agrupacion					
-                        $('#dataGridReporte').dxDataGrid({
+                        $('#dataGridReportePOSRCostos').dxDataGrid({
                             columns: datos.Lista_Columna,
                             summary: datos.summary
                         });
@@ -599,7 +599,7 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
                 $('#wait').hide();
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
-                gridDatos = $('#dataGridReporte').dxDataGrid({
+                gridDatos = $('#dataGridReportePOSRCostos').dxDataGrid({
 
                     calculateSortValue: function (row) {
                         return row.HeadingSortValue;
@@ -734,7 +734,7 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
 
         $('#filterBuilder').dxFilterBuilder('instance').option('value', datos);
 
-        $('#dataGridReporte').dxDataGrid({ dataSource: '' });
+        $('#dataGridReportePOSRCostos').dxDataGrid({ dataSource: '' });
 
         LimpiarConsultaPOSRCostos();
     }
@@ -793,7 +793,7 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
 
     function consultadatos(datos, filtros_columnas) {
 
-        gridDatos = $('#dataGridReporte').dxDataGrid({
+        gridDatos = $('#dataGridReportePOSRCostos').dxDataGrid({
 
             calculateSortValue: function (row) {
                 console.log('sorting property being checked');      ///<----- never gets printed  

@@ -4,7 +4,7 @@
 
 app.controller('POSRInventariosController', function POSRInventariosController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
-    var dataGridReporte;
+    var dataGridReportePOSRInventarios;
 
     var seleccion;
     var indexSeleccionado = 0;
@@ -25,7 +25,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
         visible: false,
         text: 'Contraer resultados agrupados',
         onValueChanged: function (data) {
-            $('#dataGridReporte').dxDataGrid({
+            $('#dataGridReportePOSRInventarios').dxDataGrid({
                 grouping: {
                     autoExpandAll: !data.value
                 }
@@ -39,7 +39,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
 
     function LimpiarConsultaPOSRInventarios() {
 
-        gridDatos = $('#dataGridReporte').dxDataGrid({
+        gridDatos = $('#dataGridReportePOSRInventarios').dxDataGrid({
 
             calculateSortValue: function (row) {
                 return row.HeadingSortValue;
@@ -242,7 +242,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                 //Filtros por Fecha
                 if (datos_item.IntTipoFiltro == 0) {
                     var data_fechas = ["Periodo", "Rango", "Fecha"];
-                    $("#RBFechas").dxRadioGroup({
+                    $("#RBFechasPOSRInventarios").dxRadioGroup({
                         items: data_fechas,
                         value: data_fechas[0],
                         layout: "horizontal",
@@ -316,7 +316,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
 
 
                     var data_fechas = ["Periodo", "Años", "Año"];
-                    $("#RBFechas").dxRadioGroup({
+                    $("#RBFechasPOSRInventarios").dxRadioGroup({
                         items: data_fechas,
                         value: data_fechas[0],
                         layout: "horizontal",
@@ -405,7 +405,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
             else {
                 SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Inventarios, txt_hgi_Plantilla_Filtros).then(function (result) {
                     Evento_POSRInventarios_Lista_POSRInventarios();
-                    $('#dataGridReporte').dxDataGrid({ dataSource: null });
+                    $('#dataGridReportePOSRInventarios').dxDataGrid({ dataSource: null });
                     $('#POSRInventarios_Lista_Plantillas').dxSelectBox({ value: '' });
                 });
             }
@@ -527,7 +527,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                 success: function (datos) {
                     try {
                         //Se agregan los campos a la lista para seleccionar el campo por el que desean sumar en la agrupacion					
-                        $('#dataGridReporte').dxDataGrid({
+                        $('#dataGridReportePOSRInventarios').dxDataGrid({
                             columns: datos.Lista_Columna,
                             summary: datos.summary
                         });
@@ -599,7 +599,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                 $('#wait').hide();
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
-                gridDatos = $('#dataGridReporte').dxDataGrid({
+                gridDatos = $('#dataGridReportePOSRInventarios').dxDataGrid({
 
                     calculateSortValue: function (row) {
                         return row.HeadingSortValue;
@@ -734,7 +734,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
 
         $('#filterBuilder').dxFilterBuilder('instance').option('value', datos);
 
-        $('#dataGridReporte').dxDataGrid({ dataSource: '' });
+        $('#dataGridReportePOSRInventarios').dxDataGrid({ dataSource: '' });
 
         LimpiarConsultaPOSRInventarios();
     }
@@ -793,7 +793,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
 
     function consultadatos(datos, filtros_columnas) {
 
-        gridDatos = $('#dataGridReporte').dxDataGrid({
+        gridDatos = $('#dataGridReportePOSRInventarios').dxDataGrid({
 
             calculateSortValue: function (row) {
                 console.log('sorting property being checked');      ///<----- never gets printed  

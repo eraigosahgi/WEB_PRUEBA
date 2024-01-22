@@ -4,7 +4,7 @@
 
 app.controller('POSRDocumentosController', function POSRDocumentosController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
-    var dataGridReporte;
+    var dataGridReportePOSRDocumentos;
 
     var seleccion;
     var indexSeleccionado = 0;
@@ -25,7 +25,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
         visible: false,
         text: 'Contraer resultados agrupados',
         onValueChanged: function (data) {
-            $('#dataGridReporte').dxDataGrid({
+            $('#dataGridReportePOSRDocumentos').dxDataGrid({
                 grouping: {
                     autoExpandAll: !data.value
                 }
@@ -39,7 +39,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
 
     function LimpiarConsultaPOSRDocumentos() {
 
-        gridDatos = $('#dataGridReporte').dxDataGrid({
+        gridDatos = $('#dataGridReportePOSRDocumentos').dxDataGrid({
 
             calculateSortValue: function (row) {
                 return row.HeadingSortValue;
@@ -242,7 +242,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
                 //Filtros por Fecha
                 if (datos_item.IntTipoFiltro == 0) {
                     var data_fechas = ["Periodo", "Rango", "Fecha"];
-                    $("#RBFechas").dxRadioGroup({
+                    $("#RBFechasPOSRDocumentos").dxRadioGroup({
                         items: data_fechas,
                         value: data_fechas[0],
                         layout: "horizontal",
@@ -316,7 +316,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
 
 
                     var data_fechas = ["Periodo", "Años", "Año"];
-                    $("#RBFechas").dxRadioGroup({
+                    $("#RBFechasPOSRDocumentos").dxRadioGroup({
                         items: data_fechas,
                         value: data_fechas[0],
                         layout: "horizontal",
@@ -405,7 +405,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
             else {
                 SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros).then(function (result) {
                     Evento_POSRDocumentos_Lista_POSRDocumentos();
-                    $('#dataGridReporte').dxDataGrid({ dataSource: null });
+                    $('#dataGridReportePOSRDocumentos').dxDataGrid({ dataSource: null });
                     $('#POSRDocumentos_Lista_Plantillas').dxSelectBox({ value: '' });
                 });
             }
@@ -527,7 +527,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
                 success: function (datos) {
                     try {
                         //Se agregan los campos a la lista para seleccionar el campo por el que desean sumar en la agrupacion					
-                        $('#dataGridReporte').dxDataGrid({
+                        $('#dataGridReportePOSRDocumentos').dxDataGrid({
                             columns: datos.Lista_Columna,
                             summary: datos.summary
                         });
@@ -599,7 +599,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
                 $('#wait').hide();
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
-                gridDatos = $('#dataGridReporte').dxDataGrid({
+                gridDatos = $('#dataGridReportePOSRDocumentos').dxDataGrid({
 
                     calculateSortValue: function (row) {
                         return row.HeadingSortValue;
@@ -734,7 +734,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
 
         $('#filterBuilder').dxFilterBuilder('instance').option('value', datos);
 
-        $('#dataGridReporte').dxDataGrid({ dataSource: '' });
+        $('#dataGridReportePOSRDocumentos').dxDataGrid({ dataSource: '' });
 
         LimpiarConsultaPOSRDocumentos();
     }
@@ -793,7 +793,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
 
     function consultadatos(datos, filtros_columnas) {
 
-        gridDatos = $('#dataGridReporte').dxDataGrid({
+        gridDatos = $('#dataGridReportePOSRDocumentos').dxDataGrid({
 
             calculateSortValue: function (row) {
                 console.log('sorting property being checked');      ///<----- never gets printed  

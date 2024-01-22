@@ -51,7 +51,7 @@
             <div class="col-md-3">
                 <div class="dx-field">
                     <div class="dx-field-value" style="float: left;">
-                        <div id="RBFechas"></div>
+                        <div id="RBFechasPOSRCartera"></div>
                     </div>
                 </div>
             </div>
@@ -100,7 +100,7 @@
         <!--// Generación de informes -->
         <!-- Botón Generar informe -->
         <div class="row">
-            <div class="col-md-6" id="panelGenerar" style="display: none;">
+            <div class="col-md-6" id="panelGenerarPOSRCartera" style="display: none;">
                 <div class="filter-container">
                     <div id="filterBuilder"></div>
                     <div class="dx-clearfix"></div>
@@ -123,7 +123,7 @@
         <!-- Grid reporte -->
         <div class="row">
             <div class="col-md-12">
-                <div id="dataGridReporte" style="margin-top: 10px;"></div>
+                <div id="dataGridReportePOSRCartera" style="margin-top: 10px;"></div>
             </div>
         </div>
         <!-- Grid reporte -->
@@ -135,12 +135,12 @@
         </div>
 
         <!-- Modal Copiar plantila -->
-        <div id="modal_CopiaPlantillaFiltros" class="modal fade" style="display: none;">
+        <div id="modal_CopiaPlantillaFiltrosPOSRCartera" class="modal fade" style="display: none;">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h6 class="modal-title">Copia Plantilla</h6>
-                        <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_CopiaPlantillaFiltros');">×</button>
+                        <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_CopiaPlantillaFiltrosPOSRCartera');">×</button>
                     </div>
 
                     <div class="modal-body">
@@ -148,7 +148,7 @@
                             <div class="dx-field">
                                 <div class="dx-field-label">Usuario</div>
                                 <div class="dx-field-value">
-                                    <div data-hgi-combo="txtPlantillaFiltros_Usuario"></div>
+                                    <div data-hgi-combo="txtPlantillaFiltros_UsuarioPOSRCartera"></div>
                                 </div>
                             </div>
                         </div>
@@ -156,7 +156,7 @@
 
                     <div class="modal-footer">
                         <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-                            <div id="BtnCancelarCopiaPlantillaFiltros" onclick="cerrarModal('modal_CopiaPlantillaFiltros');"></div>
+                            <div id="BtnCancelarCopiaPlantillaFiltros" onclick="cerrarModal('modal_CopiaPlantillaFiltrosPOSRCartera');"></div>
                             <div id="BtnGuardarCopiaPlantillaFiltros"></div>
                         </div>
                     </div>
