@@ -120,6 +120,7 @@ var configuracion_transaccion_documento = {
     defecto_forma_de_pago: "",
     defecto_concepto_doc_adicional: "",
     mensaje_control_rangos: "",
+    temporal_usuario: ""
 };
 var documento_maneja_consecutivo = false;
 var txt_hgi_Documento_Referencia1 = "";
@@ -3736,9 +3737,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //    }
     //});
 
-        /**
-     * Estado caja
-     */
+    /**
+ * Estado caja
+ */
     // Base
     $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox({
         readOnly: true,
@@ -3977,7 +3978,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 });
 
                 ConsultarDetalleRetiro(1, 1);
-            });         
+            });
         }
     });
 
@@ -4119,7 +4120,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 ConsultarDetalleCierre(0, 2);
             });
 
-           
+
 
         },
     });
@@ -7328,7 +7329,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
      */
     $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion = function (codigo_transaccion) {
         // Consumir servicio para obtener la configuración de la transacción
-        SrvTransacciones.ConsultarConfiguracion(codigo_transaccion).then(function (datos) {
+        SrvTransacciones.ConsultarConfiguracion(codigo_transaccion, Datos_PuntoDeVenta_StrIdUsuario).then(function (datos) {
             if (datos.mensaje_control_rangos != "" && datos.mensaje_control_rangos != undefined) {
                 LoadSwalBasic('error', 'Notificación', datos.mensaje_control_rangos, 'btn btn-danger', 'Aceptar');
             }

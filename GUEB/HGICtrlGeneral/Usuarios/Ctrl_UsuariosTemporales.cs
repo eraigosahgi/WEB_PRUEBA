@@ -135,6 +135,17 @@ namespace HGICtrlGeneral.Usuarios
         }
 
 
+        public TblUsuariosTemporales ConsultarXUsuario(string usuario)
+        {
+            var datos = (from item in context.TblUsuariosTemporales
+                         where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && item.StrUsuario.Equals(usuario)
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+
         /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion
         /// </summary>
