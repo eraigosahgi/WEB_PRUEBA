@@ -454,10 +454,11 @@ namespace HGIWebApi.ApiControllers
         /// <param name="valida_permiso"></param>
         /// <param name="tipo_pos">Para consultar solo transacciones disponibles para POS (Punto de venta)</param>
         /// <returns>Objeto con lista de transacciones.</returns>
+        /// 
         [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Transacciones/ObtenerLista")]
-		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false, bool transaccion_tipo_pos = false, bool filtra_permisos_extras = false)
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
 		{
 			try
 			{
@@ -467,25 +468,6 @@ namespace HGIWebApi.ApiControllers
                 // Obtiener datos de autencicación
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 
-                // Validar si las transacciones se consultan validando los permisos extras del usuario
-                if (filtra_permisos_extras)
-                {
-                    // 
-                    Ctrl_OpcionesExtrasPorUsuario _objeto = new Ctrl_OpcionesExtrasPorUsuario(auth);
-
-                    // Consultar transacciones 
-                    var transacciones = _objeto.ConsultarPermisosExtra(auth.App_Usuario, 1, "*");
-
-                    // 
-                    var resultado = transacciones.Select(d => new
-                    {
-                        IntIdTransaccion = d.Opcion,
-                        StrDescripcion = d.Descripcion
-                    });
-
-                    return Request.CreateResponse(HttpStatusCode.OK, resultado);
-                }
-                else {
                     // Instanciar objeto de Ctrl_Transacciones
                     HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
 
@@ -493,11 +475,11 @@ namespace HGIWebApi.ApiControllers
                     LoadResult resultado = new LoadResult();
 
                     // Consultar transacciones
-                    resultado = _transaccion.Obtener(loadOptions, transaccion_tipo_pos);
+                resultado = _transaccion.Obtener(loadOptions);
 
                     return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
                 }
-			}
 			catch (Exception ex)
 			{
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
@@ -507,7 +489,7 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Transacciones/ObtenerLista")]
-		public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, bool transaccion_tipo_pos = false)
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
 		{
 			try
 			{
@@ -518,8 +500,48 @@ namespace HGIWebApi.ApiControllers
 
 				HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
 
-				var resultado = _transaccion.Obtener(loadOptions, transaccion_tipo_pos);
+                var resultado = _transaccion.Obtener(loadOptions);
 
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Transacciones/ObtenerListaPos")]
+        public HttpResponseMessage ObtenerListaPos()
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                // Instanciar objeto de Ctrl_Transacciones
+                Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(auth);
+                var transaccionesPos = _transaccion.ObtenerPos();
+
+                // Consultar transacciones 
+                Ctrl_OpcionesExtrasPorUsuario _objeto = new Ctrl_OpcionesExtrasPorUsuario(auth);
+                var transaccionesPermisos = _objeto.ConsultarPermisosExtra(auth.App_Usuario, 1, "*");
+
+                var transaccionesPermitidas = transaccionesPermisos.Select(e => e.Opcion);
+                var transaccionesPosPermitidas = transaccionesPos.Where(e => transaccionesPermitidas.Contains(e.IntIdTransaccion)).ToList();
+                object resultado;
+
+                //Resultado de validación sin permisos
+                resultado = transaccionesPosPermitidas.Select(d => new
+                {
+                    Codigo = d.IntIdTransaccion,
+                    Descripcion = d.StrDescripcion
+                });
+
+                //Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
 			catch (Exception ex)
@@ -1283,7 +1305,7 @@ namespace HGIWebApi.ApiControllers
 					modo_contable_usuario = (datos_empresa.IntModoGral == 2) ? auth.App_Parametros.UsuarioModoContable : datos_empresa.IntModoGral,
 					modo_contable_empresa = datos_empresa.IntModoGral,
 					//Documento Tipo POS(Punto de Venta)
-					punto_venta = ((transaccion.IntPuntoVenta == 1) && (auth.App_Edicion_Codigo >= 1 )) ? true : false,
+                    punto_venta = ((transaccion.IntPuntoVenta == 1) && (auth.App_Edicion_Codigo >= 1)) ? true : false,
 					banco_en_pos = (datos_empresa.IntMostrarBanco == 1) ? true : false,
 					//Permite Ajuste en Inventario(Proceso de toma Fisica)
 					permite_ajuste = ((transaccion.IntPermiteAjuste == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,

@@ -37,61 +37,70 @@ namespace HGICtrlGeneral.Configuracion
 			return datos;
 		}
 
+
+        /// <summary>
+        /// Obtiene transacciones punto de venta
+        /// </summary>
+        /// <returns>objetos</returns>
+        public List<TblTransacciones> ObtenerPos()
+        {
+            var datos = (from item in context.TblTransacciones
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && item.IntPuntoVenta == 1
+                         select item).ToList();
+            return datos;
+        }
+
+
         /// <summary>
         /// Obtiene lista de transacciones
         /// </summary>
         /// <param name="loadOptions"></param>
         /// <param name="transaccion_tipo_pos"></param>
         /// <returns></returns>
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool transaccion_tipo_pos)
-		{
-			try
-			{
+        /// 
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
                 // Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
                 var internalFilter = new JArray(loadOptions.Filter);
-				JArray customFilterEmpresa = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
-				JArray combinedFilter = new JArray();
-				if (loadOptions.Filter != null)
-				{
-					combinedFilter.Add(internalFilter);
-					combinedFilter.Add("and");
-				}
-
-                // Agregar filtro para obtener solo las transacciones disponibles para POS
-                if (transaccion_tipo_pos)   // Validar si se debe de consultar solo transacciones para POS
+                JArray customFilterEmpresa = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
+                JArray combinedFilter = new JArray();
+                if (loadOptions.Filter != null)
                 {
-                    JArray customFilterTrans = new JArray(new object[] { "IntPuntoVenta", "=", 1 });
-				    combinedFilter.Add(customFilterTrans);
+                    combinedFilter.Add(internalFilter);
+                    combinedFilter.Add("and");
                 }
 
                 combinedFilter.Add(customFilterEmpresa);
                 loadOptions.Filter = combinedFilter;
 
-				LoadResult resultado = new LoadResult();
-				context.Configuration.LazyLoadingEnabled = false;
-				try
-				{
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
 
-					resultado = DataSourceLoader.Load(context.TblTransacciones, loadOptions);
+                    resultado = DataSourceLoader.Load(context.TblTransacciones, loadOptions);
 
-					return resultado;
-				}
-				catch (Exception ex)
-				{
-					throw new ApplicationException(ex.Message);
-				}
-			}
-			catch (Exception excepcion)
-			{
-				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
-			}
-		}
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
 
-		/// <summary>
-		/// Consulta todas las transacciones de tipo documentos
-		/// </summary>
-		/// <returns></returns>
-		public List<TblTransacciones> ConsultarDocumentos()
+        /// <summary>
+        /// Consulta todas las transacciones de tipo documentos
+        /// </summary>
+        /// <returns></returns>
+        public List<TblTransacciones> ConsultarDocumentos()
 		{
 			var datos = (from item in context.TblTransacciones
 						 where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa

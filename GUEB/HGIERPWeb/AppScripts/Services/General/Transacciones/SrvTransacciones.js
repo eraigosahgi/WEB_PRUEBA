@@ -72,6 +72,17 @@
 		});
 	}
 
+    //Ontener Configuracion de la Transaccion
+	this.TransaccionesPos = function () {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Transacciones/ObtenerListaPos').then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
+
 
 	//Guardar Documento
 	this.Guardar = function (datos) {

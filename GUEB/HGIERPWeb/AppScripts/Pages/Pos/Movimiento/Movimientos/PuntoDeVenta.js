@@ -226,6 +226,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     var Lista_FormasPago = [];
     var Lista_Bancos = [];
     var listaDenominaciones = [];
+    var ListaTransacciones = [];
 
     //****************************Formas Pago
     $.ajax({
@@ -625,67 +626,75 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     /** PESTAÑA GENERAL **/
     // Transacciones
-    let PuntoDeVenta_Transaccion = CargarListaLookup("/api/Transacciones/ObtenerLista?transaccion_tipo_pos=true&filtra_permisos_extras=true", "PuntoDeVenta_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", PuntoDeVenta_TabIndex);
-    PuntoDeVenta_Transaccion = $("#PuntoDeVenta_Transaccion").dxLookup({
-        tabIndex: PuntoDeVenta_TabIndex + 3,
-        dropDownOptions: {
-            hideOnOutsideClick: true,
-            showTitle: true,
-        },
-        onValueChanged: function (e) {
-            // Obtener valor del campo
-            txt_hgi_PuntoDeVenta_Transaccion = e.value;
+    SrvTransacciones.TransaccionesPos().then(function (data) {
+        ListaTransacciones = data;
+        console.log(data)
+        PuntoDeVenta_Transaccion = $("#PuntoDeVenta_Transaccion").dxLookup({
+            tabIndex: PuntoDeVenta_TabIndex + 3,
+            showClearButton: true,
+            searchExpr: ["Codigo", "Descripcion"],
+            placeholder: "",
+            useNativeScrolling: true,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+                title: "Transacciones"
+            },
+            itemTemplate: function (datos) {
+                try {
+                    return datos["Codigo"] + ' - ' + datos["Descripcion"];
+                } catch (e) { }
+            },
+            dataSource: {
+                store: ListaTransacciones,
+            },
+            valueExpr: 'Codigo',
+            displayExpr: 'Descripcion',
+            onValueChanged: function (e) {
+                // Obtener valor del campo
+                txt_hgi_PuntoDeVenta_Transaccion = e.value;
 
-            // Obtener index del campo
-            var indexCampo = $("#PuntoDeVenta_Transaccion").dxLookup("instance").option().tabIndex;
+                // Obtener index del campo
+                var indexCampo = $("#PuntoDeVenta_Transaccion").dxLookup("instance").option().tabIndex;
 
-            // Validar si el campo está vacío
-            if (txt_hgi_PuntoDeVenta_Transaccion == undefined || txt_hgi_PuntoDeVenta_Transaccion == '') {
-                // Limpiar documento
-                $("#lblPuntoDeVenta_UltimoDocumento").text('');
-                Set_PuntoDeVenta_Transaccion('');
-                txt_hgi_PuntoDeVenta_Documento = "";
-                $("#txtPuntoDeVenta_Documento").val('');
-                $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
-                PuntoDeVenta_LimpiarDocumento();
+                // Validar si el campo está vacío
+                if (txt_hgi_PuntoDeVenta_Transaccion == undefined || txt_hgi_PuntoDeVenta_Transaccion == '') {
+                    // Limpiar documento
+                    $("#lblPuntoDeVenta_UltimoDocumento").text('');
+                    Set_PuntoDeVenta_Transaccion('');
+                    txt_hgi_PuntoDeVenta_Documento = "";
+                    $("#txtPuntoDeVenta_Documento").val('');
+                    $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
+                    PuntoDeVenta_LimpiarDocumento();
 
-                // Agregar validación
-                $("#PuntoDeVenta_Transaccion").dxLookup({
-                    // ...
-                    validationMessagePosition: 'right'
-                }).dxValidator({
-                    validationGroup: ValidarPuntoDeVenta,
-                    validationRules: [{
-                        type: "required",
-                        message: "Debe seleccionar la transacción"
-                    }]
-                });
+                    // Agregar validación
+                    $("#PuntoDeVenta_Transaccion").dxLookup({
+                        // ...
+                        validationMessagePosition: 'right'
+                    }).dxValidator({
+                        validationGroup: ValidarPuntoDeVenta,
+                        validationRules: [{
+                            type: "required",
+                            message: "Debe seleccionar la transacción"
+                        }]
+                    });
 
-                // Enfocar Transacciones
-                setTimeout(function () {
-                    PuntoDeVenta_Transaccion.focus();
-                }, 1000);
-            } else {
-                //// True para que entre al proceso de consultar la configuración de la transacción
-                //Tecla_Enter_Transaccion = true;
+                    // Enfocar Transacciones
+                    setTimeout(function () {
+                        PuntoDeVenta_Transaccion.focus();
+                    }, 1000);
+                } else {
+                    // Limpiar formulario de gestión
+                    $('#txtPuntoDeVenta_Documento').val("");
+                    $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
+                    txt_hgi_PuntoDeVenta_Documento = "";
 
-                // Limpiar formulario de gestión
-                $('#txtPuntoDeVenta_Documento').val("");
-                $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
-                txt_hgi_PuntoDeVenta_Documento = "";
-
-                // Cargar configuración de la transacción
-                //$scope.TeclaEnterDocumentoTransaccionesCtrl(txt_hgi_PuntoDeVenta_Transaccion);
-                $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
-
-                // Enfocar siguiente campo
-                //envia_foco_al_siguiente_campo(indexTransaccion);
-                //setTimeout(function () {
-                //    PuntoDeVenta_Documento.focus();
-                //}, 1000);
-            }
-        },
-    }).dxLookup('instance');
+                    // Cargar configuración de la transacción
+                    $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
+                }
+            },
+        }).dxLookup('instance');
+    });
 
     // Documento
     const PuntoDeVenta_Documento = $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({
