@@ -1,10 +1,7 @@
 ﻿
-
-
-
 app.controller('POSRMaestrosController', function POSRMaestrosController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
-    var dataGridReportePOSRMaestros;
+    var ReportesMaestros_GridReportes;
 
     var seleccion;
     var indexSeleccionado = 0;
@@ -25,7 +22,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
         visible: false,
         text: 'Contraer resultados agrupados',
         onValueChanged: function (data) {
-            $('#dataGridReportePOSRMaestros').dxDataGrid({
+            $('#ReportesMaestros_GridReportes').dxDataGrid({
                 grouping: {
                     autoExpandAll: !data.value
                 }
@@ -39,7 +36,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
 
     function LimpiarConsultaPOSRMaestros() {
 
-        gridDatos = $('#dataGridReportePOSRMaestros').dxDataGrid({
+        gridDatos = $('#ReportesMaestros_GridReportes').dxDataGrid({
 
             calculateSortValue: function (row) {
                 return row.HeadingSortValue;
@@ -348,9 +345,10 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
         })
     });
 
-    $("#BtnGuardarPlantillaReporte").dxButton({
+    // Botón Guardar plantilla
+    $("#ReportesMaestros_BtnGuardarPlantilla").dxButton({
         icon: "save",
-        hint: "Guardar Plantilla",
+        hint: "Guardar plantilla",
         onClick: function (e) {
             if (!txt_hgi_Reporte_Maestros)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
@@ -360,23 +358,19 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
             }
             else {
 
-
                 var filstros = "";
 
                 try {
                     filstros = JSON.stringify($('#filterBuilder').dxFilterBuilder('instance').option('value'));
-                } catch (e) {
-
-                }
-
+                } catch (e) {}
 
                 var plantilla_usuario =
-							  {
-							      StrIdReporte: txt_hgi_Reporte_Maestros,
-							      StrPlantilla: $('#SlbListaPlantillas').val(),
-							      StrPlantillaFiltros: filstros,
-							      StrPlantillaCampos: ''
-							  };
+				{
+					StrIdReporte: txt_hgi_Reporte_Maestros,
+					StrPlantilla: $('#SlbListaPlantillas').val(),
+					StrPlantillaFiltros: filstros,
+					StrPlantillaCampos: ''
+				};
 
 
                 SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
@@ -394,9 +388,11 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
             }
         }
     });
-    $("#BtnEliminarPlantillaReporte").dxButton({
+
+    // Botón Eliminar plantilla
+    $("#ReportesMaestros_BtnEliminarPlantilla").dxButton({
         icon: "clear",
-        hint: "Eliminar Plantilla",
+        hint: "Eliminar plantilla",
         onClick: function (e) {
             if (!txt_hgi_Reporte_Maestros)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para eliminar la plantilla.", 'btn btn-danger', 'Aceptar');
@@ -405,15 +401,17 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
             else {
                 SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Maestros, txt_hgi_Plantilla_Filtros).then(function (result) {
                     Evento_POSRMaestros_Lista_POSRMaestros();
-                    $('#dataGridReportePOSRMaestros').dxDataGrid({ dataSource: null });
+                    $('#ReportesMaestros_GridReportes').dxDataGrid({ dataSource: null });
                     $('#POSRMaestros_Lista_Plantillas').dxSelectBox({ value: '' });
                 });
             }
         }
     });
-    $("#BtnCopiarPlantillaReporte").dxButton({
+
+    // Botón Copiar plantilla
+    $("#ReportesMaestros_BtnCopiarPlantilla").dxButton({
         icon: "copy",
-        hint: "Copiar Plantilla",
+        hint: "Copiar plantilla",
         onClick: function (e) {
             if (!txt_hgi_Reporte_Maestros)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
@@ -424,9 +422,11 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
             }
         }
     });
-    $("#BtnCargarPlantillaDefectoReporte").dxButton({
+
+    // Botón Cargar plantilla por defecto
+    $("#ReportesMaestros_BtnCargarPlantillaDefecto").dxButton({
         icon: "refresh",
-        hint: "Cargar Plantilla Defecto",
+        hint: "Cargar plantilla por defecto",
         onClick: function (e) {
             if (!txt_hgi_Reporte_Maestros)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
@@ -435,8 +435,6 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
             }
         }
     });
-
-
 
 
     $("#POSRMaestros_FechaDesde").dxDateBox({
@@ -527,7 +525,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                 success: function (datos) {
                     try {
                         //Se agregan los campos a la lista para seleccionar el campo por el que desean sumar en la agrupacion					
-                        $('#dataGridReportePOSRMaestros').dxDataGrid({
+                        $('#ReportesMaestros_GridReportes').dxDataGrid({
                             columns: datos.Lista_Columna,
                             summary: datos.summary
                         });
@@ -599,7 +597,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                 $('#wait').hide();
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
-                gridDatos = $('#dataGridReportePOSRMaestros').dxDataGrid({
+                gridDatos = $('#ReportesMaestros_GridReportes').dxDataGrid({
 
                     calculateSortValue: function (row) {
                         return row.HeadingSortValue;
@@ -734,7 +732,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
 
         $('#filterBuilder').dxFilterBuilder('instance').option('value', datos);
 
-        $('#dataGridReportePOSRMaestros').dxDataGrid({ dataSource: '' });
+        $('#ReportesMaestros_GridReportes').dxDataGrid({ dataSource: '' });
 
         LimpiarConsultaPOSRMaestros();
     }
@@ -793,7 +791,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
 
     function consultadatos(datos, filtros_columnas) {
 
-        gridDatos = $('#dataGridReportePOSRMaestros').dxDataGrid({
+        gridDatos = $('#ReportesMaestros_GridReportes').dxDataGrid({
 
             calculateSortValue: function (row) {
                 console.log('sorting property being checked');      ///<----- never gets printed  

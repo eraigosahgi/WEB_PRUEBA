@@ -1,14 +1,13 @@
 ﻿<style>
     @media only screen and (max-width: 600px) {
-        #dataGridReporte {
+        #ReportesMaestros_GridReportes {
             margin-top: 35px;
         }
-
-            #dataGridReporte .dx-datagrid-header-panel .dx-toolbar-after .dx-item .dx-widget.dx-checkbox {
-                position: absolute;
-                top: -25px;
-                left: 47px;
-            }
+        #ReportesMaestros_GridReportes .dx-datagrid-header-panel .dx-toolbar-after .dx-item .dx-widget.dx-checkbox {
+            position: absolute;
+            top: -25px;
+            left: 47px;
+        }
     }
 </style>
 <div class="card" ng-app="app" ng-controller="POSRMaestrosController" id="POSRMaestrosController">
@@ -40,10 +39,10 @@
                 <div class="dx-field">
                     <!--<div class="dx-field-label">Gestionar plantilla</div>-->
                     <div class="dx-field-value" style="width: 100%;">
-                        <div id="BtnCargarPlantillaDefectoReporte" style="margin-left: 8px;"></div>
-                        <div id="BtnCopiarPlantillaReporte" style="margin-left: 8px;"></div>
-                        <div id="BtnEliminarPlantillaReporte" style="margin-left: 8px;"></div>
-                        <div id="BtnGuardarPlantillaReporte" style="margin-left: 8px;"></div>
+                        <div id="ReportesMaestros_BtnCargarPlantillaDefecto" style="margin-left: 8px;"></div>
+                        <div id="ReportesMaestros_BtnCopiarPlantilla" style="margin-left: 8px;"></div>
+                        <div id="ReportesMaestros_BtnEliminarPlantilla" style="margin-left: 8px;"></div>
+                        <div id="ReportesMaestros_BtnGuardarPlantilla" style="margin-left: 8px;"></div>
                     </div>
                 </div>
             </div>
@@ -98,6 +97,7 @@
             </div>
         </div>
         <!--// Generación de informes -->
+
         <!-- Botón Generar informe -->
         <div class="row">
             <div class="col-md-6" id="panelGenerar" style="display: none;">
@@ -120,10 +120,11 @@
             </div>
         </div>
         <!--// Botón Generar informe -->
+
         <!-- Grid reporte -->
         <div class="row">
             <div class="col-md-12">
-                <div id="dataGridReportePOSRMaestros" style="margin-top: 10px;"></div>
+                <div id="ReportesMaestros_GridReportes" style="margin-top: 10px;"></div>
             </div>
         </div>
         <!-- Grid reporte -->

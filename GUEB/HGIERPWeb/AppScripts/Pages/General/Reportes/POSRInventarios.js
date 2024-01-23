@@ -1,7 +1,4 @@
 ﻿
-
-
-
 app.controller('POSRInventariosController', function POSRInventariosController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
     var dataGridReportePOSRInventarios;
@@ -348,9 +345,10 @@ app.controller('POSRInventariosController', function POSRInventariosController($
         })
     });
 
-    $("#BtnGuardarPlantillaReporte").dxButton({
+    // Botón Guardar plantilla
+    $("#POSRInventarios_BtnGuardarPlantilla").dxButton({
         icon: "save",
-        hint: "Guardar Plantilla",
+        hint: "Guardar plantilla",
         onClick: function (e) {
             if (!txt_hgi_Reporte_Inventarios)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
@@ -360,24 +358,19 @@ app.controller('POSRInventariosController', function POSRInventariosController($
             }
             else {
 
-
                 var filstros = "";
 
                 try {
                     filstros = JSON.stringify($('#filterBuilder').dxFilterBuilder('instance').option('value'));
-                } catch (e) {
-
-                }
-
+                } catch (e) {}
 
                 var plantilla_usuario =
-							  {
-							      StrIdReporte: txt_hgi_Reporte_Inventarios,
-							      StrPlantilla: $('#SlbListaPlantillas').val(),
-							      StrPlantillaFiltros: filstros,
-							      StrPlantillaCampos: ''
-							  };
-
+				{
+					StrIdReporte: txt_hgi_Reporte_Inventarios,
+					StrPlantilla: $('#SlbListaPlantillas').val(),
+					StrPlantillaFiltros: filstros,
+					StrPlantillaCampos: ''
+				};
 
                 SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
                     $('#wait').show();
@@ -394,9 +387,11 @@ app.controller('POSRInventariosController', function POSRInventariosController($
             }
         }
     });
-    $("#BtnEliminarPlantillaReporte").dxButton({
+
+    // Botón Eliminar plantilla
+    $("#POSRInventarios_BtnEliminarPlantilla").dxButton({
         icon: "clear",
-        hint: "Eliminar Plantilla",
+        hint: "Eliminar plantilla",
         onClick: function (e) {
             if (!txt_hgi_Reporte_Inventarios)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para eliminar la plantilla.", 'btn btn-danger', 'Aceptar');
@@ -411,9 +406,11 @@ app.controller('POSRInventariosController', function POSRInventariosController($
             }
         }
     });
-    $("#BtnCopiarPlantillaReporte").dxButton({
+
+    // Botón Copiar plantilla
+    $("#POSRInventarios_BtnCopiarPlantilla").dxButton({
         icon: "copy",
-        hint: "Copiar Plantilla",
+        hint: "Copiar plantilla",
         onClick: function (e) {
             if (!txt_hgi_Reporte_Inventarios)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
@@ -424,9 +421,11 @@ app.controller('POSRInventariosController', function POSRInventariosController($
             }
         }
     });
-    $("#BtnCargarPlantillaDefectoReporte").dxButton({
+
+    // Botón Cargar plantilla por defecto
+    $("#POSRInventarios_BtnCargarPlantillaDefecto").dxButton({
         icon: "refresh",
-        hint: "Cargar Plantilla Defecto",
+        hint: "Cargar plantilla por defecto",
         onClick: function (e) {
             if (!txt_hgi_Reporte_Inventarios)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
@@ -435,8 +434,6 @@ app.controller('POSRInventariosController', function POSRInventariosController($
             }
         }
     });
-
-
 
 
     $("#POSRInventarios_FechaDesde").dxDateBox({
@@ -964,6 +961,4 @@ app.controller('POSRInventariosController', function POSRInventariosController($
 
 
 });
-
-
 
