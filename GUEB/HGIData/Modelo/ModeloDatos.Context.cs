@@ -262,6 +262,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblOpcExtrasXPerfil> TblOpcExtrasXPerfil { get; set; }
         public virtual DbSet<TblOpcExtrasXUsuario> TblOpcExtrasXUsuario { get; set; }
         public virtual DbSet<TblOpciones> TblOpciones { get; set; }
+        public virtual DbSet<TblOpcionesAyuda> TblOpcionesAyuda { get; set; }
         public virtual DbSet<TblOpcionesAyudaGuiada> TblOpcionesAyudaGuiada { get; set; }
         public virtual DbSet<TblOpcRapXUsuario> TblOpcRapXUsuario { get; set; }
         public virtual DbSet<TblOpcXPerfil> TblOpcXPerfil { get; set; }
@@ -351,6 +352,7 @@ namespace HGIData.Modelo
         public virtual DbSet<TblRegimenLab> TblRegimenLab { get; set; }
         public virtual DbSet<TblRegimenTrib> TblRegimenTrib { get; set; }
         public virtual DbSet<TblRegistro> TblRegistro { get; set; }
+        public virtual DbSet<TblReportes> TblReportes { get; set; }
         public virtual DbSet<TblReportesCampos> TblReportesCampos { get; set; }
         public virtual DbSet<TblResponsabilidadesDIAN> TblResponsabilidadesDIAN { get; set; }
         public virtual DbSet<TblResponsabilidadesTerceros> TblResponsabilidadesTerceros { get; set; }
@@ -470,8 +472,6 @@ namespace HGIData.Modelo
         public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
         public virtual DbSet<QrySaldoPedidos> QrySaldoPedidos { get; set; }
-        public virtual DbSet<TblOpcionesAyuda> TblOpcionesAyuda { get; set; }
-        public virtual DbSet<TblReportes> TblReportes { get; set; }
     
         public virtual int Sp_AcumularVariables()
         {
