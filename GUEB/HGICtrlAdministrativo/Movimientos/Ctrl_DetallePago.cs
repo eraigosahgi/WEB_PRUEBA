@@ -11,212 +11,226 @@ using System.Threading.Tasks;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
-	public class Ctrl_DetallePago : BaseObject<TblDetallePagos>
-	{
-		#region Controlador
-		public Ctrl_DetallePago(ModeloAutenticacion autenticacion) : base(autenticacion)
-		{
-		}
-		#endregion
+    public class Ctrl_DetallePago : BaseObject<TblDetallePagos>
+    {
+        #region Controlador
+        public Ctrl_DetallePago(ModeloAutenticacion autenticacion) : base(autenticacion)
+        {
+        }
+        #endregion
 
-		#region Consultar
-		/// <summary>
-		/// Obtiene todos los datos
-		/// </summary>
-		/// <returns>objetos</returns>
-		public List<TblDetallePagos> Consultar()
-		{
-			var datos = (from item in context.TblDetallePagos
-						 select item).ToList();
-
-			return datos;
-		}
-
-		public TblDetallePagos ConsultarPorIdSeguridad(Guid codigo)
-		{
-			var datos = (from item in context.TblDetallePagos
-						 where item.IdSeguridad == codigo
-						 select item).FirstOrDefault();
-
-			return datos;
-		}
-
-		/// <summary>
-		/// Obtiene datos por código
-		/// </summary>
-		/// <param name="codigo">código</param>
-		/// <returns>objeto</returns>
-		public TblDetallePagos Consultar(string codigo)
-		{
-			if (string.IsNullOrEmpty(codigo))
-				throw new ApplicationException("No se encontró el código.");
-
-			var datos = (from item in context.TblDetallePagos
-						 where item.IntTipoRecibo == codigo
-						 && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-						 select item).FirstOrDefault();
-
-			return datos;
-		}
+        #region Consultar
 
 
-		/// <summary>
-		/// 
-		/// </summary>
-		/// <param name="tipo"></param>
-		/// <param name="recibo"></param>
-		/// <returns></returns>
-		public int ConsultarConsecutivo(string tipo, int recibo)
-		{
-			if (string.IsNullOrEmpty(tipo))
-				throw new ApplicationException("No se encontró el tipo.");
-			int datos = 0;
-			try
-			{
-				datos = (from item in context.TblDetallePagos
-						 where item.IntTipoRecibo == tipo
-						 && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
-						 && item.IntRecibo == recibo
-						 select item).Max(x => x.IntRegistro);
-			}
-			catch (Exception)
-			{
-				return 0;
-			}
+        public List<TblDetallePagos> ConsultarPorDocumento(string transaccion, int documento)
+        {
+            var datos = (from item in context.TblDetallePagos
+                         where item.IntTransaccion.Equals(transaccion)
+                         && item.IntDocumento == documento
+                         select item).ToList();
 
-			return datos;
-		}
-
-		/// <summary>
-		/// Consulta detalle pago por id de seguridad
-		/// </summary>
-		/// <param name="id_seguridad">id de seguridad</param>
-		/// <returns></returns>
-		public TblDetallePagos ConsultarIdSeguridad(Guid id_seguridad)
-		{
-
-			var datos = (from item in context.TblDetallePagos
-						 where item.IdSeguridad == id_seguridad
-						 select item).FirstOrDefault();
-
-			return datos;
-		}
+            return datos;
+        }
 
 
-		#endregion
 
-		#region Insertar
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblDetallePagos Insertar(TblDetallePagos objeto, bool descarga = false)
-		{
-			TblDetallePagos objeto_retorno = null;
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public List<TblDetallePagos> Consultar()
+        {
+            var datos = (from item in context.TblDetallePagos
+                         select item).ToList();
 
-			try
-			{
+            return datos;
+        }
 
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+        public TblDetallePagos ConsultarPorIdSeguridad(Guid codigo)
+        {
+            var datos = (from item in context.TblDetallePagos
+                         where item.IdSeguridad == codigo
+                         select item).FirstOrDefault();
 
-				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
-				TblTransacciones transaccion_documento = _transaccion.Consultar(objeto.IntTransaccion);
-				TblTransacciones transaccion_pago = _transaccion.Consultar(objeto.IntTipoRecibo);
-				Ctrl_Documentos documento_cartera = new Ctrl_Documentos(autenticacion);
-				TblDocumentos doc_cartera = documento_cartera.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
+            return datos;
+        }
 
-				if (doc_cartera == null)
-				{
-					throw new ApplicationException(string.Format("Documento {0} no existe para la transacción {1}, desea crearlo?", objeto.IntDocumento, objeto.IntTransaccion));
-				}
-				//Ubico el registro mas alto y le sumamos uno para que tenga orden				
-				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
-				objeto.StrTercero2 = (string.IsNullOrEmpty(objeto.StrTercero2)) ? "0" : objeto.StrTercero2;
-				objeto.StrCCosto = doc_cartera.StrCCosto;
-				objeto.StrSubCCosto = doc_cartera.StrSubCCosto;
-				objeto.StrGrupo = (string.IsNullOrEmpty(objeto.StrGrupo)) ? "0" : objeto.StrGrupo;
-				objeto.StrTipoCartera = (string.IsNullOrEmpty(objeto.StrTipoCartera)) ? "0" : objeto.StrTipoCartera;
-				objeto.StrSucursal = doc_cartera.StrSucursal;
-				objeto.IdSeguridad = Guid.NewGuid();
-				objeto.StrTercero = (string.IsNullOrEmpty(objeto.StrTercero)) ? "0" : objeto.StrTercero;
-				objeto.StrCuentaPCGA = (string.IsNullOrEmpty(objeto.StrCuentaPCGA)) ? "0" : objeto.StrCuentaPCGA;
-				objeto.StrCuentaNIIF = (string.IsNullOrEmpty(objeto.StrCuentaNIIF)) ? "0" : objeto.StrCuentaNIIF;
-				objeto.IntDocRef = (string.IsNullOrEmpty(objeto.IntDocRef)) ? "" : objeto.IntDocRef;
+        /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <returns>objeto</returns>
+        public TblDetallePagos Consultar(string codigo)
+        {
+            if (string.IsNullOrEmpty(codigo))
+                throw new ApplicationException("No se encontró el código.");
 
-				objeto.IntCuota = (objeto.IntCuota == 0) ? 1 : objeto.IntCuota;
+            var datos = (from item in context.TblDetallePagos
+                         where item.IntTipoRecibo == codigo
+                         && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         select item).FirstOrDefault();
 
-				//Si estan descargand un pago, debe colocar concepto y cuentas por defecto.
-				if (descarga == true)
-				{
+            return datos;
+        }
 
-					objeto.StrConcepto = transaccion_pago.StrConceptoPago;
 
-					Ctrl_ConceptosPago _concepto = new Ctrl_ConceptosPago(autenticacion);
-					TblConceptosPago concepto = new TblConceptosPago();
-					concepto = _concepto.Consultar(objeto.StrConcepto);
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tipo"></param>
+        /// <param name="recibo"></param>
+        /// <returns></returns>
+        public int ConsultarConsecutivo(string tipo, int recibo)
+        {
+            if (string.IsNullOrEmpty(tipo))
+                throw new ApplicationException("No se encontró el tipo.");
+            int datos = 0;
+            try
+            {
+                datos = (from item in context.TblDetallePagos
+                         where item.IntTipoRecibo == tipo
+                         && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && item.IntRecibo == recibo
+                         select item).Max(x => x.IntRegistro);
+            }
+            catch (Exception)
+            {
+                return 0;
+            }
 
-					objeto.StrCuentaPCGA = concepto.StrCuentaPCGA;
-					objeto.StrCuentaNIIF = concepto.StrCuentaNIIF;
+            return datos;
+        }
 
-					//si al descargar la cartera la transaccion aplica a cxc  toma naturaleza 2
-					if (transaccion_documento.IntCxC == 1)
-						objeto.IntNaturaleza = 2;
+        /// <summary>
+        /// Consulta detalle pago por id de seguridad
+        /// </summary>
+        /// <param name="id_seguridad">id de seguridad</param>
+        /// <returns></returns>
+        public TblDetallePagos ConsultarIdSeguridad(Guid id_seguridad)
+        {
 
-					//si al descargar la cartera la transaccion aplica a cXP  toma naturaleza 1 
-					if (transaccion_documento.IntCxP == 1)
-						objeto.IntNaturaleza = 1;
+            var datos = (from item in context.TblDetallePagos
+                         where item.IdSeguridad == id_seguridad
+                         select item).FirstOrDefault();
 
-				}
+            return datos;
+        }
 
-				objeto_retorno = this.Add(objeto);
-			}
-			catch (Exception e)
-			{
-				string mensaje_adicional = string.Empty;
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.IntTipoRecibo);
+        #endregion
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
+        #region Insertar
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblDetallePagos Insertar(TblDetallePagos objeto, bool descarga = false)
+        {
+            TblDetallePagos objeto_retorno = null;
 
-			return objeto_retorno;
-		}
-		#endregion
+            try
+            {
 
-		#region Eliminar
-		/// <summary>
-		/// Eliminar
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblDetallePagos Eliminar(TblDetallePagos objeto)
-		{
-			TblDetallePagos objeto_retorno = null;
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
 
-			try
-			{
-				if (objeto == null)
-					throw new ApplicationException("No se encontraron datos.");
+                Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+                TblTransacciones transaccion_documento = _transaccion.Consultar(objeto.IntTransaccion);
+                TblTransacciones transaccion_pago = _transaccion.Consultar(objeto.IntTipoRecibo);
+                Ctrl_Documentos documento_cartera = new Ctrl_Documentos(autenticacion);
+                TblDocumentos doc_cartera = documento_cartera.ConsultarPorCodigo(objeto.IntTransaccion, objeto.IntDocumento);
 
-				this.Delete(objeto);
-				objeto_retorno = objeto;
-			}
-			catch (Exception e)
-			{
-				string mensaje_adicional = string.Empty;
+                if (doc_cartera == null)
+                {
+                    throw new ApplicationException(string.Format("Documento {0} no existe para la transacción {1}, desea crearlo?", objeto.IntDocumento, objeto.IntTransaccion));
+                }
+                //Ubico el registro mas alto y le sumamos uno para que tenga orden				
+                objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                objeto.StrTercero2 = (string.IsNullOrEmpty(objeto.StrTercero2)) ? "0" : objeto.StrTercero2;
+                objeto.StrCCosto = doc_cartera.StrCCosto;
+                objeto.StrSubCCosto = doc_cartera.StrSubCCosto;
+                objeto.StrGrupo = (string.IsNullOrEmpty(objeto.StrGrupo)) ? "0" : objeto.StrGrupo;
+                objeto.StrTipoCartera = (string.IsNullOrEmpty(objeto.StrTipoCartera)) ? "0" : objeto.StrTipoCartera;
+                objeto.StrSucursal = doc_cartera.StrSucursal;
+                objeto.IdSeguridad = Guid.NewGuid();
+                objeto.StrTercero = (string.IsNullOrEmpty(objeto.StrTercero)) ? "0" : objeto.StrTercero;
+                objeto.StrCuentaPCGA = (string.IsNullOrEmpty(objeto.StrCuentaPCGA)) ? "0" : objeto.StrCuentaPCGA;
+                objeto.StrCuentaNIIF = (string.IsNullOrEmpty(objeto.StrCuentaNIIF)) ? "0" : objeto.StrCuentaNIIF;
+                objeto.IntDocRef = (string.IsNullOrEmpty(objeto.IntDocRef)) ? "" : objeto.IntDocRef;
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}'", objeto.IntTipoRecibo);
+                objeto.IntCuota = (objeto.IntCuota == 0) ? 1 : objeto.IntCuota;
 
-				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
-			}
+                //Si estan descargand un pago, debe colocar concepto y cuentas por defecto.
+                if (descarga == true)
+                {
 
-			return objeto_retorno;
-		}
-		#endregion
+                    objeto.StrConcepto = transaccion_pago.StrConceptoPago;
 
-	}
+                    Ctrl_ConceptosPago _concepto = new Ctrl_ConceptosPago(autenticacion);
+                    TblConceptosPago concepto = new TblConceptosPago();
+                    concepto = _concepto.Consultar(objeto.StrConcepto);
+
+                    objeto.StrCuentaPCGA = concepto.StrCuentaPCGA;
+                    objeto.StrCuentaNIIF = concepto.StrCuentaNIIF;
+
+                    //si al descargar la cartera la transaccion aplica a cxc  toma naturaleza 2
+                    if (transaccion_documento.IntCxC == 1)
+                        objeto.IntNaturaleza = 2;
+
+                    //si al descargar la cartera la transaccion aplica a cXP  toma naturaleza 1 
+                    if (transaccion_documento.IntCxP == 1)
+                        objeto.IntNaturaleza = 1;
+
+                }
+
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntTipoRecibo);
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Eliminar
+        /// <summary>
+        /// Eliminar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblDetallePagos Eliminar(TblDetallePagos objeto)
+        {
+            TblDetallePagos objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                string mensaje_adicional = string.Empty;
+
+                if (objeto != null)
+                    mensaje_adicional = string.Format("Código '{0}'", objeto.IntTipoRecibo);
+
+                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+    }
 }

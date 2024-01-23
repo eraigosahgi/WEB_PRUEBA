@@ -22,16 +22,16 @@ using HGICtrlPos;
 
 namespace HGIWebApi.ApiControllers
 {
-	[Route("api/MovimientosCaja/{action}")]
+    [Route("api/MovimientosCaja/{action}")]
     public class MovimientosCajaApiController : ApiController
     {
 
-		//CODIGO DE PERMISO
+        //CODIGO DE PERMISO
         private string CodigoOpcion = CodigosPermisos.PosMovimientosCaja;
 
         #region Insertar
         [JwtAuthentication]
-        [HttpPost]        
+        [HttpPost]
         public HttpResponseMessage Insertar(TblMovimientosCaja Objeto)
         {
 
@@ -40,11 +40,11 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_MovimientosCaja _ctrl = new Ctrl_MovimientosCaja(auth);
-                
+
 
                 //Guardamos registro
                 TblMovimientosCaja tabla = _ctrl.Insertar(Objeto);
-               
+
                 //Generamos respuesta de la petición
                 var resultado = new
                 {
@@ -67,7 +67,7 @@ namespace HGIWebApi.ApiControllers
 
         #region Actualizar
         [JwtAuthentication]
-        [HttpPut]        
+        [HttpPut]
         public HttpResponseMessage Actualizar(TblMovimientosCaja Objeto, bool valida_permiso = true)
         {
             try
@@ -175,6 +175,10 @@ namespace HGIWebApi.ApiControllers
 
                 _ctrl_doc.ActualizarPagoPuntoVenta(documento);
 
+
+                ///Proceso para pasar de documento Temporal a Documento Real                              
+                documento = _ctrl_doc.ConvertirTempAConsecutivo(documento);
+
                 var resultado = new
                 {
                     auth.App_Opcion_Usuario.Ingresar,
@@ -208,8 +212,8 @@ namespace HGIWebApi.ApiControllers
 
         #region Eliminar
         [JwtAuthentication]
-        [HttpDelete]        
-		//VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
         public HttpResponseMessage Eliminar(int codigo_ctrl)
         {
             try
@@ -249,7 +253,7 @@ namespace HGIWebApi.ApiControllers
 
         #region Consultar
         [JwtAuthentication]
-        [HttpGet]        
+        [HttpGet]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
         {
             try
@@ -260,16 +264,16 @@ namespace HGIWebApi.ApiControllers
 
                 List<TblMovimientosCaja> datos = _ctrl.Consultar();
 
-				object resultado;
+                object resultado;
 
-				resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = Convertir(datos)
-				};
-                
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
+
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -285,7 +289,7 @@ namespace HGIWebApi.ApiControllers
 
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage ConsultarFiltrado(string caja, string usuario, DateTime fechaInicio, DateTime fechaFin,  bool valida_permiso = true)
+        public HttpResponseMessage ConsultarFiltrado(string caja, string usuario, DateTime fechaInicio, DateTime fechaFin, bool valida_permiso = true)
         {
             try
             {
@@ -334,9 +338,9 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-     
-	 
-		[JwtAuthentication]
+
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
         {
@@ -352,8 +356,8 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-		#endregion
-		
+        #endregion
+
         //Convertir
         #region Convertir
 
@@ -379,7 +383,7 @@ namespace HGIWebApi.ApiControllers
                 res.IntRetiros,
                 res.IntSaldo,
                 res.IntEstado,
-                res.IdSeguridad,                
+                res.IdSeguridad,
             });
 
             return resultado;
@@ -407,7 +411,7 @@ namespace HGIWebApi.ApiControllers
                 res.IntRetiros,
                 res.IntSaldo,
                 res.IntEstado,
-                res.IdSeguridad,               
+                res.IdSeguridad,
             };
 
             return resultado;

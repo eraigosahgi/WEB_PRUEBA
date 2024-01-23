@@ -145,6 +145,21 @@ namespace HGICtrlGeneral.Usuarios
             return datos;
         }
 
+        /// <summary>
+        /// Consulta si algun temporal existe
+        /// </summary>
+        /// <param name="temporal"></param>
+        /// <returns></returns>
+        public TblUsuariosTemporales ConsultarXTemporal(string temporal)
+        {
+            var datos = (from item in context.TblUsuariosTemporales
+                         where item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && item.StrTemporal.Equals(temporal)
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
 
         /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion
