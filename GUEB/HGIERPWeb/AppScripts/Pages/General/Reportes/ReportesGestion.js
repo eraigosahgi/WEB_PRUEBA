@@ -15,23 +15,23 @@ AlmacenReportesColumnas = new DevExpress.data.ArrayStore({
 // Lista de aplicativos
 const MaestroReportes_Aplicativos = [
     {
-        Aplicacion: 23,
+        Aplicacion: 23500,
         Descripcion: 'Administrativo'
     },
     {
-        Aplicacion: 24,
+        Aplicacion: 24500,
         Descripcion: 'Contable'
     },
     {
-        Aplicacion: 25,
+        Aplicacion: 25500,
         Descripcion: 'Nómina'
     },
     {
-        Aplicacion: 26,
+        Aplicacion: 26500,
         Descripcion: 'POS'
     },
     {
-        Aplicacion: 27,
+        Aplicacion: 27500,
         Descripcion: 'CRM'
     }
 ];
@@ -204,7 +204,7 @@ app.controller('ConsultaReportesController', function ConsultaReportesController
                         dataType: "number",
                         lookup: {
                             dataSource: MaestroReportes_Aplicativos,
-                            displayExpr: 'Aplicacion',
+                            displayExpr: 'Descripcion',
                             valueExpr: 'Aplicacion',
                         },
                     },
