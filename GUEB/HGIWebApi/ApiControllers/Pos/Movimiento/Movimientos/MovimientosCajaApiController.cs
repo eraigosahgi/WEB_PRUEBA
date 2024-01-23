@@ -146,7 +146,7 @@ namespace HGIWebApi.ApiControllers
                     throw new ApplicationException("Registro No encontrado. Mov Caja");
 
                 movcaja.StrIdCaja = Objeto.StrIdCaja;
-                movcaja.IntVentas = Objeto.IntVentas;
+                movcaja.IntVentas = movcaja.IntVentas + Objeto.IntVentas;
                 movcaja.IntSaldo = movcaja.IntSaldo + Objeto.IntVentas;
 
                 TblMovimientosCaja tabla = _ctrl.ActualizarVenta(movcaja);
@@ -158,7 +158,7 @@ namespace HGIWebApi.ApiControllers
                 if (caja == null)
                     throw new ApplicationException("Registro No encontrado. Caja");
 
-                caja.IntVentas = Objeto.IntVentas;
+                caja.IntVentas = caja.IntVentas + Objeto.IntVentas;
                 caja.IntSaldo = caja.IntSaldo + Objeto.IntVentas;
 
                 _ctrl_cajas.ActualizarEstadoV(caja);

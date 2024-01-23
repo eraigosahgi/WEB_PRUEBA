@@ -73,6 +73,7 @@ var txt_hgi_Documento_fecha4 = new Date().toDateString();
 var txt_hgi_documento_observaciones = "";
 var txt_hgi_documento_totales_manuales = 0;
 var txt_hgi_PuntoDeVenta_Vendedor = "0";
+
 var configuracion_transaccion_documento = {
     configuracion_transaccion_documento: 0,
     fecha_inicial_periodo: txt_hgi_Documento_fecha,
@@ -120,7 +121,8 @@ var configuracion_transaccion_documento = {
     defecto_forma_de_pago: "",
     defecto_concepto_doc_adicional: "",
     mensaje_control_rangos: "",
-    temporal_usuario: ""
+    temporal_usuario: "",
+    crea_encabezado_doc: 0
 };
 var documento_maneja_consecutivo = false;
 var txt_hgi_Documento_Referencia1 = "";
@@ -629,7 +631,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     // Transacciones
     SrvTransacciones.TransaccionesPos().then(function (data) {
         ListaTransacciones = data;
-        console.log(data)
         PuntoDeVenta_Transaccion = $("#PuntoDeVenta_Transaccion").dxLookup({
             tabIndex: PuntoDeVenta_TabIndex + 3,
             showClearButton: true,
@@ -689,7 +690,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     $('#txtPuntoDeVenta_Documento').val("");
                     $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
                     txt_hgi_PuntoDeVenta_Documento = "";
-
                     // Cargar configuración de la transacción
                     $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
                 }
@@ -2044,7 +2044,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			                    }
 			                },
 			                onKeyDown: function (data) {
-			                    console.log("data... ", data);
 			                    //**********************************************************************************************************************
 			                    if (data.event.key == "Enter") {
 			                        var producto_gratis = (configuracion_transaccion_documento.det_mostrar_producto_gratis) ? false : true;
@@ -4999,6 +4998,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             });
         }
 
+        $("#PuntoDeVenta_BtnPago").dxButton({
+            disabled: !data.habilitar_btnpago
+        });
+     
+
         // Para que cargue el valor del campo al cargar el documento
         // Clase
         configuracion_transaccion_documento.StrClase = data.StrClase;
@@ -7241,6 +7245,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
                 txt_hgi_PuntoDeVenta_Documento = "";
                 SrvTransacciones.ConsultarConfiguracion(codigo_transaccion).then(function (datos) {
+
                     if (datos.mensaje_control_rangos != "" && datos.mensaje_control_rangos != undefined) {
                         LoadSwalBasic('error', 'Notificación', datos.mensaje_control_rangos, 'btn btn-danger', 'Aceptar');
                     }
@@ -7372,8 +7377,26 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             // Enfocar campo Documento
             //$('#txtPuntoDeVenta_Documento').focus();
+
+
+            if (configuracion_transaccion_documento.crea_encabezado_doc == 1) {
+                if (configuracion_transaccion_documento.temporal_usuario != "") {
+                    $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: Number(configuracion_transaccion_documento.temporal_usuario) });
+                    $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_documento.ultimo_consecutivo });                   
+                    PuntoDeVenta_ConsultarDocumento(Number(configuracion_transaccion_documento.temporal_usuario));
+                    //PuntoDeVenta_LimpiarDocumento();
+                } 
+            } else {
+                if (configuracion_transaccion_documento.temporal_usuario != "") {
+                    $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: Number(configuracion_transaccion_documento.temporal_usuario) });
+                    PuntoDeVenta_LimpiarDocumento();
+                } 
+            }
+
             setTimeout(function () {
-                PuntoDeVenta_Documento.focus();
+                if (configuracion_transaccion_documento.crea_encabezado_doc != 1) {
+                    PuntoDeVenta_Documento.focus();
+                }
             }, 1000);
         });
     }
@@ -8733,42 +8756,40 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             },
         });
 
+
+        function AceptarPago(impresiones) {
+            valor_cambio = $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value;
+            // Validar si la factura fue pagada totalmente
+            if (valor_cambio < 0) {
+                ErrorGeneral('El documento no ha sido cancelado en su totalidad');
+            } else {
+                var ObjActualizarCaja = ({
+                    StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
+                    IntVentas: $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox("instance").option().value,
+                    IntDocumento: txt_hgi_PuntoDeVenta_Documento,
+                    IntTransaccion: txt_hgi_PuntoDeVenta_Transaccion,
+                    IntPago: $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox("instance").option().value,
+                    IntCambio: $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value,
+                });
+
+                SrvMovimientosCaja.EditarVenta(false, ObjActualizarCaja).then(function (data) {
+                    $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
+                    // Cerrar ventana de Pagos
+                    cerrarModal('PuntoDeVenta_ModalPagoDocumento');
+                    $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
+                    // Imprimir factura
+                    //$("#PuntoDeVenta_BtnImprimirDocumento").click();
+                });
+            }
+        }
+
         //Botón Aceptar
         $("#PuntoDeVenta_ModalPagoDocumento_BtnAceptar").dxButton({
             icon: "check",
             text: "Aceptar",
             type: "success",
             onClick: function (e) {
-                valor_cambio = $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value;
-                // Validar si la factura fue pagada totalmente
-                if (valor_cambio < 0) {
-                    ErrorGeneral('El documento no ha sido cancelado en su totalidad');
-                } else {
-                    var ObjActualizarCaja = ({
-                        StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
-                        IntVentas: $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox("instance").option().value,
-                        IntDocumento: txt_hgi_PuntoDeVenta_Documento,
-                        IntTransaccion: txt_hgi_PuntoDeVenta_Transaccion,
-                        IntPago: $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox("instance").option().value,
-                        IntCambio: $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value,
-                    });
-
-                    SrvMovimientosCaja.EditarVenta(false, ObjActualizarCaja).then(function (data) {
-                        // Imprimir factura
-                        $("#PuntoDeVenta_BtnImprimirDocumento").click();
-                    });
-
-                    $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
-                    // Cerrar ventana de Pagos
-                    cerrarModal('PuntoDeVenta_ModalPagoDocumento');
-                    // Limpiar documento
-                    $("#lblPuntoDeVenta_UltimoDocumento").text('');
-                    Set_PuntoDeVenta_Transaccion('');
-                    txt_hgi_PuntoDeVenta_Documento = "";
-                    $("#txtPuntoDeVenta_Documento").val('');
-                    $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
-                    PuntoDeVenta_LimpiarDocumento();
-                }
+                AceptarPago(1);
             }
         });
 
@@ -8778,72 +8799,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             text: "Imprimir 2",
             type: "default",
             onClick: function (e) {
-                valor_cambio = $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value;
-                // Validar si la factura fue pagada totalmente
-                if (valor_cambio < 0) {
-                    ErrorGeneral('El documento no ha sido cancelado en su totalidad');
-                } else {
-                    var ObjActualizarCaja = ({
-                        StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
-                        IntVentas: $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox("instance").option().value,
-                        IntDocumento: txt_hgi_PuntoDeVenta_Documento,
-                        IntTransaccion: txt_hgi_PuntoDeVenta_Transaccion,
-                        IntPago: $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox("instance").option().value,
-                        IntCambio: $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value,
-                    });
-
-                    SrvMovimientosCaja.EditarVenta(false, ObjActualizarCaja).then(function (data) {
-                        // Imprimir factura
-                        $("#PuntoDeVenta_BtnImprimirDocumento").click();
-                        $("#PuntoDeVenta_BtnImprimirDocumento").click();
-                    });
-
-                }
-                $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
-                // Cerrar ventana de Pagos
-                cerrarModal('PuntoDeVenta_ModalPagoDocumento');
-                // Limpiar documento
-                $("#lblPuntoDeVenta_UltimoDocumento").text('');
-                Set_PuntoDeVenta_Transaccion('');
-                txt_hgi_PuntoDeVenta_Documento = "";
-                $("#txtPuntoDeVenta_Documento").val('');
-                $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
-                PuntoDeVenta_LimpiarDocumento();
+                AceptarPago(2);
             },
         });
 
-        //Botón Imprimir 2
+        //Botón NO Imprimir
         $("#PuntoDeVenta_ModalPagoDocumento_BtnNoImprimir").dxButton({
             icon: "arrowdown",
             text: "No imprimir",
             type: "normal",
             onClick: function (e) {
-                valor_cambio = $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value;
-                // Validar si la factura fue pagada totalmente
-                if (valor_cambio < 0) {
-                    ErrorGeneral('El documento no ha sido cancelado en su totalidad');
-                } else {
-                    var ObjActualizarCaja = ({
-                        StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
-                        IntVentas: $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox("instance").option().value,
-                        IntDocumento: txt_hgi_PuntoDeVenta_Documento,
-                        IntTransaccion: txt_hgi_PuntoDeVenta_Transaccion,
-                        IntPago: $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox("instance").option().value,
-                        IntCambio: $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value,
-                    });
-
-                    SrvMovimientosCaja.EditarVenta(false, ObjActualizarCaja)
-                }
-                $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").cancelEditData();
-                // Cerrar ventana de Pagos
-                cerrarModal('PuntoDeVenta_ModalPagoDocumento');
-                // Limpiar documento
-                $("#lblPuntoDeVenta_UltimoDocumento").text('');
-                Set_PuntoDeVenta_Transaccion('');
-                txt_hgi_PuntoDeVenta_Documento = "";
-                $("#txtPuntoDeVenta_Documento").val('');
-                $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
-                PuntoDeVenta_LimpiarDocumento();
+                AceptarPago(0);
             },
         });
 
