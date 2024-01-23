@@ -26,19 +26,27 @@ namespace HGICtrlGeneral.Usuarios
                          select item).FirstOrDefault();
 
             return datos;
-
         }
 
-
+        /// <summary>
+        /// Obtiene opciones por medio del padre
+        /// </summary>
+        /// <param name="padre"></param>
+        /// <returns></returns>
         public List<TblOpciones> ConsultarXPadre(string padre)
         {
+            // Deshabilitar
+            context.Configuration.LazyLoadingEnabled = false;
+
+            // Consultar datos
             var datos = (from item in context.TblOpciones
                          where item.OpcionPadre.Equals(padre)
                          select item).ToList();
 
+            // Devolver datos
             return datos;
-
         }
+
         public LoadResult Obtener(DataSourceLoadOptions loadOptions)
         {
             try

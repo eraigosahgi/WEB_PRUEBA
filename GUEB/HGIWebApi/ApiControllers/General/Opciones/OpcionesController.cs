@@ -56,7 +56,11 @@ namespace HGIWebApi.ApiControllers.General.Opciones
             }
         }
 
-
+        /// <summary>
+        /// Consulta opciones por padre
+        /// </summary>
+        /// <param name="padre">ID de la opción padre a consultar</param>
+        /// <returns></returns>
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Opciones/ObtenerXPadre")]
@@ -64,11 +68,15 @@ namespace HGIWebApi.ApiControllers.General.Opciones
         {
             try
             {
+                // Obtener datos de autenticación
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos("23", false, Crud.Consultar, User);
 
+                // Instanciar objeto de la clase Ctrl_Opciones
                 Ctrl_Opciones _opciones = new Ctrl_Opciones(auth);
 
+                // 
                 var resultado = _opciones.ConsultarXPadre(padre);
+
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception ex)
