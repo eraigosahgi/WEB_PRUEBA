@@ -477,7 +477,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
 
     function Evento_POSRDocumentos_Lista_POSRDocumentos() {
 
-        $('#panelGenerar').show();
+        $('#POSRDocumentos_panelGenerar').show();
 
         LimpiarConsultaPOSRDocumentos();
 

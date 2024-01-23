@@ -471,7 +471,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
 
     function Evento_POSRSeguridad_Lista_POSRSeguridad() {
 
-        $('#panelGenerar').show();
+        $('#POSRSeguridad_panelGenerar').show();
 
         LimpiarConsultaPOSRSeguridad();
 

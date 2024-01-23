@@ -468,7 +468,7 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
 
     function Evento_POSRCostos_Lista_POSRCostos() {
 
-        $('#panelGenerar').show();
+        $('#POSRCostos_panelGenerar').show();
 
         LimpiarConsultaPOSRCostos();
 

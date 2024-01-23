@@ -1,9 +1,11 @@
 ﻿<style>
+    #dataGridReportePOSRInventarios {
+        margin-top: 10px;
+    }
     @media only screen and (max-width: 600px) {
         #dataGridReportePOSRInventarios {
             margin-top: 35px;
         }
-
         #dataGridReportePOSRInventarios .dx-datagrid-header-panel .dx-toolbar-after .dx-item .dx-widget.dx-checkbox {
             position: absolute;
             top: -25px;
@@ -100,7 +102,7 @@
         <!--// Generación de informes -->
         <!-- Botón Generar informe -->
         <div class="row">
-            <div class="col-md-6" id="panelGenerar" style="display: none;">
+            <div class="col-md-6" id="POSRInventarios_panelGenerar" style="display: none;">
                 <div class="filter-container">
                     <div id="filterBuilder"></div>
                     <div class="dx-clearfix"></div>
@@ -123,7 +125,7 @@
         <!-- Grid reporte -->
         <div class="row">
             <div class="col-md-12">
-                <div id="dataGridReportePOSRInventarios" style="margin-top: 10px;"></div>
+                <div id="dataGridReportePOSRInventarios"></div>
             </div>
         </div>
         <!-- Grid reporte -->

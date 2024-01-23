@@ -469,7 +469,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
 
     function Evento_POSRInventarios_Lista_POSRInventarios() {
 
-        $('#panelGenerar').show();
+        $('#POSRInventarios_panelGenerar').show();
 
         LimpiarConsultaPOSRInventarios();
 

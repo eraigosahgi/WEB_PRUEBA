@@ -470,7 +470,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
 
     function Evento_POSRMaestros_Lista_POSRMaestros() {
 
-        $('#panelGenerar').show();
+        $('#POSRMaestros_panelGenerar').show();
 
         LimpiarConsultaPOSRMaestros();
 
