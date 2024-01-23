@@ -14,6 +14,13 @@ namespace HGIDataMigraciones
 	public class ProcesosGenerales
 	{
 		#region Permisos Por Perfil
+
+		/// <summary>
+		/// ASIGNA UN PERMISO AL PERFIL 01 (ADMINISTRADOR)
+		/// </summary>
+		/// <param name="codigo_aplicacion"></param>
+		/// <param name="codigo_permiso"></param>
+		/// <returns></returns>
 		public static string PermisoPerfilAdmin(int codigo_aplicacion, string codigo_permiso)
 		{
 			try
@@ -46,7 +53,14 @@ namespace HGIDataMigraciones
 			}
 		}
 
-		public static string PermisosXPerfil(int codigo_aplicacion, string codigo_permiso)
+		/// <summary>
+		/// ASIGNA UN PERMISO ESPECÍFICO A TODOS LOS PERFILES
+		/// </summary>
+		/// <param name="codigo_aplicacion"></param>
+		/// <param name="codigo_permiso"></param>
+		/// <param name="activa_todo">indica si las opciones (crear, editar, etc) se activan o no</param>
+		/// <returns></returns>
+		public static string PermisosXPerfil(int codigo_aplicacion, string codigo_permiso, bool activar_opciones = false)
 		{
 			try
 			{
@@ -62,12 +76,17 @@ namespace HGIDataMigraciones
 						FROM TblOpciones, TblPerfiles
 						WHERE TblOpciones.IdOpcion = '" + codigo_permiso + @"' AND TblOpciones.Aplicacion =" + codigo_aplicacion + @"
 						AND (CAST(TblOpciones.Aplicacion as nvarchar) + '-' + CAST(TblOpciones.IdOpcion as nvarchar) + '-' + TblPerfiles.IdPerfil)
-						NOT IN(Select CAST(TblOpcXPerfil.Aplicacion as nvarchar) + '-'+ CAST(Opcion as nvarchar)  + '-' + Perfil From TblOpcXPerfil)
+						NOT IN(Select CAST(TblOpcXPerfil.Aplicacion as nvarchar) + '-'+ CAST(Opcion as nvarchar)  + '-' + Perfil From TblOpcXPerfil)"
+					+ Environment.NewLine + Environment.NewLine;
 
-						/*Se habilitan todos los trigger de la tabla*/
+				if (activar_opciones)
+					script = script + @"					UPDATE TblOpcXPerfil SET activado = 1, ingresar = 1, editar = 1, eliminar = 1, anular = 1, imprimir = 1, gestion = 1 WHERE Opcion='" + codigo_permiso + "'";
+				else
+					script = script + @"					UPDATE TblOpcXPerfil SET activado = 1, ingresar = 1, editar = 1, eliminar = 1, anular = 1, imprimir = 1, gestion = 1 WHERE perfil = '01' And Opcion='" + codigo_permiso + "'";
+
+				script = script + Environment.NewLine + Environment.NewLine + @"					/*Se habilitan todos los trigger de la tabla*/
 						ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL;
-					END
-				";
+					END";
 
 				return Environment.NewLine + script + Environment.NewLine;
 			}
@@ -77,6 +96,11 @@ namespace HGIDataMigraciones
 			}
 		}
 
+		/// <summary>
+		/// INSERTA TODOS LOS PERMISOS A LOS PERFILES EXISTENTES
+		/// Los Activa para el perfil 01 (admin)
+		/// </summary>
+		/// <param name="auth"></param>
 		public static void PermisosXPerfilMasivo(ObjAutenticacion auth)
 		{
 			try
@@ -111,6 +135,12 @@ namespace HGIDataMigraciones
 
 		#region Permisos Por Usuario
 
+		/// <summary>
+		/// ASIGNA UN PERMISO ESPECÍFICO A TODOS LOS USUARIOS
+		/// </summary>
+		/// <param name="codigo_aplicacion"></param>
+		/// <param name="codigo_permiso"></param>
+		/// <returns></returns>
 		public static string PermisosXUsuario(int codigo_aplicacion, string codigo_permiso)
 		{
 			try
@@ -142,6 +172,11 @@ namespace HGIDataMigraciones
 			}
 		}
 
+		/// <summary>
+		/// INSERTA TODOS LOS PERMISOS A LOS USUARIOS EXISTENTES
+		/// </summary>
+		/// <param name="auth"></param>
+		/// <param name="usuario_filtro"></param>
 		public static void PermisosXUsuarioMasivo(ObjAutenticacion auth, string usuario_filtro = "")
 		{
 			try
@@ -169,6 +204,10 @@ namespace HGIDataMigraciones
 
 		#endregion
 
+		/// <summary>
+		/// VALIDA SI LA APLICACIÓN AUTENTICADA TIENE OPCIONES REGISTRADAS EN TBLOPCIONES Y LAS INSERTA
+		/// </summary>
+		/// <param name="auth"></param>
 		public static void ValidarPermisos(ObjAutenticacion auth)
 		{
 			try

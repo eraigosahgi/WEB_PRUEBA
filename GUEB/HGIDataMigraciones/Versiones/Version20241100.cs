@@ -119,225 +119,144 @@ namespace HGIDataMigraciones
 				BEGIN
 					ALTER TABLE Tblempresas
 					ADD IntCostoSaldoNegativo bit NOT NULL default(0);
-				END";
+				END
+
+
+				/********** CASO 744002 - Nuevo Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntImpuesto2Costo' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD IntImpuesto2Costo bit NOT NULL default(0);
+				END
+
+
+				/********** CASO 746711 - Nuevos Campos **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrPlacaCaja' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD StrPlacaCaja varchar(50) NULL;
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrUbicacionCaja' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD StrUbicacionCaja varchar(50) NULL;
+				END
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'StrTipoCaja' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD StrTipoCaja varchar(50) NULL;
+				END" + Environment.NewLine;
 
 			if (app_codigo < 23)
 			{
-				sql = sql + @"/********** CASO 720400 - Nuevo Permiso **********/
-				IF not exists
-			   (SELECT * FROM TblOpciones where IdOpcion = '10640B')
-				BEGIN
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+				sql = sql + @"/********** CASO 720400 Nuevo Permiso **********/
+						/*Se Inahiblitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpciones DISABLE TRIGGER ALL"
+				+ Environment.NewLine
+				+ GestionPermisos.GestionPermisoBD(1, "10640B", "Impresion Lote", "UImpresionLote", "Ppal", 3, "Impresión Lote", "1063", 1, 0)
+				+ ProcesosGenerales.PermisosXPerfil(1, "10640B") + ProcesosGenerales.PermisosXUsuario(1, "10640B")
 
-				INSERT INTO TblOpciones(Aplicacion, IdOpcion, Descripcion, Menu, Edicion, control, OpcionPadre, IdImagen, Auditoria, IntActual, IntHabAuditoria, StrUrl, StrClaseCss, IntTipo, IdSeguridad)
-					VALUES(1, '10640B', 'Impresion Lote', 'Impresion Lote', 3, 'UImpresionLote', '1063', 1, 0, 1, 0, NULL, NULL, 0, NEWID())
+				+ @"/********** CASO 747788 Nuevos Permisos **********/"
+				+ GestionPermisos.GestionPermisoBD(1, "10221", "Inventario - Toma Física", "MTomaFisica", "Ppal", 1, "Toma Física de Inventario", "1022", 1, 1)
+				+ ProcesosGenerales.PermisosXPerfil(1, "10221") + ProcesosGenerales.PermisosXUsuario(1, "10221")
 
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-				END"
-				+ ProcesosGenerales.PermisoPerfilAdmin(1, "10640B") + ProcesosGenerales.PermisosXPerfil(1, "10640B") + ProcesosGenerales.PermisosXUsuario(1, "10640B")
-				+ @"/********** CASO 747788 Nuevos Permisos **********/
-				IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '10221')
-				BEGIN
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+				+ GestionPermisos.GestionPermisoBD(1, "102211", "Toma Física", "MTomaFisica", "Ppal", 1, "Toma Física de Inventario", "10221", 1, 1)
+				+ ProcesosGenerales.PermisosXPerfil(1, "102211") + ProcesosGenerales.PermisosXUsuario(1, "102211")
 
-					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (1,	'10221', 'Inventario - Toma Física', 'Ppal', 1, 'MTomaFisica', '1022', 1, 0, 1, 1, NULL, NULL, 0, NEWID())
+				+ GestionPermisos.GestionPermisoBD(1, "102212", "Toma Física por fecha", "MTomaFisicaFecha", "Ppal", 3, "Toma Física de Inventario por fecha", "10221", 1, 1)
+				+ ProcesosGenerales.PermisosXPerfil(1, "102212") + ProcesosGenerales.PermisosXUsuario(1, "102212")
 
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-				END"
-				+ ProcesosGenerales.PermisoPerfilAdmin(1, "10221") + ProcesosGenerales.PermisosXPerfil(1, "10221") + ProcesosGenerales.PermisosXUsuario(1, "10221")
-				+ @"IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '102211')
-				BEGIN
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
 
-					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (1,	'102211', 'Toma Física', 'Ppal', 1, 'MTomaFisica', '10221', 1, 0, 1, 1, NULL, NULL, 0, NEWID())
+				+ @"/********** CASO 733828 Nuevo Permiso **********/"
+				+ GestionPermisos.GestionPermisoBD(4, "402112", "Saldos Inventario", "SaldosInventario", "SaldosInventario", -1, "Saldos Inventarios", "40211", 1, 0)
+				+ ProcesosGenerales.PermisosXPerfil(4, "402112", true) + ProcesosGenerales.PermisosXUsuario(4, "402112")
 
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-				END"
-				+ ProcesosGenerales.PermisoPerfilAdmin(1, "102211") + ProcesosGenerales.PermisosXPerfil(1, "102211") + ProcesosGenerales.PermisosXUsuario(1, "102211")
-				+ @"IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '102212')
-				BEGIN
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+				+ GestionPermisos.GestionPermisoBD(1, "102118", "Saldos Inventario", "SaldosInventario", "SaldosInventario", -1, "Saldos Inventarios", "10211", 1, 0)
+				+ ProcesosGenerales.PermisosXPerfil(1, "102118", true) + ProcesosGenerales.PermisosXUsuario(1, "102118")
 
-					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (1,	'102212', 'Toma Física por fecha', 'Ppal', 3, 'MTomaFisicaFecha', '10221', 1, 0, 1, 1, NULL, NULL, 0, NEWID())
+				+ GestionPermisos.GestionPermisoBD(4, "402132", "Saldos Inventario", "SaldosInventario", "SaldosInventario", -1, "Saldos Inventarios", "40213", 1, 0)
+				+ ProcesosGenerales.PermisosXPerfil(4, "402132", true) + ProcesosGenerales.PermisosXUsuario(4, "402132")
 
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-				END"
-				+ ProcesosGenerales.PermisoPerfilAdmin(1, "102212") + ProcesosGenerales.PermisosXPerfil(1, "102212") + ProcesosGenerales.PermisosXUsuario(1, "102212");
+
+				+ @"/********** CASO 734428 Nuevo Permiso **********/"
+				+ GestionPermisos.GestionPermisoBD(4, "402133", "Estado de Caja", "CmdEstadoCaja1", "EstadoDeCaja", -1, "Estado de Caja", "40213", 1, 0)
+				+ ProcesosGenerales.PermisosXPerfil(4, "402133", true) + ProcesosGenerales.PermisosXUsuario(4, "402133")
+
+				+ GestionPermisos.GestionPermisoBD(4, "402134", "Recuados", "CmdRecaudos", "Recaudos", -1, "Recaudos", "40213", 1, 0)
+				+ ProcesosGenerales.PermisosXPerfil(4, "402134", true) + ProcesosGenerales.PermisosXUsuario(4, "402134")
+
+				+ GestionPermisos.GestionPermisoBD(4, "402135", "Retiro", "CmdRetiro", "Retiro", -1, "Retiro", "40213", 1, 0)
+				+ ProcesosGenerales.PermisosXPerfil(4, "402135", true) + ProcesosGenerales.PermisosXUsuario(4, "402135")
+
+				+ GestionPermisos.GestionPermisoBD(4, "402136", "Cerrar Caja", "CmdCerrarCaja", "CerrarCaja", -1, "Cerrar Caja", "40213", 1, 0)
+				+ ProcesosGenerales.PermisosXPerfil(4, "402136", true) + ProcesosGenerales.PermisosXUsuario(4, "402136")
+
+
+				+ @"/********** CASO 731333 Nuevo Permiso **********/"
+				+ GestionPermisos.GestionPermisoBD(1, "104162", "Produccion vs Ensamble", "IProduccionvsEnsamble", "Ppal", 3, "Produccion vs Ensamble", "10416", 1, 0)
+				+ ProcesosGenerales.PermisosXPerfil(1, "104162") + ProcesosGenerales.PermisosXUsuario(1, "104162")
+
+				+ Environment.NewLine
+				+ @"/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones ENABLE TRIGGER ALL";
 			}
 
 			if (app_codigo >= 23)
 			{
-				sql = sql + @"/********** CASO 747595 - Nuevos Permisos Happgi **********/
-				IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '26500')
-				BEGIN
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+				sql = sql +
+					@"/********** CASO 747595 - Nuevos Permisos Happgi **********/
+						/*Se Inahiblitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpciones DISABLE TRIGGER ALL"
+				+ Environment.NewLine
+				+ GestionPermisos.GestionPermisoBD(26, "26500", "Reportes", "Reportes", "Ppal", 3, "", "26", 0, 0, "icon-primitive-dot")
+				+ ProcesosGenerales.PermisosXPerfil(26, "26500") + ProcesosGenerales.PermisosXUsuario(26, "26500")
 
-					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (26,	'26500','Reportes',	'Ppal',	3, 'Reportes',	26,	0,	0,	1,	0, NULL, 'icon-primitive-dot',	0, NEWID())
+				+ GestionPermisos.GestionPermisoBD(26, "265001", "Maestros", "Reportes", "Ppal", 3, "", "26500", 0, 0, "icon-primitive-dot")
+				+ ProcesosGenerales.PermisosXPerfil(26, "265001") + ProcesosGenerales.PermisosXUsuario(26, "265001")
 
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-				END"
-				+ ProcesosGenerales.PermisoPerfilAdmin(26, "26500") + ProcesosGenerales.PermisosXPerfil(26, "26500") + ProcesosGenerales.PermisosXUsuario(26, "26500")
-				+ @"IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '265001')
-				BEGIN
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+				+ GestionPermisos.GestionPermisoBD(26, "2650011", "Maestros", "Reportes", "Ppal", 3, "", "265001", 0, 0, "icon-primitive-dot", "POSRMaestros")
+				+ ProcesosGenerales.PermisosXPerfil(26, "2650011") + ProcesosGenerales.PermisosXUsuario(26, "2650011")
 
-					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (26,	'265001','Maestros',	'Ppal',	3, 'Reportes',	26500,	0,	0,	1,	0, NULL, 'icon-primitive-dot',	0, NEWID())
+				+ GestionPermisos.GestionPermisoBD(26, "265002", "Movimientos", "Reportes", "Ppal", 3, "", "26500", 0, 0, "icon-primitive-dot")
+				+ ProcesosGenerales.PermisosXPerfil(26, "265002") + ProcesosGenerales.PermisosXUsuario(26, "265002")
 
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-				END"
-				+ ProcesosGenerales.PermisoPerfilAdmin(26, "265001") + ProcesosGenerales.PermisosXPerfil(26, "265001") + ProcesosGenerales.PermisosXUsuario(26, "265001")
-				+ @"IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '2650011')
-				BEGIN
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+				+ GestionPermisos.GestionPermisoBD(26, "2650021", "Documentos", "Reportes", "Ppal", 3, "", "265002", 0, 0, "icon-file-presentation", "POSRDocumentos")
+				+ ProcesosGenerales.PermisosXPerfil(26, "2650021") + ProcesosGenerales.PermisosXUsuario(26, "2650021")
 
-					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (26,	'2650011','Maestros',	'Ppal',	3, 'Reportes',	265001,	0,	0,	1,	0, 'POSRMaestros', 'icon-primitive-dot',	0, NEWID())
+				+ GestionPermisos.GestionPermisoBD(26, "2650022", "Punto de Venta", "Reportes", "Ppal", 3, "", "265002", 0, 0, "icon-typewriter", "POSRPuntodeVenta")
+				+ ProcesosGenerales.PermisosXPerfil(26, "2650022") + ProcesosGenerales.PermisosXUsuario(26, "2650022")
 
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-				END"
-				+ ProcesosGenerales.PermisoPerfilAdmin(26, "2650011") + ProcesosGenerales.PermisosXPerfil(26, "2650011") + ProcesosGenerales.PermisosXUsuario(26, "2650011")
-				+ @"IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '265002')
-				BEGIN
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+				+ GestionPermisos.GestionPermisoBD(26, "2650023", "Inventarios", "Reportes", "Ppal", 3, "", "265002", 0, 0, "icon-clipboard5", "POSRInventarios")
+				+ ProcesosGenerales.PermisosXPerfil(26, "2650023") + ProcesosGenerales.PermisosXUsuario(26, "2650023")
 
-					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (26,	'265002','Movimientos',	'Ppal',	3, 'Reportes',	26500,	0,	0,	1,	0, NULL, 'icon-primitive-dot',	0, NEWID())
+				+ GestionPermisos.GestionPermisoBD(26, "2650024", "Cartera", "Reportes", "Ppal", 3, "", "265002", 0, 0, "font-size-icon fas fa-file-invoice-dollar", "POSRCartera")
+				+ ProcesosGenerales.PermisosXPerfil(26, "2650024") + ProcesosGenerales.PermisosXUsuario(26, "2650024")
 
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-				END"
-				+ ProcesosGenerales.PermisoPerfilAdmin(26, "265002") + ProcesosGenerales.PermisosXPerfil(26, "265002") + ProcesosGenerales.PermisosXUsuario(26, "265002")
-				+ @"IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '2650021')
-				BEGIN
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+				+ GestionPermisos.GestionPermisoBD(26, "265003", "Gestión", "Reportes", "Ppal", 3, "", "26500", 0, 0, "icon-primitive-dot")
+				+ ProcesosGenerales.PermisosXPerfil(26, "265003") + ProcesosGenerales.PermisosXUsuario(26, "265003")
 
-					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (26,	'2650021','Documentos',	'Ppal',	3, 'Reportes',	265002,	0,	0,	1,	0, 'POSRDocumentos', 'icon-file-presentation',	0, NEWID())
+				+ GestionPermisos.GestionPermisoBD(26, "2650031", "Costos", "Reportes", "Ppal", 3, "", "265003", 0, 0, "icon-coins", "POSRCostos")
+				+ ProcesosGenerales.PermisosXPerfil(26, "2650031") + ProcesosGenerales.PermisosXUsuario(26, "2650031")
 
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-				END"
-				+ ProcesosGenerales.PermisoPerfilAdmin(26, "2650021") + ProcesosGenerales.PermisosXPerfil(26, "2650021") + ProcesosGenerales.PermisosXUsuario(26, "2650021")
-				+ @"IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '2650022')
-				BEGIN
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
+				+ GestionPermisos.GestionPermisoBD(26, "265004", "Sistema", "Reportes", "Ppal", 3, "", "26500", 0, 0, "icon-primitive-dot")
+				+ ProcesosGenerales.PermisosXPerfil(26, "265004") + ProcesosGenerales.PermisosXUsuario(26, "265004")
 
-					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (26,	'2650022','Punto de Venta',	'Ppal',	3, 'Reportes',	265002,	0,	0,	1,	0, 'POSRPuntodeVenta', 'icon-typewriter',	0, NEWID())
+				+ GestionPermisos.GestionPermisoBD(26, "2650041", "Seguridad", "Reportes", "Ppal", 3, "", "265004", 0, 0, "icon-hammer-wrench", "POSRSeguridad")
+				+ ProcesosGenerales.PermisosXPerfil(26, "2650041") + ProcesosGenerales.PermisosXUsuario(26, "2650041")
 
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-				END"
-				+ ProcesosGenerales.PermisoPerfilAdmin(26, "2650022") + ProcesosGenerales.PermisosXPerfil(26, "2650022") + ProcesosGenerales.PermisosXUsuario(26, "2650022")
-				+ @"IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '2650023')
-				BEGIN
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
-
-					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (26,	'2650023','Inventarios',	'Ppal',	3, 'Reportes',	265002,	0,	0,	1,	0, 'POSRInventarios', 'icon-clipboard5',	0, NEWID())
-
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-				END"
-				+ ProcesosGenerales.PermisoPerfilAdmin(26, "2650023") + ProcesosGenerales.PermisosXPerfil(26, "2650023") + ProcesosGenerales.PermisosXUsuario(26, "2650023")
-				+ @"IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '2650024')
-				BEGIN
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
-
-					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (26,	'2650024','Cartera',	'Ppal',	3, 'Reportes',	265002,	0,	0,	1,	0, 'POSRCartera', 'font-size-icon fas fa-file-invoice-dollar',	0, NEWID())
-
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-				END"
-				+ ProcesosGenerales.PermisoPerfilAdmin(26, "2650024") + ProcesosGenerales.PermisosXPerfil(26, "2650024") + ProcesosGenerales.PermisosXUsuario(26, "2650024")
-				+ @"IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '265003')
-				BEGIN
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
-
-					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (26,	'265003','Gestión',	'Ppal',	3, 'Reportes',	26500,	0,	0,	1,	0, NULL, 'icon-primitive-dot',	0, NEWID())
-
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-				END"
-				+ ProcesosGenerales.PermisoPerfilAdmin(26, "265003") + ProcesosGenerales.PermisosXPerfil(26, "265003") + ProcesosGenerales.PermisosXUsuario(26, "265003")
-				+ @"IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '2650031')
-				BEGIN
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
-
-					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (26,	'2650031','Costos',	'Ppal',	3, 'Reportes',	265003,	0,	0,	1,	0, 'POSRCostos', 'icon-coins',	0, NEWID())
-
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-				END"
-				+ ProcesosGenerales.PermisoPerfilAdmin(26, "2650031") + ProcesosGenerales.PermisosXPerfil(26, "2650031") + ProcesosGenerales.PermisosXUsuario(26, "2650031")
-				+ @"IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '265004')
-				BEGIN
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
-
-					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (26,	'265004','Sistema',	'Ppal',	3, 'Reportes',	26500,	0,	0,	1,	0, NULL, 'icon-primitive-dot',	0, NEWID())
-
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-				END"
-				+ ProcesosGenerales.PermisoPerfilAdmin(26, "265004") + ProcesosGenerales.PermisosXPerfil(26, "265004") + ProcesosGenerales.PermisosXUsuario(26, "265004")
-				+ @"IF  not exists 
-				(SELECT * FROM TblOpciones where IdOpcion = '2650041')
-				BEGIN
-					/*Se Inahiblitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones DISABLE TRIGGER ALL;
-
-					INSERT INTO TblOpciones (Aplicacion,IdOpcion,Descripcion,Menu,Edicion,control,OpcionPadre,IdImagen,Auditoria,IntActual,IntHabAuditoria,StrUrl,StrClaseCss,IntTipo,IdSeguridad)
-					VALUES (26,	'2650041','Seguridad',	'Ppal',	3, 'Reportes',	265004,	0,	0,	1,	0, 'POSRSeguridad', 'icon-hammer-wrench',	0, NEWID())
-
-					/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL;
-				END"
-				+ ProcesosGenerales.PermisoPerfilAdmin(26, "265004") + ProcesosGenerales.PermisosXPerfil(26, "265004") + ProcesosGenerales.PermisosXUsuario(26, "265004");
+				+ Environment.NewLine
+				+ @"/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones ENABLE TRIGGER ALL";
 			}
 
 			return sql;
