@@ -254,6 +254,9 @@ namespace HGIDataMigraciones
 				+ GestionPermisos.GestionPermisoBD(26, "2650041", "Seguridad", "Reportes", "Ppal", 3, "", "265004", 0, 0, "icon-hammer-wrench", "POSRSeguridad")
 				+ ProcesosGenerales.PermisosXPerfil(26, "2650041") + ProcesosGenerales.PermisosXUsuario(26, "2650041")
 
+				+ GestionPermisos.GestionPermisoBD(26, "26401494", "Denominaciones", "ADenominaciones", "Ppal", 1, "Denominaciones de moneda", "264014", 1, 1, "icon-cash3", "Denominaciones")
+				+ ProcesosGenerales.PermisosXPerfil(26, "26401494") + ProcesosGenerales.PermisosXUsuario(26, "26401494")
+				
 				+ Environment.NewLine
 				+ @"/*Se habilitan todos los trigger de la tabla*/
 					ALTER TABLE TblOpciones ENABLE TRIGGER ALL";

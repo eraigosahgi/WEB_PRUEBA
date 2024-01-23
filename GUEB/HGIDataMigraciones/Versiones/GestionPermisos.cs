@@ -2519,7 +2519,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(26, "2640149", "Bancos", "ABancos", "Ppal", 1, "Maestro de Bancos", "264014", 1, 1, "icon-piggy-bank", "Bancos");
 				script += GestionPermisoBD(26, "26401491", "Tarifas de Impuesto", "AImpuesto1", "Ppal", -1, "Tarifas de Impuesto", "264014", 1, 1, "icon-percent", "TarifasImpuesto1");
 				script += GestionPermisoBD(26, "26401493", "Tarifas Cree de Impuesto1", "ATarifasCree", "Ppal", 1, "Tarifas del Cree", "264014", 1, 1, "icon-percent", "TarifasCree");
-				script += GestionPermisoBD(26, "26401494", "Denominaciones", "ADenominaciones", "Ppal", 1, "Denominaciones de moneda", "264014", 1, 1);
+				script += GestionPermisoBD(26, "26401494", "Denominaciones", "ADenominaciones", "Ppal", 1, "Denominaciones de moneda", "264014", 1, 1, "icon-cash3", "Denominaciones");
 
 				//Configuración
 				script += GestionPermisoBD(26, "264015", "Configuración", "AGrupo5", "Ppal", 1, "", "26401", 0, 1, "icon-primitive-dot");
