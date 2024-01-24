@@ -1,6 +1,35 @@
-﻿<div class="row">
+﻿<style>
+    .dx-overlay-wrapper.dx-datagrid-edit-popup .dx-datagrid-edit-popup-form .dx-box-flex div.dx-item:nth-child(2) .dx-form-group-with-caption span.dx-form-group-caption {
+        color: orange;
+        font-weight: bold;
+    }
+    .dx-overlay-wrapper.dx-datagrid-edit-popup .dx-datagrid-edit-popup-form .dx-box-flex div.dx-item:nth-child(2) .dx-form-group-with-caption .dx-form-group-content {
+        border-top: 1px solid orange;
+    }
+    .dx-overlay-wrapper.dx-datagrid-edit-popup .dx-datagrid-edit-popup-form .dx-box-flex div.dx-item:nth-child(2) {
+        background-color: #ffa5001f;
+        padding: 5px;
+        border-radius: 5px;
+    }
+    .dx-overlay-wrapper.dx-datagrid-edit-popup .dx-datagrid-edit-popup-form .dx-box-flex div.dx-item:nth-child(3) .dx-form-group-with-caption span.dx-form-group-caption{
+        color: blue;
+        font-weight: bold;
+    }
+    .dx-overlay-wrapper.dx-datagrid-edit-popup .dx-datagrid-edit-popup-form .dx-box-flex div.dx-item:nth-child(3) .dx-form-group-with-caption .dx-form-group-content{
+        border-top: 1px solid blue;
+    }
+    .dx-overlay-wrapper.dx-datagrid-edit-popup .dx-datagrid-edit-popup-form .dx-box-flex div.dx-item:nth-child(3){
+        background-color: #0000ff24;
+        padding: 5px;
+        border-radius: 5px;
+        margin-top: 14px;
+    }
+    .dx-overlay-wrapper.dx-datagrid-edit-popup .dx-datagrid-edit-popup-form .dx-box-flex div.dx-item.dx-box-item .dx-form-group-content .dx-item-content .dx-box-item{
+        background-color: transparent;
+    }
+</style>
+<div class="row">
 	<div class="col-md-12">
-
 		<div class="card" ng-app="app" ng-controller="DocumentacionController">
 			<div class="card-body">
 				<div id="gridDocumentacion"></div>

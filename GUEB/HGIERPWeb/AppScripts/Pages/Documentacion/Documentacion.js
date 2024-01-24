@@ -58,7 +58,7 @@ app.controller('DocumentacionController', function DocumentacionController($scop
 				allowUpdating: true,
 				allowDeleting: true,
 				popup: {
-					title: 'Documentar',
+					title: 'ENLACE DE AYUDA',
 					showTitle: true,
 					width: 850,
 					height: 'auto',
@@ -77,22 +77,24 @@ app.controller('DocumentacionController', function DocumentacionController($scop
 					validationCancelChanges: "Cancelar cambios"
 				},
 				form: {
-					labelLocation: 'top',
+				    labelLocation: 'left',
+				    labelMode: 'floating',
 					items: [
                         {
 						    itemType: 'group',
 						    colCount: 2,
 						    colSpan: 2,
+						    caption: 'Opción del menú',
 						    items: [
-							    'IdOpcion',
-							    'Descripcion',
-							    {
-							        dataField: 'StrAyuda',
-								    caption: 'Link de ayuda Happgi',
-							    },
                                 {
-                                    dataField: 'IntEstadoAyuda',
-                                    caption: 'EstadoH',
+                                    dataField: 'IdOpcion',
+                                    caption: 'ID',
+                                    isRequired: true
+                                },
+                                {
+                                    dataField: 'Descripcion',
+                                    caption: 'Descripción',
+                                    isRequired: true
                                 },
 							    //{
 							    //	dataField: 'StrAyuda',
@@ -152,20 +154,37 @@ app.controller('DocumentacionController', function DocumentacionController($scop
 						    ],
                         },
                         {
+                            itemType: 'group',
+                            colCount: 2,
+                            colSpan: 2,
+                            caption: 'Happgi',
+                            items: [
+                                {
+                                    dataField: 'StrAyuda',
+                                    caption: 'Link de ayuda Happgi',
+                                },
+                                {
+                                    dataField: 'IntEstadoAyuda',
+                                    caption: 'Estado',
+                                },
+                            ]
+                        },
+                        {
 						    itemType: 'group',
 						    colCount: 2,
 						    colSpan: 2,
+						    caption: 'ERP Web',
 						    items: [
                                 {
                                     dataField: 'StrAyudaHGI',
-                                    caption: 'Link de ayuda ERP Web',
+                                    caption: 'Link de ayuda',
                                 },
                                 {
                                     dataField: 'IntEstadoAyudaHGI',
-                                    caption: 'EstadoERP',
+                                    caption: 'Estado',
                                 },
 						    ]
-                        }
+                        },
 					],
 				},
 			},
@@ -183,14 +202,14 @@ app.controller('DocumentacionController', function DocumentacionController($scop
 				},
 				{
 				    dataField: 'StrAyuda',
-					caption: 'Link de ayuda Happgi',
+				    caption: 'Link de ayuda Happgi',
 					dataType: 'string',
 					//editorType: 'dxHtmlEditor',
 					visible: true,
 				},
 				{
 				    dataField: 'IntEstadoAyuda',
-				    caption: 'Estado link Happgi',
+				    caption: 'Estado',
 				    value: 0,
 				    width: 150,
 					lookup: {
@@ -208,7 +227,7 @@ app.controller('DocumentacionController', function DocumentacionController($scop
 				},
                 {
                     dataField: 'IntEstadoAyudaHGI',
-                    caption: 'Estado link ERP Web',
+                    caption: 'Estado',
                     value: 0,
                     width: 150,
                     lookup: {
