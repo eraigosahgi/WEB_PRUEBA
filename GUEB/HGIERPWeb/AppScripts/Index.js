@@ -88,7 +88,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
         document.getElementById('cuerpo').style.width = '100%';
         document.getElementById('cuerpo').style.marginLeft = '0px';
         document.getElementById('cuerpo').style.marginRight = '0px';
-        document.getElementById('cuerpo').style.maxHeight = '500px';
+        //document.getElementById('cuerpo').style.maxHeight = '500px';
 
         document.getElementById('divpanelmaster').style.background = '#001689';
 

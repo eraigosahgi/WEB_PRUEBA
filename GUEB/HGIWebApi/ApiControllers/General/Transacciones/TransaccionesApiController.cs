@@ -1333,6 +1333,7 @@ namespace HGIWebApi.ApiControllers
                     valor_uvt = (datos_anyo != null) ? datos_anyo.IntUvt : 0,
                     mensaje_control_rangos = mensaje_rangos,
                     temporal_usuario = temporal,
+                    empresa_maneja_temporales = (datos_empresa.IntTempxUsuario) ? true : false,
                     crea_encabezado_doc = transaccion.IntCreaEncabezadoDoc
                 };
 
