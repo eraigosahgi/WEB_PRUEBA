@@ -306,6 +306,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     // Obtener usuario actual
     Datos_PuntoDeVenta_StrIdUsuario = usuario_actual[0].StrIdUsuario;
+    console.log(Datos_PuntoDeVenta_StrIdUsuario)
 
     // Obtener tab index
     let PuntoDeVenta_TabIndex = codPermiso_PuntoDeVenta + '0';
@@ -561,49 +562,49 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     }).dxLookup('instance');
 
     // Usuario
-    CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", "modalPuntoDeVenta_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", PuntoDeVenta_TabIndex);
-    const PuntoDeVenta_ModalSeleccionarCaja_Usuario = $("#modalPuntoDeVenta_Usuario").dxLookup({
-        //disabled: true,
-        //readOnly: true,
-        tabIndex: PuntoDeVenta_TabIndex + 1,
-        value: Datos_PuntoDeVenta_StrIdUsuario,
-        dropDownOptions: {
-            hideOnOutsideClick: true,
-            showTitle: true,
-        },
-        onValueChanged: function (e) {
-            // Obtener valor del campo
-            Datos_PuntoDeVenta_StrIdUsuario = e.value;
+    //CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", "modalPuntoDeVenta_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", PuntoDeVenta_TabIndex);
+    //const PuntoDeVenta_ModalSeleccionarCaja_Usuario = $("#modalPuntoDeVenta_Usuario").dxLookup({
+    //    //disabled: true,
+    //    //readOnly: true,
+    //    tabIndex: PuntoDeVenta_TabIndex + 1,
+    //    value: Datos_PuntoDeVenta_StrIdUsuario,
+    //    dropDownOptions: {
+    //        hideOnOutsideClick: true,
+    //        showTitle: true,
+    //    },
+    //    onValueChanged: function (e) {
+    //        // Obtener valor del campo
+    //        Datos_PuntoDeVenta_StrIdUsuario = e.value;
 
-            // Obtener index del campo
-            var index = $("#modalPuntoDeVenta_Usuario").dxLookup("instance").option().tabIndex;
+    //        // Obtener index del campo
+    //        var index = $("#modalPuntoDeVenta_Usuario").dxLookup("instance").option().tabIndex;
 
-            // Validar campo vacío
-            if (Datos_PuntoDeVenta_StrIdUsuario == '' || Datos_PuntoDeVenta_StrIdUsuario == null) {
-                // Enfocar Usuario                
-                setTimeout(function () {
-                    PuntoDeVenta_ModalSeleccionarCaja_Usuario.focus();
-                }, 1000);
-            } else {
-                // Enfocar siguiente campo			
-                envia_foco_al_siguiente_campo(index);
-            }
-        },
-    }).dxValidator({
-        validationGroup: validar_modalPuntoDeVenta,
-        validationRules: [
-            {
-                type: 'required',
-                message: 'Usuario requerido(a)'
-            },
-        ]
-    }).dxLookup('instance');
+    //        // Validar campo vacío
+    //        if (Datos_PuntoDeVenta_StrIdUsuario == '' || Datos_PuntoDeVenta_StrIdUsuario == null) {
+    //            // Enfocar Usuario                
+    //            setTimeout(function () {
+    //                PuntoDeVenta_ModalSeleccionarCaja_Usuario.focus();
+    //            }, 1000);
+    //        } else {
+    //            // Enfocar siguiente campo			
+    //            envia_foco_al_siguiente_campo(index);
+    //        }
+    //    },
+    //}).dxValidator({
+    //    validationGroup: validar_modalPuntoDeVenta,
+    //    validationRules: [
+    //        {
+    //            type: 'required',
+    //            message: 'Usuario requerido(a)'
+    //        },
+    //    ]
+    //}).dxLookup('instance');
 
     // Botón Ingresar
     $("#PuntoDeVenta_ModalSeleccionarCaja_BtnIngresar").dxButton({
         text: "Ingresar",
         type: "success",
-        tabIndex: PuntoDeVenta_TabIndex + 2,
+        tabIndex: PuntoDeVenta_TabIndex + 1,
         validationGroup: validar_modalPuntoDeVenta,
         onClick: function (e) {
             // Validar si todos los campos del formulario están llenos
@@ -635,7 +636,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     SrvTransacciones.TransaccionesPos().then(function (data) {
         ListaTransacciones = data;
         PuntoDeVenta_Transaccion = $("#PuntoDeVenta_Transaccion").dxLookup({
-            tabIndex: PuntoDeVenta_TabIndex + 3,
+            tabIndex: PuntoDeVenta_TabIndex + 2,
             showClearButton: true,
             searchExpr: ["Codigo", "Descripcion"],
             placeholder: "",
@@ -3617,7 +3618,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             // Limpiar formulario
             PuntoDeVenta_LimpiarDocumento();
-            console.log("aca")
             // 
             DocumentosIrAGestion();
 
@@ -4409,7 +4409,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         visible: false,
         onClick: function (e) {
             if (puntoDeVenta_valorTope != 0) {
-                console.log(saldo_caja)
                 if (saldo_caja > puntoDeVenta_valorTope) {
                     LoadSwalConfirm2('warning', 'Notificación', 'Esta sobrepasando el tope de la caja', 'btn btn-warning', 'Aceptar', CickBtnPago);
                 } else {
@@ -6098,7 +6097,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (documento_maneja_consecutivo == false) {
             //txt_hgi_PuntoDeVenta_Documento = $("#txtPuntoDeVenta_Documento").val();
         }
-        console.log(txt_hgi_PuntoDeVenta_Parametro1)
 
         var ObjDocumento = ({
             IdSeguridad: txt_hgi_Documento_idSeguridad,
@@ -8336,7 +8334,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         if (rows.length == 1 && (rows[0].values[1] == null || rows[0].values[1] == undefined) && (rows[0].values[3] == null || rows[0].values[3] == undefined) && (rows[0].values[5] == null || rows[0].values[5] == undefined)) {
             //Recibido
-            console.log("debe eliminar")
             $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
             {
                 readOnly: true,
@@ -8370,7 +8367,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         if (rows.length == 1 && (rows[0].values[5] == null || rows[0].values[5] == undefined)) {
             //Recibido
-            console.log("debe eliminar")
             $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
             {
                 readOnly: true,
@@ -8405,7 +8401,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         rows.forEach(function (row) {
             if (row.values[5] != null) {
                 recibido += (row.data.IntValor);
-                //console.log(recibido)
 
                 //Recibido
                 $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
@@ -9955,7 +9950,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             e.preventDefault();
 
             if (puntoDeVenta_valorTope != 0) {
-                console.log(saldo_caja)
                 if (saldo_caja > puntoDeVenta_valorTope) {
                     LoadSwalConfirm2('warning', 'Notificación', 'Esta sobrepasando el tope de la caja', 'btn btn-warning', 'Aceptar', F3abrirmodalPagoPuntoVenta);
                 } else {
