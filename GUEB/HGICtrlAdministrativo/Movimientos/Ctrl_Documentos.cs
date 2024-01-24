@@ -158,6 +158,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
 
+                #region Proceso para eliminar el documento Temporal
                 foreach (TblDocumentosPago item in lista_pagos)
                 {
                     _pago.Delete(item);
@@ -167,6 +168,16 @@ namespace HGICtrlAdministrativo.Movimientos
                 {
                     _detalle.Delete(item);
                 }
+
+                Ctrl_Documentos _documento = new Ctrl_Documentos(autenticacion);
+
+                TblDocumentos documento_temporal = new TblDocumentos();
+
+                documento_temporal = _documento.ConsultarPorCodigo(transaccion, doc);
+
+                documento_temporal.StrTercero = documento_temporal.TblTransacciones.StrTerceroDef.ToString();
+                _documento.TotalesDocumento(ref documento_temporal);
+                #endregion
 
                 //Se debe actualizar el documento con los parametros generales y valores por defecto
 
