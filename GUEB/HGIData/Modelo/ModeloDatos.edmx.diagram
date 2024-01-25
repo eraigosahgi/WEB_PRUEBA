@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="37d075148b6942638c9672c4c7716ea1" Name="Diagram1" ZoomLevel="36">
+      <Diagram DiagramId="37d075148b6942638c9672c4c7716ea1" Name="Diagram1" ZoomLevel="54">
         <EntityTypeShape EntityType="Modelo.C__MigrationHistory" Width="1.5" PointX="11.75" PointY="52.5" />
         <EntityTypeShape EntityType="Modelo.DblParametrosContabilidad" Width="1.5" PointX="16.75" PointY="62.5" />
         <EntityTypeShape EntityType="Modelo.DblTiposLiquidacionNom" Width="1.5" PointX="11.75" PointY="60.5" />
@@ -30,7 +30,6 @@
         <EntityTypeShape EntityType="Modelo.TblBancos" Width="1.5" PointX="7.5" PointY="106.625" />
         <EntityTypeShape EntityType="Modelo.TblBarrios" Width="1.5" PointX="3" PointY="157.625" />
         <EntityTypeShape EntityType="Modelo.TblBodegas" Width="1.5" PointX="10.5" PointY="192.25" />
-        <EntityTypeShape EntityType="Modelo.TblCajas" Width="1.5" PointX="9.75" PointY="46.875" />
         <EntityTypeShape EntityType="Modelo.TblCalendarioAdm" Width="1.5" PointX="10.5" PointY="197.125" />
         <EntityTypeShape EntityType="Modelo.TblCalendarioEstado" Width="1.5" PointX="13.75" PointY="70.5" />
         <EntityTypeShape EntityType="Modelo.TblCalendarioNom" Width="1.5" PointX="30" PointY="136.875" />
@@ -394,7 +393,6 @@
         <EntityTypeShape EntityType="Modelo.TblTiposInterfazNom" Width="1.5" PointX="49.75" PointY="83.5" />
         <EntityTypeShape EntityType="Modelo.TblTiposRecibo" Width="1.5" PointX="49.75" PointY="86.5" />
         <EntityTypeShape EntityType="Modelo.TblTiposTercero" Width="1.5" PointX="3" PointY="160.125" />
-        <EntityTypeShape EntityType="Modelo.TblTransacciones" Width="1.5" PointX="7.5" PointY="34.5" />
         <EntityTypeShape EntityType="Modelo.TblTransaccionesCaja" Width="1.5" PointX="9.75" PointY="74.75" />
         <EntityTypeShape EntityType="Modelo.TblTransaccionesPuntosColombia" Width="1.5" PointX="47.75" PointY="95.5" />
         <EntityTypeShape EntityType="Modelo.TblTransaccionesRestriccion" Width="1.5" PointX="9.75" PointY="80.375" />
@@ -474,7 +472,6 @@
         <AssociationConnector Association="Modelo.FK_TblDocumentos_TblBodegas" />
         <AssociationConnector Association="Modelo.FK_TblFisico_TblBodegas" />
         <AssociationConnector Association="Modelo.FK_TblMaximoMinimo_TblBodegas" />
-        <AssociationConnector Association="Modelo.FK_TblMovimientosCaja_TblCajas" />
         <AssociationConnector Association="Modelo.FK_TblConDocumentos_TblCalendarioAdm" />
         <AssociationConnector Association="Modelo.FK_TblDocPagos_TblCalendarioAdm" />
         <AssociationConnector Association="Modelo.FK_TblDocumentos_TblCalendarioAdm" />
@@ -581,7 +578,6 @@
         <AssociationConnector Association="Modelo.FK_TblDetDocumentoValidacion_TblDocumentos" />
         <AssociationConnector Association="Modelo.FK_TblDocPagos_TblDocParametro1" />
         <AssociationConnector Association="Modelo.FK_TblDocPagos_TblTerceros" />
-        <AssociationConnector Association="Modelo.FK_TblDocPagos_TblTransacciones" />
         <AssociationConnector Association="Modelo.FK_TblDocPagos_TblVendedores" />
         <AssociationConnector Association="Modelo.FK_TblForPagos_TblDocPagos" />
         <AssociationConnector Association="Modelo.FK_TblDocParametro1_TblTerceros" />
@@ -596,7 +592,6 @@
         <AssociationConnector Association="Modelo.FK_TblDocumentos_TblSucursales" />
         <AssociationConnector Association="Modelo.FK_TblDocumentos_TblTerceros" />
         <AssociationConnector Association="Modelo.FK_TblDocumentos_TblTiposEvento" />
-        <AssociationConnector Association="Modelo.FK_TblDocumentos_TblTransacciones" />
         <AssociationConnector Association="Modelo.FK_TblDocumentos_TblTransportadores" />
         <AssociationConnector Association="Modelo.FK_TblDocumentos_TblVendedores" />
         <AssociationConnector Association="Modelo.FK_TblDocumentosAdquiriente_TblDocumentos" />
@@ -669,7 +664,6 @@
         <AssociationConnector Association="Modelo.FK_TblFisicoTmp_TblLotes" />
         <AssociationConnector Association="Modelo.FK_TblFletes_TblTransportadores" />
         <AssociationConnector Association="Modelo.FK_TblForPagos_TblFormasdePago" />
-        <AssociationConnector Association="Modelo.FK_TblFormatosTransaccion_TblTransacciones" />
         <AssociationConnector Association="Modelo.FK_TblOportunidadesEntradas_TblFuentes" />
         <AssociationConnector Association="Modelo.FK_TblProductos_TblGrupos" />
         <AssociationConnector Association="Modelo.FK_TblHistoricoClics_TblUsuarios" />
@@ -703,7 +697,6 @@
         <AssociationConnector Association="Modelo.FK_TblOportunidadesEntradas_TblTerceros" />
         <AssociationConnector Association="Modelo.FK_TblOportunidadesEntradas_TblVendedores" />
         <AssociationConnector Association="Modelo.FK_TblParametrosComisiones_TblVendedores" />
-        <AssociationConnector Association="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones" />
         <AssociationConnector Association="Modelo.FK_TblParametrosCorreo_TblTiposCorreo" />
         <AssociationConnector Association="Modelo.FK_TblParDiferidos_TblTerceros" />
         <AssociationConnector Association="Modelo.FK_TblPresupuesto_TblPlanContableNiif" />
@@ -727,15 +720,12 @@
         <AssociationConnector Association="Modelo.FK_TblSaldoPedidos_TblProductos" />
         <AssociationConnector Association="Modelo.FK_TblProductosTercero_TblTerceros" />
         <AssociationConnector Association="Modelo.FK_TblTurnoLaboradoPeriodo_TblPuesto" />
-        <AssociationConnector Association="Modelo.FK_TblRecaudos_TblTransacciones" />
         <AssociationConnector Association="Modelo.FK_TblReferencias_TblReferenciaLinea" />
         <AssociationConnector Association="Modelo.FK_TblReferencias_TblReferenciaMarca" />
         <AssociationConnector Association="Modelo.FK_TblReferenciasTercero_TblReferencias" />
         <AssociationConnector Association="Modelo.FK_TblReferenciasTercero_TblTerceros" />
         <AssociationConnector Association="Modelo.FK_TblResponsabilidadesTerceros_TblResponsabilidadesDIAN" />
         <AssociationConnector Association="Modelo.FK_TblResponsabilidadesTerceros_TblTerceros" />
-        <AssociationConnector Association="Modelo.FK_TblRetRegimen_TblTransacciones" />
-        <AssociationConnector Association="Modelo.FK_TblSaldoPedidos_TblTransacciones" />
         <AssociationConnector Association="Modelo.FK_TblTerceros_TblSectores" />
         <AssociationConnector Association="Modelo.FK_TblVariablesDetalle_TblSubCCosto" />
         <AssociationConnector Association="Modelo.FK_TblVariablesDetalle_TblSucursales" />
@@ -748,9 +738,6 @@
         <AssociationConnector Association="Modelo.FK_TblTerceros_TblTiposTercero" />
         <AssociationConnector Association="Modelo.FK_TblVinculados_TblTerceros" />
         <AssociationConnector Association="Modelo.FK_TblTiposCalificacionAnalisis_TblTiposAnalisis" />
-        <AssociationConnector Association="Modelo.FK_TblTransaccionesCaja_TblTransacciones" />
-        <AssociationConnector Association="Modelo.FK_TblTransaccionesRestriccion_TblTransacciones" />
-        <AssociationConnector Association="Modelo.FK_TblTransaccionUsuario_TblTransacciones" />
         <AssociationConnector Association="Modelo.FK_TblUsuariosCaja_TblUsuarios" />
         <AssociationConnector Association="Modelo.FK_TblUsuariosContraseñas_TblUsuarios" />
         <AssociationConnector Association="Modelo.FK_TblUsuariosMesas_TblUsuarios" />
@@ -760,6 +747,19 @@
         <AssociationConnector Association="Modelo.FK_TblVendedoresCaja_TblVendedores" />
         <AssociationConnector Association="Modelo.FK_TblVinculados_TblVendedores" />
         <EntityTypeShape EntityType="Modelo.QrySaldoPedidos" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Modelo.TblCajas" Width="1.5" PointX="12" PointY="45.625" />
+        <EntityTypeShape EntityType="Modelo.TblTransacciones" Width="1.5" PointX="0.75" PointY="68.375" />
+        <AssociationConnector Association="Modelo.FK_TblMovimientosCaja_TblCajas" />
+        <AssociationConnector Association="Modelo.FK_TblDocPagos_TblTransacciones" />
+        <AssociationConnector Association="Modelo.FK_TblDocumentos_TblTransacciones" />
+        <AssociationConnector Association="Modelo.FK_TblFormatosTransaccion_TblTransacciones" />
+        <AssociationConnector Association="Modelo.FK_TblParametrosContabilidadAdm_TblTransacciones" />
+        <AssociationConnector Association="Modelo.FK_TblRecaudos_TblTransacciones" />
+        <AssociationConnector Association="Modelo.FK_TblRetRegimen_TblTransacciones" />
+        <AssociationConnector Association="Modelo.FK_TblSaldoPedidos_TblTransacciones" />
+        <AssociationConnector Association="Modelo.FK_TblTransaccionesCaja_TblTransacciones" />
+        <AssociationConnector Association="Modelo.FK_TblTransaccionesRestriccion_TblTransacciones" />
+        <AssociationConnector Association="Modelo.FK_TblTransaccionUsuario_TblTransacciones" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

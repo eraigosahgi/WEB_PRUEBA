@@ -55,9 +55,9 @@ namespace HGIData.Modelo
         public virtual ICollection<TblDetallePagos> TblDetallePagos { get; set; }
         public virtual TblDocParametro1 TblDocParametro1 { get; set; }
         public virtual TblTerceros TblTerceros { get; set; }
-        public virtual TblTransacciones TblTransacciones { get; set; }
         public virtual TblVendedores TblVendedores { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblForPagos> TblForPagos { get; set; }
+        public virtual TblTransacciones TblTransacciones { get; set; }
     }
 }

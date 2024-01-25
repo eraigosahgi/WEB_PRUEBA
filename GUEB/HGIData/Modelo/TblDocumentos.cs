@@ -166,7 +166,6 @@ namespace HGIData.Modelo
         public virtual TblSucursales TblSucursales { get; set; }
         public virtual TblTerceros TblTerceros { get; set; }
         public virtual TblTiposEvento TblTiposEvento { get; set; }
-        public virtual TblTransacciones TblTransacciones { get; set; }
         public virtual TblTransportadores TblTransportadores { get; set; }
         public virtual TblVendedores TblVendedores { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -178,5 +177,6 @@ namespace HGIData.Modelo
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblExtensionesDian> TblExtensionesDian { get; set; }
         public virtual TblFacturaE TblFacturaE { get; set; }
+        public virtual TblTransacciones TblTransacciones { get; set; }
     }
 }

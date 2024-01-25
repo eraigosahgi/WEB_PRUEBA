@@ -42,6 +42,9 @@ namespace HGIData.Modelo
         public short IntPermiteCierreSaldo { get; set; }
         public System.Guid IdSeguridad { get; set; }
         public decimal IntTopeRetiro { get; set; }
+        public string StrPlacaCaja { get; set; }
+        public string StrUbicacionCaja { get; set; }
+        public string StrTipoCaja { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblMovimientosCaja> TblMovimientosCaja { get; set; }

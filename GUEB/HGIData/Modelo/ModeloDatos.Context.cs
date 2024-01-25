@@ -52,7 +52,6 @@ namespace HGIData.Modelo
         public virtual DbSet<TblBancos> TblBancos { get; set; }
         public virtual DbSet<TblBarrios> TblBarrios { get; set; }
         public virtual DbSet<TblBodegas> TblBodegas { get; set; }
-        public virtual DbSet<TblCajas> TblCajas { get; set; }
         public virtual DbSet<TblCalendarioAdm> TblCalendarioAdm { get; set; }
         public virtual DbSet<TblCalendarioEstado> TblCalendarioEstado { get; set; }
         public virtual DbSet<TblCalendarioNom> TblCalendarioNom { get; set; }
@@ -416,7 +415,6 @@ namespace HGIData.Modelo
         public virtual DbSet<TblTiposInterfazNom> TblTiposInterfazNom { get; set; }
         public virtual DbSet<TblTiposRecibo> TblTiposRecibo { get; set; }
         public virtual DbSet<TblTiposTercero> TblTiposTercero { get; set; }
-        public virtual DbSet<TblTransacciones> TblTransacciones { get; set; }
         public virtual DbSet<TblTransaccionesCaja> TblTransaccionesCaja { get; set; }
         public virtual DbSet<TblTransaccionesPuntosColombia> TblTransaccionesPuntosColombia { get; set; }
         public virtual DbSet<TblTransaccionesRestriccion> TblTransaccionesRestriccion { get; set; }
@@ -472,6 +470,8 @@ namespace HGIData.Modelo
         public virtual DbSet<TmpSp_Cartera> TmpSp_Cartera { get; set; }
         public virtual DbSet<TmpTemporal> TmpTemporal { get; set; }
         public virtual DbSet<QrySaldoPedidos> QrySaldoPedidos { get; set; }
+        public virtual DbSet<TblCajas> TblCajas { get; set; }
+        public virtual DbSet<TblTransacciones> TblTransacciones { get; set; }
     
         public virtual int Sp_AcumularVariables()
         {
