@@ -286,7 +286,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(1, "104152", "Pagos Banco", "IPagosBanco", "Ppal", 1, "Pagos Banco", "10415", 1, 0);
 				script += GestionPermisoBD(1, "10416", "Produccion", "IProduccion", "Ppal", 3, "Informes de Producción", "1041", 1, 0);
 				script += GestionPermisoBD(1, "104161", "Explosion de Materiales", "IExplosionMateriales", "Ppal", 1, "Explosión de Materiales", "10416", 1, 0);
-				script += GestionPermisoBD(1, "104162", "Produccion vs Ensamble", "IProduccionvsEnsamble", "Ppal", 3, "Produccion vs Ensamble", "10416", 1, 0);
+				script += GestionPermisoBD(1, "104162", "Produccion vs Ensamble", "IProduccionvsEnsamble", "Ppal", 1, "Produccion vs Ensamble", "10416", 1, 0);
 				script += GestionPermisoBD(1, "10417", "Reporte Documentos", "IReporteDocumento", "Ppal", 3, "Reporte Documentos", "1041", 1, 0);
 
 				//Informes de Gestion

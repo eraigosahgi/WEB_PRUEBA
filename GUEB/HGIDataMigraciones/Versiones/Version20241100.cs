@@ -163,7 +163,7 @@ namespace HGIDataMigraciones
 						/*Se Inahiblitan todos los trigger de la tabla*/
 						ALTER TABLE TblOpciones DISABLE TRIGGER ALL"
 				+ Environment.NewLine
-				+ GestionPermisos.GestionPermisoBD(1, "10640B", "Impresion Lote", "UImpresionLote", "Ppal", 3, "Impresión Lote", "1063", 1, 0)
+				+ GestionPermisos.GestionPermisoBD(1, "10640B", "Impresion Lote", "UImpresionLote", "Ppal", 3, "Impresión Lote", "1063", 1, 0)
 				+ ProcesosGenerales.PermisosXPerfil(1, "10640B") + ProcesosGenerales.PermisosXUsuario(1, "10640B")
 
 				+ @"/********** CASO 747788 Nuevos Permisos **********/"
@@ -173,23 +173,23 @@ namespace HGIDataMigraciones
 				+ GestionPermisos.GestionPermisoBD(1, "102211", "Toma Física", "MTomaFisica", "Ppal", 1, "Toma Física de Inventario", "10221", 1, 1)
 				+ ProcesosGenerales.PermisosXPerfil(1, "102211") + ProcesosGenerales.PermisosXUsuario(1, "102211")
 
-				+ GestionPermisos.GestionPermisoBD(1, "102212", "Toma Física por fecha", "MTomaFisicaFecha", "Ppal", 3, "Toma Física de Inventario por fecha", "10221", 1, 1)
+				+ GestionPermisos.GestionPermisoBD(1, "102212", "Toma Física por Fecha", "MTomaFisicaFecha", "Ppal", 3, "Toma Física de Inventario por fecha", "10221", 1, 1)
 				+ ProcesosGenerales.PermisosXPerfil(1, "102212") + ProcesosGenerales.PermisosXUsuario(1, "102212")
 
 
 				+ @"/********** CASO 733828 Nuevo Permiso **********/"
-				+ GestionPermisos.GestionPermisoBD(4, "402112", "Saldos Inventario", "SaldosInventario", "SaldosInventario", -1, "Saldos Inventarios", "40211", 1, 0)
+				+ GestionPermisos.GestionPermisoBD(4, "402112", "Saldos Inventario", "SaldosInventario", "SaldosInventario", -1, "Saldos Inventarios", "40211", 1, 0)
 				+ ProcesosGenerales.PermisosXPerfil(4, "402112", true) + ProcesosGenerales.PermisosXUsuario(4, "402112")
 
-				+ GestionPermisos.GestionPermisoBD(1, "102118", "Saldos Inventario", "SaldosInventario", "SaldosInventario", -1, "Saldos Inventarios", "10211", 1, 0)
+				+ GestionPermisos.GestionPermisoBD(1, "102118", "Saldos Inventario", "SaldosInventario", "SaldosInventario", -1, "Saldos Inventarios", "10211", 1, 0)
 				+ ProcesosGenerales.PermisosXPerfil(1, "102118", true) + ProcesosGenerales.PermisosXUsuario(1, "102118")
 
-				+ GestionPermisos.GestionPermisoBD(4, "402132", "Saldos Inventario", "SaldosInventario", "SaldosInventario", -1, "Saldos Inventarios", "40213", 1, 0)
+				+ GestionPermisos.GestionPermisoBD(4, "402132", "Saldos Inventario", "SaldosInventario", "SaldosInventario", -1, "Saldos Inventarios", "40213", 1, 0)
 				+ ProcesosGenerales.PermisosXPerfil(4, "402132", true) + ProcesosGenerales.PermisosXUsuario(4, "402132")
 
 
 				+ @"/********** CASO 734428 Nuevo Permiso **********/"
-				+ GestionPermisos.GestionPermisoBD(4, "402133", "Estado de Caja", "CmdEstadoCaja1", "EstadoDeCaja", -1, "Estado de Caja", "40213", 1, 0)
+				+ GestionPermisos.GestionPermisoBD(4, "402133", "Estado de Caja", "CmdEstadoCaja1", "EstadoDeCaja", -1, "Estado de Caja", "40213", 1, 0)
 				+ ProcesosGenerales.PermisosXPerfil(4, "402133", true) + ProcesosGenerales.PermisosXUsuario(4, "402133")
 
 				+ GestionPermisos.GestionPermisoBD(4, "402134", "Recuados", "CmdRecaudos", "Recaudos", -1, "Recaudos", "40213", 1, 0)
@@ -198,12 +198,12 @@ namespace HGIDataMigraciones
 				+ GestionPermisos.GestionPermisoBD(4, "402135", "Retiro", "CmdRetiro", "Retiro", -1, "Retiro", "40213", 1, 0)
 				+ ProcesosGenerales.PermisosXPerfil(4, "402135", true) + ProcesosGenerales.PermisosXUsuario(4, "402135")
 
-				+ GestionPermisos.GestionPermisoBD(4, "402136", "Cerrar Caja", "CmdCerrarCaja", "CerrarCaja", -1, "Cerrar Caja", "40213", 1, 0)
+				+ GestionPermisos.GestionPermisoBD(4, "402136", "Cerrar Caja", "CmdCerrarCaja", "CerrarCaja", -1, "Cerrar Caja", "40213", 1, 0)
 				+ ProcesosGenerales.PermisosXPerfil(4, "402136", true) + ProcesosGenerales.PermisosXUsuario(4, "402136")
 
 
 				+ @"/********** CASO 731333 Nuevo Permiso **********/"
-				+ GestionPermisos.GestionPermisoBD(1, "104162", "Produccion vs Ensamble", "IProduccionvsEnsamble", "Ppal", 3, "Produccion vs Ensamble", "10416", 1, 0)
+				+ GestionPermisos.GestionPermisoBD(1, "104162", "Produccion vs Ensamble", "IProduccionvsEnsamble", "Ppal", 1, "Produccion vs Ensamble", "10416", 1, 0)
 				+ ProcesosGenerales.PermisosXPerfil(1, "104162") + ProcesosGenerales.PermisosXUsuario(1, "104162")
 
 				+ Environment.NewLine
