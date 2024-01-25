@@ -18,8 +18,8 @@ namespace HGIDataMigraciones
 		/// <summary>
 		/// ASIGNA UN PERMISO AL PERFIL 01 (ADMINISTRADOR)
 		/// </summary>
-		/// <param name="codigo_aplicacion"></param>
-		/// <param name="codigo_permiso"></param>
+		/// <param name="codigo_aplicacion">Código de la aplicación a la que corresponde la opción de permiso (autenticada)</param>
+		/// <param name="codigo_permiso">Código de la opción de permiso a asignar</param>
 		/// <returns></returns>
 		public static string PermisoPerfilAdmin(int codigo_aplicacion, string codigo_permiso)
 		{
@@ -56,9 +56,9 @@ namespace HGIDataMigraciones
 		/// <summary>
 		/// ASIGNA UN PERMISO ESPECÍFICO A TODOS LOS PERFILES
 		/// </summary>
-		/// <param name="codigo_aplicacion"></param>
-		/// <param name="codigo_permiso"></param>
-		/// <param name="activa_todo">indica si las opciones (crear, editar, etc) se activan o no</param>
+		/// <param name="codigo_aplicacion">Código de la aplicación a la que corresponde la opción de permiso (autenticada)</param>
+		/// <param name="codigo_permiso">Código de la opción de permiso a asignar</param>
+		/// <param name="activa_todo">true: se activan los permisos para todos los perfiles - false: se activan los permisos solo para el perfil 01 (administrador)</param>
 		/// <returns></returns>
 		public static string PermisosXPerfil(int codigo_aplicacion, string codigo_permiso, bool activar_opciones = false)
 		{
@@ -138,8 +138,8 @@ namespace HGIDataMigraciones
 		/// <summary>
 		/// ASIGNA UN PERMISO ESPECÍFICO A TODOS LOS USUARIOS
 		/// </summary>
-		/// <param name="codigo_aplicacion"></param>
-		/// <param name="codigo_permiso"></param>
+		/// <param name="codigo_aplicacion">Código de la aplicación a la que corresponde la opción de permiso (autenticada)</param>
+		/// <param name="codigo_permiso">Código de la opción de permiso a asignar</param>
 		/// <returns></returns>
 		public static string PermisosXUsuario(int codigo_aplicacion, string codigo_permiso)
 		{

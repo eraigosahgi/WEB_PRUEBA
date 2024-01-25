@@ -135,25 +135,25 @@ namespace HGIDataMigraciones
 				/********** CASO 746711 - Nuevos Campos **********/
 				IF not exists
 				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
-				WHERE COLUMN_NAME = 'StrPlacaCaja' AND TABLE_NAME = 'TblTransacciones')
+				WHERE COLUMN_NAME = 'StrPlacaCaja' AND TABLE_NAME = 'TblCajas')
 				BEGIN
-					ALTER TABLE TblTransacciones
+					ALTER TABLE TblCajas
 					ADD StrPlacaCaja varchar(50) NULL;
 				END
 
 				IF not exists
 				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
-				WHERE COLUMN_NAME = 'StrUbicacionCaja' AND TABLE_NAME = 'TblTransacciones')
+				WHERE COLUMN_NAME = 'StrUbicacionCaja' AND TABLE_NAME = 'TblCajas')
 				BEGIN
-					ALTER TABLE TblTransacciones
+					ALTER TABLE TblCajas
 					ADD StrUbicacionCaja varchar(50) NULL;
 				END
 
 				IF not exists
 				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
-				WHERE COLUMN_NAME = 'StrTipoCaja' AND TABLE_NAME = 'TblTransacciones')
+				WHERE COLUMN_NAME = 'StrTipoCaja' AND TABLE_NAME = 'TblCajas')
 				BEGIN
-					ALTER TABLE TblTransacciones
+					ALTER TABLE TblCajas
 					ADD StrTipoCaja varchar(50) NULL;
 				END" + Environment.NewLine;
 
