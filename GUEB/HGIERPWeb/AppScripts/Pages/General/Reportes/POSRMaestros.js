@@ -1,4 +1,6 @@
-﻿
+﻿// Instanciar variables globales
+var txt_hgi_POSRMaestros_Usuario;
+
 app.controller('POSRMaestrosController', function POSRMaestrosController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
     var ReportesMaestros_GridReportes;
@@ -7,15 +9,23 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
     var indexSeleccionado = 0;
     var IdSeleccionado;
 
-    var gridDatos;
+    var txt_hgi_POSRMaestros_Plantilla,
+        txt_hgi_Titulo_Reporte,
+        txt_hgi_Reporte_Maestros,
+        datos_item,
+        gridDatos;
 
-    var txt_hgi_Plantilla_Filtros;
     var reporte_cambios_pendientes = false;
-
     var txt_hgi_Fecha_Desde_Reporte_Maestros = new Date().toDateString();
     var txt_hgi_Fecha_Hasta_Reporte_Maestros = new Date().toDateString();
-    var datos_item;
-    //************************************************
+
+    let POSRMaestros_codigoPermiso = 26500110;
+    
+    var POSRMaestros_ResumenValidacion = "POSRMaestros_ResumenValidacion";
+    $("#POSRMaestros_ResumenValidacion").dxValidationSummary(
+	{
+	    validationGroup: POSRMaestros_ResumenValidacion
+	});
 
     $("#ckkcontraerresultadosPOSRMaestros").dxCheckBox({
         value: true,
@@ -31,8 +41,6 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
     });
 
     generar_analytics('reporte', 'ingreso');
-
-
 
     function LimpiarConsultaPOSRMaestros() {
 
@@ -97,12 +105,12 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
             columnChooser: {
                 enabled: true,
                 mode: "select",
-                title: "Selector de Columnas"
+                title: "Selector de columnas"
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte",
-                id: "BtnExportar",
+                fileName: "Reporte de Maestros",
+                id: "POSRMaestros_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
             searchPanel: {
@@ -156,9 +164,6 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
         }).dxDataGrid('instance');
     }
 
-    var txt_hgi_Reporte_Maestros;
-
-    var txt_hgi_Titulo_Reporte;
     var Ingresar, Editar, Eliminar, titulo_Reporte_defecto;
     var txt_hgi_Tipo_Fecha_Reporte_Maestros = "Periodo";
     var txt_hgi_Expresado_En = "Pesos";
@@ -169,42 +174,90 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
     });
 
     $('#POSRMaestros_Lista_Plantillas').dxSelectBox({
-        placeholder: "Seleccione una Plantilla",
+        placeholder: "Seleccione una plantilla",
     });
+    
+    // Usuario
+    CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", "POSRMaestros_ModalCopiaPlantilla_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", 1);
+    var POSRMaestros_ModalCopiaPlantilla_Usuario = $("#POSRMaestros_ModalCopiaPlantilla_Usuario").dxLookup({
+        tabIndex: POSRMaestros_codigoPermiso,
+        //value: Datos_MovimientosCaja_StrIdUsuario,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            // Obtener valor del campo
+            txt_hgi_POSRMaestros_Usuario = e.value;
+            
+            // Obtener index campo
+            var index = $("#POSRMaestros_ModalCopiaPlantilla_Usuario").dxLookup("instance").option().tabIndex;
 
-    SrvComboTabla.ObtenerFiltro({
-        Nombre: 'Reporte_Usuario',
-        Titulo: 'Usuario',
-        urlapi: '/api/Usuarios/Consultar?valida_permiso=false',
-        ValidarVacio: true,
-        index: 1,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-    }).then(function (Datos) {
-        $scope.txtPlantillaFiltros_Usuario = Datos;
-    });
+            // Validar campo vacío
+            if (txt_hgi_POSRMaestros_Usuario == '' || txt_hgi_POSRMaestros_Usuario == null) {
+                $('#POSRMaestros_ModalCopiaPlantilla_Usuario').dxLookup({}).dxValidator({
+                    validationGroup: POSRMaestros_ResumenValidacion,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Usuario requerido(a)'
+                        },
+                    ]
+                });
 
-    $("#BtnCancelarCopiaPlantillaFiltros").dxButton({
-        icon: "close",
-        text: "Cerrar",
-        type: "normal",
-        onClick: function (e) {
-            cerrarModal('modal_CopiaPlantillaFiltros');
-        }
-    });
+                // Enfocar Usuario
+                POSRMaestros_ModalCopiaPlantilla_Usuario.focus();
+            } else {
+                // Enfocar botón Copiar		
+                POSRMaestros_ModalCopiaPlantilla_BtnGuardarCopiaPlantilla.focus();
+            }
+        },
+    }).dxValidator({
+        validationGroup: POSRMaestros_ResumenValidacion,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'Usuario requerido(a)'
+            },
+        ]
+    }).dxLookup('instance');
 
-    $("#BtnGuardarCopiaPlantillaFiltros").dxButton({
+    // Botón Copiar del modal Copiar plantilla
+    const POSRMaestros_ModalCopiaPlantilla_BtnGuardarCopiaPlantilla = $("#POSRMaestros_BtnGuardarCopiaPlantilla").dxButton({
+        tabIndex: POSRMaestros_codigoPermiso + 1,
         icon: "copy",
         text: "Copiar",
         type: "default",
+        validationGroup: POSRMaestros_ResumenValidacion,
         onClick: function (e) {
-            cerrarModal('modal_CopiaPlantillaFiltros');
-            SrvPlantillasReportes.CopiarPlantilla(txt_hgi_Reporte_Maestros, txt_hgi_Plantilla_Filtros, txt_hgi_Reporte_Usuario).then(function (result) {
-                LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Reporte_Usuario, 'btn btn-success', 'Aceptar');
-            });
+            // Validar si todos los campos del formulario están llenos
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+                // Cerrar modal Copiar plantilla
+                cerrarModal('POSRMaestros_ModalCopiaPlantilla');
+
+                // Copiar plantilla
+                SrvPlantillasReportes.CopiarPlantilla(txt_hgi_Reporte_Maestros, txt_hgi_POSRMaestros_Plantilla, txt_hgi_POSRMaestros_Usuario).then(function (result) {
+                    LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_POSRMaestros_Usuario, 'btn btn-success', 'Aceptar');
+                });
+            } else {
+                // Enfocar campo Usuario
+                POSRMaestros_ModalCopiaPlantilla_Usuario.focus();
+            }
+        }
+    }).dxButton('instance');
+
+    // Botón Cancelar del modal Copiar plantilla
+    $("#POSRMaestros_BtnCancelarCopiaPlantilla").dxButton({
+        icon: "close",
+        text: "Cancelar",
+        type: "normal",
+        onClick: function (e) {
+            cerrarModal('POSRMaestros_ModalCopiaPlantilla');
         }
     });
 
+    // 
     $("#txtReporteTitulo").dxTextBox({
         value: "",
         showClearButton: true,
@@ -244,8 +297,8 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                         value: data_fechas[0],
                         layout: "horizontal",
                         onValueChanged: function (data) {
-                            $('#pnl_reporte_filtro_fechas').show();
-                            $('#pnl_reporte_filtro_periodos').hide();
+                            $('#POSRMaestros_pnlFiltroFechas').show();
+                            $('#POSRMaestros_pnlFiltroPeriodos').hide();
                             txt_hgi_Tipo_Fecha_Reporte_Maestros = data.value;
                             if (data.value == "Periodo") {
                                 $("#POSRMaestros_FechaDesde").dxDateBox({ visible: false });
@@ -312,20 +365,20 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                     });
 
 
-                    var data_fechas = ["Periodo", "Años", "Año"];
+                    var data_fechas = ["Periodo", "Rango por años", "Año"];
                     $("#RBFechasPOSRMaestros").dxRadioGroup({
                         items: data_fechas,
                         value: data_fechas[0],
                         layout: "horizontal",
                         onValueChanged: function (data) {
-                            $('#pnl_reporte_filtro_fechas').hide();
-                            $('#pnl_reporte_filtro_periodos').show();
+                            $('#POSRMaestros_pnlFiltroFechas').hide();
+                            $('#POSRMaestros_pnlFiltroPeriodos').show();
                             txt_hgi_Tipo_Fecha_Reporte_Maestros = data.value;
                             if (data.value == "Periodo") {
                                 $("#POSRMaestros_AnioDesde").dxLookup({ visible: false });
                                 $("#POSRMaestros_AnioHasta").dxLookup({ visible: false });
                             }
-                            if (data.value == "Años") {
+                            if (data.value == "Rango por años") {
                                 $("#POSRMaestros_AnioDesde").dxLookup({ visible: true });
                                 $("#POSRMaestros_AnioHasta").dxLookup({ visible: true });
                             }
@@ -352,22 +405,22 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
         onClick: function (e) {
             if (!txt_hgi_Reporte_Maestros)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
-            else if (!$('#SlbListaPlantillas').val()) {
+            else if (!$('#POSRMaestros_SlbListaPlantillas').val()) {
 
-                LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar o digitar el nombre de plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $('#SlbListaPlantillas').focus(), '');
+                LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar o digitar el nombre de plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $('#POSRMaestros_SlbListaPlantillas').focus(), '');
             }
             else {
 
                 var filstros = "";
 
                 try {
-                    filstros = JSON.stringify($('#filterBuilder').dxFilterBuilder('instance').option('value'));
+                    filstros = JSON.stringify($('#POSRMaestros_filterBuilder').dxFilterBuilder('instance').option('value'));
                 } catch (e) {}
 
                 var plantilla_usuario =
 				{
 					StrIdReporte: txt_hgi_Reporte_Maestros,
-					StrPlantilla: $('#SlbListaPlantillas').val(),
+					StrPlantilla: $('#POSRMaestros_SlbListaPlantillas').val(),
 					StrPlantillaFiltros: filstros,
 					StrPlantillaCampos: ''
 				};
@@ -376,11 +429,11 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                 SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
                     $('#wait').show();
 
-                    sendStorageRequest(txt_hgi_Reporte_Maestros, txt_hgi_Plantilla_Filtros, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-data-grid-storing'));
+                    POSRMaestros_sendStorageRequest(txt_hgi_Reporte_Maestros, txt_hgi_POSRMaestros_Plantilla, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-data-grid-storing'));
 
-                    CargarPlantillasReporte();
+                    POSRMaestros_CargarPlantillasReporte();
 
-                    $('#POSRMaestros_Lista_Plantillas').dxSelectBox({ value: $('#SlbListaPlantillas').val() });
+                    $('#POSRMaestros_Lista_Plantillas').dxSelectBox({ value: $('#POSRMaestros_SlbListaPlantillas').val() });
 
                     $('#POSRMaestros_BtnGenerar').click();
                     $('#wait').hide();
@@ -396,10 +449,10 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
         onClick: function (e) {
             if (!txt_hgi_Reporte_Maestros)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para eliminar la plantilla.", 'btn btn-danger', 'Aceptar');
-            else if (!txt_hgi_Plantilla_Filtros)
+            else if (!txt_hgi_POSRMaestros_Plantilla)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
             else {
-                SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Maestros, txt_hgi_Plantilla_Filtros).then(function (result) {
+                SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Maestros, txt_hgi_POSRMaestros_Plantilla).then(function (result) {
                     Evento_POSRMaestros_Lista_POSRMaestros();
                     $('#ReportesMaestros_GridReportes').dxDataGrid({ dataSource: null });
                     $('#POSRMaestros_Lista_Plantillas').dxSelectBox({ value: '' });
@@ -415,10 +468,14 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
         onClick: function (e) {
             if (!txt_hgi_Reporte_Maestros)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
-            else if (!txt_hgi_Plantilla_Filtros)
+            else if (!txt_hgi_POSRMaestros_Plantilla)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
             else {
-                abrirModal("modal_CopiaPlantillaFiltros");
+                // Abrir modal Copiar plantilla
+                abrirModal("POSRMaestros_ModalCopiaPlantilla");
+
+                // Enfocar Usuario
+                POSRMaestros_ModalCopiaPlantilla_Usuario.focus();
             }
         }
     });
@@ -436,7 +493,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
         }
     });
 
-
+    // Fecha Desde
     $("#POSRMaestros_FechaDesde").dxDateBox({
         type: "date",
         visible: false,
@@ -448,10 +505,11 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
             } else {
                 txt_hgi_Fecha_Desde_Reporte_Maestros = new Date(data.value).toDateString();
             }
-        }
-		, onKeyDown: function (data) {
-		}
+        },
+        onKeyDown: function (data) { }
     });
+    
+    // Fecha Hasta
     $("#POSRMaestros_FechaHasta").dxDateBox({
         type: "date",
         visible: false,
@@ -463,9 +521,8 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
             } else {
                 txt_hgi_Fecha_Hasta_Reporte_Maestros = new Date(data.value).toDateString();
             }
-        }
-		, onKeyDown: function (data) {
-		}
+        },
+        onKeyDown: function (data) { }
     });
 
     function Evento_POSRMaestros_Lista_POSRMaestros() {
@@ -485,18 +542,12 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                 success: function (datos) {
 
                     try {
-
-
-                        $('#filterBuilder').dxFilterBuilder('instance').option('value', null);
-
-
-                    } catch (e) {
-
-                    }
+                        $('#POSRMaestros_filterBuilder').dxFilterBuilder('instance').option('value', null);
+                    } catch (e) {}
 
                     DevExpress.localization.locale('es');
 
-                    $("#filterBuilder").dxFilterBuilder({
+                    $("#POSRMaestros_filterBuilder").dxFilterBuilder({
                         fields: datos,
                         groupOperationDescriptions: {
                             and: "Donde"
@@ -507,12 +558,11 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                         maxGroupLevel: 0,
                         groupOperations: ['and'],
                     });
-
-                }, error: function (error) {
+                },
+                error: function (error) {
                     LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
                 }
             });
-
 
             //Consultar los campos del reporte
             //Consultar Los filtros
@@ -530,7 +580,6 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                             summary: datos.summary
                         });
 
-
                     } catch (e) {
 
                     }
@@ -539,17 +588,15 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                 }
             });
 
-            CargarPlantillasReporte();
+            POSRMaestros_CargarPlantillasReporte();
         }
-
-
     }
 
-    function CargarPlantillasReporte() {
+    function POSRMaestros_CargarPlantillasReporte() {
         SrvPlantillasReportes.ObtenerPlantillaReportes(txt_hgi_Reporte_Maestros).then(function (result) {
 
             $('#POSRMaestros_Lista_Plantillas').dxSelectBox({
-                placeholder: "Seleccione una Plantilla",
+                placeholder: "Seleccione una plantilla",
                 dataSource: new DevExpress.data.ArrayStore({
                     data: result,
                     key: "Plantilla"
@@ -559,41 +606,41 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                 acceptCustomValue: true,
                 searchEnabled: true,
                 inputAttr: {
-                    id: "SlbListaPlantillas",
+                    id: "POSRMaestros_SlbListaPlantillas",
                 },
                 onFocusOut: function (data) {
                     $('#POSRMaestros_Lista_Plantillas').dxSelectBox({ placeholder: "" });
-                    $('#SlbListaPlantillas').val(txt_hgi_Plantilla_Filtros);
+                    $('#POSRMaestros_SlbListaPlantillas').val(txt_hgi_POSRMaestros_Plantilla);
                 },
                 onKeyUp: function (data) {
-                    txt_hgi_Plantilla_Filtros = $('#SlbListaPlantillas').val();
+                    txt_hgi_POSRMaestros_Plantilla = $('#POSRMaestros_SlbListaPlantillas').val();
                 },
                 onValueChanged: function (data) {
                     if (data.value != undefined && data.value != "") {
                         datos_item = data.component.option('selectedItem');
                         try {
-                            txt_hgi_Plantilla_Filtros = datos_item.Plantilla;
-                            ActivarAutoguardado();
+                            txt_hgi_POSRMaestros_Plantilla = datos_item.Plantilla;
+                            POSRMaestros_ActivarAutoguardado();
                         } catch (e) {
 
                         }
-                        $("#txtReporteTitulo").dxTextBox({ value: txt_hgi_Plantilla_Filtros });
+                        $("#txtReporteTitulo").dxTextBox({ value: txt_hgi_POSRMaestros_Plantilla });
 
                         if (datos_item != null) {
-                            CargarPlantillaPOSRMaestros(datos_item);
+                            POSRMaestros_CargarPlantilla(datos_item);
                         }
                     } else
-                        txt_hgi_Plantilla_Filtros = data.component.option('selectedItem');
+                        txt_hgi_POSRMaestros_Plantilla = data.component.option('selectedItem');
                 }
             });
 
-            ActivarAutoguardado();
+            POSRMaestros_ActivarAutoguardado();
         });
     }
 
-    function ActivarAutoguardado() {
-        if (txt_hgi_Plantilla_Filtros != undefined) {
-            SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Maestros, txt_hgi_Plantilla_Filtros).then(function (filtros_columnas) {
+    function POSRMaestros_ActivarAutoguardado() {
+        if (txt_hgi_POSRMaestros_Plantilla != undefined) {
+            SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Maestros, txt_hgi_POSRMaestros_Plantilla).then(function (filtros_columnas) {
                 $('#wait').hide();
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
@@ -625,9 +672,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                                     return JSON.parse(sessionStorage.getItem('dx-widget-gallery-data-grid-storing'));
                                 }
 
-                            } catch (e) {
-
-                            }
+                            } catch (e) { }
                         },
                         customSave: function (state) {
                             sessionStorage.setItem('dx-widget-gallery-data-grid-storing', JSON.stringify(state));
@@ -662,8 +707,8 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                     },
                     "export": {
                         enabled: true,
-                        fileName: "Reporte",
-                        id: "BtnExportar",
+                        fileName: "Reporte de Maestros",
+                        id: "POSRMaestros_BtnExportar",
                         allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
                     },
                     searchPanel: {
@@ -677,7 +722,6 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                         allowedPageSizes: [100, 200, 1000],
                         showInfo: true
                     },
-
                     onToolbarPreparing: function (e) {
                         e.toolbarOptions.items.unshift(
                         {
@@ -715,13 +759,11 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
 
                     //*************************************
                 }).dxDataGrid('instance');
-
-
             });
         }
     }
 
-    function CargarPlantillaPOSRMaestros(datos_item) {
+    function POSRMaestros_CargarPlantilla(datos_item) {
 
         try {
             var datos = JSON.parse(datos_item.StrPlantillaFiltros);
@@ -730,27 +772,27 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
         }
 
 
-        $('#filterBuilder').dxFilterBuilder('instance').option('value', datos);
+        $('#POSRMaestros_filterBuilder').dxFilterBuilder('instance').option('value', datos);
 
         $('#ReportesMaestros_GridReportes').dxDataGrid({ dataSource: '' });
 
         LimpiarConsultaPOSRMaestros();
     }
 
-
+    // Botón Generar informe
     $("#POSRMaestros_BtnGenerar").dxButton({
         stylingMode: "contained",
         text: "Generar",
         type: "success",
         width: 120,
         onClick: function (e) {
-            ReporteGenerarReporte();
+            POSRMaestros_GenerarReporte();
         }
     });
 
-    function ReporteGenerarReporte() {
+    function POSRMaestros_GenerarReporte() {
         if (txt_hgi_Reporte_Maestros != undefined && txt_hgi_Reporte_Maestros != "") {
-            const parametros = $('#filterBuilder').dxFilterBuilder('instance').option('value');
+            const parametros = $('#POSRMaestros_filterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Maestros;
             if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
                 tipo_fecha = 'AñoPeriodo';
@@ -767,29 +809,26 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
 
                     LimpiarConsultaPOSRMaestros();
 
-                    if (txt_hgi_Plantilla_Filtros != "" && txt_hgi_Plantilla_Filtros != undefined) {
-                        SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Maestros, txt_hgi_Plantilla_Filtros).then(function (filtros_columnas) {
+                    if (txt_hgi_POSRMaestros_Plantilla != "" && txt_hgi_POSRMaestros_Plantilla != undefined) {
+                        SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Maestros, txt_hgi_POSRMaestros_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
-                            consultadatos(datos, filtros_columnas);
+                            POSRMaestros_ConsultaDatos(datos, filtros_columnas);
                         });
                     } else {
                         $('#wait').hide();
-                        consultadatos(datos, '');
+                        POSRMaestros_ConsultaDatos(datos, '');
                     }
-
                 }, error: function (error) {
                     $('#wait').hide();
                     LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-btn-danger', 'Aceptar');
                 }
             });
         } else {
-
             LoadSwalBasic('error', 'Notificación', "Debe seleccionar un reporte ", 'btn btn-danger', 'Aceptar');
         }
     }
 
-
-    function consultadatos(datos, filtros_columnas) {
+    function POSRMaestros_ConsultaDatos(datos, filtros_columnas) {
 
         gridDatos = $('#ReportesMaestros_GridReportes').dxDataGrid({
 
@@ -837,8 +876,8 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte",
-                id: "BtnExportar",
+                fileName: "Reporte de Maestros",
+                id: "POSRMaestros_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
             searchPanel: {
@@ -892,8 +931,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
         }).dxDataGrid('instance');
     }
 
-
-    function sendStorageRequest(reporte, plantilla_usuario, dataType, method, data) {
+    function POSRMaestros_sendStorageRequest(reporte, plantilla_usuario, dataType, method, data) {
         var deferred = new $.Deferred;
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
@@ -915,7 +953,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
     }
 
     //******************************Estado del Filtro
-    function ConsultarCamposPlantilla(reporte, plantilla_usuario, dataType, method, data) {
+    function POSRMaestros_ConsultarCamposPlantilla(reporte, plantilla_usuario, dataType, method, data) {
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
             headers:
@@ -932,10 +970,9 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
             }
         };
         $.ajax(storageRequestSettings);
-
     }
 
-    function ActualizarCamposPlantilla(reporte, plantilla_usuario, dataType, method, datos) {
+    function POSRMaestros_ActualizarCamposPlantilla(reporte, plantilla_usuario, dataType, method, datos) {
 
         var deferred = new $.Deferred;
         var storageRequestSettings = {
@@ -953,15 +990,13 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                 deferred.reject();
             }
         };
+
         if (datos) {
             storageRequestSettings.data = JSON.stringify(datos);
         }
         $.ajax(storageRequestSettings);
+
         return deferred.promise();
     }
-
-
 });
-
-
 

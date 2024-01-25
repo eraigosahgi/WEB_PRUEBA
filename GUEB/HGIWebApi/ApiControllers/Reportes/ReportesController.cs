@@ -40,12 +40,14 @@ namespace HGIWebApi.ApiControllers.Reportes
 
             switch (aplicacion)
             {
-
                 case 27:
-                    CodigoOpcion = CodigosPermisos.Crm;//Permiso Crm
+                    CodigoOpcion = CodigosPermisos.Crm;             //Permiso CRM
+                    break;
+                case 26:
+                    CodigoOpcion = CodigosPermisos.PosUsuarios;     //Permiso POS
                     break;
                 default:
-                    CodigoOpcion = CodigosPermisos.Happgi; //Permiso administrativo
+                    CodigoOpcion = CodigosPermisos.Happgi;          //Permiso administrativo
                     break;
             }
         }

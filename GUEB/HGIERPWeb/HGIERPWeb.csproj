@@ -288,6 +288,7 @@
     <Content Include="AppScripts\Pages\General\Reportes\POSRDocumentos.js" />
     <Content Include="AppScripts\Pages\General\Reportes\POSRInventarios.js" />
     <Content Include="AppScripts\Pages\General\Reportes\POSRMaestros.js" />
+    <Content Include="AppScripts\Pages\General\Reportes\POSRPuntoDeVenta.js" />
     <Content Include="AppScripts\Pages\General\Reportes\POSRSeguridad.js" />
     <Content Include="AppScripts\Pages\General\Reportes\Reportes.js" />
     <Content Include="AppScripts\Pages\General\Reportes\ReportesGestion.js" />
@@ -3535,6 +3536,7 @@
     <Content Include="Views\Pages\General\Reportes\POSRDocumentos.html" />
     <Content Include="Views\Pages\General\Reportes\POSRInventarios.html" />
     <Content Include="Views\Pages\General\Reportes\POSRMaestros.html" />
+    <Content Include="Views\Pages\General\Reportes\POSRPuntoDeVenta.html" />
     <Content Include="Views\Pages\General\Reportes\POSRSeguridad.html" />
     <Content Include="Views\Pages\General\Reportes\Reportes.html" />
     <Content Include="Views\Pages\General\Reportes\ReportesConsulta.html" />
@@ -3714,7 +3716,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53524/</IISUrl>
+          <IISUrl>http://localhost:53332/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

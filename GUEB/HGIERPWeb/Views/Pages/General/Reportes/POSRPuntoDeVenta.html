@@ -1,0 +1,175 @@
+﻿<style>
+    #ReportesMaestros_GridReportes {
+        margin-top: 10px;
+    }
+    @media only screen and (max-width: 600px) {
+        #ReportesMaestros_GridReportes {
+            margin-top: 35px;
+        }
+        #ReportesMaestros_GridReportes .dx-datagrid-header-panel .dx-toolbar-after .dx-item .dx-widget.dx-checkbox {
+            position: absolute;
+            top: -25px;
+            left: 47px;
+        }
+    }
+</style>
+<div class="card" ng-app="app" ng-controller="POSRMaestrosController" id="POSRMaestrosController">
+    <div class="card-body">
+        <!-- Generación de informes -->
+        <div class="row">
+            <!--<div class="col-md-12">
+                <label class="font-weight-semibold" style="font-size: 14px; font-weight: bold;">Generación de informes</label>
+                <div class="dropdown-divider col-md-2" style="margin: 0 0 12px;"></div>
+            </div>-->
+
+            <div class="col-md-3">
+                <div class="dx-field">
+                    <div class="dx-field-label">Reporte</div>
+                    <div class="dx-field-value">
+                        <div id="POSRMaestros_Lista_POSRMaestros"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="dx-field">
+                    <div class="dx-field-label">Plantilla</div>
+                    <div class="dx-field-value">
+                        <div id="POSRMaestros_Lista_Plantillas"></div>
+                    </div>
+                </div>
+
+                <div class="dx-field">
+                    <!--<div class="dx-field-label">Gestionar plantilla</div>-->
+                    <div class="dx-field-value" style="width: 100%;">
+                        <div id="ReportesMaestros_BtnCargarPlantillaDefecto" style="margin-left: 8px;"></div>
+                        <div id="ReportesMaestros_BtnCopiarPlantilla" style="margin-left: 8px;"></div>
+                        <div id="ReportesMaestros_BtnEliminarPlantilla" style="margin-left: 8px;"></div>
+                        <div id="ReportesMaestros_BtnGuardarPlantilla" style="margin-left: 8px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="dx-field">
+                    <div class="dx-field-value" style="float: left; width: 100% !important">
+                        <div id="RBFechasPOSRMaestros"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <!-- Filtrar por fecha -->
+                <div class="row" id="POSRMaestros_pnlFiltroFechas" style="display: none;">
+                    <div class="col-md-6">
+                        <div class="dx-field">
+                            <div class="dx-field-value" style="width: 100%;">
+                                <div id="POSRMaestros_FechaDesde"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="dx-field">
+                            <div class="dx-field-value" style="width: 100%;">
+                                <div id="POSRMaestros_FechaHasta"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--// Filtrar por fecha -->
+
+                <!-- Filtrar por año -->
+                <div class="row" id="POSRMaestros_pnlFiltroPeriodos" style="display: none;">
+                    <div class="col-md-6">
+                        <div class="dx-field">
+                            <div class="dx-field-value" style="width: 100%;">
+                                <div id="POSRMaestros_AnioDesde"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="dx-field">
+                            <div class="dx-field-value" style="width: 100%;">
+                                <div id="POSRMaestros_AnioHasta"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--// Filtrar por año -->
+            </div>
+        </div>
+        <!--// Generación de informes -->
+
+        <!-- Botón Generar informe -->
+        <div class="row">
+            <div class="col-md-6" id="POSRMaestros_panelGenerar" style="display: none;">
+                <div class="filter-container">
+                    <div id="POSRMaestros_filterBuilder"></div>
+                    <div class="dx-clearfix"></div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="dx-field">
+                        <div id="ckkcontraerresultadosPOSRMaestros"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div style="margin-top: 5px;" class="text-right">
+                    <div id="POSRMaestros_BtnGenerar"></div>
+                </div>
+            </div>
+        </div>
+        <!--// Botón Generar informe -->
+
+        <!-- Grid reporte -->
+        <div class="row">
+            <div class="col-md-12">
+                <div id="ReportesMaestros_GridReportes"></div>
+            </div>
+        </div>
+        <!-- Grid reporte -->
+
+        <!--<div class="form-group">
+            <div class="">
+                <div id="Generar Reporte"></div>
+            </div>
+        </div>-->
+
+        <!-- Modal Copiar plantila -->
+        <div id="POSRMaestros_ModalCopiaPlantilla" class="modal fade" style="display: none;">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div id="EncabezadoModal" class="modal-header">
+                        <h5 style="margin-bottom: 0;">Copia plantilla</h5>
+                        <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('POSRMaestros_ModalCopiaPlantilla');">x</button>
+                    </div>
+
+                    <div class="modal-body" style="padding-top: 0;">
+                        <hr />
+                        <div class="dx-field">
+                            <div class="dx-field-label">Usuario</div>
+                            <div class="dx-field-value">
+                                <div id="POSRMaestros_ModalCopiaPlantilla_Usuario"></div>
+                            </div>
+                        </div>
+
+                        <div id="POSRMaestros_ResumenValidacion"></div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <div class="col-md-12 text-right"">
+                            <div id="POSRMaestros_BtnCancelarCopiaPlantilla" onclick="cerrarModal('POSRMaestros_ModalCopiaPlantilla');"></div>
+                            <div id="POSRMaestros_BtnGuardarCopiaPlantilla"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--// Modal Copiar plantila -->
+    </div>
+</div>
+
