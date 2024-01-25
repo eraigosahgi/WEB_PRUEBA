@@ -835,6 +835,55 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
         /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public List<TblDetalleDocumentos> ConsultarDocPendientes(string caja_documento)
+        {
+            //var datos = (from item in context.TblDocumentos
+            //             where context.TblPendientes
+            //                        .Where(p => p.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+            //                        .Select(p => p.IntDocumento)
+            //                        .Contains(item.IntDocumento)
+            //                    && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+            //                    && item.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo
+            //                    && item.IntPeriodo == this.autenticacion.App_Parametros.UsuarioPeriodo
+            //                    && context.TblDetalleDocumentos
+            //                        .Where(dd => dd.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+            //                        .Select(dd => dd.IntDocumento)
+            //                        .Contains(item.IntDocumento)
+            //                    && item.IntCaja == caja_documento
+            //             select item).Distinct().ToList();
+
+            var documentosEnPendientes = context.TblPendientes
+                .Where(p => p.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa)
+                .Select(p => p.IntDocumento)
+                .ToList();
+
+            var datos_Documentos = (from item in context.TblDocumentos
+                                    where documentosEnPendientes.Contains(item.IntDocumento)
+                                       && item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                       && item.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo
+                                       && item.IntPeriodo == this.autenticacion.App_Parametros.UsuarioPeriodo
+                                       && item.IntCaja == caja_documento
+                                    select new
+                                    {
+                                        item.IntDocumento
+                                    }).ToList();
+
+            var idsDocumentos = datos_Documentos.Select(d => d.IntDocumento).ToList();
+
+            var datos_detalle = (from detalle in context.TblDetalleDocumentos
+                                 where idsDocumentos.Contains(detalle.IntDocumento)
+                                    && detalle.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                 group detalle by new { detalle.IntDocumento, detalle.IntTransaccion } into grupo
+                                 select grupo.FirstOrDefault()).ToList();
+
+            return datos_detalle;
+        }
+
+
+        /// <summary>
         /// Consulta los documentos que no son de tipo Causacion
         /// </summary>
         /// <param name="codigo_transaccion"></param>

@@ -933,8 +933,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
         }
 
-
-        #region Documento pagos
         #region Consulta
         // GET: api/DocumentosApi
         [JwtAuthentication]
@@ -1098,6 +1096,44 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
+
+        // GET: api/DocumentosApi
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/ObtenerDocPendientes")]
+        public HttpResponseMessage ObtenerDocPendientes(string caja_documento, bool valida_permiso = true)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
+
+                List<TblDetalleDocumentos> documentos = _documento.ConsultarDocPendientes(caja_documento);
+
+                object resultado = new
+                {
+                    Datos = documentos.Select(doc => new
+                    {
+                        doc.IntTransaccion,
+                        doc.IntDocumento
+
+                    })
+                };
+
+                //Respuesta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+
         #endregion Consulta
 
         #region Insertar
@@ -1529,7 +1565,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             return resultado;
         }
         #endregion Convertir
-        #endregion Documento pagos
 
         // GET: api/DocumentosApi
         [JwtAuthentication]

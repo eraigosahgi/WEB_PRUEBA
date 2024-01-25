@@ -40,7 +40,7 @@ var fecha_inicio_filtro = new Date().toDateString();
 var fecha_fin_filtro = new Date().toDateString();
 
 
-app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja, SrvCajas, SrvUsuariosPerfil, SrvOpcionesPorUsuario, SrvDetalleMovCaja, SrvDetalleMovCaja1, SrvDenominaciones, SrvFormasPago) {
+app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientosCajaController($scope, $rootScope, $location, SrvMovimientosCaja, SrvCajas, SrvUsuariosPerfil, SrvOpcionesPorUsuario, SrvDetalleMovCaja, SrvDetalleMovCaja1, SrvDenominaciones, SrvFormasPago, SrvDocumentos) {
 
     var periodo = JSON.parse(sessionStorage.getItem("DatosUsuario"));
     var FechaFPeriodo = periodo[0].FechaFPeriodo;
@@ -959,18 +959,30 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 type: "success",
                 visible: true,
                 onClick: function (e) {
-                    SrvCajas.ConsultarPorId(Datos_MovimientosCaja_StrIdCaja).then(function (res) {
-                        if (res.Datos.IntPermiteCierreSaldo) {
-                            $("#gridDetalleCierre").dxDataGrid("instance").saveEditData();
+                    SrvDocumentos.ObtenerDocPendientes(Datos_MovimientosCaja_StrIdCaja).then(function (res) {
+                        if (res.Datos.length === 0) {
+                            SrvCajas.ConsultarPorId(Datos_MovimientosCaja_StrIdCaja).then(function (res) {
+                                if (res.Datos.IntPermiteCierreSaldo) {
+                                    $("#gridDetalleCierre").dxDataGrid("instance").saveEditData();
+                                } else {
+                                    var saldo = $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value;
+                                    if (saldo === 0) {
+                                        $("#gridDetalleCierre").dxDataGrid("instance").saveEditData();
+                                    } else {
+                                        LoadSwalBasic('error', 'Notificación', 'La caja no esta cuadrada', 'btn btn-danger', 'Aceptar');
+                                    }
+                                }
+                            });
                         } else {
-                            var saldo = $(".EstadoMovimientosCaja_Saldo").dxNumberBox("instance").option().value;
-                            if (saldo === 0) {
-                                $("#gridDetalleCierre").dxDataGrid("instance").saveEditData();
-                            } else {
-                                LoadSwalBasic('error', 'Notificación', 'La caja no esta cuadrada', 'btn btn-danger', 'Aceptar');
-                            }
+                            var documentosPendientesInfo = res.Datos.map(function (doc) {
+                                return '<strong>Transacción: </strong>' + doc.IntTransaccion + '&nbsp;&nbsp;&nbsp;--&nbsp;&nbsp;&nbsp;' + '<strong>Documento: </strong>' + doc.IntDocumento;
+                            }).join('<hr style="margin-top: 3px !important; margin-bottom: 3px !important; width:60% !important">');
+
+                            LoadSwalBasic('warning', 'Notificación', 'Tiene documentos pendientes por pagar:<br><br>' + documentosPendientesInfo, 'btn btn-warning', 'Aceptar');
+
                         }
                     });
+
                 }
             });
 

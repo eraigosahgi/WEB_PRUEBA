@@ -215,6 +215,8 @@ var lectura = true;
 var bancoForPagoDef = 0;
 var puntoDeVenta_turnoCaja = 0;
 var puntoDeVenta_valorTope = 0;
+var caja_permiteCierreSalgo = 0;
+var valor_tope_retiro = 0;
 
 var Datos_PuntoDeVenta_Detalle_DocRef = '',
     Datos_PuntoDeVenta_Detalle_Observaciones = '';
@@ -306,7 +308,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     // Obtener usuario actual
     Datos_PuntoDeVenta_StrIdUsuario = usuario_actual[0].StrIdUsuario;
-    console.log(Datos_PuntoDeVenta_StrIdUsuario)
 
     // Obtener tab index
     let PuntoDeVenta_TabIndex = codPermiso_PuntoDeVenta + '0';
@@ -545,6 +546,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 SrvCajas.ConsultarPorId(e.value).then(function (data) {
                     puntoDeVenta_turnoCaja = data.Datos.Intturno;
                     puntoDeVenta_valorTope = data.Datos.IntValorTope;
+                    caja_permiteCierreSalgo = data.Datos.IntPermiteCierreSaldo;
+                    valor_tope_retiro = data.Datos.IntTopeRetiro;
                     saldo_caja = data.Datos.IntSaldo;
                 });
                 // Enfocar al siguiente campo			
@@ -724,7 +727,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: true });
                 $("#PuntoDeVenta_BtnEliminarDocumento").dxButton({ disabled: true });
                 $("#PuntoDeVenta_BtnDian").dxDropDownButton({ disabled: true });
-                $("#PuntoDeVenta_BtnPago").dxButton({ disabled: true });
+                $("#PuntoDeVenta_BtnPago").dxButton({ visible: false, disabled: true });
                 $("#PuntoDeVenta_BtnAjuste").dxButton({ disabled: true });
                 $("#PuntoDeVenta_GridProductos").dxDataGrid({ disabled: true });
             }
@@ -739,7 +742,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: true });
                 $("#PuntoDeVenta_BtnEliminarDocumento").dxButton({ disabled: true });
                 $("#PuntoDeVenta_BtnDian").dxDropDownButton({ disabled: true });
-                $("#PuntoDeVenta_BtnPago").dxButton({ disabled: true });
+                $("#PuntoDeVenta_BtnPago").dxButton({ visible: false, disabled: true });
                 $("#PuntoDeVenta_BtnAjuste").dxButton({ disabled: true });
                 $("#PuntoDeVenta_GridProductos").dxDataGrid({ disabled: true });
             }
@@ -771,7 +774,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: false });
                 $("#PuntoDeVenta_BtnEliminarDocumento").dxButton({ disabled: false });
                 $("#PuntoDeVenta_BtnDian").dxDropDownButton({ disabled: false });
-                $("#PuntoDeVenta_BtnPago").dxButton({ disabled: false });
+                $("#PuntoDeVenta_BtnPago").dxButton({ visible: true, disabled: false });
                 $("#PuntoDeVenta_BtnAjuste").dxButton({ disabled: false });
 
                 ////Activamos el tab de General
@@ -3991,17 +3994,16 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     type: "success",
                     visible: true,
                     onClick: function (e) {
-                        SrvCajas.ConsultarPorId(Datos_PuntoDeVenta_StrIdCaja).then(function (res) {
-
-                            var valor_tope = res.Datos.IntTopeRetiro;
-                            var convertir = FormatoHgi.monto(valor_tope, ptro_gen_valor_decimales);
-                            var retiro = $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox("instance").option().value;
-                            if (valor_tope != 0 && retiro > valor_tope) {
-                                LoadSwalBasic('error', 'Notificación', 'El valor que desea retirar supera el tope establecido para esta caja. <br /> <br /> Tope de retiro: ' + convertir + ' $', 'btn btn-danger', 'Aceptar');
-                            } else {
-                                $("#gridDetalleRetiroParcial_puntoVenta").dxDataGrid("instance").saveEditData();
-                            }
-                        });
+                        //SrvCajas.ConsultarPorId(Datos_PuntoDeVenta_StrIdCaja).then(function (res) {
+                        //console.log(valor_tope_retiro);
+                        var convertir = FormatoHgi.monto(valor_tope_retiro, ptro_gen_valor_decimales);
+                        var retiro = $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox("instance").option().value;
+                        if (valor_tope_retiro != 0 && retiro > valor_tope_retiro) {
+                            LoadSwalBasic('error', 'Notificación', 'El valor que desea retirar supera el tope establecido para esta caja. <br /> <br /> Tope de retiro: ' + convertir + ' $', 'btn btn-danger', 'Aceptar');
+                        } else {
+                            $("#gridDetalleRetiroParcial_puntoVenta").dxDataGrid("instance").saveEditData();
+                        }
+                        //});
                     }
                 });
 
@@ -4130,18 +4132,37 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     type: "success",
                     visible: true,
                     onClick: function (e) {
-                        SrvCajas.ConsultarPorId(Datos_PuntoDeVenta_StrIdCaja).then(function (res) {
-                            if (res.Datos.IntPermiteCierreSaldo) {
-                                $("#gridDetalleCierre_puntoVenta").dxDataGrid("instance").saveEditData();
-                            } else {
-                                var saldo = $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox("instance").option().value;
-                                if (saldo === 0) {
+                        //SrvCajas.ConsultarPorId(Datos_PuntoDeVenta_StrIdCaja).then(function (res) {
+                        //if (res.Datos.IntPermiteCierreSaldo) {
+                        //console.log(caja_permiteCierreSalgo)
+
+                        SrvDocumentos.ObtenerDocPendientes(Datos_PuntoDeVenta_StrIdCaja).then(function (res) {
+                            console.log(res.Datos.length)
+                            if (res.Datos.length === 0) {
+                                if (caja_permiteCierreSalgo) {
                                     $("#gridDetalleCierre_puntoVenta").dxDataGrid("instance").saveEditData();
                                 } else {
-                                    LoadSwalBasic('error', 'Notificación', 'La caja no esta cuadrada', 'btn btn-danger', 'Aceptar');
+                                    var saldo = $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox("instance").option().value;
+                                    if (saldo === 0) {
+                                        $("#gridDetalleCierre_puntoVenta").dxDataGrid("instance").saveEditData();
+                                    } else {
+                                        LoadSwalBasic('error', 'Notificación', 'La caja no esta cuadrada', 'btn btn-danger', 'Aceptar');
+                                    }
                                 }
+                            } else {
+
+                                var documentosPendientesInfo = res.Datos.map(function (doc) {
+                                    return '<strong>Transacción: </strong>' + doc.IntTransaccion + '&nbsp;&nbsp;&nbsp;--&nbsp;&nbsp;&nbsp;' + '<strong>Documento: </strong>' + doc.IntDocumento;
+                                }).join('<hr style="margin-top: 3px !important; margin-bottom: 3px !important; width:60% !important">');
+
+
+                                LoadSwalBasic('warning', 'Notificación', 'Tiene documentos pendientes por pagar:<br><br>' + documentosPendientesInfo, 'btn btn-warning', 'Aceptar');
+
                             }
                         });
+
+
+                        //});
                     }
                 });
 
@@ -4493,6 +4514,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         SrvDocumentos.ObtenerPorDocumento(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (data) {
 
+            console.log(data.habilitar_btnpago)
+            console.log("bloquea 0")
+            $("#PuntoDeVenta_BtnPago").dxButton({ visible: data.habilitar_btnpago, disabled: !data.habilitar_btnpago });
+
+
             //Se debe Validar si se va a colocar dentro del tecla enter del tercero
             txt_hgi_PuntoDeVenta_Tercero = data.StrTercero;
             txt_hgi_PuntoDeVenta_Vendedor = data.StrDVendedor;
@@ -4740,12 +4766,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
 
 
-        if (configuracion_transaccion_documento.punto_venta == true) {
-            $("#PuntoDeVenta_BtnPago").dxButton({
-                visible: true,
-                disabled: !data.habilitar_documento
-            });
-        }
+        //if (configuracion_transaccion_documento.punto_venta == true) {
+        //    console.log("bloquea")
+        //    console.log(data.habilitar_btnpago)
+        //    $("#PuntoDeVenta_BtnPago").dxButton({
+        //        //visible: true,
+        //        visible: data.habilitar_btnpago,
+        //        disabled: !data.habilitar_btnpago
+        //        //disabled: !data.habilitar_documento
+        //        //disabled: true
+        //    });
+        //}
 
         if (configuracion_transaccion_documento.permite_ajuste == true) {
             $("#PuntoDeVenta_BtnAjuste").dxButton({
@@ -6598,9 +6629,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
 
         // Mostrar botón de pago
-        if (datos.punto_venta == true) {
-            $("#PuntoDeVenta_BtnPago").dxButton({ visible: true });
-        }
+        //if (datos.punto_venta == true) {
+        //    $("#PuntoDeVenta_BtnPago").dxButton({ visible: true });
+        //}
 
         if (datos.permite_ajuste == true) {
             $("#PuntoDeVenta_BtnAjuste").dxButton({ disabled: false, visible: true });
@@ -8972,7 +9003,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     function ValidaTopeUVT(total_doc) {
         $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: false });
-        $("#PuntoDeVenta_BtnPago").dxButton({ disabled: false });
+
+        //console.log("desbloquea")
+        //$("#PuntoDeVenta_BtnPago").dxButton({ visible:true, disabled: false });
 
         if (configuracion_transaccion_documento.punto_venta == 1 && configuracion_transaccion_documento.transaccion_control_uvt > 0) {
 
@@ -8986,7 +9019,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 else if (configuracion_transaccion_documento.transaccion_control_uvt == 2) {
                     LoadSwalBasic('error', 'Notificación', "Total del Documento supera las 5 UVT según Resolución 001092, este Documento debe ser una Factura Electrónica", 'btn btn-danger', 'Aceptar');
                     $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: true });
-                    $("#PuntoDeVenta_BtnPago").dxButton({ disabled: true });
+
+                    console.log("bloquea por UVT == 2")
+                    $("#PuntoDeVenta_BtnPago").dxButton({ visible: false, disabled: true });
                 }
             }
         }
