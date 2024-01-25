@@ -977,12 +977,9 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                             var documentosPendientesInfo = res.Datos.map(function (doc) {
                                 return '<strong>Transacción: </strong>' + doc.IntTransaccion + '&nbsp;&nbsp;&nbsp;--&nbsp;&nbsp;&nbsp;' + '<strong>Documento: </strong>' + doc.IntDocumento;
                             }).join('<hr style="margin-top: 3px !important; margin-bottom: 3px !important; width:60% !important">');
-
-                            LoadSwalBasic('warning', 'Notificación', 'Tiene documentos pendientes por pagar:<br><br>' + documentosPendientesInfo, 'btn btn-warning', 'Aceptar');
-
+                            LoadSwalBasic('warning', 'Notificación', 'Los siguientes documentos temporales se encuentran pendientes por gestionar. Favor revisar y finalizar estos documentos para poder realizar el cierre de esta caja.<br><br>' + documentosPendientesInfo, 'btn btn-warning', 'Aceptar');
                         }
                     });
-
                 }
             });
 

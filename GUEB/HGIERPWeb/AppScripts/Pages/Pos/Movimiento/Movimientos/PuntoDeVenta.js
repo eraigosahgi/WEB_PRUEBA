@@ -3994,8 +3994,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     type: "success",
                     visible: true,
                     onClick: function (e) {
-                        //SrvCajas.ConsultarPorId(Datos_PuntoDeVenta_StrIdCaja).then(function (res) {
-                        //console.log(valor_tope_retiro);
                         var convertir = FormatoHgi.monto(valor_tope_retiro, ptro_gen_valor_decimales);
                         var retiro = $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox("instance").option().value;
                         if (valor_tope_retiro != 0 && retiro > valor_tope_retiro) {
@@ -4003,7 +4001,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         } else {
                             $("#gridDetalleRetiroParcial_puntoVenta").dxDataGrid("instance").saveEditData();
                         }
-                        //});
                     }
                 });
 
@@ -4132,10 +4129,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     type: "success",
                     visible: true,
                     onClick: function (e) {
-                        //SrvCajas.ConsultarPorId(Datos_PuntoDeVenta_StrIdCaja).then(function (res) {
-                        //if (res.Datos.IntPermiteCierreSaldo) {
-                        //console.log(caja_permiteCierreSalgo)
-
                         SrvDocumentos.ObtenerDocPendientes(Datos_PuntoDeVenta_StrIdCaja).then(function (res) {
                             console.log(res.Datos.length)
                             if (res.Datos.length === 0) {
@@ -4150,19 +4143,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                     }
                                 }
                             } else {
-
                                 var documentosPendientesInfo = res.Datos.map(function (doc) {
                                     return '<strong>Transacción: </strong>' + doc.IntTransaccion + '&nbsp;&nbsp;&nbsp;--&nbsp;&nbsp;&nbsp;' + '<strong>Documento: </strong>' + doc.IntDocumento;
                                 }).join('<hr style="margin-top: 3px !important; margin-bottom: 3px !important; width:60% !important">');
-
-
-                                LoadSwalBasic('warning', 'Notificación', 'Tiene documentos pendientes por pagar:<br><br>' + documentosPendientesInfo, 'btn btn-warning', 'Aceptar');
-
+                                LoadSwalBasic('warning', 'Notificación', 'Los siguientes documentos temporales se encuentran pendientes por gestionar. Favor revisar y finalizar estos documentos para poder realizar el cierre de esta caja.<br><br>' + documentosPendientesInfo, 'btn btn-warning', 'Aceptar');
                             }
                         });
-
-
-                        //});
                     }
                 });
 
