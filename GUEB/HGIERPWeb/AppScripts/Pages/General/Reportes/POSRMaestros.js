@@ -365,7 +365,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                     });
 
 
-                    var data_fechas = ["Periodo", "Rango por años", "Año"];
+                    var data_fechas = ["Periodo", "Rango", "Año"];
                     $("#RBFechasPOSRMaestros").dxRadioGroup({
                         items: data_fechas,
                         value: data_fechas[0],
@@ -378,7 +378,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                                 $("#POSRMaestros_AnioDesde").dxLookup({ visible: false });
                                 $("#POSRMaestros_AnioHasta").dxLookup({ visible: false });
                             }
-                            if (data.value == "Rango por años") {
+                            if (data.value == "Rango") {
                                 $("#POSRMaestros_AnioDesde").dxLookup({ visible: true });
                                 $("#POSRMaestros_AnioHasta").dxLookup({ visible: true });
                             }
