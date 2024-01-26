@@ -4500,10 +4500,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         SrvDocumentos.ObtenerPorDocumento(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (data) {
 
-            console.log(data.habilitar_btnpago)
-            console.log("bloquea 0")
             $("#PuntoDeVenta_BtnPago").dxButton({ visible: data.habilitar_btnpago, disabled: !data.habilitar_btnpago });
-
 
             //Se debe Validar si se va a colocar dentro del tecla enter del tercero
             txt_hgi_PuntoDeVenta_Tercero = data.StrTercero;
@@ -4541,7 +4538,92 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             try {
                 ValidaTopeUVT(data.IntSubtotal);
             } catch (e) { }
+        }).catch(function (data) {
+            SrvTransacciones.ConsultarConfiguracion(txt_hgi_PuntoDeVenta_Transaccion).then(function (datos) {
+
+                if (datos.mensaje_control_rangos != "" && datos.mensaje_control_rangos != undefined) {
+                    LoadSwalBasic('error', 'Notificación', datos.mensaje_control_rangos, 'btn btn-danger', 'Aceptar');
+                }
+
+                //Coloco el tab de General activo--se debe validar ya que aun tiene un pequeño detalle
+                $("#tabs_documento_Ubicacion").removeClass("active");
+                $("#tabs_documento_content_Ubicacion").removeClass("active");
+
+                // Desactivar tab Anexos
+                $("#tabs_documento_Anexos").removeClass("active");
+                $("#tabs_documento_content_Anexos").removeClass("active");
+
+                // Ocultar tab Anexos					
+                $("#tabs_documento_Anexos").css("display", "none");
+
+                // Limpiar dataGrid anexos
+                //ConsultarAnexos(codigo_transaccion, datos.ultimo_consecutivo);	// Por optimización, cambiar por la función de refresh()
+
+                $("#tabs_documento_General").addClass("active");
+                $("#tabs_documento_content_General").addClass("active");
+                $('#tabs_documento_General').click();
+                $('#txt_filtro_PuntoDeVenta_Tercero').focus();
+
+                $("#lblPuntoDeVenta_UltimoDocumento").text(datos.ultimo_consecutivo);
+                //Se valida si manesa control de consecutivo
+                documento_maneja_consecutivo = datos.maneja_consecutivo;
+                //if (datos.maneja_consecutivo) {
+                //$("#txtPuntoDeVenta_Documento").val(datos.ultimo_consecutivo + 1); //datos.ultimo_consecutivo
+                //txt_hgi_PuntoDeVenta_Documento = datos.ultimo_consecutivo + 1;
+                //}					
+
+                configuracion_transaccion_documento = datos;
+
+                PuntoDeVenta_LimpiarDocumento();
+
+                //Envia los datos de configuración al metodo que configura el documento según la trnasacción
+                ConfiguraDocumentoTransaccion(datos);
+
+                consecutivoProducto = 0;
+                ConsultarDetalleProductos("");
+
+                ////Edición del formulario desde la lista de documentos
+                //if (documento != "" && documento != undefined) {
+                //	txt_hgi_Documento_idSeguridad = documento.IdSeguridad;
+                //	txt_hgi_PuntoDeVenta_Documento = documento.IntDocumento;
+
+                //	$("#txtPuntoDeVenta_Documento").val(documento.IntDocumento);
+                //	try {
+                //		ConsultarDetalleProductos(documento);
+                //	} catch (e) { }
+                //	try {
+                //		LlenarEncabezado_Documento(documento);
+                //	} catch (e) { }
+                //}
+
+                //Configura los indices de los campos
+                PuntoDeVenta_OrdenarIndexCampos();
+
+                // Enfocar campo lista Terceros
+                //$('#txt_filtro_PuntoDeVenta_Tercero').focus();
+                //setTimeout(function () { $('#txt_filtro_PuntoDeVenta_Tercero').focus(); }, 1000);
+
+
+
+                //var indexTransacciones = $("#PuntoDeVenta_Transaccion").dxLookup("instance").option().tabIndex;
+
+                //envia_foco_al_siguiente_campo(indexTransacciones);
+                //setTimeout(function () { envia_foco_al_siguiente_campo(indexTransacciones); }, 1000);
+
+                var indexdocnew = $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox("instance").option().tabIndex;
+
+                envia_foco_al_siguiente_campo(indexdocnew);
+                setTimeout(function () { envia_foco_al_siguiente_campo(indexdocnew); }, 1000);
+
+                //$("#PuntoDeVenta_Tercero").dxLookup({ focus: true });
+                //var listaDocumentoTercero = $("#PuntoDeVenta_Tercero").dxLookup("instance");
+                //listaDocumentoTercero.focus();
+            });
         });
+    }
+
+    function focusFecha() {
+        $('#PuntoDeVenta_txtDocumento_Fecha').focus();
     }
 
     function llenarSoloTotales(data) {
@@ -6282,6 +6364,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     function focusProducto() {
         $('#txtPuntoDeVenta_Detalle_Producto_cursor_' + consecutivoProducto).focus();
     }
+
 
     //Enviar documento a la Plataforma de FE
     EnviarDian = function () {

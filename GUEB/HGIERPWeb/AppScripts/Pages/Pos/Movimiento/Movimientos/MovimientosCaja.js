@@ -951,7 +951,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 onValueChanged: function (data) {
                     Datos_MovimientosCaja_Detalle_Observaciones = data.value;
                 },
-            });
+            }); 
 
             $("#BtnConfirmarCerrarCajaMov").dxButton({
                 icon: "check",

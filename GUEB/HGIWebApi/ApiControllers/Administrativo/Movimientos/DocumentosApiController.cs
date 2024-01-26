@@ -336,8 +336,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 //Por ahora solo vamos a validar el mes, sin importar el año para hacer lo necesario del lado del cliente.
                 var habilitar_documento = (documento.DatFecha.Month != auth.App_Parametros.UsuarioPeriodo) ? false : true;
 
-
-
                 var resultado = Convertir(documento, string.Empty, auth, habilitar_documento);
 
                 //Respuesta exitosa
@@ -353,11 +351,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
-
-
         }
-
-
 
         [JwtAuthentication]
         [HttpPost]
