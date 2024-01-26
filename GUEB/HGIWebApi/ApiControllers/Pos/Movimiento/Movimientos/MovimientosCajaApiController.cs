@@ -177,7 +177,7 @@ namespace HGIWebApi.ApiControllers
 
 
                 ///Proceso para pasar de documento Temporal a Documento Real                              
-                documento = _ctrl_doc.ConvertirTempAConsecutivo(documento);
+                TblFacturaE result = _ctrl_doc.ConvertirTempAConsecutivo(documento);
 
                 var resultado = new
                 {

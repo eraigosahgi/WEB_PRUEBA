@@ -49,6 +49,10 @@ namespace HGICtrlAdministrativo.Movimientos
             Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
             string url_plataforma = clase_configuraciones.ObtenerUrl(ruta_plataforma_servicios, aenum_ambiente, 1);
 
+            if (url_plataforma.Contains("No se encontró una configuración para el ambiente y la versión solicitados."))
+            {
+                throw new ApplicationException(url_plataforma);
+            }
             //try
             //{
 

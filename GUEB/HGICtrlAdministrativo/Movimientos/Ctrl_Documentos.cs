@@ -27,13 +27,17 @@ namespace HGICtrlAdministrativo.Movimientos
 
         ///Proceso para convertir documento temporal en el consecutivo
         ///
-        public TblDocumentos ConvertirTempAConsecutivo(TblDocumentos documento)
+        public TblFacturaE ConvertirTempAConsecutivo(TblDocumentos documento)
         {
 
             try
             {
                 string transaccion = documento.IntTransaccion;
                 int doc = documento.IntDocumento;
+                Guid doc_idSeguridad = Guid.NewGuid();
+
+                Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
+                TblTransacciones trans = _transaccion.Consultar(transaccion);
 
                 #region Documento
                 TblDocumentos doc_consecutivo = documento;
@@ -41,8 +45,20 @@ namespace HGICtrlAdministrativo.Movimientos
                 context.Detach(doc_consecutivo);
 
                 doc_consecutivo.IntDocumento = ConsultarDocumentoConsecutivo(documento.IntTransaccion) + 1;
+                doc_consecutivo.IdSeguridad = doc_idSeguridad;
+               
+                //doc_consecutivo = Insertar(doc_consecutivo);
+                if (Validaciones_documento(doc_consecutivo, doc_consecutivo.IntTransaccion, 0, 1) == true)
+                {
+                    doc_consecutivo = this.Add(doc_consecutivo);
 
-                doc_consecutivo = this.Add(doc_consecutivo);
+                    if (trans.IntTipoDocumentoElectronico != 0)
+                    {
+                        Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
+                        TblFacturaE doc_facturae = _facturae.Insertar(doc_consecutivo);
+                    }
+                }
+
                 #endregion
 
                 #region Detalle Documento
@@ -181,7 +197,19 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 //Se debe actualizar el documento con los parametros generales y valores por defecto
 
-                return doc_consecutivo;
+               
+
+                List<Guid> list_id_documento = new List<Guid>();
+                list_id_documento.Add(doc_idSeguridad);
+                Ctrl_Documentos Enviar_documentos = new Ctrl_Documentos(autenticacion);
+                Enviar_documentos.Fe_Enviar(list_id_documento, trans);
+
+                //var objeto_retorno = Consultar(list_id_documento);                
+
+                Ctrl_DocumentosElectronicos _facturae2 = new Ctrl_DocumentosElectronicos(autenticacion);
+                TblFacturaE result = _facturae2.ConsultarPorCodigo(list_id_documento.FirstOrDefault());
+
+                return result;
             }
             catch (Exception ex)
             {
