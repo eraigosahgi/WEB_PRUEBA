@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static HGIDataMigraciones.Migracion;
 
 namespace HGIDataMigraciones
 {
@@ -13,7 +14,7 @@ namespace HGIDataMigraciones
 		/// Código Versión: 20241100
 		/// </summary>
 		/// <returns></returns>
-		public static string GetScript_20241100(int app_codigo)
+		public static string GetScript_20241100(ObjAutenticacion auth)
 		{
 			string sql = @"
 				/**************************************** VERSIÓN 2024.1 ****************************************/
@@ -157,7 +158,7 @@ namespace HGIDataMigraciones
 					ADD StrTipoCaja varchar(50) NULL;
 				END" + Environment.NewLine;
 
-			if (app_codigo < 23)
+			if (auth.app_codigo < 23)
 			{
 				sql = sql + @"/********** CASO 720400 Nuevo Permiso **********/
 						/*Se Inahiblitan todos los trigger de la tabla*/
@@ -192,7 +193,7 @@ namespace HGIDataMigraciones
 				+ GestionPermisos.GestionPermisoBD(4, "402133", "Estado de Caja", "CmdEstadoCaja1", "EstadoDeCaja", -1, "Estado de Caja", "40213", 1, 0)
 				+ ProcesosGenerales.PermisosXPerfil(4, "402133", true) + ProcesosGenerales.PermisosXUsuario(4, "402133")
 
-				+ GestionPermisos.GestionPermisoBD(4, "402134", "Recuados", "CmdRecaudos", "Recaudos", -1, "Recaudos", "40213", 1, 0)
+				+ GestionPermisos.GestionPermisoBD(4, "402134", "Recaudos", "CmdRecaudos", "Recaudos", -1, "Recaudos", "40213", 1, 0)
 				+ ProcesosGenerales.PermisosXPerfil(4, "402134", true) + ProcesosGenerales.PermisosXUsuario(4, "402134")
 
 				+ GestionPermisos.GestionPermisoBD(4, "402135", "Retiro", "CmdRetiro", "Retiro", -1, "Retiro", "40213", 1, 0)
@@ -211,52 +212,42 @@ namespace HGIDataMigraciones
 					ALTER TABLE TblOpciones ENABLE TRIGGER ALL";
 			}
 
-			if (app_codigo >= 23)
+			if (auth.app_codigo >= 23)
 			{
 				sql = sql +
-					@"/********** CASO 747595 - Nuevos Permisos Happgi **********/
+					@"	/********** Se eliminan opciones de permisos de la Aplicación 26 para todos los perfiles **********/
+						/*Se Inahiblitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpcXPerfil DISABLE TRIGGER ALL
+
+						DELETE FROM TblOpcXPerfil WHERE Aplicacion=26
+
+						/*Se habilitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL
+
+						/********** Se eliminan opciones de permisos de la Aplicación 26 para todos los usuarios **********/
+						/*Se Inahiblitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpcXUsuario DISABLE TRIGGER ALL
+
+						DELETE FROM TblOpcXUsuario WHERE Aplicacion=26
+
+						/*Se habilitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpcXUsuario ENABLE TRIGGER ALL
+
+						/********** Se eliminan opciones de permisos de la Aplicación 26 **********/
+						/*Se Inahiblitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpciones DISABLE TRIGGER ALL
+
+						DELETE FROM TblOpciones WHERE Aplicacion=26
+
+						/*Se habilitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpciones ENABLE TRIGGER ALL
+
+						/********** CASO 747595 - Nuevos Permisos Happgi **********/
 						/*Se Inahiblitan todos los trigger de la tabla*/
 						ALTER TABLE TblOpciones DISABLE TRIGGER ALL"
 				+ Environment.NewLine
-				+ GestionPermisos.GestionPermisoBD(26, "26500", "Reportes", "Reportes", "Ppal", 3, "", "26", 0, 0, "icon-primitive-dot")
-				+ ProcesosGenerales.PermisosXPerfil(26, "26500") + ProcesosGenerales.PermisosXUsuario(26, "26500")
+				+ GestionPermisos.PermisosHappgiPos(auth)
 
-				+ GestionPermisos.GestionPermisoBD(26, "265001", "Maestros", "Reportes", "Ppal", 3, "", "26500", 0, 0, "icon-primitive-dot")
-				+ ProcesosGenerales.PermisosXPerfil(26, "265001") + ProcesosGenerales.PermisosXUsuario(26, "265001")
-
-				+ GestionPermisos.GestionPermisoBD(26, "2650011", "Maestros", "Reportes", "Ppal", 3, "", "265001", 0, 0, "icon-primitive-dot", "POSRMaestros")
-				+ ProcesosGenerales.PermisosXPerfil(26, "2650011") + ProcesosGenerales.PermisosXUsuario(26, "2650011")
-
-				+ GestionPermisos.GestionPermisoBD(26, "265002", "Movimientos", "Reportes", "Ppal", 3, "", "26500", 0, 0, "icon-primitive-dot")
-				+ ProcesosGenerales.PermisosXPerfil(26, "265002") + ProcesosGenerales.PermisosXUsuario(26, "265002")
-
-				+ GestionPermisos.GestionPermisoBD(26, "2650021", "Documentos", "Reportes", "Ppal", 3, "", "265002", 0, 0, "icon-file-presentation", "POSRDocumentos")
-				+ ProcesosGenerales.PermisosXPerfil(26, "2650021") + ProcesosGenerales.PermisosXUsuario(26, "2650021")
-
-				+ GestionPermisos.GestionPermisoBD(26, "2650022", "Punto de Venta", "Reportes", "Ppal", 3, "", "265002", 0, 0, "icon-typewriter", "POSRPuntodeVenta")
-				+ ProcesosGenerales.PermisosXPerfil(26, "2650022") + ProcesosGenerales.PermisosXUsuario(26, "2650022")
-
-				+ GestionPermisos.GestionPermisoBD(26, "2650023", "Inventarios", "Reportes", "Ppal", 3, "", "265002", 0, 0, "icon-clipboard5", "POSRInventarios")
-				+ ProcesosGenerales.PermisosXPerfil(26, "2650023") + ProcesosGenerales.PermisosXUsuario(26, "2650023")
-
-				+ GestionPermisos.GestionPermisoBD(26, "2650024", "Cartera", "Reportes", "Ppal", 3, "", "265002", 0, 0, "font-size-icon fas fa-file-invoice-dollar", "POSRCartera")
-				+ ProcesosGenerales.PermisosXPerfil(26, "2650024") + ProcesosGenerales.PermisosXUsuario(26, "2650024")
-
-				+ GestionPermisos.GestionPermisoBD(26, "265003", "Gestión", "Reportes", "Ppal", 3, "", "26500", 0, 0, "icon-primitive-dot")
-				+ ProcesosGenerales.PermisosXPerfil(26, "265003") + ProcesosGenerales.PermisosXUsuario(26, "265003")
-
-				+ GestionPermisos.GestionPermisoBD(26, "2650031", "Costos", "Reportes", "Ppal", 3, "", "265003", 0, 0, "icon-coins", "POSRCostos")
-				+ ProcesosGenerales.PermisosXPerfil(26, "2650031") + ProcesosGenerales.PermisosXUsuario(26, "2650031")
-
-				+ GestionPermisos.GestionPermisoBD(26, "265004", "Sistema", "Reportes", "Ppal", 3, "", "26500", 0, 0, "icon-primitive-dot")
-				+ ProcesosGenerales.PermisosXPerfil(26, "265004") + ProcesosGenerales.PermisosXUsuario(26, "265004")
-
-				+ GestionPermisos.GestionPermisoBD(26, "2650041", "Seguridad", "Reportes", "Ppal", 3, "", "265004", 0, 0, "icon-hammer-wrench", "POSRSeguridad")
-				+ ProcesosGenerales.PermisosXPerfil(26, "2650041") + ProcesosGenerales.PermisosXUsuario(26, "2650041")
-
-				+ GestionPermisos.GestionPermisoBD(26, "26401494", "Denominaciones", "ADenominaciones", "Ppal", 1, "Denominaciones de moneda", "264014", 1, 1, "icon-cash3", "Denominaciones")
-				+ ProcesosGenerales.PermisosXPerfil(26, "26401494") + ProcesosGenerales.PermisosXUsuario(26, "26401494")
-				
 				+ Environment.NewLine
 				+ @"/*Se habilitan todos los trigger de la tabla*/
 					ALTER TABLE TblOpciones ENABLE TRIGGER ALL";

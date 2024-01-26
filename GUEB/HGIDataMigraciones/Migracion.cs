@@ -316,10 +316,16 @@ namespace HGIDataMigraciones
 			//Version 2024.1 (20241100)
 			if (Version < 20241100)
 			{
-				string sql = Version20241100.GetScript_20241100(app_codigo);
+				string sql = Version20241100.GetScript_20241100(auth);
 				if (!string.IsNullOrEmpty(sql))
 				{
 					EjcutarMigracion(empresa_identificacion, sql, "20241100", conexion_sql, Version);
+
+					if (auth.app_codigo >= 23) {
+						auth.app_codigo = CodigosAplicativo.HappgiPos.GetHashCode();
+						ProcesosGenerales.PermisosXPerfilMasivo(auth);
+					}
+						
 				}
 			}
 
