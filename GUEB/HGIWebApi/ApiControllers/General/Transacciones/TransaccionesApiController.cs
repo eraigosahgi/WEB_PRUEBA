@@ -1261,7 +1261,7 @@ namespace HGIWebApi.ApiControllers
                     det_mostrar_vrimpuesto1 = (transaccion.IntManImpuesto1 == 1) ? true : false,
                     det_mostrar_vrimpuesto2 = (transaccion.IntManImpuesto2 == 1) ? true : false,
                     det_mostrar_producto_gratis = (transaccion.IntGratis == 1) ? true : false,
-                    det_asume_cantidad = (auth.App_Edicion_Codigo > 1) ? transaccion.IntCantidadUno : 0,  // se agrega nuevo campo para POS
+                    det_asume_cantidad = (auth.App_Edicion_Codigo >= 1) ? transaccion.IntCantidadUno : 0,  // se agrega nuevo campo para POS
                     //det_cantidad_minima = (auth.App_Edicion_Codigo.Equals(1)) ? transaccion.IntCantidadMinima : 0,
                     det_cantidad_minima = (auth.App_Edicion_Codigo >= 1) ? transaccion.IntCantidadMinima : 0,
                     det_valida_cantidad = ((transaccion.IntValidaCantidad == 1) && (auth.App_Edicion_Codigo.Equals(1))) ? true : false,
