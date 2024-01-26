@@ -284,6 +284,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     $("#tabs_parametros_Nomina").show();
                     $("#tabs_parametros_Defecto").hide();
                 }
+                //Pos
+                if (sessionStorage.getItem("AplicacionCodigo") == 26) {
+                    $("#tabs_parametros_Pos").show();
+                    $("#tabs_parametros_Params").show();
+                }
                 break;
             case 3:
                 $("#tabs_parametros_Admin").show();
@@ -4003,7 +4008,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_Pos_IntMostrarBanco").dxCheckBox({
                 text: 'Bancos en Forma de Pago',
                 value: datos.IntMostrarBanco,
-                tabIndex: 1053251,
+                tabIndex: 1053252,
                 disabled: true,
                 onValueChanged: function (data) {
                     if (data.value == true)
@@ -4025,7 +4030,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_Pos_IntModificaFPago").dxCheckBox({
                 text: 'Modificar Forma de Pago',
                 value: datos.IntModificaFPago,
-                tabIndex: 1053252,
+                tabIndex: 1053253,
                 disabled: true,
                 onValueChanged: function (data) {
                     if (data.value == true)
@@ -4047,7 +4052,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_Pos_IntCreaMaestroPV").dxCheckBox({
                 text: 'Crea Maestro desde Doc',
                 value: datos.IntCreaMaestroPV,
-                tabIndex: 1053253,
+                tabIndex: 1053254,
                 disabled: true,
                 onValueChanged: function (data) {
                     if (data.value == true)
@@ -4069,7 +4074,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({
                 text: 'Temporales por usuario',
                 value: datos.IntTempxUsuario,
-                tabIndex: 1053254,
+                tabIndex: 1053255,
                 disabled: true,
                 onValueChanged: function (data) {
                     if (data.value == true)
@@ -4091,7 +4096,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({
                 text: 'Autoguardar Pos',
                 value: datos.BitAutoGuardarPos,
-                tabIndex: 1053255,
+                tabIndex: 1053256,
                 disabled: true,
                 onValueChanged: function (data) {
                     if (data.value == true)
@@ -4113,7 +4118,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_Pos_Parametro1").dxTextBox({
                 name: "TxtParametrosGenerales_Pos_Parametro1",
                 accessKey: "TxtParametrosGenerales_Pos_Parametro1",
-                tabIndex: 1053256,
+                tabIndex: 1053257,
                 mode: "text",
                 disabled: true,
                 value: datos.StrPOSParametro1,
@@ -4149,8 +4154,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             });
 
             Datos_IntFormatoRetiroPos = datos.IntFormatoRetiroPos
-            CargarListaLookup("api/FormatosNet/ConsultarTodoNew", "TxtParametrosGenerales_Pos_Formato", "", "IntIdFormato", "StrNombre", 10532802);
+            CargarListaLookup("api/FormatosNet/ConsultarTodoNew", "TxtParametrosGenerales_Pos_Formato", "", "IntIdFormato", "StrNombre", 0);
             $("#TxtParametrosGenerales_Pos_Formato").dxLookup({
+                tabIndex: sessionStorage.getItem("AplicacionCodigo") == 26 && $rootScope.Edicion == 1 ? 10532171 : 10532423,
                 dropDownOptions: {
                     hideOnOutsideClick: true,
                     showTitle: true,
@@ -5474,6 +5480,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                             setTimeout(function () { $('#TxtPrm_Nomina_IntInTerValo').focus(); }, intervalo_cambio);
                             //CambiarTabNomina("General");
                         }
+                        if (sessionStorage.getItem("AplicacionCodigo") == 26 && $rootScope.Edicion == 1) {
+                            CambiarTab("Params");
+                            setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Params_StrTerceroDato0"]').focus(); }, intervalo_cambio);
+                        }
                     }
                     break;
 
@@ -5763,9 +5773,14 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "TxtParametrosGenerales_Params_IntF6ProdutosSinSaldo":
-                    CambiarTab("Admin");
-                    CambiarTabAdmin("General", $rootScope.Edicion);
-                    setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_StrFormatoValor"]').focus(); }, intervalo_cambio);
+                    if ($rootScope.Edicion > 1) {
+                        CambiarTab("Admin");
+                        CambiarTabAdmin("General", $rootScope.Edicion);
+                        setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_StrFormatoValor"]').focus(); }, intervalo_cambio);                       
+                    } else if ($rootScope.Edicion == 1 && sessionStorage.getItem("AplicacionCodigo") == 26) {
+                        CambiarTab("Pos");
+                        setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Pos_Formato"]').focus(); }, intervalo_cambio);
+                    }
                     break;
 
                     //Campos Pestaña Administrativo/General
@@ -6003,7 +6018,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 case "TxtPrm_Nomina_StrConceptoApoyoSostenimiento":
                     if ($rootScope.Edicion > 1) {
                         CambiarTab("Pos");
-                        setTimeout(function () { $('#TxtParametrosGenerales_Pos_IntMostrarBanco').focus(); }, intervalo_cambio);
+                        setTimeout(function () { $('#txtPG_FormasDePagoDef').focus(); }, intervalo_cambio);
                         break;
                     } else {
                         CambiarTab("Mensajes");
@@ -6012,27 +6027,24 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
 
                 case "TxtParametrosGenerales_Pos_Parametro1":
-                    CambiarTab("Pos");
                     setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Pos_Parametro2"]').focus(); }, intervalo_cambio);
                     break;
 
                 case "TxtParametrosGenerales_Pos_Parametro2":
-                    CambiarTab("Pos");
-                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Pos_Formato"]').focus(); }, intervalo_cambio);
-                    break;
-
-                case "TxtParametrosGenerales_Pos_Formato":
                     CambiarTab("Defecto");
                     setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
                     break;
 
+                case "TxtParametrosGenerales_Pos_Formato":
+                    setTimeout(function () { $('#TxtParametrosGenerales_Pos_IntMostrarBanco').focus(); }, intervalo_cambio);
+                    break;
+
                 case "txtPG_TarifaIva":
-                    CambiarTab("Defecto");
                     setTimeout(function () { $('#txtPG_FormasDePagoDef').focus(); }, intervalo_cambio);
                     break;
 
                 case "txtPG_FormasDePagoDef":
-                    if($rootScope.Edicion > 1){
+                    if($rootScope.Edicion >= 1){
                         CambiarTab("Mensajes");
                     }
                 default:

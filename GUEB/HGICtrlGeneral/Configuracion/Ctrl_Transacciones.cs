@@ -328,9 +328,10 @@ namespace HGICtrlGeneral.Configuracion
 					objeto_retorno.IntBloqueoFecha = objeto.IntBloqueoFecha;
 					objeto_retorno.IntValidaDocRef = objeto.IntValidaDocRef;
 					objeto_retorno.IntImpresionLote = objeto.IntImpresionLote;
+                    objeto_retorno.IntCreaEncabezadoDoc = objeto.IntCreaEncabezadoDoc;
 
-					//Documentos
-					objeto_retorno.IntManSucursal = objeto.IntManSucursal;
+                    //Documentos
+                    objeto_retorno.IntManSucursal = objeto.IntManSucursal;
 					objeto_retorno.IntManCCosto = objeto.IntManCCosto;
 					objeto_retorno.IntManSubCCosto = objeto.IntManSubCCosto;
 					objeto_retorno.IntManClase = objeto.IntManClase;
@@ -448,7 +449,6 @@ namespace HGICtrlGeneral.Configuracion
                 {
                     //General
                     objeto_retorno.IntControlFechaLote = objeto.IntControlFechaLote;
-                    objeto_retorno.IntCreaEncabezadoDoc = objeto.IntCreaEncabezadoDoc;
 
                     //Documentos
                     objeto_retorno.IntCampoProdDet = objeto.IntCampoProdDet;
@@ -706,7 +706,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntControlPeriodo = 0;
                     //objeto.IntValidaDocRef = 0;
                     objeto.IntControlCambios = 0;
-                    objeto.IntCreaEncabezadoDoc = 0;
+                    //objeto.IntCreaEncabezadoDoc = 0;
                     objeto.IntImprimeCant0 = 0;
                     objeto.IntEmailAuto = 0;
                     //objeto.IntImpresionLote = 0;

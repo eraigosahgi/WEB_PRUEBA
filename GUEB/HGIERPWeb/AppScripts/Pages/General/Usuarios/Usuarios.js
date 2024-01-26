@@ -489,7 +489,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 
                 //Habilita pestaña para agregar temporales
                 //$rootScope.HabilitarPestañas(NuevaUsuario[0]);
-                if ($rootScope.Edicion > 1 && CampoTemporalesUsuario == true) {
+                if ($rootScope.Edicion >= 1 && CampoTemporalesUsuario == true) {
                     $rootScope.editarUsuario(data);
                 } else {
                     UsuariosIrAConsulta();
@@ -613,7 +613,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
             $("#Gestion_Usuario_Nombre").focus();
         }, 500);
 
-        if ($rootScope.Edicion > 1 && CampoTemporalesUsuario == true) {
+        if ($rootScope.Edicion >= 1 && CampoTemporalesUsuario == true) {
 
             $("#tabs_usuario_General").click();
             $("#tabs_usuario_General").addClass("active");
