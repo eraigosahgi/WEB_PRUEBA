@@ -5134,6 +5134,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             });
         }
 
+        $("#PuntoDeVenta_BtnPago").dxButton({
+            disabled: !data.habilitar_btnpago
+        });
+
 
         // Para que cargue el valor del campo al cargar el documento
         // Clase
@@ -7487,6 +7491,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion = function (codigo_transaccion) {
         // Consumir servicio para obtener la configuración de la transacción
         SrvTransacciones.ConsultarConfiguracion(codigo_transaccion, Datos_PuntoDeVenta_StrIdUsuario).then(function (datos) {
+
+            console.log(datos)
+
             if (datos.mensaje_control_rangos != "" && datos.mensaje_control_rangos != undefined) {
                 LoadSwalBasic('error', 'Notificación', datos.mensaje_control_rangos, 'btn btn-danger', 'Aceptar');
             }
@@ -7532,15 +7539,27 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
 
             if (configuracion_transaccion_documento.crea_encabezado_doc == 1) {
-                if (configuracion_transaccion_documento.temporal_usuario != "") {
+                if (configuracion_transaccion_documento.temporal_usuario != "" && configuracion_transaccion_documento.empresa_maneja_temporales == true) {
                     $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: Number(configuracion_transaccion_documento.temporal_usuario) });
                     $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_documento.ultimo_consecutivo });
                     PuntoDeVenta_ConsultarDocumento(Number(configuracion_transaccion_documento.temporal_usuario));
-                    //PuntoDeVenta_LimpiarDocumento();
+                } else if (configuracion_transaccion_documento.temporal_usuario == "" && configuracion_transaccion_documento.empresa_maneja_temporales == true) {
+                    LoadSwalConfirm2('warning', 'Notificación', 'El usuario no tiene un documento temporal asignado.', 'btn btn-warning', 'Aceptar', cerrarTabPuntoVenta);
+                } else {
+                    $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_documento.ultimo_consecutivo });
+                    $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: configuracion_transaccion_documento.ultimo_consecutivo + 1 });
+                    PuntoDeVenta_LimpiarDocumento(); 
                 }
             } else {
-                if (configuracion_transaccion_documento.temporal_usuario != "") {
+                if (configuracion_transaccion_documento.temporal_usuario != "" && configuracion_transaccion_documento.empresa_maneja_temporales == true) {
+                    $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_documento.ultimo_consecutivo });
                     $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: Number(configuracion_transaccion_documento.temporal_usuario) });
+                    PuntoDeVenta_LimpiarDocumento();
+                } else if (configuracion_transaccion_documento.temporal_usuario == "" && configuracion_transaccion_documento.empresa_maneja_temporales == true) {
+                    LoadSwalConfirm2('warning', 'Notificación', 'El usuario no tiene un documento temporal asignado.', 'btn btn-warning', 'Aceptar', cerrarTabPuntoVenta);
+                } else {
+                    $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_documento.ultimo_consecutivo });
+                    $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
                     PuntoDeVenta_LimpiarDocumento();
                 }
             }

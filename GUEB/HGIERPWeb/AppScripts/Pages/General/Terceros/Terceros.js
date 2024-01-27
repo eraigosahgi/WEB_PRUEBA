@@ -1678,6 +1678,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 			});
 
+            console.log(ObjTercero)
+
 			SrvTerceros.Editar(ObjTercero).then(function (data) {
 
 				data = data.Datos;

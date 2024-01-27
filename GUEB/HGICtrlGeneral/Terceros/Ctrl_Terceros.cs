@@ -314,7 +314,7 @@ namespace HGICtrlGeneral.Terceros
 					objeto_retorno.StrNombre = objeto.StrApellido1 + " " + objeto.StrApellido2 + " " + objeto.StrNombre1 + " " + objeto.StrNombre2;
 
 				}
-				else if (this.autenticacion.App_Codigo == 23)
+				else
 				{
 					objeto_retorno.StrNombre = objeto.StrNombre;
 				}
