@@ -8948,6 +8948,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     // Imprimir factura
                     //$("#PuntoDeVenta_BtnImprimirDocumento").click();
                     saldo_caja = data.Datos.IntSaldo
+
+
+                    // Abrir una nueva ventana o pestaña con el PDF
+                    var ventanaPDF = window.open(data.documento_fe, '_blank');
+
+                    // Esperar a que la ventana del PDF esté completamente cargada
+                    ventanaPDF.onload = function () {
+                        // Imprimir el PDF
+                        ventanaPDF.print();
+                    };
+
                 });
             }
         }

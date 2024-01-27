@@ -184,7 +184,8 @@ namespace HGIWebApi.ApiControllers
                     auth.App_Opcion_Usuario.Ingresar,
                     auth.App_Opcion_Usuario.Editar,
                     auth.App_Opcion_Usuario.Eliminar,
-                    Datos = Convertir(tabla)
+                    Datos = Convertir(tabla),
+                    documento_fe = result.StrRutaPDF
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
