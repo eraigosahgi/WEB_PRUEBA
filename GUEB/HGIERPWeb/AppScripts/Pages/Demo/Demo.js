@@ -19,14 +19,14 @@ function printDiv(nombreDiv) {
 //}, 1000);
 
 
-// Abrir una nueva ventana o pestaña con el PDF
-var ventanaPDF = window.open('https://fileshab.hgidocs.co/facturaelectronica/eb821fbe-02ba-4cfc-a7a9-248711513591/FacturaEDian/fv081102143802824SETP990009422.pdf', '_blank');
+//// Abrir una nueva ventana o pestaña con el PDF
+//var ventanaPDF = window.open('https://fileshab.hgidocs.co/facturaelectronica/eb821fbe-02ba-4cfc-a7a9-248711513591/FacturaEDian/fv081102143802824SETP990009422.pdf', '_blank');
 
-// Esperar a que la ventana del PDF esté completamente cargada
-ventanaPDF.onload = function () {
-    // Imprimir el PDF
-    ventanaPDF.print();
-};
+//// Esperar a que la ventana del PDF esté completamente cargada
+//ventanaPDF.onload = function () {
+//    // Imprimir el PDF
+//    ventanaPDF.print();
+//};
 
 
 
