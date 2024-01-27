@@ -1,4 +1,6 @@
-﻿
+﻿// Instanciar variables globales
+var txt_hgi_POSRInventarios_Usuario;
+
 app.controller('POSRInventariosController', function POSRInventariosController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
     var dataGridReportePOSRInventarios;
@@ -7,15 +9,23 @@ app.controller('POSRInventariosController', function POSRInventariosController($
     var indexSeleccionado = 0;
     var IdSeleccionado;
 
-    var gridDatos;
+    var gridDatos,
+        datos_item,
+        txt_hgi_POSRInventarios_Plantilla,
+        txt_hgi_Reporte_Inventarios;
 
-    var txt_hgi_Plantilla_Filtros;
     var reporte_cambios_pendientes = false;
 
     var txt_hgi_Fecha_Desde_Reporte_Inventarios = new Date().toDateString();
     var txt_hgi_Fecha_Hasta_Reporte_Inventarios = new Date().toDateString();
-    var datos_item;
-    //************************************************
+
+    let POSRInventarios_CodigoPermiso = 26500210;
+
+    var POSRInventarios_ResumenValidacion = "POSRInventarios_ResumenValidacion";
+    $("#POSRInventarios_ResumenValidacion").dxValidationSummary(
+	{
+	    validationGroup: POSRInventarios_ResumenValidacion
+	});
 
     $("#ckkcontraerresultadosPOSRInventarios").dxCheckBox({
         value: true,
@@ -31,8 +41,6 @@ app.controller('POSRInventariosController', function POSRInventariosController($
     });
 
     generar_analytics('reporte', 'ingreso');
-
-
 
     function LimpiarConsultaPOSRInventarios() {
 
@@ -97,12 +105,12 @@ app.controller('POSRInventariosController', function POSRInventariosController($
             columnChooser: {
                 enabled: true,
                 mode: "select",
-                title: "Selector de Columnas"
+                title: "Selector de columnas"
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte",
-                id: "BtnExportar",
+                fileName: "Reporte de Inventario",
+                id: "POSRInventarios_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
             searchPanel: {
@@ -116,7 +124,6 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                 allowedPageSizes: [100, 200, 1000],
                 showInfo: true
             },
-
             onToolbarPreparing: function (e) {
                 e.toolbarOptions.items.unshift(
 				{
@@ -151,14 +158,10 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                     }
                 })
             },
-
-            //*************************************
         }).dxDataGrid('instance');
     }
 
-    var txt_hgi_Reporte_Inventarios;
-
-    var txt_hgi_Titulo_Reporte;
+    var txt_hgi_POSRInventarios_TituloReporte;
     var Ingresar, Editar, Eliminar, titulo_Reporte_defecto;
     var txt_hgi_Tipo_Fecha_Reporte_Inventarios = "Periodo";
     var txt_hgi_Expresado_En = "Pesos";
@@ -169,55 +172,101 @@ app.controller('POSRInventariosController', function POSRInventariosController($
     });
 
     $('#POSRInventarios_Lista_Plantillas').dxSelectBox({
-        placeholder: "Seleccione una Plantilla",
+        placeholder: "Seleccione una plantilla",
     });
 
-    SrvComboTabla.ObtenerFiltro({
-        Nombre: 'Reporte_Usuario',
-        Titulo: 'Usuario',
-        urlapi: '/api/Usuarios/Consultar?valida_permiso=false',
-        ValidarVacio: true,
-        index: 1,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-    }).then(function (Datos) {
-        $scope.txtPlantillaFiltros_Usuario = Datos;
-    });
+    // Usuario
+    CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", "POSRInventarios_ModalCopiarPlantilla_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", 1);
+    var POSRInventarios_ModalCopiarPlantilla_Usuario = $("#POSRInventarios_ModalCopiarPlantilla_Usuario").dxLookup({
+        tabIndex: POSRInventarios_CodigoPermiso,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            // Obtener valor del campo
+            txt_hgi_POSRInventarios_Usuario = e.value;
 
-    $("#BtnCancelarCopiaPlantillaFiltros").dxButton({
-        icon: "close",
-        text: "Cerrar",
-        type: "normal",
-        onClick: function (e) {
-            cerrarModal('modal_CopiaPlantillaFiltros');
-        }
-    });
+            // Obtener index campo
+            var index = $("#POSRInventarios_ModalCopiarPlantilla_Usuario").dxLookup("instance").option().tabIndex;
 
-    $("#BtnGuardarCopiaPlantillaFiltros").dxButton({
+            // Validar campo vacío
+            if (txt_hgi_POSRInventarios_Usuario == '' || txt_hgi_POSRInventarios_Usuario == null) {
+                $('#POSRInventarios_ModalCopiarPlantilla_Usuario').dxLookup({}).dxValidator({
+                    validationGroup: POSRInventarios_ResumenValidacion,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Usuario requerido(a)'
+                        },
+                    ]
+                });
+
+                // Enfocar Usuario
+                POSRInventarios_ModalCopiarPlantilla_Usuario.focus();
+            } else {
+                // Enfocar botón Copiar		
+                POSRInventarios_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla.focus();
+            }
+        },
+    }).dxValidator({
+        validationGroup: POSRInventarios_ResumenValidacion,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'Usuario requerido(a)'
+            },
+        ]
+    }).dxLookup('instance');
+
+    // Botón Copiar del modal Copiar plantilla
+    const POSRInventarios_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla = $("#POSRInventarios_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla").dxButton({
+        tabIndex: POSRInventarios_CodigoPermiso + 1,
         icon: "copy",
         text: "Copiar",
         type: "default",
+        validationGroup: POSRInventarios_ResumenValidacion,
         onClick: function (e) {
-            cerrarModal('modal_CopiaPlantillaFiltros');
-            SrvPlantillasReportes.CopiarPlantilla(txt_hgi_Reporte_Inventarios, txt_hgi_Plantilla_Filtros, txt_hgi_Reporte_Usuario).then(function (result) {
-                LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Reporte_Usuario, 'btn btn-success', 'Aceptar');
-            });
+            // Validar si todos los campos del formulario están llenos
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+                // Cerrar modal Copiar plantilla
+                cerrarModal('POSRInventarios_ModalCopiarPlantilla');
+
+                // Copiar plantilla
+                SrvPlantillasReportes.CopiarPlantilla(txt_hgi_Reporte_Inventarios, txt_hgi_POSRInventarios_Plantilla, txt_hgi_POSRInventarios_Usuario).then(function (result) {
+                    LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_POSRInventarios_Usuario, 'btn btn-success', 'Aceptar');
+                });
+            } else {
+                // Enfocar campo Usuario
+                POSRInventarios_ModalCopiarPlantilla_Usuario.focus();
+            }
+        }
+    }).dxButton('instance');
+
+    // Botón Cancelar del modal Copiar plantilla
+    $("#POSRInventarios_BtnCancelarCopiaPlantilla").dxButton({
+        icon: "close",
+        text: "Cancelar",
+        type: "normal",
+        onClick: function (e) {
+            cerrarModal('POSRInventarios_ModalCopiarPlantilla');
         }
     });
 
-    $("#txtReporteTitulo").dxTextBox({
+    $("#POSRInventarios_txtReporteTitulo").dxTextBox({
         value: "",
         showClearButton: true,
         placeholder: "Nombre para guardar la plantilla",
         onValueChanged: function (data) {
-            txt_hgi_Titulo_Reporte = data.value;
+            txt_hgi_POSRInventarios_TituloReporte = data.value;
         }
     });
 
     //Consultar lista de POSRInventarios a los que tiene permiso	
     SrvReportes.ObtenerReportesXSubGrupo("2650023").then(function (result) {
         $('#POSRInventarios_Lista_POSRInventarios').dxSelectBox({
-            placeholder: "Seleccione el Reporte",
+            placeholder: "Seleccione el reporte",
             dataSource: new DevExpress.data.ArrayStore({
                 data: result.Datos,
                 key: "StrIdReporte"
@@ -244,8 +293,8 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                         value: data_fechas[0],
                         layout: "horizontal",
                         onValueChanged: function (data) {
-                            $('#pnl_reporte_filtro_fechas').show();
-                            $('#pnl_reporte_filtro_periodos').hide();
+                            $('#POSRInventarios_PnlFiltroFechas').show();
+                            $('#POSRInventarios_PnlFiltroPeriodos').hide();
                             txt_hgi_Tipo_Fecha_Reporte_Inventarios = data.value;
                             if (data.value == "Periodo") {
                                 $("#POSRInventarios_FechaDesde").dxDateBox({ visible: false });
@@ -262,6 +311,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                         }
                     });
                 }
+
                 //Filtros por Periodos
                 if (datos_item.IntTipoFiltro == 1) {
 
@@ -311,21 +361,20 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                         }
                     });
 
-
-                    var data_fechas = ["Periodo", "Años", "Año"];
+                    var data_fechas = ["Periodo", "Rango", "Año"];
                     $("#RBFechasPOSRInventarios").dxRadioGroup({
                         items: data_fechas,
                         value: data_fechas[0],
                         layout: "horizontal",
                         onValueChanged: function (data) {
-                            $('#pnl_reporte_filtro_fechas').hide();
-                            $('#pnl_reporte_filtro_periodos').show();
+                            $('#POSRInventarios_PnlFiltroFechas').hide();
+                            $('#POSRInventarios_PnlFiltroPeriodos').show();
                             txt_hgi_Tipo_Fecha_Reporte_Inventarios = data.value;
                             if (data.value == "Periodo") {
                                 $("#POSRInventarios_AnioDesde").dxLookup({ visible: false });
                                 $("#POSRInventarios_AnioHasta").dxLookup({ visible: false });
                             }
-                            if (data.value == "Años") {
+                            if (data.value == "Rango") {
                                 $("#POSRInventarios_AnioDesde").dxLookup({ visible: true });
                                 $("#POSRInventarios_AnioHasta").dxLookup({ visible: true });
                             }
@@ -340,7 +389,6 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                 //*******************
                 Evento_POSRInventarios_Lista_POSRInventarios();
                 //*******************
-
             }
         })
     });
@@ -352,22 +400,21 @@ app.controller('POSRInventariosController', function POSRInventariosController($
         onClick: function (e) {
             if (!txt_hgi_Reporte_Inventarios)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
-            else if (!$('#SlbListaPlantillas').val()) {
-
-                LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar o digitar el nombre de plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $('#SlbListaPlantillas').focus(), '');
+            else if (!$('#POSRInventarios_SlbListaPlantillas').val()) {
+                LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar o digitar el nombre de plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $('#POSRInventarios_SlbListaPlantillas').focus(), '');
             }
             else {
 
                 var filstros = "";
 
                 try {
-                    filstros = JSON.stringify($('#filterBuilder').dxFilterBuilder('instance').option('value'));
+                    filstros = JSON.stringify($('#POSRInventarios_filterBuilder').dxFilterBuilder('instance').option('value'));
                 } catch (e) {}
 
                 var plantilla_usuario =
 				{
 					StrIdReporte: txt_hgi_Reporte_Inventarios,
-					StrPlantilla: $('#SlbListaPlantillas').val(),
+					StrPlantilla: $('#POSRInventarios_SlbListaPlantillas').val(),
 					StrPlantillaFiltros: filstros,
 					StrPlantillaCampos: ''
 				};
@@ -375,11 +422,11 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                 SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
                     $('#wait').show();
 
-                    sendStorageRequest(txt_hgi_Reporte_Inventarios, txt_hgi_Plantilla_Filtros, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-data-grid-storing'));
+                    POSRInventarios_SendStorageRequest(txt_hgi_Reporte_Inventarios, txt_hgi_POSRInventarios_Plantilla, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-data-grid-storing'));
 
-                    CargarPlantillasReporte();
+                    POSRInventarios_CargarPlantillaReporte();
 
-                    $('#POSRInventarios_Lista_Plantillas').dxSelectBox({ value: $('#SlbListaPlantillas').val() });
+                    $('#POSRInventarios_Lista_Plantillas').dxSelectBox({ value: $('#POSRInventarios_SlbListaPlantillas').val() });
 
                     $('#POSRInventarios_BtnGenerar').click();
                     $('#wait').hide();
@@ -395,10 +442,10 @@ app.controller('POSRInventariosController', function POSRInventariosController($
         onClick: function (e) {
             if (!txt_hgi_Reporte_Inventarios)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para eliminar la plantilla.", 'btn btn-danger', 'Aceptar');
-            else if (!txt_hgi_Plantilla_Filtros)
+            else if (!txt_hgi_POSRInventarios_Plantilla)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
             else {
-                SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Inventarios, txt_hgi_Plantilla_Filtros).then(function (result) {
+                SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Inventarios, txt_hgi_POSRInventarios_Plantilla).then(function (result) {
                     Evento_POSRInventarios_Lista_POSRInventarios();
                     $('#dataGridReportePOSRInventarios').dxDataGrid({ dataSource: null });
                     $('#POSRInventarios_Lista_Plantillas').dxSelectBox({ value: '' });
@@ -414,10 +461,10 @@ app.controller('POSRInventariosController', function POSRInventariosController($
         onClick: function (e) {
             if (!txt_hgi_Reporte_Inventarios)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
-            else if (!txt_hgi_Plantilla_Filtros)
+            else if (!txt_hgi_POSRInventarios_Plantilla)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
             else {
-                abrirModal("modal_CopiaPlantillaFiltros");
+                abrirModal("POSRInventarios_ModalCopiarPlantilla");
             }
         }
     });
@@ -435,7 +482,6 @@ app.controller('POSRInventariosController', function POSRInventariosController($
         }
     });
 
-
     $("#POSRInventarios_FechaDesde").dxDateBox({
         type: "date",
         visible: false,
@@ -447,10 +493,10 @@ app.controller('POSRInventariosController', function POSRInventariosController($
             } else {
                 txt_hgi_Fecha_Desde_Reporte_Inventarios = new Date(data.value).toDateString();
             }
-        }
-		, onKeyDown: function (data) {
-		}
+        }, 
+        onKeyDown: function (data) { }
     });
+
     $("#POSRInventarios_FechaHasta").dxDateBox({
         type: "date",
         visible: false,
@@ -462,9 +508,8 @@ app.controller('POSRInventariosController', function POSRInventariosController($
             } else {
                 txt_hgi_Fecha_Hasta_Reporte_Inventarios = new Date(data.value).toDateString();
             }
-        }
-		, onKeyDown: function (data) {
-		}
+        },
+        onKeyDown: function (data) { }
     });
 
     function Evento_POSRInventarios_Lista_POSRInventarios() {
@@ -484,18 +529,12 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                 success: function (datos) {
 
                     try {
-
-
-                        $('#filterBuilder').dxFilterBuilder('instance').option('value', null);
-
-
-                    } catch (e) {
-
-                    }
+                        $('#POSRInventarios_filterBuilder').dxFilterBuilder('instance').option('value', null);
+                    } catch (e) { }
 
                     DevExpress.localization.locale('es');
 
-                    $("#filterBuilder").dxFilterBuilder({
+                    $("#POSRInventarios_filterBuilder").dxFilterBuilder({
                         fields: datos,
                         groupOperationDescriptions: {
                             and: "Donde"
@@ -506,12 +545,11 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                         maxGroupLevel: 0,
                         groupOperations: ['and'],
                     });
-
-                }, error: function (error) {
+                },
+                error: function (error) {
                     LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
                 }
             });
-
 
             //Consultar los campos del reporte
             //Consultar Los filtros
@@ -528,27 +566,21 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                             columns: datos.Lista_Columna,
                             summary: datos.summary
                         });
-
-
-                    } catch (e) {
-
-                    }
+                    } catch (e) { }
                 }, error: function (error) {
                     LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
                 }
             });
 
-            CargarPlantillasReporte();
+            POSRInventarios_CargarPlantillaReporte();
         }
-
-
     }
 
-    function CargarPlantillasReporte() {
+    function POSRInventarios_CargarPlantillaReporte() {
         SrvPlantillasReportes.ObtenerPlantillaReportes(txt_hgi_Reporte_Inventarios).then(function (result) {
 
             $('#POSRInventarios_Lista_Plantillas').dxSelectBox({
-                placeholder: "Seleccione una Plantilla",
+                placeholder: "Seleccione una plantilla",
                 dataSource: new DevExpress.data.ArrayStore({
                     data: result,
                     key: "Plantilla"
@@ -558,41 +590,40 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                 acceptCustomValue: true,
                 searchEnabled: true,
                 inputAttr: {
-                    id: "SlbListaPlantillas",
+                    id: "POSRInventarios_SlbListaPlantillas",
                 },
                 onFocusOut: function (data) {
                     $('#POSRInventarios_Lista_Plantillas').dxSelectBox({ placeholder: "" });
-                    $('#SlbListaPlantillas').val(txt_hgi_Plantilla_Filtros);
+                    $('#POSRInventarios_SlbListaPlantillas').val(txt_hgi_POSRInventarios_Plantilla);
                 },
                 onKeyUp: function (data) {
-                    txt_hgi_Plantilla_Filtros = $('#SlbListaPlantillas').val();
+                    txt_hgi_POSRInventarios_Plantilla = $('#POSRInventarios_SlbListaPlantillas').val();
                 },
                 onValueChanged: function (data) {
                     if (data.value != undefined && data.value != "") {
                         datos_item = data.component.option('selectedItem');
                         try {
-                            txt_hgi_Plantilla_Filtros = datos_item.Plantilla;
-                            ActivarAutoguardado();
-                        } catch (e) {
+                            txt_hgi_POSRInventarios_Plantilla = datos_item.Plantilla;
+                            POSRInventarios_ActivarAutoguardado();
+                        } catch (e) { }
 
-                        }
-                        $("#txtReporteTitulo").dxTextBox({ value: txt_hgi_Plantilla_Filtros });
+                        $("#POSRInventarios_txtReporteTitulo").dxTextBox({ value: txt_hgi_POSRInventarios_Plantilla });
 
                         if (datos_item != null) {
                             CargarPlantillaPOSRInventarios(datos_item);
                         }
                     } else
-                        txt_hgi_Plantilla_Filtros = data.component.option('selectedItem');
+                        txt_hgi_POSRInventarios_Plantilla = data.component.option('selectedItem');
                 }
             });
 
-            ActivarAutoguardado();
+            POSRInventarios_ActivarAutoguardado();
         });
     }
 
-    function ActivarAutoguardado() {
-        if (txt_hgi_Plantilla_Filtros != undefined) {
-            SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Inventarios, txt_hgi_Plantilla_Filtros).then(function (filtros_columnas) {
+    function POSRInventarios_ActivarAutoguardado() {
+        if (txt_hgi_POSRInventarios_Plantilla != undefined) {
+            SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Inventarios, txt_hgi_POSRInventarios_Plantilla).then(function (filtros_columnas) {
                 $('#wait').hide();
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
@@ -657,12 +688,12 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                     columnChooser: {
                         enabled: true,
                         mode: "select",
-                        title: "Selector de Columnas"
+                        title: "Selector de columnas"
                     },
                     "export": {
                         enabled: true,
-                        fileName: "Reporte",
-                        id: "BtnExportar",
+                        fileName: "Reporte de Inventario",
+                        id: "POSRInventarios_BtnExportar",
                         allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
                     },
                     searchPanel: {
@@ -676,7 +707,6 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                         allowedPageSizes: [100, 200, 1000],
                         showInfo: true
                     },
-
                     onToolbarPreparing: function (e) {
                         e.toolbarOptions.items.unshift(
                         {
@@ -711,11 +741,8 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                             }
                         })
                     },
-
                     //*************************************
                 }).dxDataGrid('instance');
-
-
             });
         }
     }
@@ -724,18 +751,14 @@ app.controller('POSRInventariosController', function POSRInventariosController($
 
         try {
             var datos = JSON.parse(datos_item.StrPlantillaFiltros);
-        } catch (e) {
+        } catch (e) { }
 
-        }
-
-
-        $('#filterBuilder').dxFilterBuilder('instance').option('value', datos);
+        $('#POSRInventarios_filterBuilder').dxFilterBuilder('instance').option('value', datos);
 
         $('#dataGridReportePOSRInventarios').dxDataGrid({ dataSource: '' });
 
         LimpiarConsultaPOSRInventarios();
     }
-
 
     $("#POSRInventarios_BtnGenerar").dxButton({
         stylingMode: "contained",
@@ -743,13 +766,13 @@ app.controller('POSRInventariosController', function POSRInventariosController($
         type: "success",
         width: 120,
         onClick: function (e) {
-            ReporteGenerarReporte();
+            POSRInventarios_GenerarReporte();
         }
     });
 
-    function ReporteGenerarReporte() {
+    function POSRInventarios_GenerarReporte() {
         if (txt_hgi_Reporte_Inventarios != undefined && txt_hgi_Reporte_Inventarios != "") {
-            const parametros = $('#filterBuilder').dxFilterBuilder('instance').option('value');
+            const parametros = $('#POSRInventarios_filterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Inventarios;
             if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
                 tipo_fecha = 'AñoPeriodo';
@@ -766,14 +789,14 @@ app.controller('POSRInventariosController', function POSRInventariosController($
 
                     LimpiarConsultaPOSRInventarios();
 
-                    if (txt_hgi_Plantilla_Filtros != "" && txt_hgi_Plantilla_Filtros != undefined) {
-                        SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Inventarios, txt_hgi_Plantilla_Filtros).then(function (filtros_columnas) {
+                    if (txt_hgi_POSRInventarios_Plantilla != "" && txt_hgi_POSRInventarios_Plantilla != undefined) {
+                        SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Inventarios, txt_hgi_POSRInventarios_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
-                            consultadatos(datos, filtros_columnas);
+                            POSRInventarios_ConsultaDatos(datos, filtros_columnas);
                         });
                     } else {
                         $('#wait').hide();
-                        consultadatos(datos, '');
+                        POSRInventarios_ConsultaDatos(datos, '');
                     }
 
                 }, error: function (error) {
@@ -782,13 +805,11 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                 }
             });
         } else {
-
             LoadSwalBasic('error', 'Notificación', "Debe seleccionar un reporte ", 'btn btn-danger', 'Aceptar');
         }
     }
 
-
-    function consultadatos(datos, filtros_columnas) {
+    function POSRInventarios_ConsultaDatos(datos, filtros_columnas) {
 
         gridDatos = $('#dataGridReportePOSRInventarios').dxDataGrid({
 
@@ -832,12 +853,12 @@ app.controller('POSRInventariosController', function POSRInventariosController($
             columnChooser: {
                 enabled: true,
                 mode: "select",
-                title: "Selector de Columnas"
+                title: "Selector de columnas"
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte",
-                id: "BtnExportar",
+                fileName: "Reporte de Inventario",
+                id: "POSRInventarios_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
             searchPanel: {
@@ -851,7 +872,6 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                 allowedPageSizes: [100, 200, 1000],
                 showInfo: true
             },
-
             onToolbarPreparing: function (e) {
                 e.toolbarOptions.items.unshift(
 				{
@@ -886,13 +906,11 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                     }
                 })
             },
-
             //*************************************
         }).dxDataGrid('instance');
     }
 
-
-    function sendStorageRequest(reporte, plantilla_usuario, dataType, method, data) {
+    function POSRInventarios_SendStorageRequest(reporte, plantilla_usuario, dataType, method, data) {
         var deferred = new $.Deferred;
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
@@ -914,7 +932,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
     }
 
     //******************************Estado del Filtro
-    function ConsultarCamposPlantilla(reporte, plantilla_usuario, dataType, method, data) {
+    function POSRInventarios_ConsultarCamposPlantilla(reporte, plantilla_usuario, dataType, method, data) {
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
             headers:
@@ -930,11 +948,11 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                 return error;
             }
         };
-        $.ajax(storageRequestSettings);
 
+        $.ajax(storageRequestSettings);
     }
 
-    function ActualizarCamposPlantilla(reporte, plantilla_usuario, dataType, method, datos) {
+    function POSRInventarios_ActualizarCamposPlantilla(reporte, plantilla_usuario, dataType, method, datos) {
 
         var deferred = new $.Deferred;
         var storageRequestSettings = {
@@ -958,7 +976,6 @@ app.controller('POSRInventariosController', function POSRInventariosController($
         $.ajax(storageRequestSettings);
         return deferred.promise();
     }
-
 
 });
 

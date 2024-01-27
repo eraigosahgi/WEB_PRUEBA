@@ -60,7 +60,7 @@
 
             <div class="col-md-3">
                 <!-- Filtrar por fecha -->
-                <div class="row" id="pnl_reporte_filtro_fechas" style="display: none;">
+                <div class="row" id="POSRInventarios_PnlFiltroFechas" style="display: none;">
                     <div class="col-md-6">
                         <div class="dx-field">
                             <div class="dx-field-value" style="width: 100%;">
@@ -78,8 +78,9 @@
                     </div>
                 </div>
                 <!--// Filtrar por fecha -->
+
                 <!-- Filtrar por año -->
-                <div class="row" id="pnl_reporte_filtro_periodos" style="display: none;">
+                <div class="row" id="POSRInventarios_PnlFiltroPeriodos" style="display: none;">
                     <div class="col-md-6">
                         <div class="dx-field">
                             <div class="dx-field-value" style="width: 100%;">
@@ -100,11 +101,12 @@
             </div>
         </div>
         <!--// Generación de informes -->
+
         <!-- Botón Generar informe -->
         <div class="row">
             <div class="col-md-6" id="POSRInventarios_panelGenerar" style="display: none;">
                 <div class="filter-container">
-                    <div id="filterBuilder"></div>
+                    <div id="POSRInventarios_filterBuilder"></div>
                     <div class="dx-clearfix"></div>
                 </div>
 
@@ -122,6 +124,7 @@
             </div>
         </div>
         <!--// Botón Generar informe -->
+
         <!-- Grid reporte -->
         <div class="row">
             <div class="col-md-12">
@@ -130,42 +133,43 @@
         </div>
         <!-- Grid reporte -->
 
-        <div class="form-group">
+        <!--<div class="form-group">
             <div class="">
                 <div id="Generar Reporte"></div>
             </div>
-        </div>
+        </div>-->
 
-        <!-- Modal Copiar plantila -->
-        <div id="modal_CopiaPlantillaFiltros" class="modal fade" style="display: none;">
+        <!-- Modal Copiar plantilla -->
+        <div id="POSRInventarios_ModalCopiarPlantilla" class="modal fade" style="display: none;">
             <div class="modal-dialog">
                 <div class="modal-content">
-                    <div class="modal-header">
-                        <h6 class="modal-title">Copia Plantilla</h6>
-                        <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_CopiaPlantillaFiltros');">×</button>
+                    <div id="EncabezadoModal" class="modal-header">
+                        <h5 style="margin-bottom: 0;">Copia plantilla</h5>
+                        <button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('POSRInventarios_ModalCopiarPlantilla');">x</button>
                     </div>
 
-                    <div class="modal-body">
-                        <div class="card-body">
-                            <div class="dx-field">
-                                <div class="dx-field-label">Usuario</div>
-                                <div class="dx-field-value">
-                                    <div data-hgi-combo="txtPlantillaFiltros_Usuario"></div>
-                                </div>
+                    <div class="modal-body" style="padding-top: 0;">
+                        <hr />
+                        <div class="dx-field">
+                            <div class="dx-field-label">Usuario</div>
+                            <div class="dx-field-value">
+                                <div id="POSRInventarios_ModalCopiarPlantilla_Usuario"></div>
                             </div>
                         </div>
+
+                        <div id="POSRInventarios_ResumenValidacion"></div>
                     </div>
 
                     <div class="modal-footer">
-                        <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
-                            <div id="BtnCancelarCopiaPlantillaFiltros" onclick="cerrarModal('modal_CopiaPlantillaFiltros');"></div>
-                            <div id="BtnGuardarCopiaPlantillaFiltros"></div>
+                        <div class="col-md-12 text-right" ">
+                            <div id="POSRInventarios_BtnCancelarCopiaPlantilla" onclick="cerrarModal('POSRInventarios_ModalCopiarPlantilla');"></div>
+                            <div id="POSRInventarios_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla"></div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <!--// Modal Copiar plantila -->
+        <!--// Modal Copiar plantilla -->
     </div>
 </div>
 
