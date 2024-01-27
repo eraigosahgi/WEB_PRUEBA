@@ -156,6 +156,16 @@ namespace HGIDataMigraciones
 				BEGIN
 					ALTER TABLE TblCajas
 					ADD StrTipoCaja varchar(50) NULL;
+				END
+
+
+				/********** CASO 746711 - Nuevo Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntOpcionEnvioDianPos' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD IntOpcionEnvioDianPos int NOT NULL default(0);
 				END" + Environment.NewLine;
 
 			if (auth.app_codigo < 23)
