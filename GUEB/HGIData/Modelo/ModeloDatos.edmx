@@ -383,13 +383,6 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntCoef" Type="numeric" Precision="17" Scale="8" Nullable="false" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
-        <!--Errores durante la generación:
-advertencia 6013: La tabla o vista 'QA_Hgi.dbo.TblAuditoriaEliminacion' no tiene definida una clave principal y no es posible inferir ninguna clave principal válida. Esta tabla o vista se ha excluido. Para usar la entidad, necesitará revisar el esquema, agregar las claves correctas y quitar sus comentarios.
-        <EntityType Name="TblAuditoriaEliminacion">
-          <Property Name="StrUsuario" Type="varchar" MaxLength="50" />
-          <Property Name="DatFechaInicio" Type="date" />
-          <Property Name="DatFechaFinal" Type="date" />
-        </EntityType>-->
         <EntityType Name="TblBalanzaRegistros">
           <Key>
             <PropertyRef Name="IntRegistro" />
@@ -8009,6 +8002,7 @@ advertencia 6013: La tabla o vista 'QA_Hgi.dbo.TblAuditoriaEliminacion' no tiene
           <Property Name="IntManImpuesto2" Type="smallint" Nullable="false" />
           <Property Name="IntNoPermite0" Type="smallint" Nullable="false" />
           <Property Name="IntImpuesto2Costo" Type="bit" Nullable="false" />
+          <Property Name="IntOpcionEnvioDianPos" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -30560,6 +30554,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblTransaccionesCaja" Relationship="Modelo.FK_TblTransaccionesCaja_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesCaja" />
           <NavigationProperty Name="TblTransaccionesRestriccion" Relationship="Modelo.FK_TblTransaccionesRestriccion_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesRestriccion" />
           <NavigationProperty Name="TblTransaccionUsuario" Relationship="Modelo.FK_TblTransaccionUsuario_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionUsuario" />
+          <Property Name="IntOpcionEnvioDianPos" Type="Int32" Nullable="false" />
         </EntityType>
         <Association Name="FK_TblMovimientosCaja_TblCajas">
           <End Type="Modelo.TblCajas" Role="TblCajas" Multiplicity="0..1" />
@@ -39337,6 +39332,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblTransacciones">
             <EntityTypeMapping TypeName="Modelo.TblTransacciones">
               <MappingFragment StoreEntitySet="TblTransacciones">
+                <ScalarProperty Name="IntOpcionEnvioDianPos" ColumnName="IntOpcionEnvioDianPos" />
                 <ScalarProperty Name="IntImpuesto2Costo" ColumnName="IntImpuesto2Costo" />
                 <ScalarProperty Name="IntNoPermite0" ColumnName="IntNoPermite0" />
                 <ScalarProperty Name="IntManImpuesto2" ColumnName="IntManImpuesto2" />
