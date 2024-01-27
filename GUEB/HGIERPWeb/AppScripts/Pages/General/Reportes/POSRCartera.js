@@ -1,4 +1,6 @@
-﻿
+﻿// Instanciar variables globales
+var txt_hgi_POSRCartera_Usuario;
+
 app.controller('POSRCarteraController', function POSRCarteraController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
     var dataGridReportePOSRCartera;
@@ -7,15 +9,24 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
     var indexSeleccionado = 0;
     var IdSeleccionado;
 
-    var gridDatos;
+    var gridDatos,
+        datos_item,
+        txt_hgi_POSRCartera_Reporte,
+        txt_hgi_POSRCartera_Plantilla;
 
-    var txt_hgi_Plantilla_Filtros;
     var reporte_cambios_pendientes = false;
 
     var txt_hgi_Fecha_Desde_Reporte_Cartera = new Date().toDateString();
     var txt_hgi_Fecha_Hasta_Reporte_Cartera = new Date().toDateString();
-    var datos_item;
     //************************************************
+
+    let POSRCartera_CodigoPermiso = 26500240;
+
+    var POSRCartera_ResumenValidacion = "POSRCartera_ResumenValidacion";
+    $("#POSRCartera_ResumenValidacion").dxValidationSummary(
+	{
+	    validationGroup: POSRCartera_ResumenValidacion
+	});
 
     $("#ckkcontraerresultadosPOSRCartera").dxCheckBox({
         value: true,
@@ -31,8 +42,6 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
     });
 
     generar_analytics('reporte', 'ingreso');
-
-
 
     function LimpiarConsultaPOSRCartera() {
 
@@ -63,10 +72,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                         } else {
                             return JSON.parse(sessionStorage.getItem('dx-widget-gallery-data-grid-storing'));
                         }
-
-                    } catch (e) {
-
-                    }
+                    } catch (e) {  }
                 },
                 customSave: function (state) {
                     sessionStorage.setItem('dx-widget-gallery-data-grid-storing', JSON.stringify(state));
@@ -97,12 +103,12 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
             columnChooser: {
                 enabled: true,
                 mode: "select",
-                title: "Selector de Columnas"
+                title: "Selector de columnas"
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte",
-                id: "BtnExportar",
+                fileName: "Reporte de Cartera",
+                id: "POSRCartera_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
             searchPanel: {
@@ -116,7 +122,6 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                 allowedPageSizes: [100, 200, 1000],
                 showInfo: true
             },
-
             onToolbarPreparing: function (e) {
                 e.toolbarOptions.items.unshift(
 				{
@@ -151,14 +156,11 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                     }
                 })
             },
-
             //*************************************
         }).dxDataGrid('instance');
     }
 
-    var txt_hgi_Reporte_Cartera;
-
-    var txt_hgi_Titulo_Reporte;
+    var txt_hgi_POSRCartera_TituloReporte;
     var Ingresar, Editar, Eliminar, titulo_Reporte_defecto;
     var txt_hgi_Tipo_Fecha_Reporte_Cartera = "Periodo";
     var txt_hgi_Expresado_En = "Pesos";
@@ -169,55 +171,101 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
     });
 
     $('#POSRCartera_Lista_Plantillas').dxSelectBox({
-        placeholder: "Seleccione una Plantilla",
+        placeholder: "Seleccione una plantilla",
     });
 
-    SrvComboTabla.ObtenerFiltro({
-        Nombre: 'Reporte_Usuario',
-        Titulo: 'Usuario',
-        urlapi: '/api/Usuarios/Consultar?valida_permiso=false',
-        ValidarVacio: true,
-        index: 1,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-    }).then(function (Datos) {
-        $scope.txtPlantillaFiltros_UsuarioPOSRCartera = Datos;
-    });
+    // Usuario
+    CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", "POSRCartera_ModalCopiarPlantilla_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", 1);
+    var POSRCartera_ModalCopiarPlantilla_Usuario = $("#POSRCartera_ModalCopiarPlantilla_Usuario").dxLookup({
+        tabIndex: POSRCartera_CodigoPermiso,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            // Obtener valor del campo
+            txt_hgi_POSRCartera_Usuario = e.value;
 
-    $("#BtnCancelarCopiaPlantillaFiltros").dxButton({
-        icon: "close",
-        text: "Cerrar",
-        type: "normal",
-        onClick: function (e) {
-            cerrarModal('modal_CopiaPlantillaFiltrosPOSRCartera');
-        }
-    });
+            // Obtener index campo
+            var index = $("#POSRCartera_ModalCopiarPlantilla_Usuario").dxLookup("instance").option().tabIndex;
 
-    $("#BtnGuardarCopiaPlantillaFiltros").dxButton({
+            // Validar campo vacío
+            if (txt_hgi_POSRCartera_Usuario == '' || txt_hgi_POSRCartera_Usuario == null) {
+                $('#POSRCartera_ModalCopiarPlantilla_Usuario').dxLookup({}).dxValidator({
+                    validationGroup: POSRCartera_ResumenValidacion,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Usuario requerido(a)'
+                        },
+                    ]
+                });
+
+                // Enfocar Usuario
+                POSRCartera_ModalCopiarPlantilla_Usuario.focus();
+            } else {
+                // Enfocar botón Copiar		
+                POSRCartera_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla.focus();
+            }
+        },
+    }).dxValidator({
+        validationGroup: POSRCartera_ResumenValidacion,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'Usuario requerido(a)'
+            },
+        ]
+    }).dxLookup('instance');
+
+    // Botón Copiar del modal Copiar plantilla
+    const POSRCartera_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla = $("#POSRCartera_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla").dxButton({
+        tabIndex: POSRCartera_CodigoPermiso + 1,
         icon: "copy",
         text: "Copiar",
         type: "default",
+        validationGroup: POSRCartera_ResumenValidacion,
         onClick: function (e) {
-            cerrarModal('modal_CopiaPlantillaFiltrosPOSRCartera');
-            SrvPlantillasReportes.CopiarPlantilla(txt_hgi_Reporte_Cartera, txt_hgi_Plantilla_Filtros, txt_hgi_Reporte_Usuario).then(function (result) {
-                LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Reporte_Usuario, 'btn btn-success', 'Aceptar');
-            });
-        }
-    });
+            // Validar si todos los campos del formulario están llenos
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+                // Cerrar modal Copiar plantilla
+                cerrarModal('POSRCartera_ModalCopiarPlantilla');
 
-    $("#txtReporteTitulo").dxTextBox({
+                // Copiar plantilla
+                SrvPlantillasReportes.CopiarPlantilla(txt_hgi_POSRCartera_Reporte, txt_hgi_POSRCartera_Plantilla, txt_hgi_POSRCartera_Usuario).then(function (result) {
+                    LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_POSRCartera_Usuario, 'btn btn-success', 'Aceptar');
+                });
+            } else {
+                // Enfocar campo Usuario
+                POSRCartera_ModalCopiarPlantilla_Usuario.focus();
+            }
+        }
+    }).dxButton('instance');
+
+    // Botón Cancelar del modal Copiar plantilla
+    $("#POSRCartera_ModalCopiarPlantilla_BtnCancelarCopiaPlantilla").dxButton({
+        icon: "close",
+        text: "Cancelar",
+        type: "normal",
+        onClick: function (e) {
+            cerrarModal('POSRCartera_ModalCopiarPlantilla');
+        }
+    });    
+
+    $("#POSRCartera_TituloReporte").dxTextBox({
         value: "",
         showClearButton: true,
         placeholder: "Nombre para guardar la plantilla",
         onValueChanged: function (data) {
-            txt_hgi_Titulo_Reporte = data.value;
+            txt_hgi_POSRCartera_TituloReporte = data.value;
         }
     });
 
     //Consultar lista de POSRCartera a los que tiene permiso	
     SrvReportes.ObtenerReportesXSubGrupo("2650024").then(function (result) {
         $('#POSRCartera_Lista_POSRCartera').dxSelectBox({
-            placeholder: "Seleccione el Reporte",
+            placeholder: "Seleccione el reporte",
             dataSource: new DevExpress.data.ArrayStore({
                 data: result.Datos,
                 key: "StrIdReporte"
@@ -228,7 +276,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                 //Reiniciamos la lista de POSRCartera
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
 
-                txt_hgi_Reporte_Cartera = data.value;
+                txt_hgi_POSRCartera_Reporte = data.value;
                 datos_item = data.component.option('selectedItem');
                 Ingresar = datos_item.Ingresar;
                 Editar = datos_item.Editar;
@@ -244,8 +292,8 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                         value: data_fechas[0],
                         layout: "horizontal",
                         onValueChanged: function (data) {
-                            $('#pnl_reporte_filtro_fechas').show();
-                            $('#pnl_reporte_filtro_periodos').hide();
+                            $('#POSRCartera_PnlFiltroFechas').show();
+                            $('#POSRCartera_PnlFiltroPeriodos').hide();
                             txt_hgi_Tipo_Fecha_Reporte_Cartera = data.value;
                             if (data.value == "Periodo") {
                                 $("#POSRCartera_FechaDesde").dxDateBox({ visible: false });
@@ -262,6 +310,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                         }
                     });
                 }
+
                 //Filtros por Periodos
                 if (datos_item.IntTipoFiltro == 1) {
 
@@ -312,20 +361,20 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                     });
 
 
-                    var data_fechas = ["Periodo", "Años", "Año"];
+                    var data_fechas = ["Periodo", "Rango", "Año"];
                     $("#RBFechasPOSRCartera").dxRadioGroup({
                         items: data_fechas,
                         value: data_fechas[0],
                         layout: "horizontal",
                         onValueChanged: function (data) {
-                            $('#pnl_reporte_filtro_fechas').hide();
-                            $('#pnl_reporte_filtro_periodos').show();
+                            $('#POSRCartera_PnlFiltroFechas').hide();
+                            $('#POSRCartera_PnlFiltroPeriodos').show();
                             txt_hgi_Tipo_Fecha_Reporte_Cartera = data.value;
                             if (data.value == "Periodo") {
                                 $("#POSRCartera_AnioDesde").dxLookup({ visible: false });
                                 $("#POSRCartera_AnioHasta").dxLookup({ visible: false });
                             }
-                            if (data.value == "Años") {
+                            if (data.value == "Rango") {
                                 $("#POSRCartera_AnioDesde").dxLookup({ visible: true });
                                 $("#POSRCartera_AnioHasta").dxLookup({ visible: true });
                             }
@@ -350,27 +399,23 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
         icon: "save",
         hint: "Guardar plantilla",
         onClick: function (e) {
-            if (!txt_hgi_Reporte_Cartera)
+            if (!txt_hgi_POSRCartera_Reporte)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
-            else if (!$('#SlbListaPlantillas').val()) {
-
-                LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar o digitar el nombre de plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $('#SlbListaPlantillas').focus(), '');
+            else if (!$('#POSRCartera_SlbListaPlantillas').val()) {
+                LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar o digitar el nombre de plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $('#POSRCartera_SlbListaPlantillas').focus(), '');
             }
             else {
-
 
                 var filstros = "";
 
                 try {
-                    filstros = JSON.stringify($('#filterBuilder').dxFilterBuilder('instance').option('value'));
-                } catch (e) {
-
-                }
+                    filstros = JSON.stringify($('#POSRCartera_filterBuilder').dxFilterBuilder('instance').option('value'));
+                } catch (e) { }
 
                 var plantilla_usuario =
 				{
-					StrIdReporte: txt_hgi_Reporte_Cartera,
-					StrPlantilla: $('#SlbListaPlantillas').val(),
+					StrIdReporte: txt_hgi_POSRCartera_Reporte,
+					StrPlantilla: $('#POSRCartera_SlbListaPlantillas').val(),
 					StrPlantillaFiltros: filstros,
 					StrPlantillaCampos: ''
 				};
@@ -378,11 +423,11 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                 SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
                     $('#wait').show();
 
-                    sendStorageRequest(txt_hgi_Reporte_Cartera, txt_hgi_Plantilla_Filtros, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-data-grid-storing'));
+                    POSRCartera_SendStorageRequest(txt_hgi_POSRCartera_Reporte, txt_hgi_POSRCartera_Plantilla, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-data-grid-storing'));
 
-                    CargarPlantillasReporte();
+                    POSRCartera_CargarPlantillaReporte();
 
-                    $('#POSRCartera_Lista_Plantillas').dxSelectBox({ value: $('#SlbListaPlantillas').val() });
+                    $('#POSRCartera_Lista_Plantillas').dxSelectBox({ value: $('#POSRCartera_SlbListaPlantillas').val() });
 
                     $('#POSRCartera_BtnGenerar').click();
                     $('#wait').hide();
@@ -396,12 +441,12 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
         icon: "clear",
         hint: "Eliminar plantilla",
         onClick: function (e) {
-            if (!txt_hgi_Reporte_Cartera)
+            if (!txt_hgi_POSRCartera_Reporte)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para eliminar la plantilla.", 'btn btn-danger', 'Aceptar');
-            else if (!txt_hgi_Plantilla_Filtros)
+            else if (!txt_hgi_POSRCartera_Plantilla)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
             else {
-                SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Cartera, txt_hgi_Plantilla_Filtros).then(function (result) {
+                SrvPlantillasReportes.Eliminar(txt_hgi_POSRCartera_Reporte, txt_hgi_POSRCartera_Plantilla).then(function (result) {
                     Evento_POSRCartera_Lista_POSRCartera();
                     $('#dataGridReportePOSRCartera').dxDataGrid({ dataSource: null });
                     $('#POSRCartera_Lista_Plantillas').dxSelectBox({ value: '' });
@@ -415,12 +460,12 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
         icon: "copy",
         hint: "Copiar plantilla",
         onClick: function (e) {
-            if (!txt_hgi_Reporte_Cartera)
+            if (!txt_hgi_POSRCartera_Reporte)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
-            else if (!txt_hgi_Plantilla_Filtros)
+            else if (!txt_hgi_POSRCartera_Plantilla)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
             else {
-                abrirModal("modal_CopiaPlantillaFiltrosPOSRCartera");
+                abrirModal("POSRCartera_ModalCopiarPlantilla");
             }
         }
     });
@@ -430,14 +475,13 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
         icon: "refresh",
         hint: "Cargar plantilla por defecto",
         onClick: function (e) {
-            if (!txt_hgi_Reporte_Cartera)
+            if (!txt_hgi_POSRCartera_Reporte)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
             else {
                 Evento_POSRCartera_Lista_POSRCartera();
             }
         }
     });
-
 
     $("#POSRCartera_FechaDesde").dxDateBox({
         type: "date",
@@ -454,6 +498,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
 		, onKeyDown: function (data) {
 		}
     });
+
     $("#POSRCartera_FechaHasta").dxDateBox({
         type: "date",
         visible: false,
@@ -476,10 +521,10 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
 
         LimpiarConsultaPOSRCartera();
 
-        if (txt_hgi_Reporte_Cartera) {
+        if (txt_hgi_POSRCartera_Reporte) {
             //Consultar Los filtros
             $.ajax({
-                url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarFiltros?reporte=' + txt_hgi_Reporte_Cartera, type: 'GET',
+                url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarFiltros?reporte=' + txt_hgi_POSRCartera_Reporte, type: 'GET',
                 headers:
 				{
 				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -489,7 +534,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                     try {
 
 
-                        $('#filterBuilder').dxFilterBuilder('instance').option('value', null);
+                        $('#POSRCartera_filterBuilder').dxFilterBuilder('instance').option('value', null);
 
 
                     } catch (e) {
@@ -498,7 +543,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
 
                     DevExpress.localization.locale('es');
 
-                    $("#filterBuilder").dxFilterBuilder({
+                    $("#POSRCartera_filterBuilder").dxFilterBuilder({
                         fields: datos,
                         groupOperationDescriptions: {
                             and: "Donde"
@@ -519,7 +564,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
             //Consultar los campos del reporte
             //Consultar Los filtros
             $.ajax({
-                url: sessionStorage.getItem("RutaServicios") + '/api/ReportesCampos/ObtenerCamposdelReporte?reporte=' + txt_hgi_Reporte_Cartera, type: 'GET',
+                url: sessionStorage.getItem("RutaServicios") + '/api/ReportesCampos/ObtenerCamposdelReporte?reporte=' + txt_hgi_POSRCartera_Reporte, type: 'GET',
                 headers:
 				{
 				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -541,17 +586,15 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                 }
             });
 
-            CargarPlantillasReporte();
+            POSRCartera_CargarPlantillaReporte();
         }
-
-
     }
 
-    function CargarPlantillasReporte() {
-        SrvPlantillasReportes.ObtenerPlantillaReportes(txt_hgi_Reporte_Cartera).then(function (result) {
+    function POSRCartera_CargarPlantillaReporte() {
+        SrvPlantillasReportes.ObtenerPlantillaReportes(txt_hgi_POSRCartera_Reporte).then(function (result) {
 
             $('#POSRCartera_Lista_Plantillas').dxSelectBox({
-                placeholder: "Seleccione una Plantilla",
+                placeholder: "Seleccione una plantilla",
                 dataSource: new DevExpress.data.ArrayStore({
                     data: result,
                     key: "Plantilla"
@@ -561,41 +604,41 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                 acceptCustomValue: true,
                 searchEnabled: true,
                 inputAttr: {
-                    id: "SlbListaPlantillas",
+                    id: "POSRCartera_SlbListaPlantillas",
                 },
                 onFocusOut: function (data) {
                     $('#POSRCartera_Lista_Plantillas').dxSelectBox({ placeholder: "" });
-                    $('#SlbListaPlantillas').val(txt_hgi_Plantilla_Filtros);
+                    $('#POSRCartera_SlbListaPlantillas').val(txt_hgi_POSRCartera_Plantilla);
                 },
                 onKeyUp: function (data) {
-                    txt_hgi_Plantilla_Filtros = $('#SlbListaPlantillas').val();
+                    txt_hgi_POSRCartera_Plantilla = $('#POSRCartera_SlbListaPlantillas').val();
                 },
                 onValueChanged: function (data) {
                     if (data.value != undefined && data.value != "") {
                         datos_item = data.component.option('selectedItem');
                         try {
-                            txt_hgi_Plantilla_Filtros = datos_item.Plantilla;
-                            ActivarAutoguardado();
+                            txt_hgi_POSRCartera_Plantilla = datos_item.Plantilla;
+                            POSRCartera_ActivarAutoguardado();
                         } catch (e) {
 
                         }
-                        $("#txtReporteTitulo").dxTextBox({ value: txt_hgi_Plantilla_Filtros });
+                        $("#POSRCartera_TituloReporte").dxTextBox({ value: txt_hgi_POSRCartera_Plantilla });
 
                         if (datos_item != null) {
                             CargarPlantillaPOSRCartera(datos_item);
                         }
                     } else
-                        txt_hgi_Plantilla_Filtros = data.component.option('selectedItem');
+                        txt_hgi_POSRCartera_Plantilla = data.component.option('selectedItem');
                 }
             });
 
-            ActivarAutoguardado();
+            POSRCartera_ActivarAutoguardado();
         });
     }
 
-    function ActivarAutoguardado() {
-        if (txt_hgi_Plantilla_Filtros != undefined) {
-            SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Cartera, txt_hgi_Plantilla_Filtros).then(function (filtros_columnas) {
+    function POSRCartera_ActivarAutoguardado() {
+        if (txt_hgi_POSRCartera_Plantilla != undefined) {
+            SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_POSRCartera_Reporte, txt_hgi_POSRCartera_Plantilla).then(function (filtros_columnas) {
                 $('#wait').hide();
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
@@ -660,12 +703,12 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                     columnChooser: {
                         enabled: true,
                         mode: "select",
-                        title: "Selector de Columnas"
+                        title: "Selector de columnas"
                     },
                     "export": {
                         enabled: true,
-                        fileName: "Reporte",
-                        id: "BtnExportar",
+                        fileName: "Reporte de Cartera",
+                        id: "POSRCartera_BtnExportar",
                         allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
                     },
                     searchPanel: {
@@ -679,7 +722,6 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                         allowedPageSizes: [100, 200, 1000],
                         showInfo: true
                     },
-
                     onToolbarPreparing: function (e) {
                         e.toolbarOptions.items.unshift(
                         {
@@ -714,11 +756,8 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                             }
                         })
                     },
-
                     //*************************************
                 }).dxDataGrid('instance');
-
-
             });
         }
     }
@@ -732,7 +771,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
         }
 
 
-        $('#filterBuilder').dxFilterBuilder('instance').option('value', datos);
+        $('#POSRCartera_filterBuilder').dxFilterBuilder('instance').option('value', datos);
 
         $('#dataGridReportePOSRCartera').dxDataGrid({ dataSource: '' });
 
@@ -746,13 +785,13 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
         type: "success",
         width: 120,
         onClick: function (e) {
-            ReporteGenerarReporte();
+            POSRCartera_GenerarReporte();
         }
     });
 
-    function ReporteGenerarReporte() {
-        if (txt_hgi_Reporte_Cartera != undefined && txt_hgi_Reporte_Cartera != "") {
-            const parametros = $('#filterBuilder').dxFilterBuilder('instance').option('value');
+    function POSRCartera_GenerarReporte() {
+        if (txt_hgi_POSRCartera_Reporte != undefined && txt_hgi_POSRCartera_Reporte != "") {
+            const parametros = $('#POSRCartera_filterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Cartera;
             if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
                 tipo_fecha = 'AñoPeriodo';
@@ -760,7 +799,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
             generar_analytics('reporte', 'generar POSRCartera');
             $('#wait').show();
             $.ajax({
-                url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/Consultar?parametros=' + parametros + '&tipo_fecha=' + tipo_fecha + '&fecha_desde=' + txt_hgi_Fecha_Desde_Reporte_Cartera + '&fecha_hasta=' + txt_hgi_Fecha_Hasta_Reporte_Cartera + "&reporte=" + txt_hgi_Reporte_Cartera, type: 'GET',
+                url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/Consultar?parametros=' + parametros + '&tipo_fecha=' + tipo_fecha + '&fecha_desde=' + txt_hgi_Fecha_Desde_Reporte_Cartera + '&fecha_hasta=' + txt_hgi_Fecha_Hasta_Reporte_Cartera + "&reporte=" + txt_hgi_POSRCartera_Reporte, type: 'GET',
                 headers:
 				{
 				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -769,14 +808,14 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
 
                     LimpiarConsultaPOSRCartera();
 
-                    if (txt_hgi_Plantilla_Filtros != "" && txt_hgi_Plantilla_Filtros != undefined) {
-                        SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Cartera, txt_hgi_Plantilla_Filtros).then(function (filtros_columnas) {
+                    if (txt_hgi_POSRCartera_Plantilla != "" && txt_hgi_POSRCartera_Plantilla != undefined) {
+                        SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_POSRCartera_Reporte, txt_hgi_POSRCartera_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
-                            consultadatos(datos, filtros_columnas);
+                            POSRCartera_ConsultaDatos(datos, filtros_columnas);
                         });
                     } else {
                         $('#wait').hide();
-                        consultadatos(datos, '');
+                        POSRCartera_ConsultaDatos(datos, '');
                     }
 
                 }, error: function (error) {
@@ -791,7 +830,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
     }
 
 
-    function consultadatos(datos, filtros_columnas) {
+    function POSRCartera_ConsultaDatos(datos, filtros_columnas) {
 
         gridDatos = $('#dataGridReportePOSRCartera').dxDataGrid({
 
@@ -835,12 +874,12 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
             columnChooser: {
                 enabled: true,
                 mode: "select",
-                title: "Selector de Columnas"
+                title: "Selector de columnas"
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte",
-                id: "BtnExportar",
+                fileName: "Reporte de Cartera",
+                id: "POSRCartera_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
             searchPanel: {
@@ -854,7 +893,6 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                 allowedPageSizes: [100, 200, 1000],
                 showInfo: true
             },
-
             onToolbarPreparing: function (e) {
                 e.toolbarOptions.items.unshift(
 				{
@@ -889,13 +927,12 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                     }
                 })
             },
-
             //*************************************
         }).dxDataGrid('instance');
     }
 
 
-    function sendStorageRequest(reporte, plantilla_usuario, dataType, method, data) {
+    function POSRCartera_SendStorageRequest(reporte, plantilla_usuario, dataType, method, data) {
         var deferred = new $.Deferred;
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
@@ -917,7 +954,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
     }
 
     //******************************Estado del Filtro
-    function ConsultarCamposPlantilla(reporte, plantilla_usuario, dataType, method, data) {
+    function POSRCartera_ConsultarCamposPlantilla(reporte, plantilla_usuario, dataType, method, data) {
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
             headers:
@@ -933,11 +970,11 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                 return error;
             }
         };
-        $.ajax(storageRequestSettings);
 
+        $.ajax(storageRequestSettings);
     }
 
-    function ActualizarCamposPlantilla(reporte, plantilla_usuario, dataType, method, datos) {
+    function POSRCartera_ActualizarCamposPlantilla(reporte, plantilla_usuario, dataType, method, datos) {
 
         var deferred = new $.Deferred;
         var storageRequestSettings = {
@@ -955,15 +992,13 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                 deferred.reject();
             }
         };
+
         if (datos) {
             storageRequestSettings.data = JSON.stringify(datos);
         }
+
         $.ajax(storageRequestSettings);
         return deferred.promise();
     }
-
-
 });
-
-
 
