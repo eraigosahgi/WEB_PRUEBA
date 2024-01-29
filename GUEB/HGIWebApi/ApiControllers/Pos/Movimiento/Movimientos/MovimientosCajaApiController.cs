@@ -177,7 +177,7 @@ namespace HGIWebApi.ApiControllers
 
 
                 ///Proceso para pasar de documento Temporal a Documento Real                              
-                TblFacturaE result = _ctrl_doc.ConvertirTempAConsecutivo(documento);
+                TblDocumentos result = _ctrl_doc.ConvertirTempAConsecutivo(documento);
 
                 var resultado = new
                 {
@@ -185,7 +185,7 @@ namespace HGIWebApi.ApiControllers
                     auth.App_Opcion_Usuario.Editar,
                     auth.App_Opcion_Usuario.Eliminar,
                     Datos = Convertir(tabla),
-                    documento_fe = result.StrRutaPDF
+                    documento = Ctrl_Documentos.ConvertirResult(result, string.Empty, auth, true)
                 };
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);

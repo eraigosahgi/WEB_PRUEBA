@@ -13,6 +13,7 @@ using HGICtrlGeneral.Terceros;
 using HGICtrlContable.Movimientos;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlAdministrativo.Movimientos;
+using HGICtrlAdministrativo.Productos;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -27,7 +28,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
         ///Proceso para convertir documento temporal en el consecutivo
         ///
-        public TblFacturaE ConvertirTempAConsecutivo(TblDocumentos documento)
+        public TblDocumentos ConvertirTempAConsecutivo(TblDocumentos documento)
         {
 
             try
@@ -46,7 +47,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 doc_consecutivo.IntDocumento = ConsultarDocumentoConsecutivo(documento.IntTransaccion) + 1;
                 doc_consecutivo.IdSeguridad = doc_idSeguridad;
-               
+
                 //doc_consecutivo = Insertar(doc_consecutivo);
                 if (Validaciones_documento(doc_consecutivo, doc_consecutivo.IntTransaccion, 0, 1) == true)
                 {
@@ -197,19 +198,23 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 //Se debe actualizar el documento con los parametros generales y valores por defecto
 
-               
+                if (trans.IntOpcionEnvioDianPos == 2) // envio automatico
+                {
+                    List<Guid> list_id_documento = new List<Guid>();
+                    list_id_documento.Add(doc_idSeguridad);
+                    Ctrl_Documentos Enviar_documentos = new Ctrl_Documentos(autenticacion);
 
-                List<Guid> list_id_documento = new List<Guid>();
-                list_id_documento.Add(doc_idSeguridad);
-                Ctrl_Documentos Enviar_documentos = new Ctrl_Documentos(autenticacion);
-                Enviar_documentos.Fe_Enviar(list_id_documento, trans);
+                    Enviar_documentos.Fe_Enviar(list_id_documento, trans);
 
-                //var objeto_retorno = Consultar(list_id_documento);                
+                    //Ctrl_DocumentosElectronicos _facturae2 = new Ctrl_DocumentosElectronicos(autenticacion);
+                    //result = _facturae2.ConsultarPorCodigo(list_id_documento.FirstOrDefault());
+                    TblDocumentos documento_fe = ConsultarPorCodigoDoc(doc_consecutivo.IntTransaccion, doc_consecutivo.IntDocumento);
 
-                Ctrl_DocumentosElectronicos _facturae2 = new Ctrl_DocumentosElectronicos(autenticacion);
-                TblFacturaE result = _facturae2.ConsultarPorCodigo(list_id_documento.FirstOrDefault());
+                    return documento_fe;
 
-                return result;
+                }
+
+                return doc_consecutivo;
             }
             catch (Exception ex)
             {
@@ -1115,6 +1120,17 @@ namespace HGICtrlAdministrativo.Movimientos
             return datos;
         }
 
+        public TblDocumentos ConsultarPorCodigoDoc(string codigo_transaccion, int documento)
+        {
+            var datos = (from item in context.TblDocumentos.Include("TblTerceros").Include("TblFacturaE")
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                               && item.IntTransaccion.Equals(codigo_transaccion)
+                               && item.IntDocumento == documento
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
         /// <summary>
         /// Obtiene todos los datos
         /// </summary>
@@ -1993,5 +2009,161 @@ namespace HGICtrlAdministrativo.Movimientos
         }
         #endregion
 
+
+
+        public static object ConvertirResult(TblDocumentos documento, string msg_excep, ModeloAutenticacion auth, bool habilitar_documento)
+        {
+
+            if (documento == null)
+            {
+                throw new ApplicationException("No se encontro documento");
+            }
+            //Se agrega validacion del documento si esta en un estado pausado por la DIAN para que no lo puedan modificar y solo se pueda enviar
+            HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos _docFe = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosElectronicos(auth);
+            TblFacturaE documento_fe = _docFe.ConsultarPorCodigo(documento.IntTransaccion, documento.IntDocumento);
+
+            var habilitar_btndian = true;
+            if (documento_fe != null && documento_fe.IntProceso.Equals(94))
+            {
+                if (habilitar_documento == true)
+                {
+                    habilitar_documento = false;
+                }
+            }
+            else if (documento_fe != null && documento_fe.IntEstado == 300)
+            {
+                habilitar_documento = false;
+                habilitar_btndian = false;
+            }
+            else
+            {
+                if (habilitar_documento == false)
+                {
+                    habilitar_btndian = false;
+                }
+            }
+
+            var habilitar_btnpago = false;
+            HGICtrlGeneral.Configuracion.Ctrl_Transacciones _tran = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
+            TblTransacciones transaccion = _tran.Consultar(documento.IntTransaccion);
+
+            if (transaccion.IntPuntoVenta == 1 && habilitar_documento == true)
+            {
+                habilitar_btnpago = true;
+            }
+
+            if (auth.App_Opcion_Usuario.Gestion == false && habilitar_documento == true && documento.Impresiones > 0)
+            {
+                habilitar_documento = false;
+                habilitar_btnpago = false;
+            }
+
+            var habilitar_btnajuste = false;
+            if (transaccion.IntPermiteAjuste == 1 && habilitar_documento == true)
+            {
+                habilitar_btnajuste = true;
+            }
+
+            Ctrl_Productos _producto = new Ctrl_Productos(auth);
+
+            object resultado = new
+            {
+                habilitar_documento = habilitar_documento,
+                habilitar_btndian,
+                habilitar_btnpago,
+                habilitar_btnajuste,
+                mensaje_contable = msg_excep,
+                documento.IntTransaccion,
+                documento.IntDocumento,
+                documento.StrTercero,
+                documento.DatFecha,
+                documento.IntTranAux,
+                documento.IntDocRef,
+                documento.DatVencimiento,
+                documento.StrPlazo,
+                documento.StrFormaDePagoDian,
+                documento.IntPorDescuento,
+                documento.IntValor,
+                documento.IntSubtotal,
+                documento.IntDDescuento,
+                documento.IntIva,
+                documento.IntVrImpuesto1,
+                documento.IntTotal,
+                documento.IntRetFte,
+                documento.IntRetIva,
+                documento.IntRetCree,
+                documento.IntRetIca,
+                documento.IntNeto,
+                documento.IdSeguridad,
+                documento.StrMoneda,
+                documento.IntConceptoNotasDian,
+                documento.StrConceptoDocAdicional,
+                documento.StrObservaciones,
+                documento.DatFecha1,
+                documento.DatFecha2,
+                documento.DatFecha3,
+                documento.DatFecha4,
+                documento.StrReferencia1,
+                documento.IntBodega,
+                documento.IntBodegaDes,
+                documento.IntPedido,
+                documento.IntCartera,
+                documento.StrSucursal,
+                documento.StrCCosto,
+                documento.StrSubCCosto,
+                documento.IntTotalesManual,
+                documento.StrDVendedor,
+                documento.StrClase,
+                documento.IntOtrosCobros,
+                documento.StrParametroDoc,
+                detalles = documento.TblDetalleDocumentos.Select(det => new
+                {
+                    det.IntTransaccion,
+                    det.IntDocumento,
+                    det.StrProducto,
+                    //det.TblProductos.StrDescripcion,
+                    StrDescripcion = _producto.Consultar(det.StrProducto).StrDescripcion,
+                    det.IntGratis,
+                    det.IntBienCubierto,
+                    det.IntCantidad,
+                    det.IntValorUnitario,
+                    det.IntValorIva,
+                    det.IntValorTotal,
+                    IntPorDescuento = det.IntPorDescuento,
+                    det.IntValorDescuento,
+                    det.IntVrImpuesto1,
+                    det.IntVrImpuesto2,
+                    det.IntValorCosto,
+                    det.IntVlrBaseImpto,
+                    det.IdSeguridad,
+                    det.IntId,
+                    det.StrSucursal,
+                    det.StrCCosto,
+                    det.StrSubCCosto,
+                    IntTotal = (det.IntValorTotal) + (det.IntValorIva + det.IntVrImpuesto1 + det.IntVrImpuesto2) - det.IntValorDescuento
+                }).OrderBy(d => d.IntId),
+                facturae = new
+                {
+                    IntEstado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntEstado : 0,
+                    descripcion_estado = (documento.TblFacturaE != null) ? (Cl_Enumeracion.GetDescription(Cl_Enumeracion.GetEnumObjectByValue<EstadoFacturaE>((int)documento.TblFacturaE.IntEstado))) : string.Empty,
+                    StrRutaXML = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaXML : string.Empty,
+                    StrRutaPDF = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrRutaPDF : string.Empty,
+                    IntProcesoFinalizado = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntProcesoFinalizado : 0,
+                    IntAceptacionAdquiriente = (documento.TblFacturaE != null) ? documento.TblFacturaE.IntAceptacionAdquiriente : 0,
+                    StrMotivoRechazo = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrMotivoRechazo : string.Empty,
+                    StrUrlAuditoria = (documento.TblFacturaE != null) ? documento.TblFacturaE.StrUrlAuditoria : string.Empty,
+                },
+                Permiso = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    auth.App_Opcion_Usuario.Imprimir,
+                    auth.App_Opcion_Usuario.Gestion,
+                }
+            };
+
+            return resultado;
+        }
     }
 }
