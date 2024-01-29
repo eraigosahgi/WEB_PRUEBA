@@ -1334,7 +1334,8 @@ namespace HGIWebApi.ApiControllers
                     mensaje_control_rangos = mensaje_rangos,
                     temporal_usuario = temporal,
                     empresa_maneja_temporales = (datos_empresa.IntTempxUsuario) ? true : false,
-                    crea_encabezado_doc = transaccion.IntCreaEncabezadoDoc
+                    crea_encabezado_doc = transaccion.IntCreaEncabezadoDoc,
+                    tipo_envio_dian_pos = transaccion.IntOpcionEnvioDianPos
                 };
 
                 //Respuesta exitosa
