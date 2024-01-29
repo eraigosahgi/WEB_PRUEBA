@@ -1,21 +1,32 @@
-﻿
+﻿// Instanciar variables globales
+var txt_hgi_POSRSeguridad_Usuario;
+
 app.controller('POSRSeguridadController', function POSRSeguridadController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
     var dataGridReportePOSRSeguridad;
 
     var seleccion;
     var indexSeleccionado = 0;
-    var IdSeleccionado;
+    var IdSeleccionado,
+        gridDatos,
+        datos_item,
+        txt_hgi_POSRSeguridad_Reporte,
+        txt_hgi_POSRSeguridad_Plantilla,
+        txt_hgi_POSRSeguridad_TituloReporte;
 
-    var gridDatos;
-
-    var txt_hgi_Plantilla_Filtros;
     var reporte_cambios_pendientes = false;
 
     var txt_hgi_Fecha_Desde_Reporte_Seguridad = new Date().toDateString();
     var txt_hgi_Fecha_Hasta_Reporte_Seguridad = new Date().toDateString();
-    var datos_item;
     //************************************************
+
+    let POSRSeguridad_CodigoPermiso = 26500410;
+
+    var POSRSeguridad_ResumenValidacion = "POSRSeguridad_ResumenValidacion";
+    $("#POSRSeguridad_ResumenValidacion").dxValidationSummary(
+	{
+	    validationGroup: POSRSeguridad_ResumenValidacion
+	});
 
     $("#ckkcontraerresultadosPOSRSeguridad").dxCheckBox({
         value: true,
@@ -31,8 +42,6 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
     });
 
     generar_analytics('reporte', 'ingreso');
-
-
 
     function LimpiarConsultaPOSRSeguridad() {
 
@@ -97,12 +106,12 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
             columnChooser: {
                 enabled: true,
                 mode: "select",
-                title: "Selector de Columnas"
+                title: "Selector de columnas"
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte",
-                id: "BtnExportar",
+                fileName: "Reporte de Seguridad",
+                id: "POSRSeguridad_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
             searchPanel: {
@@ -116,7 +125,6 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                 allowedPageSizes: [100, 200, 1000],
                 showInfo: true
             },
-
             onToolbarPreparing: function (e) {
                 e.toolbarOptions.items.unshift(
 				{
@@ -151,14 +159,10 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                     }
                 })
             },
-
             //*************************************
         }).dxDataGrid('instance');
     }
 
-    var txt_hgi_Reporte_Seguridad;
-
-    var txt_hgi_Titulo_Reporte;
     var Ingresar, Editar, Eliminar, titulo_Reporte_defecto;
     var txt_hgi_Tipo_Fecha_Reporte_Seguridad = "Periodo";
     var txt_hgi_Expresado_En = "Pesos";
@@ -169,55 +173,102 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
     });
 
     $('#POSRSeguridad_Lista_Plantillas').dxSelectBox({
-        placeholder: "Seleccione una Plantilla",
+        placeholder: "Seleccione una plantilla",
     });
 
-    SrvComboTabla.ObtenerFiltro({
-        Nombre: 'Reporte_Usuario',
-        Titulo: 'Usuario',
-        urlapi: '/api/Usuarios/Consultar?valida_permiso=false',
-        ValidarVacio: true,
-        index: 1,
-        LargoCodigo: 3,
-        LargoTexto: 9,
-    }).then(function (Datos) {
-        $scope.txtPlantillaFiltros_Usuario = Datos;
-    });
+    // Usuario
+    CargarListaLookup("/api/Usuarios/ConsultarNew?valida_permiso=false", "POSRSeguridad_ModalCopiarPlantilla_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", 1);
+    var POSRSeguridad_ModalCopiarPlantilla_Usuario = $("#POSRSeguridad_ModalCopiarPlantilla_Usuario").dxLookup({
+        tabIndex: POSRSeguridad_CodigoPermiso,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            // Obtener valor del campo
+            txt_hgi_POSRSeguridad_Usuario = e.value;
 
-    $("#BtnCancelarCopiaPlantillaFiltros").dxButton({
-        icon: "close",
-        text: "Cerrar",
-        type: "normal",
-        onClick: function (e) {
-            cerrarModal('modal_CopiaPlantillaFiltros');
-        }
-    });
+            // Obtener index campo
+            var index = $("#POSRSeguridad_ModalCopiarPlantilla_Usuario").dxLookup("instance").option().tabIndex;
 
-    $("#BtnGuardarCopiaPlantillaFiltros").dxButton({
+            // Validar campo vacío
+            if (txt_hgi_POSRSeguridad_Usuario == '' || txt_hgi_POSRSeguridad_Usuario == null) {
+                $('#POSRSeguridad_ModalCopiarPlantilla_Usuario').dxLookup({}).dxValidator({
+                    validationGroup: POSRSeguridad_ResumenValidacion,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Usuario requerido(a)'
+                        },
+                    ]
+                });
+
+                // Enfocar Usuario
+                POSRSeguridad_ModalCopiarPlantilla_Usuario.focus();
+            } else {
+                // Enfocar botón Copiar		
+                POSRSeguridad_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla.focus();
+            }
+        },
+    }).dxValidator({
+        validationGroup: POSRSeguridad_ResumenValidacion,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'Usuario requerido(a)'
+            },
+        ]
+    }).dxLookup('instance');
+
+    // Botón Copiar del modal Copiar plantilla
+    const POSRSeguridad_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla = $("#POSRSeguridad_ModalCopiarPlantilla_BtnGuardarCopiaPlantilla").dxButton({
+        tabIndex: POSRSeguridad_CodigoPermiso + 1,
         icon: "copy",
         text: "Copiar",
         type: "default",
+        validationGroup: POSRSeguridad_ResumenValidacion,
         onClick: function (e) {
-            cerrarModal('modal_CopiaPlantillaFiltros');
-            SrvPlantillasReportes.CopiarPlantilla(txt_hgi_Reporte_Seguridad, txt_hgi_Plantilla_Filtros, txt_hgi_Reporte_Usuario).then(function (result) {
-                LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_Reporte_Usuario, 'btn btn-success', 'Aceptar');
-            });
+            // Validar si todos los campos del formulario están llenos
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+                // Cerrar modal Copiar plantilla
+                cerrarModal('POSRSeguridad_ModalCopiarPlantilla');
+
+                // Copiar plantilla
+                SrvPlantillasReportes.CopiarPlantilla(txt_hgi_POSRSeguridad_Reporte, txt_hgi_POSRSeguridad_Plantilla, txt_hgi_POSRSeguridad_Usuario).then(function (result) {
+                    LoadSwalBasic('success', 'Notificación', "Plantilla copiada con éxito para el usuario " + txt_hgi_POSRSeguridad_Usuario, 'btn btn-success', 'Aceptar');
+                });
+            } else {
+                // Enfocar campo Usuario
+                POSRSeguridad_ModalCopiarPlantilla_Usuario.focus();
+            }
+        }
+    }).dxButton('instance');  
+
+    // Botón Cancelar del modal Copiar plantilla
+    $("#POSRSeguridad_ModalCopiarPlantilla_BtnCancelarCopiaPlantilla").dxButton({
+        icon: "close",
+        text: "Cancelar",
+        type: "normal",
+        onClick: function (e) {
+            cerrarModal('POSRSeguridad_ModalCopiarPlantilla');
         }
     });
 
-    $("#txtReporteTitulo").dxTextBox({
+    // Título reporte
+    $("#POSRSeguridad_txtReporteTitulo").dxTextBox({
         value: "",
         showClearButton: true,
         placeholder: "Nombre para guardar la plantilla",
         onValueChanged: function (data) {
-            txt_hgi_Titulo_Reporte = data.value;
+            txt_hgi_POSRSeguridad_TituloReporte = data.value;
         }
     });
 
     //Consultar lista de POSRSeguridad a los que tiene permiso	
     SrvReportes.ObtenerReportesXSubGrupo("2650041").then(function (result) {
         $('#POSRSeguridad_Lista_POSRSeguridad').dxSelectBox({
-            placeholder: "Seleccione el Reporte",
+            placeholder: "Seleccione el reporte",
             dataSource: new DevExpress.data.ArrayStore({
                 data: result.Datos,
                 key: "StrIdReporte"
@@ -228,7 +279,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                 //Reiniciamos la lista de POSRSeguridad
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
 
-                txt_hgi_Reporte_Seguridad = data.value;
+                txt_hgi_POSRSeguridad_Reporte = data.value;
                 datos_item = data.component.option('selectedItem');
                 Ingresar = datos_item.Ingresar;
                 Editar = datos_item.Editar;
@@ -244,8 +295,8 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                         value: data_fechas[0],
                         layout: "horizontal",
                         onValueChanged: function (data) {
-                            $('#pnl_reporte_filtro_fechas').show();
-                            $('#pnl_reporte_filtro_periodos').hide();
+                            $('#POSRSeguridad_PnlFiltroFechas').show();
+                            $('#POSRSeguridad_PnlFiltroPeriodos').hide();
                             txt_hgi_Tipo_Fecha_Reporte_Seguridad = data.value;
                             if (data.value == "Periodo") {
                                 $("#POSRSeguridad_FechaDesde").dxDateBox({ visible: false });
@@ -262,6 +313,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                         }
                     });
                 }
+
                 //Filtros por Periodos
                 if (datos_item.IntTipoFiltro == 1) {
 
@@ -305,27 +357,26 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                                     }
                                 }
                             });
-
-                        }, error: function (error) {
+                        },
+                        error: function (error) {
                             LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
                         }
                     });
 
-
-                    var data_fechas = ["Periodo", "Años", "Año"];
+                    var data_fechas = ["Periodo", "Rango", "Año"];
                     $("#RBFechasPOSRSeguridad").dxRadioGroup({
                         items: data_fechas,
                         value: data_fechas[0],
                         layout: "horizontal",
                         onValueChanged: function (data) {
-                            $('#pnl_reporte_filtro_fechas').hide();
-                            $('#pnl_reporte_filtro_periodos').show();
+                            $('#POSRSeguridad_PnlFiltroFechas').hide();
+                            $('#POSRSeguridad_PnlFiltroPeriodos').show();
                             txt_hgi_Tipo_Fecha_Reporte_Seguridad = data.value;
                             if (data.value == "Periodo") {
                                 $("#POSRSeguridad_AnioDesde").dxLookup({ visible: false });
                                 $("#POSRSeguridad_AnioHasta").dxLookup({ visible: false });
                             }
-                            if (data.value == "Años") {
+                            if (data.value == "Rango") {
                                 $("#POSRSeguridad_AnioDesde").dxLookup({ visible: true });
                                 $("#POSRSeguridad_AnioHasta").dxLookup({ visible: true });
                             }
@@ -340,7 +391,6 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                 //*******************
                 Evento_POSRSeguridad_Lista_POSRSeguridad();
                 //*******************
-
             }
         })
     });
@@ -350,26 +400,23 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
         icon: "save",
         hint: "Guardar plantilla",
         onClick: function (e) {
-            if (!txt_hgi_Reporte_Seguridad)
+            if (!txt_hgi_POSRSeguridad_Reporte)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para guardar la plantilla.", 'btn btn-danger', 'Aceptar');
-            else if (!$('#SlbListaPlantillas').val()) {
-
-                LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar o digitar el nombre de plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $('#SlbListaPlantillas').focus(), '');
+            else if (!$('#POSRSeguridad_SlbListaPlantillas').val()) {
+                LoadSwalConfirm('error', 'Notificación', 'Debe seleccionar o digitar el nombre de plantilla para continuar.', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $('#POSRSeguridad_SlbListaPlantillas').focus(), '');
             }
             else {
 
                 var filstros = "";
 
                 try {
-                    filstros = JSON.stringify($('#filterBuilder').dxFilterBuilder('instance').option('value'));
-                } catch (e) {
-
-                }
+                    filstros = JSON.stringify($('#POSRSeguridad_filterBuilder').dxFilterBuilder('instance').option('value'));
+                } catch (e) { }
 
                 var plantilla_usuario =
 				{
-					StrIdReporte: txt_hgi_Reporte_Seguridad,
-					StrPlantilla: $('#SlbListaPlantillas').val(),
+					StrIdReporte: txt_hgi_POSRSeguridad_Reporte,
+					StrPlantilla: $('#POSRSeguridad_SlbListaPlantillas').val(),
 					StrPlantillaFiltros: filstros,
 					StrPlantillaCampos: ''
 				};
@@ -377,11 +424,11 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                 SrvPlantillasReportes.Guardar(plantilla_usuario).then(function (result) {
                     $('#wait').show();
 
-                    sendStorageRequest(txt_hgi_Reporte_Seguridad, txt_hgi_Plantilla_Filtros, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-data-grid-storing'));
+                    POSRSeguridad_sendStorageRequest(txt_hgi_POSRSeguridad_Reporte, txt_hgi_POSRSeguridad_Plantilla, "text", "PUT", sessionStorage.getItem('dx-widget-gallery-data-grid-storing'));
 
-                    CargarPlantillasReporte();
+                    POSRSeguridad_CargarPlantillasReporte();
 
-                    $('#POSRSeguridad_Lista_Plantillas').dxSelectBox({ value: $('#SlbListaPlantillas').val() });
+                    $('#POSRSeguridad_Lista_Plantillas').dxSelectBox({ value: $('#POSRSeguridad_SlbListaPlantillas').val() });
 
                     $('#POSRSeguridad_BtnGenerar').click();
                     $('#wait').hide();
@@ -395,12 +442,12 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
         icon: "clear",
         hint: "Eliminar plantilla",
         onClick: function (e) {
-            if (!txt_hgi_Reporte_Seguridad)
+            if (!txt_hgi_POSRSeguridad_Reporte)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para eliminar la plantilla.", 'btn btn-danger', 'Aceptar');
-            else if (!txt_hgi_Plantilla_Filtros)
+            else if (!txt_hgi_POSRSeguridad_Plantilla)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
             else {
-                SrvPlantillasReportes.Eliminar(txt_hgi_Reporte_Seguridad, txt_hgi_Plantilla_Filtros).then(function (result) {
+                SrvPlantillasReportes.Eliminar(txt_hgi_POSRSeguridad_Reporte, txt_hgi_POSRSeguridad_Plantilla).then(function (result) {
                     Evento_POSRSeguridad_Lista_POSRSeguridad();
                     $('#dataGridReportePOSRSeguridad').dxDataGrid({ dataSource: null });
                     $('#POSRSeguridad_Lista_Plantillas').dxSelectBox({ value: '' });
@@ -414,12 +461,12 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
         icon: "copy",
         hint: "Copiar plantilla",
         onClick: function (e) {
-            if (!txt_hgi_Reporte_Seguridad)
+            if (!txt_hgi_POSRSeguridad_Reporte)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
-            else if (!txt_hgi_Plantilla_Filtros)
+            else if (!txt_hgi_POSRSeguridad_Plantilla)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar una plantilla para continuar.", 'btn btn-danger', 'Aceptar');
             else {
-                abrirModal("modal_CopiaPlantillaFiltros");
+                abrirModal("POSRSeguridad_ModalCopiarPlantilla");
             }
         }
     });
@@ -429,14 +476,13 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
         icon: "refresh",
         hint: "Cargar plantilla por defecto",
         onClick: function (e) {
-            if (!txt_hgi_Reporte_Seguridad)
+            if (!txt_hgi_POSRSeguridad_Reporte)
                 LoadSwalBasic('error', 'Notificación', "Debe seleccionar un Reporte para copiar la plantilla.", 'btn btn-danger', 'Aceptar');
             else {
                 Evento_POSRSeguridad_Lista_POSRSeguridad();
             }
         }
     });
-
 
     $("#POSRSeguridad_FechaDesde").dxDateBox({
         type: "date",
@@ -453,6 +499,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
 		, onKeyDown: function (data) {
 		}
     });
+
     $("#POSRSeguridad_FechaHasta").dxDateBox({
         type: "date",
         visible: false,
@@ -475,10 +522,10 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
 
         LimpiarConsultaPOSRSeguridad();
 
-        if (txt_hgi_Reporte_Seguridad) {
+        if (txt_hgi_POSRSeguridad_Reporte) {
             //Consultar Los filtros
             $.ajax({
-                url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarFiltros?reporte=' + txt_hgi_Reporte_Seguridad, type: 'GET',
+                url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/ConsultarFiltros?reporte=' + txt_hgi_POSRSeguridad_Reporte, type: 'GET',
                 headers:
 				{
 				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -486,18 +533,12 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                 success: function (datos) {
 
                     try {
-
-
-                        $('#filterBuilder').dxFilterBuilder('instance').option('value', null);
-
-
-                    } catch (e) {
-
-                    }
+                        $('#POSRSeguridad_filterBuilder').dxFilterBuilder('instance').option('value', null);
+                    } catch (e) { }
 
                     DevExpress.localization.locale('es');
 
-                    $("#filterBuilder").dxFilterBuilder({
+                    $("#POSRSeguridad_filterBuilder").dxFilterBuilder({
                         fields: datos,
                         groupOperationDescriptions: {
                             and: "Donde"
@@ -508,17 +549,16 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                         maxGroupLevel: 0,
                         groupOperations: ['and'],
                     });
-
-                }, error: function (error) {
+                },
+                error: function (error) {
                     LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
                 }
             });
 
-
             //Consultar los campos del reporte
             //Consultar Los filtros
             $.ajax({
-                url: sessionStorage.getItem("RutaServicios") + '/api/ReportesCampos/ObtenerCamposdelReporte?reporte=' + txt_hgi_Reporte_Seguridad, type: 'GET',
+                url: sessionStorage.getItem("RutaServicios") + '/api/ReportesCampos/ObtenerCamposdelReporte?reporte=' + txt_hgi_POSRSeguridad_Reporte, type: 'GET',
                 headers:
 				{
 				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -530,27 +570,22 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                             columns: datos.Lista_Columna,
                             summary: datos.summary
                         });
-
-
-                    } catch (e) {
-
-                    }
-                }, error: function (error) {
+                    } catch (e) { }
+                },
+                error: function (error) {
                     LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
                 }
             });
 
-            CargarPlantillasReporte();
+            POSRSeguridad_CargarPlantillasReporte();
         }
-
-
     }
 
-    function CargarPlantillasReporte() {
-        SrvPlantillasReportes.ObtenerPlantillaReportes(txt_hgi_Reporte_Seguridad).then(function (result) {
+    function POSRSeguridad_CargarPlantillasReporte() {
+        SrvPlantillasReportes.ObtenerPlantillaReportes(txt_hgi_POSRSeguridad_Reporte).then(function (result) {
 
             $('#POSRSeguridad_Lista_Plantillas').dxSelectBox({
-                placeholder: "Seleccione una Plantilla",
+                placeholder: "Seleccione una plantilla",
                 dataSource: new DevExpress.data.ArrayStore({
                     data: result,
                     key: "Plantilla"
@@ -560,41 +595,40 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                 acceptCustomValue: true,
                 searchEnabled: true,
                 inputAttr: {
-                    id: "SlbListaPlantillas",
+                    id: "POSRSeguridad_SlbListaPlantillas",
                 },
                 onFocusOut: function (data) {
                     $('#POSRSeguridad_Lista_Plantillas').dxSelectBox({ placeholder: "" });
-                    $('#SlbListaPlantillas').val(txt_hgi_Plantilla_Filtros);
+                    $('#POSRSeguridad_SlbListaPlantillas').val(txt_hgi_POSRSeguridad_Plantilla);
                 },
                 onKeyUp: function (data) {
-                    txt_hgi_Plantilla_Filtros = $('#SlbListaPlantillas').val();
+                    txt_hgi_POSRSeguridad_Plantilla = $('#POSRSeguridad_SlbListaPlantillas').val();
                 },
                 onValueChanged: function (data) {
                     if (data.value != undefined && data.value != "") {
                         datos_item = data.component.option('selectedItem');
                         try {
-                            txt_hgi_Plantilla_Filtros = datos_item.Plantilla;
-                            ActivarAutoguardado();
-                        } catch (e) {
+                            txt_hgi_POSRSeguridad_Plantilla = datos_item.Plantilla;
+                            POSRSeguridad_ActivarAutoguardado();
+                        } catch (e) { }
 
-                        }
-                        $("#txtReporteTitulo").dxTextBox({ value: txt_hgi_Plantilla_Filtros });
+                        $("#POSRSeguridad_txtReporteTitulo").dxTextBox({ value: txt_hgi_POSRSeguridad_Plantilla });
 
                         if (datos_item != null) {
                             CargarPlantillaPOSRSeguridad(datos_item);
                         }
                     } else
-                        txt_hgi_Plantilla_Filtros = data.component.option('selectedItem');
+                        txt_hgi_POSRSeguridad_Plantilla = data.component.option('selectedItem');
                 }
             });
 
-            ActivarAutoguardado();
+            POSRSeguridad_ActivarAutoguardado();
         });
     }
 
-    function ActivarAutoguardado() {
-        if (txt_hgi_Plantilla_Filtros != undefined) {
-            SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Seguridad, txt_hgi_Plantilla_Filtros).then(function (filtros_columnas) {
+    function POSRSeguridad_ActivarAutoguardado() {
+        if (txt_hgi_POSRSeguridad_Plantilla != undefined) {
+            SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_POSRSeguridad_Reporte, txt_hgi_POSRSeguridad_Plantilla).then(function (filtros_columnas) {
                 $('#wait').hide();
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
@@ -659,12 +693,12 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                     columnChooser: {
                         enabled: true,
                         mode: "select",
-                        title: "Selector de Columnas"
+                        title: "Selector de columnas"
                     },
                     "export": {
                         enabled: true,
-                        fileName: "Reporte",
-                        id: "BtnExportar",
+                        fileName: "Reporte de Seguridad",
+                        id: "POSRSeguridad_BtnExportar",
                         allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
                     },
                     searchPanel: {
@@ -678,7 +712,6 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                         allowedPageSizes: [100, 200, 1000],
                         showInfo: true
                     },
-
                     onToolbarPreparing: function (e) {
                         e.toolbarOptions.items.unshift(
                         {
@@ -713,11 +746,8 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                             }
                         })
                     },
-
                     //*************************************
                 }).dxDataGrid('instance');
-
-
             });
         }
     }
@@ -731,7 +761,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
         }
 
 
-        $('#filterBuilder').dxFilterBuilder('instance').option('value', datos);
+        $('#POSRSeguridad_filterBuilder').dxFilterBuilder('instance').option('value', datos);
 
         $('#dataGridReportePOSRSeguridad').dxDataGrid({ dataSource: '' });
 
@@ -745,13 +775,13 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
         type: "success",
         width: 120,
         onClick: function (e) {
-            ReporteGenerarReporte();
+            POSRSeguridad_GenerarReporte();
         }
     });
 
-    function ReporteGenerarReporte() {
-        if (txt_hgi_Reporte_Seguridad != undefined && txt_hgi_Reporte_Seguridad != "") {
-            const parametros = $('#filterBuilder').dxFilterBuilder('instance').option('value');
+    function POSRSeguridad_GenerarReporte() {
+        if (txt_hgi_POSRSeguridad_Reporte != undefined && txt_hgi_POSRSeguridad_Reporte != "") {
+            const parametros = $('#POSRSeguridad_filterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Seguridad;
             if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
                 tipo_fecha = 'AñoPeriodo';
@@ -759,7 +789,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
             generar_analytics('reporte', 'generar POSRSeguridad');
             $('#wait').show();
             $.ajax({
-                url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/Consultar?parametros=' + parametros + '&tipo_fecha=' + tipo_fecha + '&fecha_desde=' + txt_hgi_Fecha_Desde_Reporte_Seguridad + '&fecha_hasta=' + txt_hgi_Fecha_Hasta_Reporte_Seguridad + "&reporte=" + txt_hgi_Reporte_Seguridad, type: 'GET',
+                url: sessionStorage.getItem("RutaServicios") + '/api/Reportes/Consultar?parametros=' + parametros + '&tipo_fecha=' + tipo_fecha + '&fecha_desde=' + txt_hgi_Fecha_Desde_Reporte_Seguridad + '&fecha_hasta=' + txt_hgi_Fecha_Hasta_Reporte_Seguridad + "&reporte=" + txt_hgi_POSRSeguridad_Reporte, type: 'GET',
                 headers:
 				{
 				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -768,14 +798,14 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
 
                     LimpiarConsultaPOSRSeguridad();
 
-                    if (txt_hgi_Plantilla_Filtros != "" && txt_hgi_Plantilla_Filtros != undefined) {
-                        SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Seguridad, txt_hgi_Plantilla_Filtros).then(function (filtros_columnas) {
+                    if (txt_hgi_POSRSeguridad_Plantilla != "" && txt_hgi_POSRSeguridad_Plantilla != undefined) {
+                        SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_POSRSeguridad_Reporte, txt_hgi_POSRSeguridad_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
-                            consultadatos(datos, filtros_columnas);
+                            POSRSeguridad_ConsultaDatos(datos, filtros_columnas);
                         });
                     } else {
                         $('#wait').hide();
-                        consultadatos(datos, '');
+                        POSRSeguridad_ConsultaDatos(datos, '');
                     }
 
                 }, error: function (error) {
@@ -790,7 +820,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
     }
 
 
-    function consultadatos(datos, filtros_columnas) {
+    function POSRSeguridad_ConsultaDatos(datos, filtros_columnas) {
 
         gridDatos = $('#dataGridReportePOSRSeguridad').dxDataGrid({
 
@@ -834,12 +864,12 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
             columnChooser: {
                 enabled: true,
                 mode: "select",
-                title: "Selector de Columnas"
+                title: "Selector de columnas"
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte",
-                id: "BtnExportar",
+                fileName: "Reporte de Seguridad",
+                id: "POSRSeguridad_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
             searchPanel: {
@@ -853,7 +883,6 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                 allowedPageSizes: [100, 200, 1000],
                 showInfo: true
             },
-
             onToolbarPreparing: function (e) {
                 e.toolbarOptions.items.unshift(
 				{
@@ -893,8 +922,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
         }).dxDataGrid('instance');
     }
 
-
-    function sendStorageRequest(reporte, plantilla_usuario, dataType, method, data) {
+    function POSRSeguridad_sendStorageRequest(reporte, plantilla_usuario, dataType, method, data) {
         var deferred = new $.Deferred;
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
@@ -916,7 +944,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
     }
 
     //******************************Estado del Filtro
-    function ConsultarCamposPlantilla(reporte, plantilla_usuario, dataType, method, data) {
+    function POSRSeguridad_ConsultarCamposPlantilla(reporte, plantilla_usuario, dataType, method, data) {
         var storageRequestSettings = {
             url: sessionStorage.getItem("RutaServicios") + '/api/PlantillaReportes/Storage?reporte=' + reporte + '&plantilla_usuario=' + plantilla_usuario,
             headers:
@@ -932,11 +960,11 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                 return error;
             }
         };
-        $.ajax(storageRequestSettings);
 
+        $.ajax(storageRequestSettings);
     }
 
-    function ActualizarCamposPlantilla(reporte, plantilla_usuario, dataType, method, datos) {
+    function POSRSeguridad_ActualizarCamposPlantilla(reporte, plantilla_usuario, dataType, method, datos) {
 
         var deferred = new $.Deferred;
         var storageRequestSettings = {
@@ -957,12 +985,10 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
         if (datos) {
             storageRequestSettings.data = JSON.stringify(datos);
         }
+
         $.ajax(storageRequestSettings);
+
         return deferred.promise();
     }
-
-
 });
-
-
 
