@@ -984,7 +984,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
 
                 DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
 
-                if ($rootScope.Edicion > 1) {
+                if ($rootScope.Edicion >= 1) {
                     $rootScope.editarCajas(data);
                 } else {
                     CajasIrAConsulta();
@@ -1155,7 +1155,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         consultarUsuariosCajas(data.StrIdCaja);
         consultarVendedoresCajas(data.StrIdCaja);
 
-        if ($rootScope.Edicion > 1) {
+        if ($rootScope.Edicion >= 1) {
 
             $("#contenedor_tabs_cajas").show();
 

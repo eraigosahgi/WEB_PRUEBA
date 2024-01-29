@@ -33,8 +33,8 @@ app.service('SrvCajas', function ($http, $location, $q) {
         });
     }
 
-    this.ObtenerAsignado = function () {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Cajas/ConsultarAsignado?valida_permiso=false').then(function (response) {
+    this.ObtenerAsignado = function (activas, estados) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Cajas/ConsultarAsignado?activas='+activas+'&estados='+estados+'&valida_permiso=false').then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

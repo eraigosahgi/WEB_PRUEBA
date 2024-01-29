@@ -409,9 +409,27 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     } catch (e) { }
                 },
             });
-        } else {
 
-            // Consultar permisos del usuario
+            // Enfocar caja del modal Seleccionar caja
+            let index = PuntoDeVenta_TabIndex - 1;
+            envia_foco_al_siguiente_campo(index);
+        }
+        else {
+            SrvCajas.ObtenerAsignado(false, false).then(function (data) {
+                if (data.length == 1 && data[0].IntActiva == true && data[0].IntEstado == true) {
+                    Datos_PuntoDeVenta_StrIdCaja = data[0].StrIdCaja;
+                    $('#modal_SeleccionarCaja').hide();
+                    // Ingresar a la caja
+                    PuntoDeVenta_IrGestion();
+
+                    // Enfocar campo Transacciones
+                    PuntoDeVenta_Transaccion.focus();
+                } else {
+                    PuntoDeVenta_ModalSeleccionarCaja_Caja.focus();
+                }
+            });
+
+             //Consultar permisos del usuario
             SrvOpcionesPorUsuario.ConsultarPorCodigo('2640212').then(function (resp) {
                 permisosUsuario = resp;
                 // Validar si se obtuvieron permisos del usuario
@@ -428,6 +446,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             // Consultar cajas asignadas al usuario
             // puntoDeVenta_listaCajas = CargarListaLookup("/api/Cajas/ConsultarAsignado?valida_permiso=false", "modalPuntoDeVenta_Caja", "Lista de cajas", "StrIdCaja", "StrDescripcion", PuntoDeVenta_TabIndex);
             $('#modalPuntoDeVenta_Caja').dxLookup({
+                tabIndex: PuntoDeVenta_TabIndex + 1,
                 dataSource: DevExpress.data.AspNet.createStore({
                     key: 'StrIdCaja',
                     loadUrl: sessionStorage.getItem("RutaServicios") + "/api/Cajas/ConsultarAsignado?valida_permiso=false&activas=false&estados=false",
@@ -510,15 +529,14 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             });
 
             // Deshabilitar campo Usuario
-            $("#modalPuntoDeVenta_Usuario").dxLookup({ disabled: true, readOnly: true, tabIndex: -1 });
+            //$("#modalPuntoDeVenta_Usuario").dxLookup({ disabled: true, readOnly: true, tabIndex: -1 });
 
             // Actualizar index botón Ingresar
-            $("#PuntoDeVenta_ModalSeleccionarCaja_BtnIngresar").dxButton({ tabIndex: 26402131 });
+            $("#PuntoDeVenta_ModalSeleccionarCaja_BtnIngresar").dxButton({ tabIndex: 26402132 });
+            $("#PuntoDeVenta_Transaccion").dxLookup({ tabIndex: 26402133 });
         }
 
-        // Enfocar caja del modal Seleccionar caja
-        let index = PuntoDeVenta_TabIndex - 1;
-        envia_foco_al_siguiente_campo(index);
+
     });
 
     /**
@@ -551,7 +569,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     saldo_caja = data.Datos.IntSaldo;
                 });
                 // Enfocar al siguiente campo			
-                envia_foco_al_siguiente_campo(index);
+                //envia_foco_al_siguiente_campo(index);
             }
         },
     }).dxValidator({
@@ -623,6 +641,100 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         },
     });
 
+
+    // Abrir punto de venta
+    function PuntoDeVenta_IrGestion() {
+        // Cerrar modal
+        $("#modal_SeleccionarCaja").hide();
+
+        // Abrir Punto de venta
+        $("#frmPuntoDeVenta").show();
+
+
+
+        /** PESTAÑA GENERAL **/
+        // Transacciones
+        SrvTransacciones.TransaccionesPos().then(function (data) {
+            ListaTransacciones = data;
+
+            PuntoDeVenta_Transaccion = $("#PuntoDeVenta_Transaccion").dxLookup({
+                tabIndex: PuntoDeVenta_TabIndex + 2,
+                showClearButton: true,
+                searchExpr: ["Codigo", "Descripcion"],
+                placeholder: "",
+                useNativeScrolling: true,
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                    title: "Transacciones"
+                },
+                itemTemplate: function (datos) {
+                    try {
+                        return datos["Codigo"] + ' - ' + datos["Descripcion"];
+                    } catch (e) { }
+                },
+                dataSource: {
+                    store: ListaTransacciones,
+                },
+                valueExpr: 'Codigo',
+                displayExpr: 'Descripcion',
+                onValueChanged: function (e) {
+                    // Obtener valor del campo
+                    txt_hgi_PuntoDeVenta_Transaccion = e.value;
+
+                    // Obtener index del campo
+                    var indexCampo = $("#PuntoDeVenta_Transaccion").dxLookup("instance").option().tabIndex;
+
+                    // Validar si el campo está vacío
+                    if (txt_hgi_PuntoDeVenta_Transaccion == undefined || txt_hgi_PuntoDeVenta_Transaccion == '') {
+                        // Limpiar documento
+                        $("#lblPuntoDeVenta_UltimoDocumento").text('');
+                        Set_PuntoDeVenta_Transaccion('');
+                        txt_hgi_PuntoDeVenta_Documento = "";
+                        $("#txtPuntoDeVenta_Documento").val('');
+                        $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
+                        PuntoDeVenta_LimpiarDocumento();
+
+                        // Agregar validación
+                        $("#PuntoDeVenta_Transaccion").dxLookup({
+                            // ...
+                            validationMessagePosition: 'right'
+                        }).dxValidator({
+                            validationGroup: ValidarPuntoDeVenta,
+                            validationRules: [{
+                                type: "required",
+                                message: "Debe seleccionar la transacción"
+                            }]
+                        });
+
+                        // Enfocar Transacciones
+                        setTimeout(function () {
+                            PuntoDeVenta_Transaccion.focus();
+                        }, 1000);
+                    } else {
+                        // Limpiar formulario de gestión
+                        $('#txtPuntoDeVenta_Documento').val("");
+                        $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
+                        txt_hgi_PuntoDeVenta_Documento = "";
+                        // Cargar configuración de la transacción
+                        $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
+                    }
+                },
+            }).dxLookup('instance');
+
+            if (ListaTransacciones.length == 1) {
+                txt_hgi_PuntoDeVenta_Transaccion = ListaTransacciones[0].Codigo;
+                $("#PuntoDeVenta_Transaccion").dxLookup({ value: txt_hgi_PuntoDeVenta_Transaccion });
+                //$scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
+            } else {
+                    PuntoDeVenta_Transaccion.focus();
+            }
+        });
+
+    }
+
+
+
     // Botón Cancelar
     $("#PuntoDeVenta_ModalSeleccionarCaja_BtnCancelar").dxButton({
         text: "Cancelar",
@@ -634,75 +746,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         },
     });
 
-    /** PESTAÑA GENERAL **/
-    // Transacciones
-    SrvTransacciones.TransaccionesPos().then(function (data) {
-        ListaTransacciones = data;
-        PuntoDeVenta_Transaccion = $("#PuntoDeVenta_Transaccion").dxLookup({
-            tabIndex: PuntoDeVenta_TabIndex + 2,
-            showClearButton: true,
-            searchExpr: ["Codigo", "Descripcion"],
-            placeholder: "",
-            useNativeScrolling: true,
-            dropDownOptions: {
-                hideOnOutsideClick: true,
-                showTitle: true,
-                title: "Transacciones"
-            },
-            itemTemplate: function (datos) {
-                try {
-                    return datos["Codigo"] + ' - ' + datos["Descripcion"];
-                } catch (e) { }
-            },
-            dataSource: {
-                store: ListaTransacciones,
-            },
-            valueExpr: 'Codigo',
-            displayExpr: 'Descripcion',
-            onValueChanged: function (e) {
-                // Obtener valor del campo
-                txt_hgi_PuntoDeVenta_Transaccion = e.value;
-
-                // Obtener index del campo
-                var indexCampo = $("#PuntoDeVenta_Transaccion").dxLookup("instance").option().tabIndex;
-
-                // Validar si el campo está vacío
-                if (txt_hgi_PuntoDeVenta_Transaccion == undefined || txt_hgi_PuntoDeVenta_Transaccion == '') {
-                    // Limpiar documento
-                    $("#lblPuntoDeVenta_UltimoDocumento").text('');
-                    Set_PuntoDeVenta_Transaccion('');
-                    txt_hgi_PuntoDeVenta_Documento = "";
-                    $("#txtPuntoDeVenta_Documento").val('');
-                    $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
-                    PuntoDeVenta_LimpiarDocumento();
-
-                    // Agregar validación
-                    $("#PuntoDeVenta_Transaccion").dxLookup({
-                        // ...
-                        validationMessagePosition: 'right'
-                    }).dxValidator({
-                        validationGroup: ValidarPuntoDeVenta,
-                        validationRules: [{
-                            type: "required",
-                            message: "Debe seleccionar la transacción"
-                        }]
-                    });
-
-                    // Enfocar Transacciones
-                    setTimeout(function () {
-                        PuntoDeVenta_Transaccion.focus();
-                    }, 1000);
-                } else {
-                    // Limpiar formulario de gestión
-                    $('#txtPuntoDeVenta_Documento').val("");
-                    $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
-                    txt_hgi_PuntoDeVenta_Documento = "";
-                    // Cargar configuración de la transacción
-                    $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
-                }
-            },
-        }).dxLookup('instance');
-    });
+   
 
     // Documento
     const PuntoDeVenta_Documento = $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({
@@ -10282,6 +10326,7 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
 
 
 
+    
 
 
 
@@ -10530,6 +10575,8 @@ function PuntoDeVenta_AbrirModalDocumentoDetalleProductos(control, tipo) {
 
         $('#gridF4Productos_puntoDeVenta').dxDataGrid("instance").clearFilter();
     }
+
+
 }
 
 //************Validaciones
@@ -10860,14 +10907,6 @@ function Set_Documento_Transaccion_Pedido(transaccion) {
     $("#Documento_Transaccion_Pedido").dxLookup({ value: transaccion });
 }
 
-// Abrir punto de venta
-function PuntoDeVenta_IrGestion() {
-    // Cerrar modal
-    $("#modal_SeleccionarCaja").hide();
-
-    // Abrir Punto de venta
-    $("#frmPuntoDeVenta").show();
-}
 
 function PuntoDeVenta_IrElegirCaja() {
     // Cerrar modal
