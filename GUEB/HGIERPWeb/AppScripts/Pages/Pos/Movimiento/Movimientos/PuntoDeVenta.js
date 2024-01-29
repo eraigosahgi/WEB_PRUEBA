@@ -9010,6 +9010,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     // Cerrar ventana de Pagos
                     cerrarModal('PuntoDeVenta_ModalPagoDocumento');
 
+                    saldo_caja = data.Datos.IntSaldo;
+
                     if (configuracion_transaccion_documento.tipo_envio_dian_pos == 0) { //No hace nada
                         txt_hgi_PuntoDeVenta_Documento = data.documento.IntDocumento;
                         PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento, true);
@@ -9020,22 +9022,25 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     }
 
                     if (configuracion_transaccion_documento.tipo_envio_dian_pos == 2) {
-                        $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
+                        //$scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
 
-                        if (data.documento.facturae.StrRutaPDF != "") {
-                            // Abrir una nueva ventana o pestaña con el PDF
-                            var ventanaPDF = window.open(data.documento.facturae.StrRutaPDF, '_blank');
+                        //if (data.documento.facturae.StrRutaPDF != "") {
+                        //    // Abrir una nueva ventana o pestaña con el PDF
+                        //    var ventanaPDF = window.open(data.documento.facturae.StrRutaPDF, '_blank');
 
-                            // Esperar a que la ventana del PDF esté completamente cargada
-                            ventanaPDF.onload = function () {
-                                // Imprimir el PDF
-                                ventanaPDF.print();
-                            };
-                        }
+                        //    // Esperar a que la ventana del PDF esté completamente cargada
+                        //    ventanaPDF.onload = function () {
+                        //        // Imprimir el PDF
+                        //        ventanaPDF.print();
+                        //    };
+                        //}
 
                         // Imprimir factura
-                        //$("#PuntoDeVenta_BtnImprimirDocumento").click();
-                        saldo_caja = data.Datos.IntSaldo
+                        txt_hgi_PuntoDeVenta_Documento = data.documento.IntDocumento;
+                        PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento, true);
+
+                        
+                        
                     }
 
 
