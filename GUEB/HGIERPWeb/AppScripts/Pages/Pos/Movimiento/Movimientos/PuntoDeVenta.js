@@ -9319,7 +9319,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     }
 
                     if (configuracion_transaccion_documento.tipo_envio_dian_pos == 1) { //Pregunta
-                        $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
+                        //$scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
+                        $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.documento.IntDocumento });
+                        txt_hgi_PuntoDeVenta_Documento = data.documento.IntDocumento;
+                        PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
+                        LoadSwalConfirm('warning', 'Enviar a la DIAN', '¿Desea enviar este documento a la DIAN ?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', EnviarDian, '', NoEnvia,data.documento.IntDocumento);
                     }
 
                     if (configuracion_transaccion_documento.tipo_envio_dian_pos == 2) {
@@ -9340,8 +9344,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         txt_hgi_PuntoDeVenta_Documento = data.documento.IntDocumento;
                         PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento, true);
 
-                        
-                        
                     }
 
 
@@ -9350,6 +9352,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 });
             }
         }
+
+        function NoEnvia(IntDocumento) {
+            txt_hgi_PuntoDeVenta_Documento = IntDocumento;
+            PuntoDeVenta_ConsultarDocumento(IntDocumento, true);
+        }
+
 
         //Botón Aceptar
         $("#PuntoDeVenta_ModalPagoDocumento_BtnAceptar").dxButton({
