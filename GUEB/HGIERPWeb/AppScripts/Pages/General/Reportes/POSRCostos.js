@@ -232,7 +232,7 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 // Cerrar modal Copiar plantilla
-                cerrarModal('POSRCartera_ModalCopiarPlantilla');
+                cerrarModal('POSRCostos_ModalCopiarPlantilla');
 
                 // Copiar plantilla
                 SrvPlantillasReportes.CopiarPlantilla(txt_hgi_POSRCostos_Reporte, txt_hgi_POSRCostos_Plantilla, txt_hgi_POSRCostos_Usuario).then(function (result) {
