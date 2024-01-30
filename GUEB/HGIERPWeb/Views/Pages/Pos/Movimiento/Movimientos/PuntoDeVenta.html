@@ -134,9 +134,7 @@
         color: #fff;
     }
 
-    /**
-     * Modal Seleccionar Caja
-    */
+     /* MODALES */ 
     #modal_SeleccionarCaja .card-body {
         padding-top: 0;
         width: 40%;
@@ -145,9 +143,10 @@
         box-shadow: 0px 0px 35px 5px #cecece;
     }
 
-    /**
-     * Modal Pagos
-    */
+    #PuntoDeVenta_ModalCrearTerceros .modal-dialog{
+        min-width: 800px;
+    }
+
     #PuntoDeVenta_ModalPagoDocumento .modal-dialog {
         min-width: 800px;
     }
@@ -661,6 +660,7 @@
         </div>
     </div>
     <!--// Ventana modal Pago documentos -->
+
     <!--// Ventana modal crear Terceros-->
     <div id="PuntoDeVenta_ModalCrearTerceros" class="modal fade" style="display: none;">
 
@@ -705,7 +705,7 @@
                             <div class="dx-field">
                                 <div class="dx-field-label">Tipo de identificación</div>
                                 <div class="dx-field-value">
-                                    <div data-hgi-combo="txtPuntoDeVenta_CrearTercero_TI"></div>
+                                    <div id="PuntoDeVenta_CrearTercero_TipoIden"></div>
                                 </div>
                             </div>
                         </div>
@@ -714,7 +714,7 @@
                             <div class="dx-field">
                                 <div class="dx-field-label">Tipo Persona</div>
                                 <div class="dx-field-value">
-                                    <div data-hgi-combo="txtPuntoDeVenta_CrearTercero_TP"></div>
+                                    <div id="PuntoDeVenta_CrearTercero_TipoPersona"></div>
                                 </div>
                             </div>
                         </div>
@@ -723,24 +723,95 @@
                     <div class="row">
                         <div class="col-6">
                             <div class="dx-field">
-                                <div class="dx-field-label">Tipo de identificación</div>
+                                <div class="dx-field-label">Primer Apellido</div>
                                 <div class="dx-field-value">
-                                    <div data-hgi-combo="txtPuntoDeVenta_CrearTercero_TI"></div>
+                                    <div id="PuntoDeVenta_CrearTercero_PrimerApellido"></div>
                                 </div>
                             </div>
                         </div>
 
                         <div class="col-6">
                             <div class="dx-field">
-                                <div class="dx-field-label">Tipo Persona</div>
+                                <div class="dx-field-label">Segundo Apellido</div>
                                 <div class="dx-field-value">
-                                    <div data-hgi-combo="txtPuntoDeVenta_CrearTercero_TP"></div>
+                                    <div id="PuntoDeVenta_CrearTercero_SegundoApellido"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="dx-field-label">Primer Nombre</div>
+                                <div class="dx-field-value">
+                                    <div id="PuntoDeVenta_CrearTercero_PrimerNombre"></div>
+                                </div>
+                            </div>
+                        </div>
 
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="dx-field-label">Segundo Nombre</div>
+                                <div class="dx-field-value">
+                                    <div id="PuntoDeVenta_CrearTercero_SegundoNombre"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="dx-field-label">Nombre Comercial</div>
+                                <div class="dx-field-value">
+                                    <div id="PuntoDeVenta_CrearTercero_NombreComercial"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="dx-field-label">Teléfono</div>
+                                <div class="dx-field-value">
+                                    <div id="PuntoDeVenta_CrearTercero_Telefono"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="dx-field-label">Dirección</div>
+                                <div class="dx-field-value">
+                                    <div id="PuntoDeVenta_CrearTercero_Direccion"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="dx-field-label">Email Fac. E</div>
+                                <div class="dx-field-value">
+                                    <div id="PuntoDeVenta_CrearTercero_EmailFE"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="dx-field">
+                                <div class="dx-field-label">Régimen V.</div>
+                                <div class="dx-field-value">
+                                    <div id="PuntoDeVenta_CrearTercero_RegimenV"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--<div id="summary_Terceros_PV"></div>-->
 
                     <div class="row">
                         <div class="col-md-12 text-center" style="z-index: 9999; margin-top: 20px;">
@@ -753,6 +824,7 @@
         </div>
     </div>
     <!--// Ventana modal crear Tercero -->
+
     <!-- Ventana modal Cargar documento -->
     <div id="PuntoDeVenta_ModalCargarDocumento" class="modal fade" style="display: none;">
 
@@ -793,6 +865,7 @@
         </div>
     </div>
     <!--// Ventana modal Cargar documento -->
+
     <!-- Ventana modal Impresión en Lote -->
     <div id="modal_Impresion_Lote" class="modal fade" style="display: none;">
         <div class="modal-dialog">
