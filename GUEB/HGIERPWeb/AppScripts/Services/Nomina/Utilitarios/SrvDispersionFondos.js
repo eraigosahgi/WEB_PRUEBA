@@ -23,6 +23,26 @@ app.service('SrvDispersionFondos', function ($http, $location, $q) {
 		});
 	}
 
+
+	this.GetPagoDocI = function (PTransaccion, PFecha) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DispersionFondos/GetPagoDocI?PTransaccion=' + PTransaccion + '&PFecha=' + PFecha, method: 'Get' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+	this.GetPagoDocF = function (PTransaccion, PFecha) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DispersionFondos/GetPagoDocF?PTransaccion=' + PTransaccion + '&PFecha=' + PFecha, method: 'Get' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
+
 	// Insertar pago de la dispersión de fondos
 	this.Insertar = function (objPagoNuevo) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DispersionFondos/Insertar', data: objPagoNuevo, method: 'Post' }).then(function (response) {

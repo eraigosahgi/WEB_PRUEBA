@@ -1,0 +1,194 @@
+﻿<style>
+	/* Centrar texto grid verticalmente */
+	td.centrarTextoVerticalmente {
+		vertical-align: middle !important;
+	}
+</style>
+<div class="card" ng-app="app" ng-controller="DispersionFondosAdController" id="DispersionFondosAdController">
+	<form id="frmDispersionFondosAd">
+		<div class="card-body">
+
+			<!-- Campos Pagos a generar -->
+			<div class="row">
+				<div class="col-md-12">
+					<label class="font-weight-semibold">Pagos a generar</label>
+					<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+				</div>
+				
+				<div class="col-md-6">
+					<div class="dx-field">
+						<div class="dx-field-label">Banco</div>
+						<div class="dx-field-value">
+							<div id="txt_lista_DispersionFondoAd_Banco"></div>
+						</div>
+					</div>
+
+					<div class="dx-field">
+						<div class="dx-field-label">Entidad</div>
+						<div class="dx-field-value">
+							<div id="txt_lista_DispersionFondoAd_Entidad"></div>
+						</div>
+					</div>
+
+					<div class="dx-field">
+						<div class="dx-field-label">Tercero</div>
+						<div class="dx-field-value">
+							<div id="txt_lista_DispersionFondoAd_Tercero"></div>
+						</div>
+					</div>
+
+					<div class="dx-field">
+						<div class="dx-field-label">Sucursal</div>
+						<div class="dx-field-value">
+							<div id="txt_lista_DispersionFondoAd_Sucursal"></div>
+						</div>
+					</div>
+
+					<div class="dx-field">
+						<div class="dx-field-label">Centro de costo</div>
+						<div class="dx-field-value">
+							<div id="txt_lista_DispersionFondoAd_cCosto"></div>
+						</div>
+					</div>
+
+					<div class="dx-field">
+						<div class="dx-field-label">Subcentro de costo</div>
+						<div class="dx-field-value">
+							<div id="txt_lista_DispersionFondoAd_subcCosto"></div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-6">
+
+					<div class="dx-field">
+						<div class="dx-field-label">Transacción</div>
+						<div class="dx-field-value">
+							<div id="txt_lista_DispersionFondoAd_Transaccion"></div>
+						</div>
+					</div>
+
+					<div class="dx-field">
+						<div class="dx-field-label">Parámetro 1</div>
+						<div class="dx-field-value">
+							<div id="txt_lista_DispersionFondoAd_Parametro1"></div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-md-6">
+							<div class="dx-field">
+								<div class="dx-field-label">Fecha Inicial</div>
+								<div class="dx-field-value">
+									<div id="txt_lista_DispersionFondoAd_FechaInicial"></div>
+								</div>
+							</div>
+
+							<div class="dx-field">
+								<div class="dx-field-label">Doc Inicial</div>
+								<div class="dx-field-value">
+									<div id="txt_lista_DispersionFondoAd_DocInicial"></div>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="dx-field">
+								<div class="dx-field-label">Fecha Final</div>
+								<div class="dx-field-value">
+									<div id="txt_lista_DispersionFondoAd_FechaFinal"></div>
+								</div>
+							</div>
+
+							<div class="dx-field">
+								<div class="dx-field-label">Doc Final</div>
+								<div class="dx-field-value">
+									<div id="txt_lista_DispersionFondoAd_DocFinal"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="dx-field">
+						<div class="dx-field-label">Archivo</div>
+						<div class="dx-field-value">
+							<div id="txt_file_DispersionFondoAd_ArchivoGeneral"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!--/ Campos Pagos a generar -->
+
+			<!-- Resumen validación campos -->
+			<div id="resumen_validacion_campos_DispersionFondosAd" class="col-md-12" style="margin-top: 15px;">
+				<div class="col-md-12 text-right" style="z-index: 9; margin-top: 30px;">
+					<div id="BtnConsultarDispersionFondosAd"></div>
+				</div>
+				<div id="summary_DispersionFondosAd"></div>
+			</div>
+			<!--/ Resumen validación campos -->
+
+			<hr />
+
+			<!-- Consignación electrónica -->
+			<div class="row">
+				<div class="col-md-12">
+					<label class="font-weight-semibold">Consignaciones electrónicas</label>
+					<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+				</div>
+
+				<!-- Grid Consignaciones Electrónicas -->
+				<div class="col-md-12">
+					<div class="dx-field">
+						<div id="dispersionFondoAd_GridConsignacionElectronica"></div>
+					</div>
+				</div>
+				<!--/ Grid Consignaciones Electrónicas -->
+
+			</div>
+			<!--/ Consignación electrónica -->
+
+			<!-- Footer -->
+			<div class="row" style="margin-top: 30px;">
+				<div class="col-md-2">
+					<div class="dx-field">
+						<div class="dx-field-label">Elaboración</div>
+						<div class="dx-field-value">
+							<div id="dispersionFondoAd_FechaElaboracion"></div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-2">
+					<div class="dx-field">
+						<div class="dx-field-label">Aplica</div>
+						<div class="dx-field-value">
+							<div id="dispersionFondoAd_FechaAplica"></div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-1"></div>
+
+				<div class="col-md-2">
+					<div class="dx-field">
+						<div id="dispersionFondoAd_MatricularCuentas"></div>
+					</div>
+				</div>
+
+				<div class="col-md-2">
+					<div class="dx-field" style="display:none">
+						<div id="dispersionFondoAd_EditarArchivo"></div>
+					</div>
+				</div>
+
+				<div class="col-md-3 text-right">
+					<div id="DispersionFondoAd_BtnGenerarPlano"></div>
+					<div id="DispersionFondoAd_BtnEnviarCorreos"></div>
+				</div>
+
+			</div>
+			<!-- /Footer -->
+		</div>
+	</form>
+</div>

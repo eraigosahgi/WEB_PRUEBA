@@ -807,4 +807,10 @@
   <data name="PosDenominaciones" xml:space="preserve">
     <value>26401494</value>
   </data>
+  <data name="AdmDispersionFondos" xml:space="preserve">
+    <value>2310621</value>
+  </data>
+  <data name="NomDispersionFondos" xml:space="preserve">
+    <value>2530612</value>
+  </data>
 </root>

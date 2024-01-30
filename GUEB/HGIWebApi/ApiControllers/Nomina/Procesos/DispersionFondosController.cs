@@ -8,6 +8,7 @@ using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -20,7 +21,23 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 {
 	public class DispersionFondosController : ApiController
 	{
-		private string CodigoOpcion = CodigosPermisos.LiquidarPeriodoNom;
+		private string CodigoOpcion = CodigosPermisos.AdmDispersionFondos;
+
+		private void ActualizarPermisoAplicacion()
+		{
+			int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+			switch (aplicacion)
+			{
+				case 25:
+					CodigoOpcion = CodigosPermisos.NomDispersionFondos;//Permiso Nómina
+					break;
+				default:
+					CodigoOpcion = CodigosPermisos.AdmDispersionFondos; //Permiso administrativo
+					break;
+			}
+		}
+
 
 		#region Dispersión de Fondo
 		#region Consultar 
@@ -36,6 +53,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				HGIErp.Ctrl_Nomina nomina_erp = new HGIErp.Ctrl_Nomina();
@@ -43,8 +62,9 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
 
 				obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
 				//Ejecutamos el proceso de generar Consignacion del ERP
-				nomina_erp.GenerarConsignacion(obj_consultar_dispersion_fondos.Origen, obj_consultar_dispersion_fondos.Banco, obj_consultar_dispersion_fondos.Entidad, obj_consultar_dispersion_fondos.Tercero, obj_consultar_dispersion_fondos.Sucursal, obj_consultar_dispersion_fondos.CCosto, obj_consultar_dispersion_fondos.SubCCosto, obj_consultar_dispersion_fondos.Transaccion, obj_consultar_dispersion_fondos.PintForPago, obj_consultar_dispersion_fondos.DatFechaI, obj_consultar_dispersion_fondos.FechaF, obj_consultar_dispersion_fondos.PintDoci, obj_consultar_dispersion_fondos.PintDocf, obj_consultar_dispersion_fondos.PGeneral, obj_consultar_dispersion_fondos.PVacaciones, obj_consultar_dispersion_fondos.PRetirados, obj_consultar_dispersion_fondos.PStrNomina, obj_consultar_dispersion_fondos.PParametro1, obj_variables_globales);
+				nomina_erp.GenerarConsignacion(obj_consultar_dispersion_fondos.Origen, obj_consultar_dispersion_fondos.Banco, obj_consultar_dispersion_fondos.Entidad, obj_consultar_dispersion_fondos.Tercero, obj_consultar_dispersion_fondos.Sucursal, obj_consultar_dispersion_fondos.CCosto, obj_consultar_dispersion_fondos.SubCCosto, obj_consultar_dispersion_fondos.Transaccion, obj_consultar_dispersion_fondos.PintForPago, obj_consultar_dispersion_fondos.DatFechaI.Date, obj_consultar_dispersion_fondos.FechaF.Date, obj_consultar_dispersion_fondos.PintDoci, obj_consultar_dispersion_fondos.PintDocf, obj_consultar_dispersion_fondos.PGeneral, obj_consultar_dispersion_fondos.PVacaciones, obj_consultar_dispersion_fondos.PRetirados, obj_consultar_dispersion_fondos.PStrNomina, obj_consultar_dispersion_fondos.PParametro1, obj_variables_globales);
 
 				Ctrl_Consignacion ctrl = new Ctrl_Consignacion(autenticacion);
 
@@ -107,6 +127,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 					throw new ApplicationException("No se recibió el ID del pago a actualizar.");
 				}
 
+				ActualizarPermisoAplicacion();
+
 				// Validar permisos
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
@@ -163,6 +185,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				//Validar permisos
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
@@ -204,6 +228,76 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 			}
 		}
 
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DispersionFondos/GetPagoDocI")]
+		public HttpResponseMessage GetPagoDocI(string PTransaccion, DateTime PFecha)
+		{
+			try
+			{
+				ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				HGIErp.Ctrl_Nomina nomina_erp = new HGIErp.Ctrl_Nomina();
+
+				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+
+				obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+				Cl_Version.EstablecerConfiguracionRegional();
+
+				DateTime fecha_actual = Convert.ToDateTime(PFecha.ToString(Cl_Fecha.formato_fecha_hginet));
+
+				long numero_doc = Cl_FuncionesBD.GetPagoDocI(PTransaccion, fecha_actual, obj_variables_globales);
+
+				return Request.CreateResponse(HttpStatusCode.OK, numero_doc);
+			}
+			catch (ExcepcionHgi e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				string datos = e.Message.Replace("\r\n", "<br>");
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, datos);
+			}
+		}
+
+		[JwtAuthentication]
+		[HttpGet]
+		[Route("api/DispersionFondos/GetPagoDocF")]
+		public HttpResponseMessage GetPagoDocF(string PTransaccion, DateTime PFecha)
+		{
+			try
+			{
+				ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Consultar, User);
+
+				HGIErp.Ctrl_Nomina nomina_erp = new HGIErp.Ctrl_Nomina();
+
+				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+
+				obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+				Cl_Version.EstablecerConfiguracionRegional();
+
+				DateTime fecha_actual = Convert.ToDateTime(PFecha.ToString(Cl_Fecha.formato_fecha_hginet));
+
+				long numero_doc = Cl_FuncionesBD.GetPagoDocF(PTransaccion, fecha_actual, obj_variables_globales);
+
+				return Request.CreateResponse(HttpStatusCode.OK, numero_doc);
+			}
+			catch (ExcepcionHgi e)
+			{
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				string datos = e.Message.Replace("\r\n", "<br>");
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, datos);
+			}
+		}
+
+
 		// "UTPagos" Origen =1
 		// "UPagosElectronicos" Origen=2
 		#endregion
@@ -222,6 +316,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Insertar, User);
 
 				Ctrl_Consignacion _pagoDispersionFondo = new Ctrl_Consignacion(auth);
@@ -287,6 +383,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				// Validar permisos
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
@@ -346,6 +444,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				// Validar permisos
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
 
@@ -572,6 +672,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				HGIErp.Ctrl_Nomina nomina_erp = new HGIErp.Ctrl_Nomina();
