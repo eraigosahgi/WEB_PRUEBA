@@ -71,6 +71,8 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                         auth.App_Opcion_Usuario.Eliminar,
                         Datos = datos.Select(item => new
                         {
+                            item.StrCodigoDIAN,
+                            item.StrDescripcion,
                             IntComision = item.IntComision,
                             item.IntConsulta,
                             item.IntDescuento,
@@ -79,8 +81,7 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                             item.IntIdFormaPago,
                             item.IntPos,
                             IntRetencion = item.IntRetencion,
-                            item.StrCodigoDIAN,
-                            item.StrDescripcion
+                            item.StrIdBancoFPago
                         })
                     };
                 }
@@ -247,7 +248,8 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                         datos.IntPos,
                         datos.IntRetencion,
                         datos.StrCodigoDIAN,
-                        datos.StrDescripcion
+                        datos.StrDescripcion,
+                        datos.StrIdBancoFPago
                     }
                 };
                 //Respuesta correcta
@@ -299,7 +301,8 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                         datos.IntPos,
                         datos.IntRetencion,
                         datos.StrCodigoDIAN,
-                        datos.StrDescripcion
+                        datos.StrDescripcion,
+                        datos.StrIdBancoFPago
                     }
                 };
 
@@ -352,7 +355,8 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                         datos.IntPos,
                         datos.IntRetencion,
                         datos.StrCodigoDIAN,
-                        datos.StrDescripcion
+                        datos.StrDescripcion,
+                        datos.StrIdBancoFPago
                     }
                 };
 

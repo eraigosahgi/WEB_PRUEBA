@@ -234,16 +234,17 @@ app.controller('ConsultaFormasPagoController', function ConsultaFormasPagoContro
 //Controlador de gestión de la FormaPago
 app.controller('GestionFormasPagoController', function GestionFormasPagoController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvFormasPago) {
 
-	var Datos_FormaPago_IntComision = 0,
+	var Datos_FormaPago_StrCodigoDIAN = null,
+		Datos_FormaPago_StrDescripcion = "",
+		Datos_FormaPago_IntFpGrupo = 0,
 		Datos_FormaPago_IntConsulta = 0,
 		Datos_FormaPago_IntDescuento = 0,
-		Datos_FormaPago_IntFpGrupo = 0,
+        Datos_FormaPago_IntComision = 0,
 		Datos_FormaPago_IntFpPuntosColombia,
 		Datos_FormaPago_IntIdFormaPago = 0,
 		Datos_FormaPago_IntPos = 0,
 		Datos_FormaPago_IntRetencion = 0,
-		Datos_FormaPago_StrCodigoDIAN = null,
-		Datos_FormaPago_StrDescripcion = "",
+        txt_hgi_FormaPago_Banco = 0,
 		Proceso = "Nuevo";
 
 	var ValidarGestionFormasPago = "ValidarGestionFormasPago";
@@ -264,14 +265,17 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionFormasPago,
-		validationRules: [{
-			type: "required",
-			message: "Ingrese el campo código"
-		}, {
-			type: "pattern",
-			pattern: "^[0-9]+$",
-			message: "El código no debe contener letras ni caracteres especiales."
-		}]
+		validationRules: [
+            {
+			    type: "required",
+			    message: "Código requerido(a)"
+		    },
+            {
+			    type: "pattern",
+			    pattern: "^[0-9]+$",
+			    message: "El código no debe contener letras ni caracteres especiales."
+            }
+		]
 	});
 
 	// Descripción
@@ -282,15 +286,18 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		}
 	}).dxValidator({
 		validationGroup: ValidarGestionFormasPago,
-		validationRules: [{
-			type: "required",
-			message: "Ingrese el campo descripción"
-		}, {
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "El campo descripción no permite más 50 caracteres"
-		}]
+		validationRules: [
+            {
+			    type: "required",
+			    message: "Descripción requerido(a)"
+            },
+            {
+			    type: "stringLength",
+			    max: 50,
+			    min: 0,
+			    message: "El campo descripción no permite más 50 caracteres"
+		    }
+		]
 	});
 
 	// Grupo
@@ -391,10 +398,47 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		$scope.txtFormaPago_RetBanco = Datos;
 	});
 
-	//Botoón guardar
+    // Banco
+	CargarListaLookup("/api/Bancos/ConsultarNew?valida_permiso=false", "FormasPago_Banco", "Bancos", "StrIdBanco", "StrDescripcion", 23101435);
+	var FormasPago_Banco = $("#FormasPago_Banco").dxLookup({
+        tabIndex: 23101435,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            // Obtener valor del campo
+            txt_hgi_FormaPago_Banco = e.value;
+
+            // Validar campo vacío
+            if (txt_hgi_FormaPago_Banco == '' || txt_hgi_FormaPago_Banco == null) {
+                $('#FormasPago_Banco').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionFormasPago,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Banco requerido(a)'
+                        },
+                    ]
+                });
+
+                // Enfocar campo Banco
+                FormasPago_Banco.focus();
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionFormasPago,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'Banco requerido(a)'
+            },
+        ]
+    }).dxLookup('instance');
+
+	// Botón Guardar
 	$("#BtnGuardarFormaPago").dxButton({
-		//Index: 23101439,
-		tabIndex: 23101435,
+		tabIndex: 23101436,
 		icon: 'save',
 		text: "Guardar",
 		type: "default",
@@ -405,7 +449,6 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 				GuardarFormaPago();
 			}
 		}
-
 	});
 
 	//Guardar FormaPago
@@ -424,7 +467,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 				IntRetencion: Datos_FormaPago_IntRetencion,
 				StrCodigoDIAN: txt_hgi_FormaPagoFPagoDian,
 				StrDescripcion: Datos_FormaPago_StrDescripcion,
-				StrIdBancoFPago: '0',
+				StrIdBancoFPago: txt_hgi_FormaPago_Banco,
 			});
 
 			SrvFormasPago.Guardar(ObjFormasPago).then(function (data) {
@@ -440,7 +483,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 					IntRetencion: data.IntRetencion,
 					StrCodigoDIAN: data.StrCodigoDIAN,
 					StrDescripcion: data.StrDescripcion,
-					StrIdBancoFPago: '0',
+					StrIdBancoFPago: data.StrIdBancoFPago,
 				}];
 
 				CodigoFormaPagoGlobal = data.IntIdFormaPago;
@@ -467,7 +510,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 				IntRetencion: Datos_FormaPago_IntRetencion,
 				StrCodigoDIAN: txt_hgi_FormaPagoFPagoDian,
 				StrDescripcion: Datos_FormaPago_StrDescripcion,
-				StrIdBancoFPago: '0',
+				StrIdBancoFPago: txt_hgi_FormaPago_Banco,
 			});
 
 			SrvFormasPago.Editar(ObjFormasPago, CodigoFormaPagoGlobal).then(function (data) {
@@ -483,7 +526,7 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 					IntRetencion: data.IntRetencion,
 					StrCodigoDIAN: data.StrCodigoDIAN,
 					StrDescripcion: data.StrDescripcion,
-					StrIdBancoFPago: '0',
+					StrIdBancoFPago: data.StrIdBancoFPago,
 				};
 
 				//Validamos si cambio la clave primaria del Maestro
@@ -514,7 +557,6 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 				$('#txtStrIdFormaPago').focus();
 			});
 		}
-
 	}
 
 	function FocoRegistro(registro) {
@@ -559,7 +601,9 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 		$("#txtFormaPago_PosTactil").dxCheckBox({ value: data.IntPos, disabled: true });
 
 		Set_FormaPagoFPagoDian(data.StrCodigoDIAN);
-		//Bloquear_FormaPagoFPagoDian();
+	    //Bloquear_FormaPagoFPagoDian();
+
+		Set_FormaPago_Banco(data.StrIdBancoFPago);
 
 		Proceso = "Editar";
 		$('input[accesskey="IntIdFormaPago"]').attr('id', 'txtIntIdFormaPago');
@@ -588,16 +632,19 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 
 		Set_FormaPagoFPagoDian(1);
 
+		Set_FormaPago_Banco(null);
+
 		Proceso = "Nuevo";
 		$('.validation-summary-errors').remove();
 	}
 
 	$("#BtnCancelarFormaPago").dxButton({
-		tabIndex: 4,
+		tabIndex: -1,
 		icon: "close",
 		text: "Cerrar",
 		type: "normal",
 		onClick: function (e) {
+		    FormasPagoIrAConsulta();
 		}
 	});
 
@@ -616,8 +663,12 @@ app.controller('GestionFormasPagoController', function GestionFormasPagoControll
 			}
 		}
 	});
-
 });
+
+
+function Set_FormaPago_Banco(FormaPago_Banco) {
+    $("#FormasPago_Banco").dxLookup({ value: FormaPago_Banco });
+}
 
 //Gestionar consulta y edición
 function FormasPagoIrAConsulta() {
