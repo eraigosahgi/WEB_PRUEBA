@@ -6533,7 +6533,7 @@ var datos_texto_doc = [
 var datos_tipo_envio_DIAN_POS = [
     { ID: 0, Descripcion: "Manual" },
     { ID: 1, Descripcion: "Valida Envío" },
-    { ID: 2, Descripcion: "Envío Automatico" },
+    { ID: 2, Descripcion: "Automatico" },
 ];
 
 
