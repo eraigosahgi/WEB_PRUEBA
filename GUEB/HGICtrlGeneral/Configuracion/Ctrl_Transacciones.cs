@@ -526,6 +526,7 @@ namespace HGICtrlGeneral.Configuracion
 				objeto_retorno.InDespatchReference = objeto.InDespatchReference;
 				objeto_retorno.StrResolucion = objeto.StrResolucion;
 				objeto_retorno.IntDocRefDian = objeto.IntDocRefDian;
+                objeto_retorno.IntOpcionEnvioDianPos = objeto.IntOpcionEnvioDianPos;                
 				#endregion
 
 				#region Parametros

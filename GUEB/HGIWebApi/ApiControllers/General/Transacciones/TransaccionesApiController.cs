@@ -287,7 +287,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.StrResolucion,
                             transaccion.IntEstadoFacturaE,
                             transaccion.StrIdSetDian,
-
+                            transaccion.IntOpcionEnvioDianPos,
                             //PARAMETROS
                             transaccion.IntManReferencia1,
                             transaccion.StrTextoReferencia1,
@@ -380,6 +380,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntBaseReteFteXTercero,
                             transaccion.IntBaseReteIvaXTercero,
                             transaccion.IntBaseReteCreeAIU,
+
                         })
                     };
                 }
@@ -973,7 +974,7 @@ namespace HGIWebApi.ApiControllers
                         transaccion.StrResolucion,
                         transaccion.IntEstadoFacturaE,
                         transaccion.StrIdSetDian,
-
+                        transaccion.IntOpcionEnvioDianPos,
                         //PARAMETROS
                         transaccion.IntManReferencia1,
                         transaccion.StrTextoReferencia1,
@@ -1623,7 +1624,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.StrResolucion,
                             transaccion.IntEstadoFacturaE,
                             transaccion.StrIdSetDian,
-
+                            transaccion.IntOpcionEnvioDianPos,
                             //PARAMETROS
                             transaccion.IntManReferencia1,
                             transaccion.StrTextoReferencia1,
@@ -1943,7 +1944,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.StrResolucion,
                             transaccion.IntEstadoFacturaE,
                             transaccion.StrIdSetDian,
-
+                            transaccion.IntOpcionEnvioDianPos,
                             //PARAMETROS
                             transaccion.IntManReferencia1,
                             transaccion.StrTextoReferencia1,
@@ -2258,7 +2259,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.StrResolucion,
                             transaccion.IntEstadoFacturaE,
                             transaccion.StrIdSetDian,
-
+                            transaccion.IntOpcionEnvioDianPos,
                             //PARAMETROS
                             transaccion.IntManReferencia1,
                             transaccion.StrTextoReferencia1,

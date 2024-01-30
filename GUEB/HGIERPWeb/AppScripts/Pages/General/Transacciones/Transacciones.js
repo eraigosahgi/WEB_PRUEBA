@@ -740,7 +740,8 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
             StrSucursalesDef: datos.StrSucursalesDef,
             StrTransaccionDef: datos.StrTransaccionDef,
             StrFormaDePagoDef: datos.StrFormaDePagoDef,
-            StrConceptoDocAdicionalDef: datos.StrConceptoDocAdicionalDef
+            StrConceptoDocAdicionalDef: datos.StrConceptoDocAdicionalDef,
+            IntOpcionEnvioDianPos: datos.IntOpcionEnvioDianPos
         });
 
         SrvTransacciones.Guardar(ObjTransacciones).then(function (data) {
@@ -1154,8 +1155,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     $("#TxtTransaccion_Dian_AgrupaDetalle").dxCheckBox({ tabIndex: 93 });
                     $("#TxtTransaccion_Dian_IdSetDian").dxTextBox({ tabIndex: 94 });
                     $("#TxtTransaccion_Dian_FormatoResolucion").dxTextBox({ tabIndex: 95 });
+                    $("#TxtTransaccion_Dian_POS_Tipo_Envio").dxSelectBox({ tabIndex: 96 });
 
-                    $('#TxtTransaccion_Dian_FormatoResolucion').keydown(function (data) {
+                    $('#TxtTransaccion_Dian_POS_Tipo_Envio').keydown(function (data) {
                         if (data.keyCode == 13 || data.keyCode == 113) {
                             CambiarTab("Parametros", $rootScope.Edicion);
                             setTimeout(function (e) {
@@ -3495,6 +3497,16 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     });
 
+    $("#TxtTransaccion_Dian_POS_Tipo_Envio").dxSelectBox({
+        //TabIndex: 100,
+        dataSource: datos_tipo_envio_DIAN_POS,
+        displayExpr: "Descripcion",
+        valueExpr: "ID",
+        searchEnabled: true,
+    });
+
+
+
     //Happgi PLus
     $("#TxtTransaccion_Dian_ControlRangos").dxCheckBox({
         //tabIndex: 1040,
@@ -4687,6 +4699,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 StrTransaccionDef: txt_hgi_TransaccionDef,
                 StrFormaDePagoDef: txt_hgi_FPagoDef,
                 StrConceptoDocAdicionalDef: txt_hgi_TxtTransaccion_CboCptoDocAdicional,
+                IntOpcionEnvioDianPos: $("#TxtTransaccion_Dian_POS_Tipo_Envio").dxSelectBox("instance").option().value
+
             });
 
             SrvTransacciones.Guardar(ObjTransacciones).then(function (data) {
@@ -4935,6 +4949,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 StrTransaccionDef: txt_hgi_TransaccionDef,
                 StrFormaDePagoDef: txt_hgi_FPagoDef,
                 StrConceptoDocAdicionalDef: txt_hgi_TxtTransaccion_CboCptoDocAdicional,
+                IntOpcionEnvioDianPos: $("#TxtTransaccion_Dian_POS_Tipo_Envio").dxSelectBox("instance").option().value
             });
 
             SrvTransacciones.Editar(ObjTransacciones).then(function (data) {
@@ -5353,6 +5368,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
         //Defecto
         Set_TxtTransaccion_CboCptoDocAdicional((data.StrConceptoDocAdicionalDef == 0) ? "0" : data.StrConceptoDocAdicionalDef);
+
+
+        $("#TxtTransaccion_Dian_POS_Tipo_Envio").dxSelectBox({ value: data.IntOpcionEnvioDianPos });
 
         //$("#TxtTransaccion_ImpresionLote").dxCheckBox({ value: data.IntImpresionLote }); // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
 
@@ -6405,6 +6423,8 @@ function ContruirObjeto(data) {
         IntBaseReteCreeAIU: data.IntBaseReteCreeAIU,
         //Defecto
         StrConceptoDocAdicionalDef: data.StrConceptoDocAdicionalDef,
+
+        IntOpcionEnvioDianPos: data.IntOpcionEnvioDianPos,
         Permiso: {
             Agregar: Agregar,
             Editar: Editar,
@@ -6476,10 +6496,10 @@ var data_cartera_cantidadMinima = [
 ];
 
 var data_cartera_DescuentoAplicacion = [
-    {ID: 0, Descripcion: "Priodidad" },
-    {ID: 1, Descripcion: "Mayor" },
-    {ID: 2, Descripcion: "Suma" },
-    {ID: 3, Descripcion: "Compuesto" },
+    { ID: 0, Descripcion: "Priodidad" },
+    { ID: 1, Descripcion: "Mayor" },
+    { ID: 2, Descripcion: "Suma" },
+    { ID: 3, Descripcion: "Compuesto" },
 ];
 
 var data_cartera_DescuentoPrioridad = [
@@ -6508,6 +6528,12 @@ var datos_texto_doc = [
     { ID: 0, Descripcion: "Ninguno" },
     { ID: 1, Descripcion: "Dirección Tercero" },
     { ID: 2, Descripcion: "Ciudad Tercero" },
+];
+
+var datos_tipo_envio_DIAN_POS = [
+    { ID: 0, Descripcion: "Manual" },
+    { ID: 1, Descripcion: "Valida Envío" },
+    { ID: 2, Descripcion: "Envío Automatico" },
 ];
 
 

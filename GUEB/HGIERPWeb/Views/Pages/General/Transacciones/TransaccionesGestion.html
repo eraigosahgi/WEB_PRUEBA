@@ -51,7 +51,7 @@
                             <div class="tab-pane p-0 active" id="tabs_transaccion_content_General">
                                 <div class="row">
                                     <div class="col-md-6">
-                                        
+
                                         <div ng-show="Edicion>=1">
                                             <div class="dx-field">
                                                 <div class="dx-field-label">Tipo</div>
@@ -59,7 +59,7 @@
                                                     <div id="txtTransaccion_Tipo"></div>
                                                 </div>
                                             </div>
-                                            
+
                                             <div class="dx-field">
                                                 <div id="TxtTransaccion_PuntoVenta"></div>
                                             </div>
@@ -108,7 +108,7 @@
                                             </div>
 
                                             <div class="dx-field" id="PnlFormatosTXT">
-												<div class="dx-field-label">Formato</div>
+                                                <div class="dx-field-label">Formato</div>
                                                 <div class="dx-field-value">
                                                     <div id="TxtTransaccion_Formato"></div>
                                                 </div>
@@ -136,12 +136,12 @@
                                             </div>
                                         </div>
 
-										<div class="dx-field">
-											<div class="dx-field-label">Control UVT</div>
-											<div class="dx-field-value">
-												<div data-hgi-combo="TxtTransaccion_ControlUVT"></div>
-											</div>
-										</div>
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Control UVT</div>
+                                            <div class="dx-field-value">
+                                                <div data-hgi-combo="TxtTransaccion_ControlUVT"></div>
+                                            </div>
+                                        </div>
                                     </div>
 
                                     <div class="col-md-6">
@@ -183,7 +183,6 @@
                                                 <div id="TxtTransaccion_ImpresionLote"></div>
                                             </div>-->
                                             <!--/ Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad -->
-
                                             <!--<div class="dx-field">
                                                 <div id="TxtTransaccion_ControlCambios"></div>
                                             </div>-->
@@ -602,7 +601,7 @@
 
                                         </div>
                                     </div>
-                                
+
                                     <div class="col-md-4">
                                         <label class="font-weight-semibold">Descuentos</label>
                                         <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
@@ -982,7 +981,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        
+
                                         <hr>
 
                                         <div class="dx-field">
@@ -1011,6 +1010,19 @@
 
                                         <div class="dx-field text-right">
                                             <div id="BtnTransaccion_Dian_Consultar"></div>
+                                        </div>
+
+                                        <div ng-show="Edicion>=1">
+
+                                            <label class="font-weight-semibold">Envío DIAN Punto de Venta</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Tipo de Envío</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtTransaccion_Dian_POS_Tipo_Envio"></div>
+                                                </div>
+                                            </div>
+
                                         </div>
                                     </div>
 
@@ -1081,7 +1093,7 @@
                                         <div class="dx-field">
                                             <div id="TxtTransaccion_Parametros_Fechas"></div>
                                         </div>
-                                        
+
                                         <div class="dx-field">
                                             <div class="dx-field-label">Fecha 1</div>
                                             <div class="dx-field-value">
@@ -1234,19 +1246,19 @@
 
                                         <div class="dx-field">
                                             <!--<div class="card-body" id="PnlComboTabla_ReservaCartera">-->
-                                                <div class="dx-field">
-                                                    <div class="dx-field-label">Concepto</div>
-                                                    <div class="dx-field-value">
-                                                        <div data-hgi-combo="TxtTransaccion_Pagos_Concepto"></div>
-                                                    </div>
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Concepto</div>
+                                                <div class="dx-field-value">
+                                                    <div data-hgi-combo="TxtTransaccion_Pagos_Concepto"></div>
                                                 </div>
+                                            </div>
 
-                                                <!--<div class="dx-field">
-                                                    <div class="dx-field-label">T. Cartera Dife</div>
-                                                    <div class="dx-field-value">
-                                                        <div data-hgi-combo="TxtTransaccion_Pagos_TCarteraDife"></div>
-                                                    </div>
-                                                </div>-->
+                                            <!--<div class="dx-field">
+                                                <div class="dx-field-label">T. Cartera Dife</div>
+                                                <div class="dx-field-value">
+                                                    <div data-hgi-combo="TxtTransaccion_Pagos_TCarteraDife"></div>
+                                                </div>
+                                            </div>-->
                                             <!--</div>-->
                                         </div>
 
@@ -1266,14 +1278,14 @@
 
                                     </div>
 
-                             <!--   <div class="col-md-2">
-                                        <div class="dx-field">
-                                            <div id="TxtTransaccion_Pagos_Abrev"></div>
-                                        </div>
-                                        <div class="dx-field">
-                                            <div id="TxtTransaccion_Pagos_FormaPago"></div>
-                                        </div>
-                                    </div> -->
+                                    <!--   <div class="col-md-2">
+                                               <div class="dx-field">
+                                                   <div id="TxtTransaccion_Pagos_Abrev"></div>
+                                               </div>
+                                               <div class="dx-field">
+                                                   <div id="TxtTransaccion_Pagos_FormaPago"></div>
+                                               </div>
+                                           </div> -->
                                 </div>
                             </div>
 
@@ -1304,7 +1316,6 @@
                                 </div>
 
                             </div>-->
-
                             <!-- Pestaña Defecto -->
                             <div class="tab-pane p-0" id="tabs_transaccion_content_Defecto">
                                 <div class="row">
