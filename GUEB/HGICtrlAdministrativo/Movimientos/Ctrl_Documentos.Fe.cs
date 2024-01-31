@@ -83,7 +83,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
                         //Proceso para validar que tipo de documento se va a enviar
-                        if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode())
+                        if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.Factura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.ContingenciaFactura.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.FacturaExportacion.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.DocumentoSoporte.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.POSelectronico.GetHashCode() )
                         {
                             Lista_documentos = new List<HGInetFeAPI.ServicioFactura.Factura>();
                             respuesta_Fe = new List<HGInetFeAPI.ServicioFactura.DocumentoRespuesta>();
@@ -92,7 +92,7 @@ namespace HGICtrlAdministrativo.Movimientos
                             respuesta_error.CodigoRegistro = item.ToString();
                             respuesta_Fe.Add(respuesta_error);
                         }
-                        else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode())
+                        else if (transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCredito.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaDocumetoSoporte.GetHashCode() || transaccion.IntTipoDocumentoElectronico == TipoDocumentoElectronico.NotaCreditoNoReferenciada.GetHashCode())
                         {
                             Lista_documentos = new List<HGInetFeAPI.ServicioNotaCredito.NotaCredito>();
                             respuesta_Fe = new List<HGInetFeAPI.ServicioNotaCredito.DocumentoRespuesta>();

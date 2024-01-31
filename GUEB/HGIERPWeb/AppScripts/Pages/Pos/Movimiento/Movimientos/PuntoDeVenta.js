@@ -309,11 +309,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     detalle_pagoPos_en_blanco.pago.IntForPago = Valores_Defecto.TblFormasDePAgoDef;
     if (Valores_Defecto.TblFormasDePAgoDef) {
         SrvFormasPago.ConsultarPorCodigo(Valores_Defecto.TblFormasDePAgoDef).then(function (data) {
-                bancoForPagoDef = data.Datos.StrIdBancoFPago;
-            });
-        } else {
-            bancoForPagoDef = 0;
-        }
+            bancoForPagoDef = data.Datos.StrIdBancoFPago;
+        });
+    } else {
+        bancoForPagoDef = 0;
+    }
 
     crea_maestro_doc = Valores_Defecto.IntCreaMaestroPV;
     tipoIdentificacion_defecto = Valores_Defecto.StrTipoId;
@@ -1086,28 +1086,28 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             showTitle: true,
             titleTemplate: function (container, options) {
                 if (crea_maestro_doc) {
-	            $("<div class='dx-toolbar-items-container' style='display:flex;justify-content: space-between; height: 26px'>")
-	            .append(
-		            $("<p style='font-size:18px;'>Terceros</p>")
-	            )
-	            .append(
-		            //$("<p>Icono</p>")
-                    $("<a style='display: inline-block; text-decoration: none; visibility:visible; margin: 2px 0px 0px 2px;'></a>").dxButton({
-                    	elementAttr: { title: "Crear Tercero" },
-                        icon: "plus",
-                        text: "",
-                        type: "success",
-                        onClick: function () {
-                            $("#PuntoDeVenta_Tercero").dxLookup("instance").close();
-                    	    abrirModal("PuntoDeVenta_ModalCrearTerceros");
+                    $("<div class='dx-toolbar-items-container' style='display:flex;justify-content: space-between; height: 26px'>")
+                    .append(
+                        $("<p style='font-size:18px;'>Terceros</p>")
+                    )
+                    .append(
+                        //$("<p>Icono</p>")
+                        $("<a style='display: inline-block; text-decoration: none; visibility:visible; margin: 2px 0px 0px 2px;'></a>").dxButton({
+                            elementAttr: { title: "Crear Tercero" },
+                            icon: "plus",
+                            text: "",
+                            type: "success",
+                            onClick: function () {
+                                $("#PuntoDeVenta_Tercero").dxLookup("instance").close();
+                                abrirModal("PuntoDeVenta_ModalCrearTerceros");
                                 setTimeout(function () {
                                     $("#PuntoDeVenta_CrearTercero_Identificacion").dxTextBox("instance").focus()
                                 }, 200);
                                 LimpiarCamposTercero();
-                    	}
-                    })
-	            )
-	            .appendTo(container);
+                            }
+                        })
+                    )
+                    .appendTo(container);
                 } else {
                     $("<div class='dx-toolbar-items-container' style='display:flex;justify-content: space-between; height: 26px'>")
                     .append(
@@ -1127,7 +1127,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                     $("#PuntoDeVenta_CrearTercero_Identificacion").dxTextBox("instance").focus()
                                 }, 200);
                                 LimpiarCamposTercero();
-            }
+                            }
                         })
                     )
                     .appendTo(container);
@@ -8558,10 +8558,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 CalcularDV();
             }
 
-        }, 
+        },
         onFocusOut: function (data) {
-			    MaestroExiste(AlmacenTerceros, "StrIdTercero", "StrNombre", data.component._changedValue);
-			}
+            MaestroExiste(AlmacenTerceros, "StrIdTercero", "StrNombre", data.component._changedValue);
+        }
     }).dxValidator({
         validationGroup: GrupoValidarTerceroPV,
         validationRules: [{
@@ -8614,7 +8614,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         type: "required",
                         message: "Campo Tipo de Identificación requerido."
                     }]
-    });
+                });
             }
         },
     }).dxValidator({
@@ -8831,7 +8831,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             tabIndex: 4021309,
             value: telefono_tercero_defecto,
             name: "PuntoDeVenta_CrearTercero_Telefono",
-        onValueChanged: function (data) {
+            onValueChanged: function (data) {
                 Datos_Tercero_StrTelefono_PV = data.value;
 
                 // Validar campo
@@ -8850,11 +8850,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         }]
                     });
                 }
-        }
-    }).dxValidator({
+            }
+        }).dxValidator({
             validationGroup: GrupoValidarTerceroPV,
-        validationRules: [
-        {
+            validationRules: [
+            {
                 type: "stringLength",
                 max: 80,
                 message: "El teléfono no puede ser mayor a los 80 caracteres."
@@ -8885,11 +8885,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             validationGroup: GrupoValidarTerceroPV,
             validationRules: [
             {
-            type: "stringLength",
-            max: 80,
-            message: "El teléfono no puede ser mayor a los 80 caracteres."
-        }]
-    });
+                type: "stringLength",
+                max: 80,
+                message: "El teléfono no puede ser mayor a los 80 caracteres."
+            }]
+        });
     }
 
 
@@ -8899,7 +8899,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             tabIndex: 4021310,
             value: direccion_tercero_defecto,
             name: "PuntoDeVenta_CrearTercero_Direccion",
-        onValueChanged: function (data) {
+            onValueChanged: function (data) {
                 Datos_Tercero_Direccion_PV = data.value;
                 // Validar campo
                 if (Datos_Tercero_Direccion_PV == '' || Datos_Tercero_Direccion_PV == null || Datos_Tercero_Direccion_PV.length > 80) {
@@ -8916,20 +8916,20 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             message: "La dirección no puede ser mayor a los 80 caracteres."
                         }]
                     });
-        }
+                }
             }
-    }).dxValidator({
+        }).dxValidator({
             validationGroup: GrupoValidarTerceroPV,
-        validationRules: [
-		{
+            validationRules: [
+            {
                 type: "stringLength",
                 max: 80,
                 message: "La dirección no puede ser mayor a los 80 caracteres."
             },
-            {
-                type: "required",
-                message: "La dirección es requerida."
-            }]
+                {
+                    type: "required",
+                    message: "La dirección es requerida."
+                }]
         });
     } else {
         $("#PuntoDeVenta_CrearTercero_Direccion").dxTextBox({
@@ -8981,16 +8981,16 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             type: "required",
                             message: "El Email de Factura Electrónica es requerido."
                         }, {
-		    type: "email",
-		    message: "El Email de Factura Electrónica no tiene el formato correcto"
-		}, {
+                            type: "email",
+                            message: "El Email de Factura Electrónica no tiene el formato correcto"
+                        }, {
 
-		    type: "stringLength",
-		    max: 200,
-		    message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
+                            type: "stringLength",
+                            max: 200,
+                            message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
 
-		}]
-    });
+                        }]
+                    });
                 }
             }
         }).dxValidator({
@@ -9015,7 +9015,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             tabIndex: 4021311,
             name: "PuntoDeVenta_CrearTercero_EmailFE",
             value: emailFE_tercero_defecto,
-        onValueChanged: function (data) {
+            onValueChanged: function (data) {
                 Datos_Tercero_EmailFE_PV = data.value;
                 // Validar campo
                 if (Datos_Tercero_EmailFE_PV == '' || Datos_Tercero_EmailFE_PV == null || Datos_Tercero_EmailFE_PV.length > 200) {
@@ -9034,22 +9034,22 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                         }]
                     });
-        }
+                }
             }
-    }).dxValidator({
+        }).dxValidator({
             validationGroup: GrupoValidarTerceroPV,
-        validationRules: [
-        {
+            validationRules: [
+            {
                 type: "email",
                 message: "El Email de Factura Electrónica no tiene el formato correcto"
             }, {
 
-            type: "stringLength",
+                type: "stringLength",
                 max: 200,
                 message: "El Email de Factura Electrónica no puede ser mayor a los 200 caracteres"
 
-        }]
-    });
+            }]
+        });
     }
 
     // Régimen de Ventas
@@ -9071,7 +9071,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         message: "Campo Régimen Venta requerido."
                     }]
                 });
-        }
+            }
         },
     }).dxValidator({
         validationGroup: GrupoValidarTerceroPV,
@@ -9898,26 +9898,28 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.documento.IntDocumento });
                         txt_hgi_PuntoDeVenta_Documento = data.documento.IntDocumento;
                         PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
-                        LoadSwalConfirm('warning', 'Enviar a la DIAN', '¿Desea enviar este documento a la DIAN ?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', EnviarDian, '', NoEnvia,data.documento.IntDocumento);
+                        LoadSwalConfirm('warning', 'Enviar a la DIAN', '¿Desea enviar este documento a la DIAN ?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', EnviarDian, '', NoEnvia, data.documento.IntDocumento);
                     }
 
                     if (configuracion_transaccion_documento.tipo_envio_dian_pos == 2) {
-                        //$scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion);
 
-                        //if (data.documento.facturae.StrRutaPDF != "") {
-                        //    // Abrir una nueva ventana o pestaña con el PDF
-                        //    var ventanaPDF = window.open(data.documento.facturae.StrRutaPDF, '_blank');
+                        //// Imprimir factura
+                        //txt_hgi_PuntoDeVenta_Documento = data.documento.IntDocumento;
+                        //PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento, true);
 
-                        //    // Esperar a que la ventana del PDF esté completamente cargada
-                        //    ventanaPDF.onload = function () {
-                        //        // Imprimir el PDF
-                        //        ventanaPDF.print();
-                        //    };
-                        //}
 
-                        // Imprimir factura
-                        txt_hgi_PuntoDeVenta_Documento = data.documento.IntDocumento;
-                        PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento, true);
+                        if (data.documento.Enviado == true) {
+                            DevExpress.ui.notify("El documento se sincronizó correctamente a la DIAN", 'success', 3000);
+                            sessionStorage.setItem("DocEdit", txt_hgi_Documento_idSeguridad);
+                            $rootScope.EditarDocumento();
+                            if (data.documento.StrRutaPDF != "") {
+                                // Abrir una nueva ventana o pestaña con el PDF
+                                var ventanaPDF = window.open(data.documento.StrRutaPDF, '_blank');
+                            }                            
+
+                        } else {
+                            DevExpress.ui.notify(data[0].Strmensaje, 'error', 6000);
+                        }
                     }
                 });
             }
