@@ -140,18 +140,20 @@
                             <ul class="nav nav-tabs">
                                 <li class="nav-item"><a href="!#tabs_Cajas_content_Usuarios" id="tabs_Cajas_Usuarios" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-users4 mr-2"></i>Usuarios</a></li>
                                 <li class="nav-item"><a href="!#tabs_Cajas_content_Vendedores" id="tabs_Cajas_Vendedores" class="nav-link border-right-0" data-toggle="tab"><i class="icon-user-tie mr-2"></i>Vendedores</a></li>
+                                <li class="nav-item"><a href="!#tabs_Cajas_content_InfoPOSE" id="tabs_Cajas_InfoPOSE" class="nav-link border-right-0" data-toggle="tab"><i class="icon-typewriter mr-2"></i>Info POS E</a></li>
                             </ul>
 
                             <div class="tab-content">
 
                                 <!-- Pestaña Usuarios -->
-                                <div class="tab-pane p-0 active" id="tabs_Cajas_content_Usuarios">
+                                <div class="tab-pane p-0" id="tabs_Cajas_content_Usuarios">
                                     <div class="demo-container">
                                         <div class="card-body" style="margin-top:-20px;">
                                             <div class="col-md-6" id="gridUsuariosCaja"></div>
                                         </div>
                                     </div>
                                 </div>
+                                <!--// Pestaña Usuarios -->
 
                                 <!-- Pestaña Vendedores -->
                                 <div class="tab-pane p-0" id="tabs_Cajas_content_Vendedores">
@@ -161,6 +163,36 @@
                                         </div>
                                     </div>
                                 </div>
+                                <!--// Pestaña Vendedores -->
+
+                                <!-- Pestaña Info POS E -->
+                                <div class="tab-pane p-0 active" id="tabs_Cajas_content_InfoPOSE">
+                                    <div class="card-body" style="margin-top: -20px;">
+                                        <div class="col-md-6">
+                                            <div class='dx-field'>
+                                                <div class='dx-field-label'>Placa Caja</div>
+                                                <div class='dx-field-value'>
+                                                    <div id='txtCajas_StrPlacaCaja'></div>
+                                                </div>
+                                            </div>
+
+                                            <div class='dx-field'>
+                                                <div class='dx-field-label'>Ubicaci&oacute;n</div>
+                                                <div class='dx-field-value'>
+                                                    <div id='txtCajas_StrUbicacionCaja'></div>
+                                                </div>
+                                            </div>
+
+                                            <div class='dx-field'>
+                                                <div class='dx-field-label'>Tipo de caja</div>
+                                                <div class='dx-field-value'>
+                                                    <div id='txtCajas_StrTipoCaja'></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--// Pestaña Info POS E -->
 
                             </div>
                         </div>

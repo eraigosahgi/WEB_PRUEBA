@@ -78,8 +78,11 @@ namespace HGICtrlPos
                 objeto_retorno.IntValorTope = objeto.IntValorTope;
                 objeto_retorno.IntPermiteCierreSaldo = objeto.IntPermiteCierreSaldo;
                 objeto_retorno.IntEstado = objeto.IntEstado;
-			
-				objeto_retorno = this.Edit(objeto_retorno);
+                objeto_retorno.StrPlacaCaja = objeto.StrPlacaCaja;
+                objeto_retorno.StrUbicacionCaja = objeto.StrUbicacionCaja;
+                objeto_retorno.StrTipoCaja = objeto.StrTipoCaja;
+
+                objeto_retorno = this.Edit(objeto_retorno);
 
 			}
 			catch (Exception e)

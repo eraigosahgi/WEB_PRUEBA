@@ -369,7 +369,9 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         Datos_Cajas_DatFechaO,
         Datos_Cajas_IntPermiteCierreSaldo,
         Datos_Cajas_IntTopeRetiro,
-
+        Datos_Cajas_StrPlacaCaja,
+        Datos_Cajas_StrUbicacionCaja,
+        Datos_Cajas_StrTipoCaja;
 
 	Proceso = "Nuevo";
 
@@ -379,129 +381,128 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
 	    validationGroup: ValidarGestionCajas
 	});
   
-
     //Consultar Usuarios Caja
     function consultarUsuariosCajas(parametro_filtro) {
 
-    //Grid usuarios caja
-    $("#gridUsuariosCaja").dxDataGrid({
-        dataSource: DevExpress.data.AspNet.createStore({
-            key: 'IdSeguridad',
-            loadUrl: sessionStorage.getItem("RutaServicios") + 'api/UsuariosCaja/ConsultarNew',
-            insertUrl: sessionStorage.getItem("RutaServicios") + 'api/UsuariosCaja/Insertar?param_filtro=' + parametro_filtro,
-            updateUrl: sessionStorage.getItem("RutaServicios") + 'api/UsuariosCaja/ActualizarNew',
-            deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/UsuariosCaja/Eliminar',
-            onBeforeSend: function (method, ajaxOptions) {
+        //Grid usuarios caja
+        $("#gridUsuariosCaja").dxDataGrid({
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/UsuariosCaja/ConsultarNew',
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/UsuariosCaja/Insertar?param_filtro=' + parametro_filtro,
+                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/UsuariosCaja/ActualizarNew',
+                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/UsuariosCaja/Eliminar',
+                onBeforeSend: function (method, ajaxOptions) {
 
-                ajaxOptions.data.filter = "['StrIdCaja','" + parametro_filtro + "']"
+                    ajaxOptions.data.filter = "['StrIdCaja','" + parametro_filtro + "']"
 
-                ajaxOptions.headers = {
-                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                };
-            }
-        }),
-        sorting: {
-            mode: 'multiple',
-        },
-        keyboardNavigation: {
-            enterKeyAction: 'startEdit',
-            enterKeyDirection: 'row',
-            editOnKeyPress: true,
-        },
-        editing: {
-            mode: "row",
-            startEditAction: 'dblClick',
-            allowUpdating: true,
-            allowAdding: true,
-            allowDeleting: true,
-            useIcons: true,
-            newRowPosition: 'last',
-            "texts": {
-                addRow: "Agregar una fila",
-                cancelAllChanges: "Descartar cambios",
-                cancelRowChanges: "Cancelar",
-                confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-                deleteRow: "Eliminar",
-                editRow: "Editar",
-                saveAllChanges: "Salvar cambios",
-                saveRowChanges: "Salvar",
-                undeleteRow: "Recuperar",
-                validationCancelChanges: "Cancelar cambios"
-            },
-        },
-        rowAlternationEnabled: true,
-        showRowLines: true,
-        showColumnLines: true,
-        showBorders: true,
-        focusedRowEnabled: true,
-        key: ["IdSeguridad"],
-        filterRow: {
-            visible: true,
-            //applyFilter: "auto"
-        },
-        headerFilter: {
-            visible: true
-        },
-
-        // Insertar
-        onRowInserting: function (e) {
-            $("#gridUsuariosCaja").dxDataGrid({ focusedRowKey: "" });
-            DevExpress.ui.notify("Registro guardado", 'success', 3000);
-        },
-
-        //Actualizar
-        onRowUpdating: function (e) {
-            DevExpress.ui.notify("Registro actualizado", 'success', 3000);
-        },
-
-        //Eliminar
-        onRowRemoved: function (e) {
-            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
-        },
-
-        onToolbarPreparing: function (e) {
-            var dataGrid = e.component;
-
-            e.toolbarOptions.items.unshift({
-                location: "after",
-                widget: "dxButton",
-                options: {
-                    icon: "refresh", elementAttr: { title: "Actualizar" },
-                    onClick: function () {
-                        $("#gridUsuariosCaja").dxDataGrid("instance").refresh();
-                    }
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
                 }
-            })
-        },
-        columns: [
-            {
-                caption: 'Usuario',
-                dataField: 'strIdUsuario',
-                setCellValue(rowData, value) {
-                    rowData.strIdUsuario = value;
+            }),
+            sorting: {
+                mode: 'multiple',
+            },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
+            editing: {
+                mode: "row",
+                startEditAction: 'dblClick',
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                useIcons: true,
+                newRowPosition: 'last',
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
                 },
-                lookup: {
-                    dataSource: DevExpress.data.AspNet.createStore({
-                        key: 'StrIdUsuario',
-                        loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Usuarios/ConsultarNew`,
-                        onBeforeSend(method, ajaxOptions) {
-                            ajaxOptions.headers = {
-                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                            };
-                        },
-                    }),
-                    valueExpr: 'StrIdUsuario',
-                    displayExpr: 'StrNombre',
-                    searchExpr: ['StrIdUsuario', 'StrNombre'] 
-                },
-                validationRules: [{
-                    type: 'required',
-                    message: 'Este campo es requerido',
-                }],
-            }
-        ]
-    });
- }
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IdSeguridad"],
+            filterRow: {
+                visible: true,
+                //applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+
+            // Insertar
+            onRowInserting: function (e) {
+                $("#gridUsuariosCaja").dxDataGrid({ focusedRowKey: "" });
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
+            },
+
+            //Actualizar
+            onRowUpdating: function (e) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            },
+
+            //Eliminar
+            onRowRemoved: function (e) {
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            },
+
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            $("#gridUsuariosCaja").dxDataGrid("instance").refresh();
+                        }
+                    }
+                })
+            },
+            columns: [
+                {
+                    caption: 'Usuario',
+                    dataField: 'strIdUsuario',
+                    setCellValue(rowData, value) {
+                        rowData.strIdUsuario = value;
+                    },
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdUsuario',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Usuarios/ConsultarNew`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdUsuario',
+                        displayExpr: 'StrNombre',
+                        searchExpr: ['StrIdUsuario', 'StrNombre'] 
+                    },
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }],
+                }
+            ]
+        });
+     }
   
     //Consultar Vendedores Caja
     function consultarVendedoresCajas(parametro_filtro2) {
@@ -728,7 +729,6 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         },
     });
 
-
     $('#txtCajas_IntTopeRetiro').dxNumberBox({
         tabIndex: codpermiso_Cajas + '3',
         accessKey: 'Cajas_IntTopeRetiro',
@@ -846,9 +846,114 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         },
     });
 
+    // Placa caja
+    $('#txtCajas_StrPlacaCaja').dxTextBox({
+        tabIndex: codpermiso_Cajas + '6',
+        accessKey: 'txtCajas_StrPlacaCaja',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Cajas_StrPlacaCaja = data.value;
+
+            // Validar campo vacío
+            if (Datos_Cajas_StrPlacaCaja == '' || Datos_Cajas_StrPlacaCaja == null || Datos_Cajas_StrPlacaCaja.length > 50) {
+                $('#txtCajas_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionCajas,
+                    validationRules: [
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            min: 1,
+                            message: "Placa caja permite máximo 50 caracteres."
+                        }
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionCajas,
+        validationRules: [
+            {
+                type: "stringLength",
+                max: 50,
+                min: 1,
+                message: "Placa caja permite máximo 50 caracteres."
+            }
+        ]
+    });
+
+    // Ubicación
+    $('#txtCajas_StrUbicacionCaja').dxTextBox({
+        tabIndex: codpermiso_Cajas + '7',
+        accessKey: 'txtCajas_StrUbicacionCaja',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Cajas_StrUbicacionCaja = data.value;
+
+            // Validar campo vacío
+            if (Datos_Cajas_StrUbicacionCaja == '' || Datos_Cajas_StrUbicacionCaja == null || Datos_Cajas_StrUbicacionCaja.length > 50) {
+                $('#txtCajas_StrUbicacionCaja').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionCajas,
+                    validationRules: [
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            min: 1,
+                            message: "Ubicación permite máximo 50 caracteres."
+                        }
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionCajas,
+        validationRules: [
+            {
+                type: "stringLength",
+                max: 50,
+                min: 1,
+                message: "Ubicación permite máximo 50 caracteres."
+            }
+        ]
+    });
+
+    // Tipo caja
+    $('#txtCajas_StrTipoCaja').dxTextBox({
+        tabIndex: codpermiso_Cajas + '8',
+        accessKey: 'txtCajas_StrTipoCaja',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Cajas_StrTipoCaja = data.value;
+
+            // Validar campo vacío
+            if (Datos_Cajas_StrTipoCaja == '' || Datos_Cajas_StrTipoCaja == null || Datos_Cajas_StrTipoCaja.length > 50) {
+                $('#txtCajas_StrTipoCaja').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionCajas,
+                    validationRules: [
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            min: 1,
+                            message: "Tipo caja permite máximo 50 caracteres."
+                        }
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionCajas,
+        validationRules: [
+            {
+                type: "stringLength",
+                max: 50,
+                min: 1,
+                message: "Tipo caja permite máximo 50 caracteres."
+            }
+        ]
+    });
+
     // Botón Guardar
     $("#BtnGuardarCajas").dxButton({
-        tabIndex: codpermiso_Cajas + '6',
+        tabIndex: codpermiso_Cajas + '9',
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -900,6 +1005,17 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
             }
         }
     });
+    
+    // Botón Cancelar
+    $("#BtnCancelarCajas").dxButton({
+        tabIndex: -1,
+        icon: "close",
+        text: "Cerrar",
+        type: "normal",
+        onClick: function (e) {
+            CajasIrAConsulta();
+        }
+    });
 
     // Guardar Cajas
     function GuardarCajas() {
@@ -946,7 +1062,9 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                 DatFechaO: Datos_Cajas_DatFechaO,
                 IntPermiteCierreSaldo: Datos_Cajas_IntPermiteCierreSaldo,
                 IntTopeRetiro: Datos_Cajas_IntTopeRetiro,
-
+                StrPlacaCaja: Datos_Cajas_StrPlacaCaja,
+                StrUbicacionCaja: Datos_Cajas_StrUbicacionCaja,
+                StrTipoCaja: Datos_Cajas_StrTipoCaja,
             });
 
             SrvCajas.Guardar(ObjCajas).then(function (data) {
@@ -973,7 +1091,9 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                     DatFechaO: data.DatFechaO,
                     IntPermiteCierreSaldo: data.IntPermiteCierreSaldo,
                     IntTopeRetiro: data.IntTopeRetiro,
-
+                    StrPlacaCaja: data.StrPlacaCaja,
+                    StrUbicacionCaja: data.StrUbicacionCaja,
+                    StrTipoCaja: data.StrTipoCaja,
                 }];
 
                 CodigoCajasGlobal = data.StrIdCaja;
@@ -989,11 +1109,10 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                 } else {
                     CajasIrAConsulta();
                 }
-            }
-			, function (response) {
+            },
+            function (response) {
 			    $('#Cajas_StrIdCaja').focus();
-			}
-			);
+			});
         }
 
         //Editar
@@ -1039,7 +1158,9 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                 DatFechaO: Datos_Cajas_DatFechaO,
                 IntPermiteCierreSaldo: Datos_Cajas_IntPermiteCierreSaldo,
                 IntTopeRetiro: Datos_Cajas_IntTopeRetiro,
-
+                StrPlacaCaja: Datos_Cajas_StrPlacaCaja,
+                StrUbicacionCaja: Datos_Cajas_StrUbicacionCaja,
+                StrTipoCaja: Datos_Cajas_StrTipoCaja,
             });
 
             SrvCajas.Editar(ObjCajas, CodigoCajasGlobal).then(function (data) {
@@ -1066,7 +1187,9 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                     DatFechaO: data.DatFechaO,
                     IntPermiteCierreSaldo: data.IntPermiteCierreSaldo,
                     IntTopeRetiro: data.IntTopeRetiro,
-
+                    StrPlacaCaja: data.StrPlacaCaja,
+                    StrUbicacionCaja: data.StrUbicacionCaja,
+                    StrTipoCaja: data.StrTipoCaja,
                 };
 
                 //Si solo cambio datos de la Cajas, entonces solo hacemos update
@@ -1088,7 +1211,6 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                 $('#Cajas_StrIdCaja').focus();
             });
         }
-
     }
 
     function FocoRegistro(registro) {
@@ -1108,14 +1230,16 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
             $('#Cajas_StrIdCaja').focus();
         }, 300);
 
-
-        $("#contenedor_tabs_cajas").hide();
+        //$("#contenedor_tabs_cajas").hide();
         
         $("#tabs_Cajas_Vendedores").hide();
         $("#tabs_Cajas_Vendedores").removeClass("active");
 
         $("#tabs_Cajas_Usuarios").hide();
         $("#tabs_Cajas_Usuarios").removeClass("active");
+
+        $("#tabs_Cajas_InfoPOSE").show();
+        $("#tabs_Cajas_InfoPOSE").addClass("active");
     }
 
     //Editar
@@ -1143,7 +1267,9 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         Set_Cajas_DatFechaO(data.DatFechaO, true);
         Set_Cajas_IntPermiteCierreSaldo(data.IntPermiteCierreSaldo, false);
         Set_Cajas_IntTopeRetiro(data.IntTopeRetiro, false);
-
+        Set_Cajas_StrPlacaCaja(data.StrPlacaCaja, false);
+        Set_Cajas_StrUbicacionCaja(data.StrUbicacionCaja, false);
+        Set_Cajas_StrTipoCaja(data.StrTipoCaja, false);
 
         Proceso = "Editar";
 
@@ -1166,6 +1292,8 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
             $("#tabs_Cajas_Vendedores").show();
             $("#tabs_Cajas_Vendedores").removeClass("active");
 
+            $("#tabs_Cajas_InfoPOSE").show();
+            $("#tabs_Cajas_InfoPOSE").removeClass("active");
         } else {
 
             $("#contenedor_tabs_cajas").hide();
@@ -1176,6 +1304,8 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
             $("#tabs_Cajas_Usuarios").hide();
             $("#tabs_Cajas_Usuarios").removeClass("active");
 
+            $("#tabs_Cajas_InfoPOSE").hide();
+            $("#tabs_Cajas_InfoPOSE").removeClass("active");
         }
     }
 
@@ -1203,22 +1333,13 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         Set_Cajas_DatFechaO('', false);
         Set_Cajas_IntPermiteCierreSaldo('', false);
         Set_Cajas_IntTopeRetiro('', false);
-
+        Set_Cajas_StrPlacaCaja('', false);
+        Set_Cajas_StrUbicacionCaja('', false);
+        Set_Cajas_StrTipoCaja('', false);
 
         Proceso = "Nuevo";
-        $('.validation-summary-errors').remove();
-   
+        $('.validation-summary-errors').remove();   
     }
-
-    $("#BtnCancelarCajas").dxButton({
-        tabIndex: codpermiso_Cajas + '7',
-        icon: "close",
-        text: "Cerrar",
-        type: "normal",
-        onClick: function (e) {
-            CajasIrAConsulta();
-        }
-    });
 
     document.addEventListener('keyup', function (evt) {
         //Validamos tecla F2 para actualizar
@@ -1321,7 +1442,16 @@ function Set_Cajas_IntTopeRetiro(IntTopeRetiro_Cajas, deshabilitado) {
     $('#txtCajas_IntTopeRetiro').dxNumberBox({ value: IntTopeRetiro_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-
+// Campos pestaña Info POS E
+function Set_Cajas_StrPlacaCaja(StrPlacaCaja, deshabilitado) {
+    $('#txtCajas_StrPlacaCaja').dxTextBox({ value: StrPlacaCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+function Set_Cajas_StrUbicacionCaja(StrUbicacionCaja, deshabilitado) {
+    $('#txtCajas_StrUbicacionCaja').dxTextBox({ value: StrUbicacionCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
+function Set_Cajas_StrTipoCaja(StrTipoCaja, deshabilitado) {
+    $('#txtCajas_StrTipoCaja').dxTextBox({ value: StrTipoCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+}
 
 // Mostrar lista de Cajas
 function CajasIrAConsulta() {
@@ -1334,5 +1464,4 @@ function CajasIrAGestion() {
     $("#PnlGridCajas").hide();
     $("#PnlGestionCajas").show();
 }
-
 

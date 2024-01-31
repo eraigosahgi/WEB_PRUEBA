@@ -200,7 +200,6 @@ namespace HGIWebApi.ApiControllers
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
-
         }
 
         [JwtAuthentication]
@@ -231,7 +230,6 @@ namespace HGIWebApi.ApiControllers
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
-
         }
         #endregion
 
@@ -515,7 +513,6 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
-
         /// <summary>
         /// Consulta lista de cajas con soporte para filtrar y paginar con dxLookup de DevExtreme.
         /// </summary>
@@ -661,6 +658,9 @@ namespace HGIWebApi.ApiControllers
                 res.IntPermiteCierreSaldo,
                 res.IdSeguridad,
                 res.IntTopeRetiro,
+                res.StrPlacaCaja,
+                res.StrUbicacionCaja,
+                res.StrTipoCaja,
             });
 
             return resultado;
@@ -698,6 +698,9 @@ namespace HGIWebApi.ApiControllers
                 res.IntPermiteCierreSaldo,
                 res.IdSeguridad,
                 res.IntTopeRetiro,
+                res.StrPlacaCaja,
+                res.StrUbicacionCaja,
+                res.StrTipoCaja,
             };
 
             return resultado;
