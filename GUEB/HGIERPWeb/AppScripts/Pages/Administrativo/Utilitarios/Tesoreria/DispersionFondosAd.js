@@ -203,7 +203,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 					data: response,
 				});
 			
-				$rootScope.consultarDispersionFondosAd();
+				$rootScope.consultarDispersionFondosAd(response);
 
 			});
 		},
@@ -308,7 +308,6 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 
 		DispersionFondoAd_Storage = [];
 		
-
 		// Objeto para consulta de dispersión de fondo
 		objConsultarDispersionFondosAd = {
 			'Origen': 1,
@@ -334,18 +333,17 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 		};
 
 		SrvDispersionFondos.Obtener(objConsultarDispersionFondosAd).then(function (response) {
-			
-			AlmacenDispersionFondoAd = new DevExpress.data.ArrayStore({
-				key: "IntId",
-				data: response,
-			});
-			
-			$rootScope.consultarDispersionFondosAd();
+			$rootScope.consultarDispersionFondosAd(response);
 		});
 	}
 
 	//Consultar Dispersión de Fondos
-	$rootScope.consultarDispersionFondosAd = function () {
+	$rootScope.consultarDispersionFondosAd = function (response) {
+
+		AlmacenDispersionFondoAd = new DevExpress.data.ArrayStore({
+			key: "IntId",
+			data: response,
+		});
 
 		//Grid consignación electrónica
 		$("#dispersionFondoAd_GridConsignacionElectronica").dxDataGrid({
@@ -688,7 +686,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 
 				// Invocar función para eliminar pago Dispersión de Fondos
 				SrvDispersionFondos.Eliminar(intIdPago).then(function (respuesta) {
-					AlmacenDispersionFondo.push([{
+					AlmacenDispersionFondoAd.push([{
 						type: "remove",
 						key: respuesta.IdSeguridad
 					}]);
