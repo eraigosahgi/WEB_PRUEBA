@@ -4671,6 +4671,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             txt_hgi_Documento_idSeguridad = data.IdSeguridad;
             $rootScope.PuntoDeVenta_ConsultarProductos();
 
+            console.log("estado", data.facturae.IntEstado)
+
             if (data.facturae.IntEstado == 0) {
                 $("#PuntoDeVenta_BtnDian").dxDropDownButton({
                     items: opciones_btndian2,
@@ -4678,7 +4680,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             } else {
                 $("#PuntoDeVenta_BtnDian").dxDropDownButton({
                     items: opciones_btndian,
-                    visible: true
+                    visible: true,
+                    disabled: false
                 });
             }
 
@@ -5301,7 +5304,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
         if (configuracion_transaccion_documento.tipo_documento > 0) {
             $("#PuntoDeVenta_BtnDian").dxButton({
-                disabled: !data.habilitar_btndian
+                //disabled: !data.habilitar_btndian
+                disabled: false
             });
         }
 
@@ -9912,13 +9916,14 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             DevExpress.ui.notify("El documento se sincronizó correctamente a la DIAN", 'success', 3000);
                             sessionStorage.setItem("DocEdit", txt_hgi_Documento_idSeguridad);
                             $rootScope.EditarDocumento();
+                            //PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
+                            $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion)
                             if (data.documento.StrRutaPDF != "") {
                                 // Abrir una nueva ventana o pestaña con el PDF
                                 var ventanaPDF = window.open(data.documento.StrRutaPDF, '_blank');
-                            }                            
-
+                            }
                         } else {
-                            DevExpress.ui.notify(data[0].Strmensaje, 'error', 6000);
+                            DevExpress.ui.notify(data.documento.Strmensaje, 'error', 6000);
                         }
                     }
                 });

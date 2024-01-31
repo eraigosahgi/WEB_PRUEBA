@@ -196,6 +196,7 @@ namespace HGIWebApi.ApiControllers
                     documento = new
                     {
                         facturae.StrRutaPDF,
+                        facturae.Strmensaje,
                         result.IntDocumento,
                         Enviado = (facturae.IntProceso > 7 && facturae.IntProceso < 92 || facturae.IntEstado > EstadoFacturaE.Recibido.GetHashCode()) ? true : false,
                     }
