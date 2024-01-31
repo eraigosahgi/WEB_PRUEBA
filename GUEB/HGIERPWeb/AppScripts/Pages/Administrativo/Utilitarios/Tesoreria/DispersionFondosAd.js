@@ -9,7 +9,6 @@ let txt_hgi_DispersionFondoAd_Banco,
     Datos_DispersionFondoAd_FechaFinal = new Date().toISOString(),
 	Datos_DispersionFondoAd_DocInicial = 0,
     Datos_DispersionFondoAd_DocFinal = 0;
-DispersionFondoAd_lista_Entidades = [];
 
 //Controlador Dispersión de Fondos
 app.controller('DispersionFondosAdController', function DispersionFondosAdController($scope, $rootScope, $location, SrvDispersionFondos, SrvComboTabla, SrvListaGenerica) {
@@ -51,10 +50,6 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	$("#txt_lista_DispersionFondoAd_Entidad").dxLookup({
 		showClearButton: true,
 		clearButtonText: 'Limpiar',
-		//onValueChanged: function (e) {
-		//    // A function that is executed after slecct is changed.
-		//    //txt_hgi_DispersionFondoAd_Banco = e.value;
-		//},
 	});
 
 	//Tercero
@@ -62,10 +57,6 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	$("#txt_lista_DispersionFondoAd_Tercero").dxLookup({
 		showClearButton: true,
 		clearButtonText: 'Limpiar',
-		//onValueChanged: function (e) {
-		//    // A function that is executed after slecct is changed.
-		//    //txt_hgi_DispersionFondo_Banco = e.value;
-		//},
 	});
 
 	//Sucursal
@@ -73,10 +64,6 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	$("#txt_lista_DispersionFondoAd_Sucursal").dxLookup({
 		showClearButton: true,
 		clearButtonText: 'Limpiar',
-		//onValueChanged: function (e) {
-		//    // A function that is executed after slecct is changed.
-		//    //txt_hgi_DispersionFondo_Banco = e.value;
-		//},
 	});
 
 	//Centro de costo
@@ -84,10 +71,6 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	$("#txt_lista_DispersionFondoAd_cCosto").dxLookup({
 		showClearButton: true,
 		clearButtonText: 'Limpiar',
-		//onValueChanged: function (e) {
-		//    // A function that is executed after slecct is changed.
-		//    //txt_hgi_DispersionFondo_Banco = e.value;
-		//},
 	});
 
 	//Subcentro de costo
@@ -95,10 +78,6 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	$("#txt_lista_DispersionFondoAd_subcCosto").dxLookup({
 		showClearButton: true,
 		clearButtonText: 'Limpiar',
-		//onValueChanged: function (e) {
-		//    // A function that is executed after slecct is changed.
-		//    //txt_hgi_DispersionFondo_Banco = e.value;
-		//},
 	});
 
 	//Transacción
@@ -138,11 +117,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	CargarListaLookupGen("api/DocParametro1/ConsultarNew?valida_permiso=false", "DispersionFondoAd_Parametro1", "Doc Parámetro 1", "StrIdCodigo", "StrDescripcion", 8, "", "", "TODOS");
 	$("#txt_lista_DispersionFondoAd_Parametro1").dxLookup({
 		showClearButton: true,
-		clearButtonText: 'Limpiar',
-		//onValueChanged: function (e) {
-		//    // A function that is executed after slecct is changed.
-		//    //txt_hgi_DispersionFondo_Banco = e.value;
-		//},
+		clearButtonText: 'Limpiar',		
 	});
 
 	//Fecha Inicial
@@ -221,13 +196,15 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 		uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
 		uploadedMessage: "Archivo cargado exitosamente.",
 		onUploaded: function (e) {
-			SrvDispersionFondos.ObtenerTablaActual(1, "*").then(function (data) {
-				DispersionFondoAd_Storage = [];
+			SrvDispersionFondos.ObtenerTablaActual(1, "*").then(function (response) {
+
 				AlmacenDispersionFondoAd = new DevExpress.data.ArrayStore({
 					key: "IntId",
-					data: data
+					data: response,
 				});
-				$("#dispersionFondoAd_GridConsignacionElectronica").dxDataGrid("instance").refresh();
+			
+				$rootScope.consultarDispersionFondosAd();
+
 			});
 		},
 	});
@@ -324,412 +301,13 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 		}
 	});
 
-	//Grid consignación electrónica
-	$("#dispersionFondoAd_GridConsignacionElectronica").dxDataGrid({
-		dataSource: {
-			store: AlmacenDispersionFondoAd,
-			reshapeOnPush: true,
-			pushAggregationTimeout: 100,
-		},
-		//"export": {
-		//    enabled: true,
-		//    fileName: "ConceptosNom",
-		//    id: "BtnExportar",
-		//    allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-		//},
-		tabIndex: 11,
-		rowAlternationEnabled: true,
-		showRowLines: true,
-		showColumnLines: true,
-		showBorders: true,
-		focusedRowEnabled: true,
-		//keyExpr: "IntId",
-		noDataText: "Sin consignaciones electrónicas",
-		keyboardNavigation: {
-			enterKeyAction: 'startEdit',
-			enterKeyDirection: 'row',
-			editOnKeyPress: true,
-		},
-		editing: {
-			mode: "row",
-			//mode: 'batch',
-			allowUpdating: true,
-			allowAdding: true,
-			allowDeleting: true,
-			useIcons: true,
-			newRowPosition: 'pageBottom',
-			startEditAction: 'dblClick',
-			"texts": {
-				addRow: "Agregar fila",
-				cancelAllChanges: "Descartar cambios",
-				cancelRowChanges: "Cancelar",
-				confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-				deleteRow: "Eliminar",
-				editRow: "Editar",
-				saveAllChanges: "Guardar todos los cambios",
-				saveRowChanges: "Guardar cambios",
-				undeleteRow: "Recuperar",
-				validationCancelChanges: "Cancelar cambios"
-			},
-		},
-		filterRow: {
-			visible: true,
-			applyFilter: "auto"
-		},
-		headerFilter: {
-			visible: true
-		},
-		paging: {
-			pageSize: 10
-		},
-		pager: {
-			showPageSizeSelector: true,
-			allowedPageSizes: [10, 15, 20],
-			showInfo: true
-		},
-		columnChooser: {
-			enabled: true,
-			mode: "select",
-			title: "Selector de columnas"
-		},
-		onContentReady: function (e) { },
-		//onToolbarPreparing: function (e) {
-		//    var dataGrid = e.component;
-		//    e.toolbarOptions.items.unshift(
-		//	    //{
-		//	    //    location: 'after',
-		//	    //    widget: 'dxButton',
-		//	    //    options:
-		//		//	    {
-		//		//	        icon: 'sortup',
-		//		//	        text: 'Cargar',
-		//		//	        onClick: function () {
-		//		//	            SrvConceptosNom.CargarDefecto().then(function (data) {
-		//		//	                Maestro_ConceptosNom_Obtener();
-		//		//	            });
-		//		//	        }
-		//		//	    },
-		//	    //},
-		//        //{
-		//	    //    location: "after",
-		//	    //    widget: "dxButton",
-		//	    //    options: {
-		//	    //        icon: "refresh", elementAttr: { title: "Actualizar" },
-		//	    //        onClick: function () {
-		//	    //            Maestro_ConceptosNom_Obtener();
-		//	    //        }
-		//	    //    }
-		//	    //},
-		//	    //{
-		//	    //    location: "after",
-		//	    //    widget: "dxButton",
-		//	    //    visible: Agregar,
-		//	    //    options: {
-		//	    //        icon: "add", elementAttr: { title: "Nuevo" },
-		//	    //        onClick: function () {
-		//	    //            ConceptosNomIrAGestion();
-		//	    //            $rootScope.NuevoConceptoNom();
-		//	    //        }
-		//	    //    }
-		//	    //}
-		//    )
-		//},
-		onFocusedRowChanged: function (e) {
-			try {
-
-			} catch (e) {
-				$("#dispersionFondoAd_GridConsignacionElectronica").dxDataGrid("instance").refresh();
-			}
-		},
-		columns: [
-		//Consecutivo
-		{
-			caption: "ID",
-			width: 30,
-			visible: true,
-			allowFiltering: false,
-			allowSorting: false,
-			alignment: 'center',
-			cellTemplate: function (container, options) {
-				if (!options.row.isNewRow) {
-					// Obtener consecutivo
-					consecutivoPago = (options.row.loadIndex + 1);
-
-					// Mostrar consecutivo
-					$('<span>' + (consecutivoPago) + '</span>').appendTo(container);
-				}
-			},
-			allowEditing: false,
-			cssClass: "centrarTextoVerticalmente"
-		},
-		{
-			dataField: "IntId",
-			caption: "ID",
-			dataType: "int",
-			visible: false,
-			cssClass: "centrarTextoVerticalmente"
-		},
-		{
-			dataField: "StrUsuario",
-			caption: "Usuario",
-			dataType: "string",
-			visible: false,
-			cssClass: "centrarTextoVerticalmente"
-		},
-		{
-			dataField: "StrTercero",
-			caption: "Tercero",
-			dataType: "string",
-			cssClass: "centrarTextoVerticalmente"
-		},
-		{
-			dataField: "StrNombre",
-			caption: "Nombre",
-			dataType: "string",
-			cssClass: "centrarTextoVerticalmente"
-		},
-		{
-			dataField: "StrEntidad",
-			caption: "Entidad",
-			dataType: "string",
-			placeholder: "Seleccione una entidad",
-			validationRules: [{ type: "required", message: 'Entidad requerida.', }],
-			lookup: {
-				dataSource: DevExpress.data.AspNet.createStore({
-					key: 'StrIdEntidad',
-					loadUrl: sessionStorage.getItem("RutaServicios") + '/api/EntidadesFinancieras/ConsultarNew/?valida_permiso=false',
-					onBeforeSend: function (method, ajaxOptions) {
-						ajaxOptions.data.sort = '[{"selector":' + "'StrDescripcion'" + ',"desc":false}]'
-						ajaxOptions.headers = {
-							'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-						};
-					}
-				}),
-				displayExpr: "StrDescripcion",
-				valueExpr: "StrIdEntidad"
-			},
-			cssClass: "centrarTextoVerticalmente"
-		},
-		{
-			dataField: "IntTipoCuenta",
-			caption: "Tipo de cuenta",
-			dataType: "string",
-			placeholder: "Seleccione el tipo de cuenta",
-			validationRules: [{ type: "required", message: 'Tipo de cuenta requerido.', }],
-			lookup: {
-				dataSource: lista_tipos_cuenta_ad,
-				displayExpr: "Descripcion",
-				valueExpr: "Codigo"
-			},
-			cssClass: "centrarTextoVerticalmente"
-		},
-		{
-			dataField: "StrCuenta",
-			caption: "Número de cuenta",
-			dataType: "string",
-			cssClass: "centrarTextoVerticalmente"
-		},
-		{
-			dataField: "IntValor",
-			caption: "Valor",
-			dataType: "number",
-			format: "#,##0.00",
-			editorOptions: {
-				format: "#,##0.00",
-			},
-			cssClass: "centrarTextoVerticalmente"
-		},
-		{
-			dataField: "StrDocumento",
-			caption: "Documento",
-			dataType: "string",
-			cssClass: "centrarTextoVerticalmente"
-		},
-		{
-			dataField: "StrObservaciones",
-			caption: "Observaciones",
-			dataType: "string",
-			cssClass: "centrarTextoVerticalmente"
-		},
-		{
-			dataField: "StrTransaccion",
-			caption: "Transacción",
-			dataType: "string",
-			visible: false,
-			cssClass: "centrarTextoVerticalmente"
-		},
-		{
-			dataField: "IntDocumento",
-			caption: "Documento",
-			dataType: "int",
-			visible: false,
-			cssClass: "centrarTextoVerticalmente"
-		},
-		{
-			dataField: "IdSeguridad",
-			caption: "ID Seguridad",
-			dataType: "int",
-			visible: false,
-			cssClass: "centrarTextoVerticalmente"
-		},
-		{
-			dataField: "IntEmpresa",
-			caption: "Empresa",
-			dataType: "int",
-			visible: false,
-			cssClass: "centrarTextoVerticalmente"
-		},
-		{
-			dataField: "IntOrigen",
-			caption: "Origen",
-			dataType: "int",
-			visible: false,
-			cssClass: "centrarTextoVerticalmente"
-		},
-			{
-				dataField: "StrArchivo",
-				caption: "Archivo",
-				dataType: "string",
-				cssClass: "centrarTextoVerticalmente"
-			},
-		],
-		summary: {
-			recalculateWhileEditing: true,
-			totalItems: [
-				{
-					column: 'StrCuenta',
-					summaryType: 'count',
-					alignment: 'right',
-					customizeText(data) {
-						return `${data.value}`;
-					},
-				},
-				{
-					column: 'IntValor',
-					summaryType: 'sum',
-					//valueFormat: 'currency',
-					//displayFormat: "Total: {0}",
-					customizeText(data) {
-						return `${new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' }).format(data.value)}`;
-					},
-				}
-			],
-		},
-		// Insertar registro
-		onRowInserting: function (e) {
-			// Objeto con datos registro a insertar
-			objPagoNuevo = {
-				//'IntId': e.data.IntId,
-				'StrUsuario': e.data.StrUsuario,
-				"StrTercero": e.data.StrTercero,
-				"StrNombre": e.data.StrNombre,
-				"StrEntidad": e.data.StrEntidad,
-				"IntTipoCuenta": e.data.IntTipoCuenta,
-				"StrCuenta": e.data.StrCuenta,
-				"IntValor": e.data.IntValor,
-				"StrDocumento": e.data.StrDocumento,
-				"StrObservaciones": e.data.StrObservaciones,
-				"StrTransaccion": e.data.StrTransaccion,
-				"IntDocumento": e.data.IntDocumento,
-				"IntEmpresa": e.data.IntEmpresa,
-				'IntOrigen': 1,
-				"StrArchivo": e.data.StrArchivo,
-			}
-			console.log('objDatosPagoInsertar: ', objPagoNuevo);
-
-			// Invocar servicio para agregar pago Dispersión de Fondos
-			SrvDispersionFondos.Insertar(objPagoNuevo).then(function (respuesta) {
-				// Armar objeto de respuesta
-				var pagoDispersionFondoAgregado = {
-					IntId: respuesta.IntId,
-					StrUsuario: respuesta.StrUsuario,
-					StrTercero: respuesta.StrTercero,
-					StrNombre: respuesta.StrNombre,
-					StrEntidad: respuesta.StrEntidad,
-					IntTipoCuenta: respuesta.IntTipoCuenta,
-					StrCuenta: respuesta.StrCuenta,
-					IntValor: respuesta.IntValor,
-					StrDocumento: respuesta.StrDocumento,
-					StrObservaciones: respuesta.StrObservaciones,
-					StrTransaccion: respuesta.StrTransaccion,
-					IntDocumento: respuesta.IntDocumento,
-					IntEmpresa: respuesta.IntEmpresa,
-					IntOrigen: respuesta.IntOrigen,
-					StrArchivo: respuesta.StrArchivo,
-				}
-			});
-		},
-		// Actualizar registro
-		onRowUpdating: function (e) {
-			// Objeto con datos registro a actualizar
-			objDatosPago = {
-				'StrUsuario': (e.newData.StrUsuario == undefined) ? e.oldData.StrUsuario : e.newData.StrUsuario,
-				"StrTercero": (e.newData.StrTercero == undefined) ? e.oldData.StrTercero : e.newData.StrTercero,
-				"StrNombre": (e.newData.StrNombre == undefined) ? e.oldData.StrNombre : e.newData.StrNombre,
-				"StrEntidad": (e.newData.StrEntidad == undefined) ? e.oldData.StrEntidad : e.newData.StrEntidad,
-				"IntTipoCuenta": (e.newData.IntTipoCuenta == undefined) ? e.oldData.IntTipoCuenta : e.newData.IntTipoCuenta,
-				"StrCuenta": (e.newData.StrCuenta == undefined) ? e.oldData.StrCuenta : e.newData.StrCuenta,
-				"IntValor": (e.newData.IntValor == undefined) ? e.oldData.IntValor : e.newData.IntValor,
-				"StrDocumento": (e.newData.StrDocumento == undefined) ? e.oldData.StrDocumento : e.newData.StrDocumento,
-				"StrObservaciones": (e.newData.StrObservaciones == undefined) ? e.oldData.StrObservaciones : e.newData.StrObservaciones,
-				"StrTransaccion": (e.newData.StrTransaccion == undefined) ? e.oldData.StrTransaccion : e.newData.StrTransaccion,
-				"IntDocumento": (e.newData.IntDocumento == undefined) ? e.oldData.IntDocumento : e.newData.IntDocumento,
-				"IntEmpresa": (e.newData.IntEmpresa == undefined) ? e.oldData.IntEmpresa : e.newData.IntEmpresa,
-				'IntOrigen':1,
-				"StrTransaccion": (e.newData.StrTransaccion == undefined) ? e.oldData.StrTransaccion : e.newData.StrTransaccion,
-				"StrArchivo": (e.newData.StrArchivo == undefined) ? e.oldData.StrArchivo : e.newData.StrArchivo,
-			}
-			console.log('objDatosPagoActualizar: ', objDatosPago);
-
-			// Obtener ID pago
-			let intIdPago = e.key;
-
-			// Invocar servicio para actualizar pago Dispersión de Fondos
-			SrvDispersionFondos.Actualizar(intIdPago, objDatosPago).then(function (respuesta) {
-				console.log('respuesta: ', respuesta);
-
-				var pagoDispersionFondoActualizado = {
-					IntId: respuesta.IntId,
-					IntDocumento: respuesta.IntDocumento,
-					IntOrigen: respuesta.IntOrigen,
-					IntTipoCuenta: respuesta.IntTipoCuenta,
-					IntValor: respuesta.IntValor,
-					StrArchivo: respuesta.StrArchivo,
-					StrDocumento: respuesta.StrDocumento,
-					StrEntidad: respuesta.StrEntidad,
-					StrNombre: respuesta.StrNombre,
-					StrObservaciones: respuesta.StrObservaciones,
-					StrTercero: respuesta.StrTercero,
-					StrTransaccion: respuesta.StrTransaccion,
-					StrUsuario: respuesta.StrUsuario,
-				}
-
-				console.log('pagoDispersionFondoActualizado: ', pagoDispersionFondoActualizado);
-			});
-		},
-		// Eliminar registro
-		onRowRemoved: function (e) {
-			// Obtener ID pago
-			let intIdPago = e.key;
-
-			// Invocar función para eliminar pago Dispersión de Fondos
-			SrvDispersionFondos.Eliminar(intIdPago).then(function (respuesta) {
-				AlmacenDispersionFondo.push([{
-					type: "remove",
-					key: respuesta.IdSeguridad
-				}]);
-			})
-		},
-	});
+	
 
 	//Función para obtener la dispersión de fondo
 	function ObtenerDispersionFondosAd() {
 
 		DispersionFondoAd_Storage = [];
-		AlmacenDispersionFondoAd = new DevExpress.data.ArrayStore({
-			key: "IntId",
-			data: DispersionFondoAd_Storage
-		});
+		
 
 		// Objeto para consulta de dispersión de fondo
 		objConsultarDispersionFondosAd = {
@@ -756,19 +334,366 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 		};
 
 		SrvDispersionFondos.Obtener(objConsultarDispersionFondosAd).then(function (response) {
-			$rootScope.consultarDispersionFondosAd(response);
+			
+			AlmacenDispersionFondoAd = new DevExpress.data.ArrayStore({
+				key: "IntId",
+				data: response,
+			});
+			
+			$rootScope.consultarDispersionFondosAd();
 		});
 	}
 
 	//Consultar Dispersión de Fondos
-	$rootScope.consultarDispersionFondosAd = function (consignacionesElectronicas) {
+	$rootScope.consultarDispersionFondosAd = function () {
 
-		$rootScope.cargarDispersionFondosAd(consignacionesElectronicas);
+		//Grid consignación electrónica
 		$("#dispersionFondoAd_GridConsignacionElectronica").dxDataGrid({
 			dataSource: {
 				store: AlmacenDispersionFondoAd,
-				reshapeOnPush: true
-			}
+				reshapeOnPush: true,
+				pushAggregationTimeout: 100,
+			},
+			rowAlternationEnabled: true,
+			showRowLines: true,
+			showColumnLines: true,
+			showBorders: true,
+			focusedRowEnabled: true,
+			key: ["IntId"],
+			keyboardNavigation: {
+				enterKeyAction: 'startEdit',
+				enterKeyDirection: 'row',
+				editOnKeyPress: true,
+			},
+			editing: {
+				mode: "row",
+				//mode: 'batch',
+				allowUpdating: true,
+				allowAdding: true,
+				allowDeleting: true,
+				useIcons: true,
+				newRowPosition: 'pageBottom',
+				startEditAction: 'dblClick',
+				"texts": {
+					addRow: "Agregar fila",
+					cancelAllChanges: "Descartar cambios",
+					cancelRowChanges: "Cancelar",
+					confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+					deleteRow: "Eliminar",
+					editRow: "Editar",
+					saveAllChanges: "Guardar todos los cambios",
+					saveRowChanges: "Guardar cambios",
+					undeleteRow: "Recuperar",
+					validationCancelChanges: "Cancelar cambios"
+				},
+			},
+			filterRow: {
+				visible: true,
+				applyFilter: "auto"
+			},
+			headerFilter: {
+				visible: true
+			},
+			paging: {
+				pageSize: 10
+			},
+			pager: {
+				showPageSizeSelector: true,
+				allowedPageSizes: [15, 20, 25],
+				showInfo: true
+			},
+			columnChooser: {
+				enabled: true,
+				mode: "select",
+				title: "Selector de columnas"
+			},
+			onContentReady: function (e) { },
+			onFocusedRowChanged: function (e) {
+				try {
+					var CodigoDispersionAd = e.row.key;
+				} catch (e) {
+					$("#dispersionFondoAd_GridConsignacionElectronica").dxDataGrid("instance").refresh();
+				}
+			},
+			columns: [
+			//Consecutivo
+			{
+				caption: "ID",
+				width: 30,
+				visible: true,
+				allowFiltering: false,
+				allowSorting: false,
+				alignment: 'center',
+				cellTemplate: function (container, options) {
+					if (!options.row.isNewRow) {
+						// Obtener consecutivo
+						consecutivoPago = (options.row.loadIndex + 1);
+
+						// Mostrar consecutivo
+						$('<span>' + (consecutivoPago) + '</span>').appendTo(container);
+					}
+				},
+				allowEditing: false,
+				cssClass: "centrarTextoVerticalmente"
+			},
+			{
+				dataField: "IntId",
+				caption: "ID",
+				dataType: "int",
+				visible: false,
+				cssClass: "centrarTextoVerticalmente"
+			},
+			{
+				dataField: "StrUsuario",
+				caption: "Usuario",
+				dataType: "string",
+				visible: false,
+				cssClass: "centrarTextoVerticalmente"
+			},
+			{
+				dataField: "StrTercero",
+				caption: "Tercero",
+				dataType: "string",
+				cssClass: "centrarTextoVerticalmente"
+			},
+			{
+				dataField: "StrNombre",
+				caption: "Nombre",
+				dataType: "string",
+				cssClass: "centrarTextoVerticalmente"
+			},
+			{
+				dataField: "StrEntidad",
+				caption: "Entidad",
+				dataType: "string",
+				placeholder: "Seleccione una entidad",
+				validationRules: [{ type: "required", message: 'Entidad requerida.', }],
+				lookup: {
+					dataSource: DevExpress.data.AspNet.createStore({
+						key: 'StrIdEntidad',
+						loadUrl: sessionStorage.getItem("RutaServicios") + '/api/EntidadesFinancieras/ConsultarNew/?valida_permiso=false',
+						onBeforeSend: function (method, ajaxOptions) {
+							ajaxOptions.data.sort = '[{"selector":' + "'StrDescripcion'" + ',"desc":false}]'
+							ajaxOptions.headers = {
+								'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+							};
+						}
+					}),
+					displayExpr: "StrDescripcion",
+					valueExpr: "StrIdEntidad"
+				},
+				cssClass: "centrarTextoVerticalmente"
+			},
+			{
+				dataField: "IntTipoCuenta",
+				caption: "Tipo de cuenta",
+				dataType: "string",
+				placeholder: "Seleccione el tipo de cuenta",
+				validationRules: [{ type: "required", message: 'Tipo de cuenta requerido.', }],
+				lookup: {
+					dataSource: lista_tipos_cuenta_ad,
+					displayExpr: "Descripcion",
+					valueExpr: "Codigo"
+				},
+				cssClass: "centrarTextoVerticalmente"
+			},
+			{
+				dataField: "StrCuenta",
+				caption: "Número de cuenta",
+				dataType: "string",
+				cssClass: "centrarTextoVerticalmente"
+			},
+			{
+				dataField: "IntValor",
+				caption: "Valor",
+				dataType: "number",
+				format: "#,##0.00",
+				editorOptions: {
+					format: "#,##0.00",
+				},
+				cssClass: "centrarTextoVerticalmente"
+			},
+			{
+				dataField: "StrDocumento",
+				caption: "Documento",
+				dataType: "string",
+				cssClass: "centrarTextoVerticalmente"
+			},
+			{
+				dataField: "StrObservaciones",
+				caption: "Observaciones",
+				dataType: "string",
+				cssClass: "centrarTextoVerticalmente"
+			},
+			{
+				dataField: "StrTransaccion",
+				caption: "Transacción",
+				dataType: "string",
+				visible: false,
+				cssClass: "centrarTextoVerticalmente"
+			},
+			{
+				dataField: "IntDocumento",
+				caption: "Documento",
+				dataType: "int",
+				visible: false,
+				cssClass: "centrarTextoVerticalmente"
+			},
+			{
+				dataField: "IdSeguridad",
+				caption: "ID Seguridad",
+				dataType: "int",
+				visible: false,
+				cssClass: "centrarTextoVerticalmente"
+			},
+			{
+				dataField: "IntEmpresa",
+				caption: "Empresa",
+				dataType: "int",
+				visible: false,
+				cssClass: "centrarTextoVerticalmente"
+			},
+			{
+				dataField: "IntOrigen",
+				caption: "Origen",
+				dataType: "int",
+				visible: false,
+				cssClass: "centrarTextoVerticalmente"
+			},
+				{
+					dataField: "StrArchivo",
+					caption: "Archivo",
+					dataType: "string",
+					cssClass: "centrarTextoVerticalmente"
+				},
+			],
+			summary: {
+				recalculateWhileEditing: true,
+				totalItems: [
+					{
+						column: 'StrCuenta',
+						summaryType: 'count',
+						alignment: 'right',
+						customizeText(data) {
+							return `${data.value}`;
+						},
+					},
+					{
+						column: 'IntValor',
+						summaryType: 'sum',
+						//valueFormat: 'currency',
+						//displayFormat: "Total: {0}",
+						customizeText(data) {
+							return `${new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' }).format(data.value)}`;
+						},
+					}
+				],
+			},
+			// Insertar registro
+			onRowInserting: function (e) {
+				// Objeto con datos registro a insertar
+				objPagoNuevo = {
+					//'IntId': e.data.IntId,
+					'StrUsuario': e.data.StrUsuario,
+					"StrTercero": e.data.StrTercero,
+					"StrNombre": e.data.StrNombre,
+					"StrEntidad": e.data.StrEntidad,
+					"IntTipoCuenta": e.data.IntTipoCuenta,
+					"StrCuenta": e.data.StrCuenta,
+					"IntValor": e.data.IntValor,
+					"StrDocumento": e.data.StrDocumento,
+					"StrObservaciones": e.data.StrObservaciones,
+					"StrTransaccion": e.data.StrTransaccion,
+					"IntDocumento": e.data.IntDocumento,
+					"IntEmpresa": e.data.IntEmpresa,
+					'IntOrigen': 1,
+					"StrArchivo": e.data.StrArchivo,
+				}
+				console.log('objDatosPagoInsertar: ', objPagoNuevo);
+
+				// Invocar servicio para agregar pago Dispersión de Fondos
+				SrvDispersionFondos.Insertar(objPagoNuevo).then(function (respuesta) {
+					// Armar objeto de respuesta
+					var pagoDispersionFondoAgregado = {
+						IntId: respuesta.IntId,
+						StrUsuario: respuesta.StrUsuario,
+						StrTercero: respuesta.StrTercero,
+						StrNombre: respuesta.StrNombre,
+						StrEntidad: respuesta.StrEntidad,
+						IntTipoCuenta: respuesta.IntTipoCuenta,
+						StrCuenta: respuesta.StrCuenta,
+						IntValor: respuesta.IntValor,
+						StrDocumento: respuesta.StrDocumento,
+						StrObservaciones: respuesta.StrObservaciones,
+						StrTransaccion: respuesta.StrTransaccion,
+						IntDocumento: respuesta.IntDocumento,
+						IntEmpresa: respuesta.IntEmpresa,
+						IntOrigen: respuesta.IntOrigen,
+						StrArchivo: respuesta.StrArchivo,
+					}
+				});
+			},
+			// Actualizar registro
+			onRowUpdating: function (e) {
+				// Objeto con datos registro a actualizar
+				objDatosPago = {
+					'StrUsuario': (e.newData.StrUsuario == undefined) ? e.oldData.StrUsuario : e.newData.StrUsuario,
+					"StrTercero": (e.newData.StrTercero == undefined) ? e.oldData.StrTercero : e.newData.StrTercero,
+					"StrNombre": (e.newData.StrNombre == undefined) ? e.oldData.StrNombre : e.newData.StrNombre,
+					"StrEntidad": (e.newData.StrEntidad == undefined) ? e.oldData.StrEntidad : e.newData.StrEntidad,
+					"IntTipoCuenta": (e.newData.IntTipoCuenta == undefined) ? e.oldData.IntTipoCuenta : e.newData.IntTipoCuenta,
+					"StrCuenta": (e.newData.StrCuenta == undefined) ? e.oldData.StrCuenta : e.newData.StrCuenta,
+					"IntValor": (e.newData.IntValor == undefined) ? e.oldData.IntValor : e.newData.IntValor,
+					"StrDocumento": (e.newData.StrDocumento == undefined) ? e.oldData.StrDocumento : e.newData.StrDocumento,
+					"StrObservaciones": (e.newData.StrObservaciones == undefined) ? e.oldData.StrObservaciones : e.newData.StrObservaciones,
+					"StrTransaccion": (e.newData.StrTransaccion == undefined) ? e.oldData.StrTransaccion : e.newData.StrTransaccion,
+					"IntDocumento": (e.newData.IntDocumento == undefined) ? e.oldData.IntDocumento : e.newData.IntDocumento,
+					"IntEmpresa": (e.newData.IntEmpresa == undefined) ? e.oldData.IntEmpresa : e.newData.IntEmpresa,
+					'IntOrigen':1,
+					"StrTransaccion": (e.newData.StrTransaccion == undefined) ? e.oldData.StrTransaccion : e.newData.StrTransaccion,
+					"StrArchivo": (e.newData.StrArchivo == undefined) ? e.oldData.StrArchivo : e.newData.StrArchivo,
+				}
+				console.log('objDatosPagoActualizar: ', objDatosPago);
+
+				// Obtener ID pago
+				let intIdPago = e.key;
+
+				// Invocar servicio para actualizar pago Dispersión de Fondos
+				SrvDispersionFondos.Actualizar(intIdPago, objDatosPago).then(function (respuesta) {
+					console.log('respuesta: ', respuesta);
+
+					var pagoDispersionFondoActualizado = {
+						IntId: respuesta.IntId,
+						IntDocumento: respuesta.IntDocumento,
+						IntOrigen: respuesta.IntOrigen,
+						IntTipoCuenta: respuesta.IntTipoCuenta,
+						IntValor: respuesta.IntValor,
+						StrArchivo: respuesta.StrArchivo,
+						StrDocumento: respuesta.StrDocumento,
+						StrEntidad: respuesta.StrEntidad,
+						StrNombre: respuesta.StrNombre,
+						StrObservaciones: respuesta.StrObservaciones,
+						StrTercero: respuesta.StrTercero,
+						StrTransaccion: respuesta.StrTransaccion,
+						StrUsuario: respuesta.StrUsuario,
+					}
+
+					console.log('pagoDispersionFondoActualizado: ', pagoDispersionFondoActualizado);
+				});
+			},
+			// Eliminar registro
+			onRowRemoved: function (e) {
+				// Obtener ID pago
+				let intIdPago = e.key;
+
+				// Invocar función para eliminar pago Dispersión de Fondos
+				SrvDispersionFondos.Eliminar(intIdPago).then(function (respuesta) {
+					AlmacenDispersionFondo.push([{
+						type: "remove",
+						key: respuesta.IdSeguridad
+					}]);
+				})
+			},
 		});
 
 		$("#dispersionFondoAd_GridConsignacionElectronica").dxDataGrid("instance").refresh();
