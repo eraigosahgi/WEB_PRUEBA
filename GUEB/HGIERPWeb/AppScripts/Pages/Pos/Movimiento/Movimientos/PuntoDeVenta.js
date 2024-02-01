@@ -3751,11 +3751,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         type: "default",
         onClick: function (e) {
             // Salir de la caja e ir al modal de Seleccionar caja
-            PuntoDeVenta_IrElegirCaja();
+            //PuntoDeVenta_IrElegirCaja();
             //$rootScope.ObtenerDocumentos(txtDocumento_Lista_Transacciones, fecha_inicio, fecha_fin, txtDocumento_Numero_Documento, txt_hgi_Filtro_PuntoDeVenta_Tercero);
 
             // Enfocar campo Caja del modal Seleccionar caja
-            PuntoDeVenta_ModalSeleccionarCaja_Caja.focus();
+            //PuntoDeVenta_ModalSeleccionarCaja_Caja.focus();
+
+            if ((txt_hgi_PuntoDeVenta_Documento == null || txt_hgi_PuntoDeVenta_Documento == undefined || txt_hgi_PuntoDeVenta_Documento == '') || (txt_hgi_PuntoDeVenta_Transaccion == null || txt_hgi_PuntoDeVenta_Transaccion == undefined || txt_hgi_PuntoDeVenta_Transaccion == '')) {
+                $('#TabsMenu .dx-item.dx-tab.dx-tab-selected .dx-icon-close').click();
+            } else {
+                SrvDocumentos.ObtenerDocTempSinDetalle(Datos_PuntoDeVenta_StrIdCaja, txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (res) {
+                    $('#TabsMenu .dx-item.dx-tab.dx-tab-selected .dx-icon-close').click();
+                });
+            }
         }
     });
 

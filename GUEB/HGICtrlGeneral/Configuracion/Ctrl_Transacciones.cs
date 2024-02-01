@@ -269,6 +269,7 @@ namespace HGICtrlGeneral.Configuracion
                 }
 
 				objeto.IntEmpresa = autenticacion.App_Parametros.UsuarioCodigoEmpresa;
+                objeto.IntActualizaConsecutivo = objeto.IntPuntoVenta;
 
 				objeto = Convertir(objeto);
 
@@ -321,6 +322,7 @@ namespace HGICtrlGeneral.Configuracion
 				{
 					//General
 					objeto_retorno.IntPuntoVenta = objeto.IntPuntoVenta;
+                    objeto_retorno.IntActualizaConsecutivo = objeto.IntPuntoVenta; //SE LE ASIGNA PUNTO DE VENTA PARA QUE PONGA CONSECUTIVO AL IMPRIMIR SI ES PUNTO DE VENTA
 					objeto_retorno.IntPrecioUnitario = objeto.IntPrecioUnitario;
 					objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;
 					objeto_retorno.IntCausacion = objeto.IntCausacion;
@@ -627,7 +629,7 @@ namespace HGICtrlGeneral.Configuracion
 					objeto.IntPagos = 0;
 					//objeto.IntBodegaDestino = 0;
 					objeto.IntTipoEvento = 0;
-					objeto.IntActualizaConsecutivo = 0;
+					//objeto.IntActualizaConsecutivo = 0;
 
 					//--Campos Detalle
 					//objeto.IntSucursalDet = 0;
@@ -727,7 +729,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntPagos = 0;
                     //objeto.IntBodegaDestino = 0;
                     objeto.IntTipoEvento = 0;
-                    objeto.IntActualizaConsecutivo = 0;
+                    //objeto.IntActualizaConsecutivo = 0;
                     objeto.IntLote = 0;
 
                     //--Campos Detalle

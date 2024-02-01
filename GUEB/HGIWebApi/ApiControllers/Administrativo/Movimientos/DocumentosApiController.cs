@@ -1128,6 +1128,37 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         }
 
 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Documentos/ObtenerDocTempSinDetalle")]
+        public HttpResponseMessage ObtenerDocTempSinDetalle(string caja_documento, string codigo_transaccion, int codigo_documento, bool valida_permiso = true)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
+
+                var resp = _documento.ConsultarDocTempSinDetalle(caja_documento, codigo_transaccion, codigo_documento);
+
+                if (resp)
+                {
+                    return Request.CreateResponse(HttpStatusCode.OK, true);
+                }
+                else
+                {
+                    return Request.CreateResponse(HttpStatusCode.OK, false);
+                }
+                //Respuesta
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
         #endregion Consulta
 
         #region Insertar

@@ -221,6 +221,16 @@
         });
     }
 
+    //Obtener Documentos Pendientes POS
+    this.ObtenerDocTempSinDetalle = function (caja_documento, codigo_transaccion, codigo_documento) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Documentos/ObtenerDocTempSinDetalle?caja_documento=' + caja_documento + '&codigo_transaccion=' + codigo_transaccion + '&codigo_documento=' + codigo_documento + '&valida_permiso=false').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     //Guardar Detalle del Pago del Documento
     this.GuardarPago = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosPago/Insertar/', data: datos, method: 'Post' }).then(function (response) {

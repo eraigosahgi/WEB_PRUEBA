@@ -868,7 +868,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
         /// <summary>
-        /// Obtiene todos los datos
+        /// Obtiene documentos pendientes con detalle
         /// </summary>
         /// <returns>objetos</returns>
         public List<TblDetalleDocumentos> ConsultarDocPendientes(string caja_documento)
@@ -913,6 +913,49 @@ namespace HGICtrlAdministrativo.Movimientos
                                  select grupo.FirstOrDefault()).ToList();
 
             return datos_detalle;
+        }
+
+
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>objetos</returns>
+        public bool ConsultarDocTempSinDetalle(string caja_documento, string codigo_transaccion, int codigo_documento)
+        {
+            var documentoEnPendientes = context.TblPendientes
+                                        .Any(p => p.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                        && p.IntDocumento == codigo_documento);
+
+            if (documentoEnPendientes)
+            {
+                // Verificar si el documento existe en TblDocumentos
+                var documento = context.TblDocumentos
+                              .FirstOrDefault(d => d.IntDocumento == codigo_documento
+                              && d.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                              && d.IntAno == this.autenticacion.App_Parametros.UsuarioAnyo
+                              && d.IntPeriodo == this.autenticacion.App_Parametros.UsuarioPeriodo
+                              && d.IntTransaccion == codigo_transaccion
+                              && d.IntCaja == caja_documento);
+
+                if (documento != null)
+                {
+                    // Verificar si el documento tiene detalles en TblDetalleDocumentos
+                    var documentoSinDetalles = !context.TblDetalleDocumentos
+                        .Any(detalle => detalle.IntDocumento == codigo_documento
+                                        && detalle.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+                    if (documentoSinDetalles)
+                    {
+                        // Eliminar el documento de TblDocumentos
+                        context.TblDocumentos.Remove(documento);
+                        context.SaveChanges();
+
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
 
 
