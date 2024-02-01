@@ -4027,32 +4027,32 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 }
             });
 
-            $("#TxtParametrosGenerales_Pos_IntModificaFPago").dxCheckBox({
-                text: 'Modificar Forma de Pago',
-                value: datos.IntModificaFPago,
-                tabIndex: 1053253,
-                disabled: true,
-                onValueChanged: function (data) {
-                    if (data.value == true)
-                        data.value = 1;
-                    else
-                        data.value = 0;
-                    Datos_IntModificaFPago = data.value;
-                },
-                onContentReady: function (data) {
-                    Datos_IntModificaFPago = datos.IntModificaFPago;
-                    $('#TxtParametrosGenerales_Pos_IntModificaFPago').keydown(function (data) {
-                        if (data.keyCode == 13 || data.keyCode == 113) {
-                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntModificaFPago");
-                        }
-                    });
-                }
-            });
+            //$("#TxtParametrosGenerales_Pos_IntModificaFPago").dxCheckBox({
+            //    text: 'Modificar Forma de Pago',
+            //    value: datos.IntModificaFPago,
+            //    tabIndex: 1053253,
+            //    disabled: true,
+            //    onValueChanged: function (data) {
+            //        if (data.value == true)
+            //            data.value = 1;
+            //        else
+            //            data.value = 0;
+            //        Datos_IntModificaFPago = data.value;
+            //    },
+            //    onContentReady: function (data) {
+            //        Datos_IntModificaFPago = datos.IntModificaFPago;
+            //        $('#TxtParametrosGenerales_Pos_IntModificaFPago').keydown(function (data) {
+            //            if (data.keyCode == 13 || data.keyCode == 113) {
+            //                TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_IntModificaFPago");
+            //            }
+            //        });
+            //    }
+            //});
 
             $("#TxtParametrosGenerales_Pos_IntCreaMaestroPV").dxCheckBox({
                 text: 'Crea Maestro desde Doc',
                 value: datos.IntCreaMaestroPV,
-                tabIndex: 1053254,
+                tabIndex: 1053253,
                 disabled: true,
                 onValueChanged: function (data) {
                     if (data.value == true)
@@ -4074,7 +4074,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({
                 text: 'Temporales por usuario',
                 value: datos.IntTempxUsuario,
-                tabIndex: 1053255,
+                tabIndex: 1053254,
                 disabled: true,
                 onValueChanged: function (data) {
                     if (data.value == true)
@@ -4093,32 +4093,32 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 }
             });
 
-            $("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({
-                text: 'Autoguardar Pos',
-                value: datos.BitAutoGuardarPos,
-                tabIndex: 1053256,
-                disabled: true,
-                onValueChanged: function (data) {
-                    if (data.value == true)
-                        data.value = 1;
-                    else
-                        data.value = 0;
-                    Datos_BitAutoGuardarPos = data.value;
-                },
-                onContentReady: function (data) {
-                    Datos_BitAutoGuardarPos = datos.BitAutoGuardarPos;
-                    $('#TxtParametrosGenerales_Pos_BitAutoGuardarPos').keydown(function (data) {
-                        if (data.keyCode == 13 || data.keyCode == 113) {
-                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_BitAutoGuardarPos");
-                        }
-                    });
-                }
-            });
+            //$("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({
+            //    text: 'Autoguardar Pos',
+            //    value: datos.BitAutoGuardarPos,
+            //    tabIndex: 1053256,
+            //    disabled: true,
+            //    onValueChanged: function (data) {
+            //        if (data.value == true)
+            //            data.value = 1;
+            //        else
+            //            data.value = 0;
+            //        Datos_BitAutoGuardarPos = data.value;
+            //    },
+            //    onContentReady: function (data) {
+            //        Datos_BitAutoGuardarPos = datos.BitAutoGuardarPos;
+            //        $('#TxtParametrosGenerales_Pos_BitAutoGuardarPos').keydown(function (data) {
+            //            if (data.keyCode == 13 || data.keyCode == 113) {
+            //                TeclaEnterParametrosGenerales("TxtParametrosGenerales_Pos_BitAutoGuardarPos");
+            //            }
+            //        });
+            //    }
+            //});
 
             $("#TxtParametrosGenerales_Pos_Parametro1").dxTextBox({
                 name: "TxtParametrosGenerales_Pos_Parametro1",
                 accessKey: "TxtParametrosGenerales_Pos_Parametro1",
-                tabIndex: 1053257,
+                tabIndex: 1053255,
                 mode: "text",
                 disabled: true,
                 value: datos.StrPOSParametro1,
@@ -4349,10 +4349,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
             // Campos pestaña POS
             $("#TxtParametrosGenerales_Pos_IntMostrarBanco").dxCheckBox({ disabled: false });
-            $("#TxtParametrosGenerales_Pos_IntModificaFPago").dxCheckBox({ disabled: false });
+            //$("#TxtParametrosGenerales_Pos_IntModificaFPago").dxCheckBox({ disabled: false });
             $("#TxtParametrosGenerales_Pos_IntCreaMaestroPV").dxCheckBox({ disabled: false });
             $("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({ disabled: false });
-            $("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({ disabled: false });
+            //$("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({ disabled: false });
             $("#TxtParametrosGenerales_Pos_Parametro1").dxTextBox({ disabled: false });
             $("#TxtParametrosGenerales_Pos_Parametro2").dxTextBox({ disabled: false });
             $("#TxtParametrosGenerales_Pos_Formato").dxLookup({disabled: false});
@@ -4929,10 +4929,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
             //Campos Pestaña Pos
             $("#TxtParametrosGenerales_Pos_IntMostrarBanco").dxCheckBox({ disabled: true });
-            $("#TxtParametrosGenerales_Pos_IntModificaFPago").dxCheckBox({ disabled: true });
+            //$("#TxtParametrosGenerales_Pos_IntModificaFPago").dxCheckBox({ disabled: true });
             $("#TxtParametrosGenerales_Pos_IntCreaMaestroPV").dxCheckBox({ disabled: true });
             $("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({ disabled: true });
-            $("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({ disabled: true });
+            //$("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({ disabled: true });
             $("#TxtParametrosGenerales_Pos_Parametro1").dxTextBox({ disabled: true });
             $("#TxtParametrosGenerales_Pos_Parametro2").dxTextBox({ disabled: true });
             $("#TxtParametrosGenerales_Pos_Formato").dxLookup({ disabled: true });

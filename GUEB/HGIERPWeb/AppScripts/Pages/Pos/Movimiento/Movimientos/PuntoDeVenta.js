@@ -9322,45 +9322,90 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         var total = $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox("instance").option().value;
 
         rows.forEach(function (row) {
-            if (row.values[1] != null && row.values[3] != null && row.values[5] != null) {
-                recibido += (row.data.IntValor);
-                cambio = total - recibido;
-                //Recibido
-                $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
-                {
-                    readOnly: true,
-                    //text: "Recibido",
-                    value: recibido,
-                    format: {
-                        type: "fixedPoint",
-                        precision: ptro_gen_valor_decimales
-                    },
-                    inputAttr: {
-                        style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
-                    },
-                });
+            if (configuracion_transaccion_documento.banco_en_pos) {
+                if (row.values[1] != null && row.values[3] != null && row.values[5] != null) {
+                    recibido += (row.data.IntValor);
+                    cambio = total - recibido;
+                    //Recibido
+                    $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
+                    {
+                        readOnly: true,
+                        //text: "Recibido",
+                        value: recibido,
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_valor_decimales
+                        },
+                        inputAttr: {
+                            style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
+                        },
+                    });
 
-                // Cambio
-                $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
-                {
-                    readOnly: true,
-                    //text: "Cambio",
-                    value: (cambio == 0) ? 0 : (cambio * -1),
-                    format: {
-                        type: "fixedPoint",
-                        precision: ptro_gen_valor_decimales
-                    },
-                    inputAttr: {
-                        style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
-                    },
-                });
+                    // Cambio
+                    $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
+                    {
+                        readOnly: true,
+                        //text: "Cambio",
+                        value: (cambio == 0) ? 0 : (cambio * -1),
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_valor_decimales
+                        },
+                        inputAttr: {
+                            style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
+                        },
+                    });
+                }
+            } else {
+                if (row.values[1] != null && row.values[2] != null && row.values[4] != null) {
+                    recibido += (row.data.IntValor);
+                    cambio = total - recibido;
+                    //Recibido
+                    $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
+                    {
+                        readOnly: true,
+                        //text: "Recibido",
+                        value: recibido,
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_valor_decimales
+                        },
+                        inputAttr: {
+                            style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
+                        },
+                    });
+
+                    // Cambio
+                    $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
+                    {
+                        readOnly: true,
+                        //text: "Cambio",
+                        value: (cambio == 0) ? 0 : (cambio * -1),
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_valor_decimales
+                        },
+                        inputAttr: {
+                            style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
+                        },
+                    });
+                }
+
             }
+
         });
 
         rows.forEach(function (row) {
-            if ((row.modified || row.isNewRow) && (row.values[1] != null || row.values[1] != undefined) && (row.values[3] != null || row.values[3] != undefined) && (row.values[5] != null || row.values[5] != undefined)) {
-                grid.saveEditData(row.key);
+            if (configuracion_transaccion_documento.banco_en_pos) {
+                if ((row.modified || row.isNewRow) && (row.values[1] != null || row.values[1] != undefined) && (row.values[3] != null || row.values[3] != undefined) && (row.values[5] != null || row.values[5] != undefined)) {
+                    grid.saveEditData(row.key);
+                }
+            } else {
+                if ((row.modified || row.isNewRow) && (row.values[1] != null || row.values[1] != undefined) && (row.values[2] != null || row.values[2] != undefined) && (row.values[4] != null || row.values[4] != undefined)) {
+                    grid.saveEditData(row.key);
+                }
             }
+
         });
     };
 
@@ -9403,76 +9448,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             });
         }
 
-        if (rows.length == 1 && (rows[0].values[1] == null || rows[0].values[1] == undefined) && (rows[0].values[3] == null || rows[0].values[3] == undefined) && (rows[0].values[5] == null || rows[0].values[5] == undefined)) {
-            //Recibido
-            $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
-            {
-                readOnly: true,
-                //text: "Recibido",
-                value: recibido,
-                format: {
-                    type: "fixedPoint",
-                    precision: ptro_gen_valor_decimales
-                },
-                inputAttr: {
-                    style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
-                },
-            });
-
-
-            // Cambio
-            $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
-            {
-                readOnly: true,
-                //text: "Cambio",
-                value: (total - recibido) * -1,
-                format: {
-                    type: "fixedPoint",
-                    precision: ptro_gen_valor_decimales
-                },
-                inputAttr: {
-                    style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
-                },
-            });
-        }
-
-        if (rows.length == 1 && (rows[0].values[5] == null || rows[0].values[5] == undefined)) {
-            //Recibido
-            $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
-            {
-                readOnly: true,
-                //text: "Recibido",
-                value: recibido,
-                format: {
-                    type: "fixedPoint",
-                    precision: ptro_gen_valor_decimales
-                },
-                inputAttr: {
-                    style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
-                },
-            });
-
-
-            // Cambio
-            $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
-            {
-                readOnly: true,
-                //text: "Cambio",
-                value: (total - recibido) * -1,
-                format: {
-                    type: "fixedPoint",
-                    precision: ptro_gen_valor_decimales
-                },
-                inputAttr: {
-                    style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
-                },
-            });
-        }
-
-        rows.forEach(function (row) {
-            if (row.values[5] != null) {
-                recibido += (row.data.IntValor);
-
+        if (configuracion_transaccion_documento.banco_en_pos) {
+            if (rows.length == 1 && (rows[0].values[1] == null || rows[0].values[1] == undefined) && (rows[0].values[3] == null || rows[0].values[3] == undefined) && (rows[0].values[5] == null || rows[0].values[5] == undefined)) {
                 //Recibido
                 $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
                 {
@@ -9487,6 +9464,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
                     },
                 });
+
 
                 // Cambio
                 $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
@@ -9503,7 +9481,178 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     },
                 });
             }
-        });
+
+            if (rows.length == 1 && (rows[0].values[5] == null || rows[0].values[5] == undefined)) {
+                //Recibido
+                $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
+                {
+                    readOnly: true,
+                    //text: "Recibido",
+                    value: recibido,
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales
+                    },
+                    inputAttr: {
+                        style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
+                    },
+                });
+
+
+                // Cambio
+                $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
+                {
+                    readOnly: true,
+                    //text: "Cambio",
+                    value: (total - recibido) * -1,
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales
+                    },
+                    inputAttr: {
+                        style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
+                    },
+                });
+            }
+
+            rows.forEach(function (row) {
+                if (row.values[5] != null) {
+                    recibido += (row.data.IntValor);
+
+                    //Recibido
+                    $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
+                    {
+                        readOnly: true,
+                        //text: "Recibido",
+                        value: recibido,
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_valor_decimales
+                        },
+                        inputAttr: {
+                            style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
+                        },
+                    });
+
+                    // Cambio
+                    $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
+                    {
+                        readOnly: true,
+                        //text: "Cambio",
+                        value: (total - recibido) * -1,
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_valor_decimales
+                        },
+                        inputAttr: {
+                            style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
+                        },
+                    });
+                }
+            });
+        } else {
+            if (rows.length == 1 && (rows[0].values[1] == null || rows[0].values[1] == undefined) && (rows[0].values[2] == null || rows[0].values[2] == undefined) && (rows[0].values[4] == null || rows[0].values[4] == undefined)) {
+                //Recibido
+                $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
+                {
+                    readOnly: true,
+                    //text: "Recibido",
+                    value: recibido,
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales
+                    },
+                    inputAttr: {
+                        style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
+                    },
+                });
+
+
+                // Cambio
+                $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
+                {
+                    readOnly: true,
+                    //text: "Cambio",
+                    value: (total - recibido) * -1,
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales
+                    },
+                    inputAttr: {
+                        style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
+                    },
+                });
+            }
+
+            if (rows.length == 1 && (rows[0].values[4] == null || rows[0].values[4] == undefined)) {
+                //Recibido
+                $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
+                {
+                    readOnly: true,
+                    //text: "Recibido",
+                    value: recibido,
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales
+                    },
+                    inputAttr: {
+                        style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
+                    },
+                });
+
+
+                // Cambio
+                $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
+                {
+                    readOnly: true,
+                    //text: "Cambio",
+                    value: (total - recibido) * -1,
+                    format: {
+                        type: "fixedPoint",
+                        precision: ptro_gen_valor_decimales
+                    },
+                    inputAttr: {
+                        style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
+                    },
+                });
+            }
+
+            rows.forEach(function (row) {
+                if (row.values[4] != null) {
+                    recibido += (row.data.IntValor);
+
+                    //Recibido
+                    $(".PuntoDeVenta_ModalPagoDocumento_RecibidoPos").dxNumberBox(
+                    {
+                        readOnly: true,
+                        //text: "Recibido",
+                        value: recibido,
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_valor_decimales
+                        },
+                        inputAttr: {
+                            style: "text-align: right; font-weight: bold; color: #5cb85c; font-size: 1.2rem;",
+                        },
+                    });
+
+                    // Cambio
+                    $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox(
+                    {
+                        readOnly: true,
+                        //text: "Cambio",
+                        value: (total - recibido) * -1,
+                        format: {
+                            type: "fixedPoint",
+                            precision: ptro_gen_valor_decimales
+                        },
+                        inputAttr: {
+                            style: "text-align: right; font-weight: bold; color: #d9534f; font-size: 1.2rem;",
+                        },
+                    });
+                }
+            });
+        }
     };
 
     // Consulta y muestra grid con lista de pagos por documento
@@ -9606,29 +9755,58 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 var recibido = 0;
                 var total = $("#PuntoDeVenta_ModalPagoDocumento_PagoTotal").dxNumberBox("instance").option().value
 
-                if (e.newColumnIndex == 5 && e.prevColumnIndex == 5) {
-                    if (e.event.key === "Enter") {
-                        setTimeout(function () {
-                            actualizarPagos();
-                        }, 1000);
-
-                        var columnaFormaPago = grid.columnOption("IntForPago");
-                        var celdaFormaPago = datosRow.data[columnaFormaPago.dataField];
-                        var tieneFormaPago = celdaFormaPago !== null && celdaFormaPago !== "" && celdaFormaPago !== undefined
-
-                        var columnaDocRef = grid.columnOption("StrDocref");
-                        var celdaDocRef = datosRow.data[columnaDocRef.dataField];
-                        var tieneDocRef = celdaDocRef !== null && celdaDocRef !== "" && celdaDocRef !== undefined
-
-                        var columnaValor = grid.columnOption("IntValor");
-                        var celdaValor = datosRow.data[columnaValor.dataField];
-                        var tieneValor = celdaValor !== null && celdaValor !== "" && celdaValor !== undefined
-
-                        if (tieneFormaPago && tieneDocRef && tieneValor) {
-                            $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").saveEditData();
+                if (configuracion_transaccion_documento.banco_en_pos) {
+                    if (e.newColumnIndex == 5 && e.prevColumnIndex == 5) {
+                        if (e.event.key === "Enter") {
                             setTimeout(function () {
-                                $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").addRow();
-                            }, 1500);
+                                actualizarPagos();
+                            }, 1000);
+
+                            var columnaFormaPago = grid.columnOption("IntForPago");
+                            var celdaFormaPago = datosRow.data[columnaFormaPago.dataField];
+                            var tieneFormaPago = celdaFormaPago !== null && celdaFormaPago !== "" && celdaFormaPago !== undefined
+
+                            var columnaDocRef = grid.columnOption("StrDocref");
+                            var celdaDocRef = datosRow.data[columnaDocRef.dataField];
+                            var tieneDocRef = celdaDocRef !== null && celdaDocRef !== "" && celdaDocRef !== undefined
+
+                            var columnaValor = grid.columnOption("IntValor");
+                            var celdaValor = datosRow.data[columnaValor.dataField];
+                            var tieneValor = celdaValor !== null && celdaValor !== "" && celdaValor !== undefined
+
+                            if (tieneFormaPago && tieneDocRef && tieneValor) {
+                                $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").saveEditData();
+                                setTimeout(function () {
+                                    $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").addRow();
+                                }, 1500);
+                            }
+                        }
+                    }
+                } else {
+                    if (e.newColumnIndex == 4 && e.prevColumnIndex == 4) {
+                        if (e.event.key === "Enter") {
+                            setTimeout(function () {
+                                actualizarPagos();
+                            }, 1000);
+
+                            var columnaFormaPago = grid.columnOption("IntForPago");
+                            var celdaFormaPago = datosRow.data[columnaFormaPago.dataField];
+                            var tieneFormaPago = celdaFormaPago !== null && celdaFormaPago !== "" && celdaFormaPago !== undefined
+
+                            var columnaDocRef = grid.columnOption("StrDocref");
+                            var celdaDocRef = datosRow.data[columnaDocRef.dataField];
+                            var tieneDocRef = celdaDocRef !== null && celdaDocRef !== "" && celdaDocRef !== undefined
+
+                            var columnaValor = grid.columnOption("IntValor");
+                            var celdaValor = datosRow.data[columnaValor.dataField];
+                            var tieneValor = celdaValor !== null && celdaValor !== "" && celdaValor !== undefined
+
+                            if (tieneFormaPago && tieneDocRef && tieneValor) {
+                                $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").saveEditData();
+                                setTimeout(function () {
+                                    $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").addRow();
+                                }, 1500);
+                            }
                         }
                     }
                 }
@@ -9647,12 +9825,20 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 try {
                     if ($("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").totalCount() == 0) {
-                        $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").editCell(0, 5);
+                        if (configuracion_transaccion_documento.banco_en_pos) {
+                            $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").editCell(0, 5);
+                        } else {
+                            $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").editCell(0, 4);
+                        }
                     }
                 } catch (e) {
                     setTimeout(function () {
                         if ($("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").totalCount() == 0) {
-                            $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").editCell(0, 5);
+                            if (configuracion_transaccion_documento.banco_en_pos) {
+                                $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").editCell(0, 5);
+                            } else {
+                                $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").editCell(0, 4);
+                            }
                         }
                     }, 200);
                 }
