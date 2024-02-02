@@ -94,7 +94,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		[HttpPost]
 		[Route("api/DocumentosDetalle/Insertar")]
 		public HttpResponseMessage Insertar(TblDetalleDocumentos TblDocumentosDetalle)
-		{
+
+        {
 
 			try
 			{

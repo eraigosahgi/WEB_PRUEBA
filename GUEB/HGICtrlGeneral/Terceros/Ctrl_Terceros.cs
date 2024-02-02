@@ -197,7 +197,12 @@ namespace HGICtrlGeneral.Terceros
 
 				objeto = Convertir(objeto);
 
-				if (this.autenticacion.App_Codigo == 25 || this.autenticacion.App_Codigo == 30)
+                if (autenticacion.App_Edicion_Codigo == -1)
+                {
+                    objeto.IntTipoTercero = "0";
+                }
+
+                if (this.autenticacion.App_Codigo == 25 || this.autenticacion.App_Codigo == 30)
 				{
 
 

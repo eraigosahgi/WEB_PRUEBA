@@ -331,6 +331,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		switch (edicion) {
 			case -1: //Happgi Factura	
 
+			    Campo_Requerido_TipoTercero("");
+
 				$('#Estado').keydown(function (data) {
 					if (data.keyCode == 13 || data.keyCode == 113) {
 						CambiarTabTerceros("Tributaria");
