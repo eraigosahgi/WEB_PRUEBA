@@ -53,6 +53,7 @@ var configuracion_transaccion_documento = {
     fecha_inicial_periodo: txt_hgi_Documento_fecha,
     existencia: false,
     control_existencias: 0,
+    tipo_movimiento: 0,
     costo: false,
     control_costo: 0,
     cantidad_minima: 1,
@@ -2086,12 +2087,17 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         if (data == undefined || data == "") {
             // Agregar fila vacía al grid
             documento_productos = detalle_en_blanco.detalles;
+            $("#Documento_Bodega").dxLookup({ disabled: false });
         } else {
             if (data.detalles.length === 0) {
                 // Agregar fila vacía al grid
                 documento_productos = detalle_en_blanco.detalles;
+                $("#Documento_Bodega").dxLookup({ disabled: false });
             } else {
                 documento_productos = data.detalles;
+                if (configuracion_transaccion_documento.control_existencias === 2 && (configuracion_transaccion_documento.tipo_movimiento === 20 || configuracion_transaccion_documento.tipo_movimiento === 4)) {
+                    $("#Documento_Bodega").dxLookup({ disabled: true });
+                }
             }
         }
 
@@ -4751,7 +4757,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             }
 
             if (configuracion_transaccion_documento.encabezado_maneja_bodega) {
-                Desbloquear_Documento_Bodega();
+                if (data.detalles.length != 0) {
+                    if (configuracion_transaccion_documento.control_existencias === 2 && (configuracion_transaccion_documento.tipo_movimiento === 20 || configuracion_transaccion_documento.tipo_movimiento === 4)) {
+                        $("#Documento_Bodega").dxLookup({ disabled: true });
+                    } else {
+                        Desbloquear_Documento_Bodega();
+                    }
+                } else {
+                    Desbloquear_Documento_Bodega();                       
+                }
             }
 
             if (configuracion_transaccion_documento.encabezado_maneja_bodega_d) {
@@ -5885,6 +5899,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
     //Configura el documento habilitando y deshabilitando campos según la transacción
     function ConfiguraDocumentoTransaccion(datos) {
+
         let ocultar_tab_ubicacion = true;
 
         $("#lbldocumento_existencia").text("");
@@ -6863,7 +6878,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     configuracion_transaccion_documento = datos;
 
                     LimpiarDocumento();
-
+                    
                     //Envia los datos de configuración al metodo que configura el documento según la trnasacción
                     ConfiguraDocumentoTransaccion(datos);
 
