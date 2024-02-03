@@ -2522,7 +2522,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			                },
 			                onKeyDown: function (data) {
 			                    if (data.event.key == "Enter") {
-			                        if ((!configuracion_transaccion_documento.det_mostrar_sucursal) && (!configuracion_transaccion_documento.det_mostrar_ccosto) && (!configuracion_transaccion_documento.det_mostrar_subccosto) && (!configuracion_transaccion_documento.det_capturar_costo) && (!configuracion_transaccion_documento.det_capturar_valordesc) && !configuracion_transaccion_documento.det_capturar_pordesc && configuracion_transaccion_documento.det_capturar_valor_unitario) {
+			                        if ((!configuracion_transaccion_documento.det_mostrar_sucursal) && (!configuracion_transaccion_documento.det_mostrar_ccosto) && (!configuracion_transaccion_documento.det_mostrar_subccosto) && (!configuracion_transaccion_documento.det_capturar_costo) && (!configuracion_transaccion_documento.det_capturar_valordesc) && !configuracion_transaccion_documento.det_capturar_pordesc && !configuracion_transaccion_documento.det_capturar_valor_unitario) {
 			                            if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
 			                                detalle = options.data;
 			                                detalle.IntCantidad = data.component._parsedValue;
@@ -2564,22 +2564,22 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			            precision: ptro_gen_valor_decimales_d
 			        },
 			        cellTemplate: function (container, options) {
-			            if (!configuracion_transaccion_documento.det_capturar_valor_unitario) {
+			            if (configuracion_transaccion_documento.det_capturar_valor_unitario) {
 			                Documento_Indice++;
 			            }
 			            $('<div id="txtDocumento_Detalle_ValorUnitario_' + consecutivoProducto + '"></div>').dxNumberBox({
 			                value: options.data.IntValorUnitario,
 			                name: "txtDocumento_Detalle_ValorUnitario_" + consecutivoProducto,
-			                disabled: (!data.habilitar_documento) ? true : (configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) ? true : false,
+			                disabled: (!data.habilitar_documento) ? true : (!configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) ? true : false,
 			                buttons: [{
 			                    name: id = "txtDocumento_Detalle_ValorUnitario_Button_" + consecutivoProducto,
 			                    location: 'after',
-			                    disabled: (!data.habilitar_documento) ? false : (configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) ? true : false,
+			                    disabled: (!data.habilitar_documento) ? false : (!configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) ? true : false,
 			                    options: {
 			                        icon: 'find',
 			                        //type: 'default',
 			                        onClick() {
-			                            var deshabilita = (!data.habilitar_documento) ? true : (configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) ? true : false;
+			                            var deshabilita = (!data.habilitar_documento) ? true : (!configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) ? true : false;
 			                            if (!deshabilita) {
 			                                var index = options.row.rowIndex + 1;
 			                                MostrarlistadePrecio(index, $('#txtDocumento_Detalle_Producto_' + index).dxTextBox('instance').option('value'));
@@ -2660,6 +2660,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			            }).appendTo(container);
 			        },
 			    },
+
 
 			    //Vlr. Unitario sin IVA
 			    {
