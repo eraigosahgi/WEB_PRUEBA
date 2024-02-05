@@ -282,7 +282,11 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
         Eliminar = data.Eliminar;
         $rootScope.Edicion = data.Edicion;
 
-        $rootScope.ValidaEdicionAplicativoTransacciones($rootScope.Edicion);
+        try {
+            $rootScope.ValidaEdicionAplicativoTransacciones($rootScope.Edicion);
+        } catch (e) {
+
+        }
         //$rootScope.consultarTransacciones(data);
         Transacciones = data.Datos;
         $rootScope.cargarTransacciones(Transacciones);

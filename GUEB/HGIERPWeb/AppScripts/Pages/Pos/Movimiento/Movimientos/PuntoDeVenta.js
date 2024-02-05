@@ -1972,6 +1972,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             if (data.detalles.length === 0) {
                 // Agregar fila vacía al grid
                 documento_productos_PuntoVenta = detalle_en_blanco.detalles;
+                $("#PuntoDeVenta_BtnPago").dxButton({ visible: false });
+                //console.log("pasa aca 6")
             } else {
                 documento_productos_PuntoVenta = data.detalles;
             }
@@ -4645,6 +4647,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ disabled: false });
         $("#PuntoDeVenta_BtnEliminarDocumento").dxButton({ disabled: false });
         $("#PuntoDeVenta_BtnDian").dxDropDownButton({ disabled: false });
+        //console.log("pasa aca 1")
         $("#PuntoDeVenta_BtnPago").dxButton({ visible: true, disabled: false });
         $("#PuntoDeVenta_BtnAjuste").dxButton({ disabled: false });
 
@@ -4667,7 +4670,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
 
         SrvDocumentos.ObtenerPorDocumento(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento).then(function (data) {
-
+            //console.log("pasa aca 2")
             $("#PuntoDeVenta_BtnPago").dxButton({ visible: data.habilitar_btnpago, disabled: !data.habilitar_btnpago });
 
             //Se debe Validar si se va a colocar dentro del tecla enter del tercero
@@ -5317,9 +5320,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             });
         }
 
-        $("#PuntoDeVenta_BtnPago").dxButton({
-            disabled: !data.habilitar_btnpago
-        });
+        //console.log("pasa aca 3")
+        //$("#PuntoDeVenta_BtnPago").dxButton({
+        //    disabled: !data.habilitar_btnpago
+        //});
 
 
         // Para que cargue el valor del campo al cargar el documento
@@ -5337,7 +5341,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         configuracion_transaccion_puntoventa.StrConceptoDocAdicional = data.StrConceptoDocAdicional;
 
         // Configura campos encabezado según configuración de la transacción
-        ConfiguraDocumentoTransaccion(configuracion_transaccion_puntoventa);
+        ConfiguraDocumentoTransaccion_PuntoVenta(configuracion_transaccion_puntoventa);
 
         //Bloquear todos los combo tabla si el documento esta deshabilitado
         if (!data.habilitar_documento) {
@@ -6131,6 +6135,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $("#PuntoDeVenta_BtnImprimirDocumento").dxButton({ visible: false });
         $("#PuntoDeVenta_BtnEliminarDocumento").dxButton({ visible: false });
         $("#PuntoDeVenta_BtnDian").dxDropDownButton({ visible: false });
+        //console.log("pasa aca 4")
         $("#PuntoDeVenta_BtnPago").dxButton({ visible: false, disabled: true });
         $("#PuntoDeVenta_BtnAjuste").dxButton({ visible: false });
 
@@ -6545,6 +6550,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (configuracion_transaccion_puntoventa.existencia) {
             $("#lblPuntoDeVenta_existencia").text("Existencia ");
         }
+
+        //console.log("pasa aca 5")
+        $("#PuntoDeVenta_BtnPago").dxButton({
+            visible:true,
+            disabled: false
+        });
     }
 
     function focusProducto() {

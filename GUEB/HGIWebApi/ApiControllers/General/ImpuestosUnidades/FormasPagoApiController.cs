@@ -165,13 +165,13 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
         [JwtAuthentication]
         [HttpGet]
         [Route("api/FormasPago/ConsultarPorCodigo")]
-        public HttpResponseMessage ConsultarPorCodigo(short codigo_objeto)
+        public HttpResponseMessage ConsultarPorCodigo(short codigo_objeto, bool valida_permiso = true)
         {
             try
             {
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago(auth);
 

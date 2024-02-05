@@ -88,7 +88,11 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 
 				}
 
-				$rootScope.ValidaEdicionAplicativoTercero($rootScope.Edicion);
+			    try {
+				    $rootScope.ValidaEdicionAplicativoTercero($rootScope.Edicion);
+			    } catch (e) {
+
+			    }
 
 				ConsultarTerceros();
 
@@ -332,107 +336,135 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			case -1: //Happgi Factura	
 
 			    Campo_Requerido_TipoTercero("");
+			    Actualiza_TabIndex_TipoTercero(-1);
 
-				$('#Estado').keydown(function (data) {
-					if (data.keyCode == 13 || data.keyCode == 113) {
-						CambiarTabTerceros("Tributaria");
-						setTimeout(function (e) {
-							$("#txt_filtro_RegimenVentasTercero").focus();
-						}, 400);
+				//$('#Estado').keydown(function (data) {
+				//	if (data.keyCode == 13 || data.keyCode == 113) {
+				//		CambiarTabTerceros("Tributaria");
+				//		setTimeout(function (e) {
+				//			$("#txt_filtro_RegimenVentasTercero").focus();
+				//		}, 400);
 
-					}
-				});
+				//	}
+				//});
+
+                Actualiza_TabIndex_RegimenVentasTercero(21);
+				$("#txtTercero_Resp05").dxCheckBox({ tabIndex: 22 });
+				$("#txtTercero_Resp07").dxCheckBox({ tabIndex: 23 });
+				$("#txtTercero_Resp09").dxCheckBox({ tabIndex: 24 });
+				$("#txtTercero_Resp13").dxCheckBox({ tabIndex: 25 });
+				$("#txtTercero_Resp15").dxCheckBox({ tabIndex: 26 });
+				$("#txtTercero_Resp35").dxCheckBox({ tabIndex: 27 });
+				$("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: 28 });
+				Actualiza_TabIndex_ActividadEconomicaTercero(29);
+				$("#BtnGuardarTercero").dxButton({ tabIndex: 30 });
+
 				break;
 
 			case 1://Happgi Plus
 				setTimeout(function () {
 
-					CargarTipoTercero(16);
-					Actualiza_TabIndex_Ciudad(17);
-					CargarSector(18);
-					CargarSucursal(19);
-					CargarBarrio(20);
-					CargarVendedor(21);
-					$("#txtTercero_Cuenta").dxTextBox({
-						tabIndex: 22
-					});
-					$("#txtTipo").dxSelectBox({
-						tabIndex: 23
-					});
-					CargarEntidad(24);
-					CargarCiudadBanco(25);
-					$("#txtTercero_CodigoBanco").dxTextBox({
-						tabIndex: 26
-					});
-					$("#txtTercero_LineaNegocio").dxTextBox({
-						tabIndex: 27
-					});
-					$("#txtTercero_Descuento").dxNumberBox({
-						tabIndex: 28
-					});
-					$("#txtTercero_DocumentoAuxiliar").dxNumberBox({ tabIndex: 29 });
-
-					CargarPostalCodigoDIAN(30);
-
-					$("#txtTercero_Direccion2").dxTextBox({
-						tabIndex: 31
-					});
-					Actualiza_TabIndex_Estado(32);
-					CargarCausaRetiro(33);
-					$("#txtTercero_FechaRetiro").dxDateBox({
-						tabIndex: 34
-					});
+					CargarTipoTercero(17);
+					Actualiza_TabIndex_Ciudad(18);
+					CargarSector(19);
+					CargarSucursal(20);
+					CargarBarrio(21);
+					CargarVendedor(22);
+					$("#txtTercero_Cuenta").dxTextBox({ tabIndex: 23 });
+					$("#txtTipo").dxSelectBox({ tabIndex: 24 });
+					CargarEntidad(25);
+					CargarCiudadBanco(26);
+					$("#txtTercero_CodigoBanco").dxTextBox({ tabIndex: 27 });
+					$("#txtTercero_LineaNegocio").dxTextBox({ tabIndex: 28 });
+					//$("#txtTercero_Descuento").dxNumberBox({ tabIndex: 29 });
+					//$("#txtTercero_DocumentoAuxiliar").dxNumberBox({ tabIndex: 30 });
+					CargarPostalCodigoDIAN(29);
+					$("#txtTercero_Direccion2").dxTextBox({ tabIndex: 30 });
+					Actualiza_TabIndex_Estado(31);
+					CargarCausaRetiro(32);
+					$("#txtTercero_FechaRetiro").dxDateBox({ tabIndex: 33 });
 					//$("#txtTercero_Marcado").dxCheckBox({ tabIndex: 34 });
 					//$("#txtTercero_ActualizaNombre").dxCheckBox({ tabIndex: 35 });
 					//$("#txtTercero_SMS").dxCheckBox({ tabIndex: 36 });
 					//$("#txtTercero_EmailHabeasData").dxCheckBox({ tabIndex: 37 });
 					//$("#txtTercero_TelefonoHabeasData").dxCheckBox({ tabIndex: 38 });
 					//$("#txtTercero_DireccionHabeasData").dxCheckBox({ tabIndex: 39 });
-					Actualiza_TabIndex_RegimenVentasTercero(35);
+					Actualiza_TabIndex_RegimenVentasTercero(34);
 					//$("#txtTercero_Regimen_Fiscal").dxSelectBox({ tabIndex: 41 });
-					$("#txtTercero_Resp05").dxCheckBox({
-						tabIndex: 36
-					});
-					$("#txtTercero_Resp07").dxCheckBox({ tabIndex: 37 });
-					$("#txtTercero_Resp09").dxCheckBox({ tabIndex: 38 });
-					$("#txtTercero_Resp13").dxCheckBox({
-						tabIndex: 39
-					});
-					$("#txtTercero_Resp15").dxCheckBox({ tabIndex: 40 });
-					$("#txtTercero_Resp35").dxCheckBox({ tabIndex: 41 });
-					$("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: 42 });
-					$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: 43 });
-					$("#txtTercero_NoManejaBaseReteFte").dxCheckBox({
-						tabIndex: 44
-					});
-					$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: 45 });
-					Actualiza_TabIndex_ActividadEconomicaTercero(46);
+					$("#txtTercero_Resp05").dxCheckBox({ tabIndex: 35 });
+					$("#txtTercero_Resp07").dxCheckBox({ tabIndex: 36 });
+					$("#txtTercero_Resp09").dxCheckBox({ tabIndex: 37 });
+					$("#txtTercero_Resp13").dxCheckBox({ tabIndex: 38 });
+					$("#txtTercero_Resp15").dxCheckBox({ tabIndex: 39 });
+					$("#txtTercero_Resp35").dxCheckBox({ tabIndex: 40 });
+					$("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: 41 });
+					$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: 42 });
+					$("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ tabIndex: 43 });
+					$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: 44 });
+					Actualiza_TabIndex_ActividadEconomicaTercero(45);
 
 					// Validar que hace...
-					$('#ActividadEconomica').keydown(function (data) {
-						if (data.keyCode == 13 || data.keyCode == 113) {
-							CambiarTabTerceros("Parametros");
-							setTimeout(function (e) {
-								$("#TxtTerceros_Observaciones").focus();
-							}, 400);
+					//$('#ActividadEconomica').keydown(function (data) {
+					//	if (data.keyCode == 13 || data.keyCode == 113) {
+					//		CambiarTabTerceros("Parametros");
+					//		setTimeout(function (e) {
+					//			$("#TxtTerceros_Observaciones").focus();
+					//		}, 400);
 
-						}
-					});
+					//	}
+					//});
 
-					$("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: 47 });
+					$("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: 46 });
 					//CargarParametro1(48);
-					$("#BtnGuardarTercero").dxButton({
-						tabIndex: 48
-					});
-
-
-
-
+					$("#BtnGuardarTercero").dxButton({ tabIndex: 47 });
 				}, 500);
 				break;
 			case 3:
-				CargarSector(18);
-                CargarParametro1(21);
+				//CargarParametro1(21);
+
+
+				CargarTipoTercero(17);
+				Actualiza_TabIndex_Ciudad(18);
+				CargarSector(19);
+				CargarSucursal(20);
+				CargarBarrio(21);
+				CargarVendedor(22);
+				$("#txtTercero_Cuenta").dxTextBox({ tabIndex: 23 });
+				$("#txtTipo").dxSelectBox({ tabIndex: 24 });
+				CargarEntidad(25);
+				CargarCiudadBanco(26);
+				$("#txtTercero_CodigoBanco").dxTextBox({ tabIndex: 27 });
+				$("#txtTercero_LineaNegocio").dxTextBox({ tabIndex: 28 });
+			    $("#txtTercero_Descuento").dxNumberBox({ tabIndex: 29 });
+			    $("#txtTercero_DocumentoAuxiliar").dxNumberBox({ tabIndex: 30 });
+				CargarPostalCodigoDIAN(31);
+				$("#txtTercero_Direccion2").dxTextBox({ tabIndex: 32 });
+				Actualiza_TabIndex_Estado(33);
+				CargarCausaRetiro(34);
+				$("#txtTercero_FechaRetiro").dxDateBox({ tabIndex: 35 });
+			    //$("#txtTercero_Marcado").dxCheckBox({ tabIndex: 34 });
+			    //$("#txtTercero_ActualizaNombre").dxCheckBox({ tabIndex: 35 });
+			    //$("#txtTercero_SMS").dxCheckBox({ tabIndex: 36 });
+			    //$("#txtTercero_EmailHabeasData").dxCheckBox({ tabIndex: 37 });
+			    //$("#txtTercero_TelefonoHabeasData").dxCheckBox({ tabIndex: 38 });
+			    //$("#txtTercero_DireccionHabeasData").dxCheckBox({ tabIndex: 39 });
+				Actualiza_TabIndex_RegimenVentasTercero(36);
+			    //$("#txtTercero_Regimen_Fiscal").dxSelectBox({ tabIndex: 41 });
+				$("#txtTercero_Resp05").dxCheckBox({ tabIndex: 37 });
+				$("#txtTercero_Resp07").dxCheckBox({ tabIndex: 38 });
+				$("#txtTercero_Resp09").dxCheckBox({ tabIndex: 39 });
+				$("#txtTercero_Resp13").dxCheckBox({ tabIndex: 40 });
+				$("#txtTercero_Resp15").dxCheckBox({ tabIndex: 41 });
+				$("#txtTercero_Resp35").dxCheckBox({ tabIndex: 42 });
+				$("#txtTercero_RetenedorIca").dxCheckBox({ tabIndex: 43 });
+				$("#txtTercero_NoManejaBaseReteIva").dxCheckBox({ tabIndex: 44 });
+				$("#txtTercero_NoManejaBaseReteFte").dxCheckBox({ tabIndex: 45 });
+				$("#txtTercero_ContratoEstabilidadJuridica").dxCheckBox({ tabIndex: 46 });
+				Actualiza_TabIndex_ActividadEconomicaTercero(47);
+				$("#TxtTerceros_Observaciones").dxTextArea({ tabIndex: 48 });
+				CargarParametro1(49);
+				$("#TxtTerceros_Dato1").dxTextBox({ tabIndex: 50 });
+				$("#BtnGuardarTercero").dxButton({ tabIndex: 51 });
 			default:
 		}
 
@@ -1136,6 +1168,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		Campo_Codigo: "IntIdEstado",
 		Campo_Descripcion: "StrDescripcion",
 		Grupo_Validacion: GrupoValidarTerceroGestion,
+        Nombre_Function: "TeclaEnterTerceroEstado();",
 	}).then(function (Datos) {
 		$scope.txtTercero_Estado = Datos;
 	});
@@ -1422,7 +1455,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		LargoTexto: 9,
 		Campo_Codigo: "StrIdActividadEco",
 		Campo_Descripcion: "StrDescripcion",
-		Grupo_Validacion: GrupoValidarTerceroGestion
+		Grupo_Validacion: GrupoValidarTerceroGestion,
+		Nombre_Function: "TeclaEnterTerceroActividadEconomica();",
 	}).then(function (Datos) {
 		$scope.txtTercero_Actividad_Economica = Datos;
 	});
@@ -1778,17 +1812,15 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		$("#tabs_tercero_Mvto").hide();
 		$("#tabs_tercero_content_Mvto").removeClass("active");
 
-
 		$("#tabs_tercero_Parametros").removeClass("active");
-		$("#tabs_tercero_General").addClass("active");
-
 
 		$("#tabs_tercero_Tributaria").removeClass("active");
+
 		$("#tabs_tercero_General").addClass("active");
 		$("#tabs_tercero_General").click();
 
-		$("#tabs_tercero_Otros").removeClass("active");
-		$("#tabs_tercero_General").addClass("active");
+        $("#tabs_tercero_Otros").hide();
+        $("#tabs_tercero_Otros").removeClass("active");
 
 		//SubTabs
 		LimpiarProductos("");
@@ -1797,8 +1829,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	}
 
 	$rootScope.editarTercero = function (data) {
-
-
 
 		try {
 			if (txt_Error_hgi_PostalCodigoDIAN != "") {
@@ -1826,27 +1856,23 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		//Aqui debe mostrar el tab de movimiento
 
 		$("#tabs_tercero_Mvto").show();
+		$("#tabs_tercero_Mvto").removeClass("active");
+
+		$("#tabs_tercero_General").addClass("active");
 		$("#tabs_tercero_General").click();
 
 		$("#tabs_tercero_Parametros").removeClass("active");
-		$("#tabs_tercero_General").addClass("active");
-
-		$("#tabs_tercero_Mvto").removeClass("active");
-		$("#tabs_tercero_General").addClass("active");
 
 		$("#tabs_tercero_Tributaria").removeClass("active");
-		$("#tabs_tercero_General").addClass("active");
 
+		$("#tabs_tercero_Otros").show();
 		$("#tabs_tercero_Otros").removeClass("active");
-		$("#tabs_tercero_General").addClass("active");
 
 		//SubTabs
 
 		$("#tabs_tercero_content_Productos").removeClass("active");
-		$("#tabs_tercero_General").addClass("active");
 
 		$("#tabs_tercero_content_Pagos").removeClass("active");
-		$("#tabs_tercero_General").addClass("active");
 
 		if ($rootScope.Edicion >= 1) {
 
@@ -2007,7 +2033,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		// Correo Facturación Electrónica
 		if (Valores_Defecto.IntTerMailDef) {
 			$("#txtTercero_EmailFE").dxTextBox({
-				tabIndex: 14,
+				tabIndex: 15,
 				value: Valores_Defecto.StrTerMailDef,
 				name: "controltxtTercero_EmailFE",
 				onValueChanged: function (data) {
@@ -2032,7 +2058,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 		} else {
 			$("#txtTercero_EmailFE").dxTextBox({
-				tabIndex: 14,
+				tabIndex: 15,
 				value: Valores_Defecto.StrTerMailDef,
 				name: "controltxtTercero_EmailFE",
 				onValueChanged: function (data) {
@@ -2056,7 +2082,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 		if (Valores_Defecto.IntTerDireccionDef) {
 			$("#txtTercero_Direccion").dxTextBox({
-				tabIndex: 9,
+				tabIndex: 10,
 				value: Valores_Defecto.StrTerDireccionDef,
 				name: "controltxtTercero_Direccion",
 				onValueChanged: function (data) {
@@ -2077,7 +2103,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			});
 		} else {
 			$("#txtTercero_Direccion").dxTextBox({
-				tabIndex: 9,
+				tabIndex: 10,
 				value: Valores_Defecto.StrTerDireccionDef,
 				name: "controltxtTercero_Direccion",
 				onValueChanged: function (data) {
@@ -2097,7 +2123,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		if (Valores_Defecto.IntTerTelefonoDef) {
 			// Teléfono
 			$("#txtTercero_Telefono").dxTextBox({
-				tabIndex: 12,
+				tabIndex: 13,
 				name: "controltxtTercero_Telefono",
 				onValueChanged: function (data) {
 					Datos_Tercero_StrTelefono = data.value;
@@ -2117,7 +2143,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		} else {
 			// Teléfono
 			$("#txtTercero_Telefono").dxTextBox({
-				tabIndex: 12,
+				tabIndex: 13,
 				name: "controltxtTercero_Telefono",
 				onValueChanged: function (data) {
 					Datos_Tercero_StrTelefono = data.value;
@@ -2184,6 +2210,18 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 			}]
 		});
 
+	}
+
+	$scope.TeclaEnterTerceroActividadEconomicaCtrl = function (txt_hgi_ActividadEconomicaTercero) {
+	    if ($scope.Edicion >= 1) {
+	        CambiarTabTerceros("Parametros");
+	    }
+	}
+
+	$scope.TeclaEnterTerceroEstadoCtrl = function (txt_hgi_Estado) {
+	    if ($scope.Edicion < 1) {
+	        CambiarTabTerceros("Tributaria");
+	    }
 	}
 
 
@@ -3274,8 +3312,15 @@ function FocoRegistro(registro) {
 }
 
 function TeclaEnterTerceroTipoPersona() {
-
 	angular.element('#GestionTercerosController').scope().TeclaEnterTerceroTipoPersonaCtrl(txt_hgi_TipoPersonaTercero);
+}
+
+function TeclaEnterTerceroActividadEconomica() {
+    angular.element('#GestionTercerosController').scope().TeclaEnterTerceroActividadEconomicaCtrl(txt_hgi_ActividadEconomicaTercero);
+}
+
+function TeclaEnterTerceroEstado() {
+    angular.element('#GestionTercerosController').scope().TeclaEnterTerceroEstadoCtrl(txt_hgi_Estado);
 }
 
 //Gestionar consulta y edición
