@@ -4350,13 +4350,13 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     SrvListaGenerica.ObtenerFiltro({
         Titulo: "Forma de Pago",
         Nombre: 'FPagoDef',
-        urlapi: '/api/FormasPago/ConsultarNew?valida_permiso=false',
+        urlapi: '/api/FEListasApi/ConsultarListaNew?codigo_lista=2',
         ValidarVacio: true,
         index: 9,
         LargoCodigo: 3,
         LargoTexto: 9,
-        Campo_Codigo: "IntIdFormaPago",
-        Campo_Descripcion: "StrDescripcion",
+        Campo_Codigo: "CodigoItem",
+        Campo_Descripcion: "DescripcionItem",
         //Grupo_Validacion: GrupoValidarTransaccionGestion
     }).then(function (Datos) {
         $scope.TxtTransaccion_FPagoDef = Datos;
@@ -5295,7 +5295,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Set_CentroCostoDef((data.StrCCostoDef == 0) ? "0" : data.StrCCostoDef);
             Set_SubCentroCostoDef((data.StrSubCCostoDef == 0) ? "0" : data.StrSubCCostoDef);
             Set_TransaccionDef((data.StrTransaccionDef == 0) ? "0" : data.StrTransaccionDef);
-            Set_FPagoDef((data.StrFormaDePagoDef == null) ? 0 : parseInt(data.StrFormaDePagoDef));
+            Set_FPagoDef((data.StrFormaDePagoDef == null) ? 0 : data.StrFormaDePagoDef);
         }
 
         $("#TxtTransaccion_Doc_Formato_Factura").dxNumberBox({

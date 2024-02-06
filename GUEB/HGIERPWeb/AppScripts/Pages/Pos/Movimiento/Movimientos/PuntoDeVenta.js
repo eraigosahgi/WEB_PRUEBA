@@ -3266,7 +3266,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         });
 
         //Crear Nueva linea en blanco
-        CrearNuevoDetalle(detalle_en_blanco.detalles);
+        CrearNuevoDetalle_PuntoVenta(detalle_en_blanco.detalles);
 
         //// Agregar fila vacía
         //setTimeout(function () {                
@@ -7832,7 +7832,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 index += 1;
             } else {
                 $("#PuntoDeVenta_Fecha_Vence").dxDateBox({ tabIndex: -1});
-                console.log("Cartera inactivo - Index: ", index);
             }
         } else {
             if (manejaCartera) {
@@ -7840,18 +7839,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 index += 1;
             }
         }  
-
-        // Fecha de vencimiento
-        //if (configuracion_transaccion_puntoventa.fecha_vence) {
-        
-        //setTimeout(function () {
-            //console.log($("#PuntoDeVenta_Cartera").dxCheckBox("instance").option().value)
-            //if ($("#PuntoDeVenta_Cartera").dxCheckBox("instance").option().value == false) {
-            //    $("#PuntoDeVenta_Fecha_Vence").dxDateBox({ tabIndex: index });
-            //    index += 1;
-            //}
-        //}, 500);
-
 
         //Descuento
         if (configuracion_transaccion_puntoventa.descuento) {
@@ -7869,7 +7856,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         $("#PuntoDeVenta_BtnGuardarDocumento").attr("tabindex", index);
     }
 
-    function ActivarF8Pedido() {
+    function ActivarF8Pedido_PuntoVenta() {
 
         //$("#Documento_Pedido").dxLookup({
         //	onKeyDown: function (data) {
@@ -11506,7 +11493,7 @@ function TeclaEnterDocumento_Cpto_Doc_Adicional() {
 }
 
 //Carga nuevo Producto
-function CrearNuevoDetalle(data) {
+function CrearNuevoDetalle_PuntoVenta(data) {
     consecutivoProducto_PuntoVenta = 0;
     if (data != "") {
         data.forEach(function (d) {
