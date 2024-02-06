@@ -2860,6 +2860,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
 
     $("#TxtTransaccion_Cartera_CantidadMinima").dxNumberBox({
+        min: 0,
         tabIndex: 1039,
         onValueChanged: function (data) {
             Datos_Cartera_CantidadMinima = data.value;
