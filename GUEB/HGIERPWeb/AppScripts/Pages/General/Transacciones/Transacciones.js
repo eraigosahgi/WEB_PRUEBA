@@ -800,6 +800,8 @@ var CampoProdDet = [];
 
 app.controller('TransaccionesGestionController', function TransaccionesGestionController($scope, $rootScope, $routeParams, $location, SrvComboTabla, SrvListaGenerica, SrvTransacciones, SrvRegimenTrib, SrvFEResolucion, SrvDatosFijos, SrvTiposTerceros, SrvTerceros, SrvClases, SrvFormasPago, SrvBodegas, SrvSucursales, SrvCentrosCostos, SrvSubCentrosCostos, SrvConceptosDocAdicionalDIAN, SrvFormatosNet, SrvConceptosPago, SrvParametrosGenerales) {
 
+    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+
     SrvParametrosGenerales.Obtener().then(function (data) {
 
         CampoProdDet = [{ Codigo: 0, Descripcion: 'Ninguno', }, { Codigo: 1, Descripcion: data.Datos.StrParam3Producto, }, { Codigo: 2, Descripcion: 'Precio1', }, ];
@@ -1816,17 +1818,28 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-    $("#TxtTransaccion_IntControlCreaEncabezadoDoc").dxCheckBox({
-        //tabIndex: 1006,
-        text: 'Crea Encabezado POS',
-        onValueChanged: function (data) {
-            if (data.value == true)
-                data.value = 1;
-            else
-                data.value = 0;
-            Datos_IntControlCreaEncabezadoDoc = data.value;
-        }
-    });
+    if (Valores_Defecto.IntTempxUsuario) {
+        $("#TxtTransaccion_IntControlCreaEncabezadoDoc").dxCheckBox({
+            //tabIndex: 1006,
+            disabled: false,
+            text: 'Crea Encabezado POS',
+            onValueChanged: function (data) {
+                if (data.value == true)
+                    data.value = 1;
+                else
+                    data.value = 0;
+                Datos_IntControlCreaEncabezadoDoc = data.value;
+            }
+        });
+    } else {
+        $("#TxtTransaccion_IntControlCreaEncabezadoDoc").dxCheckBox({
+            //tabIndex: 1006,
+            disabled: true,
+            value: false,
+            text: 'Crea Encabezado POS',
+        });     
+    }
+
     // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
     //// Cargar campo Impresión en Lote valiando primero el tipo del documento
     //$("#TxtTransaccion_ImpresionLote").dxCheckBox({
@@ -5108,7 +5121,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //$("#TxtTransaccion_NoControlPeriodo").dxCheckBox({ value: data.IntControlPeriodo });
             $("#TxtTransaccion_ValidaDocRef").dxCheckBox({ value: data.IntValidaDocRef });
             $("#TxtTransaccion_IntControlFechaLote").dxCheckBox({ value: data.IntControlFechaLote });
-            $("#TxtTransaccion_IntControlCreaEncabezadoDoc").dxCheckBox({ value: data.IntCreaEncabezadoDoc });
+            $("#TxtTransaccion_IntControlCreaEncabezadoDoc").dxCheckBox({ value: Valores_Defecto.IntTempxUsuario ? data.IntCreaEncabezadoDoc : false });
             //$("#TxtTransaccion_ControlCambios").dxCheckBox({ value: data.IntControlCambios });
             //$("#TxtTransaccion_ImprimeCantidad").dxCheckBox({ value: data.IntImprimeCant0 });
             //$("#TxtTransaccion_EmailAutomatico").dxCheckBox({ value: data.IntEmailAuto });

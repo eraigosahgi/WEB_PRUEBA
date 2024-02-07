@@ -6216,6 +6216,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         mostrar_documento_fecha_PuntoVenta(false);
 
         mostrar_documento_fecha_vence_PuntoVenta(false);
+        $("#PuntoDeVenta_Fecha_Vence").dxDateBox({ disabled: false });
         mostrar_documento_plazo_PuntoVenta(false);
         mostrar_documento_descuento_PuntoVenta(false);
         // Pestaña Ubicación
@@ -7733,37 +7734,63 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //$('#txtPuntoDeVenta_Documento').focus();
 
 
-            if (configuracion_transaccion_puntoventa.crea_encabezado_doc == 1) {
-                if (configuracion_transaccion_puntoventa.temporal_usuario != "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
+            //if (configuracion_transaccion_puntoventa.crea_encabezado_doc == 1) {
+            //    if (configuracion_transaccion_puntoventa.temporal_usuario != "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
+            //        $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: Number(configuracion_transaccion_puntoventa.temporal_usuario) });
+            //        $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
+            //        PuntoDeVenta_ConsultarDocumento(Number(configuracion_transaccion_puntoventa.temporal_usuario));
+            //    } else if (configuracion_transaccion_puntoventa.temporal_usuario == "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
+            //        LoadSwalConfirm2('warning', 'Notificación', 'El usuario no tiene un documento temporal asignado.', 'btn btn-warning', 'Aceptar', cerrarTabPuntoVenta);
+            //    } else {
+            //        $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
+            //        $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo + 1 });
+            //        //PuntoDeVenta_LimpiarDocumento();
+            //    }
+            //} else {
+            //    if (configuracion_transaccion_puntoventa.temporal_usuario != "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
+            //        $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
+            //        $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: Number(configuracion_transaccion_puntoventa.temporal_usuario) });
+            //        //PuntoDeVenta_LimpiarDocumento();
+            //    } else if (configuracion_transaccion_puntoventa.temporal_usuario == "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
+            //        LoadSwalConfirm2('warning', 'Notificación', 'El usuario no tiene un documento temporal asignado.', 'btn btn-warning', 'Aceptar', cerrarTabPuntoVenta);
+            //    } else {
+            //        $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
+            //        $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
+            //        //PuntoDeVenta_LimpiarDocumento();
+            //    }
+            //}
+
+
+
+            if (configuracion_transaccion_puntoventa.temporal_usuario != "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
+                if (configuracion_transaccion_puntoventa.crea_encabezado_doc == 1) {
                     $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: Number(configuracion_transaccion_puntoventa.temporal_usuario) });
                     $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
                     PuntoDeVenta_ConsultarDocumento(Number(configuracion_transaccion_puntoventa.temporal_usuario));
-                } else if (configuracion_transaccion_puntoventa.temporal_usuario == "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
-                    LoadSwalConfirm2('warning', 'Notificación', 'El usuario no tiene un documento temporal asignado.', 'btn btn-warning', 'Aceptar', cerrarTabPuntoVenta);
                 } else {
-                    $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
-                    $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo + 1 });
-                    //PuntoDeVenta_LimpiarDocumento();
-                }
-            } else {
-                if (configuracion_transaccion_puntoventa.temporal_usuario != "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
                     $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
                     $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: Number(configuracion_transaccion_puntoventa.temporal_usuario) });
-                    //PuntoDeVenta_LimpiarDocumento();
-                } else if (configuracion_transaccion_puntoventa.temporal_usuario == "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
-                    LoadSwalConfirm2('warning', 'Notificación', 'El usuario no tiene un documento temporal asignado.', 'btn btn-warning', 'Aceptar', cerrarTabPuntoVenta);
-                } else {
-                    $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
-                    $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
-                    //PuntoDeVenta_LimpiarDocumento();
                 }
+            } else if (configuracion_transaccion_puntoventa.temporal_usuario == "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
+                LoadSwalConfirm2('warning', 'Notificación', 'El usuario no tiene un documento temporal asignado.', 'btn btn-warning', 'Aceptar', cerrarTabPuntoVenta);
+            } else {
+                $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
+                $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
+                //PuntoDeVenta_LimpiarDocumento();
             }
 
+
             setTimeout(function () {
-                if (configuracion_transaccion_puntoventa.crea_encabezado_doc != 1) {
+                if (configuracion_transaccion_puntoventa.crea_encabezado_doc != 1 || configuracion_transaccion_puntoventa.empresa_maneja_temporales == false) {
                     PuntoDeVenta_Documento.focus();
                 }
             }, 1000);
+
+            //setTimeout(function () {
+            //    if (configuracion_transaccion_puntoventa.crea_encabezado_doc != 1) {
+            //        PuntoDeVenta_Documento.focus();
+            //    }
+            //}, 1000);
         });
     }
 
@@ -10076,7 +10103,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //Botón Aceptar
         $("#PuntoDeVenta_ModalPagoDocumento_BtnAceptar").dxButton({
             icon: "check",
-            text: "Aceptar",
+            text: "Finalizar",
             type: "success",
             onClick: function (e) {
                 AceptarPago(1);
@@ -10084,24 +10111,24 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         });
 
         //Botón Imprimir 2
-        $("#PuntoDeVenta_ModalPagoDocumento_BtnImprimir2").dxButton({
-            icon: "print",
-            text: "Imprimir 2",
-            type: "default",
-            onClick: function (e) {
-                AceptarPago(2);
-            },
-        });
+        //$("#PuntoDeVenta_ModalPagoDocumento_BtnImprimir2").dxButton({
+        //    icon: "print",
+        //    text: "Imprimir 2",
+        //    type: "default",
+        //    onClick: function (e) {
+        //        AceptarPago(2);
+        //    },
+        //});
 
         //Botón NO Imprimir
-        $("#PuntoDeVenta_ModalPagoDocumento_BtnNoImprimir").dxButton({
-            icon: "arrowdown",
-            text: "No imprimir",
-            type: "normal",
-            onClick: function (e) {
-                AceptarPago(0);
-            },
-        });
+        //$("#PuntoDeVenta_ModalPagoDocumento_BtnNoImprimir").dxButton({
+        //    icon: "arrowdown",
+        //    text: "No imprimir",
+        //    type: "normal",
+        //    onClick: function (e) {
+        //        AceptarPago(0);
+        //    },
+        //});
 
         //Botón Cancelar
         $("#PuntoDeVenta_ModalPagoDocumento_BtnCancelar").dxButton({

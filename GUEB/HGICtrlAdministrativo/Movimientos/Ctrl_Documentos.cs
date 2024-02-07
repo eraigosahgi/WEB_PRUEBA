@@ -33,172 +33,202 @@ namespace HGICtrlAdministrativo.Movimientos
 
             try
             {
+                Ctrl_Empresas _ctrl_empresa = new Ctrl_Empresas(autenticacion);
+                TblEmpresas empresa = _ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
                 string transaccion = documento.IntTransaccion;
                 int doc = documento.IntDocumento;
-                Guid doc_idSeguridad = Guid.NewGuid();
+                Guid doc_idSeguridad = documento.IdSeguridad;
 
                 Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
                 TblTransacciones trans = _transaccion.Consultar(transaccion);
 
-                #region Documento
+                Ctrl_Documentos _documento = new Ctrl_Documentos(autenticacion);
                 TblDocumentos doc_consecutivo = documento;
 
-                context.Detach(doc_consecutivo);
-
-                doc_consecutivo.IntDocumento = ConsultarDocumentoConsecutivo(documento.IntTransaccion) + 1;
-                doc_consecutivo.IdSeguridad = doc_idSeguridad;
-
-                //doc_consecutivo = Insertar(doc_consecutivo);
-                if (Validaciones_documento(doc_consecutivo, doc_consecutivo.IntTransaccion, 0, 1) == true)
+                if (empresa.IntTempxUsuario)
                 {
-                    doc_consecutivo = this.Add(doc_consecutivo);
+                    #region Documento
 
-                    if (trans.IntTipoDocumentoElectronico != 0)
+                    doc_idSeguridad = Guid.NewGuid();
+
+                    context.Detach(doc_consecutivo);
+
+                    doc_consecutivo.IntDocumento = ConsultarDocumentoConsecutivo(documento.IntTransaccion) + 1;
+                    doc_consecutivo.IdSeguridad = doc_idSeguridad;
+
+                    //doc_consecutivo = Insertar(doc_consecutivo);
+                    if (Validaciones_documento(doc_consecutivo, doc_consecutivo.IntTransaccion, 0, 1) == true)
                     {
-                        Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
-                        TblFacturaE doc_facturae = _facturae.Insertar(doc_consecutivo);
+                        doc_consecutivo = this.Add(doc_consecutivo);
+
+                        if (trans.IntTipoDocumentoElectronico != 0)
+                        {
+                            Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
+                            TblFacturaE doc_facturae = _facturae.Insertar(doc_consecutivo);
+                        }
+                    }
+
+                    #endregion
+
+                    #region Detalle Documento
+                    Ctrl_DocumentosDetalle _detalle = new Ctrl_DocumentosDetalle(autenticacion);
+                    List<TblDetalleDocumentos> lista_detalle = new List<TblDetalleDocumentos>();
+                    lista_detalle = _detalle.Consultar(transaccion, doc);
+
+
+                    foreach (TblDetalleDocumentos item in lista_detalle)
+                    {
+                        TblDetalleDocumentos det_consecutivo = new TblDetalleDocumentos();
+
+
+                        det_consecutivo.DatFecha1 = item.DatFecha1;
+                        det_consecutivo.DatFecha2 = item.DatFecha2;
+                        det_consecutivo.IdSeguridad = Guid.NewGuid();
+                        det_consecutivo.IntBienCubierto = item.IntBienCubierto;
+                        det_consecutivo.IntBodega = item.IntBodega;
+                        det_consecutivo.IntCantidad = item.IntCantidad;
+                        det_consecutivo.IntCantidadDoc = item.IntCantidadDoc;
+                        det_consecutivo.IntCostoAgregado = item.IntCostoAgregado;
+                        det_consecutivo.IntDocRefD = item.IntDocRefD;
+                        //
+                        det_consecutivo.IntDocumento = doc_consecutivo.IntDocumento;
+                        //
+                        det_consecutivo.IntEmpresa = item.IntEmpresa;
+                        det_consecutivo.IntFactor = item.IntFactor;
+
+                        det_consecutivo.IntGratis = item.IntGratis;
+                        det_consecutivo.IntId = item.IntId;
+
+                        det_consecutivo.IntImpresion = item.IntImpresion;
+                        det_consecutivo.IntPorDescuento = item.IntPorDescuento;
+                        det_consecutivo.IntRegistroTransporte = item.IntRegistroTransporte;
+
+                        det_consecutivo.IntReteFte = item.IntReteFte;
+                        det_consecutivo.IntSaldoF = item.IntSaldoF;
+                        det_consecutivo.IntSaldoI = item.IntSaldoI;
+                        det_consecutivo.IntTipo = item.IntTipo;
+
+                        det_consecutivo.IntTransaccion = item.IntTransaccion;
+                        det_consecutivo.IntValorCosto = item.IntValorCosto;
+                        det_consecutivo.IntValorDescuento = item.IntValorDescuento;
+                        det_consecutivo.IntValorImpPlastico = item.IntValorImpPlastico;
+                        det_consecutivo.IntValorIva = item.IntValorIva;
+                        det_consecutivo.IntValorTotal = item.IntValorTotal;
+                        det_consecutivo.IntValorUnitario = item.IntValorUnitario;
+                        det_consecutivo.IntValorUnitarioW = item.IntValorUnitarioW;
+                        det_consecutivo.IntVlrBaseImpto = item.IntVlrBaseImpto;
+                        det_consecutivo.IntVrImpuesto1 = item.IntVrImpuesto1;
+                        det_consecutivo.IntVrImpuesto2 = item.IntVrImpuesto2;
+                        det_consecutivo.IntVUSaldoF = item.IntVUSaldoF;
+                        det_consecutivo.IntVUSaldoI = item.IntVUSaldoI;
+                        det_consecutivo.StrActivoFijo = item.StrActivoFijo;
+                        det_consecutivo.StrCCosto = item.StrCCosto;
+                        det_consecutivo.StrColor = item.StrColor;
+                        det_consecutivo.StrDescripcion1 = item.StrDescripcion1;
+                        det_consecutivo.StrLote = item.StrLote;
+                        det_consecutivo.StrProducto = item.StrProducto;
+                        det_consecutivo.StrSerie = item.StrSerie;
+                        det_consecutivo.StrSerie1 = item.StrSerie1;
+                        det_consecutivo.StrSerie2 = item.StrSerie2;
+                        det_consecutivo.StrSerie3 = item.StrSerie3;
+                        det_consecutivo.StrSubCCosto = item.StrSubCCosto;
+                        det_consecutivo.StrSucursal = item.StrSucursal;
+                        det_consecutivo.StrTalla = item.StrTalla;
+                        det_consecutivo.StrTercero = item.StrTercero;
+                        det_consecutivo.StrUbicacion = item.StrUbicacion;
+                        det_consecutivo.StrUnidad = item.StrUnidad;
+                        det_consecutivo.StrVendedor = item.StrVendedor;
+                        det_consecutivo.StrVinculado = item.StrVinculado;
+
+                        _detalle.Add(det_consecutivo);
+
+                    }
+
+                    #endregion
+
+
+                    #region Pagos 
+                    Ctrl_DocumentosPago _pago = new Ctrl_DocumentosPago(autenticacion);
+                    List<TblDocumentosPago> lista_pagos = new List<TblDocumentosPago>();
+                    lista_pagos = _pago.ConsultarPagosPos(transaccion, doc);
+
+                    foreach (TblDocumentosPago item in lista_pagos)
+                    {
+
+                        TblDocumentosPago pago_consecutivo = new TblDocumentosPago();
+
+                        pago_consecutivo.IdSeguridad = Guid.NewGuid();
+                        pago_consecutivo.IdRegistro = item.IdRegistro;
+                        pago_consecutivo.IntCant = item.IntCant;
+                        pago_consecutivo.IntDenominacion = item.IntDenominacion;
+                        //
+                        pago_consecutivo.IntDocumento = doc_consecutivo.IntDocumento;
+                        //
+                        pago_consecutivo.IntEmpresa = item.IntEmpresa;
+                        pago_consecutivo.IntForPago = item.IntForPago;
+                        pago_consecutivo.IntPuntos = item.IntPuntos;
+                        pago_consecutivo.IntTransaccion = item.IntTransaccion;
+                        pago_consecutivo.IntValor = item.IntValor;
+                        pago_consecutivo.IntValorUni = item.IntValorUni;
+                        pago_consecutivo.StrBanco = item.StrBanco;
+                        pago_consecutivo.StrDocref = item.StrDocref;
+                        pago_consecutivo.StrObservaciones = item.StrObservaciones;
+                        pago_consecutivo.StrTransref = item.StrTransref;
+
+
+                        _pago.Add(pago_consecutivo);
+                    }
+
+                    #endregion
+
+
+
+                    #region Proceso para eliminar el documento Temporal
+                    foreach (TblDocumentosPago item in lista_pagos)
+                    {
+                        _pago.Delete(item);
+                    }
+
+                    foreach (TblDetalleDocumentos item in lista_detalle)
+                    {
+                        _detalle.Delete(item);
+                    }                 
+
+                    TblDocumentos documento_temporal = new TblDocumentos();
+
+                    documento_temporal = _documento.ConsultarPorCodigo(transaccion, doc);
+
+                    documento_temporal.StrTercero = documento_temporal.TblTransacciones.StrTerceroDef.ToString();
+
+
+                    _documento.TotalesDocumento(ref documento_temporal);
+                    #endregion
+                }
+                else
+                {
+                    if (Validaciones_documento(doc_consecutivo, doc_consecutivo.IntTransaccion, 0, 1) == true)
+                    {
+
+                        if (trans.IntTipoDocumentoElectronico != 0)
+                        {
+                            try
+                            {
+                                Ctrl_DocumentosElectronicos _facturae = new Ctrl_DocumentosElectronicos(autenticacion);
+                                TblFacturaE doc_facturae = _facturae.Insertar(doc_consecutivo);
+                            }
+                            catch (Exception)
+                            {
+
+                            }
+
+                        }
                     }
                 }
-
-                #endregion
-
-                #region Detalle Documento
-                Ctrl_DocumentosDetalle _detalle = new Ctrl_DocumentosDetalle(autenticacion);
-                List<TblDetalleDocumentos> lista_detalle = new List<TblDetalleDocumentos>();
-                lista_detalle = _detalle.Consultar(transaccion, doc);
-
-
-                foreach (TblDetalleDocumentos item in lista_detalle)
-                {
-                    TblDetalleDocumentos det_consecutivo = new TblDetalleDocumentos();
-
-
-                    det_consecutivo.DatFecha1 = item.DatFecha1;
-                    det_consecutivo.DatFecha2 = item.DatFecha2;
-                    det_consecutivo.IdSeguridad = Guid.NewGuid();
-                    det_consecutivo.IntBienCubierto = item.IntBienCubierto;
-                    det_consecutivo.IntBodega = item.IntBodega;
-                    det_consecutivo.IntCantidad = item.IntCantidad;
-                    det_consecutivo.IntCantidadDoc = item.IntCantidadDoc;
-                    det_consecutivo.IntCostoAgregado = item.IntCostoAgregado;
-                    det_consecutivo.IntDocRefD = item.IntDocRefD;
-                    //
-                    det_consecutivo.IntDocumento = doc_consecutivo.IntDocumento;
-                    //
-                    det_consecutivo.IntEmpresa = item.IntEmpresa;
-                    det_consecutivo.IntFactor = item.IntFactor;
-
-                    det_consecutivo.IntGratis = item.IntGratis;
-                    det_consecutivo.IntId = item.IntId;
-
-                    det_consecutivo.IntImpresion = item.IntImpresion;
-                    det_consecutivo.IntPorDescuento = item.IntPorDescuento;
-                    det_consecutivo.IntRegistroTransporte = item.IntRegistroTransporte;
-
-                    det_consecutivo.IntReteFte = item.IntReteFte;
-                    det_consecutivo.IntSaldoF = item.IntSaldoF;
-                    det_consecutivo.IntSaldoI = item.IntSaldoI;
-                    det_consecutivo.IntTipo = item.IntTipo;
-
-                    det_consecutivo.IntTransaccion = item.IntTransaccion;
-                    det_consecutivo.IntValorCosto = item.IntValorCosto;
-                    det_consecutivo.IntValorDescuento = item.IntValorDescuento;
-                    det_consecutivo.IntValorImpPlastico = item.IntValorImpPlastico;
-                    det_consecutivo.IntValorIva = item.IntValorIva;
-                    det_consecutivo.IntValorTotal = item.IntValorTotal;
-                    det_consecutivo.IntValorUnitario = item.IntValorUnitario;
-                    det_consecutivo.IntValorUnitarioW = item.IntValorUnitarioW;
-                    det_consecutivo.IntVlrBaseImpto = item.IntVlrBaseImpto;
-                    det_consecutivo.IntVrImpuesto1 = item.IntVrImpuesto1;
-                    det_consecutivo.IntVrImpuesto2 = item.IntVrImpuesto2;
-                    det_consecutivo.IntVUSaldoF = item.IntVUSaldoF;
-                    det_consecutivo.IntVUSaldoI = item.IntVUSaldoI;
-                    det_consecutivo.StrActivoFijo = item.StrActivoFijo;
-                    det_consecutivo.StrCCosto = item.StrCCosto;
-                    det_consecutivo.StrColor = item.StrColor;
-                    det_consecutivo.StrDescripcion1 = item.StrDescripcion1;
-                    det_consecutivo.StrLote = item.StrLote;
-                    det_consecutivo.StrProducto = item.StrProducto;
-                    det_consecutivo.StrSerie = item.StrSerie;
-                    det_consecutivo.StrSerie1 = item.StrSerie1;
-                    det_consecutivo.StrSerie2 = item.StrSerie2;
-                    det_consecutivo.StrSerie3 = item.StrSerie3;
-                    det_consecutivo.StrSubCCosto = item.StrSubCCosto;
-                    det_consecutivo.StrSucursal = item.StrSucursal;
-                    det_consecutivo.StrTalla = item.StrTalla;
-                    det_consecutivo.StrTercero = item.StrTercero;
-                    det_consecutivo.StrUbicacion = item.StrUbicacion;
-                    det_consecutivo.StrUnidad = item.StrUnidad;
-                    det_consecutivo.StrVendedor = item.StrVendedor;
-                    det_consecutivo.StrVinculado = item.StrVinculado;
-
-                    _detalle.Add(det_consecutivo);
-
-                }
-
-                #endregion
-
-
-                #region Pagos 
-                Ctrl_DocumentosPago _pago = new Ctrl_DocumentosPago(autenticacion);
-                List<TblDocumentosPago> lista_pagos = new List<TblDocumentosPago>();
-                lista_pagos = _pago.ConsultarPagosPos(transaccion, doc);
-
-                foreach (TblDocumentosPago item in lista_pagos)
-                {
-
-                    TblDocumentosPago pago_consecutivo = new TblDocumentosPago();
-
-                    pago_consecutivo.IdSeguridad = Guid.NewGuid();
-                    pago_consecutivo.IdRegistro = item.IdRegistro;
-                    pago_consecutivo.IntCant = item.IntCant;
-                    pago_consecutivo.IntDenominacion = item.IntDenominacion;
-                    //
-                    pago_consecutivo.IntDocumento = doc_consecutivo.IntDocumento;
-                    //
-                    pago_consecutivo.IntEmpresa = item.IntEmpresa;
-                    pago_consecutivo.IntForPago = item.IntForPago;
-                    pago_consecutivo.IntPuntos = item.IntPuntos;
-                    pago_consecutivo.IntTransaccion = item.IntTransaccion;
-                    pago_consecutivo.IntValor = item.IntValor;
-                    pago_consecutivo.IntValorUni = item.IntValorUni;
-                    pago_consecutivo.StrBanco = item.StrBanco;
-                    pago_consecutivo.StrDocref = item.StrDocref;
-                    pago_consecutivo.StrObservaciones = item.StrObservaciones;
-                    pago_consecutivo.StrTransref = item.StrTransref;
-
-
-                    _pago.Add(pago_consecutivo);
-                }
-
-                #endregion
-
-
-
-                #region Proceso para eliminar el documento Temporal
-                foreach (TblDocumentosPago item in lista_pagos)
-                {
-                    _pago.Delete(item);
-                }
-
-                foreach (TblDetalleDocumentos item in lista_detalle)
-                {
-                    _detalle.Delete(item);
-                }
-
-                Ctrl_Documentos _documento = new Ctrl_Documentos(autenticacion);
-
-                TblDocumentos documento_temporal = new TblDocumentos();
-
-                documento_temporal = _documento.ConsultarPorCodigo(transaccion, doc);
-
-                documento_temporal.StrTercero = documento_temporal.TblTransacciones.StrTerceroDef.ToString();
-                _documento.TotalesDocumento(ref documento_temporal);
-                #endregion
-
                 //Se debe actualizar el documento con los parametros generales y valores por defecto
 
-                if (trans.IntOpcionEnvioDianPos == 2) // envio automatico
+
+                if (trans.IntOpcionEnvioDianPos == 2 && trans.IntTipoDocumentoElectronico != 0) // envio automatico
                 {
                     List<Guid> list_id_documento = new List<Guid>();
                     list_id_documento.Add(doc_idSeguridad);
