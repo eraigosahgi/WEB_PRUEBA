@@ -11,6 +11,10 @@ namespace HGIDataMigraciones
 {
 	public class GestionVistas
 	{
+		/// <summary>
+		/// Script para gestión QryDocumentosDetalle
+		/// </summary>
+		/// <param name="auth"></param>
 		public static void QryDocumentosDetalle(ObjAutenticacion auth)
 		{
 			try
@@ -43,7 +47,10 @@ namespace HGIDataMigraciones
 			}
 		}
 
-
+		/// <summary>
+		/// Script para gestión QryAcumulados
+		/// </summary>
+		/// <param name="auth"></param>
 		public static void QryAcumulados(ObjAutenticacion auth)
 		{
 			try

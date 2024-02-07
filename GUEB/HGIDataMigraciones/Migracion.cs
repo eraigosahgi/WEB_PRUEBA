@@ -321,12 +321,20 @@ namespace HGIDataMigraciones
 				{
 					EjcutarMigracion(empresa_identificacion, sql, "20241100", conexion_sql, Version);
 
-					if (auth.app_codigo >= 23) {
+					if (auth.app_codigo >= 23)
+					{
 						auth.app_codigo = CodigosAplicativo.HappgiPos.GetHashCode();
 						ProcesosGenerales.PermisosXPerfilMasivo(auth);
 					}
-						
+
 				}
+			}
+
+
+			//Version 2024.1 Rev1 (20241101)
+			if (Version < 20241101)
+			{
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20241101", conexion_sql, Version);
 			}
 
 		}

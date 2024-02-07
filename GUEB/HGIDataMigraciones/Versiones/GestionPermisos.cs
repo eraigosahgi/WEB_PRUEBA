@@ -1019,7 +1019,6 @@ namespace HGIDataMigraciones
 
 				if (seguridad_campos == 1)
 				{
-
 					script += GestionPermisoBD(4, "4012201", "CupoCredito", "CupoCredito", "Ppal", 1, "CupoCredito", "40122", 2, 0);
 					script += GestionPermisoBD(4, "4012202", "Descuento", "Descuento", "Ppal", 1, "Descuento", "40122", 2, 0);
 					script += GestionPermisoBD(4, "4012203", "Plazo", "Plazo", "Ppal", 1, "Plazo", "40122", 2, 0);
@@ -2712,6 +2711,237 @@ namespace HGIDataMigraciones
 
 		#endregion
 
+		#region Permisos Seguridad en Campos
+
+		/// <summary>
+		/// Gestiona los permisos que dependen de la parametrización "Seguridad en campos"
+		/// HGI ERP - Modulo Administrativo
+		/// </summary>
+		/// <param name="auth">objeto con variables de autenticación</param>
+		/// <returns></returns>
+		public static void PermisosSeguridadCamposAdministrativo(ObjAutenticacion auth)
+		{
+			try
+			{
+				byte seguridad_campos = 0;
+				try
+				{
+					DataTable dt_empresa = ObtenerEmpresaUsuario(auth);
+					seguridad_campos = System.Convert.ToByte(dt_empresa.Rows[0]["IntSeguridadEnCampos"]);
+				}
+				catch (Exception) { seguridad_campos = 0; }
+
+				string script = @"/*Se Inahiblitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpciones DISABLE TRIGGER ALL; ";
+
+				if (seguridad_campos == 1)
+				{
+					//GRUPO DE MAESTROS
+					script += GestionPermisoBD(1, "1011501", "Costo", "Costo", "Costo", 1, "Costo", "10115", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(1, "1011501") + ProcesosGenerales.PermisosXUsuario(1, "1011501");
+
+					script += GestionPermisoBD(1, "1011502", "Descuento", "Descuento", "Descuento", 1, "Descuento", "10115", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(1, "1011502") + ProcesosGenerales.PermisosXUsuario(1, "1011502");
+
+					script += GestionPermisoBD(1, "1011503", "DescuentoMax", "DescuentoMax", "DescuentoMax", 1, "DescuentoMax", "10115", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(1, "1011503") + ProcesosGenerales.PermisosXUsuario(1, "1011503");
+
+					script += GestionPermisoBD(1, "1011504", "Margen", "Margen", "Margen", 1, "Margen", "10115", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(1, "1011504") + ProcesosGenerales.PermisosXUsuario(1, "1011504");
+
+					//GRUPO DE TERCEROS
+					script += GestionPermisoBD(1, "1012201", "CupoCredito", "CupoCredito", "CupoCredito", 1, "CupoCredito", "10122", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(1, "1012201") + ProcesosGenerales.PermisosXUsuario(1, "1012201");
+
+					script += GestionPermisoBD(1, "1012202", "Descuento", "Descuento", "Descuento", 1, "Descuento", "10122", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(1, "1012202") + ProcesosGenerales.PermisosXUsuario(1, "1012202");
+
+					script += GestionPermisoBD(1, "1012203", "Plazo", "Plazo", "Plazo", 1, "Plazo", "10122", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(1, "1012203") + ProcesosGenerales.PermisosXUsuario(1, "1012203");
+
+					script += GestionPermisoBD(1, "1012204", "Precios", "Precios", "Precios", 1, "Precios", "10122", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(1, "1012204") + ProcesosGenerales.PermisosXUsuario(1, "1012204");
+
+					script += GestionPermisoBD(1, "1012205", "Tipo Tercero", "Tipo Tercero", "Tipo Tercero", 3, "Tipo Tercero", "10122", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(1, "1012205") + ProcesosGenerales.PermisosXUsuario(1, "1012205");
+				}
+				else
+				{
+					//GRUPO DE MAESTROS
+					script += EliminarPermisoBD(1, "1011501");
+					script += EliminarPermisoBD(1, "1011502");
+					script += EliminarPermisoBD(1, "1011503");
+					script += EliminarPermisoBD(1, "1011504");
+
+					//GRUPO DE TERCEROS
+					script += EliminarPermisoBD(1, "1012201");
+					script += EliminarPermisoBD(1, "1012202");
+					script += EliminarPermisoBD(1, "1012203");
+					script += EliminarPermisoBD(1, "1012204");
+					script += EliminarPermisoBD(1, "1012205");
+				}
+
+				script += @"/*Se habilitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpciones ENABLE TRIGGER ALL";
+
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+
+				if (!string.IsNullOrWhiteSpace(script))
+					Cl_Funciones.EjecutaInstruccion(script, 1, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Gestiona los permisos que dependen de la parametrización "Seguridad en campos"
+		/// HGI ERP - Modulo Contable
+		/// </summary>
+		/// <param name="auth">objeto con variables de autenticación</param>
+		/// <returns></returns>
+		public static void PermisosSeguridadCamposContable(ObjAutenticacion auth)
+		{
+			try
+			{
+				byte seguridad_campos = 0;
+				try
+				{
+					DataTable dt_empresa = ObtenerEmpresaUsuario(auth);
+					seguridad_campos = System.Convert.ToByte(dt_empresa.Rows[0]["IntSeguridadEnCampos"]);
+				}
+				catch (Exception) { seguridad_campos = 0; }
+
+				string script = @"/*Se Inahiblitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpciones DISABLE TRIGGER ALL; ";
+
+				if (seguridad_campos == 1)
+				{
+					//GRUPO DE TERCEROS
+					script += GestionPermisoBD(2, "2012101", "CupoCredito", "CupoCredito", "CupoCredito", 1, "CupoCredito", "20121", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(2, "2012101") + ProcesosGenerales.PermisosXUsuario(2, "2012101");
+
+					script += GestionPermisoBD(2, "2012102", "Descuento", "Descuento", "Descuento", 1, "Descuento", "20121", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(2, "2012102") + ProcesosGenerales.PermisosXUsuario(2, "2012102");
+
+					script += GestionPermisoBD(2, "2012103", "Plazo", "Plazo", "Plazo", 1, "Plazo", "20121", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(2, "2012103") + ProcesosGenerales.PermisosXUsuario(2, "2012103");
+
+					script += GestionPermisoBD(2, "2012104", "Precios", "Precios", "Precios", 1, "Precios", "20121", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(2, "2012104") + ProcesosGenerales.PermisosXUsuario(2, "2012104");
+
+					script += GestionPermisoBD(2, "2012105", "Tipo Tercero", "Tipo Tercero", "Tipo Tercero", 3, "Tipo Tercero", "20121", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(2, "2012105") + ProcesosGenerales.PermisosXUsuario(2, "2012105");
+				}
+				else
+				{
+					//GRUPO DE TERCEROS
+					script += EliminarPermisoBD(2, "2012101");
+					script += EliminarPermisoBD(2, "2012102");
+					script += EliminarPermisoBD(2, "2012103");
+					script += EliminarPermisoBD(2, "2012104");
+					script += EliminarPermisoBD(2, "2012105");
+				}
+
+				script += @"/*Se habilitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpciones ENABLE TRIGGER ALL";
+
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+
+				if (!string.IsNullOrWhiteSpace(script))
+					Cl_Funciones.EjecutaInstruccion(script, 1, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Gestiona los permisos que dependen de la parametrización "Seguridad en campos"
+		/// HGI ERP - Modulo Administrativo
+		/// </summary>
+		/// <param name="auth">objeto con variables de autenticación</param>
+		/// <returns></returns>
+		public static void PermisosSeguridadCamposPos(ObjAutenticacion auth)
+		{
+			try
+			{
+				byte seguridad_campos = 0;
+				try
+				{
+					DataTable dt_empresa = ObtenerEmpresaUsuario(auth);
+					seguridad_campos = System.Convert.ToByte(dt_empresa.Rows[0]["IntSeguridadEnCampos"]);
+				}
+				catch (Exception) { seguridad_campos = 0; }
+
+				string script = @"/*Se Inahiblitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpciones DISABLE TRIGGER ALL; ";
+
+				if (seguridad_campos == 1)
+				{
+					//GRUPO DE MAESTROS
+					script += GestionPermisoBD(4, "4011501", "Costo", "Costo", "Ppal", 1, "Costo", "40115", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "4011501") + ProcesosGenerales.PermisosXUsuario(4, "4011501");
+
+					script += GestionPermisoBD(4, "4011502", "Descuento", "Descuento", "Ppal", 1, "Descuento", "40115", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "4011502") + ProcesosGenerales.PermisosXUsuario(4, "4011502");
+
+					script += GestionPermisoBD(4, "4011503", "DescuentoMax", "DescuentoMax", "Ppal", 1, "DescuentoMax", "40115", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "4011503") + ProcesosGenerales.PermisosXUsuario(4, "4011503");
+
+					script += GestionPermisoBD(4, "4011504", "Margen", "Margen", "Ppal", 1, "Margen", "40115", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "4011504") + ProcesosGenerales.PermisosXUsuario(4, "4011504");
+
+					script += GestionPermisoBD(4, "4011505", "Tipo Tercero", "Tipo Tercero", "Tipo Tercero", 3, "Tipo Tercero", "40115", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "4011505") + ProcesosGenerales.PermisosXUsuario(4, "4011505");
+
+					//GRUPO DE TERCEROS
+					script += GestionPermisoBD(4, "4012201", "CupoCredito", "CupoCredito", "Ppal", 1, "CupoCredito", "40122", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "4012201") + ProcesosGenerales.PermisosXUsuario(4, "4012201");
+
+					script += GestionPermisoBD(4, "4012202", "Descuento", "Descuento", "Ppal", 1, "Descuento", "40122", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "4012202") + ProcesosGenerales.PermisosXUsuario(4, "4012202");
+
+					script += GestionPermisoBD(4, "4012203", "Plazo", "Plazo", "Ppal", 1, "Plazo", "40122", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "4012203") + ProcesosGenerales.PermisosXUsuario(4, "4012203");
+
+					script += GestionPermisoBD(4, "4012204", "Precios", "Precios", "Ppal", 1, "Precios", "40122", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "4012204") + ProcesosGenerales.PermisosXUsuario(4, "4012204");
+				}
+				else
+				{
+					//GRUPO DE MAESTROS
+					script += EliminarPermisoBD(4, "4011501");
+					script += EliminarPermisoBD(4, "4011502");
+					script += EliminarPermisoBD(4, "4011503");
+					script += EliminarPermisoBD(4, "4011504");
+					script += EliminarPermisoBD(4, "4011505");
+
+					//GRUPO DE TERCEROS
+					script += EliminarPermisoBD(4, "4012201");
+					script += EliminarPermisoBD(4, "4012202");
+					script += EliminarPermisoBD(4, "4012203");
+					script += EliminarPermisoBD(4, "4012204");
+				}
+
+				script += @"/*Se habilitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpciones ENABLE TRIGGER ALL";
+
+				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+
+				if (!string.IsNullOrWhiteSpace(script))
+					Cl_Funciones.EjecutaInstruccion(script, 1, conexion_sql);
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		#endregion
+
 		public static string GestionPermisoBD(int Aplicacion, string IdOpcion, string Descripcion, string control, string Menu, int Edicion, string ndescripcion, string OpcionPadre, int IdImagen, int IntHabAuditoria, string StrClaseCss = null, string StrUrl = null)
 		{
 			try
@@ -2758,7 +2988,7 @@ namespace HGIDataMigraciones
 					script += "				, StrClaseCss='" + StrClaseCss + "'" + Environment.NewLine;
 
 				script += @"				WHERE IdOpcion='" + IdOpcion + "'" + Environment.NewLine;
-				script += "				END";
+				script += "				END" + Environment.NewLine;
 
 				return script;
 			}
@@ -2768,6 +2998,52 @@ namespace HGIDataMigraciones
 			}
 		}
 
+		public static string EliminarPermisoBD(int Aplicacion, string IdOpcion)
+		{
+			try
+			{
+				string script = @"	
+						/********** Se elimina la opción de permiso para todos los perfiles **********/
+						/*Se Inahiblitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpcXPerfil DISABLE TRIGGER ALL
 
+						DELETE FROM TblOpcXPerfil WHERE Aplicacion=" + Aplicacion + " And Opcion='" + IdOpcion + "'" +
+
+						@"/*Se habilitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpcXPerfil ENABLE TRIGGER ALL
+
+						/********** Se elimina la opción de permiso para todos los usuarios **********/
+						/*Se Inahiblitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpcXUsuario DISABLE TRIGGER ALL
+
+						DELETE FROM TblOpcXUsuario WHERE Aplicacion=" + Aplicacion + " And Opcion='" + IdOpcion + "'" +
+
+						@"/*Se habilitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpcXUsuario ENABLE TRIGGER ALL
+
+						/********** Se elimina la opción de permiso **********/
+						/*Se Inahiblitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpciones DISABLE TRIGGER ALL
+
+						DELETE FROM TblOpciones WHERE Aplicacion=" + Aplicacion + " And IdOpcion='" + IdOpcion + "'" +
+
+						@"/*Se habilitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpciones ENABLE TRIGGER ALL
+
+						/********** CASO 747595 - Nuevos Permisos Happgi **********/
+						/*Se Inahiblitan todos los trigger de la tabla*/
+						ALTER TABLE TblOpciones DISABLE TRIGGER ALL"
+
+				+ Environment.NewLine
+				+ @"/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpciones ENABLE TRIGGER ALL";
+
+				return script;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
 	}
 }

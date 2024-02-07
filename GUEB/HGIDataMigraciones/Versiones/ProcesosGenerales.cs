@@ -219,8 +219,6 @@ namespace HGIDataMigraciones
 					CodigosAplicativo.HGInetPOS.GetHashCode(),
 				};
 
-				//if (permisos_erp.Contains(auth.app_codigo))
-				//{
 				string script_opciones = "SELECT * FROM TblOpciones WHERE Aplicacion=" + auth.app_codigo;
 
 				Cl_EjecutarSQL Cmd = new Cl_EjecutarSQL(1, auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, auth.app_codigo, auth.app_usuario);
@@ -269,7 +267,6 @@ namespace HGIDataMigraciones
 						PermisosXUsuarioMasivo(auth);
 					}
 				}
-				//}
 
 			}
 			catch (Exception exception)
