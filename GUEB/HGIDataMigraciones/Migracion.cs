@@ -326,7 +326,6 @@ namespace HGIDataMigraciones
 						auth.app_codigo = CodigosAplicativo.HappgiPos.GetHashCode();
 						ProcesosGenerales.PermisosXPerfilMasivo(auth);
 					}
-
 				}
 			}
 
@@ -336,6 +335,14 @@ namespace HGIDataMigraciones
 			{
 				EjcutarMigracion(empresa_identificacion, string.Empty, "20241101", conexion_sql, Version);
 			}
+
+			//Version 2024.1 Rev2 (20241102)
+			if (Version < 20241102)
+			{
+				//EjcutarMigracion(empresa_identificacion, string.Empty, "20241102", conexion_sql, Version);
+				GestionVistas.QryDetalleDocumentosCosto(auth);
+			}
+			
 
 		}
 

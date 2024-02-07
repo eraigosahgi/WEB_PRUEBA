@@ -1,4 +1,5 @@
-﻿using HGICtrlUtilidades.Funciones;
+﻿using HGICtrlUtilidades;
+using HGICtrlUtilidades.Funciones;
 using HGICtrlUtilidades.ManejoDatos;
 using System;
 using System.Collections.Generic;
@@ -164,6 +165,22 @@ namespace HGIDataMigraciones
 			}
 		}
 
+		/// <summary>
+		/// Script para gestión QryDetalleDocumentosCosto
+		/// </summary>
+		/// <param name="auth"></param>
+		public static void QryDetalleDocumentosCosto(ObjAutenticacion auth)
+		{
+			string Strsql;
 
+			Cl_Version.EstablecerConfiguracionRegional();
+
+			Strsql = "select *   from TblDetalleDocumentos" + Environment.NewLine;
+			Strsql += "where IntTransaccion <> '0'" + Environment.NewLine;
+			Strsql += "or (inttransaccion = '0' and StrSerie in ('0','1'))" + Environment.NewLine;
+
+			string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
+			Cl_FuncionesBD.ActualizaConsulta("QryDetalleDocumentosCosto", Strsql, conexion_sql);
+		}
 	}
 }
