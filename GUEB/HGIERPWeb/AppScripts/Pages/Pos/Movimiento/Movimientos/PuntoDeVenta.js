@@ -4686,8 +4686,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             txt_hgi_Documento_idSeguridad = data.IdSeguridad;
             $rootScope.PuntoDeVenta_ConsultarProductos();
 
-            console.log("estado", data.facturae.IntEstado)
-
             if (data.facturae.IntEstado == 0) {
                 $("#PuntoDeVenta_BtnDian").dxDropDownButton({
                     items: opciones_btndian2,
@@ -7691,8 +7689,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         // Consumir servicio para obtener la configuración de la transacción
         SrvTransacciones.ConsultarConfiguracion(codigo_transaccion, Datos_PuntoDeVenta_StrIdUsuario).then(function (datos) {
 
-            //console.log(datos)
-
             if (datos.mensaje_control_rangos != "" && datos.mensaje_control_rangos != undefined) {
                 LoadSwalBasic('error', 'Notificación', datos.mensaje_control_rangos, 'btn btn-danger', 'Aceptar');
             }
@@ -7747,19 +7743,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 } else {
                     $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
                     $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo + 1 });
-                    PuntoDeVenta_LimpiarDocumento();
+                    //PuntoDeVenta_LimpiarDocumento();
                 }
             } else {
                 if (configuracion_transaccion_puntoventa.temporal_usuario != "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
                     $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
                     $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: Number(configuracion_transaccion_puntoventa.temporal_usuario) });
-                    PuntoDeVenta_LimpiarDocumento();
+                    //PuntoDeVenta_LimpiarDocumento();
                 } else if (configuracion_transaccion_puntoventa.temporal_usuario == "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
                     LoadSwalConfirm2('warning', 'Notificación', 'El usuario no tiene un documento temporal asignado.', 'btn btn-warning', 'Aceptar', cerrarTabPuntoVenta);
                 } else {
                     $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
                     $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
-                    PuntoDeVenta_LimpiarDocumento();
+                    //PuntoDeVenta_LimpiarDocumento();
                 }
             }
 
