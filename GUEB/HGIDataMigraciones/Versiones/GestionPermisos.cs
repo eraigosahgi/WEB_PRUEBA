@@ -2475,14 +2475,14 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(26, "2640116", "Ensamble", "AEnsamble", "Ppal", 1, "Kits de Productos", "264011", 1, 1, "icon-puzzle3", "Ensamble");
 				script += GestionPermisoBD(26, "2640117", "Cajas", "ACajas", "Ppal", 1, "Maestro General Cajas", "264011", 1, 1, "icon-typewriter", "Cajas");
 				script += GestionPermisoBD(26, "2640118", "Estaciones", "AEstaciones", "Ppal", 1, "Maestro General Estaciones", "264011", 1, 1, "icon-laptop", "Estaciones");
-				script += GestionPermisoBD(26, "26401190", "Parametro 1 Productos", "AProdParametro1", "Ppal", 1, "Maestro Parametro1 de Productos", "264011", 1, 0, "icon-equalizer", "ProdParametro1");
-				script += GestionPermisoBD(26, "26401191", "Parametro 2 Productos", "AProdParametro2", "Ppal", 1, "Maestro Parametro2 de Productos", "264011", 1, 0, "icon-equalizer", "ProdParametro2");
-				script += GestionPermisoBD(26, "26401192", "Parametro 3 Productos", "AProdParametro3", "Ppal", 1, "Maestro Parametrode Productos", "264011", 1, 0, "icon-equalizer", "ProdParametro3");
+				script += GestionPermisoBD(26, "26401190", "Parametro 1 Productos", "AProdParametro1", "Ppal", 3, "Maestro Parametro1 de Productos", "264011", 1, 0, "icon-equalizer", "ProdParametro1");
+				script += GestionPermisoBD(26, "26401191", "Parametro 2 Productos", "AProdParametro2", "Ppal", 3, "Maestro Parametro2 de Productos", "264011", 1, 0, "icon-equalizer", "ProdParametro2");
+				script += GestionPermisoBD(26, "26401192", "Parametro 3 Productos", "AProdParametro3", "Ppal", 3, "Maestro Parametrode Productos", "264011", 1, 0, "icon-equalizer", "ProdParametro3");
 				script += GestionPermisoBD(26, "26401193", "Establecimientos", "AEstablecimientos", "Ppal", 1, "Maestro de Establecimientos", "264011", 1, 1, "icon-store", "Establecimientos");
-				script += GestionPermisoBD(26, "26401194", "Tallas", "ATallas", "Ppal", 1, "Maestro de Tallas", "264011", 1, 1, "icon-design", "Tallas");
-				script += GestionPermisoBD(26, "26401195", "Colores", "AColores", "Ppal", 1, "Maestro de Colores", "264011", 1, 1, "icon-color-sampler", "Colores");
-				script += GestionPermisoBD(26, "26401196", "Parametro 1 Pos", "APosParametro1", "Ppal", 1, "Maestro Parametro pos", "264011", 1, 0, "icon-equalizer2", "PosParametro1");
-				script += GestionPermisoBD(26, "26401197", "Parametro 2 Pos", "APosParametro2", "Ppal", 1, "Maestro Parametro Pos", "264011", 1, 0, "icon-equalizer2", "PosParametro2");
+				script += GestionPermisoBD(26, "26401194", "Tallas", "ATallas", "Ppal", 3, "Maestro de Tallas", "264011", 1, 1, "icon-design", "Tallas");
+				script += GestionPermisoBD(26, "26401195", "Colores", "AColores", "Ppal", 3, "Maestro de Colores", "264011", 1, 1, "icon-color-sampler", "Colores");
+				script += GestionPermisoBD(26, "26401196", "Parametro 1 Pos", "APosParametro1", "Ppal", 3, "Maestro Parametro pos", "264011", 1, 0, "icon-equalizer2", "PosParametro1");
+				script += GestionPermisoBD(26, "26401197", "Parametro 2 Pos", "APosParametro2", "Ppal", 3, "Maestro Parametro Pos", "264011", 1, 0, "icon-equalizer2", "PosParametro2");
 
 				//GRUPO DE TERCEROS
 				script += GestionPermisoBD(26, "264012", "Terceros", "AGrupo2", "Ppal", 1, "", "26401", 0, 1, "icon-primitive-dot");
@@ -2498,7 +2498,7 @@ namespace HGIDataMigraciones
 				}*/
 
 				script += GestionPermisoBD(26, "2640123", "Vendedores", "AVendedores", "Ppal", 1, "Maestro de Vendedores", "264012", 1, 1, "icon-user-tie", "Vendedores");
-				script += GestionPermisoBD(26, "2640124", "Parametro 1 Tercero", "ATerParametro1", "Ppal", 1, "Maestro Parametro1 de Terceros", "264012", 1, 1, "icon-equalizer", "TerParametro1");
+				script += GestionPermisoBD(26, "2640124", "Parametro 1 Tercero", "ATerParametro1", "Ppal", 3, "Maestro Parametro1 de Terceros", "264012", 1, 1, "icon-equalizer", "TerParametro1");
 				script += GestionPermisoBD(26, "2640127", "Actividades Eco", "AActividadEco", "Ppal", 1, "Maestro de Actividades Económicas", "264012", 1, 1, "icon-store", "ActividadesEconomicas");
 
 				//GRUPO DE LOCALIZACION
