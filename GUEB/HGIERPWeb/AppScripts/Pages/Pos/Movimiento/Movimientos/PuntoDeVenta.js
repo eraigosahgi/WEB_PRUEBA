@@ -594,8 +594,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             $("#PuntoDeVenta_ModalSeleccionarCaja_BtnIngresar").dxButton({ tabIndex: 26402132 });
             $("#PuntoDeVenta_Transaccion").dxLookup({ tabIndex: 26402133 });
         }
-
-
     });
 
     /**
@@ -699,6 +697,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 // Actualizar caja actual
                 $("#PuntoDeVenta_CajaActual").text(Datos_PuntoDeVenta_StrIdCaja + " - " + Datos_PuntoDeVenta_StrDescripcionCaja);
+               
+                // Ingresar a pantalla completa
+                var elementoHtml = document.documentElement;
+                abrirPantallaCompleta(elementoHtml);
 
                 // Enfocar campo Transacciones
                 PuntoDeVenta_Transaccion.focus();
@@ -799,8 +801,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     }
 
-
-
     // Botón Cancelar
     $("#PuntoDeVenta_ModalSeleccionarCaja_BtnCancelar").dxButton({
         text: "Cancelar",
@@ -811,8 +811,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             $('#TabsMenu .dx-item.dx-tab.dx-tab-selected .dx-icon-close').click();
         },
     });
-
-
 
     // Documento
     const PuntoDeVenta_Documento = $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({
@@ -3770,6 +3768,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             // Enfocar campo Caja del modal Seleccionar caja
             //PuntoDeVenta_ModalSeleccionarCaja_Caja.focus();
+
+            // Salir de pantalla completa
+            cerrarPantallaCompleta();
 
             if ((txt_hgi_PuntoDeVenta_Documento == null || txt_hgi_PuntoDeVenta_Documento == undefined || txt_hgi_PuntoDeVenta_Documento == '') || (txt_hgi_PuntoDeVenta_Transaccion == null || txt_hgi_PuntoDeVenta_Transaccion == undefined || txt_hgi_PuntoDeVenta_Transaccion == '')) {
                 $('#TabsMenu .dx-item.dx-tab.dx-tab-selected .dx-icon-close').click();
@@ -12008,7 +12009,6 @@ function Set_Documento_Transaccion_Pedido_PuntoVenta(transaccion) {
     $("#Documento_Transaccion_Pedido").dxLookup({ value: transaccion });
 }
 
-
 function PuntoDeVenta_IrElegirCaja() {
     // Cerrar modal
     $("#modal_SeleccionarCaja").show();
@@ -12017,3 +12017,39 @@ function PuntoDeVenta_IrElegirCaja() {
     $("#frmPuntoDeVenta").hide();
 }
 
+/**
+ * FullScreen
+ */
+function abrirPantallaCompleta(elementoHtml) {
+    // Ocultar topbar
+    $("#divpanelmaster").hide();
+
+    // Ocultar menú de navegación
+    $(".navbar.navbar-expand-md.navbar-light").hide();
+
+    // Abrir pantalla completa
+    if (elementoHtml.requestFullscreen) {
+        elementoHtml.requestFullscreen();
+    } else if (elementoHtml.webkitRequestFullscreen) { /* Safari */
+        elementoHtml.webkitRequestFullscreen();
+    } else if (elementoHtml.msRequestFullscreen) { /* IE11 */
+        elementoHtml.msRequestFullscreen();
+    }
+}
+
+function cerrarPantallaCompleta() {
+    // Mostrar topbar
+    $("#divpanelmaster").show();
+
+    // Mostrar menú de navegación
+    $(".navbar.navbar-expand-md.navbar-light").show();
+
+    // Cerrar pantalla completa
+    if (document.exitFullscreen) {
+        document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) { /* Safari */
+        document.webkitExitFullscreen();
+    } else if (document.msExitFullscreen) { /* IE11 */
+        document.msExitFullscreen();
+    }
+}
