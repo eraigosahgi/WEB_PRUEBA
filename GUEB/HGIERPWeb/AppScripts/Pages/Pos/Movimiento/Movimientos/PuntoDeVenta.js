@@ -209,7 +209,8 @@ var formImprimirDocsLote = "formImprimirDocsLote";
 // Definir variables
 let Datos_PuntoDeVenta_StrIdCaja,
     Datos_PuntoDeVenta_StrIdUsuario,
-    puntoDeVenta_listaCajas;
+    puntoDeVenta_listaCajas,
+    Datos_PuntoDeVenta_StrDescripcionCaja;
 
 var lectura = true;
 var bancoForPagoDef = 0;
@@ -608,7 +609,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             showTitle: true,
         },
         onValueChanged: function (e) {
-            // Obtener valor del campo
+            // Obtener ID caja
             Datos_PuntoDeVenta_StrIdCaja = e.value;
 
             // Obtener index
@@ -619,6 +620,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 // Enfocar caja del modal Seleccionar caja
                 PuntoDeVenta_ModalSeleccionarCaja_Caja.focus();
             } else {
+                // Obtener nombre caja
+                Datos_PuntoDeVenta_StrDescripcionCaja = e.element.context.innerText;
+
                 SrvCajas.ConsultarPorId(e.value).then(function (data) {
                     puntoDeVenta_turnoCaja = data.Datos.Intturno;
                     puntoDeVenta_valorTope = data.Datos.IntValorTope;
@@ -626,6 +630,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     valor_tope_retiro = data.Datos.IntTopeRetiro;
                     saldo_caja = data.Datos.IntSaldo;
                 });
+
                 // Enfocar al siguiente campo			
                 //envia_foco_al_siguiente_campo(index);
             }
@@ -689,9 +694,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             // Validar si todos los campos del formulario están llenos
             var result = e.validationGroup.validate();
             if (result.isValid) {
-
                 // Ingresar a la caja
                 PuntoDeVenta_IrGestion();
+
+                // Actualizar caja actual
+                $("#PuntoDeVenta_CajaActual").text(Datos_PuntoDeVenta_StrIdCaja + " - " + Datos_PuntoDeVenta_StrDescripcionCaja);
 
                 // Enfocar campo Transacciones
                 PuntoDeVenta_Transaccion.focus();
@@ -720,6 +727,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 showClearButton: true,
                 searchExpr: ["Codigo", "Descripcion"],
                 placeholder: "",
+                label: 'Transacción',
                 useNativeScrolling: true,
                 dropDownOptions: {
                     hideOnOutsideClick: true,
@@ -810,7 +818,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     const PuntoDeVenta_Documento = $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({
         value: 0,
         //tabIndex: PuntoDeVenta_TabIndex + 4,
-        //label: 'Documento',
+        label: 'Documento',
         //step: 1,
         showSpinButtons: true,
         showClearButton: true,
@@ -3685,7 +3693,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             precision: ptro_gen_valor_decimales
         },
         inputAttr: {
-            style: "width: 100%; text-align: right; font-weight: bold;",
+            style: "width: 100%; text-align: right; font-weight: bold; padding: 3px 5px;",
         },
     });
 
