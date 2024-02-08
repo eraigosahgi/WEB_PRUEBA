@@ -260,6 +260,46 @@ namespace HGICtrlFormatos
         }
 
         /// <summary>
+        /// Obtiene la lista de los Formatos por un tipo en especifico.
+        /// </summary>
+        /// <returns></returns>
+        public LoadResult ObtenerTipo(DataSourceLoadOptions loadOptions, int tipo)
+        {
+            try
+            {
+                // Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
+                var internalFilter = new JArray(loadOptions.Filter);
+                JArray customFilterTipo = new JArray(new object[] { "IntTipo", "=", tipo });
+                JArray combinedFilter = new JArray();
+                if (loadOptions.Filter != null)
+                {
+                    combinedFilter.Add(internalFilter);
+                    combinedFilter.Add("and");
+                }
+
+                combinedFilter.Add(customFilterTipo);
+                loadOptions.Filter = combinedFilter;
+
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblFormatosNet, loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
         /// Obtiene los datos del formato por código.
         /// </summary>
         /// <param name="codigo"></param>

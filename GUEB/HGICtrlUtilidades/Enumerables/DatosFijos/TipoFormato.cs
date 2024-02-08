@@ -24,7 +24,10 @@ namespace HGICtrlUtilidades
 		[Description("Planilla")]
 		Planilla = 5,
 
-		/*[Description("Caso")]
+        [Description("Recaudos")]
+        Recaudos = 12,
+
+        /*[Description("Caso")]
 		Caso = 6,
 
 		[Description("Productos")]
@@ -42,8 +45,6 @@ namespace HGICtrlUtilidades
 		[Description("LiquidacionDef")]
 		LiquidacionDef = 11,
 
-		[Description("Recaudos")]
-		Recaudos = 12,
 
 		[Description("Prima")]
 		Prima = 13,
@@ -65,5 +66,5 @@ namespace HGICtrlUtilidades
 
 		[Description("Ven_Contratos")]
 		Ven_Contratos = 19,*/
-	}
+    }
 }

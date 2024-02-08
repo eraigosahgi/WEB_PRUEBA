@@ -4154,7 +4154,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             });
 
             Datos_IntFormatoRetiroPos = datos.IntFormatoRetiroPos
-            CargarListaLookup("api/FormatosNet/ConsultarTodoNew", "TxtParametrosGenerales_Pos_Formato", "", "IntIdFormato", "StrNombre", 0);
+            CargarListaLookup("api/FormatosNet/ConsultarTipoNew?tipo=12", "TxtParametrosGenerales_Pos_Formato", "", "IntIdFormato", "StrNombre", 0);
             $("#TxtParametrosGenerales_Pos_Formato").dxLookup({
                 tabIndex: sessionStorage.getItem("AplicacionCodigo") == 26 && $rootScope.Edicion == 1 ? 10532171 : 10532423,
                 dropDownOptions: {
@@ -6022,6 +6022,18 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         break;
                     } else {
                         CambiarTab("Mensajes");
+                        break;
+                    }
+
+
+                case "TxtParametrosGenerales_Pos_IntTempxUsuario":
+                    if ($rootScope.Edicion > 1) {
+                        setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Pos_Parametro1"]').focus(); }, intervalo_cambio);
+                        break;
+                    } else if ($rootScope.Edicion == 1) {
+                        $("#TxtParametrosGenerales_Pos_IntTempxUsuario").dxCheckBox({ tabIndex: 10532801 });
+                        CambiarTab("Defecto");
+                        setTimeout(function () { $('#txt_filtro_PG_TipoTercero').focus(); }, intervalo_cambio);
                         break;
                     }
 

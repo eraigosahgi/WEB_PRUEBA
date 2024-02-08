@@ -175,6 +175,60 @@ namespace HGIWebApi.ApiControllers.General.Formatos
             }
         }
 
+
+        /// <summary>
+        /// Método para obtener la lista de Formatos por tipo con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/FormatosNet/ConsultarTipoNew")]
+        public HttpResponseMessage ConsultarTipo(DataSourceLoadOptions loadOptions, int tipo, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
+                var resultado = _formatosNet.ObtenerTipo(loadOptions, tipo);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+		/// Método para obtener la lista de Formatos por tipo sin paginación.
+		/// </summary>
+		/// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/FormatosNet/ConsultarTipoNew")]
+        public HttpResponseMessage ConsultarTipo(DataSourceLoadOptions loadOptions, int tipo)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_FormatosNet _formatosNet = new Ctrl_FormatosNet(auth);
+                var resultado = _formatosNet.ObtenerTipo(loadOptions, tipo);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
         // GET: api/FormatosNetApi
         [JwtAuthentication]
 		[HttpGet]
