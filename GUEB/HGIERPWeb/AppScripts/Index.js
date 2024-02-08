@@ -82,13 +82,14 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 		//document.getElementById('cuerpo').style.display = 'none';
 		document.getElementById('cuerpo').style.display = 'block';
-		document.getElementById('cuerpo').src = '../../../assets/img/FondoERPWeb.png';
+		//document.getElementById('cuerpo').src = '../../../assets/img/FondoERPWeb.png';
+		document.getElementById('cuerpo').src = '../../assets/img/LogoAplicacionERP.png';
 
-		document.getElementById('cuerpo').style.opacity = '1';
-		document.getElementById('cuerpo').style.width = '100%';
-		document.getElementById('cuerpo').style.marginLeft = '0px';
-		document.getElementById('cuerpo').style.marginRight = '0px';
-		document.getElementById('cuerpo').style.maxHeight = '500px';
+		//document.getElementById('cuerpo').style.opacity = '1';
+		//document.getElementById('cuerpo').style.width = '100%';
+		//document.getElementById('cuerpo').style.marginLeft = '0px';
+		//document.getElementById('cuerpo').style.marginRight = '0px';
+		//document.getElementById('cuerpo').style.maxHeight = '500px';
 
 		document.getElementById('divpanelmaster').style.background = '#001689';
 
