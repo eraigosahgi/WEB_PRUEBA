@@ -963,9 +963,9 @@ namespace HGICtrlGeneral
                         objeto_retorno.IntModificaFPago = objeto.IntModificaFPago;
                         objeto_retorno.IntCreaMaestroPV = objeto.IntCreaMaestroPV;
                         objeto_retorno.IntTempxUsuario = objeto.IntTempxUsuario;
-                        objeto_retorno.BitAutoGuardarPos = objeto.BitAutoGuardarPos;
-                        objeto_retorno.StrPOSParametro1 = objeto.StrPOSParametro1;
-                        objeto_retorno.StrPOSParametro2 = objeto.StrPOSParametro2;
+                        //objeto_retorno.BitAutoGuardarPos = objeto.BitAutoGuardarPos;
+                        //objeto_retorno.StrPOSParametro1 = objeto.StrPOSParametro1;
+                        //objeto_retorno.StrPOSParametro2 = objeto.StrPOSParametro2;
                         objeto_retorno.IntFormatoRetiroPos = objeto.IntFormatoRetiroPos;
 
                         ////Campos pestaña Defecto
