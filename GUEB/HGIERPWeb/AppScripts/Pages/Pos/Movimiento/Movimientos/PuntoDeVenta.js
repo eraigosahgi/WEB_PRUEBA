@@ -11407,7 +11407,7 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
         fLen = Datos_F4_Producto_PuntoVenta.length;
         var ProductoExiste = false;
         for (i = 0; i < fLen; i++) {
-            if (Datos_F4_Producto_PuntoVenta[i].Codigo == Codigo) {
+            if (Datos_F4_Producto_PuntoVenta[i].Codigo == Codigo || Datos_F4_Producto_PuntoVenta[i].EAN == Codigo ) {
                 $("#txtPuntoDeVenta_Detalle_Producto_" + documento_idControlProducto_PuntoVenta).dxTextBox({ value: Datos_F4_Producto_PuntoVenta[i].Codigo });
                 $('#txtPuntoDeVenta_Detalle_Descripcion_' + documento_idControlProducto_PuntoVenta).text(Datos_F4_Producto_PuntoVenta[i].Descripcion.toString());
                 $("#txtPuntoDeVenta_Detalle_Cantidad_" + documento_idControlProducto_PuntoVenta).dxNumberBox({ value: (configuracion_transaccion_puntoventa.det_asume_cantidad == 0) ? 0 : (configuracion_transaccion_puntoventa.det_cantidad_minima == 0) ? 1 : configuracion_transaccion_puntoventa.det_cantidad_minima });

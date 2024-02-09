@@ -1353,7 +1353,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 producto.IntActualizaPrecio,
                 producto.IntListaChequeo,
                 producto.IntDescuento,
-                producto.IdSeguridad
+                producto.IdSeguridad,
             });
 
             return resultado;

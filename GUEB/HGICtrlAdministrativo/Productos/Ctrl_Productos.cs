@@ -211,6 +211,7 @@ namespace HGICtrlAdministrativo.Productos
 							 Codigo = item.StrIdProducto,
 							 Descripcion = item.StrDescripcion,
 							 IdSeguridad = item.IdSeguridad,
+                             EAN=item.StrCodAlterno,
 							 Precio = item.IntPrecio1
 						 });
 			}
@@ -241,7 +242,8 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = 0
+                                     EAN = item.StrCodAlterno,
+                                     Precio = 0
 								 });
 
 						break;
@@ -254,7 +256,8 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio1
+                                     EAN = item.StrCodAlterno,
+                                     Precio = item.IntPrecio1
 								 });
 
 						break;
@@ -267,7 +270,8 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio2
+                                     EAN = item.StrCodAlterno,
+                                     Precio = item.IntPrecio2
 								 });
 
 						break;
@@ -280,7 +284,8 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio3
+                                     EAN = item.StrCodAlterno,
+                                     Precio = item.IntPrecio3
 								 });
 
 						break;
@@ -293,7 +298,8 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio4
+                                     EAN = item.StrCodAlterno,
+                                     Precio = item.IntPrecio4
 								 });
 
 						break;
@@ -306,7 +312,8 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio5
+                                     EAN = item.StrCodAlterno,
+                                     Precio = item.IntPrecio5
 								 });
 
 						break;
@@ -319,7 +326,8 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio6
+                                     EAN = item.StrCodAlterno,
+                                     Precio = item.IntPrecio6
 								 });
 
 						break;
@@ -332,7 +340,8 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio7
+                                     EAN = item.StrCodAlterno,
+                                     Precio = item.IntPrecio7
 								 });
 
 						break;
@@ -345,7 +354,8 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio8
+                                     EAN = item.StrCodAlterno,
+                                     Precio = item.IntPrecio8
 								 });
 
 						break;
@@ -358,7 +368,8 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-									 Precio = item.IntPrecio1
+                                     EAN = item.StrCodAlterno,
+                                     Precio = item.IntPrecio1
 								 });
 						break;
 				}
