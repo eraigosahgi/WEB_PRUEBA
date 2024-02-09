@@ -313,10 +313,11 @@ namespace HGIDataMigraciones
 								+ ProcesosGenerales.PermisosXPerfil(23, "2350015") + ProcesosGenerales.PermisosXUsuario(23, "2350015")
 
 								+ GestionPermisos.GestionPermisoBD(23, "235002", "Gestión", "Reportes", "Ppal", 1, "", "23500", 0, 0, "icon-primitive-dot")
-								+ ProcesosGenerales.PermisosXPerfil(23, "23500") + ProcesosGenerales.PermisosXUsuario(23, "23500")
+								+ ProcesosGenerales.PermisosXPerfil(23, "235002") + ProcesosGenerales.PermisosXUsuario(23, "235002")
 
 								+ GestionPermisos.GestionPermisoBD(23, "2350021", "Costos", "Reportes", "Ppal", 1, "", "235002", 0, 0, "icon-coins", "ADRCostos")
 								+ ProcesosGenerales.PermisosXPerfil(23, "2350021") + ProcesosGenerales.PermisosXUsuario(23, "2350021")
+
 
 								+ GestionPermisos.GestionPermisoBD(24, "24500", "Reportes", "Reportes", "Ppal", 1, "", "24", 0, 0, "icon-primitive-dot")
 								+ ProcesosGenerales.PermisosXPerfil(24, "24500") + ProcesosGenerales.PermisosXUsuario(24, "24500")
