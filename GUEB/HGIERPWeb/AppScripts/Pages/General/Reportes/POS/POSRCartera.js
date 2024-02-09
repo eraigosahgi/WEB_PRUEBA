@@ -107,7 +107,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte de Cartera",
+                fileName: "Reporte de cartera POS ",
                 id: "POSRCartera_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
@@ -707,7 +707,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                     },
                     "export": {
                         enabled: true,
-                        fileName: "Reporte de Cartera",
+                        fileName: "Reporte de cartera POS",
                         id: "POSRCartera_BtnExportar",
                         allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
                     },
@@ -878,7 +878,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte de Cartera",
+                fileName: "Reporte de cartera POS",
                 id: "POSRCartera_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },

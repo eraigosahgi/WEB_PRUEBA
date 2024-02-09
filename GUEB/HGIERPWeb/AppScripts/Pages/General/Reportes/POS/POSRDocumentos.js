@@ -109,7 +109,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte de Documentos",
+                fileName: "Reporte de Documentos POS",
                 id: "POSRDocumentos_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
@@ -694,7 +694,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
                     },
                     "export": {
                         enabled: true,
-                        fileName: "Reporte de Documentos",
+                        fileName: "Reporte de Documentos POS",
                         id: "POSRDocumentos_BtnExportar",
                         allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
                     },
@@ -862,7 +862,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte de Documentos",
+                fileName: "Reporte de Documentos POS",
                 id: "POSRDocumentos_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },

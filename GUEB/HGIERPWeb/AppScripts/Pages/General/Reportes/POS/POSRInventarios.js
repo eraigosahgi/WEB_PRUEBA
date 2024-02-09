@@ -109,7 +109,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte de Inventario",
+                fileName: "Reporte de Inventario POS",
                 id: "POSRInventarios_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
@@ -692,7 +692,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                     },
                     "export": {
                         enabled: true,
-                        fileName: "Reporte de Inventario",
+                        fileName: "Reporte de Inventario POS",
                         id: "POSRInventarios_BtnExportar",
                         allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
                     },
@@ -857,7 +857,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte de Inventario",
+                fileName: "Reporte de Inventario POS",
                 id: "POSRInventarios_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },

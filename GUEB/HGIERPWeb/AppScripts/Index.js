@@ -788,9 +788,37 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 		    case "ADRDocumentos":
 		        PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRDocumentos.html", tituloPagina: "Reportes Documentos Administrativo", rutaPagina: "Reportes Documentos Administrativo" };
 		        break;
+            case "ADSRCartera":
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADSRCartera.html", tituloPagina: "Reportes Cartera Administrativo", rutaPagina: "Reportes Cartera Administrativo" };
+		        break;
+		    case "ADRInventarios":
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRInventarios.html", tituloPagina: "Reportes Inventarios Administrativo", rutaPagina: "Reportes Inventarios Administrativo" };
+		        break;
+		    case "ADRPedidos":
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRPedidos.html", tituloPagina: "Reportes Pedidos Administrativo", rutaPagina: "Reportes Pedidos Administrativo" };
+		        break;
+		    case "ADRTesoreria":
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRTesoreria.html", tituloPagina: "Reportes Tesoreria Administrativo", rutaPagina: "Reportes Tesoreria Administrativo" };
+		        break;
+            case "ADRCostos":
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRCostos.html", tituloPagina: "Reportes Costos Administrativo", rutaPagina: "Reportes Costos Administrativo" };
+		        break;
+
 			    //REPORTES Contable
+            case "CONRContables":
+                PageInfo = { templateUrl: "../Pages/General/Reportes/Contable/CONRContables.html", tituloPagina: "Reportes Contables Contable", rutaPagina: "Reportes Contables Contable" };
+		        break;
+		    case "CONRTributarios":
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Contable/CONRTributarios.html", tituloPagina: "Reportes Tributarios Contable", rutaPagina: "Reportes Tributarios Contable" };
+		        break;
 
 			    //REPORTES Nomina
+		    case "NOMRInformesNomina":
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Nomina/NOMRInformesNomina.html", tituloPagina: "Reportes Informes Nomina", rutaPagina: "Reportes Informes Nomina" };
+		        break;
+		    case "NOMRPlanillaPago":
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Nomina/NOMRPlanillaPago.html", tituloPagina: "Reportes Plantilla Pago", rutaPagina: "Reportes Plantilla Pago" };
+		        break;
 
                 //REPORTES POS
 			case "POSRCartera":

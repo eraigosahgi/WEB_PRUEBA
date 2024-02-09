@@ -109,7 +109,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte de Documentos",
+                fileName: "Reporte de Documentos Administrativo",
                 id: "ADRDocumentos_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
@@ -694,7 +694,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                     },
                     "export": {
                         enabled: true,
-                        fileName: "Reporte de Documentos",
+                        fileName: "Reporte de Documentos Administrativo",
                         id: "ADRDocumentos_BtnExportar",
                         allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
                     },
@@ -862,7 +862,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte de Documentos",
+                fileName: "Reporte de Documentos Administrativo",
                 id: "ADRDocumentos_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },

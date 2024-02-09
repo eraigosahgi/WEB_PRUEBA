@@ -110,7 +110,7 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte de Costos",
+                fileName: "Reporte de Costos POS",
                 id: "POSRCostos_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
@@ -697,7 +697,7 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
                     },
                     "export": {
                         enabled: true,
-                        fileName: "Reporte de Costos",
+                        fileName: "Reporte de Costos POS",
                         id: "POSRCostos_BtnExportar",
                         allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
                     },
@@ -864,7 +864,7 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
             },
             "export": {
                 enabled: true,
-                fileName: "Reporte de Costos",
+                fileName: "Reporte de Costos POS",
                 id: "POSRCostos_BtnExportar",
                 allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
             },
