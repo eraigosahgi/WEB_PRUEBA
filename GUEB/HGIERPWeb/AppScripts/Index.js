@@ -784,25 +784,25 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				break;
 			case "POSRCartera":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/POSRCartera.html", tituloPagina: "Reportes Cartera", rutaPagina: "Reportes Cartera" };
+				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRCartera.html", tituloPagina: "Reportes Cartera", rutaPagina: "Reportes Cartera" };
 				break;
 			case "POSRCostos":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/POSRCostos.html", tituloPagina: "Reportes Costos", rutaPagina: "Reportes Costos" };
+				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRCostos.html", tituloPagina: "Reportes Costos", rutaPagina: "Reportes Costos" };
 				break;
 			case "POSRDocumentos":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/POSRDocumentos.html", tituloPagina: "Reportes Documentos", rutaPagina: "Reportes Documentos" };
+				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRDocumentos.html", tituloPagina: "Reportes Documentos", rutaPagina: "Reportes Documentos" };
 				break;
 		    case "POSRPuntodeVenta":
-		        PageInfo = { templateUrl: "../Pages/General/Reportes/POSRPuntoDeVenta.html", tituloPagina: "Reportes de Punto de venta", rutaPagina: "Reportes de Punto de venta" };
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRPuntoDeVenta.html", tituloPagina: "Reportes de Punto de venta", rutaPagina: "Reportes de Punto de venta" };
 		        break;
 			case "POSRInventarios":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/POSRInventarios.html", tituloPagina: "Reportes Inventarios", rutaPagina: "Reportes Inventarios" };
+				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRInventarios.html", tituloPagina: "Reportes Inventarios", rutaPagina: "Reportes Inventarios" };
 				break;
 			case "POSRMaestros":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/POSRMaestros.html", tituloPagina: "Reportes Maestros", rutaPagina: "Reportes Maestros" };
+				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRMaestros.html", tituloPagina: "Reportes Maestros", rutaPagina: "Reportes Maestros" };
 				break;
 			case "POSRSeguridad":
-				PageInfo = { templateUrl: "../Pages/General/Reportes/POSRSeguridad.html", tituloPagina: "Reportes Seguridad", rutaPagina: "Reportes Seguridad" };
+				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRSeguridad.html", tituloPagina: "Reportes Seguridad", rutaPagina: "Reportes Seguridad" };
 				break;
 			case "ReportesConsulta":
 				PageInfo = { templateUrl: "../Pages/General/Reportes/ReportesConsulta.html", tituloPagina: "Maestro de Reportes", rutaPagina: "Reportes" };

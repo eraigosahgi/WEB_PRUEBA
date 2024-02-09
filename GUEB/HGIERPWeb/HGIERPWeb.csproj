@@ -177,10 +177,16 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="AppScripts\Pages\Administrativo\PropiedadHorizontal\Asamblea\" />
+    <Folder Include="AppScripts\Pages\General\Reportes\Administrativo\" />
+    <Folder Include="AppScripts\Pages\General\Reportes\Contable\" />
+    <Folder Include="AppScripts\Pages\General\Reportes\Nomina\" />
     <Folder Include="AppScripts\Services\Administrativo\PropiedadHorizontal\Asamblea\" />
     <Folder Include="App_Data\" />
     <Folder Include="Productos\" />
     <Folder Include="Views\Pages\Administrativo\PropiedadHorizontal\Asamblea\" />
+    <Folder Include="Views\Pages\General\Reportes\Administrativo\" />
+    <Folder Include="Views\Pages\General\Reportes\Contable\" />
+    <Folder Include="Views\Pages\General\Reportes\Nomina\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="About.aspx" />
@@ -284,13 +290,13 @@
     <Content Include="AppScripts\Pages\General\Perfiles\Perfiles.js" />
     <Content Include="AppScripts\Pages\General\Perfiles\PermisosPerfil.js" />
     <Content Include="AppScripts\Pages\General\Perfiles\UsuariosPerfil.js" />
-    <Content Include="AppScripts\Pages\General\Reportes\POSRCartera.js" />
-    <Content Include="AppScripts\Pages\General\Reportes\POSRCostos.js" />
-    <Content Include="AppScripts\Pages\General\Reportes\POSRDocumentos.js" />
-    <Content Include="AppScripts\Pages\General\Reportes\POSRInventarios.js" />
-    <Content Include="AppScripts\Pages\General\Reportes\POSRMaestros.js" />
-    <Content Include="AppScripts\Pages\General\Reportes\POSRPuntoDeVenta.js" />
-    <Content Include="AppScripts\Pages\General\Reportes\POSRSeguridad.js" />
+    <Content Include="AppScripts\Pages\General\Reportes\POS\POSRCartera.js" />
+    <Content Include="AppScripts\Pages\General\Reportes\POS\POSRCostos.js" />
+    <Content Include="AppScripts\Pages\General\Reportes\POS\POSRDocumentos.js" />
+    <Content Include="AppScripts\Pages\General\Reportes\POS\POSRInventarios.js" />
+    <Content Include="AppScripts\Pages\General\Reportes\POS\POSRMaestros.js" />
+    <Content Include="AppScripts\Pages\General\Reportes\POS\POSRPuntoDeVenta.js" />
+    <Content Include="AppScripts\Pages\General\Reportes\POS\POSRSeguridad.js" />
     <Content Include="AppScripts\Pages\General\Reportes\Reportes.js" />
     <Content Include="AppScripts\Pages\General\Reportes\ReportesGestion.js" />
     <Content Include="AppScripts\Pages\General\Terceros\ActividadesEconomicas.js" />
@@ -3533,13 +3539,13 @@
     <Content Include="Views\Pages\General\ProcesosGenerales.html" />
     <Content Include="Views\Pages\General\ProcesosPedidos.html" />
     <Content Include="Views\Pages\General\PuntoDeVenta_F4Productos.html" />
-    <Content Include="Views\Pages\General\Reportes\POSRCartera.html" />
-    <Content Include="Views\Pages\General\Reportes\POSRCostos.html" />
-    <Content Include="Views\Pages\General\Reportes\POSRDocumentos.html" />
-    <Content Include="Views\Pages\General\Reportes\POSRInventarios.html" />
-    <Content Include="Views\Pages\General\Reportes\POSRMaestros.html" />
-    <Content Include="Views\Pages\General\Reportes\POSRPuntoDeVenta.html" />
-    <Content Include="Views\Pages\General\Reportes\POSRSeguridad.html" />
+    <Content Include="Views\Pages\General\Reportes\POS\POSRCartera.html" />
+    <Content Include="Views\Pages\General\Reportes\POS\POSRCostos.html" />
+    <Content Include="Views\Pages\General\Reportes\POS\POSRDocumentos.html" />
+    <Content Include="Views\Pages\General\Reportes\POS\POSRInventarios.html" />
+    <Content Include="Views\Pages\General\Reportes\POS\POSRMaestros.html" />
+    <Content Include="Views\Pages\General\Reportes\POS\POSRPuntoDeVenta.html" />
+    <Content Include="Views\Pages\General\Reportes\POS\POSRSeguridad.html" />
     <Content Include="Views\Pages\General\Reportes\Reportes.html" />
     <Content Include="Views\Pages\General\Reportes\ReportesConsulta.html" />
     <Content Include="Views\Pages\General\Reportes\ReportesGestion.html" />
@@ -3718,7 +3724,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:52226/</IISUrl>
+          <IISUrl>http://localhost:53638/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
