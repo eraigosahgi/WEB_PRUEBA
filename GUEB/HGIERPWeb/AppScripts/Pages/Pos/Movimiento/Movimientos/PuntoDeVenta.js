@@ -3778,7 +3778,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             //PuntoDeVenta_ModalSeleccionarCaja_Caja.focus();
 
             // Salir de pantalla completa
-            cerrarPantallaCompleta();
+            salirPantallaCompleta();
 
             if ((txt_hgi_PuntoDeVenta_Documento == null || txt_hgi_PuntoDeVenta_Documento == undefined || txt_hgi_PuntoDeVenta_Documento == '') || (txt_hgi_PuntoDeVenta_Transaccion == null || txt_hgi_PuntoDeVenta_Transaccion == undefined || txt_hgi_PuntoDeVenta_Transaccion == '')) {
                 $('#TabsMenu .dx-item.dx-tab.dx-tab-selected .dx-icon-close').click();
@@ -3791,20 +3791,36 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     });
 
     // Botón Abrir pantalla completa
-    $("#PuntoDeVenta_BtnAbrirFullPantalla").dxButton({
+    $("#PuntoDeVenta_BtnEntrarFullPantalla").dxButton({
         icon: "fullscreen",
         text: "Abrir pantalla completa",
         visible: false,
         //type: "default",
         onClick: function (e) {
             // Ocultar botón Abrir pantalla completa
-            $("#PuntoDeVenta_BtnAbrirFullPantalla").dxButton({ visible: false });
+            $("#PuntoDeVenta_BtnEntrarFullPantalla").dxButton({ visible: false });
 
             // Ingresar a pantalla completa
             var elementoHtml = document.documentElement;
             //var elementoHtml = document.getElementById("PuntoDeVenta_FooterDocumento");
             //var elementoHtml = document.getElementById("fullScreen");
             abrirPantallaCompleta(elementoHtml);
+        }
+    });
+
+    // Botón Salir pantalla completa
+    $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({
+        icon: "fullscreen",
+        text: "Salir de pantalla completa",
+        visible: true,
+        hit: 'Presione este botón o la tecla Esc para salir de la pantalla completa',
+        //type: "default",
+        onClick: function (e) {
+            // Ocultar botón Salir pantalla completa
+            $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: false });
+
+            // Salir de pantalla completa
+            salirPantallaCompleta();
         }
     });
 
@@ -12056,6 +12072,9 @@ function abrirPantallaCompleta(elementoHtml) {
     //// Remover margin
     //$("#PuntoDeVentaController").css("margin", "0");
 
+    // Mostrar botón Salir pantalla completa
+    $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: true });
+
     // Abrir pantalla completa
     if (elementoHtml.requestFullscreen) {
         elementoHtml.requestFullscreen();
@@ -12066,7 +12085,7 @@ function abrirPantallaCompleta(elementoHtml) {
     }
 }
 
-function cerrarPantallaCompleta() {
+function salirPantallaCompleta() {
     // Mostrar topbar
     $("#divpanelmaster").show();
 
@@ -12076,8 +12095,8 @@ function cerrarPantallaCompleta() {
     //// Agregar margin
     //$("#PuntoDeVentaController").css("margin", "1.25rem");
 
-    // Ocultar footer documento
-    $("#PuntoDeVenta_FooterDocumento").hide();
+    // Ocultar botón Salir pantalla completa
+    $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: false });
 
     // Cerrar pantalla completa
     if (document.exitFullscreen) {
@@ -12099,7 +12118,7 @@ document.addEventListener('keyup', e => {
 
     // Si presionaron la tecla Escape, salir del modo Pantalla completa en el POS
     if (teclaPresionada == 'Escape') {
-        //cerrarPantallaCompleta();
+        //salirPantallaCompleta();
         toggleFullScreenMode();
     }
 
@@ -12125,7 +12144,10 @@ function toggleFullScreenMode() {
         //$("#PuntoDeVenta_FooterDocumento").hide();
 
         // Mostrar botón Abrir pantalla completa
-        $("#PuntoDeVenta_BtnAbrirFullPantalla").dxButton({ visible: true });
+        $("#PuntoDeVenta_BtnEntrarFullPantalla").dxButton({ visible: true });
+
+        // Ocultar botón Salir pantalla completa
+        $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: false });
     } else if (document.exitFullscreen) {
         console.log('Exiting fullscreen mode');
         //document.exitFullscreen();

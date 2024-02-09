@@ -1,5 +1,9 @@
 ﻿<!--//Se deben mover estas clases al dx global una vez se terminen de validar las clases que se necesitan-->
 <style>
+    #PuntoDeVentaController {
+        height: 87vh;
+        min-height: 620px;
+    }
     .detalle_caja_puntoVenta span {
         float: right;
         font-size: 14px;
@@ -181,14 +185,14 @@
      */
     #PuntoDeVenta_FooterDocumento {
       position: fixed;
-      left: 12px;
+      left: 0;
       bottom: 0;
-      width: 98%;
-      right: 12px;
+      width: 100%;
+      right: 0;
       margin: 0 auto;
       background-color: #fff;
       z-index: 9;
-      padding: 10px;
+      padding: 0 10px 5px;
     }
 </style>
 
@@ -296,7 +300,8 @@
                 <div class="col-md-10 text-right">
                     <!--<div id="PuntoDeVenta_BtnXML"></div>
                     <div id="PuntoDeVenta_BtnPDF"></div>-->
-                    <div id="PuntoDeVenta_BtnAbrirFullPantalla"></div>
+                    <div id="PuntoDeVenta_BtnEntrarFullPantalla"></div>
+                    <div id="PuntoDeVenta_BtnSalirFullPantalla"></div>
                     <div id="PuntoDeVenta_BtnNuevoDocumento"></div>
                     <div id="PuntoDeVenta_BtnEliminarDocumento"></div>
                     <div id="PuntoDeVenta_BtnImprimirDocumento"></div>
@@ -409,7 +414,7 @@
             </div>
             <!--/ Enzabezado documento -->
 
-            <hr />
+            <hr style="margin: 12px 0;" />
 
             <!-- Grid productos -->
             <div id="gridProductosContainer" class="row">
@@ -420,7 +425,7 @@
             </div>
             <!--/ Grid productos -->
 
-            <hr />
+            <!--<hr />-->
 
             <!-- Lista de precio -->
             <div class="row">
@@ -429,6 +434,136 @@
                 </div>
             </div>
             <!--/ Lista de precio -->
+
+            <!-- Footer Punto de Venta -->
+            <div id="PuntoDeVenta_FooterDocumento" class="row" style="display: none;">
+                <div class="col-md-12">
+                    <hr style="margin: 10px 0;">
+
+                    <!-- Totales -->
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="dx-field">
+                                <label id="lblPuntoDeVenta_existencia" style="display: none;">Existencia</label>
+                            </div>
+
+                            <div class="dx-field">
+                                <div id="PuntoDeVenta_Observaciones" style="height: 55px;"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <!--<div>
+                            <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
+                            <div>
+                                <div id="txtDocumento_Totales_Manuales"></div>
+                            </div>
+                            </div>-->
+                                    <!--<div class="dx-field">
+                                <div class="dx-field-label">RETE Fuente</div>
+                                <div class="dx-field-value">
+                                    <div id="txtDocumento_RteFte"></div>
+                                </div>
+                            </div>
+
+                            <div class="dx-field">
+                                <div class="dx-field-label">RETE IVA</div>
+                                <div class="dx-field-value">
+                                    <div id="txtDocumento_RetIva"></div>
+                                </div>
+                            </div>
+
+                            <div class="dx-field">
+                                <div class="dx-field-label">Auto RETE Fuente</div>
+                                <div class="dx-field-value">
+                                    <div id="txtDocumento_AutReteF"></div>
+                                </div>
+                            </div>-->
+                                    <!--<div class="dx-field">
+                                <div class="dx-field-label">RETE ICA</div>
+                                <div class="dx-field-value">
+                                    <div id="txtDocumento_RetIca"></div>
+                                </div>
+                            </div>-->
+                                    <!--<div class="dx-field">
+                                <div class="dx-field-label">Neto</div>
+                                <div class="dx-field-value">
+                                    <div id="txtDocumento_Neto"></div>
+                                </div>
+                            </div>-->
+
+                            <div class="dx-field">
+                                <div class="dx-field-label">Valor</div>
+                                <div class="dx-field-value">
+                                    <div id="PuntoDeVenta_Valor"></div>
+                                </div>
+                            </div>
+
+                            <div class="dx-field">
+                                <div class="dx-field-label">Descuento</div>
+                                <div class="dx-field-value">
+                                    <div id="PuntoDeVenta_totales_Descuento"></div>
+                                </div>
+                            </div>
+
+                            <div class="dx-field">
+                                <div class="dx-field-label">Subtotal</div>
+                                <div class="dx-field-value">
+                                    <div id="PuntoDeVenta_SubTotal"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="dx-field">
+                                <div class="dx-field-label">IVA</div>
+                                <div class="dx-field-value">
+                                    <div id="PuntoDeVenta_Iva"></div>
+                                </div>
+                            </div>
+
+                            <div class="dx-field">
+                                <div class="dx-field-label">Impuesto al consumo</div>
+                                <div class="dx-field-value">
+                                    <div id="PuntoDeVenta_ImpCon"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--/ Totales -->
+
+                    <hr style="margin: 10px 0;">
+
+                    <!-- Botones footer -->
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <div class="dx-field">
+                                <div class="dx-field-label" style="width: 28%;"><strong>Estado DIAN:</strong></div>
+                                <div class="dx-field-value" style="width: 70%;">
+                                    <label style="margin-top: 5px;" id="lbl_documento_estado_Dian"></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3">
+                            <div class="dx-field">
+                                <div class="dx-field-label" style="width: 20%;"><strong>Caja:</strong></div>
+                                <div class="dx-field-value" style="width: 80%;">
+                                    <div style="margin-top: 6px;" id="PuntoDeVenta_CajaActual"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-5 text-right">
+                            <div id="BtnPuntoDeVenta_EstadoCaja"></div>
+                            <div id="BtnPuntoDeVenta_RetiroParcial"></div>
+                            <div id="BtnPuntoDeVenta_CerrarCaja"></div>
+                        </div>
+                    </div>
+                    <!--// Botones footer -->
+                </div>
+            </div>
+            <!--// Footer Punto de Venta -->
         </div>
     </form>
 
