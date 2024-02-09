@@ -19,7 +19,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
     var txt_hgi_Fecha_Desde_Reporte_DocumentosAdministrativo = new Date().toDateString();
     var txt_hgi_Fecha_Hasta_Reporte_DocumentosAdministrativo = new Date().toDateString();
 
-    let ADRDocumentos_CodigoPermiso = 26500210;
+    let ADRDocumentos_CodigoPermiso = 23500110;
 
     var ADRDocumentos_ResumenValidacion = "ADRDocumentos_ResumenValidacion";
     $("#ADRDocumentos_ResumenValidacion").dxValidationSummary(
@@ -265,7 +265,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
     });
 
     //Consultar lista de ADRDocumentos a los que tiene permiso	
-    SrvReportes.ObtenerReportesXSubGrupo("2650021").then(function (result) {
+    SrvReportes.ObtenerReportesXSubGrupo("2350011").then(function (result) {
         $('#ADRDocumentos_Lista_ADRDocumentos').dxSelectBox({
             placeholder: "Seleccione el reporte",
             dataSource: new DevExpress.data.ArrayStore({
