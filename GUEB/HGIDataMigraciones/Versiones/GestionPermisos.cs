@@ -1983,10 +1983,18 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(23, "2310822", "Quorum", "PHQuorum", "Ppal", 3, "Consulta de Quorom", "231082", 1, 0, "icon-collaboration", "QuorumPH");
 				script += GestionPermisoBD(23, "2310823", "Votaciones", "PHVotaciones", "Ppal", 3, "Votaciones", "231082", 1, 1, "fas fa-box", "VotacionesPH");
 
-				// DIAN
-				script += GestionPermisoBD(23, "23500", "Reportes", "Reportes", "Ppal", -1, "", "23", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(23, "235001", "Reportes", "Reportes", "Ppal", -1, "Reportes", "23500", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(23, "2350011", "Consulta Reportes", "Reportes", "Ppal", -1, "Consulta Reportes", "235001", 1, 1, "icon-file-spreadsheet", "Reportes");
+
+				//Reportes
+				script += GestionPermisoBD(23, "23500", "Reportes", "Reportes", "Ppal", 1, "", "23", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(23, "235001", "Movimientos", "Reportes", "Ppal", 1, "", "23500", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(23, "2350011", "Documentos", "Reportes", "Ppal", 1, "", "235001", 0, 0, "icon-file-presentation", "ADRDocumentos");
+				script += GestionPermisoBD(23, "2350012", "Cartera", "Reportes", "Ppal", 1, "", "235001", 0, 0, "font-size-icon fas fa-file-invoice-dollar", "ADSRCartera");
+				script += GestionPermisoBD(23, "2350013", "Inventarios", "Reportes", "Ppal", 1, "", "235001", 0, 0, "icon-clipboard5", "ADRInventarios");
+				script += GestionPermisoBD(23, "2350014", "Pedidos", "Reportes", "Ppal", 1, "", "235001", 0, 0, "fas fa-file-signature", "ADRInventarios");
+				script += GestionPermisoBD(23, "2350015", "Tesoreria", "Reportes", "Ppal", 1, "", "235001", 0, 0, "icon-coins", "ADRInventarios");
+				script += GestionPermisoBD(23, "235002", "Gestión", "Reportes", "Ppal", 1, "", "23500", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(23, "2350021", "Costos", "Reportes", "Ppal", 1, "", "235002", 0, 0, "icon-coins", "ADRCostos");
+
 
 				return script;
 			}
@@ -2184,6 +2192,12 @@ namespace HGIDataMigraciones
 				// script += ConstruirInsert(24, "242064", "Conciliación Bancaria", "UGConciliacion", "Ppal", 3, "Conciliación Bancaria", "24206", 0, 0)
 				// script += ConstruirInsert(24, "2420641", "Extractos", "UCBExtracto", "Ppal", 3, "Extractos Bancarios", "242064", 1, 0)
 				// script += ConstruirInsert(24, "2420642", "Conciliación", "UCBConciliacion", "Ppal", 3, "Conciliación Bancaria", "242064", 1, 0)
+
+				//Reportes
+				script += GestionPermisoBD(24, "24500", "Reportes", "Reportes", "Ppal", 1, "", "24", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(24, "245001", "Generales", "Reportes", "Ppal", 1, "", "24500", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(24, "2450011", "Contables", "Reportes", "Ppal", 1, "", "245001", 0, 0, "icon-file-presentation", "CONRContables");
+				script += GestionPermisoBD(24, "2450012", "Tributarios", "Reportes", "Ppal", 1, "", "245001", 0, 0, "icon-stats-growth", "CONRTributarios");
 
 				return script;
 			}
@@ -2419,6 +2433,13 @@ namespace HGIDataMigraciones
 				// script += ConstruirInsert(25, "25399", "Otras Aplicaciones", "UOtrasAP", "Ppal", 3, "", "25", 0, 1)
 				// script += ConstruirInsert(25, "253991", "Maestros", "UMOtrasAp", "Ppal", 3, "Maestros otras aplicaciones", "25399", 0, 1)
 				// script += ConstruirInsert(25, "25399101", "Plan de Cuentas", "APlanContable", "Ppal", 3, "Maestra PUC", "253991", 1, 1)
+
+
+				//Reportes
+				script += GestionPermisoBD(25, "25500", "Reportes", "Reportes", "Ppal", 1, "", "25", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(25, "255001", "Informes Nómina", "Reportes", "Ppal", 1, "", "25500", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(25, "2550011", "Liquidación", "Reportes", "Ppal", 1, "", "255001", 0, 0, "icon-file-presentation", "NOMRInformesNomina");
+				script += GestionPermisoBD(25, "2550012", "Planilla Pago", "Reportes", "Ppal", 1, "", "255001", 0, 0, "icon-coins", "NOMRPlanillaPago");
 
 
 				return script;
