@@ -280,6 +280,17 @@ namespace HGIDataMigraciones
 						ALTER TABLE TblOpciones DISABLE TRIGGER ALL"
 
 								+ Environment.NewLine
+
+
+								+ GestionPermisos.GestionPermisoBD(23, "23199", "Otras Aplicaciones", "UOtrasAP", "Ppal", 1, "", "23101", 0, 1, "icon-primitive-dot")
+								+ ProcesosGenerales.PermisosXPerfil(23, "23199") + ProcesosGenerales.PermisosXUsuario(23, "23199")
+
+								+ GestionPermisos.GestionPermisoBD(23, "231991", "Maestros", "UMOtrasAp", "Ppal", 1, "Maestros Otras Aplicaciones", "23199", 0, 1, "icon-primitive-dot")
+								+ ProcesosGenerales.PermisosXPerfil(23, "231991") + ProcesosGenerales.PermisosXUsuario(23, "231991")
+
+								+ GestionPermisos.GestionPermisoBD(23, "23199101", "Plan de Cuentas", "AplanContable", "Ppal", 1, "Maestra PUC", "23199", 1, 1, "icon-file-text3", "PlanContable")
+								+ ProcesosGenerales.PermisosXPerfil(23, "23199101") + ProcesosGenerales.PermisosXUsuario(23, "23199101")
+
 								+ GestionPermisos.GestionPermisoBD(23, "23500", "Reportes", "Reportes", "Ppal", 1, "", "23", 0, 0, "icon-primitive-dot")
 								+ ProcesosGenerales.PermisosXPerfil(23, "23500") + ProcesosGenerales.PermisosXUsuario(23, "23500")
 
@@ -301,12 +312,11 @@ namespace HGIDataMigraciones
 								+ GestionPermisos.GestionPermisoBD(23, "2350015", "Tesoreria", "Reportes", "Ppal", 1, "", "235001", 0, 0, "icon-coins", "ADRInventarios")
 								+ ProcesosGenerales.PermisosXPerfil(23, "2350015") + ProcesosGenerales.PermisosXUsuario(23, "2350015")
 
-
 								+ GestionPermisos.GestionPermisoBD(23, "235002", "Gestión", "Reportes", "Ppal", 1, "", "23500", 0, 0, "icon-primitive-dot")
 								+ ProcesosGenerales.PermisosXPerfil(23, "23500") + ProcesosGenerales.PermisosXUsuario(23, "23500")
 
 								+ GestionPermisos.GestionPermisoBD(23, "2350021", "Costos", "Reportes", "Ppal", 1, "", "235002", 0, 0, "icon-coins", "ADRCostos")
-								+ ProcesosGenerales.PermisosXPerfil(23, "23500") + ProcesosGenerales.PermisosXUsuario(23, "23500")
+								+ ProcesosGenerales.PermisosXPerfil(23, "2350021") + ProcesosGenerales.PermisosXUsuario(23, "2350021")
 
 								+ GestionPermisos.GestionPermisoBD(24, "24500", "Reportes", "Reportes", "Ppal", 1, "", "24", 0, 0, "icon-primitive-dot")
 								+ ProcesosGenerales.PermisosXPerfil(24, "24500") + ProcesosGenerales.PermisosXUsuario(24, "24500")

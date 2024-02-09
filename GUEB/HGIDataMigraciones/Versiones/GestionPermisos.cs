@@ -1665,7 +1665,7 @@ namespace HGIDataMigraciones
 
 				// Otras aplicaciones
 				script += GestionPermisoBD(23, "23199", "Otras Aplicaciones", "UOtrasAP", "Ppal", 1, "", "23101", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(23, "231991", "Maestros", "UMOtrasAp", "Ppal", 1, "Maestros Otras Aplicaciones", "23199", 0, 1, "");
+				script += GestionPermisoBD(23, "231991", "Maestros", "UMOtrasAp", "Ppal", 1, "Maestros Otras Aplicaciones", "23199", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(23, "23199101", "Plan de Cuentas", "AplanContable", "Ppal", 1, "Maestra PUC", "23199", 1, 1, "icon-file-text3", "PlanContable");
 
 				// Movimiento
