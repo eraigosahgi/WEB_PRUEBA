@@ -177,14 +177,12 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="AppScripts\Pages\Administrativo\PropiedadHorizontal\Asamblea\" />
-    <Folder Include="AppScripts\Pages\General\Reportes\Administrativo\" />
     <Folder Include="AppScripts\Pages\General\Reportes\Contable\" />
     <Folder Include="AppScripts\Pages\General\Reportes\Nomina\" />
     <Folder Include="AppScripts\Services\Administrativo\PropiedadHorizontal\Asamblea\" />
     <Folder Include="App_Data\" />
     <Folder Include="Productos\" />
     <Folder Include="Views\Pages\Administrativo\PropiedadHorizontal\Asamblea\" />
-    <Folder Include="Views\Pages\General\Reportes\Administrativo\" />
     <Folder Include="Views\Pages\General\Reportes\Contable\" />
     <Folder Include="Views\Pages\General\Reportes\Nomina\" />
   </ItemGroup>
@@ -290,6 +288,7 @@
     <Content Include="AppScripts\Pages\General\Perfiles\Perfiles.js" />
     <Content Include="AppScripts\Pages\General\Perfiles\PermisosPerfil.js" />
     <Content Include="AppScripts\Pages\General\Perfiles\UsuariosPerfil.js" />
+    <Content Include="AppScripts\Pages\General\Reportes\Administrativo\ADRDocumentos.js" />
     <Content Include="AppScripts\Pages\General\Reportes\POS\POSRCartera.js" />
     <Content Include="AppScripts\Pages\General\Reportes\POS\POSRCostos.js" />
     <Content Include="AppScripts\Pages\General\Reportes\POS\POSRDocumentos.js" />
@@ -3539,6 +3538,7 @@
     <Content Include="Views\Pages\General\ProcesosGenerales.html" />
     <Content Include="Views\Pages\General\ProcesosPedidos.html" />
     <Content Include="Views\Pages\General\PuntoDeVenta_F4Productos.html" />
+    <Content Include="Views\Pages\General\Reportes\Administrativo\ADRDocumentos.html" />
     <Content Include="Views\Pages\General\Reportes\POS\POSRCartera.html" />
     <Content Include="Views\Pages\General\Reportes\POS\POSRCostos.html" />
     <Content Include="Views\Pages\General\Reportes\POS\POSRDocumentos.html" />
@@ -3724,7 +3724,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53638/</IISUrl>
+          <IISUrl>http://localhost:53524/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

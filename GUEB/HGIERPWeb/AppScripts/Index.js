@@ -783,6 +783,16 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			case "Reportes":
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				break;
+
+			    //REPORTES Administrtivo
+		    case "ADRDocumentos":
+		        PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRDocumentos.html", tituloPagina: "Reportes Documentos Administrativo", rutaPagina: "Reportes Documentos Administrativo" };
+		        break;
+			    //REPORTES Contable
+
+			    //REPORTES Nomina
+
+                //REPORTES POS
 			case "POSRCartera":
 				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRCartera.html", tituloPagina: "Reportes Cartera", rutaPagina: "Reportes Cartera" };
 				break;
