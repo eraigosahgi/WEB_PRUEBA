@@ -5,31 +5,25 @@
         font-size: 14px;
         border: 0 !important;
     }
-
     .detalle_caja_puntoVenta {
         line-height: 26px;
         border-bottom: 1px #ddd solid;
         margin: .4rem 0;
     }
-
     .text-danger {
         color: #d95439 !important;
     }
-
     .text-green {
         color: #14d043 !important;
     }
-
     .detalle_caja_puntoVenta.saldo_total {
         border: 0;
         font-size: 1.15rem;
         font-weight: 500;
     }
-
     .dx-overlay-wrapper {
         z-index: 20 !important;
     }
-
     .dx-state-disabled.dx-widget, .dx-state-disabled .dx-widget {
         opacity: 0.8;
         -webkit-user-select: none;
@@ -85,13 +79,19 @@
         margin-top: 9px;
     }
 
+    /**
+     * Botones
+    */
+    #PuntoDeVenta_BtnDian {
+      border: 0;
+    }
+
     /* Encabezado documento */
     form#frmPuntoDeVenta .encabezado .menu .tab-pane .col-md-12 {
         display: flex;
         flex-wrap: wrap;
         align-content: space-between;
     }
-
     #PuntoDeVenta_Tercero, #PuntoDeVenta_Bodega, #PuntoDeVenta_Parametro1, #Documento_Pedido, #PuntoDeVenta_txtDocumento_Fecha, #PuntoDeVenta_Vendedor,
     #PuntoDeVenta_Bodega_D, #txtDocumento_Referencia, #PuntoDeVenta_Fecha_Vence, #Documento_CboDocumentoClase,
     #PuntoDeVenta_FormasPagoDIAN, #txtDocumento_Plazo, #PuntoDeVenta_Cartera, #Documento_transaccion_ref, #PuntoDeVenta_Descuento,
@@ -111,24 +111,28 @@
         top: -2px;
     }
 
-    /* Grid documentos */
+    /* Grid productos */
+    /*#gridProductosContainer {
+        min-height: 130px;
+        max-height: 300px;
+    }*/
+    #PuntoDeVenta_GridProductos .dx-scrollable-container {
+        max-height: 170px;
+    }
     td.centrarTextoVerticalmente {
         vertical-align: middle !important;
     }
-
     #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding {
         padding: 0;
     }
-
-        #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
-        #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
-            border: none;
-            border-radius: 0;
-            background-color: transparent;
-            border-style: none !important;
-            text-align: right !important;
-        }
-
+    #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor,
+    #PuntoDeVenta_GridProductos .dx-datagrid-rowsview table tr td.remover_padding div.dx-texteditor-container input {
+        border: none;
+        border-radius: 0;
+        background-color: transparent;
+        border-style: none !important;
+        text-align: right !important;
+    }
     #PuntoDeVenta_GridProductos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
     #PuntoDeVenta_GridProductos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input {
         color: #fff;
@@ -171,9 +175,25 @@
     .dx-datagrid-rowsview .dx-data-row .dx-cell-modified.dx-cell-modified::after, .dx-datagrid-rowsview .dx-data-row .dx-cell-modified.dx-datagrid-invalid::after {
         border-color: white !important;
     }
+
+    /*
+     * Footer documento
+     */
+    #PuntoDeVenta_FooterDocumento {
+      position: fixed;
+      left: 12px;
+      bottom: 0;
+      width: 98%;
+      right: 12px;
+      margin: 0 auto;
+      background-color: #fff;
+      z-index: 9;
+      padding: 10px;
+    }
 </style>
 
-<div class="card" ng-app="app" ng-controller="PuntoDeVentaController" id="PuntoDeVentaController">
+<!--<div class="card" ng-app="app" ng-controller="PuntoDeVentaController" id="PuntoDeVentaController">-->
+<div ng-app="app" ng-controller="PuntoDeVentaController" id="PuntoDeVentaController">
 
     <!-- Ventana modal Seleccionar caja -->
     <div id="modal_SeleccionarCaja">
@@ -269,28 +289,24 @@
             <!-- Botones superior de gestión -->
             <div class="row">
                 <!--id="BtnPDF" class='icon-file-pdf' title="ver PDF"-->
-                <!--Panel de botones-->
-                <div class="col-md-12">
-                    <div class="row">
-                        <div class="col-md-3">
-                            
-                        </div>
+                <div class="col-md-2">
+                    <div id="PuntoDeVenta_txtDocumento_Fecha" style="margin-left: 0;width: 100%;min-width: 144px;"></div>
+                </div>
 
-                        <div class="col-md-9 text-right">
-                            <!--<div id="PuntoDeVenta_BtnXML"></div>
-                            <div id="PuntoDeVenta_BtnPDF"></div>-->
-                            <div id="PuntoDeVenta_BtnNuevoDocumento"></div>
-                            <div id="PuntoDeVenta_BtnEliminarDocumento"></div>
-                            <div id="PuntoDeVenta_BtnImprimirDocumento"></div>
-                            <!--<div id="PuntoDeVenta_BtnAbrirCajon"></div>-->
-                            <!--<div id="BtnImprimirDocumentoLote"></div> Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad -->
-                            <div id="PuntoDeVenta_BtnGuardarDocumento"></div>
-                            <div id="PuntoDeVenta_BtnDian"></div>
-                            <div id="PuntoDeVenta_BtnPago"></div>
-                            <div id="PuntoDeVenta_BtnAjuste"></div>
-                            <div id="PuntoDeVenta_BtnSalir"></div>
-                        </div>
-                    </div>
+                <div class="col-md-10 text-right">
+                    <!--<div id="PuntoDeVenta_BtnXML"></div>
+                    <div id="PuntoDeVenta_BtnPDF"></div>-->
+                    <div id="PuntoDeVenta_BtnAbrirFullPantalla"></div>
+                    <div id="PuntoDeVenta_BtnNuevoDocumento"></div>
+                    <div id="PuntoDeVenta_BtnEliminarDocumento"></div>
+                    <div id="PuntoDeVenta_BtnImprimirDocumento"></div>
+                    <!--<div id="PuntoDeVenta_BtnAbrirCajon"></div>-->
+                    <!--<div id="BtnImprimirDocumentoLote"></div> Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad -->
+                    <div id="PuntoDeVenta_BtnGuardarDocumento"></div>
+                    <div id="PuntoDeVenta_BtnDian"></div>
+                    <div id="PuntoDeVenta_BtnPago"></div>
+                    <div id="PuntoDeVenta_BtnAjuste"></div>
+                    <div id="PuntoDeVenta_BtnSalir"></div>
                 </div>
             </div>
             <!--/ Botones superior de gestión -->
@@ -334,8 +350,6 @@
                                         <div id="Documento_CboDocumentoClase"></div>-->
 
                                         <div id="PuntoDeVenta_Fecha_Vence"></div>
-
-                                        <div id="PuntoDeVenta_txtDocumento_Fecha"></div>                                        
 
                                         <!--<div id="txtDocumento_Plazo"></div>-->
 
@@ -397,14 +411,14 @@
 
             <hr />
 
-            <!-- Grid documentos -->
-            <div class="row">
+            <!-- Grid productos -->
+            <div id="gridProductosContainer" class="row">
                 <div class="col-md-12">
                     <div id="panel_Documento_Detalle"></div>
                     <div id="PuntoDeVenta_GridProductos"></div>
                 </div>
             </div>
-            <!--/ Grid documentos -->
+            <!--/ Grid productos -->
 
             <hr />
 
@@ -415,136 +429,6 @@
                 </div>
             </div>
             <!--/ Lista de precio -->
-
-            <!-- Panel de Totales -->
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="row">
-                        <div class="col-lg-4">
-                            <div class="dx-field">
-                                <label id="lblPuntoDeVenta_existencia" style="display: none;">Existencia</label>
-                            </div>
-
-                            <div class="dx-field">
-                                <div id="PuntoDeVenta_Observaciones" style="height: 55px;"></div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-4">
-                            <!--<div>
-                                <div class="dropdown-divider mb-2" style="margin-top:-1%"></div>
-                                <div>
-                                    <div id="txtDocumento_Totales_Manuales"></div>
-                                </div>
-                            </div>-->
-                            <!--<div class="dx-field">
-                                <div class="dx-field-label">RETE Fuente</div>
-                                <div class="dx-field-value">
-                                    <div id="txtDocumento_RteFte"></div>
-                                </div>
-                            </div>
-
-                            <div class="dx-field">
-                                <div class="dx-field-label">RETE IVA</div>
-                                <div class="dx-field-value">
-                                    <div id="txtDocumento_RetIva"></div>
-                                </div>
-                            </div>
-
-                            <div class="dx-field">
-                                <div class="dx-field-label">Auto RETE Fuente</div>
-                                <div class="dx-field-value">
-                                    <div id="txtDocumento_AutReteF"></div>
-                                </div>
-                            </div>-->
-                            <!--<div class="dx-field">
-                                <div class="dx-field-label">RETE ICA</div>
-                                <div class="dx-field-value">
-                                    <div id="txtDocumento_RetIca"></div>
-                                </div>
-                            </div>-->
-                            <!--<div class="dx-field">
-                                <div class="dx-field-label">Neto</div>
-                                <div class="dx-field-value">
-                                    <div id="txtDocumento_Neto"></div>
-                                </div>
-                            </div>-->
-
-                            <div class="dx-field">
-                                <div class="dx-field-label">Valor</div>
-                                <div class="dx-field-value">
-                                    <div id="PuntoDeVenta_Valor"></div>
-                                </div>
-                            </div>
-
-                            <div class="dx-field">
-                                <div class="dx-field-label">Descuento</div>
-                                <div class="dx-field-value">
-                                    <div id="PuntoDeVenta_totales_Descuento"></div>
-                                </div>
-                            </div>
-
-                            <div class="dx-field">
-                                <div class="dx-field-label">Subtotal</div>
-                                <div class="dx-field-value">
-                                    <div id="PuntoDeVenta_SubTotal"></div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="col-lg-4">
-                            <div class="dx-field">
-                                <div class="dx-field-label">IVA</div>
-                                <div class="dx-field-value">
-                                    <div id="PuntoDeVenta_Iva"></div>
-                                </div>
-                            </div>
-
-                            <div class="dx-field">
-                                <div class="dx-field-label">Impuesto al consumo</div>
-                                <div class="dx-field-value">
-                                    <div id="PuntoDeVenta_ImpCon"></div>
-                                </div>
-                            </div>                            
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!--/ Panel de Totales -->
-
-            <hr />
-
-            <!-- Footer Documento -->
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="row">
-                        <div class="col-lg-4">
-                            <div class="dx-field">
-                                <div class="dx-field-label" style="width: 28%;"><strong>Estado DIAN:</strong></div>
-                                <div class="dx-field-value" style="width: 70%;">
-                                    <label style="margin-top: 5px;" id="lbl_documento_estado_Dian"></label>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-3">
-                            <div class="dx-field">
-                                <div class="dx-field-label" style="width: 20%;"><strong>Caja:</strong></div>
-                                <div class="dx-field-value" style="width: 80%;">
-                                    <div style="margin-top: 6px;" id="PuntoDeVenta_CajaActual"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-5 text-right">
-                            <div id="BtnPuntoDeVenta_EstadoCaja"></div>
-                            <div id="BtnPuntoDeVenta_RetiroParcial"></div>
-                            <div id="BtnPuntoDeVenta_CerrarCaja"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!--// Footer Documento -->
         </div>
     </form>
 

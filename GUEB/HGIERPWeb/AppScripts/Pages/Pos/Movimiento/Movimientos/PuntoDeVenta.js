@@ -700,7 +700,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                
                 // Ingresar a pantalla completa
                 var elementoHtml = document.documentElement;
+                //var elementoHtml = document.getElementById("PuntoDeVenta_FooterDocumento");
+                //var elementoHtml = document.getElementById("fullScreen");
                 abrirPantallaCompleta(elementoHtml);
+
+                // Mostrar footer documento
+                $("#PuntoDeVenta_FooterDocumento").show();
+
+                // Cargar grid
+                ConsultarDetalleProductos_PuntoVenta("");
 
                 // Enfocar campo Transacciones
                 PuntoDeVenta_Transaccion.focus();
@@ -3779,6 +3787,24 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     $('#TabsMenu .dx-item.dx-tab.dx-tab-selected .dx-icon-close').click();
                 });
             }
+        }
+    });
+
+    // Botón Abrir pantalla completa
+    $("#PuntoDeVenta_BtnAbrirFullPantalla").dxButton({
+        icon: "fullscreen",
+        text: "Abrir pantalla completa",
+        visible: false,
+        //type: "default",
+        onClick: function (e) {
+            // Ocultar botón Abrir pantalla completa
+            $("#PuntoDeVenta_BtnAbrirFullPantalla").dxButton({ visible: false });
+
+            // Ingresar a pantalla completa
+            var elementoHtml = document.documentElement;
+            //var elementoHtml = document.getElementById("PuntoDeVenta_FooterDocumento");
+            //var elementoHtml = document.getElementById("fullScreen");
+            abrirPantallaCompleta(elementoHtml);
         }
     });
 
@@ -12027,6 +12053,9 @@ function abrirPantallaCompleta(elementoHtml) {
     // Ocultar menú de navegación
     $(".navbar.navbar-expand-md.navbar-light").hide();
 
+    //// Remover margin
+    //$("#PuntoDeVentaController").css("margin", "0");
+
     // Abrir pantalla completa
     if (elementoHtml.requestFullscreen) {
         elementoHtml.requestFullscreen();
@@ -12044,6 +12073,12 @@ function cerrarPantallaCompleta() {
     // Mostrar menú de navegación
     $(".navbar.navbar-expand-md.navbar-light").show();
 
+    //// Agregar margin
+    //$("#PuntoDeVentaController").css("margin", "1.25rem");
+
+    // Ocultar footer documento
+    $("#PuntoDeVenta_FooterDocumento").hide();
+
     // Cerrar pantalla completa
     if (document.exitFullscreen) {
         document.exitFullscreen();
@@ -12053,3 +12088,53 @@ function cerrarPantallaCompleta() {
         document.msExitFullscreen();
     }
 }
+
+document.addEventListener('keyup', e => {
+    // Obtener tecla presionada
+    const teclaPresionada = e.key;
+
+    //if (teclaPresionada === 'Enter') {
+    //    toggleFullScreenMode();
+    //}
+
+    // Si presionaron la tecla Escape, salir del modo Pantalla completa en el POS
+    if (teclaPresionada == 'Escape') {
+        //cerrarPantallaCompleta();
+        toggleFullScreenMode();
+    }
+
+    // Si presionaron la tecla Escape, salir del modo Pantalla completa en el POS
+    if (teclaPresionada == 'F11') {
+        toggleFullScreenMode();
+    }
+},
+false );
+
+function toggleFullScreenMode() {
+    if (document.fullscreenElement == null) {
+        console.log('Switching to fullscreen mode');
+        //document.documentElement.requestFullscreen();
+
+        // Mostrar topbar
+        $("#divpanelmaster").show();
+
+        // Mostrar menú de navegación
+        $(".navbar.navbar-expand-md.navbar-light").show();
+
+        //// Ocultar footer documento
+        //$("#PuntoDeVenta_FooterDocumento").hide();
+
+        // Mostrar botón Abrir pantalla completa
+        $("#PuntoDeVenta_BtnAbrirFullPantalla").dxButton({ visible: true });
+    } else if (document.exitFullscreen) {
+        console.log('Exiting fullscreen mode');
+        //document.exitFullscreen();
+
+        return;
+    }
+}
+
+document.addEventListener("fullscreenchange", toggleFullScreenMode, false);      
+document.addEventListener("webkitfullscreenchange", toggleFullScreenMode, false);
+document.addEventListener("mozfullscreenchange", toggleFullScreenMode, false);
+
