@@ -211,7 +211,7 @@ namespace HGICtrlAdministrativo.Productos
 							 Codigo = item.StrIdProducto,
 							 Descripcion = item.StrDescripcion,
 							 IdSeguridad = item.IdSeguridad,
-                             EAN=item.StrCodAlterno,
+                             EAN=item.Strauxiliar,
 							 Precio = item.IntPrecio1
 						 });
 			}
@@ -242,7 +242,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-                                     EAN = item.StrCodAlterno,
+                                     EAN=item.Strauxiliar,
                                      Precio = 0
 								 });
 
@@ -256,7 +256,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-                                     EAN = item.StrCodAlterno,
+                                     EAN=item.Strauxiliar,
                                      Precio = item.IntPrecio1
 								 });
 
@@ -270,7 +270,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-                                     EAN = item.StrCodAlterno,
+                                     EAN=item.Strauxiliar,
                                      Precio = item.IntPrecio2
 								 });
 
@@ -284,7 +284,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-                                     EAN = item.StrCodAlterno,
+                                     EAN=item.Strauxiliar,
                                      Precio = item.IntPrecio3
 								 });
 
@@ -298,7 +298,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-                                     EAN = item.StrCodAlterno,
+                                     EAN=item.Strauxiliar,
                                      Precio = item.IntPrecio4
 								 });
 
@@ -312,7 +312,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-                                     EAN = item.StrCodAlterno,
+                                     EAN=item.Strauxiliar,
                                      Precio = item.IntPrecio5
 								 });
 
@@ -326,7 +326,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-                                     EAN = item.StrCodAlterno,
+                                     EAN=item.Strauxiliar,
                                      Precio = item.IntPrecio6
 								 });
 
@@ -340,7 +340,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-                                     EAN = item.StrCodAlterno,
+                                     EAN=item.Strauxiliar,
                                      Precio = item.IntPrecio7
 								 });
 
@@ -354,7 +354,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-                                     EAN = item.StrCodAlterno,
+                                     EAN=item.Strauxiliar,
                                      Precio = item.IntPrecio8
 								 });
 
@@ -368,7 +368,7 @@ namespace HGICtrlAdministrativo.Productos
 									 Codigo = item.StrIdProducto,
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
-                                     EAN = item.StrCodAlterno,
+                                     EAN=item.Strauxiliar,
                                      Precio = item.IntPrecio1
 								 });
 						break;
