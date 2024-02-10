@@ -10088,7 +10088,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             valor_cambio = $("#PuntoDeVenta_ModalPagoDocumento_CambioPos").dxNumberBox("instance").option().value;
             // Validar si la factura fue pagada totalmente
             if (valor_cambio < 0) {
-                ErrorGeneral('El documento no ha sido cancelado en su totalidad');
+                ErrorGeneral('El documento no ha sido cancelado en su totalidad');               
             } else {
                 var ObjActualizarCaja = ({
                     StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
@@ -10128,14 +10128,29 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
 
                         if (data.documento.Enviado == true) {
+                            // Obtener ruta archivo PDF
+                            let rutaArchivoPDF = data.documento.StrRutaPDF;
+
                             DevExpress.ui.notify("El documento se sincronizó correctamente a la DIAN", 'success', 3000);
                             sessionStorage.setItem("DocEdit", txt_hgi_Documento_idSeguridad);
                             $rootScope.EditarDocumento_PuntoVenta();
                             //PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
                             $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion)
-                            if (data.documento.StrRutaPDF != "") {
-                                // Abrir una nueva ventana o pestaña con el PDF
-                                var ventanaPDF = window.open(data.documento.StrRutaPDF, '_blank');
+                            if (rutaArchivoPDF != "") {
+                                //// Abrir una nueva ventana o pestaña con el PDF
+                                //var ventanaPDF = window.open(data.documento.StrRutaPDF, '_blank');
+
+                                // Agregar enlace archivo pdf
+                                $("body").append("<a href='" + rutaArchivoPDF + "' class='pdfFactura'></a>");
+
+                                // Abrir PDF en la misma pestaña
+                                $('.pdfFactura').modaal({
+                                    type: 'iframe',
+                                });
+                                $('.pdfFactura').click();
+                
+                                // Eliminar enlace vista PDF
+                                $("a.pdfFactura").remove();
                             }
                         } else {
                             DevExpress.ui.notify(data.documento.Strmensaje, 'error', 6000);
@@ -12160,3 +12175,13 @@ document.addEventListener("fullscreenchange", toggleFullScreenMode, false);
 document.addEventListener("webkitfullscreenchange", toggleFullScreenMode, false);
 document.addEventListener("mozfullscreenchange", toggleFullScreenMode, false);
 
+//// Borrar enlace modal vista PDF al cerrar el modal
+//$("button#modaal-close").click(function (e) {
+//    console.log("a borrado");
+
+//    // Borrar enlace PDF
+//    $("a.pdfFactura").remove();
+
+
+//    // Enfocar...
+//});
