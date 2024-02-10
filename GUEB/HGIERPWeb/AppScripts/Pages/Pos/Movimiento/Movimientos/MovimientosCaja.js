@@ -2348,7 +2348,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
                 console.log(valor_retiro)
                 if (valor_retiro == 0 || isNaN(valor_retiro)) {
-                    LoadSwalBasic('warning', 'Notificación', 'No hay detale del retiro', 'btn btn-warning', 'Aceptar');
+                    LoadSwalBasic('warning', 'Notificación', 'No hay detalle del retiro', 'btn btn-warning', 'Aceptar');
                 } else {
 
                     var ObjMovimientoCaja = ({
