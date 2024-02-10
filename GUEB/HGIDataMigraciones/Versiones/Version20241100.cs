@@ -306,10 +306,10 @@ namespace HGIDataMigraciones
 								+ GestionPermisos.GestionPermisoBD(23, "2350013", "Inventarios", "Reportes", "Ppal", 1, "", "235001", 0, 0, "icon-clipboard5", "ADRInventarios")
 								+ ProcesosGenerales.PermisosXPerfil(23, "2350013") + ProcesosGenerales.PermisosXUsuario(23, "2350013")
 
-								+ GestionPermisos.GestionPermisoBD(23, "2350014", "Pedidos", "Reportes", "Ppal", 1, "", "235001", 0, 0, "fas fa-file-signature", "ADRInventarios")
+								+ GestionPermisos.GestionPermisoBD(23, "2350014", "Pedidos", "Reportes", "Ppal", 1, "", "235001", 0, 0, "fas fa-file-signature", "ADRPedidos")
 								+ ProcesosGenerales.PermisosXPerfil(23, "2350014") + ProcesosGenerales.PermisosXUsuario(23, "2350014")
 
-								+ GestionPermisos.GestionPermisoBD(23, "2350015", "Tesoreria", "Reportes", "Ppal", 1, "", "235001", 0, 0, "icon-coins", "ADRInventarios")
+								+ GestionPermisos.GestionPermisoBD(23, "2350015", "Tesoreria", "Reportes", "Ppal", 1, "", "235001", 0, 0, "icon-coins", "ADRTesoreria")
 								+ ProcesosGenerales.PermisosXPerfil(23, "2350015") + ProcesosGenerales.PermisosXUsuario(23, "2350015")
 
 								+ GestionPermisos.GestionPermisoBD(23, "235002", "Gestión", "Reportes", "Ppal", 1, "", "23500", 0, 0, "icon-primitive-dot")

@@ -1990,8 +1990,8 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(23, "2350011", "Documentos", "Reportes", "Ppal", 1, "", "235001", 0, 0, "icon-file-presentation", "ADRDocumentos");
 				script += GestionPermisoBD(23, "2350012", "Cartera", "Reportes", "Ppal", 1, "", "235001", 0, 0, "font-size-icon fas fa-file-invoice-dollar", "ADSRCartera");
 				script += GestionPermisoBD(23, "2350013", "Inventarios", "Reportes", "Ppal", 1, "", "235001", 0, 0, "icon-clipboard5", "ADRInventarios");
-				script += GestionPermisoBD(23, "2350014", "Pedidos", "Reportes", "Ppal", 1, "", "235001", 0, 0, "fas fa-file-signature", "ADRInventarios");
-				script += GestionPermisoBD(23, "2350015", "Tesoreria", "Reportes", "Ppal", 1, "", "235001", 0, 0, "icon-coins", "ADRInventarios");
+				script += GestionPermisoBD(23, "2350014", "Pedidos", "Reportes", "Ppal", 1, "", "235001", 0, 0, "fas fa-file-signature", "ADRPedidos");
+				script += GestionPermisoBD(23, "2350015", "Tesoreria", "Reportes", "Ppal", 1, "", "235001", 0, 0, "icon-coins", "ADRTesoreria");
 				script += GestionPermisoBD(23, "235002", "Gestión", "Reportes", "Ppal", 1, "", "23500", 0, 0, "icon-primitive-dot");
 				script += GestionPermisoBD(23, "2350021", "Costos", "Reportes", "Ppal", 1, "", "235002", 0, 0, "icon-coins", "ADRCostos");
 
