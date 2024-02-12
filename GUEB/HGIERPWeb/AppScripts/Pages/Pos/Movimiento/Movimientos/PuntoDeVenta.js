@@ -10138,7 +10138,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         //txt_hgi_PuntoDeVenta_Documento = data.documento.IntDocumento;
                         //PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento, true);
 
-
                         if (data.documento.Enviado == true) {
                             // Obtener ruta archivo PDF
                             let rutaArchivoPDF = data.documento.StrRutaPDF;
@@ -10154,15 +10153,37 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                                 // Agregar enlace archivo pdf
                                 $("body").append("<a href='" + rutaArchivoPDF + "' class='pdfFactura'></a>");
-
-                                // Abrir PDF en la misma pestaña
+                                
+                                // Preparar modal
                                 $('.pdfFactura').modaal({
                                     type: 'iframe',
                                 });
+                               
+                                // Abrir modal con PDF en la misma pestaña
                                 $('.pdfFactura').click();
 
-                                // Eliminar enlace vista PDF
+                                // Eliminar enlace vista PDF factura
                                 $("a.pdfFactura").remove();
+
+                                // Al cerrar modal, borrar enlace PDF y enfocar campo según configuración
+                                $("button#modaal-close").click(function (e) {
+                                    // Borrar enlace PDF factura
+                                    $("a.pdfFactura").remove();
+
+                                    // Enfocar campo según configuraciones
+                                    if (configuracion_transaccion_puntoventa.temporal_usuario != "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
+                                        if (configuracion_transaccion_puntoventa.crea_encabezado_doc == 1) {
+                                            // Enfocar fila vacía de la grid de productos
+                                            focusProducto();
+                                        } else {
+                                            // Enfocar documento
+                                            PuntoDeVenta_Documento.focus();
+                                        }
+                                    } else {
+                                        // Enfocar documento
+                                        PuntoDeVenta_Documento.focus();                                        
+                                    }
+                                });
                             }
                         } else {
                             DevExpress.ui.notify(data.documento.Strmensaje, 'error', 6000);
@@ -12186,14 +12207,3 @@ function toggleFullScreenMode() {
 document.addEventListener("fullscreenchange", toggleFullScreenMode, false);
 document.addEventListener("webkitfullscreenchange", toggleFullScreenMode, false);
 document.addEventListener("mozfullscreenchange", toggleFullScreenMode, false);
-
-//// Borrar enlace modal vista PDF al cerrar el modal
-//$("button#modaal-close").click(function (e) {
-//    console.log("a borrado");
-
-//    // Borrar enlace PDF
-//    $("a.pdfFactura").remove();
-
-
-//    // Enfocar...
-//});
