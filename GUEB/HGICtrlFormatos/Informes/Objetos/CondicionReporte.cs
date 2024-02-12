@@ -54,6 +54,10 @@ namespace HGICtrlFormatos.Informes
 		public DateTime Fecha_Hasta { get; set; }
 		public GruposReporte GruposReporte { get; set; }
 		public List<GrupoRep> AGrupoRep { get; set; }
-	}
+
+        //*************** Propiedadades POS ***************
+         public decimal Subtotal { get; set; }
+
+    }
 
 }

@@ -176,6 +176,7 @@
     <Compile Include="Informes\Objetos\NivelReporte.cs" />
     <Compile Include="Informes\Objetos\ObjListaCampos.cs" />
     <Compile Include="Informes\Objetos\Relaciones.cs" />
+    <Compile Include="Informes\Pos\Ctrl_IMovimientoCaja.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Serialize\SerzConDocumentos.cs" />
     <Compile Include="Serialize\SerzDocumentos.cs" />
