@@ -6495,7 +6495,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         });
 
         if (txt_hgi_Documento_idSeguridad == "" || txt_hgi_Documento_idSeguridad == undefined) {
-            SrvDocumentos.Guardar(ObjDocumento).then(function (data) {
+            SrvDocumentos.Guardar(ObjDocumento, true).then(function (data) {
                 DevExpress.ui.notify("Documento guardado con exito", 'success', 3000);
                 $("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
                 $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.IntDocumento });

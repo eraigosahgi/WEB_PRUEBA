@@ -77,8 +77,8 @@
     }
 
     //Guardar Documento
-    this.Guardar = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+    this.Guardar = function (datos, valida_pv) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Documentos/Insertar?valida_pv=' + valida_pv, data: datos, method: 'Post' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

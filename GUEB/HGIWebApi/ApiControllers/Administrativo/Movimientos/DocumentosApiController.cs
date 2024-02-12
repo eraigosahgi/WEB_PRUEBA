@@ -356,7 +356,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         [JwtAuthentication]
         [HttpPost]
         [Route("api/Documentos/Insertar")]
-        public HttpResponseMessage Insertar(TblDocumentos TblDocumentos)
+        public HttpResponseMessage Insertar(TblDocumentos TblDocumentos, bool valida_pv = false)
         {
 
             try
@@ -368,7 +368,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 
                 //Guardamos registro
-                TblDocumentos documento = _documento.Insertar(TblDocumentos);
+                TblDocumentos documento = _documento.Insertar(TblDocumentos, valida_pv);
 
 
 

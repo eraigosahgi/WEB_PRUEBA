@@ -263,7 +263,7 @@ namespace HGICtrlAdministrativo.Movimientos
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto</returns>
-        public TblDocumentos Insertar(TblDocumentos objeto)
+        public TblDocumentos Insertar(TblDocumentos objeto, bool valida_pv = false)
         {
             TblDocumentos objeto_retorno = null;
 
@@ -284,7 +284,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     }
                 }
 
-                objeto = Convertir(objeto);
+                objeto = Convertir(objeto, valida_pv);
 
                 if (Validaciones_documento(objeto, objeto.IntTransaccion, 0, 1) == true)
                 {
@@ -321,7 +321,7 @@ namespace HGICtrlAdministrativo.Movimientos
         }
 
 
-        public TblDocumentos Convertir(TblDocumentos objeto)
+        public TblDocumentos Convertir(TblDocumentos objeto, bool valida_pv = false)
         {
 
             try
@@ -402,7 +402,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 TblTransacciones transaacion = ctrl_T.Consultar(objeto.IntTransaccion);
 
-                if (transaacion.IntPuntoVenta != 1 || !empresa.IntTempxUsuario)
+                if (transaacion.IntPuntoVenta != 1 || !empresa.IntTempxUsuario || valida_pv == false)
                 {
                     int maneja_consecutivo = transaacion.IntManConsecutivo;
 
@@ -414,7 +414,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 else
                 {
                     // agregar validacion de documento por documento del token
-                    if (transaacion.IntPuntoVenta == 1)
+                    if (transaacion.IntPuntoVenta == 1 && valida_pv == true)
                     {
                         Ctrl_UsuariosTemporales _temp = new Ctrl_UsuariosTemporales(autenticacion);
                         TblUsuariosTemporales temp = _temp.ConsultarXTemporal(objeto.IntDocumento.ToString());
@@ -972,6 +972,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     // Verificar si el documento tiene detalles en TblDetalleDocumentos
                     var documentoSinDetalles = !context.TblDetalleDocumentos
                         .Any(detalle => detalle.IntDocumento == codigo_documento
+                                        && detalle.IntTransaccion == codigo_transaccion
                                         && detalle.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
                     if (documentoSinDetalles)
