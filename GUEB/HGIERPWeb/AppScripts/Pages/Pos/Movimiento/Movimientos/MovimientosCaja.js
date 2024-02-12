@@ -588,7 +588,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
     // Botón Abrir Caja
     $("#BtnAbrirCajaMov").dxButton({
         disabled: true,
-        icon: "check",
+        icon: "fas fa-lock-open",
         text: "Abrir Caja",
         type: "success",
         visible: true,
@@ -859,7 +859,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
     //Botón Cerrar Caja
     $("#BtnCerrarCajaMov").dxButton({
         disabled: true,
-        icon: "close",
+        icon: "fas fa-lock",
         text: "Cerrar caja",
         type: "danger",
         onClick: function (e) {
