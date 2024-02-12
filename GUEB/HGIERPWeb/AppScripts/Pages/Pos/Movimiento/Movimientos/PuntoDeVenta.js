@@ -3778,7 +3778,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     // Botón Cerrar
     $("#PuntoDeVenta_BtnSalir").dxButton({
-        icon: "close",
+        icon: "fas fa-sign-out-alt",
         text: "Salir",
         type: "default",
         onClick: function (e) {
@@ -4093,7 +4093,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     // Botón Estado caja
     $("#BtnPuntoDeVenta_EstadoCaja").dxButton({
-        icon: "print",
+        icon: "fas fa-file-invoice-dollar",
         text: "Estado caja",
         type: "default",
         visible: false,
@@ -4250,7 +4250,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     //Botón Cerrar caja
     $("#BtnPuntoDeVenta_CerrarCaja").dxButton({
-        icon: "save",
+        icon: "fas fa-lock",
         text: "Cerrar caja",
         type: "danger",
         //validationGroup: ValidarPuntoDeVenta,
