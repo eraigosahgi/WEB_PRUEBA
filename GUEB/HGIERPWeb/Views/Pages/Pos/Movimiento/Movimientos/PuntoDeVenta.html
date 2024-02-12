@@ -1,9 +1,8 @@
 ﻿<!--//Se deben mover estas clases al dx global una vez se terminen de validar las clases que se necesitan-->
 <style>
     #PuntoDeVentaController {
-        height: 100vh;
+        height: 87vh;
         /*min-height: 620px;*/
-        min-height: 100%;
     }
     .detalle_caja_puntoVenta span {
         float: right;
@@ -121,10 +120,12 @@
         min-height: 130px;
         max-height: 300px;
     }*/
-    #PuntoDeVenta_GridProductos .dx-scrollable-container {
-        max-height: 250px;
+    #PuntoDeVenta_GridProductos {
+        max-height: calc(42vh - 50px);
     }
-
+    /*#PuntoDeVenta_GridProductos .dx-scrollable-container {
+        max-height: 250px;
+    }*/
     td.centrarTextoVerticalmente {
         vertical-align: middle !important;
     }
