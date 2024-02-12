@@ -2224,8 +2224,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			                    ValidarCodigo_PuntoVenta(indice);
 			                    if ($('#txtPuntoDeVenta_Detalle_Descripcion_' + indice).text() != "") {
 			                        //ActualizarDocumentoDetalle_PuntoVenta(detalle);
-			                        Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
-			                        IrAlSiguienteRegistro(options.row.rowIndex + 1);
+			                        if (!guardando_detalle_en_proceso_PuntoVenta) {
+			                            Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
+			                            IrAlSiguienteRegistro(options.row.rowIndex + 1);
+			                        }
 			                    }
 			                },
 			                onFocusIn: function (data) {
@@ -2238,6 +2240,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			                        ValidarCodigo_PuntoVenta(options.row.rowIndex + 1);
 			                    }
 			                },
+			                //valueChangeEvent: 'keydown',
 			                onKeyDown: function (data) {
 			                    //**********************************************************************************************************************
 			                    if (data.event.key == "Enter") {
@@ -3318,7 +3321,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 document.getElementById("txtPuntoDeVenta_Detalle_Boton_" + index).click();
             }
         } else {
-            if ( configuracion_transaccion_puntoventa.det_asume_cantidad != 1) {
+            if (configuracion_transaccion_puntoventa.det_asume_cantidad != 1) {
                 $('#txtPuntoDeVenta_Detalle_Cantidad_cursor_' + index).focus();
             } if (configuracion_transaccion_puntoventa.det_capturar_valor_unitario) {
                 $('#txtPuntoDeVenta_Detalle_ValorUnitario_cursor_' + index).focus();
@@ -6556,7 +6559,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (detalle.IdSeguridad == undefined || detalle.IdSeguridad == "") {
             //validación para que no guarde dos veces el mismo detalle
             if (guardando_detalle_en_proceso_PuntoVenta) {
-                DevExpress.ui.notify("El proceso anterior, aun no ha ternimado", 'error', 3000);
+                //DevExpress.ui.notify("El proceso anterior, aun no ha ternimado", 'error', 3000);
                 return false;
             } else {
                 guardando_detalle_en_proceso_PuntoVenta = true;
