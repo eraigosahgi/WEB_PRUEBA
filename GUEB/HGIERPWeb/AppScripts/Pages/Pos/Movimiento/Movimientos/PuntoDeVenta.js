@@ -767,7 +767,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         $("#lblPuntoDeVenta_UltimoDocumento").text('');
                         Set_PuntoDeVenta_Transaccion('');
                         txt_hgi_PuntoDeVenta_Documento = "";
-                        $("#txtPuntoDeVenta_Documento").val('');
+                        //$("#txtPuntoDeVenta_Documento").val('');
                         $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
                         PuntoDeVenta_LimpiarDocumento();
 
@@ -789,7 +789,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         }, 1000);
                     } else {
                         // Limpiar formulario de gestión
-                        $('#txtPuntoDeVenta_Documento').val("");
+                        //$('#txtPuntoDeVenta_Documento').val("");
                         $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
                         txt_hgi_PuntoDeVenta_Documento = "";
                         // Cargar configuración de la transacción
@@ -3759,7 +3759,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 $("#lblPuntoDeVenta_UltimoDocumento").text('');
                 Set_PuntoDeVenta_Transaccion('');
                 txt_hgi_PuntoDeVenta_Documento = "";
-                $("#txtPuntoDeVenta_Documento").val('');
+                //$("#txtPuntoDeVenta_Documento").val('');
                 $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
 
                 // Limpiar formulario
@@ -3845,7 +3845,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             $("#lblPuntoDeVenta_UltimoDocumento").text('');
             Set_PuntoDeVenta_Transaccion('');
             txt_hgi_PuntoDeVenta_Documento = "";
-            $("#txtPuntoDeVenta_Documento").val('');
+            //$("#txtPuntoDeVenta_Documento").val('');
             $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
 
             // Limpiar formulario
@@ -4692,7 +4692,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     function AjusteDocumento(IdSeguridad) {
         SrvDocumentos.AjusteDocumento(IdSeguridad).then(function (data) {
             DevExpress.ui.notify("Documento guardado con exito", 'success', 3000);
-            $("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
+            //$("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
             $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.IntDocumento });
 
             txt_hgi_PuntoDeVenta_Documento = data.IntDocumento;
@@ -4763,7 +4763,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             $("#PuntoDeVenta_BtnEliminarDocumento").dxButton({ visible: true });
 
-            $("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
+            //$("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
             $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.IntDocumento });
 
             try {
@@ -5633,7 +5633,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 //Se coloca esta validación ya que no siempre llega esta propiedad
             }
 
-            $("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
+            //$("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
             $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.IntDocumento });
 
             txt_hgi_PuntoDeVenta_Documento = data.IntDocumento;
@@ -5657,7 +5657,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 //Se coloca esta validación ya que no siempre llega esta propiedad
             }
 
-            $("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
+            //$("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
             $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.IntDocumento });
 
             txt_hgi_PuntoDeVenta_Documento = data.IntDocumento;
@@ -6497,7 +6497,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         if (txt_hgi_Documento_idSeguridad == "" || txt_hgi_Documento_idSeguridad == undefined) {
             SrvDocumentos.Guardar(ObjDocumento, true).then(function (data) {
                 DevExpress.ui.notify("Documento guardado con exito", 'success', 3000);
-                $("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
+                //$("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
                 $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.IntDocumento });
                 txt_hgi_PuntoDeVenta_Documento = data.IntDocumento;
                 txt_hgi_Documento_idSeguridad = data.IdSeguridad;
@@ -6519,7 +6519,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                 SrvDocumentos.Editar(ObjDocumento).then(function (data) {
                     DevExpress.ui.notify("Documento actualizado con exito", 'success', 3000);
-                    $("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
+                    //$("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
                     $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.IntDocumento });
                     txt_hgi_Documento_idSeguridad = data.IdSeguridad;
                     ConsultarDetalleProductos_PuntoVenta(data);
@@ -7658,7 +7658,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             //Validamos que la transacción no este vacia para ir a buscar la configuración
             if (codigo_transaccion != undefined && codigo_transaccion != "") {
-                $('#txtPuntoDeVenta_Documento').val("");
+                //$('#txtPuntoDeVenta_Documento').val("");
                 $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
                 txt_hgi_PuntoDeVenta_Documento = "";
                 SrvTransacciones.ConsultarConfiguracion(codigo_transaccion).then(function (datos) {
@@ -7828,16 +7828,16 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             if (configuracion_transaccion_puntoventa.temporal_usuario != "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
                 if (configuracion_transaccion_puntoventa.crea_encabezado_doc == 1) {
                     $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: Number(configuracion_transaccion_puntoventa.temporal_usuario) });
-                    $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
+                    //$("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
                     PuntoDeVenta_ConsultarDocumento(Number(configuracion_transaccion_puntoventa.temporal_usuario));
                 } else {
-                    $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
+                    //$("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
                     $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: Number(configuracion_transaccion_puntoventa.temporal_usuario) });
                 }
             } else if (configuracion_transaccion_puntoventa.temporal_usuario == "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
                 LoadSwalConfirm2('warning', 'Notificación', 'El usuario no tiene un documento temporal asignado.', 'btn btn-warning', 'Aceptar', cerrarTabPuntoVenta);
             } else {
-                $("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
+                //$("#txtPuntoDeVenta_Documento").dxNumberBox({ value: configuracion_transaccion_puntoventa.ultimo_consecutivo });
                 $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: '' });
                 //PuntoDeVenta_LimpiarDocumento();
             }
@@ -10169,6 +10169,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 $("button#modaal-close").click(function (e) {
                                     // Borrar enlace PDF factura
                                     $("a.pdfFactura").remove();
+
+                                    // Obtener temporal
+                                    configuracion_transaccion_puntoventa.temporal_usuario = $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox("instance").option().value;
 
                                     // Enfocar campo según configuraciones
                                     if (configuracion_transaccion_puntoventa.temporal_usuario != "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
