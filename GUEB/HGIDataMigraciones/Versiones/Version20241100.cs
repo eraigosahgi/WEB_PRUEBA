@@ -267,8 +267,11 @@ namespace HGIDataMigraciones
 		}
 
 
-
-
+		/// <summary>
+		/// Script versión 2024.1 Rev2
+		/// Código Versión: 20241102
+		/// </summary>
+		/// <returns></returns>
 		public static string GetScript_20241102(ObjAutenticacion auth)
 		{
 			string sql = @"";
