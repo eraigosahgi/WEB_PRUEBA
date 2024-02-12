@@ -1,8 +1,9 @@
 ﻿<!--//Se deben mover estas clases al dx global una vez se terminen de validar las clases que se necesitan-->
 <style>
     #PuntoDeVentaController {
-        height: 87vh;
-        min-height: 620px;
+        height: 100vh;
+        /*min-height: 620px;*/
+        min-height: 100%;
     }
     .detalle_caja_puntoVenta span {
         float: right;
@@ -121,8 +122,9 @@
         max-height: 300px;
     }*/
     #PuntoDeVenta_GridProductos .dx-scrollable-container {
-        max-height: 170px;
+        max-height: 250px;
     }
+
     td.centrarTextoVerticalmente {
         vertical-align: middle !important;
     }
@@ -257,9 +259,8 @@
         <div class="card-body">
             <!-- Panel de selección de transacción -->
             <div class="row">
-                <div class="col-md-2">
+                <div class="col-md-3">
                     <div class="dx-field">
-                        <!--<div class="dx-field-label">Transacciones</div>-->
                         <div class="dx-field-value" style="width: 100%;">
                             <div id="PuntoDeVenta_Transaccion"></div>
                         </div>
@@ -275,9 +276,8 @@
                     </div>
                 </div>
 
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <div class="dx-field">
-                        <!--<div class="dx-field-label">Documento</div>-->
                         <div class="dx-field-value" style="width: 100%;">
                             <div id="txtPuntoDeVenta_DocumentoNew" style="font-weight: bold; font-size: 14px;"></div>
                             <!--<input id="txtPuntoDeVenta_Documento" type="number" class="form-control" style="font-weight: bold; font-size: 14Px;" />-->
