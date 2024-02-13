@@ -328,7 +328,7 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
 
 
 	SrvDatosFijos.ConsultarTiposTerceros().then(function (Datos) {
-		Datos_TipoTercero_IntPrecio = Datos;
+		//Datos_TipoTercero_IntPrecio = Datos;
 		$("#txtTipoTerceros_ListaPrecios").dxSelectBox({
 			tabIndex: 23101212,
 			//index: 101431002,
@@ -429,7 +429,7 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
 		}
 		//Editar
 		if (Proceso == "Editar") {
-
+            
 			var ObjTiposTerceros = ({
 
 				IntIdTipoTercero: Datos_TipoTercero_IntIdTipoTercero,
@@ -439,6 +439,8 @@ app.controller('GestionTiposTercerosController', function GestionTiposTercerosCo
 				IdSeguridad: Datos_TipoTercero_IdSeguridad
 
 			});
+
+            console.log(ObjTiposTerceros)
 
 			SrvTiposTerceros.Editar(ObjTiposTerceros, CodigoTiposTercerosGlobal).then(function (data) {
 

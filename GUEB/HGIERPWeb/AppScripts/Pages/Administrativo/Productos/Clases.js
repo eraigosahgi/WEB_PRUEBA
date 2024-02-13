@@ -414,7 +414,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 
     //Tipo
 	SrvDatosFijos.ConsultarTipoClase().then(function (Datos) {
-		Datos_Clase_IntTipo = Datos;
+		//Datos_Clase_IntTipo = Datos;
 		$("#txtClase_Tipo").dxSelectBox({
 			tabIndex: 23101136,
 			dataSource: Datos,
@@ -505,6 +505,8 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 				StrIdBancoTCredito: txt_hgi_txtMaestroClases_BancoTCredito,
 				IdSeguridad: Datos_Clase_IdSeguridad
 			});
+
+            console.log(ObjClase)
 
 			SrvClases.Editar(ObjClase, Datos_Clase_StrIdClase).then(function (data) {
 
