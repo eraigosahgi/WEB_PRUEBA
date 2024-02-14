@@ -3,6 +3,10 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
 
     //Se definen titulos para la pagina y su ubicación
     var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+    console.log(datos_usuario[0].IntModoCo)
+
+    var datos_defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+    console.log(datos_defecto.IntModoGral)
 
     var fecha_nueva = new Date(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, 01);
 
@@ -16,7 +20,14 @@ app.controller('CambioPeriodoController', function CambioPeriodoController($scop
         $("#TxtCambioPeriodo_Anyo").dxLookup({ value: datos_usuario[0].IntAnoAd });
         $("#TxtCambioPeriodo_Periodo").dxLookup({ value: datos_usuario[0].IntPeriodoAd });
         Set_Empresa(datos_usuario[0].IntEmpresaAd);
-        Set_Modo(String(datos_usuario[0].IntModoCo));
+
+        if (datos_defecto.IntModoGral == 2) {
+            Set_Modo(String(datos_usuario[0].IntModoCo));
+        } else {
+            Set_Modo(String(datos_defecto.IntModoGral));
+            Bloquear_Modo();
+        }
+
         $("#TxtCambioPeriodo_ValorLetras").dxTextBox({ value: (datos_usuario[0].StrMoneda == undefined || datos_usuario[0].StrMoneda == "undefined") ? "" : datos_usuario[0].StrMoneda });
 
         SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {

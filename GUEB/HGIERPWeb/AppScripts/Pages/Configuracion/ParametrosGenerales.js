@@ -17,7 +17,9 @@ AlmacenPlantillasCorreo = new DevExpress.data.ArrayStore({
 var GrupoValidarParametrosGenerales = "GrupoValidarParametrosGenerales";
 var opcion_permiso = 2310532, funcion_formulario = "Consultar";
 
-app.controller('ParametrosGeneralesController', function ParametrosGeneralesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvParametrosGenerales, SrvFormatosNet, SrvCorreos, SrvConceptosNom, SrvPlantillasCorreo, SrvDatosFijos) {
+var modo_contable;
+
+app.controller('ParametrosGeneralesController', function ParametrosGeneralesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvParametrosGenerales, SrvFormatosNet, SrvCorreos, SrvConceptosNom, SrvPlantillasCorreo, SrvDatosFijos, SrvUsuarios, SrvCalendario) {
 
     $("#tabs_parametros_General").addClass("active");
     $("#tabs_parametros_General").click();
@@ -993,6 +995,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
             $rootScope.ValidaEdicionAplicativoParametrosGenerales($rootScope.Edicion);
 
+            modo_contable = datos.IntModoGral;
 
             //Campos Pestaña General
             $("#TxtPrm_General_IntModoGral").dxRadioGroup({
@@ -3282,7 +3285,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 value: Number(datos.TblFormasDePAgoDef),
                 onContentReady: function (data) {
                     Datos_TblFormasDePAgoDef = datos.TblFormasDePAgoDef;
-                   
+
                 },
                 onValueChanged: function (e) {
                     Datos_TblFormasDePAgoDef = e.value;
@@ -4355,7 +4358,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             //$("#TxtParametrosGenerales_Pos_BitAutoGuardarPos").dxCheckBox({ disabled: false });
             $("#TxtParametrosGenerales_Pos_Parametro1").dxTextBox({ disabled: false });
             $("#TxtParametrosGenerales_Pos_Parametro2").dxTextBox({ disabled: false });
-            $("#TxtParametrosGenerales_Pos_Formato").dxLookup({disabled: false});
+            $("#TxtParametrosGenerales_Pos_Formato").dxLookup({ disabled: false });
 
             //Campos Pestaña Contable
             $("#TxtPrm_Contable_IntInterfazLinea").dxCheckBox({ disabled: false });
@@ -5285,9 +5288,63 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
 
+
+
+                if (modo_contable != Datos_IntModoGral) {
+                    var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+                    var modo;
+                    modo_contable = Datos_IntModoGral;
+
+                    if (Datos_IntModoGral == 0) {
+                        $("#lbl_titulo_modoc").text("Modo: PCGA");
+                        modo = 0;
+                    } else if (Datos_IntModoGral == 1) {
+                        $("#lbl_titulo_modoc").text("Modo: NIIF");
+                        modo = 1
+                    } else {
+                        $("#lbl_titulo_modoc").text("Modo: " + datos_usuario[0].IntModoCo == 0 ? "Modo: PCGA" : "Modo: NIIF");
+                        modo = datos_usuario[0].IntModoCo
+                    }
+
+                    SrvUsuarios.CambioEmpresa(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd, modo, datos_usuario[0].StrMoneda, datos_usuario[0].Aplicacion).then(function (data) {
+                        try {
+                            if (data != null) {
+
+                                if (data.JwtToken != null && data.JwtToken != "") {
+                                    imagen_de_carga = false;
+                                    SessionStorageToken(data);
+                                    $rootScope.ListaTabsMenu('2310524', 'Cambio Periodo', 'CambioPeriodo', true);
+
+                                    //Actualiza el periodo en el MasterPage
+                                    SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
+                                        Actualizar_Periodo_Master_Page(datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntAnoAd, data.Datos.IntCerrado, modo);
+                                        imagen_de_carga = true;
+                                    });
+
+                                    if (data.Notificacion != null) {
+                                        index_validaciones_inventario = 0;
+                                        var datos = JSON.parse(data.Notificacion.Mensaje);
+                                        lista_validaciones_inventario = datos;
+                                        LoadSwalMensajeValidaciones(lista_validaciones_inventario[index_validaciones_inventario]["Mensaje"]);
+                                    }
+
+                                } else {
+                                    LoadSwalBasic('warning', 'Notificación', 'Autenticación inválida.', 'btn btn-warning', 'Aceptar');
+                                }
+
+
+                            }
+                        } catch (e) {
+                            $('#wait').hide();
+                            LoadSwalBasic('warning', 'Notificación', e.message, 'btn btn-warning', 'Aceptar');
+                        }
+                    });
+
+                }
+
+
                 try {
                     //Se actualizan los parametros generales configurados en la session del usuario.
-
                     $rootScope.ActualizarParametrosGeneralesConfig();
 
                 } catch (e) {
@@ -5776,7 +5833,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     if ($rootScope.Edicion > 1) {
                         CambiarTab("Admin");
                         CambiarTabAdmin("General", $rootScope.Edicion);
-                        setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_StrFormatoValor"]').focus(); }, intervalo_cambio);                       
+                        setTimeout(function () { $('input[accesskey="TxtPrm_AdminGeneral_StrFormatoValor"]').focus(); }, intervalo_cambio);
                     } else if ($rootScope.Edicion == 1 && sessionStorage.getItem("AplicacionCodigo") == 26) {
                         CambiarTab("Pos");
                         setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Pos_Formato"]').focus(); }, intervalo_cambio);
@@ -6056,7 +6113,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "txtPG_FormasDePagoDef":
-                    if($rootScope.Edicion >= 1){
+                    if ($rootScope.Edicion >= 1) {
                         CambiarTab("Mensajes");
                     }
                 default:
