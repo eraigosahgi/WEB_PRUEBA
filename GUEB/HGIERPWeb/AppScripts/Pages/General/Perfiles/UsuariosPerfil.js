@@ -90,7 +90,7 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 		Campo_Descripcion: "StrNombre",
 		Grupo_Validacion: GrupoValidarUsuariosPerfil,
 	}).then(function (Datos) {
-		$scope.txtUsuariosPerfil_Perfil_Usuario = Datos;
+		$scope.txtUsuariosPerfil_Usuario = Datos;
 		setTimeout(function (e) {
 			$("#txt_filtro_Perfil").focus();
 		}, 100);
@@ -106,6 +106,14 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 
 
 		if (Datos_UsuariosPerfil_Perfil_Usuarios == "Usuario") {
+
+		    SrvUsuarios.Obtener().then(function (data) {
+		        txtUsuariosPerfil_Usuario = data.Datos.StrNombre;
+
+		        if (txtUsuariosPerfil_Usuario == undefined) {
+		            $("#gridUsuariosPerfil").dxDataGrid({ disabled: true });
+		        }
+		    });
 
 			//Cargar Grid por Usuarios
 			$("#gridUsuariosPerfil").dxDataGrid({
@@ -146,6 +154,14 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 
 
 		} else {
+
+		    SrvPerfiles.Obtener().then(function (data) {
+		        txtUsuariosPerfil_Perfil = data.Datos.Descripcion;
+
+		        if (txtUsuariosPerfil_Perfil == undefined) {
+		            $("#gridUsuariosPerfil").dxDataGrid({ disabled: true });
+		        }
+		    });
 
 			//Cargar Grid por Perfil
 			$("#gridUsuariosPerfil").dxDataGrid({
@@ -216,12 +232,17 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 			//Obtiene la información buscando por el usuario
 
 		    SrvUsuariosPerfil.ObtenerUsuario(txt_hgi_Usuario).then(function (response) {
-
+                
 				//AlmacenUsuariosPerfil = new DevExpress.data.ArrayStore({
 				//    key: "IdSeguridad",
 				//    data: response
-				//});
-
+		        //});
+		        if (txt_hgi_Usuario == undefined || txt_hgi_Usuario == 0) {
+		            $("#gridUsuariosPerfil").dxDataGrid({ disabled: true });
+		        } else {
+		            $("#gridUsuariosPerfil").dxDataGrid({ disabled: false });
+		        }
+		       
 				//Cargar Grid UsuariosPerfil
 				$("#gridUsuariosPerfil").dxDataGrid({
 					dataSource: response,
@@ -322,8 +343,8 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 						var ObjUsuariosPerfilActualizar = ({
 
 
-							Perfil: txt_hgi_Usuario,
-							Usuario: (e.newData.Usuario == undefined) ? e.oldData.Usuario : e.newData.Usuario,
+							Usuario: txt_hgi_Usuario,
+							Perfil: (e.newData.Perfil == undefined) ? e.oldData.Perfil : e.newData.Perfil,
 							Activado: (e.newData.Activado == undefined) ? e.oldData.Activado : e.newData.Activado,
 							IdSeguridad: (e.newData.IdSeguridad == undefined) ? e.oldData.IdSeguridad : e.newData.IdSeguridad,
 
@@ -335,8 +356,8 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 							var UsuariosPerfilActualizado =
 
                                    {
-                                   	Perfil: txt_hgi_Usuario,
-                                   	Usuario: e.newData.Usuario,
+                                   	Usuario: txt_hgi_Usuario,
+                                   	Perfil: e.newData.Perfil,
                                    	Activado: e.newData.Activado,
                                    	IdSeguridad: e.newData.IdSeguridad,
 
@@ -412,7 +433,13 @@ app.controller('UsuariosPerfilController', function UsuariosPerfilController($sc
 				//AlmacenUsuariosPerfil = new DevExpress.data.ArrayStore({
 				//    key: "IdSeguridad",
 				//    data: response
-				//});
+			    //});
+
+			    if (txt_hgi_Perfil == undefined || txt_hgi_Perfil == 0) {
+			        $("#gridUsuariosPerfil").dxDataGrid({ disabled: true });
+			    } else {
+			        $("#gridUsuariosPerfil").dxDataGrid({ disabled: false });
+			    }
 
 				//Cargar Grid UsuariosPerfil
 				$("#gridUsuariosPerfil").dxDataGrid({
