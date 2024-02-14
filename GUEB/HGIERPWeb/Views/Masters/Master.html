@@ -428,40 +428,36 @@
         /* Modal Mis Servicios */
         #modal_MisServicios {
             position: absolute !important;
-            top: 5% !important;
+            top: 7% !important;
+            height: 93vh;
+            padding: 0 !important;
         }
-
-            #modal_MisServicios .modal-header {
-                /*background-color: #FF5100 !important;*/
-                padding: 15px 1.25rem;
-            }
-
-            #modal_MisServicios img#imgMisServicios {
-                width: 100%;
-                height: auto;
-            }
-
-            #modal_MisServicios #fechaContrato .dx-field-label {
-                color: #333;
-                font-size: 13px;
-                font-family: 'Roboto';
-                width: 100% !important;
-                padding: 0;
-            }
-
-            #modal_MisServicios #fechaContrato span {
-                font-weight: bold;
-            }
-
-            #modal_MisServicios #lblplanMisServicios {
-                padding-top: 20px;
-                font-weight: bold;
-                color: #FF5100;
-            }
-
-            #modal_MisServicios .valorPropiedadPlan span {
-                font-weight: bold;
-            }
+        #modal_MisServicios .modal-header {
+            /*background-color: #FF5100 !important;*/
+            padding: 15px 1.25rem;
+        }
+        #modal_MisServicios img#imgMisServicios {
+            width: 100%;
+            height: auto;
+        }
+        #modal_MisServicios #fechaContrato .dx-field-label {
+            color: #333;
+            font-size: 13px;
+            font-family: 'Roboto';
+            width: 100% !important;
+            padding: 0;
+        }
+        #modal_MisServicios #fechaContrato span {
+            font-weight: bold;
+        }
+        #modal_MisServicios #lblplanMisServicios {
+            padding-top: 20px;
+            font-weight: bold;
+            color: #FF5100;
+        }
+        #modal_MisServicios .valorPropiedadPlan span {
+            font-weight: bold;
+        }
         /*#modal_MisServicios #btnRenovarPlan, #btnCambiarPlan {
             background-color: #FF5100;
             color: #fff;
@@ -492,6 +488,16 @@
 
         #gridHistorialRecargasPlan .dxb-bullet {
             width: 100%;
+        }
+        /**
+         * Mis Servicios
+         */
+        @media (max-height: 670px), screen and (orientation: portrait) {
+            #modal_MisServicios .modal-body{
+                min-height: 300px;
+                max-height: 60vh;
+                overflow-y: scroll;
+            }
         }
     </style>
 
