@@ -1485,7 +1485,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             showRowLines: true,
             showColumnLines: true,
             showBorders: true,
-            focusedRowEnabled: true,
+            focusedRowEnabled: false,
             key: "IdSeguridad",
             filterRow: {
                 visible: true,
@@ -1517,6 +1517,13 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             onSaving: function (e) {
 
                 var lista_rows = e.changes;
+                var lista_registro = [];
+
+                lista_rows.forEach(function (e) {
+                    if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
+                        lista_registro.push(e.data);
+                    }
+                })
 
                 var ObjMovimientoCaja = ({
                     StrIdCaja: Datos_MovimientosCaja_StrIdCaja,
@@ -1568,49 +1575,66 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
                         SrvDetalleMovCaja.Guardar(ObjDetalleMovCaja).then(function (data) {
 
-                            lista_rows.forEach(function (e) {
+                            var i = 0;
 
+                            var todoVacio = lista_rows.every(function (row) {
+                                return row.data.IntCant == 0 && row.data.IntValorUni == 0 && row.data.IntFormaPago == null && row.data.IntDenominacion == null;
+                            });
+
+                            if (todoVacio) {
                                 //Cierro la vista modal
                                 popup_abrircaja.hide();
                                 limpiarmodalapertura();
-                                LoadSwalBasic('success', 'Notificación', 'Caja abierta exitosamente', 'btn btn-success', 'Aceptar');
-                                //DevExpress.ui.notify("Caja abierta exitosamente", 'success', 3000);
 
-                                if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
-
-                                    if (e.data.IntFormaPago == null) {
-                                        e.data.IntFormaPago = 0
-                                    }
-
-                                    if (e.data.IntDenominacion == null) {
-                                        e.data.IntDenominacion = ''
-                                    }
-
-                                    if (e.data.IntCant == null) {
-                                        e.data.IntCant = 0
-                                    }
-
-                                    if (e.data.IntValorUni == null) {
-                                        e.data.IntValorUni = 0
-                                    }
-
-                                    var ObjDetalleMovCaja1 = ({
-                                        IdDetReg: data.Datos.IdDetReg,
-                                        IntFormaPago: e.data.IntFormaPago,
-                                        IntDenominacion: e.data.IntDenominacion,
-                                        IntCant: e.data.IntCant,
-                                        IntValorUni: e.data.IntValorUni,
-                                        IntValor: e.data.IntCant * e.data.IntValorUni,
-                                        IntTurno: 0,
-                                    });
-
-                                    SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1).then(function (data) {
-
-                                    });
+                                LoadSwalConfirm2('success', 'Notificación', 'Caja abierta exitosamente', 'btn btn-success', 'Aceptar', alertaNoDetalle);
+                                function alertaNoDetalle() {
+                                    LoadSwalBasic('warning', 'Notificación', 'El documento no tiene datos.', 'btn btn-warning', 'Aceptar');
                                 }
+                            } else {
+                                lista_rows.forEach(function (e) {
 
-                            });
+                                    if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
 
+                                        if (e.data.IntFormaPago == null) {
+                                            e.data.IntFormaPago = 0
+                                        }
+
+                                        if (e.data.IntDenominacion == null) {
+                                            e.data.IntDenominacion = ''
+                                        }
+
+                                        if (e.data.IntCant == null) {
+                                            e.data.IntCant = 0
+                                        }
+
+                                        if (e.data.IntValorUni == null) {
+                                            e.data.IntValorUni = 0
+                                        }
+
+                                        var ObjDetalleMovCaja1 = ({
+                                            IdDetReg: data.Datos.IdDetReg,
+                                            IntFormaPago: e.data.IntFormaPago,
+                                            IntDenominacion: e.data.IntDenominacion,
+                                            IntCant: e.data.IntCant,
+                                            IntValorUni: e.data.IntValorUni,
+                                            IntValor: e.data.IntCant * e.data.IntValorUni,
+                                            IntTurno: 0,
+                                        });
+
+                                        SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1).then(function (data) {
+                                            i++;
+                                            if (i == lista_registro.length) {
+                                                //Cierro la vista modal
+                                                popup_abrircaja.hide();
+                                                limpiarmodalapertura();
+
+                                                LoadSwalConfirm3('success', 'Notificación', 'Caja abierta exitosamente', 'btn btn-success', 'Aceptar', imprimirMovimiento, "2640212", data.Datos.IdDetReg);
+                                            }
+                                        });
+                                    }
+
+                                });
+                            }
                         });
 
                     });
@@ -1875,7 +1899,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             showRowLines: true,
             showColumnLines: true,
             showBorders: true,
-            focusedRowEnabled: true,
+            focusedRowEnabled: false,
             key: ["IdSeguridad"],
             filterRow: {
                 visible: true,
@@ -1941,10 +1965,15 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             onSaving: function (e) {
 
                 var lista_rows = e.changes;
+                var lista_registro = [];
                 valor_cierre = 0;
 
                 lista_rows.forEach(function (e) {
                     valor_cierre += e.data.IntCant * e.data.IntValorUni;
+                    if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
+                        lista_registro.push(e.data);
+                    }
+
                 })
 
                 var ObjMovimientoCaja = ({
@@ -1991,49 +2020,68 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         $("#BtnActualizarCajaMov").dxButton({ disabled: true });
 
                         SrvDetalleMovCaja.Guardar(ObjDetalleMovCaja).then(function (data) {
+                            var i = 0;
 
-                            lista_rows.forEach(function (e) {
+                            var todoVacio = lista_rows.every(function (row) {
+                                return row.data.IntCant == 0 && row.data.IntValorUni == 0 && row.data.IntFormaPago == null && row.data.IntDenominacion == null;
+                            });
 
+                            if (todoVacio) {
                                 //Cierro la vista modal
                                 popup_cerrarcaja.hide();
                                 limpiarmodalcierre();
-                                LoadSwalBasic('success', 'Notificación', 'Caja cerrada exitosamente', 'btn btn-success', 'Aceptar');
-                                //DevExpress.ui.notify("Caja abierta exitosamente", 'success', 3000);
 
-                                if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
-
-                                    if (e.data.IntFormaPago == null) {
-                                        e.data.IntFormaPago = 0
-                                    }
-
-                                    if (e.data.IntDenominacion == null) {
-                                        e.data.IntDenominacion = ''
-                                    }
-
-                                    if (e.data.IntCant == null) {
-                                        e.data.IntCant = 0
-                                    }
-
-                                    if (e.data.IntValorUni == null) {
-                                        e.data.IntValorUni = 0
-                                    }
-
-                                    var ObjDetalleMovCaja1 = ({
-                                        IdDetReg: data.Datos.IdDetReg,
-                                        IntFormaPago: e.data.IntFormaPago,
-                                        IntDenominacion: e.data.IntDenominacion,
-                                        IntCant: e.data.IntCant,
-                                        IntValorUni: e.data.IntValorUni,
-                                        IntValor: e.data.IntCant * e.data.IntValorUni,
-                                        IntTurno: 0,
-                                    });
-
-                                    SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1).then(function (data) {
-
-                                    });
+                                LoadSwalConfirm2('success', 'Notificación', 'Caja cerrada exitosamente', 'btn btn-success', 'Aceptar', alertaNoDetalle);
+                                function alertaNoDetalle() {
+                                    LoadSwalBasic('warning', 'Notificación', 'El documento no tiene datos.', 'btn btn-warning', 'Aceptar');
                                 }
+                            } else {
+                                lista_rows.forEach(function (e) {
 
-                            });
+                                    if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
+
+                                        if (e.data.IntFormaPago == null) {
+                                            e.data.IntFormaPago = 0
+                                        }
+
+                                        if (e.data.IntDenominacion == null) {
+                                            e.data.IntDenominacion = ''
+                                        }
+
+                                        if (e.data.IntCant == null) {
+                                            e.data.IntCant = 0
+                                        }
+
+                                        if (e.data.IntValorUni == null) {
+                                            e.data.IntValorUni = 0
+                                        }
+
+                                        var ObjDetalleMovCaja1 = ({
+                                            IdDetReg: data.Datos.IdDetReg,
+                                            IntFormaPago: e.data.IntFormaPago,
+                                            IntDenominacion: e.data.IntDenominacion,
+                                            IntCant: e.data.IntCant,
+                                            IntValorUni: e.data.IntValorUni,
+                                            IntValor: e.data.IntCant * e.data.IntValorUni,
+                                            IntTurno: 0,
+                                        });
+
+                                        SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1).then(function (resp) {
+                                            i++;
+                                            if (i == lista_registro.length) {
+                                                //Cierro la vista modal
+                                                popup_cerrarcaja.hide();
+                                                limpiarmodalcierre();
+
+                                                LoadSwalConfirm3('success', 'Notificación', 'Caja cerrada exitosamente', 'btn btn-success', 'Aceptar', imprimirMovimiento, "2640212", data.Datos.IdDetReg);
+                                            }
+                                        });
+                                    }
+
+                                });
+                            }
+
+
 
                         });
 
@@ -2339,14 +2387,16 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             onSaving: function (e) {
 
                 var lista_rows = e.changes;
-
+                var lista_registro = [];
                 valor_retiro = 0;
 
                 lista_rows.forEach(function (e) {
                     valor_retiro += e.data.IntCant * e.data.IntValorUni;
+                    if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
+                        lista_registro.push(e.data);
+                    }
                 })
 
-                console.log(valor_retiro)
                 if (valor_retiro == 0 || isNaN(valor_retiro)) {
                     LoadSwalBasic('warning', 'Notificación', 'No hay detalle del retiro', 'btn btn-warning', 'Aceptar');
                 } else {
@@ -2388,50 +2438,66 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                             $("#BtnCerrarCajaMov").dxButton({ disabled: true });
 
                             SrvDetalleMovCaja.Guardar(ObjDetalleMovCaja).then(function (data) {
+                                var i = 0;
 
-                                lista_rows.forEach(function (e) {
+                                var todoVacio = lista_rows.every(function (row) {
+                                    return row.data.IntCant == 0 && row.data.IntValorUni == 0 && row.data.IntFormaPago == null && row.data.IntDenominacion == null;
+                                });
 
+                                if (todoVacio) {
                                     //Cierro la vista modal
                                     popup_retirocaja.hide();
                                     limpiarmodalretiro();
-                                    LoadSwalBasic('success', 'Notificación', 'Retiro parcial exitoso', 'btn btn-success', 'Aceptar');
-                                    //DevExpress.ui.notify("Caja abierta exitosamente", 'success', 3000);
 
-                                    if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
-
-                                        if (e.data.IntFormaPago == null) {
-                                            e.data.IntFormaPago = 0
-                                        }
-
-                                        if (e.data.IntDenominacion == null) {
-                                            e.data.IntDenominacion = ''
-                                        }
-
-                                        if (e.data.IntCant == null) {
-                                            e.data.IntCant = 0
-                                        }
-
-                                        if (e.data.IntValorUni == null) {
-                                            e.data.IntValorUni = 0
-                                        }
-
-                                        var ObjDetalleMovCaja1 = ({
-                                            IdDetReg: data.Datos.IdDetReg,
-                                            IntFormaPago: e.data.IntFormaPago,
-                                            IntDenominacion: e.data.IntDenominacion,
-                                            IntCant: e.data.IntCant,
-                                            IntValorUni: e.data.IntValorUni,
-                                            IntValor: e.data.IntCant * e.data.IntValorUni,
-                                            IntTurno: 0,
-                                        });
-
-                                        SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1).then(function (data) {
-
-                                        });
+                                    LoadSwalConfirm2('success', 'Notificación', 'Retiro parcial exitoso', 'btn btn-success', 'Aceptar', alertaNoDetalle);
+                                    function alertaNoDetalle() {
+                                        LoadSwalBasic('warning', 'Notificación', 'El documento no tiene datos.', 'btn btn-warning', 'Aceptar');
                                     }
+                                } else {
+                                    lista_rows.forEach(function (e) {
 
-                                });
+                                        if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
 
+                                            if (e.data.IntFormaPago == null) {
+                                                e.data.IntFormaPago = 0
+                                            }
+
+                                            if (e.data.IntDenominacion == null) {
+                                                e.data.IntDenominacion = ''
+                                            }
+
+                                            if (e.data.IntCant == null) {
+                                                e.data.IntCant = 0
+                                            }
+
+                                            if (e.data.IntValorUni == null) {
+                                                e.data.IntValorUni = 0
+                                            }
+
+                                            var ObjDetalleMovCaja1 = ({
+                                                IdDetReg: data.Datos.IdDetReg,
+                                                IntFormaPago: e.data.IntFormaPago,
+                                                IntDenominacion: e.data.IntDenominacion,
+                                                IntCant: e.data.IntCant,
+                                                IntValorUni: e.data.IntValorUni,
+                                                IntValor: e.data.IntCant * e.data.IntValorUni,
+                                                IntTurno: 0,
+                                            });
+
+                                            SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1).then(function (data) {
+                                                i++;
+                                                if (i == lista_registro.length) {
+                                                    //Cierro la vista modal
+                                                    popup_retirocaja.hide();
+                                                    limpiarmodalretiro();
+
+                                                    LoadSwalConfirm3('success', 'Notificación', 'Retiro parcial exitoso', 'btn btn-success', 'Aceptar', imprimirMovimiento, "2640212", data.Datos.IdDetReg);
+                                                }
+                                            });
+                                        }
+
+                                    });
+                                }
                             });
 
                         });
@@ -2548,6 +2614,28 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         }, 700);
     }
     //** FINALIZA GRID DETALLE RETIRO **//
+
+    function imprimirMovimiento(InformePadre, Texto1) {
+
+        var reporte = {
+            InformePadre: InformePadre,
+            Texto1: Texto1,
+        }
+
+        $.ajax({
+            url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+            headers:
+            {
+                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+            },
+            success: function (datos) {
+                OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
+                    auth: JSON.stringify(datos),
+                    grupo_reporte: JSON.stringify(reporte)
+                });
+            }
+        });
+    }
 
     function limpiarmodalapertura() {
         $(".AbrirCaja_DocRef").dxTextBox({ value: '' });

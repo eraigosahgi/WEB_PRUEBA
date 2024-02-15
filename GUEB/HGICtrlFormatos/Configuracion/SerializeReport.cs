@@ -83,7 +83,11 @@ namespace HGICtrlFormatos
 					this.ColumnasNomPlanillaPago(ref dataSet, ref principal, nombre_tipo, datos_formato);
 					break;
 
-				/*case TipoFormato.Caso:
+                case TipoFormato.Recaudos:
+                    this.ColumnasRecaudos(ref dataSet, ref principal, nombre_tipo, datos_formato);
+                    break;
+
+                /*case TipoFormato.Caso:
 					break;
 
 				case TipoFormato.Productos:
@@ -101,9 +105,6 @@ namespace HGICtrlFormatos
 
 				case TipoFormato.LiquidacionDef:
 					//this.ColumnasPlanillaPago(ref dataSet, ref principal, nombre_tipo);
-					break;
-
-				case TipoFormato.Recaudos:
 					break;
 
 				case TipoFormato.Prima:
@@ -131,7 +132,7 @@ namespace HGICtrlFormatos
 				case TipoFormato.Ven_Contratos:
 					break;
 					*/
-				default:
+                default:
 					break;
 			}
 

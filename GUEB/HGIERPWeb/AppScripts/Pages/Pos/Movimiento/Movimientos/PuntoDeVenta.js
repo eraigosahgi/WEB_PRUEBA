@@ -4129,121 +4129,126 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 retiro_caja = resp.Datos.IntRetiros;
                 Maestro_MovimientosCaja_ActualizarEstadoCaja(resp);
 
-                popup_retirocaja.show();
-
-                if (PerfilAdmin) {
-                    // Ajustar posición contenedores
-                    $(".container_left").removeClass("col-12").addClass("col-6");
-                    $(".container_right").removeClass("col-12").addClass("col-6");
-                    // Mostrar Estado caja
-                    $(".estado_caja_container_puntoVenta").show();
-                    Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_PuntoDeVenta_StrIdCaja);
+                if (saldo_caja == 0) {
+                    LoadSwalBasic('warning', 'Notificación', 'No hay saldos para realizar retiros', 'btn btn-warning', 'Aceptar');
                 } else {
-                    SrvOpcionesPorUsuario.ConsultarPorCodigo('2640212').then(function (resp) {
+                    popup_retirocaja.show();
 
-                        var modal_permisosUsuario = resp;
-
-                        // Obtener el estado de la caja
+                    if (PerfilAdmin) {
+                        // Ajustar posición contenedores
+                        $(".container_left").removeClass("col-12").addClass("col-6");
+                        $(".container_right").removeClass("col-12").addClass("col-6");
+                        // Mostrar Estado caja
+                        $(".estado_caja_container_puntoVenta").show();
                         Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_PuntoDeVenta_StrIdCaja);
+                    } else {
+                        SrvOpcionesPorUsuario.ConsultarPorCodigo('2640212').then(function (resp) {
 
-                        // Validar si se obtuvieron permisos del usuario
-                        if (modal_permisosUsuario) {
-                            // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
-                            if (modal_permisosUsuario[0].Gestion == true) {
-                                // Ajustar posición contenedores
-                                $(".container_left").removeClass("col-12").addClass("col-6");
-                                $(".container_right").removeClass("col-12").addClass("col-6");
-                                // Mostrar Estado caja
-                                $(".estado_caja_container_puntoVenta").show();
+                            var modal_permisosUsuario = resp;
+
+                            // Obtener el estado de la caja
+                            Maestro_MovimientosCaja_ObtenerEstadoCaja(Datos_PuntoDeVenta_StrIdCaja);
+
+                            // Validar si se obtuvieron permisos del usuario
+                            if (modal_permisosUsuario) {
+                                // Validar si el usuario tiene permisos de Gestión sobre Movimientos de Caja
+                                if (modal_permisosUsuario[0].Gestion == true) {
+                                    // Ajustar posición contenedores
+                                    $(".container_left").removeClass("col-12").addClass("col-6");
+                                    $(".container_right").removeClass("col-12").addClass("col-6");
+                                    // Mostrar Estado caja
+                                    $(".estado_caja_container_puntoVenta").show();
+                                }
+                            }
+                        });
+                    }
+
+                    $(".AbrirCaja_StrIdCaja_puntoVenta").dxLookup({
+                        disabled: true,
+                        dropDownOptions: {
+                            hideOnOutsideClick: true,
+                            showTitle: true,
+                        },
+                        value: Datos_PuntoDeVenta_StrIdCaja,
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdCaja',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Cajas/ConsultarNew?valida_permiso=false`,
+
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdCaja',
+                        displayExpr: 'StrDescripcion',
+                    });
+
+                    $(".AbrirCaja_StrIdUsuario_puntoVenta").dxLookup({
+                        disabled: true,
+                        dropDownOptions: {
+                            hideOnOutsideClick: true,
+                            showTitle: true,
+                        },
+                        value: Datos_PuntoDeVenta_StrIdUsuario,
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdUsuario',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Usuarios/ConsultarNew?valida_permiso=false`,
+
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdUsuario',
+                        displayExpr: 'StrNombre',
+                    });
+
+                    $('.AbrirCaja_DocRef_puntoVenta').dxTextBox({
+                        tabIndex: 402125,
+                        onValueChanged: function (data) {
+                            Datos_PuntoDeVenta_Detalle_DocRef = data.value;
+                        },
+                    });
+
+                    $('.AbrirCaja_Observaciones_puntoVenta').dxTextArea({
+                        tabIndex: 402126,
+                        height: 80,
+                        onValueChanged: function (data) {
+                            Datos_PuntoDeVenta_Detalle_Observaciones = data.value;
+                        },
+                    });
+
+                    $("#BtnConfirmarRetiroCajaMov_puntoVenta").dxButton({
+                        icon: "check",
+                        text: "Retiro Parcial",
+                        type: "success",
+                        visible: true,
+                        onClick: function (e) {
+                            var convertir = FormatoHgi.monto(valor_tope_retiro, ptro_gen_valor_decimales);
+                            var retiro = $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox("instance").option().value;
+                            if (valor_tope_retiro != 0 && retiro > valor_tope_retiro) {
+                                LoadSwalBasic('error', 'Notificación', 'El valor que desea retirar supera el tope establecido para esta caja. <br /> <br /> Tope de retiro: ' + convertir + ' $', 'btn btn-danger', 'Aceptar');
+                            } else {
+                                $("#gridDetalleRetiroParcial_puntoVenta").dxDataGrid("instance").saveEditData();
                             }
                         }
                     });
+
+                    $("#BtnCancelarRetiroCajaMov_puntoVenta").dxButton({
+                        icon: "close",
+                        text: "Cancelar",
+                        type: "danger",
+                        onClick: function (e) {
+                            popup_retirocaja.hide();
+                            limpiarmodalretiro();
+                        },
+                    });
+
+                    ConsultarDetalleRetiro(1, 1);
                 }
 
-                $(".AbrirCaja_StrIdCaja_puntoVenta").dxLookup({
-                    disabled: true,
-                    dropDownOptions: {
-                        hideOnOutsideClick: true,
-                        showTitle: true,
-                    },
-                    value: Datos_PuntoDeVenta_StrIdCaja,
-                    dataSource: DevExpress.data.AspNet.createStore({
-                        key: 'StrIdCaja',
-                        loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Cajas/ConsultarNew?valida_permiso=false`,
-
-                        onBeforeSend(method, ajaxOptions) {
-                            ajaxOptions.headers = {
-                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                            };
-                        },
-                    }),
-                    valueExpr: 'StrIdCaja',
-                    displayExpr: 'StrDescripcion',
-                });
-
-                $(".AbrirCaja_StrIdUsuario_puntoVenta").dxLookup({
-                    disabled: true,
-                    dropDownOptions: {
-                        hideOnOutsideClick: true,
-                        showTitle: true,
-                    },
-                    value: Datos_PuntoDeVenta_StrIdUsuario,
-                    dataSource: DevExpress.data.AspNet.createStore({
-                        key: 'StrIdUsuario',
-                        loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Usuarios/ConsultarNew?valida_permiso=false`,
-
-                        onBeforeSend(method, ajaxOptions) {
-                            ajaxOptions.headers = {
-                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                            };
-                        },
-                    }),
-                    valueExpr: 'StrIdUsuario',
-                    displayExpr: 'StrNombre',
-                });
-
-                $('.AbrirCaja_DocRef_puntoVenta').dxTextBox({
-                    tabIndex: 402125,
-                    onValueChanged: function (data) {
-                        Datos_PuntoDeVenta_Detalle_DocRef = data.value;
-                    },
-                });
-
-                $('.AbrirCaja_Observaciones_puntoVenta').dxTextArea({
-                    tabIndex: 402126,
-                    height: 80,
-                    onValueChanged: function (data) {
-                        Datos_PuntoDeVenta_Detalle_Observaciones = data.value;
-                    },
-                });
-
-                $("#BtnConfirmarRetiroCajaMov_puntoVenta").dxButton({
-                    icon: "check",
-                    text: "Retiro Parcial",
-                    type: "success",
-                    visible: true,
-                    onClick: function (e) {
-                        var convertir = FormatoHgi.monto(valor_tope_retiro, ptro_gen_valor_decimales);
-                        var retiro = $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox("instance").option().value;
-                        if (valor_tope_retiro != 0 && retiro > valor_tope_retiro) {
-                            LoadSwalBasic('error', 'Notificación', 'El valor que desea retirar supera el tope establecido para esta caja. <br /> <br /> Tope de retiro: ' + convertir + ' $', 'btn btn-danger', 'Aceptar');
-                        } else {
-                            $("#gridDetalleRetiroParcial_puntoVenta").dxDataGrid("instance").saveEditData();
-                        }
-                    }
-                });
-
-                $("#BtnCancelarRetiroCajaMov_puntoVenta").dxButton({
-                    icon: "close",
-                    text: "Cancelar",
-                    type: "danger",
-                    onClick: function (e) {
-                        popup_retirocaja.hide();
-                        limpiarmodalretiro();
-                    },
-                });
-
-                ConsultarDetalleRetiro(1, 1);
             });
         }
     });
@@ -10153,12 +10158,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                                 // Agregar enlace archivo pdf
                                 $("body").append("<a href='" + rutaArchivoPDF + "' class='pdfFactura'></a>");
-                                
+
                                 // Preparar modal
                                 $('.pdfFactura').modaal({
                                     type: 'iframe',
                                 });
-                               
+
                                 // Abrir modal con PDF en la misma pestaña
                                 $('.pdfFactura').click();
 
@@ -10184,7 +10189,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                         }
                                     } else {
                                         // Enfocar documento
-                                        PuntoDeVenta_Documento.focus();                                        
+                                        PuntoDeVenta_Documento.focus();
                                     }
                                 });
                             }
@@ -10576,7 +10581,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             showRowLines: true,
             showColumnLines: true,
             showBorders: true,
-            focusedRowEnabled: true,
+            focusedRowEnabled: false,
             key: ["IdSeguridad"],
             filterRow: {
                 visible: true,
@@ -10642,10 +10647,14 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             onSaving: function (e) {
 
                 var lista_rows = e.changes;
+                var lista_registro = [];
                 valor_cierre = 0;
 
                 lista_rows.forEach(function (e) {
                     valor_cierre += e.data.IntCant * e.data.IntValorUni;
+                    if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
+                        lista_registro.push(e.data);
+                    }
                 })
 
                 var ObjMovimientoCaja = ({
@@ -10688,50 +10697,66 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     SrvCajas.EditarEstadoC(false, ObjEstadoCaja).then(function (data) {
 
                         SrvDetalleMovCaja.Guardar(ObjDetalleMovCaja).then(function (data) {
+                            var i = 0;
 
-                            lista_rows.forEach(function (e) {
+                            var todoVacio = lista_rows.every(function (row) {
+                                return row.data.IntCant == 0 && row.data.IntValorUni == 0 && row.data.IntFormaPago == null && row.data.IntDenominacion == null;
+                            });
 
+                            if (todoVacio) {
                                 //Cierro la vista modal
                                 popup_cerrarcaja.hide();
                                 limpiarmodalcierre();
-                                LoadSwalConfirm2('success', 'Notificación', 'Caja cerrada exitosamente', 'btn btn-success', 'Aceptar', cerrarTabPuntoVenta);
-                                //DevExpress.ui.notify("Caja abierta exitosamente", 'success', 3000);
 
-                                if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
-
-                                    if (e.data.IntFormaPago == null) {
-                                        e.data.IntFormaPago = 0
-                                    }
-
-                                    if (e.data.IntDenominacion == null) {
-                                        e.data.IntDenominacion = ''
-                                    }
-
-                                    if (e.data.IntCant == null) {
-                                        e.data.IntCant = 0
-                                    }
-
-                                    if (e.data.IntValorUni == null) {
-                                        e.data.IntValorUni = 0
-                                    }
-
-                                    var ObjDetalleMovCaja1 = ({
-                                        IdDetReg: data.Datos.IdDetReg,
-                                        IntFormaPago: e.data.IntFormaPago,
-                                        IntDenominacion: e.data.IntDenominacion,
-                                        IntCant: e.data.IntCant,
-                                        IntValorUni: e.data.IntValorUni,
-                                        IntValor: e.data.IntCant * e.data.IntValorUni,
-                                        IntTurno: 0,
-                                    });
-
-                                    SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1).then(function (data) {
-
-                                    });
+                                LoadSwalConfirm2('success', 'Notificación', 'Caja cerrada exitosamente', 'btn btn-success', 'Aceptar', alertaNoDetalle);
+                                function alertaNoDetalle() {
+                                    LoadSwalConfirm2('warning', 'Notificación', 'El documento no tiene datos.', 'btn btn-warning', 'Aceptar', cerrarTabPuntoVenta);
                                 }
+                            } else {
+                                lista_rows.forEach(function (e) {
 
-                            });
+                                    if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
 
+                                        if (e.data.IntFormaPago == null) {
+                                            e.data.IntFormaPago = 0
+                                        }
+
+                                        if (e.data.IntDenominacion == null) {
+                                            e.data.IntDenominacion = ''
+                                        }
+
+                                        if (e.data.IntCant == null) {
+                                            e.data.IntCant = 0
+                                        }
+
+                                        if (e.data.IntValorUni == null) {
+                                            e.data.IntValorUni = 0
+                                        }
+
+                                        var ObjDetalleMovCaja1 = ({
+                                            IdDetReg: data.Datos.IdDetReg,
+                                            IntFormaPago: e.data.IntFormaPago,
+                                            IntDenominacion: e.data.IntDenominacion,
+                                            IntCant: e.data.IntCant,
+                                            IntValorUni: e.data.IntValorUni,
+                                            IntValor: e.data.IntCant * e.data.IntValorUni,
+                                            IntTurno: 0,
+                                        });
+
+                                        SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1).then(function (data) {
+                                            i++;
+                                            if (i == lista_registro.length) {
+                                                //Cierro la vista modal
+                                                popup_cerrarcaja.hide();
+                                                limpiarmodalcierre();
+
+                                                LoadSwalConfirm3('success', 'Notificación', 'Caja cerrada exitosamente', 'btn btn-success', 'Aceptar', imprimirMovimiento, "2640213", data.Datos.IdDetReg);
+                                            }
+                                        });
+                                    }
+
+                                });
+                            }
                         });
 
                     });
@@ -10967,7 +10992,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             showRowLines: true,
             showColumnLines: true,
             showBorders: true,
-            focusedRowEnabled: true,
+            focusedRowEnabled: false,
             key: ["IdSeguridad"],
             filterRow: {
                 visible: true,
@@ -11036,99 +11061,129 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             onSaving: function (e) {
 
                 var lista_rows = e.changes;
+                var lista_registro = [];
                 valor_retiro = 0;
 
                 lista_rows.forEach(function (e) {
                     valor_retiro += e.data.IntCant * e.data.IntValorUni;
+                    if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
+                        lista_registro.push(e.data);
+                    }
                 })
 
                 saldo_caja = $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox("instance").option().value;
 
-                var ObjMovimientoCaja = ({
-                    StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
-                    IntBase: $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox("instance").option().value,
-                    IntVentas: $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox("instance").option().value,
-                    //IntRecaudos: $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox("instance").option().value,
-                    IntRetiros: $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox("instance").option().value,
-                    IntSaldo: $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox("instance").option().value,
-                });
-
-                var ObjEstadoCaja = ({
-                    StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
-                    IntBase: $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox("instance").option().value,
-                    IntVentas: $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox("instance").option().value,
-                    //IntRecaudos: $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox("instance").option().value,
-                    IntRetiros: $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox("instance").option().value,
-                    IntSaldo: $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox("instance").option().value,
-                });
-
-                SrvMovimientosCaja.EditarRetiro(false, ObjMovimientoCaja).then(function (data) {
-
-                    var ObjDetalleMovCaja = ({
-                        IntIdRegCaja: data.Datos.IntIdRegistroCaja,
-                        StrIdUsuario: Datos_PuntoDeVenta_StrIdUsuario,
-                        DatFecha: new Date().toDateString(),
-                        IntDocumento: Datos_PuntoDeVenta_Detalle_DocRef,
-                        IntTipo: tipo_mov,
-                        IntValor: valor_retiro,
-                        StrObs: Datos_PuntoDeVenta_Detalle_Observaciones,
-                        IntTurno: 0,
+                if (valor_retiro == 0 || isNaN(valor_retiro)) {
+                    LoadSwalBasic('warning', 'Notificación', 'No hay detalle del retiro', 'btn btn-warning', 'Aceptar');
+                } else {
+                    var ObjMovimientoCaja = ({
+                        StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
+                        IntBase: $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox("instance").option().value,
+                        IntVentas: $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox("instance").option().value,
+                        //IntRecaudos: $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox("instance").option().value,
+                        IntRetiros: $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox("instance").option().value,
+                        IntSaldo: $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox("instance").option().value,
                     });
 
-                    SrvCajas.EditarEstadoR(false, ObjEstadoCaja).then(function (data) {
-                        $("#BtnAbrirCajaMov").dxButton({ disabled: false });
-                        $("#BtnRetiroParcialMov").dxButton({ disabled: true });
-                        $("#BtnCerrarCajaMov").dxButton({ disabled: true });
+                    var ObjEstadoCaja = ({
+                        StrIdCaja: Datos_PuntoDeVenta_StrIdCaja,
+                        IntBase: $(".EstadoMovimientosCaja_Base_puntoVenta").dxNumberBox("instance").option().value,
+                        IntVentas: $(".EstadoMovimientosCaja_Ventas_puntoVenta").dxNumberBox("instance").option().value,
+                        //IntRecaudos: $(".EstadoMovimientosCaja_Recaudos_puntoVenta").dxNumberBox("instance").option().value,
+                        IntRetiros: $(".EstadoMovimientosCaja_Retiros_puntoVenta").dxNumberBox("instance").option().value,
+                        IntSaldo: $(".EstadoMovimientosCaja_Saldo_puntoVenta").dxNumberBox("instance").option().value,
+                    });
 
-                        SrvDetalleMovCaja.Guardar(ObjDetalleMovCaja).then(function (data) {
+                    SrvMovimientosCaja.EditarRetiro(false, ObjMovimientoCaja).then(function (data) {
 
-                            lista_rows.forEach(function (e) {
+                        var ObjDetalleMovCaja = ({
+                            IntIdRegCaja: data.Datos.IntIdRegistroCaja,
+                            StrIdUsuario: Datos_PuntoDeVenta_StrIdUsuario,
+                            DatFecha: new Date().toDateString(),
+                            IntDocumento: Datos_PuntoDeVenta_Detalle_DocRef,
+                            IntTipo: tipo_mov,
+                            IntValor: valor_retiro,
+                            StrObs: Datos_PuntoDeVenta_Detalle_Observaciones,
+                            IntTurno: 0,
+                        });
 
-                                //Cierro la vista modal
-                                popup_retirocaja.hide();
-                                limpiarmodalretiro();
-                                LoadSwalBasic('success', 'Notificación', 'Retiro parcial exitoso', 'btn btn-success', 'Aceptar');
-                                //DevExpress.ui.notify("Caja abierta exitosamente", 'success', 3000);
+                        SrvCajas.EditarEstadoR(false, ObjEstadoCaja).then(function (data) {
+                            $("#BtnAbrirCajaMov").dxButton({ disabled: false });
+                            $("#BtnRetiroParcialMov").dxButton({ disabled: true });
+                            $("#BtnCerrarCajaMov").dxButton({ disabled: true });
 
-                                if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
+                            SrvDetalleMovCaja.Guardar(ObjDetalleMovCaja).then(function (data) {
+                                var i = 0;
 
-                                    if (e.data.IntFormaPago == null) {
-                                        e.data.IntFormaPago = 0
+                                var todoVacio = lista_rows.every(function (row) {
+                                    return row.data.IntCant == 0 && row.data.IntValorUni == 0 && row.data.IntFormaPago == null && row.data.IntDenominacion == null;
+                                });
+
+                                if (todoVacio) {
+                                    //Cierro la vista modal
+                                    popup_retirocaja.hide();
+                                    limpiarmodalretiro();
+
+                                    LoadSwalConfirm2('success', 'Notificación', 'Retiro parcial exitoso', 'btn btn-success', 'Aceptar', alertaNoDetalle);
+                                    function alertaNoDetalle() {
+                                        LoadSwalBasic('warning', 'Notificación', 'El documento no tiene datos.', 'btn btn-warning', 'Aceptar');
                                     }
+                                } else {
+                                    lista_rows.forEach(function (e) {
 
-                                    if (e.data.IntDenominacion == null) {
-                                        e.data.IntDenominacion = ''
-                                    }
+                                        //Cierro la vista modal
+                                        popup_retirocaja.hide();
+                                        limpiarmodalretiro();
+                                        LoadSwalBasic('success', 'Notificación', 'Retiro parcial exitoso', 'btn btn-success', 'Aceptar');
+                                        //DevExpress.ui.notify("Caja abierta exitosamente", 'success', 3000);
 
-                                    if (e.data.IntCant == null) {
-                                        e.data.IntCant = 0
-                                    }
+                                        if (e.data.IntFormaPago != null || e.data.IntDenominacion != null || e.data.IntCant != 0 || e.data.IntValorUni != 0) {
 
-                                    if (e.data.IntValorUni == null) {
-                                        e.data.IntValorUni = 0
-                                    }
+                                            if (e.data.IntFormaPago == null) {
+                                                e.data.IntFormaPago = 0
+                                            }
 
-                                    var ObjDetalleMovCaja1 = ({
-                                        IdDetReg: data.Datos.IdDetReg,
-                                        IntFormaPago: e.data.IntFormaPago,
-                                        IntDenominacion: e.data.IntDenominacion,
-                                        IntCant: e.data.IntCant,
-                                        IntValorUni: e.data.IntValorUni,
-                                        IntValor: e.data.IntCant * e.data.IntValorUni,
-                                        IntTurno: 0,
-                                    });
+                                            if (e.data.IntDenominacion == null) {
+                                                e.data.IntDenominacion = ''
+                                            }
 
-                                    SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1).then(function (data) {
+                                            if (e.data.IntCant == null) {
+                                                e.data.IntCant = 0
+                                            }
+
+                                            if (e.data.IntValorUni == null) {
+                                                e.data.IntValorUni = 0
+                                            }
+
+                                            var ObjDetalleMovCaja1 = ({
+                                                IdDetReg: data.Datos.IdDetReg,
+                                                IntFormaPago: e.data.IntFormaPago,
+                                                IntDenominacion: e.data.IntDenominacion,
+                                                IntCant: e.data.IntCant,
+                                                IntValorUni: e.data.IntValorUni,
+                                                IntValor: e.data.IntCant * e.data.IntValorUni,
+                                                IntTurno: 0,
+                                            });
+
+                                            SrvDetalleMovCaja1.Guardar(ObjDetalleMovCaja1).then(function (data) {
+                                                i++;
+                                                if (i == lista_registro.length) {
+                                                    //Cierro la vista modal
+                                                    popup_retirocaja.hide();
+                                                    limpiarmodalretiro();
+
+                                                    LoadSwalConfirm3('success', 'Notificación', 'Retiro parcial exitoso', 'btn btn-success', 'Aceptar', imprimirMovimientoRetiro_PuntoVenta, "2640213", data.Datos.IdDetReg);
+                                                }
+                                            });
+                                        }
 
                                     });
                                 }
-
                             });
 
                         });
-
                     });
-                });
+                }
             },
             columns: [
                 {
@@ -11241,6 +11296,49 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     }
     //** FINALIZA GRID DETALLE RETIRO **//
 
+    function imprimirMovimiento(InformePadre, Texto1) {
+        var reporte = {
+            InformePadre: InformePadre,
+            Texto1: Texto1,
+        }
+
+        $.ajax({
+            url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+            headers:
+            {
+                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+            },
+            success: function (datos) {
+                OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
+                    auth: JSON.stringify(datos),
+                    grupo_reporte: JSON.stringify(reporte)
+                });
+            }
+        });
+        cerrarTabPuntoVenta();
+    }
+
+    function imprimirMovimientoRetiro_PuntoVenta(InformePadre, Texto1) {
+        var reporte = {
+            InformePadre: InformePadre,
+            Texto1: Texto1,
+        }
+
+        $.ajax({
+            url: sessionStorage.getItem("RutaServicios") + '/api/ObtenerAutenticacion', type: 'GET',
+            headers:
+            {
+                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+            },
+            success: function (datos) {
+                OpenNewWindowPost(sessionStorage.getItem("RutaServicios") + "/Views/Informes.aspx", {
+                    auth: JSON.stringify(datos),
+                    grupo_reporte: JSON.stringify(reporte)
+                });
+            }
+        });
+    }
+
     function limpiarmodalcierre() {
         $(".AbrirCaja_DocRef_puntoVenta").dxTextBox({ value: '' });
         $(".AbrirCaja_Observaciones_puntoVenta").dxTextArea({ value: '' });
@@ -11275,6 +11373,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     function cerrarTabPuntoVenta() {
         $('#TabsMenu .dx-item.dx-tab.dx-tab-selected .dx-icon-close').click();
+        salirPantallaCompleta();
     }
 
     // Consultar el estado de la caja por ID
@@ -12182,7 +12281,6 @@ false);
 
 function toggleFullScreenMode() {
     if (document.fullscreenElement == null) {
-        console.log('Switching to fullscreen mode');
         //document.documentElement.requestFullscreen();
 
         // Mostrar topbar
@@ -12200,7 +12298,6 @@ function toggleFullScreenMode() {
         // Ocultar botón Salir pantalla completa
         $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: false });
     } else if (document.exitFullscreen) {
-        console.log('Exiting fullscreen mode');
         //document.exitFullscreen();
 
         return;

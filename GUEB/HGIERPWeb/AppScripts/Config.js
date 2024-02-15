@@ -537,6 +537,33 @@ function LoadSwalConfirm2(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boto
         }
     });
 }
+
+function LoadSwalConfirm3(tipo_alerta, titulo_alerta, mensaje_alerta, clase_boton_confirm, texto_boton_confirm, function_confirm, prm1_function_confirm, prm2_function_confirm) {
+
+    tipo_alerta = (tipo_alerta == undefined || tipo_alerta == "") ? 'info' : tipo_alerta;
+    titulo_alerta = (titulo_alerta == undefined || titulo_alerta == "") ? 'Notificación' : titulo_alerta;
+    mensaje_alerta = (titulo_alerta == undefined || titulo_alerta == "") ? '' : mensaje_alerta;
+    clase_boton_confirm = (clase_boton_confirm == undefined || clase_boton_confirm == "") ? 'btn btn-primary' : clase_boton_confirm;
+    texto_boton_confirm = (texto_boton_confirm == undefined || texto_boton_confirm == "") ? 'Aceptar' : texto_boton_confirm;
+
+    swal.fire({
+        type: tipo_alerta,
+        title: titulo_alerta,
+        html: mensaje_alerta,
+        buttonsStyling: false,
+        confirmButtonClass: clase_boton_confirm,
+        confirmButtonText: texto_boton_confirm,
+    }).then(function (result) {
+        if (result.value) {
+            if (function_confirm == undefined)
+                LoadSwalBasic('success', 'Notificación', 'Proceso realizado con éxito.', 'btn btn-success', 'Aceptar');
+            else {
+                function_confirm(prm1_function_confirm, prm2_function_confirm);
+            }
+        }
+    });
+}
+
 var lista_validaciones_inventario = [];
 var index_validaciones_inventario = 0;
 

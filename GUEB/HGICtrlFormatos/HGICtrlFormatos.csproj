@@ -183,6 +183,7 @@
     <Compile Include="Serialize\SerzGeneral.cs" />
     <Compile Include="Serialize\SerzNomPlanillaPago.cs" />
     <Compile Include="Serialize\SerzPagos.cs" />
+    <Compile Include="Serialize\SerzRecaudos.cs" />
     <Compile Include="XtraReportDesigner.cs">
       <SubType>Component</SubType>
     </Compile>

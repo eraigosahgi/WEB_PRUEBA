@@ -250,5 +250,40 @@ namespace HGICtrlFormatos.Controladores
 				throw new ApplicationException(ex.Message, ex.InnerException);
 			}
 		}
-	}
+
+        public static string GetSqlRecaudos(int PReg, ModeloAutenticacion auth)
+        {
+            string Strsql = "";
+            string StrCondicion;
+            try
+            {
+                StrCondicion = "Where TblDetalleMovCaja1.IdDetReg=" + PReg + Environment.NewLine;
+                Strsql = "SELECT TblDetalleMovCaja1.IdDetReg as DetReg" + Environment.NewLine;
+                Strsql += ",TblDetalleMovCaja.IntIdRegCaja as IdRegCaja" + Environment.NewLine;
+                Strsql += ",StrIdUsuario as Usuario" + Environment.NewLine;
+                Strsql += ",DatFecha as Fecha" + Environment.NewLine;
+                Strsql += ",IntDocumento as Documento" + Environment.NewLine;
+                Strsql += ",IntTipo as Tipo" + Environment.NewLine;
+                Strsql += ",TblDetalleMovCaja1.IntFormaPago as FormaPagoCod" + Environment.NewLine;
+                Strsql += ",TblDetalleMovCaja1.IntDenominacion as DenominacionCod" + Environment.NewLine;
+                Strsql += ",TblDetalleMovCaja1.IntCant as Cantidad" + Environment.NewLine;
+                Strsql += ",TblDetalleMovCaja1.IntValorUni as ValorUnitario" + Environment.NewLine;
+                Strsql += ",TblDetalleMovCaja1.IntValor as Valor" + Environment.NewLine;
+                Strsql += ",StrObs as Observaciones" + Environment.NewLine;
+                Strsql += ",TblFormasdePago.StrDescripcion as FormaPagoDes" + Environment.NewLine;
+                Strsql += ",'" + auth.App_Parametros.UsuarioNombre + "' as UsuarioNombre" + Environment.NewLine;
+                Strsql += "FROM TblDetalleMovCaja1" + Environment.NewLine;
+                Strsql += "Inner Join TblDetalleMovCaja On TblDetalleMovCaja1.IdDetReg = TblDetalleMovCaja.IdDetReg" + Environment.NewLine;
+                Strsql += "Left Join TblFormasdePago On TblDetalleMovCaja1.IntFormaPago = TblFormasdePago.IntIdFormapago" + Environment.NewLine;
+
+                Strsql += StrCondicion;
+                return Strsql;
+            }
+            catch (Exception ex)
+            {
+                return "";
+            }
+        }
+
+    }
 }

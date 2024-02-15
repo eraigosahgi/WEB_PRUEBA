@@ -1849,15 +1849,26 @@ namespace HGICtrlFormatos.Informes
 				//Consultamos la Empresa  para tomar el logo
 				Ctrl_Empresas _empresa = new Ctrl_Empresas(auth);
 				TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
-				//Eliminamos la columna ya que existe, pero como string
-				Cmd.ds.Tables["Datos"].Columns.Remove("EmpresaLogo");
-				//Creamos la columna EmpresaLogo con tipo de datos byte
-				Cmd.ds.Tables["Datos"].Columns.Add("EmpresaLogo", typeof(byte[]));
-				//Asignamos el logo en byte a cada registro de la consulta
-				foreach (DataRow item in Cmd.ds.Tables["Datos"].Rows)
-				{
-					item["EmpresaLogo"] = empresa.Logo;
-				}
+
+                try
+                {
+                    //Eliminamos la columna ya que existe, pero como string
+                    Cmd.ds.Tables["Datos"].Columns.Remove("EmpresaLogo");
+                    //Creamos la columna EmpresaLogo con tipo de datos byte
+                    Cmd.ds.Tables["Datos"].Columns.Add("EmpresaLogo", typeof(byte[]));
+
+
+                    //Asignamos el logo en byte a cada registro de la consulta
+                    foreach (DataRow item in Cmd.ds.Tables["Datos"].Rows)
+                    {
+                        item["EmpresaLogo"] = empresa.Logo;
+                    }
+                }
+                catch (Exception)
+                {
+                }
+				
+				
 
 				Reporte.DataSource = Cmd.ds.Tables["Datos"];
 				//Reporte.DataMember = "Datos";
