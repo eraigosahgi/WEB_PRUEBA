@@ -184,10 +184,9 @@ namespace HGICtrlGeneral.Perfiles
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
 
-                objeto_retorno.Usuario = objeto.Usuario;
-                objeto_retorno.Activado = objeto.Activado;
+                this.Delete(objeto_retorno);
 
-                objeto_retorno = this.Edit(objeto_retorno);
+                objeto_retorno = this.Add(objeto);
 
             }
             catch (Exception e)
