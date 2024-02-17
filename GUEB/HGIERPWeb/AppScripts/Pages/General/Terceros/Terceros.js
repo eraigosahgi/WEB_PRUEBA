@@ -1938,7 +1938,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		$("#txtTercero_EmailFE").dxTextBox({ value: data.StrMailFE });
 		Set_ActividadEconomicaTercero(data.StrActividadEco);
 		Set_PostalCodigoDIAN((data.StrCodPostal != null) ? data.StrCodPostal.toString() : "");
-		Set_RegimenVentasTercero((data.IntRegimen == 0) ? "0" : data.IntRegimen);
+		Set_RegimenVentasTercero((data.IntRegimen == 0) ? 0 : data.IntRegimen);
 		$("#txtTercero_Resp05").dxCheckBox({ value: data.IntResp05 });
 		$("#txtTercero_Resp07").dxCheckBox({ value: data.IntResp07 });
 		$("#txtTercero_Resp09").dxCheckBox({ value: data.IntResp09 });

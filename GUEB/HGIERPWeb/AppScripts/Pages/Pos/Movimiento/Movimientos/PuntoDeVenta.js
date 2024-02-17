@@ -3303,8 +3303,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         var cantidad = (configuracion_transaccion_puntoventa.compra_electronica || configuracion_transaccion_puntoventa.det_asume_cantidad == 1) ? true : false;
         var valor_unitario = (configuracion_transaccion_puntoventa.det_capturar_valor_unitario) ? false : true;
         //var valor =  (configuracion_transaccion_puntoventa.compra_electronica) ? true : false;
-        //var descuento = (configuracion_transaccion_puntoventa.compra_electronica) ? true : false;
-        var valor_descuento = (configuracion_transaccion_puntoventa.det_capturar_pordesc) ? false : true;
+        var descuento = (configuracion_transaccion_puntoventa.det_capturar_pordesc) ? false : true;
+        var valor_descuento = (configuracion_transaccion_puntoventa.det_capturar_valordesc) ? false : true;
         //var iva = (configuracion_transaccion_puntoventa.compra_electronica) ? true : false;
         //var Impuesto1 = (configuracion_transaccion_puntoventa.det_mostrar_vrimpuesto1) ? true : false;
         //var Impuesto2 =  (configuracion_transaccion_puntoventa.compra_electronica) ? true : false;
@@ -3315,18 +3315,30 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
 
 
-        if (producto_gratis && bien_cubierto && cantidad && valor_unitario && valor_descuento) {
-
+        if (producto_gratis && bien_cubierto && cantidad && valor_unitario && descuento && valor_descuento) {
+            console.log("pasa 1")
             if (ValidarCodigo_PuntoVenta(index)) {
+                console.log("pasa 2")
                 document.getElementById("txtPuntoDeVenta_Detalle_Boton_" + index).click();
             }
         } else {
+            console.log(configuracion_transaccion_puntoventa.det_asume_cantidad)
+            console.log(configuracion_transaccion_puntoventa.det_capturar_valor_unitario)
+            console.log(configuracion_transaccion_puntoventa.det_capturar_pordesc)
+            console.log(configuracion_transaccion_puntoventa.det_capturar_valordesc)
+
             if (configuracion_transaccion_puntoventa.det_asume_cantidad != 1) {
-                $('#txtPuntoDeVenta_Detalle_Cantidad_cursor_' + index).focus();
-            } if (configuracion_transaccion_puntoventa.det_capturar_valor_unitario) {
-                $('#txtPuntoDeVenta_Detalle_ValorUnitario_cursor_' + index).focus();
+                console.log("pasa cantidad", configuracion_transaccion_puntoventa.det_asume_cantidad)
+                $('#txtPuntoDeVenta_Detalle_Cantidad_' + index).focus();
+            } else if (configuracion_transaccion_puntoventa.det_capturar_valor_unitario) {
+                console.log("pasa valor un", configuracion_transaccion_puntoventa.det_capturar_valor_unitario )
+                $('#txtPuntoDeVenta_Detalle_ValorUnitario_' + index).focus();
             } else if (configuracion_transaccion_puntoventa.det_capturar_pordesc) {
-                $('#txtPuntoDeVenta_Detalle_Porcentaje_Des_cursor_' + index).focus();
+                console.log("pasa % des", configuracion_transaccion_puntoventa.det_capturar_pordesc)
+                $('#txtPuntoDeVenta_Detalle_Porcentaje_Des_' + index).focus();
+            } else if (configuracion_transaccion_puntoventa.det_capturar_valordesc) {
+                console.log("pasa valor des", configuracion_transaccion_puntoventa.det_capturar_valordesc)
+                $('#txtPuntoDeVenta_Detalle_VrDes_' + index).focus();
             }
         }
     }
