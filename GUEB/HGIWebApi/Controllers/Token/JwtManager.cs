@@ -181,11 +181,62 @@ namespace WebApi.Jwt
                                 datos_usuarios.DatUaNo = Cl_Fecha.GetFecha();
                                 break;
                             case 26:
-                                periodo_actual_modulo = datos_usuarios.IntPeriodoPo;
-                                anyo_actual_modulo = datos_usuarios.IntAnoPo;
-                                empresa_actual_modulo = datos_usuarios.IntEmpresaPo;
-                                datos_usuarios.IntEstadoPo = 1;
-                                datos_usuarios.DatUaPo = Cl_Fecha.GetFecha();
+                                if (datos_usuarios.IntPeriodoPo == 0 || datos_usuarios.IntAnoPo == 0 || datos_usuarios.IntEmpresaPo == 0)
+                                {
+                                    DateTime fechaActual = DateTime.Now;
+
+                                    short añoActual = Convert.ToInt16(fechaActual.Year);
+                                    short periodoActual = Convert.ToInt16(fechaActual.Month);
+
+                                    datos_calendario_ad = ctrl_calendario_ad.Consultar(añoActual, periodoActual);
+
+                                    if (datos_calendario_ad == null)
+                                    {
+                                        TblCalendarioAdm nuevoRegistro = new TblCalendarioAdm
+                                        {
+                                            IntAno = añoActual,
+                                            IntPeriodo = periodoActual,
+                                        };
+
+                                        ctrl_calendario_ad.Insertar(nuevoRegistro);
+
+                                        periodo_actual_modulo = periodoActual;
+                                        anyo_actual_modulo = añoActual;
+
+                                    }
+                                    else
+                                    {
+                                        periodo_actual_modulo = datos_calendario_ad.IntPeriodo;
+                                        anyo_actual_modulo = datos_calendario_ad.IntAno;
+                                    }
+
+                                    if (datos_usuarios.IntEmpresaPo == 0)
+                                    {
+                                        var empresas = ctrl_empresas.Consultar();
+                                        if (empresas != null && empresas.Count > 0)
+                                        {
+                                            datos_usuarios.IntEmpresaPo = empresas[0].IntIdEmpresa;
+                                        }
+                                        else
+                                            throw new ApplicationException("No se encontraron empresas");
+                                    }
+
+                                    empresa_actual_modulo = datos_usuarios.IntEmpresaPo;
+                                    datos_usuarios.IntAnoPo = anyo_actual_modulo;
+                                    datos_usuarios.IntPeriodoPo = periodo_actual_modulo;
+                                    datos_usuarios.IntEstadoPo = 1;
+                                    datos_usuarios.DatUaPo = Cl_Fecha.GetFecha();
+                                }
+                                else
+                                {
+                                    periodo_actual_modulo = datos_usuarios.IntPeriodoPo;
+                                    anyo_actual_modulo = datos_usuarios.IntAnoPo;
+                                    empresa_actual_modulo = datos_usuarios.IntEmpresaPo;
+                                    datos_usuarios.IntEstadoPo = 1;
+                                    datos_usuarios.DatUaPo = Cl_Fecha.GetFecha();
+                                }
+
+
                                 break;
 
                             default:
