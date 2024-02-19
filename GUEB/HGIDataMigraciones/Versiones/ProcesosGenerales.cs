@@ -157,6 +157,7 @@ namespace HGIDataMigraciones
 						SELECT TblOpciones.Aplicacion, TblOpciones.IdOpcion as Opcion, TblUsuarios.StrIdUsuario as Usuario
 						FROM TblOpciones, TblUsuarios
 						WHERE TblOpciones.IdOpcion = '" + codigo_permiso + @"' AND TblOpciones.Aplicacion = " + codigo_aplicacion + @"
+						AND TblUsuarios.IntEstadoUsuario=1
 						AND (CAST(TblOpciones.Aplicacion as nvarchar) + '-' + CAST(TblOpciones.IdOpcion as nvarchar) + '-' + TblUsuarios.StrIdUsuario)
 						NOT IN(Select CAST(TblOpcXUsuario.Aplicacion as nvarchar) + '-'+ CAST(Opcion as nvarchar)  + '-' + Usuario From TblOpcXUsuario)
 

@@ -340,13 +340,11 @@ namespace HGIDataMigraciones
 			if (Version < 20241102)
 			{
 				string sql = Version20241100.GetScript_20241102(auth);
-				if (!string.IsNullOrEmpty(sql))
-				{
-					EjcutarMigracion(empresa_identificacion, sql, "20241102", conexion_sql, Version);
-					GestionVistas.QryDetalleDocumentosCosto(auth);
-				}				
+
+				EjcutarMigracion(empresa_identificacion, sql, "20241102", conexion_sql, Version);
+				GestionVistas.QryDetalleDocumentosCosto(auth);
 			}
-			
+
 
 		}
 
