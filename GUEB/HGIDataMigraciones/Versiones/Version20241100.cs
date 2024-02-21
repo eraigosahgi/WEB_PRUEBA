@@ -173,53 +173,53 @@ namespace HGIDataMigraciones
 				sql = sql + @"/********** CASO 720400 Nuevo Permiso **********/
 						/*Se Inahiblitan todos los trigger de la tabla*/
 						ALTER TABLE TblOpciones DISABLE TRIGGER ALL"
-				+ Environment.NewLine
-				+ GestionPermisos.GestionPermisoBD(1, "10640B", "Impresion Lote", "UImpresionLote", "Ppal", 3, "Impresión Lote", "1063", 1, 0)
-				+ ProcesosGenerales.PermisosXPerfil(1, "10640B") + ProcesosGenerales.PermisosXUsuario(1, "10640B")
+						+ Environment.NewLine
+						+ GestionPermisos.GestionPermisoBD(1, "10640B", "Impresion Lote", "UImpresionLote", "Ppal", 3, "Impresión Lote", "1063", 1, 0)
+						+ ProcesosGenerales.PermisosXPerfil(1, "10640B") + ProcesosGenerales.PermisosXUsuario(1, "10640B")
 
-				+ @"/********** CASO 747788 Nuevos Permisos **********/"
-				+ GestionPermisos.GestionPermisoBD(1, "10221", "Inventario - Toma Física", "MTomaFisica", "Ppal", 1, "Toma Física de Inventario", "1022", 1, 1)
-				+ ProcesosGenerales.PermisosXPerfil(1, "10221") + ProcesosGenerales.PermisosXUsuario(1, "10221")
+						+ @"/********** CASO 747788 Nuevos Permisos **********/"
+						+ GestionPermisos.GestionPermisoBD(1, "10221", "Inventario - Toma Física", "MTomaFisica", "Ppal", 1, "Toma Física de Inventario", "1022", 1, 1)
+						+ ProcesosGenerales.PermisosXPerfil(1, "10221") + ProcesosGenerales.PermisosXUsuario(1, "10221")
 
-				+ GestionPermisos.GestionPermisoBD(1, "102211", "Toma Física", "MTomaFisica", "Ppal", 1, "Toma Física de Inventario", "10221", 1, 1)
-				+ ProcesosGenerales.PermisosXPerfil(1, "102211") + ProcesosGenerales.PermisosXUsuario(1, "102211")
+						+ GestionPermisos.GestionPermisoBD(1, "102211", "Toma Física", "MTomaFisica", "Ppal", 1, "Toma Física de Inventario", "10221", 1, 1)
+						+ ProcesosGenerales.PermisosXPerfil(1, "102211") + ProcesosGenerales.PermisosXUsuario(1, "102211")
 
-				+ GestionPermisos.GestionPermisoBD(1, "102212", "Toma Física por Fecha", "MTomaFisicaFecha", "Ppal", 3, "Toma Física de Inventario por fecha", "10221", 1, 1)
-				+ ProcesosGenerales.PermisosXPerfil(1, "102212") + ProcesosGenerales.PermisosXUsuario(1, "102212")
-
-
-				+ @"/********** CASO 733828 Nuevo Permiso **********/"
-				+ GestionPermisos.GestionPermisoBD(4, "402112", "Saldos Inventario", "SaldosInventario", "SaldosInventario", -1, "Saldos Inventarios", "40211", 1, 0)
-				+ ProcesosGenerales.PermisosXPerfil(4, "402112", true) + ProcesosGenerales.PermisosXUsuario(4, "402112")
-
-				+ GestionPermisos.GestionPermisoBD(1, "102118", "Saldos Inventario", "SaldosInventario", "SaldosInventario", -1, "Saldos Inventarios", "10211", 1, 0)
-				+ ProcesosGenerales.PermisosXPerfil(1, "102118", true) + ProcesosGenerales.PermisosXUsuario(1, "102118")
-
-				+ GestionPermisos.GestionPermisoBD(4, "402132", "Saldos Inventario", "SaldosInventario", "SaldosInventario", -1, "Saldos Inventarios", "40213", 1, 0)
-				+ ProcesosGenerales.PermisosXPerfil(4, "402132", true) + ProcesosGenerales.PermisosXUsuario(4, "402132")
+						+ GestionPermisos.GestionPermisoBD(1, "102212", "Toma Física por Fecha", "MTomaFisicaFecha", "Ppal", 3, "Toma Física de Inventario por fecha", "10221", 1, 1)
+						+ ProcesosGenerales.PermisosXPerfil(1, "102212") + ProcesosGenerales.PermisosXUsuario(1, "102212")
 
 
-				+ @"/********** CASO 734428 Nuevo Permiso **********/"
-				+ GestionPermisos.GestionPermisoBD(4, "402133", "Estado de Caja", "CmdEstadoCaja1", "EstadoDeCaja", -1, "Estado de Caja", "40213", 1, 0)
-				+ ProcesosGenerales.PermisosXPerfil(4, "402133", true) + ProcesosGenerales.PermisosXUsuario(4, "402133")
+						+ @"/********** CASO 733828 Nuevo Permiso **********/"
+						+ GestionPermisos.GestionPermisoBD(4, "402112", "Saldos Inventario", "SaldosInventario", "SaldosInventario", -1, "Saldos Inventarios", "40211", 1, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "402112", true) + ProcesosGenerales.PermisosXUsuario(4, "402112")
 
-				+ GestionPermisos.GestionPermisoBD(4, "402134", "Recaudos", "CmdRecaudos", "Recaudos", -1, "Recaudos", "40213", 1, 0)
-				+ ProcesosGenerales.PermisosXPerfil(4, "402134", true) + ProcesosGenerales.PermisosXUsuario(4, "402134")
+						+ GestionPermisos.GestionPermisoBD(1, "102118", "Saldos Inventario", "SaldosInventario", "SaldosInventario", -1, "Saldos Inventarios", "10211", 1, 0)
+						+ ProcesosGenerales.PermisosXPerfil(1, "102118", true) + ProcesosGenerales.PermisosXUsuario(1, "102118")
 
-				+ GestionPermisos.GestionPermisoBD(4, "402135", "Retiro", "CmdRetiro", "Retiro", -1, "Retiro", "40213", 1, 0)
-				+ ProcesosGenerales.PermisosXPerfil(4, "402135", true) + ProcesosGenerales.PermisosXUsuario(4, "402135")
-
-				+ GestionPermisos.GestionPermisoBD(4, "402136", "Cerrar Caja", "CmdCerrarCaja", "CerrarCaja", -1, "Cerrar Caja", "40213", 1, 0)
-				+ ProcesosGenerales.PermisosXPerfil(4, "402136", true) + ProcesosGenerales.PermisosXUsuario(4, "402136")
+						+ GestionPermisos.GestionPermisoBD(4, "402132", "Saldos Inventario", "SaldosInventario", "SaldosInventario", -1, "Saldos Inventarios", "40213", 1, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "402132", true) + ProcesosGenerales.PermisosXUsuario(4, "402132")
 
 
-				+ @"/********** CASO 731333 Nuevo Permiso **********/"
-				+ GestionPermisos.GestionPermisoBD(1, "104162", "Produccion vs Ensamble", "IProduccionvsEnsamble", "Ppal", 1, "Produccion vs Ensamble", "10416", 1, 0)
-				+ ProcesosGenerales.PermisosXPerfil(1, "104162") + ProcesosGenerales.PermisosXUsuario(1, "104162")
+						+ @"/********** CASO 734428 Nuevo Permiso **********/"
+						+ GestionPermisos.GestionPermisoBD(4, "402133", "Estado de Caja", "CmdEstadoCaja1", "EstadoDeCaja", -1, "Estado de Caja", "40213", 1, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "402133", true) + ProcesosGenerales.PermisosXUsuario(4, "402133")
 
-				+ Environment.NewLine
-				+ @"/*Se habilitan todos los trigger de la tabla*/
-					ALTER TABLE TblOpciones ENABLE TRIGGER ALL";
+						+ GestionPermisos.GestionPermisoBD(4, "402134", "Recaudos", "CmdRecaudos", "Recaudos", -1, "Recaudos", "40213", 1, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "402134", true) + ProcesosGenerales.PermisosXUsuario(4, "402134")
+
+						+ GestionPermisos.GestionPermisoBD(4, "402135", "Retiro", "CmdRetiro", "Retiro", -1, "Retiro", "40213", 1, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "402135", true) + ProcesosGenerales.PermisosXUsuario(4, "402135")
+
+						+ GestionPermisos.GestionPermisoBD(4, "402136", "Cerrar Caja", "CmdCerrarCaja", "CerrarCaja", -1, "Cerrar Caja", "40213", 1, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "402136", true) + ProcesosGenerales.PermisosXUsuario(4, "402136")
+
+
+						+ @"/********** CASO 731333 Nuevo Permiso **********/"
+						+ GestionPermisos.GestionPermisoBD(1, "104162", "Produccion vs Ensamble", "IProduccionvsEnsamble", "Ppal", 1, "Produccion vs Ensamble", "10416", 1, 0)
+						+ ProcesosGenerales.PermisosXPerfil(1, "104162") + ProcesosGenerales.PermisosXUsuario(1, "104162")
+
+						+ Environment.NewLine
+						+ @"/*Se habilitan todos los trigger de la tabla*/
+							ALTER TABLE TblOpciones ENABLE TRIGGER ALL";
 			}
 
 			if (auth.app_codigo >= 23)
@@ -279,8 +279,8 @@ namespace HGIDataMigraciones
 			if (auth.app_codigo >= 23)
 			{
 				sql = sql + @"/********** CASO 720400 Nuevo Permiso **********/
-						/*Se Inahiblitan todos los trigger de la tabla*/
-						ALTER TABLE TblOpciones DISABLE TRIGGER ALL"
+								/*Se Inahiblitan todos los trigger de la tabla*/
+								ALTER TABLE TblOpciones DISABLE TRIGGER ALL"
 
 								+ Environment.NewLine
 
@@ -347,10 +347,79 @@ namespace HGIDataMigraciones
 								+ GestionPermisos.GestionPermisoBD(25, "2550012", "Planilla Pago", "Reportes", "Ppal", 1, "", "255001", 0, 0, "icon-coins", "NOMRPlanillaPago")
 								+ ProcesosGenerales.PermisosXPerfil(25, "2550012") + ProcesosGenerales.PermisosXUsuario(25, "2550012")
 
-				+ Environment.NewLine
+								+ Environment.NewLine
 
 								+ @"/*Se habilitan todos los trigger de la tabla*/
 								ALTER TABLE TblOpciones ENABLE TRIGGER ALL";
+			}
+
+			return sql;
+		}
+
+		/// <summary>
+		/// Script versión 2024.1 Rev3
+		/// Código Versión: 20241103
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20241103(ObjAutenticacion auth)
+		{
+			string sql = @"
+				/********** Nuevos Campos **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntUltAppAuth' AND TABLE_NAME = 'TblUsuarios')
+				BEGIN
+					ALTER TABLE TblUsuarios
+					ADD IntUltAppAuth smallint NULL;
+				END
+
+
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntEdicion' AND TABLE_NAME = 'TblReportes')
+				BEGIN
+					ALTER TABLE TblReportes
+					ADD IntEdicion int NULL;
+				END";
+
+			if (auth.app_codigo >= 23)
+			{
+				sql += GestionPermisos.GestionPermisoBD(23, "2310621", "Dispersión de Fondos", "UTPagos", "Ppal", -1, "Pago Electrónicos", "1062", 1, 0, "fas fa-file-invoice-dollar", "DispersionFondosAd")
+				+ GestionPermisos.GestionPermisoBD(23, "23500", "Reportes", "Reportes", "Ppal", -1, "", "23", 0, 0, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(23, "235001", "Movimientos", "Reportes", "Ppal", -1, "", "23500", 0, 0, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(23, "2350011", "Documentos", "Reportes", "Ppal", -1, "", "235001", 0, 0, "icon-file-presentation", "ADRDocumentos")
+				+ GestionPermisos.GestionPermisoBD(23, "2350012", "Cartera", "Reportes", "Ppal", -1, "", "235001", 0, 0, "font-size-icon fas fa-file-invoice-dollar", "ADSRCartera")
+				+ GestionPermisos.GestionPermisoBD(23, "2350013", "Inventarios", "Reportes", "Ppal", -1, "", "235001", 0, 0, "icon-clipboard5", "ADRInventarios")
+				+ GestionPermisos.GestionPermisoBD(23, "2350014", "Pedidos", "Reportes", "Ppal", -1, "", "235001", 0, 0, "fas fa-file-signature", "ADRPedidos")
+				+ GestionPermisos.GestionPermisoBD(23, "2350015", "Tesoreria", "Reportes", "Ppal", -1, "", "235001", 0, 0, "icon-coins", "ADRTesoreria")
+				+ GestionPermisos.GestionPermisoBD(23, "235002", "Gestión", "Reportes", "Ppal", -1, "", "23500", 0, 0, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(23, "2350021", "Costos", "Reportes", "Ppal", -1, "", "235002", 0, 0, "icon-coins", "ADRCostos")
+				+ GestionPermisos.GestionPermisoBD(24, "24500", "Reportes", "Reportes", "Ppal", -1, "", "24", 0, 0, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(24, "245001", "Generales", "Reportes", "Ppal", -1, "", "24500", 0, 0, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(24, "2450011", "Contables", "Reportes", "Ppal", -1, "", "245001", 0, 0, "icon-file-presentation", "CONRContables")
+				+ GestionPermisos.GestionPermisoBD(24, "2450012", "Tributarios", "Reportes", "Ppal", -1, "", "245001", 0, 0, "icon-stats-growth", "CONRTributarios")
+				+ GestionPermisos.GestionPermisoBD(25, "2530612", "Dispersión de Fondos", "UPagosElectronicos", "Ppal", -1, "Pagos Electronicos", "253061", 1, 0, "fas fa-file-invoice", "DispersionFondos")
+				+ GestionPermisos.GestionPermisoBD(25, "25500", "Reportes", "Reportes", "Ppal", -1, "", "25", 0, 0, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(25, "255001", "Informes Nómina", "Reportes", "Ppal", -1, "", "25500", 0, 0, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(25, "2550011", "Liquidación", "Reportes", "Ppal", -1, "", "255001", 0, 0, "icon-file-presentation", "NOMRInformesNomina")
+				+ GestionPermisos.GestionPermisoBD(25, "2550012", "Planilla Pago", "Reportes", "Ppal", -1, "", "255001", 0, 0, "icon-coins", "NOMRPlanillaPago")
+				+ GestionPermisos.GestionPermisoBD(26, "26500", "Reportes", "Reportes", "Ppal", -1, "", "26", 0, 0, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(26, "265001", "Maestros", "Reportes", "Ppal", -1, "", "26500", 0, 0, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(26, "2650011", "Maestros", "Reportes", "Ppal", -1, "", "265001", 0, 0, "icon-primitive-dot", "POSRMaestros")
+				+ GestionPermisos.GestionPermisoBD(26, "265002", "Movimientos", "Reportes", "Ppal", -1, "", "26500", 0, 0, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(26, "2650021", "Documentos", "Reportes", "Ppal", -1, "", "265002", 0, 0, "icon-file-presentation", "POSRDocumentos")
+				+ GestionPermisos.GestionPermisoBD(26, "2650022", "Punto de Venta", "Reportes", "Ppal", -1, "", "265002", 0, 0, "icon-typewriter", "POSRPuntodeVenta")
+				+ GestionPermisos.GestionPermisoBD(26, "2650023", "Inventarios", "Reportes", "Ppal", -1, "", "265002", 0, 0, "icon-clipboard5", "POSRInventarios")
+				+ GestionPermisos.GestionPermisoBD(26, "2650024", "Cartera", "Reportes", "Ppal", -1, "", "265002", 0, 0, "font-size-icon fas fa-file-invoice-dollar", "POSRCartera")
+				+ GestionPermisos.GestionPermisoBD(26, "265003", "Gestión", "Reportes", "Ppal", -1, "", "26500", 0, 0, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(26, "2650031", "Costos", "Reportes", "Ppal", -1, "", "265003", 0, 0, "icon-coins", "POSRCostos")
+				+ GestionPermisos.GestionPermisoBD(26, "265004", "Sistema", "Reportes", "Ppal", -1, "", "26500", 0, 0, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(26, "2650041", "Seguridad", "Reportes", "Ppal", -1, "", "265004", 0, 0, "icon-hammer-wrench", "POSRSeguridad");
+			}
+			else
+			{
+				sql += GestionPermisos.GestionPermisoBD(4, "404144", "Cuadre Caja", "ICuadreCaja", "Ppal", 1, "Cuadre Caja", "40414", 1, 0)
+					+ ProcesosGenerales.PermisosXPerfil(4, "404144") + ProcesosGenerales.PermisosXUsuario(4, "404144");
 			}
 
 			return sql;
