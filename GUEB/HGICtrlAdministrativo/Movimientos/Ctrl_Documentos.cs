@@ -46,7 +46,10 @@ namespace HGICtrlAdministrativo.Movimientos
                 Ctrl_Documentos _documento = new Ctrl_Documentos(autenticacion);
                 TblDocumentos doc_consecutivo = documento;
 
-                if (empresa.IntTempxUsuario)
+                Ctrl_Pendientes _pendientes = new Ctrl_Pendientes(autenticacion);
+                var esTemporal = _pendientes.ConsultarDocumento(documento.IntDocumento);
+
+                if (empresa.IntTempxUsuario && esTemporal)
                 {
                     #region Documento
 

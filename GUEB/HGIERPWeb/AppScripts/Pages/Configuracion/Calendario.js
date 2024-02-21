@@ -479,8 +479,8 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 	    const fechaMaxima = '' + fechaActual.getFullYear() + '-12-31';
 
 		$("#txtCalendario_Periodo").dxTextBox({ value: "", disabled: false });		
-		$("#txtCalendario_FechaInicial").dxDateBox({ value: "", min: fechaMinima, max: fechaMaxima });		
-		$("#txtCalendario_FechaFinal").dxDateBox({ value: "", min: fechaMinima, max: fechaMaxima });
+		$("#txtCalendario_FechaInicial").dxDateBox({ value: "" /*, min: fechaMinima, max: fechaMaxima*/ });		
+		$("#txtCalendario_FechaFinal").dxDateBox({ value: "" /*, min: fechaMinima, max: fechaMaxima*/ });
 		$("#txtCalendario_Tasa").dxNumberBox({ value: 0 });
 		$("#txtCalendario_Dias").dxNumberBox({ value: 0, disabled: true });
 		$("#txtCalendario_Festivos").dxNumberBox({ value: 0, disabled: true });

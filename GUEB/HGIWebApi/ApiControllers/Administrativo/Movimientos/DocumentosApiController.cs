@@ -1309,6 +1309,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             }
             catch (Exception e)
             {
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("PRIMARY KEY"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "Ya existe un registro con la misma forma de pago y documento de referencia.");
+                    }
+
+                }
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
@@ -1422,11 +1430,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     throw new ApplicationException("No se encontro registro" + key);
                 }
 
+                _registro.Delete(registro);
+
                 // Actualizar registro con los nuevos datos
                 JsonConvert.PopulateObject(datos, registro);
 
                 // Actualizar registro
-                _registro.Actualizar(registro);
+                _registro.Insertar(registro);
 
                 return Request.CreateResponse(HttpStatusCode.OK);
             }

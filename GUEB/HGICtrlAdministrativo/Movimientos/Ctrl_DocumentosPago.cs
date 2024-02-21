@@ -266,6 +266,7 @@ namespace HGICtrlAdministrativo.Movimientos
 					objeto.IdRegistro = objeto_bd.IdRegistro;
 					objeto.IdSeguridad = objeto_bd.IdSeguridad;
 					objeto.StrBanco = string.IsNullOrEmpty(objeto.StrBanco) ? objeto_bd.StrBanco : objeto.StrBanco;
+
 					this.Delete(objeto_bd);
 
 					this.Add(objeto);

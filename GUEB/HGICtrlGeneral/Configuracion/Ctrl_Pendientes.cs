@@ -226,6 +226,21 @@ namespace HGICtrlGeneral.Configuracion
             return lista;
         }
 
+
+        /// <summary>
+        /// Obtiene lista de temporales disponibles
+        /// </summary>
+        /// <returns>datos</returns>
+        public bool ConsultarDocumento(int Documento)
+        {
+
+            var documentoEnPendientes = context.TblPendientes
+                                        .Any(p => p.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                                        && p.IntDocumento == Documento);
+
+            return documentoEnPendientes;
+        }
+
         #endregion
 
     }

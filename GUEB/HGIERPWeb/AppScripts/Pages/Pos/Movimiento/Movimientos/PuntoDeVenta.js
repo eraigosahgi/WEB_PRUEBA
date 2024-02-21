@@ -9818,18 +9818,26 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
                             var columnaDocRef = grid.columnOption("StrDocref");
                             var celdaDocRef = datosRow.data[columnaDocRef.dataField];
-                            var tieneDocRef = celdaDocRef !== null && celdaDocRef !== "" && celdaDocRef !== undefined
+                            var tieneDocRef = celdaDocRef !== null && celdaDocRef !== "" && celdaDocRef !== undefined;
 
                             var columnaValor = grid.columnOption("IntValor");
                             var celdaValor = datosRow.data[columnaValor.dataField];
-                            var tieneValor = celdaValor !== null && celdaValor !== "" && celdaValor !== undefined
+                            var tieneValor = celdaValor !== null && celdaValor !== "" && celdaValor !== undefined;
 
-                            if (tieneFormaPago && tieneDocRef && tieneValor) {
-                                $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").saveEditData();
-                                setTimeout(function () {
-                                    $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").addRow();
-                                }, 1500);
-                            }
+                            validarFormaPagoExistente(grid, rowIndex, columnaFormaPago.dataField, celdaFormaPago, columnaDocRef.dataField, celdaDocRef).then(function (formaPagoExistente) {
+                                if (!formaPagoExistente && tieneFormaPago && tieneDocRef && tieneValor) {
+                                    $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").saveEditData();
+                                    setTimeout(function () {
+                                        $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").addRow();
+                                    }, 1500);
+                                }
+
+                                if (formaPagoExistente) {
+                                    DevExpress.ui.notify("Ya existe un registro con la misma forma de pago y documento de referencia.", 'error', 3000);
+                                    ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento);
+                                }
+                            });                   
+
                         }
                     }
                 } else {
@@ -9851,12 +9859,20 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             var celdaValor = datosRow.data[columnaValor.dataField];
                             var tieneValor = celdaValor !== null && celdaValor !== "" && celdaValor !== undefined
 
-                            if (tieneFormaPago && tieneDocRef && tieneValor) {
-                                $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").saveEditData();
-                                setTimeout(function () {
-                                    $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").addRow();
-                                }, 1500);
-                            }
+                            validarFormaPagoExistente(grid, rowIndex, columnaFormaPago.dataField, celdaFormaPago, columnaDocRef.dataField, celdaDocRef).then(function (formaPagoExistente) {
+                                if (!formaPagoExistente && tieneFormaPago && tieneDocRef && tieneValor) {
+                                    $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").saveEditData();
+                                    setTimeout(function () {
+                                        $("#PuntoDeVenta_ModalPagoDocumento_gridMovimientos").dxDataGrid("instance").addRow();
+                                    }, 1500);
+                                }
+
+                                if (formaPagoExistente) {
+                                    DevExpress.ui.notify("Ya existe un registro con la misma forma de pago y documento de referencia.", 'error', 3000);
+                                    ConsultarPagosDocumentoPOS(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento);
+                                }
+                            });
+
                         }
                     }
                 }
@@ -9931,9 +9947,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                     dataField: 'IntForPago',
                     caption: 'Forma de pago',
                     allowEditing: lectura,
-                    setCellValue(rowData, value) {
+                    setCellValue(rowData, value, currentRowData) {
                         rowData.IntForPago = value;
                         rowData.StrBanco = BuscarBancoDefecto(value);
+                        if (currentRowData.StrDocref == null || currentRowData.StrDocref == '') {
+                            rowData.StrDocref = 0;                           
+                        }
                     },
                     disabled: false,
                     lookup: {
@@ -10035,6 +10054,27 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     }
 
+    function validarFormaPagoExistente(grid, rowIndex, columnaFormaPago, formaPago, columnaDocRef, docRef) {
+        return new Promise(function (resolve, reject) {
+            var filas = grid.getVisibleRows();
+            var formaPagoExistente = false;
+
+            for (var i = 0; i < filas.length; i++) {
+                if (i !== rowIndex) {
+
+                    var formaPagoFila = filas[i].data[columnaFormaPago];
+                    var docRefFila = filas[i].data[columnaDocRef];
+
+                    if (formaPagoFila == formaPago && docRefFila == docRef) {
+                        formaPagoExistente = true;
+                        break;
+                    }
+                }
+            }
+            resolve(formaPagoExistente)
+        })
+    }
+
     function BuscarBancoDefecto(codigo) {
         var existe = false;
         var Banco = '0';
@@ -10053,7 +10093,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
     // Función para mostrar y cargar datos al grid de pagos
     function ConsultarDocumentosPagoPos(data) {
-
+        
         valor_cambio = $('#PuntoDeVenta_Total').dxNumberBox("instance").option().value * -1;
 
         data.habilitar_documento = true;
@@ -10205,8 +10245,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                     }
                                 });
                             }
-                        } else {
+                        } else {                          
                             DevExpress.ui.notify(data.documento.Strmensaje, 'error', 6000);
+                            $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.documento.IntDocumento });
+                            txt_hgi_PuntoDeVenta_Documento = data.documento.IntDocumento;
+                            PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
                         }
                     }
                 });
