@@ -10595,17 +10595,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             },
             toolbar: {
                 items: [
-                  {
-                      location: "after",
-                      widget: "dxButton",
-                      //visible: Agregar,
-                      options: {
-                          icon: "add", elementAttr: { title: "Nuevo" },
-                          onClick: function () {
-                              $("#gridDetalleCierre_puntoVenta").dxDataGrid("instance").addRow();
-                          }
-                      }
-                  }
+                  //{
+                  //    location: "after",
+                  //    widget: "dxButton",
+                  //    //visible: Agregar,
+                  //    options: {
+                  //        icon: "add", elementAttr: { title: "Nuevo" },
+                  //        onClick: function () {
+                  //            $("#gridDetalleCierre_puntoVenta").dxDataGrid("instance").addRow();
+                  //        }
+                  //    }
+                  //}
                 ]
             },
             highlightChanges: false,
@@ -10654,9 +10654,25 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             onFocusedCellChanging: function (e) {
                 var total = saldo_caja;
                 var retiro = retiro_caja;
+                var rowIndex = e.newRowIndex;
+                var grid = $("#gridDetalleCierre_puntoVenta").dxDataGrid("instance");
+                var datosRow = grid.getVisibleRows()[rowIndex];
 
                 if (e.newColumnIndex == 3 && e.prevColumnIndex == 3) {
                     if (e.event.key === "Enter") {
+
+                        var columnaFormaPago = grid.columnOption("IntFormaPago");
+                        var celdaFormaPago = datosRow.data[columnaFormaPago.dataField];
+                        var tieneFormaPago = celdaFormaPago !== null && celdaFormaPago !== "" && celdaFormaPago !== undefined
+
+                        var columnaCantidad = grid.columnOption("IntCant");
+                        var celdaCantidad = datosRow.data[columnaCantidad.dataField];
+                        var tieneCantidad = celdaCantidad !== null && celdaCantidad !== "" && celdaCantidad !== undefined;
+
+                        var columnaValorUni = grid.columnOption("IntValorUni");
+                        var celdaValorUni = datosRow.data[columnaValorUni.dataField];
+                        var tieneValorUni = celdaValorUni !== null && celdaValorUni !== "" && celdaValorUni !== undefined;
+
                         e.rows.forEach(function (valor, indice, array) {
                             total -= (valor.data.IntCant * valor.data.IntValorUni);
                             retiro += (valor.data.IntCant * valor.data.IntValorUni);
@@ -10688,7 +10704,10 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 },
                             });
 
-                            $("#gridDetalleCierre_puntoVenta").dxDataGrid("instance").addRow();
+
+                            if (tieneFormaPago && tieneCantidad && tieneValorUni) {
+                                $("#gridDetalleCierre_puntoVenta").dxDataGrid("instance").addRow();
+                            }
                         }
                     }
                 }
@@ -10830,9 +10849,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 {
                     caption: 'Denominación',
                     dataField: 'IntDenominacion',
-                    setCellValue(rowData, value) {
+                    setCellValue(rowData, value, currentRowData) {
                         rowData.IntDenominacion = value;
                         rowData.IntValorUni = BuscarValorDenominacion(value);
+                        if (currentRowData.IntFormaPago == null || currentRowData.IntFormaPago == '' || currentRowData.IntFormaPago == undefined) {
+	                        rowData.IntFormaPago = '0';
+	                    }
                     },
                     lookup: {
                         dataSource: listaDenominaciones,
@@ -10854,6 +10876,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             precision: ptro_gen_cantidad_decimales,
                         },
                     },
+                    setCellValue(rowData, value, currentRowData) {
+                        rowData.IntCant = value;
+                        if (currentRowData.IntFormaPago == null || currentRowData.IntFormaPago == '' || currentRowData.IntFormaPago == undefined) {
+                            rowData.IntFormaPago = '0';
+                        }
+                    },
                 },
                 {
                     caption: 'Valor Unitario',
@@ -10867,6 +10895,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         format: {
                             type: "fixedPoint",
                             precision: ptro_gen_valor_decimales,
+                        }
+                    },
+                    setCellValue(rowData, value, currentRowData) {
+                        rowData.IntValorUni = value;
+                        if (currentRowData.IntFormaPago == null || currentRowData.IntFormaPago == '' || currentRowData.IntFormaPago == undefined) {
+                            rowData.IntFormaPago = '0';
                         }
                     },
                 },
@@ -10907,9 +10941,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                         var grid = $("#gridDetalleCierre_puntoVenta").dxDataGrid("instance");
                                         var rowIndex = options.rowIndex;
                                         var rowKey = options.key;
+
                                         if (rowIndex !== undefined && rowKey !== undefined) {
-                                            grid.deleteRow(rowIndex);
-                                            actualizarValoresCerrar();
+                                            try {
+                                                grid.deleteRow(rowIndex);
+                                                actualizarValoresCerrar();
+                                            } catch (e) {
+                                            }
+                                        }
+
+                                        if (grid.getVisibleRows().length == 0) {
+                                            grid.addRow();
                                         }
                                     }
                                 }).removeClass("dx-button dx-button-normal dx-widget")
@@ -11006,17 +11048,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             },
             toolbar: {
                 items: [
-                  {
-                      location: "after",
-                      widget: "dxButton",
-                      //visible: Agregar,
-                      options: {
-                          icon: "add", elementAttr: { title: "Nuevo" },
-                          onClick: function () {
-                              $("#gridDetalleRetiroParcial_puntoVenta").dxDataGrid("instance").addRow();
-                          }
-                      }
-                  }
+                  //{
+                  //    location: "after",
+                  //    widget: "dxButton",
+                  //    //visible: Agregar,
+                  //    options: {
+                  //        icon: "add", elementAttr: { title: "Nuevo" },
+                  //        onClick: function () {
+                  //            $("#gridDetalleRetiroParcial_puntoVenta").dxDataGrid("instance").addRow();
+                  //        }
+                  //    }
+                  //}
                 ]
             },
             highlightChanges: false,
@@ -11063,8 +11105,24 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 actualizarValoresRetiro();
             },
             onFocusedCellChanging: function (e) {
+                var rowIndex = e.newRowIndex;
+                var grid = $("#gridDetalleRetiroParcial_puntoVenta").dxDataGrid("instance");
+                var datosRow = grid.getVisibleRows()[rowIndex];
+
                 if (e.newColumnIndex == 3 && e.prevColumnIndex == 3) {
                     if (e.event.key === "Enter") {
+                        var columnaFormaPago = grid.columnOption("IntFormaPago");
+                        var celdaFormaPago = datosRow.data[columnaFormaPago.dataField];
+                        var tieneFormaPago = celdaFormaPago !== null && celdaFormaPago !== "" && celdaFormaPago !== undefined
+
+                        var columnaCantidad = grid.columnOption("IntCant");
+                        var celdaCantidad = datosRow.data[columnaCantidad.dataField];
+                        var tieneCantidad = celdaCantidad !== null && celdaCantidad !== "" && celdaCantidad !== undefined;
+
+                        var columnaValorUni = grid.columnOption("IntValorUni");
+                        var celdaValorUni = datosRow.data[columnaValorUni.dataField];
+                        var tieneValorUni = celdaValorUni !== null && celdaValorUni !== "" && celdaValorUni !== undefined;
+
                         var total = saldo_caja;
                         var retiro = retiro_caja;
                         e.rows.forEach(function (valor, indice, array) {
@@ -11102,7 +11160,11 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                 },
                             });
 
-                            $("#gridDetalleRetiroParcial_puntoVenta").dxDataGrid("instance").addRow();
+
+                            if (tieneFormaPago && tieneCantidad && tieneValorUni) {
+                                $("#gridDetalleRetiroParcial_puntoVenta").dxDataGrid("instance").addRow();
+                            }
+                            
                         }
                     }
                 }
@@ -11253,9 +11315,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 {
                     caption: 'Denominación',
                     dataField: 'IntDenominacion',
-                    setCellValue(rowData, value) {
+                    setCellValue(rowData, value, currentRowData) {
                         rowData.IntDenominacion = value;
                         rowData.IntValorUni = BuscarValorDenominacion(value);
+                        if (currentRowData.IntFormaPago == null || currentRowData.IntFormaPago == '' || currentRowData.IntFormaPago == undefined) {
+                            rowData.IntFormaPago = '0';
+                        }
                     },
                     lookup: {
                         dataSource: listaDenominaciones,
@@ -11277,6 +11342,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             precision: ptro_gen_cantidad_decimales,
                         }
                     },
+                    setCellValue(rowData, value, currentRowData) {
+                        rowData.IntCant = value;
+                        if (currentRowData.IntFormaPago == null || currentRowData.IntFormaPago == '' || currentRowData.IntFormaPago == undefined) {
+                            rowData.IntFormaPago = '0';
+                        }
+                    },
                 },
                 {
                     caption: 'Valor Unitario',
@@ -11290,6 +11361,12 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                         format: {
                             type: "fixedPoint",
                             precision: ptro_gen_valor_decimales,
+                        }
+                    },
+                    setCellValue(rowData, value, currentRowData) {
+                        rowData.IntValorUni = value;
+                        if (currentRowData.IntFormaPago == null || currentRowData.IntFormaPago == '' || currentRowData.IntFormaPago == undefined) {
+                            rowData.IntFormaPago = '0';
                         }
                     },
                 },
@@ -11331,9 +11408,17 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                         var grid = $("#gridDetalleRetiroParcial_puntoVenta").dxDataGrid("instance");
                                         var rowIndex = options.rowIndex;
                                         var rowKey = options.key;
+
                                         if (rowIndex !== undefined && rowKey !== undefined) {
-                                            grid.deleteRow(rowIndex);
-                                            actualizarValoresRetiro();
+                                            try {
+                                                grid.deleteRow(rowIndex);
+                                                actualizarValoresRetiro();
+                                            } catch (e) {
+                                            }
+                                        }
+
+                                        if (grid.getVisibleRows().length == 0) {
+                                            grid.addRow();
                                         }
                                     }
                                 }).removeClass("dx-button dx-button-normal dx-widget")

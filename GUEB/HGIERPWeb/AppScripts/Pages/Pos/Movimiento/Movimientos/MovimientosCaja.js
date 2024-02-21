@@ -812,7 +812,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
                 $('.AbrirCaja_Observaciones').dxTextArea({
                     tabIndex: 402126,
-                    height: 100,
+                    height: 80,
                     onValueChanged: function (data) {
                         Datos_MovimientosCaja_Detalle_Observaciones = data.value;
                     },
@@ -952,7 +952,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 
             $('.AbrirCaja_Observaciones').dxTextArea({
                 tabIndex: 402126,
-                height: 100,
+                height: 80,
                 onValueChanged: function (data) {
                     Datos_MovimientosCaja_Detalle_Observaciones = data.value;
                 },
@@ -1445,16 +1445,16 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             },
             toolbar: {
                 items: [
-                  {
-                      location: "after",
-                      widget: "dxButton",
-                      options: {
-                          icon: "add", elementAttr: { title: "Nuevo" },
-                          onClick: function () {
-                              $("#gridDetalleApertura").dxDataGrid("instance").addRow();
-                          }
-                      }
-                  }
+                  //{
+                  //    location: "after",
+                  //    widget: "dxButton",
+                  //    options: {
+                  //        icon: "add", elementAttr: { title: "Nuevo" },
+                  //        onClick: function () {
+                  //            $("#gridDetalleApertura").dxDataGrid("instance").addRow();
+                  //        }
+                  //    }
+                  //}
                 ]
             },
             highlightChanges: false,
@@ -1501,10 +1501,29 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 actualizarValoresAbrir();
             },
             onFocusedCellChanging: function (e) {
+                var rowIndex = e.newRowIndex;
+                var grid = $("#gridDetalleApertura").dxDataGrid("instance");
+                var datosRow = grid.getVisibleRows()[rowIndex];
+
                 if (e.newColumnIndex == 3 && e.prevColumnIndex == 3) {
                     if (e.event.key === "Enter") {
+                        var columnaFormaPago = grid.columnOption("IntFormaPago");
+                        var celdaFormaPago = datosRow.data[columnaFormaPago.dataField];
+                        var tieneFormaPago = celdaFormaPago !== null && celdaFormaPago !== "" && celdaFormaPago !== undefined
+
+                        var columnaCantidad = grid.columnOption("IntCant");
+                        var celdaCantidad = datosRow.data[columnaCantidad.dataField];
+                        var tieneCantidad = celdaCantidad !== null && celdaCantidad !== "" && celdaCantidad !== undefined;
+
+                        var columnaValorUni = grid.columnOption("IntValorUni");
+                        var celdaValorUni = datosRow.data[columnaValorUni.dataField];
+                        var tieneValorUni = celdaValorUni !== null && celdaValorUni !== "" && celdaValorUni !== undefined;
+
                         actualizarValoresAbrir();
-                        $("#gridDetalleApertura").dxDataGrid("instance").addRow();
+
+                        if (tieneFormaPago && tieneCantidad && tieneValorUni) {
+                            $("#gridDetalleApertura").dxDataGrid("instance").addRow();
+                        }
                     }
                 }
             },
@@ -1653,9 +1672,12 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
 	            {
 	                caption: 'Denominación',
 	                dataField: 'IntDenominacion',
-	                setCellValue(rowData, value) {
+	                setCellValue(rowData, value, currentRowData) {
 	                    rowData.IntDenominacion = value;
 	                    rowData.IntValorUni = BuscarValorDenominacion(value);
+	                    if (currentRowData.IntFormaPago == null || currentRowData.IntFormaPago == '' || currentRowData.IntFormaPago == undefined) {
+	                        rowData.IntFormaPago = '0';
+	                    }
 	                },
 	                lookup: {
 	                    dataSource: listaDenominaciones,
@@ -1677,6 +1699,12 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                             precision: ptro_gen_cantidad_decimales,
                         }
                     },
+                    setCellValue(rowData, value, currentRowData) {
+                        rowData.IntCant = value;
+                        if (currentRowData.IntFormaPago == null || currentRowData.IntFormaPago == '' || currentRowData.IntFormaPago == undefined ) {
+                            rowData.IntFormaPago = '0';
+                        }
+                    },
                 },
                 {
                     caption: 'Valor Unitario',
@@ -1690,6 +1718,12 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         format: {
                             type: "fixedPoint",
                             precision: ptro_gen_valor_decimales,
+                        }
+                    },
+                    setCellValue(rowData, value, currentRowData) {
+                        rowData.IntValorUni = value;
+                        if (currentRowData.IntFormaPago == null || currentRowData.IntFormaPago == '' || currentRowData.IntFormaPago == undefined) {
+                            rowData.IntFormaPago = '0';
                         }
                     },
                 },
@@ -1732,8 +1766,16 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                                         var rowIndex = options.rowIndex;
                                         var rowKey = options.key;
                                         if (rowIndex !== undefined && rowKey !== undefined) {
-                                            grid.deleteRow(rowIndex);
-                                            actualizarValoresAbrir();
+                                            try {
+                                                grid.deleteRow(rowIndex);
+                                                actualizarValoresAbrir();
+                                            } catch (e) {
+                                            }
+
+                                        }
+
+                                        if (grid.getVisibleRows().length == 0) {
+                                            grid.addRow();
                                         }
                                     }
                                 }).removeClass("dx-button dx-button-normal dx-widget")
@@ -1858,17 +1900,17 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             },
             toolbar: {
                 items: [
-                  {
-                      location: "after",
-                      widget: "dxButton",
-                      //visible: Agregar,
-                      options: {
-                          icon: "add", elementAttr: { title: "Nuevo" },
-                          onClick: function () {
-                              $("#gridDetalleCierre").dxDataGrid("instance").addRow();
-                          }
-                      }
-                  }
+                  //{
+                  //    location: "after",
+                  //    widget: "dxButton",
+                  //    //visible: Agregar,
+                  //    options: {
+                  //        icon: "add", elementAttr: { title: "Nuevo" },
+                  //        onClick: function () {
+                  //            $("#gridDetalleCierre").dxDataGrid("instance").addRow();
+                  //        }
+                  //    }
+                  //}
                 ]
             },
             highlightChanges: false,
@@ -1917,9 +1959,25 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             onFocusedCellChanging: function (e) {
                 var total = saldo_caja;
                 var retiro = retiro_caja;
+                var rowIndex = e.newRowIndex;
+                var grid = $("#gridDetalleCierre").dxDataGrid("instance");
+                var datosRow = grid.getVisibleRows()[rowIndex];
 
                 if (e.newColumnIndex == 3 && e.prevColumnIndex == 3) {
                     if (e.event.key === "Enter") {
+
+                        var columnaFormaPago = grid.columnOption("IntFormaPago");
+                        var celdaFormaPago = datosRow.data[columnaFormaPago.dataField];
+                        var tieneFormaPago = celdaFormaPago !== null && celdaFormaPago !== "" && celdaFormaPago !== undefined
+
+                        var columnaCantidad = grid.columnOption("IntCant");
+                        var celdaCantidad = datosRow.data[columnaCantidad.dataField];
+                        var tieneCantidad = celdaCantidad !== null && celdaCantidad !== "" && celdaCantidad !== undefined;
+
+                        var columnaValorUni = grid.columnOption("IntValorUni");
+                        var celdaValorUni = datosRow.data[columnaValorUni.dataField];
+                        var tieneValorUni = celdaValorUni !== null && celdaValorUni !== "" && celdaValorUni !== undefined;
+
                         e.rows.forEach(function (valor, indice, array) {
                             total -= (valor.data.IntCant * valor.data.IntValorUni);
                             retiro += (valor.data.IntCant * valor.data.IntValorUni);
@@ -1951,7 +2009,9 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                                 },
                             });
 
-                            $("#gridDetalleCierre").dxDataGrid("instance").addRow();
+                            if (tieneFormaPago && tieneCantidad && tieneValorUni) {
+                                $("#gridDetalleCierre").dxDataGrid("instance").addRow();
+                            }
                         }
                     }
                 }
@@ -2101,9 +2161,12 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 {
                     caption: 'Denominación',
                     dataField: 'IntDenominacion',
-                    setCellValue(rowData, value) {
+                    setCellValue(rowData, value, currentRowData) {
                         rowData.IntDenominacion = value;
                         rowData.IntValorUni = BuscarValorDenominacion(value);
+	                    if (currentRowData.IntFormaPago == null || currentRowData.IntFormaPago == '' || currentRowData.IntFormaPago == undefined) {
+	                        rowData.IntFormaPago = '0';
+	                    }
                     },
                     lookup: {
                         dataSource: listaDenominaciones,
@@ -2125,6 +2188,12 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                             precision: ptro_gen_cantidad_decimales,
                         },
                     },
+                    setCellValue(rowData, value, currentRowData) {
+                        rowData.IntCant = value;
+                        if (currentRowData.IntFormaPago == null || currentRowData.IntFormaPago == '' || currentRowData.IntFormaPago == undefined) {
+                            rowData.IntFormaPago = '0';
+                        }
+                    },
                 },
                 {
                     caption: 'Valor Unitario',
@@ -2138,6 +2207,12 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         format: {
                             type: "fixedPoint",
                             precision: ptro_gen_valor_decimales,
+                        }
+                    },
+                    setCellValue(rowData, value, currentRowData) {
+                        rowData.IntValorUni = value;
+                        if (currentRowData.IntFormaPago == null || currentRowData.IntFormaPago == '' || currentRowData.IntFormaPago == undefined) {
+                            rowData.IntFormaPago = '0';
                         }
                     },
                 },
@@ -2178,9 +2253,17 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                                         var grid = $("#gridDetalleCierre").dxDataGrid("instance");
                                         var rowIndex = options.rowIndex;
                                         var rowKey = options.key;
+
                                         if (rowIndex !== undefined && rowKey !== undefined) {
-                                            grid.deleteRow(rowIndex);
-                                            actualizarValoresCerrar();
+                                            try {
+                                                grid.deleteRow(rowIndex);
+                                                actualizarValoresCerrar();
+                                            } catch (e) {
+                                            }
+                                        }
+
+                                        if (grid.getVisibleRows().length == 0) {
+                                            grid.addRow();
                                         }
                                     }
                                 }).removeClass("dx-button dx-button-normal dx-widget")
@@ -2277,17 +2360,17 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
             },
             toolbar: {
                 items: [
-                  {
-                      location: "after",
-                      widget: "dxButton",
-                      //visible: Agregar,
-                      options: {
-                          icon: "add", elementAttr: { title: "Nuevo" },
-                          onClick: function () {
-                              $("#gridDetalleRetiroParcial").dxDataGrid("instance").addRow();
-                          }
-                      }
-                  }
+                  //{
+                  //    location: "after",
+                  //    widget: "dxButton",
+                  //    //visible: Agregar,
+                  //    options: {
+                  //        icon: "add", elementAttr: { title: "Nuevo" },
+                  //        onClick: function () {
+                  //            $("#gridDetalleRetiroParcial").dxDataGrid("instance").addRow();
+                  //        }
+                  //    }
+                  //}
                 ]
             },
             highlightChanges: false,
@@ -2334,8 +2417,25 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 actualizarValoresRetiro();
             },
             onFocusedCellChanging: function (e) {
+                var rowIndex = e.newRowIndex;
+                var grid = $("#gridDetalleRetiroParcial").dxDataGrid("instance");
+                var datosRow = grid.getVisibleRows()[rowIndex];
+
                 if (e.newColumnIndex == 3 && e.prevColumnIndex == 3) {
                     if (e.event.key === "Enter") {
+
+                        var columnaFormaPago = grid.columnOption("IntFormaPago");
+                        var celdaFormaPago = datosRow.data[columnaFormaPago.dataField];
+                        var tieneFormaPago = celdaFormaPago !== null && celdaFormaPago !== "" && celdaFormaPago !== undefined
+
+                        var columnaCantidad = grid.columnOption("IntCant");
+                        var celdaCantidad = datosRow.data[columnaCantidad.dataField];
+                        var tieneCantidad = celdaCantidad !== null && celdaCantidad !== "" && celdaCantidad !== undefined;
+
+                        var columnaValorUni = grid.columnOption("IntValorUni");
+                        var celdaValorUni = datosRow.data[columnaValorUni.dataField];
+                        var tieneValorUni = celdaValorUni !== null && celdaValorUni !== "" && celdaValorUni !== undefined;
+
                         var total = saldo_caja;
                         var retiro = retiro_caja;
                         e.rows.forEach(function (valor, indice, array) {
@@ -2373,7 +2473,10 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                                 },
                             });
 
-                            $("#gridDetalleRetiroParcial").dxDataGrid("instance").addRow();
+
+                            if (tieneFormaPago && tieneCantidad && tieneValorUni) {
+                                $("#gridDetalleRetiroParcial").dxDataGrid("instance").addRow();
+                            }
                         }
                     }
                 }
@@ -2517,9 +2620,12 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                 {
                     caption: 'Denominación',
                     dataField: 'IntDenominacion',
-                    setCellValue(rowData, value) {
+                    setCellValue(rowData, value, currentRowData) {
                         rowData.IntDenominacion = value;
                         rowData.IntValorUni = BuscarValorDenominacion(value);
+                        if (currentRowData.IntFormaPago == null || currentRowData.IntFormaPago == '' || currentRowData.IntFormaPago == undefined) {
+                            rowData.IntFormaPago = '0';
+                        }
                     },
                     lookup: {
                         dataSource: listaDenominaciones,
@@ -2541,6 +2647,12 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                             precision: ptro_gen_cantidad_decimales,
                         }
                     },
+                    setCellValue(rowData, value, currentRowData) {
+                        rowData.IntCant = value;
+                        if (currentRowData.IntFormaPago == null || currentRowData.IntFormaPago == '' || currentRowData.IntFormaPago == undefined) {
+                            rowData.IntFormaPago = '0';
+                        }
+                    },
                 },
                 {
                     caption: 'Valor Unitario',
@@ -2554,6 +2666,12 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                         format: {
                             type: "fixedPoint",
                             precision: ptro_gen_valor_decimales,
+                        }
+                    },
+                    setCellValue(rowData, value, currentRowData) {
+                        rowData.IntValorUni = value;
+                        if (currentRowData.IntFormaPago == null || currentRowData.IntFormaPago == '' || currentRowData.IntFormaPago == undefined) {
+                            rowData.IntFormaPago = '0';
                         }
                     },
                 },
@@ -2595,9 +2713,17 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
                                         var grid = $("#gridDetalleRetiroParcial").dxDataGrid("instance");
                                         var rowIndex = options.rowIndex;
                                         var rowKey = options.key;
+
                                         if (rowIndex !== undefined && rowKey !== undefined) {
-                                            grid.deleteRow(rowIndex);
-                                            actualizarValoresRetiro();
+                                            try {
+                                                grid.deleteRow(rowIndex);
+                                                actualizarValoresRetiro();
+                                            } catch (e) {
+                                            }
+                                        }
+
+                                        if (grid.getVisibleRows().length == 0) {
+                                            grid.addRow();
                                         }
                                     }
                                 }).removeClass("dx-button dx-button-normal dx-widget")
