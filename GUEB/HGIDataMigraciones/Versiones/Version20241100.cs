@@ -384,7 +384,15 @@ namespace HGIDataMigraciones
 
 			if (auth.app_codigo >= 23)
 			{
-				sql += GestionPermisos.GestionPermisoBD(23, "2310621", "Dispersión de Fondos", "UTPagos", "Ppal", -1, "Pago Electrónicos", "1062", 1, 0, "fas fa-file-invoice-dollar", "DispersionFondosAd")
+				sql += GestionPermisos.GestionPermisoBD(23, "23106", "Utilitarios", "Utilitarios", "Ppal", -1, "", "23", 0, 1, "icon-primitive-dot")
+					+ ProcesosGenerales.PermisosXPerfil(23, "23106") + ProcesosGenerales.PermisosXUsuario(23, "23106")
+
+				+ GestionPermisos.GestionPermisoBD(23, "231062", "Tesorería", "UGTesoreria", "Ppal", -1, "Tesorería", "23106", 0, 1, "icon-primitive-dot")
+				+ ProcesosGenerales.PermisosXPerfil(23, "231062") + ProcesosGenerales.PermisosXUsuario(23, "231062")
+
+				+ GestionPermisos.GestionPermisoBD(23, "2310621", "Dispersión de Fondos", "UTPagos", "Ppal", -1, "Pago Electrónicos", "231062", 1, 0, "fas fa-file-invoice-dollar", "DispersionFondosAd")
+				+ ProcesosGenerales.PermisosXPerfil(23, "2310621") + ProcesosGenerales.PermisosXUsuario(23, "2310621")
+
 				+ GestionPermisos.GestionPermisoBD(23, "23500", "Reportes", "Reportes", "Ppal", -1, "", "23", 0, 0, "icon-primitive-dot")
 				+ GestionPermisos.GestionPermisoBD(23, "235001", "Movimientos", "Reportes", "Ppal", -1, "", "23500", 0, 0, "icon-primitive-dot")
 				+ GestionPermisos.GestionPermisoBD(23, "2350011", "Documentos", "Reportes", "Ppal", -1, "", "235001", 0, 0, "icon-file-presentation", "ADRDocumentos")
@@ -398,6 +406,8 @@ namespace HGIDataMigraciones
 				+ GestionPermisos.GestionPermisoBD(24, "245001", "Generales", "Reportes", "Ppal", -1, "", "24500", 0, 0, "icon-primitive-dot")
 				+ GestionPermisos.GestionPermisoBD(24, "2450011", "Contables", "Reportes", "Ppal", -1, "", "245001", 0, 0, "icon-file-presentation", "CONRContables")
 				+ GestionPermisos.GestionPermisoBD(24, "2450012", "Tributarios", "Reportes", "Ppal", -1, "", "245001", 0, 0, "icon-stats-growth", "CONRTributarios")
+				+ GestionPermisos.GestionPermisoBD(25, "25306", "Utilitarios", "Utilitarios", "Ppal", -1, "", "25", 0, 1, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(25, "253061", "Generar Datos", "UGGenerarDatos", "Ppal", -1, "Exportar Datos", "25306", 0, 0, "icon-primitive-dot")
 				+ GestionPermisos.GestionPermisoBD(25, "2530612", "Dispersión de Fondos", "UPagosElectronicos", "Ppal", -1, "Pagos Electronicos", "253061", 1, 0, "fas fa-file-invoice", "DispersionFondos")
 				+ GestionPermisos.GestionPermisoBD(25, "25500", "Reportes", "Reportes", "Ppal", -1, "", "25", 0, 0, "icon-primitive-dot")
 				+ GestionPermisos.GestionPermisoBD(25, "255001", "Informes Nómina", "Reportes", "Ppal", -1, "", "25500", 0, 0, "icon-primitive-dot")
