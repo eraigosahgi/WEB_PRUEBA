@@ -536,6 +536,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				HGIErp.Ctrl_Nomina nomina_erp = new HGIErp.Ctrl_Nomina();
@@ -593,6 +595,8 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 		{
 			try
 			{
+				ActualizarPermisoAplicacion();
+
 				ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				byte[] bytes = null;
@@ -640,8 +644,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, datos);
 			}
 		}
-
-
 
 		#endregion
 
