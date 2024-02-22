@@ -204,6 +204,9 @@ namespace HGICtrlAdministrativo.Movimientos
 
                     documento_temporal.StrTercero = documento_temporal.TblTransacciones.StrTerceroDef.ToString();
 
+                    documento_temporal.IntPago = 0;
+                    documento_temporal.IntCambio = 0;
+                    documento_temporal.Impresiones = 0;
 
                     _documento.TotalesDocumento(ref documento_temporal);
                     #endregion
@@ -237,12 +240,20 @@ namespace HGICtrlAdministrativo.Movimientos
                     list_id_documento.Add(doc_idSeguridad);
                     Ctrl_Documentos Enviar_documentos = new Ctrl_Documentos(autenticacion);
 
-                    Enviar_documentos.Fe_Enviar(list_id_documento, trans);
+                    string mensaje_dian = string.Empty;
+                    try
+                    {
+                        Enviar_documentos.Fe_Enviar(list_id_documento, trans);
+                    }
+                    catch (ExcepcionHgi ex)
+                    {
+                        mensaje_dian = ex.MensajeAdicional;
+                    }
 
                     //Ctrl_DocumentosElectronicos _facturae2 = new Ctrl_DocumentosElectronicos(autenticacion);
                     //result = _facturae2.ConsultarPorCodigo(list_id_documento.FirstOrDefault());
                     TblDocumentos documento_fe = ConsultarPorCodigoDoc(doc_consecutivo.IntTransaccion, doc_consecutivo.IntDocumento);
-
+                    documento_fe.TblFacturaE.Strmensaje = mensaje_dian;
                     return documento_fe;
 
                 }
@@ -2241,6 +2252,27 @@ namespace HGICtrlAdministrativo.Movimientos
             };
 
             return resultado;
+        }
+
+        /// <summary>
+        /// Obtiene los pagos de un turno en especifico
+        /// </summary>
+        /// <param name="turno"></param>
+        /// <returns></returns>
+        public decimal ObtenerVentas(int turno)
+        {
+            try
+            {
+                decimal ventas = context.TblDocumentos.Where(x => x.IntTurno == turno).Sum(x => (x.IntPago - x.IntCambio));
+
+                return ventas;
+            }
+            catch (Exception)
+            {
+                return 0;
+            }
+
+
         }
     }
 }

@@ -338,8 +338,49 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Cajas _ctrl = new Ctrl_Cajas(auth);
-
                 TblCajas datos = _ctrl.Consultar(StrIdCaja);
+
+                Ctrl_MovimientosCaja _ctrl_mov = new Ctrl_MovimientosCaja(auth);
+                TblMovimientosCaja movcaja = _ctrl_mov.Consultar(StrIdCaja);
+
+                Ctrl_Documentos _doc = new Ctrl_Documentos(auth);
+
+                try
+                {
+
+                    if (datos.IntEstado.Value)
+                    {
+                        decimal saldo_pago = _doc.ObtenerVentas(datos.Intturno.Value);
+
+                        if (saldo_pago != datos.IntVentas)
+                        {
+                            datos.IntVentas = saldo_pago;
+                            datos.IntSaldo = (datos.IntBase + datos.IntVentas) - datos.IntRetiros;
+
+                            datos = _ctrl.Edit(datos);
+                        }
+
+                        if (saldo_pago != movcaja.IntVentas)
+                        {
+                            movcaja.IntVentas = saldo_pago;
+                            movcaja.IntSaldo = (movcaja.IntBase + movcaja.IntVentas) - movcaja.IntRetiros;
+
+                            movcaja = _ctrl_mov.Edit(movcaja);
+                        }
+                    }
+                    else
+                    {
+                        datos.IntRetiros = 0;
+                        datos.IntVentas = 0;
+                        datos.IntSaldo = (datos.IntBase + datos.IntVentas) - datos.IntRetiros;
+
+                        datos = _ctrl.Edit(datos);
+                    }
+                }
+                catch (Exception)
+                {
+
+                }
 
                 object resultado;
 

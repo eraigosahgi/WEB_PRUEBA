@@ -12389,12 +12389,16 @@ function salirPantallaCompleta() {
     $("#PuntoDeVenta_BtnSalirFullPantalla").dxButton({ visible: false });
 
     // Cerrar pantalla completa
-    if (document.exitFullscreen) {
-        document.exitFullscreen();
-    } else if (document.webkitExitFullscreen) { /* Safari */
-        document.webkitExitFullscreen();
-    } else if (document.msExitFullscreen) { /* IE11 */
-        document.msExitFullscreen();
+    try {
+        if (document.exitFullscreen) {
+            document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) { /* Safari */
+            document.webkitExitFullscreen();
+        } else if (document.msExitFullscreen) { /* IE11 */
+            document.msExitFullscreen();
+        }
+    } catch (e) {
+
     }
 }
 

@@ -143,7 +143,7 @@ namespace HGIWebApi.ApiControllers
                 var movcaja = _ctrl.Consultar(Objeto.StrIdCaja);
 
                 if (movcaja == null)
-                    throw new ApplicationException("Registro No encontrado. Mov Caja");
+                    throw new ApplicationException("Registro No encontrado(Mov Caja), La caja esta cerrada");
 
                 movcaja.StrIdCaja = Objeto.StrIdCaja;
                 movcaja.IntVentas = movcaja.IntVentas + Objeto.IntVentas;
@@ -156,7 +156,7 @@ namespace HGIWebApi.ApiControllers
                 var caja = _ctrl_cajas.Consultar(Objeto.StrIdCaja);
 
                 if (caja == null)
-                    throw new ApplicationException("Registro No encontrado. Caja");
+                    throw new ApplicationException("Registro No encontrado(Caja), La caja esta cerrada");
 
                 caja.IntVentas = caja.IntVentas + Objeto.IntVentas;
                 caja.IntSaldo = caja.IntSaldo + Objeto.IntVentas;
@@ -172,6 +172,8 @@ namespace HGIWebApi.ApiControllers
 
                 documento.IntPago = Objeto.IntPago;
                 documento.IntCambio = Objeto.IntCambio;
+                documento.IntTurno = caja.Intturno.Value;
+                documento.Impresiones = 1;
 
                 _ctrl_doc.ActualizarPagoPuntoVenta(documento);
 
