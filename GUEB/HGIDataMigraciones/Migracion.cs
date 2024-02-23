@@ -345,11 +345,11 @@ namespace HGIDataMigraciones
 			}
 
 			//Version 2024.1 Rev3 (20241103)
-			//if (Version < 20241103)
-			//{
-			//	string sql = Version20241100.GetScript_20241103(auth);
-			//	EjcutarMigracion(empresa_identificacion, sql, "20241103", conexion_sql, Version);
-			//}
+			if (Version < 20241103)
+			{
+				string sql = Version20241100.GetScript_20241103(auth);
+				EjcutarMigracion(empresa_identificacion, sql, "20241103", conexion_sql, Version);
+			}
 		}
 
 		/// <summary>

@@ -6748,6 +6748,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="Aplicacion" Type="int" Nullable="false" />
           <Property Name="StrGrupo" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="StrSubGrupo" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IntEdicion" Type="int" />
         </EntityType>
         <EntityType Name="TblReportesCampos">
           <Key>
@@ -8318,6 +8319,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrPinEstacionNo" Type="varchar" MaxLength="50" />
           <Property Name="StrPinEstacionPo" Type="varchar" MaxLength="50" />
           <Property Name="StrUsuarioDesconecta" Type="varchar" MaxLength="50" />
+          <Property Name="IntUltAppAuth" Type="smallint" />
         </EntityType>
         <EntityType Name="TblUsuariosCaja">
           <Key>
@@ -24038,6 +24040,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="Aplicacion" Type="Int32" Nullable="false" />
           <Property Name="StrGrupo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="StrSubGrupo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IntEdicion" Type="Int32" />
         </EntityType>
         <EntityType Name="TblReportesCampos">
           <Key>
@@ -25365,6 +25368,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblUsuariosMesas" Relationship="Modelo.FK_TblUsuariosMesas_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosMesas" />
           <NavigationProperty Name="TblUsuariosTemporales" Relationship="Modelo.FK_TblUsuariosTemporales_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosTemporales" />
           <NavigationProperty Name="TblUsuariosXPerfil" Relationship="Modelo.FK_TblUsuariosXPerfil_TblUsuarios" FromRole="TblUsuarios" ToRole="TblUsuariosXPerfil" />
+          <Property Name="IntUltAppAuth" Type="Int16" />
         </EntityType>
         <EntityType Name="TblUsuariosCaja">
           <Key>
@@ -37350,6 +37354,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblReportes">
             <EntityTypeMapping TypeName="Modelo.TblReportes">
               <MappingFragment StoreEntitySet="TblReportes">
+                <ScalarProperty Name="IntEdicion" ColumnName="IntEdicion" />
                 <ScalarProperty Name="StrSubGrupo" ColumnName="StrSubGrupo" />
                 <ScalarProperty Name="StrGrupo" ColumnName="StrGrupo" />
                 <ScalarProperty Name="Aplicacion" ColumnName="Aplicacion" />
@@ -38495,6 +38500,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblUsuarios">
             <EntityTypeMapping TypeName="Modelo.TblUsuarios">
               <MappingFragment StoreEntitySet="TblUsuarios">
+                <ScalarProperty Name="IntUltAppAuth" ColumnName="IntUltAppAuth" />
                 <ScalarProperty Name="StrUsuarioDesconecta" ColumnName="StrUsuarioDesconecta" />
                 <ScalarProperty Name="StrPinEstacionPo" ColumnName="StrPinEstacionPo" />
                 <ScalarProperty Name="StrPinEstacionNo" ColumnName="StrPinEstacionNo" />

@@ -23,5 +23,6 @@ namespace HGIData.Modelo
         public int Aplicacion { get; set; }
         public string StrGrupo { get; set; }
         public string StrSubGrupo { get; set; }
+        public Nullable<int> IntEdicion { get; set; }
     }
 }
