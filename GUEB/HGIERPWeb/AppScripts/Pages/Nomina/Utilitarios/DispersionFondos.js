@@ -124,14 +124,14 @@ app.controller('DispersionFondosController', function DispersionFondosController
 	});
 
 	// Vacaciones
-	$("#dispersionFondo_Vacaciones").dxCheckBox({
-		tabIndex: 8,
-		//value: false,
-		text: 'Vacaciones',
-		onValueChanged: function (data) {
-			Datos_DispersionFondo_IntVacaciones = (data.value) ? 1 : 0;
-		}
-	});
+	//$("#dispersionFondo_Vacaciones").dxCheckBox({
+	//	tabIndex: 8,
+	//	value: false,
+	//	text: 'Vacaciones',
+	//	onValueChanged: function (data) {
+	//		Datos_DispersionFondo_IntVacaciones = (data.value) ? 1 : 0;
+	//	}
+	//});
 
 	// Retirados
 	$("#dispersionFondo_Retirados").dxCheckBox({
