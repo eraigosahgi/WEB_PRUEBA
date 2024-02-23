@@ -36,7 +36,7 @@ namespace HGICtrlGeneral.Terceros
 
 					//if ("Condicion")
 					//{
-					resultado = DataSourceLoader.Load(context.TblTerceros, loadOptions);
+					resultado = DataSourceLoader.Load(context.TblTerceros.Where(x => x.IntTEstado != 0), loadOptions);
 					//}
 					//else
 					//{
@@ -56,15 +56,37 @@ namespace HGICtrlGeneral.Terceros
 			}
 		}
 
+        public LoadResult ObtenerGrid(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblTerceros, loadOptions);
 
-		/// <summary>
-		/// Obtiene lista de terceros segun su fecha de actualización
-		/// </summary>
-		/// <param name="desde">numero entero que indica desde que registro empieza a obtener información</param>
-		/// <param name="hasta">numero entero que indica hasta que registro empieza a obtener información</param>
-		/// <param name="fecha_actualizacion">fecha de actualizacion</param>
-		/// <returns>Lista de TblTerceros</returns>
-		public List<TblTerceros> ConsultarConPaginacion(int desde, int hasta, DateTime fecha_actualizacion)
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Obtiene lista de terceros segun su fecha de actualización
+        /// </summary>
+        /// <param name="desde">numero entero que indica desde que registro empieza a obtener información</param>
+        /// <param name="hasta">numero entero que indica hasta que registro empieza a obtener información</param>
+        /// <param name="fecha_actualizacion">fecha de actualizacion</param>
+        /// <returns>Lista de TblTerceros</returns>
+        public List<TblTerceros> ConsultarConPaginacion(int desde, int hasta, DateTime fecha_actualizacion)
 		{
 			var datos = (from item in context.TblTerceros
 						 where (item.DatFechaAct >= fecha_actualizacion

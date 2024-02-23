@@ -88,7 +88,7 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Terceros/Obtener")]
-		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
 		{
 			try
 			{
@@ -112,7 +112,7 @@ namespace HGIWebApi.ApiControllers
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/Terceros/Obtener")]
-		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+		public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, bool valida_permiso = false)
 		{
 			try
 			{
@@ -123,7 +123,7 @@ namespace HGIWebApi.ApiControllers
 
 				HGICtrlGeneral.Terceros.Ctrl_Terceros _tercero = new HGICtrlGeneral.Terceros.Ctrl_Terceros(auth);
 
-				var resultado = _tercero.Obtener(loadOptions);
+				var resultado = _tercero.ObtenerGrid(loadOptions);
 
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
 			}
@@ -133,9 +133,60 @@ namespace HGIWebApi.ApiControllers
 			}
 		}
 
+        /// <summary>
+        /// Metodos para obtener grid
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Terceros/ObtenerGrid")]
+        public HttpResponseMessage ObtenerGrid(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
-		// GET: api/TercerosApi
-		[JwtAuthentication]
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.Terceros.Ctrl_Terceros _tercero = new HGICtrlGeneral.Terceros.Ctrl_Terceros(auth);
+
+                var resultado = _tercero.ObtenerGrid(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Terceros/ObtenerGrid")]
+        public HttpResponseMessage ObtenerGrid(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.Terceros.Ctrl_Terceros _tercero = new HGICtrlGeneral.Terceros.Ctrl_Terceros(auth);
+
+                var resultado = _tercero.ObtenerGrid(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        // GET: api/TercerosApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Terceros/Consultar")]
 		public HttpResponseMessage Consultar(bool valida_permiso = true)

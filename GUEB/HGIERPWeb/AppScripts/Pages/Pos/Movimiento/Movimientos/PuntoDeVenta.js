@@ -826,12 +826,47 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //tabIndex: PuntoDeVenta_TabIndex + 4,
         label: 'Documento',
         //step: 1,
-        showSpinButtons: true,
-        showClearButton: true,
+        //showSpinButtons: true,
+        //showClearButton: true,
         inputAttr: {
             'aria-label': 'Documento',
             style: "font-weight: bold; font-size: 14Px;",
         },
+        buttons: [{
+            name: 'txtPuntoDeVenta_DocumentoNew',
+            location: 'after',
+            options: {
+                //text: 'Enter',
+                icon: 'todo',
+                //stylingMode: 'text',
+                width: 32,
+                elementAttr: {
+                    class: 'txtPuntoDeVenta_DocumentoNew_Class',
+                    style: "background-color: #ededed;border-color: #ededed;margin-right: 3px;",
+                },
+                onClick() {
+                    //passwordEditor.option('mode', passwordEditor.option('mode') === 'text' ? 'password' : 'text');
+
+                    // Obtener ID del documento
+                    txt_hgi_PuntoDeVenta_Documento = $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox("instance").option().value;
+
+                    // Valiar si el documento está vacío
+                    if (!txt_hgi_PuntoDeVenta_Documento) {
+                        // Obtener index del campo actual
+                        var indexCampo = $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox("instance").option().tabIndex;
+
+                        // Enfocar campo Documento
+                        //envia_foco_al_siguiente_campo(indexCampo);
+                        PuntoDeVenta_Documento.focus();
+
+                        return;
+                    }
+
+                    // Consultar documento
+                    PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
+                },
+            },
+        }],
         format: '#',
         onInput: function (data) {
             // Obtener valor del campo

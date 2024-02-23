@@ -186,7 +186,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 			},
 			dataSource: DevExpress.data.AspNet.createStore({
 				key: 'IdSeguridad',
-				loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Terceros/Obtener'
+				loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Terceros/ObtenerGrid'
 			, onBeforeSend: function (method, ajaxOptions) {
 				ajaxOptions.headers = {
 					'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
