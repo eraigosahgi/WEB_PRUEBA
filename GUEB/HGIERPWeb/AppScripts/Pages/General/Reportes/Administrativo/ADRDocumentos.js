@@ -5,6 +5,18 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
 
     var ADRDocumentos_GridReportes;
 
+    var lista_modulos = JSON.parse(sessionStorage.getItem("ListadoModulos"));
+    if (lista_modulos != undefined || lista_modulos != null) {
+
+        for (var i = 0; i < lista_modulos.length; i++) {
+            if (lista_modulos[i].AplicacionCodigo == sessionStorage.getItem("AplicacionCodigo")) {
+                $rootScope.Edicion = lista_modulos[i].EdicionAplicativo;
+                break;
+            }
+        }
+
+    }
+
     var seleccion;
     var indexSeleccionado = 0;
     var IdSeleccionado;
