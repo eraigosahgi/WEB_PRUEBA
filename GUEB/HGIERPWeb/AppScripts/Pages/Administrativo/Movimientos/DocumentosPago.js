@@ -13,7 +13,6 @@ AlmacenDocumentosPagos = new DevExpress.data.ArrayStore({
     data: DocumentosPago_Storage
 });
 
-
 var AlmacenDocumentosbancoPagos = new DevExpress.data.ArrayStore({
     key: "IdSeguridad",
     data: DocumentosBancoPago_Storage
