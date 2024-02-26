@@ -412,7 +412,7 @@ namespace HGIDataMigraciones
 				+ GestionPermisos.GestionPermisoBD(25, "25500", "Reportes", "Reportes", "Ppal", -1, "", "25", 0, 0, "icon-primitive-dot")
 				+ GestionPermisos.GestionPermisoBD(25, "255001", "Informes Nómina", "Reportes", "Ppal", -1, "", "25500", 0, 0, "icon-primitive-dot")
 				+ GestionPermisos.GestionPermisoBD(25, "2550011", "Liquidación", "Reportes", "Ppal", -1, "", "255001", 0, 0, "icon-file-presentation", "NOMRInformesNomina")
-				+ GestionPermisos.GestionPermisoBD(25, "2550012", "Planilla Pago", "Reportes", "Ppal", -1, "", "255001", 0, 0, "icon-coins", "NOMRPlanillaPago")
+				+ GestionPermisos.GestionPermisoBD(25, "2550012", "Planilla Pago", "Reportes", "Ppal", -1, "", "255001", 0, 0, "icon-coins", "NOMRPlanillaPago");
 			}
 			else
 			{
