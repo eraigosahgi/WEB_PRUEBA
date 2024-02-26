@@ -180,9 +180,14 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
     var txt_hgi_Expresado_En = "Pesos";
     var combotablaGenerico;
 
-    $('#ADRDocumentos_Lista_ADRDocumentos').dxSelectBox({
-        placeholder: "",
-    });
+    //$('#ADRDocumentos_Lista_ADRDocumentos').dxSelectBox({
+    //    dataSource: new DevExpress.data.ArrayStore({
+    //        data: result.Datos,
+    //        key: "StrIdReporte"
+    //    }),
+    //    value: result.Datos[0].StrIdReporte,
+    //    placeholder: "",
+    //});
 
     $('#ADRDocumentos_Lista_Plantillas').dxSelectBox({
         placeholder: "Seleccione una plantilla",
@@ -275,7 +280,6 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
             txt_hgi_ADRDocumentos_TituloReporte = data.value;
         }
     });
-
     //Consultar lista de ADRDocumentos a los que tiene permiso	
     SrvReportes.ObtenerReportesXSubGrupo("2350011").then(function (result) {
         $('#ADRDocumentos_Lista_ADRDocumentos').dxSelectBox({
@@ -286,11 +290,12 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
             }),
             displayExpr: "StrDescripcion",
             valueExpr: "StrIdReporte",
-            onValueChanged: function (data) {
+            value: result.Datos[0].StrIdReporte,
+            onSelectionChanged: function (data) {
                 //Reiniciamos la lista de ADRDocumentos
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
 
-                txt_hgi_ADRDocumentos_Reporte = data.value;
+                txt_hgi_ADRDocumentos_Reporte = data.selectedItem.StrIdReporte;
                 datos_item = data.component.option('selectedItem');
                 Ingresar = datos_item.Ingresar;
                 Editar = datos_item.Editar;
@@ -400,7 +405,6 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                 }
                 //*******************
                 Evento_ADRDocumentos_Lista_ADRDocumentos();
-                //*******************
             }
         })
     });
