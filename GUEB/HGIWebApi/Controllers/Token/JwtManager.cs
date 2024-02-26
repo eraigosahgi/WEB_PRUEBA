@@ -115,11 +115,14 @@ namespace WebApi.Jwt
                     if (datos_usuarios.IntEstadoUsuario == 0)
                         throw new ApplicationException("El usuario se encuentra inactivo.");
 
-                    if (datos_usuarios.IntUltAppAuth != authentication.App_Codigo)
+                    if (datos_usuarios.IntUltAppAuth != null)
                     {
-                        licencia_autenticacion = respuesta_licenciamiento.LicenciasRegistradas.Where(x => x.AplicacionCodigo.Equals(datos_usuarios.IntUltAppAuth.ToString())).FirstOrDefault();
-                        authentication = new ModeloAutenticacion(empresa_identificacion, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt16(datos_usuarios.IntUltAppAuth), licencia_autenticacion.EdicionAplicativo, usuario_codigo, MotorBd.Sql, true, respuesta_licenciamiento.IP);
+                        if (datos_usuarios.IntUltAppAuth != authentication.App_Codigo)
+                        {
+                            licencia_autenticacion = respuesta_licenciamiento.LicenciasRegistradas.Where(x => x.AplicacionCodigo.Equals(datos_usuarios.IntUltAppAuth.ToString())).FirstOrDefault();
+                            authentication = new ModeloAutenticacion(empresa_identificacion, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt16(datos_usuarios.IntUltAppAuth), licencia_autenticacion.EdicionAplicativo, usuario_codigo, MotorBd.Sql, true, respuesta_licenciamiento.IP);
 
+                        } 
                     }
                     List<TblUsuarios> lista_usuario = new List<TblUsuarios>();
                     lista_usuario.Add(datos_usuarios);
