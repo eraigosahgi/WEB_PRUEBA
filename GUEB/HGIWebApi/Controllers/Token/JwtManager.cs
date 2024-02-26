@@ -115,7 +115,12 @@ namespace WebApi.Jwt
                     if (datos_usuarios.IntEstadoUsuario == 0)
                         throw new ApplicationException("El usuario se encuentra inactivo.");
 
+                    if (datos_usuarios.IntUltAppAuth != authentication.App_Codigo)
+                    {
+                        licencia_autenticacion = respuesta_licenciamiento.LicenciasRegistradas.Where(x => x.AplicacionCodigo.Equals(datos_usuarios.IntUltAppAuth.ToString())).FirstOrDefault();
+                        authentication = new ModeloAutenticacion(empresa_identificacion, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt16(datos_usuarios.IntUltAppAuth), licencia_autenticacion.EdicionAplicativo, usuario_codigo, MotorBd.Sql, true, respuesta_licenciamiento.IP);
 
+                    }
                     List<TblUsuarios> lista_usuario = new List<TblUsuarios>();
                     lista_usuario.Add(datos_usuarios);
 
@@ -739,6 +744,13 @@ namespace WebApi.Jwt
 
                 ModeloAutenticacion modelo_autenticacion = ValidacionesToken.ValidarPermisos(string.Empty, false, Crud.Actualizar, User);
                 Ctrl_Usuarios ctrl_usuarios = new Ctrl_Usuarios(modelo_autenticacion);
+                TblUsuarios datos_usuarios = ctrl_usuarios.Consultar(datos_token.CodigoUsuario, datos_token.ClaveUsuario);
+
+                if (datos_usuarios != null)
+                {
+                    datos_usuarios.IntUltAppAuth = Convert.ToInt16(codigo_app);
+                    ctrl_usuarios.Edit(datos_usuarios);
+                }
 
                 RespuestaLicenciaHappgi respuesta_licenciamiento = ObtenerLicencia(datos_token.IdentificacionEmpresa);
                 respuesta_token = GenerateToken(respuesta_licenciamiento, datos_token.IdentificacionEmpresa, datos_token.CodigoUsuario, datos_token.ClaveUsuario, codigo_app);
