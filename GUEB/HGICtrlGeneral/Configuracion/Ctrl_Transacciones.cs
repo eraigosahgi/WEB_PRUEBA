@@ -59,14 +59,21 @@ namespace HGICtrlGeneral.Configuracion
         /// <param name="transaccion_tipo_pos"></param>
         /// <returns></returns>
         /// 
-        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions, bool valida_pv = false)
         {
             try
             {
                 // Agregar filtro empresa al loadOptions para que solo carguen las sucursales asociadas a dicha empresa
                 var internalFilter = new JArray(loadOptions.Filter);
-                JArray customFilterEmpresa = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
                 JArray combinedFilter = new JArray();
+                JArray customFilterEmpresa = new JArray(new object[] { "IntEmpresa", "=", this.autenticacion.App_Parametros.UsuarioCodigoEmpresa });
+
+                if (autenticacion.App_Codigo == 26 && valida_pv == true)
+                {
+                    JArray customFilterPuntoVenta = new JArray(new object[] { "IntPuntoVenta", "=", 0 });
+                    combinedFilter.Add(customFilterPuntoVenta);
+                }
+
                 if (loadOptions.Filter != null)
                 {
                     combinedFilter.Add(internalFilter);
@@ -74,6 +81,7 @@ namespace HGICtrlGeneral.Configuracion
                 }
 
                 combinedFilter.Add(customFilterEmpresa);
+
                 loadOptions.Filter = combinedFilter;
 
                 LoadResult resultado = new LoadResult();

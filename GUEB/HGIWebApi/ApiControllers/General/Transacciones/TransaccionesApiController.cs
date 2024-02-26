@@ -459,7 +459,7 @@ namespace HGIWebApi.ApiControllers
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Transacciones/ObtenerLista")]
-        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false, bool valida_pv = false)
         {
             try
             {
@@ -476,7 +476,7 @@ namespace HGIWebApi.ApiControllers
                 LoadResult resultado = new LoadResult();
 
                 // Consultar transacciones
-                resultado = _transaccion.Obtener(loadOptions);
+                resultado = _transaccion.Obtener(loadOptions, valida_pv);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
 
@@ -490,7 +490,7 @@ namespace HGIWebApi.ApiControllers
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Transacciones/ObtenerLista")]
-        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions)
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, bool valida_pv = false)
         {
             try
             {
@@ -501,7 +501,7 @@ namespace HGIWebApi.ApiControllers
 
                 HGICtrlGeneral.Configuracion.Ctrl_Transacciones _transaccion = new HGICtrlGeneral.Configuracion.Ctrl_Transacciones(auth);
 
-                var resultado = _transaccion.Obtener(loadOptions);
+                var resultado = _transaccion.Obtener(loadOptions, valida_pv);
 
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

@@ -922,7 +922,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     //var index = 0;
 
     // Cargar lista Transacciones
-    CargarListaLookup("/api/Transacciones/ObtenerLista", "Documento_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
+    var AplicacionCodigo = JSON.parse(sessionStorage.getItem("AplicacionCodigo"));
+    if (AplicacionCodigo == 26) {
+        CargarListaLookup("/api/Transacciones/ObtenerLista?valida_pv=true", "Documento_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
+    } else {
+        CargarListaLookup("/api/Transacciones/ObtenerLista", "Documento_Transaccion", "Transacciones", "IntIdTransaccion", "StrDescripcion", 4000);
+    }
     $("#Documento_Transaccion").dxLookup({
         tabIndex: 1,
         dropDownOptions: {
