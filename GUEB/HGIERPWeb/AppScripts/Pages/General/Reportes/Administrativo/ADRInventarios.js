@@ -179,9 +179,9 @@ app.controller('ADRInventariosController', function ADRInventariosController($sc
     var txt_hgi_Expresado_En = "Pesos";
     var combotablaGenerico;
 
-    $('#ADRInventarios_Lista_ADRInventarios').dxSelectBox({
-        placeholder: "",
-    });
+    //$('#ADRInventarios_Lista_ADRInventarios').dxSelectBox({
+    //    placeholder: "",
+    //});
 
     $('#ADRInventarios_Lista_Plantillas').dxSelectBox({
         placeholder: "Seleccione una plantilla",
@@ -285,11 +285,12 @@ app.controller('ADRInventariosController', function ADRInventariosController($sc
             }),
             displayExpr: "StrDescripcion",
             valueExpr: "StrIdReporte",
-            onValueChanged: function (data) {
+            value: result.Datos[0].StrIdReporte,
+            onSelectionChanged: function (data) {
                 //Reiniciamos la lista de ADRInventarios
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
 
-                txt_hgi_Reporte_Inventarios = data.value;
+                txt_hgi_Reporte_Inventarios = data.selectedItem.StrIdReporte;
                 datos_item = data.component.option('selectedItem');
                 Ingresar = datos_item.Ingresar;
                 Editar = datos_item.Editar;

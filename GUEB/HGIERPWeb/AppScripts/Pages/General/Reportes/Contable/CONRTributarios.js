@@ -180,9 +180,9 @@ app.controller('CONRTributariosController', function CONRTributariosController($
     var txt_hgi_Expresado_En = "Pesos";
     var combotablaGenerico;
 
-    $('#CONRTributarios_Lista_CONRTributarios').dxSelectBox({
-        placeholder: "",
-    });
+    //$('#CONRTributarios_Lista_CONRTributarios').dxSelectBox({
+    //    placeholder: "",
+    //});
 
     $('#CONRTributarios_Lista_Plantillas').dxSelectBox({
         placeholder: "Seleccione una plantilla",
@@ -287,11 +287,12 @@ app.controller('CONRTributariosController', function CONRTributariosController($
             }),
             displayExpr: "StrDescripcion",
             valueExpr: "StrIdReporte",
-            onValueChanged: function (data) {
+            value: result.Datos[0].StrIdReporte,
+            onSelectionChanged: function (data) {
                 //Reiniciamos la lista de CONRTributarios
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
 
-                txt_hgi_CONRTributarios_Reporte = data.value;
+                txt_hgi_CONRTributarios_Reporte = data.selectedItem.StrIdReporte;
                 datos_item = data.component.option('selectedItem');
                 Ingresar = datos_item.Ingresar;
                 Editar = datos_item.Editar;

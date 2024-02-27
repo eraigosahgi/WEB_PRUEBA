@@ -180,9 +180,9 @@ app.controller('NOMRInformesNominaController', function NOMRInformesNominaContro
     var txt_hgi_Expresado_En = "Pesos";
     var combotablaGenerico;
 
-    $('#NOMRInformesNomina_Lista_NOMRInformesNomina').dxSelectBox({
-        placeholder: "",
-    });
+    //$('#NOMRInformesNomina_Lista_NOMRInformesNomina').dxSelectBox({
+    //    placeholder: "",
+    //});
 
     $('#NOMRInformesNomina_Lista_Plantillas').dxSelectBox({
         placeholder: "Seleccione una plantilla",
@@ -287,11 +287,12 @@ app.controller('NOMRInformesNominaController', function NOMRInformesNominaContro
             }),
             displayExpr: "StrDescripcion",
             valueExpr: "StrIdReporte",
-            onValueChanged: function (data) {
+            value: result.Datos[0].StrIdReporte,
+            onSelectionChanged: function (data) {
                 //Reiniciamos la lista de NOMRInformesNomina
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
 
-                txt_hgi_NOMRInformesNomina_Reporte = data.value;
+                txt_hgi_NOMRInformesNomina_Reporte = data.selectedItem.StrIdReporte;
                 datos_item = data.component.option('selectedItem');
                 Ingresar = datos_item.Ingresar;
                 Editar = datos_item.Editar;

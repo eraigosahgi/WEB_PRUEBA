@@ -178,9 +178,9 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
     var txt_hgi_Expresado_En = "Pesos";
     var combotablaGenerico;
 
-    $('#POSRCartera_Lista_POSRCartera').dxSelectBox({
-        placeholder: "",
-    });
+    //$('#POSRCartera_Lista_POSRCartera').dxSelectBox({
+    //    placeholder: "",
+    //});
 
     $('#POSRCartera_Lista_Plantillas').dxSelectBox({
         placeholder: "Seleccione una plantilla",
@@ -284,11 +284,12 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
             }),
             displayExpr: "StrDescripcion",
             valueExpr: "StrIdReporte",
-            onValueChanged: function (data) {
+            value: result.Datos[0].StrIdReporte,
+            onSelectionChanged: function (data) {
                 //Reiniciamos la lista de POSRCartera
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
 
-                txt_hgi_POSRCartera_Reporte = data.value;
+                txt_hgi_POSRCartera_Reporte = data.selectedItem.StrIdReporte;
                 datos_item = data.component.option('selectedItem');
                 Ingresar = datos_item.Ingresar;
                 Editar = datos_item.Editar;

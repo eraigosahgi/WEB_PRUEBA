@@ -180,9 +180,9 @@ app.controller('ADRPedidosController', function ADRPedidosController($scope, $ro
     var txt_hgi_Expresado_En = "Pesos";
     var combotablaGenerico;
 
-    $('#ADRPedidos_Lista_ADRPedidos').dxSelectBox({
-        placeholder: "",
-    });
+    //$('#ADRPedidos_Lista_ADRPedidos').dxSelectBox({
+    //    placeholder: "",
+    //});
 
     $('#ADRPedidos_Lista_Plantillas').dxSelectBox({
         placeholder: "Seleccione una plantilla",
@@ -287,11 +287,12 @@ app.controller('ADRPedidosController', function ADRPedidosController($scope, $ro
             }),
             displayExpr: "StrDescripcion",
             valueExpr: "StrIdReporte",
-            onValueChanged: function (data) {
+            value: result.Datos[0].StrIdReporte,
+            onSelectionChanged: function (data) {
                 //Reiniciamos la lista de ADRPedidos
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
 
-                txt_hgi_ADRPedidos_Reporte = data.value;
+                txt_hgi_ADRPedidos_Reporte = data.selectedItem.StrIdReporte;
                 datos_item = data.component.option('selectedItem');
                 Ingresar = datos_item.Ingresar;
                 Editar = datos_item.Editar;

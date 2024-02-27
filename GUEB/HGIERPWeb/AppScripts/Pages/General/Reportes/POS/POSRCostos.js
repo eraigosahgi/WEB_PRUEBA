@@ -180,9 +180,9 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
     var txt_hgi_Expresado_En = "Pesos";
     var combotablaGenerico;
 
-    $('#POSRCostos_Lista_POSRCostos').dxSelectBox({
-        placeholder: "",
-    });
+    //$('#POSRCostos_Lista_POSRCostos').dxSelectBox({
+    //    placeholder: "",
+    //});
 
     $('#POSRCostos_Lista_Plantillas').dxSelectBox({
         placeholder: "Seleccione una plantilla",
@@ -287,11 +287,12 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
             }),
             displayExpr: "StrDescripcion",
             valueExpr: "StrIdReporte",
-            onValueChanged: function (data) {
+            value: result.Datos[0].StrIdReporte,
+            onSelectionChanged: function (data) {
                 //Reiniciamos la lista de POSRCostos
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
 
-                txt_hgi_POSRCostos_Reporte = data.value;
+                txt_hgi_POSRCostos_Reporte = data.selectedItem.StrIdReporte;
                 datos_item = data.component.option('selectedItem');
                 Ingresar = datos_item.Ingresar;
                 Editar = datos_item.Editar;

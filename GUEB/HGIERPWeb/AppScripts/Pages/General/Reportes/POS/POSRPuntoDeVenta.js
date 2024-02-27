@@ -179,9 +179,9 @@ app.controller('POSRPuntoDeVentaController', function POSRPuntoDeVentaController
     var txt_hgi_Expresado_En = "Pesos";
     var combotablaGenerico;
 
-    $('#POSRPuntoDeVenta_ListaReportes').dxSelectBox({
-        placeholder: "",
-    });
+    //$('#POSRPuntoDeVenta_ListaReportes').dxSelectBox({
+    //    placeholder: "",
+    //});
 
     $('#POSRPuntoDeVenta_Plantilla').dxSelectBox({
         placeholder: "Seleccione una plantilla",
@@ -286,11 +286,12 @@ app.controller('POSRPuntoDeVentaController', function POSRPuntoDeVentaController
             }),
             displayExpr: "StrDescripcion",
             valueExpr: "StrIdReporte",
-            onValueChanged: function (data) {
+            value: result.Datos[0].StrIdReporte,
+            onSelectionChanged: function (data) {
                 //Reiniciamos la lista de POSRMaestros
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
 
-                txt_hgi_POSRPuntoDeVenta_Reporte = data.value;
+                txt_hgi_POSRPuntoDeVenta_Reporte = data.selectedItem.StrIdReporte;
                 datos_item = data.component.option('selectedItem');
                 Ingresar = datos_item.Ingresar;
                 Editar = datos_item.Editar;

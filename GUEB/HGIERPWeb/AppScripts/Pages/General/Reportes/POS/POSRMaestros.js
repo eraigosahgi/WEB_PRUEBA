@@ -181,9 +181,9 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
     var txt_hgi_Expresado_En = "Pesos";
     var combotablaGenerico;
 
-    $('#POSRMaestros_Lista_POSRMaestros').dxSelectBox({
-        placeholder: "",
-    });
+    //$('#POSRMaestros_Lista_POSRMaestros').dxSelectBox({
+    //    placeholder: "",
+    //});
 
     $('#POSRMaestros_Lista_Plantillas').dxSelectBox({
         placeholder: "Seleccione una plantilla",
@@ -289,11 +289,12 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
             }),
             displayExpr: "StrDescripcion",
             valueExpr: "StrIdReporte",
-            onValueChanged: function (data) {
+            value: result.Datos[0].StrIdReporte,
+            onSelectionChanged: function (data) {
                 //Reiniciamos la lista de POSRMaestros
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
 
-                txt_hgi_Reporte_Maestros = data.value;
+                txt_hgi_Reporte_Maestros = data.selectedItem.StrIdReporte;
                 datos_item = data.component.option('selectedItem');
                 Ingresar = datos_item.Ingresar;
                 Editar = datos_item.Editar;
