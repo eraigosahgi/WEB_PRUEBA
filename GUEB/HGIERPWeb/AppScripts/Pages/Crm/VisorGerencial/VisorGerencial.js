@@ -169,13 +169,14 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             },
             fieldChooser: {
                 allowSearch: true,
+                width: "87vw",
+                height: "90vh",
             },
             allowFiltering: true,
             allowSorting: true,
             allowColumnResizing: true,
             columnAutoWidth: true,
             allowSortingBySummary: true,
-            allowFiltering: true,
             showBorders: true,
             showColumnGrandTotals: $('#showColumnGrandTotals').dxCheckBox('instance').option().value,
             showRowGrandTotals: $('#showRowGrandTotals').dxCheckBox('instance').option().value,
@@ -188,10 +189,6 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             dataSource: {
                 store: null
             },
-            filterRow: {
-                visible: true,
-                applyFilter: 'auto'
-            },
             grouping: {
                 autoExpandAll: !$('#ckkcontraerresultadosreportes').dxCheckBox('instance').option('value')
             },
@@ -200,23 +197,19 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                 visible: true
             },
             columnResizingMode: "widget",
-            columnAutoWidth: true,
             rowAlternationEnabled: true,
             showRowLines: true,
             showColumnLines: true,
-            showBorders: true,
-            hoverStateEnabled: true
-                        , headerFilter: {
-                            visible: true
-                        }
-            , allowColumnResizing: true
-            , allowColumnReordering: true,
+            hoverStateEnabled: true,
+            headerFilter: {
+                visible: true
+            },
+            allowColumnReordering: true,
             scrolling: {
+                mode: 'virtual',
                 scrollByContent: true,
                 scrollByThumb: true,
-                showScrollbar: "always",
-                useNative: "auto"
-            },
+            },            
             columnChooser: {
                 enabled: true,
                 mode: "select",
@@ -269,11 +262,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         }).dxPivotGrid('instance');
     
         $('#panel_char_visor').hide();
-
     }
-
-
-
 
     var txt_hgi_Fecha_Desde_Reporte_Documentos = new Date().toDateString();
     var txt_hgi_Fecha_Hasta_Reporte_Documentos = new Date().toDateString();
