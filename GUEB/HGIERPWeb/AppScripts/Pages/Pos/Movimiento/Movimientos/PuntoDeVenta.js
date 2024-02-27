@@ -692,6 +692,9 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             // Validar si todos los campos del formulario están llenos
             var result = e.validationGroup.validate();
             if (result.isValid) {
+                // Quitar x (botón Cerrar) de la pestaña Punto de venta
+                $("#TabsMenu .dx-tabs-expanded .dx-tab-selected .dx-tab-content i.dx-icon-close").hide();
+
                 // Ingresar a la caja
                 PuntoDeVenta_IrGestion();
 
@@ -831,7 +834,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         inputAttr: {
             'aria-label': 'Documento',
             style: "font-weight: bold; font-size: 14Px;",
-        },
+        },        
         buttons: [{
             name: 'txtPuntoDeVenta_DocumentoNew',
             location: 'after',
@@ -10239,46 +10242,63 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             $rootScope.EditarDocumento_PuntoVenta();
                             //PuntoDeVenta_ConsultarDocumento(txt_hgi_PuntoDeVenta_Documento);
                             $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion)
+    
                             if (rutaArchivoPDF != "") {
-                                //// Abrir una nueva ventana o pestaña con el PDF
-                                //var ventanaPDF = window.open(data.documento.StrRutaPDF, '_blank');
+                                //// Validar opción de impresión
+                                //configuracion_transaccion_puntoventa.IntOpcionImpresion = 1;
 
-                                // Agregar enlace archivo pdf
-                                $("body").append("<a href='" + rutaArchivoPDF + "' class='pdfFactura'></a>");
+                                //// Abrir archivo PDF en una nueva pestaña
+                                //if (configuracion_transaccion_puntoventa.IntOpcionImpresion == 0) {
+                                //    var ventanaPDF = window.open(rutaArchivoPDF, '_blank');
 
-                                // Preparar modal
-                                $('.pdfFactura').modaal({
-                                    type: 'iframe',
-                                });
+                                //    return;
+                                //}
 
-                                // Abrir modal con PDF en la misma pestaña
-                                $('.pdfFactura').click();
+                                //// Abrir archivo PDF en un modal dentro de la misma pestaña
+                                //if (configuracion_transaccion_puntoventa.IntOpcionImpresion == 1) {
+                                    // Agregar enlace archivo pdf
+                                    $("body").append("<a href='" + rutaArchivoPDF + "' class='pdfFactura'></a>");
 
-                                // Eliminar enlace vista PDF factura
-                                $("a.pdfFactura").remove();
+                                    // Preparar modal
+                                    $('.pdfFactura').modaal({
+                                        type: 'iframe',
+                                    });
 
-                                // Al cerrar modal, borrar enlace PDF y enfocar campo según configuración
-                                $("button#modaal-close").click(function (e) {
-                                    // Borrar enlace PDF factura
+                                    // Abrir modal con PDF en la misma pestaña
+                                    $('.pdfFactura').click();
+
+                                    // Eliminar enlace vista PDF factura
                                     $("a.pdfFactura").remove();
 
-                                    // Obtener temporal
-                                    configuracion_transaccion_puntoventa.temporal_usuario = $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox("instance").option().value;
+                                    // Al cerrar modal, borrar enlace PDF y enfocar campo según configuración
+                                    $("button#modaal-close").click(function (e) {
+                                        // Borrar enlace PDF factura
+                                        $("a.pdfFactura").remove();
 
-                                    // Enfocar campo según configuraciones
-                                    if (configuracion_transaccion_puntoventa.temporal_usuario != "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
-                                        if (configuracion_transaccion_puntoventa.crea_encabezado_doc == 1) {
-                                            // Enfocar fila vacía de la grid de productos
-                                            focusProducto();
+                                        // Obtener temporal
+                                        configuracion_transaccion_puntoventa.temporal_usuario = $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox("instance").option().value;
+
+                                        // Enfocar campo según configuraciones
+                                        if (configuracion_transaccion_puntoventa.temporal_usuario != "" && configuracion_transaccion_puntoventa.empresa_maneja_temporales == true) {
+                                            if (configuracion_transaccion_puntoventa.crea_encabezado_doc == 1) {
+                                                // Enfocar fila vacía de la grid de productos
+                                                focusProducto();
+                                            } else {
+                                                // Enfocar documento
+                                                PuntoDeVenta_Documento.focus();
+                                            }
                                         } else {
                                             // Enfocar documento
                                             PuntoDeVenta_Documento.focus();
                                         }
-                                    } else {
-                                        // Enfocar documento
-                                        PuntoDeVenta_Documento.focus();
-                                    }
-                                });
+                                    });
+                                //}
+
+                                //// Impresión directa sin confirmación
+                                //if (configuracion_transaccion_puntoventa.IntOpcionImpresion == 2) {
+                                //    // Descargar archivo PDF para su impresión directa por medio el agente local
+                                //    descargarPDF(rutaArchivoPDF);
+                                //}
                             }
                         } else {                          
                             DevExpress.ui.notify(data.documento.Strmensaje, 'error', 6000);
@@ -10290,6 +10310,27 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                 });
             }
         }
+
+        //// Descarga archivo PDF
+        //function descargarPDF(url) {
+        //    // Obtener nombre archivo desde URL
+        //    var filename = url.substring(url.lastIndexOf('/') + 1);
+
+        //    fetch(url).then(function (t) {
+        //        return t.blob().then((b) => {
+
+        //            // Crear enlace PDF
+        //            var a = document.createElement("a");
+        //            a.href = URL.createObjectURL(b);
+        //            //a.setAttribute("download", filename);
+        //            a.download = "happgi-recibo-caja-" + filename || "happgi-recibo-caja.pdf";
+        //            a.click();
+
+        //            // Eliminar enlace pdf
+        //            document.body.removeChild(a);
+        //        });
+        //    });
+        //}
 
         function NoEnvia(IntDocumento) {
             txt_hgi_PuntoDeVenta_Documento = IntDocumento;
