@@ -128,6 +128,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntValidaDocRef,
                             transaccion.IntControlFechaLote,
                             transaccion.IntCreaEncabezadoDoc,
+                            transaccion.IntOpcionImpresion,
                             transaccion.IntControlCambios,
                             transaccion.IntVisible,
                             transaccion.IntImprimeCant0,
@@ -817,6 +818,7 @@ namespace HGIWebApi.ApiControllers
                         transaccion.IntValidaDocRef,
                         transaccion.IntControlFechaLote,
                         transaccion.IntCreaEncabezadoDoc,
+                        transaccion.IntOpcionImpresion,
                         transaccion.IntControlCambios,
                         transaccion.IntVisible,
                         transaccion.IntImprimeCant0,
@@ -1337,6 +1339,7 @@ namespace HGIWebApi.ApiControllers
                     temporal_usuario = temporal,
                     empresa_maneja_temporales = (datos_empresa.IntTempxUsuario) ? true : false,
                     crea_encabezado_doc = transaccion.IntCreaEncabezadoDoc,
+                    IntOpcionImpresion = transaccion.IntOpcionImpresion,
                     tipo_envio_dian_pos = transaccion.IntOpcionEnvioDianPos
                 };
 
@@ -1469,6 +1472,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntValidaDocRef,
                             transaccion.IntControlFechaLote,
                             transaccion.IntCreaEncabezadoDoc,
+                            transaccion.IntOpcionImpresion,
                             transaccion.IntControlCambios,
                             transaccion.IntVisible,
                             transaccion.IntImprimeCant0,
@@ -1789,6 +1793,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntValidaDocRef,
                             transaccion.IntControlFechaLote,
                             transaccion.IntCreaEncabezadoDoc,
+                            transaccion.IntOpcionImpresion,
                             transaccion.IntControlCambios,
                             transaccion.IntVisible,
                             transaccion.IntImprimeCant0,
@@ -2104,6 +2109,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntValidaDocRef,
                             transaccion.IntControlFechaLote,
                             transaccion.IntCreaEncabezadoDoc,
+                            transaccion.IntOpcionImpresion,
                             transaccion.IntControlCambios,
                             transaccion.IntVisible,
                             transaccion.IntImprimeCant0,

@@ -339,6 +339,11 @@ namespace HGICtrlGeneral.Configuracion
 					objeto_retorno.IntValidaDocRef = objeto.IntValidaDocRef;
 					objeto_retorno.IntImpresionLote = objeto.IntImpresionLote;
                     objeto_retorno.IntCreaEncabezadoDoc = objeto.IntCreaEncabezadoDoc;
+                    // POS
+                    if (autenticacion.App_Codigo == 26)
+                    {
+                        objeto_retorno.IntOpcionImpresion = objeto.IntOpcionImpresion;
+                    }
 
                     //Documentos
                     objeto_retorno.IntManSucursal = objeto.IntManSucursal;
@@ -469,11 +474,9 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntDescuentoPrioridad1 = objeto.IntDescuentoPrioridad1;
                     objeto_retorno.IntDescuentoPrioridad2 = objeto.IntDescuentoPrioridad2;
                     objeto_retorno.IntDescuentoPrioridad3 = objeto.IntDescuentoPrioridad3;
-
                 }
 
                 #region General
-
                 objeto_retorno.IntManConsecutivo = objeto.IntManConsecutivo;
 
 				objeto_retorno.IntFormatoFactura = objeto.IntFormatoFactura;

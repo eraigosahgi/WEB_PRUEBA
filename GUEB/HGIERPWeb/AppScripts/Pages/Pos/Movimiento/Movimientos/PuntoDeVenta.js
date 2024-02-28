@@ -10244,18 +10244,19 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                             $scope.PuntoDeVenta_ObtenerConfiguracionTransaccion(txt_hgi_PuntoDeVenta_Transaccion)
     
                             if (rutaArchivoPDF != "") {
-                                //// Validar opción de impresión
-                                //configuracion_transaccion_puntoventa.IntOpcionImpresion = 1;
+                                // QUEDAMO PARA QUE SE ABRA EL PDF DENTRO DEL MODAL MIENTRAS SE TERMINA DE PULIR EL AGENTE
+                                configuracion_transaccion_puntoventa.IntOpcionImpresion = 1;
 
-                                //// Abrir archivo PDF en una nueva pestaña
-                                //if (configuracion_transaccion_puntoventa.IntOpcionImpresion == 0) {
-                                //    var ventanaPDF = window.open(rutaArchivoPDF, '_blank');
+                                // Abrir archivo PDF en una nueva pestaña
+                                if (configuracion_transaccion_puntoventa.IntOpcionImpresion == 0) {
+                                    //var ventanaPDF = window.open(rutaArchivoPDF, '_blank');
+                                    window.open(rutaArchivoPDF, '_blank');
 
-                                //    return;
-                                //}
+                                    return;
+                                }
 
-                                //// Abrir archivo PDF en un modal dentro de la misma pestaña
-                                //if (configuracion_transaccion_puntoventa.IntOpcionImpresion == 1) {
+                                // Abrir archivo PDF en un modal dentro de la misma pestaña
+                                if (configuracion_transaccion_puntoventa.IntOpcionImpresion == 1) {
                                     // Agregar enlace archivo pdf
                                     $("body").append("<a href='" + rutaArchivoPDF + "' class='pdfFactura'></a>");
 
@@ -10292,13 +10293,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
                                             PuntoDeVenta_Documento.focus();
                                         }
                                     });
-                                //}
 
-                                //// Impresión directa sin confirmación
-                                //if (configuracion_transaccion_puntoventa.IntOpcionImpresion == 2) {
-                                //    // Descargar archivo PDF para su impresión directa por medio el agente local
-                                //    descargarPDF(rutaArchivoPDF);
-                                //}
+                                    return;
+                                }
+
+                                // Impresión directa sin confirmación
+                                if (configuracion_transaccion_puntoventa.IntOpcionImpresion == 2) {
+                                    // Descargar archivo PDF para su impresión directa por medio el agente local
+                                    descargarPDF(rutaArchivoPDF);
+                                }
                             }
                         } else {                          
                             DevExpress.ui.notify(data.documento.Strmensaje, 'error', 6000);
@@ -10311,26 +10314,26 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             }
         }
 
-        //// Descarga archivo PDF
-        //function descargarPDF(url) {
-        //    // Obtener nombre archivo desde URL
-        //    var filename = url.substring(url.lastIndexOf('/') + 1);
+        // Descarga archivo PDF
+        function descargarPDF(url) {
+            // Obtener nombre archivo desde URL
+            var filename = url.substring(url.lastIndexOf('/') + 1);
 
-        //    fetch(url).then(function (t) {
-        //        return t.blob().then((b) => {
+            fetch(url).then(function (t) {
+                return t.blob().then((b) => {
 
-        //            // Crear enlace PDF
-        //            var a = document.createElement("a");
-        //            a.href = URL.createObjectURL(b);
-        //            //a.setAttribute("download", filename);
-        //            a.download = "happgi-recibo-caja-" + filename || "happgi-recibo-caja.pdf";
-        //            a.click();
+                    // Crear enlace PDF
+                    var a = document.createElement("a");
+                    a.href = URL.createObjectURL(b);
+                    //a.setAttribute("download", filename);
+                    a.download = "happgi-recibo-caja-" + filename || "happgi-recibo-caja.pdf";
+                    a.click();
 
-        //            // Eliminar enlace pdf
-        //            document.body.removeChild(a);
-        //        });
-        //    });
-        //}
+                    // Eliminar enlace pdf
+                    document.body.removeChild(a);
+                });
+            });
+        }
 
         function NoEnvia(IntDocumento) {
             txt_hgi_PuntoDeVenta_Documento = IntDocumento;

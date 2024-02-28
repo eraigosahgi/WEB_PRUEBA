@@ -281,6 +281,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
         Editar = data.Editar;
         Eliminar = data.Eliminar;
         $rootScope.Edicion = data.Edicion;
+        $rootScope.Aplicativo = JSON.parse(sessionStorage.getItem("AplicacionCodigo"));
 
         try {
             $rootScope.ValidaEdicionAplicativoTransacciones($rootScope.Edicion);
@@ -826,6 +827,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     $("#summary_transaccion").dxValidationSummary({ validationGroup: GrupoValidarTransaccionGestion });
 
     $scope.Edicion;
+    $rootScope.Aplicativo;
 
     //Validar Edición
     $rootScope.ValidaEdicionAplicativoTransacciones = function (edicion) {
@@ -1818,6 +1820,43 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
+    var Datos_IntOpcionImpresion = 0;   // TEMPORAL, BORRAR CUANDO SE HABILITE LA OPCIÓN
+    // Opciones de impresión
+    $("#Transaccion_IntOpcionImpresion").dxRadioGroup({
+        //tabIndex: 20,
+        items: datos_opcionesImpresion,
+        hint: 'Controla lo que pasará con la factura de venta (documento o archivo PDF) después de enviado a la DIAN.',
+        layout: "horizontal",
+        displayExpr: "Descripcion",
+        valueExpr: "Codigo",
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_IntOpcionImpresion = data.value;
+
+            // Abrir documento en una nueva pestaña
+            if (Datos_IntOpcionImpresion == 0) {                
+                $("#Transaccion_OpcionImpresion_NuevaPestana").show();
+                $("#Transaccion_OpcionImpresion_MismaPestana").hide();
+                $("#Transaccion_OpcionImpresion_ImpresionDirecta").hide();
+            }
+
+            // Abrir documento en la misma pestaña dentro de una ventana modal
+            if (Datos_IntOpcionImpresion == 1) {
+                $("#Transaccion_OpcionImpresion_NuevaPestana").hide();
+                $("#Transaccion_OpcionImpresion_MismaPestana").show();
+                $("#Transaccion_OpcionImpresion_ImpresionDirecta").hide();
+            }
+
+            // Impresión directa
+            if (Datos_IntOpcionImpresion == 2) {
+                // Mostrar pasos configuración agente
+                $("#Transaccion_OpcionImpresion_NuevaPestana").hide();
+                $("#Transaccion_OpcionImpresion_MismaPestana").hide();
+                $("#Transaccion_OpcionImpresion_ImpresionDirecta").show();
+            }
+        }
+    });
+
     if (Valores_Defecto.IntTempxUsuario) {
         $("#TxtTransaccion_IntControlCreaEncabezadoDoc").dxCheckBox({
             //tabIndex: 1006,
@@ -1831,13 +1870,17 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 Datos_IntControlCreaEncabezadoDoc = data.value;
             }
         });
+
+        $("#Transaccion_IntOpcionImpresion").dxRadioGroup({ disabled: false });
     } else {
         $("#TxtTransaccion_IntControlCreaEncabezadoDoc").dxCheckBox({
             //tabIndex: 1006,
             disabled: true,
             value: false,
             text: 'Crea Encabezado POS',
-        });     
+        });
+
+        $("#Transaccion_IntOpcionImpresion").dxRadioGroup({ disabled: true });
     }
 
     // Imprimir en lote: Inhabilitado temporalmente porque no se ha terminado la funcionalidad
@@ -4514,6 +4557,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntValidaDocRef: Datos_ValidaDocRef,
                 IntControlFechaLote: Datos_IntControlFechaLote,
                 IntCreaEncabezadoDoc: Datos_IntControlCreaEncabezadoDoc,
+                IntOpcionImpresion: Datos_IntOpcionImpresion,
                 //IntControlCambios: Datos_ControlCambios,
                 IntVisible: Datos_Visible,
                 //IntImprimeCant0: Datos_ImprimeCantidad,
@@ -4767,6 +4811,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntValidaDocRef: Datos_ValidaDocRef,
                 IntControlFechaLote: Datos_IntControlFechaLote,
                 IntCreaEncabezadoDoc: Datos_IntControlCreaEncabezadoDoc,
+                IntOpcionImpresion: Datos_IntOpcionImpresion,
                 //IntControlCambios: Datos_ControlCambios,
                 IntVisible: Datos_Visible,
                 //IntImprimeCant0: Datos_ImprimeCantidad,
@@ -5073,8 +5118,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
             }
 
-
-
             //Campos General
 
             try {
@@ -5122,6 +5165,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_ValidaDocRef").dxCheckBox({ value: data.IntValidaDocRef });
             $("#TxtTransaccion_IntControlFechaLote").dxCheckBox({ value: data.IntControlFechaLote });
             $("#TxtTransaccion_IntControlCreaEncabezadoDoc").dxCheckBox({ value: Valores_Defecto.IntTempxUsuario ? data.IntCreaEncabezadoDoc : false });
+            $("#Transaccion_IntOpcionImpresion").dxRadioGroup({ value: Valores_Defecto.IntTempxUsuario ? data.IntOpcionImpresion : 0 });
             //$("#TxtTransaccion_ControlCambios").dxCheckBox({ value: data.IntControlCambios });
             //$("#TxtTransaccion_ImprimeCantidad").dxCheckBox({ value: data.IntImprimeCant0 });
             //$("#TxtTransaccion_EmailAutomatico").dxCheckBox({ value: data.IntEmailAuto });
@@ -5460,6 +5504,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_ValidaDocRef").dxCheckBox({ value: "" });
             $("#TxtTransaccion_IntControlFechaLote").dxCheckBox({ value: "" });
             $("#TxtTransaccion_IntControlCreaEncabezadoDoc").dxCheckBox({ value: "" });
+            $("#Transaccion_IntOpcionImpresion").dxRadioGroup({ value: 0 });
             //$("#TxtTransaccion_ControlCambios").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_ImprimeCantidad").dxCheckBox({ value: true });
             //$("#TxtTransaccion_EmailAutomatico").dxCheckBox({ value: "" });
@@ -6500,6 +6545,20 @@ var datos_totalneto = [
 { Codigo: 1, Descripcion: 'Neto', },
 ]
 
+var datos_opcionesImpresion = [
+    {
+        Codigo: 0,
+        Descripcion: 'Nueva pestaña',
+    },
+    {
+        Codigo: 1,
+        Descripcion: 'Misma pestaña',
+    },
+    {
+        Codigo: 2,
+        Descripcion: 'Imprisión directa',
+    },
+]
 
 var data_cartera_cantidadMinima = [
     { ID: 0, Descripcion: "0" },
