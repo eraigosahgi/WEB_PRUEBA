@@ -67,10 +67,16 @@ namespace HGICtrlPos
 					throw new ApplicationException("No se encontraron datos.");
 
 				objeto_retorno = Consultar(objeto.StrIdCaja);
-				
+
+                if (objeto_retorno.IntEstado == false) {
+                    objeto.IntEstado = false;
+                } else {
+                    objeto.IntEstado = true;
+                }
+
 				if (objeto_retorno == null)
 					throw new ApplicationException("Registro No encontrado.");
-				
+
 				objeto_retorno.StrIdCaja = objeto.StrIdCaja;
                 objeto_retorno.StrDescripcion = objeto.StrDescripcion;
                 objeto_retorno.IntActiva = objeto.IntActiva;
