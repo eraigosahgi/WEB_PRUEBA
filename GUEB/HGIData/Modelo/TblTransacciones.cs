@@ -378,6 +378,7 @@ namespace HGIData.Modelo
         public short IntNoPermite0 { get; set; }
         public bool IntImpuesto2Costo { get; set; }
         public int IntOpcionEnvioDianPos { get; set; }
+        public int IntOpcionImpresion { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TblDocPagos> TblDocPagos { get; set; }

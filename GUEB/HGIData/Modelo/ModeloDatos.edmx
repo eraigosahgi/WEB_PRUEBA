@@ -8004,6 +8004,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntNoPermite0" Type="smallint" Nullable="false" />
           <Property Name="IntImpuesto2Costo" Type="bit" Nullable="false" />
           <Property Name="IntOpcionEnvioDianPos" Type="int" Nullable="false" />
+          <Property Name="IntOpcionImpresion" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -30559,6 +30560,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblTransaccionesRestriccion" Relationship="Modelo.FK_TblTransaccionesRestriccion_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionesRestriccion" />
           <NavigationProperty Name="TblTransaccionUsuario" Relationship="Modelo.FK_TblTransaccionUsuario_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionUsuario" />
           <Property Name="IntOpcionEnvioDianPos" Type="Int32" Nullable="false" />
+          <Property Name="IntOpcionImpresion" Type="Int32" Nullable="false" />
         </EntityType>
         <Association Name="FK_TblMovimientosCaja_TblCajas">
           <End Type="Modelo.TblCajas" Role="TblCajas" Multiplicity="0..1" />
@@ -39338,6 +39340,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblTransacciones">
             <EntityTypeMapping TypeName="Modelo.TblTransacciones">
               <MappingFragment StoreEntitySet="TblTransacciones">
+                <ScalarProperty Name="IntOpcionImpresion" ColumnName="IntOpcionImpresion" />
                 <ScalarProperty Name="IntOpcionEnvioDianPos" ColumnName="IntOpcionEnvioDianPos" />
                 <ScalarProperty Name="IntImpuesto2Costo" ColumnName="IntImpuesto2Costo" />
                 <ScalarProperty Name="IntNoPermite0" ColumnName="IntNoPermite0" />

@@ -422,5 +422,26 @@ namespace HGIDataMigraciones
 
 			return sql;
 		}
+
+
+		/// <summary>
+		/// Script versión 2024.1 Rev4
+		/// Código Versión: 20241104
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20241104(ObjAutenticacion auth)
+		{
+			string sql = @"
+				/********** CASO 753994 - Nuevo Campo **********/
+				IF not exists
+				(SELECT * FROM INFORMATION_SCHEMA.COLUMNS
+				WHERE COLUMN_NAME = 'IntOpcionImpresion' AND TABLE_NAME = 'TblTransacciones')
+				BEGIN
+					ALTER TABLE TblTransacciones
+					ADD IntOpcionImpresion int NOT NULL default(0);
+				END";
+
+			return sql;
+		}
 	}
 }
