@@ -62,9 +62,8 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 		document.getElementById('divImgLoading').src = '../../assets/img/Loading.gif';
 
-
 		document.getElementById('cuerpoimgCliente').style.display = 'none';
-
+        
 	} else {
 		newPageTitle = 'HGI ERP';
 		document.title = newPageTitle;
@@ -75,10 +74,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 		try {
 			document.getElementById('estilos2').href = '../../assets/css/components.min.hgi.css';
 			document.getElementById('estilos3').href = '../../assets/css/bootstrap.min.hgi.css';
-		} catch (e) {
-		}
-
-
+		} catch (e) {}
 
 		//document.getElementById('cuerpo').style.display = 'none';
 		document.getElementById('cuerpo').style.display = 'block';
@@ -95,24 +91,26 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 		try {
 			document.getElementById('lstMisServicios').style.display = 'none'
-		} catch (e) {
-
-		}
+		} catch (e) {}
 
 		document.getElementById('divImgLoading').src = '../../assets/img/LoadingERP.gif';
 
 		document.getElementById('ImgLogoApp').src = '../../../assets/img/LogoAplicacionBlanco.png';
 
-
 		//**** Cambiar imagen de la empresa
 		document.getElementById('cuerpoimgCliente').style.margin = '0%';
 		document.getElementById('cuerpoimgCliente').style.maxWidth = '300px';
 		document.getElementById('cuerpoimgCliente').style.opacity = '1';
-		//****
+	    //****
 
+		$(document).ready(function () {
+		    // Eliminar ícono Info aplicación del menú principal
+		    $("#itemMenu_InfoAplicacion").remove();
+
+            // Eliminar ícono Manuales del menú principal
+		    $("#LinkManualUsuarioApp").remove();
+		});	    
 	}
-
-
 
 	const TabsMenu = $('#TabsMenu').dxTabPanel({
 		itemTitleTemplate: titleTemplate,
@@ -136,9 +134,6 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 				generar_analytics("CambioTabs", info_pagina.tituloPagina);
 			}
-
-
-
 		},
 	}).dxTabPanel('instance');
 	$('#TabsMenu').hide();
@@ -1332,11 +1327,8 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 					link_manual.href = "https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf";
 					$('#link_Manual_Usuario_Menu').attr('href', 'https://mi.happgi.com/Manuales/ManualUsuarioHappgiAdministracion.pdf');
 					break;
-
 			}
-		} catch (e) {
-
-		}
+		} catch (e) { }
 	}
 
 	function CargarAlertaNofificacion() {
