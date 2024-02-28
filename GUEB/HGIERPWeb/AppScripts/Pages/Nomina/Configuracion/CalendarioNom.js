@@ -40,7 +40,6 @@ app.controller('ConsultaCalendarioNomController', function ConsultaCalendarioNom
         CalendarioNom_Storage = [];
 
         SrvCalendarioNom.Obtener(datos_usuario[0].IntAnoAd).then(function (response) {
-            console.log(response)
 
             Eliminar = response.Eliminar;
             Agregar = response.Ingresar;
@@ -226,7 +225,8 @@ app.controller('ConsultaCalendarioNomController', function ConsultaCalendarioNom
                 key: data.Datos.IdSeguridad
             }]);
 
-            $("#gridCalendarioNom").dxDataGrid("instance").refresh();
+            ObtenerCalendarioNom();
+            //$("#gridCalendarioNom").dxDataGrid("instance").refresh();
         });
     }
 
@@ -523,16 +523,21 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
 
                                 }];
 
-                CodigoCalendarioNomGlobal = data.Datos.IdSeguridad;
-                $rootScope.cargarCalendarioNom(nuevoCalendarioNom);
-                FocoRegistro(data.Datos.IdSeguridad);
-                $("#gridCalendarioNom").dxDataGrid("instance").refresh();
-                $("#gridCalendarioNom").dxDataGrid("instance").focus();
-
                 //Cierro la vista modal
                 //cerrarModal('modal_CalendarioNom');
                 $("#PnlGridCalendarioNom").show();
                 $("#PnlGestionCalendarioNom").hide();
+
+
+                CodigoCalendarioNomGlobal = data.Datos.IdSeguridad;
+                $rootScope.cargarCalendarioNom(nuevoCalendarioNom);
+                FocoRegistro(data.Datos.IdSeguridad);
+                ObtenerCalendarioNom();
+                //$("#gridCalendarioNom").dxDataGrid("instance").refresh();
+                $("#gridCalendarioNom").dxDataGrid("instance").focus();
+
+                //ObtenerCalendarioNom();
+
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }, function (response) {
                 $('#txtIdSeguridad').focus();
@@ -590,13 +595,17 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
                 }]);
 
                 LimpiarCalendarioNom();
-                FocoRegistro(data.Datos.IdSeguridad);
-                $("#gridCalendarioNom").dxDataGrid("instance").refresh();
-                $("#gridCalendarioNom").dxDataGrid("instance").focus();
+
                 //Cierro la vista modal				
                 //cerrarModal('modal_CalendarioNom');
                 $("#PnlGridCalendarioNom").show();
                 $("#PnlGestionCalendarioNom").hide();
+
+                FocoRegistro(data.Datos.IdSeguridad);
+                ObtenerCalendarioNom();
+                //$("#gridCalendarioNom").dxDataGrid("instance").refresh();
+                $("#gridCalendarioNom").dxDataGrid("instance").focus();
+
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }, function (response) {
                 $('#txtIdSeguridad').focus();
