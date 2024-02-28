@@ -40,6 +40,7 @@ app.controller('ConsultaCalendarioNomController', function ConsultaCalendarioNom
         CalendarioNom_Storage = [];
 
         SrvCalendarioNom.Obtener(datos_usuario[0].IntAnoAd).then(function (response) {
+            console.log(response)
 
             Eliminar = response.Eliminar;
             Agregar = response.Ingresar;
@@ -258,18 +259,17 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
 	});
 
     $("#txtCalendarioNom_Periodo").dxNumberBox({
-        tabIndex: 0,
+        tabIndex: 25301340,
         min: 1,
         accessKey: "IdSeguridad",
         onValueChanged: function (data) {
             Datos_CalendarioNom_IntPeriodo = data.value;
         },
-        onFocusOut: function (data) {
-
-            if (Proceso == "Nuevo") {
-                MaestroExiste(AlmacenCalendarioNom, "IntPeriodo", "IntAno", data.component._changedValue);
-            }
-        }
+        //onFocusOut: function (data) {
+        //    if (Proceso == "Nuevo") {
+        //        MaestroExiste(AlmacenCalendarioNom, "IntPeriodo", "IntAno", data.component._changedValue);
+        //    }
+        //}
     }).dxValidator({
         validationGroup: ValidarGestionCalendarioNom,
         validationRules: [{
@@ -285,14 +285,26 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
 
     });
 
+    $("#txtCalendarioNom_Años").dxNumberBox({
+        tabIndex: 25301341,
+        onValueChanged: function (data) {
+            Datos_CalendarioNom_IntAno = data.value;
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionCalendarioNom,
+        validationRules: [{
+            type: "required",
+            message: "Debe Indicar el año."
+        }]
+    });
 
     $("#txtCalendarioNom_FechaInicial").dxDateBox({
         value: txt_hgi_CalendarioNom_DatFechaInicial,
         dataType: "date",
         accessKey: "controltxtCalendarioNom_FechaInicial",
         displayFormat: "yyyy-MM-dd",
-        tabIndex: 1
-        , onValueChanged: function (data) {
+        tabIndex: 25301342,
+        onValueChanged: function (data) {
             if (data.value == "") {
                 txt_hgi_CalendarioNom_DatFechaInicial = "";
             } else {
@@ -314,8 +326,8 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
         dataType: "date",
         accessKey: "txtCalendarioNom_FechaFinal",
         displayFormat: "yyyy-MM-dd",
-        tabIndex: 2
-        , onValueChanged: function (data) {
+        tabIndex: 25301343, 
+        onValueChanged: function (data) {
             if (data.value == "") {
                 txt_hgi_CalendarioNom_DatFechaFinal = "";
             } else {
@@ -333,7 +345,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
 
 
     $("#txtCalendarioNom_Dias").dxNumberBox({
-        tabIndex: 3,
+        tabIndex: 25301344,
         name: "Días",
         onValueChanged: function (data) {
             Datos_CalendarioNom_IntDias = data.value;
@@ -349,7 +361,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
 
 
     $("#txtCalendarioNom_Horas").dxNumberBox({
-        tabIndex: 4,
+        tabIndex: 25301345,
         name: "Horas",
         onValueChanged: function (data) {
             Datos_CalendarioNom_IntHoras = data.value;
@@ -365,7 +377,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
 
 
     $("#txtCalendarioNom_Mes").dxNumberBox({
-        tabIndex: 5,
+        tabIndex: 25301346,
         max: 12,
         min: 1,
         name: "Mes",
@@ -383,7 +395,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
 
 
     $("#txtCalendarioNom_Numero").dxNumberBox({
-        tabIndex: 6,
+        tabIndex: 25301347,
         min: 1,
         max: 5,
         name: "Número",
@@ -407,7 +419,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
 
 
     $("#txtCalendarioNom_Festivos").dxNumberBox({
-        tabIndex: 7,
+        tabIndex: -1,
         name: "Festivos",
         onValueChanged: function (data) {
             Datos_CalendarioNom_IntFestivos = data.value;
@@ -416,7 +428,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
 
 
     $("#txtCalendarioNom_Descipcion").dxTextBox({
-        tabIndex: 8,
+        tabIndex: 25301348,
         name: "controltxtCalendarioNom_Descipcion",
         onValueChanged: function (data) {
             Datos_CalendarioNom_StrTexto1 = data.value;
@@ -433,7 +445,7 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
     });
 
     $("#txtCalendarioNom_NovedadesPeriodo").dxCheckBox({
-        tabIndex: 9,
+        tabIndex: 25301349,
         value: false,
         text: 'Novedades Periodo',
         onValueChanged: function (data) {
@@ -441,22 +453,9 @@ app.controller('GestionCalendarioNomController', function GestionCalendarioNomCo
         }
     });
 
-    $("#txtCalendarioNom_Años").dxNumberBox({
-        //tabIndex: 10,
-        onValueChanged: function (data) {
-            Datos_CalendarioNom_IntAno = data.value;
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionCalendarioNom,
-        validationRules: [{
-            type: "required",
-            message: "Debe Indicar el año."
-        }]
-    });
-
     //Botón guardar
     $("#BtnGuardarCalendarioNom").dxButton({
-        tabIndex: 10,
+        tabIndex: 25301350,
         icon: 'save',
         text: "Guardar",
         type: "default",

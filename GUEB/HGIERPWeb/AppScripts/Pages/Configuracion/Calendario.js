@@ -227,7 +227,8 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 	$("#summary_Calendario").dxValidationSummary({ validationGroup: ValidarGestionCalendario });
 
     // Periodo
-	$("#txtCalendario_Periodo").dxTextBox({
+    $("#txtCalendario_Periodo").dxNumberBox({
+        min:1,
 		tabIndex: 23101520,
 		accessKey: "IdCalendario",
 		onValueChanged: function (data) {
@@ -307,7 +308,8 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 	});
 
     // Año
-	$("#txtCalendario_Anyo").dxNumberBox({
+    $("#txtCalendario_Anyo").dxNumberBox({
+        min: 1,
 	    tabIndex: 23101523,
 		onValueChanged: function (data) {
 			Datos_Calendario_IntAno = data.value;
@@ -453,7 +455,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 	$rootScope.editarCalendario = function (data) {
 		CodigoCalendarioGlobal = data.IdCalendario;
 
-		$("#txtCalendario_Periodo").dxTextBox({ value: data.IntPeriodo, disabled: true });
+		$("#txtCalendario_Periodo").dxNumberBox({ value: data.IntPeriodo, disabled: true });
 		$("#txtCalendario_FechaInicial").dxDateBox({ value: data.DatFechaInicial });
 		$("#txtCalendario_FechaFinal").dxDateBox({ value: data.DatFechaFinal });
 		$("#txtCalendario_Tasa").dxNumberBox({ value: data.IntTasa });
@@ -478,7 +480,7 @@ app.controller('GestionCalendarioController', function GestionCalendarioControll
 	    fechaActual.setMonth(fechaActual.getMonth() + 24);
 	    const fechaMaxima = '' + fechaActual.getFullYear() + '-12-31';
 
-		$("#txtCalendario_Periodo").dxTextBox({ value: "", disabled: false });		
+		$("#txtCalendario_Periodo").dxNumberBox({ value: "", disabled: false });		
 		$("#txtCalendario_FechaInicial").dxDateBox({ value: "" /*, min: fechaMinima, max: fechaMaxima*/ });		
 		$("#txtCalendario_FechaFinal").dxDateBox({ value: "" /*, min: fechaMinima, max: fechaMaxima*/ });
 		$("#txtCalendario_Tasa").dxNumberBox({ value: 0 });

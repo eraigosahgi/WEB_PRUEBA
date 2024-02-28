@@ -202,7 +202,16 @@ namespace HGICtrlNomina.Configuracion
 				string mensaje_adicional = string.Empty;
 
 				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}-{1}'", objeto.IntAno, objeto.IntPeriodo);
+                {
+                    if (e.InnerException.InnerException.Message.Contains("PRIMARY KEY"))
+                    {
+                        mensaje_adicional = string.Format("Ya existe un registro con periodo {1} y año {0}", objeto.IntAno, objeto.IntPeriodo);
+                    }
+                    else
+                    {
+                        mensaje_adicional = string.Format("Código '{0}-{1}'", objeto.IntAno, objeto.IntPeriodo);
+                    }
+                }
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
@@ -288,7 +297,7 @@ namespace HGICtrlNomina.Configuracion
 					throw new ApplicationException("No se encontraron datos.");
 
 				Ctrl_Usuarios usuarios = new Ctrl_Usuarios(autenticacion);
-				int list_usuarios = usuarios.Consultar().Where(x => x.IntPeriodoNo == objeto.IntPeriodo).Count();
+				int list_usuarios = usuarios.Consultar().Where(x => x.IntPeriodoNo == objeto.IntPeriodo && x.IntAnoNo == objeto.IntAno).Count();
 
 
 				if (list_usuarios > 0)

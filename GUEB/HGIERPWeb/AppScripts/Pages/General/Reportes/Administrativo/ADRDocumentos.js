@@ -544,7 +544,6 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
 				    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
 				},
                 success: function (datos) {
-
                     try {
                         $('#ADRDocumentos_FilterBuilder').dxFilterBuilder('instance').option('value', null);
                     } catch (e) { }
@@ -558,6 +557,9 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                         },
                         filterOperationDescriptions: {
                             equal: "=",
+                        },
+                        onContentReady: function (e) {
+
                         },
                         maxGroupLevel: 0,
                         groupOperations: ['and'],

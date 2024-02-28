@@ -49,8 +49,20 @@ namespace HGICtrlGeneral.Configuracion
 			{
 				string mensaje_adicional = string.Empty;
 
-				if (objeto != null)
-					mensaje_adicional = string.Format("Código '{0}-{1}'", objeto.IntAno, objeto.IntPeriodo);
+                if (objeto != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("PRIMARY KEY"))
+                    {
+                        mensaje_adicional = string.Format("Ya existe un registro con periodo {1} y año {0}", objeto.IntAno, objeto.IntPeriodo);
+                    }
+                    else
+                    {
+                        mensaje_adicional = string.Format("Código '{0}-{1}'", objeto.IntAno, objeto.IntPeriodo);
+                    }
+                }
+
+				
+					
 
 				ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
 			}
@@ -210,12 +222,12 @@ namespace HGICtrlGeneral.Configuracion
 			return datos;
 		}
 
-		/// <summary>
-		/// Valida si es un dia sin IVA
-		/// </summary>
-		/// <param name="fecha">Día que se quiere validar</param>
-		/// <returns>objetos</returns>
-		public bool ConsultarDiasSinIvas(DateTime fecha)
+        /// <summary>
+        /// Valida si es un dia sin IVA
+        /// </summary>
+        /// <param name="fecha">Día que se quiere validar</param>
+        /// <returns>objetos</returns>
+        public bool ConsultarDiasSinIvas(DateTime fecha)
 		{
 			bool respuesta = false;
 

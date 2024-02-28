@@ -12,8 +12,6 @@ var visor_guardar_cambios = true;
 
 app.controller('VisorGerencialController', function VisorGerencialController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
 
-
-
     $('#show-data-fields').dxCheckBox({
         text: 'Mostrar campos de datos',
         value: true,
@@ -49,7 +47,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
     //************************************
     $('#showColumnGrandTotals').dxCheckBox({
         text: 'Mostrar Columna Grand Total',
-        value: false,
+        value: true,
         onValueChanged(data) {
             gridDatos.option('showColumnGrandTotals', data.value);
         },
@@ -57,7 +55,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
     $('#showRowGrandTotals').dxCheckBox({
         text: 'Mostrar Fila Grand Total',
-        value: false,
+        value: true,
         onValueChanged(data) {
             gridDatos.option('showRowGrandTotals', data.value);
         },
@@ -79,10 +77,6 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         },
     });
 
-
-
-
-
     $('#show-data-chart').dxCheckBox({
         text: 'Mostrar Graficos',
         value: false,
@@ -102,17 +96,6 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         },
     });
 
-
-
-
-
-
-
-
-
-
-
-
     sessionStorage.setItem('dx-widget-gallery-pivotgrid-storing', '{"fields":[],"columnExpandedPaths":[],"rowExpandedPaths":[]}');
 
     //************************************************
@@ -131,7 +114,6 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
     });
 
     generar_analytics('visor_gerencial', 'ingreso');
-
 
     //************************************************
 
@@ -337,7 +319,6 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             onValueChanged: function (data) {
                 //Reiniciamos la lista de reportes
                 sessionStorage.setItem('dx-widget-gallery-pivotgrid-storing', '{"fields":[],"columnExpandedPaths":[],"rowExpandedPaths":[]}');
-
                 txt_hgi_Reporte_Documentos = data.value;
                 var datos_item = data.component.option('selectedItem');
                 Ingresar = datos_item.Ingresar;
@@ -345,9 +326,113 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                 Eliminar = datos_item.Eliminar;
                 titulo_Reporte_defecto = datos_item.StrDescripcion;
                 $('#Reportes_Lista_Plantillas').dxSelectBox({ value: '' });
+
+                //Filtros por Fecha
+                if (datos_item.IntTipoFiltro == 0) {
+                    var data_fechas = ["Periodo", "Rango", "Fecha"];
+                    $("#RBFechas").dxRadioGroup({
+                        items: data_fechas,
+                        value: data_fechas[0],
+                        layout: "horizontal",
+                        onValueChanged: function (data) {
+                            $('#Visor_Gerencial_PnlFiltroFechas').show();
+                            $('#Visor_Gerencial_PnlFiltroPeriodos').hide();
+                            txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
+                            if (data.value == "Periodo") {
+                                $("#Reportes_FechaDesde").dxDateBox({ visible: false });
+                                $("#Reportes_FechaHasta").dxDateBox({ visible: false });
+                            }
+                            if (data.value == "Rango") {
+                                $("#Reportes_FechaDesde").dxDateBox({ visible: true });
+                                $("#Reportes_FechaHasta").dxDateBox({ visible: true });
+                            }
+                            if (data.value == "Fecha") {
+                                $("#Reportes_FechaDesde").dxDateBox({ visible: true });
+                                $("#Reportes_FechaHasta").dxDateBox({ visible: false });
+                            }
+                        }
+                    });
+                }
+
+                //Filtros por Periodos
+                if (datos_item.IntTipoFiltro == 1) {
+
+                    $.ajax({
+                        url: sessionStorage.getItem("RutaServicios") + 'api/CalendarioAdmin/ConsultarAnyo?valida_permiso=false', type: 'GET',
+                        headers:
+                        {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        },
+                        success: function (datos) {
+
+                            datos.sort((a, b) => b.Codigo - a.Codigo);
+
+                            txt_hgi_Fecha_Desde_Reporte_Documentos = new Date('01-01-' + datos[0].Codigo).toDateString();
+                            txt_hgi_Fecha_Hasta_Reporte_Documentos = new Date('01-01-' + datos[0].Codigo).toDateString();
+
+                            $('#Reportes_AnioDesde').dxLookup({
+                                items: datos,
+                                displayExpr: 'Descripcion',
+                                valueExpr: 'Codigo',
+                                value: datos[0].Codigo,
+                                onValueChanged: function (data) {
+                                    if (data.value == "" || data.value == null) {
+                                        txt_hgi_Fecha_Desde_Reporte_Documentos = null;
+                                    } else {
+                                        txt_hgi_Fecha_Desde_Reporte_Documentos = new Date('01-01-' + data.value).toDateString();
+                                    }
+                                }
+                            });
+
+                            $('#Reportes_AnioHasta').dxLookup({
+                                items: datos,
+                                displayExpr: 'Descripcion',
+                                valueExpr: 'Codigo',
+                                value: datos[0].Codigo,
+                                onValueChanged: function (data) {
+                                    if (data.value == "" || data.value == null) {
+                                        txt_hgi_Fecha_Hasta_Reporte_Documentos = null;
+                                    } else {
+                                        txt_hgi_Fecha_Hasta_Reporte_Documentos = new Date('01-01-' + data.value).toDateString();
+                                    }
+                                }
+                            });
+
+                        }, error: function (error) {
+                            LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
+                        }
+                    });
+
+                    var data_fechas = ["Periodo", "Rango", "Año"];
+                    $("#RBFechas").dxRadioGroup({
+                        items: data_fechas,
+                        value: data_fechas[0],
+                        layout: "horizontal",
+                        onValueChanged: function (data) {
+                            $('#Visor_Gerencial_PnlFiltroFechas').hide();
+                            $('#Visor_Gerencial_PnlFiltroPeriodos').show();
+                            txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
+                            if (data.value == "Periodo") {
+                                $("#Reportes_AnioDesde").dxLookup({ visible: false });
+                                $("#Reportes_AnioHasta").dxLookup({ visible: false });
+                            }
+                            if (data.value == "Rango") {
+                                $("#Reportes_AnioDesde").dxLookup({ visible: true });
+                                $("#Reportes_AnioHasta").dxLookup({ visible: true });
+                            }
+                            if (data.value == "Año") {
+                                $("#Reportes_AnioDesde").dxLookup({ visible: true });
+                                $("#Reportes_AnioHasta").dxLookup({ visible: false });
+                            }
+                        }
+                    });
+                }
                 //*******************
                 Evento_Visor_Gerencial_Lista_Reportes();
                 //*******************
+
+
+
             }
         })
     });
@@ -449,27 +534,28 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
     });
 
 
-    var data_fechas = ["Periodo", "Rango", "Fecha"];
-    $("#RBFechas").dxRadioGroup({
-        items: data_fechas,
-        value: data_fechas[0],
-        layout: "horizontal",
-        onValueChanged: function (data) {
-            txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
-            if (data.value == "Periodo") {
-                $("#Reportes_FechaDesde").dxDateBox({ visible: false });
-                $("#Reportes_FechaHasta").dxDateBox({ visible: false });
-            }
-            if (data.value == "Rango") {
-                $("#Reportes_FechaDesde").dxDateBox({ visible: true });
-                $("#Reportes_FechaHasta").dxDateBox({ visible: true });
-            }
-            if (data.value == "Fecha") {
-                $("#Reportes_FechaDesde").dxDateBox({ visible: true });
-                $("#Reportes_FechaHasta").dxDateBox({ visible: false });
-            }
-        }
-    });
+    //var data_fechas = ["Periodo", "Rango", "Fecha"];
+    //$("#RBFechas").dxRadioGroup({
+    //    items: data_fechas,
+    //    value: data_fechas[0],
+    //    layout: "horizontal",
+    //    onValueChanged: function (data) {
+    //        txt_hgi_Tipo_Fecha_Reporte_Documentos = data.value;
+    //        if (data.value == "Periodo") {
+    //            $("#Reportes_FechaDesde").dxDateBox({ visible: false });
+    //            $("#Reportes_FechaHasta").dxDateBox({ visible: false });
+    //        }
+    //        if (data.value == "Rango") {
+    //            $("#Reportes_FechaDesde").dxDateBox({ visible: true });
+    //            $("#Reportes_FechaHasta").dxDateBox({ visible: true });
+    //        }
+    //        if (data.value == "Fecha") {
+    //            $("#Reportes_FechaDesde").dxDateBox({ visible: true });
+    //            $("#Reportes_FechaHasta").dxDateBox({ visible: false });
+    //        }
+    //    }
+    //});
+
     $("#Reportes_FechaDesde").dxDateBox({
         type: "date",
         visible: false,
@@ -485,6 +571,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         , onKeyDown: function (data) {
         }
     });
+
     $("#Reportes_FechaHasta").dxDateBox({
         type: "date",
         visible: false,
@@ -614,14 +701,10 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
                     } else
                         txt_hgi_Plantilla_Filtros = data.component.option('selectedItem');
-
-
                 }
             });
 
-
             ActivarAutoguardado();
-
         });
     }
 
@@ -782,18 +865,10 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
 
         }
 
-
         $('#filterBuilder').dxFilterBuilder('instance').option('value', datos);
 
-
-
         LimpiarConsultaVisorGerencial();
-
-
     }
-
-
-
 
     $("#Reportes_BtnGenerar").dxButton({
         stylingMode: "contained",
@@ -880,9 +955,6 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         var d = $('#pivotgrid-chart').dxChart('instance').refresh();
     }
 
-
-
-
     function contextMenuPreparing(e) {
         const dataSource = e.component.getDataSource();
         const sourceField = e.field;
@@ -928,8 +1000,6 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         }
     }
 
-
-
     function sendStorageRequest(reporte, plantilla_usuario, dataType, method, data) {
         var deferred = new $.Deferred;
         var storageRequestSettings = {
@@ -954,7 +1024,6 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         $.ajax(storageRequestSettings);
         return deferred.promise();
     }
-
 
 
     //******************************Estado del Filtro
