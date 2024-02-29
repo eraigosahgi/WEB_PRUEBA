@@ -378,7 +378,11 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 						    hint: 'Editar',
 						    onClick: function () {
 						        TransaccionesIrAGestion();
-						        $rootScope.editarTransaccion(options.data);
+						        try {
+						            $rootScope.editarTransaccion(options.data);
+						        } catch (e) {
+
+						        }
 						    }
 						}).removeClass("dx-button dx-button-normal dx-widget")
 				    ).append(

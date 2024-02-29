@@ -1380,7 +1380,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 	try {
 		//Actualizar Parametros Generales Config
 		$rootScope.ActualizarParametrosGeneralesConfig = function () {
-			SrvParametrosGenerales.Obtener().then(function (data) {
+		    SrvParametrosGenerales.Obtener().then(function (data) {
 				var d = data.Datos;
 				ptro_gen_valor_decimales = d.IntDecimalesAdm;
 				ptro_gen_valor_decimales_d = d.IntDecimalesAdmD;
@@ -1391,6 +1391,11 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				ptro_gen_IntInvTalla = d.IntInvTalla;
 				ptro_gen_IntInvColor = d.IntInvColor;
 				ptro_gen_IntDecimalesNom = d.IntDecimalesNom;
+
+				data.Datos.Logo = '';
+				data.Datos.Logo1 = '';
+				data.Datos.LogoEnInformes = '';
+				data.Datos.LogoSmart = '';
 
 				sessionStorage.setItem("Valores_Defecto", JSON.stringify(data.Datos));
 
