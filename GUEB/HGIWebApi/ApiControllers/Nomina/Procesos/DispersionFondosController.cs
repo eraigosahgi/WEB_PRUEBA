@@ -1,6 +1,7 @@
 ﻿
 
 using FworkHgi;
+using HGICtrlGeneral.Configuracion;
 using HGICtrlNomina.Movimientos;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
@@ -69,7 +70,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				Ctrl_Consignacion ctrl = new Ctrl_Consignacion(autenticacion);
 
 				//Consultamos la tabla de consignacion del usuarios actual
-				var consignacion = ctrl.ConsultarDispersionFondos(obj_consultar_dispersion_fondos.Origen, "*");
+				var consignacion = ctrl.ConsultarDispersionFondos(obj_consultar_dispersion_fondos.Origen, "*", "*");
 
 				var Datos = consignacion.Select(fondo => new
 				{
@@ -181,7 +182,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 		[JwtAuthentication]
 		[HttpGet]
 		[Route("api/DispersionFondos/ConsultarTablaActual")]
-		public HttpResponseMessage ConsultarTablaActual(byte origen, string id_registro)
+		public HttpResponseMessage ConsultarTablaActual(byte origen, string id_registro, string codigo_banco)
 		{
 			try
 			{
@@ -191,7 +192,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
 				Ctrl_Consignacion _pago = new Ctrl_Consignacion(auth);
-				List<TblConsignacion> datos = _pago.ConsultarDispersionFondos(origen, id_registro);
+				List<TblConsignacion> datos = _pago.ConsultarDispersionFondos(origen, id_registro, codigo_banco);
 
 				var result = datos.Select(item => new
 				{
@@ -684,11 +685,42 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 
 				obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
+				/*string RutaPlataformaServicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
+				obj_variables_globales.StrUrlRutaCloudServices = RutaPlataformaServicios;
+
+				string RutaFisicaServicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaFisicaServicios");
+				obj_variables_globales.RutaDocumentos = RutaFisicaServicios;*/
+
+				int Cod_envio = 0;
+
 				//Ejecutamos el proceso de generar Consignacion del ERP
-				nomina_erp.EnvioMails(obj_envio_mails.POrigen, obj_envio_mails.PBanco, obj_envio_mails.PbolMatricula, obj_envio_mails.PEditar, obj_envio_mails.PArchivo, obj_envio_mails.PFechaElab, obj_envio_mails.PFechaApl, obj_variables_globales);
+				nomina_erp.EnvioMails(obj_envio_mails.POrigen, obj_envio_mails.PBanco, obj_envio_mails.PbolMatricula, obj_envio_mails.PEditar, obj_envio_mails.PArchivo, obj_envio_mails.PFechaElab, obj_envio_mails.PFechaApl, obj_variables_globales, ref Cod_envio);
+
+				Ctrl_CorreosEnviados ctrl_correos = new Ctrl_CorreosEnviados(autenticacion);
+				List<TblCorreosEnviados> datos = ctrl_correos.Consultar(Cod_envio);
+
+				if (datos.Count == 0)
+					throw new ApplicationException("Ocurrió un error en el envío de correos.");
+
+				var result = datos.Select(item => new
+				{
+					item.DatFecha,
+					item.Id,
+					item.IdSeguridad,
+					item.IntAplicativo,
+					item.IntEnvio,
+					item.StrAdjunto,
+					item.StrAsunto,
+					item.StrEstacion,
+					item.StrIdServidor,
+					item.StrMail,
+					item.StrResultado,
+					item.StrTercero,
+					item.StrUsuario
+				});
 
 				//Proceso de liquidar periodo
-				return Request.CreateResponse(HttpStatusCode.OK, true);
+				return Request.CreateResponse(HttpStatusCode.OK, result);
 			}
 			catch (ExcepcionHgi e)
 			{

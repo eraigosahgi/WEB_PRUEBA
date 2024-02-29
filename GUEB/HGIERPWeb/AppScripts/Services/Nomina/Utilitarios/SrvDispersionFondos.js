@@ -14,8 +14,8 @@ app.service('SrvDispersionFondos', function ($http, $location, $q) {
 	}
 
 	//Consulta la información actualregistrada en base de datos
-	this.ObtenerTablaActual = function (origen, id_registro) {
-		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DispersionFondos/ConsultarTablaActual?origen=' + origen + '&id_registro=' + id_registro, method: 'Get' }).then(function (response) {
+	this.ObtenerTablaActual = function (origen, id_registro, codigo_banco) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DispersionFondos/ConsultarTablaActual?origen=' + origen + '&id_registro=' + id_registro + '&codigo_banco=' + codigo_banco, method: 'Get' }).then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

@@ -38,7 +38,7 @@ namespace HGICtrlNomina.Movimientos
 		/// </summary>
 		/// <param name="origen"></param>
 		/// <returns></returns>
-		public List<TblConsignacion> ConsultarDispersionFondos(short origen, string id_registro)
+		public List<TblConsignacion> ConsultarDispersionFondos(short origen, string id_registro, string codigo_banco)
 		{
 			int id_item = 0;
 			int.TryParse(id_registro, out id_item);
@@ -48,6 +48,7 @@ namespace HGICtrlNomina.Movimientos
 						 && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
 						 && item.IntOrigen == origen
 						 && (item.IntId == id_item || id_registro.Equals("*"))
+						 && (item.StrEntidad.Equals(codigo_banco) || codigo_banco.Equals("*"))
 						 select item).OrderBy(x => x.IntId).ToList();
 
 			return datos;

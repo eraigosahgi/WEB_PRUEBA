@@ -36,6 +36,16 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 		},
 		onValueChanged: function (e) {
 			txt_hgi_DispersionFondoAd_Banco = e.value;
+
+			//Carga la información disponible actualmente en tabla
+			SrvDispersionFondos.ObtenerTablaActual(1, "*", "*").then(function (response) {
+
+				AlmacenDispersionFondoAd = new DevExpress.data.ArrayStore({
+					key: "IntId",
+					data: response,
+				});			
+				$rootScope.consultarDispersionFondosAd(response);
+			});
 		},
 	}).dxValidator({
 		validationGroup: ValidarDispersionFondosAd,
@@ -196,7 +206,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 		uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
 		uploadedMessage: "Archivo cargado exitosamente.",
 		onUploaded: function (e) {
-			SrvDispersionFondos.ObtenerTablaActual(1, "*").then(function (response) {
+			SrvDispersionFondos.ObtenerTablaActual(1, "*", "*").then(function (response) {
 
 				AlmacenDispersionFondoAd = new DevExpress.data.ArrayStore({
 					key: "IntId",
