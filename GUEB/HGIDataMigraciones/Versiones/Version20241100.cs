@@ -439,7 +439,28 @@ namespace HGIDataMigraciones
 				BEGIN
 					ALTER TABLE TblTransacciones
 					ADD IntOpcionImpresion int NOT NULL default(0);
-				END";
+				END"
+
+				//INFORMES POS
+				+ GestionPermisos.EliminarPermisoBD(26, "26404")
+				+ GestionPermisos.EliminarPermisoBD(26, "264041")
+				+ GestionPermisos.EliminarPermisoBD(26, "2640411")
+				+ GestionPermisos.EliminarPermisoBD(26, "26404111")
+				+ GestionPermisos.EliminarPermisoBD(26, "26404113")
+				+ GestionPermisos.EliminarPermisoBD(26, "26404117")
+				+ GestionPermisos.EliminarPermisoBD(26, "26404118")
+				+ GestionPermisos.EliminarPermisoBD(26, "264041191")
+				+ GestionPermisos.EliminarPermisoBD(26, "2640412")
+				+ GestionPermisos.EliminarPermisoBD(26, "26404121")
+				+ GestionPermisos.EliminarPermisoBD(26, "26404124")
+				+ GestionPermisos.EliminarPermisoBD(26, "26404125")
+				+ GestionPermisos.EliminarPermisoBD(26, "2640413")
+				+ GestionPermisos.EliminarPermisoBD(26, "26404131")
+				+ GestionPermisos.EliminarPermisoBD(26, "26404132")
+				+ GestionPermisos.EliminarPermisoBD(26, "26404134")
+				+ GestionPermisos.EliminarPermisoBD(26, "2640422")
+				+ GestionPermisos.EliminarPermisoBD(26, "26404221")
+				+ GestionPermisos.EliminarPermisoBD(26, "26404911");
 
 			return sql;
 		}
