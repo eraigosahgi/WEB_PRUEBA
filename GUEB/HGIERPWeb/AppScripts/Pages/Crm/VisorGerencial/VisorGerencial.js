@@ -9,8 +9,11 @@ var gridDatos;
 
 var txt_hgi_Plantilla_Filtros;
 var visor_guardar_cambios = true;
+var visor_select_grafico;
 
 app.controller('VisorGerencialController', function VisorGerencialController($scope, $rootScope, $location, SrvComboTabla, SrvReportes, SrvPlantillasReportes) {
+
+    $('#visor_tipos_grafico').hide();
 
     $('#show-data-fields').dxCheckBox({
         text: 'Mostrar campos de datos',
@@ -83,6 +86,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         onValueChanged(data) {
             if (data.value) {
                 $('#panel_char_visor').show();
+                $('#visor_tipos_grafico').show();
                 try {
                     $('#pivotgrid-chart').dxChart('instance').refresh();
                 } catch (e) {
@@ -90,6 +94,8 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                 }
             } else {
                 $('#panel_char_visor').hide();
+                $('#visor_tipos_grafico').hide();
+
             }
             // gridDatos.option('fieldPanel.showDataFields', data.value);
 
@@ -205,7 +211,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
             },
             searchPanel: {
                 visible: true,
-            },            
+            },
             onToolbarPreparing: function (e) {
                 e.toolbarOptions.items.unshift(
                 {
@@ -912,30 +918,61 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
         }
     }
 
+    var pivotGridChart = $('#pivotgrid-chart').dxChart({ }).dxChart('instance');
+
+    const visor_tipos_graficos = [
+        { Codigo: 'bar', Descripcion: "Gráfico de barras" },
+        { Codigo: 'stackedBar', Descripcion: "Gráfico de barras apiladas" },
+        //{ Codigo: 'fullStackedBar', Descripcion: "Gráfico de barras apiladas al 100%" },
+        { Codigo: 'line', Descripcion: "Gráfico de lineas" },
+        { Codigo: 'stackedline', Descripcion: "Gráfico de lineas apiladas" },
+        //{ Codigo: 'fullstackedline', Descripcion: "Gráfico de lineas apiladas al 100%" },
+        { Codigo: 'spline', Descripcion: "Gráfico de lineas suavizadas" },
+        { Codigo: 'stackedspline', Descripcion: "Gráfico de lineas suavizadas apiladas" },
+        //{ Codigo: 'fullstackedspline', Descripcion: "Gráfico de lineas suavizadas apiladas al 100%" },
+        { Codigo: 'scatter', Descripcion: "Gráfico de dispersión" },
+        { Codigo: 'area', Descripcion: "Gráfico de área" },
+        { Codigo: 'stackedarea', Descripcion: "Gráfico de área apilada" },
+        //{ Codigo: 'fullstackedarea', Descripcion: "Gráfico de área apilada al 100%" },
+        { Codigo: 'splinearea', Descripcion: "Gráfico de área suavizada" },
+        { Codigo: 'stackedsplinearea', Descripcion: "Gráfico de área suavizada apilada" },
+        //{ Codigo: 'fullstackedsplinearea', Descripcion: "Gráfico de área suavizada apilada al 100%" },
+        { Codigo: 'steparea', Descripcion: "Gráfico de área de paso" },
+    ];
+
+    var tipos_grafico = $('#visor_tipos_grafico').dxSelectBox({
+        dataSource: visor_tipos_graficos,
+        value: visor_tipos_graficos[0].Codigo,
+        inputAttr: { 'aria-label': 'Series Type' },
+        displayExpr: "Descripcion",
+        valueExpr: "Codigo",
+        onValueChanged(e) {
+            pivotGridChart.option('commonSeriesSettings.type', e.value);
+        },
+    }).dxSelectBox('instance');
 
     function consultadatos(datos) {
 
-        const pivotGridChart = $('#pivotgrid-chart').dxChart({
-            commonSeriesSettings: {
-                type: 'bar',
-            },
-            tooltip: {
-                enabled: true,
-                format: 'currency',
-                customizeTooltip(args) {
-                    return {
-                        html: `${args.seriesName} | Total<div class='currency'>${args.valueText}</div>`,
-                    };
+         pivotGridChart = $('#pivotgrid-chart').dxChart({
+                commonSeriesSettings: {
+                    type: tipos_grafico.option('value') == 'bar' ? visor_tipos_graficos[0].Codigo : tipos_grafico.option('value'),
                 },
-            },
-            size: {
-                height: 200,
-            },
-            adaptiveLayout: {
-                width: 450,
-            },
-        }).dxChart('instance');
-
+                tooltip: {
+                    enabled: true,
+                    format: 'currency',
+                    customizeTooltip(args) {
+                        return {
+                            html: `${args.seriesName} | Total<div class='currency'>${args.valueText}</div>`,
+                        };
+                    },
+                },
+                size: {
+                    height: 200,
+                },
+                adaptiveLayout: {
+                    width: 450,
+                },
+         }).dxChart('instance');
 
         gridDatos = $('#dataPivotVisorGerencial').dxPivotGrid({
             dataSource: {
