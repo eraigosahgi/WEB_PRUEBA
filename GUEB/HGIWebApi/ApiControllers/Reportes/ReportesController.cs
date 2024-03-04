@@ -1541,7 +1541,7 @@ namespace HGIWebApi.ApiControllers.Reportes
                     return f;
                 case "number":
                     f = new formato();
-                    f.type = "number";
+                    f.type = "fixedPoint";
                     f.precision = 0;
                     return f;
                 case "price":

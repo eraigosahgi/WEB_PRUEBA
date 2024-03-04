@@ -708,7 +708,6 @@ app.controller('GestionReportesController', function GestionReportesController($
 
     //Editar
     $rootScope.editarReporte = function (data) {
-        console.log(data);
 
         IdSeguridad_Reporte = data.IdSeguridad;
         CodigoReporteGlobal = data.StrIdReporte;
