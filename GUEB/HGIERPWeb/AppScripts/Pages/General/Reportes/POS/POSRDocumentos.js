@@ -829,6 +829,11 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
 
     function POSRDocumentos_ConsultaDatos(datos, filtros_columnas) {
 
+        if (filtros_columnas != null && filtros_columnas != "" && filtros_columnas != undefined) {
+            var cargar_columnas = JSON.parse(filtros_columnas).columns;
+            var cargar_pageSize = JSON.parse(filtros_columnas).pageSize;
+        }
+
         gridDatos = $('#POSRDocumentos_GridReportes').dxDataGrid({
 
             calculateSortValue: function (row) {
@@ -883,7 +888,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
                 visible: true,
             },
             paging: {
-                pageSize: 20,
+                pageSize: cargar_pageSize != null ? cargar_pageSize : 20,
             },
             pager: {
                 showPageSizeSelector: true,
@@ -924,6 +929,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
                     }
                 })
             },
+            columns: cargar_columnas
             //*************************************
         }).dxDataGrid('instance');
     }

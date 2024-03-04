@@ -843,6 +843,11 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
 
     function POSRMaestros_ConsultaDatos(datos, filtros_columnas) {
 
+        if (filtros_columnas != null && filtros_columnas != "" && filtros_columnas != undefined) {
+            var cargar_columnas = JSON.parse(filtros_columnas).columns;
+            var cargar_pageSize = JSON.parse(filtros_columnas).pageSize;
+        }
+
         gridDatos = $('#ReportesMaestros_GridReportes').dxDataGrid({
 
             calculateSortValue: function (row) {
@@ -897,7 +902,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                 visible: true,
             },
             paging: {
-                pageSize: 20,
+                pageSize: cargar_pageSize != null ? cargar_pageSize : 20,
             },
             pager: {
                 showPageSizeSelector: true,
@@ -939,7 +944,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                     }
                 })
             },
-
+            columns: cargar_columnas
             //*************************************
         }).dxDataGrid('instance');
     }

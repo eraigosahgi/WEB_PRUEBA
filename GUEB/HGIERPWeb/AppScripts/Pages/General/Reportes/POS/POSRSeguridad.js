@@ -835,6 +835,11 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
 
     function POSRSeguridad_ConsultaDatos(datos, filtros_columnas) {
 
+        if (filtros_columnas != null && filtros_columnas != "" && filtros_columnas != undefined) {
+            var cargar_columnas = JSON.parse(filtros_columnas).columns;
+            var cargar_pageSize = JSON.parse(filtros_columnas).pageSize;
+        }
+
         gridDatos = $('#dataGridReportePOSRSeguridad').dxDataGrid({
 
             calculateSortValue: function (row) {
@@ -889,7 +894,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                 visible: true,
             },
             paging: {
-                pageSize: 20,
+                pageSize: cargar_pageSize != null ? cargar_pageSize : 20,
             },
             pager: {
                 showPageSizeSelector: true,
@@ -930,7 +935,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                     }
                 })
             },
-
+            columns: cargar_columnas
             //*************************************
         }).dxDataGrid('instance');
     }

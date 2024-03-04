@@ -170,6 +170,7 @@ app.controller('ConsultaTarifasImpto1Controller', function ConsultaTarifasImpto1
 				type: "remove",
 				key: objeto
 			}]);
+			DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
 		});
 	}
 
