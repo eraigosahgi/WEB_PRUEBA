@@ -460,7 +460,19 @@ namespace HGIDataMigraciones
 				+ GestionPermisos.EliminarPermisoBD(26, "26404134")
 				+ GestionPermisos.EliminarPermisoBD(26, "2640422")
 				+ GestionPermisos.EliminarPermisoBD(26, "26404221")
-				+ GestionPermisos.EliminarPermisoBD(26, "26404911");
+				+ GestionPermisos.EliminarPermisoBD(26, "26404911")
+				+ GestionPermisos.GestionPermisoBD(26, "26500", "Reportes", "Reportes", "Ppal", 1, "", "26", 0, 0, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(26, "265001", "Maestros", "Reportes", "Ppal", 1, "", "26500", 0, 0, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(26, "2650011", "Maestros", "Reportes", "Ppal", 1, "", "265001", 0, 0, "icon-primitive-dot", "POSRMaestros")
+				+ GestionPermisos.GestionPermisoBD(26, "265002", "Movimientos", "Reportes", "Ppal", 1, "", "26500", 0, 0, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(26, "2650021", "Documentos", "Reportes", "Ppal", 1, "", "265002", 0, 0, "icon-file-presentation", "POSRDocumentos")
+				+ GestionPermisos.GestionPermisoBD(26, "2650022", "Punto de Venta", "Reportes", "Ppal", 1, "", "265002", 0, 0, "icon-typewriter", "POSRPuntodeVenta")
+				+ GestionPermisos.GestionPermisoBD(26, "2650023", "Inventarios", "Reportes", "Ppal", 1, "", "265002", 0, 0, "icon-clipboard5", "POSRInventarios")
+				+ GestionPermisos.GestionPermisoBD(26, "2650024", "Cartera", "Reportes", "Ppal", 1, "", "265002", 0, 0, "font-size-icon fas fa-file-invoice-dollar", "POSRCartera")
+				+ GestionPermisos.GestionPermisoBD(26, "265003", "Gestión", "Reportes", "Ppal", 1, "", "26500", 0, 0, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(26, "2650031", "Costos", "Reportes", "Ppal", 1, "", "265003", 0, 0, "icon-coins", "POSRCostos")
+				+ GestionPermisos.GestionPermisoBD(26, "265004", "Sistema", "Reportes", "Ppal", 1, "", "26500", 0, 0, "icon-primitive-dot")
+				+ GestionPermisos.GestionPermisoBD(26, "2650041", "Seguridad", "Reportes", "Ppal", 1, "", "265004", 0, 0, "icon-hammer-wrench", "POSRSeguridad");
 
 			return sql;
 		}
