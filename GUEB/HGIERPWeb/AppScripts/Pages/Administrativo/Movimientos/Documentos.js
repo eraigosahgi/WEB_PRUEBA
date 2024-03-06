@@ -1496,6 +1496,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             } else {
                 txt_hgi_Documento_fecha = new Date(data.value).toDateString();
                 $("#txtDocumento_Fecha_Vence").dxDateBox({ min: txt_hgi_Documento_fecha });
+                if (txt_hgi_Documento_Plazo != '') {
+                    var fecha = new Date(txt_hgi_Documento_fecha);
+                    var dias = txt_hgi_Documento_Plazo;
+                    fecha.setDate(fecha.getDate() + parseInt(dias));
+                    $("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date(fecha).toDateString() });
+                } else {
+                    $("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date(txt_hgi_Documento_fecha) });
+                }
             }
         },
         onKeyDown: function (data) {
@@ -1547,6 +1555,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 var dias = txt_hgi_Documento_Plazo;
                 fecha.setDate(fecha.getDate() + parseInt(dias));
                 $("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date(fecha).toDateString() });
+            } else {
+                $("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date(txt_hgi_Documento_fecha) });
             }
 
         },
