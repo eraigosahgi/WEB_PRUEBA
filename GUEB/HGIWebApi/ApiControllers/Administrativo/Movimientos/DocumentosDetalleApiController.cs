@@ -222,7 +222,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 		[HttpPut]
 		[Route("api/DocumentosDetalle/Actualizar")]
 		public HttpResponseMessage Actualizar(TblDetalleDocumentos TblDocumentosDetalle)
-		{
+
+        {
 			try
 			{
                 // Actualizar permiso

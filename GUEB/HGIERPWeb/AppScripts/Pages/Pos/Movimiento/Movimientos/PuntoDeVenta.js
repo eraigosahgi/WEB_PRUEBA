@@ -2264,7 +2264,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			                        //ActualizarDocumentoDetalle_PuntoVenta(detalle);
 			                        if (!guardando_detalle_en_proceso_PuntoVenta) {
 			                            Detalle_Pendiente_Por_Actualizar_PuntoVenta(options.row.rowIndex + 1);
-			                            console.log(data)
 			                            IrAlSiguienteRegistro(options.row.rowIndex + 1);
 			                        }
 			                    }
@@ -2281,7 +2280,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			                },
 			                //valueChangeEvent: 'keydown',
 			                onKeyDown: function (data) {
-			                    console.log(data)
 			                    //*******************************************************************1***************************************************
 			                    if (data.event.key == "Enter") {
 			                        IrAlSiguienteRegistro(options.row.rowIndex + 1);
@@ -2650,8 +2648,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			        cssClass: "centrarTextoVerticalmente",
 			        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
 			        cellTemplate: function (container, options) {
-			            var titulo = "title = '" + FormatoHgi.monto(options.data.IntValorTotal, ptro_gen_valor_decimales) + "'";
-			            $('<span type="text"  ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty"  id="txtPuntoDeVenta_Detalle_total_' + consecutivoProducto_PuntoVenta + '">' + FormatoHgi.monto(options.data.IntValorTotal, ptro_gen_valor_decimales) + '</span>').appendTo(container);
+			            var titulo = "title = '" + FormatoHgi.monto(options.data.IntValorTotal, ptro_gen_valor_decimales_d) + "'";
+			            $('<span type="number"  ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty"  id="txtPuntoDeVenta_Detalle_total_' + consecutivoProducto_PuntoVenta + '">' + FormatoHgi.monto(options.data.IntValorTotal, ptro_gen_valor_decimales_d) + '</span>').appendTo(container);
 			        },
 			    },
 
@@ -2826,7 +2824,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			        cssClass: "centrarTextoVerticalmente",
 			        cellTemplate: function (container, options) {
 			            var titulo = "title = '" + FormatoHgi.monto(options.data.IntVrImpuesto1) + "'";
-			            $('<span type="number" ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty" id="txtPuntoDeVenta_Detalle_VrImpuesto_' + consecutivoProducto_PuntoVenta + '">' + FormatoHgi.monto(options.data.IntVrImpuesto1, ptro_gen_valor_decimales_d) + '</span>').appendTo(container);
+			            $('<span type="number" ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty" id="txtPuntoDeVenta_Detalle_VrImpuesto_' + consecutivoProducto_PuntoVenta + '">' + FormatoHgi.monto(options.data.IntVrImpuesto1, ptro_gen_valor_decimales) + '</span>').appendTo(container);
 			        },
 			    },
                  //Vr Impuesto2
@@ -2841,7 +2839,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			        cssClass: "centrarTextoVerticalmente",
 			        cellTemplate: function (container, options) {
 			            var titulo = "title = '" + FormatoHgi.monto(options.data.IntVrImpuesto2) + "'";
-			            $('<span type="number" ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty" id="txtPuntoDeVenta_Detalle_VrImpuesto2_' + consecutivoProducto_PuntoVenta + '">' + FormatoHgi.monto(options.data.IntVrImpuesto2, ptro_gen_valor_decimales_d) + '</span>').appendTo(container);
+			            $('<span type="number" ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty" id="txtPuntoDeVenta_Detalle_VrImpuesto2_' + consecutivoProducto_PuntoVenta + '">' + FormatoHgi.monto(options.data.IntVrImpuesto2, ptro_gen_valor_decimales) + '</span>').appendTo(container);
 			        },
 			    },
 
@@ -3112,8 +3110,8 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			        cssClass: "centrarTextoVerticalmente",
 			        //disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_puntoventa.compra_electronica) ? true : false,
 			        cellTemplate: function (container, options) {
-			            var titulo = "title = '" + FormatoHgi.monto(options.data.IntTotal, ptro_gen_valor_decimales) + "'";
-			            $('<span type="text"  ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty"  id="txtPuntoDeVenta_Detalle_totalF_' + consecutivoProducto_PuntoVenta + '">' + FormatoHgi.monto(options.data.IntTotal, ptro_gen_valor_decimales) + '</span>').appendTo(container);
+			            var titulo = "title = '" + FormatoHgi.monto(options.data.IntTotal, ptro_gen_valor_decimales_d) + "'";
+			            $('<span type="number"  ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty"  id="txtPuntoDeVenta_Detalle_totalF_' + consecutivoProducto_PuntoVenta + '">' + FormatoHgi.monto(options.data.IntTotal, ptro_gen_valor_decimales_d) + '</span>').appendTo(container);
 			        },
 			    },
 
@@ -3187,10 +3185,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			                            });
 			                        } catch (e) { }
 			                        if (permite_guardar) {
-
-
 			                            GuardaOActualiza(options);
-
 			                        }
 			                    }
 			                },
@@ -4925,6 +4920,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     }
 
     function llenarSoloTotales_PuntoVenta(data) {
+
         $("#PuntoDeVenta_Observaciones").dxTextArea({ value: data.StrObservaciones });
 
         $("#PuntoDeVenta_Totales_Manuales").dxRadioGroup({ value: datos_totales_manuales[SeleccionarItem(datos_totales_manuales, data.IntTotalesManual)].Codigo });
@@ -5339,7 +5335,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         //        style: "width: 100%; text-align:right;",
         //    },
         //});
-
+        console.log(data.IntValor)
         $("#PuntoDeVenta_Valor").dxNumberBox(
 		{
 		    readOnly: true,
