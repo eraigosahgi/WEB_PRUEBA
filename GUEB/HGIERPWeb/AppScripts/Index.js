@@ -49,7 +49,8 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 	//#001689 -> HGI
 	var URLactual = window.location;
 	let happgi = URLactual.href.includes("happgi");
-	if (!happgi) {
+	if (happgi) {
+	    $rootScope.Aplicativo = 1;
 		newPageTitle = 'Happgi';
 		document.title = newPageTitle;
 		$scope.color_aplicativo = "#f05b41";
@@ -65,6 +66,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 		document.getElementById('cuerpoimgCliente').style.display = 'none';
         
 	} else {
+	    $rootScope.Aplicativo = 0;
 		newPageTitle = 'HGI ERP';
 		document.title = newPageTitle;
 		$scope.color_aplicativo = "#001689";

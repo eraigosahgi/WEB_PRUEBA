@@ -31,6 +31,7 @@
     <!-- Estilos CSS generales -->
     <link href="../../assets/css/estilos_app.css" rel="stylesheet" />
     <!-- Estilos CSS generales -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
     <!-- Scripts -->
     <script src="../../../../global_assets/js/main/jquery.min.js"></script>
     <script src="../../../../global_assets/js/main/bootstrap.bundle.min.js"></script>
@@ -489,6 +490,100 @@
         #gridHistorialRecargasPlan .dxb-bullet {
             width: 100%;
         }
+
+        .float {
+			.floatd {
+				display: block;
+				@media (max-width: 550px) {
+					display: none;
+				}
+			}
+			.floatm{
+				display: none;
+				@media (max-width: 550px) {
+					display: block;
+				}
+			}
+		}
+		
+		.float{
+			position:fixed;
+			width:60px;
+			height:60px;
+			bottom:40px;
+			right:40px;
+			background-color:#25d366;
+			color:#FFF;
+			border-radius:50px;
+			text-align:center;
+			font-size:30px;
+			box-shadow: 2px 2px 3px #999;
+			z-index:100;
+		}
+		
+		.float:hover {
+			text-decoration: none;
+			color: #25d366;
+			background-color:#fff;
+		}
+		
+		.floatd{
+			position:fixed;
+			width:60px;
+			height:60px;
+			bottom:40px;
+			right:40px;
+			background-color:#25d366;
+			color:#FFF;
+			border-radius:50px;
+			text-align:center;
+			font-size:30px;
+			box-shadow: 2px 2px 3px #999;
+			z-index:100;
+		}
+		
+		.floatd:hover {
+			text-decoration: none;
+			color: #25d366;
+			background-color:#fff;
+		}
+		
+		.floatm{
+			position:fixed;
+			width:60px;
+			height:60px;
+			bottom:40px;
+			right:40px;
+			background-color:#25d366;
+			color:#FFF;
+			border-radius:50px;
+			text-align:center;
+			font-size:30px;
+			box-shadow: 2px 2px 3px #999;
+			z-index:100;
+		}
+		
+		.floatm:hover {
+			text-decoration: none;
+			color: #25d366;
+			background-color:#fff;
+		}
+
+		.my-float{
+			margin-top:16px;
+		}
+		
+		.whats_text{
+			top: 40%;
+			transform: translateY(-50%);
+			position: absolute;
+			background-color: #fff;
+			font-size: 5px;
+			color: #43474e;
+			line-height: 1.5;
+			padding: 8px 12px;
+			letter-spacing: -.03em;	
+		}
         /**
          * Mis Servicios
          */
@@ -673,6 +768,20 @@
             <div id="FondoIndex">
                 <img id="cuerpoimgCliente" style="position: absolute;" />
                 <img id="cuerpo" class="img-responsive" style="width: 60%;  margin-left: 20%; margin-right: 20%; opacity: 0.1;" />
+                <div class="float" ng-show="Aplicativo>0">
+                    <a href="https://web.whatsapp.com/send?phone=573107421367&amp;text=¡Hola!%20tengo%20algunas%20dudas%20referentes%20al%20aplicativo." class="floatd" target="_blank">
+                        <div class="whats_text" style="display: block; left: unset; right: 100%; margin-right: 10px; margin-left: 0px; margin-top: 7px; font-size: 20px; width: 200px; background-color: #fff; border-radius: 20px; box-shadow: 2px 2px 3px #999; font-family: Arial, Helvetica, sans-serif;">
+                            <span>¿Necesitas ayuda? </span>
+                        </div>
+                        <i class="fa fa-whatsapp my-float"></i>
+                    </a>
+                    <a href="https://wa.me/573107421367?text=¡Hola!%20tengo%20algunas%20dudas%20referentes%20al%20aplicativo." class="floatm" target="_blank">
+                        <div class="whats_text" style="display: block; left: unset; right: 100%; margin-right: 10px; margin-left: 0px; margin-top: 7px; font-size: 20px; width: 200px; background-color: #fff; border-radius: 20px; box-shadow: 2px 2px 3px #999; font-family: Arial, Helvetica, sans-serif;">
+                            <span>¿Necesitas ayuda? </span>
+                        </div>
+                        <i class="fa fa-whatsapp my-float"></i>
+                    </a>
+                </div>
                 <!--<img id="cuerpoERP" align="right" style="display:none" class="img-responsive"  />-->
             </div>
             <!--<div ng-view></div>-->
