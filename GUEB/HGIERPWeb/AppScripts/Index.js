@@ -49,7 +49,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 	//#001689 -> HGI
 	var URLactual = window.location;
 	let happgi = URLactual.href.includes("happgi");
-	if (happgi) {
+	if (!happgi) {
 		newPageTitle = 'Happgi';
 		document.title = newPageTitle;
 		$scope.color_aplicativo = "#f05b41";
@@ -937,7 +937,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 	$('#lblRutaPagina').text("Inicio");
 
-	$scope.VersionAplicativo = "2023.2 Rev4";
+	$scope.VersionAplicativo = "2024.1 Rev4";
 
 	SrvMenu.ObtenerMenu().then(function (Datos) {
 		$scope.Menu = Datos;
