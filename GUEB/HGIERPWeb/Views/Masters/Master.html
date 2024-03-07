@@ -237,8 +237,8 @@
     <script src="../../AppScripts/Pages/General/Utilitarios/ActivarDocumentos.js?vjs20230609"></script>
     <script src="../../AppScripts/Services/General/Utilitarios/SrvUtilidadesGenerales.js?vjs20230609"></script>
     <script src="../../AppScripts/Pages/General/Utilitarios/UtilidadesGenerales.js?vjs20230609"></script>
-	<script src="../../AppScripts/Services/Nomina/Utilitarios/SrvDispersionFondos.js?vjs20230609"></script>
-	<script src="../../AppScripts/Pages/Administrativo/Utilitarios/Tesoreria/DispersionFondosAd.js?vjs20230609"></script>
+    <script src="../../AppScripts/Services/Nomina/Utilitarios/SrvDispersionFondos.js?vjs20230609"></script>
+    <script src="../../AppScripts/Pages/Administrativo/Utilitarios/Tesoreria/DispersionFondosAd.js?vjs20230609"></script>
 
     <!-- /Administrativo -->
     <!-- Contable -->
@@ -298,7 +298,7 @@
     <script src="../../AppScripts/Services/General/ProcesosGenerales.js?vjs20230609"></script>
     <script src="../../AppScripts/Services/General/ProcesosCartera.js?vjs20230609"></script>
     <script src="../../AppScripts/Services/General/ProcesosPedidos.js?vjs20230609"></script>
-    <script src="../../AppScripts/Pages/Nomina/Utilitarios/PlanillaUnica.js?vjs20230609"></script>	
+    <script src="../../AppScripts/Pages/Nomina/Utilitarios/PlanillaUnica.js?vjs20230609"></script>
     <script src="../../AppScripts/Pages/Nomina/Utilitarios/DispersionFondos.js?vjs20230609"></script>
     <!-- /Reportes -->
     <script src="../../AppScripts/Pages/General/Reportes/Reportes.js?vjs20230609"></script>
@@ -433,32 +433,38 @@
             height: 93vh;
             padding: 0 !important;
         }
-        #modal_MisServicios .modal-header {
-            /*background-color: #FF5100 !important;*/
-            padding: 15px 1.25rem;
-        }
-        #modal_MisServicios img#imgMisServicios {
-            width: 100%;
-            height: auto;
-        }
-        #modal_MisServicios #fechaContrato .dx-field-label {
-            color: #333;
-            font-size: 13px;
-            font-family: 'Roboto';
-            width: 100% !important;
-            padding: 0;
-        }
-        #modal_MisServicios #fechaContrato span {
-            font-weight: bold;
-        }
-        #modal_MisServicios #lblplanMisServicios {
-            padding-top: 20px;
-            font-weight: bold;
-            color: #FF5100;
-        }
-        #modal_MisServicios .valorPropiedadPlan span {
-            font-weight: bold;
-        }
+
+            #modal_MisServicios .modal-header {
+                /*background-color: #FF5100 !important;*/
+                padding: 15px 1.25rem;
+            }
+
+            #modal_MisServicios img#imgMisServicios {
+                width: 100%;
+                height: auto;
+            }
+
+            #modal_MisServicios #fechaContrato .dx-field-label {
+                color: #333;
+                font-size: 13px;
+                font-family: 'Roboto';
+                width: 100% !important;
+                padding: 0;
+            }
+
+            #modal_MisServicios #fechaContrato span {
+                font-weight: bold;
+            }
+
+            #modal_MisServicios #lblplanMisServicios {
+                padding-top: 20px;
+                font-weight: bold;
+                color: #FF5100;
+            }
+
+            #modal_MisServicios .valorPropiedadPlan span {
+                font-weight: bold;
+            }
         /*#modal_MisServicios #btnRenovarPlan, #btnCambiarPlan {
             background-color: #FF5100;
             color: #fff;
@@ -491,104 +497,103 @@
             width: 100%;
         }
 
-        .float {
-			.floatd {
-				display: block;
-				@media (max-width: 550px) {
-					display: none;
-				}
-			}
-			.floatm{
-				display: none;
-				@media (max-width: 550px) {
-					display: block;
-				}
-			}
-		}
-		
-		.float{
-			position:fixed;
-			width:60px;
-			height:60px;
-			bottom:40px;
-			right:40px;
-			background-color:#25d366;
-			color:#FFF;
-			border-radius:50px;
-			text-align:center;
-			font-size:30px;
-			box-shadow: 2px 2px 3px #999;
-			z-index:100;
-		}
-		
-		.float:hover {
-			text-decoration: none;
-			color: #25d366;
-			background-color:#fff;
-		}
-		
-		.floatd{
-			position:fixed;
-			width:60px;
-			height:60px;
-			bottom:40px;
-			right:40px;
-			background-color:#25d366;
-			color:#FFF;
-			border-radius:50px;
-			text-align:center;
-			font-size:30px;
-			box-shadow: 2px 2px 3px #999;
-			z-index:100;
-		}
-		
-		.floatd:hover {
-			text-decoration: none;
-			color: #25d366;
-			background-color:#fff;
-		}
-		
-		.floatm{
-			position:fixed;
-			width:60px;
-			height:60px;
-			bottom:40px;
-			right:40px;
-			background-color:#25d366;
-			color:#FFF;
-			border-radius:50px;
-			text-align:center;
-			font-size:30px;
-			box-shadow: 2px 2px 3px #999;
-			z-index:100;
-		}
-		
-		.floatm:hover {
-			text-decoration: none;
-			color: #25d366;
-			background-color:#fff;
-		}
+        @media (max-width: 3840px) {
+            .floatd{
+                display: block;
+            }
 
-		.my-float{
-			margin-top:16px;
-		}
-		
-		.whats_text{
-			top: 40%;
-			transform: translateY(-50%);
-			position: absolute;
-			background-color: #fff;
-			font-size: 5px;
-			color: #43474e;
-			line-height: 1.5;
-			padding: 8px 12px;
-			letter-spacing: -.03em;	
-		}
+            .floatm{
+                display: none;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .floatd{
+                display: none;
+            }
+
+            .floatm{
+                display:block;
+            }
+        }
+
+        .floatd {
+            position: fixed;
+            width: 45px;
+            height: 45px;
+            bottom: 5px;
+            left: 1%;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+        }
+
+        .floatd:hover {
+            text-decoration: none;
+            color: #25d366;
+            background-color: #fff;
+        }
+
+        .floatm {
+            position: fixed;
+            width: 45px;
+            height: 45px;
+            bottom: 5px;
+            left: 1%;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+        }
+
+        .floatm:hover {
+            text-decoration: none;
+            color: #25d366;
+            background-color: #fff;
+        }
+
+        .whats_text {
+			display: block;
+            top: 30%;
+            left: 110%;
+			width: 60px;
+			margin-right: 10px;
+			margin-top: 7px;
+            transform: translateY(-50%);
+            position: absolute;
+            background-color: #fff;
+			border-radius: 20px;
+			box-shadow: 2px 2px 3px #999;
+            font-size: 12px;
+			font-family: Arial, Helvetica, sans-serif;
+            color: #43474e;
+            line-height: 1.5;
+            padding: 5px;
+            letter-spacing: -.03em;
+        }
+
+        .whats_text:hover{
+            background-color:#25d366;
+            color: #fff;
+        }
+
+        :fullscreen{
+            .floatd {
+                      display: none;      
+                   }
+        }
         /**
          * Mis Servicios
          */
         @media (max-height: 670px), screen and (orientation: portrait) {
-            #modal_MisServicios .modal-body{
+            #modal_MisServicios .modal-body {
                 min-height: 300px;
                 max-height: 60vh;
                 overflow-y: scroll;
@@ -677,7 +682,7 @@
                         </a>
                     </div>
                 </li>
-                
+
                 <li class="nav-item dropdown dropdown-user" style="margin-top:3px;">
                     <a class="navbar-nav-link dropdown-toggle" data-toggle="dropdown">
                         <span class="icon-vcard" style="margin-right:1%"></span>
@@ -694,7 +699,7 @@
                         <a class="dropdown-item" ng-click="CerrarSession();"><i class="icon-switch2"></i> Cerrar</a>
                     </div>
                 </li>
-                
+
                 <li id="LinkSpanAlertaPlan" class="nav-item dropdown dropdown-user" style="margin-top:2px;">
                     <a class="badge badge-pill mr-md-auto" data-ng-click="ObtenerMisServicios(true);" style="cursor:pointer; margin-top:30%" title="¡Es hora de renovar tu plan!" onclick="">
                         <i id="SpanAlertaPlan" style="color:red;" class="icon-bell3"></i>
@@ -775,14 +780,14 @@
 
         <div class="float" ng-show="Aplicativo>0">
             <a href="https://web.whatsapp.com/send?phone=573107421367&amp;text=¡Hola!%20tengo%20algunas%20dudas%20referentes%20al%20aplicativo." class="floatd" target="_blank">
-                <div class="whats_text" style="display: block; left: unset; right: 100%; margin-right: 10px; margin-left: 0px; margin-top: 7px; font-size: 20px; width: 200px; background-color: #fff; border-radius: 20px; box-shadow: 2px 2px 3px #999; font-family: Arial, Helvetica, sans-serif;">
-                    <span>¿Necesitas ayuda? </span>
+                <div class="whats_text">
+                    <span>Soporte</span>
                 </div>
                 <i class="fa fa-whatsapp my-float"></i>
             </a>
             <a href="https://wa.me/573107421367?text=¡Hola!%20tengo%20algunas%20dudas%20referentes%20al%20aplicativo." class="floatm" target="_blank">
-                <div class="whats_text" style="display: block; left: unset; right: 100%; margin-right: 10px; margin-left: 0px; margin-top: 7px; font-size: 20px; width: 200px; background-color: #fff; border-radius: 20px; box-shadow: 2px 2px 3px #999; font-family: Arial, Helvetica, sans-serif;">
-                    <span>¿Necesitas ayuda? </span>
+                <div class="whats_text">
+                    <span>Soporte</span>
                 </div>
                 <i class="fa fa-whatsapp my-float"></i>
             </a>
@@ -793,19 +798,17 @@
     </div>
     <!-- /main content -->
     <!-- /page content -->
-
-    <!-- Footer -->    
-    <div class="navbar navbar-light" style="align-items:center">
+    <!-- Footer -->
+    <div style="text-align:center; font-size: 10px; color:#919191;">
         <!--<div class="text-center d-lg-none w-100">
             <button type="button" class="navbar-toggler dropdown-toggle" data-toggle="collapse" data-target="#navbar-footer">
                 <i class="icon-unfold mr-2"></i>
                 Footer
             </button>
         </div>-->
-
         <!--<div class="navbar-collapse collapse" id="navbar-footer">-->
         <span class="navbar-text text-center">
-            Copyright © 2020 {{AplicacionERPHappgi}} {{VersionAplicativo}} by <a href="http://www.hgi.com.co" target="_blank">HGI S.A.S.</a> Todos los derechos reservados.
+            Copyright © 2020 {{AplicacionERPHappgi}} {{VersionAplicativo}} by <a href="http://www.hgi.com.co" target="_blank" style="color:#919191; text-decoration: underline;">HGI S.A.S.</a> Todos los derechos reservados.
         </span>
 
         <!--<img src="../../assets/img/LogoAplicacion.png" style="width:6% !important;" />-->
@@ -817,7 +820,6 @@
         <!--</div>-->
     </div>
     <!-- /footer -->
-
     <!--Modal de gestión de Cambio de Periodo-->
     <!--<div id="modal_CambioPeriodo" class="modal fade" style="display: none;">
 
@@ -834,7 +836,6 @@
         </div>
     </div>-->
     <!--/Modal de gestión de Cambio de Periodo-->
-
     <!--Usuarios Conectados-->
     <div id="modal_UsuariosConectados" class="modal fade" aria-modal="true" style="padding-right: 17px;">
         <div class="modal-dialog modal-sm">
@@ -868,7 +869,6 @@
         </div>
     </div>
     <!--/Usuarios Conectados-->
-
     <!--Modal Info. Aplicación-->
     <div id="modal_InfoAplicacion" class="modal fade" aria-modal="true" style="padding-right: 17px;">
         <div class="modal-dialog modal-sm">
@@ -922,7 +922,6 @@
         </div>
     </div>
     <!--/Modal Info. Aplicación-->
-    
     <!-- Modal Suscripción -->
     <div id="modal_MisServicios" class="modal fade">
         <div class="modal-dialog">
@@ -1165,16 +1164,18 @@
                 </ul>
             </div>
             <!--/ Resumen costo plan -->
-            <!--<div id="div_copyright">
+            <!--<div i
+            d="div_copyright">
                 <span class="navbar-text text-center">
                     Copyright © 2020 Happgi {{VersionAplicativo}} by <a href="http://www.hgi.com.co" target="_blank">HGI S.A.S.</a><br /> Todos los derechos reservados.
                 </span>
             </div>-->
 
+            </div>
+
         </div>
     </div>
     <!--/ Modal Suscripción -->
-    
     <!-- Modal Recarga documento -->
     <div id="modal_RecargaDocumento" class="modal fade">
         <div class="modal-dialog">
@@ -1233,7 +1234,6 @@
         </div>
     </div>
     <!--/ Modal Recarga documento -->
-    
     <!-- Modal Historial recargas plan -->
     <div id="modal_HistorialCompraPlan" class="modal fade">
         <div class="modal-dialog" style="max-width: 72%;">
