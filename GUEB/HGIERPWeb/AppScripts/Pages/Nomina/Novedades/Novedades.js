@@ -2,6 +2,7 @@
 var Agregar = false;
 var Editar = false;
 var Eliminar = false;
+var estadoPeriodo = 1; // 1 = Cerrado / 0 = Abierto
 
 Novedades_Storage = [];
 AlmacenNovedades = new DevExpress.data.ArrayStore({
@@ -10,7 +11,16 @@ AlmacenNovedades = new DevExpress.data.ArrayStore({
 });
 
 //Controlador de Consulta de Grid
-app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $location, $routeParams, SrvNovedadesP, SrvListaGenerica, SrvComboTabla, SrvConceptosNom, SrvEmpleados) {
+app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $location, $routeParams, SrvNovedadesP, SrvListaGenerica, SrvComboTabla, SrvConceptosNom, SrvEmpleados, SrvCalendario) {
+    
+    // Obtener datos del usuario
+    var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+
+    // Consultar periodo
+	SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
+	    // Obtener estado periodo
+	    estadoPeriodo = data.Datos.IntCerrado;
+	});
 
 	var Datos_Novedades_Tipo = 0;
 	var Lista_Conceptos = [];
@@ -125,29 +135,32 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 			onToolbarPreparing: function (e) {
 				var dataGrid = e.component;
 
-				e.toolbarOptions.items.unshift({
-					location: "after",
-					widget: "dxButton",
-					title: "Actualizar",
-					options: {
-						icon: "refresh", elementAttr: { title: "Actualizar" }, elementAttr: { title: "Actualizar" },
-						onClick: function () {
-							Maestro_Novedades_Obtener();
-						}
-					}
-				}, {
-					location: "after",
-					widget: "dxButton",
-					visible: Agregar,
-					title: "Agregar",
-					options: {
-						icon: "add", elementAttr: { title: "Nuevo" },
-						onClick: function () {
-							NovedadesIrAGestion();
-							$rootScope.nuevaNovedad();
-						}
-					}
-				})
+				e.toolbarOptions.items.unshift(
+                    {
+					    location: "after",
+					    widget: "dxButton",
+					    title: "Actualizar",
+					    options: {
+						    icon: "refresh", elementAttr: { title: "Actualizar" }, elementAttr: { title: "Actualizar" },
+						    onClick: function () {
+							    Maestro_Novedades_Obtener();
+						    }
+					    }
+                    },
+                    {
+					    location: "after",
+					    widget: "dxButton",
+					    visible: (estadoPeriodo == 1) ? false : Agregar,
+					    title: "Agregar",
+					    options: {
+						    icon: "add", elementAttr: { title: "Nuevo" },
+						    onClick: function () {
+							    NovedadesIrAGestion();
+							    $rootScope.nuevaNovedad();
+						    }
+					    }
+                    }
+                )
 			},
 			onFocusedRowChanged: function (e) {
 				try {
@@ -173,6 +186,7 @@ app.controller('ConsultaNovedadesController', function ($scope, $rootScope, $loc
 			{
 				caption: "Gestión",
 				width: "auto",
+				visible: (estadoPeriodo == 1) ? false : true,
 				cellTemplate: function (container, options) {
 
 					Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
