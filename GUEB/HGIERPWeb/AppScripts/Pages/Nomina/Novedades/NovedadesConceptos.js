@@ -2,6 +2,7 @@
 var Agregar = false;
 var Editar = false;
 var Eliminar = false;
+var estadoPeriodo = 1; // 1 = Cerrado / 0 = Abierto
 
 NovedadesConceptos_Storage = [];
 AlmacenNovedadesConceptos = new DevExpress.data.ArrayStore({
@@ -10,7 +11,16 @@ AlmacenNovedadesConceptos = new DevExpress.data.ArrayStore({
 });
 
 //Controlador de Consulta de Grid
-app.controller('ConsultaNovedadesConceptosController', function ($scope, $rootScope, $location, $routeParams, SrvNovedadesP, SrvListaGenerica, SrvComboTabla, SrvConceptosNom, SrvEmpleados) {
+app.controller('ConsultaNovedadesConceptosController', function ($scope, $rootScope, $location, $routeParams, SrvNovedadesP, SrvListaGenerica, SrvComboTabla, SrvConceptosNom, SrvEmpleados, SrvCalendario) {
+
+    // Obtener datos del usuario
+    var datos_usuario = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+
+    // Consultar periodo
+    SrvCalendario.ConsultarEstado(datos_usuario[0].IntAnoAd, datos_usuario[0].IntPeriodoAd, datos_usuario[0].IntEmpresaAd).then(function (data) {
+        // Obtener estado periodo
+        estadoPeriodo = data.Datos.IntCerrado;
+    });
 
 	var Datos_Novedades_Conceptos_Tipo = 0;
 	var Lista_Empleados = [];
@@ -128,31 +138,32 @@ app.controller('ConsultaNovedadesConceptosController', function ($scope, $rootSc
 			onToolbarPreparing: function (e) {
 				var dataGrid = e.component;
 
-				e.toolbarOptions.items.unshift({
-
-					location: "after",
-					widget: "dxButton",
-					title: "Actualizar",
-					options: {
-						icon: "refresh", elementAttr: { title: "Actualizar" }, elementAttr: { title: "Actualizar" },
-						onClick: function () {
-							Maestro_Novedades_Conceptos_Obtener();
-						}
-					}
-				},
-				{
-					location: "after",
-					widget: "dxButton",
-					visible: Agregar,
-					title: "Agregar",
-					options: {
-						icon: "add", elementAttr: { title: "Nuevo" },
-						onClick: function () {
-							NovedadesConceptosIrAGestion();
-							$rootScope.nuevaNovedadConcepto();
-						}
-					}
-				})
+				e.toolbarOptions.items.unshift(
+                    {
+					    location: "after",
+					    widget: "dxButton",
+					    title: "Actualizar",
+					    options: {
+						    icon: "refresh", elementAttr: { title: "Actualizar" }, elementAttr: { title: "Actualizar" },
+						    onClick: function () {
+							    Maestro_Novedades_Conceptos_Obtener();
+						    }
+					    }
+				    },
+				    {
+					    location: "after",
+					    widget: "dxButton",
+					    visible: (estadoPeriodo == 1) ? false : Agregar,
+					    title: "Agregar",
+					    options: {
+						    icon: "add", elementAttr: { title: "Nuevo" },
+						    onClick: function () {
+							    NovedadesConceptosIrAGestion();
+							    $rootScope.nuevaNovedadConcepto();
+						    }
+					    }
+				    }
+                )
 			},
 			onFocusedRowChanged: function (e) {
 				try {
@@ -176,7 +187,8 @@ app.controller('ConsultaNovedadesConceptosController', function ($scope, $rootSc
 			},
 			columns: [
 			{
-				caption: "Gestión",
+			    caption: "Gestión",
+			    visible: (estadoPeriodo == 1) ? false : true,
 				width: "auto",
 				cellTemplate: function (container, options) {
 
