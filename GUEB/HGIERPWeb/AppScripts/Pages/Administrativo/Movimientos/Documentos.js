@@ -1502,7 +1502,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     fecha.setDate(fecha.getDate() + parseInt(dias));
                     $("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date(fecha).toDateString() });
                 } else {
-                    $("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date(txt_hgi_Documento_fecha) });
+                    $("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date(txt_hgi_Documento_fecha).toDateString() });
                 }
             }
         },
@@ -1556,7 +1556,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 fecha.setDate(fecha.getDate() + parseInt(dias));
                 $("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date(fecha).toDateString() });
             } else {
-                $("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date(txt_hgi_Documento_fecha) });
+                $("#txtDocumento_Fecha_Vence").dxDateBox({ value: new Date(txt_hgi_Documento_fecha).toDateString() });
             }
 
         },
