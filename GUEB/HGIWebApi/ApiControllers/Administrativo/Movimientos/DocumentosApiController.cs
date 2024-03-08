@@ -611,7 +611,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
             var habilitar_btnpago = false;
 
-            if (documento_fe == null && (documento.Impresiones > 0 || (documento.IntNeto != 0 && documento.IntPago >= documento.IntNeto)))
+            if (documento_fe == null && (documento.Impresiones > 0 && (documento.IntNeto != 0 && documento.IntPago >= documento.IntNeto)))
             {
                 habilitar_documento = false;
                 habilitar_btnpago = false;
