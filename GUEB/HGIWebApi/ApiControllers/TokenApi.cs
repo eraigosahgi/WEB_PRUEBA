@@ -138,22 +138,25 @@ namespace HGIWebApi.ApiControllers
 
 					Cl_Configuraciones clase_configuraciones = new Cl_Configuraciones();
 					string url_licencia = string.Empty;
-					try
-					{
-						url_licencia = clase_configuraciones.ObtenerUrl(RutaPlataformaServicios, AmbientesUrl.HGInetLicencia, 1);
-						url_licencia += "Api/ValidarRegistroServidor";
-						Utilitario.Almacenar("CrearClienteNuevo url_licencia: " + url_licencia, empresa.StrNit);
+					//try
+					//{
+						url_licencia = clase_configuraciones.ObtenerUrl(RutaPlataformaServicios, AmbientesUrl.HappgiLicencia, 1);
+					//	url_licencia += "Api/ValidarRegistroServidor";
+					//	Utilitario.Almacenar("CrearClienteNuevo url_licencia: " + url_licencia, empresa.StrNit);
 
-					}
-					catch (Exception ex)
-					{
-						Utilitario.Almacenar("Error CrearClienteNuevo url_licencia: " + ex, empresa.StrNit);
-						throw new ApplicationException("Error al consultar la url de licencia");
-					}
+					//}
+					//catch (Exception ex)
+					//{
+					//	Utilitario.Almacenar("Error CrearClienteNuevo url_licencia: " + ex, empresa.StrNit);
+					//	throw new ApplicationException("Error al consultar la url de licencia");
+					//}
 					try
 					{
-						//Aqui ya no vamos a registrar mas servidor ya que este servidor se va a registrar directamente en el portal de registro
-						RegistrarServidor(peticion, url_licencia);
+                        //Aqui ya no vamos a registrar mas servidor ya que este servidor se va a registrar directamente en el portal de registro
+                        url_licencia = Cl_InfoConfiguracionServer.ObtenerAppSettings("UrlPortalLicenciamiento");
+                        url_licencia += "Api/Servidor/RegistrarServidor";
+                        Utilitario.Almacenar("CrearClienteNuevo URL RegistrarServidor " + url_licencia, empresa.StrNit);
+                        RegistrarServidor(peticion, url_licencia);
 						Utilitario.Almacenar("CrearClienteNuevo RegistrarServidor", empresa.StrNit);
 
 					}
