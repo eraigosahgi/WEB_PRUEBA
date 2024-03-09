@@ -765,17 +765,20 @@ namespace HGICtrlAdministrativo.Movimientos
                 Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
                 TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
 
-                Ctrl_Empresas _empresas = new Ctrl_Empresas(autenticacion);
-                TblEmpresas empresas = _empresas.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
-
-                int decimales_detalle_valor = empresas.IntDecimalesAdm;
-                int decimales_detalle_valorD = empresas.IntDecimalesAdmD;
-                int decimales_detalle_precio = empresas.IntDecimalesPrecio;
-                int decimales_detalle_cantidad = empresas.IntDecimalesCan;
-                int decimales_detalle_porcentaje = empresas.IntDecimalesPorcentaje;
-
                 int decimales_totales = transaccion.IntDecimalesTotales;
                 int decimales_cartera = transaccion.IntDecimalesCartera;
+
+                //Ctrl_Empresas _empresas = new Ctrl_Empresas(autenticacion);
+                //TblEmpresas empresas = _empresas.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
+                //int decimales_detalle_valor = empresas.IntDecimalesAdm;
+                //int decimales_detalle_valorD = empresas.IntDecimalesAdmD;
+                //int decimales_detalle_precio = empresas.IntDecimalesPrecio;
+                //int decimales_detalle_cantidad = empresas.IntDecimalesCan;
+                //int decimales_detalle_porcentaje = empresas.IntDecimalesPorcentaje;
+
+                //int decimales_totales = transaccion.IntDecimalesTotales;
+                //int decimales_cartera = transaccion.IntDecimalesCartera;
 
                 context.Configuration.LazyLoadingEnabled = true;
 
@@ -785,16 +788,16 @@ namespace HGICtrlAdministrativo.Movimientos
                 //Si no es una compra electronica no debe hacer ninguna modificacion a todos estos valores
                 if (transaccion.IntTipoDocumentoElectronico != 6)
                 {
-                    documento.IntValor = decimal.Round(detalles.Sum(v => v.IntValorTotal), decimales_detalle_valor, MidpointRounding.AwayFromZero);
-                    documento.IntDDescuento = decimal.Round(detalles.Sum(v => v.IntValorDescuento), decimales_detalle_valor, MidpointRounding.AwayFromZero);
-                    documento.IntSubtotal = decimal.Round(detalles.Sum(v => v.IntVlrBaseImpto), decimales_detalle_valor, MidpointRounding.AwayFromZero);
+                    documento.IntValor = decimal.Round(detalles.Sum(v => v.IntValorTotal), decimales_totales, MidpointRounding.AwayFromZero);
+                    documento.IntDDescuento = decimal.Round(detalles.Sum(v => v.IntValorDescuento), decimales_totales, MidpointRounding.AwayFromZero);
+                    documento.IntSubtotal = decimal.Round(detalles.Sum(v => v.IntVlrBaseImpto), decimales_totales, MidpointRounding.AwayFromZero);
                     if ((documento.IntValor - documento.IntDDescuento) != documento.IntSubtotal)
                         documento.IntSubtotal = documento.IntValor - documento.IntDDescuento;
 
-                    documento.IntIva = decimal.Round(detalles.Sum(v => v.IntValorIva), decimales_detalle_valor, MidpointRounding.AwayFromZero);
-                    documento.IntVrImpuesto1 = decimal.Round(detalles.Sum(v => v.IntVrImpuesto1), decimales_detalle_valor, MidpointRounding.AwayFromZero) + decimal.Round(detalles.Sum(v => v.IntVrImpuesto2), decimales_detalle_valor, MidpointRounding.AwayFromZero);
+                    documento.IntIva = decimal.Round(detalles.Sum(v => v.IntValorIva), decimales_totales, MidpointRounding.AwayFromZero);
+                    documento.IntVrImpuesto1 = decimal.Round(detalles.Sum(v => v.IntVrImpuesto1), decimales_totales, MidpointRounding.AwayFromZero) + decimal.Round(detalles.Sum(v => v.IntVrImpuesto2), decimales_totales, MidpointRounding.AwayFromZero);
                     documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1;
-                    documento.IntTotal = decimal.Round(documento.IntTotal, decimales_detalle_valor, MidpointRounding.AwayFromZero);
+                    documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
                 }
 
                 if (documento.IntTotalesManual != 1)
@@ -802,7 +805,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     #region Calculo Retención
                     //Falta por agregar las demas validaciones con respecto al calculo de la Rete Fte
                     decimal rete_fte_calculada = CalculaRetFte(transaccion, documento, detalles, documento.TblTerceros);
-                    documento.IntRetFte = decimal.Round(rete_fte_calculada, decimales_detalle_valor, MidpointRounding.AwayFromZero);
+                    documento.IntRetFte = decimal.Round(rete_fte_calculada, decimales_totales, MidpointRounding.AwayFromZero);
 
                     #endregion
 
@@ -810,7 +813,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     #region Calculo ReteIVA
 
                     decimal rete_iva_calculada = CalculaReteIva(transaccion, documento, detalles, documento.TblTerceros);
-                    documento.IntRetIva = decimal.Round(rete_iva_calculada, decimales_detalle_valor, MidpointRounding.AwayFromZero);
+                    documento.IntRetIva = decimal.Round(rete_iva_calculada, decimales_totales, MidpointRounding.AwayFromZero);
 
                     #endregion
                 }
@@ -818,7 +821,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 #region Calculo Autorete
 
                 decimal auto_retencion_calculada = CalculaAutoRetencion(transaccion, documento, detalles);
-                documento.IntRetCree = decimal.Round(auto_retencion_calculada, decimales_detalle_valor, MidpointRounding.AwayFromZero);
+                documento.IntRetCree = decimal.Round(auto_retencion_calculada, decimales_totales, MidpointRounding.AwayFromZero);
                 #endregion
 
                 #region Calcula el Neto
@@ -857,7 +860,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     }
 
                 }
-                documento.IntNeto = decimal.Round(documento.IntNeto, decimales_detalle_valor, MidpointRounding.AwayFromZero);
+                documento.IntNeto = decimal.Round(documento.IntNeto, decimales_cartera, MidpointRounding.AwayFromZero);
 
                 #endregion
 

@@ -522,14 +522,14 @@ namespace HGICtrlAdministrativo.Movimientos
                 //Ctrl_Terceros _tercero = new Ctrl_Terceros(autenticacion);
                 //tercero = _tercero.Consultar(detalle.TblDocumentos.StrTercero);
 
-                Ctrl_Empresas _empresas = new Ctrl_Empresas(autenticacion);
-                TblEmpresas empresas = _empresas.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+                //Ctrl_Empresas _empresas = new Ctrl_Empresas(autenticacion);
+                //TblEmpresas empresas = _empresas.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
 
-                int decimales_detalle_valor = empresas.IntDecimalesAdm;
-                int decimales_detalle_valorD = empresas.IntDecimalesAdmD;
-                int decimales_detalle_precio = empresas.IntDecimalesPrecio;
-                int decimales_detalle_cantidad = empresas.IntDecimalesCan;
-                int decimales_detalle_porcentaje = empresas.IntDecimalesPorcentaje;
+                //int decimales_detalle_valor = empresas.IntDecimalesAdm;
+                //int decimales_detalle_valorD = empresas.IntDecimalesAdmD;
+                //int decimales_detalle_precio = empresas.IntDecimalesPrecio;
+                //int decimales_detalle_cantidad = empresas.IntDecimalesCan;
+                //int decimales_detalle_porcentaje = empresas.IntDecimalesPorcentaje;
 
                 int decimales_detalle = transaccion.IntDecimalesDet;
 
@@ -552,7 +552,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     //Valida como se calcula el total del detalle
                     if (transaccion.IntIvaIncluido == 0)
                     {
-                        objeto.IntValorTotal = decimal.Round((objeto.IntCantidad * objeto.IntValorUnitario), decimales_detalle_valorD, MidpointRounding.AwayFromZero);
+                        objeto.IntValorTotal = decimal.Round((objeto.IntCantidad * objeto.IntValorUnitario), decimales_detalle, MidpointRounding.AwayFromZero);
                     }
                     else
                     {
@@ -596,17 +596,15 @@ namespace HGICtrlAdministrativo.Movimientos
 
                         objeto.IntValorTotal = ((objeto.IntCantidad * objeto.IntValorUnitario) - resta_valor) / (1 + resta_procentaje);
                         val_unit_siniva = objeto.IntValorTotal / objeto.IntCantidad;
-                        val_unit_siniva = decimal.Round(val_unit_siniva, decimales_detalle_valorD, MidpointRounding.AwayFromZero);
+                        val_unit_siniva = decimal.Round(val_unit_siniva, decimales_detalle, MidpointRounding.AwayFromZero);
                         objeto.IntValorTotal = val_unit_siniva * objeto.IntCantidad;
-                        objeto.IntValorTotal = decimal.Round(objeto.IntValorTotal, decimales_detalle_valorD, MidpointRounding.AwayFromZero);
+                        objeto.IntValorTotal = decimal.Round(objeto.IntValorTotal, decimales_detalle, MidpointRounding.AwayFromZero);
                     }
                     #endregion
 
                     #region Calculo del Procentaje y valor del Descuento
-                    objeto.IntPorDescuento = (objeto.IntPorDescuento == 0) && (objeto.IntValorDescuento > 0) ? (objeto.IntValorDescuento / objeto.IntValorTotal) : objeto.IntPorDescuento;
-                    objeto.IntPorDescuento = decimal.Round((objeto.IntPorDescuento), decimales_detalle_porcentaje, MidpointRounding.AwayFromZero);
-                    objeto.IntValorDescuento = (objeto.IntPorDescuento > 0) && (objeto.IntValorDescuento == 0) ? (objeto.IntValorTotal * objeto.IntPorDescuento) : objeto.IntValorDescuento;
-                    objeto.IntValorDescuento = decimal.Round((objeto.IntValorDescuento), decimales_detalle_valorD, MidpointRounding.AwayFromZero);
+                    objeto.IntPorDescuento = (objeto.IntPorDescuento == 0) && (objeto.IntValorDescuento > 0) ? decimal.Round((objeto.IntValorDescuento / objeto.IntValorTotal), 8, MidpointRounding.AwayFromZero) : objeto.IntPorDescuento;
+                    objeto.IntValorDescuento = (objeto.IntPorDescuento > 0) && (objeto.IntValorDescuento == 0) ? decimal.Round((objeto.IntValorTotal * (objeto.IntPorDescuento)), decimales_detalle, MidpointRounding.AwayFromZero) : objeto.IntValorDescuento;
 
 
                     #endregion
@@ -616,20 +614,20 @@ namespace HGICtrlAdministrativo.Movimientos
                     {
                         //No Aplica IVA
                         case 0:
-                            objeto.IntValorIva = decimal.Round(0, decimales_detalle_valorD, MidpointRounding.AwayFromZero);
+                            objeto.IntValorIva = decimal.Round(0, decimales_detalle, MidpointRounding.AwayFromZero);
                             break;
                         //Iva es calculado del detalle
                         case 1:
                             iva_calculado = CalculaIva(transaccion, producto, objeto, documento.TblTerceros);
-                            objeto.IntValorIva = decimal.Round(iva_calculado, decimales_detalle_valorD, MidpointRounding.AwayFromZero);
+                            objeto.IntValorIva = decimal.Round(iva_calculado, decimales_detalle, MidpointRounding.AwayFromZero);
                             break;
                         //IVA es Calculado del Subtotal tomando la tarifa general
                         case 2:
-                            objeto.IntValorIva = decimal.Round(0, decimales_detalle_valorD, MidpointRounding.AwayFromZero);
+                            objeto.IntValorIva = decimal.Round(0, decimales_detalle, MidpointRounding.AwayFromZero);
                             break;
                         //IVA es Calculado del Valor1 tomando la tarifa general
                         case 3:
-                            objeto.IntValorIva = decimal.Round(0, decimales_detalle_valorD, MidpointRounding.AwayFromZero);
+                            objeto.IntValorIva = decimal.Round(0, decimales_detalle, MidpointRounding.AwayFromZero);
                             break;
 
                     }
@@ -642,9 +640,9 @@ namespace HGICtrlAdministrativo.Movimientos
                     if (transaccion.IntManImpuesto1 == 1)
                     {
                         if (producto.TblImpuesto1.intValor.Value > 0)
-                            objeto.IntVrImpuesto1 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblImpuesto1.intValor.Value), decimales_detalle_valor, MidpointRounding.AwayFromZero);
+                            objeto.IntVrImpuesto1 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblImpuesto1.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
                         else if (producto.IntImpConsumo > 0)
-                            objeto.IntVrImpuesto1 = decimal.Round((objeto.IntCantidad * producto.IntImpConsumo), decimales_detalle_valor, MidpointRounding.AwayFromZero);
+                            objeto.IntVrImpuesto1 = decimal.Round((objeto.IntCantidad * producto.IntImpConsumo), decimales_detalle, MidpointRounding.AwayFromZero);
                     }
                     #endregion
 
@@ -656,7 +654,7 @@ namespace HGICtrlAdministrativo.Movimientos
                         if (impuesto != null)
                         {
                             if (impuesto.intValor.Value > 0)
-                                objeto.IntVrImpuesto2 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * impuesto.intValor.Value), decimales_detalle_valor, MidpointRounding.AwayFromZero);
+                                objeto.IntVrImpuesto2 = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * impuesto.intValor.Value), decimales_detalle, MidpointRounding.AwayFromZero);
                             //else if (producto.IntImpConsumo > 0)
                             //    objeto.IntVrImpuesto1 = decimal.Round((objeto.IntCantidad * producto.IntImpConsumo), decimales_detalle, MidpointRounding.AwayFromZero);
                         }
@@ -664,7 +662,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     }
                     #endregion
 
-                    objeto.IntVlrBaseImpto = decimal.Round((objeto.IntValorTotal - objeto.IntValorDescuento), decimales_detalle_valor, MidpointRounding.AwayFromZero);
+                    objeto.IntVlrBaseImpto = decimal.Round((objeto.IntValorTotal - objeto.IntValorDescuento), decimales_detalle, MidpointRounding.AwayFromZero);
 
                     if (objeto.IntGratis == true)
                         objeto.IntValorTotal = 0;
@@ -696,14 +694,14 @@ namespace HGICtrlAdministrativo.Movimientos
                 {
                     if (documento.TblTerceros.IntResp05 == 1)
                     {
-                        rete_fte_det_calc = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblRetencionFte.IntPorcentaje), decimales_detalle_valorD, MidpointRounding.AwayFromZero);
+                        rete_fte_det_calc = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblRetencionFte.IntPorcentaje), decimales_detalle, MidpointRounding.AwayFromZero);
                     }
                     else
                     {
-                        rete_fte_det_calc = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblRetencionFte.IntPorcentajePn), decimales_detalle_valorD, MidpointRounding.AwayFromZero);
+                        rete_fte_det_calc = decimal.Round(((objeto.IntValorTotal - objeto.IntValorDescuento) * producto.TblRetencionFte.IntPorcentajePn), decimales_detalle, MidpointRounding.AwayFromZero);
                     }
                 }
-                objeto.IntReteFte = decimal.Round(rete_fte_det_calc, decimales_detalle_valorD, MidpointRounding.AwayFromZero);
+                objeto.IntReteFte = decimal.Round(rete_fte_det_calc, decimales_detalle, MidpointRounding.AwayFromZero);
 
                 #endregion
 
