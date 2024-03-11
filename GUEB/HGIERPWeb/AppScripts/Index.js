@@ -22,7 +22,7 @@ const opcionesFormatoFecha = { year: 'numeric', month: 'long', day: 'numeric' };
 
 
 //Controlador principal del route
-app.controller("indexController", function ($http, $scope, $compile, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales, SrvEmpresas, SrvUsuariosPerfil, SrvCajas) {
+app.controller("indexController", function ($http, $scope, $compile, $location, $route, $rootScope, $timeout, SrvMenu, SrvComboTabla, SrvUsuarios, SrvAyuda, SrvCalendario, SrvParametrosGenerales, SrvEmpresas, SrvUsuariosPerfil, SrvCajas, SrvRegistro) {
 
 	var HabilitarMovCajas = false;
 
@@ -49,7 +49,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 	//#001689 -> HGI
 	var URLactual = window.location;
 	let happgi = URLactual.href.includes("happgi");
-	if (happgi) {
+	if (!happgi) {
 	    $rootScope.Aplicativo = 1;
 		newPageTitle = 'Happgi';
 		document.title = newPageTitle;
@@ -938,8 +938,41 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 	//************************************************
 
 	$('#lblRutaPagina').text("Inicio");
+    
+	SrvRegistro.ObtenerSinPermiso().then(function (data) {
+	    VersionAplicativoBD = data.Datos[0].IntVersionBd;
+	    VADigitos = Array.from(String(VersionAplicativoBD), Number);
+	    VADS1 = VADigitos[0].toString();
+	    VADS2 = VADigitos[1].toString();
+	    VADS3 = VADigitos[2].toString();
+	    VADS4 = VADigitos[3].toString();
+	    VADS5 = VADigitos[4].toString();
+	    VADS6 = VADigitos[5].toString();
+	    VADS7 = VADigitos[6].toString();
+	    VADS8 = VADigitos[7].toString();
 
-	$scope.VersionAplicativo = "2024.1 Rev4";
+	    var tipoVersion = "";
+	    var Revision = "";
+
+	    if (VADS6 == 0) {
+	        tipoVersion = " Beta";
+	    } else if (VADS6 == 1) {
+	        tipoVersion = " ";
+	    } else if (VADS6 == 2) {
+	        tipoVersion = " RTM";
+	    }
+
+	    if (VADS7 == 0 && VADS8 == 0) {
+	        Revision = "";
+	    } else if (VADS7 == 0 && VADS8 != 0) {
+	        Revision = " Rev" + VADS8;
+	    } else if (VADS7 != 0 && VADS8 != 0) {
+	        Revision = " Rev" + VADS7 + VADS8;
+	    }
+
+	    VersionAplicativoMensaje = VADS1 + VADS2 + VADS3 + VADS4 + "." + VADS5 + tipoVersion + Revision;
+	    $scope.VersionAplicativo = VersionAplicativoMensaje;
+	});
 
 	SrvMenu.ObtenerMenu().then(function (Datos) {
 		$scope.Menu = Datos;

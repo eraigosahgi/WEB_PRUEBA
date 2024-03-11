@@ -478,6 +478,7 @@
     <Content Include="AppScripts\Services\Pos\Movimiento\Movimientos\SrvDetalleMovCaja1.js" />
     <Content Include="AppScripts\Services\Pos\Movimiento\Movimientos\SrvMovimientosCaja.js" />
     <Content Include="AppScripts\Services\Registro\SrvLicenciamiento.js" />
+    <Content Include="AppScripts\Services\Registro\SrvRegistro.js" />
     <Content Include="assets\css\app-material.min.css" />
     <Content Include="assets\css\bootstrap-material.min.css" />
     <Content Include="assets\css\bootstrap.css" />
@@ -3738,7 +3739,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53524/</IISUrl>
+          <IISUrl>http://localhost:53526/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

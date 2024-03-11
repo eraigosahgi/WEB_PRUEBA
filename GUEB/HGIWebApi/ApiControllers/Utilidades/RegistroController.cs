@@ -1,12 +1,14 @@
 ﻿using HGICtrlGeneral.Utilitarios;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Web.Http;
+using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers.Utilidades
 {
@@ -46,7 +48,40 @@ namespace HGIWebApi.ApiControllers.Utilidades
 			}
 		}
 
-		private ModeloAutenticacion ConstruirModelo(RespuestaLicenciamiento respuesta_licenciamiento, string usuario_codigo = "")
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Registro/Consultar")]
+        public HttpResponseMessage Consultar(bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(String.Empty, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Registro _ctrl = new Ctrl_Registro(auth);
+
+                List<TblRegistro> datos = _ctrl.Consultar();
+
+                object resultado;
+
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        private ModeloAutenticacion ConstruirModelo(RespuestaLicenciamiento respuesta_licenciamiento, string usuario_codigo = "")
 		{
 			try
 			{
@@ -94,7 +129,48 @@ namespace HGIWebApi.ApiControllers.Utilidades
 			}
 		}
 
+        private static object Convertir(List<TblRegistro> result)
+        {
 
+            object resultado = result.Select(res => new
+            {
+                res.StrNombre,
+                res.IntEstado,
+                res.StrRutaC,
+                res.IntVersionBd,
+                res.IntValAud,
+                res.StrNit,
+                res.IdSeguridad,
+                res.StrSerial,
+                res.StrFechaC,
+            });
 
-	}
+            return resultado;
+        }
+
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">TblCajas</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(TblRegistro res)
+        {
+
+            object resultado = new
+            {
+                res.StrNombre,
+                res.IntEstado,
+                res.StrRutaC,
+                res.IntVersionBd,
+                res.IntValAud,
+                res.StrNit,
+                res.IdSeguridad,
+                res.StrSerial,
+                res.StrFechaC,
+            };
+
+            return resultado;
+        }
+
+    }
 }
