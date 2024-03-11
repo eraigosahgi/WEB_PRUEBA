@@ -970,8 +970,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 	        Revision = " Rev" + VADS7 + VADS8;
 	    }
 
-	    VersionAplicativoMensaje = VADS1 + VADS2 + VADS3 + VADS4 + "." + VADS5 + tipoVersion + Revision;
-	    $scope.VersionAplicativo = VersionAplicativoMensaje;
+	    $scope.VersionAplicativo = VADS1 + VADS2 + VADS3 + VADS4 + "." + VADS5 + tipoVersion + Revision;
 	});
 
 	SrvMenu.ObtenerMenu().then(function (Datos) {
