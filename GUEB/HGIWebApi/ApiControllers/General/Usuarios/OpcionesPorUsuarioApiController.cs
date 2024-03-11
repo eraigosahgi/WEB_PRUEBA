@@ -58,15 +58,12 @@ namespace HGIWebApi.ApiControllers.General.Usuarios
 
 				Ctrl_Permisos _opciones = new Ctrl_Permisos(auth);
 
-				var Lista_Opciones = _opciones.Consultar(usuario);
+                var Lista_Opciones = _opciones.ConsultarOpcionesPorDefecto(usuario);
+
+                //var Lista_Opciones = _opciones.Consultar(usuario);
 
 
-				if (Lista_Opciones == null)
-				{
-					Lista_Opciones = _opciones.ConsultarOpcionesPorDefecto(usuario);
-				}
-
-				return Request.CreateResponse(HttpStatusCode.OK, Lista_Opciones);
+                return Request.CreateResponse(HttpStatusCode.OK, Lista_Opciones);
 			}
 			catch (Exception e)
 			{

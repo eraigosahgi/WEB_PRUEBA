@@ -739,51 +739,107 @@ namespace HGICtrlGeneral.Usuarios
         {
             try
             {
-                var datos = (from opciones in context.TblOpciones
-                             where opciones.Aplicacion == this.autenticacion.App_Codigo // opción de aplicación relacionada
-                             && opciones.Edicion <= this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
-                             select new
-                             {
-                                 Aplicacion = opciones.Aplicacion,
-                                 Codigo = opciones.IdOpcion,
-                                 Dependencia = opciones.OpcionPadre,
-                                 opciones.Descripcion,
-                                 Activado = false,
-                                 Editar = false,
-                                 Ingresar = false,
-                                 Anular = false,
-                                 Imprimir = false,
-                                 Gestion = false,
-                                 Servicios = false,
-                                 Eliminar = false,
-                             }).ToList();
+                var todas_opciones = (from opciones in context.TblOpciones
+                                      where opciones.Aplicacion == this.autenticacion.App_Codigo // opción de aplicación relacionada
+                                      && opciones.Edicion <= this.autenticacion.App_Edicion_Codigo // edición de la aplicación en ejecución
+                                      select new PermisoUsuario
+                                      {
+                                          Aplicacion = opciones.Aplicacion.ToString(),
+                                          Opcion = opciones.IdOpcion,
+                                          OpcionPadre = opciones.OpcionPadre,
+                                          Descripcion = opciones.Descripcion,
+                                          Activado = false,
+                                          Editar = false,
+                                          Ingresar = false,
+                                          Anular = false,
+                                          Imprimir = false,
+                                          Gestion = false,
+                                          Servicios = false,
+                                          Eliminar = false,
+                                      }).ToList();
 
+                var usuario_opciones = (from opciones_por_usuario in context.TblOpcXUsuario
+                                        join opciones in context.TblOpciones on opciones_por_usuario.Opcion equals opciones.IdOpcion
+                                        where opciones_por_usuario.Usuario.Equals(usuario)
+                                        && opciones.Aplicacion == this.autenticacion.App_Codigo
+                                        && opciones.Edicion <= this.autenticacion.App_Edicion_Codigo
+                                        select new PermisoUsuario
+                                        {
+                                            Aplicacion = opciones_por_usuario.Aplicacion.ToString(),
+                                            Opcion = opciones.IdOpcion,
+                                            OpcionPadre = opciones.OpcionPadre,
+                                            Descripcion = opciones.Descripcion,
+                                            Activado = opciones_por_usuario.Activado,
+                                            Editar = opciones_por_usuario.Editar,
+                                            Ingresar = opciones_por_usuario.Ingresar,
+                                            Anular = opciones_por_usuario.Anular,
+                                            Imprimir = opciones_por_usuario.Imprimir,
+                                            Gestion = opciones_por_usuario.Gestion,
+                                            Servicios = opciones_por_usuario.Servicios,
+                                            Eliminar = opciones_por_usuario.Eliminar,
+                                        }).ToList();
 
-                foreach (var item in datos)
+                PermisoUsuario Permiso_Usuario = new PermisoUsuario();
+
+                List<PermisoUsuario> Lista_Permiso_Usuario = new List<PermisoUsuario>();
+
+                List<objetoPermisosUsuario> Lista_retorno = new List<objetoPermisosUsuario>();
+                objetoPermisosUsuario retorno = new objetoPermisosUsuario();
+
+                foreach (var opcion_Usuario in todas_opciones)
                 {
-                    TblOpcXUsuario objeto = new TblOpcXUsuario();
-                    objeto.Opcion = item.Codigo;
-                    objeto.Aplicacion = item.Aplicacion;
-                    objeto.Usuario = usuario;
-                    objeto.Activado = item.Activado;
-                    objeto.Editar = item.Editar;
-                    objeto.Ingresar = item.Ingresar;
-                    objeto.Eliminar = item.Eliminar;
-                    objeto.Anular = item.Anular;
-                    objeto.Imprimir = item.Imprimir;
-                    objeto.Gestion = item.Gestion;
-                    objeto.Servicios = item.Servicios;
+                    retorno = new objetoPermisosUsuario();
+                    retorno.Codigo = opcion_Usuario.Opcion;
+                    retorno.Dependencia = opcion_Usuario.OpcionPadre;
+                    retorno.Descripcion = opcion_Usuario.Descripcion;
+                    retorno.Aplicacion = opcion_Usuario.Aplicacion;
+                    retorno.Activado = opcion_Usuario.Activado;
+                    retorno.Editar = opcion_Usuario.Editar;
+                    retorno.Ingresar = opcion_Usuario.Ingresar;
+                    retorno.Anular = opcion_Usuario.Anular;
+                    retorno.Imprimir = opcion_Usuario.Imprimir;
+                    retorno.Gestion = opcion_Usuario.Gestion;
+                    retorno.Servicios = opcion_Usuario.Servicios;
+                    retorno.Eliminar = opcion_Usuario.Eliminar;
 
-                    Insertar(objeto);
+                    Permiso_Usuario = usuario_opciones.Where(x => x.Opcion == opcion_Usuario.Opcion).FirstOrDefault();
+
+                    if (Permiso_Usuario != null)
+                    {
+                        if (Permiso_Usuario.Activado)
+                            retorno.Activado = true;
+
+                        if (Permiso_Usuario.Anular )
+                            retorno.Anular = true;
+
+                        if (Permiso_Usuario.Editar )
+                            retorno.Editar = true;
+
+                        if (Permiso_Usuario.Eliminar )
+                            retorno.Eliminar = true;
+
+                        if (Permiso_Usuario.Gestion )
+                            retorno.Gestion = true;
+
+                        if (Permiso_Usuario.Imprimir )
+                            retorno.Imprimir = true;
+
+                        if (Permiso_Usuario.Ingresar )
+                            retorno.Ingresar = true;
+                    }
+
+                    Lista_retorno.Add(retorno);
                 }
 
-                return datos;
+                return Lista_retorno;
             }
             catch (Exception exception)
             {
                 throw new ApplicationException(exception.Message, exception.InnerException);
             }
         }
+
+       
 
 
 
@@ -863,8 +919,20 @@ namespace HGICtrlGeneral.Usuarios
                     {
                         Actualizar(item);
                     }
-                    catch (Exception)
+                    catch (Exception ex)
                     {
+                        try
+                        {
+                            if (ex.Message.Contains("no existe"))
+                            {
+                                item.IdSeguridad = Guid.NewGuid();
+                                this.Insertar(item); 
+                            }
+                        }
+                        catch (Exception)
+                        {
+
+                        }
 
                     }
                 }
@@ -916,14 +984,9 @@ namespace HGICtrlGeneral.Usuarios
             }
             catch (Exception e)
             {
-                string mensaje_adicional = string.Empty;
-
-                if (opcion_usuario != null)
-                    mensaje_adicional = string.Format("Código '{0}'", opcion_usuario.Usuario);
-
-                ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
+                throw e;
             }
-            return opcion_usuario;
+
         }
 
 

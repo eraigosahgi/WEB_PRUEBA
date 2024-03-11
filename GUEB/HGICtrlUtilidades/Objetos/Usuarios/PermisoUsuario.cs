@@ -46,6 +46,7 @@ namespace HGICtrlUtilidades.Objetos
         private bool _ingresar;
         public bool _editar;
         private bool _activado;
+        private bool _servicios;
         private string _descripcion;
         private string _strurl;
         private string _strclasecss;
@@ -133,6 +134,15 @@ namespace HGICtrlUtilidades.Objetos
             set { _gestion = value; }
         }
 
+        /// <summary>
+        /// gestion
+        /// </summary>
+        public bool Servicios
+        {
+            get { return _servicios; }
+            set { _servicios = value; }
+        }
+
         public string Descripcion
         {
             get { return _descripcion; }
@@ -162,5 +172,24 @@ namespace HGICtrlUtilidades.Objetos
             get { return _tipo; }
             set { _tipo = value; }
         }
+    }
+
+    public class objetoPermisosUsuario
+    {
+        public string Aplicacion { get; set; }
+        public string Codigo { get; set; }
+        public bool Imprimir { get; set; }
+        public bool Gestion { get; set; }
+        public bool Anular { get; set; }
+        public bool Eliminar { get; set; }
+        public bool Ingresar { get; set; }
+        public bool Editar { get; set; }
+        public bool Activado { get; set; }
+        public bool Servicios { get; set; }
+        public string Descripcion { get; set; }
+        public string Strurl { get; set; }
+        public string Strclasecss { get; set; }
+        public string Dependencia { get; set; }
+        public int Tipo { get; set; }
     }
 }
