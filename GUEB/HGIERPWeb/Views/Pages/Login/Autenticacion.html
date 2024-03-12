@@ -46,7 +46,7 @@
     <link id="estilos" rel="stylesheet" >
     <link id="estilos2"  href="../../../assets/css/components.min.css" rel="stylesheet" type="text/css">
     <link id="estilos3"  href="../../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css">
-
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
     <script src="../../../assets/js/jquery.min.js"></script>
 
     
@@ -90,6 +90,99 @@
             display: flex;
             justify-content: center;
         }
+
+        @media (max-width: 3840px) {
+            .floatd{
+                display: block;
+            }
+
+            .floatm{
+                display: none;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .floatd{
+                display: none;
+            }
+
+            .floatm{
+                display:block;
+            }
+        }
+
+        .floatd {
+            position: fixed;
+            width: 45px;
+            height: 45px;
+            bottom: 5px;
+            left: 1%;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+        }
+
+        .floatd:hover {
+            text-decoration: none;
+            color: #25d366;
+            background-color: #fff;
+        }
+
+        .floatm {
+            position: fixed;
+            width: 45px;
+            height: 45px;
+            bottom: 5px;
+            left: 1%;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+        }
+
+        .floatm:hover {
+            text-decoration: none;
+            color: #25d366;
+            background-color: #fff;
+        }
+
+        .whats_text {
+			display: block;
+            top: 30%;
+            left: 110%;
+			width: 60px;
+			margin-right: 10px;
+			margin-top: 7px;
+            transform: translateY(-50%);
+            position: absolute;
+            background-color: #fff;
+			border-radius: 20px;
+			box-shadow: 2px 2px 3px #999;
+            font-size: 12px;
+			font-family: Arial, Helvetica, sans-serif;
+            color: #43474e;
+            line-height: 1.5;
+            padding: 5px;
+            letter-spacing: -.03em;
+        }
+
+        .whats_text:hover{
+            background-color:#25d366;
+            color: #fff;
+        }
+
+        :fullscreen{
+            .floatd {
+                      display: none;      
+                   }
+            }
     </style>
 
 </head>
@@ -166,7 +259,20 @@
 
             </div>
             <!-- /content area -->
-
+            <div class="float" ng-show="Aplicativo>0">
+                <a href="https://web.whatsapp.com/send?phone=573107421367&amp;text=¡Hola!%20tengo%20algunas%20dudas%20referentes%20al%20aplicativo." class="floatd" target="_blank">
+                    <div class="whats_text">
+                        <span>Soporte</span>
+                    </div>
+                    <i class="fa fa-whatsapp my-float"></i>
+                </a>
+                <a href="https://wa.me/573107421367?text=¡Hola!%20tengo%20algunas%20dudas%20referentes%20al%20aplicativo." class="floatm" target="_blank">
+                    <div class="whats_text">
+                        <span>Soporte</span>
+                    </div>
+                    <i class="fa fa-whatsapp my-float"></i>
+                </a>
+            </div>
         </div>
         <!-- /main content -->
 

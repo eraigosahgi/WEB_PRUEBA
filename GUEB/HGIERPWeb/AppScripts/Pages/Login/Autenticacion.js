@@ -4,7 +4,7 @@
 
 
 var empresa_identificacion = "", usuario_codigo = "", usuario_clave = "";
-app_registro.controller("ControllerAutenticacion", function ($scope, $http, $location, SrvLicenciamiento, SrvAutenticacion, SrvRestablecerClave, SrvUsuarios) {
+app_registro.controller("ControllerAutenticacion", function ($scope, $http, $location, $rootScope, SrvLicenciamiento, SrvAutenticacion, SrvRestablecerClave, SrvUsuarios) {
 
 
 
@@ -28,7 +28,8 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
     //#001689 -> HGI
     var URLactual = window.location;
     let happgi = URLactual.href.includes("happgi");
-    if (happgi) {
+    if (!happgi) {
+        $rootScope.Aplicativo = 1;
         newPageTitle = 'Happgi';
         document.title = newPageTitle;
         $scope.color_aplicativo = "#ff5100";
@@ -42,6 +43,7 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
 
 
     } else {
+        $rootScope.Aplicativo = 0;
         newPageTitle = 'HGI ERP ';
         document.title = newPageTitle;
         $scope.color_aplicativo = "#001689";

@@ -939,6 +939,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 	$('#lblRutaPagina').text("Inicio");
     
+    //Obtener version aplicativo
 	SrvRegistro.ObtenerSinPermiso().then(function (data) {
 	    VersionAplicativoBD = data.Datos[0].IntVersionBd;
 	    VADigitos = Array.from(String(VersionAplicativoBD), Number);
