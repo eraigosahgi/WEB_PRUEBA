@@ -388,6 +388,7 @@ var FormatoHgi = {
     monto: function (num, decimales) {
         return this.formatear(parseFloat(Math.round(num * 100) / 100).toFixed(decimales));
         //return this.formatear((Math.round(num * Math.pow(10, decimales)) / Math.pow(10, decimales)).toFixed(decimales));
+        //return this.formatear(num.toFixed(decimales));
     }
 }
 
