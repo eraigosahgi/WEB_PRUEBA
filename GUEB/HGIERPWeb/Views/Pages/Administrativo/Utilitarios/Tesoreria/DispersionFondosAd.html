@@ -14,7 +14,7 @@
 					<label class="font-weight-semibold">Pagos a generar</label>
 					<div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 				</div>
-				
+
 				<div class="col-md-6">
 					<div class="dx-field">
 						<div class="dx-field-label">Banco</div>
@@ -118,7 +118,6 @@
 				</div>
 			</div>
 			<!--/ Campos Pagos a generar -->
-
 			<!-- Resumen validación campos -->
 			<div id="resumen_validacion_campos_DispersionFondosAd" class="col-md-12" style="margin-top: 15px;">
 				<div class="col-md-12 text-right" style="z-index: 9; margin-top: 30px;">
@@ -147,7 +146,6 @@
 
 			</div>
 			<!--/ Consignación electrónica -->
-
 			<!-- Footer -->
 			<div class="row" style="margin-top: 30px;">
 				<div class="col-md-2">
@@ -191,4 +189,24 @@
 			<!-- /Footer -->
 		</div>
 	</form>
+
+	<!--Modal Resultado Envío de Mensajes-->
+	<div id="ModalDispersionFondoAd_ResumenEnvioMails" class="modal fade" style="display: none;">
+		<div class="modal-dialog modal-dialog-scrollable modal-lg">
+			<div class="modal-content">
+				<div id="EncabezadoModal" class="modal-header">
+					<h5 class="card-body align-items-md-left justify-content-md-between flex-md-wrap">Resultado Envío de Mensajes</h5>
+					<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('ModalDispersionFondoAd_ResumenEnvioMails');">×</button>
+				</div>
+				<div class="modal-body">
+					<div id="GridDispersionFondoAd_ResumenEnvioMails"></div>
+				</div>
+				<div class="modal-footer text-right">
+					<div id="btnCerrarDispersionFondoAd_EnvioMails"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--/Modal Resultado Envío de Mensajes-->
+
 </div>

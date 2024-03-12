@@ -311,7 +311,14 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 		}
 	});
 
-	
+	//Botón cerrar modal envios
+	$("#btnCerrarDispersionFondoAd_EnvioMails").dxButton({
+		text: "Cancelar",
+		type: "normal",
+		onClick: function (e) {
+			cerrarModal('ModalDispersionFondoAd_ResumenEnvioMails');
+		}
+	});	
 
 	//Función para obtener la dispersión de fondo
 	function ObtenerDispersionFondosAd() {
@@ -767,7 +774,37 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 
 		// Invocar servicio para generar plano para la Dispersión de Fondos
 		SrvDispersionFondos.EnvioMails(objenviarMailsAd).then(function (response) {
-			LoadSwalBasic('success', 'Notificación', 'E-mail enviado correctamente', 'btn btn-success', 'Aceptar');
+			abrirModal('ModalDispersionFondoAd_ResumenEnvioMails');
+
+			$("#GridDispersionFondoAd_ResumenEnvioMails").dxDataGrid({
+				dataSource: {
+					store: response,
+					reshapeOnPush: true
+				},
+				keyExpr: "Codigo",
+				showBorders: true,
+				columns: [
+				{
+					caption: "Mail",
+					dataField: "StrMail",
+					dataType: "string",
+				},
+				{
+					caption: "Asunto",
+					dataField: "StrAsunto",
+					dataType: "string",
+				},
+				{
+					caption: "Resultado",
+					dataField: "StrResultado",
+					dataType: "string",
+				},
+				{
+					caption: "Adjunto",
+					dataField: "StrAdjunto",
+					dataType: "string",
+				}]
+			});
 		});
 	}
 
