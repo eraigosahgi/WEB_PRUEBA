@@ -832,11 +832,6 @@ app.controller('POSRPuntoDeVentaController', function POSRPuntoDeVentaController
 
     function POSRPuntoDeVenta_ConsultaDatos(datos, filtros_columnas) {
 
-        if (filtros_columnas != null && filtros_columnas != "" && filtros_columnas != undefined) {
-            var cargar_columnas = JSON.parse(filtros_columnas).columns;
-            var cargar_pageSize = JSON.parse(filtros_columnas).pageSize;
-        }
-
         gridDatos = $('#POSRPuntoDeVenta_GridReportes').dxDataGrid({
 
             calculateSortValue: function (row) {
@@ -891,7 +886,7 @@ app.controller('POSRPuntoDeVentaController', function POSRPuntoDeVentaController
                 visible: true,
             },
             paging: {
-                pageSize: cargar_pageSize != null ? cargar_pageSize : 20,
+                pageSize: 20,
             },
             pager: {
                 showPageSizeSelector: true,
@@ -932,7 +927,6 @@ app.controller('POSRPuntoDeVentaController', function POSRPuntoDeVentaController
                     }
                 })
             },
-            columns: cargar_columnas
             //*************************************
         }).dxDataGrid('instance');
     }

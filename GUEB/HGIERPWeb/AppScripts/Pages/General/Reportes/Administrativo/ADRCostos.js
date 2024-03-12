@@ -831,11 +831,6 @@ app.controller('ADRCostosController', function ADRCostosController($scope, $root
 
     function ADRCostos_ConsultaDatos(datos, filtros_columnas) {
 
-        if (filtros_columnas != null && filtros_columnas != "" && filtros_columnas != undefined) {
-            var cargar_columnas = JSON.parse(filtros_columnas).columns;
-            var cargar_pageSize = JSON.parse(filtros_columnas).pageSize;
-        }
-
         gridDatos = $('#dataGridReporteADRCostos').dxDataGrid({
 
             calculateSortValue: function (row) {
@@ -890,7 +885,7 @@ app.controller('ADRCostosController', function ADRCostosController($scope, $root
                 visible: true,
             },
             paging: {
-                pageSize: cargar_pageSize != null ? cargar_pageSize : 20,
+                pageSize: 20,
             },
             pager: {
                 showPageSizeSelector: true,
@@ -931,7 +926,6 @@ app.controller('ADRCostosController', function ADRCostosController($scope, $root
                     }
                 })
             },
-            columns: cargar_columnas
             //*************************************
         }).dxDataGrid('instance');
     }
