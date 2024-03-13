@@ -269,7 +269,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 	});
 
 	//Matricular cuentas
-	$("#dispersionFondo_MatricularCuentas").dxCheckBox({
+	$("#dispersionFondoAd_MatricularCuentas").dxCheckBox({
 		tabIndex: 14,
 		//value: false,
 		text: 'Matricular cuentas',
