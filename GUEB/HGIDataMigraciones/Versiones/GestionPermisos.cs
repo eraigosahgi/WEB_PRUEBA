@@ -2494,7 +2494,7 @@ namespace HGIDataMigraciones
 					script += GestionPermisoBD(26, "264011505", "Tipo Tercero", "Tipo Tercero", "Tipo Tercero", 3, "Tipo Tercero", "2640115", 2, 0);
 				}*/
 
-				script += GestionPermisoBD(26, "2640116", "Ensamble", "AEnsamble", "Ppal", 1, "Kits de Productos", "264011", 1, 1, "icon-puzzle3", "Ensamble");
+				//script += GestionPermisoBD(26, "2640116", "Ensamble", "AEnsamble", "Ppal", 1, "Kits de Productos", "264011", 1, 1, "icon-puzzle3", "Ensamble");
 				script += GestionPermisoBD(26, "2640117", "Cajas", "ACajas", "Ppal", 1, "Maestro General Cajas", "264011", 1, 1, "icon-typewriter", "Cajas");
 				script += GestionPermisoBD(26, "2640118", "Estaciones", "AEstaciones", "Ppal", 1, "Maestro General Estaciones", "264011", 1, 1, "icon-laptop", "Estaciones");
 				script += GestionPermisoBD(26, "26401190", "Parametro 1 Productos", "AProdParametro1", "Ppal", 3, "Maestro Parametro1 de Productos", "264011", 1, 0, "icon-equalizer", "ProdParametro1");
@@ -2539,7 +2539,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(26, "2640147", "Unidades", "AUnidades", "Ppal", 1, "Maestro de Unidades para Clasificación de Productos", "264014", 1, 1, "icon-new-tab2", "Unidades");
 				script += GestionPermisoBD(26, "2640149", "Bancos", "ABancos", "Ppal", 1, "Maestro de Bancos", "264014", 1, 1, "icon-piggy-bank", "Bancos");
 				script += GestionPermisoBD(26, "26401491", "Tarifas de Impuesto", "AImpuesto1", "Ppal", 1, "Tarifas de Impuesto", "264014", 1, 1, "icon-percent", "TarifasImpuesto1");
-				script += GestionPermisoBD(26, "26401493", "Tarifas Cree de Impuesto1", "ATarifasCree", "Ppal", 1, "Tarifas del Cree", "264014", 1, 1, "icon-percent", "TarifasCree");
+				script += GestionPermisoBD(26, "26401493", "Tarifas Cree", "ATarifasCree", "Ppal", 1, "Tarifas del Cree", "264014", 1, 1, "icon-percent", "TarifasCree");
 				script += GestionPermisoBD(26, "26401494", "Denominaciones", "ADenominaciones", "Ppal", 1, "Denominaciones de moneda", "264014", 1, 1, "icon-cash3", "Denominaciones");
 
 				//Configuración
@@ -2554,7 +2554,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(26, "2640211", "Documentos", "MDocumentos", "Ppal", 1, "Movimiento de Documentos", "264021", 1, 1, "fas fa-file-invoice-dollar", "Documentos");
 				script += GestionPermisoBD(26, "26402111", "DIAN", "BtnDIAN", "DIAN", 1, "Envia Documento A la DIAN", "2640211", 1, 0, "icon-primitive-dot");
 				script += GestionPermisoBD(26, "2640212", "Movimientos de Caja", "MMovCaja", "Ppal", 1, "Movimientos de Caja", "264021", 1, 0, "icon-typewriter", "MovimientosDeCaja");
-				script += GestionPermisoBD(26, "2640213", "Punto de Venta", "MPtoVenta", "Ppal", 1, "Punto de Venta", "264021", 1, 0, "fas fa-cash-register", "PuntoDeVenta");
+				script += GestionPermisoBD(26, "2640213", "Punto de Venta", "MPtoVenta", "Ppal", 1, "Punto de Venta", "264021", 1, 0, "icon-screen3", "PuntoDeVenta");
 				//script += GestionPermisoBD(26, "26402131", "DIAN", "BtnDIAN", "DIAN", -1, "Envia Documento A la DIAN", "2640213", 1, 0);
 				//script += GestionPermisoBD(26, "2640214", "Punto de Venta Tactil", "MPtoVentaTactil", "Ppal", 3, "Punto de Venta Táctil", "264021", 1, 0);
 				//script += GestionPermisoBD(26, "26402141", "Pago", "CmdPago", "Pago", 3, "Permite mostra laventana depago del F3", "2640214", 1, 0);

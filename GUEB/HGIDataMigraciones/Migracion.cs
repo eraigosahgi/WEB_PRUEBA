@@ -357,6 +357,13 @@ namespace HGIDataMigraciones
 				string sql = Version20241100.GetScript_20241104(auth);
 				EjcutarMigracion(empresa_identificacion, sql, "20241104", conexion_sql, Version);
 			}
+
+			//Version 2024.1 Rev6 (20241105)
+			if (Version < 20241105)
+			{
+				string sql = Version20241100.GetScript_20241105(auth);
+				EjcutarMigracion(empresa_identificacion, sql, "20241105", conexion_sql, Version);
+			}
 		}
 
 		/// <summary>

@@ -476,5 +476,20 @@ namespace HGIDataMigraciones
 
 			return sql;
 		}
+
+		/// <summary>
+		/// Script versión 2024.1 Rev5
+		/// Código Versión: 20241105
+		/// </summary>
+		/// <returns></returns>
+		public static string GetScript_20241105(ObjAutenticacion auth)
+		{
+			string sql = GestionPermisos.GestionPermisoBD(26, "26401493", "Tarifas Cree", "ATarifasCree", "Ppal", 1, "Tarifas del Cree", "264014", 1, 1, "icon-percent", "TarifasCree")
+				+ GestionPermisos.GestionPermisoBD(26, "2640213", "Punto de Venta", "MPtoVenta", "Ppal", 1, "Punto de Venta", "264021", 1, 0, "icon-screen3", "PuntoDeVenta")
+				+ GestionPermisos.EliminarPermisoBD(26, "2640116");
+
+			return sql;
+		}
+
 	}
 }
