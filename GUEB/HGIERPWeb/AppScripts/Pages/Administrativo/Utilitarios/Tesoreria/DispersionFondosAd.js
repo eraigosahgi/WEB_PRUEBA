@@ -779,11 +779,27 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 			$("#GridDispersionFondoAd_ResumenEnvioMails").dxDataGrid({
 				dataSource: {
 					store: response,
-					reshapeOnPush: true
+					reshapeOnPush: true,
+					pushAggregationTimeout: 100,
 				},
-				keyExpr: "Codigo",
+				rowAlternationEnabled: true,
+				showRowLines: true,
+				showColumnLines: true,
 				showBorders: true,
-				columns: [
+				key: ["IdSeguridad"],
+				paging: {
+					pageSize: 10
+				},
+				pager: {
+					showPageSizeSelector: true,
+					allowedPageSizes: [15, 20, 25],
+					showInfo: true
+				},
+				columns: [{
+					caption: "IdSeguridad",
+					dataField: "IdSeguridad",
+					visible:false,
+				},
 				{
 					caption: "Mail",
 					dataField: "StrMail",
@@ -803,7 +819,8 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 					caption: "Adjunto",
 					dataField: "StrAdjunto",
 					dataType: "string",
-				}]
+				}
+				]
 			});
 		});
 	}
