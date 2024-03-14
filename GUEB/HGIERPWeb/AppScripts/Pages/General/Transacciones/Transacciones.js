@@ -2543,23 +2543,27 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-    $("#TxtTransaccion_Doc_Plazo").dxRadioGroup({
-        tabIndex: 19,
-        items: $rootScope.Edicion > 1 ? datos_plazo2 :datos_plazo,
-        layout: "vertical",
-        displayExpr: "Descripcion",
-        valueExpr: "Codigo",
-        onValueChanged: function (data) {
-            Datos_Doc_Plazo = data.value;
-        },
-        onContentReady: function (e) {
-            $('#TxtTransaccion_Doc_Plazo').keydown(function (data) {
-                if (data.keyCode == 13 || data.keyCode == 113) {
-                    $("#TxtTransaccion_Doc_Margen").focus();
-                }
-            });
-        }
-    });
+    setTimeout(function () {
+        $("#TxtTransaccion_Doc_Plazo").dxRadioGroup({
+            tabIndex: 19,
+            items: $rootScope.Edicion > 1 ? datos_plazo2 : datos_plazo,
+            layout: "vertical",
+            displayExpr: "Descripcion",
+            valueExpr: "Codigo",
+            onValueChanged: function (data) {
+                Datos_Doc_Plazo = data.value;
+            },
+            onContentReady: function (e) {
+                $('#TxtTransaccion_Doc_Plazo').keydown(function (data) {
+                    if (data.keyCode == 13 || data.keyCode == 113) {
+                        $("#TxtTransaccion_Doc_Margen").focus();
+                    }
+                });
+            }
+        });
+    }, 500);
+
+
 
     $("#TxtTransaccion_Doc_Margen").dxRadioGroup({
         tabIndex: 20,
@@ -5277,7 +5281,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Doc_Decimales_Detalle").dxNumberBox({ value: data.IntDecimalesDet });
         $("#TxtTransaccion_Doc_Decimales_Cartera").dxNumberBox({ value: data.IntDecimalesCartera });
         $("#TxtTransaccion_Doc_Decimales_Totales").dxNumberBox({ value: data.IntDecimalesTotales });
-        $("#TxtTransaccion_Doc_Plazo").dxRadioGroup({ value: $rootScope.Edicion > 1 ? datos_plazo2[SeleccionarItem(datos_plazo, data.IntPlazoDoc)].Codigo : datos_plazo[SeleccionarItem(datos_plazo, data.IntPlazoDoc)].Codigo });
+        $("#TxtTransaccion_Doc_Plazo").dxRadioGroup({ value: $rootScope.Edicion > 1 ? datos_plazo2[SeleccionarItem(datos_plazo2, data.IntPlazoDoc)].Codigo : datos_plazo[SeleccionarItem(datos_plazo, data.IntPlazoDoc)].Codigo });
         $("#TxtTransaccion_Doc_Margen").dxRadioGroup({ value: datos_operaciones[SeleccionarItem(datos_operaciones, data.IntUtilidad)].Codigo });
         //$("#TxtTransaccion_Doc_Consecutivo").dxRadioGroup({ value: datos_consecutivo[SeleccionarItem(datos_consecutivo, data.IntActualizaConsecutivo)].Codigo });
         $("#TxtTransaccion_Doc_Observaciones").dxTextArea({ value: data.StrObservaciones });
@@ -6388,7 +6392,7 @@ var datos_operaciones = [
 { Codigo: 0, Descripcion: 'Ninguna', },
 ];
 
-var datos_plazo = [
+var datos_plazo2 = [
 { Codigo: 0, Descripcion: 'Del Tercero', },
 { Codigo: 1, Descripcion: 'Del Documento', },
 { Codigo: 2, Descripcion: 'Sin Plazo', },
