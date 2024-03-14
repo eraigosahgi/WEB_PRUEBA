@@ -2166,8 +2166,8 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			            SrvComboTabla.ObtenerFiltro({
 			                Titulo: "FormaPago",
 			                Nombre: 'DocumentosPago_Detalle_FPago_' + consecutivoBancoPago,
-			                urlapi2: '/api/FormasPago/Consultar?valida_permiso=false',
-			                urlapi3: '/api/FormasPago/ConsultarPorCodigo?codigo_objeto=',
+			                urlapi2: '/api/FormasPago/ConsultarActivas?valida_permiso=false',
+			                urlapi3: '/api/FormasPago/ConsultarPorCodigoActivas?codigo_objeto=',
 			                ValidarVacio: true,
 			                index: Documento_Banco_Pago_Indice,
 			                LargoCodigo: 12,

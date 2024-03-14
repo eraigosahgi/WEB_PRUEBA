@@ -24,6 +24,16 @@
 		});
 	}
 
+    //Ontener todo
+	this.ObtenerActivas = function () {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/FormasPago/ConsultarActivas?valida_permiso=false').then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
     // Obtener lista de Denominaciones
 	this.ConsultarPorCodigo = function (value) {
 	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/FormasPago/ConsultarPorCodigo?codigo_objeto=' + value + '&valida_permiso=false').then(function (response) {

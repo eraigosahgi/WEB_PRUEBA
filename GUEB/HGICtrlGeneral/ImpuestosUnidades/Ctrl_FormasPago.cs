@@ -78,16 +78,34 @@ namespace HGICtrlGeneral.ImpuestosUnidades
 			return datos;
 		}
 
-		#endregion
+        /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <returns>objeto</returns>
+        public TblFormasdePago ConsultarActivas(short codigo)
+        {
+            if (codigo == null)
+                throw new ApplicationException("No se encontró el código.");
 
-		#region Insertar
+            var datos = (from item in context.TblFormasdePago
+                         where item.IntIdFormaPago == codigo
+                         && item.IntConsulta == 1
+                         select item).FirstOrDefault();
 
-		/// <summary>
-		/// Crear
-		/// </summary>
-		/// <param name="objeto">datos del objeto</param>
-		/// <returns>objeto</returns>
-		public TblFormasdePago Insertar(TblFormasdePago objeto)
+            return datos;
+        }
+
+        #endregion
+
+        #region Insertar
+
+        /// <summary>
+        /// Crear
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto</returns>
+        public TblFormasdePago Insertar(TblFormasdePago objeto)
 		{
 			TblFormasdePago objeto_retorno = null;
 

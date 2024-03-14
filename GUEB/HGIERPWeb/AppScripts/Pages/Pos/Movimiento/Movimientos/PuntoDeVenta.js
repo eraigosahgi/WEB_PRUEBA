@@ -274,7 +274,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     //****************************Formas Pago
     $.ajax({
         type: "GET",
-        url: sessionStorage.getItem("RutaServicios") + '/api/FormasPago/Consultar?valida_permiso=false',
+        url: sessionStorage.getItem("RutaServicios") + '/api/FormasPago/ConsultarActivas?valida_permiso=false',
         headers:
        {
            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -3762,7 +3762,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         onClick: function (e) {
             var result = e.validationGroup.validate();
             if (result.isValid) {
-                GuardarEncabezado();
+                GuardarEncabezado_PuntoVenta();
                 //Se debe Validar si se va a colocar dentro del tecla enter del tercero
                 $rootScope.PuntoDeVenta_ConsultarProductos();
             } else {
@@ -5654,7 +5654,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         var txt_hgi_PuntoDeVenta_Documento = $('#txtPuntoDeVenta_Documento').val();
         SrvDocumentos.CargarPedido(transaccion_pedido, txt_hgi_PuntoDeVenta_Pedido, txt_hgi_PuntoDeVenta_Bodega, "119", txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento, txt_hgi_PuntoDeVenta_Tercero).then(function (data) {
             //Guardamos el documento para recalcularlo
-            GuardarEncabezado();
+            GuardarEncabezado_PuntoVenta();
         });
     }
 
@@ -5682,7 +5682,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 
             txt_hgi_PuntoDeVenta_Documento = data.IntDocumento;
             PuntoDeVenta_ConsultarDocumento(data.IntDocumento);
-            //GuardarEncabezado();
+            //GuardarEncabezado_PuntoVenta();
         });
     }
 
@@ -5690,24 +5690,24 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     $rootScope.PuntoDeVenta_CargarDocumentoF8 = function () {
         var PuntoDeVenta_ModalCargarDocumento_Documento = $('#PuntoDeVenta_ModalCargarDocumento_Documento').dxNumberBox("instance").option().value;
         var transaccion_carga = $('#PuntoDeVenta_ModalCargarDocumento_Transaccion').dxLookup("instance").option().value;
-        SrvDocumentos.CargarDocumentoF8(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento + 1, transaccion_carga, PuntoDeVenta_ModalCargarDocumento_Documento).then(function (data) {
-            try {
-                if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
-                    LoadSwalBasic('error', 'Proceso', data.mensaje_contable, 'btn btn-danger', 'Aceptar');
-                } else {
-                    DevExpress.ui.notify("Documento cargado con exito", 'success', 3000);
+            SrvDocumentos.CargarDocumentoF8(txt_hgi_PuntoDeVenta_Transaccion, txt_hgi_PuntoDeVenta_Documento + 1, transaccion_carga, PuntoDeVenta_ModalCargarDocumento_Documento).then(function (data) {
+                try {
+                    if (data.mensaje_contable != "" && data.mensaje_contable != undefined) {
+                        LoadSwalBasic('error', 'Proceso', data.mensaje_contable, 'btn btn-danger', 'Aceptar');
+                    } else {
+                        DevExpress.ui.notify("Documento cargado con exito", 'success', 3000);
+                    }
+                } catch (e) {
+                    //Se coloca esta validación ya que no siempre llega esta propiedad
                 }
-            } catch (e) {
-                //Se coloca esta validación ya que no siempre llega esta propiedad
-            }
 
-            //$("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
-            $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.IntDocumento });
+                //$("#txtPuntoDeVenta_Documento").val(data.IntDocumento);
+                $("#txtPuntoDeVenta_DocumentoNew").dxNumberBox({ value: data.IntDocumento });
 
-            txt_hgi_PuntoDeVenta_Documento = data.IntDocumento;
-            PuntoDeVenta_ConsultarDocumento(data.IntDocumento);
-            //GuardarEncabezado();
-        });
+                txt_hgi_PuntoDeVenta_Documento = data.IntDocumento;
+                PuntoDeVenta_ConsultarDocumento(data.IntDocumento);
+                //GuardarEncabezado_PuntoVenta();
+            });
     }
 
     // Consultar anexos
@@ -6494,7 +6494,7 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     }
 
     //Guarda Encabezado del documento
-    GuardarEncabezado = function () {
+    GuardarEncabezado_PuntoVenta = function () {
 
         if (documento_maneja_consecutivo == false) {
             //txt_hgi_PuntoDeVenta_Documento = $("#txtPuntoDeVenta_Documento").val();

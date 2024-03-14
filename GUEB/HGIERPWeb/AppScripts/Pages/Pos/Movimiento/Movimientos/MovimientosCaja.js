@@ -96,7 +96,7 @@ app.controller('ConsultaMovimientosCajaController', function ConsultaMovimientos
         listaDenominaciones = data.Datos;
     });
 
-    SrvFormasPago.ObtenerSinPermiso().then(function (data) {
+    SrvFormasPago.ObtenerActivas().then(function (data) {
         listaFormasPago = data;
     });
 

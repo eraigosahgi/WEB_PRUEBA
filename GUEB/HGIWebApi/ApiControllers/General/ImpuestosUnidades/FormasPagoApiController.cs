@@ -111,6 +111,78 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
             }
         }
 
+
+        /// <summary>
+        /// Consultar fomas de pago activas
+        /// </summary>
+        /// <param name="valida_permiso"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/FormasPago/ConsultarActivas")]
+        public HttpResponseMessage ConsultarActivas(bool valida_permiso = true)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago(auth);
+
+                List<TblFormasdePago> datos = _objeto.Consultar().Where(x => x.IntConsulta == 1).ToList();
+
+                object resultado;
+                //Resultado de validación con permisos
+                if (valida_permiso)
+                {
+                    resultado = new
+                    {
+                        auth.App_Opcion_Usuario.Ingresar,
+                        auth.App_Opcion_Usuario.Editar,
+                        auth.App_Opcion_Usuario.Eliminar,
+                        Datos = datos.Select(item => new
+                        {
+                            item.StrCodigoDIAN,
+                            item.StrDescripcion,
+                            IntComision = item.IntComision,
+                            item.IntConsulta,
+                            item.IntDescuento,
+                            item.IntFpGrupo,
+                            item.IntFpPuntosColombia,
+                            item.IntIdFormaPago,
+                            item.IntPos,
+                            IntRetencion = item.IntRetencion,
+                            item.StrIdBancoFPago
+                        })
+                    };
+                }
+                else
+                {
+                    //Resultado de validación sin permisos
+                    resultado = datos.Select(item => new
+                    {
+                        Codigo = item.IntIdFormaPago.ToString(),
+                        Descripcion = item.StrDescripcion,
+                        Banco = item.StrIdBancoFPago
+                    });
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
         /// <summary>
 		/// Método para obtener la lista de Formas de Pago con paginación.
 		/// </summary>
@@ -176,6 +248,58 @@ namespace HGIWebApi.ApiControllers.General.ImpuestosUnidades
                 HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago(auth);
 
                 TblFormasdePago datos = _objeto.Consultar(codigo_objeto);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = new
+                    {
+                        datos.IntComision,
+                        datos.IntConsulta,
+                        datos.IntDescuento,
+                        datos.IntFpGrupo,
+                        datos.IntFpPuntosColombia,
+                        IntIdFormaPago = datos.IntIdFormaPago.ToString(),
+                        datos.IntPos,
+                        datos.IntRetencion,
+                        datos.StrCodigoDIAN,
+                        datos.StrDescripcion,
+                        datos.StrIdBancoFPago
+                    }
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/FormasPago/ConsultarPorCodigoActivas")]
+        public HttpResponseMessage ConsultarPorCodigoActivas(short codigo_objeto, bool valida_permiso = true)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago _objeto = new HGICtrlGeneral.ImpuestosUnidades.Ctrl_FormasPago(auth);
+
+                TblFormasdePago datos = _objeto.ConsultarActivas(codigo_objeto);
 
                 var resultado = new
                 {
