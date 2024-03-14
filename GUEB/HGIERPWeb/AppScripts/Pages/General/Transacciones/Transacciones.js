@@ -997,7 +997,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                     $("#TxtTransaccion_Doc_IntManImpuesto2").dxCheckBox({ tabIndex: 35 });
                     //Tributarios
 
-                    $("#TxtTransaccion_Tribu_Actualiza_Iva_Incluido").dxCheckBox({ tabIndex: 36 });
+                    //$("#TxtTransaccion_Tribu_Actualiza_Iva_Incluido").dxCheckBox({ tabIndex: 36 });
                     //$("#TxtTransaccion_Tribu_BasesTrip").dxCheckBox({ tabIndex: 53 });
                     //$("#TxtTransaccion_Tribu_Iva_Monofasico").dxCheckBox({ tabIndex: 54 });
                     $("#TxtTransaccion_Tribu_FormatoFecha_Corta_Larga").dxCheckBox({ tabIndex: 37 });
@@ -1760,7 +1760,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     //Campos Happgi Plus
 
     $("#TxtTransaccion_ControlFecha").dxCheckBox({
@@ -1934,7 +1933,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     });
 
     ///////
-
     $("#TxtTransaccion_Visible").dxCheckBox({
         //tabIndex: 7,
         text: 'Visible',
@@ -2110,7 +2108,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Casos").dxCheckBox({
         // tabIndex: 1007,
         text: 'Casos',
@@ -2191,7 +2188,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Doc_Cpto_Doc_Adicional").dxCheckBox({
         tabIndex: 10,
         text: 'Cpto. Doc. Adicional',
@@ -2229,7 +2225,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Doc_Tipo_Evento").dxCheckBox({
         // tabIndex: 1010,
         text: 'Tipo Evento',
@@ -2242,8 +2237,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Doc_Tipo_Evento = data.value;
         }
     });
-
-
 
     //Campos Detalle
 
@@ -2286,7 +2279,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Det_SubCCosto = data.value;
         }
     });
-
 
     $("#TxtTransaccion_Detalle_Vendedor").dxCheckBox({
         //tabIndex: 1007,
@@ -2376,7 +2368,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Detalle_Maneja_Doc_Ref").dxCheckBox({
         //tabIndex: 1007,
         text: 'Maneja Doc Ref',
@@ -2390,7 +2381,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-    //
     $("#TxtTransaccion_Doc_Producto_Gratis").dxCheckBox({
         tabIndex: 11,
         text: 'Producto Gratis',
@@ -2402,7 +2392,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Doc_ProductoGratis = data.value;
         }
     });
-
 
     // IVA
     SrvListaGenerica.ObtenerFiltro({
@@ -2448,7 +2437,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Doc_IntManImpuesto1").dxCheckBox({
         tabIndex: 15,
         text: 'Impuesto1',
@@ -2490,7 +2478,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Tribu_BasesTrip").dxCheckBox({
         //tabIndex: 1015,
         text: 'Bases Trib x Ter Ref',
@@ -2519,7 +2506,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Tribu_FormatoFecha_Corta_Larga").dxCheckBox({
         //tabIndex: 1015,
         text: 'Formato de Fecha Corta o Larga',
@@ -2533,7 +2519,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-    //
     $("#TxtTransaccion_Doc_Decimales_Detalle").dxNumberBox({
         tabIndex: 16,
         showSpinButtons: true,
@@ -2560,7 +2545,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     $("#TxtTransaccion_Doc_Plazo").dxRadioGroup({
         tabIndex: 19,
-        items: datos_plazo,
+        items: $rootScope.Edicion > 1 ? datos_plazo2 :datos_plazo,
         layout: "vertical",
         displayExpr: "Descripcion",
         valueExpr: "Codigo",
@@ -2621,7 +2606,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-    //
     $("#TxtTransaccion_Doc_Observaciones").dxTextArea({
         tabIndex: 20,
         placeholder: 'Observaciones',
@@ -2720,7 +2704,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Cartera_TotalNeto").dxRadioGroup({
         //tabIndex: 20,
         items: datos_totalneto,
@@ -2790,7 +2773,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Cartera_Fletes").dxCheckBox({
         //tabIndex: 1015,
         text: 'Fletes',
@@ -2832,8 +2814,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Cartera_FleteXCiudad = data.value;
         }
     });
-
-
 
     //Happgi plus
 
@@ -2901,7 +2881,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $scope.TxtTransaccion_Dian_Fecha_AdditionalDocument = Datos;
     });
 
-
     SrvDatosFijos.AsumeCantidad().then(function (Datos) {
         Lista_Datos_CarteraAsumeCantidad = Datos;
         $("#TxtTransaccion_Cartera_AsumeCantidad").dxSelectBox({
@@ -2918,7 +2897,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Cartera_AsumeCantidad").dxSelectBox({ value: Lista_Datos_CarteraAsumeCantidad[SeleccionarItem(Lista_Datos_CarteraAsumeCantidad, 0)].Codigo });
     });
 
-
     $("#TxtTransaccion_Cartera_CantidadMinima").dxNumberBox({
         min: 0,
         tabIndex: 1039,
@@ -2926,7 +2904,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Cartera_CantidadMinima = data.value;
         },
     });
-
 
     $("#TxtTransaccion_Cartera_ValidaPrecioMinimo").dxCheckBox({
         tabIndex: 1015,
@@ -2942,7 +2919,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Cartera_ActualizaMoneda").dxCheckBox({
         tabIndex: 1015,
         text: 'Actualiza moneda',
@@ -2957,7 +2933,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Cartera_CargarConF8").dxCheckBox({
         tabIndex: 1015,
         text: 'Cargar con F8',
@@ -2970,7 +2945,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Cartera_CargarConF8 = data.value;
         }
     });
-
 
     $("#TxtTransaccion_Cartera_Ajuste").dxCheckBox({
         tabIndex: 1015,
@@ -2985,8 +2959,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Cartera_Ajuste = data.value;
         }
     });
-
-
 
     SrvDatosFijos.ConsultarManejaDescuento().then(function (Datos) {
         Lista_Datos_Cartera_Maneja_Descuento = Datos;
@@ -3004,7 +2976,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Cartera_Maneja_Descuento").dxSelectBox({ value: Lista_Datos_Cartera_Maneja_Descuento[SeleccionarItem(Lista_Datos_Cartera_Maneja_Descuento, 0)].Codigo });
     });
 
-
     SrvDatosFijos.ConsultarCapturaPorcentajeDescuento().then(function (Datos) {
         Lista_Datos_Cartera_Captura_Porcentaje_Descuento = Datos;
         $("#TxtTransaccion_Cartera_Captura_Porcentaje_Descuento").dxSelectBox({
@@ -3019,7 +2990,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         });
         $("#TxtTransaccion_Cartera_Captura_Porcentaje_Descuento").dxSelectBox({ value: Lista_Datos_Cartera_Captura_Porcentaje_Descuento[SeleccionarItem(Lista_Datos_Cartera_Captura_Porcentaje_Descuento, 0)].Codigo });
     });
-
 
     $("#TxtTransaccion_Cartera_Captura_Descuento").dxCheckBox({
         tabIndex: 23,
@@ -3108,7 +3078,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#txtTransaccion_TipoMvto").dxSelectBox({ value: Lista_Datos_Tipo_Mvto[SeleccionarItem(Lista_Datos_Tipo_Mvto, 1)].Codigo });
     });
 
-
     $("#txtTransaccion_Costeo").dxSelectBox({
         dataSource: new DevExpress.data.ArrayStore({
             key: "ID",
@@ -3122,7 +3091,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Control_Existencias").dxRadioGroup({
         tabIndex: 1019,
         items: datos_control_existencias,
@@ -3133,7 +3101,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Control_Existencias = data.value;
         },
     });
-
 
     $("#TxtTransaccion_PermiteAjuste").dxCheckBox({
         tabIndex: 1015,
@@ -3148,7 +3115,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Validad_Cantidad").dxCheckBox({
         tabIndex: 1015,
         text: 'Validad Cantidad',
@@ -3161,9 +3127,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Validad_Cantidad = data.value;
         }
     });
-
-
-
 
     $("#TxtTransaccion_Unidad_Media").dxCheckBox({
         tabIndex: 1015,
@@ -3179,7 +3142,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_CambiaVr_Unitario").dxCheckBox({
         tabIndex: 1015,
         text: 'Cambiar Vr Unitario',
@@ -3193,7 +3155,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_CambiarVr_Unitario = data.value;
         }
     });
-
 
     $("#TxtTransaccion_Regraba_Doc").dxCheckBox({
         tabIndex: 1015,
@@ -3210,8 +3171,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     });
 
     //Costo
-
-
     $("#TxtTransaccion_MuestraCosto").dxCheckBox({
         tabIndex: 1015,
         text: 'Muestra Costo',
@@ -3224,7 +3183,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Muestra_Costo = data.value;
         }
     });
-
 
     $("#TxtTransaccion_CapturaCosto").dxCheckBox({
         tabIndex: 1015,
@@ -3297,7 +3255,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $scope.TxtTransaccion_Transaccion = Datos;
     });
 
-
     $("#TxtTransaccion_Pedido").dxSelectBox({
         dataSource: new DevExpress.data.ArrayStore({
             key: "ID",
@@ -3311,8 +3268,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
-
     $("#TxtTransaccion_GestionPedidos").dxCheckBox({
         tabIndex: 1015,
         text: 'Gestión Pedidos',
@@ -3325,8 +3280,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_GestionPedido = data.value;
         }
     });
-
-
 
     $("#TxtTransaccion_GeneraDocAux").dxCheckBox({
         tabIndex: 1015,
@@ -3353,7 +3306,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_BodegaAux = data.value;
         }
     });
-
 
     $("#TxtTransaccion_TerceroAux").dxCheckBox({
         tabIndex: 1015,
@@ -3397,8 +3349,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $scope.TxtTransaccion_TransaccionPedidos = Datos;
     });
 
-
-
     $("#TxtTransaccion_Porcentaje").dxNumberBox({
         format: "#,##0.##%",
         tabIndex: 1018,
@@ -3406,9 +3356,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_porcentaje = data.value;
         }
     });
-
-
-
 
 
     /**
@@ -3422,9 +3369,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Dian_NroResolucion = data.value;
         }
     });
-
-
-
 
     $("#TxtTransaccion_Dian_Prefijo").dxTextBox({
         tabIndex: 25,
@@ -3570,8 +3514,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         searchEnabled: true,
     });
 
-
-
     //Happgi PLus
     $("#TxtTransaccion_Dian_ControlRangos").dxCheckBox({
         //tabIndex: 1040,
@@ -3663,7 +3605,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         },
     });
 
-
     //// Texto de Referencia1
     $("#TxtTransaccion_Texto1").dxTextBox({
         tabIndex: 40,
@@ -3685,8 +3626,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
-
     $("#TxtTransaccion_Parametros_Referencia2").dxCheckBox({
         //tabIndex: 42,
         text: 'Referencia 2',
@@ -3704,10 +3643,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         },
     });
 
-
-
     //// Texto de Referencia2
-
     $("#TxtTransaccion_Texto2").dxTextBox({
         //tabIndex: 43,
         name: "ParametroTexto2",
@@ -3716,7 +3652,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Texto2 = data.value;
         }
     });
-
 
     $("#TxtTransaccion_Parametros_AlfaRef2").dxCheckBox({
         tabIndex: 1040,
@@ -3748,9 +3683,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         },
     });
 
-
-
-
     //// Texto de Referencia3
     $("#TxtTransaccion_Texto3").dxTextBox({
         tabIndex: 42,
@@ -3777,9 +3709,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     })
 
-
-
-
     $("#TxtTransaccion_Parametros_ActualizaRef").dxCheckBox({
         tabIndex: 44,
         text: 'Actualiza ref con datos lote ',
@@ -3791,7 +3720,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Parametros_ActualizaRef = data.value;
         }
     });
-
 
     $("#TxtTransaccion_Parametros_Fechas").dxCheckBox({
         tabIndex: 45,
@@ -3814,7 +3742,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         },
     });
 
-
     $("#TxtTransaccion_Fecha1").dxTextBox({
         tabIndex: 1037,
         name: "ParametroTexto3",
@@ -3823,8 +3750,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
-
     $("#TxtTransaccion_Fecha2").dxTextBox({
         tabIndex: 1037,
         name: "Fecha2",
@@ -3832,7 +3757,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Fecha2 = data.value;
         }
     });
-
 
     $("#TxtTransaccion_Fecha3").dxTextBox({
         tabIndex: 1037,
@@ -3850,7 +3774,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Texto_Doc").dxSelectBox({
         dataSource: new DevExpress.data.ArrayStore({
             key: "ID",
@@ -3865,10 +3788,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
-
-
-
     $("#TxtTransaccion_TerceroRefCia").dxCheckBox({
         tabIndex: 1040,
         text: 'Tercero RefCia ',
@@ -3882,7 +3801,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_TextoNombre").dxTextBox({
         tabIndex: 1037,
         name: "Texto",
@@ -3891,8 +3809,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_TextoNombre = data.value;
         }
     });
-
-
 
     SrvComboTabla.ObtenerFiltro({
         Titulo: "Tipo Tercero",
@@ -3909,11 +3825,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $scope.TxtTransaccion_Parametros_TipoTercero = Datos;
     });
 
-
-
-
-
-
     $("#TxtTransaccion_AdjuntaFormatoPDF").dxCheckBox({
         tabIndex: 1040,
         visible: false,
@@ -3926,13 +3837,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Parametros_AdjuntaFormatoPDF = data.value;
         }
     });
-
-
-
-
-
-
-
 
 
     /*PESTAÑA pagos HAPPGI PLUS*/
@@ -3949,7 +3853,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
 
     });
-
 
     $("#TxtTransaccion_Pagos_TerceroDetalle").dxCheckBox({
         tabIndex: 1040,
@@ -3995,7 +3898,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Pagos_Beneficiario").dxCheckBox({
         tabIndex: 1040,
         text: 'Beneficiario',
@@ -4008,7 +3910,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Pagos_Detalle").dxCheckBox({
         tabIndex: 1040,
         text: 'Detalle',
@@ -4020,7 +3921,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Pagos_Detalle = data.value;
         }
     });
-
 
     $("#TxtTransaccion_Pagos_MuestraCxc_CxP").dxCheckBox({
         tabIndex: 1040,
@@ -4070,7 +3970,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Pagos_NoMuestraCartera").dxCheckBox({
         tabIndex: 1040,
         text: 'No muestra carrera',
@@ -4083,7 +3982,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
-
     $("#TxtTransaccion_Pagos_Accion").dxRadioGroup({
         //tabIndex: 1019,
         items: datos_Accion,
@@ -4094,7 +3992,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Pagos_Accion = data.value;
         },
     });
-
 
     $("#TxtTransaccion_Pagos_ReversaCartera").dxCheckBox({
         tabIndex: 1040,
@@ -4142,9 +4039,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
     //    $scope.TxtTransaccion_Pagos_TCarteraDife = Datos;
     //});
 
-
-
-
     SrvDatosFijos.ConsultarOrConcepto().then(function (Datos) {
         Lista_Datos_OrConcepto = Datos;
         $("#TxtTransaccion_OrConcepto").dxSelectBox({
@@ -4162,7 +4056,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_OrConcepto").dxSelectBox({ value: Lista_Datos_OrConcepto[SeleccionarItem(Lista_Datos_OrConcepto, 0)].Codigo });
     });
 
-
     SrvDatosFijos.ConsultarDocRefF9().then(function (Datos) {
         Lista_Datos_DocRefF9 = Datos;
         $("#TxtTransaccion_DocRefF9").dxSelectBox({
@@ -4179,7 +4072,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         });
         $("#TxtTransaccion_DocRefF9").dxSelectBox({ value: Lista_Datos_DocRefF9[SeleccionarItem(Lista_Datos_DocRefF9, 0)].Codigo });
     });
-
 
     $("#TxtTransaccion_Pagos_Abrev").dxCheckBox({
         tabIndex: 1040,
@@ -4204,14 +4096,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Pagos_FormaPago = data.value;
         }
     });
-
-
-
-
-
-
-
-
 
 
     /*PESTAÑA IMPUESTOS*/
@@ -4449,9 +4333,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             }, 500);
 
         }
-
-
-
     }
 
     /*BOTONES FORMULARIO*/
@@ -5072,7 +4953,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     }
 
-
     $rootScope.nuevaTransaccion = function () {
         limpiarTransaccion();
 
@@ -5397,7 +5277,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Doc_Decimales_Detalle").dxNumberBox({ value: data.IntDecimalesDet });
         $("#TxtTransaccion_Doc_Decimales_Cartera").dxNumberBox({ value: data.IntDecimalesCartera });
         $("#TxtTransaccion_Doc_Decimales_Totales").dxNumberBox({ value: data.IntDecimalesTotales });
-        $("#TxtTransaccion_Doc_Plazo").dxRadioGroup({ value: datos_plazo[SeleccionarItem(datos_plazo, data.IntPlazoDoc)].Codigo });
+        $("#TxtTransaccion_Doc_Plazo").dxRadioGroup({ value: $rootScope.Edicion > 1 ? datos_plazo2[SeleccionarItem(datos_plazo, data.IntPlazoDoc)].Codigo : datos_plazo[SeleccionarItem(datos_plazo, data.IntPlazoDoc)].Codigo });
         $("#TxtTransaccion_Doc_Margen").dxRadioGroup({ value: datos_operaciones[SeleccionarItem(datos_operaciones, data.IntUtilidad)].Codigo });
         //$("#TxtTransaccion_Doc_Consecutivo").dxRadioGroup({ value: datos_consecutivo[SeleccionarItem(datos_consecutivo, data.IntActualizaConsecutivo)].Codigo });
         $("#TxtTransaccion_Doc_Observaciones").dxTextArea({ value: data.StrObservaciones });
@@ -5699,7 +5579,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Doc_Decimales_Detalle").dxNumberBox({ value: 0 });
         $("#TxtTransaccion_Doc_Decimales_Cartera").dxNumberBox({ value: 0 });
         $("#TxtTransaccion_Doc_Decimales_Totales").dxNumberBox({ value: 0 });
-        $("#TxtTransaccion_Doc_Plazo").dxRadioGroup({ value: datos_plazo[0].Codigo });
+        $("#TxtTransaccion_Doc_Plazo").dxRadioGroup({ value: $rootScope.Edicion > 1 ? datos_plazo2[0].Codigo : datos_plazo[0].Codigo });
         $("#TxtTransaccion_Doc_Margen").dxRadioGroup({ value: datos_operaciones[2].Codigo });
         //$("#TxtTransaccion_Doc_Consecutivo").dxRadioGroup({ value: datos_consecutivo[0].Codigo });
         $("#TxtTransaccion_Doc_Observaciones").dxTextArea({ value: "" });
@@ -6510,6 +6390,11 @@ var datos_operaciones = [
 
 var datos_plazo = [
 { Codigo: 0, Descripcion: 'Del Tercero', },
+{ Codigo: 1, Descripcion: 'Del Documento', },
+{ Codigo: 2, Descripcion: 'Sin Plazo', },
+];
+
+var datos_plazo = [
 { Codigo: 1, Descripcion: 'Del Documento', },
 { Codigo: 2, Descripcion: 'Sin Plazo', },
 ];

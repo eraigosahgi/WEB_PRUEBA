@@ -249,7 +249,7 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 
     Datos_Vendedor_StrIdVendedor = "",
     Datos_Vendedor_StrNombre = "",
-    Datos_Vendedor_StrCargo = "",
+    Datos_Vendedor_StrCargo = "0",
     Datos_Vendedor_StrCedula = "",
     Datos_Vendedor_StrSupervisor = "",
     Datos_Vendedor_IntListaPrecios = "",
@@ -319,20 +319,20 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
      * Pestaña General
      */
     // Cargo
-    SrvListaGenerica.ObtenerFiltro({
-		Titulo: "Cargos",
-		Nombre: 'txtMaestroVendedores_Cargo',
-		urlapi: 'api/Cargos/ObtenerLista?cuenta_movimiento=true&valida_permiso=false',
-		ValidarVacio: true,
-		index: 23101232222,
-		LargoCodigo: 4,
-		LargoTexto: 8,
-		Campo_Codigo: "StrIdCargo",
-		Campo_Descripcion: "StrNombre",
-		//Grupo_Validacion: "ValidarGestionVendedores"
-	}).then(function (Datos) {
-		$scope.txtMaestroVendedores_Cargo = Datos;
-	});
+    //SrvListaGenerica.ObtenerFiltro({
+	//	Titulo: "Cargos",
+	//	Nombre: 'txtMaestroVendedores_Cargo',
+	//	urlapi: 'api/Cargos/ObtenerLista?cuenta_movimiento=true&valida_permiso=false',
+	//	ValidarVacio: true,
+	//	index: 23101232222,
+	//	LargoCodigo: 4,
+	//	LargoTexto: 8,
+	//	Campo_Codigo: "StrIdCargo",
+	//	Campo_Descripcion: "StrNombre",
+	//	//Grupo_Validacion: "ValidarGestionVendedores"
+	//}).then(function (Datos) {
+	//	$scope.txtMaestroVendedores_Cargo = Datos;
+	//});
 
     // ReporteA
     SrvListaGenerica.ObtenerFiltro({
@@ -384,21 +384,21 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 	});
 
     // Dato
-	$("#txtVendedores_Dato").dxTextBox({
-		tabIndex: 23101234,
-		name: "Dato",
-		onValueChanged: function (data) {
-			Datos_Vendedor_StrVendDato1 = data.value;
-		}
-	}).dxValidator({
-		validationGroup: ValidarGestionVendedores,
-		validationRules: [{
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "El Dato no puede ser mayor a 50 caracteres"
-		}]
-	});
+	//$("#txtVendedores_Dato").dxTextBox({
+	//	tabIndex: 23101234,
+	//	name: "Dato",
+	//	onValueChanged: function (data) {
+	//		Datos_Vendedor_StrVendDato1 = data.value;
+	//	}
+	//}).dxValidator({
+	//	validationGroup: ValidarGestionVendedores,
+	//	validationRules: [{
+	//		type: "stringLength",
+	//		max: 50,
+	//		min: 0,
+	//		message: "El Dato no puede ser mayor a 50 caracteres"
+	//	}]
+	//});
 
     // Sucursal
     SrvListaGenerica.ObtenerFiltro({
@@ -417,21 +417,21 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 	});
 
     // Clave
-	$("#txtVendedores_Clave").dxTextBox({
-		tabIndex: 23101236,
-		name: "Clave",
-		onValueChanged: function (data) {
-			Datos_Vendedor_StrPwd = data.value;
-		}
-	}).dxValidator({
-		validationGroup: ValidarGestionVendedores,
-		validationRules: [{
-			type: "stringLength",
-			max: 50,
-			min: 0,
-			message: "La Clave del Vendedor no puede ser mayor a 50 caracteres"
-		}]
-	});
+	//$("#txtVendedores_Clave").dxTextBox({
+	//	tabIndex: 23101236,
+	//	name: "Clave",
+	//	onValueChanged: function (data) {
+	//		Datos_Vendedor_StrPwd = data.value;
+	//	}
+	//}).dxValidator({
+	//	validationGroup: ValidarGestionVendedores,
+	//	validationRules: [{
+	//		type: "stringLength",
+	//		max: 50,
+	//		min: 0,
+	//		message: "La Clave del Vendedor no puede ser mayor a 50 caracteres"
+	//	}]
+	//});
 
     // Estado
 	$("#txtVendedores_Activo").dxCheckBox({
@@ -487,7 +487,8 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 			var ObjVendedores = ({
 				StrIdVendedor: Datos_Vendedor_StrIdVendedor,
 				StrNombre: Datos_Vendedor_StrNombre,
-				StrCargo: txt_hgi_txtMaestroVendedores_Cargo,
+				//StrCargo: txt_hgi_txtMaestroVendedores_Cargo,
+				StrCargo: '0',
 				StrSupervisor: txt_hgi_txtMaestroVendedores_ReporteA,
 				IntListaPrecios: Datos_Vendedor_IntListaPrecios,
 				StrReferencia: txt_hgi_txtMaestroVendedores_Referencia,
@@ -503,7 +504,8 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 				var nuevoVendedores = [{
 					StrIdVendedor: data.Datos.StrIdVendedor,
 					StrNombre: data.Datos.StrNombre,
-					StrCargo: data.Datos.StrCargo,
+					//StrCargo: data.Datos.StrCargo,
+					StrCargo: '0',
 					StrSupervisor: data.Datos.StrSupervisor,
 					IntListaPrecios: data.Datos.IntListaPrecios,
 					StrReferencia: data.Datos.StrReferencia,
@@ -537,7 +539,8 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 			var ObjVendedores = ({
 				StrIdVendedor: Datos_Vendedor_StrIdVendedor,
 				StrNombre: Datos_Vendedor_StrNombre,
-				StrCargo: txt_hgi_txtMaestroVendedores_Cargo,
+				//StrCargo: txt_hgi_txtMaestroVendedores_Cargo,
+                StrCargo: '0',
 				StrSupervisor: txt_hgi_txtMaestroVendedores_ReporteA,
 				IntListaPrecios: Datos_Vendedor_IntListaPrecios,
 				StrReferencia: txt_hgi_txtMaestroVendedores_Referencia,
@@ -553,7 +556,8 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 				var VendedoresActualizado = {
 					StrIdVendedor: data.Datos.StrIdVendedor,
 					StrNombre: data.Datos.StrNombre,
-					StrCargo: data.Datos.StrCargo,
+					//StrCargo: data.Datos.StrCargo,
+                    StrCargo: '0',
 					StrSupervisor: data.Datos.StrSupervisor,
 					IntListaPrecios: data.Datos.IntListaPrecios,
 					StrReferencia: data.Datos.StrReferencia,
@@ -604,13 +608,13 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 		CodigoVendedoresGlobal = data.StrIdVendedor;
 		$("#txtVendedor_Codigo").dxTextBox({ value: data.StrIdVendedor });
 		$("#txtVendedores_Nombre").dxTextBox({ value: data.StrNombre });
-		Set_txtMaestroVendedores_Cargo(data.StrCargo);
+		//Set_txtMaestroVendedores_Cargo(data.StrCargo);
 		Set_txtMaestroVendedores_ReporteA(data.StrSupervisor);
 		$("#txtVendedores_ListaPr").dxNumberBox({ value: data.IntListaPrecios });
 		Set_txtMaestroVendedores_Referencia(data.StrReferencia),
-        $("#txtVendedores_Dato").dxTextBox({ value: data.StrVendDato1 }),
+        //$("#txtVendedores_Dato").dxTextBox({ value: data.StrVendDato1 }),
         Set_txtMaestroVendedores_Sucursal(data.StrSucursal),
-        $("#txtVendedores_Clave").dxTextBox({ value: data.StrPwd }),
+        //$("#txtVendedores_Clave").dxTextBox({ value: data.StrPwd }),
         $("#txtVendedores_Activo").dxCheckBox({ value: data.IntEstado });
 
 
@@ -629,13 +633,13 @@ app.controller('GestionVendedoresController', function GestionVendedoresControll
 		$("#txtVendedor_Codigo").dxTextBox({ value: "" });
 		$("#txtVendedor_Codigo").dxTextBox({ disabled: false });
 		$("#txtVendedores_Nombre").dxTextBox({ value: "" });
-		Set_txtMaestroVendedores_Cargo("");
+		//Set_txtMaestroVendedores_Cargo("");
 		Set_txtMaestroVendedores_ReporteA("");
 		$("#txtVendedores_ListaPr").dxNumberBox({ value: "" });
 		Set_txtMaestroVendedores_Referencia(""),
-        $("#txtVendedores_Dato").dxTextBox({ value: "" }),
+        //$("#txtVendedores_Dato").dxTextBox({ value: "" }),
         Set_txtMaestroVendedores_Sucursal(""),
-        $("#txtVendedores_Clave").dxTextBox({ value: "" });
+        //$("#txtVendedores_Clave").dxTextBox({ value: "" });
 		$("#txtVendedores_Activo").dxCheckBox({ value: "" });
 
 		Proceso = "Nuevo";

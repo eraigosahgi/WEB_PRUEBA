@@ -445,7 +445,7 @@
 
                                         <div ng-show="Edicion>=1">
 
-                                            <div class="dx-field">
+                                            <div class="dx-field" ng-show="Edicion>1">
                                                 <div id="TxtTransaccion_Tribu_Actualiza_Iva_Incluido"></div>
                                             </div>
 
@@ -456,9 +456,9 @@
                                                 <div id="TxtTransaccion_Tribu_Iva_Monofasico"></div>
                                             </div>-->
 
-                                            <hr>
+                                            <hr >
 
-                                            <div class="dx-field">
+                                            <div class="dx-field" ng-show="Edicion>=1">
                                                 <div id="TxtTransaccion_Tribu_FormatoFecha_Corta_Larga"></div>
                                             </div>
                                         </div>
@@ -950,11 +950,11 @@
                                                     <div id="TxtTransaccion_Dian_ControlRangos"></div>
                                                 </div>
 
-                                                <div class="dx-field">
+                                                <div class="dx-field" ng-show="Edicion>1">
                                                     <div id="TxtTransaccion_Dian_ManejaAnexos"></div>
                                                 </div>
 
-                                                <div class="dx-field">
+                                                <div class="dx-field" ng-show="Edicion>1">
                                                     <div id="TxtTransaccion_Dian_EnviaEmailDependencia"></div>
                                                 </div>
 
@@ -962,11 +962,11 @@
 
                                             <div class="col-md-6">
 
-                                                <div class="dx-field">
+                                                <div class="dx-field" ng-show="Edicion>1">
                                                     <div id="TxtTransaccion_Dian_Mandatario"></div>
                                                 </div>
 
-                                                <div class="dx-field">
+                                                <div class="dx-field" ng-show="Edicion>1">
                                                     <div id="TxtTransaccion_Dian_AgrupaDetalle"></div>
                                                 </div>
 
@@ -1229,7 +1229,7 @@
                                             <div id="TxtTransaccion_Pagos_TerceroDetalle"></div>
                                         </div>
 
-                                        <div class="dx-field">
+                                        <div class="dx-field" ng-show="Edicion>1">
                                             <div id="TxtTransaccion_Pagos_Tercero2Detalle"></div>
                                         </div>
 
@@ -1241,7 +1241,7 @@
                                             <div id="TxtTransaccion_Pagos_Base"></div>
                                         </div>
 
-                                        <div class="dx-field">
+                                        <div class="dx-field" ng-show="Edicion>1">
                                             <div id="TxtTransaccion_Pagos_Beneficiario"></div>
                                         </div>
 
