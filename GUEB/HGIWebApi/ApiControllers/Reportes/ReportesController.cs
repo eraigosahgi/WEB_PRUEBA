@@ -8,6 +8,7 @@ using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -1697,14 +1698,102 @@ namespace HGIWebApi.ApiControllers.Reportes
 
                 var campo = ctrl.ConsultarColumnaReportePorId(reporte, key);
 
+                var oldOrderIndex = campo.IntOrden;
+
                 //Preaparamos el registro para insertar el nuevo registro
                 JsonConvert.PopulateObject(values, campo);
 
-                campo.StrColumna = campo.StrColumna.Trim();
-                ctrl.Actualizar(campo);
+                var newOrderIndex = campo.IntOrden;
+                //************************************************************************************
+                if (oldOrderIndex != newOrderIndex)
+                {
+                    campo.IntOrden = oldOrderIndex;
+                    var sortedTasks = ctrl.Consultar(reporte);
+
+                    if (oldOrderIndex < newOrderIndex)
+                    {
+                        if (oldOrderIndex < 0)
+                        {
+                            oldOrderIndex = newOrderIndex;
+                            for (var i = oldOrderIndex + 1; i <= newOrderIndex; i++)
+                            {
+                                sortedTasks[i].IntOrden--;
+                            };
+                        }
+                        else
+                        {
+                            for (var i = oldOrderIndex + 1; i <= newOrderIndex; i++)
+                            {
+                                sortedTasks[i].IntOrden--;
+                            };
+                        }
+                        
+                    }
+                    else
+                    {
+                        if (oldOrderIndex > (sortedTasks.Count - 1))
+                        {
+                            oldOrderIndex = newOrderIndex;
+                            for (var i = newOrderIndex; i < oldOrderIndex; i++)
+                            {
+                                sortedTasks[i].IntOrden++;
+                            };
+                        }
+                        else
+                        {
+                            for (var i = newOrderIndex; i < oldOrderIndex; i++)
+                            {
+                                sortedTasks[i].IntOrden++;
+                            };
+                        }
+
+                    }
+                    campo.IntOrden = newOrderIndex;
+
+                }
+                    ctrl.Actualizar(campo);
+                //************************************************************************************
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, campo);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/srvReportesCampos/ActualizarOrden")]
+        public HttpResponseMessage srvActualizarOrden(string reporte)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                //Conexion Datos QA
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_ReportesCampos ctrl = new Ctrl_ReportesCampos(auth);
+
+                var columnas = ctrl.Consultar(reporte);
+                var contador = 0;
+
+                foreach (var item in columnas)
+                {
+                    item.IntOrden = contador;
+                    ctrl.Actualizar(item);
+                    contador++;
+                }
+                
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, "");
 
             }
             catch (Exception e)

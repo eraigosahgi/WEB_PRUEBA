@@ -91,5 +91,14 @@ app.service('SrvReportes', function ($http, $location, $q) {
 		});
 	}
 
+	this.EditarOrden = function (reporte) {
+	    return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/srvReportesCampos/ActualizarOrden?reporte=' + reporte, method: 'Put' }).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
 });
 

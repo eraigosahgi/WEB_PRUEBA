@@ -778,8 +778,9 @@ app.controller('GestionReportesController', function GestionReportesController($
                 allowUpdating: true,
                 allowDeleting: true,
                 allowAdding: true,
+                useIcons: true
             },
-            dataSource: DevExpress.data.AspNet.createStore({
+            dataSource: pruebaSource = DevExpress.data.AspNet.createStore({
                 key: 'IdSeguridad',
                 loadUrl: sessionStorage.getItem("RutaServicios") + "/api/srvReportesCampos/srvObtenerColumnasdelReporte?reporte=" + reporte,
                 updateUrl: sessionStorage.getItem("RutaServicios") + "api/srvReportesCampos/srvActualizarColumnadelReporte?reporte=" + reporte,
@@ -815,23 +816,60 @@ app.controller('GestionReportesController', function GestionReportesController($
             paging: {
                 pageSize: 10
             },
+            toolbar: {
+                items: [                    
+                  {
+                      widget: 'dxButton',
+                      toolbar: 'bottom',
+                      location: 'after',
+                      options: {
+                          icon: 'orderedlist',
+                          text: 'Ordenar Indices',
+                          onClick() {
+                              SrvReportes.EditarOrden(reporte).then(function (response) {
+                                  $("#dataGridColumnas").dxDataGrid('instance').refresh();
+                              })
+                          },
+                      },
+                  },
+                  'addRowButton', 'saveButton', 'revertButton',
+                ]
+            },
             pager: {
                 showPageSizeSelector: true,
                 allowedPageSizes: [10, 15, 20],
                 showInfo: true
+            },
+            rowDragging: {
+                allowReordering: true,
+                onReorder(e) {        
+                   
+                    const visibleRows = e.component.getVisibleRows();
+                    var tasks = $("#dataGridColumnas").dxDataGrid('instance').getDataSource()._items;
+                    const newOrderIndex = tasks.findIndex((item) => item.IdSeguridad === visibleRows[e.toIndex].data.IdSeguridad);
+
+                    const d = $.Deferred();
+
+                    pruebaSource.update(e.itemData.IdSeguridad, { IntOrden: newOrderIndex }).then(() => {
+                        e.component.refresh().then(d.resolve, d.reject);
+                    }, d.reject);
+
+                    e.promise = d.promise();
+                },
             },
             columns: [
 			{
 			    dataField: "StrColumna",
 			    caption: "Columna",
 			    dataType: "string",
-			    width: "20%",
+			    width: "60%",
 			    disabled: true
 			},
 			{
 			    caption: "Tipo",
 			    dataField: "StrTipo",
 			    dataType: "string",
+			    width: "15%",
 			    lookup: {
 			        dataSource: Tipos_de_Datos,
 			        displayExpr: 'Name',
@@ -842,6 +880,7 @@ app.controller('GestionReportesController', function GestionReportesController($
             {
                 caption: "Tipo Operación",
                 dataField: "IntTipoCalculo",
+                width: "15%",
                 lookup: {
                     dataSource: Tipos_de_Operacion,
                     displayExpr: 'Name',
@@ -857,7 +896,8 @@ app.controller('GestionReportesController', function GestionReportesController($
 			{
 			    caption: "Orden",
 			    dataField: "IntOrden",
-			    dataType: "number"
+			    dataType: "number",
+                width: "10%",
 			}
             ]
         });
