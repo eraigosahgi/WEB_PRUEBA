@@ -5538,8 +5538,14 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                             //CambiarTabNomina("General");
                         }
                         if (sessionStorage.getItem("AplicacionCodigo") == 26 && $rootScope.Edicion == 1) {
-                            CambiarTab("Params");
-                            setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Params_StrTerceroDato0"]').focus(); }, intervalo_cambio);
+                            if ($rootScope.Edicion == 1) {
+                                CambiarTab("Params");
+                                setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Params_StrDocParametro1"]').focus(); }, intervalo_cambio);
+                            }
+                            if ($rootScope.Edicion > 1) {
+                                CambiarTab("Params");
+                                setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Params_StrTerceroDato0"]').focus(); }, intervalo_cambio);    
+                            }
                         }
                     }
                     break;
@@ -5786,7 +5792,15 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "TxtParametrosGenerales_Params_StrDocParametro1":
-                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Params_IntF4ListasDePrecio"]').focus(); }, intervalo_cambio);
+                    if ($rootScope.Edicion == 1) {
+                        $("#TxtParametrosGenerales_Params_StrDocParametro1").dxTextBox({ tabIndex: 10532170 });
+                        CambiarTab("Pos");
+                        setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Pos_Formato"]').focus(); }, intervalo_cambio);
+                    }
+                    if ($rootScope.Edicion > 1) {                       
+                        setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_Params_IntF4ListasDePrecio"]').focus(); }, intervalo_cambio);
+                    }
+
                     break;
 
                 case "TxtParametrosGenerales_Params_IntF4ListasDePrecio":
