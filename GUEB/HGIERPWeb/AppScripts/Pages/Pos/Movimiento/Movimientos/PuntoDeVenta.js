@@ -6754,7 +6754,38 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
     function ConfiguraDocumentoTransaccion_PuntoVenta(datos) {
         let ocultar_tab_ubicacion = true;
 
-        /// Pestaña General
+        /*
+         * Pestaña General
+         */
+        /// Sección Control
+        // Controlar fecha disponible según configuración transacción
+        $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({
+            min: datos.fecha_inicial_periodo,
+            max: datos.fecha_final_periodo,
+        }).dxValidator({
+            validationGroup: ValidarPuntoDeVenta,
+        });
+
+        // Si controla bloqueo de fecha solo dejará seleccionar la fecha actual
+        if (datos.bloquea_fecha) {
+            $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({
+                min: txt_hgi_Documento_fecha,
+                max: txt_hgi_Documento_fecha,
+            }).dxValidator({
+                validationGroup: ValidarPuntoDeVenta,
+            });
+        }
+
+        //// Si controla bloqueo de fecha solo dejará seleccionar la fecha actual
+        //if (datos.controla_fecha) {
+        //    $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({
+        //        min: txt_hgi_Documento_fecha,
+        //        max: txt_hgi_Documento_fecha,
+        //    }).dxValidator({
+        //        validationGroup: ValidarPuntoDeVenta,
+        //    });
+        //}
+
         // Tercero
         if (datos.codigo_tercero) {
             Desbloquear_PuntoDeVenta_Tercero();
@@ -6786,8 +6817,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             Set_PuntoDeVenta_Parametro1Doc("0");
         }
 
-
-
         // BodegaD
         if (configuracion_transaccion_puntoventa.encabezado_maneja_bodega_d) {
             Desbloquear_PuntoDeVenta_Bodega_D();
@@ -6795,7 +6824,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
             Bloquear_PuntoDeVenta_Bodega_D();
             Set_PuntoDeVenta_Bodega_D(datos.defecto_bodega_d);
         }
-
 
         $("#lblPuntoDeVenta_existencia").text("");
         if (datos.existencia) {
@@ -6856,13 +6884,6 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         }
         //mostrar_cartera_PuntoVenta(!datos.encabezado_captura_cartera);
         $("#PuntoDeVenta_Cartera").dxCheckBox({ disabled: !datos.encabezado_captura_cartera });
-
-        $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({
-            min: datos.fecha_inicial_periodo,
-            max: datos.fecha_final_periodo,
-        }).dxValidator({
-            validationGroup: ValidarPuntoDeVenta,
-        });
 
         mostrar_documento_fecha_PuntoVenta(!datos.fecha_doc);
 

@@ -1186,6 +1186,16 @@ namespace HGIWebApi.ApiControllers
 
                 var resultado = new
                 {
+                    /**
+                     * Pestaña GENERAL
+                     */
+                    // Sección Control
+                    bloquea_fecha = (transaccion.IntBloqueoFecha == 1) ? true : false,
+                    crea_encabezado_doc = transaccion.IntCreaEncabezadoDoc,
+
+                    // Sección Opción de impresión
+                    IntOpcionImpresion = transaccion.IntOpcionImpresion,
+
                     //habilita la opcion en el encabezado para ingresar el codigo de la transaccion a usar - debe ser asi por defecto
                     codigo_transaccion = true,
                     //retorna el ultimo consecutivo de la transaccion selecciona y permite mostrarlo en el formulario
@@ -1337,9 +1347,7 @@ namespace HGIWebApi.ApiControllers
                     valor_uvt = (datos_anyo != null) ? datos_anyo.IntUvt : 0,
                     mensaje_control_rangos = mensaje_rangos,
                     temporal_usuario = temporal,
-                    empresa_maneja_temporales = (datos_empresa.IntTempxUsuario) ? true : false,
-                    crea_encabezado_doc = transaccion.IntCreaEncabezadoDoc,
-                    IntOpcionImpresion = transaccion.IntOpcionImpresion,
+                    empresa_maneja_temporales = (datos_empresa.IntTempxUsuario) ? true : false,                    
                     tipo_envio_dian_pos = transaccion.IntOpcionEnvioDianPos
                 };
 
@@ -1351,8 +1359,6 @@ namespace HGIWebApi.ApiControllers
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
-
-
         }
 
         [JwtAuthentication]
