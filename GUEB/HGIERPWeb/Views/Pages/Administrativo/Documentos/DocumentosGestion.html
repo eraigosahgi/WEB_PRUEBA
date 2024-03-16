@@ -91,7 +91,18 @@
     #gridDocumentos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
     #gridDocumentos .dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused) .dx-texteditor-input {
         color: #fff;
-    }    
+    } 
+    
+    /* BOTONES */
+    #BtnDian {
+      border: 0;
+    }
+
+    /* MODALES */    
+    #modal_Documento_Pagos .modal-dialog {
+        min-width: 800px;
+    }
+
 </style>
 
 <div class="card" ng-app="app" ng-controller="DocumentosGestionController" id="DocumentosGestionController">
@@ -482,7 +493,7 @@
     <div id="modal_Documento_Pagos" class="modal fade" style="display: none;">
 
         <div class="modal-dialog">
-            <div class="modal-content" style="min-width:800px">
+            <div class="modal-content">
                 <div id="EncabezadoModal" class="modal-header">
                     <h5 style="margin-bottom: 10px;">PAGO DOCUMENTO</h5>
                     <!--<button type="button" id="cerrrarModal" class="close" onclick="cerrarModal('modal_Documento_Pagos');">x</button>-->
