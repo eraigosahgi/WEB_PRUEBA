@@ -6755,36 +6755,34 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
         let ocultar_tab_ubicacion = true;
 
         /*
-         * Pestaña General
+         * Pestaña GENERAL
          */
-        /// Sección Control
-        // Controlar fecha disponible según configuración transacción
+        // Sección Control
+        // Si bloquea fecha, solo permitirá hacer documentos con la fecha actual
+        if (datos.bloquea_fecha) {
+            datos.fecha_inicial_periodo = txt_hgi_Documento_fecha;
+            datos.fecha_final_periodo = txt_hgi_Documento_fecha;
+        }
+
+        // Si controla fecha, solo permitirá hacer documentos con una fecha superior a la fecha del último documento
+        if (datos.controla_fecha) {
+            datos.fecha_inicial_periodo = datos.fecha_ultimo_documento;
+        }
+
+        // Si ambas opciones (Control fecha y Bloqueo Fecha) están activas, solo dejará generar documentos con la fecha actual
+        if (datos.bloquea_fecha && datos.controla_fecha) {
+            datos.fecha_inicial_periodo = txt_hgi_Documento_fecha;
+            datos.fecha_final_periodo = txt_hgi_Documento_fecha;
+        }
+
+        // Fecha documento
         $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({
+            // Si ninguna de las dos opciones (Control fecha y Bloqueo Fecha) están activas, permitirá generar documentos en el periodo actual
             min: datos.fecha_inicial_periodo,
             max: datos.fecha_final_periodo,
         }).dxValidator({
             validationGroup: ValidarPuntoDeVenta,
         });
-
-        // Si controla bloqueo de fecha solo dejará seleccionar la fecha actual
-        if (datos.bloquea_fecha) {
-            $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({
-                min: txt_hgi_Documento_fecha,
-                max: txt_hgi_Documento_fecha,
-            }).dxValidator({
-                validationGroup: ValidarPuntoDeVenta,
-            });
-        }
-
-        //// Si controla bloqueo de fecha solo dejará seleccionar la fecha actual
-        //if (datos.controla_fecha) {
-        //    $("#PuntoDeVenta_txtDocumento_Fecha").dxDateBox({
-        //        min: txt_hgi_Documento_fecha,
-        //        max: txt_hgi_Documento_fecha,
-        //    }).dxValidator({
-        //        validationGroup: ValidarPuntoDeVenta,
-        //    });
-        //}
 
         // Tercero
         if (datos.codigo_tercero) {

@@ -1184,6 +1184,9 @@ namespace HGIWebApi.ApiControllers
                     }
                 }
 
+                // Obtener último documento de la transacción
+                TblDocumentos ultimoDocumento = _documento.ConsultarPorCodigoDoc(codigo_transaccion, consecutivo);                
+
                 var resultado = new
                 {
                     /**
@@ -1191,6 +1194,8 @@ namespace HGIWebApi.ApiControllers
                      */
                     // Sección Control
                     bloquea_fecha = (transaccion.IntBloqueoFecha == 1) ? true : false,
+                    controla_fecha = (transaccion.IntContFecha == 1) ? true : false,
+                    fecha_ultimo_documento = ultimoDocumento.DatFecha,
                     crea_encabezado_doc = transaccion.IntCreaEncabezadoDoc,
 
                     // Sección Opción de impresión
