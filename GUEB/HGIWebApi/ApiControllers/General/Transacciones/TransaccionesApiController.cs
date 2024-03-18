@@ -205,6 +205,8 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntEditableValor3,
                             transaccion.IntEditableValor4,
                             transaccion.IntManPresupuesto,
+                            transaccion.IntImpPlastico,
+
 
                             //CARTERA
                             transaccion.IntDefaultCartera,
@@ -893,6 +895,7 @@ namespace HGIWebApi.ApiControllers
                         transaccion.IntEditableValor3,
                         transaccion.IntEditableValor4,
                         transaccion.IntManPresupuesto,
+                        transaccion.IntImpPlastico,
 
                         //CARTERA
                         transaccion.IntDefaultCartera,
@@ -1291,6 +1294,7 @@ namespace HGIWebApi.ApiControllers
                     det_mostrar_sucursal = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntSucursalDet == 1) ? true : false,
                     det_mostrar_ccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntCCostoDet == 1) ? true : false,
                     det_mostrar_subccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntSubCCostoDet == 1) ? true : false,
+                    det_mostrar_impPlastico = (transaccion.IntImpPlastico == 1) ? true : false,
 
                     fecha_inicial_periodo = calendario.DatFechaInicial,
                     fecha_final_periodo = calendario.DatFechaFinal,
@@ -1557,6 +1561,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntEditableValor3,
                             transaccion.IntEditableValor4,
                             transaccion.IntManPresupuesto,
+                            transaccion.IntImpPlastico,
 
                             //CARTERA
                             transaccion.IntDefaultCartera,
@@ -1878,6 +1883,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntEditableValor3,
                             transaccion.IntEditableValor4,
                             transaccion.IntManPresupuesto,
+                            transaccion.IntImpPlastico,
 
                             //CARTERA
                             transaccion.IntDefaultCartera,
@@ -2194,6 +2200,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntEditableValor3,
                             transaccion.IntEditableValor4,
                             transaccion.IntManPresupuesto,
+                            transaccion.IntImpPlastico,
 
                             //CARTERA
                             transaccion.IntDefaultCartera,

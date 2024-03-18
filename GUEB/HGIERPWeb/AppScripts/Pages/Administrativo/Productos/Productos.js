@@ -46,6 +46,7 @@ var Datos_Producto_StrIdProducto,
     ver_control_lote,
     ver_control_talla,
     ver_control_color,
+    Datos_Producto_IntPeso
 
 	Proceso = "Nuevo";
 Datos_Producto_IntImpConsumo = 0;
@@ -422,7 +423,8 @@ app.controller('GestionProductosController', function GestionProductosController
                 $("#txtMaestroProductos_Moneda").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
                 $("#txtMaestroProductos_Proveedor").dxLookup({ tabIndex: -1 }).dxValidator({ validationRules: [] });
                 $("#txtMaestroProductos_Vigentes").dxCheckBox({ tabIndex: 23101161 });
-                $("#BtnGuardarProducto").dxButton({ tabIndex: 23101162 });
+                $("#txtMaestroProductos_ImpPlastico").dxCheckBox({ tabIndex: 23101162 });
+                $("#BtnGuardarProducto").dxButton({ tabIndex: 23101163 });
 
                 break;
             case 1://Happgi Plus
@@ -467,7 +469,8 @@ app.controller('GestionProductosController', function GestionProductosController
                     $("#txtMaestroProductos_Descuento1").dxNumberBox({ tabIndex: -1 }).dxValidator({ validationRules: [] });
                     $("#txtMaestroProductos_Kardex").dxCheckBox({ tabIndex: 23101178 });
                     $("#txtMaestroProductos_Vigente").dxCheckBox({ tabIndex: 23101179 });
-                    $("#BtnGuardarProducto").dxButton({ tabIndex: 23101180 });
+                    $("#txtMaestroProductos_ImpPlastico").dxCheckBox({ tabIndex: 23101180 });
+                    $("#BtnGuardarProducto").dxButton({ tabIndex: 23101181 });
                 }, 500);
                 break;
             case 3:
@@ -521,7 +524,8 @@ app.controller('GestionProductosController', function GestionProductosController
                 $("#txtMaestroProductos_Movil").dxCheckBox({ tabIndex: 23101188 });
                 $("#txtMaestroProductos_Vigente").dxCheckBox({ tabIndex: 23101189 });
                 $("#txtMaestroProductos_ManejaLote").dxCheckBox({ tabIndex: 23101190 });
-                $("#BtnGuardarProducto").dxButton({ tabIndex: 23101191 });
+                $("#txtMaestroProductos_ImpPlastico").dxCheckBox({ tabIndex: 23101191 });
+                $("#BtnGuardarProducto").dxButton({ tabIndex: 23101192 });
                 break;
         }
 
@@ -1445,6 +1449,12 @@ app.controller('GestionProductosController', function GestionProductosController
         //tabIndex: 23101188,
     });
 
+    $("#txtMaestroProductos_ImpPlastico").dxCheckBox({
+        value: false,
+        text: "Imp. Plástico",
+        //tabIndex: 23101188,
+    });
+
     //$("#txtMaestroProductos_Marcado").dxCheckBox({
     //	value: false,
     //	text: "Marcado",
@@ -1830,6 +1840,9 @@ app.controller('GestionProductosController', function GestionProductosController
         $("#txtMaestroProductos_EAN").dxTextBox({ value: data.Strauxiliar });
         $("#txtMaestroProductos_PrecioVenta").dxNumberBox({ value: data.IntPrecio1 });
         $("#txtMaestroProductos_ImpConsumo").dxNumberBox({ value: data.IntImpConsumo });
+        $("#txtMaestroProductos_ImpPlastico").dxCheckBox({ value: data.IntImpPlastico });
+        $("#txtProductos_IntPeso").dxNumberBox({ value: data.IntPeso })
+
         Set_AIU(String(data.IntAIU));
 
         Proceso = "Editar";
@@ -1988,6 +2001,7 @@ app.controller('GestionProductosController', function GestionProductosController
         Set_AIU("");
         $("#txtMaestroProductos_Descuento1").dxNumberBox({ value: "" }).dxValidator({ validationRules: [] });
         $("#txtMaestroProductos_Vigentes").dxCheckBox({ value: "" });
+        $("#txtMaestroProductos_ImpPlastico").dxCheckBox({ value: "" });
 
         //Si la Ediciòn es mayor a 1, entonces se toman en cuenta los siguientes campos
         if ($rootScope.Edicion >= 1) {
@@ -2146,6 +2160,8 @@ app.controller('GestionProductosController', function GestionProductosController
 			    StrPParametro5: data.StrPParametro5,
 			    StrPParametro6: data.StrPParametro6,
 			    StrConceptoPago: data.StrConceptoPago,
+			    IntImpPlastico: data.IntImpPlastico,
+                IntPeso: data.IntPeso,
 
 
 			};
@@ -2204,6 +2220,7 @@ app.controller('GestionProductosController', function GestionProductosController
             IntPorDesc8: $("#txtMaestroProductos_Descuento8").dxNumberBox("instance").option().value,
             IntKardex: ($("#txtMaestroProductos_Kardex").dxCheckBox("instance").option().value) ? 1 : 0,
             IntMovil: ($("#txtMaestroProductos_Movil").dxCheckBox("instance").option().value) ? 1 : 0,
+            IntImpPlastico: ($("#txtMaestroProductos_ImpPlastico").dxCheckBox("instance").option().value) ? 1 : 0,
             //IntMarcado: ($("#txtMaestroProductos_Marcado").dxCheckBox("instance").option().value) ? 1 : 0,
             //IntPuntos: ($("#txtMaestroProductos_AcumulaPuntos").dxCheckBox("instance").option().value) ? 1 : 0,
             //IntIca: ($("#txtMaestroProductos_ReteIca").dxCheckBox("instance").option().value) ? 1 : 0,
@@ -2222,6 +2239,7 @@ app.controller('GestionProductosController', function GestionProductosController
             StrPParametro6: Datos_Producto_StrPParametro6,
             StrProductoPpal: Datos_Producto_StrProductoPpal,
             StrConceptoPago: Datos_Producto_StrConceptoPago,
+            IntPeso: $("#txtProductos_IntPeso").dxNumberBox("instance").option().value
 
         });
 
@@ -2276,6 +2294,7 @@ app.controller('GestionProductosController', function GestionProductosController
                 IntPorDesc8: $("#txtMaestroProductos_Descuento8").dxNumberBox("instance").option().value,
                 IntKardex: ($("#txtMaestroProductos_Kardex").dxCheckBox("instance").option().value) ? 1 : 0,
                 IntMovil: ($("#txtMaestroProductos_Movil").dxCheckBox("instance").option().value) ? 1 : 0,
+                IntImpPlastico: ($("#txtMaestroProductos_ImpPlastico").dxCheckBox("instance").option().value) ? 1 : 0,
                 //IntMarcado: ($("#txtMaestroProductos_Marcado").dxCheckBox("instance").option().value) ? 1 : 0,
                 //IntPuntos: ($("#txtMaestroProductos_AcumulaPuntos").dxCheckBox("instance").option().value) ? 1 : 0,
                 //IntIca: ($("#txtMaestroProductos_ReteIca").dxCheckBox("instance").option().value) ? 1 : 0,
@@ -2810,6 +2829,19 @@ app.controller('GestionProductosController', function GestionProductosController
 
 
     /// PESTAÑA CONTROL ///
+
+    $("#txtProductos_IntPeso").dxNumberBox({
+        value: 0,
+        min:0,
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "text-align:right;",
+        },
+    });
+
     //Cargar Grid gridLotes
     function ConsultarLotes(idProducto, ver_control_lote, ver_control_talla, ver_control_color) {
 

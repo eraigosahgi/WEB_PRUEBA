@@ -2397,6 +2397,9 @@ namespace HGICtrlAdministrativo.Productos
                 objeto_retorno.IntImpConsumo = objeto.IntImpConsumo;
 				objeto_retorno.IntImpuesto1 = objeto.IntImpuesto1;
 				objeto_retorno.IntImpuesto2 = objeto.IntImpuesto2;
+                objeto_retorno.IntImpPlastico = objeto.IntImpPlastico;
+                objeto_retorno.IntPeso = objeto.IntPeso;
+
 
                 objeto_retorno = this.Edit(objeto_retorno);
 

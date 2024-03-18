@@ -1,4 +1,4 @@
-﻿    
+﻿
 <div class="demo-container" ng-app="app" ng-controller="GestionProductosController" id="GestionProductosController">
 
     <form id="frmProducto">
@@ -24,7 +24,7 @@
 
                     <ul class="nav nav-tabs ">
                         <li class="nav-item"><a id="Tab_Maestro_Productos_General_link" href="!#Tab_Maestro_Productos_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
-                        <li class="nav-item" ng-show="Edicion>1"><a id="Tab_Maestro_Productos_Presentacion_link" href="!#Tab_Maestro_Productos_Presentacion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-images3 mr-2"></i> Presentación</a></li>
+                        <li class="nav-item"><a id="Tab_Maestro_Productos_Presentacion_link" href="!#Tab_Maestro_Productos_Presentacion" class="nav-link border-right-0" data-toggle="tab"><i class="icon-images3 mr-2"></i> Presentación</a></li>
                         <li class="nav-item" ng-show="Edicion>1"><a id="Tab_Maestro_Productos_Control_link" href="!#Tab_Maestro_Productos_Control" class="nav-link border-right-0" data-toggle="tab"><i class="icon-diff mr-2"></i> Control</a></li>
                         <li class="nav-item" ng-show="Edicion>1"><a id="Tab_Maestro_Productos_Parametros_link" href="!#Tab_Maestro_Productos_Parametros" class="nav-link border-right-0" data-toggle="tab"><i class="icon-equalizer mr-2"></i> Parámetros</a></li>
                         <li class="nav-item" ng-show="Edicion>=1"><a id="Tab_Maestro_Productos_Movimientos_link" href="!#Tab_Maestro_Productos_Movimientos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-list3 mr-2"></i> Movimientos</a></li>
@@ -347,6 +347,10 @@
                                                 <div id="txtMaestroProductos_ManejaLote"></div>
                                             </div>
 
+                                            <div class="dx-field">
+                                                <div id="txtMaestroProductos_ImpPlastico"></div>
+                                            </div>
+
                                         </div>
                                         <!--<div class="col-md-6" style="margin-left:20px;">
                                             <div class="dx-field">
@@ -372,9 +376,21 @@
                         </div>
                         <!--/General-->
                         <!--Presentación-->
-                        <div ng-show="Edicion>1" class="tab-pane p-0" id="Tab_Maestro_Productos_Presentacion">
+                        <div class="tab-pane p-0" id="Tab_Maestro_Productos_Presentacion">
                             <div class="demo-container">
-                                <div class="card-body" style="margin-top:-20px;">
+                                <div class="row">
+                                    <div class="col-6 col-md-4 col-lg-3">
+                                        <div class='dx-field'>
+                                            <div class='dx-field-label'>Peso</div>
+                                            <div class='dx-field-value'>
+                                                <div id='txtProductos_IntPeso'></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br ng-show="Edicion>1" />
+                                <hr ng-show="Edicion>1" />
+                                <div class="card-body" ng-show="Edicion>1" style="margin-top:-20px;">
                                     <div id="gridProductosPresentacion"></div>
                                 </div>
                             </div>

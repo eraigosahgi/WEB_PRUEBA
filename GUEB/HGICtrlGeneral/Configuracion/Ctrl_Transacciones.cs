@@ -504,6 +504,7 @@ namespace HGICtrlGeneral.Configuracion
 				objeto_retorno.IntIvaIncluido = objeto.IntIvaIncluido;
 				objeto_retorno.IntManImpuesto1 = objeto.IntManImpuesto1;
                 objeto_retorno.IntManImpuesto2 = objeto.IntManImpuesto2;
+                objeto_retorno.IntImpPlastico = objeto.IntImpPlastico;
 
                 objeto_retorno.IntIva = objeto.IntIva;
 				objeto_retorno.IntFactura = objeto.IntFactura;
@@ -857,10 +858,11 @@ namespace HGICtrlGeneral.Configuracion
 				objeto.IntEditableValor3 = 0;
 				objeto.IntEditableValor4 = 0;
 				objeto.IntManPresupuesto = 0;
+                //objeto.IntImpPlastico = 0;
 
-				//Cartera
-				//objeto.IntDefaultCartera = 1;
-				objeto.IntDescuentoFinProd = 0;
+                //Cartera
+                //objeto.IntDefaultCartera = 1;
+                objeto.IntDescuentoFinProd = 0;
 				objeto.IntTipoReciboPago = "0";
 
 

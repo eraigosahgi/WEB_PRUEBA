@@ -856,6 +856,7 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
             $("#txtDocumento").val(data.IntDocumento);
             txt_hgi_Documento = data.IntDocumento;
             txt_hgi_Documento_idSeguridad = data.IdSeguridad;
+            console.log("Pasa 0")
             ConsultarDetalleProductos(data);
         });
 
@@ -2105,6 +2106,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     //Consultar Detalle de productos
     //ConsultarDetalleProductos("");
     function ConsultarDetalleProductos(data) {
+
+        console.log(data)
         if (data == undefined || data == "") {
             // Agregar fila vacía al grid
             documento_productos = detalle_en_blanco.detalles;
@@ -3159,6 +3162,23 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			        }
 			    },
 
+                //Vr Imp. Plastico
+			    {
+			        caption: "Imp. Plástico",
+			        dataField: "IntValorImpPlastico",
+			        width: "10%",
+			        allowFiltering: false,
+			        allowSorting: false,
+			        disabled: !data.habilitar_documento,
+			        visible: configuracion_transaccion_documento.det_mostrar_impPlastico,
+			        cssClass: "centrarTextoVerticalmente",
+			        cellTemplate: function (container, options) {
+                        console.log(options.data)
+			            var titulo = "title = '" + FormatoHgi.monto(options.data.IntValorImpPlastico) + "'";
+			            $('<span type="number" ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty" id="txtDocumento_Detalle_VrImpPlastico_' + consecutivoProducto + '">' + FormatoHgi.monto(options.data.IntValorImpPlastico, ptro_gen_valor_decimales_d) + '</span>').appendTo(container);
+			        },
+			    },
+
 			    //Botón Guardar
 			    {
 			        width: "7%",
@@ -3433,6 +3453,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 "StrSucursal": detalle.StrSucursal,
                 "StrCCosto": detalle.StrCCosto,
                 "StrSubCCosto": detalle.StrSubCCosto,
+                "IntValorImpPlastico": detalle.IntValorImpPlastico,
+
             }
 
             angular.element('#DocumentosGestionController').scope().GuardarDetalleDocumentoCtrl(detalle);
@@ -3465,6 +3487,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     "StrSucursal": detalle.StrSucursal,
                     "StrCCosto": detalle.StrCCosto,
                     "StrSubCCosto": detalle.StrSubCCosto,
+                    "IntValorImpPlastico": detalle.IntValorImpPlastico,
                 }
                 angular.element('#DocumentosGestionController').scope().GuardarDetalleDocumentoCtrl(detalle, options.row.rowIndex + 1);
             }
@@ -3480,6 +3503,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 key: IdSeguridad
             }]);
             try {
+                console.log("Pasa elim")
                 ConsultarDetalleProductos(data);
             } catch (e) { }
 
@@ -4098,6 +4122,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             $("#txtDocumento").val(data.IntDocumento);
             txt_hgi_Documento = data.IntDocumento;
             txt_hgi_Documento_idSeguridad = data.IdSeguridad;
+            console.log("Pasa 01")
             ConsultarDetalleProductos(data);
         });
 
@@ -4149,6 +4174,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
             $("#txtDocumento").val(data.IntDocumento);
             try {
+                console.log("Pasa 1")
                 ConsultarDetalleProductos(data);
             } catch (e) { }
 
@@ -5558,6 +5584,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         mostrar_documento_fecha4(false);
 
         //Detalle documento
+        console.log("Pasa 2")
         ConsultarDetalleProductos("");
 
         //**********************Totales
@@ -5761,6 +5788,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $("#txtDocumento_Observaciones").dxTextArea({
                     value: data.StrObservaciones,
                 });
+
+                console.log("Pasa 3")
                 ConsultarDetalleProductos(data);
                 LlenarEncabezado_Documento(data);
                 ValidaTopeUVT(data.IntSubtotal);
@@ -5776,6 +5805,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     DevExpress.ui.notify("Documento actualizado con exito", 'success', 3000);
                     $("#txtDocumento").val(data.IntDocumento);
                     txt_hgi_Documento_idSeguridad = data.IdSeguridad;
+                    console.log("Pasa 4")
                     ConsultarDetalleProductos(data);
                     LlenarEncabezado_Documento(data);
                     ValidaTopeUVT(data.IntSubtotal);
@@ -5789,6 +5819,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
     //Guardar Detalle del documento
     $scope.GuardarDetalleDocumentoCtrl = function (detalle, index) {
+        console.log(detalle)
         //Validar Maximos y Minimos
         if (detalle.IntCantidad < configuracion_transaccion_documento.det_cantidad_minima) {
             DevExpress.ui.notify("La cantidad minima es de " + configuracion_transaccion_documento.det_cantidad_minima, 'error', 3000);
@@ -5819,7 +5850,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 guardando_detalle_en_proceso = true;
             }
             SrvDocumentos.GuardarDetalle(detalle).then(function (data) {
+                console.log(data)
                 consecutivoProducto = 0;
+                console.log("Pasa 4")
                 ConsultarDetalleProductos(data);
                 //665347
                 //LlenarEncabezado_Documento(data);
@@ -5911,6 +5944,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 $("#txtDocumento_Detalle_VrIva_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntValorIva, ptro_gen_valor_decimales));
                 $("#txtDocumento_Detalle_VrImpuesto_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntVrImpuesto1, ptro_gen_valor_decimales));
                 $("#txtDocumento_Detalle_VrImpuesto2_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntVrImpuesto2, ptro_gen_valor_decimales));
+                $("#txtDocumento_Detalle_VrImpPlastico_" + index).text(FormatoHgi.monto(documento_detalle_pendiente[i].IntValorImpPlastico, ptro_gen_valor_decimales));
+
 
                 Detalle_Documento_actualizado(index);
                 break;
@@ -7024,7 +7059,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     $("#tabs_documento_Anexos").css("display", "none");
 
                     // Limpiar dataGrid anexos
-                    ConsultarAnexos(codigo_transaccion, datos.ultimo_consecutivo);	// Por optimización, cambiar por la función de refresh()
+                    //ConsultarAnexos(codigo_transaccion, datos.ultimo_consecutivo);	// Por optimización, cambiar por la función de refresh()
 
                     $("#tabs_documento_General").addClass("active");
                     $("#tabs_documento_content_General").addClass("active");
@@ -7047,6 +7082,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     ConfiguraDocumentoTransaccion(datos);
 
                     consecutivoProducto = 0;
+                    console.log("Pasa 6")
                     ConsultarDetalleProductos("");
 
                     ////Edición del formulario desde la lista de documentos
@@ -7703,6 +7739,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
                         $("#txtDocumento").val(documento.IntDocumento);
                         try {
+                            console.log("Pasa 7")
                             ConsultarDetalleProductos(documento);
                         } catch (e) { }
                         try {
@@ -7763,6 +7800,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     ConfiguraDocumentoTransaccion(datos);
 
                     consecutivoProducto = 0;
+                    console.log("Pasa 7")
                     ConsultarDetalleProductos("");
 
                     resolve(documento);
@@ -9114,6 +9152,7 @@ function CrearNuevoDetalle(data) {
             d.StrSucursal = "0";
             d.StrCCosto = "0";
             d.StrSubCCosto = "0";
+            d.IntValorImpPlastico = 0;
             Documentos = d;
             AlmacenDocumentos.push([{ type: "insert", data: Documentos }]);
         });

@@ -655,6 +655,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 					det.IntValorDescuento,
 					det.IntVrImpuesto1,
 					det.IntVrImpuesto2,
+                    det.IntValorImpPlastico,
                     det.IntValorCosto,
 					det.IntVlrBaseImpto,
 					det.IdSeguridad,

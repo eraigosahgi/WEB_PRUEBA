@@ -662,6 +662,17 @@ namespace HGICtrlAdministrativo.Movimientos
                     }
                     #endregion
 
+                    #region Calcula Impuesto plastico
+                    if (transaccion.IntImpPlastico == 1)
+                    {
+                        Ctrl_ParametrosAnyo _ctrparamanyos = new Ctrl_ParametrosAnyo(autenticacion);
+                        TblAnos parametros_anyo = _ctrparamanyos.Consultar(autenticacion.App_Parametros.UsuarioAnyo);
+                        decimal factor = 0.00005m;
+                        objeto.IntValorImpPlastico = objeto.IntCantidad * producto.IntPeso * factor * parametros_anyo.IntUvt;
+                        objeto.IntValorImpPlastico = decimal.Round((objeto.IntValorImpPlastico), decimales_detalle, MidpointRounding.AwayFromZero);
+                    }
+                    #endregion
+
                     objeto.IntVlrBaseImpto = decimal.Round((objeto.IntValorTotal - objeto.IntValorDescuento), decimales_detalle, MidpointRounding.AwayFromZero);
 
                     if (objeto.IntGratis == true)
