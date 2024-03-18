@@ -5923,6 +5923,37 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
         let ocultar_tab_ubicacion = true;
 
+        /*
+         * Pestaña GENERAL
+         */
+        // Sección Control
+        // Si bloquea fecha, solo permitirá hacer documentos con la fecha actual
+        if (datos.bloquea_fecha) {
+            datos.fecha_inicial_periodo = txt_hgi_Documento_fecha;
+            datos.fecha_final_periodo = txt_hgi_Documento_fecha;
+        }
+
+        // Si controla fecha, solo permitirá hacer documentos con una fecha superior a la fecha del último documento
+        if (datos.controla_fecha) {
+            datos.fecha_inicial_periodo = datos.fecha_ultimo_documento;
+        }
+
+        // Si ambas opciones (Control fecha y Bloqueo Fecha) están activas, solo dejará generar documentos con la fecha actual
+        if (datos.bloquea_fecha && datos.controla_fecha) {
+            datos.fecha_inicial_periodo = txt_hgi_Documento_fecha;
+            datos.fecha_final_periodo = txt_hgi_Documento_fecha;
+        }
+
+        // Fecha documento
+        $("#txtDocumento_Fecha").dxDateBox({
+            // Si ninguna de las dos opciones (Control fecha y Bloqueo Fecha) están activas, permitirá generar documentos en el periodo actual
+            min: datos.fecha_inicial_periodo,
+            max: datos.fecha_final_periodo,
+        }).dxValidator({
+            validationGroup: ValidarGestionDocumento,
+        });
+
+
         $("#lbldocumento_existencia").text("");
         if (datos.existencia) {
             $("#lbldocumento_existencia").attr('style', 'display:block');
@@ -5989,13 +6020,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         }
         //mostrar_documento_cartera(!datos.encabezado_captura_cartera);
         $("#txtDocumento_Cartera").dxCheckBox({ disabled: !datos.encabezado_captura_cartera });
-
-        $("#txtDocumento_Fecha").dxDateBox({
-            min: datos.fecha_inicial_periodo,
-            max: datos.fecha_final_periodo,
-        }).dxValidator({
-            validationGroup: ValidarGestionDocumento,
-        });
 
         mostrar_documento_fecha(!datos.fecha_doc);
 
