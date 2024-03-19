@@ -508,7 +508,7 @@ namespace HGICtrlGeneral
                 objeto.StrCargoCartera = "0";
                 objeto.StrDetCarteraCtaDeterioro = "0";
                 objeto.StrDetCarteraCtaGasto = "0";
-                objeto.StrIvaGeneral = "0";
+                //objeto.StrIvaGeneral = "0";
                 objeto.StrPBalanzaComPesa = "";
                 objeto.StrPBalanzaComLector = "";
                 objeto.StrNombreActParametro1 = "";
@@ -570,6 +570,7 @@ namespace HGICtrlGeneral
                 objeto_retorno.StrFormatoIValor = objeto.StrFormatoIValor;
                 objeto_retorno.StrFormatoICantidad = objeto.StrFormatoICantidad;
                 objeto_retorno.StrFormatoIPrecio = objeto.StrFormatoIPrecio;
+
 
                 if (autenticacion.App_Edicion_Codigo > 1)
                 {
@@ -681,6 +682,7 @@ namespace HGICtrlGeneral
                     objeto_retorno.StrInvDesTalla = objeto.StrInvDesTalla;
                     objeto_retorno.StrInvDesColor = objeto.StrInvDesColor;
                     objeto_retorno.IntDescLista = objeto.IntDescLista;
+                    objeto_retorno.StrIvaGeneral = objeto.StrIvaGeneral;
 
                     //Campos pestaña Contable
                     objeto_retorno.IntInterfazLinea = objeto.IntInterfazLinea;
@@ -766,6 +768,8 @@ namespace HGICtrlGeneral
                         objeto_retorno.IntDecimalesPrecio = objeto.IntDecimalesPrecio;
                         objeto_retorno.IntDecimalesCan = objeto.IntDecimalesCan;
                         objeto_retorno.IntDecimalesPorcentaje = objeto.IntDecimalesPorcentaje;
+                        //Campos pestada Admin/Documentos
+                        objeto_retorno.StrIvaGeneral = objeto.StrIvaGeneral;
 
                         ////Campos pestaña Defecto
                         objeto_retorno.TblTiposDef = objeto.TblTiposDef;

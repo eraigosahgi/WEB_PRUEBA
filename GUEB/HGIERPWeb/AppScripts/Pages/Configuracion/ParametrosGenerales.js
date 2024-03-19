@@ -154,7 +154,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_StrNombreLote,
         Datos_StrInvDesTalla,
         Datos_StrInvDesColor,
-        Datos_IntDescLista
+        Datos_IntDescLista,
+        Datos_StrIvaGeneral
+
 
 
     //Campos Pestaña Contable
@@ -3077,11 +3079,30 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             });
 
             //-- Subtab Documentos del tab Administrativo
+
+            Datos_StrIvaGeneral = datos.StrIvaGeneral;
+            CargarListaLookup("/api/TarifasIva/ObtenerLista?true&valida_permiso=false", "TxtParametrosGenerales_StrIvaGeneral", "", "IntIdIva", "StrDescripcion", 10532229);
+            $("#TxtParametrosGenerales_StrIvaGeneral").dxLookup({
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                disabled: true,
+                value: datos.StrIvaGeneral,
+                onContentReady: function (data) {
+                    Datos_StrIvaGeneral = datos.StrIvaGeneral;
+                },
+                onValueChanged: function (e) {
+                    Datos_StrIvaGeneral = e.value;
+                    TeclaEnterParametrosGenerales("TxtParametrosGenerales_StrIvaGeneral");
+                },
+            });
+
             $("#TxtParametrosGenerales_IntDescLista").dxCheckBox({
                 //tabIndex: opcion_permiso + 1007,
                 text: 'Descuento Lista',
                 disabled: true,
-                tabIndex: 10532229,
+                tabIndex: 10532230,
                 value: datos.IntDescLista,
                 onValueChanged: function (data) {
                     if (data.value == true)
@@ -4345,7 +4366,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_StrNombreLote").dxTextBox({ disabled: false });
             $("#TxtParametrosGenerales_StrInvDesTalla").dxTextBox({ disabled: false });
             $("#TxtParametrosGenerales_StrInvDesColor").dxTextBox({ disabled: false });
+
+            // Campos pestaña Administrativo/Documentos
             $("#TxtParametrosGenerales_IntDescLista").dxCheckBox({ disabled: false });
+            $("#TxtParametrosGenerales_StrIvaGeneral").dxLookup({ disabled: false });
+            
 
             // Campos pestaña Administrativo/POS
             $("#TxtPrm_AdminPos_Banco").dxCheckBox({ disabled: false });
@@ -4906,6 +4931,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_StrInvDesTalla").dxTextBox({ disabled: true });
             $("#TxtParametrosGenerales_StrInvDesColor").dxTextBox({ disabled: true });
             $("#TxtParametrosGenerales_IntDescLista").dxCheckBox({ disabled: true });
+            $("#TxtParametrosGenerales_StrIvaGeneral").dxLookup({ disabled: true });
 
             // Campos pestaña Administrativo - POS
 
@@ -5204,6 +5230,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 IntInvColor: Datos_IntInvColor,
                 StrInvDesColor: Datos_StrInvDesColor,
                 IntDescLista: Datos_IntDescLista,
+                StrIvaGeneral: Datos_StrIvaGeneral,
 
                 //Campos Defecto
                 TblTiposDef: txt_hgi_PG_TipoTercero,
@@ -5458,6 +5485,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 $("#tabs_parametrosAdmin_Inventarios").removeClass("active");
                 $("#tabs_parametrosAdmin_content_Inventarios").removeClass("active");
 
+                $("#tabs_parametrosAdmin_Documentos").removeClass("active");
+                $("#tabs_parametrosAdmin_content_Documentos").removeClass("active");
+
                 $("#tabs_parametrosAdmin_Formato").removeClass("active");
                 $("#tabs_parametrosAdmin_content_Formato").removeClass("active");
 
@@ -5473,6 +5503,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
                 $("#tabs_parametrosAdmin_General").removeClass("active");
                 $("#tabs_parametrosAdmin_content_General").removeClass("active");
+
+                $("#tabs_parametrosAdmin_Documentos").removeClass("active");
+                $("#tabs_parametrosAdmin_content_Documentos").removeClass("active");
 
                 $("#tabs_parametrosAdmin_Formato").removeClass("active");
                 $("#tabs_parametrosAdmin_content_Formato").removeClass("active");
@@ -5898,10 +5931,17 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_KardexPorDefecto"]').focus(); }, intervalo_cambio);
                         break;
                     } else if ($rootScope.Edicion == -1) {
-                        CambiarTabAdmin("Formato", $rootScope.Edicion);
-                        setTimeout(function () { $('input[accesskey="TxtPrm_AdminFormato_StrCampo1"]').focus(); }, intervalo_cambio);
+                        //$("#TxtParametrosGenerales_StrIvaGeneral").dxLookup({ tabIndex: 10532211 });
+                        $("#TxtPrm_AdminGeneral_IntDecimalesPorcentaje").dxNumberBox({ tabIndex: 10532228 });
+                        CambiarTabAdmin("Documentos", $rootScope.Edicion);
+                        setTimeout(function () { $('#TxtParametrosGenerales_StrIvaGeneral').focus(); }, intervalo_cambio);
                         break;
                     }
+
+                case "TxtParametrosGenerales_StrIvaGeneral":
+                    CambiarTabAdmin("Formato", $rootScope.Edicion);
+                    setTimeout(function () { $('input[accesskey="TxtPrm_AdminFormato_StrCampo1"]').focus(); }, intervalo_cambio);
+                    break;
 
                     //Campos del tab Administrativo para Happgi plus edición 1
                 case "TxtParametrosGenerales_KardexPorDefecto":
@@ -5985,8 +6025,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         break;
                     }
                     else if ($rootScope.Edicion == 1) {
-                        CambiarTabAdmin("Formato", $rootScope.Edicion);
-                        setTimeout(function () { $('input[accesskey="TxtPrm_AdminFormato_StrCampo1"]').focus(); }, intervalo_cambio);
+                        $("#TxtParametrosGenerales_Redondear").dxSelectBox({ tabIndex: 10532228 });
+                        CambiarTabAdmin("Documentos", $rootScope.Edicion);
+                        setTimeout(function () { $('#TxtParametrosGenerales_StrIvaGeneral').focus(); }, intervalo_cambio);
                         break;
                     }
 

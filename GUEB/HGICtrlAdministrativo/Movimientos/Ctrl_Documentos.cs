@@ -14,6 +14,7 @@ using HGICtrlContable.Movimientos;
 using HGICtrlGeneral.Usuarios;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlAdministrativo.Productos;
+using HGICtrlGeneral.ImpuestosUnidades;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -765,6 +766,9 @@ namespace HGICtrlAdministrativo.Movimientos
                 Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
                 TblTransacciones transaccion = _transaccion.Consultar(objeto.IntTransaccion);
 
+                Ctrl_Empresas _ctrl_empresa = new Ctrl_Empresas(autenticacion);
+                TblEmpresas empresa = _ctrl_empresa.Consultar(autenticacion.App_Parametros.UsuarioCodigoEmpresa);
+
                 int decimales_totales = transaccion.IntDecimalesTotales;
                 int decimales_cartera = transaccion.IntDecimalesCartera;
 
@@ -794,7 +798,18 @@ namespace HGICtrlAdministrativo.Movimientos
                     if ((documento.IntValor - documento.IntDDescuento) != documento.IntSubtotal)
                         documento.IntSubtotal = documento.IntValor - documento.IntDDescuento;
 
-                    documento.IntIva = decimal.Round(detalles.Sum(v => v.IntValorIva), decimales_totales, MidpointRounding.AwayFromZero);
+                    if (transaccion.IntIva == 2)
+                    {
+                        Ctrl_TarifasIva _tarifasiva = new Ctrl_TarifasIva(autenticacion);
+                        TblIvas iva = _tarifasiva.Consultar(empresa.StrIvaGeneral);
+                        decimal valor_iva = Convert.ToDecimal(iva.intValor);
+
+                        documento.IntIva = decimal.Round((documento.IntSubtotal * valor_iva), decimales_totales, MidpointRounding.AwayFromZero);
+                    }
+                    else
+                    {
+                        documento.IntIva = decimal.Round(detalles.Sum(v => v.IntValorIva), decimales_totales, MidpointRounding.AwayFromZero);
+                    }
                     documento.IntVrImpuesto1 = decimal.Round(detalles.Sum(v => v.IntVrImpuesto1), decimales_totales, MidpointRounding.AwayFromZero) + decimal.Round(detalles.Sum(v => v.IntVrImpuesto2), decimales_totales, MidpointRounding.AwayFromZero);
                     documento.IntTotal = documento.IntSubtotal + documento.IntIva + documento.IntVrImpuesto1;
                     documento.IntTotal = decimal.Round(documento.IntTotal, decimales_cartera, MidpointRounding.AwayFromZero);
