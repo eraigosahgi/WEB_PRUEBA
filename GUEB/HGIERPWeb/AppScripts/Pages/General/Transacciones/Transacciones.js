@@ -5299,7 +5299,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         $("#TxtTransaccion_Doc_Decimales_Detalle").dxNumberBox({ value: data.IntDecimalesDet });
         $("#TxtTransaccion_Doc_Decimales_Cartera").dxNumberBox({ value: data.IntDecimalesCartera });
         $("#TxtTransaccion_Doc_Decimales_Totales").dxNumberBox({ value: data.IntDecimalesTotales });
-        $("#TxtTransaccion_Doc_Plazo").dxRadioGroup({ value: $rootScope.Edicion > 1 ? datos_plazo2[SeleccionarItem(datos_plazo2, data.IntPlazoDoc)].Codigo : datos_plazo[SeleccionarItem(datos_plazo, data.IntPlazoDoc)].Codigo });
+        $("#TxtTransaccion_Doc_Plazo").dxRadioGroup({ items: $rootScope.Edicion > 1 ? datos_plazo2 : datos_plazo, value: data.IntPlazoDoc });
         $("#TxtTransaccion_Doc_Margen").dxRadioGroup({ value: datos_operaciones[SeleccionarItem(datos_operaciones, data.IntUtilidad)].Codigo });
         //$("#TxtTransaccion_Doc_Consecutivo").dxRadioGroup({ value: datos_consecutivo[SeleccionarItem(datos_consecutivo, data.IntActualizaConsecutivo)].Codigo });
         $("#TxtTransaccion_Doc_Observaciones").dxTextArea({ value: data.StrObservaciones });
