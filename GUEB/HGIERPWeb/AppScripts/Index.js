@@ -409,7 +409,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/ProductosConsulta.html", tituloPagina: "Maestro de Productos", rutaPagina: "", rutaPagina: "Productos" };
 				break;
 			case "Tipos":
-				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/TiposConsulta.html", tituloPagina: "Maestro de Tipos", rutaPagina: "Tipos" };
+				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/Generales/TiposConsulta.html", tituloPagina: "Maestro de Tipos", rutaPagina: "Tipos" };
 				break;
 			case "Lineas":
 				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/LineasConsulta.html", tituloPagina: "Maestro de Líneas", rutaPagina: "Líneas" };
@@ -459,6 +459,12 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			case "CambioPeriodo":
 				PageInfo = { templateUrl: "../Pages/Administracion/CambioPeriodo.html", tituloPagina: "Cambio Periodo", rutaPagina: "Cambio Periodo" };
 				break;
+		    case "Categorias":
+		        PageInfo = { templateUrl: "../Pages/Administrativo/Productos/Generales/CategoriasProdConsulta.html", tituloPagina: "Categorias", rutaPagina: "Categorias" };
+		        break;
+		    case "Caracteristicas":
+		        PageInfo = { templateUrl: "../Pages/Administrativo/Productos/Generales/CaracteristicasConsulta.html", tituloPagina: "Caracteristicas", rutaPagina: "Caracteristicas" };
+		        break;
 
 				/*IMPUESTOS Y UNIDADES*/
 			case "Monedas":

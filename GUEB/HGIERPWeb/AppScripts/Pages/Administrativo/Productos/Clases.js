@@ -577,7 +577,7 @@ app.controller('GestionClasesController', function GestionClasesController($scop
 	}
 
 	//Limpia la pantalla para crear nuevo registro
-	limpiarClase = function () {
+	limpiarClase = function (data) {
 		$("#txtStrIdClase").dxTextBox({ value: "", disabled: false });
 		$("#txtClase_Descripcion").dxTextBox({ value: "" });
 		Set_txtMaestroClases_Concepto("");

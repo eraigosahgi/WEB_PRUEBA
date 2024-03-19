@@ -8,7 +8,7 @@ app.service('SrvCategoriasProd', function ($http, $location, $q) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/CategoriasProd/Consultar').then(function (response) {
 			return response.data;
 		}, function (response) {
-			rrorGeneral(response.data);
+			ErrorGeneral(response.data);
 			return $q.reject(response.data);
 		});
 	}
@@ -41,5 +41,33 @@ app.service('SrvCategoriasProd', function ($http, $location, $q) {
 		});
 	}
 
+    //Guardar Categoria
+	this.Guardar = function (datos) {
+	    return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CategoriasProd/Insertar', data: datos, method: 'Post' }).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
 
+    //Editar Categorias
+	this.Editar = function (datos) {
+	    return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CategoriasProd/Actualizar', data: datos, method: 'Put' }).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
+    //Eliminar Tipos
+	this.Eliminar = function (datos) {
+	    return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/CategoriasProd/Eliminar?StrIdCategoria=' + datos, method: 'DELETE' }).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
 });

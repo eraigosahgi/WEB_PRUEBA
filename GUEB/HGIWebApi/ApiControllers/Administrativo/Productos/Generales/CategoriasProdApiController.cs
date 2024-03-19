@@ -1,4 +1,5 @@
-﻿using HGICtrlAdministrativo.Productos;
+﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlAdministrativo.Productos;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -15,7 +16,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 {
 	public class CategoriasProdApiController : ApiController
 	{
-		private string CodigoOpcion = CodigosPermisos.Productos;
+		private string CodigoOpcion = CodigosPermisos.Categorias;
 
 		#region Consultar
 
@@ -27,7 +28,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, valida_permiso, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Categorias ctr_categorias = new Ctrl_Categorias(auth);
 				List<TblCategoriasProd> categorias = ctr_categorias.Consultar();
@@ -81,14 +82,50 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 			}
 		}
 
-		[JwtAuthentication]
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/CategoriasProd/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Categorias ctr_categorias = new Ctrl_Categorias(auth);
+                var resultado = ctr_categorias.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/CategoriasProd/ConsultarNew")]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Categorias ctr_categorias = new Ctrl_Categorias(auth);
+                var resultado = ctr_categorias.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/CategoriasProd/ConsultarEstado")]
 		public HttpResponseMessage ConsultarEstado(bool estado, bool menu, bool valida_permiso = true)
 		{
 			try
 			{
-				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(string.Empty, valida_permiso, Crud.Consultar, User);
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
 				Ctrl_Categorias ctr_categorias = new Ctrl_Categorias(auth);
 				List<TblCategoriasProd> categorias = ctr_categorias.Consultar(estado, menu);
@@ -325,7 +362,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos.Generales
 				}
 				else
 				{
-
 					//Resultado de validación sin permisos
 					resultado = new
 					{

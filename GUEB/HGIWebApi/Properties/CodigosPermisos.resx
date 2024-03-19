@@ -813,4 +813,10 @@
   <data name="NomDispersionFondos" xml:space="preserve">
     <value>2530612</value>
   </data>
+  <data name="Caracteristicas" xml:space="preserve">
+    <value>23101111</value>
+  </data>
+  <data name="Categorias" xml:space="preserve">
+    <value>2310118</value>
+  </data>
 </root>

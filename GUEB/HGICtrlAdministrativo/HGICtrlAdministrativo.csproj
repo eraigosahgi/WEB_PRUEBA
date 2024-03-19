@@ -155,6 +155,7 @@
     <Compile Include="Productos\Ctrl_ProductosPresentacion.cs" />
     <Compile Include="Productos\Ctrl_ProductosTercero.cs" />
     <Compile Include="Productos\Ctrl_ProductosTipos.cs" />
+    <Compile Include="Productos\Generales\Ctrl_Caracteristicas.cs" />
     <Compile Include="Productos\Generales\Ctrl_Categorias.cs" />
     <Compile Include="Productos\Generales\Ctrl_Colores.cs" />
     <Compile Include="Productos\Generales\Ctrl_Tallas.cs" />

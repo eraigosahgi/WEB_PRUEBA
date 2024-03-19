@@ -380,6 +380,7 @@
     <Compile Include="ApiControllers\Administrativo\Productos\EnsambleApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\EstablecimientosApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\EstacionesPosApiController.cs" />
+    <Compile Include="ApiControllers\Administrativo\Productos\Generales\CaracteristicasApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\PresentacionApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ProdParametro3ApiController.cs" />
     <Compile Include="ApiControllers\Administrativo\Productos\ColoresApiController.cs" />
