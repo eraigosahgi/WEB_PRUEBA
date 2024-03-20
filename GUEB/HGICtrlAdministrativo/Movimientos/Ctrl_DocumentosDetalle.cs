@@ -663,7 +663,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     #endregion
 
                     #region Calcula Impuesto plastico
-                    if (transaccion.IntImpPlastico == 1)
+                    if (transaccion.IntImpPlastico == 1 && producto.IntImpPlastico == 1)
                     {
                         Ctrl_ParametrosAnyo _ctrparamanyos = new Ctrl_ParametrosAnyo(autenticacion);
                         TblAnos parametros_anyo = _ctrparamanyos.Consultar(autenticacion.App_Parametros.UsuarioAnyo);
