@@ -907,7 +907,15 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				PageInfo = { templateUrl: "../Pages/Pos/Archivos/Productos/POSParametro2Consulta.html", tituloPagina: "Maestro de Producto Parametro2", rutaPagina: "POS Parametro2" };
 				break;
 
-				// CRM
+			    /**
+                * CRM
+                */
+			    // Maestros CRM
+			    // Servicio
+		    case "Casos":
+		        PageInfo = { templateUrl: "../Pages/Crm/Servicio/CasosConsulta.html", tituloPagina: "Casos", rutaPagina: "Casos" };
+		        break;
+			    // Visor Gerencial
 			case "VisorGerencial":
 				PageInfo = { templateUrl: "../Pages/Crm/VisorGerencial/VisorGerencial.html", tituloPagina: "Visor Gerencial", rutaPagina: "VisorGerencial" };
 				break;

@@ -231,6 +231,7 @@
     <Content Include="AppScripts\Pages\Contable\Movimientos\ConDocumentos.js" />
     <Content Include="AppScripts\Pages\Contable\Procesos\CierreAnual.js" />
     <Content Include="AppScripts\Pages\Contable\Procesos\GruposContables.js" />
+    <Content Include="AppScripts\Pages\Crm\Servicio\Casos.js" />
     <Content Include="AppScripts\Pages\Crm\VisorGerencial\VisorGerencial.js" />
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
     <Content Include="AppScripts\Pages\Documentacion\DocAyuda.js" />
@@ -3462,6 +3463,9 @@
     <Content Include="Views\Pages\Contable\Procesos\CierreAnualGestion.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesConsulta.html" />
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesGestion.html" />
+    <Content Include="Views\Pages\Crm\Servicio\CasosConsulta.html" />
+    <Content Include="Views\Pages\Crm\Servicio\CasosGestion.html" />
+    <Content Include="Views\Pages\Crm\Servicio\NuevoCaso.html" />
     <Content Include="Views\Pages\Crm\VisorGerencial\VisorGerencial.html" />
     <Content Include="Views\Pages\Documentacion\DocAyuda.html" />
     <Content Include="Views\Pages\Documentacion\Documentacion.html" />
@@ -3746,7 +3750,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53526/</IISUrl>
+          <IISUrl>http://localhost:53332/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
