@@ -464,16 +464,29 @@ namespace HGICtrlGeneral.Configuracion
                 {
                     //General
                     objeto_retorno.IntControlFechaLote = objeto.IntControlFechaLote;
+                    objeto_retorno.IntOrigenPrecioUnitario = objeto.IntOrigenPrecioUnitario;
 
                     //Documentos
                     objeto_retorno.IntCampoProdDet = objeto.IntCampoProdDet;
                     objeto_retorno.IntLote= objeto.IntLote;
+                    objeto_retorno.IntLotexVencimiento = objeto.IntLotexVencimiento;
+                    objeto_retorno.IntTalla = objeto.IntTalla;
+                    objeto_retorno.IntColor = objeto.IntColor;
+
 
                     //Cartera
                     objeto_retorno.IntDescuentoAplicacion = objeto.IntDescuentoAplicacion;
                     objeto_retorno.IntDescuentoPrioridad1 = objeto.IntDescuentoPrioridad1;
                     objeto_retorno.IntDescuentoPrioridad2 = objeto.IntDescuentoPrioridad2;
                     objeto_retorno.IntDescuentoPrioridad3 = objeto.IntDescuentoPrioridad3;
+
+                    //Inventarios
+                    objeto_retorno.IntManFactor = objeto.IntManFactor;
+                    objeto_retorno.IntCalculoFactor = objeto.IntCalculoFactor;
+                    objeto_retorno.StrFactorTexto = objeto.StrFactorTexto;
+                    objeto_retorno.IntNoCantidadFactor = objeto.IntNoCantidadFactor;
+                    objeto_retorno.IntAsignaFactor = objeto.IntAsignaFactor;
+
                 }
 
                 #region General
@@ -726,6 +739,7 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntEmailAuto = 0;
                     //objeto.IntImpresionLote = 0;
                     objeto.IntValidaEstado = 0;
+                    objeto.IntOrigenPrecioUnitario = 0;
 
                     //Documentos
                     //-- Campos Encabezado
@@ -743,6 +757,9 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntTipoEvento = 0;
                     //objeto.IntActualizaConsecutivo = 0;
                     objeto.IntLote = 0;
+                    objeto.IntTalla = 0;
+                    objeto.IntColor = 0;
+                    objeto.IntLotexVencimiento = 0;
 
                     //--Campos Detalle
                     //objeto.IntSucursalDet = 0;
@@ -780,6 +797,8 @@ namespace HGICtrlGeneral.Configuracion
                     //Inventarios
                     //objeto.IntPermiteAjuste = 0;
                     objeto.IntUndMedida = 0;
+                    objeto.StrFactorTexto = "Factor";
+
 
                     //-- costo
                     objeto.IntIvaenCosto = 0;
@@ -819,6 +838,9 @@ namespace HGICtrlGeneral.Configuracion
                 {
                     //Documentos
                     objeto.IntLote = 0;
+                    objeto.IntTalla = 0;
+                    objeto.IntColor = 0;
+                    objeto.IntLotexVencimiento = 0;
 
                     //Defecto
                     objeto.StrTerceroDef = "0";
@@ -833,20 +855,23 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.StrTransaccionDef = "0";
                     objeto.StrFormaDePagoDef = "0";
                     objeto.IntPrecioUnitario = 1;
+                    objeto.IntOrigenPrecioUnitario = 0;
 
                     //Cartera
                     objeto.IntDescuentoAplicacion = 0;
                     objeto.IntDescuentoPrioridad1 = 0;
                     objeto.IntDescuentoPrioridad2 = 0;
                     objeto.IntDescuentoPrioridad3 = 0;
+
+                    //Inventarios
+                    objeto.StrFactorTexto = "Factor";
+
                 };
 
                 //Documentos
                 objeto.IntOpControlReferencia = 0;
 				//objeto.IntGratis = 0;
 				objeto.IntVlrBaseImpto = 0;
-				objeto.IntTalla = 0;
-				objeto.IntColor = 0;
 				//objeto.IntLote = 0;
 				objeto.StrClaseDef = "0";
 				objeto.StrValParametro1 = "Valor 1";
@@ -867,7 +892,6 @@ namespace HGICtrlGeneral.Configuracion
 
 
                 //Inventarios
-                objeto.StrFactorTexto = "Factor";
 				//objeto.IntTipoTransaccion = 3;
 				//objeto.IntTipoCosteo = 1;
 				//objeto.IntIncrementaSerie = 1;

@@ -96,6 +96,15 @@
                                             </div>
                                         </div>
 
+                                        <div ng-show="Edicion>1">
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Origen Precio Unitario</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtTransaccion_Origen_Precio_Unitario"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
                                         <!--Campo formato para Happgi Plus y Happgi Lite-->
                                         <div ng-show="Edicion>=1">
                                             <div id="PnlFormatos">
@@ -221,35 +230,41 @@
                                         <div class="dx-field">
                                             <div id="Transaccion_IntOpcionImpresion"></div>
 
-                                             Abrir PDF en una Nueva pestaña --><!--
-                                            <div id="Transaccion_OpcionImpresion_NuevaPestana" class="dx-field" style="margin-top: 6px !important; display: none;">
-                                                <p>Abrirá la factura de venta (documento o archivo PDF) en una nueva pestaña del navegador.</p>
-                                            </div>
-                                             Nueva pestaña --><!--
+                                             Abrir PDF en una Nueva pestaña -->
+                                    <!--
+                                    <div id="Transaccion_OpcionImpresion_NuevaPestana" class="dx-field" style="margin-top: 6px !important; display: none;">
+                                        <p>Abrirá la factura de venta (documento o archivo PDF) en una nueva pestaña del navegador.</p>
+                                    </div>
+                                     Nueva pestaña -->
+                                    <!--
 
-                                             Abrir PDF en la Misma pestaña --><!--
-                                            <div id="Transaccion_OpcionImpresion_MismaPestana" class="dx-field" style="margin-top: 6px !important; display: none;">
-                                                <p>Abrirá la factura de venta (documento o archivo PDF) en la misma pestaña del navegador dentro de una ventana modal.</p>
-                                            </div>
-                                            Misma pestaña --><!-- 
+                                    Abrir PDF en la Misma pestaña -->
+                                    <!--
+                                    <div id="Transaccion_OpcionImpresion_MismaPestana" class="dx-field" style="margin-top: 6px !important; display: none;">
+                                        <p>Abrirá la factura de venta (documento o archivo PDF) en la misma pestaña del navegador dentro de una ventana modal.</p>
+                                    </div>
+                                    Misma pestaña -->
+                                    <!--
 
-                                             Impresión directa --><!--
-                                            <div id="Transaccion_OpcionImpresion_ImpresionDirecta" class="dx-field" style="margin-top: 6px !important; display: none;">
-                                                <p>Para imprimnir la factura de venta (documento o archivo PDF) automáticamente sin confirmación realice los siguientes pasos.</p>
-                                                <h6 style="font-weight: 500;">Configuración adicional requerida</h6>
-                                                <ol>
-                                                    <li><a href="#" target="_blank">Descargar Agente Impresor</a> y descomprimir archivo zip en el escritorio.</li>
-                                                    <li>Abrir carpeta que descomprimió y ejecutar el archivo .exe</li>
-                                                    <li>Ingresar los datos solicitados de configuración y presionar botón Comenzar</li>
-                                                </ol>
-                                                <p>IMPORTANTE: 
-                                                    <ul>
-                                                        <li>Siempre que reinicie el computador debe abrir el programa y darle Comenzar impresión</li>
-                                                        <li>Para dejar de imprimir automáticamente presione el botón Detener impresión.</li>
-                                                    </ul>
-                                                </p>
-                                            </div>
-                                            // Impresión directa --><!--
+                                    Impresión directa -->
+                                    <!--
+                                    <div id="Transaccion_OpcionImpresion_ImpresionDirecta" class="dx-field" style="margin-top: 6px !important; display: none;">
+                                        <p>Para imprimnir la factura de venta (documento o archivo PDF) automáticamente sin confirmación realice los siguientes pasos.</p>
+                                        <h6 style="font-weight: 500;">Configuración adicional requerida</h6>
+                                        <ol>
+                                            <li><a href="#" target="_blank">Descargar Agente Impresor</a> y descomprimir archivo zip en el escritorio.</li>
+                                            <li>Abrir carpeta que descomprimió y ejecutar el archivo .exe</li>
+                                            <li>Ingresar los datos solicitados de configuración y presionar botón Comenzar</li>
+                                        </ol>
+                                        <p>IMPORTANTE:
+                                            <ul>
+                                                <li>Siempre que reinicie el computador debe abrir el programa y darle Comenzar impresión</li>
+                                                <li>Para dejar de imprimir automáticamente presione el botón Detener impresión.</li>
+                                            </ul>
+                                        </p>
+                                    </div>
+                                    // Impresión directa -->
+                                    <!--
                                         </div>
                                     </div>-->
                                 </div>
@@ -384,6 +399,18 @@
                                                 <div id="TxtTransaccion_Detalle_Lote"></div>
                                             </div>
 
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div id="TxtTransaccion_Detalle_LoteVence"></div>
+                                            </div>
+
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div id="TxtTransaccion_Detalle_Talla"></div>
+                                            </div>
+
+                                            <div class="dx-field" ng-show="Edicion>1">
+                                                <div id="TxtTransaccion_Detalle_Color"></div>
+                                            </div>
+
                                             <!--<div class="dx-field">
                                                 <div id="TxtTransaccion_Detalle_Bodega"></div>
                                             </div>-->
@@ -461,7 +488,7 @@
                                                 <div id="TxtTransaccion_Tribu_Iva_Monofasico"></div>
                                             </div>-->
 
-                                            <hr >
+                                            <hr>
 
                                             <div class="dx-field" ng-show="Edicion>=1">
                                                 <div id="TxtTransaccion_Tribu_FormatoFecha_Corta_Larga"></div>
@@ -775,6 +802,37 @@
                                         <label class="font-weight-semibold">Valida Costo</label>
                                         <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
                                         <div id="TxtTransaccion_Valida_Costo"></div>
+                                    </div>
+                                </div>
+
+                                <div class="row" ng-show="Edicion>1">
+                                    <div class="col-6 col-md-4">
+                                        <hr />
+                                        <div class="dx-field">
+                                            <div id="txtTransaccion_IntCalculoFactor"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div id="txtTransaccion_IntManFactor"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div id="txtTransaccion_IntNoCantidadFactor"></div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Texto</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtTransaccion_StrFactorTexto"></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Asigna</div>
+                                            <div class="dx-field-value">
+                                                <div id="txtTransaccion_IntAsignaFactor"></div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

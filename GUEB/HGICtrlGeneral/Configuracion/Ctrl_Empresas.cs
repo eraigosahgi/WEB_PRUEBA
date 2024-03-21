@@ -683,6 +683,9 @@ namespace HGICtrlGeneral
                     objeto_retorno.StrInvDesColor = objeto.StrInvDesColor;
                     objeto_retorno.IntDescLista = objeto.IntDescLista;
                     objeto_retorno.StrIvaGeneral = objeto.StrIvaGeneral;
+                    objeto_retorno.IntFechaLote = objeto.IntFechaLote;
+                    objeto_retorno.IntCostoLote = objeto.IntCostoLote;
+                    objeto_retorno.IntFactorLote = objeto.IntFactorLote;
 
                     //Campos pestaña Contable
                     objeto_retorno.IntInterfazLinea = objeto.IntInterfazLinea;

@@ -25,6 +25,7 @@ Datos_Tipo_Causacion = 0,
 Lista_Datos_Tipo_Causacion = [],
 Datos_PuntoVenta = 0,
 Datos_Precio_Unitario,
+Datos_Origen_Precio_Unitario,
 //Lista_Datos_Validacion_F3 = [],
 Lista_Datos_Tipo_Precio_Unitario = [],
 Datos_Activa = 0,
@@ -69,6 +70,9 @@ Datos_Det_Vendedor = 0,
 Datos_Det_Existencias = 0,
 Datos_Det_ImpPlastico = 0,
 Datos_Det_Lote = 0,
+Datos_Det_LoteVence = 0,
+Datos_Det_Talla = 0,
+Datos_Det_Color = 0,
 //Datos_Det_Bodega = 0,
 Datos_Det_AutoincSerie = 0,
 //Datos_Det_Maneja_Doc_Ref = 0,
@@ -139,6 +143,11 @@ Datos_Muestra_Costo = 0;
 Datos_Captura_Costo = 0;
 //Datos_Impuestos_Costo = 0;
 Datos_Valida_Costo = 0;
+Datos_IntManFactor = 0;
+Datos_IntCalculoFactor = 0;
+Datos_StrFactorTexto = '';
+Datos_IntNoCantidadFactor = 0;
+Datos_IntAsignaFactor = 0;
 
 //Pedidos
 Datos_Pedido = 0;
@@ -1627,9 +1636,30 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             searchEnabled: true,
             onValueChanged: function (data) {
                 Datos_Precio_Unitario = data.value;
+                if (Datos_Precio_Unitario == 1 || Datos_Precio_Unitario == 3 || Datos_Precio_Unitario == 6) {
+                    $("#TxtTransaccion_Origen_Precio_Unitario").dxSelectBox({ disabled: false })
+                } else {
+                    $("#TxtTransaccion_Origen_Precio_Unitario").dxSelectBox({ disabled: true })
+                }
             }
         });
         $("#TxtTransaccion_Precio_Unitario").dxSelectBox({ value: Lista_Datos_Tipo_Precio_Unitario[SeleccionarItem(Lista_Datos_Tipo_Precio_Unitario, 0)].Codigo });
+    });
+
+
+    $("#TxtTransaccion_Origen_Precio_Unitario").dxSelectBox({
+        //tabIndex: 100,
+        dataSource: new DevExpress.data.ArrayStore({
+            key: "Codigo",
+            data: Lista_Origen_Precio_Unitario
+        }),
+        displayExpr: "Descripcion",
+        valueExpr: "Codigo",
+        value: 0,
+        searchEnabled: true,
+        onValueChanged: function (data) {
+            Datos_Origen_Precio_Unitario = data.value;
+        }
     });
 
     // Estado transacción
@@ -2343,6 +2373,44 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             else
                 data.value = 0;
             Datos_Det_Lote = data.value;
+            $("#TxtTransaccion_Detalle_LoteVence").dxCheckBox({ disabled: !Datos_Det_Lote })
+        }
+    });
+
+    $("#TxtTransaccion_Detalle_LoteVence").dxCheckBox({
+        //tabIndex: 1007,
+        text: 'Lote por Vencimiento',
+        disabled: !Datos_Det_Lote,
+        onValueChanged: function (data) {
+            if (data.value == true)
+                data.value = 1;
+            else
+                data.value = 0;
+            Datos_Det_LoteVence = data.value;
+        }
+    });
+
+    $("#TxtTransaccion_Detalle_Talla").dxCheckBox({
+        //tabIndex: 1007,
+        text: 'Talla',
+        onValueChanged: function (data) {
+            if (data.value == true)
+                data.value = 1;
+            else
+                data.value = 0;
+            Datos_Det_Talla = data.value;
+        }
+    });
+
+    $("#TxtTransaccion_Detalle_Color").dxCheckBox({
+        //tabIndex: 1007,
+        text: 'Color',
+        onValueChanged: function (data) {
+            if (data.value == true)
+                data.value = 1;
+            else
+                data.value = 0;
+            Datos_Det_Color = data.value;
         }
     });
 
@@ -3240,6 +3308,68 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_Valida_Costo = data.value;
         },
     });
+
+    //Inventarios/Factor
+    $("#txtTransaccion_IntCalculoFactor").dxCheckBox({
+        tabIndex: 1015,
+        text: 'Factor x Multiplicación',
+        onValueChanged: function (data) {
+            if (data.value == true)
+                data.value = 1;
+            else
+                data.value = 0;
+
+            Datos_IntCalculoFactor = data.value;
+        }
+    });
+
+    $("#txtTransaccion_IntManFactor").dxCheckBox({
+        tabIndex: 1015,
+        text: 'Maneja Factor',
+        onValueChanged: function (data) {
+            if (data.value == true)
+                data.value = 1;
+            else
+                data.value = 0;
+
+            Datos_IntManFactor = data.value;
+        }
+    });
+
+    $("#txtTransaccion_IntNoCantidadFactor").dxCheckBox({
+        tabIndex: 1015,
+        text: 'No Cantidad Factor',
+        onValueChanged: function (data) {
+            if (data.value == true)
+                data.value = 1;
+            else
+                data.value = 0;
+
+            Datos_IntNoCantidadFactor = data.value;
+        }
+    });
+
+    $("#txtTransaccion_StrFactorTexto").dxTextBox({
+        tabIndex: 1015,
+        onValueChanged: function (data) {
+            Datos_StrFactorTexto = data.value;
+        }
+    });
+
+    $("#txtTransaccion_IntAsignaFactor").dxSelectBox({
+        dataSource: new DevExpress.data.ArrayStore({
+            key: "Codigo",
+            data: datos_asigna_factor
+        }),
+        displayExpr: "Descripcion",
+        valueExpr: "Codigo",
+        tabIndex: 1015,
+        onValueChanged: function (data) {
+            Datos_IntAsignaFactor = data.value;
+        }
+    });
+
+
 
     /**
      * Pestaña Pedidos
@@ -4449,6 +4579,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntPuntoVenta: Datos_PuntoVenta,
                 //IntPagoF3: Datos_Validacion_F3,
                 IntPrecioUnitario: Datos_Precio_Unitario,
+                IntOrigenPrecioUnitario: Datos_Origen_Precio_Unitario,
                 IntCuadre: txt_hgi_Cuadre,
                 IntFormatoFactura: txt_hgi_Formato,
                 IntOperacionDoc: txt_hgi_OperacionDoc,
@@ -4497,6 +4628,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntMuestraExistencias: Datos_Det_Existencias,
                 IntImpPlastico: Datos_Det_ImpPlastico,
                 IntLote: Datos_Det_Lote,
+                IntLotexVencimiento: Datos_Det_LoteVence,
+                IntTalla: Datos_Det_Talla,
+                IntColor: Datos_Det_Color,
                 //IntBodegaDet: Datos_Det_Bodega,
                 IntIncrementaSerie: Datos_Det_AutoincSerie,
                 //IntManDocRefD: Datos_Det_Maneja_Doc_Ref,
@@ -4566,6 +4700,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntCapturaCosto: Datos_Captura_Costo,
                 //IntIvaenCosto: Datos_Impuestos_Costo,
                 IntValidaCosto: Datos_Valida_Costo,
+                IntManFactor: Datos_IntManFactor,
+                IntCalculoFactor: Datos_IntCalculoFactor,
+                StrFactorTexto: Datos_StrFactorTexto,
+                IntNoCantidadFactor: Datos_IntNoCantidadFactor,
+                IntAsignaFactor: Datos_IntAsignaFactor,
 
                 //Pedidos
                 IntPedido: Datos_ManejaPedido,
@@ -4704,6 +4843,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntPuntoVenta: Datos_PuntoVenta,
                 //IntPagoF3: Datos_Validacion_F3,
                 IntPrecioUnitario: Datos_Precio_Unitario,
+                IntOrigenPrecioUnitario: Datos_Origen_Precio_Unitario,
                 IntCuadre: txt_hgi_Cuadre,
                 IntFormatoFactura: txt_hgi_Formato,
                 IntOperacionDoc: txt_hgi_OperacionDoc,
@@ -4752,6 +4892,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntMuestraExistencias: Datos_Det_Existencias,
                 IntImpPlastico: Datos_Det_ImpPlastico,
                 IntLote: Datos_Det_Lote,
+                IntLotexVencimiento: Datos_Det_LoteVence,
+                IntTalla: Datos_Det_Talla,
+                IntColor: Datos_Det_Color,
                 //IntBodegaDet: Datos_Det_Bodega,
                 IntIncrementaSerie: Datos_Det_AutoincSerie,
                 //IntManDocRefD: Datos_Det_Maneja_Doc_Ref,
@@ -4818,6 +4961,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntCapturaCosto: Datos_Captura_Costo,
                 //IntIvaenCosto: Datos_Impuestos_Costo,
                 IntValidaCosto: Datos_Valida_Costo,
+                IntManFactor: Datos_IntManFactor,
+                IntCalculoFactor: Datos_IntCalculoFactor,
+                StrFactorTexto: Datos_StrFactorTexto,
+                IntNoCantidadFactor: Datos_IntNoCantidadFactor,
+                IntAsignaFactor: Datos_IntAsignaFactor,
 
                 //Pedidos
                 IntPedido: Datos_ManejaPedido,
@@ -5098,6 +5246,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //$("#TxtTransaccion_Detalle_Dependencia").dxCheckBox({ value: data.IntVinculadoDet });
             $("#TxtTransaccion_Detalle_Existencias").dxCheckBox({ value: data.IntMuestraExistencias });            
             $("#TxtTransaccion_Detalle_Lote").dxCheckBox({ value: data.IntLote });
+            $("#TxtTransaccion_Detalle_LoteVence").dxCheckBox({ value: data.IntLote });
+            $("#TxtTransaccion_Detalle_Talla").dxCheckBox({ value: data.IntLote });
+            $("#TxtTransaccion_Detalle_Color").dxCheckBox({ value: data.IntLote });
             //$("#TxtTransaccion_Detalle_Bodega").dxCheckBox({ value: data.IntBodegaDet });
             $("#TxtTransaccion_Detalle_AutoincSerie").dxCheckBox({ value: data.IntIncrementaSerie });
             //$("#TxtTransaccion_Detalle_Maneja_Doc_Ref").dxCheckBox({ value: data.IntManDocRefD });
@@ -5155,6 +5306,12 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_CapturaCosto").dxCheckBox({ value: data.IntCapturaCosto });
             //$("#TxtTransaccion_ImpuestosCosto").dxCheckBox({ value: data.IntIvaenCosto });
             $("#TxtTransaccion_Valida_Costo").dxRadioGroup({ value: datos_valida_costo[SeleccionarItem(datos_valida_costo, data.IntValidaCosto)].Codigo });
+            $("#txtTransaccion_IntCalculoFactor").dxCheckBox({ value: data.IntCalculoFactor });
+            $("#txtTransaccion_IntManFactor").dxCheckBox({ value: data.IntManFactor });
+            $("#txtTransaccion_IntNoCantidadFactor").dxCheckBox({ value: data.IntNoCantidadFactor });
+            $("#txtTransaccion_StrFactorTexto").dxTextBox({ value: data.StrFactorTexto });
+            $("#txtTransaccion_IntAsignaFactor").dxSelectBox({ value: data.IntAsignaFactor });
+
 
             //  Pedidos
             $("#TxtTransaccion_ManejaPedido").dxCheckBox({ value: data.IntPedido });
@@ -5258,6 +5415,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Set_SubCentroCostoDef((data.StrSubCCostoDef == 0) ? "0" : data.StrSubCCostoDef);
             Set_TransaccionDef((data.StrTransaccionDef == 0) ? "0" : data.StrTransaccionDef);
             Set_FPagoDef((data.StrFormaDePagoDef == null) ? 0 : data.StrFormaDePagoDef);
+        }
+
+        if ($rootScope.Edicion > 1) {
+            $("#TxtTransaccion_Origen_Precio_Unitario").dxSelectBox({ value: data.IntOrigenPrecioUnitario });
         }
 
         $("#TxtTransaccion_Doc_Formato_Factura").dxNumberBox({
@@ -5404,6 +5565,8 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_PuntoVenta").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_ValidacionF3").dxSelectBox({ value: "0" });
             $("#TxtTransaccion_Precio_Unitario").dxSelectBox({ value: 1 });
+            $("#TxtTransaccion_Origen_Precio_Unitario").dxSelectBox({ value: 0 });
+
             $("#TxtTransaccion_ControlFecha").dxCheckBox({ value: "" });
             $("#TxtTransaccion_BloqueoFecha").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_NoControlPeriodo").dxCheckBox({ value: "" });
@@ -5439,6 +5602,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //$("#TxtTransaccion_Detalle_Dependencia").dxCheckBox({ value: "" });
             $("#TxtTransaccion_Detalle_Existencias").dxCheckBox({ value: "" });            
             $("#TxtTransaccion_Detalle_Lote").dxCheckBox({ value: "" });
+            $("#TxtTransaccion_Detalle_LoteVence").dxCheckBox({ value: "" });
+            $("#TxtTransaccion_Detalle_Talla").dxCheckBox({ value: "" });
+            $("#TxtTransaccion_Detalle_Color").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_Detalle_Bodega").dxCheckBox({ value: "" });
             $("#TxtTransaccion_Detalle_AutoincSerie").dxCheckBox({ value: 1 });
             //$("#TxtTransaccion_Detalle_Maneja_Doc_Ref").dxCheckBox({ value: "" });
@@ -5487,6 +5653,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_CapturaCosto").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_ImpuestosCosto").dxCheckBox({ value: "" });
             $("#TxtTransaccion_Valida_Costo").dxRadioGroup({ value: datos_valida_costo[0].Codigo });
+            $("#txtTransaccion_IntCalculoFactor").dxCheckBox({ value: "" });
+            $("#txtTransaccion_IntManFactor").dxCheckBox({ value: "" });
+            $("#txtTransaccion_IntNoCantidadFactor").dxCheckBox({ value: "" });
+            $("#txtTransaccion_StrFactorTexto").dxTextBox({ value: "Factor" });
+            $("#txtTransaccion_IntAsignaFactor").dxSelectBox({ value: 0 });
 
             //  Pedidos
             $("#TxtTransaccion_ManejaPedido").dxCheckBox({ value: "" });
@@ -6457,6 +6628,16 @@ var datos_AplicaA = [
 var datos_totalneto = [
 { Codigo: 0, Descripcion: 'Total', },
 { Codigo: 1, Descripcion: 'Neto', },
+]
+
+var Lista_Origen_Precio_Unitario = [
+{ Codigo: 0, Descripcion: 'Producto', },
+{ Codigo: 3, Descripcion: 'Lote', },
+]
+
+var datos_asigna_factor = [
+{ Codigo: 0, Descripcion: 'Ninguno', },
+{ Codigo: 2, Descripcion: 'Lote', },
 ]
 
 var datos_opcionesImpresion = [

@@ -136,6 +136,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntImpresionLote,
                             transaccion.IntValidaEstado,
                             transaccion.IntPrecioUnitario,
+                            transaccion.IntOrigenPrecioUnitario,
                             fecha_inicial_periodo = calendario.DatFechaInicial,
                             fecha_final_periodo = calendario.DatFechaFinal,
                             transaccion.IntControlUVT,
@@ -196,6 +197,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntTalla,
                             transaccion.IntColor,
                             transaccion.IntLote,
+                            transaccion.IntLotexVencimiento,
                             transaccion.StrValParametro1,
                             transaccion.StrValParametro2,
                             transaccion.StrValParametro3,
@@ -249,9 +251,13 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntCapturaCosto,
                             transaccion.IntIvaenCosto,
                             transaccion.IntValidaCosto,
-                            transaccion.StrFactorTexto,
                             transaccion.IntTrEnsamble,
                             transaccion.StrBodegaDDef,
+                            transaccion.IntManFactor,
+                            transaccion.IntCalculoFactor,
+                            transaccion.StrFactorTexto,
+                            transaccion.IntNoCantidadFactor,
+                            transaccion.IntAsignaFactor,
 
                             //PEDIDOS
                             transaccion.IntPedido,
@@ -828,6 +834,7 @@ namespace HGIWebApi.ApiControllers
                         transaccion.IntImpresionLote,
                         transaccion.IntValidaEstado,
                         transaccion.IntPrecioUnitario,
+                        transaccion.IntOrigenPrecioUnitario,
                         transaccion.IntControlUVT,
 
                         //DOCUMENTOS
@@ -886,6 +893,7 @@ namespace HGIWebApi.ApiControllers
                         transaccion.IntTalla,
                         transaccion.IntColor,
                         transaccion.IntLote,
+                        transaccion.IntLotexVencimiento,
                         transaccion.StrValParametro1,
                         transaccion.StrValParametro2,
                         transaccion.StrValParametro3,
@@ -938,9 +946,13 @@ namespace HGIWebApi.ApiControllers
                         transaccion.IntCapturaCosto,
                         transaccion.IntIvaenCosto,
                         transaccion.IntValidaCosto,
-                        transaccion.StrFactorTexto,
                         transaccion.IntTrEnsamble,
                         transaccion.StrBodegaDDef,
+                        transaccion.IntManFactor,
+                        transaccion.IntCalculoFactor,
+                        transaccion.StrFactorTexto,
+                        transaccion.IntNoCantidadFactor,
+                        transaccion.IntAsignaFactor,
 
                         //PEDIDOS
                         transaccion.IntPedido,
@@ -1271,6 +1283,8 @@ namespace HGIWebApi.ApiControllers
                     det_mostrar_valunit = true,
                     //Permite cambiar el precio del producto en el detalle - Por defecto Lista Precio1
                     det_capturar_valor_unitario = (transaccion.IntPrecioUnitario == 1) || (transaccion.IntPrecioUnitario == 2) ? true : false,
+                    //Captura el origen del precio si es producto o lote
+                    det_origen_valor_unitario = transaccion.IntOrigenPrecioUnitario,
                     //Permite mostrar el valor descuento generado en el detalle segun el porcentaje ingresado en el encabezado - por defecto 0
                     det_mostrar_valordesc = (transaccion.IntDescuento == 1) ? true : false,
                     //Permite mostrar el porcentaje de descuento en el detalle segun el porcentaje ingresado en el encabezado - por defecto 0
@@ -1316,6 +1330,8 @@ namespace HGIWebApi.ApiControllers
                     encabezado_cartera_predeterminada = (transaccion.IntDefaultCartera == 1) ? true : false,
                     encabezado_totales_manuales = (transaccion.IntTotalesManual == 1) ? true : false,
                     encabezado_carga_documento_F8 = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntCargarF8 == 1) ? true : false,
+                    det_mostrar_factor = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManFactor == 1) ? true : false,
+                    det_str_factor = string.IsNullOrEmpty(transaccion.StrFactorTexto) ? "Factor" : transaccion.StrFactorTexto,
                     //Defecto
                     defecto_doc_adicional = transaccion.StrConceptoDocAdicionalDef,
                     defecto_tercero = transaccion.StrTerceroDef,
@@ -1495,6 +1511,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntImpresionLote,
                             transaccion.IntValidaEstado,
                             transaccion.IntPrecioUnitario,
+                            transaccion.IntOrigenPrecioUnitario,
 
                             //DOCUMENTOS
                             transaccion.IntManSucursal,
@@ -1552,6 +1569,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntTalla,
                             transaccion.IntColor,
                             transaccion.IntLote,
+                            transaccion.IntLotexVencimiento,
                             transaccion.StrValParametro1,
                             transaccion.StrValParametro2,
                             transaccion.StrValParametro3,
@@ -1604,9 +1622,13 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntCapturaCosto,
                             transaccion.IntIvaenCosto,
                             transaccion.IntValidaCosto,
-                            transaccion.StrFactorTexto,
                             transaccion.IntTrEnsamble,
                             transaccion.StrBodegaDDef,
+                            transaccion.IntManFactor,
+                            transaccion.IntCalculoFactor,
+                            transaccion.StrFactorTexto,
+                            transaccion.IntNoCantidadFactor,
+                            transaccion.IntAsignaFactor,
 
                             //PEDIDOS
                             transaccion.IntPedido,
@@ -1817,6 +1839,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntImpresionLote,
                             transaccion.IntValidaEstado,
                             transaccion.IntPrecioUnitario,
+                            transaccion.IntOrigenPrecioUnitario,
 
                             //DOCUMENTOS
                             transaccion.IntManSucursal,
@@ -1874,6 +1897,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntTalla,
                             transaccion.IntColor,
                             transaccion.IntLote,
+                            transaccion.IntLotexVencimiento,
                             transaccion.StrValParametro1,
                             transaccion.StrValParametro2,
                             transaccion.StrValParametro3,
@@ -1926,9 +1950,13 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntCapturaCosto,
                             transaccion.IntIvaenCosto,
                             transaccion.IntValidaCosto,
-                            transaccion.StrFactorTexto,
                             transaccion.IntTrEnsamble,
                             transaccion.StrBodegaDDef,
+                            transaccion.IntManFactor,
+                            transaccion.IntCalculoFactor,
+                            transaccion.StrFactorTexto,
+                            transaccion.IntNoCantidadFactor,
+                            transaccion.IntAsignaFactor,
 
                             //PEDIDOS
                             transaccion.IntPedido,
@@ -2134,6 +2162,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntImpresionLote,
                             transaccion.IntValidaEstado,
                             transaccion.IntPrecioUnitario,
+                            transaccion.IntOrigenPrecioUnitario,
 
                             //DOCUMENTOS
                             transaccion.IntManSucursal,
@@ -2191,6 +2220,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntTalla,
                             transaccion.IntColor,
                             transaccion.IntLote,
+                            transaccion.IntLotexVencimiento,
                             transaccion.StrValParametro1,
                             transaccion.StrValParametro2,
                             transaccion.StrValParametro3,
@@ -2243,9 +2273,13 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntCapturaCosto,
                             transaccion.IntIvaenCosto,
                             transaccion.IntValidaCosto,
-                            transaccion.StrFactorTexto,
                             transaccion.IntTrEnsamble,
                             transaccion.StrBodegaDDef,
+                            transaccion.IntManFactor,
+                            transaccion.IntCalculoFactor,
+                            transaccion.StrFactorTexto,
+                            transaccion.IntNoCantidadFactor,
+                            transaccion.IntAsignaFactor,
 
                             //PEDIDOS
                             transaccion.IntPedido,

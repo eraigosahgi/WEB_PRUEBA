@@ -2372,22 +2372,22 @@ app.controller('GestionProductosController', function GestionProductosController
 			    caption: "Bodega",
 			    dataField: "Bodega",
 			},
-			//{
-			//	caption: "Talla",
-			//	dataField: "Talla",
-			//	visible: (ptro_gen_IntInvTalla == 1) ? true : false
-			//},
-			//{
-			//	caption: "Lote",
-			//	dataField: "Lote",
-			//	visible: (ptro_gen_IntInventarioLote == 1) ? true : false
-			//},
-			//{
-			//	caption: "Color",
-			//	dataField: "Color",
-			//	visible: (ptro_gen_IntInvColor == 1) ? true : false
-			//}
-			//,
+			{
+				caption: "Talla",
+				dataField: "Talla",
+				visible: (ptro_gen_IntInvTalla == 1) ? true : false
+			},
+			{
+				caption: "Lote",
+				dataField: "Lote",
+				visible: (ptro_gen_IntInventarioLote == 1) ? true : false
+			},
+			{
+				caption: "Color",
+				dataField: "Color",
+				visible: (ptro_gen_IntInvColor == 1) ? true : false
+			}
+			,
 			{
 			    caption: "Saldo",
 			    dataField: "Saldo",
@@ -2485,22 +2485,22 @@ app.controller('GestionProductosController', function GestionProductosController
 				    caption: "Bodega",
 				    dataField: "Bodega",
 				},
-				//{
-				//	caption: "Talla",
-				//	dataField: "Talla",
-				//	visible: (ptro_gen_IntInvTalla == 1) ? true : false
-				//},
-				//{
-				//	caption: "Lote",
-				//	dataField: "Lote",
-				//	visible: (ptro_gen_IntInventarioLote == 1) ? true : false
-				//},
-				//{
-				//	caption: "Color",
-				//	dataField: "Color",
-				//	visible: (ptro_gen_IntInvColor == 1) ? true : false
-				//},
-				//,
+				{
+					caption: "Talla",
+					dataField: "Talla",
+					visible: (ptro_gen_IntInvTalla == 1) ? true : false
+				},
+				{
+					caption: "Lote",
+					dataField: "Lote",
+					visible: (ptro_gen_IntInventarioLote == 1) ? true : false
+				},
+				{
+					caption: "Color",
+					dataField: "Color",
+					visible: (ptro_gen_IntInvColor == 1) ? true : false
+				},
+				,
 				{
 				    caption: "Saldo",
 				    dataField: "Saldo",

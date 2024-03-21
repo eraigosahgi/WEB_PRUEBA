@@ -155,7 +155,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_StrInvDesTalla,
         Datos_StrInvDesColor,
         Datos_IntDescLista,
-        Datos_StrIvaGeneral
+        Datos_StrIvaGeneral,
+        Datos_IntFechaLote,
+        Datos_IntCostoLote,
+        Datos_IntFactorLote
 
 
 
@@ -2941,11 +2944,77 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 }
             });
 
+            $("#TxtParametrosGenerales_IntFechaLote").dxCheckBox({
+                text: 'Fecha Vence',
+                disabled: true,
+                tabIndex: 10532223,
+                value: datos.IntFechaLote,
+                onValueChanged: function (data) {
+                    if (data.value == true)
+                        data.value = 1;
+                    else
+                        data.value = 0;
+                    Datos_IntFechaLote = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntFechaLote = datos.IntFechaLote;
+                    $('#TxtParametrosGenerales_IntFechaLote').keydown(function (data) {
+                        if (data.keyCode == 13 || data.keyCode == 113) {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_IntFechaLote");
+                        }
+                    });
+                }
+            });
+
+            $("#TxtParametrosGenerales_IntCostoLote").dxCheckBox({
+                text: 'Costo x Lote',
+                disabled: true,
+                tabIndex: 10532224,
+                value: datos.IntCostoLote,
+                onValueChanged: function (data) {
+                    if (data.value == true)
+                        data.value = 1;
+                    else
+                        data.value = 0;
+                    Datos_IntCostoLote = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntCostoLote = datos.IntCostoLote;
+                    $('#TxtParametrosGenerales_IntCostoLote').keydown(function (data) {
+                        if (data.keyCode == 13 || data.keyCode == 113) {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_IntCostoLote");
+                        }
+                    });
+                }
+            });
+
+            $("#TxtParametrosGenerales_IntFactorLote").dxCheckBox({
+                text: 'Factor',
+                disabled: true,
+                tabIndex: 10532225,
+                value: datos.IntFactorLote,
+                onValueChanged: function (data) {
+                    if (data.value == true)
+                        data.value = 1;
+                    else
+                        data.value = 0;
+                    Datos_IntFactorLote = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_IntFactorLote = datos.IntFactorLote;
+                    $('#TxtParametrosGenerales_IntFactorLote').keydown(function (data) {
+                        if (data.keyCode == 13 || data.keyCode == 113) {
+                            TeclaEnterParametrosGenerales("TxtParametrosGenerales_IntFactorLote");
+                        }
+                    });
+                }
+            });
+
             $("#TxtParametrosGenerales_IncluyeDescuento").dxCheckBox({
                 //tabIndex: opcion_permiso + 1007,
                 text: 'Incluye Descuento',
                 disabled: true,
-                tabIndex: 10532223,
+                tabIndex: 10532226,
                 value: datos.IntIncluyeDescuentoEnCosto,
                 onValueChanged: function (data) {
                     if (data.value == true)
@@ -2968,7 +3037,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 //tabIndex: opcion_permiso + 1007,
                 text: 'Por División',
                 disabled: true,
-                tabIndex: 10532224,
+                tabIndex: 10532227,
                 value: datos.IntFormaCosteo,
                 onValueChanged: function (data) {
                     if (data.value == true)
@@ -2990,7 +3059,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_UtilidadVenta").dxCheckBox({
                 //tabIndex: opcion_permiso + 1007,
                 disabled: true,
-                tabIndex: 10532225,
+                tabIndex: 10532228,
                 value: datos.IntPorUtilidadSobreVenta,
                 text: '% Utilidad Sobre Venta',
                 onValueChanged: function (data) {
@@ -3015,7 +3084,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 text: 'Precio 1% Costo',
                 value: datos.IntActualizaPrecio1,
                 disabled: true,
-                tabIndex: 10532226,
+                tabIndex: 10532229,
                 onValueChanged: function (data) {
                     if (data.value == true)
                         data.value = 1;
@@ -3037,7 +3106,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 //tabIndex: opcion_permiso + 1007,
                 text: 'Actualización Automática',
                 disabled: true,
-                tabIndex: 10532227,
+                tabIndex: 10532230,
                 value: datos.IntActualizaPrecioAuto,
                 onValueChanged: function (data) {
                     if (data.value == true)
@@ -3059,7 +3128,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_Redondear").dxSelectBox({
                 name: "TxtParametrosGenerales_Redondear",
                 accessKey: "TxtParametrosGenerales_Redondear",
-                tabIndex: 10532228,
+                tabIndex: 10532231,
                 dataSource: new DevExpress.data.ArrayStore({
                     key: "Codigo",
                     data: datos_redondear
@@ -3081,7 +3150,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             //-- Subtab Documentos del tab Administrativo
 
             Datos_StrIvaGeneral = datos.StrIvaGeneral;
-            CargarListaLookup("/api/TarifasIva/ObtenerLista?true&valida_permiso=false", "TxtParametrosGenerales_StrIvaGeneral", "", "IntIdIva", "StrDescripcion", 10532229);
+            CargarListaLookup("/api/TarifasIva/ObtenerLista?true&valida_permiso=false", "TxtParametrosGenerales_StrIvaGeneral", "", "IntIdIva", "StrDescripcion", 10532233);
             $("#TxtParametrosGenerales_StrIvaGeneral").dxLookup({
                 dropDownOptions: {
                     hideOnOutsideClick: true,
@@ -3102,7 +3171,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 //tabIndex: opcion_permiso + 1007,
                 text: 'Descuento Lista',
                 disabled: true,
-                tabIndex: 10532230,
+                tabIndex: 10532232,
                 value: datos.IntDescLista,
                 onValueChanged: function (data) {
                     if (data.value == true)
@@ -4366,6 +4435,11 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_StrNombreLote").dxTextBox({ disabled: false });
             $("#TxtParametrosGenerales_StrInvDesTalla").dxTextBox({ disabled: false });
             $("#TxtParametrosGenerales_StrInvDesColor").dxTextBox({ disabled: false });
+            $("#TxtParametrosGenerales_IntFechaLote").dxCheckBox({ disabled: false });
+            $("#TxtParametrosGenerales_IntCostoLote").dxCheckBox({ disabled: false });
+            $("#TxtParametrosGenerales_IntFactorLote").dxCheckBox({ disabled: false });
+
+
 
             // Campos pestaña Administrativo/Documentos
             $("#TxtParametrosGenerales_IntDescLista").dxCheckBox({ disabled: false });
@@ -4923,6 +4997,8 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_PrecioCosto").dxCheckBox({ disabled: true });
             $("#TxtParametrosGenerales_ActualizacionAutomatica").dxCheckBox({ disabled: true });
             $("#TxtParametrosGenerales_Redondear").dxSelectBox({ disabled: true });
+            $("#TxtParametrosGenerales_StrIvaGeneral").dxLookup({ disabled: true });
+
             //Nuevos campos edicion >1
             $("#TxtParametrosGenerales_IntInventarioLote").dxCheckBox({ disabled: true });
             $("#TxtParametrosGenerales_IntInvTalla").dxCheckBox({ disabled: true });
@@ -4930,8 +5006,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_StrNombreLote").dxTextBox({ disabled: true });
             $("#TxtParametrosGenerales_StrInvDesTalla").dxTextBox({ disabled: true });
             $("#TxtParametrosGenerales_StrInvDesColor").dxTextBox({ disabled: true });
+            $("#TxtParametrosGenerales_IntFechaLote").dxCheckBox({ disabled: true });
+            $("#TxtParametrosGenerales_IntCostoLote").dxCheckBox({ disabled: true });
+            $("#TxtParametrosGenerales_IntFactorLote").dxCheckBox({ disabled: true });
             $("#TxtParametrosGenerales_IntDescLista").dxCheckBox({ disabled: true });
-            $("#TxtParametrosGenerales_StrIvaGeneral").dxLookup({ disabled: true });
 
             // Campos pestaña Administrativo - POS
 
@@ -5231,6 +5309,9 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 StrInvDesColor: Datos_StrInvDesColor,
                 IntDescLista: Datos_IntDescLista,
                 StrIvaGeneral: Datos_StrIvaGeneral,
+                IntFechaLote: Datos_IntFechaLote,
+                IntCostoLote: Datos_IntCostoLote,
+                IntFactorLote: Datos_IntFactorLote,
 
                 //Campos Defecto
                 TblTiposDef: txt_hgi_PG_TipoTercero,
@@ -5932,7 +6013,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         break;
                     } else if ($rootScope.Edicion == -1) {
                         //$("#TxtParametrosGenerales_StrIvaGeneral").dxLookup({ tabIndex: 10532211 });
-                        $("#TxtPrm_AdminGeneral_IntDecimalesPorcentaje").dxNumberBox({ tabIndex: 10532228 });
+                        $("#TxtPrm_AdminGeneral_IntDecimalesPorcentaje").dxNumberBox({ tabIndex: 10532232 });
                         CambiarTabAdmin("Documentos", $rootScope.Edicion);
                         setTimeout(function () { $('#TxtParametrosGenerales_StrIvaGeneral').focus(); }, intervalo_cambio);
                         break;
@@ -6025,15 +6106,19 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         break;
                     }
                     else if ($rootScope.Edicion == 1) {
-                        $("#TxtParametrosGenerales_Redondear").dxSelectBox({ tabIndex: 10532228 });
+                        $("#TxtParametrosGenerales_Redondear").dxSelectBox({ tabIndex: 10532232 });
                         CambiarTabAdmin("Documentos", $rootScope.Edicion);
                         setTimeout(function () { $('#TxtParametrosGenerales_StrIvaGeneral').focus(); }, intervalo_cambio);
                         break;
                     }
 
-                case "TxtParametrosGenerales_IntDescLista":
+                case "TxtParametrosGenerales_StrIvaGeneral":
                     CambiarTabAdmin("Formato", $rootScope.Edicion);
                     setTimeout(function () { $('input[accesskey="TxtPrm_AdminFormato_StrCampo1"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_IntDescLista":
+                    setTimeout(function () { $('TxtParametrosGenerales_StrIvaGeneral').focus(); }, intervalo_cambio);
                     break;
 
                     //Campos pestaña Formato/admin
