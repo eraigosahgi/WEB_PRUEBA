@@ -69,9 +69,9 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
             grouping: {
                 autoExpandAll: !$('#ckkcontraerresultadosADRDocumentos').dxCheckBox('instance').option('value')
             },
-            onInitialized(e) {
-                e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
-            },
+            //onInitialized(e) {
+            //   
+            //},
             stateStoring: {
                 enabled: true,
                 type: "custom",
@@ -585,6 +585,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                             columns: datos.Lista_Columna,
                             summary: datos.summary
                         });
+                        console.log("Malo: ", datos.Lista_Columna);
                     } catch (e) { }
                 }, error: function (error) {
                     LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
@@ -660,9 +661,9 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                     grouping: {
                         autoExpandAll: !$('#ckkcontraerresultadosADRDocumentos').dxCheckBox('instance').option('value')
                     },
-                    onInitialized(e) {
-                        e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
-                    },
+                    //onInitialized(e) {
+                    //   
+                    //},
                     stateStoring: {
                         enabled: true,
                         type: "custom",
@@ -796,8 +797,12 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
         if (txt_hgi_ADRDocumentos_Reporte != undefined && txt_hgi_ADRDocumentos_Reporte != "") {
             const parametros = $('#ADRDocumentos_FilterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Documentos;
-            if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
-                tipo_fecha = 'AñoPeriodo';
+            try {
+                if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
+                    tipo_fecha = 'AñoPeriodo';
+                }
+            } catch (e) {
+
             }
             generar_analytics('reporte', 'generar ADRDocumentos');
             $('#wait').show();
@@ -834,6 +839,13 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
 
     function ADRDocumentos_ConsultaDatos(datos, filtros_columnas) {
 
+        if (filtros_columnas != null && filtros_columnas != "" && filtros_columnas != undefined) {
+            var cargar_columnas = JSON.parse(filtros_columnas).columns;
+            var cargar_pageSize = JSON.parse(filtros_columnas).pageSize;
+        }
+
+        console.log("Bueno: ", cargar_columnas);
+
         gridDatos = $('#ADRDocumentos_GridReportes').dxDataGrid({
 
             calculateSortValue: function (row) {
@@ -848,9 +860,9 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
             grouping: {
                 autoExpandAll: !$('#ckkcontraerresultadosADRDocumentos').dxCheckBox('instance').option('value')
             },
-            onInitialized(e) {
-                e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
-            },
+            //onInitialized(e) {
+            //   
+            //},
             groupPanel: {
                 allowColumnDragging: true,
                 visible: true
@@ -929,6 +941,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                     }
                 })
             },
+            //columns: cargar_columnas
             //*************************************
         }).dxDataGrid('instance');
     }

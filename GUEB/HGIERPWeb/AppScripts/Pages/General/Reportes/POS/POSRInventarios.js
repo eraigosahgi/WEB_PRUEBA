@@ -70,7 +70,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                 autoExpandAll: !$('#ckkcontraerresultadosPOSRInventarios').dxCheckBox('instance').option('value')
             },
             onInitialized(e) {
-                e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+               
             },
             stateStoring: {
                 enabled: true,
@@ -654,7 +654,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                         autoExpandAll: !$('#ckkcontraerresultadosPOSRInventarios').dxCheckBox('instance').option('value')
                     },
                     onInitialized(e) {
-                        e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+                       
                     },
                     stateStoring: {
                         enabled: true,
@@ -839,7 +839,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                 autoExpandAll: !$('#ckkcontraerresultadosPOSRInventarios').dxCheckBox('instance').option('value')
             },
             onInitialized(e) {
-                e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+               
             },
             groupPanel: {
                 allowColumnDragging: true,

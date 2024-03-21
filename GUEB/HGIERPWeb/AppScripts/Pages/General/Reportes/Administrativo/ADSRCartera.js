@@ -71,7 +71,7 @@ app.controller('ADSRCarteraController', function ADSRCarteraController($scope, $
                 autoExpandAll: !$('#ckkcontraerresultadosADSRCartera').dxCheckBox('instance').option('value')
             },
             onInitialized(e) {
-                e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+               
             },
             stateStoring: {
                 enabled: true,
@@ -669,7 +669,7 @@ app.controller('ADSRCarteraController', function ADSRCarteraController($scope, $
                         autoExpandAll: !$('#ckkcontraerresultadosADSRCartera').dxCheckBox('instance').option('value')
                     },
                     onInitialized(e) {
-                        e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+                       
                     },
                     stateStoring: {
                         enabled: true,
@@ -860,7 +860,7 @@ app.controller('ADSRCarteraController', function ADSRCarteraController($scope, $
                 autoExpandAll: !$('#ckkcontraerresultadosADSRCartera').dxCheckBox('instance').option('value')
             },
             onInitialized(e) {
-                e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+               
             },
             groupPanel: {
                 allowColumnDragging: true,

@@ -778,7 +778,7 @@ app.controller('VisorGerencialController', function VisorGerencialController($sc
                         autoExpandAll: !$('#ckkcontraerresultadosreportes').dxCheckBox('instance').option('value')
                     },
                     //onInitialized(e) {
-                    //    e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+                    //   
                     //},
                     //stateStoring: {
                     //    enabled: true,

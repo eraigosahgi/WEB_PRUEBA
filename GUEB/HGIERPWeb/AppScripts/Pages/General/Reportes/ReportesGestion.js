@@ -774,12 +774,41 @@ app.controller('GestionReportesController', function GestionReportesController($
         //Cargar Grid
         $("#dataGridColumnas").dxDataGrid({
             editing: {
-                mode: 'batch',
+                //mode: 'batch',
+                mode: 'popup',
                 allowUpdating: true,
                 allowDeleting: true,
                 allowAdding: true,
-                useIcons: true
+                useIcons: true,
+                popup: {
+                    title: 'Gestión del Campo',
+                    showTitle: true,
+                    width: 700,
+                    height: 'auto',
+                },
+                form: {
+                    items: [{
+                        itemType: 'group',
+                        colCount: 2,
+                        colSpan: 2,
+                        items: ['StrTipo', 'IntTipoCalculo'],
+                    }, {
+                        itemType: 'group',
+                        colCount: 2,
+                        colSpan: 2,
+                        caption: 'Columna',
+                        items: [{
+                            dataField: 'StrColumna',
+                            editorType: 'dxTextArea',
+                            colSpan: 2,
+                            editorOptions: {
+                                height: 100,
+                            },
+                        }],
+                    }],
+                },
             },
+            
             dataSource: pruebaSource = DevExpress.data.AspNet.createStore({
                 key: 'IdSeguridad',
                 loadUrl: sessionStorage.getItem("RutaServicios") + "/api/srvReportesCampos/srvObtenerColumnasdelReporte?reporte=" + reporte,

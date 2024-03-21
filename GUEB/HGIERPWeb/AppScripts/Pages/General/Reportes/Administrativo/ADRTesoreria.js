@@ -71,7 +71,7 @@ app.controller('ADRTesoreriaController', function ADRTesoreriaController($scope,
                 autoExpandAll: !$('#ckkcontraerresultadosADRTesoreria').dxCheckBox('instance').option('value')
             },
             onInitialized(e) {
-                e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+               
             },
             stateStoring: {
                 enabled: true,
@@ -659,7 +659,7 @@ app.controller('ADRTesoreriaController', function ADRTesoreriaController($scope,
                         autoExpandAll: !$('#ckkcontraerresultadosADRTesoreria').dxCheckBox('instance').option('value')
                     },
                     onInitialized(e) {
-                        e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+                       
                     },
                     stateStoring: {
                         enabled: true,
@@ -846,7 +846,7 @@ app.controller('ADRTesoreriaController', function ADRTesoreriaController($scope,
                 autoExpandAll: !$('#ckkcontraerresultadosADRTesoreria').dxCheckBox('instance').option('value')
             },
             onInitialized(e) {
-                e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+               
             },
             groupPanel: {
                 allowColumnDragging: true,

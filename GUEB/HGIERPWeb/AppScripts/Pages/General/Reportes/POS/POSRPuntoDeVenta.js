@@ -70,7 +70,7 @@ app.controller('POSRPuntoDeVentaController', function POSRPuntoDeVentaController
                 autoExpandAll: !$('#POSRPuntoDeVenta_CBContraerResultados').dxCheckBox('instance').option('value')
             },
             onInitialized(e) {
-                e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+               
             },
             stateStoring: {
                 enabled: true,
@@ -664,7 +664,7 @@ app.controller('POSRPuntoDeVentaController', function POSRPuntoDeVentaController
                         autoExpandAll: !$('#POSRPuntoDeVenta_CBContraerResultados').dxCheckBox('instance').option('value')
                     },
                     onInitialized(e) {
-                        e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+                       
                     },
                     stateStoring: {
                         enabled: true,
@@ -847,7 +847,7 @@ app.controller('POSRPuntoDeVentaController', function POSRPuntoDeVentaController
                 autoExpandAll: !$('#POSRPuntoDeVenta_CBContraerResultados').dxCheckBox('instance').option('value')
             },
             onInitialized(e) {
-                e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+               
             },
             groupPanel: {
                 allowColumnDragging: true,

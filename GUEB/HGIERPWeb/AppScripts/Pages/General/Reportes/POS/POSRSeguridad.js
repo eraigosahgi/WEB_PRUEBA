@@ -71,7 +71,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                 autoExpandAll: !$('#ckkcontraerresultadosPOSRSeguridad').dxCheckBox('instance').option('value')
             },
             onInitialized(e) {
-                e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+               
             },
             stateStoring: {
                 enabled: true,
@@ -659,7 +659,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                         autoExpandAll: !$('#ckkcontraerresultadosPOSRSeguridad').dxCheckBox('instance').option('value')
                     },
                     onInitialized(e) {
-                        e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+                       
                     },
                     stateStoring: {
                         enabled: true,
@@ -850,7 +850,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                 autoExpandAll: !$('#ckkcontraerresultadosPOSRSeguridad').dxCheckBox('instance').option('value')
             },
             onInitialized(e) {
-                e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+               
             },
             groupPanel: {
                 allowColumnDragging: true,

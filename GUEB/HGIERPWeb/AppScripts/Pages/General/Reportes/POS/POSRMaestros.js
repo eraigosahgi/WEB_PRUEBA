@@ -70,7 +70,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                 autoExpandAll: !$('#ckkcontraerresultadosPOSRMaestros').dxCheckBox('instance').option('value')
             },
             onInitialized(e) {
-                e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+               
             },
             stateStoring: {
                 enabled: true,
@@ -671,7 +671,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                         autoExpandAll: !$('#ckkcontraerresultadosPOSRMaestros').dxCheckBox('instance').option('value')
                     },
                     onInitialized(e) {
-                        e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+                       
                     },
                     stateStoring: {
                         enabled: true,
@@ -858,7 +858,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                 autoExpandAll: !$('#ckkcontraerresultadosPOSRMaestros').dxCheckBox('instance').option('value')
             },
             onInitialized(e) {
-                e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+               
             },
             groupPanel: {
                 allowColumnDragging: true,

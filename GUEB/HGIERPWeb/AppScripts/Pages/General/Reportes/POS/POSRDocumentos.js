@@ -70,7 +70,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
                 autoExpandAll: !$('#ckkcontraerresultadosPOSRDocumentos').dxCheckBox('instance').option('value')
             },
             onInitialized(e) {
-                e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+               
             },
             stateStoring: {
                 enabled: true,
@@ -656,7 +656,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
                         autoExpandAll: !$('#ckkcontraerresultadosPOSRDocumentos').dxCheckBox('instance').option('value')
                     },
                     onInitialized(e) {
-                        e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+                       
                     },
                     stateStoring: {
                         enabled: true,
@@ -844,7 +844,7 @@ app.controller('POSRDocumentosController', function POSRDocumentosController($sc
                 autoExpandAll: !$('#ckkcontraerresultadosPOSRDocumentos').dxCheckBox('instance').option('value')
             },
             onInitialized(e) {
-                e.component.option("stateStoring.ignoreColumnOptionNames", ["filterValues"]);
+               
             },
             groupPanel: {
                 allowColumnDragging: true,
