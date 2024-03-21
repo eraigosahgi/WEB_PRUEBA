@@ -284,7 +284,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
             }),
             displayExpr: "StrDescripcion",
             valueExpr: "StrIdReporte",
-            value: result.Datos[0].StrIdReporte,
+            value: result.Datos.length > 0 ? result.Datos[0].StrIdReporte : "",
             onSelectionChanged: function (data) {
                 //Reiniciamos la lista de POSRCartera
                 sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');

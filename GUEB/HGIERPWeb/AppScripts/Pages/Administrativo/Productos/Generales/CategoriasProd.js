@@ -368,7 +368,7 @@ app.controller('GestionCategoriasProdController', function GestionCategoriasProd
             }
         },
         onClosed: function (data) {
-            setTimeout(function () { $('input[accesskey="CategoriasProd_IntEstado"]').focus(); }, 100);
+            setTimeout(function () { $('#txtCategoriasProd_IntEstado').focus(); }, 100);
         },
     }).dxValidator({
         validationGroup: ValidarGestionCategoriasProd,

@@ -24,7 +24,7 @@ app.controller('ConsultaCaracteristicasController', function ConsultaCaracterist
         $("#gridCaracteristicas").dxDataGrid({});
         Caracteristicas_Storage = [];
         AlmacenCaracteristicas = new DevExpress.data.ArrayStore({
-            key: "IdSeguridad",
+            key: "StrIdCaracteristica",
             data: Caracteristicas_Storage,
             onPush: function (changes) {
                 $("#gridCaracteristicas").dxDataGrid("instance").refresh();
@@ -446,6 +446,9 @@ app.controller('GestionCaracteristicasController', function GestionCaracteristic
                     ]
                 });
             }
+        },
+        onClosed: function (data) {
+            setTimeout(function () { $('#BtnGuardarCaracteristicas').focus(); }, 100);
         },
     }).dxValidator({
         validationGroup: ValidarGestionCaracteristicas,
