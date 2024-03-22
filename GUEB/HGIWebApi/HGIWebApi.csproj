@@ -418,6 +418,7 @@
     <Compile Include="ApiControllers\Contable\Procesos\ActualizaMovimientoApiController.cs" />
     <Compile Include="ApiControllers\Contable\Procesos\CierreAnualApiController.cs" />
     <Compile Include="ApiControllers\Contable\Procesos\GruposContablesApiController.cs" />
+    <Compile Include="ApiControllers\Crm\Servicio\CasosApiController.cs" />
     <Compile Include="ApiControllers\DemoController.cs" />
     <Compile Include="ApiControllers\Documentacion\DocumentacionController.cs" />
     <Compile Include="ApiControllers\Ecommerce\DireccionesCompradorApiController.cs" />
@@ -710,7 +711,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60526/</IISUrl>
+          <IISUrl>http://localhost:51131/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
