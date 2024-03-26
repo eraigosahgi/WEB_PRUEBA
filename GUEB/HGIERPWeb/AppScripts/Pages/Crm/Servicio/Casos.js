@@ -233,8 +233,21 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 },
                 {
                     caption: 'Nivel',
-                    dataField: 'IntNivel'
-                },                
+                    dataField: 'IntNivel',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IntIdNivel',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/NivelEvento/ObtenerLista`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IntIdNivel',
+                        displayExpr: 'StrDescripcion',
+                    }
+                },            
                 {
                     caption: 'Tercero',
                     dataField: 'StrTercero'

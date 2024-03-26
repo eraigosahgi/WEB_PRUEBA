@@ -227,8 +227,73 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-		#endregion
-		
+
+
+        /// <summary>
+        /// Consulta lista de niveles de caso filtrados compatibles con el control de DevExtreme dxLookup
+        /// </summary>
+        /// <param name="loadOptions">Opción de carga</param>
+        /// <param name="skip">Cantidad de elementos a ignorar</param>
+        /// <param name="take">Cantidad de elementos a obtener</param>
+        /// <param name="valida_permiso"></param>
+        /// <returns>Lista con niveles de caso</returns>
+        /// <author>Walter Rodríguez C.</author>
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                // Instanciar objeto Ctrl_NivelEvento
+                Ctrl_NivelEvento _ctrl = new Ctrl_NivelEvento(auth);
+
+                // Consultar datos
+                var resultado = _ctrl.ObtenerLista(loadOptions);
+
+                // Devolver resultado
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Consulta lista de Niveles de caso sin filtrar compatibles con el control de DevExtreme dxLookup
+        /// </summary>
+        /// <param name="loadOptions">Opción de carga</param>
+        /// <param name="valida_permiso"></param>
+        /// <returns>Lista con niveles de caso</returns>
+        /// <author>Walter Rodríguez C.</author>
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ObtenerLista(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                // Instanciar objeto Ctrl_NivelEvento
+                Ctrl_NivelEvento _ctrl = new Ctrl_NivelEvento(auth);
+
+                // Consultar datos
+                var resultado = _ctrl.ObtenerLista(loadOptions);
+
+                // Devolver resultado
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+        #endregion
+
         //Convertir
         #region Convertir
 
