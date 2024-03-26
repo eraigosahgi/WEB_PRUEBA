@@ -911,6 +911,27 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
                 * CRM
                 */
 			    // Maestros CRM
+		    case "Areas":
+		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/AreasConsulta.html", tituloPagina: "Areas", rutaPagina: "Areas" };
+		        break;
+		    case "EstadosCrm":
+		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/EstadosConsulta.html", tituloPagina: "Estados", rutaPagina: "Estados" };
+		        break;
+		    case "ReferenciasCasos":
+		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/ReferenciasConsulta.html", tituloPagina: "Referencias Casos", rutaPagina: "ReferenciasCasos" };
+		        break;
+		    case "Causas":
+		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/CausasConsulta.html", tituloPagina: "Causas", rutaPagina: "Causas" };
+		        break;
+		    case "Fuentes":
+		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/FuentesConsulta.html", tituloPagina: "Fuentes", rutaPagina: "Fuentes" };
+		        break;
+		    case "Resultados":
+		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/ResultadosConsulta.html", tituloPagina: "Resultados", rutaPagina: "Resultados" };
+		        break;
+            case "Niveles":
+		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/NivelEventoConsulta.html", tituloPagina: "Niveles", rutaPagina: "Niveles" };
+		        break;
 			    // Servicio
 		    case "Casos":
 		        PageInfo = { templateUrl: "../Pages/Crm/Servicio/CasosConsulta.html", tituloPagina: "Casos", rutaPagina: "Casos" };

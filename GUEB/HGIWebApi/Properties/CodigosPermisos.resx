@@ -819,4 +819,25 @@
   <data name="Categorias" xml:space="preserve">
     <value>2310118</value>
   </data>
+  <data name="Areas" xml:space="preserve">
+    <value>2710701</value>
+  </data>
+  <data name="Estados" xml:space="preserve">
+    <value>2710705</value>
+  </data>
+  <data name="ReferenciasCasos" xml:space="preserve">
+    <value>2710706</value>
+  </data>
+  <data name="CausasCrm" xml:space="preserve">
+    <value>2710707</value>
+  </data>
+  <data name="Fuentes" xml:space="preserve">
+    <value>27107010</value>
+  </data>
+  <data name="Niveles" xml:space="preserve">
+    <value>27107014</value>
+  </data>
+  <data name="Resultados" xml:space="preserve">
+    <value>27107011</value>
+  </data>
 </root>

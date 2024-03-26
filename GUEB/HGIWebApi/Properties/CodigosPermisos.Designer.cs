@@ -169,6 +169,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 2710701.
+        /// </summary>
+        internal static string Areas {
+            get {
+                return ResourceManager.GetString("Areas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 2310149.
         /// </summary>
         internal static string Bancos {
@@ -264,6 +273,15 @@ namespace HGIWebApi.Properties {
         internal static string Causas {
             get {
                 return ResourceManager.GetString("Causas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 2710707.
+        /// </summary>
+        internal static string CausasCrm {
+            get {
+                return ResourceManager.GetString("CausasCrm", resourceCulture);
             }
         }
         
@@ -682,6 +700,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 2710705.
+        /// </summary>
+        internal static string Estados {
+            get {
+                return ResourceManager.GetString("Estados", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 231023.
         /// </summary>
         internal static string FacturaciónElectrónica {
@@ -732,6 +759,15 @@ namespace HGIWebApi.Properties {
         internal static string Formatos {
             get {
                 return ResourceManager.GetString("Formatos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 27107010.
+        /// </summary>
+        internal static string Fuentes {
+            get {
+                return ResourceManager.GetString("Fuentes", resourceCulture);
             }
         }
         
@@ -984,6 +1020,15 @@ namespace HGIWebApi.Properties {
         internal static string Netos {
             get {
                 return ResourceManager.GetString("Netos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 27107014.
+        /// </summary>
+        internal static string Niveles {
+            get {
+                return ResourceManager.GetString("Niveles", resourceCulture);
             }
         }
         
@@ -1951,11 +1996,29 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 2710706.
+        /// </summary>
+        internal static string ReferenciasCasos {
+            get {
+                return ResourceManager.GetString("ReferenciasCasos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 2310821.
         /// </summary>
         internal static string RegistroPH {
             get {
                 return ResourceManager.GetString("RegistroPH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 27107011.
+        /// </summary>
+        internal static string Resultados {
+            get {
+                return ResourceManager.GetString("Resultados", resourceCulture);
             }
         }
         

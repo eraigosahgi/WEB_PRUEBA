@@ -19,6 +19,22 @@ namespace HGIWebApi.ApiControllers
 
         private string CodigoOpcion = CodigosPermisos.Referencias;
 
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+
+                case 27:
+                    CodigoOpcion = CodigosPermisos.ReferenciasCasos;//Permiso CRM
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Productos; //Permiso administrativo
+                    break;
+            }
+        }
+
         #region Consultar
         // GET: api/ReferenciasApi
         [JwtAuthentication]
@@ -28,6 +44,8 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 HGICtrlGeneral.Terceros.Ctrl_Referencias _objeto = new HGICtrlGeneral.Terceros.Ctrl_Referencias(auth);
@@ -113,6 +131,8 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 HGICtrlGeneral.Terceros.Ctrl_Referencias _objeto = new HGICtrlGeneral.Terceros.Ctrl_Referencias(auth);
                 var resultado = _objeto.Obtener(loadOptions);
@@ -132,7 +152,7 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
-
+                ActualizarPermisoAplicacion();
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 HGICtrlGeneral.Terceros.Ctrl_Referencias _objeto = new HGICtrlGeneral.Terceros.Ctrl_Referencias(auth);
                 var resultado = _objeto.Obtener(loadOptions);

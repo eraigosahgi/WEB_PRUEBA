@@ -418,6 +418,11 @@
     <Compile Include="ApiControllers\Contable\Procesos\ActualizaMovimientoApiController.cs" />
     <Compile Include="ApiControllers\Contable\Procesos\CierreAnualApiController.cs" />
     <Compile Include="ApiControllers\Contable\Procesos\GruposContablesApiController.cs" />
+    <Compile Include="ApiControllers\Crm\AreasApiController.cs" />
+    <Compile Include="ApiControllers\Crm\EstadosApiController.cs" />
+    <Compile Include="ApiControllers\Crm\FuentesApiController.cs" />
+    <Compile Include="ApiControllers\Crm\NivelEventoApiController.cs" />
+    <Compile Include="ApiControllers\Crm\ResultadosApiController.cs" />
     <Compile Include="ApiControllers\Crm\Servicio\CasosApiController.cs" />
     <Compile Include="ApiControllers\DemoController.cs" />
     <Compile Include="ApiControllers\Documentacion\DocumentacionController.cs" />
@@ -707,7 +712,7 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>True</UseIIS>
+          <UseIIS>False</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
