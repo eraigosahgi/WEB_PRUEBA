@@ -216,8 +216,21 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 //},
                 {
                     caption: 'Estado',
-                    dataField: 'IntEstado'
-                },                
+                    dataField: 'IntEstado',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IntIdEstado',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Estados/ObtenerLista`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IntIdEstado',
+                        displayExpr: 'StrDescripcion',
+                    }
+                },
                 {
                     caption: 'Nivel',
                     dataField: 'IntNivel'

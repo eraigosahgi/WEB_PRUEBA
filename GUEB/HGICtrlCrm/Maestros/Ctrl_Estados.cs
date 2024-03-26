@@ -157,6 +157,28 @@ namespace HGICtrlCrm
         }
 
         /// <summary>
+        /// Consulta lista de estados de caso compatibles con el control de DevExtreme dxLookup
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>Lista de estados de caso</returns>
+        public LoadResult ObtenerLista(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                // Declarar variable
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+
+                resultado = DataSourceLoader.Load(context.TblEstado, loadOptions);
+                return resultado;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+        }
+
+        /// <summary>
         /// Obtiene datos por cÃ³digo
         /// </summary>
         /// <param name="codigo">cÃ³digo</param>
