@@ -1,10 +1,14 @@
-﻿<!DOCTYPE html>
-<html>
-<head>
-    <title></title>
-	<meta charset="utf-8" />
-</head>
-<body>
+﻿<div class="row">
+    <div class="col-md-12">
+        <div class="card" ng-app="app" ng-controller="ConsultaCasosController">
 
-</body>
-</html>
+            <div class="card-body" id="PnlGridCasos">
+                <div id="gridCasos"></div>
+            </div>
+
+            <div id="PnlGestionCasos" style="display:none">
+                <div data-ng-include="'/Views/Pages/Crm/Servicio/CasosGestion.html'"></div>
+            </div>
+        </div>
+    </div>
+</div>

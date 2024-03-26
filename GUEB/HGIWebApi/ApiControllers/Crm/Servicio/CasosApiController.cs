@@ -1,39 +1,128 @@
-﻿//using System;
-//using System.Collections.Generic;
-//using System.Linq;
-//using System.Net;
-//using System.Net.Http;
-//using System.Web.Http;
+﻿using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Properties;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+using HGICtrlCrm.Servicio;
 
-//namespace HGIWebApi.ApiControllers.Crm.Servicio
-//{
-//    public class CasosApiController : ApiController
-//    {
-//        // GET api/<controller>
-//        public IEnumerable<string> Get()
-//        {
-//            return new string[] { "value1", "value2" };
-//        }
+namespace HGIWebApi.ApiControllers
+{
+    [Route("api/Casos/{action}")]
+    public class CasosApiController : ApiController
+    {
+        // Código permiso
+        private string CodigoOpcion = CodigosPermisos.Crm;
 
-//        // GET api/<controller>/5
-//        public string Get(int id)
-//        {
-//            return "value";
-//        }
+        #region Consultar
+        /// <summary>
+        /// Obtiene todos los casos para la grid
+        /// </summary>
+        /// <param name="valida_permiso"></param>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage Consultar(bool valida_permiso = true)
+        {
+            try
+            {
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-//        // POST api/<controller>
-//        public void Post([FromBody]string value)
-//        {
-//        }
+                // Instanciar objeto del controlador
+                Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
 
-//        // PUT api/<controller>/5
-//        public void Put(int id, [FromBody]string value)
-//        {
-//        }
+                // Invocar método del controlador
+                List<TblEventos> datos = _ctrl.Consultar();
 
-//        // DELETE api/<controller>/5
-//        public void Delete(int id)
-//        {
-//        }
-//    }
-//}
+                // Armar objeto de respuesta
+                object resultado;
+                resultado = new
+                {
+                    // Permisos
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    // Datos
+                    Datos = Convertir(datos)
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }        
+        #endregion
+
+        #region Convertir        
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">Lista de TblEventos</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(List<TblEventos> result)
+        {
+
+            object resultado = result.Select(res => new
+            {
+                res.IntIdEvento,
+                res.IntEmpresa,
+                res.IntTransaccion,
+                res.IntDocumento,
+                res.DatFecha,
+                res.StrTercero,
+                res.Oportunidad,
+                res.StrSolicito,
+                res.StrRecibio,
+                res.StrAtendio,
+                res.StrUsuarioAsignado,
+                res.StrUsuarioCerro,
+                res.DatFechaSol,
+                res.StrReferencia,
+                res.StrTipoEventoI,
+                res.StrDescripcion,
+                res.StrDiagnostico,
+                res.DatFechaDiagnostico,
+                res.DatFechaCerro,
+                res.DatFechaUltAct,
+                res.DatFechaProy,
+                res.DatFecha2,
+                res.DatFecha3,
+                res.DatFecha4,
+                res.StrSolucion,
+                res.StrCausa,
+                res.StrArea,
+                res.StrTiempo,
+                res.IntValor,
+                res.IntActualizado,
+                res.IntPrioridad,
+                res.StrTipoEvento,
+                res.IntNivel,
+                res.IntEstado,
+                res.StrVersion,
+                res.IntReqAccion,
+                res.IntAccion,
+                res.IntSatisfaccion,
+                res.IntEnvioEmail,
+                res.IntEventoOrigen,
+                res.IdSeguridad,
+                res.DatFechaInicio,
+                res.StrParametro4,
+                res.IntPorAvance,
+            });
+
+            return resultado;
+        }
+
+        #endregion
+    }
+}
