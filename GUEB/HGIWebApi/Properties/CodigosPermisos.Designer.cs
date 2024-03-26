@@ -2131,6 +2131,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 2710702.
+        /// </summary>
+        internal static string TiposCasos {
+            get {
+                return ResourceManager.GetString("TiposCasos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 2310121.
         /// </summary>
         internal static string TiposTerceros {

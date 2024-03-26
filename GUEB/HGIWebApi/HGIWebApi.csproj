@@ -424,6 +424,7 @@
     <Compile Include="ApiControllers\Crm\NivelEventoApiController.cs" />
     <Compile Include="ApiControllers\Crm\ResultadosApiController.cs" />
     <Compile Include="ApiControllers\Crm\Servicio\CasosApiController.cs" />
+    <Compile Include="ApiControllers\Crm\TiposEventoApiController.cs" />
     <Compile Include="ApiControllers\DemoController.cs" />
     <Compile Include="ApiControllers\Documentacion\DocumentacionController.cs" />
     <Compile Include="ApiControllers\Ecommerce\DireccionesCompradorApiController.cs" />
@@ -712,11 +713,11 @@
     <VisualStudio>
       <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
         <WebProjectProperties>
-          <UseIIS>False</UseIIS>
+          <UseIIS>True</UseIIS>
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:51131/</IISUrl>
+          <IISUrl>http://localhost:60526/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

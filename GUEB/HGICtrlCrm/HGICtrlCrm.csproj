@@ -66,6 +66,7 @@
     <Compile Include="Maestros\Ctrl_Fuentes.cs" />
     <Compile Include="Maestros\Ctrl_NivelEvento.cs" />
     <Compile Include="Maestros\Ctrl_Resultados.cs" />
+    <Compile Include="Maestros\Ctrl_TiposEvento.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Servicio\Ctrl_Casos.cs" />
   </ItemGroup>

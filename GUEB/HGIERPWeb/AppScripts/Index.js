@@ -932,6 +932,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
             case "Niveles":
 		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/NivelEventoConsulta.html", tituloPagina: "Niveles", rutaPagina: "Niveles" };
 		        break;
+            case "TiposCasos":
+                PageInfo = { templateUrl: "../Pages/Crm/Maestros/TiposEventoConsulta.html", tituloPagina: "Tipos de Casos", rutaPagina: "TiposCasos" };
+		        break;
 			    // Servicio
 		    case "Casos":
 		        PageInfo = { templateUrl: "../Pages/Crm/Servicio/CasosConsulta.html", tituloPagina: "Casos", rutaPagina: "Casos" };

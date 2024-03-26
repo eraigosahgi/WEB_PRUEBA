@@ -840,4 +840,7 @@
   <data name="Resultados" xml:space="preserve">
     <value>27107011</value>
   </data>
+  <data name="TiposCasos" xml:space="preserve">
+    <value>2710702</value>
+  </data>
 </root>

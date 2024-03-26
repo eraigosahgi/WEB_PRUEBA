@@ -238,6 +238,7 @@
     <Content Include="AppScripts\Pages\Crm\Maestros\NivelEvento.js" />
     <Content Include="AppScripts\Pages\Crm\Maestros\Referencias.js" />
     <Content Include="AppScripts\Pages\Crm\Maestros\Resultados.js" />
+    <Content Include="AppScripts\Pages\Crm\Maestros\TiposEvento.js" />
     <Content Include="AppScripts\Pages\Crm\Servicio\Casos.js" />
     <Content Include="AppScripts\Pages\Crm\VisorGerencial\VisorGerencial.js" />
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
@@ -403,6 +404,7 @@
     <Content Include="AppScripts\Services\Crm\Maestros\SrvNivelEvento.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvReferencias.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvResultados.js" />
+    <Content Include="AppScripts\Services\Crm\Maestros\SrvTiposEvento.js" />
     <Content Include="AppScripts\Services\Crm\Servicio\SrvCasos.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvDireccionesComprador.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvEcommerceComprador.js" />
@@ -3492,6 +3494,8 @@
     <Content Include="Views\Pages\Crm\Maestros\ReferenciasGestion.html" />
     <Content Include="Views\Pages\Crm\Maestros\ResultadosConsulta.html" />
     <Content Include="Views\Pages\Crm\Maestros\ResultadosGestion.html" />
+    <Content Include="Views\Pages\Crm\Maestros\TiposEventoConsulta.html" />
+    <Content Include="Views\Pages\Crm\Maestros\TiposEventoGestion.html" />
     <Content Include="Views\Pages\Crm\Servicio\CasosConsulta.html" />
     <Content Include="Views\Pages\Crm\Servicio\CasosGestion.html" />
     <Content Include="Views\Pages\Crm\Servicio\NuevoCaso.html" />
