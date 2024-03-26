@@ -155,8 +155,30 @@ objeto_retorno.IdSeguridad = objeto.IdSeguridad;
                 throw new ApplicationException(e.Message, e.InnerException);
             }
         }
-		
-		/// <summary>
+
+        /// <summary>
+        /// Consulta lista de tipos de caso compatibles con el control de DevExtreme dxLookup
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>Lista con tipos de casos</returns>
+        public LoadResult ObtenerLista(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                // Declarar variable
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+
+                resultado = DataSourceLoader.Load(context.TblTiposEvento, loadOptions);
+                return resultado;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+        }
+
+        /// <summary>
         /// Obtiene datos por cÃ³digo
         /// </summary>
         /// <param name="codigo">cÃ³digo</param>

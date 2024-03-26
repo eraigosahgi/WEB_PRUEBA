@@ -21,10 +21,10 @@ namespace HGIWebApi.ApiControllers
 
         #region Consultar
         /// <summary>
-        /// Obtiene todos los casos para la grid
+        /// Obtiene casos para la grid
         /// </summary>
-        /// <param name="valida_permiso"></param>
-        /// <returns></returns>
+        /// <param name="valida_permiso">Opción para validar o no permisos.</param>
+        /// <returns>Lista de casos</returns>
         [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
@@ -60,7 +60,7 @@ namespace HGIWebApi.ApiControllers
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
-        }        
+        }
         #endregion
 
         #region Convertir        

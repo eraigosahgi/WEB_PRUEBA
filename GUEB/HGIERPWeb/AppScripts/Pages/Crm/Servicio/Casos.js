@@ -195,7 +195,20 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 },
                 {
                     caption: 'Tipo',
-                    dataField: 'StrTipoEvento'
+                    dataField: 'StrTipoEvento',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdTipo',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/TiposEvento/ObtenerLista`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdTipo',
+                        displayExpr: 'StrDescripcion',
+                    }
                 },
                 //{
                 //    caption: 'StrTipoEventoI',
@@ -204,11 +217,11 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 {
                     caption: 'Estado',
                     dataField: 'IntEstado'
-                },
+                },                
                 {
                     caption: 'Nivel',
                     dataField: 'IntNivel'
-                },
+                },                
                 {
                     caption: 'Tercero',
                     dataField: 'StrTercero'
