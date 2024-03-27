@@ -176,12 +176,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 //{
                 //    caption: 'IdUsuarioA',
                 //    dataField: 'StrIdUsuarioA',
-                //    dataType: 'String',
                 //    dataType: 'boolean',
-                //    dataType: 'number',
-                //    dataType: 'date',
                 //    showInColumnChooser: false,
-                //    visible: false
                 //},
 
                 {
@@ -196,6 +192,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 {
                     caption: 'Tipo',
                     dataField: 'StrTipoEvento',
+                    dataType: 'string',
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'StrIdTipo',
@@ -217,6 +214,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 {
                     caption: 'Estado',
                     dataField: 'IntEstado',
+                    dataType: 'string',
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'IntIdEstado',
@@ -251,6 +249,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 {
                     caption: 'Tercero',
                     dataField: 'StrTercero',
+                    dataType: 'string',
                     lookup: {
                         dataSource: DevExpress.data.AspNet.createStore({
                             key: 'StrIdTercero',
@@ -276,12 +275,14 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 },
                 {
                     caption: 'Recibió',
-                    dataField: 'StrRecibio'
+                    dataField: 'StrRecibio',
+                    dataType: 'string',
                 },
                 {
                     caption: 'Fecha',
                     dataField: 'DatFecha',
-                    dataType: 'date',
+                    dataType: 'datetime',
+                    format: "yyyy-MM-dd hh:mm a",
                 },                
                 {
                     caption: 'Tiempo',
@@ -289,7 +290,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 },
                 {
                     caption: 'Atendió',
-                    dataField: 'StrAtendio'
+                    dataField: 'StrAtendio',
+                    dataType: 'string',
                 },
                 {
                     caption: 'Fecha de atención',
@@ -300,24 +302,28 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 {
                     caption: 'Última actualización',
                     dataField: 'DatFechaUltAct',
-                    dataType: 'date',
+                    dataType: 'datetime',
+                    format: "yyyy-MM-dd hh:mm a",
                 },
                 {
                     caption: 'Fecha proyectada',
                     dataField: 'DatFechaProy',
                     dataType: 'date',
+                    format: "yyyy-MM-dd",
                     visible: false
                 },
                 {
                     caption: 'Segunda fecha proyectada',
                     dataField: 'DatFecha2',
                     dataType: 'date',
+                    format: "yyyy-MM-dd",
                     visible: false
                 },
                 {
                     caption: 'Fecha de cierre',
                     dataField: 'DatFechaCerro',
                     dataType: 'date',
+                    format: "yyyy-MM-dd",
                     visible: false
                 },                
                 //{
