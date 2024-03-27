@@ -79,6 +79,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 2710703.
+        /// </summary>
+        internal static string Actividades {
+            get {
+                return ResourceManager.GetString("Actividades", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 2310127.
         /// </summary>
         internal static string ActividadesEco {
@@ -597,6 +606,15 @@ namespace HGIWebApi.Properties {
         internal static string Detalle {
             get {
                 return ResourceManager.GetString("Detalle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 2710704.
+        /// </summary>
+        internal static string Diagnosticos {
+            get {
+                return ResourceManager.GetString("Diagnosticos", resourceCulture);
             }
         }
         
@@ -2217,6 +2235,15 @@ namespace HGIWebApi.Properties {
         internal static string Vendedores {
             get {
                 return ResourceManager.GetString("Vendedores", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 2710708.
+        /// </summary>
+        internal static string Versiones {
+            get {
+                return ResourceManager.GetString("Versiones", resourceCulture);
             }
         }
         

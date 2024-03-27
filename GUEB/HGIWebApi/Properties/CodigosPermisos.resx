@@ -843,4 +843,13 @@
   <data name="TiposCasos" xml:space="preserve">
     <value>2710702</value>
   </data>
+  <data name="Actividades" xml:space="preserve">
+    <value>2710703</value>
+  </data>
+  <data name="Diagnosticos" xml:space="preserve">
+    <value>2710704</value>
+  </data>
+  <data name="Versiones" xml:space="preserve">
+    <value>2710708</value>
+  </data>
 </root>
