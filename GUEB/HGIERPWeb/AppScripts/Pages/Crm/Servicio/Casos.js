@@ -247,10 +247,32 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         valueExpr: 'IntIdNivel',
                         displayExpr: 'StrDescripcion',
                     }
-                },            
+                },
                 {
                     caption: 'Tercero',
-                    dataField: 'StrTercero'
+                    dataField: 'StrTercero',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdTercero',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Terceros/Obtener?valida_permiso=false`,
+                            loadParams: { select: "['StrIdTercero', 'StrNombre']" },
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        searchMode: "contains",
+                        searchExpr: ['StrIdTercero', 'StrNombre'],
+                        valueExpr: 'StrIdTercero',
+                        displayExpr: function(item) {
+                            if (!item) {
+                                return '';
+                            }
+
+                            return `${item.StrIdTercero} - ${item.StrNombre}`;
+                        },
+                    },
                 },
                 {
                     caption: 'Recibió',
