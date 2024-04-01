@@ -182,7 +182,45 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 
                 {
                     caption: 'Prioridad',
-                    dataField: 'IntPrioridad'
+                    dataField: 'IntPrioridad',
+                    width: 100,
+                    minWidth: 20,
+                    alignment: 'center',
+                    cellTemplate(container, options) {
+                        // Valores por defecto
+                        let bgColor = "";
+                        let txtColor = "#333";
+                        let txtPrioridad = "";
+
+                        // Obtener prioridad
+                        let prioridadCaso = options.value;
+
+                        // Prioridad alta
+                        if (prioridadCaso == 1) {
+                            bgColor = "colorPrioridad_Alta";
+                            txtColor = "#fff";
+                            txtPrioridad = "Prioridad Alta";
+                        }
+
+                        // Prioridad media
+                        if (prioridadCaso == 2) {
+                            bgColor = "colorPrioridad_Media";
+                            txtColor = "#383838";
+                            txtPrioridad = "Prioridad Media";
+                        }
+
+                        // Prioridad baja
+                        if (prioridadCaso == 3) {
+                            bgColor = "colorPrioridad_Baja";
+                            txtColor = "#fff";
+                            txtPrioridad = "Prioridad Baja";
+                        }
+
+                        container.context.className = bgColor;
+                        container.context.title = txtPrioridad;
+
+                        $('<div style="color: ' + txtColor + '; border-color: ' + bgColor + ';">' + prioridadCaso + '</div>').appendTo(container);
+                    },
                 },
                 {
                     caption: 'Caso',
