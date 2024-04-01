@@ -137,6 +137,16 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             //        $("#gridCasos").dxDataGrid("instance").refresh();
             //    }
             //},
+            selection: {
+                mode: 'single',
+            },
+            onSelectionChanged(e) {
+                e.component.collapseAll(-1);
+                e.component.expandRow(e.currentSelectedRowKeys[0]);
+            },
+            onContentReady(e) {
+                if (!e.component.getSelectedRowKeys().length) { e.component.selectRowsByIndexes(0); }
+            },
             columns: [
 			    //{
 			    //    caption: "Gestión",
@@ -488,7 +498,16 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 //    caption: 'IntPorAvance',
                 //    dataField: 'IntPorAvance'
                 //},
-            ]
+            ],
+            masterDetail: {
+                enabled: false,
+                template(container, options) {
+                    // Obtener info caso
+                    const currentCasoData = options.data;
+                    
+                    container.append($(`<div class="infoCaso"><p class="solicitaCaso" style="line-height: 15px;"><b>Solicita:</b> ${currentCasoData.StrSolicito}</p><p class="sintomaCaso" style="line-height: 15px;"><b>Síntoma:</b> ${currentCasoData.StrDescripcion}</p><p class="solucionCaso" style="line-height: 15px;"><b>Solución:</b> ${currentCasoData.StrSolucion}</p></div>`));
+                },
+            },
         });
     }
 
