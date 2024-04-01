@@ -285,8 +285,24 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     format: "yyyy-MM-dd hh:mm a",
                 },                
                 {
-                    caption: 'Tiempo',
-                    dataField: 'StrTiempo'
+                    caption: 'Tiempo transcurrido',
+                    dataField: 'StrTiempo',
+                    calculateDisplayValue: function (rowData) {
+                        // Obtener fechas del caso
+                        let fechaFinCaso = rowData.DatFechaCerro ? rowData.DatFechaCerro : new Date();
+
+                        // Calcular tiempo transcurrido
+                        let diffTime = Math.abs(new Date(rowData.DatFecha).valueOf() - new Date(fechaFinCaso).valueOf());
+                        let days = diffTime / (24*60*60*1000);
+                        let hours = (days % 1) * 24;
+                        let minutes = (hours % 1) * 60;
+                        let secs = (minutes % 1) * 60;
+                        [days, hours, minutes, secs] = [Math.floor(days), Math.floor(hours), Math.floor(minutes), Math.floor(secs)]
+
+                        let totalHoras = diffTime / 3600000;
+
+                        return Math.floor(totalHoras) + ":" + minutes + ":" + secs;
+                    }
                 },
                 {
                     caption: 'Atendió',
