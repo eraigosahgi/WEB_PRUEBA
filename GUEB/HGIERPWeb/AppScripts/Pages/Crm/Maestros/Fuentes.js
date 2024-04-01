@@ -23,7 +23,7 @@ app.controller('ConsultaFuentesController', function ConsultaFuentesController($
 
         $("#gridFuentes").dxDataGrid({});
         Fuentes_Storage = [];
-        AlmacenFuentes= new DevExpress.data.ArrayStore({
+        AlmacenFuentes = new DevExpress.data.ArrayStore({
             key: "IdFuente",
             data: Fuentes_Storage,
             onPush: function (changes) {
@@ -123,7 +123,7 @@ app.controller('ConsultaFuentesController', function ConsultaFuentesController($
 			        caption: "Gestión",
 			        width: 51,
 			        showInColumnChooser: false,
-					allowExporting: false,
+			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
@@ -154,13 +154,15 @@ app.controller('ConsultaFuentesController', function ConsultaFuentesController($
 			        }
 			    },
 				{
-caption:'IdFuente',
-dataField:'IdFuente'
-},
-{
-caption:'Descripcion',
-dataField:'Descripcion'
-},
+				    caption: 'IdFuente',
+                    dataType: 'string',
+				    dataField: 'IdFuente'
+				},
+                {
+                    caption: 'Descripcion',
+                    dataType: 'string',
+                    dataField: 'Descripcion'
+                },
 
             ]
         });
@@ -214,118 +216,149 @@ Datos_Fuentes_Descripcion,
 	});
 
     // Código
-	$('#txtFuentes_IdFuente').dxTextBox({
-tabIndex: codpermiso_Fuentes + '0',
-accessKey:'Fuentes_IdFuente',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Fuentes_IdFuente = data.value;
+    $('#txtFuentes_IdFuente').dxTextBox({
+        tabIndex: codpermiso_Fuentes + '0',
+        accessKey: 'Fuentes_IdFuente',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Fuentes_IdFuente = data.value;
 
-// Validar campo vacío
-if (Datos_Fuentes_IdFuente == '' || Datos_Fuentes_IdFuente == null){
-$('#txtFuentes_IdFuente').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionFuentes,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IdFuente requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenFuentes, 'IdFuente', data.component._changedValue, 'Fuentes');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionFuentes,
-validationRules: [
-{
-type: 'required',
-message: 'IdFuente requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Fuentes_IdFuente == '' || Datos_Fuentes_IdFuente == null) {
+                $('#txtFuentes_IdFuente').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionFuentes,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+        onFocusOut: function (data) {
+            if (Proceso == 'Nuevo') {
+                MaestroExiste_v2(AlmacenFuentes, 'IdFuente', data.component._changedValue, 'Fuentes');
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionFuentes,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Código requerido.'
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código permite máximo 50 caracteres."
+        }
+        ]
+    });
 
-$('#txtFuentes_Descripcion').dxTextBox({
-tabIndex: codpermiso_Fuentes + '1',
-accessKey:'Fuentes_Descripcion',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Fuentes_Descripcion = data.value;
+    $('#txtFuentes_Descripcion').dxTextBox({
+        tabIndex: codpermiso_Fuentes + '1',
+        accessKey: 'Fuentes_Descripcion',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Fuentes_Descripcion = data.value;
 
-// Validar campo vacío
-if (Datos_Fuentes_Descripcion == '' || Datos_Fuentes_Descripcion == null){
-$('#txtFuentes_Descripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionFuentes,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Descripcion requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenFuentes, 'Descripcion', data.component._changedValue, 'Fuentes');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionFuentes,
-validationRules: [
-{
-type: 'required',
-message: 'Descripcion requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Fuentes_Descripcion == '' || Datos_Fuentes_Descripcion == null) {
+                $('#txtFuentes_Descripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionFuentes,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripción requerida.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionFuentes,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Descripción permite máximo 50 caracteres."
+        }
+        ]
+    });
 
 
 
     // Botón Guardar
     $("#BtnGuardarFuentes").dxButton({
-        tabIndex: codpermiso_Fuentes+'2',
+        tabIndex: codpermiso_Fuentes + '2',
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionFuentes,
         onClick: function (e) {
-			// Validar campo vacío
-if (Datos_Fuentes_IdFuente == '' || Datos_Fuentes_IdFuente == null){
-$('#txtFuentes_IdFuente').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionFuentes,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IdFuente requerido(a)'
-},
-]
-});
-}
+            
+            // Validar campo vacío
+            if (Datos_Fuentes_IdFuente == '' || Datos_Fuentes_IdFuente == null) {
+                $('#txtFuentes_IdFuente').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionFuentes,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Fuentes_Descripcion == '' || Datos_Fuentes_Descripcion == null){
-$('#txtFuentes_Descripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionFuentes,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Descripcion requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Fuentes_Descripcion == '' || Datos_Fuentes_Descripcion == null) {
+                $('#txtFuentes_Descripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionFuentes,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripción requerida.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
 
-
-			
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarFuentes();
@@ -340,7 +373,7 @@ message: 'Descripcion requerido(a)'
 
             var ObjFuentes = ({
                 IdFuente: Datos_Fuentes_IdFuente,
-Descripcion: Datos_Fuentes_Descripcion,
+                Descripcion: Datos_Fuentes_Descripcion,
 
             });
 
@@ -348,7 +381,7 @@ Descripcion: Datos_Fuentes_Descripcion,
                 data = data.Datos;
                 var NuevaFuentes = [{
                     IdFuente: data.IdFuente,
-Descripcion: data.Descripcion,
+                    Descripcion: data.Descripcion,
 
                 }];
 
@@ -362,8 +395,8 @@ Descripcion: data.Descripcion,
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }
 			, function (response) {
-                $('#Fuentes_IdFuente').focus();
-            }
+			    $('#Fuentes_IdFuente').focus();
+			}
 			);
         }
 
@@ -372,7 +405,7 @@ Descripcion: data.Descripcion,
 
             var ObjFuentes = ({
                 IdFuente: Datos_Fuentes_IdFuente,
-Descripcion: Datos_Fuentes_Descripcion,
+                Descripcion: Datos_Fuentes_Descripcion,
 
             });
 
@@ -380,7 +413,7 @@ Descripcion: Datos_Fuentes_Descripcion,
                 data = data.Datos;
                 var FuentesActualizada = {
                     IdFuente: data.IdFuente,
-Descripcion: data.Descripcion,
+                    Descripcion: data.Descripcion,
 
                 };
 
@@ -418,33 +451,33 @@ Descripcion: data.Descripcion,
         limpiarFuentes();
 
         Proceso = "Nuevo";
-		
+
         $('input[accesskey="Fuentes_IdFuente"]').attr('id', 'Fuentes_IdFuente');
-		$('#Fuentes_IdFuente').focus();
+        $('#Fuentes_IdFuente').focus();
 
     }
 
     //Editar
     $rootScope.editarFuentes = function (data) {
         CodigoFuentesGlobal = data.IdFuente;
-		//MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
+        //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_Fuentes_IdFuente(data.IdFuente, true);
-Set_Fuentes_Descripcion(data.Descripcion, true);
+        Set_Fuentes_Descripcion(data.Descripcion, false);
 
 
         Proceso = "Editar";
-      
-		//MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-		$('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-		$('#CONTROLADOR_CAMPO').focus();
+
+        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
+        $('input[accesskey="Fuentes_Descripcion"]').attr('id', 'Fuentes_Descripcion');
+        $('#Fuentes_Descripcion').focus();
 
     }
 
     // Función para limpiar el formulario de Fuentes
     limpiarFuentes = function () {
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
-		Set_Fuentes_IdFuente('', false);
-Set_Fuentes_Descripcion('', false);
+        Set_Fuentes_IdFuente('', false);
+        Set_Fuentes_Descripcion('', false);
 
 
         Proceso = "Nuevo";
@@ -452,13 +485,13 @@ Set_Fuentes_Descripcion('', false);
     }
 
     $("#BtnCancelarFuentes").dxButton({
-        tabIndex: codpermiso_Fuentes+'3',
+        tabIndex: codpermiso_Fuentes + '3',
         icon: "close",
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-			FuentesIrAConsulta();
-		}
+            FuentesIrAConsulta();
+        }
     });
 
     document.addEventListener('keyup', function (evt) {
@@ -478,12 +511,12 @@ Set_Fuentes_Descripcion('', false);
 });
 
 // Funciones para asignar valores a los campos
-function Set_Fuentes_IdFuente(IdFuente_Fuentes, deshabilitado){
-$('#txtFuentes_IdFuente').dxTextBox({value: IdFuente_Fuentes, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Fuentes_IdFuente(IdFuente_Fuentes, deshabilitado) {
+    $('#txtFuentes_IdFuente').dxTextBox({ value: IdFuente_Fuentes, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Fuentes_Descripcion(Descripcion_Fuentes, deshabilitado){
-$('#txtFuentes_Descripcion').dxTextBox({value: Descripcion_Fuentes, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Fuentes_Descripcion(Descripcion_Fuentes, deshabilitado) {
+    $('#txtFuentes_Descripcion').dxTextBox({ value: Descripcion_Fuentes, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 

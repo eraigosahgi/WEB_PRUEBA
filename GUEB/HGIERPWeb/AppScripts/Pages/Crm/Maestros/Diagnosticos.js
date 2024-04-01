@@ -23,7 +23,7 @@ app.controller('ConsultaDiagnosticosController', function ConsultaDiagnosticosCo
 
         $("#gridDiagnosticos").dxDataGrid({});
         Diagnosticos_Storage = [];
-        AlmacenDiagnosticos= new DevExpress.data.ArrayStore({
+        AlmacenDiagnosticos = new DevExpress.data.ArrayStore({
             key: "StrIdDiagnostico",
             data: Diagnosticos_Storage,
             onPush: function (changes) {
@@ -123,7 +123,7 @@ app.controller('ConsultaDiagnosticosController', function ConsultaDiagnosticosCo
 			        caption: "Gestión",
 			        width: 51,
 			        showInColumnChooser: false,
-					allowExporting: false,
+			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
@@ -154,21 +154,30 @@ app.controller('ConsultaDiagnosticosController', function ConsultaDiagnosticosCo
 			        }
 			    },
 				{
-caption:'StrIdDiagnostico',
-dataField:'StrIdDiagnostico'
-},
-{
-caption:'StrDescripcion',
-dataField:'StrDescripcion'
-},
-{
-caption:'IntTipo',
-dataField:'IntTipo'
-},
-{
-caption:'StrObservacion',
-dataField:'StrObservacion'
-},
+				    caption: 'Código',
+                    dataType: 'string',
+				    dataField: 'StrIdDiagnostico'
+				},
+                {
+                    caption: 'Descripción',
+                    dataType: 'string',
+                    dataField: 'StrDescripcion'
+                },
+                {
+                    caption: 'IntTipo',
+                    dataType: 'number',
+                    dataField: 'IntTipo',
+                    lookup: {
+                        dataSource: listaDiagnosticos,
+                        valueExpr: 'ID',
+                        displayExpr: 'ID'
+                    }
+                },
+                {
+                    caption: 'StrObservacion',
+                    dataType: 'string',
+                    dataField: 'StrObservacion'
+                },
 
             ]
         });
@@ -224,218 +233,269 @@ Datos_Diagnosticos_StrObservacion,
 	});
 
     // Código
-	$('#txtDiagnosticos_StrIdDiagnostico').dxTextBox({
-tabIndex: codpermiso_Diagnosticos + '0',
-accessKey:'Diagnosticos_StrIdDiagnostico',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Diagnosticos_StrIdDiagnostico = data.value;
+    $('#txtDiagnosticos_StrIdDiagnostico').dxTextBox({
+        tabIndex: codpermiso_Diagnosticos + '0',
+        accessKey: 'Diagnosticos_StrIdDiagnostico',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Diagnosticos_StrIdDiagnostico = data.value;
 
-// Validar campo vacío
-if (Datos_Diagnosticos_StrIdDiagnostico == '' || Datos_Diagnosticos_StrIdDiagnostico == null){
-$('#txtDiagnosticos_StrIdDiagnostico').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionDiagnosticos,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdDiagnostico requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenDiagnosticos, 'StrIdDiagnostico', data.component._changedValue, 'Diagnosticos');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionDiagnosticos,
-validationRules: [
-{
-type: 'required',
-message: 'StrIdDiagnostico requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Diagnosticos_StrIdDiagnostico == '' || Datos_Diagnosticos_StrIdDiagnostico == null) {
+                $('#txtDiagnosticos_StrIdDiagnostico').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionDiagnosticos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+        onFocusOut: function (data) {
+            if (Proceso == 'Nuevo') {
+                MaestroExiste_v2(AlmacenDiagnosticos, 'StrIdDiagnostico', data.component._changedValue, 'Diagnosticos');
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionDiagnosticos,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Código requerido.'
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código permite máximo 50 caracteres."
+        }
+        ]
+    });
 
-$('#txtDiagnosticos_StrDescripcion').dxTextBox({
-tabIndex: codpermiso_Diagnosticos + '1',
-accessKey:'Diagnosticos_StrDescripcion',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Diagnosticos_StrDescripcion = data.value;
+    $('#txtDiagnosticos_StrDescripcion').dxTextBox({
+        tabIndex: codpermiso_Diagnosticos + '1',
+        accessKey: 'Diagnosticos_StrDescripcion',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Diagnosticos_StrDescripcion = data.value;
 
-// Validar campo vacío
-if (Datos_Diagnosticos_StrDescripcion == '' || Datos_Diagnosticos_StrDescripcion == null){
-$('#txtDiagnosticos_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionDiagnosticos,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenDiagnosticos, 'StrDescripcion', data.component._changedValue, 'Diagnosticos');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionDiagnosticos,
-validationRules: [
-{
-type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Diagnosticos_StrDescripcion == '' || Datos_Diagnosticos_StrDescripcion == null) {
+                $('#txtDiagnosticos_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionDiagnosticos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripción requerida.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionDiagnosticos,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Descripción permite máximo 50 caracteres."
+        }
+        ]
+    });
 
-$('#txtDiagnosticos_IntTipo').dxTextBox({
-tabIndex: codpermiso_Diagnosticos + '2',
-accessKey:'Diagnosticos_IntTipo',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Diagnosticos_IntTipo = data.value;
+    $('#txtDiagnosticos_IntTipo').dxLookup({
+        dropDownOptions: {
+            showTitle: false,
+        },
+        items: listaDiagnosticos,
+        placeholder: '[Vacio]',
+        valueExpr: 'ID',
+        displayExpr: 'Descripcion',
+        tabIndex: codpermiso_Diagnosticos + '2',
+        accessKey: 'Diagnosticos_IntTipo',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Diagnosticos_IntTipo = data.value;
 
-// Validar campo vacío
-if (Datos_Diagnosticos_IntTipo == '' || Datos_Diagnosticos_IntTipo == null){
-$('#txtDiagnosticos_IntTipo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionDiagnosticos,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntTipo requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenDiagnosticos, 'IntTipo', data.component._changedValue, 'Diagnosticos');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionDiagnosticos,
-validationRules: [
-{
-type: 'required',
-message: 'IntTipo requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Diagnosticos_IntTipo == '' || Datos_Diagnosticos_IntTipo == null) {
+                $('#txtDiagnosticos_IntTipo').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionDiagnosticos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Tipo requerido.'
+                    },
+                    ]
+                });
+            }
+        },
+        onClosed: function (data) {
+            setTimeout(function () { $('#txtDiagnosticos_StrObservacion').focus(); }, 100);
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionDiagnosticos,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Tipo requerido.'
+        },
+        ]
+    });
 
-$('#txtDiagnosticos_StrObservacion').dxTextBox({
-tabIndex: codpermiso_Diagnosticos + '3',
-accessKey:'Diagnosticos_StrObservacion',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Diagnosticos_StrObservacion = data.value;
+    $('#txtDiagnosticos_StrObservacion').dxTextArea({
+        tabIndex: codpermiso_Diagnosticos + '3',
+        accessKey: 'Diagnosticos_StrObservacion',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Diagnosticos_StrObservacion = data.value;
 
-// Validar campo vacío
-if (Datos_Diagnosticos_StrObservacion == '' || Datos_Diagnosticos_StrObservacion == null){
-$('#txtDiagnosticos_StrObservacion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionDiagnosticos,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrObservacion requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenDiagnosticos, 'StrObservacion', data.component._changedValue, 'Diagnosticos');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionDiagnosticos,
-validationRules: [
-{
-type: 'required',
-message: 'StrObservacion requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Diagnosticos_StrObservacion == '' || Datos_Diagnosticos_StrObservacion == null) {
+                $('#txtDiagnosticos_StrObservacion').dxTextArea({}).dxValidator({
+                    validationGroup: ValidarGestionDiagnosticos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Observación requerida.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 1000,
+                        min: 1,
+                        message: "Observación permite máximo 1000 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionDiagnosticos,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Observación requerida.'
+        },
+        {
+            type: "stringLength",
+            max: 1000,
+            min: 1,
+            message: "Observación permite máximo 1000 caracteres."
+        }
+        ]
+    });
 
 
 
     // Botón Guardar
     $("#BtnGuardarDiagnosticos").dxButton({
-        tabIndex: codpermiso_Diagnosticos+'4',
+        tabIndex: codpermiso_Diagnosticos + '4',
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionDiagnosticos,
         onClick: function (e) {
-			// Validar campo vacío
-if (Datos_Diagnosticos_StrIdDiagnostico == '' || Datos_Diagnosticos_StrIdDiagnostico == null){
-$('#txtDiagnosticos_StrIdDiagnostico').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionDiagnosticos,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdDiagnostico requerido(a)'
-},
-]
-});
-}
+            
+            // Validar campo vacío
+            if (Datos_Diagnosticos_StrIdDiagnostico == '' || Datos_Diagnosticos_StrIdDiagnostico == null) {
+                $('#txtDiagnosticos_StrIdDiagnostico').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionDiagnosticos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Diagnosticos_StrDescripcion == '' || Datos_Diagnosticos_StrDescripcion == null){
-$('#txtDiagnosticos_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionDiagnosticos,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Diagnosticos_StrDescripcion == '' || Datos_Diagnosticos_StrDescripcion == null) {
+                $('#txtDiagnosticos_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionDiagnosticos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripción requerida.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Diagnosticos_IntTipo == '' || Datos_Diagnosticos_IntTipo == null){
-$('#txtDiagnosticos_IntTipo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionDiagnosticos,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntTipo requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Diagnosticos_IntTipo == '' || Datos_Diagnosticos_IntTipo == null) {
+                $('#txtDiagnosticos_IntTipo').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionDiagnosticos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Tipo requerido.'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Diagnosticos_StrObservacion == '' || Datos_Diagnosticos_StrObservacion == null){
-$('#txtDiagnosticos_StrObservacion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionDiagnosticos,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrObservacion requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Diagnosticos_StrObservacion == '' || Datos_Diagnosticos_StrObservacion == null) {
+                $('#txtDiagnosticos_StrObservacion').dxTextArea({}).dxValidator({
+                    validationGroup: ValidarGestionDiagnosticos,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Observación requerida.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 1000,
+                        min: 1,
+                        message: "Observación permite máximo 1000 caracteres."
+                    }
+                    ]
+                });
+            }
 
 
-			
+
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarDiagnosticos();
@@ -450,9 +510,9 @@ message: 'StrObservacion requerido(a)'
 
             var ObjDiagnosticos = ({
                 StrIdDiagnostico: Datos_Diagnosticos_StrIdDiagnostico,
-StrDescripcion: Datos_Diagnosticos_StrDescripcion,
-IntTipo: Datos_Diagnosticos_IntTipo,
-StrObservacion: Datos_Diagnosticos_StrObservacion,
+                StrDescripcion: Datos_Diagnosticos_StrDescripcion,
+                IntTipo: Datos_Diagnosticos_IntTipo,
+                StrObservacion: Datos_Diagnosticos_StrObservacion,
 
             });
 
@@ -460,9 +520,9 @@ StrObservacion: Datos_Diagnosticos_StrObservacion,
                 data = data.Datos;
                 var NuevaDiagnosticos = [{
                     StrIdDiagnostico: data.StrIdDiagnostico,
-StrDescripcion: data.StrDescripcion,
-IntTipo: data.IntTipo,
-StrObservacion: data.StrObservacion,
+                    StrDescripcion: data.StrDescripcion,
+                    IntTipo: data.IntTipo,
+                    StrObservacion: data.StrObservacion,
 
                 }];
 
@@ -476,8 +536,8 @@ StrObservacion: data.StrObservacion,
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }
 			, function (response) {
-                $('#Diagnosticos_StrIdDiagnostico').focus();
-            }
+			    $('#Diagnosticos_StrIdDiagnostico').focus();
+			}
 			);
         }
 
@@ -486,9 +546,9 @@ StrObservacion: data.StrObservacion,
 
             var ObjDiagnosticos = ({
                 StrIdDiagnostico: Datos_Diagnosticos_StrIdDiagnostico,
-StrDescripcion: Datos_Diagnosticos_StrDescripcion,
-IntTipo: Datos_Diagnosticos_IntTipo,
-StrObservacion: Datos_Diagnosticos_StrObservacion,
+                StrDescripcion: Datos_Diagnosticos_StrDescripcion,
+                IntTipo: Datos_Diagnosticos_IntTipo,
+                StrObservacion: Datos_Diagnosticos_StrObservacion,
 
             });
 
@@ -496,9 +556,9 @@ StrObservacion: Datos_Diagnosticos_StrObservacion,
                 data = data.Datos;
                 var DiagnosticosActualizada = {
                     StrIdDiagnostico: data.StrIdDiagnostico,
-StrDescripcion: data.StrDescripcion,
-IntTipo: data.IntTipo,
-StrObservacion: data.StrObservacion,
+                    StrDescripcion: data.StrDescripcion,
+                    IntTipo: data.IntTipo,
+                    StrObservacion: data.StrObservacion,
 
                 };
 
@@ -536,37 +596,37 @@ StrObservacion: data.StrObservacion,
         limpiarDiagnosticos();
 
         Proceso = "Nuevo";
-		
+
         $('input[accesskey="Diagnosticos_StrIdDiagnostico"]').attr('id', 'Diagnosticos_StrIdDiagnostico');
-		$('#Diagnosticos_StrIdDiagnostico').focus();
+        $('#Diagnosticos_StrIdDiagnostico').focus();
 
     }
 
     //Editar
     $rootScope.editarDiagnosticos = function (data) {
         CodigoDiagnosticosGlobal = data.StrIdDiagnostico;
-		//MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
+        //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_Diagnosticos_StrIdDiagnostico(data.StrIdDiagnostico, true);
-Set_Diagnosticos_StrDescripcion(data.StrDescripcion, true);
-Set_Diagnosticos_IntTipo(data.IntTipo, true);
-Set_Diagnosticos_StrObservacion(data.StrObservacion, true);
+        Set_Diagnosticos_StrDescripcion(data.StrDescripcion, false);
+        Set_Diagnosticos_IntTipo(data.IntTipo, false);
+        Set_Diagnosticos_StrObservacion(data.StrObservacion, false);
 
 
         Proceso = "Editar";
-      
-		//MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-		$('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-		$('#CONTROLADOR_CAMPO').focus();
+
+        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
+        $('input[accesskey="Diagnosticos_StrDescripcion"]').attr('id', 'Diagnosticos_StrDescripcion');
+        $('#Diagnosticos_StrDescripcion').focus();
 
     }
 
     // Función para limpiar el formulario de Diagnosticos
     limpiarDiagnosticos = function () {
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
-		Set_Diagnosticos_StrIdDiagnostico('', false);
-Set_Diagnosticos_StrDescripcion('', false);
-Set_Diagnosticos_IntTipo('', false);
-Set_Diagnosticos_StrObservacion('', false);
+        Set_Diagnosticos_StrIdDiagnostico('', false);
+        Set_Diagnosticos_StrDescripcion('', false);
+        Set_Diagnosticos_IntTipo('', false);
+        Set_Diagnosticos_StrObservacion('', false);
 
 
         Proceso = "Nuevo";
@@ -574,13 +634,13 @@ Set_Diagnosticos_StrObservacion('', false);
     }
 
     $("#BtnCancelarDiagnosticos").dxButton({
-        tabIndex: codpermiso_Diagnosticos+'5',
+        tabIndex: codpermiso_Diagnosticos + '5',
         icon: "close",
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-			DiagnosticosIrAConsulta();
-		}
+            DiagnosticosIrAConsulta();
+        }
     });
 
     document.addEventListener('keyup', function (evt) {
@@ -600,23 +660,32 @@ Set_Diagnosticos_StrObservacion('', false);
 });
 
 // Funciones para asignar valores a los campos
-function Set_Diagnosticos_StrIdDiagnostico(StrIdDiagnostico_Diagnosticos, deshabilitado){
-$('#txtDiagnosticos_StrIdDiagnostico').dxTextBox({value: StrIdDiagnostico_Diagnosticos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Diagnosticos_StrIdDiagnostico(StrIdDiagnostico_Diagnosticos, deshabilitado) {
+    $('#txtDiagnosticos_StrIdDiagnostico').dxTextBox({ value: StrIdDiagnostico_Diagnosticos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Diagnosticos_StrDescripcion(StrDescripcion_Diagnosticos, deshabilitado){
-$('#txtDiagnosticos_StrDescripcion').dxTextBox({value: StrDescripcion_Diagnosticos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Diagnosticos_StrDescripcion(StrDescripcion_Diagnosticos, deshabilitado) {
+    $('#txtDiagnosticos_StrDescripcion').dxTextBox({ value: StrDescripcion_Diagnosticos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Diagnosticos_IntTipo(IntTipo_Diagnosticos, deshabilitado){
-$('#txtDiagnosticos_IntTipo').dxTextBox({value: IntTipo_Diagnosticos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Diagnosticos_IntTipo(IntTipo_Diagnosticos, deshabilitado) {
+    $('#txtDiagnosticos_IntTipo').dxLookup({ value: IntTipo_Diagnosticos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Diagnosticos_StrObservacion(StrObservacion_Diagnosticos, deshabilitado){
-$('#txtDiagnosticos_StrObservacion').dxTextBox({value: StrObservacion_Diagnosticos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Diagnosticos_StrObservacion(StrObservacion_Diagnosticos, deshabilitado) {
+    $('#txtDiagnosticos_StrObservacion').dxTextArea({ value: StrObservacion_Diagnosticos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-
+const listaDiagnosticos = [{
+    ID: 1,
+    Descripcion: 'Comunes',
+}, {
+    ID: 2,
+    Descripcion: 'Casos',
+}, {
+    ID: 3,
+    Descripcion: 'Incapacidad',
+}];
 
 // Mostrar lista de Diagnosticos
 function DiagnosticosIrAConsulta() {
