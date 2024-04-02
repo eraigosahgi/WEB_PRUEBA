@@ -68,11 +68,11 @@ namespace HGICtrlCrm
 				
 				//QUITAR CAMPOS NO DESEADOS
 				objeto_retorno.StrIdActividad = objeto.StrIdActividad;
-objeto_retorno.StrDescripcion = objeto.StrDescripcion;
-objeto_retorno.IntTipo = objeto.IntTipo;
-objeto_retorno.IntEstado = objeto.IntEstado;
-objeto_retorno.IntVisibilidad = objeto.IntVisibilidad;
-objeto_retorno.IdSeguridad = objeto.IdSeguridad;
+                objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+                objeto_retorno.IntTipo = objeto.IntTipo;
+                objeto_retorno.IntEstado = objeto.IntEstado;
+                objeto_retorno.IntVisibilidad = objeto.IntVisibilidad;
+                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
 				
 				objeto_retorno = this.Edit(objeto_retorno);
 
@@ -111,9 +111,28 @@ objeto_retorno.IdSeguridad = objeto.IdSeguridad;
 
 			return objeto_retorno;
 		}
-		#endregion
+        #endregion
 
         #region Consultar
+
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>datos</returns>
+        /// <summary>
+        /// Obtiene los datos de la categoría por código.
+        /// </summary>
+        /// <param name="StrIdCaracteristica"></param>
+        /// <returns></returns>
+        public TblActividades Consultar(string StrIdActividad)
+        {
+            var datos = (from item in context.TblActividades
+                         where item.StrIdActividad.Equals(StrIdActividad)
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
         /// <summary>
         /// Obtiene todos los datos
         /// </summary>
@@ -154,23 +173,23 @@ objeto_retorno.IdSeguridad = objeto.IdSeguridad;
             }
         }
 		
-		/// <summary>
-        /// Obtiene datos por cÃ³digo
-        /// </summary>
-        /// <param name="codigo">cÃ³digo</param>
-        /// <returns>datos</returns>
-        public TblActividades Consultar(string codigo)
-        {
-            if (codigo == null)
-                throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
+		///// <summary>
+  //      /// Obtiene datos por cÃ³digo
+  //      /// </summary>
+  //      /// <param name="codigo">cÃ³digo</param>
+  //      /// <returns>datos</returns>
+  //      public TblActividades Consultar(string codigo)
+  //      {
+  //          if (codigo == null)
+  //              throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
 
-            var datos = (from item in context.TblActividades
-						//MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
-                         where item.StrIdActividad == codigo
-                         select item).FirstOrDefault();
+  //          var datos = (from item in context.TblActividades
+		//				//MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
+  //                       where item.StrIdActividad == codigo
+  //                       select item).FirstOrDefault();
 
-            return datos;
-        }
+  //          return datos;
+  //      }
 
 		#endregion		
 	

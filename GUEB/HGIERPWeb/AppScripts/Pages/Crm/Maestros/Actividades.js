@@ -23,7 +23,7 @@ app.controller('ConsultaActividadesController', function ConsultaActividadesCont
 
         $("#gridActividades").dxDataGrid({});
         Actividades_Storage = [];
-        AlmacenActividades= new DevExpress.data.ArrayStore({
+        AlmacenActividades = new DevExpress.data.ArrayStore({
             key: "StrIdActividad",
             data: Actividades_Storage,
             onPush: function (changes) {
@@ -123,7 +123,7 @@ app.controller('ConsultaActividadesController', function ConsultaActividadesCont
 			        caption: "Gestión",
 			        width: 51,
 			        showInColumnChooser: false,
-					allowExporting: false,
+			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
@@ -154,25 +154,35 @@ app.controller('ConsultaActividadesController', function ConsultaActividadesCont
 			        }
 			    },
 				{
-caption:'StrIdActividad',
-dataField:'StrIdActividad'
-},
-{
-caption:'StrDescripcion',
-dataField:'StrDescripcion'
-},
-{
-caption:'IntTipo',
-dataField:'IntTipo'
-},
-{
-caption:'IntEstado',
-dataField:'IntEstado'
-},
-{
-caption:'IntVisibilidad',
-dataField:'IntVisibilidad'
-},
+				    caption: 'Código',
+                    dataType: 'string',
+				    dataField: 'StrIdActividad'
+				},
+                {
+                    caption: 'Descripción',
+                    dataType: 'string',
+                    dataField: 'StrDescripcion'
+                },
+                {
+                    caption: 'Tipo',
+                    dataType: 'number',
+                    dataField: 'IntTipo',
+                    lookup: {
+                        dataSource: listaActividades,
+                        valueExpr: 'ID',
+                        displayExpr: 'ID'
+                    }
+                },
+                {
+                    caption: 'Activo',
+                    dataType: 'boolean',
+                    dataField: 'IntEstado'
+                },
+                {
+                    caption: 'Visible',
+                    dataType: 'boolean',
+                    dataField: 'IntVisibilidad'
+                },
 
             ]
         });
@@ -214,10 +224,10 @@ dataField:'IntVisibilidad'
 app.controller('GestionActividadesController', function GestionActividadesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvActividades) {
 
     var Datos_Actividades_StrIdActividad,
-Datos_Actividades_StrDescripcion,
-Datos_Actividades_IntTipo,
-Datos_Actividades_IntEstado,
-Datos_Actividades_IntVisibilidad,
+        Datos_Actividades_StrDescripcion,
+        Datos_Actividades_IntTipo,
+        Datos_Actividades_IntEstado,
+        Datos_Actividades_IntVisibilidad,
 
 
 		Proceso = "Nuevo";
@@ -229,268 +239,239 @@ Datos_Actividades_IntVisibilidad,
 	});
 
     // Código
-	$('#txtActividades_StrIdActividad').dxTextBox({
-tabIndex: codpermiso_Actividades + '0',
-accessKey:'Actividades_StrIdActividad',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Actividades_StrIdActividad = data.value;
+    $('#txtActividades_StrIdActividad').dxTextBox({
+        tabIndex: codpermiso_Actividades + '0',
+        accessKey: 'Actividades_StrIdActividad',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Actividades_StrIdActividad = data.value;
 
-// Validar campo vacío
-if (Datos_Actividades_StrIdActividad == '' || Datos_Actividades_StrIdActividad == null){
-$('#txtActividades_StrIdActividad').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionActividades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdActividad requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenActividades, 'StrIdActividad', data.component._changedValue, 'Actividades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionActividades,
-validationRules: [
-{
-type: 'required',
-message: 'StrIdActividad requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Actividades_StrIdActividad == '' || Datos_Actividades_StrIdActividad == null) {
+                $('#txtActividades_StrIdActividad').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionActividades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+        onFocusOut: function (data) {
+            if (Proceso == 'Nuevo') {
+                MaestroExiste_v2(AlmacenActividades, 'StrIdActividad', data.component._changedValue, 'Actividades');
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionActividades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Código requerido.'
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código permite máximo 50 caracteres."
+        }
+        ]
+    });
 
-$('#txtActividades_StrDescripcion').dxTextBox({
-tabIndex: codpermiso_Actividades + '1',
-accessKey:'Actividades_StrDescripcion',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Actividades_StrDescripcion = data.value;
+    $('#txtActividades_StrDescripcion').dxTextBox({
+        tabIndex: codpermiso_Actividades + '1',
+        accessKey: 'Actividades_StrDescripcion',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Actividades_StrDescripcion = data.value;
 
-// Validar campo vacío
-if (Datos_Actividades_StrDescripcion == '' || Datos_Actividades_StrDescripcion == null){
-$('#txtActividades_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionActividades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenActividades, 'StrDescripcion', data.component._changedValue, 'Actividades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionActividades,
-validationRules: [
-{
-type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Actividades_StrDescripcion == '' || Datos_Actividades_StrDescripcion == null) {
+                $('#txtActividades_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionActividades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripción requerida.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionActividades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Descripción permite máximo 50 caracteres."
+        }
+        ]
+    });
 
-$('#txtActividades_IntTipo').dxTextBox({
-tabIndex: codpermiso_Actividades + '2',
-accessKey:'Actividades_IntTipo',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Actividades_IntTipo = data.value;
+    $('#txtActividades_IntTipo').dxLookup({
+        dropDownOptions: {
+            showTitle: false,
+        },
+        items: listaActividades,
+        placeholder: '[Vacio]',
+        valueExpr: 'ID',
+        displayExpr: 'Descripcion',
+        tabIndex: codpermiso_Actividades + '2',
+        accessKey: 'Actividades_IntTipo',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Actividades_IntTipo = data.value;
 
-// Validar campo vacío
-if (Datos_Actividades_IntTipo == '' || Datos_Actividades_IntTipo == null){
-$('#txtActividades_IntTipo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionActividades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntTipo requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenActividades, 'IntTipo', data.component._changedValue, 'Actividades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionActividades,
-validationRules: [
-{
-type: 'required',
-message: 'IntTipo requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Actividades_IntTipo == '' || Datos_Actividades_IntTipo == null) {
+                $('#txtActividades_IntTipo').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionActividades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Tipo requerido.'
+                    },
+                    ]
+                });
+            }
+        },
+        onClosed: function (data) {
+            setTimeout(function () { $('#txtActividades_IntEstado').focus(); }, 100);
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionActividades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Tipo requerido.'
+        },
+        ]
+    });
 
-$('#txtActividades_IntEstado').dxTextBox({
-tabIndex: codpermiso_Actividades + '3',
-accessKey:'Actividades_IntEstado',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Actividades_IntEstado = data.value;
+    $('#txtActividades_IntEstado').dxCheckBox({
+        tabIndex: codpermiso_Actividades + '3',
+        accessKey: 'Actividades_IntEstado',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Actividades_IntEstado = data.value;
 
-// Validar campo vacío
-if (Datos_Actividades_IntEstado == '' || Datos_Actividades_IntEstado == null){
-$('#txtActividades_IntEstado').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionActividades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntEstado requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenActividades, 'IntEstado', data.component._changedValue, 'Actividades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionActividades,
-validationRules: [
-{
-type: 'required',
-message: 'IntEstado requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Actividades_IntEstado == '' || Datos_Actividades_IntEstado == null) {
+                $('#txtActividades_IntEstado').dxCheckBox({}).dxValidator({
+                    validationGroup: ValidarGestionActividades
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionActividades
+    });
 
-$('#txtActividades_IntVisibilidad').dxTextBox({
-tabIndex: codpermiso_Actividades + '4',
-accessKey:'Actividades_IntVisibilidad',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Actividades_IntVisibilidad = data.value;
+    $('#txtActividades_IntVisibilidad').dxCheckBox({
+        tabIndex: codpermiso_Actividades + '4',
+        accessKey: 'Actividades_IntVisibilidad',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Actividades_IntVisibilidad = data.value;
 
-// Validar campo vacío
-if (Datos_Actividades_IntVisibilidad == '' || Datos_Actividades_IntVisibilidad == null){
-$('#txtActividades_IntVisibilidad').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionActividades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntVisibilidad requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenActividades, 'IntVisibilidad', data.component._changedValue, 'Actividades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionActividades,
-validationRules: [
-{
-type: 'required',
-message: 'IntVisibilidad requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Actividades_IntVisibilidad == '' || Datos_Actividades_IntVisibilidad == null) {
+                $('#txtActividades_IntVisibilidad').dxCheckBox({}).dxValidator({
+                    validationGroup: ValidarGestionActividades
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionActividades
+    });
 
 
 
     // Botón Guardar
     $("#BtnGuardarActividades").dxButton({
-        tabIndex: codpermiso_Actividades+'5',
+        tabIndex: codpermiso_Actividades + '5',
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionActividades,
         onClick: function (e) {
-			// Validar campo vacío
-if (Datos_Actividades_StrIdActividad == '' || Datos_Actividades_StrIdActividad == null){
-$('#txtActividades_StrIdActividad').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionActividades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdActividad requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Actividades_StrIdActividad == '' || Datos_Actividades_StrIdActividad == null) {
+                $('#txtActividades_StrIdActividad').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionActividades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Actividades_StrDescripcion == '' || Datos_Actividades_StrDescripcion == null){
-$('#txtActividades_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionActividades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Actividades_StrDescripcion == '' || Datos_Actividades_StrDescripcion == null) {
+                $('#txtActividades_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionActividades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripcion requerida.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Actividades_IntTipo == '' || Datos_Actividades_IntTipo == null){
-$('#txtActividades_IntTipo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionActividades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntTipo requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Actividades_IntTipo == '' || Datos_Actividades_IntTipo == null) {
+                $('#txtActividades_IntTipo').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionActividades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Tipo requerido.'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Actividades_IntEstado == '' || Datos_Actividades_IntEstado == null){
-$('#txtActividades_IntEstado').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionActividades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntEstado requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Actividades_IntVisibilidad == '' || Datos_Actividades_IntVisibilidad == null){
-$('#txtActividades_IntVisibilidad').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionActividades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntVisibilidad requerido(a)'
-},
-]
-});
-}
-
-
-			
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarActividades();
@@ -503,12 +484,24 @@ message: 'IntVisibilidad requerido(a)'
         //Nuevo
         if (Proceso == "Nuevo") {
 
+            if(Datos_Actividades_IntEstado == true){
+                Datos_Actividades_IntEstado = 1;
+            } else {
+                Datos_Actividades_IntEstado = 0;
+            }
+
+            if(Datos_Actividades_IntVisibilidad == true){
+                Datos_Actividades_IntVisibilidad = 1;
+            } else {
+                Datos_Actividades_IntVisibilidad = 0;
+            }
+
             var ObjActividades = ({
                 StrIdActividad: Datos_Actividades_StrIdActividad,
-StrDescripcion: Datos_Actividades_StrDescripcion,
-IntTipo: Datos_Actividades_IntTipo,
-IntEstado: Datos_Actividades_IntEstado,
-IntVisibilidad: Datos_Actividades_IntVisibilidad,
+                StrDescripcion: Datos_Actividades_StrDescripcion,
+                IntTipo: Datos_Actividades_IntTipo,
+                IntEstado: Datos_Actividades_IntEstado,
+                IntVisibilidad: Datos_Actividades_IntVisibilidad,
 
             });
 
@@ -516,10 +509,10 @@ IntVisibilidad: Datos_Actividades_IntVisibilidad,
                 data = data.Datos;
                 var NuevaActividades = [{
                     StrIdActividad: data.StrIdActividad,
-StrDescripcion: data.StrDescripcion,
-IntTipo: data.IntTipo,
-IntEstado: data.IntEstado,
-IntVisibilidad: data.IntVisibilidad,
+                    StrDescripcion: data.StrDescripcion,
+                    IntTipo: data.IntTipo,
+                    IntEstado: data.IntEstado,
+                    IntVisibilidad: data.IntVisibilidad,
 
                 }];
 
@@ -533,20 +526,32 @@ IntVisibilidad: data.IntVisibilidad,
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }
 			, function (response) {
-                $('#Actividades_StrIdActividad').focus();
-            }
+			    $('#Actividades_StrIdActividad').focus();
+			}
 			);
         }
 
         //Editar
         if (Proceso == "Editar") {
 
+            if (Datos_Actividades_IntEstado == true) {
+                Datos_Actividades_IntEstado = 1;
+            } else {
+                Datos_Actividades_IntEstado = 0;
+            }
+
+            if (Datos_Actividades_IntVisibilidad == true) {
+                Datos_Actividades_IntVisibilidad = 1;
+            } else {
+                Datos_Actividades_IntVisibilidad = 0;
+            }
+
             var ObjActividades = ({
                 StrIdActividad: Datos_Actividades_StrIdActividad,
-StrDescripcion: Datos_Actividades_StrDescripcion,
-IntTipo: Datos_Actividades_IntTipo,
-IntEstado: Datos_Actividades_IntEstado,
-IntVisibilidad: Datos_Actividades_IntVisibilidad,
+                StrDescripcion: Datos_Actividades_StrDescripcion,
+                IntTipo: Datos_Actividades_IntTipo,
+                IntEstado: Datos_Actividades_IntEstado,
+                IntVisibilidad: Datos_Actividades_IntVisibilidad,
 
             });
 
@@ -554,10 +559,10 @@ IntVisibilidad: Datos_Actividades_IntVisibilidad,
                 data = data.Datos;
                 var ActividadesActualizada = {
                     StrIdActividad: data.StrIdActividad,
-StrDescripcion: data.StrDescripcion,
-IntTipo: data.IntTipo,
-IntEstado: data.IntEstado,
-IntVisibilidad: data.IntVisibilidad,
+                    StrDescripcion: data.StrDescripcion,
+                    IntTipo: data.IntTipo,
+                    IntEstado: data.IntEstado,
+                    IntVisibilidad: data.IntVisibilidad,
 
                 };
 
@@ -595,39 +600,39 @@ IntVisibilidad: data.IntVisibilidad,
         limpiarActividades();
 
         Proceso = "Nuevo";
-		
+
         $('input[accesskey="Actividades_StrIdActividad"]').attr('id', 'Actividades_StrIdActividad');
-		$('#Actividades_StrIdActividad').focus();
+        $('#Actividades_StrIdActividad').focus();
 
     }
 
     //Editar
     $rootScope.editarActividades = function (data) {
         CodigoActividadesGlobal = data.StrIdActividad;
-		//MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
+        //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_Actividades_StrIdActividad(data.StrIdActividad, true);
-Set_Actividades_StrDescripcion(data.StrDescripcion, true);
-Set_Actividades_IntTipo(data.IntTipo, true);
-Set_Actividades_IntEstado(data.IntEstado, true);
-Set_Actividades_IntVisibilidad(data.IntVisibilidad, true);
+        Set_Actividades_StrDescripcion(data.StrDescripcion, false);
+        Set_Actividades_IntTipo(data.IntTipo, false);
+        Set_Actividades_IntEstado(data.IntEstado, false);
+        Set_Actividades_IntVisibilidad(data.IntVisibilidad, false);
 
 
         Proceso = "Editar";
-      
-		//MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-		$('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-		$('#CONTROLADOR_CAMPO').focus();
+
+        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
+        $('input[accesskey="Actividades_StrDescripcion"]').attr('id', 'Actividades_StrDescripcion');
+        $('#Actividades_StrDescripcion').focus();
 
     }
 
     // Función para limpiar el formulario de Actividades
     limpiarActividades = function () {
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
-		Set_Actividades_StrIdActividad('', false);
-Set_Actividades_StrDescripcion('', false);
-Set_Actividades_IntTipo('', false);
-Set_Actividades_IntEstado('', false);
-Set_Actividades_IntVisibilidad('', false);
+        Set_Actividades_StrIdActividad('', false);
+        Set_Actividades_StrDescripcion('', false);
+        Set_Actividades_IntTipo('', false);
+        Set_Actividades_IntEstado('', false);
+        Set_Actividades_IntVisibilidad('', false);
 
 
         Proceso = "Nuevo";
@@ -635,13 +640,13 @@ Set_Actividades_IntVisibilidad('', false);
     }
 
     $("#BtnCancelarActividades").dxButton({
-        tabIndex: codpermiso_Actividades+'6',
+        tabIndex: codpermiso_Actividades + '6',
         icon: "close",
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-			ActividadesIrAConsulta();
-		}
+            ActividadesIrAConsulta();
+        }
     });
 
     document.addEventListener('keyup', function (evt) {
@@ -661,27 +666,39 @@ Set_Actividades_IntVisibilidad('', false);
 });
 
 // Funciones para asignar valores a los campos
-function Set_Actividades_StrIdActividad(StrIdActividad_Actividades, deshabilitado){
-$('#txtActividades_StrIdActividad').dxTextBox({value: StrIdActividad_Actividades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Actividades_StrIdActividad(StrIdActividad_Actividades, deshabilitado) {
+    $('#txtActividades_StrIdActividad').dxTextBox({ value: StrIdActividad_Actividades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Actividades_StrDescripcion(StrDescripcion_Actividades, deshabilitado){
-$('#txtActividades_StrDescripcion').dxTextBox({value: StrDescripcion_Actividades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Actividades_StrDescripcion(StrDescripcion_Actividades, deshabilitado) {
+    $('#txtActividades_StrDescripcion').dxTextBox({ value: StrDescripcion_Actividades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Actividades_IntTipo(IntTipo_Actividades, deshabilitado){
-$('#txtActividades_IntTipo').dxTextBox({value: IntTipo_Actividades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Actividades_IntTipo(IntTipo_Actividades, deshabilitado) {
+    $('#txtActividades_IntTipo').dxLookup({ value: IntTipo_Actividades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Actividades_IntEstado(IntEstado_Actividades, deshabilitado){
-$('#txtActividades_IntEstado').dxTextBox({value: IntEstado_Actividades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Actividades_IntEstado(IntEstado_Actividades, deshabilitado) {
+    $('#txtActividades_IntEstado').dxCheckBox({ value: IntEstado_Actividades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Actividades_IntVisibilidad(IntVisibilidad_Actividades, deshabilitado){
-$('#txtActividades_IntVisibilidad').dxTextBox({value: IntVisibilidad_Actividades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Actividades_IntVisibilidad(IntVisibilidad_Actividades, deshabilitado) {
+    $('#txtActividades_IntVisibilidad').dxCheckBox({ value: IntVisibilidad_Actividades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-
+const listaActividades = [{
+    ID: 1,
+    Descripcion: 'Comunes',
+}, {
+    ID: 2,
+    Descripcion: 'Oportunidades',
+}, {
+    ID: 3,
+    Descripcion: 'Casos',
+}, {
+    ID: 4,
+    Descripcion: 'Gestion Terceros',
+}];
 
 // Mostrar lista de Actividades
 function ActividadesIrAConsulta() {

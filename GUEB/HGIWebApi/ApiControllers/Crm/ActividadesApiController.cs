@@ -21,7 +21,7 @@ using WebApi.Jwt.Filters;
 using HGICtrlCrm;
 
 
-namespace HGIWebApi.ApiControllers
+namespace HGIWebApi.ApiControllers.Crm
 {
 	[Route("api/Actividades/{action}")]
     public class ActividadesApiController : ApiController
@@ -243,11 +243,11 @@ namespace HGIWebApi.ApiControllers
             object resultado = result.Select(res => new
             {
                 res.StrIdActividad,
-res.StrDescripcion,
-res.IntTipo,
-res.IntEstado,
-res.IntVisibilidad,
-res.IdSeguridad,                
+                res.StrDescripcion,
+                res.IntTipo,
+                res.IntEstado,
+                res.IntVisibilidad,
+                res.IdSeguridad,                
             });
 
             return resultado;
@@ -264,11 +264,11 @@ res.IdSeguridad,
             object resultado = new
             {
                 res.StrIdActividad,
-res.StrDescripcion,
-res.IntTipo,
-res.IntEstado,
-res.IntVisibilidad,
-res.IdSeguridad,               
+                res.StrDescripcion,
+                res.IntTipo,
+                res.IntEstado,
+                res.IntVisibilidad,
+                res.IdSeguridad,               
             };
 
             return resultado;
