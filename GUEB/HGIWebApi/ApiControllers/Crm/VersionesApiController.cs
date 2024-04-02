@@ -21,7 +21,7 @@ using WebApi.Jwt.Filters;
 using HGICtrlCrm;
 
 
-namespace HGIWebApi.ApiControllers
+namespace HGIWebApi.ApiControllers.Crm
 {
 	[Route("api/Versiones/{action}")]
     public class VersionesApiController : ApiController

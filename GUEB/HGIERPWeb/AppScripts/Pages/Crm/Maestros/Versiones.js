@@ -155,22 +155,27 @@ app.controller('ConsultaVersionesController', function ConsultaVersionesControll
 			    },
 				{
 				    caption: 'Código',
+                    dataType: 'string',
 				    dataField: 'StrIdVersion'
 				},
                 {
-                    caption: 'Descripcion',
+                    caption: 'Descripción',
+                    dataType: 'string',
                     dataField: 'StrDescripcion'
                 },
                 {
                     caption: 'Fecha',
+                    dataType: 'date',
                     dataField: 'DatFecha'
                 },
                 {
                     caption: 'Estado',
+                    dataType: 'boolean',
                     dataField: 'IntEstado'
                 },
                 {
                     caption: 'Visibilidad',
+                    dataType: 'boolean',
                     dataField: 'IntVisibilidad'
                 },
             ]
@@ -213,10 +218,10 @@ app.controller('ConsultaVersionesController', function ConsultaVersionesControll
 app.controller('GestionVersionesController', function GestionVersionesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvVersiones) {
 
     var Datos_Versiones_StrIdVersion,
-Datos_Versiones_StrDescripcion,
-Datos_Versiones_IntEstado,
-Datos_Versiones_IntVisibilidad,
-Datos_Versiones_DatFecha,
+        Datos_Versiones_StrDescripcion,
+        Datos_Versiones_IntEstado,
+        Datos_Versiones_IntVisibilidad,
+        Datos_Versiones_DatFecha,
 
 
 		Proceso = "Nuevo";
@@ -243,8 +248,14 @@ Datos_Versiones_DatFecha,
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrIdVersion requerido(a)'
+                        message: 'Código requerido.'
                     },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
                     ]
                 });
             }
@@ -260,8 +271,14 @@ Datos_Versiones_DatFecha,
         validationRules: [
         {
             type: 'required',
-            message: 'StrIdVersion requerido(a)'
+            message: 'Código requerido.'
         },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código permite máximo 50 caracteres."
+        }
         ]
     });
 
@@ -280,16 +297,16 @@ Datos_Versiones_DatFecha,
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrDescripcion requerido(a)'
+                        message: 'Descripción requerida.'
                     },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
                     ]
                 });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenVersiones, 'StrDescripcion', data.component._changedValue, 'Versiones');
             }
         }
     }).dxValidator({
@@ -297,87 +314,19 @@ Datos_Versiones_DatFecha,
         validationRules: [
         {
             type: 'required',
-            message: 'StrDescripcion requerido(a)'
+            message: 'Descripción requerida.'
         },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Descripción permite máximo 50 caracteres."
+        }
         ]
     });
 
-    $('#txtVersiones_IntEstado').dxTextBox({
+    $('#txtVersiones_DatFecha').dxDateBox({
         tabIndex: codpermiso_Versiones + '2',
-        accessKey: 'Versiones_IntEstado',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Versiones_IntEstado = data.value;
-
-            // Validar campo vacío
-            if (Datos_Versiones_IntEstado == '' || Datos_Versiones_IntEstado == null) {
-                $('#txtVersiones_IntEstado').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionVersiones,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntEstado requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenVersiones, 'IntEstado', data.component._changedValue, 'Versiones');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionVersiones,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntEstado requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtVersiones_IntVisibilidad').dxTextBox({
-        tabIndex: codpermiso_Versiones + '3',
-        accessKey: 'Versiones_IntVisibilidad',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Versiones_IntVisibilidad = data.value;
-
-            // Validar campo vacío
-            if (Datos_Versiones_IntVisibilidad == '' || Datos_Versiones_IntVisibilidad == null) {
-                $('#txtVersiones_IntVisibilidad').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionVersiones,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntVisibilidad requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenVersiones, 'IntVisibilidad', data.component._changedValue, 'Versiones');
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionVersiones,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntVisibilidad requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtVersiones_DatFecha').dxTextBox({
-        tabIndex: codpermiso_Versiones + '4',
         accessKey: 'Versiones_DatFecha',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -385,22 +334,16 @@ Datos_Versiones_DatFecha,
 
             // Validar campo vacío
             if (Datos_Versiones_DatFecha == '' || Datos_Versiones_DatFecha == null) {
-                $('#txtVersiones_DatFecha').dxTextBox({}).dxValidator({
+                $('#txtVersiones_DatFecha').dxDateBox({}).dxValidator({
                     validationGroup: ValidarGestionVersiones,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'DatFecha requerido(a)'
+                        message: 'Fecha requerida.'
                     },
                     ]
                 });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenVersiones, 'DatFecha', data.component._changedValue, 'Versiones');
             }
         }
     }).dxValidator({
@@ -408,12 +351,46 @@ Datos_Versiones_DatFecha,
         validationRules: [
         {
             type: 'required',
-            message: 'DatFecha requerido(a)'
+            message: 'Fecha requerida.'
         },
         ]
     });
 
+    $('#txtVersiones_IntEstado').dxCheckBox({
+        tabIndex: codpermiso_Versiones + '3',
+        accessKey: 'Versiones_IntEstado',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Versiones_IntEstado = data.value;
 
+            // Validar campo vacío
+            if (Datos_Versiones_IntEstado == '' || Datos_Versiones_IntEstado == null) {
+                $('#txtVersiones_IntEstado').dxCheckBox({}).dxValidator({
+                    validationGroup: ValidarGestionVersiones
+                });
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionVersiones
+    });
+
+    $('#txtVersiones_IntVisibilidad').dxCheckBox({
+        tabIndex: codpermiso_Versiones + '4',
+        accessKey: 'Versiones_IntVisibilidad',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Versiones_IntVisibilidad = data.value;
+
+            // Validar campo vacío
+            if (Datos_Versiones_IntVisibilidad == '' || Datos_Versiones_IntVisibilidad == null) {
+                $('#txtVersiones_IntVisibilidad').dxCheckBox({}).dxValidator({
+                    validationGroup: ValidarGestionVersiones
+                });
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionVersiones
+    });
 
     // Botón Guardar
     $("#BtnGuardarVersiones").dxButton({
@@ -423,16 +400,23 @@ Datos_Versiones_DatFecha,
         type: "default",
         validationGroup: ValidarGestionVersiones,
         onClick: function (e) {
+            
             // Validar campo vacío
-            if (Datos_Versiones_StrIdVersion == '' || Datos_Versiones_StrIdVersion == null) {
-                $('#txtVersiones_StrIdVersion').dxTextBox({}).dxValidator({
+            if (Datos_Versiones_StrDescripcion == '' || Datos_Versiones_StrDescripcion == null) {
+                $('#txtVersiones_StrDescripcion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionVersiones,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrIdVersion requerido(a)'
+                        message: 'Descripción requerida.'
                     },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
                     ]
                 });
             }
@@ -445,55 +429,31 @@ Datos_Versiones_DatFecha,
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrDescripcion requerido(a)'
+                        message: 'Descripción requerida.'
                     },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Versiones_IntEstado == '' || Datos_Versiones_IntEstado == null) {
-                $('#txtVersiones_IntEstado').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionVersiones,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
                     {
-                        type: 'required',
-                        message: 'IntEstado requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Versiones_IntVisibilidad == '' || Datos_Versiones_IntVisibilidad == null) {
-                $('#txtVersiones_IntVisibilidad').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionVersiones,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntVisibilidad requerido(a)'
-                    },
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
                     ]
                 });
             }
 
             // Validar campo vacío
             if (Datos_Versiones_DatFecha == '' || Datos_Versiones_DatFecha == null) {
-                $('#txtVersiones_DatFecha').dxTextBox({}).dxValidator({
+                $('#txtVersiones_DatFecha').dxDateBox({}).dxValidator({
                     validationGroup: ValidarGestionVersiones,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'DatFecha requerido(a)'
+                        message: 'Fecha requerida.'
                     },
                     ]
                 });
             }
-
-
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
@@ -506,6 +466,18 @@ Datos_Versiones_DatFecha,
     function GuardarVersiones() {
         //Nuevo
         if (Proceso == "Nuevo") {
+
+            if (Datos_Versiones_IntEstado == true) {
+                Datos_Versiones_IntEstado = 1;
+            } else {
+                Datos_Versiones_IntEstado = 0;
+            }
+
+            if (Datos_Versiones_IntVisibilidad == true) {
+                Datos_Versiones_IntVisibilidad = 1;
+            } else {
+                Datos_Versiones_IntVisibilidad = 0;
+            }
 
             var ObjVersiones = ({
                 StrIdVersion: Datos_Versiones_StrIdVersion,
@@ -544,6 +516,18 @@ Datos_Versiones_DatFecha,
 
         //Editar
         if (Proceso == "Editar") {
+
+            if (Datos_Versiones_IntEstado == true) {
+                Datos_Versiones_IntEstado = 1;
+            } else {
+                Datos_Versiones_IntEstado = 0;
+            }
+
+            if (Datos_Versiones_IntVisibilidad == true) {
+                Datos_Versiones_IntVisibilidad = 1;
+            } else {
+                Datos_Versiones_IntVisibilidad = 0;
+            }
 
             var ObjVersiones = ({
                 StrIdVersion: Datos_Versiones_StrIdVersion,
@@ -610,17 +594,17 @@ Datos_Versiones_DatFecha,
         CodigoVersionesGlobal = data.StrIdVersion;
         //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_Versiones_StrIdVersion(data.StrIdVersion, true);
-        Set_Versiones_StrDescripcion(data.StrDescripcion, true);
-        Set_Versiones_IntEstado(data.IntEstado, true);
-        Set_Versiones_IntVisibilidad(data.IntVisibilidad, true);
-        Set_Versiones_DatFecha(data.DatFecha, true);
+        Set_Versiones_StrDescripcion(data.StrDescripcion, false);
+        Set_Versiones_IntEstado(data.IntEstado, false);
+        Set_Versiones_IntVisibilidad(data.IntVisibilidad, false);
+        Set_Versiones_DatFecha(data.DatFecha, false);
 
 
         Proceso = "Editar";
 
         //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-        $('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-        $('#CONTROLADOR_CAMPO').focus();
+        $('input[accesskey="Versiones_StrDescripcion"]').attr('id', 'Versiones_StrDescripcion');
+        $('#Versiones_StrDescripcion').focus();
 
     }
 
@@ -674,15 +658,15 @@ function Set_Versiones_StrDescripcion(StrDescripcion_Versiones, deshabilitado) {
 }
 
 function Set_Versiones_IntEstado(IntEstado_Versiones, deshabilitado) {
-    $('#txtVersiones_IntEstado').dxTextBox({ value: IntEstado_Versiones, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtVersiones_IntEstado').dxCheckBox({ value: IntEstado_Versiones, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_Versiones_IntVisibilidad(IntVisibilidad_Versiones, deshabilitado) {
-    $('#txtVersiones_IntVisibilidad').dxTextBox({ value: IntVisibilidad_Versiones, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtVersiones_IntVisibilidad').dxCheckBox({ value: IntVisibilidad_Versiones, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_Versiones_DatFecha(DatFecha_Versiones, deshabilitado) {
-    $('#txtVersiones_DatFecha').dxTextBox({ value: DatFecha_Versiones, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtVersiones_DatFecha').dxDateBox({ value: DatFecha_Versiones, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 
