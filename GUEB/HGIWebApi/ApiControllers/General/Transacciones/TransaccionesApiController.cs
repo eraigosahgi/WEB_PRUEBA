@@ -1210,7 +1210,7 @@ namespace HGIWebApi.ApiControllers
                     // Sección Control
                     bloquea_fecha = (transaccion.IntBloqueoFecha == 1) ? true : false,
                     controla_fecha = (transaccion.IntContFecha == 1) ? true : false,
-                    fecha_ultimo_documento = ultimoDocumento.DatFecha,
+                    fecha_ultimo_documento = (ultimoDocumento != null) ? ultimoDocumento.DatFecha : DateTime.Now,
                     crea_encabezado_doc = transaccion.IntCreaEncabezadoDoc,
 
                     // Sección Opción de impresión
@@ -1309,6 +1309,10 @@ namespace HGIWebApi.ApiControllers
                     det_mostrar_ccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntCCostoDet == 1) ? true : false,
                     det_mostrar_subccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntSubCCostoDet == 1) ? true : false,
                     det_mostrar_impPlastico = (transaccion.IntImpPlastico == 1) ? true : false,
+                    det_mostrar_talla = transaccion.IntTalla == 1 ? true : false,
+                    det_mostrar_color = transaccion.IntColor == 1 ? true : false,
+                    det_mostrar_lote = transaccion.IntLote == 1 ? true : false,
+                    manea_lote_vencimiento = transaccion.IntLotexVencimiento == 1 ? true : false,
 
                     fecha_inicial_periodo = calendario.DatFechaInicial,
                     fecha_final_periodo = calendario.DatFechaFinal,

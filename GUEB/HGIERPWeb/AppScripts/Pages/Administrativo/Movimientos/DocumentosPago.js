@@ -1213,12 +1213,11 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
     }
 
     $scope.TeclaEnterDocumentoPagoFormaDePagoBancoCtrl = function (index, valor) {
-        var naturaleza = (configuracion_recibo_documento_pago.pagos_tipo_pago) ? "2" : "1";
+        var naturaleza = (configuracion_recibo_documento_pago.pagos_tipo_pago) ? "1" : "2";
         window["Set_DocumentosPago_Banco_Naturaleza_" + index](naturaleza);
     }
 
     $scope.TeclaEnterDocumentoTransaccionMovimientoCtrl = function (index, valor) {
-
         window["Set_DocumentosPago_Detalle_Concepto_" + index](configuracion_recibo_documento_pago.concepto_pago);
         var naturaleza = (configuracion_recibo_documento_pago.pagos_tipo_pago) ? "1" : "2";
         window["Set_DocumentosPago_Detalle_Naturaleza_" + index](naturaleza);
@@ -2183,7 +2182,8 @@ app.controller('DocumentosPagoController', function DocumentosPagoController($sc
 			                //Asignar Valor
 			                try {
 			                    $("#txt_filtro_DocumentosPago_Detalle_FPago_" + index).val(options.data.FPago);
-			                } catch (e) {}
+			                } catch (e) { }
+
 			                $("#txt_filtro_DocumentosPago_Detalle_FPago_" + index).change(function (data) {
 			                    options.value = $(this).val();
 			                    options.data.FPago = options.value;
