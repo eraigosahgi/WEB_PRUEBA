@@ -39,9 +39,9 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
 
 		document.getElementById('divImgLoading').src = '../../../assets/img/Loading.gif';
 
-		$(document).ready(function () {
+		/*$(document).ready(function () {
 			abrirModal('modalTmp_nuevo_canal_soporte');
-		});
+		});*/
 
 	} else {
 		$rootScope.Aplicativo = 0;
