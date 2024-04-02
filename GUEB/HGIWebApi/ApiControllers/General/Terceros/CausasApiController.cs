@@ -1,4 +1,5 @@
 ﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -14,6 +15,7 @@ using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers
 {
+    [Route("api/Causas/{action}")]
     public class CausasApiController : ApiController
     {
         private string CodigoOpcion = CodigosPermisos.Causas;
@@ -155,5 +157,172 @@ namespace HGIWebApi.ApiControllers
         }
         #endregion
 
+        #region Insertar
+        [JwtAuthentication]
+        [HttpPost]
+        public HttpResponseMessage Insertar(TblCausas Objeto)
+        {
+
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_Causas _ctrl = new Ctrl_Causas(auth);
+
+
+                //Guardamos registro
+                TblCausas tabla = _ctrl.Insertar(Objeto);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage Actualizar(TblCausas Objeto)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_Causas _ctrl = new Ctrl_Causas(auth);
+
+                TblCausas tabla = _ctrl.Actualizar(Objeto);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        public HttpResponseMessage Eliminar(string codigo_ctrl)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_Causas _ctrl = new Ctrl_Causas(auth);
+
+                TblCausas tabla = _ctrl.Consultar(codigo_ctrl);
+
+                tabla = _ctrl.Eliminar(tabla);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Convertir
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">Lista de TblActividades</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(List<TblCausas> result)
+        {
+
+            object resultado = result.Select(res => new
+            {
+                res.StrIdCausa,
+                res.StrDescripcion,
+                res.IntTipo,
+                res.IntEstado,
+                res.IntVisibilidad,
+                res.IdSeguridad,
+            });
+
+            return resultado;
+        }
+
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">TblActividades</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(TblCausas res)
+        {
+
+            object resultado = new
+            {
+                res.StrIdCausa,
+                res.StrDescripcion,
+                res.IntTipo,
+                res.IntEstado,
+                res.IntVisibilidad,
+                res.IdSeguridad,
+            };
+
+            return resultado;
+        }
+        #endregion
     }
 }

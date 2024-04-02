@@ -23,7 +23,7 @@ app.controller('ConsultaResultadosController', function ConsultaResultadosContro
 
         $("#gridResultados").dxDataGrid({});
         Resultados_Storage = [];
-        AlmacenResultados= new DevExpress.data.ArrayStore({
+        AlmacenResultados = new DevExpress.data.ArrayStore({
             key: "IdResultado",
             data: Resultados_Storage,
             onPush: function (changes) {
@@ -123,7 +123,7 @@ app.controller('ConsultaResultadosController', function ConsultaResultadosContro
 			        caption: "Gestión",
 			        width: 51,
 			        showInColumnChooser: false,
-					allowExporting: false,
+			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
@@ -154,17 +154,25 @@ app.controller('ConsultaResultadosController', function ConsultaResultadosContro
 			        }
 			    },
 				{
-caption:'IdResultado',
-dataField:'IdResultado'
-},
-{
-caption:'StrDescripcion',
-dataField:'StrDescripcion'
-},
-{
-caption:'IntTipo',
-dataField:'IntTipo'
-},
+				    caption: 'Código',
+                    dataType: 'string',
+				    dataField: 'IdResultado'
+				},
+                {
+                    caption: 'Descripción',
+                    dataType: 'string',
+                    dataField: 'StrDescripcion'
+                },
+                {
+                    caption: 'Tipo',
+                    dataType: 'number',
+                    dataField: 'IntTipo',
+                    lookup: {
+                        dataSource: listaResultados,
+                        valueExpr: 'ID',
+                        displayExpr: 'ID'
+                    }
+                },
 
             ]
         });
@@ -206,8 +214,8 @@ dataField:'IntTipo'
 app.controller('GestionResultadosController', function GestionResultadosController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvResultados) {
 
     var Datos_Resultados_IdResultado,
-Datos_Resultados_StrDescripcion,
-Datos_Resultados_IntTipo,
+        Datos_Resultados_StrDescripcion,
+        Datos_Resultados_IntTipo,
 
 
 		Proceso = "Nuevo";
@@ -219,168 +227,206 @@ Datos_Resultados_IntTipo,
 	});
 
     // Código
-	$('#txtResultados_IdResultado').dxTextBox({
-tabIndex: codpermiso_Resultados + '0',
-accessKey:'Resultados_IdResultado',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Resultados_IdResultado = data.value;
+    $('#txtResultados_IdResultado').dxTextBox({
+        tabIndex: codpermiso_Resultados + '0',
+        accessKey: 'Resultados_IdResultado',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Resultados_IdResultado = data.value;
 
-// Validar campo vacío
-if (Datos_Resultados_IdResultado == '' || Datos_Resultados_IdResultado == null){
-$('#txtResultados_IdResultado').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionResultados,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IdResultado requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenResultados, 'IdResultado', data.component._changedValue, 'Resultados');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionResultados,
-validationRules: [
-{
-type: 'required',
-message: 'IdResultado requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Resultados_IdResultado == '' || Datos_Resultados_IdResultado == null) {
+                $('#txtResultados_IdResultado').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionResultados,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+        onFocusOut: function (data) {
+            if (Proceso == 'Nuevo') {
+                MaestroExiste_v2(AlmacenResultados, 'IdResultado', data.component._changedValue, 'Resultados');
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionResultados,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Código requerido.'
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código permite máximo 50 caracteres."
+        }
+        ]
+    });
 
-$('#txtResultados_StrDescripcion').dxTextBox({
-tabIndex: codpermiso_Resultados + '1',
-accessKey:'Resultados_StrDescripcion',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Resultados_StrDescripcion = data.value;
+    $('#txtResultados_StrDescripcion').dxTextBox({
+        tabIndex: codpermiso_Resultados + '1',
+        accessKey: 'Resultados_StrDescripcion',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Resultados_StrDescripcion = data.value;
 
-// Validar campo vacío
-if (Datos_Resultados_StrDescripcion == '' || Datos_Resultados_StrDescripcion == null){
-$('#txtResultados_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionResultados,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenResultados, 'StrDescripcion', data.component._changedValue, 'Resultados');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionResultados,
-validationRules: [
-{
-type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Resultados_StrDescripcion == '' || Datos_Resultados_StrDescripcion == null) {
+                $('#txtResultados_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionResultados,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripción requerida.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionResultados,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Descripción permite máximo 50 caracteres."
+        }
+        ]
+    });
 
-$('#txtResultados_IntTipo').dxTextBox({
-tabIndex: codpermiso_Resultados + '2',
-accessKey:'Resultados_IntTipo',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Resultados_IntTipo = data.value;
+    $('#txtResultados_IntTipo').dxLookup({
+        dropDownOptions: {
+            showTitle: false,
+        },
+        items: listaResultados,
+        placeholder: '[Vacio]',
+        valueExpr: 'ID',
+        displayExpr: 'Descripcion',
+        tabIndex: codpermiso_Resultados + '2',
+        accessKey: 'Resultados_IntTipo',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Resultados_IntTipo = data.value;
 
-// Validar campo vacío
-if (Datos_Resultados_IntTipo == '' || Datos_Resultados_IntTipo == null){
-$('#txtResultados_IntTipo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionResultados,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntTipo requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenResultados, 'IntTipo', data.component._changedValue, 'Resultados');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionResultados,
-validationRules: [
-{
-type: 'required',
-message: 'IntTipo requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Resultados_IntTipo == '' || Datos_Resultados_IntTipo == null) {
+                $('#txtResultados_IntTipo').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionResultados,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Tipo requerido.'
+                    },
+                    ]
+                });
+            }
+        },
+        onClosed: function (data) {
+            setTimeout(function () { $('#BtnGuardarResultados').focus(); }, 100);
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionResultados,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Tipo requerido.'
+        },
+        ]
+    });
 
 
 
     // Botón Guardar
     $("#BtnGuardarResultados").dxButton({
-        tabIndex: codpermiso_Resultados+'3',
+        tabIndex: codpermiso_Resultados + '3',
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionResultados,
         onClick: function (e) {
-			// Validar campo vacío
-if (Datos_Resultados_IdResultado == '' || Datos_Resultados_IdResultado == null){
-$('#txtResultados_IdResultado').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionResultados,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IdResultado requerido(a)'
-},
-]
-});
-}
+            
+            // Validar campo vacío
+            if (Datos_Resultados_IdResultado == '' || Datos_Resultados_IdResultado == null) {
+                $('#txtResultados_IdResultado').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionResultados,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Resultados_StrDescripcion == '' || Datos_Resultados_StrDescripcion == null){
-$('#txtResultados_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionResultados,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Resultados_StrDescripcion == '' || Datos_Resultados_StrDescripcion == null) {
+                $('#txtResultados_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionResultados,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripción requerida.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Resultados_IntTipo == '' || Datos_Resultados_IntTipo == null){
-$('#txtResultados_IntTipo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionResultados,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntTipo requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Resultados_IntTipo == '' || Datos_Resultados_IntTipo == null) {
+                $('#txtResultados_IntTipo').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionResultados,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Tipo requerido.'
+                    },
+                    ]
+                });
+            }
 
 
-			
+
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarResultados();
@@ -395,8 +441,8 @@ message: 'IntTipo requerido(a)'
 
             var ObjResultados = ({
                 IdResultado: Datos_Resultados_IdResultado,
-StrDescripcion: Datos_Resultados_StrDescripcion,
-IntTipo: Datos_Resultados_IntTipo,
+                StrDescripcion: Datos_Resultados_StrDescripcion,
+                IntTipo: Datos_Resultados_IntTipo,
 
             });
 
@@ -404,8 +450,8 @@ IntTipo: Datos_Resultados_IntTipo,
                 data = data.Datos;
                 var NuevaResultados = [{
                     IdResultado: data.IdResultado,
-StrDescripcion: data.StrDescripcion,
-IntTipo: data.IntTipo,
+                    StrDescripcion: data.StrDescripcion,
+                    IntTipo: data.IntTipo,
 
                 }];
 
@@ -419,8 +465,8 @@ IntTipo: data.IntTipo,
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }
 			, function (response) {
-                $('#Resultados_IdResultado').focus();
-            }
+			    $('#Resultados_IdResultado').focus();
+			}
 			);
         }
 
@@ -429,8 +475,8 @@ IntTipo: data.IntTipo,
 
             var ObjResultados = ({
                 IdResultado: Datos_Resultados_IdResultado,
-StrDescripcion: Datos_Resultados_StrDescripcion,
-IntTipo: Datos_Resultados_IntTipo,
+                StrDescripcion: Datos_Resultados_StrDescripcion,
+                IntTipo: Datos_Resultados_IntTipo,
 
             });
 
@@ -438,8 +484,8 @@ IntTipo: Datos_Resultados_IntTipo,
                 data = data.Datos;
                 var ResultadosActualizada = {
                     IdResultado: data.IdResultado,
-StrDescripcion: data.StrDescripcion,
-IntTipo: data.IntTipo,
+                    StrDescripcion: data.StrDescripcion,
+                    IntTipo: data.IntTipo,
 
                 };
 
@@ -477,35 +523,35 @@ IntTipo: data.IntTipo,
         limpiarResultados();
 
         Proceso = "Nuevo";
-		
+
         $('input[accesskey="Resultados_IdResultado"]').attr('id', 'Resultados_IdResultado');
-		$('#Resultados_IdResultado').focus();
+        $('#Resultados_IdResultado').focus();
 
     }
 
     //Editar
     $rootScope.editarResultados = function (data) {
         CodigoResultadosGlobal = data.IdResultado;
-		//MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
+        //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_Resultados_IdResultado(data.IdResultado, true);
-Set_Resultados_StrDescripcion(data.StrDescripcion, true);
-Set_Resultados_IntTipo(data.IntTipo, true);
+        Set_Resultados_StrDescripcion(data.StrDescripcion, false);
+        Set_Resultados_IntTipo(data.IntTipo, false);
 
 
         Proceso = "Editar";
-      
-		//MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-		$('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-		$('#CONTROLADOR_CAMPO').focus();
+
+        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
+        $('input[accesskey="Resultados_StrDescripcion"]').attr('id', 'Resultados_StrDescripcion');
+        $('#Resultados_StrDescripcion').focus();
 
     }
 
     // Función para limpiar el formulario de Resultados
     limpiarResultados = function () {
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
-		Set_Resultados_IdResultado('', false);
-Set_Resultados_StrDescripcion('', false);
-Set_Resultados_IntTipo('', false);
+        Set_Resultados_IdResultado('', false);
+        Set_Resultados_StrDescripcion('', false);
+        Set_Resultados_IntTipo('', false);
 
 
         Proceso = "Nuevo";
@@ -513,13 +559,13 @@ Set_Resultados_IntTipo('', false);
     }
 
     $("#BtnCancelarResultados").dxButton({
-        tabIndex: codpermiso_Resultados+'4',
+        tabIndex: codpermiso_Resultados + '4',
         icon: "close",
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-			ResultadosIrAConsulta();
-		}
+            ResultadosIrAConsulta();
+        }
     });
 
     document.addEventListener('keyup', function (evt) {
@@ -539,19 +585,31 @@ Set_Resultados_IntTipo('', false);
 });
 
 // Funciones para asignar valores a los campos
-function Set_Resultados_IdResultado(IdResultado_Resultados, deshabilitado){
-$('#txtResultados_IdResultado').dxTextBox({value: IdResultado_Resultados, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Resultados_IdResultado(IdResultado_Resultados, deshabilitado) {
+    $('#txtResultados_IdResultado').dxTextBox({ value: IdResultado_Resultados, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Resultados_StrDescripcion(StrDescripcion_Resultados, deshabilitado){
-$('#txtResultados_StrDescripcion').dxTextBox({value: StrDescripcion_Resultados, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Resultados_StrDescripcion(StrDescripcion_Resultados, deshabilitado) {
+    $('#txtResultados_StrDescripcion').dxTextBox({ value: StrDescripcion_Resultados, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Resultados_IntTipo(IntTipo_Resultados, deshabilitado){
-$('#txtResultados_IntTipo').dxTextBox({value: IntTipo_Resultados, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Resultados_IntTipo(IntTipo_Resultados, deshabilitado) {
+    $('#txtResultados_IntTipo').dxLookup({ value: IntTipo_Resultados, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-
+const listaResultados = [{
+    ID: 0,
+    Descripcion: 'Ninguno',
+}, {
+    ID: 1,
+    Descripcion: 'Venta',
+}, {
+    ID: 2,
+    Descripcion: 'Aplazado',
+}, {
+    ID: 3,
+    Descripcion: 'Descartado',
+}];
 
 // Mostrar lista de Resultados
 function ResultadosIrAConsulta() {

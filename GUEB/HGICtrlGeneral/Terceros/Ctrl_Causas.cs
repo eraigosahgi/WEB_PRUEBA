@@ -23,6 +23,99 @@ namespace HGICtrlGeneral.Terceros
 
         #endregion
 
+        #region Insertar
+        /// <summary>
+        /// Agrega un nuevo registro en TblActividades
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+		public TblCausas Insertar(TblCausas objeto)
+        {
+            TblCausas objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Actualizar
+        /// <summary>
+        /// Actualiza un registro existente en TblActividades
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+		public TblCausas Actualizar(TblCausas objeto)
+        {
+            TblCausas objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = Consultar(objeto.StrIdCausa);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
+
+                //QUITAR CAMPOS NO DESEADOS
+                objeto_retorno.StrIdCausa = objeto.StrIdCausa;
+                objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+                objeto_retorno.IntTipo = objeto.IntTipo;
+                objeto_retorno.IntEstado = objeto.IntEstado;
+                objeto_retorno.IntVisibilidad = objeto.IntVisibilidad;
+                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
+
+                objeto_retorno = this.Edit(objeto_retorno);
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Eliminar
+        /// <summary>
+		/// Elimina un registro en TblActividades
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto_retorno</returns>
+		public TblCausas Eliminar(TblCausas objeto)
+        {
+            TblCausas objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
         #region Consultar
         /// <summary>
         /// Obtiene todos los datos

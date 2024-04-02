@@ -23,7 +23,7 @@ app.controller('ConsultaCausasController', function ConsultaCausasController($sc
 
         $("#gridCausas").dxDataGrid({});
         Causas_Storage = [];
-        AlmacenCausas= new DevExpress.data.ArrayStore({
+        AlmacenCausas = new DevExpress.data.ArrayStore({
             key: "StrIdCausa",
             data: Causas_Storage,
             onPush: function (changes) {
@@ -123,7 +123,7 @@ app.controller('ConsultaCausasController', function ConsultaCausasController($sc
 			        caption: "Gestión",
 			        width: 51,
 			        showInColumnChooser: false,
-					allowExporting: false,
+			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
@@ -154,25 +154,35 @@ app.controller('ConsultaCausasController', function ConsultaCausasController($sc
 			        }
 			    },
 				{
-caption:'StrIdCausa',
-dataField:'StrIdCausa'
-},
-{
-caption:'StrDescripcion',
-dataField:'StrDescripcion'
-},
-{
-caption:'IntTipo',
-dataField:'IntTipo'
-},
-{
-caption:'IntEstado',
-dataField:'IntEstado'
-},
-{
-caption:'IntVisibilidad',
-dataField:'IntVisibilidad'
-},
+				    caption: 'Código',
+                    dataType: 'string',
+				    dataField: 'StrIdCausa'
+				},
+                {
+                    caption: 'Descripción',
+                    dataType: 'string',
+                    dataField: 'StrDescripcion'
+                },
+                {
+                    caption: 'Tipo',
+                    dataType: 'number',
+                    dataField: 'IntTipo',
+                    lookup: {
+                        dataSource: listaCausas,
+                        valueExpr: 'ID',
+                        displayExpr: 'ID'
+                    }
+                },
+                {
+                    caption: 'Activo',
+                    dataType: 'boolean',
+                    dataField: 'IntEstado'
+                },
+                {
+                    caption: 'Visible',
+                    dataType: 'boolean',
+                    dataField: 'IntVisibilidad'
+                },
 
             ]
         });
@@ -214,10 +224,10 @@ dataField:'IntVisibilidad'
 app.controller('GestionCausasController', function GestionCausasController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvCausas) {
 
     var Datos_Causas_StrIdCausa,
-Datos_Causas_StrDescripcion,
-Datos_Causas_IntTipo,
-Datos_Causas_IntEstado,
-Datos_Causas_IntVisibilidad,
+        Datos_Causas_StrDescripcion,
+        Datos_Causas_IntTipo,
+        Datos_Causas_IntEstado,
+        Datos_Causas_IntVisibilidad,
 
 
 		Proceso = "Nuevo";
@@ -229,268 +239,238 @@ Datos_Causas_IntVisibilidad,
 	});
 
     // Código
-	$('#txtCausas_StrIdCausa').dxTextBox({
-tabIndex: codpermiso_Causas + '0',
-accessKey:'Causas_StrIdCausa',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Causas_StrIdCausa = data.value;
+    $('#txtCausas_StrIdCausa').dxTextBox({
+        tabIndex: codpermiso_Causas + '0',
+        accessKey: 'Causas_StrIdCausa',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Causas_StrIdCausa = data.value;
 
-// Validar campo vacío
-if (Datos_Causas_StrIdCausa == '' || Datos_Causas_StrIdCausa == null){
-$('#txtCausas_StrIdCausa').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionCausas,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdCausa requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenCausas, 'StrIdCausa', data.component._changedValue, 'Causas');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionCausas,
-validationRules: [
-{
-type: 'required',
-message: 'StrIdCausa requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Causas_StrIdCausa == '' || Datos_Causas_StrIdCausa == null) {
+                $('#txtCausas_StrIdCausa').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionCausas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+        onFocusOut: function (data) {
+            if (Proceso == 'Nuevo') {
+                MaestroExiste_v2(AlmacenCausas, 'StrIdCausa', data.component._changedValue, 'Causas');
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionCausas,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Código requerido.'
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código permite máximo 50 caracteres."
+        }
+        ]
+    });
 
-$('#txtCausas_StrDescripcion').dxTextBox({
-tabIndex: codpermiso_Causas + '1',
-accessKey:'Causas_StrDescripcion',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Causas_StrDescripcion = data.value;
+    $('#txtCausas_StrDescripcion').dxTextBox({
+        tabIndex: codpermiso_Causas + '1',
+        accessKey: 'Causas_StrDescripcion',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Causas_StrDescripcion = data.value;
 
-// Validar campo vacío
-if (Datos_Causas_StrDescripcion == '' || Datos_Causas_StrDescripcion == null){
-$('#txtCausas_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionCausas,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenCausas, 'StrDescripcion', data.component._changedValue, 'Causas');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionCausas,
-validationRules: [
-{
-type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Causas_StrDescripcion == '' || Datos_Causas_StrDescripcion == null) {
+                $('#txtCausas_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionCausas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripción requerida.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionCausas,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Descripción permite máximo 50 caracteres."
+        }
+        ]
+    });
 
-$('#txtCausas_IntTipo').dxTextBox({
-tabIndex: codpermiso_Causas + '2',
-accessKey:'Causas_IntTipo',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Causas_IntTipo = data.value;
+    $('#txtCausas_IntTipo').dxLookup({
+        dropDownOptions: {
+            showTitle: false,
+        },
+        items: listaCausas,
+        placeholder: '[Vacio]',
+        valueExpr: 'ID',
+        displayExpr: 'Descripcion',
+        tabIndex: codpermiso_Causas + '2',
+        accessKey: 'Causas_IntTipo',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Causas_IntTipo = data.value;
 
-// Validar campo vacío
-if (Datos_Causas_IntTipo == '' || Datos_Causas_IntTipo == null){
-$('#txtCausas_IntTipo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionCausas,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntTipo requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenCausas, 'IntTipo', data.component._changedValue, 'Causas');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionCausas,
-validationRules: [
-{
-type: 'required',
-message: 'IntTipo requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Causas_IntTipo == '' || Datos_Causas_IntTipo == null) {
+                $('#txtCausas_IntTipo').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionCausas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Tipo requerido.'
+                    },
+                    ]
+                });
+            }
+        },
+        onClosed: function (data) {
+            setTimeout(function () { $('#txtCausas_IntEstado').focus(); }, 100);
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionCausas,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Tipo requerido.'
+        },
+        ]
+    });
 
-$('#txtCausas_IntEstado').dxTextBox({
-tabIndex: codpermiso_Causas + '3',
-accessKey:'Causas_IntEstado',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Causas_IntEstado = data.value;
+    $('#txtCausas_IntEstado').dxCheckBox({
+        tabIndex: codpermiso_Causas + '3',
+        accessKey: 'Causas_IntEstado',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Causas_IntEstado = data.value;
 
-// Validar campo vacío
-if (Datos_Causas_IntEstado == '' || Datos_Causas_IntEstado == null){
-$('#txtCausas_IntEstado').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionCausas,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntEstado requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenCausas, 'IntEstado', data.component._changedValue, 'Causas');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionCausas,
-validationRules: [
-{
-type: 'required',
-message: 'IntEstado requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Causas_IntEstado == '' || Datos_Causas_IntEstado == null) {
+                $('#txtCausas_IntEstado').dxCheckBox({}).dxValidator({
+                    validationGroup: ValidarGestionCausas
+                });
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionCausas
+    });
 
-$('#txtCausas_IntVisibilidad').dxTextBox({
-tabIndex: codpermiso_Causas + '4',
-accessKey:'Causas_IntVisibilidad',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Causas_IntVisibilidad = data.value;
+    $('#txtCausas_IntVisibilidad').dxCheckBox({
+        tabIndex: codpermiso_Causas + '4',
+        accessKey: 'Causas_IntVisibilidad',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Causas_IntVisibilidad = data.value;
 
-// Validar campo vacío
-if (Datos_Causas_IntVisibilidad == '' || Datos_Causas_IntVisibilidad == null){
-$('#txtCausas_IntVisibilidad').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionCausas,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntVisibilidad requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenCausas, 'IntVisibilidad', data.component._changedValue, 'Causas');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionCausas,
-validationRules: [
-{
-type: 'required',
-message: 'IntVisibilidad requerido(a)'
-},
-]
-});
-
-
+            // Validar campo vacío
+            if (Datos_Causas_IntVisibilidad == '' || Datos_Causas_IntVisibilidad == null) {
+                $('#txtCausas_IntVisibilidad').dxCheckBox({}).dxValidator({
+                    validationGroup: ValidarGestionCausas
+                });
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionCausas
+    });
 
     // Botón Guardar
     $("#BtnGuardarCausas").dxButton({
-        tabIndex: codpermiso_Causas+'5',
+        tabIndex: codpermiso_Causas + '5',
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionCausas,
         onClick: function (e) {
-			// Validar campo vacío
-if (Datos_Causas_StrIdCausa == '' || Datos_Causas_StrIdCausa == null){
-$('#txtCausas_StrIdCausa').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionCausas,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdCausa requerido(a)'
-},
-]
-});
-}
+            
+            // Validar campo vacío
+            if (Datos_Causas_StrIdCausa == '' || Datos_Causas_StrIdCausa == null) {
+                $('#txtCausas_StrIdCausa').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionCausas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Causas_StrDescripcion == '' || Datos_Causas_StrDescripcion == null){
-$('#txtCausas_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionCausas,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Causas_StrDescripcion == '' || Datos_Causas_StrDescripcion == null) {
+                $('#txtCausas_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionCausas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripción requerida.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Causas_IntTipo == '' || Datos_Causas_IntTipo == null){
-$('#txtCausas_IntTipo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionCausas,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntTipo requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Causas_IntTipo == '' || Datos_Causas_IntTipo == null) {
+                $('#txtCausas_IntTipo').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionCausas,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Tipo requerido.'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Causas_IntEstado == '' || Datos_Causas_IntEstado == null){
-$('#txtCausas_IntEstado').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionCausas,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntEstado requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Causas_IntVisibilidad == '' || Datos_Causas_IntVisibilidad == null){
-$('#txtCausas_IntVisibilidad').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionCausas,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntVisibilidad requerido(a)'
-},
-]
-});
-}
-
-
-			
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarCausas();
@@ -503,12 +483,24 @@ message: 'IntVisibilidad requerido(a)'
         //Nuevo
         if (Proceso == "Nuevo") {
 
+            if (Datos_Causas_IntEstado == true) {
+                Datos_Causas_IntEstado = 1;
+            } else {
+                Datos_Causas_IntEstado = 0;
+            }
+            
+            if (Datos_Causas_IntVisibilidad == true) {
+                Datos_Causas_IntVisibilidad = 1;
+            } else {
+                Datos_Causas_IntVisibilidad = 0;
+            }
+
             var ObjCausas = ({
                 StrIdCausa: Datos_Causas_StrIdCausa,
-StrDescripcion: Datos_Causas_StrDescripcion,
-IntTipo: Datos_Causas_IntTipo,
-IntEstado: Datos_Causas_IntEstado,
-IntVisibilidad: Datos_Causas_IntVisibilidad,
+                StrDescripcion: Datos_Causas_StrDescripcion,
+                IntTipo: Datos_Causas_IntTipo,
+                IntEstado: Datos_Causas_IntEstado,
+                IntVisibilidad: Datos_Causas_IntVisibilidad,
 
             });
 
@@ -516,10 +508,10 @@ IntVisibilidad: Datos_Causas_IntVisibilidad,
                 data = data.Datos;
                 var NuevaCausas = [{
                     StrIdCausa: data.StrIdCausa,
-StrDescripcion: data.StrDescripcion,
-IntTipo: data.IntTipo,
-IntEstado: data.IntEstado,
-IntVisibilidad: data.IntVisibilidad,
+                    StrDescripcion: data.StrDescripcion,
+                    IntTipo: data.IntTipo,
+                    IntEstado: data.IntEstado,
+                    IntVisibilidad: data.IntVisibilidad,
 
                 }];
 
@@ -533,20 +525,32 @@ IntVisibilidad: data.IntVisibilidad,
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }
 			, function (response) {
-                $('#Causas_StrIdCausa').focus();
-            }
+			    $('#Causas_StrIdCausa').focus();
+			}
 			);
         }
 
         //Editar
         if (Proceso == "Editar") {
 
+            if (Datos_Causas_IntEstado == true) {
+                Datos_Causas_IntEstado = 1;
+            } else {
+                Datos_Causas_IntEstado = 0;
+            }
+
+            if (Datos_Causas_IntVisibilidad == true) {
+                Datos_Causas_IntVisibilidad = 1;
+            } else {
+                Datos_Causas_IntVisibilidad = 0;
+            }
+
             var ObjCausas = ({
                 StrIdCausa: Datos_Causas_StrIdCausa,
-StrDescripcion: Datos_Causas_StrDescripcion,
-IntTipo: Datos_Causas_IntTipo,
-IntEstado: Datos_Causas_IntEstado,
-IntVisibilidad: Datos_Causas_IntVisibilidad,
+                StrDescripcion: Datos_Causas_StrDescripcion,
+                IntTipo: Datos_Causas_IntTipo,
+                IntEstado: Datos_Causas_IntEstado,
+                IntVisibilidad: Datos_Causas_IntVisibilidad,
 
             });
 
@@ -554,10 +558,10 @@ IntVisibilidad: Datos_Causas_IntVisibilidad,
                 data = data.Datos;
                 var CausasActualizada = {
                     StrIdCausa: data.StrIdCausa,
-StrDescripcion: data.StrDescripcion,
-IntTipo: data.IntTipo,
-IntEstado: data.IntEstado,
-IntVisibilidad: data.IntVisibilidad,
+                    StrDescripcion: data.StrDescripcion,
+                    IntTipo: data.IntTipo,
+                    IntEstado: data.IntEstado,
+                    IntVisibilidad: data.IntVisibilidad,
 
                 };
 
@@ -595,39 +599,39 @@ IntVisibilidad: data.IntVisibilidad,
         limpiarCausas();
 
         Proceso = "Nuevo";
-		
+
         $('input[accesskey="Causas_StrIdCausa"]').attr('id', 'Causas_StrIdCausa');
-		$('#Causas_StrIdCausa').focus();
+        $('#Causas_StrIdCausa').focus();
 
     }
 
     //Editar
     $rootScope.editarCausas = function (data) {
         CodigoCausasGlobal = data.StrIdCausa;
-		//MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
+        //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_Causas_StrIdCausa(data.StrIdCausa, true);
-Set_Causas_StrDescripcion(data.StrDescripcion, true);
-Set_Causas_IntTipo(data.IntTipo, true);
-Set_Causas_IntEstado(data.IntEstado, true);
-Set_Causas_IntVisibilidad(data.IntVisibilidad, true);
+        Set_Causas_StrDescripcion(data.StrDescripcion, false);
+        Set_Causas_IntTipo(data.IntTipo, false);
+        Set_Causas_IntEstado(data.IntEstado, false);
+        Set_Causas_IntVisibilidad(data.IntVisibilidad, false);
 
 
         Proceso = "Editar";
-      
-		//MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-		$('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-		$('#CONTROLADOR_CAMPO').focus();
+
+        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
+        $('input[accesskey="Causas_StrDescripcion"]').attr('id', 'Causas_StrDescripcion');
+        $('#Causas_StrDescripcion').focus();
 
     }
 
     // Función para limpiar el formulario de Causas
     limpiarCausas = function () {
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
-		Set_Causas_StrIdCausa('', false);
-Set_Causas_StrDescripcion('', false);
-Set_Causas_IntTipo('', false);
-Set_Causas_IntEstado('', false);
-Set_Causas_IntVisibilidad('', false);
+        Set_Causas_StrIdCausa('', false);
+        Set_Causas_StrDescripcion('', false);
+        Set_Causas_IntTipo('', false);
+        Set_Causas_IntEstado('', false);
+        Set_Causas_IntVisibilidad('', false);
 
 
         Proceso = "Nuevo";
@@ -635,13 +639,13 @@ Set_Causas_IntVisibilidad('', false);
     }
 
     $("#BtnCancelarCausas").dxButton({
-        tabIndex: codpermiso_Causas+'6',
+        tabIndex: codpermiso_Causas + '6',
         icon: "close",
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-			CausasIrAConsulta();
-		}
+            CausasIrAConsulta();
+        }
     });
 
     document.addEventListener('keyup', function (evt) {
@@ -661,27 +665,39 @@ Set_Causas_IntVisibilidad('', false);
 });
 
 // Funciones para asignar valores a los campos
-function Set_Causas_StrIdCausa(StrIdCausa_Causas, deshabilitado){
-$('#txtCausas_StrIdCausa').dxTextBox({value: StrIdCausa_Causas, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Causas_StrIdCausa(StrIdCausa_Causas, deshabilitado) {
+    $('#txtCausas_StrIdCausa').dxTextBox({ value: StrIdCausa_Causas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Causas_StrDescripcion(StrDescripcion_Causas, deshabilitado){
-$('#txtCausas_StrDescripcion').dxTextBox({value: StrDescripcion_Causas, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Causas_StrDescripcion(StrDescripcion_Causas, deshabilitado) {
+    $('#txtCausas_StrDescripcion').dxTextBox({ value: StrDescripcion_Causas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Causas_IntTipo(IntTipo_Causas, deshabilitado){
-$('#txtCausas_IntTipo').dxTextBox({value: IntTipo_Causas, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Causas_IntTipo(IntTipo_Causas, deshabilitado) {
+    $('#txtCausas_IntTipo').dxLookup({ value: IntTipo_Causas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Causas_IntEstado(IntEstado_Causas, deshabilitado){
-$('#txtCausas_IntEstado').dxTextBox({value: IntEstado_Causas, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Causas_IntEstado(IntEstado_Causas, deshabilitado) {
+    $('#txtCausas_IntEstado').dxCheckBox({ value: IntEstado_Causas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Causas_IntVisibilidad(IntVisibilidad_Causas, deshabilitado){
-$('#txtCausas_IntVisibilidad').dxTextBox({value: IntVisibilidad_Causas, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Causas_IntVisibilidad(IntVisibilidad_Causas, deshabilitado) {
+    $('#txtCausas_IntVisibilidad').dxCheckBox({ value: IntVisibilidad_Causas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-
+const listaCausas = [{
+    ID: 1,
+    Descripcion: 'Comunes',
+}, {
+    ID: 2,
+    Descripcion: 'Oportunidades',
+}, {
+    ID: 3,
+    Descripcion: 'Casos',
+}, {
+    ID: 4,
+    Descripcion: 'Retiros',
+}];
 
 // Mostrar lista de Causas
 function CausasIrAConsulta() {

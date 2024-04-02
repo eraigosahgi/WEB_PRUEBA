@@ -23,7 +23,7 @@ app.controller('ConsultaNivelEventoController', function ConsultaNivelEventoCont
 
         $("#gridNivelEvento").dxDataGrid({});
         NivelEvento_Storage = [];
-        AlmacenNivelEvento= new DevExpress.data.ArrayStore({
+        AlmacenNivelEvento = new DevExpress.data.ArrayStore({
             key: "IntIdNivel",
             data: NivelEvento_Storage,
             onPush: function (changes) {
@@ -123,7 +123,7 @@ app.controller('ConsultaNivelEventoController', function ConsultaNivelEventoCont
 			        caption: "Gestión",
 			        width: 51,
 			        showInColumnChooser: false,
-					allowExporting: false,
+			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
@@ -154,21 +154,25 @@ app.controller('ConsultaNivelEventoController', function ConsultaNivelEventoCont
 			        }
 			    },
 				{
-caption:'IntIdNivel',
-dataField:'IntIdNivel'
-},
-{
-caption:'StrDescripcion',
-dataField:'StrDescripcion'
-},
-{
-caption:'IntEstado',
-dataField:'IntEstado'
-},
-{
-caption:'IntVisibilidad',
-dataField:'IntVisibilidad'
-},
+				    caption: 'Código',
+                    dataType: 'number',
+				    dataField: 'IntIdNivel'
+				},
+                {
+                    caption: 'Descripción',
+                    dataType: 'string',
+                    dataField: 'StrDescripcion'
+                },
+                {
+                    caption: 'Activo',
+                    dataType: 'boolean',
+                    dataField: 'IntEstado'
+                },
+                {
+                    caption: 'Visible',
+                    dataType: 'boolean',
+                    dataField: 'IntVisibilidad'
+                },
 
             ]
         });
@@ -210,9 +214,9 @@ dataField:'IntVisibilidad'
 app.controller('GestionNivelEventoController', function GestionNivelEventoController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvNivelEvento) {
 
     var Datos_NivelEvento_IntIdNivel,
-Datos_NivelEvento_StrDescripcion,
-Datos_NivelEvento_IntEstado,
-Datos_NivelEvento_IntVisibilidad,
+        Datos_NivelEvento_StrDescripcion,
+        Datos_NivelEvento_IntEstado,
+        Datos_NivelEvento_IntVisibilidad,
 
 
 		Proceso = "Nuevo";
@@ -224,218 +228,184 @@ Datos_NivelEvento_IntVisibilidad,
 	});
 
     // Código
-	$('#txtNivelEvento_IntIdNivel').dxTextBox({
-tabIndex: codpermiso_NivelEvento + '0',
-accessKey:'NivelEvento_IntIdNivel',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_NivelEvento_IntIdNivel = data.value;
+    $('#txtNivelEvento_IntIdNivel').dxNumberBox({
+        tabIndex: codpermiso_NivelEvento + '0',
+        accessKey: 'NivelEvento_IntIdNivel',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_NivelEvento_IntIdNivel = data.value;
 
-// Validar campo vacío
-if (Datos_NivelEvento_IntIdNivel == '' || Datos_NivelEvento_IntIdNivel == null){
-$('#txtNivelEvento_IntIdNivel').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionNivelEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntIdNivel requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenNivelEvento, 'IntIdNivel', data.component._changedValue, 'NivelEvento');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionNivelEvento,
-validationRules: [
-{
-type: 'required',
-message: 'IntIdNivel requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_NivelEvento_IntIdNivel == '' || Datos_NivelEvento_IntIdNivel == null) {
+                $('#txtNivelEvento_IntIdNivel').dxNumberBox({}).dxValidator({
+                    validationGroup: ValidarGestionNivelEvento,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido.'
+                    },
+                    ]
+                });
+            }
+        },
+        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+        onFocusOut: function (data) {
+            if (Proceso == 'Nuevo') {
+                MaestroExiste_v2(AlmacenNivelEvento, 'IntIdNivel', data.component._changedValue, 'NivelEvento');
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionNivelEvento,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Código requerido.'
+        },
+        ]
+    });
 
-$('#txtNivelEvento_StrDescripcion').dxTextBox({
-tabIndex: codpermiso_NivelEvento + '1',
-accessKey:'NivelEvento_StrDescripcion',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_NivelEvento_StrDescripcion = data.value;
+    $('#txtNivelEvento_StrDescripcion').dxTextBox({
+        tabIndex: codpermiso_NivelEvento + '1',
+        accessKey: 'NivelEvento_StrDescripcion',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_NivelEvento_StrDescripcion = data.value;
 
-// Validar campo vacío
-if (Datos_NivelEvento_StrDescripcion == '' || Datos_NivelEvento_StrDescripcion == null){
-$('#txtNivelEvento_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionNivelEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenNivelEvento, 'StrDescripcion', data.component._changedValue, 'NivelEvento');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionNivelEvento,
-validationRules: [
-{
-type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_NivelEvento_StrDescripcion == '' || Datos_NivelEvento_StrDescripcion == null) {
+                $('#txtNivelEvento_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionNivelEvento,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripción requerida.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+        onFocusOut: function (data) {
+            if (Proceso == 'Nuevo') {
+                MaestroExiste_v2(AlmacenNivelEvento, 'StrDescripcion', data.component._changedValue, 'NivelEvento');
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionNivelEvento,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Descripción permite máximo 50 caracteres."
+        }
+        ]
+    });
 
-$('#txtNivelEvento_IntEstado').dxTextBox({
-tabIndex: codpermiso_NivelEvento + '2',
-accessKey:'NivelEvento_IntEstado',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_NivelEvento_IntEstado = data.value;
+    $('#txtNivelEvento_IntEstado').dxCheckBox({
+        tabIndex: codpermiso_NivelEvento + '2',
+        accessKey: 'NivelEvento_IntEstado',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_NivelEvento_IntEstado = data.value;
 
-// Validar campo vacío
-if (Datos_NivelEvento_IntEstado == '' || Datos_NivelEvento_IntEstado == null){
-$('#txtNivelEvento_IntEstado').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionNivelEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntEstado requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenNivelEvento, 'IntEstado', data.component._changedValue, 'NivelEvento');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionNivelEvento,
-validationRules: [
-{
-type: 'required',
-message: 'IntEstado requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_NivelEvento_IntEstado == '' || Datos_NivelEvento_IntEstado == null) {
+                $('#txtNivelEvento_IntEstado').dxCheckBox({}).dxValidator({
+                    validationGroup: ValidarGestionNivelEvento
+                });
+            }
+        },
+        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+        onFocusOut: function (data) {
+            if (Proceso == 'Nuevo') {
+                MaestroExiste_v2(AlmacenNivelEvento, 'IntEstado', data.component._changedValue, 'NivelEvento');
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionNivelEvento
+    });
 
-$('#txtNivelEvento_IntVisibilidad').dxTextBox({
-tabIndex: codpermiso_NivelEvento + '3',
-accessKey:'NivelEvento_IntVisibilidad',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_NivelEvento_IntVisibilidad = data.value;
+    $('#txtNivelEvento_IntVisibilidad').dxCheckBox({
+        tabIndex: codpermiso_NivelEvento + '3',
+        accessKey: 'NivelEvento_IntVisibilidad',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_NivelEvento_IntVisibilidad = data.value;
 
-// Validar campo vacío
-if (Datos_NivelEvento_IntVisibilidad == '' || Datos_NivelEvento_IntVisibilidad == null){
-$('#txtNivelEvento_IntVisibilidad').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionNivelEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntVisibilidad requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenNivelEvento, 'IntVisibilidad', data.component._changedValue, 'NivelEvento');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionNivelEvento,
-validationRules: [
-{
-type: 'required',
-message: 'IntVisibilidad requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_NivelEvento_IntVisibilidad == '' || Datos_NivelEvento_IntVisibilidad == null) {
+                $('#txtNivelEvento_IntVisibilidad').dxCheckBox({}).dxValidator({
+                    validationGroup: ValidarGestionNivelEvento
+                });
+            }
+        },
+        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+        onFocusOut: function (data) {
+            if (Proceso == 'Nuevo') {
+                MaestroExiste_v2(AlmacenNivelEvento, 'IntVisibilidad', data.component._changedValue, 'NivelEvento');
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionNivelEvento
+    });
 
 
 
     // Botón Guardar
     $("#BtnGuardarNivelEvento").dxButton({
-        tabIndex: codpermiso_NivelEvento+'4',
+        tabIndex: codpermiso_NivelEvento + '4',
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionNivelEvento,
         onClick: function (e) {
-			// Validar campo vacío
-if (Datos_NivelEvento_IntIdNivel == '' || Datos_NivelEvento_IntIdNivel == null){
-$('#txtNivelEvento_IntIdNivel').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionNivelEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntIdNivel requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_NivelEvento_IntIdNivel == '' || Datos_NivelEvento_IntIdNivel == null) {
+                $('#txtNivelEvento_IntIdNivel').dxNumberBox({}).dxValidator({
+                    validationGroup: ValidarGestionNivelEvento,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido.'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_NivelEvento_StrDescripcion == '' || Datos_NivelEvento_StrDescripcion == null){
-$('#txtNivelEvento_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionNivelEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_NivelEvento_StrDescripcion == '' || Datos_NivelEvento_StrDescripcion == null) {
+                $('#txtNivelEvento_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionNivelEvento,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripción requerida.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_NivelEvento_IntEstado == '' || Datos_NivelEvento_IntEstado == null){
-$('#txtNivelEvento_IntEstado').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionNivelEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntEstado requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_NivelEvento_IntVisibilidad == '' || Datos_NivelEvento_IntVisibilidad == null){
-$('#txtNivelEvento_IntVisibilidad').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionNivelEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntVisibilidad requerido(a)'
-},
-]
-});
-}
-
-
-			
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarNivelEvento();
@@ -448,11 +418,23 @@ message: 'IntVisibilidad requerido(a)'
         //Nuevo
         if (Proceso == "Nuevo") {
 
+            if (Datos_NivelEvento_IntEstado == true) {
+                Datos_NivelEvento_IntEstado = 1;
+            } else {
+                Datos_NivelEvento_IntEstado = 0;
+            }
+
+            if (Datos_NivelEvento_IntVisibilidad == true) {
+                Datos_NivelEvento_IntVisibilidad = 1;
+            } else {
+                Datos_NivelEvento_IntVisibilidad = 0;
+            }
+
             var ObjNivelEvento = ({
                 IntIdNivel: Datos_NivelEvento_IntIdNivel,
-StrDescripcion: Datos_NivelEvento_StrDescripcion,
-IntEstado: Datos_NivelEvento_IntEstado,
-IntVisibilidad: Datos_NivelEvento_IntVisibilidad,
+                StrDescripcion: Datos_NivelEvento_StrDescripcion,
+                IntEstado: Datos_NivelEvento_IntEstado,
+                IntVisibilidad: Datos_NivelEvento_IntVisibilidad,
 
             });
 
@@ -460,9 +442,9 @@ IntVisibilidad: Datos_NivelEvento_IntVisibilidad,
                 data = data.Datos;
                 var NuevaNivelEvento = [{
                     IntIdNivel: data.IntIdNivel,
-StrDescripcion: data.StrDescripcion,
-IntEstado: data.IntEstado,
-IntVisibilidad: data.IntVisibilidad,
+                    StrDescripcion: data.StrDescripcion,
+                    IntEstado: data.IntEstado,
+                    IntVisibilidad: data.IntVisibilidad,
 
                 }];
 
@@ -476,19 +458,31 @@ IntVisibilidad: data.IntVisibilidad,
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }
 			, function (response) {
-                $('#NivelEvento_IntIdNivel').focus();
-            }
+			    $('#NivelEvento_IntIdNivel').focus();
+			}
 			);
         }
 
         //Editar
         if (Proceso == "Editar") {
 
+            if (Datos_NivelEvento_IntEstado == true) {
+                Datos_NivelEvento_IntEstado = 1;
+            } else {
+                Datos_NivelEvento_IntEstado = 0;
+            }
+
+            if (Datos_NivelEvento_IntVisibilidad == true) {
+                Datos_NivelEvento_IntVisibilidad = 1;
+            } else {
+                Datos_NivelEvento_IntVisibilidad = 0;
+            }
+
             var ObjNivelEvento = ({
                 IntIdNivel: Datos_NivelEvento_IntIdNivel,
-StrDescripcion: Datos_NivelEvento_StrDescripcion,
-IntEstado: Datos_NivelEvento_IntEstado,
-IntVisibilidad: Datos_NivelEvento_IntVisibilidad,
+                StrDescripcion: Datos_NivelEvento_StrDescripcion,
+                IntEstado: Datos_NivelEvento_IntEstado,
+                IntVisibilidad: Datos_NivelEvento_IntVisibilidad,
 
             });
 
@@ -496,9 +490,9 @@ IntVisibilidad: Datos_NivelEvento_IntVisibilidad,
                 data = data.Datos;
                 var NivelEventoActualizada = {
                     IntIdNivel: data.IntIdNivel,
-StrDescripcion: data.StrDescripcion,
-IntEstado: data.IntEstado,
-IntVisibilidad: data.IntVisibilidad,
+                    StrDescripcion: data.StrDescripcion,
+                    IntEstado: data.IntEstado,
+                    IntVisibilidad: data.IntVisibilidad,
 
                 };
 
@@ -536,37 +530,37 @@ IntVisibilidad: data.IntVisibilidad,
         limpiarNivelEvento();
 
         Proceso = "Nuevo";
-		
+
         $('input[accesskey="NivelEvento_IntIdNivel"]').attr('id', 'NivelEvento_IntIdNivel');
-		$('#NivelEvento_IntIdNivel').focus();
+        $('#NivelEvento_IntIdNivel').focus();
 
     }
 
     //Editar
     $rootScope.editarNivelEvento = function (data) {
         CodigoNivelEventoGlobal = data.IntIdNivel;
-		//MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
+        //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_NivelEvento_IntIdNivel(data.IntIdNivel, true);
-Set_NivelEvento_StrDescripcion(data.StrDescripcion, true);
-Set_NivelEvento_IntEstado(data.IntEstado, true);
-Set_NivelEvento_IntVisibilidad(data.IntVisibilidad, true);
+        Set_NivelEvento_StrDescripcion(data.StrDescripcion, false);
+        Set_NivelEvento_IntEstado(data.IntEstado, false);
+        Set_NivelEvento_IntVisibilidad(data.IntVisibilidad, false);
 
 
         Proceso = "Editar";
-      
-		//MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-		$('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-		$('#CONTROLADOR_CAMPO').focus();
+
+        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
+        $('input[accesskey="NivelEvento_StrDescripcion"]').attr('id', 'NivelEvento_StrDescripcion');
+        $('#NivelEvento_StrDescripcion').focus();
 
     }
 
     // Función para limpiar el formulario de NivelEvento
     limpiarNivelEvento = function () {
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
-		Set_NivelEvento_IntIdNivel('', false);
-Set_NivelEvento_StrDescripcion('', false);
-Set_NivelEvento_IntEstado('', false);
-Set_NivelEvento_IntVisibilidad('', false);
+        Set_NivelEvento_IntIdNivel('', false);
+        Set_NivelEvento_StrDescripcion('', false);
+        Set_NivelEvento_IntEstado('', false);
+        Set_NivelEvento_IntVisibilidad('', false);
 
 
         Proceso = "Nuevo";
@@ -574,13 +568,13 @@ Set_NivelEvento_IntVisibilidad('', false);
     }
 
     $("#BtnCancelarNivelEvento").dxButton({
-        tabIndex: codpermiso_NivelEvento+'5',
+        tabIndex: codpermiso_NivelEvento + '5',
         icon: "close",
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-			NivelEventoIrAConsulta();
-		}
+            NivelEventoIrAConsulta();
+        }
     });
 
     document.addEventListener('keyup', function (evt) {
@@ -600,20 +594,20 @@ Set_NivelEvento_IntVisibilidad('', false);
 });
 
 // Funciones para asignar valores a los campos
-function Set_NivelEvento_IntIdNivel(IntIdNivel_NivelEvento, deshabilitado){
-$('#txtNivelEvento_IntIdNivel').dxTextBox({value: IntIdNivel_NivelEvento, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_NivelEvento_IntIdNivel(IntIdNivel_NivelEvento, deshabilitado) {
+    $('#txtNivelEvento_IntIdNivel').dxNumberBox({ value: IntIdNivel_NivelEvento, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_NivelEvento_StrDescripcion(StrDescripcion_NivelEvento, deshabilitado){
-$('#txtNivelEvento_StrDescripcion').dxTextBox({value: StrDescripcion_NivelEvento, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_NivelEvento_StrDescripcion(StrDescripcion_NivelEvento, deshabilitado) {
+    $('#txtNivelEvento_StrDescripcion').dxTextBox({ value: StrDescripcion_NivelEvento, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_NivelEvento_IntEstado(IntEstado_NivelEvento, deshabilitado){
-$('#txtNivelEvento_IntEstado').dxTextBox({value: IntEstado_NivelEvento, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_NivelEvento_IntEstado(IntEstado_NivelEvento, deshabilitado) {
+    $('#txtNivelEvento_IntEstado').dxCheckBox({ value: IntEstado_NivelEvento, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_NivelEvento_IntVisibilidad(IntVisibilidad_NivelEvento, deshabilitado){
-$('#txtNivelEvento_IntVisibilidad').dxTextBox({value: IntVisibilidad_NivelEvento, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_NivelEvento_IntVisibilidad(IntVisibilidad_NivelEvento, deshabilitado) {
+    $('#txtNivelEvento_IntVisibilidad').dxCheckBox({ value: IntVisibilidad_NivelEvento, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 
