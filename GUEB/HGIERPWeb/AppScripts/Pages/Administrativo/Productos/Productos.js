@@ -46,6 +46,9 @@ var Datos_Producto_StrIdProducto,
     ver_control_lote,
     ver_control_talla,
     ver_control_color,
+    ver_control_fechav,
+    ver_control_factor,
+
     Datos_Producto_IntPeso
 
 	Proceso = "Nuevo";
@@ -1944,8 +1947,22 @@ app.controller('GestionProductosController', function GestionProductosController
                 ver_control_color = false;
             }
 
+            if (e.Datos.IntFechaLote == 1 || e.Datos.IntFechaLote == true) {
+                ver_control_fechav = true;
+
+            } else {
+                ver_control_fechav = false;
+            }
+
+            if (e.Datos.IntFactorLote == 1 || e.Datos.IntFactorLote == true) {
+                ver_control_factor = true;
+
+            } else {
+                ver_control_factor = false;
+            }
+
             if (ver_control_lote == true || ver_control_talla == true || ver_control_color == true) {
-                ConsultarLotes(data.StrIdProducto, ver_control_lote, ver_control_talla, ver_control_color);
+                ConsultarLotes(data.StrIdProducto, ver_control_lote, ver_control_talla, ver_control_color, ver_control_fechav, ver_control_factor);
             } else {
                 $('#title_lotes').hide();
             }
@@ -2843,7 +2860,7 @@ app.controller('GestionProductosController', function GestionProductosController
     });
 
     //Cargar Grid gridLotes
-    function ConsultarLotes(idProducto, ver_control_lote, ver_control_talla, ver_control_color) {
+    function ConsultarLotes(idProducto, ver_control_lote, ver_control_talla, ver_control_color, ver_control_fechav, ver_control_factor) {
 
         $("#gridProductosLotes").dxDataGrid({
             dataSource: DevExpress.data.AspNet.createStore({
@@ -2908,8 +2925,11 @@ app.controller('GestionProductosController', function GestionProductosController
             // Insertar
             onRowInserting: function (e) {
                 $("#gridProductosLotes").dxDataGrid({ focusedRowKey: "" });
+                var rows = $('#gridProductosLotes').dxDataGrid('instance').getVisibleRows();
+                if (rows.length != 1) {
+                    DevExpress.ui.notify("Registro guardado", 'success', 3000);
+                }
 
-                DevExpress.ui.notify("Registro guardado", 'success', 3000);
                 if (e.data.IntEstado != true) {
                     e.data.IntEstado = 0;
                 } else {
@@ -2934,6 +2954,28 @@ app.controller('GestionProductosController', function GestionProductosController
             //Eliminar
             onRowRemoved: function (e) {
                 DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+                var rows = $('#gridProductosLotes').dxDataGrid('instance').getVisibleRows();
+                if (rows.length == 0) {           
+                    $('#gridProductosLotes').dxDataGrid('instance').addRow();
+                }
+            },
+
+            onInitNewRow: function (e) {
+                var rows = $('#gridProductosLotes').dxDataGrid('instance').getVisibleRows();
+                if (rows.length == 0) {
+                    e.data = {
+                        StrLote: '0',
+                        StrTalla: '0',
+                        StrColor: '0',
+                        IntPrecio: 0,
+                        IntOrden: 0
+                    }
+                    
+                    setTimeout(function () {
+                        $('#gridProductosLotes').dxDataGrid('instance').saveEditData()
+                    }, 200);
+                    
+                }
             },
 
             onEditorPreparing(e) {
@@ -3067,6 +3109,18 @@ app.controller('GestionProductosController', function GestionProductosController
                     dataField: 'StrSKU'
                 },
                 {
+                    caption: 'Vence',
+                    dataField: 'DatVencimiento',
+                    visible: ver_control_fechav,
+                    dataType: 'date',
+                    format: "yyyy-MM-dd",
+                },
+                {
+                    caption: 'Factor',
+                    dataField: 'IntFactor',
+                    visible: ver_control_factor
+                },
+                {
                     caption: 'Orden',
                     dataField: 'IntOrden',
                     validationRules: [{
@@ -3074,19 +3128,10 @@ app.controller('GestionProductosController', function GestionProductosController
                         message: 'Este campo es requerido',
                     }],
                 },
-                {
-                    caption: 'DatVencimiento',
-                    dataField: 'DatVencimiento',
-                    visible: false
-                },
+
                 {
                     caption: 'StrDescripcion',
                     dataField: 'StrDescripcion',
-                    visible: false
-                },
-                {
-                    caption: 'IntFactor',
-                    dataField: 'IntFactor',
                     visible: false
                 },
                 {

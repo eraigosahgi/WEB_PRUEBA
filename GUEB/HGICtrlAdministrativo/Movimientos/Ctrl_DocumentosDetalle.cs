@@ -256,6 +256,10 @@ namespace HGICtrlAdministrativo.Movimientos
                 Eliminar(objeto_bd);
 
                 objeto_bd.StrProducto = objeto.StrProducto;
+                objeto_bd.StrLote = objeto.StrLote;
+                objeto_bd.StrTalla = objeto.StrTalla;
+                objeto_bd.StrColor = objeto.StrColor;
+
 
                 Ctrl_Transacciones ctrl = new Ctrl_Transacciones(autenticacion);
                 TblTransacciones transaccion = ctrl.Consultar(objeto_bd.IntTransaccion);

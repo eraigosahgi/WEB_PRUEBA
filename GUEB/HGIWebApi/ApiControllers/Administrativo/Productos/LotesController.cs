@@ -101,6 +101,28 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
 		}
 
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                Ctrl_ProductosLote _objeto = new Ctrl_ProductosLote(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
         [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions)
@@ -267,6 +289,31 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 			}
 		}
 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Lotes/ConsultarExistencia")]
+        public HttpResponseMessage ConsultarExistencia(string codigo_producto, string codigo_lote)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
+                string resultado = ctrl_producto_lote.ConsultarExistencia(codigo_producto, codigo_lote);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
         #endregion
 
         #region Insertar
@@ -384,6 +431,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
             }
             catch (Exception e)
             {
+                if (e.InnerException != null)
+                {
+                    if (e.InnerException.InnerException.Message.Contains("conflicted with the REFERENCE"))
+                    {
+                        return Request.CreateResponse(HttpStatusCode.InternalServerError, "No se puede eliminar este lote porque ya está implementado en un documento");
+                    }
+
+                }
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }

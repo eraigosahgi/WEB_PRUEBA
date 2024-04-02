@@ -18,6 +18,8 @@ var documento_idControlProducto = "";
 var documento_detalle_activo = {};
 var documento_detalle_pendiente = [];
 var Datos_F4_Producto = [];
+var Datos_F4_Lotes = [];
+
 var consecutivoProducto = 0;
 var documento_detalle_modificado = false;
 
@@ -871,7 +873,7 @@ var formImprimirDocsLote = "formImprimirDocsLote";
 //Controlador de gestión del documento(Crear, Editar)
 app.controller('DocumentosGestionController', function DocumentosGestionController($scope, $routeParams, $rootScope, $location, SrvComboTabla, SrvDocumentos, SrvTransacciones, SrvUsuarios, SrvConceptosNotasDIAN, SrvConceptosDocAdicionalDIAN, SrvDocumentosElectronicos, SrvProductos, SrvTerceros) {
 
-    console.log("Ejecucion");
+    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
 
     var url_pdf = '';
     var url_xml = '';
@@ -2107,7 +2109,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
     //ConsultarDetalleProductos("");
     function ConsultarDetalleProductos(data) {
 
-        console.log(data)
         if (data == undefined || data == "") {
             // Agregar fila vacía al grid
             documento_productos = detalle_en_blanco.detalles;
@@ -2489,6 +2490,140 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			            }).appendTo(container);
 			        }
 			    },
+
+                //Lote
+                {
+                    caption: "Lote",
+                    dataField: "StrLote",
+                    width: "15%",
+                    allowFiltering: true,
+                    allowSorting: false,
+                    disabled: !data.habilitar_documento,
+                    visible: (configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote) ? true : false,
+                    cssClass: 'remover_padding',
+                    cellTemplate: function (container, options) {
+                        Documento_Indice++;
+                        $('<div id="txtDocumento_Detalle_Lote_' + consecutivoProducto + '"></div>').dxTextBox({
+                            value: options.data.StrLote,
+                            name: "txtDocumento_Detalle_Lote_" + consecutivoProducto,
+                            disabled: !data.habilitar_documento,
+                            inputAttr: {
+                                id: "txtDocumento_Detalle_Lote_cursor_" + consecutivoProducto,
+                            },
+                            tabIndex: Documento_Indice,
+                            accessKey: "codigo_lote",
+                            onValueChanged: function (data) {
+                                console.log(data)
+                                indice = options.row.rowIndex + 1;
+                                detalle = options.data;
+                                detalle.StrLote = data.value;
+                                ValidarCodigoLote(indice);
+                                Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
+                            },
+                            onFocusOut: function (data) {
+                                ValidarCodigoLote(options.row.rowIndex + 1);
+                            },
+                            onFocusIn: function (data) {
+                                var valor = options.data.StrLote;
+                                var index = options.row.rowIndex + 1;
+                            },
+                            onKeyDown: function (data) {
+                                if (data.event.key == "F4") {
+                                    documento_detalle_activo = options.data;
+                                    AbrirModalDocumentoLotes(options.row.rowIndex + 1, "");
+                                }
+
+                                if (data.event.key == "Enter") {
+                                    //if ((!configuracion_transaccion_documento.det_mostrar_sucursal) && (!configuracion_transaccion_documento.det_mostrar_ccosto) && (!configuracion_transaccion_documento.det_mostrar_subccosto) && (!configuracion_transaccion_documento.det_capturar_costo) && (!configuracion_transaccion_documento.det_capturar_valordesc) && !configuracion_transaccion_documento.det_capturar_pordesc && !configuracion_transaccion_documento.det_capturar_valor_unitario) {
+                                    //    if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
+                                    //        detalle = options.data;
+                                    //        detalle.IntCantidad = data.component._parsedValue;
+                                    //        GuardarDocumentoDetalle(detalle, options.row.rowIndex + 1);
+                                    //        $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1)).hide();
+                                    //    } else {
+                                    //        var datos = $("#txtDocumento_Detalle_Boton_" + (options.row.rowIndex + 1));
+                                    //        if (datos[0].accessKey == "si") {
+                                    //            detalle = options.data;
+                                    //            detalle.IntCantidad = data.component._parsedValue;
+                                    //            ActualizarDocumentoDetalle(detalle, (options.row.rowIndex + 1));
+                                    //        }
+                                    //    }
+                                    //}
+                                }
+                            },
+                            buttons: [{
+                                name: "BtnDocumento_Detalle_Lote_" + consecutivoProducto,
+                                location: "after",
+                                options: {
+                                    icon: "search",
+                                    onClick: function () {
+                                        AbrirModalDocumentoLotes(options.row.rowIndex + 1, "Boton");
+                                    }
+                                }
+                            }]
+                        }).appendTo(container);
+                    }
+
+
+                    //cellTemplate: function (container, options2) {
+                    //    console.log(options2.data.StrLote)
+                    //    Documento_Indice++;
+                    //    $('<div id="txtDocumento_Detalle_Lote_' + consecutivoProducto + '"></div>').dxLookup({
+                    //        dataSource: DevExpress.data.AspNet.createStore({
+                    //            key: 'StrLote',
+                    //            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Lotes/ConsultarNew',
+                    //            onBeforeSend: function (method, ajaxOptions) {
+
+                    //                ajaxOptions.data.filter = "['StrProducto','" + options2.data.StrProducto + "']"
+
+                    //                ajaxOptions.data.sort = "[{ 'selector': 'intId', 'desc': false }]";
+
+                    //                ajaxOptions.headers = {
+                    //                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    //                };
+                    //            }
+                    //        }),
+                    //        value: options2.data.StrLote,
+                    //        dropDownOptions: {
+                    //            hideOnOutsideClick: true,
+                    //            showTitle: false,
+                    //        },
+                    //        searchMode: "contains",
+                    //        searchExpr: ['StrLote'],
+                    //        valueExpr: 'StrLote',
+                    //        displayExpr: 'StrLote',
+                    //        placeholder: "",
+                    //        useNativeScrolling: true,
+                    //        cancelButtonText: "Cancelar",
+                    //        showClearButton: true,
+                    //        name: "txtDocumento_Detalle_Lote_" + consecutivoProducto,
+                    //        disabled: !data.habilitar_documento,
+                    //        inputAttr: {
+                    //            id: "txtDocumento_Detalle_Lote_cursor_" + consecutivoProducto,
+                    //        },
+                    //        tabIndex: Documento_Indice,
+                    //        accessKey: "detalle_lote",
+                    //        onFocusIn: function (data) {
+                    //            var valor = options2.data.StrLote;
+                    //            var index = options2.row.rowIndex + 1;
+                    //        },
+                    //        //onFocusOut: function (data) {
+
+                    //        //},
+                    //        onContentReady: function (e) {
+                    //            e.component.option("value", options2.data.StrLote);
+                    //        },
+                    //        onValueChanged: function (data) {
+                    //            console.log(data)
+                    //            detalle = options2.data;
+                    //            detalle.StrLote = data.value;
+                    //            //options.value = data.component._parsedValue;
+                    //            Detalle_Pendiente_Por_Actualizar(options2.row.rowIndex + 1);
+                    //        }
+                    //    }).appendTo(container);
+                    //}
+                },
+
 
 			    //Cantidad
 			    {
@@ -3173,7 +3308,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			        visible: configuracion_transaccion_documento.det_mostrar_impPlastico,
 			        cssClass: "centrarTextoVerticalmente",
 			        cellTemplate: function (container, options) {
-                        console.log(options.data)
 			            var titulo = "title = '" + FormatoHgi.monto(options.data.IntValorImpPlastico) + "'";
 			            $('<span type="number" ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty" id="txtDocumento_Detalle_VrImpPlastico_' + consecutivoProducto + '">' + FormatoHgi.monto(options.data.IntValorImpPlastico, ptro_gen_valor_decimales_d) + '</span>').appendTo(container);
 			        },
@@ -3454,8 +3588,12 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 "StrCCosto": detalle.StrCCosto,
                 "StrSubCCosto": detalle.StrSubCCosto,
                 "IntValorImpPlastico": detalle.IntValorImpPlastico,
-
+                "StrLote": detalle.StrLote,
+                //"StrTalla": detalle.StrTalla,
+                //"StrColor": detalle.StrColor,
             }
+
+            console.log(detalle)
 
             angular.element('#DocumentosGestionController').scope().GuardarDetalleDocumentoCtrl(detalle);
 
@@ -3488,7 +3626,13 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     "StrCCosto": detalle.StrCCosto,
                     "StrSubCCosto": detalle.StrSubCCosto,
                     "IntValorImpPlastico": detalle.IntValorImpPlastico,
+                    "StrLote": detalle.StrLote,
+                    //"StrTalla": detalle.StrTalla,
+                    //"StrColor": detalle.StrColor,
                 }
+
+                console.log(detalle)
+
                 angular.element('#DocumentosGestionController').scope().GuardarDetalleDocumentoCtrl(detalle, options.row.rowIndex + 1);
             }
         }
@@ -3503,7 +3647,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 key: IdSeguridad
             }]);
             try {
-                console.log("Pasa elim")
                 ConsultarDetalleProductos(data);
             } catch (e) { }
 
@@ -3701,6 +3844,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 GuardarEncabezado();
                 //Se debe Validar si se va a colocar dentro del tecla enter del tercero
                 $rootScope.ConsultarProductos();
+                $rootScope.ConsultarLotes();
             } else {
                 abrirModal("modal_Documento_validacion");
             }
@@ -4084,7 +4228,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         visible: false,
         onClick: function (e) {
             abrirModal('modal_Documento_Pagos');
-            if (txt_hgi_Documento != "") {                
+            if (txt_hgi_Documento != "") {
                 SrvDocumentos.ObtenerPorDocumentoPagoPos(txt_hgi_Documento_Transaccion, txt_hgi_Documento).then(function (data) {
 
                     ConsultarDocumentosPagoPos(data);
@@ -4158,6 +4302,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             txt_hgi_Documento_Bodega_D = data.IntBodegaDes
             txt_hgi_Documento_idSeguridad = data.IdSeguridad
             $rootScope.ConsultarProductos();
+            $rootScope.ConsultarLotes();
+
 
             if (data.facturae.IntEstado == 0) {
                 $("#BtnDian").dxDropDownButton({
@@ -4174,7 +4320,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
             $("#txtDocumento").val(data.IntDocumento);
             try {
-                console.log("Pasa 1")
                 ConsultarDetalleProductos(data);
             } catch (e) { }
 
@@ -4811,7 +4956,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                         Desbloquear_Documento_Bodega();
                     }
                 } else {
-                    Desbloquear_Documento_Bodega();                       
+                    Desbloquear_Documento_Bodega();
                 }
             }
 
@@ -5584,7 +5729,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         mostrar_documento_fecha4(false);
 
         //Detalle documento
-        console.log("Pasa 2")
         ConsultarDetalleProductos("");
 
         //**********************Totales
@@ -5789,7 +5933,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     value: data.StrObservaciones,
                 });
 
-                console.log("Pasa 3")
                 ConsultarDetalleProductos(data);
                 LlenarEncabezado_Documento(data);
                 ValidaTopeUVT(data.IntSubtotal);
@@ -5805,7 +5948,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     DevExpress.ui.notify("Documento actualizado con exito", 'success', 3000);
                     $("#txtDocumento").val(data.IntDocumento);
                     txt_hgi_Documento_idSeguridad = data.IdSeguridad;
-                    console.log("Pasa 4")
                     ConsultarDetalleProductos(data);
                     LlenarEncabezado_Documento(data);
                     ValidaTopeUVT(data.IntSubtotal);
@@ -5819,7 +5961,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
     //Guardar Detalle del documento
     $scope.GuardarDetalleDocumentoCtrl = function (detalle, index) {
-        console.log(detalle)
         //Validar Maximos y Minimos
         if (detalle.IntCantidad < configuracion_transaccion_documento.det_cantidad_minima) {
             DevExpress.ui.notify("La cantidad minima es de " + configuracion_transaccion_documento.det_cantidad_minima, 'error', 3000);
@@ -5850,9 +5991,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 guardando_detalle_en_proceso = true;
             }
             SrvDocumentos.GuardarDetalle(detalle).then(function (data) {
-                console.log(data)
                 consecutivoProducto = 0;
-                console.log("Pasa 4")
                 ConsultarDetalleProductos(data);
                 //665347
                 //LlenarEncabezado_Documento(data);
@@ -7077,12 +7216,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     configuracion_transaccion_documento = datos;
 
                     LimpiarDocumento();
-                    
+
                     //Envia los datos de configuración al metodo que configura el documento según la trnasacción
                     ConfiguraDocumentoTransaccion(datos);
 
                     consecutivoProducto = 0;
-                    console.log("Pasa 6")
                     ConsultarDetalleProductos("");
 
                     ////Edición del formulario desde la lista de documentos
@@ -7736,10 +7874,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                         txt_hgi_Documento_Bodega = documento.IntBodega
                         txt_hgi_Documento_Bodega_D = documento.IntBodegaDes
                         $rootScope.ConsultarProductos();
+                        $rootScope.ConsultarLotes();
 
                         $("#txtDocumento").val(documento.IntDocumento);
                         try {
-                            console.log("Pasa 7")
                             ConsultarDetalleProductos(documento);
                         } catch (e) { }
                         try {
@@ -7800,7 +7938,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     ConfiguraDocumentoTransaccion(datos);
 
                     consecutivoProducto = 0;
-                    console.log("Pasa 7")
                     ConsultarDetalleProductos("");
 
                     resolve(documento);
@@ -7892,8 +8029,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 });
             }
         }
-
-
 
     }
 
@@ -8871,6 +9006,8 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
         SrvProductos.ObtenerPorLista(txt_hgi_Documento_Tercero, txt_hgi_Documento_Bodega, txt_hgi_Documento_Transaccion).then(function (data) {
             Datos_F4_Producto = data;
 
+            console.log(data)
+
             $("#gridF4Productos").dxDataGrid({
                 dataSource: data,
                 rowAlternationEnabled: true,
@@ -9024,12 +9161,152 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
         return true;
     }
 
+});
 
 
+app.controller('F4LotesController', function F4LotesController($scope, $rootScope, $location, SrvProductos, SrvLotes) {
+
+    $rootScope.ConsultarLotes = function () {
+        SrvLotes.Obtener().then(function (data) {
+            Datos_F4_Lotes = data;
+            console.log(data)
+
+            $("#gridF4Lotes").dxDataGrid({
+                dataSource: data,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                showColumnLines: true,
+                showBorders: true,
+                focusedRowEnabled: true,
+                keyExpr: "IdSeguridad",
+                filterRow: {
+                    visible: true,
+                    applyFilter: "auto"
+                },
+                headerFilter: {
+                    visible: true
+                },
+                paging: {
+                    pageSize: 12
+                },
+                onContentReady: function (e) {
+                    //Se coloca el foco en el filtro ya que se pierde cuando se hace una busqueda
+                    $('#txtFiltroCodigoLote_').focus();                  
+                },
+                onKeyDown: function (data) {
+                    if (data.event.originalEvent.key == 'Enter') {
+                        Obtener_F4_Lote(CodigoProductoGlobal);
+                        cerrarModal('modal_F4_Lotes');
+
+                        if (configuracion_transaccion_documento.det_mostrar_talla) {
+                            setTimeout(function () { $('input[name="txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+                        } else if (configuracion_transaccion_documento.det_mostrar_color) {
+                            setTimeout(function () { $('input[name="txtDocumento_Detalle_Color_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+                        } else {
+                            setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
+                        }
+
+                        //if (configuracion_transaccion_documento.det_mostrar_producto_gratis) {
+                        //    setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Gratis_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+                        //} else {
+                        //    setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
+                        //}
+                        //if (configuracion_transaccion_documento.det_producto_cubierto) {
+                        //    setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Cubierto_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+                        //} else {
+                        //    setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
+                        //}
+                    }
+                },
+                onFocusedRowChanged: function (e) {
+                    try {
+                        CodigoProductoGlobal = e.row.key;
+                    } catch (e) {
+                        $("#gridF4Lotes").dxDataGrid("instance").refresh();
+                    }
+                },
+                onRowDblClick: function (e) {
+                    Obtener_F4_Lote(e.key);
+                    cerrarModal('modal_F4_Lotes');
+
+                    if (configuracion_transaccion_documento.det_mostrar_talla) {
+                        setTimeout(function () { $('input[name="txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+                    } else if (configuracion_transaccion_documento.det_mostrar_color) {
+                        setTimeout(function () { $('input[name="txtDocumento_Detalle_Color_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+                    } else {
+                        setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
+                    }
+                    //if (configuracion_transaccion_documento.det_mostrar_producto_gratis) {
+                    //    setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Gratis_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+                    //} else {
+                    //    setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
+                    //}
+                    //if (configuracion_transaccion_documento.det_producto_cubierto) {
+                    //    setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Cubierto_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+                    //} else {
+                    //    setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
+                    //}
+                },
+                columns: [
+                {
+                    caption: "Codigo",
+                    dataField: "StrLote"
+                }]
+            });
 
 
+        });
+    }
+
+    //Proceso que gestiona el producto seleccionado
+    Obtener_F4_Lote = function (Codigo) {
+        console.log(Codigo)
+        return seleccionarLote(Codigo);
+    };
+
+    var cant_busquedas_lote = 0;
+    function seleccionarLote(Codigo) {
+        console.log("entra selec lote", Codigo)
+        
+        fLen = Datos_F4_Lotes.length;
+        var LoteExiste = false;
+        for (i = 0; i < fLen; i++) {
+            if (Datos_F4_Lotes[i].IdSeguridad == Codigo) {
+                $("#txtDocumento_Detalle_Lote_" + documento_idControlProducto).dxTextBox({ value: Datos_F4_Lotes[i].StrLote });
+
+                LoteExiste = true;
+                break;
+            }
+        }
+
+        if (LoteExiste == false) {
+
+            var codigo_producto = $('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).val()
+
+            SrvLotes.ObtenerExistencia(codigo_producto, Codigo).then(function (resp) {
+                if (resp == "no existe") {
+                    $('#txtDocumento_Detalle_Lote_cursor_' + documento_idControlProducto).focus();
+                    DevExpress.ui.notify("Lote no existe.", 'error', 3000);
+                    $('#txtDocumento_Detalle_Lote_cursor_' + documento_idControlProducto).val("")
+
+                    return false;
+                }
+
+                if (resp == "no asociado") {
+                    $('#txtDocumento_Detalle_Lote_cursor_' + documento_idControlProducto).focus();
+                    DevExpress.ui.notify("Lote no asociado a este producto.", 'error', 3000);
+                    $('#txtDocumento_Detalle_Lote_cursor_' + documento_idControlProducto).val("")
+
+                    return false;
+                }
+            });
+        }
+
+        return true;
+    }
 
 });
+
 
 $(window).focus(function (e) {
     try {
@@ -9153,6 +9430,9 @@ function CrearNuevoDetalle(data) {
             d.StrCCosto = "0";
             d.StrSubCCosto = "0";
             d.IntValorImpPlastico = 0;
+            d.StrLote = "",
+            //d.StrTalla = "",
+            //d.StrColor = "",
             Documentos = d;
             AlmacenDocumentos.push([{ type: "insert", data: Documentos }]);
         });
@@ -9290,6 +9570,50 @@ function AbrirModalDocumentoDetalleProductos(control, tipo) {
     }
 }
 
+function AbrirModalDocumentoLotes(control, tipo)
+{
+    //Asignamos el nombre del control que esta solicitando la busqueda del producto
+    documento_idControlProducto = control;
+
+    if (event.keyCode == "115" || tipo == "Boton") {
+
+        //Obtener_F4_Prodcuto(0);
+        abrirModal("modal_F4_Lotes");
+
+        //Envio el foco al filtro de busqueda
+        $('#txtFiltroCodigo_F4Lote').val("");
+        var txtconId = $('#txtFiltroCodigo_F4Lote');
+        if (txtconId.length == 0) {
+            $('#gridF4Lotes :input:first').attr('id', 'txtFiltroCodigo_F4Lote');
+        }
+
+        // Enviar el foco al filtro de búsqueda de código
+        $('#txtFiltroCodigo_F4Lote').focus(); // Enfocar el filtro de código
+
+        //////*********Se agrega procedimiento para crear funciones de teclas en el grid
+        $('#gridF4Lotes :input:eq(1)').focus();
+        $('#gridF4Lotes :input:first').attr('id', 'txtFiltroCodigoLote_');
+        $('#gridF4Lotes :input:first').attr('tabindex', '1000000');
+
+        $('#txtFiltroCodigoLote_').keydown(function (event) {
+            if (event.keyCode == 39) {
+                $('#txtFiltroCodigoLote_').focus();
+            }
+            if (event.keyCode == 40) {
+                $('#gridF4Lotes').dxDataGrid({ focusedRowIndex: 0 });
+                $('#gridF4Lotes tr:eq(2)').focus();
+            }
+        });
+
+        $('#txtFiltroCodigoLote_').focus(function () {
+            $('#gridF4Lotes').dxDataGrid({ focusedRowIndex: -1 });
+            foco_campo_actual_ = 'codigo';
+        });
+
+        $('#gridF4Lotes').dxDataGrid("instance").clearFilter();
+    }
+}
+
 //************Validaciones
 //Tecla Enter Producto
 function ValidarCodigo(indice) {
@@ -9298,6 +9622,14 @@ function ValidarCodigo(indice) {
     $('#txtDocumento_Detalle_Descripcion_' + indice).text("");
     if (Producto != undefined && Producto != "") {
         Obtener_F4_Prodcuto(Producto);
+    }
+}
+
+function ValidarCodigoLote(indice) {
+    documento_idControlProducto = indice;
+    var Lote = $('#txtDocumento_Detalle_Lote_cursor_' + indice).val();
+    if (Lote != undefined && Lote != "") {
+        Obtener_F4_Lote(Lote);
     }
 }
 

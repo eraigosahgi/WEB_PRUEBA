@@ -1,5 +1,4 @@
-﻿
-app.config(function ($httpProvider) {
+﻿app.config(function ($httpProvider) {
 	$httpProvider.interceptors.push(myInterceptorToken);
 })
 app.service('SrvLotes', function ($http, $location, $q) {
@@ -39,5 +38,15 @@ app.service('SrvLotes', function ($http, $location, $q) {
 			return $q.reject(response.data);
 		});
 	}
+
+	this.ObtenerExistencia = function (codigo_producto, codigo_lote) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Lotes/ConsultarExistencia?codigo_producto=' + codigo_producto + '&codigo_lote=' + codigo_lote).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+	
 
 });

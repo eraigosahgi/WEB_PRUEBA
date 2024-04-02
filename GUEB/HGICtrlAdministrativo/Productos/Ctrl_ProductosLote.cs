@@ -76,6 +76,9 @@ namespace HGICtrlAdministrativo.Productos
                 if (objeto.IntProceso == null)
                     objeto.IntProceso = 0;
 
+                if (objeto.IntFactor == 0)
+                    objeto.IntFactor = 1;
+
                 objeto_retorno = this.Add(objeto);
 			}
 			catch (Exception e)
@@ -225,6 +228,39 @@ namespace HGICtrlAdministrativo.Productos
 
 			return datos;
 		}
+
+        /// <summary>
+        /// Consulta existencia y valida producto asociado
+        /// </summary>
+        /// <param name="codigo_producto"></param>
+        /// <returns></returns>
+        public string ConsultarExistencia(string codigo_producto, string codigo_lote)
+        {
+
+            var existe = context.TblLotes.Any(p => p.StrLote == codigo_lote);
+
+            if (existe)
+            {
+
+                var asociado = (from item in context.TblLotes
+                                where item.StrProducto.Equals(codigo_producto)
+                                && item.StrLote.Equals(codigo_lote)
+                                select item).Any();
+
+                if (asociado)
+                {
+                    return ("asociado");
+                }
+                else
+                {
+                    return ("no asociado");
+                }
+            }
+            else
+            {
+                return ("no existe");
+            }
+        }
 
         /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion
