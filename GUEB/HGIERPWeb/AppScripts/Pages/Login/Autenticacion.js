@@ -25,7 +25,7 @@ app_registro.controller("ControllerAutenticacion", function ($scope, $http, $loc
 	//#001689 -> HGI
 	var URLactual = window.location;
 	let happgi = URLactual.href.includes("happgi");
-	happgi = true;
+
 	if (happgi) {
 		$rootScope.Aplicativo = 1;
 		newPageTitle = 'Happgi';
