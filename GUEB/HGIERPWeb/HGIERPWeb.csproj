@@ -3534,6 +3534,7 @@
     <Content Include="Views\Pages\Ecommerce\index.html" />
     <Content Include="Views\Pages\Ecommerce\Tienda.html" />
     <Content Include="Views\Pages\Ecommerce\VerificarCuentaComprador.html" />
+    <Content Include="Views\Pages\General\F4_Colores_Documentos.html" />
     <Content Include="Views\Pages\General\F4_Lotes_Documentos.html" />
     <Content Include="Views\Pages\General\F4_Tallas_Documentos.html" />
     <Content Include="Views\Pages\General\F4_TomaFisica.html" />
