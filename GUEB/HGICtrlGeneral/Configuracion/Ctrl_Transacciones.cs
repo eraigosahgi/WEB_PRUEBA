@@ -468,7 +468,7 @@ namespace HGICtrlGeneral.Configuracion
 
                     //Documentos
                     objeto_retorno.IntCampoProdDet = objeto.IntCampoProdDet;
-                    objeto_retorno.IntLote= objeto.IntLote;
+                    objeto_retorno.IntLote = objeto.IntLote;
                     objeto_retorno.IntLotexVencimiento = objeto.IntLotexVencimiento;
                     objeto_retorno.IntTalla = objeto.IntTalla;
                     objeto_retorno.IntColor = objeto.IntColor;

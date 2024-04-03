@@ -5245,10 +5245,6 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             //$("#TxtTransaccion_Detalle_Tercero").dxCheckBox({ value: data.IntTerceroDet });
             //$("#TxtTransaccion_Detalle_Dependencia").dxCheckBox({ value: data.IntVinculadoDet });
             $("#TxtTransaccion_Detalle_Existencias").dxCheckBox({ value: data.IntMuestraExistencias });            
-            $("#TxtTransaccion_Detalle_Lote").dxCheckBox({ value: data.IntLote });
-            $("#TxtTransaccion_Detalle_LoteVence").dxCheckBox({ value: data.IntLote });
-            $("#TxtTransaccion_Detalle_Talla").dxCheckBox({ value: data.IntLote });
-            $("#TxtTransaccion_Detalle_Color").dxCheckBox({ value: data.IntLote });
             //$("#TxtTransaccion_Detalle_Bodega").dxCheckBox({ value: data.IntBodegaDet });
             $("#TxtTransaccion_Detalle_AutoincSerie").dxCheckBox({ value: data.IntIncrementaSerie });
             //$("#TxtTransaccion_Detalle_Maneja_Doc_Ref").dxCheckBox({ value: data.IntManDocRefD });
@@ -5419,6 +5415,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
         if ($rootScope.Edicion > 1) {
             $("#TxtTransaccion_Origen_Precio_Unitario").dxSelectBox({ value: data.IntOrigenPrecioUnitario });
+            $("#TxtTransaccion_Detalle_Lote").dxCheckBox({ value: data.IntLote });
+            $("#TxtTransaccion_Detalle_LoteVence").dxCheckBox({ value: data.IntLotexVencimiento });
+            $("#TxtTransaccion_Detalle_Talla").dxCheckBox({ value: data.IntTalla });
+            $("#TxtTransaccion_Detalle_Color").dxCheckBox({ value: data.IntColor });
         }
 
         $("#TxtTransaccion_Doc_Formato_Factura").dxNumberBox({
@@ -6471,6 +6471,10 @@ function ContruirObjeto(data) {
         IntActualizaConsecutivo: data.IntActualizaConsecutivo,
         StrObservaciones: data.StrObservaciones,
         IntImpPlastico: data.IntImpPlastico,
+        IntTalla: data.IntTalla,
+        IntColor: data.IntColor,
+        IntLote: data.IntLote,
+        IntLotexVencimiento: data.IntLotexVencimiento,
 
         //Cartera
         IntDescuento: 0,
@@ -6482,9 +6486,7 @@ function ContruirObjeto(data) {
         IntPagos: 0,
         IntForPagoDIAN: 0,
         IntVlrBaseImpto: 0,
-        IntTalla: 0,
-        IntColor: 0,
-        IntLote: 0,
+
         StrTerceroDef: 0,
         //StrClaseDef: 0,
         StrFPAnticiposDef: 0,

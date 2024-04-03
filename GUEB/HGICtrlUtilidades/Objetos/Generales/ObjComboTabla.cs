@@ -14,5 +14,5 @@ namespace HGICtrlUtilidades.Objetos.Generales
         public Guid IdSeguridad { get; set; }
 		public decimal Precio { get; set; }
 
-	}
+    }
 }

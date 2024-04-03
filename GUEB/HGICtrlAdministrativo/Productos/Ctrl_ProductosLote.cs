@@ -229,6 +229,17 @@ namespace HGICtrlAdministrativo.Productos
 			return datos;
 		}
 
+
+        public List<TblLotes> Consultar(string codigo_producto, string codigo_lote)
+        {
+            var datos = (from item in context.TblLotes
+                         where item.StrProducto.Equals(codigo_producto)
+                         && (item.StrLote.Equals(codigo_lote) || codigo_lote.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
         /// <summary>
         /// Consulta existencia y valida producto asociado
         /// </summary>
@@ -301,7 +312,20 @@ namespace HGICtrlAdministrativo.Productos
 			return datos.FirstOrDefault();
 		}
 
-		public decimal PrecioLoteProducto(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
+
+        public TblLotes Consultar(string codigo_producto, string codigo_lote, string ean_lote)
+        {
+            var datos = (from item in context.TblLotes
+                         where (item.StrProducto.Equals(codigo_producto))
+                         && (item.StrLote.Equals(codigo_lote)
+                         || item.StrEAN.Equals(ean_lote))
+                         select item);
+
+            return datos.FirstOrDefault();
+        }
+
+
+        public decimal PrecioLoteProducto(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
 		{
 			try
 			{

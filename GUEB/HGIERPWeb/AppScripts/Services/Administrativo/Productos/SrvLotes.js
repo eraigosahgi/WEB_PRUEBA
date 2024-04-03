@@ -21,6 +21,15 @@ app.service('SrvLotes', function ($http, $location, $q) {
 		});
 	}
 
+    this.ObtenerPorProductoLote = function (producto, lote) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Lotes/ConsultarPorProductoLote?codigo_producto=' + producto + '&codigo_lote=' + lote).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+	}
+
 	this.ObtenerLote = function (codigo_producto, codigo_lote, codigo_talla, codigo_color) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Lotes/ConsultarLote?codigo_producto=' + codigo_producto + '&codigo_lote=' + codigo_lote + '&codigo_talla=' + codigo_talla + '&codigo_color=' + codigo_color).then(function (response) {
 			return response.data;

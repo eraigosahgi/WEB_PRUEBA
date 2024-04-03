@@ -1172,22 +1172,52 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 string codigo_producto = FworkHgi.Cl_FuncionesBD.GetProductoItem(item);
 
+                ObjLoteProducto Respuesta = new ObjLoteProducto();
+
                 if (!string.IsNullOrEmpty(codigo_producto))
                 {
                     //Si el producto existe, entonces validamos que este vigente
                     TblProductos tabla_producto = _producto.ConsultarProductoVigente(codigo_producto);
                     if (tabla_producto == null)
                     {
-                        codigo_producto = string.Empty;
+                        return Request.CreateResponse(HttpStatusCode.OK, Respuesta);
                     }
                     else
                     {
-                        codigo_producto = tabla_producto.StrIdProducto;
+                        TblLotes Lotes = new TblLotes();
+
+                        if (item != tabla_producto.StrIdProducto && item != tabla_producto.Strauxiliar)
+                        {
+                            Ctrl_ProductosLote _productos_lote = new Ctrl_ProductosLote(auth);
+
+                            Lotes = _productos_lote.Consultar(codigo_producto, item, item);
+
+                            Respuesta = new ObjLoteProducto {
+                                codigo_producto = Lotes.StrProducto,
+                                Lote = Lotes.StrLote,
+                                Talla = Lotes.StrTalla,
+                                Color = Lotes.StrColor,
+                                Factor = Lotes.IntFactor,
+                                Precio = Lotes.IntPrecio,
+                                IdSeguridad = Lotes.IdSeguridad
+                            };
+
+                            return Request.CreateResponse(HttpStatusCode.OK, Respuesta);
+
+                        }
+                        else
+                        {
+                            Respuesta.codigo_producto = tabla_producto.StrIdProducto;
+                            return Request.CreateResponse(HttpStatusCode.OK, Respuesta);
+                        }
                     }
+                }
+                else
+                {
+                    return Request.CreateResponse(HttpStatusCode.OK, Respuesta);
                 }
 
                 //Respuesta exitosa
-                return Request.CreateResponse(HttpStatusCode.OK, codigo_producto);
             }
             catch (ExcepcionHgi e)
             {
@@ -1200,6 +1230,18 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
 
+
+        }
+
+        public class ObjLoteProducto
+        {
+            public string codigo_producto { get; set; }
+            public string Lote { get; set; }
+            public string Talla { get; set; }
+            public string Color { get; set; }
+            public decimal Factor { get; set; }
+            public decimal Precio { get; set; }
+            public Guid IdSeguridad { get; set; }
 
         }
 
