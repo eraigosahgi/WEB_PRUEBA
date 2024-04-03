@@ -1,10 +1,58 @@
-﻿<!DOCTYPE html>
-<html>
-<head>
-    <title></title>
-	<meta charset="utf-8" />
-</head>
-<body>
+﻿<div class="demo-container" ng-app="app" ng-controller="AgregarCasosController">
 
-</body>
-</html>
+    <form id="frmEventos">
+        <div class="card">
+            <div class="dx-fieldset">
+
+                <div class='dx-field'>
+                    <div class='dx-field-label'>Tercero</div>
+                    <div class='dx-field-value'>
+                        <div id='Casos_Tercero'></div>
+                    </div>
+                </div>
+
+                <div class='dx-field'>
+                    <div class='dx-field-label'>Referencia</div>
+                    <div class='dx-field-value'>
+                        <div id='Casos_Referencia'></div>
+                    </div>
+                </div>
+
+                <div class='dx-field'>
+                    <div class='dx-field-label'>Tipo</div>
+                    <div class='dx-field-value'>
+                        <div id='Casos_Tipo'></div>
+                    </div>
+                </div>
+
+                <div class='dx-field'>
+                    <div class='dx-field-label'>Solicitó</div>
+                    <div class='dx-field-value'>
+                        <div id='Casos_Solicito'></div>
+                    </div>
+                </div>
+
+                <div class='dx-field'>
+                    <div class='dx-field-label'>Observación</div>
+                    <div class='dx-field-value'>
+                        <div id='Casos_Observacion'></div>
+                    </div>
+                </div>
+
+                <div class="card-body" id="PnlGridCasosTercero">
+                    <div id="gridCasosTercero"></div>
+                </div>
+
+                <div id="validacion_Eventos"></div>
+
+                <div class="dx-field">
+                    <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                        <div id="Casos_BtnCancelar"></div>
+                        <div id="Casos_BtnGuardar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+

@@ -25,6 +25,7 @@ namespace HGIWebApi.ApiControllers
         /// </summary>
         /// <param name="valida_permiso">Opción para validar o no permisos.</param>
         /// <returns>Lista de casos</returns>
+        /// <author>Walter Rodríguez C.</author>
         [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
@@ -54,6 +55,99 @@ namespace HGIWebApi.ApiControllers
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        /// <summary>
+        /// Consulta los casos del tercero por medio del número de identificación.
+        /// </summary>
+        /// <param name="codigo_tercero">Número de identificación del tercero.</param>
+        /// <param name="valida_permiso"></param>
+        /// <returns>Lista de casos del tercero.</returns>
+        /// <author>Walter Rodríguez C.</author>
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarPorTercero(string codigo_tercero, bool valida_permiso = true)
+        {
+            try
+            {
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                // Instanciar objeto del controlador
+                Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
+
+                // Invocar método del controlador
+                List<TblEventos> datos = _ctrl.ConsultarPorTercero(codigo_tercero);
+
+                // Armar objeto de respuesta
+                object resultado;
+                resultado = new
+                {
+                    // Permisos
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    // Datos
+                    Datos = Convertir(datos)
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+        #endregion
+
+        #region Insertar
+        [JwtAuthentication]
+        [HttpPost]
+        public HttpResponseMessage Insertar(TblEventos Objeto)
+        {
+            try
+            {
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                // Instanciar objeto del controlador
+                Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
+
+                // Obtener y actualizar fecha actual del caso
+                Objeto.DatFecha = DateTime.Now;
+
+                // Obtener y actualizar usuario actual que atentió el caso
+                Objeto.StrRecibio = auth.App_Usuario;
+
+                // Obtener y actualizar usuario actual que recibió el caso
+                Objeto.StrAtendio = auth.App_Usuario;
+
+                // Guardar registro
+                TblEventos datos = _ctrl.Insertar(Objeto);
+
+                // Generar respuesta
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
             }
             catch (Exception e)
             {
@@ -123,6 +217,64 @@ namespace HGIWebApi.ApiControllers
             return resultado;
         }
 
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">TblEventos</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(TblEventos res)
+        {
+
+            object resultado = new
+            {
+                res.IntIdEvento,
+                res.IntEmpresa,
+                res.IntTransaccion,
+                res.IntDocumento,
+                res.DatFecha,
+                res.StrTercero,
+                res.Oportunidad,
+                res.StrSolicito,
+                res.StrRecibio,
+                res.StrAtendio,
+                res.StrUsuarioAsignado,
+                res.StrUsuarioCerro,
+                res.DatFechaSol,
+                res.StrReferencia,
+                res.StrTipoEventoI,
+                res.StrDescripcion,
+                res.StrDiagnostico,
+                res.DatFechaDiagnostico,
+                res.DatFechaCerro,
+                res.DatFechaUltAct,
+                res.DatFechaProy,
+                res.DatFecha2,
+                res.DatFecha3,
+                res.DatFecha4,
+                res.StrSolucion,
+                res.StrCausa,
+                res.StrArea,
+                res.StrTiempo,
+                res.IntValor,
+                res.IntActualizado,
+                res.IntPrioridad,
+                res.StrTipoEvento,
+                res.IntNivel,
+                res.IntEstado,
+                res.StrVersion,
+                res.IntReqAccion,
+                res.IntAccion,
+                res.IntSatisfaccion,
+                res.IntEnvioEmail,
+                res.IntEventoOrigen,
+                res.IdSeguridad,
+                res.DatFechaInicio,
+                res.StrParametro4,
+                res.IntPorAvance,
+            };
+
+            return resultado;
+        }
         #endregion
     }
 }

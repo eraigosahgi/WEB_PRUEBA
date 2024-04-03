@@ -1,5 +1,6 @@
 ﻿using HGIData.ControllerSql;
 using HGIData.Modelo;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -13,9 +14,10 @@ namespace HGICtrlCrm.Servicio
 
         #region Consultar
         /// <summary>
-        /// Obtiene todos los datos
+        /// Obtiene todos los datos.
         /// </summary>
-        /// <returns>datos</returns>
+        /// <returns>Lista de todos los casos.</returns>
+        /// <author>Walter Rodríguez C.</author>
         public List<TblEventos> Consultar()
         {
             var datos = (from item in context.TblEventos
@@ -23,6 +25,48 @@ namespace HGICtrlCrm.Servicio
 
             return datos;
         }
+
+        /// <summary>
+        /// Obtiene casos por tercero.
+        /// </summary>
+        /// <param name="codigo_tercero">Número de identificación del tercero.</param>
+        /// <returns>Lista de casos del tercero.</returns>
+        /// <author>Walter Rodríguez C.</author>
+        public List<TblEventos> ConsultarPorTercero(string codigo_tercero)
+        {
+            var datos = (from item in context.TblEventos
+                         where item.StrTercero.Equals(codigo_tercero)
+                         select item).ToList();
+
+            return datos;
+        }
+
         #endregion Consultar
+
+        #region Insertar
+        /// <summary>
+        /// Agrega registros en TblEventos
+        /// </summary>
+        /// <returns>Lista de caso guardado.</returns>
+        /// <author>Walter Rodríguez C.</author>
+		public TblEventos Insertar(TblEventos objeto)
+        {
+            TblEventos objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
     }
 }

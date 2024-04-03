@@ -3,9 +3,29 @@
 })
 app.service('SrvCasos', function ($http, $location, $q) {
 
-    // Obtener todos los casos para la grid
-    this.Obtener = function () {
+    // Obtener todos los casos
+    this.ObtenerTodos = function () {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Casos/Consultar').then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+    // Obtener casos por tercero
+    this.ObtenerPorTercero = function (codigo_tercero) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Casos/ConsultarPorTercero?codigo_tercero=' + codigo_tercero).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+    // Insertar
+    this.Guardar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Casos/Insertar/', data: datos, method: 'Post' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

@@ -1,15 +1,1070 @@
 ﻿var Casos = [];
+var CasosTercero = [];
 var Agregar = false;
 var Editar = false;
 var Eliminar = false;
 var CodigoCasosGlobal;
-var codpermiso_Casos = "2710712";
+var codpermiso_Casos = "27107120";
+
+let txt_hgi_Casos_Tercero,
+    txt_hgi_Casos_Referencia,
+    txt_hgi_Casos_Tipo,
+    txt_hgi_Casos_Solicito,
+    txt_hgi_Casos_Observacion,
+    ultimoConsecutivoCasos = 0;
 
 Casos_Storage = [];
 AlmacenCasos = new DevExpress.data.ArrayStore({
     key: "IntIdEvento",
     data: Casos_Storage
 });
+
+CasosTercero_Storage = [];
+AlmacenCasosTercero = new DevExpress.data.ArrayStore({
+    key: "IntIdEvento",
+    data: CasosTercero_Storage
+});
+
+// Controlador para agregar nuevos casos
+app.controller('AgregarCasosController', function GestionEventosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvTerceros) {
+
+    //var Datos_Eventos_IntIdEvento;
+
+	Proceso = "Nuevo";
+
+    var ValidarGestionEventos = "ValidarGestionEventos";
+    $("#validacion_Eventos").dxValidationSummary(
+	{
+	    validationGroup: ValidarGestionEventos
+	});
+
+    // Cargar grid con lista de casos del tercero
+    Casos_CargarGridCasosTercero();
+
+    // Obtener datos del usuario actual
+    let usuarioActual = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+
+    // Tercero
+    CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "Casos_Tercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Cajas);
+    const Casos_Tercero = $("#Casos_Tercero").dxLookup({
+        tabIndex: codpermiso_Casos + 1,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            // Obtener valor campo
+            txt_hgi_Casos_Tercero = e.value;
+
+            // Validar si el campo está vacío
+            if (txt_hgi_Casos_Tercero == undefined || txt_hgi_Casos_Tercero == '') {
+                // Agregar validación
+                $("#Casos_Tercero").dxLookup({
+                    validationMessagePosition: 'right'
+                }).dxValidator({
+                    validationGroup: ValidarGestionEventos,
+                    validationRules: [{
+                        type: "required",
+                        message: "Campo requerido."
+                    }]
+                });
+
+                // Limpiar Referencia
+                $('#Casos_Referencia').dxLookup({ value: null }).dxValidator({ validationRules: [] });
+
+                // Limpiar grid casos tercero
+                $("#gridCasosTercero").dxDataGrid("instance").option("dataSource", null);
+
+                // Enfocar Tercero
+                Casos_Tercero.focus();
+            } else {
+                // Obtener tercero
+                SrvTerceros.ObtenerIdentificacion(txt_hgi_Casos_Tercero).then(function (resp) {
+                    // Obtener teléfono del tercero
+                    let telTercero = resp[0].StrTelefono;
+                    console.log("Teléfono del tercero: " + telTercero);
+
+                    // Validar si el tercero tiene número de tel
+                    if(!telTercero){
+                        // Actualizar etiqueta
+                        $('#Casos_Tercero').dxLookup({ 
+                            fieldTemplate: function (data) {
+                                try {
+                                    return data['StrNombre'];
+                                } catch (e) { }
+                            },
+                        });
+
+                        return;
+                    }
+
+                    // Actualizar etiqueta
+                    $('#Casos_Tercero').dxLookup({ 
+                        fieldTemplate: function (data) {
+                            try {
+                                return data['StrNombre'] + " - " + "Tel: " + telTercero;
+                            } catch (e) { }
+                        },
+                    });
+                }, function (resp) {
+                    console.log(resp);
+                });
+
+                //// Consultar lista de casos del tercero
+                //SrvCasos.ObtenerPorTercero(txt_hgi_Casos_Tercero).then(function (resp) {
+                //    // Cargar grid con casos obtenidos del tercero
+                //    $rootScope.cargarGridCasosTercero(resp);
+                //});
+                // Cargar grid con lista de casos del tercero
+                Casos_CargarGridCasosTercero();
+
+                // Enfocar Referencia
+                Casos_Referencia.focus();
+            }
+        },
+    }).dxLookup('instance');
+
+    // Referencia
+    CargarListaLookup("api/Referencias/ObtenerLista?valida_permiso=false", "Casos_Referencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Cajas);
+    const Casos_Referencia = $("#Casos_Referencia").dxLookup({
+        tabIndex: codpermiso_Casos + 2,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            // Obtener valor campo
+            txt_hgi_Casos_Referencia = e.value;
+
+            // Validar si el campo está vacío
+            if (txt_hgi_Casos_Referencia == undefined || txt_hgi_Casos_Referencia == '') {
+                // Agregar validación
+                $("#Casos_Referencia").dxLookup({
+                    validationMessagePosition: 'right'
+                }).dxValidator({
+                    validationGroup: ValidarGestionEventos,
+                    validationRules: [{
+                        type: "required",
+                        message: "Campo requerido."
+                    }]
+                });
+
+                // Enfocar Referencia
+                Casos_Referencia.focus();
+            } else {
+                // Filtrar datos grid por referencia
+                $("#gridCasosTercero").dxDataGrid("instance").columnOption("StrReferencia", "filterValues", [txt_hgi_Casos_Referencia]);
+
+                // Enfocar Tipo
+                Casos_Tipo.focus();
+            }
+        },
+    }).dxLookup('instance');
+
+    // Tipo
+    CargarListaLookup("api/TiposEvento/ObtenerLista", "Casos_Tipo", "Tipos", "StrIdTipo", "StrDescripcion", codpermiso_Cajas);
+    const Casos_Tipo = $("#Casos_Tipo").dxLookup({
+        tabIndex: codpermiso_Casos + 3,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            // Obtener valor campo
+            txt_hgi_Casos_Tipo = e.value;
+
+            // Validar si el campo está vacío
+            if (txt_hgi_Casos_Tipo == undefined || txt_hgi_Casos_Tipo == '') {
+                // Agregar validación
+                $("#Casos_Referencia").dxLookup({
+                    validationMessagePosition: 'right'
+                }).dxValidator({
+                    validationGroup: ValidarGestionEventos,
+                    validationRules: [{
+                        type: "required",
+                        message: "Campo requerido."
+                    }]
+                });
+
+                // Enfocar Tipo
+                Casos_Tipo.focus();
+            } else {
+                // Filtrar datos grid por tipo de caso
+                $("#gridCasosTercero").dxDataGrid("instance").columnOption("StrTipoEvento", "filterValues", [txt_hgi_Casos_Tipo]);
+
+                // Enfocar Solicitó
+                Casos_Solicito.focus();
+            }
+        },
+    }).dxLookup('instance');
+
+    // Solicitó
+    CargarListaLookup("", "Casos_Solicito", "Contactos", "StrTercero", "StrReferencia", codpermiso_Cajas);
+    const Casos_Solicito = $("#Casos_Solicito").dxLookup({
+        tabIndex: codpermiso_Casos + 4,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        //value: "0",
+        onValueChanged: function (e) {
+            // Obtener valor campo
+            txt_hgi_Casos_Solicito = e.value;
+
+            // Validar si el campo está vacío
+            if (txt_hgi_Casos_Solicito == undefined || txt_hgi_Casos_Solicito == '') {
+                // Agregar validación
+                $("#Casos_Solicito").dxLookup({
+                    validationMessagePosition: 'right'
+                }).dxValidator({
+                    validationGroup: ValidarGestionEventos,
+                    validationRules: [{
+                        type: "required",
+                        message: "Campo requerido."
+                    }]
+                });
+
+                // Enfocar Solicitó
+                Casos_Solicito.focus();
+            } else {
+                //// Filtrar datos grid por tipo de caso
+                //$("#gridCasosTercero").dxDataGrid("instance").columnOption("StrTipoEvento", "filterValues", [txt_hgi_Casos_Solicito]);
+
+                // Enfocar Observación
+                Casos_Observacion.focus();
+            }
+        },
+    }).dxLookup('instance');
+
+    // Observación
+    const Casos_Observacion = $("#Casos_Observacion").dxTextArea({
+        tabIndex: codpermiso_Casos + 5,
+        //value: longText,
+        height: 110,
+        inputAttr: { 'aria-label': 'Observaciones' },
+        onValueChanged(data) {
+            // Obtener valor campo
+            txt_hgi_Casos_Observacion = data.value;
+            //editingTextArea.option('valueChangeEvent', data.value);
+        },
+    }).dxTextArea('instance');
+
+    /*
+    function FocoRegistro(registro) {
+        setTimeout(function () {
+            $("#gridEventos").dxDataGrid({ focusedRowKey: registro });
+        }, 500);
+    }
+
+    //Editar
+    $rootScope.editarEventos = function (data) {
+        CodigoEventosGlobal = data.IdSeguridad;
+        //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
+        Set_Eventos_IntIdEvento(data.IntIdEvento, true);
+        Set_Eventos_IntEmpresa(data.IntEmpresa, true);
+        Set_Eventos_IntTransaccion(data.IntTransaccion, true);
+        Set_Eventos_IntDocumento(data.IntDocumento, true);
+        Set_Eventos_DatFecha(data.DatFecha, true);
+        Set_Eventos_StrTercero(data.StrTercero, true);
+        Set_Eventos_Oportunidad(data.Oportunidad, true);
+        Set_Eventos_StrSolicito(data.StrSolicito, true);
+        Set_Eventos_StrRecibio(data.StrRecibio, true);
+        Set_Eventos_StrAtendio(data.StrAtendio, true);
+        Set_Eventos_StrUsuarioAsignado(data.StrUsuarioAsignado, true);
+        Set_Eventos_StrUsuarioCerro(data.StrUsuarioCerro, true);
+        Set_Eventos_DatFechaSol(data.DatFechaSol, true);
+        Set_Eventos_StrReferencia(data.StrReferencia, true);
+        Set_Eventos_StrTipoEventoI(data.StrTipoEventoI, true);
+        Set_Eventos_StrDescripcion(data.StrDescripcion, true);
+        Set_Eventos_StrDiagnostico(data.StrDiagnostico, true);
+        Set_Eventos_DatFechaDiagnostico(data.DatFechaDiagnostico, true);
+        Set_Eventos_DatFechaCerro(data.DatFechaCerro, true);
+        Set_Eventos_DatFechaUltAct(data.DatFechaUltAct, true);
+        Set_Eventos_DatFechaProy(data.DatFechaProy, true);
+        Set_Eventos_DatFecha2(data.DatFecha2, true);
+        Set_Eventos_DatFecha3(data.DatFecha3, true);
+        Set_Eventos_DatFecha4(data.DatFecha4, true);
+        Set_Eventos_StrSolucion(data.StrSolucion, true);
+        Set_Eventos_StrCausa(data.StrCausa, true);
+        Set_Eventos_StrArea(data.StrArea, true);
+        Set_Eventos_StrTiempo(data.StrTiempo, true);
+        Set_Eventos_IntValor(data.IntValor, true);
+        Set_Eventos_IntActualizado(data.IntActualizado, true);
+        Set_Eventos_IntPrioridad(data.IntPrioridad, true);
+        Set_Eventos_StrTipoEvento(data.StrTipoEvento, true);
+        Set_Eventos_IntNivel(data.IntNivel, true);
+        Set_Eventos_IntEstado(data.IntEstado, true);
+        Set_Eventos_StrVersion(data.StrVersion, true);
+        Set_Eventos_IntReqAccion(data.IntReqAccion, true);
+        Set_Eventos_IntAccion(data.IntAccion, true);
+        Set_Eventos_IntSatisfaccion(data.IntSatisfaccion, true);
+        Set_Eventos_IntEnvioEmail(data.IntEnvioEmail, true);
+        Set_Eventos_IntEventoOrigen(data.IntEventoOrigen, true);
+        Set_Eventos_DatFechaInicio(data.DatFechaInicio, true);
+        Set_Eventos_StrParametro4(data.StrParametro4, true);
+        Set_Eventos_IntPorAvance(data.IntPorAvance, true);
+
+
+        Proceso = "Editar";
+
+        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
+        $('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
+        $('#CONTROLADOR_CAMPO').focus();
+
+    }
+
+    */
+
+    // Botón Cancelar
+    $("#Casos_BtnCancelar").dxButton({
+        tabIndex: '-1',
+        icon: "close",
+        text: "Cancelar",
+        type: "normal",
+        onClick: function (e) {
+            // Mostrar lista de casos
+            CasosIrAConsulta();
+        }
+    });
+
+    // Botón Guardar
+    $("#Casos_BtnGuardar").dxButton({
+        tabIndex: codpermiso_Casos + 6,
+        icon: 'save',
+        text: "Guardar",
+        type: "default",
+        validationGroup: ValidarGestionEventos,
+        onClick: function (e) {
+            //// Validar campo vacío
+            //if (Datos_Eventos_IntIdEvento == '' || Datos_Eventos_IntIdEvento == null) {
+            //    $('#txtEventos_IntIdEvento').dxTextBox({}).dxValidator({
+            //        validationGroup: ValidarGestionEventos,
+            //        validationRules: [
+            //            {
+            //                type: 'required',
+            //                message: 'Tercero requerido(a)'
+            //            },
+            //        ]
+            //    });
+            //}
+
+
+
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+                Casos_Guardar();
+            }
+        }
+    });
+
+    // Guardar Casos
+    function Casos_Guardar() {
+        //Nuevo
+        if (Proceso == "Nuevo") {
+
+            var ObjCasos = ({
+                IntIdEvento: ultimoConsecutivoCasos,
+                IntEmpresa: usuarioActual[0].IntEmpresaAd,
+                IntTransaccion: "0",
+                IntDocumento: 0,
+                DatFecha: null,
+                StrTercero: txt_hgi_Casos_Tercero,
+                Oportunidad: "",
+                StrSolicito: txt_hgi_Casos_Solicito,
+                StrRecibio: usuarioActual[0].StrIdUsuario, // Enviar desde aquí u Ootener usuario actual desde la API
+                StrAtendio: usuarioActual[0].StrIdUsuario, // Enviar desde aquí u Ootener usuario actual desde la API
+                StrUsuarioAsignado: "",
+                StrUsuarioCerro: "",
+                DatFechaSol: null,
+                StrReferencia: txt_hgi_Casos_Referencia,
+                StrTipoEventoI: "", // Para que sirve? Se debe enviar?
+                StrDescripcion: txt_hgi_Casos_Observacion,
+                StrDiagnostico: null,
+                DatFechaDiagnostico: null,
+                DatFechaCerro: null,
+                DatFechaUltAct: null,
+                DatFechaProy: null,
+                DatFecha2: null,
+                DatFecha3: null,
+                DatFecha4: null,
+                StrSolucion: null,
+                StrCausa: null,
+                StrArea: null,
+                StrTiempo: null,
+                IntValor: null,
+                IntActualizado: null,
+                IntPrioridad: 0,
+                StrTipoEvento: txt_hgi_Casos_Tipo,
+                IntNivel: 1,
+                IntEstado: "0",
+                StrVersion: null,
+                IntReqAccion: null,
+                IntAccion: null,
+                IntSatisfaccion: null,
+                IntEnvioEmail: null,
+                IntEventoOrigen: 0, // Origen desde donde se generó el caso. Por el momento se enviará quedamo hasta que se valide de donde obtener el valor.
+                DatFechaInicio: null,
+                StrParametro4: null,
+                IntPorAvance: null,
+            });
+
+            SrvCasos.Guardar(ObjCasos).then(function (data) {
+                data = data.Datos;
+                var NuevaEventos = [{
+                    IntIdEvento: data.IntIdEvento,
+                    IntEmpresa: data.IntEmpresa,
+                    IntTransaccion: data.IntTransaccion,
+                    IntDocumento: data.IntDocumento,
+                    DatFecha: data.DatFecha,
+                    StrTercero: data.StrTercero,
+                    Oportunidad: data.Oportunidad,
+                    StrSolicito: data.StrSolicito,
+                    StrRecibio: data.StrRecibio,
+                    StrAtendio: data.StrAtendio,
+                    StrUsuarioAsignado: data.StrUsuarioAsignado,
+                    StrUsuarioCerro: data.StrUsuarioCerro,
+                    DatFechaSol: data.DatFechaSol,
+                    StrReferencia: data.StrReferencia,
+                    StrTipoEventoI: data.StrTipoEventoI,
+                    StrDescripcion: data.StrDescripcion,
+                    StrDiagnostico: data.StrDiagnostico,
+                    DatFechaDiagnostico: data.DatFechaDiagnostico,
+                    DatFechaCerro: data.DatFechaCerro,
+                    DatFechaUltAct: data.DatFechaUltAct,
+                    DatFechaProy: data.DatFechaProy,
+                    DatFecha2: data.DatFecha2,
+                    DatFecha3: data.DatFecha3,
+                    DatFecha4: data.DatFecha4,
+                    StrSolucion: data.StrSolucion,
+                    StrCausa: data.StrCausa,
+                    StrArea: data.StrArea,
+                    StrTiempo: data.StrTiempo,
+                    IntValor: data.IntValor,
+                    IntActualizado: data.IntActualizado,
+                    IntPrioridad: data.IntPrioridad,
+                    StrTipoEvento: data.StrTipoEvento,
+                    IntNivel: data.IntNivel,
+                    IntEstado: data.IntEstado,
+                    StrVersion: data.StrVersion,
+                    IntReqAccion: data.IntReqAccion,
+                    IntAccion: data.IntAccion,
+                    IntSatisfaccion: data.IntSatisfaccion,
+                    IntEnvioEmail: data.IntEnvioEmail,
+                    IntEventoOrigen: data.IntEventoOrigen,
+                    DatFechaInicio: data.DatFechaInicio,
+                    StrParametro4: data.StrParametro4,
+                    IntPorAvance: data.IntPorAvance,
+                }];
+
+                // CodigoEventosGlobal = data.IdSeguridad;
+                $rootScope.cargarCasos(NuevaEventos);
+                //FocoRegistro(data.IdSeguridad);
+                ////$("#gridEventos").dxDataGrid("instance").refresh();
+                ////$("#gridEventos").dxDataGrid("instance").focus();
+
+                //CasosIrAConsulta();
+                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+            }, function (response) {
+			    //$('#Eventos_IdSeguridad').focus();
+			});
+        }
+
+        ////Editar
+        //if (Proceso == "Editar") {
+
+        //    var ObjCasos = ({
+        //        IntIdEvento: Datos_Eventos_IntIdEvento,
+        //        IntEmpresa: Datos_Eventos_IntEmpresa,
+        //        IntTransaccion: Datos_Eventos_IntTransaccion,
+        //        IntDocumento: Datos_Eventos_IntDocumento,
+        //        DatFecha: Datos_Eventos_DatFecha,
+        //        StrTercero: Datos_Eventos_StrTercero,
+        //        Oportunidad: Datos_Eventos_Oportunidad,
+        //        StrSolicito: Datos_Eventos_StrSolicito,
+        //        StrRecibio: Datos_Eventos_StrRecibio,
+        //        StrAtendio: Datos_Eventos_StrAtendio,
+        //        StrUsuarioAsignado: Datos_Eventos_StrUsuarioAsignado,
+        //        StrUsuarioCerro: Datos_Eventos_StrUsuarioCerro,
+        //        DatFechaSol: Datos_Eventos_DatFechaSol,
+        //        StrReferencia: Datos_Eventos_StrReferencia,
+        //        StrTipoEventoI: Datos_Eventos_StrTipoEventoI,
+        //        StrDescripcion: Datos_Eventos_StrDescripcion,
+        //        StrDiagnostico: Datos_Eventos_StrDiagnostico,
+        //        DatFechaDiagnostico: Datos_Eventos_DatFechaDiagnostico,
+        //        DatFechaCerro: Datos_Eventos_DatFechaCerro,
+        //        DatFechaUltAct: Datos_Eventos_DatFechaUltAct,
+        //        DatFechaProy: Datos_Eventos_DatFechaProy,
+        //        DatFecha2: Datos_Eventos_DatFecha2,
+        //        DatFecha3: Datos_Eventos_DatFecha3,
+        //        DatFecha4: Datos_Eventos_DatFecha4,
+        //        StrSolucion: Datos_Eventos_StrSolucion,
+        //        StrCausa: Datos_Eventos_StrCausa,
+        //        StrArea: Datos_Eventos_StrArea,
+        //        StrTiempo: Datos_Eventos_StrTiempo,
+        //        IntValor: Datos_Eventos_IntValor,
+        //        IntActualizado: Datos_Eventos_IntActualizado,
+        //        IntPrioridad: Datos_Eventos_IntPrioridad,
+        //        StrTipoEvento: Datos_Eventos_StrTipoEvento,
+        //        IntNivel: Datos_Eventos_IntNivel,
+        //        IntEstado: Datos_Eventos_IntEstado,
+        //        StrVersion: Datos_Eventos_StrVersion,
+        //        IntReqAccion: Datos_Eventos_IntReqAccion,
+        //        IntAccion: Datos_Eventos_IntAccion,
+        //        IntSatisfaccion: Datos_Eventos_IntSatisfaccion,
+        //        IntEnvioEmail: Datos_Eventos_IntEnvioEmail,
+        //        IntEventoOrigen: Datos_Eventos_IntEventoOrigen,
+        //        DatFechaInicio: Datos_Eventos_DatFechaInicio,
+        //        StrParametro4: Datos_Eventos_StrParametro4,
+        //        IntPorAvance: Datos_Eventos_IntPorAvance,
+
+        //    });
+
+        //    SrvEventos.Editar(ObjCasos, CodigoEventosGlobal).then(function (data) {
+        //        //data = data.Datos;
+        //        //var EventosActualizada = {
+        //        //    IntIdEvento: data.IntIdEvento,
+        //        //    IntEmpresa: data.IntEmpresa,
+        //        //    IntTransaccion: data.IntTransaccion,
+        //        //    IntDocumento: data.IntDocumento,
+        //        //    DatFecha: data.DatFecha,
+        //        //    StrTercero: data.StrTercero,
+        //        //    Oportunidad: data.Oportunidad,
+        //        //    StrSolicito: data.StrSolicito,
+        //        //    StrRecibio: data.StrRecibio,
+        //        //    StrAtendio: data.StrAtendio,
+        //        //    StrUsuarioAsignado: data.StrUsuarioAsignado,
+        //        //    StrUsuarioCerro: data.StrUsuarioCerro,
+        //        //    DatFechaSol: data.DatFechaSol,
+        //        //    StrReferencia: data.StrReferencia,
+        //        //    StrTipoEventoI: data.StrTipoEventoI,
+        //        //    StrDescripcion: data.StrDescripcion,
+        //        //    StrDiagnostico: data.StrDiagnostico,
+        //        //    DatFechaDiagnostico: data.DatFechaDiagnostico,
+        //        //    DatFechaCerro: data.DatFechaCerro,
+        //        //    DatFechaUltAct: data.DatFechaUltAct,
+        //        //    DatFechaProy: data.DatFechaProy,
+        //        //    DatFecha2: data.DatFecha2,
+        //        //    DatFecha3: data.DatFecha3,
+        //        //    DatFecha4: data.DatFecha4,
+        //        //    StrSolucion: data.StrSolucion,
+        //        //    StrCausa: data.StrCausa,
+        //        //    StrArea: data.StrArea,
+        //        //    StrTiempo: data.StrTiempo,
+        //        //    IntValor: data.IntValor,
+        //        //    IntActualizado: data.IntActualizado,
+        //        //    IntPrioridad: data.IntPrioridad,
+        //        //    StrTipoEvento: data.StrTipoEvento,
+        //        //    IntNivel: data.IntNivel,
+        //        //    IntEstado: data.IntEstado,
+        //        //    StrVersion: data.StrVersion,
+        //        //    IntReqAccion: data.IntReqAccion,
+        //        //    IntAccion: data.IntAccion,
+        //        //    IntSatisfaccion: data.IntSatisfaccion,
+        //        //    IntEnvioEmail: data.IntEnvioEmail,
+        //        //    IntEventoOrigen: data.IntEventoOrigen,
+        //        //    DatFechaInicio: data.DatFechaInicio,
+        //        //    StrParametro4: data.StrParametro4,
+        //        //    IntPorAvance: data.IntPorAvance,
+        //        //};
+
+        //        ////Si solo cambio datos de la Eventos, entonces solo hacemos update
+        //        //AlmacenEventos.push([{
+        //        //    type: "update",
+        //        //    key: CodigoEventosGlobal,
+        //        //    data: EventosActualizada
+        //        //}]);
+
+        //        //CodigoEventosGlobal = data.IdSeguridad;
+        //        //limpiarEventos();
+        //        //FocoRegistro(data.IdSeguridad);
+        //        ////$("#gridEventos").dxDataGrid("instance").refresh();
+        //        ////$("#gridEventos").dxDataGrid("instance").focus();
+        //        //LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+
+        //        //CasosIrAConsulta();
+
+        //    }, function (response) {
+        //        //$('#Eventos_IdSeguridad').focus();
+        //    });
+        //}
+    }
+
+    //document.addEventListener('keyup', function (evt) {
+    //    //Validamos tecla F2 para actualizar
+    //    if (evt.key == 'F2' && Editar == "visibility") {
+    //        //Validamos si la clave primaria del maestro esta llena
+    //        if (CodigoEventosGlobal != undefined && CodigoEventosGlobal != "") {
+    //            AlmacenEventos.byKey(CodigoEventosGlobal).done(function (data) {
+    //                EventosIrAGestion();
+    //                $rootScope.editarEventos(data);
+    //            }).fail(function (error) {
+    //                console.log(error);
+    //            });
+    //        }
+    //    }
+    //});
+
+    // Resetea el formulario agregar casos
+    Casos_LimpiarFormulario = function () {
+        // Limpiar campos
+        $('#Casos_Tercero').dxLookup({ value: null }).dxValidator({ validationRules: [] });
+        $('#Casos_Referencia').dxLookup({ value: null }).dxValidator({ validationRules: [] });
+        $('#Casos_Tipo').dxLookup({ value: null }).dxValidator({ validationRules: [] });
+        $('#Casos_Observacion').dxTextArea({ value: null });
+
+        // Limpiar grid casos tercero
+        $("#gridCasosTercero").dxDataGrid("instance").option("dataSource", null);
+
+        Proceso = "Nuevo";
+        $('.validation-summary-errors').remove();
+    }
+
+    // Nuevo caso
+    $rootScope.nuevoCaso = function () {
+        // Resetear formulario
+        Casos_LimpiarFormulario();
+
+        // Definir tipo proceso
+        Proceso = "Nuevo";
+
+        // Enfocar tercero
+        Casos_Tercero.focus();
+    }
+
+    // Carga grid con lista de casos del tercero
+    function Casos_CargarGridCasosTercero() {
+        // Limpiar grid
+        $("#gridCasosTercero").dxDataGrid({});
+
+        CasosTercero_Storage = [];
+        AlmacenCasosTercero = new DevExpress.data.ArrayStore({
+            key: "IntIdEvento",
+            data: CasosTercero_Storage,
+            onPush: function (changes) {
+                $("#gridCasosTercero").dxDataGrid("instance").refresh();
+            },
+        });
+
+        // Consultar lista de casos del tercero
+        SrvCasos.ObtenerPorTercero(txt_hgi_Casos_Tercero).then(function (resp) {
+            // Cargar grid con casos obtenidos del tercero
+            $rootScope.cargarGridCasosTercero(resp);
+        });
+    }
+
+    // Cargar grid casos tercero
+    $rootScope.cargarGridCasosTercero = function (data) {
+        // Permisos
+        Agregar = data.Ingresar;
+        Editar = data.Editar;
+        Eliminar = data.Eliminar;
+
+        data = data.Datos;
+        CasosTercero = data;
+
+        // 
+        $rootScope.cargarRegistrosGridCasosTercero(CasosTercero);
+
+        // Grid casos de tercero
+        $("#gridCasosTercero").dxDataGrid({
+            dataSource: {
+                store: AlmacenCasosTercero,
+                reshapeOnPush: true,
+                pushAggregationTimeout: 100,
+            },
+            //"export": {
+            //    enabled: true,
+            //    fileName: "Casos",
+            //    id: "BtnExportar",
+            //    allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
+            //},
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IntIdEvento"],
+            filterRow: {
+                visible: true,
+                applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            paging: {
+                pageSize: 20
+            },
+            pager: {
+                showPageSizeSelector: true,
+                allowedPageSizes: [15, 20, 25],
+                showInfo: true
+            },
+            columnChooser: {
+                enabled: true,
+                mode: "select",
+                title: "Selector de columnas"
+            },
+            //onCellPrepared: function (options) {
+            //    var fieldData = options.value,
+            //        fieldHtml = "";
+            //    try {
+            //        if (options.column.dataField == "IntValorTope" || options.column.dataField == "IntTopeRetiro") {
+            //            if (fieldData != undefined) {
+            //                var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+            //                options.cellElement.html(resultado);
+            //            }
+            //        }
+            //    } catch (err) {}
+            //},
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift(
+                    {
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "refresh", elementAttr: { title: "Actualizar" },
+                            onClick: function () {
+                                Casos_CargarGridCasosTercero();
+                            }
+                        }
+                    },
+				    //{
+				    //    location: "after",
+				    //    widget: "dxButton",
+				    //    visible: Agregar,
+				    //    options: {
+				    //        icon: "add", elementAttr: { title: "Nuevo" },
+				    //        onClick: function () {
+				    //            CasosIrAgregar();
+				    //            //$rootScope.nuevaCajas();
+				    //        }
+				    //    }
+				    //}
+                )
+            },
+            //onFocusedRowChanged: function (e) {
+            //    try {
+            //        CodigoCasosGlobal = e.row.key;
+            //    } catch (e) {
+            //        $("#gridCasos").dxDataGrid("instance").refresh();
+            //    }
+            //},
+            //selection: {
+            //    mode: 'single',
+            //},
+            //onSelectionChanged(e) {
+            //    e.component.collapseAll(-1);
+            //    e.component.expandRow(e.currentSelectedRowKeys[0]);
+            //},
+            //onContentReady(e) {
+            //    if (!e.component.getSelectedRowKeys().length) { e.component.selectRowsByIndexes(0); }
+            //},
+            columns: [
+                {
+                    caption: 'Caso',
+                    dataField: 'IntIdEvento',
+                    dataType: 'number',
+                    width: 100,
+                    minWidth: 20,
+                    alignment: 'center',
+                },
+                {
+                    caption: 'Fecha',
+                    dataField: 'DatFecha',
+                    dataType: 'datetime',
+                    format: "yyyy-MM-dd hh:mm a",
+                },
+                {
+                    caption: 'Tipo',
+                    dataField: 'StrTipoEvento',
+                    dataType: 'string',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdTipo',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/TiposEvento/ObtenerLista`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdTipo',
+                        displayExpr: 'StrDescripcion',
+                    }
+                },
+                {
+                    caption: 'Referencia',
+                    dataField: 'StrReferencia',
+                    dataType: 'sttring',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdReferencia',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Referencias/ObtenerLista`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdReferencia',
+                        displayExpr: 'StrDescripcion',
+                    }
+                },
+                {
+                    caption: 'Estado',
+                    dataField: 'IntEstado',
+                    dataType: 'string',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IntIdEstado',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Estados/ObtenerLista`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IntIdEstado',
+                        displayExpr: 'StrDescripcion',
+                    }
+                },
+                {
+                    caption: 'Usuario',
+                    dataField: 'StrSolicito',
+                    dataType: 'sttring',
+                },
+                {
+                    caption: 'Detalle',
+                    dataField: 'StrDescripcion',
+                    dataType: 'sttring',
+                },
+                //{
+                //    caption: 'Tercero',
+                //    dataField: 'StrTercero',
+                //    dataType: 'string',
+                //    lookup: {
+                //        dataSource: DevExpress.data.AspNet.createStore({
+                //            key: 'StrIdTercero',
+                //            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Terceros/Obtener?valida_permiso=false`,
+                //            loadParams: { select: "['StrIdTercero', 'StrNombre']" },
+                //            onBeforeSend(method, ajaxOptions) {
+                //                ajaxOptions.headers = {
+                //                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                //                };
+                //            },
+                //        }),
+                //        searchMode: "contains",
+                //        searchExpr: ['StrIdTercero', 'StrNombre'],
+                //        valueExpr: 'StrIdTercero',
+                //        displayExpr: function (item) {
+                //            if (!item) {
+                //                return '';
+                //            }
+                //            return `${item.StrIdTercero} - ${item.StrNombre}`;
+                //        },
+                //    },
+                //},
+                {
+                    caption: 'Recibió',
+                    dataField: 'StrRecibio',
+                    dataType: 'string',
+                    visible: false,
+                },                
+                {
+                    caption: 'Tiempo transcurrido',
+                    dataField: 'StrTiempo',
+                    visible: false,
+                    calculateDisplayValue: function (rowData) {
+                        // Obtener fechas del caso
+                        let fechaFinCaso = rowData.DatFechaCerro ? rowData.DatFechaCerro : new Date();
+
+                        // Calcular tiempo transcurrido
+                        let diffTime = Math.abs(new Date(rowData.DatFecha).valueOf() - new Date(fechaFinCaso).valueOf());
+                        let days = diffTime / (24 * 60 * 60 * 1000);
+                        let hours = (days % 1) * 24;
+                        let minutes = (hours % 1) * 60;
+                        let secs = (minutes % 1) * 60;
+                        [days, hours, minutes, secs] = [Math.floor(days), Math.floor(hours), Math.floor(minutes), Math.floor(secs)]
+
+                        let totalHoras = diffTime / 3600000;
+
+                        return Math.floor(totalHoras) + ":" + minutes + ":" + secs;
+                    }
+                },
+                {
+                    caption: 'Atendió',
+                    dataField: 'StrAtendio',
+                    dataType: 'string',
+                    visible: false,
+                },
+                {
+                    caption: 'Fecha de atención',
+                    dataField: 'DatFechaSol',
+                    dataType: 'date',
+                    visible: false
+                },
+                {
+                    caption: 'Última actualización',
+                    dataField: 'DatFechaUltAct',
+                    dataType: 'datetime',
+                    format: "yyyy-MM-dd hh:mm a",
+                    visible: false,
+                },
+                {
+                    caption: 'Fecha proyectada',
+                    dataField: 'DatFechaProy',
+                    dataType: 'date',
+                    format: "yyyy-MM-dd",
+                    visible: false
+                },
+                {
+                    caption: 'Segunda fecha proyectada',
+                    dataField: 'DatFecha2',
+                    dataType: 'date',
+                    format: "yyyy-MM-dd",
+                    visible: false
+                },
+                {
+                    caption: 'Fecha de cierre',
+                    dataField: 'DatFechaCerro',
+                    dataType: 'date',
+                    format: "yyyy-MM-dd",
+                    visible: false
+                },
+                //{
+                //    caption: 'StrSolicito',
+                //    dataField: 'StrSolicito'
+                //},                              
+                //{
+                //    caption: 'IntEmpresa',
+                //    dataField: 'IntEmpresa'
+                //},
+                //{
+                //    caption: 'IntTransaccion',
+                //    dataField: 'IntTransaccion'
+                //},
+                //{
+                //    caption: 'IntDocumento',
+                //    dataField: 'IntDocumento'
+                //},
+                //{
+                //    caption: 'Oportunidad',
+                //    dataField: 'Oportunidad'
+                //},                
+                //{
+                //    caption: 'StrUsuarioAsignado',
+                //    dataField: 'StrUsuarioAsignado'
+                //},
+                //{
+                //    caption: 'StrUsuarioCerro',
+                //    dataField: 'StrUsuarioCerro'
+                //},
+                //{
+                //    caption: 'StrReferencia',
+                //    dataField: 'StrReferencia'
+                //},                
+                //{
+                //    caption: 'StrDescripcion',
+                //    dataField: 'StrDescripcion'
+                //},
+                //{
+                //    caption: 'StrDiagnostico',
+                //    dataField: 'StrDiagnostico'
+                //},
+                //{
+                //    caption: 'DatFechaDiagnostico',
+                //    dataField: 'DatFechaDiagnostico'
+                //},                
+                //{
+                //    caption: 'DatFecha3',
+                //    dataField: 'DatFecha3'
+                //},
+                //{
+                //    caption: 'DatFecha4',
+                //    dataField: 'DatFecha4'
+                //},
+                //{
+                //    caption: 'StrSolucion',
+                //    dataField: 'StrSolucion'
+                //},
+                //{
+                //    caption: 'StrCausa',
+                //    dataField: 'StrCausa'
+                //},
+                //{
+                //    caption: 'StrArea',
+                //    dataField: 'StrArea'
+                //},
+                //{
+                //    caption: 'IntValor',
+                //    dataField: 'IntValor'
+                //},
+                //{
+                //    caption: 'IntActualizado',
+                //    dataField: 'IntActualizado'
+                //},                                
+                //{
+                //    caption: 'StrVersion',
+                //    dataField: 'StrVersion'
+                //},
+                //{
+                //    caption: 'IntReqAccion',
+                //    dataField: 'IntReqAccion'
+                //},
+                //{
+                //    caption: 'IntAccion',
+                //    dataField: 'IntAccion'
+                //},
+                //{
+                //    caption: 'IntSatisfaccion',
+                //    dataField: 'IntSatisfaccion'
+                //},
+                //{
+                //    caption: 'IntEnvioEmail',
+                //    dataField: 'IntEnvioEmail'
+                //},
+                //{
+                //    caption: 'IntEventoOrigen',
+                //    dataField: 'IntEventoOrigen'
+                //},
+                //{
+                //    caption: 'DatFechaInicio',
+                //    dataField: 'DatFechaInicio'
+                //},
+                //{
+                //    caption: 'StrParametro4',
+                //    dataField: 'StrParametro4'
+                //},
+                //{
+                //    caption: 'IntPorAvance',
+                //    dataField: 'IntPorAvance'
+                //},
+            ],
+            //masterDetail: {
+            //    enabled: false,
+            //    template(container, options) {
+            //        // Obtener info caso
+            //        const currentCasoData = options.data;
+
+            //        container.append($(`<div class="infoCaso"><p class="solicitaCaso" style="line-height: 15px;"><b>Solicita:</b> ${currentCasoData.StrSolicito}</p><p class="sintomaCaso" style="line-height: 15px;"><b>Síntoma:</b> ${currentCasoData.StrDescripcion}</p><p class="solucionCaso" style="line-height: 15px;"><b>Solución:</b> ${currentCasoData.StrSolucion}</p></div>`));
+            //    },
+            //},
+        });
+    }
+
+    // Cargar registrar en la grid de casos del tercero
+    $rootScope.cargarRegistrosGridCasosTercero = function (data) {
+        if (data != "") {
+            data.forEach(function (d) {
+                CasosTercero_Storage = d;
+                AlmacenCasosTercero.push([{ type: "insert", data: CasosTercero_Storage }]);
+            });
+        }
+    }
+});
+
 
 // Controlador de consulta casos
 app.controller('ConsultaCasosController', function ConsultaCasosController($scope, $rootScope, $location, SrvCasos) {
@@ -30,7 +1085,10 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
         });
         
         // Consumir servicio
-        SrvCasos.Obtener().then(function (response) {
+        SrvCasos.ObtenerTodos().then(function (response) {
+            // Obtener último consecutivo casos
+            ultimoConsecutivoCasos = response.Datos.length + 1;
+
             $rootScope.consultarCasos(response);
         });
     }
@@ -116,18 +1174,19 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             }
                         }
                     },
-				    //{
-				    //    location: "after",
-				    //    widget: "dxButton",
-				    //    visible: Agregar,
-				    //    options: {
-				    //        icon: "add", elementAttr: { title: "Nuevo" },
-				    //        onClick: function () {
-				    //            CasosIrAGestion();
-				    //            $rootScope.nuevaCajas();
-				    //        }
-				    //    }
-				    //}
+				    {
+				        location: "after",
+				        widget: "dxButton",
+				        visible: Agregar,
+				        options: {
+				            icon: "add", elementAttr: { title: "Nuevo" },
+				            onClick: function () {
+				                CasosIrAgregar();
+
+				                $rootScope.nuevoCaso();
+				            }
+				        }
+				    }
                 )
             },
             //onFocusedRowChanged: function (e) {
@@ -1433,29 +2492,6 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         }, 500);
     }
 
-    //Nuevo
-    $rootScope.nuevaCajas = function () {
-        // Limpiar formulario
-        limpiarCajas();
-        Proceso = "Nuevo";
-
-        $('input[accesskey="Cajas_StrIdCaja"]').attr('id', 'Cajas_StrIdCaja');
-        setTimeout(function () {
-            $('#Cajas_StrIdCaja').focus();
-        }, 300);
-
-        //$("#contenedor_tabs_cajas").hide();
-        
-        $("#tabs_Cajas_Vendedores").hide();
-        $("#tabs_Cajas_Vendedores").removeClass("active");
-
-        $("#tabs_Cajas_Usuarios").hide();
-        $("#tabs_Cajas_Usuarios").removeClass("active");
-
-        $("#tabs_Cajas_InfoPOSE").show();
-        $("#tabs_Cajas_InfoPOSE").addClass("active");
-    }
-
     //Editar
     $rootScope.editarCajas = function (data) {
         CodigoCasosGlobal = data.IntIdEvento;
@@ -1577,107 +2613,25 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
 function Set_Cajas_StrIdCaja(StrIdCaja_Cajas, deshabilitado) {
     $('#txtCajas_StrIdCaja').dxTextBox({ value: StrIdCaja_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
-
-function Set_Cajas_StrDescripcion(StrDescripcion_Cajas, deshabilitado) {
-    $('#txtCajas_StrDescripcion').dxTextBox({ value: StrDescripcion_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_IntActiva(IntActiva_Cajas, deshabilitado) {
-    $('#txtCajas_IntActiva').dxCheckBox({ value: IntActiva_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_IntEstado(IntEstado_Cajas, deshabilitado) {
-    $('#txtCajas_IntEstado').dxSwitch({ value: IntEstado_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_IntActivaTope(IntActivaTope_Cajas, deshabilitado) {
-    $('#txtCajas_IntActivaTope').dxTextBox({ value: IntActivaTope_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_IntValorTope(IntValorTope_Cajas, deshabilitado) {
-    $('#txtCajas_IntValorTope').dxNumberBox({ value: IntValorTope_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_IntBase(IntBase_Cajas, deshabilitado) {
-    $('#txtCajas_IntBase').dxTextBox({ value: IntBase_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_IntVentas(IntVentas_Cajas, deshabilitado) {
-    $('#txtCajas_IntVentas').dxTextBox({ value: IntVentas_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_IntRecaudos(IntRecaudos_Cajas, deshabilitado) {
-    $('#txtCajas_IntRecaudos').dxTextBox({ value: IntRecaudos_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_IntRetiros(IntRetiros_Cajas, deshabilitado) {
-    $('#txtCajas_IntRetiros').dxTextBox({ value: IntRetiros_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_IntSaldo(IntSaldo_Cajas, deshabilitado) {
-    $('#txtCajas_IntSaldo').dxTextBox({ value: IntSaldo_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_DatFechaA(DatFechaA_Cajas, deshabilitado) {
-    $('#txtCajas_DatFechaA').dxTextBox({ value: DatFechaA_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_StrIdUsuarioA(StrIdUsuarioA_Cajas, deshabilitado) {
-    $('#txtCajas_StrIdUsuarioA').dxTextBox({ value: StrIdUsuarioA_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_DatFechaC(DatFechaC_Cajas, deshabilitado) {
-    $('#txtCajas_DatFechaC').dxTextBox({ value: DatFechaC_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_StrIdUsuarioC(StrIdUsuarioC_Cajas, deshabilitado) {
-    $('#txtCajas_StrIdUsuarioC').dxTextBox({ value: StrIdUsuarioC_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_IntEstado2(IntEstado2_Cajas, deshabilitado) {
-    $('#txtCajas_IntEstado2').dxTextBox({ value: IntEstado2_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_StrIdUsuarioO(StrIdUsuarioO_Cajas, deshabilitado) {
-    $('#txtCajas_StrIdUsuarioO').dxTextBox({ value: StrIdUsuarioO_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_Intturno(Intturno_Cajas, deshabilitado) {
-    $('#txtCajas_Intturno').dxTextBox({ value: Intturno_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_DatFechaO(DatFechaO_Cajas, deshabilitado) {
-    $('#txtCajas_DatFechaO').dxTextBox({ value: DatFechaO_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_IntPermiteCierreSaldo(IntPermiteCierreSaldo_Cajas, deshabilitado) {
-    $('#txtCajas_IntPermiteCierreSaldo').dxCheckBox({ value: IntPermiteCierreSaldo_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-function Set_Cajas_IntTopeRetiro(IntTopeRetiro_Cajas, deshabilitado) {
-    $('#txtCajas_IntTopeRetiro').dxNumberBox({ value: IntTopeRetiro_Cajas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
-// Campos pestaña Info POS E
-function Set_Cajas_StrPlacaCaja(StrPlacaCaja, deshabilitado) {
-    $('#txtCajas_StrPlacaCaja').dxTextBox({ value: StrPlacaCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-function Set_Cajas_StrUbicacionCaja(StrUbicacionCaja, deshabilitado) {
-    $('#txtCajas_StrUbicacionCaja').dxTextBox({ value: StrUbicacionCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-function Set_Cajas_StrTipoCaja(StrTipoCaja, deshabilitado) {
-    $('#txtCajas_StrTipoCaja').dxTextBox({ value: StrTipoCaja, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
 */
+
+// Mostrar formulario para agregar caso
+function CasosIrAgregar() {
+    $("#PnlAgregarCasos").show();
+    $("#PnlGridCasos").hide();
+    $("#PnlGestionCasos").hide();
+}
 
 // Mostrar lista de Casos
 function CasosIrAConsulta() {
+    $("#PnlAgregarCasos").hide();
     $("#PnlGridCasos").show();
     $("#PnlGestionCasos").hide();
 }
 
 // Mostrar formulario de gestión de Caso
 function CasosIrAGestion() {
+    $("#PnlAgregarCasos").hide();
     $("#PnlGridCasos").hide();
     $("#PnlGestionCasos").show();
 }
