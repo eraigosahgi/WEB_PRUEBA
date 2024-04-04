@@ -1255,40 +1255,42 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     width: 100,
                     minWidth: 20,
                     alignment: 'center',
-                    cellTemplate(container, options) {
+                    cellTemplate: function (container, options) {
                         // Valores por defecto
-                        let bgColor = "";
+                        let colorBgPrioridad = "#f1f1f1";
                         let txtColor = "#333";
-                        let txtPrioridad = "";
+                        let txtPrioridad = "Prioridad: Ninguna";
 
                         // Obtener prioridad
                         let prioridadCaso = options.value;
 
                         // Prioridad alta
                         if (prioridadCaso == 1) {
-                            bgColor = "colorPrioridad_Alta";
+                            colorBgPrioridad = "red";
                             txtColor = "#fff";
-                            txtPrioridad = "Prioridad Alta";
+                            txtPrioridad = "Prioridad: Alta";
                         }
 
                         // Prioridad media
                         if (prioridadCaso == 2) {
-                            bgColor = "colorPrioridad_Media";
+                            colorBgPrioridad = "yellow";
                             txtColor = "#383838";
-                            txtPrioridad = "Prioridad Media";
+                            txtPrioridad = "Prioridad: Media";
                         }
 
                         // Prioridad baja
                         if (prioridadCaso == 3) {
-                            bgColor = "colorPrioridad_Baja";
+                            colorBgPrioridad = "green";
                             txtColor = "#fff";
-                            txtPrioridad = "Prioridad Baja";
+                            txtPrioridad = "Prioridad: Baja";
                         }
 
-                        container.context.className = bgColor;
+                        // Actualizar título
                         container.context.title = txtPrioridad;
 
-                        $('<div style="color: ' + txtColor + '; border-color: ' + bgColor + ';">' + prioridadCaso + '</div>').appendTo(container);
+                        $("<div class='d-inline-flex justify-content-center align-items-center'>")
+                            .append($("<div title='"+ txtPrioridad + "' style='height: 25px; width: 25px; line-height: 25px; border-radius: 50%; color:" + txtColor + "; background-color:" + colorBgPrioridad + ";'>1</div>"))
+                            .appendTo(container);   
                     },
                 },
                 {
@@ -1569,7 +1571,6 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             },
         });
     }
-
     /*
     //Eliminar Casos
     $rootScope.EliminarCajas = function (Casos) {
