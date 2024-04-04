@@ -240,8 +240,19 @@ namespace HGICtrlAdministrativo.Productos
             return datos;
         }
 
+        public List<TblLotes> ConsultarPxLxT(string codigo_producto, string codigo_lote, string codigo_talla)
+        {
+            var datos = (from item in context.TblLotes
+                         where item.StrProducto.Equals(codigo_producto)
+                         && (item.StrLote.Equals(codigo_lote) || codigo_lote.Equals("*"))
+                         && (item.StrTalla.Equals(codigo_talla) || codigo_talla.Equals("*"))
+                         select item).ToList();
+
+            return datos;
+        }
+
         /// <summary>
-        /// Consulta existencia y valida producto asociado
+        /// Consulta existencia y valida producto asociado del lote
         /// </summary>
         /// <param name="codigo_producto"></param>
         /// <returns></returns>
@@ -272,6 +283,98 @@ namespace HGICtrlAdministrativo.Productos
                 return ("no existe");
             }
         }
+
+
+        /// <summary>
+        /// Consulta existencia y valida relacion talla
+        /// </summary>
+        /// <param name="codigo_producto"></param>
+        /// <returns></returns>
+        public string ConsultarExistenciaTalla(string codigo_producto, string codigo_lote, string codigo_talla)
+        {
+
+            var existeMaestro = context.TblTallas.Any(p => p.StrIdTalla == codigo_talla);
+
+            if (existeMaestro)
+            {
+                var existe = context.TblLotes.Any(p => p.StrTalla == codigo_talla && p.StrProducto == codigo_producto);
+                if (existe)
+                {
+
+                    var asociado = (from item in context.TblLotes
+                                    where item.StrProducto.Equals(codigo_producto)
+                                    && item.StrLote.Equals(codigo_lote)
+                                    && item.StrTalla.Equals(codigo_talla)
+                                    select item).Any();
+
+                    if (asociado)
+                    {
+                        return ("asociado");
+                    }
+                    else
+                    {
+                        return ("no asociado");
+                    }
+                }
+                else
+                {
+                    return ("no existe");
+                }
+            }
+            else
+            {
+                return ("no existe");
+            }
+
+
+        }
+
+
+        /// <summary>
+        /// Consulta existencia y valida relacion color
+        /// </summary>
+        /// <param name="codigo_producto"></param>
+        /// <returns></returns>
+        public string ConsultarExistenciaColor(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
+        {
+
+            var existeMaestro = context.TblColores.Any(p => p.StrIdColor == codigo_color);
+
+            if (existeMaestro)
+            {
+                var existe = context.TblLotes.Any(p => p.StrColor == codigo_color && p.StrProducto == codigo_producto);
+                if (existe)
+                {
+
+                    var asociado = (from item in context.TblLotes
+                                    where item.StrProducto.Equals(codigo_producto)
+                                    && item.StrLote.Equals(codigo_lote)
+                                    && item.StrTalla.Equals(codigo_talla)
+                                    && item.StrColor.Equals(codigo_color)
+                                    select item).Any();
+
+                    if (asociado)
+                    {
+                        return ("asociado");
+                    }
+                    else
+                    {
+                        return ("no asociado");
+                    }
+                }
+                else
+                {
+                    return ("no existe");
+                }
+            }
+            else
+            {
+                return ("no existe");
+            }
+
+
+        }
+
 
         /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion

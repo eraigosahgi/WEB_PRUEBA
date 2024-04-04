@@ -28,7 +28,16 @@ app.service('SrvLotes', function ($http, $location, $q) {
             ErrorGeneral(response.data);
             return $q.reject(response.data);
         });
-	}
+    }
+
+    this.ObtenerPorProductoLoteTalla = function (producto, lote, talla) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Lotes/ConsultarPorProductoLoteTalla?codigo_producto=' + producto + '&codigo_lote=' + lote +  '&codigo_talla=' + talla).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 
 	this.ObtenerLote = function (codigo_producto, codigo_lote, codigo_talla, codigo_color) {
 		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Lotes/ConsultarLote?codigo_producto=' + codigo_producto + '&codigo_lote=' + codigo_lote + '&codigo_talla=' + codigo_talla + '&codigo_color=' + codigo_color).then(function (response) {
@@ -57,5 +66,22 @@ app.service('SrvLotes', function ($http, $location, $q) {
 		});
 	}
 	
+	this.ObtenerExistenciaTalla = function (codigo_producto, codigo_lote, codigo_talla) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Lotes/ConsultarExistenciaTalla?codigo_producto=' + codigo_producto + '&codigo_lote=' + codigo_lote + '&codigo_talla=' + codigo_talla).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
+	this.ObtenerExistenciaColor = function (codigo_producto, codigo_lote, codigo_talla, codigo_color) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Lotes/ConsultarExistenciaColor?codigo_producto=' + codigo_producto + '&codigo_lote=' + codigo_lote + '&codigo_talla=' + codigo_talla + '&codigo_color=' + codigo_color).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
 
 });

@@ -2537,6 +2537,10 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                                 detalle.StrLote = data.value;
                                 ValidarCodigoLote(indice);
                                 Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
+                                $('#txtDocumento_Detalle_Talla_' + indice).dxTextBox({ value: "" });
+                                $('#txtDocumento_Detalle_Color_' + indice).dxTextBox({ value: "" });
+
+
                             },
                             onFocusOut: function (data) {
                                 ValidarCodigoLote(options.row.rowIndex + 1);
@@ -2629,6 +2633,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                                 detalle.StrTalla = data.value;
                                 ValidarCodigoTalla(indice);
                                 Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
+                                $('#txtDocumento_Detalle_Color_' + indice).dxTextBox({ value: "" });
                             },
                             onFocusOut: function (data) {
                                 ValidarCodigoTalla(options.row.rowIndex + 1);
@@ -3566,6 +3571,14 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			                                if ($("#txtDocumento_Detalle_Lote_cursor_" + index).val() == "") {
 			                                    permite_guardar = false;
 			                                }
+
+			                                if ($("#txtDocumento_Detalle_Talla_cursor_" + index).val() == "") {
+			                                    permite_guardar = false;
+			                                }
+
+			                                if ($("#txtDocumento_Detalle_Color_cursor_" + index).val() == "") {
+			                                    permite_guardar = false;
+			                                }
 			                            });
 			                        } catch (e) { }
 			                        if (permite_guardar) {
@@ -3777,7 +3790,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                 "IntValorImpPlastico": detalle.IntValorImpPlastico,
                 "StrLote": detalle.StrLote,
                 "StrTalla": detalle.StrTalla,
-                //"StrColor": detalle.StrColor,
+                "StrColor": detalle.StrColor,
             }
 
             angular.element('#DocumentosGestionController').scope().GuardarDetalleDocumentoCtrl(detalle);
@@ -9325,6 +9338,18 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                     $("#txtDocumento_Detalle_Lote_" + documento_idControlProducto).dxTextBox({ value: "0" });
                 }
 
+                if (Codigo.Talla != undefined) {
+                    $("#txtDocumento_Detalle_Talla_" + documento_idControlProducto).dxTextBox({ value: Codigo.Talla });
+                } else {
+                    $("#txtDocumento_Detalle_Talla_" + documento_idControlProducto).dxTextBox({ value: "0" });
+                }
+
+                if (Codigo.Color != undefined) {
+                    $("#txtDocumento_Detalle_Color_" + documento_idControlProducto).dxTextBox({ value: Codigo.Color });
+                } else {
+                    $("#txtDocumento_Detalle_Color_" + documento_idControlProducto).dxTextBox({ value: "0" });
+                }
+
                 ProductoExiste = true;
                 $rootScope.validaExistencia(Codigo.codigo_producto, documento_idControlProducto);
                 break;
@@ -9394,9 +9419,9 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
                         cerrarModal('modal_F4_Lotes');
 
                         if (configuracion_transaccion_documento.det_mostrar_talla) {
-                            setTimeout(function () { $('input[name="txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+                            setTimeout(function () { $('#txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto).focus() }, 200);
                         } else if (configuracion_transaccion_documento.det_mostrar_color) {
-                            setTimeout(function () { $('input[name="txtDocumento_Detalle_Color_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+                            setTimeout(function () { $('#txtDocumento_Detalle_Color_cursor_' + documento_idControlProducto).focus() }, 200);
                         } else {
                             setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
                         }
@@ -9414,9 +9439,9 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
                     cerrarModal('modal_F4_Lotes');
 
                     if (configuracion_transaccion_documento.det_mostrar_talla) {
-                        setTimeout(function () { $('input[name="txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+                        setTimeout(function () { $('#txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto).focus() }, 200);
                     } else if (configuracion_transaccion_documento.det_mostrar_color) {
-                        setTimeout(function () { $('input[name="txtDocumento_Detalle_Color_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+                        setTimeout(function () { $('#txtDocumento_Detalle_Color_cursor_' + documento_idControlProducto).focus() }, 200);
                     } else {
                         setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
                     }
@@ -9481,10 +9506,9 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
 
 app.controller('F4TallasController', function F4TallasController($scope, $rootScope, $location, SrvLotes) {
 
-    $rootScope.ConsultarTallas = function (producto, lote) {
+    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
 
-        console.log(producto)
-        console.log(lote)
+    $rootScope.ConsultarTallas = function (producto, lote) {
 
         SrvLotes.ObtenerPorProductoLote(producto, lote).then(function (data) {
             Datos_F4_Tallas = data;
@@ -9535,7 +9559,7 @@ app.controller('F4TallasController', function F4TallasController($scope, $rootSc
                     cerrarModal('modal_F4_Tallas');
 
                     if (configuracion_transaccion_documento.det_mostrar_color) {
-                        setTimeout(function () { $('input[name="txtDocumento_Detalle_Color_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+                        setTimeout(function () { $('#txtDocumento_Detalle_Color_cursor_' + documento_idControlProducto).focus() }, 200);
                     } else {
                         setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
                     }
@@ -9571,27 +9595,32 @@ app.controller('F4TallasController', function F4TallasController($scope, $rootSc
             }
         }
 
-        if (TallaExiste == false) {
+        if (TallaExiste == false && $("#txtDocumento_Detalle_Talla_" + documento_idControlProducto).dxTextBox("instance").option().value != "") {
 
             var codigo_producto = $('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).val()
+            var codigo_lote = "0";
 
-            //SrvTallaExiste.ObtenerExistencia(codigo_producto, Codigo).then(function (resp) {
-            //    if (resp == "no existe") {
-            //        $('#txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto).focus();
-            //        DevExpress.ui.notify("Talla no existe.", 'error', 3000);
-            //        $('#txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto).val("")
+            if (configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote) {
+                codigo_lote = $('#txtDocumento_Detalle_Lote_cursor_' + documento_idControlProducto).val()
+            }
 
-            //        return false;
-            //    }
+            SrvLotes.ObtenerExistenciaTalla(codigo_producto, codigo_lote, Codigo).then(function (resp) {
+                if (resp == "no existe") {
+                    $('#txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto).focus();
+                    DevExpress.ui.notify("Talla no existe.", 'error', 3000);
+                    $('#txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto).val("")
 
-            //    if (resp == "no asociado") {
-            //        $('#txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto).focus();
-            //        DevExpress.ui.notify("Talla no asociado a este producto.", 'error', 3000);
-            //        $('#txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto).val("")
+                    return false;
+                }
 
-            //        return false;
-            //    }
-            //});
+                if (resp == "no asociado") {
+                    $('#txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto).focus();
+                    DevExpress.ui.notify("Talla no asociada.", 'error', 3000);
+                    $('#txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto).val("")
+
+                    return false;
+                }
+            });
         }
 
         return true;
@@ -9599,15 +9628,17 @@ app.controller('F4TallasController', function F4TallasController($scope, $rootSc
 
 });
 
-app.controller('F4ColoresController', function F4ColoresController($scope, $rootScope, $location, SrvColores) {
+app.controller('F4ColoresController', function F4ColoresController($scope, $rootScope, $location, SrvLotes, SrvColores) {
+
+    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
 
     $rootScope.ConsultarColores = function (producto, lote, talla) {
 
-        SrvColores.ObtenerSinPermiso().then(function (data) {
-            Datos_F4_Colores = data.Datos;
+        SrvLotes.ObtenerPorProductoLoteTalla(producto, lote, talla).then(function (data) {
+            Datos_F4_Colores = data;
 
             $("#gridF4Colores").dxDataGrid({
-                dataSource: data.Datos,
+                dataSource: data,
                 rowAlternationEnabled: true,
                 showRowLines: true,
                 showColumnLines: true,
@@ -9650,7 +9681,7 @@ app.controller('F4ColoresController', function F4ColoresController($scope, $root
                 columns: [
                 {
                     caption: "Código",
-                    dataField: "StrIdColor"
+                    dataField: "StrColor"
                 }]
             });
 
@@ -9670,34 +9701,44 @@ app.controller('F4ColoresController', function F4ColoresController($scope, $root
         var ColorExiste = false;
         for (i = 0; i < fLen; i++) {
             if (Datos_F4_Colores[i].IdSeguridad == Codigo) {
-                $("#txtDocumento_Detalle_Color_" + documento_idControlProducto).dxTextBox({ value: Datos_F4_Colores[i].StrIdColor });
+                $("#txtDocumento_Detalle_Color_" + documento_idControlProducto).dxTextBox({ value: Datos_F4_Colores[i].StrColor });
 
                 ColorExiste = true;
                 break;
             }
         }
 
-        if (ColorExiste == false) {
+        if (ColorExiste == false && $("#txtDocumento_Detalle_Color_" + documento_idControlProducto).dxTextBox("instance").option().value != "") {
 
             var codigo_producto = $('#txtDocumento_Detalle_Producto_cursor_' + documento_idControlProducto).val()
+            var codigo_lote = "0";
+            var codigo_talla = "0";
 
-            //SrvTallaExiste.ObtenerExistencia(codigo_producto, Codigo).then(function (resp) {
-            //    if (resp == "no existe") {
-            //        $('#txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto).focus();
-            //        DevExpress.ui.notify("Talla no existe.", 'error', 3000);
-            //        $('#txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto).val("")
+            if (configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote) {
+                codigo_lote = $('#txtDocumento_Detalle_Lote_cursor_' + documento_idControlProducto).val()
+            }
 
-            //        return false;
-            //    }
+            if (configuracion_transaccion_documento.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
+                codigo_talla = $('#txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto).val()
+            }
 
-            //    if (resp == "no asociado") {
-            //        $('#txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto).focus();
-            //        DevExpress.ui.notify("Talla no asociado a este producto.", 'error', 3000);
-            //        $('#txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto).val("")
+            SrvLotes.ObtenerExistenciaColor(codigo_producto, codigo_lote, codigo_talla, Codigo).then(function (resp) {
+                if (resp == "no existe") {
+                    $('#txtDocumento_Detalle_Color_cursor_' + documento_idControlProducto).focus();
+                    DevExpress.ui.notify("Color no existe.", 'error', 3000);
+                    $('#txtDocumento_Detalle_Color_cursor_' + documento_idControlProducto).val("")
 
-            //        return false;
-            //    }
-            //});
+                    return false;
+                }
+
+                if (resp == "no asociado") {
+                    $('#txtDocumento_Detalle_Color_cursor_' + documento_idControlProducto).focus();
+                    DevExpress.ui.notify("Color no asociado.", 'error', 3000);
+                    $('#txtDocumento_Detalle_Color_cursor_' + documento_idControlProducto).val("")
+
+                    return false;
+                }
+            });
         }
 
         return true;
@@ -10100,9 +10141,6 @@ function ValidarCodigo(indice) {
     documento_idControlProducto = indice;
     var Producto = $('#txtDocumento_Detalle_Producto_cursor_' + indice).val();
     $('#txtDocumento_Detalle_Descripcion_' + indice).text("");
-    $('#txtDocumento_Detalle_Lote_cursor_' + indice).val("");
-    $('#txtDocumento_Detalle_Talla_cursor_' + indice).val("");
-    $('#txtDocumento_Detalle_Color_cursor_' + indice).val("");
     if (Producto != undefined && Producto != "") {
         Obtener_F4_Prodcuto(Producto);
     }

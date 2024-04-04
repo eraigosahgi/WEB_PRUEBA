@@ -258,6 +258,60 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
         }
 
         [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Lotes/ConsultarPorProductoLoteTalla")]
+        public HttpResponseMessage ConsultarPorProductoLoteTalla(string codigo_producto, string codigo_lote, string codigo_talla)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
+                List<TblLotes> lotes = ctrl_producto_lote.ConsultarPxLxT(codigo_producto, codigo_lote, codigo_talla);
+
+                var resultado = lotes.Select(item => new
+                {
+                    item.DatProduccion,
+                    item.DatVencimiento,
+                    item.IdSeguridad,
+                    item.IntCotizacion,
+                    item.IntDescuentoMax,
+                    item.IntDias,
+                    item.IntFactor,
+                    item.IntId,
+                    item.IntPeso,
+                    item.IntPrecio,
+                    item.IntProceso,
+                    item.StrColor,
+                    item.StrDescripcion,
+                    item.StrEAN,
+                    item.StrLote,
+                    item.StrProducto,
+                    item.StrSKU,
+                    item.StrTalla,
+                    item.StrUbicacion,
+                    item.StrUltUbicacion,
+                    item.StrUsuarioUbico,
+                    //item.IntOrden,
+                    //item.IntEstado,
+                });
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+            //select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
+        }
+
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/Lotes/ConsultarLote")]
 		public HttpResponseMessage ConsultarLote(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
@@ -358,6 +412,58 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
                 string resultado = ctrl_producto_lote.ConsultarExistencia(codigo_producto, codigo_lote);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Lotes/ConsultarExistenciaTalla")]
+        public HttpResponseMessage ConsultarExistenciaTalla(string codigo_producto, string codigo_lote, string codigo_talla)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
+                string resultado = ctrl_producto_lote.ConsultarExistenciaTalla(codigo_producto, codigo_lote, codigo_talla);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Lotes/ConsultarExistenciaColor")]
+        public HttpResponseMessage ConsultarExistenciaColor(string codigo_producto, string codigo_lote, string codigo_talla, string codigo_color)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
+                string resultado = ctrl_producto_lote.ConsultarExistenciaColor(codigo_producto, codigo_lote, codigo_talla, codigo_color);
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
