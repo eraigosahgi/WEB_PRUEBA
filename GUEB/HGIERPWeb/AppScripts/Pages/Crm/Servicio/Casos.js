@@ -1271,7 +1271,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         container.context.title = txtPrioridad;
 
                         $("<div class='d-inline-flex justify-content-center align-items-center'>")
-                            .append($("<div title='"+ txtPrioridad + "' style='height: 25px; width: 25px; line-height: 25px; border-radius: 50%; color:" + txtColor + "; background-color:" + colorBgPrioridad + ";'>1</div>"))
+                            .append($("<div title='"+ txtPrioridad + "' style='height: 25px; width: 25px; line-height: 25px; border-radius: 50%; color:" + txtColor + "; background-color:" + colorBgPrioridad + ";'>" + prioridadCaso + "</div>"))
                             .appendTo(container);   
                     },
                 },
