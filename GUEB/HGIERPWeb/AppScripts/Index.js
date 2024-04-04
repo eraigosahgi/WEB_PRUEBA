@@ -50,7 +50,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 	var URLactual = window.location;
 	let happgi = URLactual.href.includes("happgi");
 	if (happgi) {
-	    $rootScope.Aplicativo = 1;
+		$rootScope.Aplicativo = 1;
 		newPageTitle = 'Happgi';
 		document.title = newPageTitle;
 		$scope.color_aplicativo = "#f05b41";
@@ -64,9 +64,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 		document.getElementById('divImgLoading').src = '../../assets/img/Loading.gif';
 
 		document.getElementById('cuerpoimgCliente').style.display = 'none';
-        
+
 	} else {
-	    $rootScope.Aplicativo = 0;
+		$rootScope.Aplicativo = 0;
 		newPageTitle = 'HGI ERP';
 		document.title = newPageTitle;
 		$scope.color_aplicativo = "#001689";
@@ -76,7 +76,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 		try {
 			document.getElementById('estilos2').href = '../../assets/css/components.min.hgi.css';
 			document.getElementById('estilos3').href = '../../assets/css/bootstrap.min.hgi.css';
-		} catch (e) {}
+		} catch (e) { }
 
 		//document.getElementById('cuerpo').style.display = 'none';
 		document.getElementById('cuerpo').style.display = 'block';
@@ -93,7 +93,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 		try {
 			document.getElementById('lstMisServicios').style.display = 'none'
-		} catch (e) {}
+		} catch (e) { }
 
 		document.getElementById('divImgLoading').src = '../../assets/img/LoadingERP.gif';
 
@@ -103,15 +103,15 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 		document.getElementById('cuerpoimgCliente').style.margin = '0%';
 		document.getElementById('cuerpoimgCliente').style.maxWidth = '300px';
 		document.getElementById('cuerpoimgCliente').style.opacity = '1';
-	    //****
+		//****
 
 		$(document).ready(function () {
-		    // Eliminar ícono Info aplicación del menú principal
-		    $("#itemMenu_InfoAplicacion").remove();
+			// Eliminar ícono Info aplicación del menú principal
+			$("#itemMenu_InfoAplicacion").remove();
 
-            // Eliminar ícono Manuales del menú principal
-		    $("#LinkManualUsuarioApp").remove();
-		});	    
+			// Eliminar ícono Manuales del menú principal
+			$("#LinkManualUsuarioApp").remove();
+		});
 	}
 
 	const TabsMenu = $('#TabsMenu').dxTabPanel({
@@ -459,12 +459,12 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			case "CambioPeriodo":
 				PageInfo = { templateUrl: "../Pages/Administracion/CambioPeriodo.html", tituloPagina: "Cambio Periodo", rutaPagina: "Cambio Periodo" };
 				break;
-		    case "Categorias":
-		        PageInfo = { templateUrl: "../Pages/Administrativo/Productos/Generales/CategoriasProdConsulta.html", tituloPagina: "Categorias", rutaPagina: "Categorias" };
-		        break;
-		    case "Caracteristicas":
-		        PageInfo = { templateUrl: "../Pages/Administrativo/Productos/Generales/CaracteristicasConsulta.html", tituloPagina: "Caracteristicas", rutaPagina: "Caracteristicas" };
-		        break;
+			case "Categorias":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/Generales/CategoriasProdConsulta.html", tituloPagina: "Categorias", rutaPagina: "Categorias" };
+				break;
+			case "Caracteristicas":
+				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/Generales/CaracteristicasConsulta.html", tituloPagina: "Caracteristicas", rutaPagina: "Caracteristicas" };
+				break;
 
 				/*IMPUESTOS Y UNIDADES*/
 			case "Monedas":
@@ -787,43 +787,43 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				PageInfo = { templateUrl: "../Pages/General/Reportes/Reportes.html", tituloPagina: "Reportes", rutaPagina: "Reportes" };
 				break;
 
-			    //REPORTES Administrtivo
-		    case "ADRDocumentos":
-		        PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRDocumentos.html", tituloPagina: "Reportes Documentos Administrativo", rutaPagina: "Reportes Documentos Administrativo" };
-		        break;
-            case "ADSRCartera":
-		        PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADSRCartera.html", tituloPagina: "Reportes Cartera Administrativo", rutaPagina: "Reportes Cartera Administrativo" };
-		        break;
-		    case "ADRInventarios":
-		        PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRInventarios.html", tituloPagina: "Reportes Inventarios Administrativo", rutaPagina: "Reportes Inventarios Administrativo" };
-		        break;
-		    case "ADRPedidos":
-		        PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRPedidos.html", tituloPagina: "Reportes Pedidos Administrativo", rutaPagina: "Reportes Pedidos Administrativo" };
-		        break;
-		    case "ADRTesoreria":
-		        PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRTesoreria.html", tituloPagina: "Reportes Tesoreria Administrativo", rutaPagina: "Reportes Tesoreria Administrativo" };
-		        break;
-            case "ADRCostos":
-		        PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRCostos.html", tituloPagina: "Reportes Costos Administrativo", rutaPagina: "Reportes Costos Administrativo" };
-		        break;
+				//REPORTES Administrtivo
+			case "ADRDocumentos":
+				PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRDocumentos.html", tituloPagina: "Reportes Documentos Administrativo", rutaPagina: "Reportes Documentos Administrativo" };
+				break;
+			case "ADSRCartera":
+				PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADSRCartera.html", tituloPagina: "Reportes Cartera Administrativo", rutaPagina: "Reportes Cartera Administrativo" };
+				break;
+			case "ADRInventarios":
+				PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRInventarios.html", tituloPagina: "Reportes Inventarios Administrativo", rutaPagina: "Reportes Inventarios Administrativo" };
+				break;
+			case "ADRPedidos":
+				PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRPedidos.html", tituloPagina: "Reportes Pedidos Administrativo", rutaPagina: "Reportes Pedidos Administrativo" };
+				break;
+			case "ADRTesoreria":
+				PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRTesoreria.html", tituloPagina: "Reportes Tesoreria Administrativo", rutaPagina: "Reportes Tesoreria Administrativo" };
+				break;
+			case "ADRCostos":
+				PageInfo = { templateUrl: "../Pages/General/Reportes/Administrativo/ADRCostos.html", tituloPagina: "Reportes Costos Administrativo", rutaPagina: "Reportes Costos Administrativo" };
+				break;
 
-			    //REPORTES Contable
-            case "CONRContables":
-                PageInfo = { templateUrl: "../Pages/General/Reportes/Contable/CONRContables.html", tituloPagina: "Reportes Contables Contable", rutaPagina: "Reportes Contables Contable" };
-		        break;
-		    case "CONRTributarios":
-		        PageInfo = { templateUrl: "../Pages/General/Reportes/Contable/CONRTributarios.html", tituloPagina: "Reportes Tributarios Contable", rutaPagina: "Reportes Tributarios Contable" };
-		        break;
+				//REPORTES Contable
+			case "CONRContables":
+				PageInfo = { templateUrl: "../Pages/General/Reportes/Contable/CONRContables.html", tituloPagina: "Reportes Contables Contable", rutaPagina: "Reportes Contables Contable" };
+				break;
+			case "CONRTributarios":
+				PageInfo = { templateUrl: "../Pages/General/Reportes/Contable/CONRTributarios.html", tituloPagina: "Reportes Tributarios Contable", rutaPagina: "Reportes Tributarios Contable" };
+				break;
 
-			    //REPORTES Nomina
-		    case "NOMRInformesNomina":
-		        PageInfo = { templateUrl: "../Pages/General/Reportes/Nomina/NOMRInformesNomina.html", tituloPagina: "Reportes Informes Nomina", rutaPagina: "Reportes Informes Nomina" };
-		        break;
-		    case "NOMRPlanillaPago":
-		        PageInfo = { templateUrl: "../Pages/General/Reportes/Nomina/NOMRPlanillaPago.html", tituloPagina: "Reportes Plantilla Pago", rutaPagina: "Reportes Plantilla Pago" };
-		        break;
+				//REPORTES Nomina
+			case "NOMRInformesNomina":
+				PageInfo = { templateUrl: "../Pages/General/Reportes/Nomina/NOMRInformesNomina.html", tituloPagina: "Reportes Informes Nomina", rutaPagina: "Reportes Informes Nomina" };
+				break;
+			case "NOMRPlanillaPago":
+				PageInfo = { templateUrl: "../Pages/General/Reportes/Nomina/NOMRPlanillaPago.html", tituloPagina: "Reportes Plantilla Pago", rutaPagina: "Reportes Plantilla Pago" };
+				break;
 
-                //REPORTES POS
+				//REPORTES POS
 			case "POSRCartera":
 				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRCartera.html", tituloPagina: "Reportes Cartera", rutaPagina: "Reportes Cartera" };
 				break;
@@ -833,9 +833,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			case "POSRDocumentos":
 				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRDocumentos.html", tituloPagina: "Reportes Documentos", rutaPagina: "Reportes Documentos" };
 				break;
-		    case "POSRPuntodeVenta":
-		        PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRPuntoDeVenta.html", tituloPagina: "Reportes de Punto de venta", rutaPagina: "Reportes de Punto de venta" };
-		        break;
+			case "POSRPuntodeVenta":
+				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRPuntoDeVenta.html", tituloPagina: "Reportes de Punto de venta", rutaPagina: "Reportes de Punto de venta" };
+				break;
 			case "POSRInventarios":
 				PageInfo = { templateUrl: "../Pages/General/Reportes/POS/POSRInventarios.html", tituloPagina: "Reportes Inventarios", rutaPagina: "Reportes Inventarios" };
 				break;
@@ -907,48 +907,48 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				PageInfo = { templateUrl: "../Pages/Pos/Archivos/Productos/POSParametro2Consulta.html", tituloPagina: "Maestro de Producto Parametro2", rutaPagina: "POS Parametro2" };
 				break;
 
-			    /**
+				/**
                 * CRM
                 */
-			    // Maestros CRM
-		    case "Areas":
-		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/AreasConsulta.html", tituloPagina: "Areas", rutaPagina: "Areas" };
-		        break;
-		    case "EstadosCrm":
-		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/EstadosConsulta.html", tituloPagina: "Estados", rutaPagina: "Estados" };
-		        break;
-		    case "ReferenciasCasos":
-		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/ReferenciasConsulta.html", tituloPagina: "Referencias Casos", rutaPagina: "ReferenciasCasos" };
-		        break;
-		    case "Causas":
-		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/CausasConsulta.html", tituloPagina: "Causas", rutaPagina: "Causas" };
-		        break;
-		    case "Fuentes":
-		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/FuentesConsulta.html", tituloPagina: "Fuentes", rutaPagina: "Fuentes" };
-		        break;
-		    case "Resultados":
-		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/ResultadosConsulta.html", tituloPagina: "Resultados", rutaPagina: "Resultados" };
-		        break;
-            case "Niveles":
-		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/NivelEventoConsulta.html", tituloPagina: "Niveles", rutaPagina: "Niveles" };
-		        break;
-            case "TiposCasos":
-                PageInfo = { templateUrl: "../Pages/Crm/Maestros/TiposEventoConsulta.html", tituloPagina: "Tipos de Casos", rutaPagina: "TiposCasos" };
-                break;
-		    case "Versiones":
-		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/VersionesConsulta.html", tituloPagina: "Versiones", rutaPagina: "Versiones" };
-		        break;
-		    case "Diagnosticos":
-		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/DiagnosticosConsulta.html", tituloPagina: "Diagnosticos", rutaPagina: "Diagnosticos" };
-		        break;
-            case "ActividadesCasos":
-		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/ActividadesConsulta.html", tituloPagina: "Actividades", rutaPagina: "ActividadesCasos" };
-		        break;
-			    // Servicio
-		    case "Casos":
-		        PageInfo = { templateUrl: "../Pages/Crm/Servicio/CasosConsulta.html", tituloPagina: "Casos", rutaPagina: "Casos" };
-		        break;
-			    // Visor Gerencial
+				// Maestros CRM
+			case "Areas":
+				PageInfo = { templateUrl: "../Pages/Crm/Maestros/AreasConsulta.html", tituloPagina: "Areas", rutaPagina: "Areas" };
+				break;
+			case "EstadosCrm":
+				PageInfo = { templateUrl: "../Pages/Crm/Maestros/EstadosConsulta.html", tituloPagina: "Estados", rutaPagina: "Estados" };
+				break;
+			case "ReferenciasCasos":
+				PageInfo = { templateUrl: "../Pages/Crm/Maestros/ReferenciasConsulta.html", tituloPagina: "Referencias Casos", rutaPagina: "ReferenciasCasos" };
+				break;
+			case "Causas":
+				PageInfo = { templateUrl: "../Pages/Crm/Maestros/CausasConsulta.html", tituloPagina: "Causas", rutaPagina: "Causas" };
+				break;
+			case "Fuentes":
+				PageInfo = { templateUrl: "../Pages/Crm/Maestros/FuentesConsulta.html", tituloPagina: "Fuentes", rutaPagina: "Fuentes" };
+				break;
+			case "Resultados":
+				PageInfo = { templateUrl: "../Pages/Crm/Maestros/ResultadosConsulta.html", tituloPagina: "Resultados", rutaPagina: "Resultados" };
+				break;
+			case "Niveles":
+				PageInfo = { templateUrl: "../Pages/Crm/Maestros/NivelEventoConsulta.html", tituloPagina: "Niveles", rutaPagina: "Niveles" };
+				break;
+			case "TiposCasos":
+				PageInfo = { templateUrl: "../Pages/Crm/Maestros/TiposEventoConsulta.html", tituloPagina: "Tipos de Casos", rutaPagina: "TiposCasos" };
+				break;
+			case "Versiones":
+				PageInfo = { templateUrl: "../Pages/Crm/Maestros/VersionesConsulta.html", tituloPagina: "Versiones", rutaPagina: "Versiones" };
+				break;
+			case "Diagnosticos":
+				PageInfo = { templateUrl: "../Pages/Crm/Maestros/DiagnosticosConsulta.html", tituloPagina: "Diagnosticos", rutaPagina: "Diagnosticos" };
+				break;
+			case "ActividadesCasos":
+				PageInfo = { templateUrl: "../Pages/Crm/Maestros/ActividadesConsulta.html", tituloPagina: "Actividades", rutaPagina: "ActividadesCasos" };
+				break;
+				// Servicio
+			case "Casos":
+				PageInfo = { templateUrl: "../Pages/Crm/Servicio/CasosConsulta.html", tituloPagina: "Casos", rutaPagina: "Casos" };
+				break;
+				// Visor Gerencial
 			case "VisorGerencial":
 				PageInfo = { templateUrl: "../Pages/Crm/VisorGerencial/VisorGerencial.html", tituloPagina: "Visor Gerencial", rutaPagina: "VisorGerencial" };
 				break;
@@ -985,40 +985,40 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 	//************************************************
 
 	$('#lblRutaPagina').text("Inicio");
-    
-    //Obtener version aplicativo
+
+	//Obtener version aplicativo
 	SrvRegistro.ObtenerSinPermiso().then(function (data) {
-	    VersionAplicativoBD = data.Datos[0].IntVersionBd;
-	    VADigitos = Array.from(String(VersionAplicativoBD), Number);
-	    VADS1 = VADigitos[0].toString();
-	    VADS2 = VADigitos[1].toString();
-	    VADS3 = VADigitos[2].toString();
-	    VADS4 = VADigitos[3].toString();
-	    VADS5 = VADigitos[4].toString();
-	    VADS6 = VADigitos[5].toString();
-	    VADS7 = VADigitos[6].toString();
-	    VADS8 = VADigitos[7].toString();
+		VersionAplicativoBD = data.Datos[0].IntVersionBd;
+		VADigitos = Array.from(String(VersionAplicativoBD), Number);
+		VADS1 = VADigitos[0].toString();
+		VADS2 = VADigitos[1].toString();
+		VADS3 = VADigitos[2].toString();
+		VADS4 = VADigitos[3].toString();
+		VADS5 = VADigitos[4].toString();
+		VADS6 = VADigitos[5].toString();
+		VADS7 = VADigitos[6].toString();
+		VADS8 = VADigitos[7].toString();
 
-	    var tipoVersion = "";
-	    var Revision = "";
+		var tipoVersion = "";
+		var Revision = "";
 
-	    if (VADS6 == 0) {
-	        tipoVersion = " Beta";
-	    } else if (VADS6 == 1) {
-	        tipoVersion = " ";
-	    } else if (VADS6 == 2) {
-	        tipoVersion = " RTM";
-	    }
+		if (VADS6 == 0) {
+			tipoVersion = " Beta";
+		} else if (VADS6 == 1) {
+			tipoVersion = " ";
+		} else if (VADS6 == 2) {
+			tipoVersion = " RTM";
+		}
 
-	    if (VADS7 == 0 && VADS8 == 0) {
-	        Revision = "";
-	    } else if (VADS7 == 0 && VADS8 != 0) {
-	        Revision = " Rev" + VADS8;
-	    } else if (VADS7 != 0 && VADS8 != 0) {
-	        Revision = " Rev" + VADS7 + VADS8;
-	    }
+		if (VADS7 == 0 && VADS8 == 0) {
+			Revision = "";
+		} else if (VADS7 == 0 && VADS8 != 0) {
+			Revision = " Rev" + VADS8;
+		} else if (VADS7 != 0 && VADS8 != 0) {
+			Revision = " Rev" + VADS7 + VADS8;
+		}
 
-	    $scope.VersionAplicativo = VADS1 + VADS2 + VADS3 + VADS4 + "." + VADS5 + tipoVersion + Revision;
+		$scope.VersionAplicativo = VADS1 + VADS2 + VADS3 + VADS4 + "." + VADS5 + tipoVersion + Revision;
 	});
 
 	SrvMenu.ObtenerMenu().then(function (Datos) {
@@ -1462,7 +1462,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 	try {
 		//Actualizar Parametros Generales Config
 		$rootScope.ActualizarParametrosGeneralesConfig = function () {
-		    SrvParametrosGenerales.Obtener().then(function (data) {
+			SrvParametrosGenerales.Obtener().then(function (data) {
 				var d = data.Datos;
 				ptro_gen_valor_decimales = d.IntDecimalesAdm;
 				ptro_gen_valor_decimales_d = d.IntDecimalesAdmD;
@@ -2985,6 +2985,7 @@ app.controller("homeController", function ($scope, $location, $route) {
 app.controller('ProcesosGeneralesController', function ProcesosGeneralesController($rootScope, $scope, $location, SrvProcesosGenerales) {
 
 	var tipo_proceso = sessionStorage.getItem("ProcesosGenerales");
+	var cod_app = sessionStorage.getItem("AplicacionCodigo");
 
 	if (tipo_proceso != undefined && tipo_proceso != null) {
 
@@ -2992,12 +2993,20 @@ app.controller('ProcesosGeneralesController', function ProcesosGeneralesControll
 
 			sessionStorage.removeItem("ProcesosGenerales");
 
-			if (tipo_proceso == 0)
-				$rootScope.ListaTabsMenu('2310311', 'Inventario', 'Procesos/Inventario', true);
-			else
-				$rootScope.ListaTabsMenu('23103111', 'Inventario con saldo inicial', 'Procesos/Inventarioconsaldoinicial', true);
+			if (tipo_proceso == 0) {
+				if (cod_app == "26")
+					$rootScope.ListaTabsMenu('2640311', 'Inventario', 'Procesos/Inventario', true);
+				else
+					$rootScope.ListaTabsMenu('2310311', 'Inventario', 'Procesos/Inventario', true);
+			}
+			else {
+				if (cod_app == "26")
+					$rootScope.ListaTabsMenu('2640311', 'Inventario con saldo inicial', 'Procesos/Inventarioconsaldoinicial', true);
+				else
+					$rootScope.ListaTabsMenu('23103111', 'Inventario con saldo inicial', 'Procesos/Inventarioconsaldoinicial', true);
+			}
 
-			if (data != "Proceso Realizado con Existo") {
+			if (data != "Proceso Realizado con Exito") {
 				index_validaciones_inventario = 0;
 				var datos = JSON.parse(data);
 				lista_validaciones_inventario = datos;
@@ -3016,7 +3025,13 @@ app.controller('ProcesosGeneralesController', function ProcesosGeneralesControll
 app.controller('ProcesosCarteraController', function ProcesosCarteraController($rootScope, $scope, $location, $routeParams, SrvProcesosCartera) {
 
 	SrvProcesosCartera.ProcesarCartera().then(function (data) {
-		$rootScope.ListaTabsMenu('2310312', 'Cartera', 'Cartera', true);
+
+		var cod_app = sessionStorage.getItem("AplicacionCodigo");
+
+		if (cod_app == "26")
+			$rootScope.ListaTabsMenu('2640312', 'Cartera', 'Cartera', true);
+		else
+			$rootScope.ListaTabsMenu('2310312', 'Cartera', 'Cartera', true);
 	});
 
 });

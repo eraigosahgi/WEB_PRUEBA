@@ -81,7 +81,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Procesos
                 }
 
                 //Respuesta exitosa
-                return Request.CreateResponse(HttpStatusCode.OK, "Proceso Realizado con Existo");
+                return Request.CreateResponse(HttpStatusCode.OK, "Proceso Realizado con Exito");
             }
             catch (Exception e)
             {
