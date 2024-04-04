@@ -457,7 +457,7 @@ app.controller('AgregarCasosController', function GestionEventosController($scop
                 }];
 
                 // CodigoEventosGlobal = data.IdSeguridad;
-                $rootScope.cargarCasos(NuevaEventos);
+                $rootScope.cargarGridCasosTercero(NuevaEventos);
                 //FocoRegistro(data.IdSeguridad);
                 ////$("#gridEventos").dxDataGrid("instance").refresh();
                 ////$("#gridEventos").dxDataGrid("instance").focus();
@@ -1084,38 +1084,17 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             },
         });
         
-        // Consumir servicio
-        SrvCasos.ObtenerTodos().then(function (response) {
-            // Obtener último consecutivo casos
-            ultimoConsecutivoCasos = response.Datos.length + 1;
-
-            $rootScope.consultarCasos(response);
-        });
-    }
-
-    // 
-    $scope.CodigoCasos;
-
-    // Actualizar datos grid
-    $rootScope.consultarCasos = function (data) {
-        // Permisos
-        Agregar = data.Ingresar;
-        Editar = data.Editar;
-        Eliminar = data.Eliminar;
-
-        data = data.Datos;
-        Casos = data;
-
-        // 
-        $rootScope.cargarCasos(Casos);
-        
         // Grid de casos
         $("#gridCasos").dxDataGrid({
-            dataSource: {
-                store: AlmacenCasos,
-                reshapeOnPush: true,
-                pushAggregationTimeout: 100,
-            },
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Casos/Obtener',
+                onBeforeSend: function (method, ajaxOptions) {
+					ajaxOptions.headers = {
+						'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+					};
+				}
+            }),
             //"export": {
             //    enabled: true,
             //    fileName: "Casos",
@@ -1127,7 +1106,9 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             showColumnLines: true,
             showBorders: true,
             focusedRowEnabled: true,
-            key: ["IntIdEvento"],
+            //key: ["IntIdEvento"],
+            remoteOperations: true,
+            key: "IdSeguridad",
             filterRow: {
                 visible: true,
                 applyFilter: "auto"
@@ -1136,6 +1117,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 visible: true
             },
             paging: {
+                enabled: true,
                 pageSize: 20
             },
             pager: {
@@ -1570,7 +1552,44 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 },
             },
         });
+    
+        //// Consumir servicio
+        //SrvCasos.ObtenerTodos().then(function (response) {
+        //    // Obtener último consecutivo casos
+        //    //ultimoConsecutivoCasos = response.Datos.length + 1;
+
+        //    $rootScope.Casos_ActualizarGrid(response.data);
+        //});
     }
+
+    // 
+    $scope.CodigoCasos;
+
+    // Actualizar datos grid
+    $rootScope.Casos_ActualizarGrid = function (data) {
+        //// Permisos
+        //Agregar = data.Ingresar;
+        //Editar = data.Editar;
+        //Eliminar = data.Eliminar;
+
+        //data = data.Datos;
+        Casos = data;
+
+        // Agregar casos a la grid
+        $rootScope.Casos_AgregarRegistrosGrid(Casos);        
+
+        $("#gridCasos").dxDataGrid({
+            dataSource: {
+                store: AlmacenCasos,
+                reshapeOnPush: true,
+                pushAggregationTimeout: 100,
+            }
+        });
+
+        // 
+        //$("#gridCasos").dxDataGrid("instance").refresh();
+    }
+
     /*
     //Eliminar Casos
     $rootScope.EliminarCajas = function (Casos) {
@@ -1593,8 +1612,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
     });
     */
 
-    //Carga los Datos al array
-    $rootScope.cargarCasos = function (data) {
+    // Carga registros a la grid
+    $rootScope.Casos_AgregarRegistrosGrid = function (data) {
         if (data != "") {
             data.forEach(function (d) {
                 Casos_Storage = d;
@@ -2371,7 +2390,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
                 }];
 
                 CodigoCasosGlobal = data.IntIdEvento;
-                $rootScope.cargarCasos(NuevaCajas);
+                $rootScope.Casos_AgregarRegistrosGrid(NuevaCajas);
                 FocoRegistro(data.IntIdEvento);
                 //$("#gridCasos").dxDataGrid("instance").refresh();
                 //$("#gridCasos").dxDataGrid("instance").focus();

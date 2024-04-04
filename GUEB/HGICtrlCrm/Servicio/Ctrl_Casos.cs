@@ -1,4 +1,7 @@
-﻿using HGIData.ControllerSql;
+﻿using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
 using System.Collections.Generic;
@@ -24,6 +27,27 @@ namespace HGICtrlCrm.Servicio
                          select item).ToList();
 
             return datos;
+        }
+
+        /// <summary>
+		/// Obtiene lista de casos con o sin paginación
+		/// </summary>
+		/// <param name="loadOptions"></param>
+		/// <returns>Lista de casos</returns>
+		public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+
+                resultado = DataSourceLoader.Load(context.TblEventos, loadOptions);
+                return resultado;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
         }
 
         /// <summary>

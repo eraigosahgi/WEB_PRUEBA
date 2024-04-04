@@ -10,6 +10,7 @@ using System.Net.Http;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm.Servicio;
+using DevExtreme.AspNet.Mvc;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -21,7 +22,7 @@ namespace HGIWebApi.ApiControllers
 
         #region Consultar
         /// <summary>
-        /// Obtiene casos para la grid
+        /// Obtiene todos los casos
         /// </summary>
         /// <param name="valida_permiso">Opción para validar o no permisos.</param>
         /// <returns>Lista de casos</returns>
@@ -60,6 +61,70 @@ namespace HGIWebApi.ApiControllers
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        /// <summary>
+        /// Consulta casos de forma paginada.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <param name="valida_permiso"></param>
+        /// <returns>Lista de casos</returns>
+        /// <author>Walter Rodríguez C.</author>
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                // Instanciar objeto del controlador
+                Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
+
+                // Consultar registros
+                var resultado = _ctrl.Obtener(loadOptions);
+
+                // Devolver resultados
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Consulta lista de casos sin paginar.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="valida_permiso"></param>
+        /// <returns>Lista de casos</returns>
+        /// <author>Walter Rodríguez C.</author>
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                // Instanciar objeto del controlador
+                Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
+
+                // Consultar registros
+                var resultado = _ctrl.Obtener(loadOptions);
+
+                // Devolver resultados
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
 
