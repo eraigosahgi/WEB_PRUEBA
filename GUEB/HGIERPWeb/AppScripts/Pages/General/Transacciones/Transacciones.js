@@ -2,9 +2,9 @@
 //DevExpress.localization.locale(navigator.language);
 var opcion_permiso = 10153;
 var Transacciones = [];
-var Agregar = false;
-var Editar = false;
-var Eliminar = false;
+var AgregarTrx = false;
+var EditarTrx = false;
+var EliminarTrx = false;
 
 var CodigoTransaccionGlobal;
 var GrupoValidarTransaccionGestion = "GrupoValidarTransaccionGestion";
@@ -287,9 +287,9 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 
     //Consultar Transacciones
     $rootScope.consultarTransacciones = function (data) {
-        Agregar = data.Ingresar;
-        Editar = data.Editar;
-        Eliminar = data.Eliminar;
+        AgregarTrx = data.Ingresar;
+        EditarTrx = data.Editar;
+        EliminarTrx = data.Eliminar;
         $rootScope.Edicion = data.Edicion;
         $rootScope.Aplicativo = JSON.parse(sessionStorage.getItem("AplicacionCodigo"));
 
@@ -355,7 +355,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 				{
 				    location: "after",
 				    widget: "dxButton",
-				    visible: Agregar,
+				    visible: AgregarTrx,
 				    options: {
 				        icon: "add", elementAttr: { title: "Nuevo" },
 				        onClick: function () {
@@ -380,11 +380,11 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 			    cellTemplate: function (container, options) {
 
 			        //Agregar = options.data.Permiso.Ingresar;
-			        Editar = (Editar == true || Editar == "visible") ? "visible" : "hidden";
-			        Eliminar = (Eliminar == true || Eliminar == "visible") ? "visible" : "hidden";
+			        EditarTrx = (EditarTrx == true || EditarTrx == "visible") ? "visible" : "hidden";
+			        EliminarTrx = (EliminarTrx == true || EliminarTrx == "visible") ? "visible" : "hidden";
 
 			        $("<div>").append(
-						$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility: " + Editar + "' class='dx-link dx-link-edit dx-icon-edit'></a>").dxButton({
+						$("<a style='display: inline-block; text-decoration: none; margin-right:10px; visibility: " + EditarTrx + "' class='dx-link dx-link-edit dx-icon-edit'></a>").dxButton({
 						    hint: 'Editar',
 						    onClick: function () {
 						        TransaccionesIrAGestion();
@@ -396,7 +396,7 @@ app.controller('TransaccionesConsultaController', function TransaccionesConsulta
 						    }
 						}).removeClass("dx-button dx-button-normal dx-widget")
 				    ).append(
-						$("<a title='Eliminar' style='display: inline-block; text-decoration: none; margin-right:10px; visibility: " + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>").dxButton({
+						$("<a title='Eliminar' style='display: inline-block; text-decoration: none; margin-right:10px; visibility: " + EliminarTrx + "' class='dx-link dx-link-delete dx-icon-trash'></a>").dxButton({
 						    hint: 'Eliminar',
 						    onClick: function () {
 						        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdTransaccion + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarTransaccion, options.data.IntIdTransaccion);
