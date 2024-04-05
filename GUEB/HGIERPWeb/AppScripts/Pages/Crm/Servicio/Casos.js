@@ -1322,9 +1322,20 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             } else {
                 // Filtrar datos grid por Caso
                 $("#gridCasos").dxDataGrid("instance").columnOption("IntIdEvento", "filterValues", [txt_hgi_Casos_FiltroCaso]);
-            }           
+            }
         },
     });
+
+    // Resetea los filtros tanto de los campos como de la grid
+    function CasosConsulta_LimpiarFiltros(){
+        $("#CasosConsulta_FiltroTipo").dxLookup({ value: null });
+        $("#CasosConsulta_FiltroEstado").dxLookup({ value: null });
+        $("#CasosConsulta_FiltroNivel").dxLookup({ value: null });
+        $("#CasosConsulta_FiltroTercero").dxLookup({ value: null });
+        $("#CasosConsulta_FiltroReferencia").dxLookup({ value: null });
+        $("#CasosConsulta_FiltroUsuarioAsignado").dxLookup({ value: null });
+        $("#CasosConsulta_FiltroCaso").dxNumberBox({ value: null });
+    }
 
     // Consultar casos
     Maestro_Casos_Obtener();
@@ -1332,6 +1343,9 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
     function Maestro_Casos_Obtener() {
         // Limpiar grid
         $("#gridCasos").dxDataGrid({});
+
+        // Limpiar filtros
+        CasosConsulta_LimpiarFiltros();
 
         Casos_Storage = [];
         AlmacenCasos = new DevExpress.data.ArrayStore({
@@ -1343,7 +1357,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
         });
         
         // Grid de casos
-        $("#gridCasos").dxDataGrid({
+        const gridCasos = $("#gridCasos").dxDataGrid({
             dataSource: DevExpress.data.AspNet.createStore({
                 key: 'IdSeguridad',
                 loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Casos/Obtener',
@@ -1410,7 +1424,23 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         location: "after",
                         widget: "dxButton",
                         options: {
-                            icon: "refresh", elementAttr: { title: "Actualizar" },
+                            icon: "clear",
+                            elementAttr: { title: "Limpiar filtros" },
+                            onClick: function () {
+                                // Limpiar filtros
+                                CasosConsulta_LimpiarFiltros();
+
+                                // Enfocar filtro Tipo
+                                envia_foco_al_siguiente_campo(codpermiso_Casos);
+                            }
+                        }
+                    },
+                    {
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "refresh",
+                            elementAttr: { title: "Actualizar" },
                             onClick: function () {
                                 Maestro_Casos_Obtener();
                             }
@@ -1421,7 +1451,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 				        widget: "dxButton",
 				        visible: Agregar,
 				        options: {
-				            icon: "add", elementAttr: { title: "Nuevo" },
+				            icon: "add",
+                            elementAttr: { title: "Nuevo" },
 				            onClick: function () {
 				                CasosIrAgregar();
 
@@ -1813,7 +1844,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     container.append($(`<div class="infoCaso"><p class="solicitaCaso" style="line-height: 15px;"><b>Solicita:</b> ${currentCasoData.StrSolicito}</p><p class="sintomaCaso" style="line-height: 15px;"><b>Síntoma:</b> ${currentCasoData.StrDescripcion}</p><p class="solucionCaso" style="line-height: 15px;"><b>Solución:</b> ${currentCasoData.StrSolucion}</p></div>`));
                 },
             },
-        });
+        }).dxDataGrid('instance');
     
         //// Consumir servicio
         //SrvCasos.ObtenerTodos().then(function (response) {
