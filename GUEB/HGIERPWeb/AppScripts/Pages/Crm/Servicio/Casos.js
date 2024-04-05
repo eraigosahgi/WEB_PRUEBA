@@ -1476,9 +1476,6 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 e.component.collapseAll(-1);
                 e.component.expandRow(e.currentSelectedRowKeys[0]);
             },
-            onContentReady(e) {
-                if (!e.component.getSelectedRowKeys().length) { e.component.selectRowsByIndexes(0); }
-            },
             columns: [
 			    //{
 			    //    caption: "Gestión",
