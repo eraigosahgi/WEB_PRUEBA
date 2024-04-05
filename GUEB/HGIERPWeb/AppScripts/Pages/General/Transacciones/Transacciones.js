@@ -2366,7 +2366,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     $("#TxtTransaccion_Detalle_Lote").dxCheckBox({
         //tabIndex: 1007,
-        text: 'Lote',
+        text: ptro_gen_StrNombreLote,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2392,7 +2392,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     $("#TxtTransaccion_Detalle_Talla").dxCheckBox({
         //tabIndex: 1007,
-        text: 'Talla',
+        text: ptro_gen_StrInvDesTalla,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
@@ -2404,7 +2404,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
 
     $("#TxtTransaccion_Detalle_Color").dxCheckBox({
         //tabIndex: 1007,
-        text: 'Color',
+        text: ptro_gen_StrInvDesColor,
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;

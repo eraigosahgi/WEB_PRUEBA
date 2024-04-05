@@ -1908,8 +1908,6 @@ app.controller('GestionProductosController', function GestionProductosController
 
 
 
-
-
             //Maestro_ProductosTercero_Obtener();
 
         } else if ($rootScope.Edicion == -1) {
@@ -1928,35 +1926,30 @@ app.controller('GestionProductosController', function GestionProductosController
         SrvParametrosGenerales.Obtener().then(function (e) {
             if (e.Datos.IntInventarioLote == 1 || e.Datos.IntInventarioLote == true) {
                 ver_control_lote = true;
-
             } else {
                 ver_control_lote = false;
             }
 
             if (e.Datos.IntInvTalla == 1 || e.Datos.IntInvTalla == true) {
                 ver_control_talla = true;
-
             } else {
                 ver_control_talla = false;
             }
 
             if (e.Datos.IntInvColor == 1 || e.Datos.IntInvColor == true) {
                 ver_control_color = true;
-
             } else {
                 ver_control_color = false;
             }
 
             if (e.Datos.IntFechaLote == 1 || e.Datos.IntFechaLote == true) {
                 ver_control_fechav = true;
-
             } else {
                 ver_control_fechav = false;
             }
 
             if (e.Datos.IntFactorLote == 1 || e.Datos.IntFactorLote == true) {
                 ver_control_factor = true;
-
             } else {
                 ver_control_factor = false;
             }
@@ -2390,17 +2383,17 @@ app.controller('GestionProductosController', function GestionProductosController
 			    dataField: "Bodega",
 			},
             {
-				caption: "Lote",
+                caption: ptro_gen_StrNombreLote,
 				dataField: "Lote",
 				visible: (ptro_gen_IntInventarioLote == 1) ? true : false
 			},
 			{
-				caption: "Talla",
+			    caption: ptro_gen_StrInvDesTalla,
 				dataField: "Talla",
 				visible: (ptro_gen_IntInvTalla == 1) ? true : false
 			},
 			{
-				caption: "Color",
+			    caption: ptro_gen_StrInvDesColor,
 				dataField: "Color",
 				visible: (ptro_gen_IntInvColor == 1) ? true : false
 			}
@@ -2502,18 +2495,18 @@ app.controller('GestionProductosController', function GestionProductosController
 				    caption: "Bodega",
 				    dataField: "Bodega",
 				},
+                {
+                    caption: ptro_gen_StrNombreLote,
+                	dataField: "Lote",
+                	visible: (ptro_gen_IntInventarioLote == 1) ? true : false
+                },
 				{
-					caption: "Talla",
+				    caption: ptro_gen_StrInvDesTalla,
 					dataField: "Talla",
 					visible: (ptro_gen_IntInvTalla == 1) ? true : false
 				},
 				{
-					caption: "Lote",
-					dataField: "Lote",
-					visible: (ptro_gen_IntInventarioLote == 1) ? true : false
-				},
-				{
-					caption: "Color",
+				    caption: ptro_gen_StrInvDesColor,
 					dataField: "Color",
 					visible: (ptro_gen_IntInvColor == 1) ? true : false
 				},
@@ -3014,12 +3007,12 @@ app.controller('GestionProductosController', function GestionProductosController
                     visible: false
                 },
                 {
-                    caption: 'Lote',
+                    caption: ptro_gen_StrNombreLote,
                     dataField: 'StrLote',
                     visible: ver_control_lote,
                 },
 	            {
-	                caption: 'Talla',
+	                caption: ptro_gen_StrInvDesTalla,
 	                dataField: 'StrTalla',
 	                visible: ver_control_talla,
 	                lookup: {
@@ -3038,7 +3031,7 @@ app.controller('GestionProductosController', function GestionProductosController
 	                },
 	            },
 	            {
-	                caption: 'Color',
+	                caption: ptro_gen_StrInvDesColor,
 	                dataField: 'StrColor',
 	                visible: ver_control_color,
 	                lookup: {

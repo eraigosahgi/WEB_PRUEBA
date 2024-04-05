@@ -174,6 +174,9 @@ var ptro_gen_IntInvTalla = 0;
 var ptro_gen_IntInventarioLote = 0;
 var ptro_gen_IntInvColor = 0;
 var ptro_gen_IntDecimalesNom = 2;
+var ptro_gen_StrNombreLote = "Lote";
+var ptro_gen_StrInvDesTalla = "Talla";
+var ptro_gen_StrInvDesColor = "Color";
 
 //Elimina la información contenida en la sessión stogare
 function LimpiarSessionStorage() {

@@ -154,6 +154,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 objeto.StrTalla = !string.IsNullOrWhiteSpace(detalle.StrTalla) ? detalle.StrTalla : "0";
                 objeto.StrLote = !string.IsNullOrWhiteSpace(detalle.StrLote) ? detalle.StrLote : "0";
                 objeto.StrColor = !string.IsNullOrWhiteSpace(detalle.StrColor) ? detalle.StrColor : "0";
+                objeto.IntFactor = (detalle.IntFactor != null) ? detalle.IntFactor : 1;
                 objeto.StrActivoFijo = "0";
                 //Si el detalle de la bodega, esta en null
                 if (string.IsNullOrWhiteSpace(detalle.IntBodega))
@@ -197,7 +198,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 
                 //tiene Validacion no para happgi
-                objeto.IntFactor = 1;
+                //objeto.IntFactor = 1;
 
                 //objeto.IntValorCosto = 0;
                 objeto.IntValorUnitarioW = 0;
@@ -259,6 +260,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 objeto_bd.StrLote = objeto.StrLote;
                 objeto_bd.StrTalla = objeto.StrTalla;
                 objeto_bd.StrColor = objeto.StrColor;
+                objeto_bd.IntFactor = objeto.IntFactor;
 
 
                 Ctrl_Transacciones ctrl = new Ctrl_Transacciones(autenticacion);

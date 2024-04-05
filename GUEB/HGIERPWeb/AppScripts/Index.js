@@ -1472,6 +1472,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				ptro_gen_IntInventarioLote = d.IntInventarioLote;
 				ptro_gen_IntInvTalla = d.IntInvTalla;
 				ptro_gen_IntInvColor = d.IntInvColor;
+				ptro_gen_StrNombreLote = d.StrNombreLote;
+                ptro_gen_StrInvDesTalla = d.StrInvDesTalla;
+                ptro_gen_StrInvDesColor = d.StrInvDesColor;
 				ptro_gen_IntDecimalesNom = d.IntDecimalesNom;
 
 				data.Datos.Logo = '';
