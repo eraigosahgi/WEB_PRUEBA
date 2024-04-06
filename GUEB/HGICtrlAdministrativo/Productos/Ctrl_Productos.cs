@@ -207,12 +207,13 @@ namespace HGICtrlAdministrativo.Productos
 				datos = (from item in context.TblProductos.AsNoTracking()
 						 where item.IntVigente == 1
 						 select new ObjComboTabla
-						 {
-							 Codigo = item.StrIdProducto,
-							 Descripcion = item.StrDescripcion,
-							 IdSeguridad = item.IdSeguridad,
-                             EAN=item.Strauxiliar,
-							 Precio = item.IntPrecio1
+                         {
+                             Codigo = item.StrIdProducto,
+                             Descripcion = item.StrDescripcion,
+                             IdSeguridad = item.IdSeguridad,
+                             EAN = item.Strauxiliar,
+                             Precio = item.IntPrecio1,
+                             ManejaLote = item.IntManLote
 						 });
 			}
 			else
@@ -243,8 +244,9 @@ namespace HGICtrlAdministrativo.Productos
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
                                      EAN=item.Strauxiliar,
-                                     Precio = 0
-								 });
+                                     Precio = 0,
+                                     ManejaLote = item.IntManLote
+                                 });
 
 						break;
 
@@ -257,8 +259,9 @@ namespace HGICtrlAdministrativo.Productos
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
                                      EAN=item.Strauxiliar,
-                                     Precio = item.IntPrecio1
-								 });
+                                     Precio = item.IntPrecio1,
+                                     ManejaLote = item.IntManLote
+                                 });
 
 						break;
 
@@ -271,8 +274,9 @@ namespace HGICtrlAdministrativo.Productos
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
                                      EAN=item.Strauxiliar,
-                                     Precio = item.IntPrecio2
-								 });
+                                     Precio = item.IntPrecio2,
+                                     ManejaLote = item.IntManLote
+                                 });
 
 						break;
 
@@ -285,8 +289,9 @@ namespace HGICtrlAdministrativo.Productos
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
                                      EAN=item.Strauxiliar,
-                                     Precio = item.IntPrecio3
-								 });
+                                     Precio = item.IntPrecio3,
+                                     ManejaLote = item.IntManLote
+                                 });
 
 						break;
 
@@ -299,8 +304,9 @@ namespace HGICtrlAdministrativo.Productos
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
                                      EAN=item.Strauxiliar,
-                                     Precio = item.IntPrecio4
-								 });
+                                     Precio = item.IntPrecio4,
+                                     ManejaLote = item.IntManLote
+                                 });
 
 						break;
 
@@ -313,8 +319,9 @@ namespace HGICtrlAdministrativo.Productos
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
                                      EAN=item.Strauxiliar,
-                                     Precio = item.IntPrecio5
-								 });
+                                     Precio = item.IntPrecio5,
+                                     ManejaLote = item.IntManLote
+                                 });
 
 						break;
 
@@ -327,8 +334,9 @@ namespace HGICtrlAdministrativo.Productos
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
                                      EAN=item.Strauxiliar,
-                                     Precio = item.IntPrecio6
-								 });
+                                     Precio = item.IntPrecio6,
+                                     ManejaLote = item.IntManLote
+                                 });
 
 						break;
 
@@ -341,8 +349,9 @@ namespace HGICtrlAdministrativo.Productos
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
                                      EAN=item.Strauxiliar,
-                                     Precio = item.IntPrecio7
-								 });
+                                     Precio = item.IntPrecio7,
+                                     ManejaLote = item.IntManLote
+                                 });
 
 						break;
 
@@ -355,8 +364,9 @@ namespace HGICtrlAdministrativo.Productos
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
                                      EAN=item.Strauxiliar,
-                                     Precio = item.IntPrecio8
-								 });
+                                     Precio = item.IntPrecio8,
+                                     ManejaLote = item.IntManLote
+                                 });
 
 						break;
 
@@ -369,8 +379,9 @@ namespace HGICtrlAdministrativo.Productos
 									 Descripcion = item.StrDescripcion,
 									 IdSeguridad = item.IdSeguridad,
                                      EAN=item.Strauxiliar,
-                                     Precio = item.IntPrecio1
-								 });
+                                     Precio = item.IntPrecio1,
+                                     ManejaLote = item.IntManLote
+                                 });
 						break;
 				}
 

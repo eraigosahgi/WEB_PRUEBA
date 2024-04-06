@@ -2337,6 +2337,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			                    precision: ptro_gen_cantidad_decimales
 			                },
 			                onValueChanged: function (data) {
+                                console.log(data)
 			                    indice = options.row.rowIndex + 1;
 			                    detalle = options.data;
 			                    detalle.StrProducto = data.value;
@@ -2344,6 +2345,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			                    if ($('#txtDocumento_Detalle_Descripcion_' + indice).text() != "") {
 			                        //ActualizarDocumentoDetalle(detalle);
 			                        Detalle_Pendiente_Por_Actualizar(options.row.rowIndex + 1);
+			                        IrAlSiguienteRegistro(options.row.rowIndex + 1);
 			                    }
 			                },
 			                onFocusIn: function (data) {
@@ -2357,6 +2359,11 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			                    }
 			                },
 			                onKeyDown: function (data) {
+
+			                    if (data.event.key == "Enter") {
+			                        IrAlSiguienteRegistro(options.row.rowIndex + 1);
+			                    }
+
 			                    if (data.event.key == "F4") {
 			                        documento_detalle_activo = options.data;
 			                        AbrirModalDocumentoDetalleProductos(options.row.rowIndex + 1, "");
@@ -2910,7 +2917,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     visible: (configuracion_transaccion_documento.det_mostrar_factor) ? true : false,
                     cssClass: 'remover_padding',
                     cellTemplate: function (container, options) {
-                        console.log(options)
                         if (configuracion_transaccion_documento.det_mostrar_factor) {
                             Documento_Indice++;
                         }
@@ -3709,6 +3715,46 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
     //    return `${item.Codigo} - ${item.Descripcion}`;
     //}
+
+    function IrAlSiguienteRegistro(index) {
+
+        var producto_gratis = (configuracion_transaccion_documento.det_mostrar_producto_gratis) ? false : true;
+        //var bien_cubierto = (configuracion_transaccion_documento.det_producto_cubierto) ? false : true;
+        var muestra_lote = (configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote) ? false : true;
+        var muestra_talla = (configuracion_transaccion_documento.det_mostrar_talla && Valores_Defecto.IntInvTalla) ? false : true;
+        var muestra_color = (configuracion_transaccion_documento.det_mostrar_color && Valores_Defecto.IntInvColor) ? false : true;
+        var cantidad = (configuracion_transaccion_documento.compra_electronica || configuracion_transaccion_documento.det_asume_cantidad == 1) ? true : false;
+        var muestra_factor = (configuracion_transaccion_documento.det_mostrar_factor) ? true : false;
+        var valor_unitario = (configuracion_transaccion_documento.det_capturar_valor_unitario) ? false : true;
+        var descuento = (configuracion_transaccion_documento.det_capturar_pordesc) ? false : true;
+        var valor_descuento = (configuracion_transaccion_documento.det_capturar_valordesc) ? false : true;
+
+        if (producto_gratis && muestra_lote && muestra_talla && muestra_color && cantidad && muestra_factor && valor_unitario && descuento && valor_descuento) {
+            if (ValidarCodigo(index)) {
+                document.getElementById("txtPuntoDeVenta_Detalle_Boton_" + index).click();
+            }
+        } else {
+            if (configuracion_transaccion_documento.det_mostrar_producto_gratis) {
+                $('#txtDocumento_Detalle_Producto_Gratis_' + index).focus();
+            } else if (configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote) {
+                $('#txtPuntoDeVenta_Detalle_Lote_' + index).focus();
+            } else if (configuracion_transaccion_documento.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
+                $('#txtPuntoDeVenta_Detalle_Talla_' + index).focus();
+            } else if (configuracion_transaccion_documento.det_mostrar_color && Valores_Defecto.IntInvColor) {
+                $('#txtPuntoDeVenta_Detalle_Color_' + index).focus();
+            } else if (configuracion_transaccion_documento.det_asume_cantidad != 1) {
+                $('#txtPuntoDeVenta_Detalle_Cantidad_' + index).focus();
+            } else if (onfiguracion_transaccion_documento.det_mostrar_factor) {
+                $('#txtPuntoDeVenta_Detalle_Factor_' + index).focus();
+            } else if (configuracion_transaccion_documento.det_capturar_valor_unitario) {
+                $('#txtPuntoDeVenta_Detalle_ValorUnitario_' + index).focus();
+            } else if (configuracion_transaccion_documento.det_capturar_pordesc) {
+                $('#txtPuntoDeVenta_Detalle_Porcentaje_Des_' + index).focus();
+            } else if (configuracion_transaccion_documento.det_capturar_valordesc) {
+                $('#txtPuntoDeVenta_Detalle_VrDes_' + index).focus();
+            }
+        }
+    }
 
     var popup = null;
     function MostrarlistadePrecio(index, producto) {
@@ -9322,32 +9368,25 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                 },
                 onKeyDown: function (data) {
                     if (data.event.originalEvent.key == 'Enter') {
+
+                        console.log(data)
+
                         Obtener_F4_Prodcuto(CodigoProductoGlobal);
                         cerrarModal('modal_F4_Productos');
+
                         //if (configuracion_transaccion_documento.det_mostrar_producto_gratis) {
                         //    setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Gratis_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
-                        //} else {
-                        //    setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
-                        //}
-                        //if (configuracion_transaccion_documento.det_producto_cubierto) {
+                        //} else if (configuracion_transaccion_documento.det_producto_cubierto) {
                         //    setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Cubierto_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+                        //} else if (configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote && data.ManejaLote) {
+                        //    setTimeout(function () { $('#txtDocumento_Detalle_Lote_cursor_' + indice).focus(); }, 200);
+                        //} else if (configuracion_transaccion_documento.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
+                        //    setTimeout(function () { $('#txtDocumento_Detalle_Talla_cursor_' + indice).focus(); }, 200);
+                        //} else if (configuracion_transaccion_documento.det_mostrar_color && Valores_Defecto.IntInvColor) {
+                        //    setTimeout(function () { $('#txtDocumento_Detalle_Color_cursor_' + indice).focus(); }, 200);
                         //} else {
-                        //    setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
+                        //    setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + indice).focus(); }, 200);
                         //}
-
-                        if (configuracion_transaccion_documento.det_mostrar_producto_gratis) {
-                            setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Gratis_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
-                        } else if (configuracion_transaccion_documento.det_producto_cubierto) {
-                            setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Cubierto_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
-                        } else if (configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote) {
-                            setTimeout(function () { $('#txtDocumento_Detalle_Lote_cursor_' + indice).focus(); }, 200);
-                        } else if (configuracion_transaccion_documento.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
-                            setTimeout(function () { $('#txtDocumento_Detalle_Talla_cursor_' + indice).focus(); }, 200);
-                        } else if (configuracion_transaccion_documento.det_mostrar_color && Valores_Defecto.IntInvColor) {
-                            setTimeout(function () { $('#txtDocumento_Detalle_Color_cursor_' + indice).focus(); }, 200);
-                        } else {
-                            setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + indice).focus(); }, 200);
-                        }
                     }
                 },
                 onFocusedRowChanged: function (e) {
@@ -9358,32 +9397,25 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                     }
                 },
                 onRowDblClick: function (e) {
+
+                    console.log(e)
+
                     Obtener_F4_Prodcuto(e.key);
                     cerrarModal('modal_F4_Productos');
+
                     //if (configuracion_transaccion_documento.det_mostrar_producto_gratis) {
                     //    setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Gratis_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
-                    //} else {
-                    //    setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
-                    //}
-                    //if (configuracion_transaccion_documento.det_producto_cubierto) {
+                    //} else if (configuracion_transaccion_documento.det_producto_cubierto) {
                     //    setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Cubierto_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+                    //} else if (configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote && e.data.ManejaLote) {
+                    //    setTimeout(function () { $('#txtDocumento_Detalle_Lote_cursor_' + indice).focus(); }, 200);
+                    //} else if (configuracion_transaccion_documento.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
+                    //    setTimeout(function () { $('#txtDocumento_Detalle_Talla_cursor_' + indice).focus(); }, 200);
+                    //} else if (configuracion_transaccion_documento.det_mostrar_color && Valores_Defecto.IntInvColor) {
+                    //    setTimeout(function () { $('#txtDocumento_Detalle_Color_cursor_' + indice).focus(); }, 200);
                     //} else {
-                    //    setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
+                    //    setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + indice).focus(); }, 200);
                     //}
-
-                    if (configuracion_transaccion_documento.det_mostrar_producto_gratis) {
-                        setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Gratis_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
-                    } else if (configuracion_transaccion_documento.det_producto_cubierto) {
-                        setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Cubierto_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
-                    } else if (configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote) {
-                        setTimeout(function () { $('#txtDocumento_Detalle_Lote_cursor_' + indice).focus(); }, 200);
-                    } else if (configuracion_transaccion_documento.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
-                        setTimeout(function () { $('#txtDocumento_Detalle_Talla_cursor_' + indice).focus(); }, 200);
-                    } else if (configuracion_transaccion_documento.det_mostrar_color && Valores_Defecto.IntInvColor) {
-                        setTimeout(function () { $('#txtDocumento_Detalle_Color_cursor_' + indice).focus(); }, 200);
-                    } else {
-                        setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + indice).focus(); }, 200);
-                    }
 
                 },
                 columns: [
@@ -9417,6 +9449,24 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
         var ProductoExiste = false;
         for (i = 0; i < fLen; i++) {
             if (Datos_F4_Producto[i].Codigo == Codigo.codigo_producto) {
+
+                console.log(Datos_F4_Producto[i])
+
+                if (configuracion_transaccion_documento.det_mostrar_producto_gratis) {
+                    setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Gratis_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+                } else if (configuracion_transaccion_documento.det_producto_cubierto) {
+                    setTimeout(function () { $('input[name="txtDocumento_Detalle_Producto_Cubierto_cursor_' + documento_idControlProducto + '"]').parent().focus() }, 200);
+                } else if (configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote && Datos_F4_Producto[i].ManejaLote == 1) {
+                    setTimeout(function () { $('#txtDocumento_Detalle_Lote_cursor_' + indice).focus(); }, 200);
+                } else if (configuracion_transaccion_documento.det_mostrar_talla && Valores_Defecto.IntInvTalla) {
+                    setTimeout(function () { $('#txtDocumento_Detalle_Talla_cursor_' + indice).focus(); }, 200);
+                } else if (configuracion_transaccion_documento.det_mostrar_color && Valores_Defecto.IntInvColor) {
+                    setTimeout(function () { $('#txtDocumento_Detalle_Color_cursor_' + indice).focus(); }, 200);
+                } else {
+                    setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + indice).focus(); }, 200);
+                }
+
+
                 $("#txtDocumento_Detalle_Producto_" + documento_idControlProducto).dxTextBox({ value: Datos_F4_Producto[i].Codigo });
                 $('#txtDocumento_Detalle_Descripcion_' + documento_idControlProducto).text(Datos_F4_Producto[i].Descripcion.toString());
                 $("#txtDocumento_Detalle_Cantidad_" + documento_idControlProducto).dxNumberBox({ value: configuracion_transaccion_documento.det_cantidad_minima });
