@@ -12,6 +12,7 @@ using WebApi.Jwt.Filters;
 using HGICtrlCrm.Servicio;
 using DevExtreme.AspNet.Mvc;
 using HGICtrlGeneral.Usuarios;
+using Newtonsoft.Json.Linq;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -128,17 +129,20 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-
+    
         /// <summary>
-        /// Consulta los casos del tercero por medio del número de identificación.
+        /// Consulta lista de casos del tercero por medio del número de identificación de forma paginada.
         /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
         /// <param name="codigo_tercero">Número de identificación del tercero.</param>
         /// <param name="valida_permiso"></param>
         /// <returns>Lista de casos del tercero.</returns>
         /// <author>Walter Rodríguez C.</author>
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage ConsultarPorTercero(string codigo_tercero, bool valida_permiso = true)
+        public HttpResponseMessage ConsultarPorTercero(DataSourceLoadOptions loadOptions, int skip, int take, string codigo_tercero, bool valida_permiso = true)
         {
             try
             {
@@ -148,28 +152,77 @@ namespace HGIWebApi.ApiControllers
                 // Instanciar objeto del controlador
                 Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
 
-                // Invocar método del controlador
-                List<TblEventos> datos = _ctrl.ConsultarPorTercero(codigo_tercero);
+                // Validar si el código del tercero está vacío
+                if (!string.IsNullOrEmpty(codigo_tercero)) {
+                    // Agregar filtro tercero a las opciones de carga para que solo carguen los casos del tercero
+                    var internalFilter = new JArray(loadOptions.Filter);
+                    JArray customFilter = new JArray(new object[] { "StrTercero", "=", codigo_tercero });
+                    JArray combinedFilter = new JArray();
+                    if (loadOptions.Filter != null)
+                    {
+                        combinedFilter.Add(internalFilter);
+                        combinedFilter.Add("and");
+                    }
+                    combinedFilter.Add(customFilter);
+                    loadOptions.Filter = combinedFilter;
+                }
 
-                // Armar objeto de respuesta
-                object resultado;
-                resultado = new
-                {
-                    // Permisos
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    // Datos
-                    Datos = Convertir(datos)
-                };
+                // Consultar registros
+                var resultado = _ctrl.Obtener(loadOptions);
 
-                //Respuesta exitosa
+                // Devolver resultados
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (Exception e)
+            catch (Exception ex)
             {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Consulta lista de casos del tercero por medio del número de identificación sin paginar.
+        /// </summary>
+        /// <param name="codigo_tercero">Número de identificación del tercero.</param>
+        /// <param name="valida_permiso"></param>
+        /// <returns>Lista de casos del tercero.</returns>
+        /// <author>Walter Rodríguez C.</author>
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarPorTercero(DataSourceLoadOptions loadOptions, string codigo_tercero, bool valida_permiso = true)
+        {
+            try
+            {
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                // Instanciar objeto del controlador
+                Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
+
+                // Validar si el código del tercero está vacío
+                if (!string.IsNullOrEmpty(codigo_tercero))
+                {
+                    // Agregar filtro tercero a las opciones de carga para que solo carguen los casos del tercero
+                    var internalFilter = new JArray(loadOptions.Filter);
+                    JArray customFilter = new JArray(new object[] { "StrTercero", "=", codigo_tercero });
+                    JArray combinedFilter = new JArray();
+                    if (loadOptions.Filter != null)
+                    {
+                        combinedFilter.Add(internalFilter);
+                        combinedFilter.Add("and");
+                    }
+                    combinedFilter.Add(customFilter);
+                    loadOptions.Filter = combinedFilter;
+                }
+
+                // Consultar registros
+                var resultado = _ctrl.Obtener(loadOptions);
+
+                // Devolver resultados
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
 
@@ -203,6 +256,11 @@ namespace HGIWebApi.ApiControllers
         #endregion
 
         #region Insertar
+        /// <summary>
+        /// Agrega nuevos casos
+        /// </summary>
+        /// <param name="Objeto"></param>
+        /// <returns>Datos del nuevo caso</returns>
         [JwtAuthentication]
         [HttpPost]
         public HttpResponseMessage Insertar(TblEventos Objeto)
@@ -214,6 +272,14 @@ namespace HGIWebApi.ApiControllers
 
                 // Instanciar objeto del controlador
                 Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
+
+                int consecutivoUltimoCaso = 0;
+
+                // Obtener consecutivo del último caso
+                consecutivoUltimoCaso = _ctrl.ConsultarUltimoCaso();
+
+                // Actualizar consecutivo para el nuevo caso
+                Objeto.IntIdEvento = consecutivoUltimoCaso + 1;
 
                 // Obtener y actualizar fecha actual del caso
                 Objeto.DatFecha = DateTime.Now;
@@ -235,6 +301,7 @@ namespace HGIWebApi.ApiControllers
                     auth.App_Opcion_Usuario.Eliminar,
                     Datos = Convertir(datos)
                 };
+
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }

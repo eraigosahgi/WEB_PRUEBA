@@ -51,20 +51,24 @@ namespace HGICtrlCrm.Servicio
         }
 
         /// <summary>
-        /// Obtiene casos por tercero.
+        /// Obtiene el consecutivo del último caso
         /// </summary>
-        /// <param name="codigo_tercero">Número de identificación del tercero.</param>
-        /// <returns>Lista de casos del tercero.</returns>
+        /// <returns>Consecutivo del último caso</returns>
         /// <author>Walter Rodríguez C.</author>
-        public List<TblEventos> ConsultarPorTercero(string codigo_tercero)
+        public int ConsultarUltimoCaso()
         {
-            var datos = (from item in context.TblEventos
-                         where item.StrTercero.Equals(codigo_tercero)
-                         select item).ToList();
+            var caso = (from item in context.TblEventos
+                         select item).OrderByDescending(x => x.IntIdEvento).Take(1).FirstOrDefault();
 
-            return datos;
+            if (caso != null)
+            {
+                return caso.IntIdEvento;
+            }
+            else
+            {
+                return 0;
+            }
         }
-
         #endregion Consultar
 
         #region Insertar

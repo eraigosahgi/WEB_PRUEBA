@@ -23,15 +23,15 @@ app.service('SrvCasos', function ($http, $location, $q) {
         });
     }
 
-    // Obtener casos por tercero
-    this.ObtenerPorTercero = function (codigo_tercero) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Casos/ConsultarPorTercero?codigo_tercero=' + codigo_tercero).then(function (response) {
-            return response.data;
-        }, function (response) {
-            ErrorGeneral(response.data);
-            return $q.reject(response.data);
-        });
-    }
+    //// Obtener casos por tercero
+    //this.ObtenerPorTercero = function (codigo_tercero) {
+    //    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Casos/ConsultarPorTercero?codigo_tercero=' + codigo_tercero).then(function (response) {
+    //        return response.data;
+    //    }, function (response) {
+    //        ErrorGeneral(response.data);
+    //        return $q.reject(response.data);
+    //    });
+    //}
 
     // Insertar
     this.Guardar = function (datos) {

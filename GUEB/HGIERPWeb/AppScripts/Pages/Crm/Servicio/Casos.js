@@ -10,8 +10,7 @@ let txt_hgi_Casos_Tercero,
     txt_hgi_Casos_Referencia,
     txt_hgi_Casos_Tipo,
     txt_hgi_Casos_Solicito,
-    txt_hgi_Casos_Observacion,
-    ultimoConsecutivoCasos = 0;
+    txt_hgi_Casos_Observacion;
 
 Casos_Storage = [];
 AlmacenCasos = new DevExpress.data.ArrayStore({
@@ -37,9 +36,6 @@ app.controller('AgregarCasosController', function GestionEventosController($scop
 	{
 	    validationGroup: ValidarGestionEventos
 	});
-
-    // Cargar grid con lista de casos del tercero
-    Casos_CargarGridCasosTercero();
 
     // Obtener datos del usuario actual
     let usuarioActual = JSON.parse(sessionStorage.getItem("DatosUsuario"));
@@ -115,8 +111,8 @@ app.controller('AgregarCasosController', function GestionEventosController($scop
                 //    // Cargar grid con casos obtenidos del tercero
                 //    $rootScope.cargarGridCasosTercero(resp);
                 //});
-                // Cargar grid con lista de casos del tercero
-                Casos_CargarGridCasosTercero();
+                // Cargar lista de casos del tercero
+                Casos_CargarGridCasosTercero(txt_hgi_Casos_Tercero);
 
                 // Enfocar Referencia
                 Casos_Referencia.focus();
@@ -249,13 +245,7 @@ app.controller('AgregarCasosController', function GestionEventosController($scop
         },
     }).dxTextArea('instance');
 
-    /*
-    function FocoRegistro(registro) {
-        setTimeout(function () {
-            $("#gridEventos").dxDataGrid({ focusedRowKey: registro });
-        }, 500);
-    }
-
+    /*    
     //Editar
     $rootScope.editarEventos = function (data) {
         CodigoEventosGlobal = data.IdSeguridad;
@@ -315,13 +305,16 @@ app.controller('AgregarCasosController', function GestionEventosController($scop
 
     */
 
-    // Botón Cancelar
-    $("#Casos_BtnCancelar").dxButton({
+    // Botón Cerrar
+    $("#Casos_BtnCerrar").dxButton({
         tabIndex: '-1',
         icon: "close",
-        text: "Cancelar",
+        text: "Cerrar",
         type: "normal",
         onClick: function (e) {
+            // Refrescar cambios grid casos
+            $("#gridCasos").dxDataGrid("instance").refresh();            
+
             // Mostrar lista de casos
             CasosIrAConsulta();
         }
@@ -363,23 +356,23 @@ app.controller('AgregarCasosController', function GestionEventosController($scop
         if (Proceso == "Nuevo") {
 
             var ObjCasos = ({
-                IntIdEvento: ultimoConsecutivoCasos,
+                IntIdEvento: 0,
                 IntEmpresa: usuarioActual[0].IntEmpresaAd,
                 IntTransaccion: "0",
                 IntDocumento: 0,
                 DatFecha: null,
                 StrTercero: txt_hgi_Casos_Tercero,
-                Oportunidad: "",
+                Oportunidad: "0",
                 StrSolicito: txt_hgi_Casos_Solicito,
                 StrRecibio: usuarioActual[0].StrIdUsuario, // Enviar desde aquí u Ootener usuario actual desde la API
                 StrAtendio: usuarioActual[0].StrIdUsuario, // Enviar desde aquí u Ootener usuario actual desde la API
                 StrUsuarioAsignado: "",
-                StrUsuarioCerro: "",
+                StrUsuarioCerro: null,
                 DatFechaSol: null,
                 StrReferencia: txt_hgi_Casos_Referencia,
-                StrTipoEventoI: "", // Para que sirve? Se debe enviar?
+                StrTipoEventoI: null, // Para que sirve? Se debe enviar?
                 StrDescripcion: txt_hgi_Casos_Observacion,
-                StrDiagnostico: null,
+                StrDiagnostico: "0",
                 DatFechaDiagnostico: null,
                 DatFechaCerro: null,
                 DatFechaUltAct: null,
@@ -387,29 +380,29 @@ app.controller('AgregarCasosController', function GestionEventosController($scop
                 DatFecha2: null,
                 DatFecha3: null,
                 DatFecha4: null,
-                StrSolucion: null,
-                StrCausa: null,
-                StrArea: null,
+                StrSolucion: "",
+                StrCausa: "0",
+                StrArea: "0",
                 StrTiempo: null,
-                IntValor: null,
-                IntActualizado: null,
+                IntValor: 0,
+                IntActualizado: 0,
                 IntPrioridad: 0,
                 StrTipoEvento: txt_hgi_Casos_Tipo,
                 IntNivel: 1,
                 IntEstado: "0",
-                StrVersion: null,
-                IntReqAccion: null,
+                StrVersion: 0,
+                IntReqAccion: 0,
                 IntAccion: null,
-                IntSatisfaccion: null,
-                IntEnvioEmail: null,
+                IntSatisfaccion: 0,
+                IntEnvioEmail: 0,
                 IntEventoOrigen: 0, // Origen desde donde se generó el caso. Por el momento se enviará quedamo hasta que se valide de donde obtener el valor.
                 DatFechaInicio: null,
-                StrParametro4: null,
+                StrParametro4: 0,
                 IntPorAvance: null,
             });
 
-            SrvCasos.Guardar(ObjCasos).then(function (data) {
-                data = data.Datos;
+            SrvCasos.Guardar(ObjCasos).then(function (resp) {
+                data = resp.Datos;
                 var NuevaEventos = [{
                     IntIdEvento: data.IntIdEvento,
                     IntEmpresa: data.IntEmpresa,
@@ -457,8 +450,12 @@ app.controller('AgregarCasosController', function GestionEventosController($scop
                 }];
 
                 // CodigoEventosGlobal = data.IdSeguridad;
+                
+                // Agregar registro a la grid
                 $rootScope.cargarGridCasosTercero(NuevaEventos);
-                //FocoRegistro(data.IdSeguridad);
+
+                // Enfocar registro nuevo
+                Casos_EnfocarRegistro(data.IdSeguridad);
                 ////$("#gridEventos").dxDataGrid("instance").refresh();
                 ////$("#gridEventos").dxDataGrid("instance").focus();
 
@@ -576,7 +573,7 @@ app.controller('AgregarCasosController', function GestionEventosController($scop
 
         //        //CodigoEventosGlobal = data.IdSeguridad;
         //        //limpiarEventos();
-        //        //FocoRegistro(data.IdSeguridad);
+        //        //Casos_EnfocarRegistro(data.IdSeguridad);
         //        ////$("#gridEventos").dxDataGrid("instance").refresh();
         //        ////$("#gridEventos").dxDataGrid("instance").focus();
         //        //LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
@@ -587,6 +584,13 @@ app.controller('AgregarCasosController', function GestionEventosController($scop
         //        //$('#Eventos_IdSeguridad').focus();
         //    });
         //}
+    }
+
+    // Enfoca registro en la grid casos de tercero
+    function Casos_EnfocarRegistro(registro) {
+        setTimeout(function () {
+            $("#gridCasosTercero").dxDataGrid({ focusedRowKey: registro });
+        }, 500);
     }
 
     //document.addEventListener('keyup', function (evt) {
@@ -612,9 +616,6 @@ app.controller('AgregarCasosController', function GestionEventosController($scop
         $('#Casos_Tipo').dxLookup({ value: null }).dxValidator({ validationRules: [] });
         $('#Casos_Observacion').dxTextArea({ value: null });
 
-        // Limpiar grid casos tercero
-        $("#gridCasosTercero").dxDataGrid("instance").option("dataSource", null);
-
         Proceso = "Nuevo";
         $('.validation-summary-errors').remove();
     }
@@ -629,10 +630,13 @@ app.controller('AgregarCasosController', function GestionEventosController($scop
 
         // Enfocar tercero
         Casos_Tercero.focus();
+
+        // Cargar lista de casos
+        Casos_CargarGridCasosTercero("");
     }
 
     // Carga grid con lista de casos del tercero
-    function Casos_CargarGridCasosTercero() {
+    function Casos_CargarGridCasosTercero(codigo_tercero) {
         // Limpiar grid
         $("#gridCasosTercero").dxDataGrid({});
 
@@ -645,33 +649,19 @@ app.controller('AgregarCasosController', function GestionEventosController($scop
             },
         });
 
-        // Consultar lista de casos del tercero
-        SrvCasos.ObtenerPorTercero(txt_hgi_Casos_Tercero).then(function (resp) {
-            // Cargar grid con casos obtenidos del tercero
-            $rootScope.cargarGridCasosTercero(resp);
-        });
-    }
-
-    // Cargar grid casos tercero
-    $rootScope.cargarGridCasosTercero = function (data) {
-        // Permisos
-        Agregar = data.Ingresar;
-        Editar = data.Editar;
-        Eliminar = data.Eliminar;
-
-        data = data.Datos;
-        CasosTercero = data;
-
-        // 
-        $rootScope.cargarRegistrosGridCasosTercero(CasosTercero);
-
         // Grid casos de tercero
         $("#gridCasosTercero").dxDataGrid({
-            dataSource: {
-                store: AlmacenCasosTercero,
-                reshapeOnPush: true,
-                pushAggregationTimeout: 100,
-            },
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Casos/ConsultarPorTercero?codigo_tercero=' + codigo_tercero,
+                //filter("value", ">", 3),
+                onBeforeSend: function (method, ajaxOptions) {
+                    ajaxOptions.data.sort = "[{ 'selector': 'IntIdEvento', 'desc': false }]";
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
             //"export": {
             //    enabled: true,
             //    fileName: "Casos",
@@ -683,7 +673,9 @@ app.controller('AgregarCasosController', function GestionEventosController($scop
             showColumnLines: true,
             showBorders: true,
             focusedRowEnabled: true,
-            key: ["IntIdEvento"],
+            //key: ["IntIdEvento"],
+            remoteOperations: true,
+            key: "IdSeguridad",
             filterRow: {
                 visible: true,
                 applyFilter: "auto"
@@ -726,22 +718,10 @@ app.controller('AgregarCasosController', function GestionEventosController($scop
                         options: {
                             icon: "refresh", elementAttr: { title: "Actualizar" },
                             onClick: function () {
-                                Casos_CargarGridCasosTercero();
+                                Casos_CargarGridCasosTercero(txt_hgi_Casos_Tercero);
                             }
                         }
-                    },
-				    //{
-				    //    location: "after",
-				    //    widget: "dxButton",
-				    //    visible: Agregar,
-				    //    options: {
-				    //        icon: "add", elementAttr: { title: "Nuevo" },
-				    //        onClick: function () {
-				    //            CasosIrAgregar();
-				    //            //$rootScope.nuevaCajas();
-				    //        }
-				    //    }
-				    //}
+                    }
                 )
             },
             //onFocusedRowChanged: function (e) {
@@ -1051,6 +1031,34 @@ app.controller('AgregarCasosController', function GestionEventosController($scop
             //        container.append($(`<div class="infoCaso"><p class="solicitaCaso" style="line-height: 15px;"><b>Solicita:</b> ${currentCasoData.StrSolicito}</p><p class="sintomaCaso" style="line-height: 15px;"><b>Síntoma:</b> ${currentCasoData.StrDescripcion}</p><p class="solucionCaso" style="line-height: 15px;"><b>Solución:</b> ${currentCasoData.StrSolucion}</p></div>`));
             //    },
             //},
+        });
+
+        //// Consultar lista de casos del tercero
+        //SrvCasos.ObtenerPorTercero(txt_hgi_Casos_Tercero).then(function (resp) {
+        //    // Cargar grid con casos obtenidos del tercero
+        //    $rootScope.cargarGridCasosTercero(resp);
+        //});
+    }
+
+    // Cargar grid casos tercero
+    $rootScope.cargarGridCasosTercero = function (data) {
+        //// Permisos
+        //Agregar = data.Ingresar;
+        //Editar = data.Editar;
+        //Eliminar = data.Eliminar;
+
+        //data = data.Datos;
+        CasosTercero = data;
+
+        // 
+        $rootScope.cargarRegistrosGridCasosTercero(CasosTercero);
+        
+        $("#gridCasosTercero").dxDataGrid({
+            dataSource: {
+                store: AlmacenCasosTercero,
+                reshapeOnPush: true,
+                pushAggregationTimeout: 100,
+            }
         });
     }
 
@@ -1859,7 +1867,6 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             //// Consumir servicio
             //SrvCasos.ObtenerTodos().then(function (response) {
             //    // Obtener último consecutivo casos
-            //    //ultimoConsecutivoCasos = response.Datos.length + 1;
 
             //    $rootScope.Casos_ActualizarGrid(response.data);
             //});
@@ -2695,7 +2702,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
 
                 CodigoCasosGlobal = data.IntIdEvento;
                 $rootScope.Casos_AgregarRegistrosGrid(NuevaCajas);
-                FocoRegistro(data.IntIdEvento);
+                Casos_EnfocarRegistro(data.IntIdEvento);
                 //$("#gridCasos").dxDataGrid("instance").refresh();
                 //$("#gridCasos").dxDataGrid("instance").focus();
 
@@ -2798,7 +2805,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
 
                 CodigoCasosGlobal = data.IntIdEvento;
                 limpiarCajas();
-                FocoRegistro(data.IntIdEvento);
+                Casos_EnfocarRegistro(data.IntIdEvento);
                 //$("#gridCasos").dxDataGrid("instance").refresh();
                 //$("#gridCasos").dxDataGrid("instance").focus();
                 DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
@@ -2810,7 +2817,7 @@ app.controller('GestionCajasController', function GestionCajasController($scope,
         }
     }
 
-    function FocoRegistro(registro) {
+    function Casos_EnfocarRegistro(registro) {
         setTimeout(function () {
             $("#gridCasos").dxDataGrid({ focusedRowKey: registro });
         }, 500);
