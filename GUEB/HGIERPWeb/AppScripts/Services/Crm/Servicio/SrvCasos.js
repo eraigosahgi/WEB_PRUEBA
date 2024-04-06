@@ -3,6 +3,16 @@
 })
 app.service('SrvCasos', function ($http, $location, $q) {
 
+    // Obtener permisos del usuario actual
+	this.ObtenerPermisos = function () {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Casos/ObtenerPermisos').then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
     // Obtener todos los casos
     this.ObtenerTodos = function () {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Casos/Consultar').then(function (response) {

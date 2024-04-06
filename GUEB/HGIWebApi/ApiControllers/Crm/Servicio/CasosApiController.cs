@@ -11,6 +11,7 @@ using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm.Servicio;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Usuarios;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -18,7 +19,7 @@ namespace HGIWebApi.ApiControllers
     public class CasosApiController : ApiController
     {
         // Código permiso
-        private string CodigoOpcion = CodigosPermisos.Crm;
+        private string CodigoOpcion = CodigosPermisos.Casos;
 
         #region Consultar
         /// <summary>
@@ -169,6 +170,34 @@ namespace HGIWebApi.ApiControllers
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        /// <summary>
+        /// Obtiene los permisos del usuario actual
+        /// </summary>
+        /// <returns>Lista de permisos del usuario</returns>
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ObtenerPermisos()
+        {
+            try
+            {
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                // Instanciar objeto del controlador
+                Ctrl_Permisos ctrl = new Ctrl_Permisos(auth);
+
+                // Consultar permisos del usuario
+                var resultado = ctrl.ConsultarPorUsuario(auth.App_Usuario, CodigoOpcion, auth.Periodo_de_gracia);
+
+                // Devolver respuesta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
         #endregion
