@@ -224,10 +224,30 @@ namespace HGICtrlAdministrativo.Productos
 		{
 			var datos = (from item in context.TblLotes
 						 where item.StrProducto.Equals(codigo_producto)
-						 select item).ToList();
+                         select item).ToList();
 
-			return datos;
-		}
+            return datos;
+
+        }
+
+        public List<TblLotes> ConsultarP(string codigo_producto)
+        {
+            var datos = (from item in context.TblLotes
+                         where item.StrProducto.Equals(codigo_producto)
+                         select new { item.StrLote }).Distinct().ToList();
+
+            List<TblLotes> lotesDistintos = new List<TblLotes>();
+            foreach (var dato in datos)
+            {
+                var lote = context.TblLotes.FirstOrDefault(x => x.StrLote == dato.StrLote && x.StrProducto == codigo_producto);
+                if (lote != null)
+                {
+                    lotesDistintos.Add(lote);
+                }
+            }
+
+            return lotesDistintos;
+        }
 
 
         public List<TblLotes> Consultar(string codigo_producto, string codigo_lote)

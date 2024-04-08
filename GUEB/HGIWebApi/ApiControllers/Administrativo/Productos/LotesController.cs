@@ -2,6 +2,7 @@
 using HGICtrlAdministrativo;
 using HGICtrlAdministrativo.Productos;
 using HGICtrlUtilidades;
+using HGICtrlUtilidades.Objetos.Generales;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
 using HGIWebApi.Properties;
@@ -205,19 +206,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/Lotes/ConsultarPorProductoLote")]
-        public HttpResponseMessage ConsultarPorProductoLote(string codigo_producto, string codigo_lote)
+        [Route("api/Lotes/ConsultarPorProductoDoc")]
+        public HttpResponseMessage ConsultarPorProductoDoc(string codigo_producto)
         {
             try
             {
                 //Metodo para actualizar el permiso según la aplicación
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
-                List<TblLotes> lotes = ctrl_producto_lote.Consultar(codigo_producto, codigo_lote);
-           
+                List<TblLotes> lotes = ctrl_producto_lote.ConsultarP(codigo_producto);
+
                 var resultado = lotes.Select(item => new
                 {
                     item.DatProduccion,
@@ -248,6 +249,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -256,6 +262,46 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
             //select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
         }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Lotes/ConsultarPorProductoLote")]
+        public HttpResponseMessage ConsultarPorProductoLote(string codigo_producto, string codigo_lote)
+        {
+            try
+            {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_Tallas _talla = new Ctrl_Tallas(auth);
+
+                Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
+                var lotes = ctrl_producto_lote.Consultar(codigo_producto, codigo_lote).GroupBy(x=>x.StrTalla).ToList();
+
+                List<TblTallas> tallas = new List<TblTallas>();
+                foreach (var item in lotes)
+                {
+
+                    var d = _talla.Consultar(item.Key);
+
+                    tallas.Add(d);
+                }
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, tallas);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+            //select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
+        }
+
+        
 
         [JwtAuthentication]
         [HttpGet]
@@ -269,35 +315,28 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
-                Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
-                List<TblLotes> lotes = ctrl_producto_lote.ConsultarPxLxT(codigo_producto, codigo_lote, codigo_talla);
+                Ctrl_Colores _color = new Ctrl_Colores(auth);
 
-                var resultado = lotes.Select(item => new
+                Ctrl_ProductosLote ctrl_producto_lote = new Ctrl_ProductosLote(auth);
+                var lotes = ctrl_producto_lote.ConsultarPxLxT(codigo_producto, codigo_lote, codigo_talla).GroupBy(x => x.StrColor).ToList();
+
+                List<TblColores> colores = new List<TblColores>();              
+
+                foreach (var item in lotes)
                 {
-                    item.DatProduccion,
-                    item.DatVencimiento,
-                    item.IdSeguridad,
-                    item.IntCotizacion,
-                    item.IntDescuentoMax,
-                    item.IntDias,
-                    item.IntFactor,
-                    item.IntId,
-                    item.IntPeso,
-                    item.IntPrecio,
-                    item.IntProceso,
-                    item.StrColor,
-                    item.StrDescripcion,
-                    item.StrEAN,
-                    item.StrLote,
-                    item.StrProducto,
-                    item.StrSKU,
-                    item.StrTalla,
-                    item.StrUbicacion,
-                    item.StrUltUbicacion,
-                    item.StrUsuarioUbico,
-                    //item.IntOrden,
-                    //item.IntEstado,
-                });
+
+                    var d = _color.Consultar(item.Key);
+
+                    colores.Add(d);
+                }
+
+                object resultado;
+
+                resultado = new
+                {
+                    Datos = ConvertirColor(colores)
+                };
+
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -309,6 +348,26 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
             }
 
             //select datos).OrderByDescending(x => x.DatFechaDocumento).Skip(Desde).Take(Hasta).ToList();			
+        }
+
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">Lista de TblColores</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object ConvertirColor(List<TblColores> result)
+        {
+
+            object resultado = result.Select(res => new
+            {
+                res.StrIdColor,
+                res.StrDescripcion,
+                res.IdSeguridad,
+                Color = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(res.Color).R, System.Drawing.Color.FromArgb(res.Color).G, System.Drawing.Color.FromArgb(res.Color).B, System.Drawing.Color.FromArgb(res.Color).A) + ")",
+                res.IntOrden,
+            });
+
+            return resultado;
         }
 
         [JwtAuthentication]

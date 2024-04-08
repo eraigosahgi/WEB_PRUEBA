@@ -2562,7 +2562,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                                     var filtro_producto = $('#txtDocumento_Detalle_Producto_' + (options.row.rowIndex + 1)).dxTextBox('instance').option('value')
                                     if (filtro_producto != "") {
                                         AbrirModalDocumentoLotes(options.row.rowIndex + 1, "");
-                                        $rootScope.ConsultarLotes(filtro_producto);
+                                        $rootScope.ConsultarLotes(filtro_producto)
                                     }
                                 }
 
@@ -9559,7 +9559,8 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
 
     $rootScope.ConsultarLotes = function (producto) {
-        SrvLotes.ObtenerPorProducto(producto).then(function (data) {
+        SrvLotes.ObtenerPorProductoDoc(producto).then(function (data) {           
+
             Datos_F4_Lotes = data;
 
             $("#gridF4Lotes").dxDataGrid({
@@ -9581,8 +9582,41 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
                     pageSize: 12
                 },
                 onContentReady: function (e) {
-                    //Se coloca el foco en el filtro ya que se pierde cuando se hace una busqueda
+
+                    $('#gridF4Lotes :input:first').attr('id', 'txtFiltroCodigoLote_');
+                    $('#gridF4Lotes :input:eq(1)').attr('id', 'txtFiltroFechaLote_');
                     $('#txtFiltroCodigoLote_').focus();
+
+                    $('#gridF4Lotes :input:first').attr('tabindex', '1000000');
+                    $('#gridF4Lotes :input:eq(1)').attr('tabindex', '1000001');
+
+                    $('#txtFiltroCodigoLote_').keydown(function (event) {
+                        if (event.keyCode == 39) {
+                            $('#txtFiltroFechaLote_').focus();
+                        }
+                        if (event.keyCode == 40) {
+                            $('#gridF4Lotes').dxDataGrid({ focusedRowIndex: 0 });
+                            $('#gridF4Lotes tr:eq(2)').focus();
+                        }
+                    });
+                    $('#txtFiltroFechaLote_').keydown(function (event) {
+                        if (event.keyCode == 37) {
+                            $('#txtFiltroCodigoLote_').focus();
+                        } if (event.keyCode == 40) {
+                            $('#gridF4Lotes').dxDataGrid({ focusedRowIndex: 0 });
+                            $('#gridF4Lotes tr:eq(2)').focus();
+                        }
+                    });
+
+                    $('#txtFiltroCodigoLote_').focus(function () {
+                        $('#gridF4Lotes').dxDataGrid({ focusedRowIndex: -1 });
+                        foco_campo_actual_ = 'codigo';
+                    });
+                    $('#txtFiltroFechaLote_').focus(function () {
+                        $('#gridF4Lotes').dxDataGrid({ focusedRowIndex: -1 });
+                        foco_campo_actual_ = 'descripcion';
+                    });
+
                 },
                 onKeyDown: function (data) {
                     if (data.event.originalEvent.key == 'Enter') {
@@ -9621,9 +9655,16 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
                 {
                     caption: "Codigo",
                     dataField: "StrLote"
-                }]
+                },
+                {
+                    caption: (!Valores_Defecto.IntFechaLote) ? "Fecha de Producción" : "Fecha de Vencimiento",
+                    dataField: (!Valores_Defecto.IntFechaLote) ? "DatProduccion" : "DatVencimiento",
+                    dataType: 'date',
+                    format: "yyyy-MM-dd",
+                    sortOrder: "asc"
+                }
+                ]
             });
-
 
         });
     }
@@ -9682,6 +9723,7 @@ app.controller('F4TallasController', function F4TallasController($scope, $rootSc
     $rootScope.ConsultarTallas = function (producto, lote) {
 
         SrvLotes.ObtenerPorProductoLote(producto, lote).then(function (data) {
+
             Datos_F4_Tallas = data;
 
             $("#gridF4Tallas").dxDataGrid({
@@ -9702,9 +9744,40 @@ app.controller('F4TallasController', function F4TallasController($scope, $rootSc
                 paging: {
                     pageSize: 12
                 },
-                onContentReady: function (e) {
-                    //Se coloca el foco en el filtro ya que se pierde cuando se hace una busqueda
+                onContentReady: function (e) {                
+                    $('#gridF4Tallas :input:first').attr('id', 'txtFiltroCodigoTalla_');
+                    $('#gridF4Tallas :input:first').attr('tabindex', '1000000');
+                    $('#gridF4Tallas :input:eq(1)').attr('tabindex', '1000001');
+                    $('#gridF4Tallas :input:eq(1)').attr('id', 'txtFiltroDescrTalla_');
+
                     $('#txtFiltroCodigoTalla_').focus();
+
+                    $('#txtFiltroCodigoTalla_').keydown(function (event) {
+                        if (event.keyCode == 39) {
+                            $('#txtFiltroDescrTalla_').focus();
+                        }
+                        if (event.keyCode == 40) {
+                            $('#gridF4Tallas').dxDataGrid({ focusedRowIndex: 0 });
+                            $('#gridF4Tallas tr:eq(2)').focus();
+                        }
+                    });
+                    $('#txtFiltroDescrTalla_').keydown(function (event) {
+                        if (event.keyCode == 37) {
+                            $('#txtFiltroCodigoTalla_').focus();
+                        } if (event.keyCode == 40) {
+                            $('#gridF4Tallas').dxDataGrid({ focusedRowIndex: 0 });
+                            $('#gridF4Tallas tr:eq(2)').focus();
+                        }
+                    });
+
+                    $('#txtFiltroCodigoTalla_').focus(function () {
+                        $('#gridF4Tallas').dxDataGrid({ focusedRowIndex: -1 });
+                        foco_campo_actual_ = 'codigo';
+                    });
+                    $('#txtFiltroDescrTalla_').focus(function () {
+                        $('#gridF4Tallas').dxDataGrid({ focusedRowIndex: -1 });
+                        foco_campo_actual_ = 'descripcion';
+                    });
                 },
                 onKeyDown: function (data) {
                     if (data.event.originalEvent.key == 'Enter') {
@@ -9738,8 +9811,14 @@ app.controller('F4TallasController', function F4TallasController($scope, $rootSc
                 columns: [
                 {
                     caption: "Código",
-                    dataField: "StrTalla"
-                }]
+                    dataField: "StrIdTalla"
+                },
+                {
+                    caption: "Descripción",
+                    dataField: "StrDescripcion"
+                },
+
+                ]
             });
 
 
@@ -9758,7 +9837,7 @@ app.controller('F4TallasController', function F4TallasController($scope, $rootSc
         var TallaExiste = false;
         for (i = 0; i < fLen; i++) {
             if (Datos_F4_Tallas[i].IdSeguridad == Codigo) {
-                $("#txtDocumento_Detalle_Talla_" + documento_idControlProducto).dxTextBox({ value: Datos_F4_Tallas[i].StrTalla });
+                $("#txtDocumento_Detalle_Talla_" + documento_idControlProducto).dxTextBox({ value: Datos_F4_Tallas[i].StrIdTalla });
 
                 TallaExiste = true;
                 break;
@@ -9805,10 +9884,10 @@ app.controller('F4ColoresController', function F4ColoresController($scope, $root
     $rootScope.ConsultarColores = function (producto, lote, talla) {
 
         SrvLotes.ObtenerPorProductoLoteTalla(producto, lote, talla).then(function (data) {
-            Datos_F4_Colores = data;
+            Datos_F4_Colores = data.Datos;
 
             $("#gridF4Colores").dxDataGrid({
-                dataSource: data,
+                dataSource: data.Datos,
                 rowAlternationEnabled: true,
                 showRowLines: true,
                 showColumnLines: true,
@@ -9826,8 +9905,40 @@ app.controller('F4ColoresController', function F4ColoresController($scope, $root
                     pageSize: 12
                 },
                 onContentReady: function (e) {
-                    //Se coloca el foco en el filtro ya que se pierde cuando se hace una busqueda
+
+                    $('#gridF4Colores :input:first').attr('id', 'txtFiltroCodigoColor_');
+                    $('#gridF4Colores :input:first').attr('tabindex', '1000000');
+                    $('#gridF4Colores :input:eq(1)').attr('tabindex', '1000001');
+                    $('#gridF4Colores :input:eq(1)').attr('id', 'txtFiltroDescrColor_');
+
                     $('#txtFiltroCodigoColor_').focus();
+
+                    $('#txtFiltroCodigoColor_').keydown(function (event) {
+                        if (event.keyCode == 39) {
+                            $('#txtFiltroDescrColor_').focus();
+                        }
+                        if (event.keyCode == 40) {
+                            $('#gridF4Colores').dxDataGrid({ focusedRowIndex: 0 });
+                            $('#gridF4Colores tr:eq(2)').focus();
+                        }
+                    });
+                    $('#txtFiltroDescrColor_').keydown(function (event) {
+                        if (event.keyCode == 37) {
+                            $('#txtFiltroCodigoColor_').focus();
+                        } if (event.keyCode == 40) {
+                            $('#gridF4Colores').dxDataGrid({ focusedRowIndex: 0 });
+                            $('#gridF4Colores tr:eq(2)').focus();
+                        }
+                    });
+
+                    $('#txtFiltroCodigoColor_').focus(function () {
+                        $('#gridF4Colores').dxDataGrid({ focusedRowIndex: -1 });
+                        foco_campo_actual_ = 'codigo';
+                    });
+                    $('#txtFiltroDescrColor_').focus(function () {
+                        $('#gridF4Colores').dxDataGrid({ focusedRowIndex: -1 });
+                        foco_campo_actual_ = 'descripcion';
+                    });
                 },
                 onKeyDown: function (data) {
                     if (data.event.originalEvent.key == 'Enter') {
@@ -9851,12 +9962,36 @@ app.controller('F4ColoresController', function F4ColoresController($scope, $root
                 columns: [
                 {
                     caption: "Código",
-                    dataField: "StrColor"
-                }]
+                    dataField: "StrIdColor"
+                },
+                {
+                    caption: "Descripción",
+                    dataField: "StrDescripcion"
+                },
+                {
+                    caption: 'Color',
+                    dataField: 'Color',
+                    alignment: 'center',
+                    allowFiltering: false,
+                    allowSorting: false,
+                    cellTemplate: colorcelda
+                }
+                ]
             });
 
 
         });
+    }
+
+    var colorcelda = function (container, options) {
+
+        var color = options.data.Color;
+
+        $("<div class='d-inline-flex justify-content-center align-items-center'>")
+            .append(
+                $("<div title='" + color + "' style='height: 20px; width: 20px; border-radius: 50%; background-color:" + color + ";'>")
+            )
+            .appendTo(container);
     }
 
     //Proceso que gestiona el producto seleccionado
@@ -9871,7 +10006,7 @@ app.controller('F4ColoresController', function F4ColoresController($scope, $root
         var ColorExiste = false;
         for (i = 0; i < fLen; i++) {
             if (Datos_F4_Colores[i].IdSeguridad == Codigo) {
-                $("#txtDocumento_Detalle_Color_" + documento_idControlProducto).dxTextBox({ value: Datos_F4_Colores[i].StrColor });
+                $("#txtDocumento_Detalle_Color_" + documento_idControlProducto).dxTextBox({ value: Datos_F4_Colores[i].StrIdColor });
 
                 ColorExiste = true;
                 break;
@@ -10186,27 +10321,35 @@ function AbrirModalDocumentoLotes(control, tipo) {
     if (event.keyCode == "115" || tipo == "Boton") {
 
         abrirModal("modal_F4_Lotes");
-
         //Envio el foco al filtro de busqueda
         $('#txtFiltroCodigo_F4Lote').val("");
+
         var txtconId = $('#txtFiltroCodigo_F4Lote');
         if (txtconId.length == 0) {
             $('#gridF4Lotes :input:first').attr('id', 'txtFiltroCodigo_F4Lote');
         }
 
-        // Enviar el foco al filtro de búsqueda de código
-        $('#txtFiltroCodigo_F4Lote').focus(); // Enfocar el filtro de código
-
-        //////*********Se agrega procedimiento para crear funciones de teclas en el grid
-        $('#gridF4Lotes :input:eq(1)').focus();
+        ////*********Se agrega procedimiento para crear funciones de teclas en el grid
+        //$('#gridF4Lotes :input:eq(1)').focus();
         $('#gridF4Lotes :input:first').attr('id', 'txtFiltroCodigoLote_');
         $('#gridF4Lotes :input:first').attr('tabindex', '1000000');
+        $('#gridF4Lotes :input:eq(1)').attr('tabindex', '1000001');
+        $('#gridF4Lotes :input:eq(1)').attr('id', 'txtFiltroFechaLote_');
+
 
         $('#txtFiltroCodigoLote_').keydown(function (event) {
             if (event.keyCode == 39) {
-                $('#txtFiltroCodigoLote_').focus();
+                $('#txtFiltroFechaLote_').focus();
             }
             if (event.keyCode == 40) {
+                $('#gridF4Lotes').dxDataGrid({ focusedRowIndex: 0 });
+                $('#gridF4Lotes tr:eq(2)').focus();
+            }
+        });
+        $('#txtFiltroFechaLote_').keydown(function (event) {
+            if (event.keyCode == 37) {
+                $('#txtFiltroCodigoLote_').focus();
+            } if (event.keyCode == 40) {
                 $('#gridF4Lotes').dxDataGrid({ focusedRowIndex: 0 });
                 $('#gridF4Lotes tr:eq(2)').focus();
             }
@@ -10216,39 +10359,52 @@ function AbrirModalDocumentoLotes(control, tipo) {
             $('#gridF4Lotes').dxDataGrid({ focusedRowIndex: -1 });
             foco_campo_actual_ = 'codigo';
         });
+        $('#txtFiltroFechaLote_').focus(function () {
+            $('#gridF4Lotes').dxDataGrid({ focusedRowIndex: -1 });
+            foco_campo_actual_ = 'descripcion';
+        });
 
         $('#gridF4Lotes').dxDataGrid("instance").clearFilter();
+
+
     }
 }
 
 function AbrirModalDocumentoTallas(control, tipo) {
     //Asignamos el nombre del control que esta solicitando la busqueda del producto
     documento_idControlProducto = control;
-
+ 
     if (event.keyCode == "115" || tipo == "Boton") {
 
         abrirModal("modal_F4_Tallas");
-
         //Envio el foco al filtro de busqueda
         $('#txtFiltroCodigo_F4Talla').val("");
+
         var txtconId = $('#txtFiltroCodigo_F4Talla');
         if (txtconId.length == 0) {
             $('#gridF4Tallas :input:first').attr('id', 'txtFiltroCodigo_F4Talla');
         }
 
-        // Enviar el foco al filtro de búsqueda de código
-        $('#txtFiltroCodigo_F4Talla').focus(); // Enfocar el filtro de código
-
-        //////*********Se agrega procedimiento para crear funciones de teclas en el grid
-        $('#gridF4Tallas :input:eq(1)').focus();
+        ////*********Se agrega procedimiento para crear funciones de teclas en el grid
         $('#gridF4Tallas :input:first').attr('id', 'txtFiltroCodigoTalla_');
         $('#gridF4Tallas :input:first').attr('tabindex', '1000000');
+        $('#gridF4Tallas :input:eq(1)').attr('tabindex', '1000001');
+        $('#gridF4Tallas :input:eq(1)').attr('id', 'txtFiltroDescrTalla_');
+
 
         $('#txtFiltroCodigoTalla_').keydown(function (event) {
             if (event.keyCode == 39) {
-                $('#txtFiltroCodigoTalla_').focus();
+                $('#txtFiltroDescrTalla_').focus();
             }
             if (event.keyCode == 40) {
+                $('#gridF4Tallas').dxDataGrid({ focusedRowIndex: 0 });
+                $('#gridF4Tallas tr:eq(2)').focus();
+            }
+        });
+        $('#txtFiltroDescrTalla_').keydown(function (event) {
+            if (event.keyCode == 37) {
+                $('#txtFiltroCodigoTalla_').focus();
+            } if (event.keyCode == 40) {
                 $('#gridF4Tallas').dxDataGrid({ focusedRowIndex: 0 });
                 $('#gridF4Tallas tr:eq(2)').focus();
             }
@@ -10258,8 +10414,14 @@ function AbrirModalDocumentoTallas(control, tipo) {
             $('#gridF4Tallas').dxDataGrid({ focusedRowIndex: -1 });
             foco_campo_actual_ = 'codigo';
         });
+        $('#txtFiltroDescrTalla_').focus(function () {
+            $('#gridF4Tallas').dxDataGrid({ focusedRowIndex: -1 });
+            foco_campo_actual_ = 'descripcion';
+        });
 
         $('#gridF4Tallas').dxDataGrid("instance").clearFilter();
+
+
     }
 }
 
@@ -10270,27 +10432,34 @@ function AbrirModalDocumentoColores(control, tipo) {
     if (event.keyCode == "115" || tipo == "Boton") {
 
         abrirModal("modal_F4_Colores");
-
         //Envio el foco al filtro de busqueda
         $('#txtFiltroCodigo_F4Color').val("");
+
         var txtconId = $('#txtFiltroCodigo_F4Color');
         if (txtconId.length == 0) {
-            $('#gridF4Colores :input:first').attr('id', 'txtFiltroCodigo_F4Color');
+            $('#gridF4Colores:input:first').attr('id', 'txtFiltroCodigo_F4Color');
         }
 
-        // Enviar el foco al filtro de búsqueda de código
-        $('#txtFiltroCodigo_F4Color').focus(); // Enfocar el filtro de código
-
-        //////*********Se agrega procedimiento para crear funciones de teclas en el grid
-        $('#gridF4Colores :input:eq(1)').focus();
+        ////*********Se agrega procedimiento para crear funciones de teclas en el grid
         $('#gridF4Colores :input:first').attr('id', 'txtFiltroCodigoColor_');
         $('#gridF4Colores :input:first').attr('tabindex', '1000000');
+        $('#gridF4Colores :input:eq(1)').attr('tabindex', '1000001');
+        $('#gridF4Colores :input:eq(1)').attr('id', 'txtFiltroDescrColor_');
+
 
         $('#txtFiltroCodigoColor_').keydown(function (event) {
             if (event.keyCode == 39) {
-                $('#txtFiltroCodigoColor_').focus();
+                $('#txtFiltroDescrColor_').focus();
             }
             if (event.keyCode == 40) {
+                $('#gridF4Colores').dxDataGrid({ focusedRowIndex: 0 });
+                $('#gridF4Colores tr:eq(2)').focus();
+            }
+        });
+        $('#txtFiltroDescrColor_').keydown(function (event) {
+            if (event.keyCode == 37) {
+                $('#txtFiltroCodigoColor_').focus();
+            } if (event.keyCode == 40) {
                 $('#gridF4Colores').dxDataGrid({ focusedRowIndex: 0 });
                 $('#gridF4Colores tr:eq(2)').focus();
             }
@@ -10300,8 +10469,14 @@ function AbrirModalDocumentoColores(control, tipo) {
             $('#gridF4Colores').dxDataGrid({ focusedRowIndex: -1 });
             foco_campo_actual_ = 'codigo';
         });
+        $('#txtFiltroDescrColor_').focus(function () {
+            $('#gridF4Colores').dxDataGrid({ focusedRowIndex: -1 });
+            foco_campo_actual_ = 'descripcion';
+        });
 
         $('#gridF4Colores').dxDataGrid("instance").clearFilter();
+
+
     }
 }
 
