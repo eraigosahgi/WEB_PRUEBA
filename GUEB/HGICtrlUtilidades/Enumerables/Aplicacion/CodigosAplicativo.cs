@@ -59,10 +59,14 @@ namespace HGICtrlUtilidades
 
         [Description("Happgi Pos")]
         HappgiPos = 26,
-        [Description("Happgi CRM")]
-        HappgiCRM = 27,
 
-        [Description("HGI Store")]
+        [Description("CRM")]
+		HappgiCRM = 27,
+
+		[Description("WMS")]
+		HappgiWMS = 28,
+
+		[Description("HGI Store")]
         HGIEcommerce = 30,
 
     }
