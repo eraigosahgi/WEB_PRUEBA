@@ -42,4 +42,14 @@ app.service('SrvCasos', function ($http, $location, $q) {
             return $q.reject(response.data);
         });
     }
+
+    // Obtener lista de contactos del tercero
+    this.ContactosReferencia = function (codigo_tercero, codigo_referencia) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ContactosReferencia/ConsultarLista?codigo_tercero=' + codigo_tercero + '&codigo_referencia=' + codigo_referencia).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 });
