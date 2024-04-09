@@ -681,6 +681,7 @@ app.controller('AgregarCasosController', function GestionEventosController($scop
         $('#Casos_Tercero').dxLookup({ value: null }).dxValidator({ validationRules: [] });
         $('#Casos_Referencia').dxLookup({ value: null }).dxValidator({ validationRules: [] });
         $('#Casos_Tipo').dxLookup({ value: null }).dxValidator({ validationRules: [] });
+        $("#Casos_Solicito").dxSelectBox({ items: null, noDataText: 'Para cargar la lista de contactos, seleccione un tercero y la referencia.' });
         $('#Casos_Observacion').dxTextArea({ value: null });
 
         Proceso = "Nuevo";
