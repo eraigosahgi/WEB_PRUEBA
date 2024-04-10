@@ -1566,38 +1566,38 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     e.component.expandRow(e.currentSelectedRowKeys[0]);
                 },
                 columns: [
-			        {
-			            caption: "Gestión",
-			            width: 51,
-			            showInColumnChooser: false,
-			            allowExporting: false,
-			            cellTemplate: function (container, options) {
-			                // Obtener visibilidad del botón según permiso
-			                Editar = (Editar == true || Editar == "visible") ? "visible" : "hidden";
-			                Eliminar = (Eliminar == true || Eliminar == "visible") ? "visible" : "hidden";
+			        //{
+			        //    caption: "Gestión",
+			        //    width: 51,
+			        //    showInColumnChooser: false,
+			        //    allowExporting: false,
+			        //    cellTemplate: function (container, options) {
+			        //        // Obtener visibilidad del botón según permiso
+			        //        Editar = (Editar == true || Editar == "visible") ? "visible" : "hidden";
+			        //        Eliminar = (Eliminar == true || Eliminar == "visible") ? "visible" : "hidden";
 
-			                $("<div>").append(
-				    			//$("<a style='display: inline-block; text-decoration: none; margin-right: 10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-				    			//    hint: 'Editar',
-				    			//    onClick: function () {
-				    			//        // Mostrar formulario de gestión de casos
-				    			//        CasosIrAGestion();
+			        //        $("<div>").append(
+				    //			//$("<a style='display: inline-block; text-decoration: none; margin-right: 10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+				    //			//    hint: 'Editar',
+				    //			//    onClick: function () {
+				    //			//        // Mostrar formulario de gestión de casos
+				    //			//        CasosIrAGestion();
     
-				    			//        // Cargar datos del caso
-				    			//        $rootScope.editarCaso(options.data);
-				    			//    }
-				    			//}).removeClass("dx-button dx-button-normal dx-widget")
-				    	    ).append(
-				    			$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-				    			    hint: 'Eliminar',
-				    			    onClick: function () {
-				    			        //Eliminar
-				    			        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el caso número "' + options.data.IntIdEvento + '"?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarCaso, options.data.IdSeguridad);
-				    			    }
-				    			}).removeClass("dx-button dx-button-normal dx-widget")
-				    	    ).append($("")).appendTo(container);
-			            }
-			        },
+				    //			//        // Cargar datos del caso
+				    //			//        $rootScope.editarCaso(options.data);
+				    //			//    }
+				    //			//}).removeClass("dx-button dx-button-normal dx-widget")
+				    //	    ).append(
+				    //			//$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+				    //			//    hint: 'Eliminar',
+				    //			//    onClick: function () {
+				    //			//        //Eliminar
+				    //			//        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el caso número "' + options.data.IntIdEvento + '"?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarCaso, options.data.IdSeguridad);
+				    //			//    }
+				    //			//}).removeClass("dx-button dx-button-normal dx-widget")
+				    //	    ).append($("")).appendTo(container);
+			        //    }
+			        //},
 
                     //{
                     //    caption: 'IdUsuarioA',
