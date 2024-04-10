@@ -25,7 +25,7 @@ AlmacenCasosTercero = new DevExpress.data.ArrayStore({
 });
 
 // Controlador para agregar nuevos casos
-app.controller('AgregarCasosController', function GestionEventosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvTerceros) {
+app.controller('AgregarCasosController', function AgregarCasosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvTerceros) {
 
     //var Datos_Eventos_IntIdEvento;
 
@@ -1566,40 +1566,38 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     e.component.expandRow(e.currentSelectedRowKeys[0]);
                 },
                 columns: [
-			        //{
-			        //    caption: "Gestión",
-			        //    width: 51,
-			        //    showInColumnChooser: false,
-			        //    allowExporting: false,
-			        //    cellTemplate: function (container, options) {
+			        {
+			            caption: "Gestión",
+			            width: 51,
+			            showInColumnChooser: false,
+			            allowExporting: false,
+			            cellTemplate: function (container, options) {
+			                // Obtener visibilidad del botón según permiso
+			                Editar = (Editar == true || Editar == "visible") ? "visible" : "hidden";
+			                Eliminar = (Eliminar == true || Eliminar == "visible") ? "visible" : "hidden";
 
-			        //        Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
-			        //        Eliminar = (Eliminar == true || Eliminar == "visibility") ? "visibility" : "hidden";
-
-			        //        $("<div>")
-				    //		    .append(
-				    //			    $("<a style='display: inline-block; text-decoration: none;  margin-right:10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
-				    //			        elementAttr: { title: "Editar" },
-				    //			        onClick: function () {
-				    //			            CasosIrAGestion();
-				    //			            $rootScope.editarCajas(options.data);
-				    //			        }
-				    //			    }).removeClass("dx-button dx-button-normal dx-widget")
-				    //	    )
-				    //	    .append(
-				    //			    $("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
-				    //			        elementAttr: { title: "Eliminar" },
-				    //			        elementAttr: { title: "Eliminar" },
-				    //			        onClick: function () {
-				    //			            //Eliminar
-				    //			            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IntIdEvento + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarCajas, options.data.IntIdEvento);
-				    //			        }
-				    //			    }).removeClass("dx-button dx-button-normal dx-widget")
-				    //	    )
-				    //		    .append($(""))
-				    //		    .appendTo(container);
-			        //    }
-			        //},
+			                $("<div>").append(
+				    			//$("<a style='display: inline-block; text-decoration: none; margin-right: 10px; text-decoration: none; visibility:" + Editar + " '  title='Editar' class='dx-link dx-link-edit dx-icon-edit' ></a>&nbsp;&nbsp; ").dxButton({
+				    			//    hint: 'Editar',
+				    			//    onClick: function () {
+				    			//        // Mostrar formulario de gestión de casos
+				    			//        CasosIrAGestion();
+    
+				    			//        // Cargar datos del caso
+				    			//        $rootScope.editarCaso(options.data);
+				    			//    }
+				    			//}).removeClass("dx-button dx-button-normal dx-widget")
+				    	    ).append(
+				    			$("<a style='display: inline-block; text-decoration: none; visibility:" + Eliminar + "' class='dx-link dx-link-delete dx-icon-trash'></a>&nbsp;&nbsp;").dxButton({
+				    			    hint: 'Eliminar',
+				    			    onClick: function () {
+				    			        //Eliminar
+				    			        LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el caso número "' + options.data.IntIdEvento + '"?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarCaso, options.data.IdSeguridad);
+				    			    }
+				    			}).removeClass("dx-button dx-button-normal dx-widget")
+				    	    ).append($("")).appendTo(container);
+			            }
+			        },
 
                     //{
                     //    caption: 'IdUsuarioA',
@@ -1968,27 +1966,17 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             //$("#gridCasos").dxDataGrid("instance").refresh();
         }
 
-        /*
-        //Eliminar Casos
-        $rootScope.EliminarCajas = function (Casos) {
-            SrvCasos.Eliminar(Casos).then(function (data) {
+        // Eliminar Casos
+        $rootScope.EliminarCaso = function (caso) {
+            SrvCasos.Eliminar(caso).then(function (data) {
                 AlmacenCasos.push([{
                     type: "remove",
-                    key: Casos
+                    key: caso
                 }]);
 
-                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+                DevExpress.ui.notify("Registro eliminado con éxito.", 'success', 3000);
             });
         }
-
-        // Botón actualizar
-        $("#BtnActualizarCajas").dxButton({
-            icon: "refresh", elementAttr: { title: "Actualizar" },
-            onClick: function (e) {
-                Maestro_Casos_Obtener();
-            }
-        });
-        */
 
         // Carga registros a la grid
         $rootScope.Casos_AgregarRegistrosGrid = function (data) {

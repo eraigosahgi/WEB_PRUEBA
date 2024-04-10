@@ -30,6 +30,24 @@ namespace HGICtrlCrm.Servicio
         }
 
         /// <summary>
+        /// Obtiene caso por código.
+        /// </summary>
+        /// <param name="codigo">Código o ID de seguridad del caso</param>
+        /// <returns>Datos del caso.</returns>
+        /// <author>Walter Rodríguez C.</author>
+        public TblEventos Consultar(Guid codigo)
+        {
+            if (codigo == null)
+                throw new ApplicationException("No se encontró el registro.");
+
+            var datos = (from item in context.TblEventos
+                         where item.IdSeguridad == codigo
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        /// <summary>
 		/// Obtiene lista de casos con o sin paginación
 		/// </summary>
 		/// <param name="loadOptions"></param>
@@ -87,6 +105,34 @@ namespace HGICtrlCrm.Servicio
                     throw new ApplicationException("No se encontraron datos.");
 
                 objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Eliminar
+        /// <summary>
+		/// Elimina registros en TblEventos
+		/// </summary>
+		/// <param name="objeto">Datos del registro a eliminar.</param>
+		/// <returns>Datos del caso eliminado.</returns>
+        /// <author>Walter Rodríguez C.</author>
+		public TblEventos Eliminar(TblEventos objeto)
+        {
+            TblEventos objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+                objeto_retorno = objeto;
             }
             catch (Exception e)
             {

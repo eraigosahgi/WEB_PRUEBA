@@ -261,6 +261,7 @@ namespace HGIWebApi.ApiControllers
         /// </summary>
         /// <param name="Objeto"></param>
         /// <returns>Datos del nuevo caso</returns>
+        /// <author>Walter Rodríguez C.</author>
         [JwtAuthentication]
         [HttpPost]
         public HttpResponseMessage Insertar(TblEventos Objeto)
@@ -268,7 +269,7 @@ namespace HGIWebApi.ApiControllers
             try
             {
                 // Obtener datos de autenticación
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 // Instanciar objeto del controlador
                 Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
@@ -315,6 +316,57 @@ namespace HGIWebApi.ApiControllers
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
+        }
+        #endregion
+
+        #region Eliminar
+        /// <summary>
+        /// Elimina casos por medio del ID de seguridad
+        /// </summary>
+        /// <param name="codigo_caso">ID de seguridad del caso.</param>
+        /// <returns>Datos del caso eliminado.</returns>
+        /// <author>Walter Rodríguez C.</author>
+        [JwtAuthentication]
+        [HttpDelete]
+        public HttpResponseMessage Eliminar(Guid codigo_caso)
+        {
+            try
+            {
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+                // Instanciar objeto del controlador
+                Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
+
+                // Obtener registro
+                TblEventos caso = _ctrl.Consultar(codigo_caso);
+
+                // Eliminar registro
+                caso = _ctrl.Eliminar(caso);
+
+                // Armar objeto de respuesta
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(caso)
+                };
+
+                // Devolver resultado
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
         }
         #endregion
 

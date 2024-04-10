@@ -43,6 +43,16 @@ app.service('SrvCasos', function ($http, $location, $q) {
         });
     }
 
+    // Eliminar
+    this.Eliminar = function (caso) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Casos/Eliminar?codigo_caso=' + caso, method: 'DELETE' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     // Obtener lista de contactos del tercero
     this.ContactosReferencia = function (codigo_tercero, codigo_referencia) {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/ContactosReferencia/ConsultarLista?codigo_tercero=' + codigo_tercero + '&codigo_referencia=' + codigo_referencia).then(function (response) {
