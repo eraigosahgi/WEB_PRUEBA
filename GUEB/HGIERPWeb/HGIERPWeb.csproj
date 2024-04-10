@@ -356,6 +356,11 @@
     <Content Include="AppScripts\Pages\Suscripcion\Planes.js" />
     <Content Include="AppScripts\Pages\Utilitarios\Hgi\NuevoClientes.js" />
     <Content Include="AppScripts\Pages\Utilitarios\Hgi\Registro.js" />
+    <Content Include="AppScripts\Pages\Wms\Alistamiento\WmsPedidos.js" />
+    <Content Include="AppScripts\Pages\Wms\Alistamiento\WmsPicking.js" />
+    <Content Include="AppScripts\Pages\Wms\Autorizar\WmsGestionarDocumento.js" />
+    <Content Include="AppScripts\Pages\Wms\Recepcion\WmsOrdenDeCompra.js" />
+    <Content Include="AppScripts\Pages\Wms\Recepcion\WmsUbicar.js" />
     <Content Include="AppScripts\Services\Administracion\SrvFormatosNet.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\Herramientas\SrvTomaFisica.js" />
     <Content Include="AppScripts\Services\Administrativo\Movimientos\SrvConceptosDocAdicionalDIAN.js" />
@@ -3681,6 +3686,11 @@
     <Content Include="Views\Pages\PagosElectronicos\ResumenPago.html" />
     <Content Include="Views\Pages\Utilitarios\Hgi\NuevoCliente.html" />
     <Content Include="Views\Pages\Utilitarios\Hgi\Registro.html" />
+    <Content Include="Views\Pages\Wms\Alistamiento\WmsPedidos.html" />
+    <Content Include="Views\Pages\Wms\Alistamiento\WmsPicking.html" />
+    <Content Include="Views\Pages\Wms\Autorizar\WmsGestionarDocumento.html" />
+    <Content Include="Views\Pages\Wms\Recepcion\WmsOrdenDeCompra.html" />
+    <Content Include="Views\Pages\Wms\Recepcion\WmsUbicar.html" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -3798,7 +3808,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53630/</IISUrl>
+          <IISUrl>http://localhost:53638/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

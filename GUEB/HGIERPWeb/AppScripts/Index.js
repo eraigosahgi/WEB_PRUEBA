@@ -1,4 +1,5 @@
-﻿/// <reference path="D:\DESAROLLO\jflores\Happgi\TroncoMigracionesDemo\HGIERPWeb\Views/Pages/Nomina/Utilitarios/PlanillaUnica.html" />
+﻿/// <reference path="D:\DESAROLLO\jflores\Happgi\Ramas\2024.1Rev5\HGIERPWeb\Views/Pages/Wms/Autorizar/WmsGestionarDocumento.html" />
+/// <reference path="D:\DESAROLLO\jflores\Happgi\TroncoMigracionesDemo\HGIERPWeb\Views/Pages/Nomina/Utilitarios/PlanillaUnica.html" />
 /// <reference path="D:\DESAROLLO\jflores\Happgi\TroncoMigracionesDemo\HGIERPWeb\Views/Pages/Nomina/Utilitarios/PlanillaUnica.html" />
 /// <reference path="E:\Desarrollo\jflores\Proyectos\HGIERPWeb\Tronco3\HGIERPWeb\Views/Pages/Documentacion/DocAyuda.html" />
 /// <reference path="E:\Desarrollo\jflores\Proyectos\HGIERPWeb\Tronco3\HGIERPWeb\Views/Pages/Documentacion/DocAyuda.html" />
@@ -215,6 +216,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 					//CRM
 					lista_tabs = sessionStorage.getItem("TabsCrm");
 					break;
+                case "28":
+                    //WMS
+                    lista_tabs = sessionStorage.getItem("TabsWms");
+                    break;
 			}
 
 			lista_tabs = JSON.parse(lista_tabs);
@@ -294,6 +299,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 						//Crm
 						sessionStorage.removeItem("TabsCrm"), agrega_item = true;
 						break;
+                    case "28":
+                        //Wms
+                        sessionStorage.removeItem("TabsWms"), agrega_item = true;
+                        break;
 				}
 
 			} else {
@@ -321,6 +330,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 						//Crm
 						sessionStorage.setItem("TabsCrm", JSON.stringify(lista_tabs));
 						break;
+                    case "28":
+                        //Crm
+                        sessionStorage.setItem("TabsWms", JSON.stringify(lista_tabs));
+                        break;
 				}
 			}
 		}
@@ -364,6 +377,10 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				//Crm
 				lista_tabs = sessionStorage.getItem("TabsCrm");
 				break;
+            case "28":
+                //Wms
+                lista_tabs = sessionStorage.getItem("TabsWms");
+                break;
 		}
 
 		lista_tabs = JSON.parse(lista_tabs);
@@ -910,7 +927,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				/**
                 * CRM
                 */
-				// Maestros CRM
+			    // Maestros CRM
 			case "Areas":
 				PageInfo = { templateUrl: "../Pages/Crm/Maestros/AreasConsulta.html", tituloPagina: "Areas", rutaPagina: "Areas" };
 				break;
@@ -944,14 +961,30 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			case "ActividadesCasos":
 				PageInfo = { templateUrl: "../Pages/Crm/Maestros/ActividadesConsulta.html", tituloPagina: "Actividades", rutaPagina: "ActividadesCasos" };
 				break;
-				// Servicio
-			case "Casos":
-				PageInfo = { templateUrl: "../Pages/Crm/Servicio/CasosConsulta.html", tituloPagina: "Casos", rutaPagina: "Casos" };
-				break;
-				// Visor Gerencial
+			    // Servicio
+		    case "Casos":
+		        PageInfo = { templateUrl: "../Pages/Crm/Servicio/CasosConsulta.html", tituloPagina: "Casos", rutaPagina: "Casos" };
+		        break;
+			    // Visor Gerencial
 			case "VisorGerencial":
 				PageInfo = { templateUrl: "../Pages/Crm/VisorGerencial/VisorGerencial.html", tituloPagina: "Visor Gerencial", rutaPagina: "VisorGerencial" };
 				break;
+                //WMS
+            case "WmsGestionarDocumento":
+                PageInfo = { templateUrl: "../Pages/Wms/Autorizar/WmsGestionarDocumento.html", tituloPagina: "Gestionar Documento", rutaPagina: "WmsGestionarDocumento" };
+                break;
+            case "WmsOrdenDeCompra":
+                PageInfo = { templateUrl: "../Pages/Wms/Recepcion/WmsOrdenDeCompra.html", tituloPagina: "Orden De Compra", rutaPagina: "WmsOrdenDeCompra" };
+                break;
+            case "WmsUbicar":
+                PageInfo = { templateUrl: "../Pages/Wms/Recepcion/WmsUbicar.html", tituloPagina: "Ubicar", rutaPagina: "WmsUbicar" };
+                break;
+            case "WmsPedidos":
+                PageInfo = { templateUrl: "../Pages/Wms/Alistamiento/WmsPedidos.html", tituloPagina: "Pedidos", rutaPagina: "WmsPedidos" };
+                break;
+            case "WmsPicking":
+                PageInfo = { templateUrl: "../Pages/Wms/Alistamiento/WmsPicking.html", tituloPagina: "Picking", rutaPagina: "WmsPicking" };
+                break;
 			default:
 				//window.location.assign("Master.html");
 				break;

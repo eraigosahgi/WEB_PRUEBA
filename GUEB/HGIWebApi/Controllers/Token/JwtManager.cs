@@ -122,7 +122,7 @@ namespace WebApi.Jwt
                             licencia_autenticacion = respuesta_licenciamiento.LicenciasRegistradas.Where(x => x.AplicacionCodigo.Equals(datos_usuarios.IntUltAppAuth.ToString())).FirstOrDefault();
                             authentication = new ModeloAutenticacion(empresa_identificacion, info_servidor.Servidor, info_servidor.BaseDatos, info_servidor.UsuarioBd, info_servidor.ClaveBaseDatos, Convert.ToInt16(datos_usuarios.IntUltAppAuth), licencia_autenticacion.EdicionAplicativo, usuario_codigo, MotorBd.Sql, true, respuesta_licenciamiento.IP);
 
-                        } 
+                        }
                     }
                     List<TblUsuarios> lista_usuario = new List<TblUsuarios>();
                     lista_usuario.Add(datos_usuarios);
@@ -168,6 +168,7 @@ namespace WebApi.Jwt
                         {
                             case 23:
                             case 27:
+                            case 28:
                                 periodo_actual_modulo = datos_usuarios.IntPeriodoAd;
                                 anyo_actual_modulo = datos_usuarios.IntAnoAd;
                                 empresa_actual_modulo = datos_usuarios.IntEmpresaAd;
@@ -267,6 +268,7 @@ namespace WebApi.Jwt
                                 case 24:
                                 case 26:
                                 case 27:
+                                case 28:
                                     {
                                         datos_calendario_ad = ctrl_calendario_ad.Consultar(anyo_actual_modulo, periodo_actual_modulo);
 
@@ -339,7 +341,8 @@ namespace WebApi.Jwt
                         : (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiContable.GetHashCode().ToString())) ? "icon-stats-growth"
                         : (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiNomina.GetHashCode().ToString())) ? "icon-coins"
                         : (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiPos.GetHashCode().ToString())) ? "icon-typewriter"
-                        : (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiCRM.GetHashCode().ToString())) ? "icon-users4" : ""
+                        : (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiCRM.GetHashCode().ToString())) ? "icon-users4"
+                        : (item.AplicacionCodigo.Equals(CodigosAplicativo.HappgiWMS.GetHashCode().ToString())) ? "icon-truck" : ""
                     }));
 
                     respuesta_token.ListadoModulos = json_modulos;
@@ -419,7 +422,7 @@ namespace WebApi.Jwt
                         respuesta_token.JwtToken = token;
 
                         Ctrl_Menu Menu = new Ctrl_Menu();
-                       
+
                         respuesta_token.Menu = Menu.ActivarMenu(authentication, usuario_codigo);
                         respuesta_token.PasswordExpiration = Cl_Fecha.GetFecha().AddMinutes(tiempo_token);
 

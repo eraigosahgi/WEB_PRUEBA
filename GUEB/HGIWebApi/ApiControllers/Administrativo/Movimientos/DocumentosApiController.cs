@@ -1,4 +1,5 @@
 ﻿using DevExtreme.AspNet.Mvc;
+using FworkHgi;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlAdministrativo.Productos;
 using HGICtrlGeneral.Configuracion;
@@ -2101,6 +2102,46 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         }
 
         #endregion
+
+
+        #region WMS
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/WMS/ObtenerPedidosPendientes")]
+        public HttpResponseMessage ObtenerPedidosPendientes(string codigo_transaccion)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+
+                HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+
+                ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+
+                obj_variables_globales = proceso_admin.EstablecerConexion(23, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+
+                DataTable datos = proceso_admin.ObtenerPedidos(codigo_transaccion, obj_variables_globales);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+
+
+        #endregion
+
 
     }
 }
