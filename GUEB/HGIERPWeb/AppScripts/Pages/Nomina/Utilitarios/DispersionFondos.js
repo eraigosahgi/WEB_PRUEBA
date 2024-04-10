@@ -2,7 +2,8 @@
 let Datos_DispersionFondo_IntGeneral = 0, Datos_DispersionFondo_IntVacaciones = 0, Datos_DispersionFondo_IntRetirados = 0, txt_hgi_DispersionFondo_Banco,
     Datos_DispersionFondo_MatricularCuentas = false, Datos_DispersionFondo_EditarArchivo = false, Datos_DispersionFondo_FechaAplica = new Date(),
     Datos_DispersionFondo_FechaElaboracion = new Date();
-dispersionFondo_lista_Entidades = [];
+	dispersionFondo_lista_Entidades = [],
+	lista_registros_dispersion = [];
 
 // Controlador Dispersión de Fondos
 app.controller('DispersionFondosController', function DispersionFondosController($scope, $rootScope, $location, SrvDispersionFondos, SrvComboTabla, SrvListaGenerica) {
@@ -150,6 +151,17 @@ app.controller('DispersionFondosController', function DispersionFondosController
 		text: 'Retirados',
 		onValueChanged: function (data) {
 			Datos_DispersionFondo_IntRetirados = (data.value) ? 1 : 0;
+		}
+	});
+
+	//Botón Eliminar items
+	$("#BtnEliminarDispersionFondos").dxButton({
+		icon: "trash",
+		text: "Eliminar",
+		type: 'danger',
+		visible: false,
+		onClick: function (e) {
+			eliminarItems();
 		}
 	});
 
@@ -365,9 +377,25 @@ app.controller('DispersionFondosController', function DispersionFondosController
 					$("#dispersionFondo_GridConsignacionElectronica").dxDataGrid("instance").refresh();
 				}
 			},
+			selection: { 
+				mode: "multiple" },
+			onSelectionChanged: function (selectedItems) {
+				lista_registros_dispersion = selectedItems.selectedRowKeys;
+				console.log(lista_registros_dispersion);
+
+				if(lista_registros_dispersion.length > 0){
+					$("#BtnEliminarDispersionFondos").dxButton({
+						visible: true,
+					});
+				}else {
+					$("#BtnEliminarDispersionFondos").dxButton({
+						visible: false,
+					});
+				}
+			},
 			columns: [
 			//Consecutivo
-			{
+			/*{
 				caption: "ID",
 				width: 30,
 				visible: true,
@@ -385,7 +413,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 				},
 				allowEditing: false,
 				cssClass: "centrarTextoVerticalmente"
-			},
+			},*/
 			{
 				dataField: "IntId",
 				caption: "ID",
@@ -646,7 +674,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 				SrvDispersionFondos.Eliminar(intIdPago).then(function (respuesta) {
 					AlmacenDispersionFondo.push([{
 						type: "remove",
-						key: respuesta.IdSeguridad
+						key: respuesta.IntId
 					}]);
 		
 					//LoadSwalBasic('success', 'Notificación', 'Registro eliminado correctamente.', 'btn btn-success', 'Aceptar');
@@ -736,7 +764,7 @@ app.controller('DispersionFondosController', function DispersionFondosController
 				showRowLines: true,
 				showColumnLines: true,
 				showBorders: true,
-				key: ["IdSeguridad"],
+				key: ["IntId"],
 				paging: {
 					pageSize: 10
 				},
@@ -746,9 +774,11 @@ app.controller('DispersionFondosController', function DispersionFondosController
 					showInfo: true
 				},
 				columns: [{
-					caption: "IdSeguridad",
-					dataField: "IdSeguridad",
-					visible:false,
+					dataField: "IntId",
+					caption: "ID",
+					dataType: "int",
+					visible: false,
+					cssClass: "centrarTextoVerticalmente"
 				},
 				{
 					caption: "Mail",
@@ -774,6 +804,24 @@ app.controller('DispersionFondosController', function DispersionFondosController
 			});
 		});
 	}
+
+	function eliminarItems(){
+
+		SrvDispersionFondos.EliminarCodigos(lista_registros_dispersion).then(function (response) {
+			console.log(response);
+			for (var i = 0; i < response.length; i++) {
+				AlmacenDispersionFondo.push([{
+					type: "remove",
+					key: response[i].IntId
+				}]);
+			}
+
+			$("#dispersionFondo_GridConsignacionElectronica").dxDataGrid("instance").refresh();
+
+		});
+
+	}
+
 
 });
 

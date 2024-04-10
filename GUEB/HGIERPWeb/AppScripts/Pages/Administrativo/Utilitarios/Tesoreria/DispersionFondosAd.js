@@ -8,7 +8,8 @@ let txt_hgi_DispersionFondoAd_Banco,
 	Datos_DispersionFondoAd_FechaInicial = new Date().toISOString(),
     Datos_DispersionFondoAd_FechaFinal = new Date().toISOString(),
 	Datos_DispersionFondoAd_DocInicial = 0,
-    Datos_DispersionFondoAd_DocFinal = 0;
+    Datos_DispersionFondoAd_DocFinal = 0,
+    lista_registros_dispersionAd = [];
 
 //Controlador Dispersión de Fondos
 app.controller('DispersionFondosAdController', function DispersionFondosAdController($scope, $rootScope, $location, SrvDispersionFondos, SrvComboTabla, SrvListaGenerica) {
@@ -219,12 +220,22 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 		},
 	});
 
+	//Botón Eliminar items
+	$("#BtnEliminarDispersionFondosAd").dxButton({
+		icon: "trash",
+		text: "Eliminar",
+		type: 'danger',
+		visible: false,
+		onClick: function (e) {
+			eliminarItemsAd();
+		}
+	});
+
 	//Botón Consultar
 	$("#BtnConsultarDispersionFondosAd").dxButton({
 		icon: "search",
 		tabIndex: 10,
 		text: "Consultar",
-		//type: "normal",
 		type: 'default',
 		validationGroup: ValidarDispersionFondosAd,
 		onClick: function (e) {
@@ -430,6 +441,22 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 					$("#dispersionFondoAd_GridConsignacionElectronica").dxDataGrid("instance").refresh();
 				}
 			},
+			selection: { 
+				mode: "multiple" },
+			onSelectionChanged: function (selectedItems) {
+				lista_registros_dispersionAd = selectedItems.selectedRowKeys;
+				console.log(lista_registros_dispersionAd);
+
+				if(lista_registros_dispersionAd.length > 0){
+					$("#BtnEliminarDispersionFondosAd").dxButton({
+						visible: true,
+					});
+				}else {
+					$("#BtnEliminarDispersionFondosAd").dxButton({
+						visible: false,
+					});
+				}
+			},
 			columns: [
 			//Consecutivo
 			{
@@ -575,12 +602,12 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 				visible: false,
 				cssClass: "centrarTextoVerticalmente"
 			},
-				{
-					dataField: "StrArchivo",
-					caption: "Archivo",
-					dataType: "string",
-					cssClass: "centrarTextoVerticalmente"
-				},
+			{
+				dataField: "StrArchivo",
+				caption: "Archivo",
+				dataType: "string",
+				cssClass: "centrarTextoVerticalmente"
+			},
 			],
 			summary: {
 				recalculateWhileEditing: true,
@@ -705,7 +732,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 				SrvDispersionFondos.Eliminar(intIdPago).then(function (respuesta) {
 					AlmacenDispersionFondoAd.push([{
 						type: "remove",
-						key: respuesta.IdSeguridad
+						key: respuesta.IntId
 					}]);
 				})
 			},
@@ -824,6 +851,24 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 			});
 		});
 	}
+
+	function eliminarItemsAd(){
+
+		SrvDispersionFondos.EliminarCodigos(lista_registros_dispersionAd).then(function (response) {
+			
+			for (var i = 0; i < response.length; i++) {
+				AlmacenDispersionFondoAd.push([{
+					type: "remove",
+					key: response[i].IntId
+				}]);
+			}
+
+			$("#dispersionFondoAd_GridConsignacionElectronica").dxDataGrid("instance").refresh();
+
+		});
+
+	}
+
 
 });
 

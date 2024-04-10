@@ -219,6 +219,33 @@ namespace HGICtrlNomina.Movimientos
 
 			return objeto_retorno;
 		}
+
+		public List<TblConsignacion> Eliminar(List<int> lista_Datos)
+		{
+			List<TblConsignacion> objeto_retorno = new List<TblConsignacion>();
+
+			try
+			{
+				foreach (var item in lista_Datos)
+				{
+					TblConsignacion objeto = ConsultarDispersionFondoCodigo(item);
+
+					if (objeto != null)
+					{
+						this.Delete(objeto);
+						objeto_retorno.Add(objeto);
+					}
+				}
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+
+			return objeto_retorno;
+		}
+
+
 		#endregion
 	}
 }

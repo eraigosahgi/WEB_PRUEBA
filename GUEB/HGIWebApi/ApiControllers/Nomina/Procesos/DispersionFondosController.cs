@@ -493,6 +493,64 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
 			}
 		}
+
+		/// <summary>
+		/// Método para eliminar pagos de la dispersión de fondos (consignaciones electrónicas).
+		/// </summary>
+		/// <param name="intIdPago">Código del pago a eliminar.</param>
+		/// <returns></returns>
+		/// <author>Walter Rodriguez Castro</author>
+		[JwtAuthentication]
+		[HttpPut]
+		[Route("api/DispersionFondos/EliminarCodigos")]
+		public HttpResponseMessage EliminarCodigos(List<int> lista_codigos)
+		{
+			try
+			{
+				ActualizarPermisoAplicacion();
+
+				// Validar permisos
+				ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Eliminar, User);
+
+				// Instanciar objeto consignación
+				Ctrl_Consignacion ctrl_consignacion = new Ctrl_Consignacion(auth);
+				List<TblConsignacion> datos = ctrl_consignacion.Eliminar(lista_codigos);
+
+				// Armar objeto respuesta
+				var result = datos.Select(fondo => new
+				{
+					fondo.IdSeguridad,
+					fondo.IntId,
+					fondo.StrUsuario,
+					fondo.StrTercero,
+					fondo.StrNombre,
+					fondo.StrEntidad,
+					fondo.IntTipoCuenta,
+					fondo.StrCuenta,
+					fondo.IntValor,
+					fondo.StrDocumento,
+					fondo.StrObservaciones,
+					fondo.StrTransaccion,
+					fondo.IntDocumento,
+					fondo.IntEmpresa,
+					fondo.IntOrigen,
+					fondo.StrArchivo,
+				});
+
+				return Request.CreateResponse(HttpStatusCode.OK, result);
+			}
+			catch (ExcepcionHgi e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+			}
+			catch (Exception e)
+			{
+				//Aqui debemos colocar el objeto con el que se va a responder
+				return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+			}
+		}
+
 		#endregion
 
 		/// <summary>

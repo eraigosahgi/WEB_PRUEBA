@@ -75,6 +75,15 @@ app.service('SrvDispersionFondos', function ($http, $location, $q) {
 		});
 	}
 
+	this.EliminarCodigos = function (lista_codigos) {
+		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DispersionFondos/EliminarCodigos', data: lista_codigos, method: 'Put' }).then(function (response) {
+			return response.data;
+		}, function (response) {
+			ErrorGeneral(response.data);
+			return $q.reject(response.data);
+		});
+	}
+
 	// Generar archivo plano
 	this.GenerarArchivoPlano = function (objDatosArchivoPlano) {
 		return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DispersionFondos/GenerarArchivoPlano', data: objDatosArchivoPlano, method: 'Post' }).then(function (response) {
