@@ -1328,7 +1328,7 @@ namespace HGIWebApi.ApiControllers
                     det_mostrar_serie1 = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSerie1 == 1) ? true : false,
                     det_mostrar_serie2 = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSerie2 == 1) ? true : false,
                     det_mostrar_serie3 = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSerie3 == 1) ? true : false,
-
+                    maneja_incremento_serie = (auth.App_Edicion_Codigo < 1) ? true : (transaccion.IntIncrementaSerie == 1) ? true : false,
                     fecha_inicial_periodo = calendario.DatFechaInicial,
                     fecha_final_periodo = calendario.DatFechaFinal,
                     observaciones = transaccion.StrObservaciones,

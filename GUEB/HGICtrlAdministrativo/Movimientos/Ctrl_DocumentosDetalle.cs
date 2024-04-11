@@ -181,7 +181,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 objeto.StrTalla = !string.IsNullOrWhiteSpace(detalle.StrTalla) ? detalle.StrTalla : "0";
                 objeto.StrLote = !string.IsNullOrWhiteSpace(detalle.StrLote) ? detalle.StrLote : "0";
                 objeto.StrColor = !string.IsNullOrWhiteSpace(detalle.StrColor) ? detalle.StrColor : "0";
-                objeto.IntFactor = (detalle.IntFactor != null) ? detalle.IntFactor : 1;
+                objeto.IntFactor = (detalle.IntFactor != 0) ? detalle.IntFactor : 1;
                 objeto.StrActivoFijo = "0";
                 //Si el detalle de la bodega, esta en null
                 if (string.IsNullOrWhiteSpace(detalle.IntBodega))
@@ -195,32 +195,60 @@ namespace HGICtrlAdministrativo.Movimientos
                     objeto.IntBodega = detalle.IntBodega;
                 }
 
-                //Se agrega logica para validar que la serie no se repita en algún producto
-                int numero_mas_alto = 0;
-                List<TblDetalleDocumentos> _detalles = ConsultarporProducto(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrProducto).ToList();
-                try
-                {
 
-                    if (_detalles.Count() > 0)
+                Ctrl_Transacciones ctrl = new Ctrl_Transacciones(autenticacion);
+                TblTransacciones transaccion = ctrl.Consultar(detalle.IntTransaccion);
+
+                if (transaccion.IntIncrementaSerie == 0)
+                {
+                    objeto.StrSerie = !string.IsNullOrWhiteSpace(detalle.StrSerie) ? detalle.StrSerie : "0";
+                }
+                else
+                {
+                    if (string.IsNullOrWhiteSpace(detalle.StrSerie))
                     {
-                        foreach (var item in _detalles)
-                        {
-                            if (numero_mas_alto < Convert.ToInt32(item.StrSerie))
-                            {
-                                numero_mas_alto = Convert.ToInt32(item.StrSerie);
-                            }
-                        }
+                        throw new ApplicationException("La serie no valida");
                     }
-                }
-                catch (Exception)
-                {
-                    objeto.StrSerie = "1";
+                    else
+                    {
+                        objeto.StrSerie = detalle.StrSerie;
+                    }
+
+                    ////Se agrega logica para validar que la serie no se repita en algún producto
+                    //int numero_mas_alto = 0;
+                    //List<TblDetalleDocumentos> _detalles = ConsultarporProducto(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrProducto).ToList();
+                    //try
+                    //{
+
+                    //    if (_detalles.Count() > 0)
+                    //    {
+                    //        foreach (var item in _detalles)
+                    //        {
+                    //            if (numero_mas_alto < Convert.ToInt32(item.StrSerie))
+                    //            {
+                    //                numero_mas_alto = Convert.ToInt32(item.StrSerie);
+                    //            }
+                    //        }
+                    //    }
+                    //}
+                    //catch (Exception)
+                    //{
+                    //    objeto.StrSerie = "1";
+                    //}
+
+                    //if (Convert.ToInt32(detalle.StrSerie) > numero_mas_alto)
+                    //{
+                    //    objeto.StrSerie = detalle.StrSerie;
+                    //}
+                    //else
+                    //{
+                    //    objeto.StrSerie = Convert.ToString(numero_mas_alto + 1);
+                    //}
                 }
 
-                objeto.StrSerie = Convert.ToString(numero_mas_alto + 1);
-                objeto.StrSerie1 = "0";
-                objeto.StrSerie2 = "0";
-                objeto.StrSerie3 = "0";
+                objeto.StrSerie1 = !string.IsNullOrWhiteSpace(detalle.StrSerie1) ? detalle.StrSerie1 : "0";
+                objeto.StrSerie2 = !string.IsNullOrWhiteSpace(detalle.StrSerie2) ? detalle.StrSerie2 : "0";
+                objeto.StrSerie3 = !string.IsNullOrWhiteSpace(detalle.StrSerie3) ? detalle.StrSerie3 : "0";
                 objeto.IntCantidadDoc = objeto.IntCantidad;
 
 
@@ -255,6 +283,37 @@ namespace HGICtrlAdministrativo.Movimientos
             }
 
             return objeto;
+        }
+
+        /// <summary>
+        /// Obtiene la ultima serie
+        /// </summary>
+        /// <param name="transaccion"></param>
+        /// <param name="documento"></param>
+        /// <returns></returns>
+        public int UltimaSerie(string transaccion, int documento)
+        {
+            int numero_mas_alto = 0;
+            List<TblDetalleDocumentos> _detalles = Consultar(transaccion, documento).ToList();
+            try
+            {
+
+                if (_detalles.Count() > 0)
+                {
+                    foreach (var item in _detalles)
+                    {
+                        if (numero_mas_alto < Convert.ToInt32(item.StrSerie))
+                        {
+                            numero_mas_alto = Convert.ToInt32(item.StrSerie);
+                        }
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                numero_mas_alto = 1;
+            }
+            return (numero_mas_alto + 1);
         }
 
         /// <summary>

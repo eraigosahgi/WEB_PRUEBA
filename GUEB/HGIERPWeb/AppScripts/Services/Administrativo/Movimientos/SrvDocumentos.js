@@ -161,6 +161,16 @@
         });
     }
 
+    //Consultar Ultima Serie
+    this.ObtenerUltimaSerie = function (codigo_transaccion, codigo_documento) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/ConsultarUltimaSerie?codigo_transaccion=' + codigo_transaccion + '&codigo_documento=' + codigo_documento).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     this.ValidaVlrUnitario = function (transaccion, producto, bodega, tercero, fecha, valor_unitario) {
         return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/ValidaVlrUnitario?transaccion=' + transaccion + '&producto=' + producto + '&bodega=' + bodega + '&tercero=' + tercero + '&fecha=' + fecha + '&valor_unitario=' + valor_unitario).then(function (response) {
             return response.data;
@@ -199,7 +209,6 @@
             return $q.reject(response.data);
         });
     }
-
 
     //Obtener Pago POS
     this.ObtenerPorDocumentoPagoPos = function (codigo_transaccion, codigo_documento) {

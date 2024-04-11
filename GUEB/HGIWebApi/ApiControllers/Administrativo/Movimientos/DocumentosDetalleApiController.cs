@@ -481,9 +481,41 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 		}
 
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/DocumentosDetalle/ConsultarUltimaSerie")]
+        public HttpResponseMessage ConsultarUltimaSerie(string codigo_transaccion, int codigo_documento, bool valida_permiso = false)
+        {
+            try
+            {
+                // Actualizar permiso
+                ActualizarPermisoAplicacion();
 
-		// GET: api/TransaccionesApi
-		[JwtAuthentication]
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_DocumentosDetalle _ctrl = new Ctrl_DocumentosDetalle(auth);
+
+                int result = 0;
+                try
+                {
+                    result = _ctrl.UltimaSerie(codigo_transaccion, codigo_documento);
+                }
+                catch (Exception)
+                {
+                    		
+                }
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        // GET: api/TransaccionesApi
+        [JwtAuthentication]
 		[HttpGet]
 		[Route("api/DocumentosDetalle/ValidaVlrUnitario")]
 		public HttpResponseMessage ValidaVlrUnitario(string transaccion, string producto, string bodega, string tercero, DateTime fecha, double valor_unitario)
@@ -670,6 +702,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     det.StrColor,
                     det.StrTalla,
                     det.IntFactor,
+                    det.StrSerie,
+                    det.StrSerie1,
+                    det.StrSerie2,
+                    det.StrSerie3,
                     IntTotal = (det.IntValorTotal) + (det.IntValorIva + det.IntVrImpuesto1 + det.IntVrImpuesto2) - det.IntValorDescuento
                 }).OrderBy(d => d.IntId),
 				facturae = new

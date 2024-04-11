@@ -719,6 +719,10 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     det.StrTalla,
                     det.StrColor,
                     det.IntFactor,
+                    det.StrSerie,
+                    det.StrSerie1,
+                    det.StrSerie2,
+                    det.StrSerie3,
                     IntTotal = (det.IntValorTotal) + (det.IntValorIva + det.IntVrImpuesto1 + det.IntVrImpuesto2) - det.IntValorDescuento
                 }).OrderBy(d => d.IntId),
                 facturae = new
