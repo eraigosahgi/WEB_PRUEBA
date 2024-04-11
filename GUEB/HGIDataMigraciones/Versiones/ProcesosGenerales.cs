@@ -185,11 +185,17 @@ namespace HGIDataMigraciones
 			{
 				string script = @"
 					/********** INSERTA TODOS LOS PERMISOS A LOS USUARIOS EXISTENTES **********/
+					/*Se Inahiblitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpcXUsuario DISABLE TRIGGER ALL;
+
 					INSERT INTO TblOpcXUsuario (Aplicacion,Opcion, Usuario)
 					SELECT TblOpciones.Aplicacion,TblOpciones.IdOpcion as Opcion ,  TblUsuarios.StrIdUsuario as Usuario
 					FROM TblOpciones, TblUsuarios
 					WHERE(CAST(TblOpciones.Aplicacion as nvarchar) + '-'+CAST(TblOpciones.IdOpcion as nvarchar) + '-'+ TblUsuarios.StrIdUsuario)
 					NOT IN(Select CAST(TblOpcXUsuario.Aplicacion as nvarchar) + '-'+ CAST(Opcion as nvarchar)  + '-'+ Usuario From TblOpcXUsuario)
+
+					/*Se habilitan todos los trigger de la tabla*/
+					ALTER TABLE TblOpcXUsuario ENABLE TRIGGER ALL;
 				";
 
 				if (!string.IsNullOrWhiteSpace(usuario_filtro))
@@ -248,6 +254,8 @@ namespace HGIDataMigraciones
 						script = GestionPermisos.PermisosHappgiNomina(auth);
 					else if (auth.app_codigo == CodigosAplicativo.HappgiPos.GetHashCode())
 						script = GestionPermisos.PermisosHappgiPos(auth);
+					else if (auth.app_codigo == CodigosAplicativo.HappgiCRM.GetHashCode())
+						script = GestionPermisos.PermisosHappgiCRM(auth);
 
 					if (!string.IsNullOrWhiteSpace(script))
 					{

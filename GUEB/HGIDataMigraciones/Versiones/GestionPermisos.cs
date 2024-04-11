@@ -1595,10 +1595,10 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(23, "23101173", "Parametro 4 Productos", "AProdParametro4", "Ppal", 3, "Maestro Parametro4 de Productos", "231011", 1, 1);
 				script += GestionPermisoBD(23, "23101174", "Parametro 5 Productos", "AProdParametro5", "Ppal", 3, "Maestro Parametro5 de Productos", "231011", 1, 1);
 				script += GestionPermisoBD(23, "23101175", "Parametro 6 Productos", "AProdParametro6", "Ppal", 3, "Maestro Parametro6 de Productos", "231011", 1, 1);
-				script += GestionPermisoBD(23, "2310118", "Categorias", "ACategorias", "Ppal", 3, "Maestro de Categorias", "231011", 1, 1);
+				script += GestionPermisoBD(23, "2310118", "Categorias", "ACategorias", "Ppal", 3, "Maestro de Categorias", "231011", 1, 1, "icon-bookmark", "CategoriasProd");
 				script += GestionPermisoBD(23, "2310119", "Tallas", "ATallas", "Ppal", 3, "Maestro de Tallas", "231011", 1, 1);
-				script += GestionPermisoBD(23, "231011901", "Colores", "AColores", "Ppal", 3, "Maestro de Colores", "231011", 1, 1);
-				script += GestionPermisoBD(23, "23101111", "Característica", "ACaracteristica", "Ppal", 3, "Maestro de Caracteristica", "231011", 1, 1);
+				script += GestionPermisoBD(23, "23101110", "Colores", "AColores", "Ppal", 3, "Maestro de Colores", "231011", 1, 1);
+				script += GestionPermisoBD(23, "23101111", "Característica", "ACaracteristica", "Ppal", 3, "Maestro de Caracteristica", "231011", 1, 1, "icon-stack4", "Caracteristicas");
 				script += GestionPermisoBD(23, "23101112", "Lista Chequeo", "ACaracteristicasLinea", "Ppal", 3, "Maestro de Lista de Chequeo", "231011", 1, 1);
 				script += GestionPermisoBD(23, "23101113", "Estaciones", "AEstaciones", "Ppal", 1, "Maestro de Estaciones", "231011", 1, 1);
 				script += GestionPermisoBD(23, "23101114", "Establecimientos", "AEstablecimientos", "Ppal", 1, "Maestro de Establecimientos", "231011", 1, 1);
@@ -1912,64 +1912,6 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(23, "2310652", "Medicion", "UCMMedicion", "Ppal", 3, "Medicion", "231065", 1, 1);
 				script += GestionPermisoBD(23, "2310653", "Analisis", "UCMAnalisis", "Ppal", 3, "Analisis", "231065", 1, 0);
 				script += GestionPermisoBD(23, "2310654", "Acciones", "AAcciones", "Ppal", 3, "Registros de Acciones (Correctivas, preventivas, mejora, etc)", "231065", 1, 1);
-
-				//CRM
-				script += GestionPermisoBD(23, "23107", "CRM", "Crm", "Ppal", 2, "", "23", 0, 1);
-				script += GestionPermisoBD(23, "231070", "Maestros CRM", "CGMaestrosCrm", "Ppal", 3, "Maestros CRM", "23107", 0, 1);
-				script += GestionPermisoBD(23, "2310701", "Areas", "CrmAreas", "Ppal", 3, "Areas de agrupamiento de los usuarios", "231070", 1, 1);
-				script += GestionPermisoBD(23, "2310702", "Tipos de Casos", "CrmTipoEvento", "Ppal", 3, "Tipos de Casos", "231070", 1, 1);
-				script += GestionPermisoBD(23, "2310703", "Actividades de Casos", "CrmActividades", "Ppal", 3, "Actividades de Casos", "231070", 1, 1);
-				script += GestionPermisoBD(23, "2310704", "Diagnósticos de Casos", "CrmDiagnostico", "Ppal", 3, "Diagnósticos de Casos", "231070", 1, 1);
-				script += GestionPermisoBD(23, "2310705", "Estados", "CrmEstados", "Ppal", 3, "Estados de Casos", "231070", 1, 1);
-				script += GestionPermisoBD(23, "2310706", "Referencias de Casos", "CrmReferencia", "Ppal", 3, "Referencias de Casos", "231070", 1, 1);
-				script += GestionPermisoBD(23, "2310707", "Causas", "CrmCausas", "Ppal", 3, "Causas de Casos", "231070", 1, 1);
-				script += GestionPermisoBD(23, "2310708", "Versiones", "AVersiones", "Ppal", 3, "Versiones de Casos", "231070", 1, 1);
-				script += GestionPermisoBD(23, "2310709", "Proveedores", "ACompetidores", "Ppal", 3, "Proveedores", "231070", 1, 1);
-				script += GestionPermisoBD(23, "23107010", "Fuentes", "AFuentes", "Ppal", 3, "Fuentes", "231070", 1, 1);
-				script += GestionPermisoBD(23, "23107011", "Resultados", "AResultados", "Ppal", 3, "Maestro de Resultados", "231070", 1, 1);
-				script += GestionPermisoBD(23, "23107012", "MarcasRef", "AMarcasRef", "Ppal", 3, "Maestro de Marcas de Referencias", "231070", 1, 1);
-				script += GestionPermisoBD(23, "23107013", "LineasRef", "ALineasRef", "Ppal", 3, "Maestro de Lineas de Referencias", "231070", 1, 1);
-				script += GestionPermisoBD(23, "23107014", "Niveles", "ANiveles", "Ppal", 3, "Maestro de Niveles", "231070", 1, 1);
-				script += GestionPermisoBD(23, "23107015", "Oportunidad Edades", "AOportunidadEdades", "Ppal", 3, "Maestro de Oportunidad Edades", "231070", 1, 1);
-				script += GestionPermisoBD(23, "23107016", "Oportunidad Presupuesto", "AOportunidadPresupuesto", "Ppal", 3, "Maestro de Oportunidad Presupuesto", "231070", 1, 1);
-				script += GestionPermisoBD(23, "23107017", "parametro 1 ", "ACrmParametro1", "Ppal", 3, "Maestro parametro1 CRM", "231070", 1, 1);
-				script += GestionPermisoBD(23, "23107018", "parametro 2 ", "ACrmParametro2", "Ppal", 3, "Maestro parametro2 CRM", "231070", 1, 1);
-				script += GestionPermisoBD(23, "23107019", "parametro 3 ", "ACrmParametro3", "Ppal", 3, "Maestro parametro2 CRM", "231070", 1, 1);
-				script += GestionPermisoBD(23, "23107020", "Descuentos ", "ACrmDescuentos", "Ppal", 3, "Maestro de Descuentos", "231070", 1, 1);
-				script += GestionPermisoBD(23, "23107021", "Campañas correos", "ACampanias", "Ppal", 3, "Maestro de Campañas correo", "231070", 1, 0);
-				script += GestionPermisoBD(23, "23107022", "Campañas SMS", "ACampaniasSms", "Ppal", 3, "Maestro de Campañas SMS", "231070", 1, 0);
-				script += GestionPermisoBD(23, "231071", "Servicio", "CGServicio", "Ppal", 3, "Servicio", "23107", 0, 1);
-				script += GestionPermisoBD(23, "2310711", "Contratos", "USContratos", "Ppal", 3, "Contratos de Terceros", "231071", 1, 1);
-				script += GestionPermisoBD(23, "2310712", "Casos", "USRegistroCaso", "Ppal", 3, "Casos o Eventos x Tercero", "231071", 1, 1);
-				script += GestionPermisoBD(23, "2310713", "Consulta Casos", "USConsultaCaso", "Ppal", 3, "Consulta y edición de Casos", "231071", 1, 0);
-				script += GestionPermisoBD(23, "2310714", "Agenda", "USAgenda", "Ppal", 3, "Agenda de Citas", "231071", 1, 1);
-				script += GestionPermisoBD(23, "2310715", "CDR", "USCDR", "Ppal", 3, "Call Detail Record", "231071", 1, 0);
-				script += GestionPermisoBD(23, "231072", "Gestión Comercial", "CGGestionComercial", "Ppal", 3, "Gestión Comercial", "23107", 0, 1);
-				script += GestionPermisoBD(23, "2310721", "Oportunidades", "CGCOportunidades", "Ppal", 3, "Oportunidades de Negocio", "231072", 1, 1);
-				script += GestionPermisoBD(23, "2310722", "Gestion Terceros", "CGCGestionTerceros", "Ppal", 3, "Gestión de Terceros", "231072", 1, 1);
-				script += GestionPermisoBD(23, "2310723", "Tipo Encuestas", "ATipoEncuestas", "Ppal", 3, "Tipo Encuestas", "231072", 1, 0);
-				script += GestionPermisoBD(23, "2310724", "Parametrización Puntos", "CGPuntos", "Ppal", 3, "Parametrización de Puntos", "231072", 1, 1);
-				script += GestionPermisoBD(23, "2310725", "Ofertas", "CGOfertas", "Ppal", 3, "Ofertas", "231072", 1, 1);
-				script += GestionPermisoBD(23, "231073", "Visor Gerencial", "CGVisorGerencial", "Ppal", 2, "Visor Gerencial", "23107", 0, 0);
-				script += GestionPermisoBD(23, "2310731", "Visor Gerencial", "UFVisorGerencial", "Ppal", 2, "Consulta y Graficación de Movimientos", "231073", 1, 0);
-				script += GestionPermisoBD(23, "2310732", "HgiNet Excel", "UFExcel", "Ppal", 3, "Archivos Excel Con Funciones HgiNet", "231073", 1, 0);
-				script += GestionPermisoBD(23, "231074", "Gestión Documental", "CGGestionDocumental", "Ppal", 3, "Gestión Documental", "23107", 0, 1);
-				script += GestionPermisoBD(23, "2310741", "Documentos", "UGestionDocumental", "Ppal", 3, "Gestión de Documentos", "231074", 1, 1);
-				script += GestionPermisoBD(23, "2310742", "Clases", "AClasesDoc", "Ppal", 3, "Clases de Documento", "231074", 1, 1);
-				script += GestionPermisoBD(23, "2310743", "Tipos", "ATiposDoc", "Ppal", 3, "Tipos de Documento", "231074", 1, 1);
-				script += GestionPermisoBD(23, "231075", "Gestión Correos", "GGestionCorreos", "Ppal", 3, "Gestión Correos", "23107", 0, 0);
-				script += GestionPermisoBD(23, "2310751", "Correos", "BCorreos", "Ppal", 3, "Correos", "231075", 1, 0);
-				script += GestionPermisoBD(23, "2310752", "SMS", "BSms", "Ppal", 3, "SMS", "231075", 1, 0);
-
-				// Opciones.idOpcion = "10752"
-				// Opciones.nOpcion = "Correos Bloq"
-				// Opciones.nControl = "BCorreosBloq"
-				// Opciones.nMenu = "Ppal"
-				// Opciones.nEdicion = 3
-				// Opciones.ndescripcion = "Correos Bloqueados"
-				// Opciones.OpcionPadre = "1075"
-				// Opciones.IdImagen = 1
-				// CrearOpcion(Opciones)
 
 				// P.H
 				script += GestionPermisoBD(23, "23108", "P.H", "Ph", "Ppal", 3, "", "23", 0, 1, "icon-primitive-dot");
@@ -2649,6 +2591,104 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(26, "265004", "Sistema", "Reportes", "Ppal", 1, "", "26500", 0, 0, "icon-primitive-dot");
 				script += GestionPermisoBD(26, "2650041", "Seguridad", "Reportes", "Ppal", 1, "", "265004", 0, 0, "icon-hammer-wrench", "POSRSeguridad");
 
+
+				return script;
+			}
+			catch (Exception exception)
+			{
+				throw new ApplicationException(exception.Message, exception.InnerException);
+			}
+		}
+
+		/// <summary>
+		/// Crea el script de la lista de opciones disponibles para HAPPGI - Modulo CRM
+		/// </summary>
+		/// <param name="auth">objeto con variables de autenticación</param>
+		/// <returns></returns>
+		public static string PermisosHappgiCRM(ObjAutenticacion auth)
+		{
+			try
+			{
+				byte seguridad_campos = 0;
+				try
+				{
+					DataTable dt_empresa = ObtenerEmpresaUsuario(auth);
+					seguridad_campos = System.Convert.ToByte(dt_empresa.Rows[0]["IntSeguridadEnCampos"]);
+				}
+				catch (Exception) { seguridad_campos = 0; }
+
+				string script = "";
+
+				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", 1, "", "0", 0, 1);
+				script += GestionPermisoBD(27, "27", "HGI CRM", "HgiNetCrm", "Ppal", 1, "", "0", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "27107", "CRM", "Crm", "Ppal", 2, "", "27", 0, 1, "icon-primitive-dot");
+
+				//CRM
+				//Maestros
+				script += GestionPermisoBD(27, "271070", "Maestros CRM", "CGMaestrosCrm", "Ppal", 3, "Maestros CRM", "27107", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "2710701", "Areas", "CrmAreas", "Ppal", 3, "Areas de agrupamiento de los usuarios", "271070", 1, 1, "icon-vector2", "Areas");
+				script += GestionPermisoBD(27, "2710702", "Tipos de Casos", "CrmTipoEvento", "Ppal", 3, "Tipos de Casos", "271070", 1, 1, "icon-spell-check", "TiposCasos");
+				script += GestionPermisoBD(27, "2710703", "Actividades de Casos", "CrmActividades", "Ppal", 3, "Actividades de Casos", "271070", 1, 1, "icon-insert-template", "ActividadesCasos");
+				script += GestionPermisoBD(27, "2710704", "Diagnósticos de Casos", "CrmDiagnostico", "Ppal", 3, "Diagnósticos de Casos", "271070", 1, 1, "icon-command", "Diagnosticos");
+				script += GestionPermisoBD(27, "2710705", "Estados", "CrmEstados", "Ppal", 3, "Estados de Casos", "271070", 1, 1, "icon-menu6", "EstadosCrm");
+				script += GestionPermisoBD(27, "2710706", "Referencias de Casos", "CrmReferencia", "Ppal", 3, "Referencias de Casos", "271070", 1, 1, "icon-cube3", "ReferenciasCasos");
+				script += GestionPermisoBD(27, "2710707", "Causas", "CrmCausas", "Ppal", 3, "Causas de Casos", "271070", 1, 1, "icon-pyramid2", "Causas");
+				script += GestionPermisoBD(27, "2710708", "Versiones", "AVersiones", "Ppal", 3, "Versiones de Casos", "271070", 1, 1, "icon-versions", "Versiones");
+				script += GestionPermisoBD(27, "2710709", "Proveedores", "ACompetidores", "Ppal", 3, "Proveedores", "271070", 1, 1, "icon-alignment-unalign", "Proveedores");
+				script += GestionPermisoBD(27, "27107010", "Fuentes", "AFuentes", "Ppal", 3, "Fuentes", "271070", 1, 1, "icon-diff-modified", "Fuentes");
+				script += GestionPermisoBD(27, "27107011", "Resultados", "AResultados", "Ppal", 3, "Maestro de Resultados", "271070", 1, 1, "icon-clippy", "Resultados");
+				script += GestionPermisoBD(27, "27107012", "MarcasRef", "AMarcasRef", "Ppal", 3, "Maestro de Marcas de Referencias", "271070", 1, 1, "icon-price-tags", "MarcasRef");
+				script += GestionPermisoBD(27, "27107013", "LineasRef", "ALineasRef", "Ppal", 3, "Maestro de Lineas de Referencias", "271070", 1, 1, "icon-repo-forked", "LineasRef");
+				script += GestionPermisoBD(27, "27107014", "Niveles", "ANiveles", "Ppal", 3, "Maestro de Niveles", "271070", 1, 1, "icon-move-up2", "Niveles");
+				//script += GestionPermisoBD(27, "27107015", "Oportunidad Edades", "AOportunidadEdades", "Ppal", 3, "Maestro de Oportunidad Edades", "271070", 1, 1);
+				//script += GestionPermisoBD(27, "27107016", "Oportunidad Presupuesto", "AOportunidadPresupuesto", "Ppal", 3, "Maestro de Oportunidad Presupuesto", "271070", 1, 1);
+				script += GestionPermisoBD(27, "27107017", "parametro 1 ", "ACrmParametro1", "Ppal", 3, "Maestro parametro1 CRM", "271070", 1, 1, "icon-equalizer", "CrmParametro1");
+				script += GestionPermisoBD(27, "27107018", "parametro 2 ", "ACrmParametro2", "Ppal", 3, "Maestro parametro2 CRM", "271070", 1, 1, "icon-equalizer", "CrmParametro2");
+				script += GestionPermisoBD(27, "27107019", "parametro 3 ", "ACrmParametro3", "Ppal", 3, "Maestro parametro2 CRM", "271070", 1, 1, "icon-equalizer", "CrmParametro3");
+				script += GestionPermisoBD(27, "27107020", "Descuentos", "ACrmDescuentos", "Ppal", 3, "Maestro de Descuentos", "271070", 1, 1, "icon-percent", "Descuentos");
+				//script += GestionPermisoBD(27, "27107021", "Campañas Correos", "ACampanias", "Ppal", 3, "Maestro de Campañas correo", "271070", 1, 0, "icon-mailbox", "CampanasCorreos");
+				//script += GestionPermisoBD(27, "27107022", "Campañas SMS", "ACampaniasSms", "Ppal", 3, "Maestro de Campañas SMS", "271070", 1, 0, "icon-mobile", "CampanasSms");
+
+				//Servicio
+				script += GestionPermisoBD(27, "271071", "Servicio", "CGServicio", "Ppal", 3, "Servicio", "27107", 0, 1, "icon-primitive-dot");
+				//script += GestionPermisoBD(27, "2710711", "Contratos", "USContratos", "Ppal", 3, "Contratos de Terceros", "271071", 1, 1);
+				script += GestionPermisoBD(27, "2710712", "Casos", "USRegistroCaso", "Ppal", 3, "Casos o Eventos x Tercero", "271071", 1, 1, "icon-puzzle2", "Casos");
+				script += GestionPermisoBD(27, "2710713", "Agenda", "USAgenda", "Ppal", 3, "Agenda de Citas", "271071", 1, 1, "icon-calendar2", "Agenda");
+				script += GestionPermisoBD(27, "2710714", "CDR", "USCDR", "Ppal", 3, "Call Detail Record", "271071", 1, 0);
+
+				//Gestión Comercial
+				//script += GestionPermisoBD(27, "271072", "Gestión Comercial", "CGGestionComercial", "Ppal", 3, "Gestión Comercial", "27107", 0, 1);
+				//script += GestionPermisoBD(27, "2710721", "Oportunidades", "CGCOportunidades", "Ppal", 3, "Oportunidades de Negocio", "271072", 1, 1);
+				//script += GestionPermisoBD(27, "2710722", "Gestion Terceros", "CGCGestionTerceros", "Ppal", 3, "Gestión de Terceros", "271072", 1, 1);
+				//script += GestionPermisoBD(27, "2710723", "Tipo Encuestas", "ATipoEncuestas", "Ppal", 3, "Tipo Encuestas", "271072", 1, 0);
+				//script += GestionPermisoBD(27, "2710724", "Parametrización Puntos", "CGPuntos", "Ppal", 3, "Parametrización de Puntos", "271072", 1, 1);
+				//script += GestionPermisoBD(27, "2710725", "Ofertas", "CGOfertas", "Ppal", 3, "Ofertas", "271072", 1, 1);
+
+				//Visor Gerencial
+				script += GestionPermisoBD(27, "271073", "Visor Gerencial", "CGVisorGerencial", "Ppal", 2, "Visor Gerencial", "27107", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "2710731", "Visor Gerencial", "UFVisorGerencial", "Ppal", 2, "Consulta y Graficación de Movimientos", "271073", 1, 0, "icon-primitive-dot", "VisorGerencial");
+				//script += GestionPermisoBD(27, "2710732", "HgiNet Excel", "UFExcel", "Ppal", 3, "Archivos Excel Con Funciones HgiNet", "271073", 1, 0);
+
+				//Gestión Documental
+				//script += GestionPermisoBD(27, "271074", "Gestión Documental", "CGGestionDocumental", "Ppal", 3, "Gestión Documental", "27107", 0, 1);
+				//script += GestionPermisoBD(27, "2710741", "Documentos", "UGestionDocumental", "Ppal", 3, "Gestión de Documentos", "271074", 1, 1);
+				//script += GestionPermisoBD(27, "2710742", "Clases", "AClasesDoc", "Ppal", 3, "Clases de Documento", "271074", 1, 1);
+				//script += GestionPermisoBD(27, "2710743", "Tipos", "ATiposDoc", "Ppal", 3, "Tipos de Documento", "271074", 1, 1);
+
+				//Gestión Correos
+				//script += GestionPermisoBD(27, "271075", "Gestión Correos", "GGestionCorreos", "Ppal", 3, "Gestión Correos", "27107", 0, 0);
+				//script += GestionPermisoBD(27, "2710751", "Correos", "BCorreos", "Ppal", 3, "Correos", "271075", 1, 0);
+				//script += GestionPermisoBD(27, "2710752", "SMS", "BSms", "Ppal", 3, "SMS", "271075", 1, 0);
+
+				// Opciones.idOpcion = "10752"
+				// Opciones.nOpcion = "Correos Bloq"
+				// Opciones.nControl = "BCorreosBloq"
+				// Opciones.nMenu = "Ppal"
+				// Opciones.nEdicion = 3
+				// Opciones.ndescripcion = "Correos Bloqueados"
+				// Opciones.OpcionPadre = "1075"
+				// Opciones.IdImagen = 1
+				// CrearOpcion(Opciones)
 
 				return script;
 			}
