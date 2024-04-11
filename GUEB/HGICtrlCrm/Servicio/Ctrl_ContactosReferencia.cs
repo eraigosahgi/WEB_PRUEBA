@@ -51,7 +51,8 @@ namespace HGICtrlCrm.Servicio
                                 //IntPerfil = contactos.IntPerfil,
                                 //StrDireccion = contactos.StrDireccion,
                                 //StrCiudad = contactos.StrCiudad,
-                                //IdSeguridad = contactos.IdSeguridad,
+                                tipo = "Lista de contactos",
+                                IdSeguridad = c.IdSeguridad,
                             }).Distinct().ToList();
                 
                 // Realizar consulta
@@ -73,5 +74,7 @@ namespace HGICtrlCrm.Servicio
         public string StrTercero { get; set; }
         public string StrApellidos { get; set; }
         public string StrNombres { get; set; }
+        public string tipo { get; set; }
+        public Guid IdSeguridad { get; set; }
     }
 }
