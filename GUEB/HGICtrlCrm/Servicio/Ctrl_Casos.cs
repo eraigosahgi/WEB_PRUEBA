@@ -30,9 +30,9 @@ namespace HGICtrlCrm.Servicio
         }
 
         /// <summary>
-        /// Obtiene caso por código.
+        /// Obtiene caso por ID de seguridad.
         /// </summary>
-        /// <param name="codigo">Código o ID de seguridad del caso</param>
+        /// <param name="codigo">ID de seguridad del caso</param>
         /// <returns>Datos del caso.</returns>
         /// <author>Walter Rodríguez C.</author>
         public TblEventos Consultar(Guid codigo)
@@ -42,6 +42,24 @@ namespace HGICtrlCrm.Servicio
 
             var datos = (from item in context.TblEventos
                          where item.IdSeguridad == codigo
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Obtiene caso por código.
+        /// </summary>
+        /// <param name="codigo">Código del caso</param>
+        /// <returns>Datos del caso.</returns>
+        /// <author>Walter Rodríguez C.</author>
+        public TblEventos Consultar(int codigo)
+        {
+            if (string.IsNullOrEmpty(codigo.ToString()))
+                throw new ApplicationException("No se encontró el registro.");
+
+            var datos = (from item in context.TblEventos
+                         where item.IntIdEvento == codigo
                          select item).FirstOrDefault();
 
             return datos;

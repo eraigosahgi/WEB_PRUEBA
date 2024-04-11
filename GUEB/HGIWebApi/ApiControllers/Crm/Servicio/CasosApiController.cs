@@ -67,6 +67,56 @@ namespace HGIWebApi.ApiControllers
         }
 
         /// <summary>
+        /// Consulta caso por medio del código.
+        /// </summary>
+        /// <param name="codigo_caso">Número del caso.</param>
+        /// <param name="valida_permiso"></param>
+        /// <returns>Datos del caso.</returns>
+        /// <author>Walter Rodríguez C.</author>
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarPorCodigo(int codigo_caso, bool valida_permiso = true)
+        {
+            try
+            {
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                // Instanciar objeto del controlador
+                Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
+
+                // Obtener caso
+                TblEventos datos = _ctrl.Consultar(codigo_caso);
+
+                // Validar si se obtuvieron atos
+                if (datos == null) {
+                    // Respuesta exitosa
+                    return Request.CreateResponse(HttpStatusCode.OK, datos);
+                }
+
+                // Armar objeto de respuesta
+                object resultado;
+                resultado = new
+                {
+                    // Permisos
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    // Datos
+                    Datos = Convertir(datos)
+                };
+
+                // Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                // Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        /// <summary>
         /// Consulta casos de forma paginada.
         /// </summary>
         /// <param name="loadOptions"></param>
@@ -224,7 +274,7 @@ namespace HGIWebApi.ApiControllers
             {
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
-        }
+        }              
 
         /// <summary>
         /// Obtiene los permisos del usuario actual

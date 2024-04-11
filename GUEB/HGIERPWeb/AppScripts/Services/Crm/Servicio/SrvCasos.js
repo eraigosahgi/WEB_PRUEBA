@@ -23,6 +23,16 @@ app.service('SrvCasos', function ($http, $location, $q) {
         });
     }
 
+    // Obtener caso por código
+    this.ObtenerPorCodigo = function (caso) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Casos/ConsultarPorCodigo?codigo_caso=' + caso).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     //// Obtener casos por tercero
     //this.ObtenerPorTercero = function (codigo_tercero) {
     //    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Casos/ConsultarPorTercero?codigo_tercero=' + codigo_tercero).then(function (response) {

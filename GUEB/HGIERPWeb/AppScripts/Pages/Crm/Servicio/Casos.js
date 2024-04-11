@@ -1868,10 +1868,57 @@ Datos_Eventos_IntPorAvance;
     // Número de caso
     const CasosGestion_NumCaso = $("#Casos_IntIdEvento").dxNumberBox({
         tabIndex: codpermiso_Casos + 0,
-        min: 0,
         showSpinButtons: true,
         showClearButton: true,
-        inputAttr: { 'aria-label': 'Número del caso' },
+        value: null,
+        min: 0,
+        step: 1,
+        inputAttr: {
+            'aria-label': 'Número del caso',
+            style: "font-weight: bold; font-size: 14Px;",
+        },
+        buttons: [
+            {
+                name: 'Casos_IntIdEvento',
+                location: 'after',
+                options: {
+                    //text: 'Enter',
+                    icon: 'search',
+                    //stylingMode: 'text',
+                    width: 32,
+                    elementAttr: {
+                        class: 'Casos_IntIdEvento_Class',
+                        style: "background-color: #ededed; border-color: #ededed; margin-right: 3px;",
+                    },
+                    onClick() {
+                        // Obtener ID del documento
+                        Datos_Casos_IntIdEvento = $("#Casos_IntIdEvento").dxNumberBox("instance").option().value;
+
+                        // Validar si el campo está vacío
+                        if (Datos_Casos_IntIdEvento === '' || Datos_Casos_IntIdEvento == null){
+                            $('#Casos_IntIdEvento').dxNumberBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                validationRules: [
+                                    {
+                                        type: 'required',
+                                        message: 'Caso requerido(a)'
+                                    },
+                                ]
+                            });
+
+                            // Enfocar campo Documento
+                            CasosGestion_NumCaso.focus();
+
+                            return;
+                        }
+
+                        // Consultar caso
+                        $rootScope.consultarCaso(parseInt(Datos_Casos_IntIdEvento));
+                    },
+                },
+            }
+        ],
+        format: '#',
         onValueChanged: function (e) {
             // Obtener valor campo
             Datos_Casos_IntIdEvento = e.value;
@@ -1889,12 +1936,37 @@ Datos_Eventos_IntPorAvance;
                 });
             }
         },
-        ////ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        //onFocusOut: function (data){
-        //    if (Proceso == 'Nuevo'){
-        //        MaestroExiste_v2(AlmacenEventos, 'IntIdEvento', data.component._changedValue, 'Eventos');
-        //    }
-        //}
+        onKeyDown: function (e) {
+            // Obtener evento
+            let teclaPresionada = e.event.key;
+
+            // Validar si presionaron la tecla Enter
+            if (teclaPresionada == "Enter") {
+                // Obtener ID del documento
+                Datos_Casos_IntIdEvento = $("#Casos_IntIdEvento").dxNumberBox("instance").option().value;
+
+                // Validar si el campo está vacío
+                if (Datos_Casos_IntIdEvento === '' || Datos_Casos_IntIdEvento == null){
+                    $('#Casos_IntIdEvento').dxNumberBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        validationRules: [
+                            {
+                                type: 'required',
+                                message: 'Caso requerido(a)'
+                            },
+                        ]
+                    });
+
+                    // Enfocar campo Documento
+                    CasosGestion_NumCaso.focus();
+
+                    return;
+                }
+
+                // Consultar caso
+                $rootScope.consultarCaso(parseInt(Datos_Casos_IntIdEvento));
+            }
+        }
     }).dxValidator({
         validationGroup: ValidarGestionCasos,
         validationRules: [
@@ -4500,6 +4572,22 @@ Datos_Eventos_IntPorAvance;
         //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
         $('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
         $('#CONTROLADOR_CAMPO').focus();
+    }
+
+    // Consultar caso por medio del código
+    $rootScope.consultarCaso = function (codigo_caso) {
+        // Obtener casos
+        SrvCasos.ObtenerPorCodigo(codigo_caso).then(function (caso) {
+            // Mostrar mensaje si no se obtuvieron datos
+            if(caso == null){
+                LoadSwalBasic('error', 'Notificación', "Lo sentimos, no encontramos el caso #" + codigo_caso + ".", 'btn btn-danger', 'Aceptar');
+                
+                return;
+            }
+
+            // Actualizar formulario de gestión con los datos del caso
+            $rootScope.editarCaso(caso.Datos);
+        });
     }
 
     // Función para limpiar el formulario de gestión de casos
