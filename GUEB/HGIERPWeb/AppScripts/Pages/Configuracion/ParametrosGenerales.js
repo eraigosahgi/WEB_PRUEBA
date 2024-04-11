@@ -155,6 +155,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
         Datos_StrInvDesTalla,
         Datos_StrInvDesColor,
         Datos_IntDescLista,
+        Datos_StrDescSerie,
+        Datos_StrDescSerie1,
+        Datos_StrDescSerie2,
+        Datos_StrDescSerie3,
         Datos_StrIvaGeneral,
         Datos_IntFechaLote,
         Datos_IntCostoLote,
@@ -3150,7 +3154,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             //-- Subtab Documentos del tab Administrativo
 
             Datos_StrIvaGeneral = datos.StrIvaGeneral;
-            CargarListaLookup("/api/TarifasIva/ObtenerLista?true&valida_permiso=false", "TxtParametrosGenerales_StrIvaGeneral", "", "IntIdIva", "StrDescripcion", 10532233);
+            CargarListaLookup("/api/TarifasIva/ObtenerLista?true&valida_permiso=false", "TxtParametrosGenerales_StrIvaGeneral", "", "IntIdIva", "StrDescripcion", 10532237);
             $("#TxtParametrosGenerales_StrIvaGeneral").dxLookup({
                 dropDownOptions: {
                     hideOnOutsideClick: true,
@@ -3187,6 +3191,86 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                             TeclaEnterParametrosGenerales("TxtParametrosGenerales_IntDescLista");
                         }
                     });
+                }
+            });
+
+            $("#TxtParametrosGenerales_StrDescSerie").dxTextBox({
+                name: "TxtParametrosGenerales_StrDescSerie",
+                accessKey: "TxtParametrosGenerales_StrDescSerie",
+                mode: "text",
+                tabIndex: 10532233,
+                //width: "70%",
+                disabled: true,
+                value: datos.StrDescSerie,
+                onValueChanged: function (data) {
+                    Datos_StrDescSerie = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_StrDescSerie = datos.StrDescSerie;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_StrDescSerie");
+                    }
+                }
+            });
+
+            $("#TxtParametrosGenerales_StrDescSerie1").dxTextBox({
+                name: "TxtParametrosGenerales_StrDescSerie1",
+                accessKey: "TxtParametrosGenerales_StrDescSerie1",
+                mode: "text",
+                tabIndex: 10532234,
+                //width: "70%",
+                disabled: true,
+                value: datos.StrDescSerie1,
+                onValueChanged: function (data) {
+                    Datos_StrDescSerie1 = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_StrDescSerie1 = datos.StrDescSerie1;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_StrDescSerie1");
+                    }
+                }
+            });
+
+            $("#TxtParametrosGenerales_StrDescSerie2").dxTextBox({
+                name: "TxtParametrosGenerales_StrDescSerie2",
+                accessKey: "TxtParametrosGenerales_StrDescSerie2",
+                mode: "text",
+                tabIndex: 10532235,
+                //width: "70%",
+                disabled: true,
+                value: datos.StrDescSerie2,
+                onValueChanged: function (data) {
+                    Datos_StrDescSerie2 = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_StrDescSerie2 = datos.StrDescSerie2;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_StrDescSerie2");
+                    }
+                }
+            });
+
+            $("#TxtParametrosGenerales_StrDescSerie3").dxTextBox({
+                name: "TxtParametrosGenerales_StrDescSerie3",
+                accessKey: "TxtParametrosGenerales_StrDescSerie3",
+                mode: "text",
+                tabIndex: 10532236,
+                //width: "70%",
+                disabled: true,
+                value: datos.StrDescSerie3,
+                onValueChanged: function (data) {
+                    Datos_StrDescSerie3 = data.value;
+                },
+                onContentReady: function (data) {
+                    Datos_StrDescSerie3 = datos.StrDescSerie3;
+                }, onKeyDown: function (data) {
+                    if (data.event.key == "Enter") {
+                        TeclaEnterParametrosGenerales("TxtParametrosGenerales_StrDescSerie3");
+                    }
                 }
             });
 
@@ -4443,6 +4527,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
 
             // Campos pestaña Administrativo/Documentos
             $("#TxtParametrosGenerales_IntDescLista").dxCheckBox({ disabled: false });
+            $("#TxtParametrosGenerales_StrDescSerie").dxTextBox({ disabled: false });
+            $("#TxtParametrosGenerales_StrDescSerie1").dxTextBox({ disabled: false });
+            $("#TxtParametrosGenerales_StrDescSerie2").dxTextBox({ disabled: false });
+            $("#TxtParametrosGenerales_StrDescSerie3").dxTextBox({ disabled: false });
             $("#TxtParametrosGenerales_StrIvaGeneral").dxLookup({ disabled: false });
             
 
@@ -5010,6 +5098,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             $("#TxtParametrosGenerales_IntCostoLote").dxCheckBox({ disabled: true });
             $("#TxtParametrosGenerales_IntFactorLote").dxCheckBox({ disabled: true });
             $("#TxtParametrosGenerales_IntDescLista").dxCheckBox({ disabled: true });
+            $("#TxtParametrosGenerales_StrDescSerie").dxTextBox({ disabled: true });
+            $("#TxtParametrosGenerales_StrDescSerie1").dxTextBox({ disabled: true });
+            $("#TxtParametrosGenerales_StrDescSerie2").dxTextBox({ disabled: true });
+            $("#TxtParametrosGenerales_StrDescSerie3").dxTextBox({ disabled: true });
 
             // Campos pestaña Administrativo - POS
 
@@ -5308,6 +5400,10 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 IntInvColor: Datos_IntInvColor,
                 StrInvDesColor: Datos_StrInvDesColor,
                 IntDescLista: Datos_IntDescLista,
+                StrDescSerie: Datos_StrDescSerie,
+                StrDescSerie1: Datos_StrDescSerie1,
+                StrDescSerie2: Datos_StrDescSerie2,
+                StrDescSerie3: Datos_StrDescSerie3,
                 StrIvaGeneral: Datos_StrIvaGeneral,
                 IntFechaLote: Datos_IntFechaLote,
                 IntCostoLote: Datos_IntCostoLote,
@@ -6106,7 +6202,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         break;
                     }
                     else if ($rootScope.Edicion == 1) {
-                        $("#TxtParametrosGenerales_Redondear").dxSelectBox({ tabIndex: 10532232 });
+                        $("#TxtParametrosGenerales_Redondear").dxSelectBox({ tabIndex: 10532236 });
                         CambiarTabAdmin("Documentos", $rootScope.Edicion);
                         setTimeout(function () { $('#TxtParametrosGenerales_StrIvaGeneral').focus(); }, intervalo_cambio);
                         break;
@@ -6118,6 +6214,22 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "TxtParametrosGenerales_IntDescLista":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_StrDescSerie"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_StrDescSerie":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_StrDescSerie1"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_StrDescSerie1":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_StrDescSerie2"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_StrDescSerie2":
+                    setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_StrDescSerie3"]').focus(); }, intervalo_cambio);
+                    break;
+
+                case "TxtParametrosGenerales_StrDescSerie3":
                     setTimeout(function () { $('TxtParametrosGenerales_StrIvaGeneral').focus(); }, intervalo_cambio);
                     break;
 

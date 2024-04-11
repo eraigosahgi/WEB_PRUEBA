@@ -472,6 +472,11 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.IntLotexVencimiento = objeto.IntLotexVencimiento;
                     objeto_retorno.IntTalla = objeto.IntTalla;
                     objeto_retorno.IntColor = objeto.IntColor;
+                    objeto_retorno.IntManSerie = objeto.IntManSerie;
+                    objeto_retorno.IntManSerie1 = objeto.IntManSerie1;
+                    objeto_retorno.IntManSerie2 = objeto.IntManSerie2;
+                    objeto_retorno.IntManSerie3 = objeto.IntManSerie3;
+
 
 
                     //Cartera
@@ -486,6 +491,8 @@ namespace HGICtrlGeneral.Configuracion
                     objeto_retorno.StrFactorTexto = objeto.StrFactorTexto;
                     objeto_retorno.IntNoCantidadFactor = objeto.IntNoCantidadFactor;
                     objeto_retorno.IntAsignaFactor = objeto.IntAsignaFactor;
+                    objeto_retorno.IntCantidadxFactor = objeto.IntCantidadxFactor;
+
 
                 }
 
@@ -760,6 +767,10 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntTalla = 0;
                     objeto.IntColor = 0;
                     objeto.IntLotexVencimiento = 0;
+                    objeto.IntManSerie = 0;
+                    objeto.IntManSerie1 = 0;
+                    objeto.IntManSerie2 = 0;
+                    objeto.IntManSerie3 = 0;
 
                     //--Campos Detalle
                     //objeto.IntSucursalDet = 0;
@@ -841,6 +852,10 @@ namespace HGICtrlGeneral.Configuracion
                     objeto.IntTalla = 0;
                     objeto.IntColor = 0;
                     objeto.IntLotexVencimiento = 0;
+                    objeto.IntManSerie = 0;
+                    objeto.IntManSerie1 = 0;
+                    objeto.IntManSerie2 = 0;
+                    objeto.IntManSerie3 = 0;
 
                     //Defecto
                     objeto.StrTerceroDef = "0";

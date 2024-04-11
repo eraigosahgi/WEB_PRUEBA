@@ -504,26 +504,26 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="col-5 col-sm-4" >
+                                                <div class="col-5 col-sm-4">
                                                     <div class="dx-field">
                                                         <div id="TxtParametrosGenerales_Params_IntParam9ProductoAncho"></div>
                                                     </div>
                                                 </div>
                                             </div>
 
-                                            <br ng-show="Edicion>1"/>
+                                            <br ng-show="Edicion>1" />
 
                                             <div class="dx-field" ng-show="Edicion>1">
                                                 <div id="TxtParametrosGenerales_Params_BitProductoConsultaCodAlt"></div>
                                             </div>
 
-                                            <br ng-show="Edicion>1"/>
+                                            <br ng-show="Edicion>1" />
 
                                             <label class="font-weight-semibold">Mostrar en documentos</label>
                                             <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
                                             <div class="dx-field" ng-show="Edicion>1">
-                                                <div class="dx-field-label" >Campo 1</div>
+                                                <div class="dx-field-label">Campo 1</div>
                                                 <div class="dx-field-value">
                                                     <div id="TxtParametrosGenerales_Params_IntLabel1Doc"></div>
                                                 </div>
@@ -671,7 +671,7 @@
                                     <ul class="nav nav-tabs ">
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
                                         <li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_parametrosAdmin_content_Inventarios" id="tabs_parametrosAdmin_Inventarios" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
-                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Documentos" id="tabs_parametrosAdmin_Documentos" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-files-empty2 mr-2"></i> Documentos</a></li>                                 
+                                        <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Documentos" id="tabs_parametrosAdmin_Documentos" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-files-empty2 mr-2"></i> Documentos</a></li>
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Formato" id="tabs_parametrosAdmin_Formato" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Formato</a></li>
                                         <li class="nav-item" ng-show="Edicion==1"><a href="!#tabs_parametrosAdmin_content_Pos" id="tabs_parametrosAdmin_Pos" class="nav-link border-right-0" data-toggle="tab"><i class="mi-store-mall-directory mr-2"></i> POS</a></li>
                                     </ul>
@@ -689,7 +689,6 @@
                                     </ul>
                                 </div>
                             </div>-->
-
                             <!--Happgi Plus edición 1-->
                             <!--<div ng-show="Edicion==1">
                                 <div class="menu dropdown-content wmin-xl- show">
@@ -701,7 +700,6 @@
                                     </ul>
                                 </div>
                             </div>-->
-
                             <!--Pestaña Formato para las dos ediciones Happgi Plus y Happgi Lite-->
                             <!--<div ng-show="Edicion==-1">
                                 <div class="menu dropdown-content wmin-xl- show">
@@ -868,9 +866,17 @@
                                             <div class="dropdown-divider" style="margin: 0 0 12px;" ng-show="Edicion>1"></div>
                                             <div class="col-md-12" ng-show="Edicion>1">
                                                 <div class="row">
-                                                    <div class="dx-field col-md-2">
+                                                    <div class="dx-field col-md-4">
                                                         <div class="mb-1" id="TxtParametrosGenerales_IntFechaLote"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="dx-field col-md-4">
                                                         <div class="mb-1" id="TxtParametrosGenerales_IntCostoLote"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="dx-field col-md-4">
                                                         <div class="mb-1" id="TxtParametrosGenerales_IntFactorLote"></div>
                                                     </div>
                                                 </div>
@@ -919,20 +925,50 @@
                                 <!--Administrativo/Documentos-->
                                 <div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Documentos">
                                     <div class="row">
-                                        <div class="col-6 col-md-2" ng-show="Edicion>1">
+                                        <div class="col-6 col-md-3" ng-show="Edicion>1">
                                             <label class="font-weight-semibold">Documentos</label>
                                             <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
 
                                             <div class="dx-field">
                                                 <div id="TxtParametrosGenerales_IntDescLista"></div>
                                             </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Serie</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtParametrosGenerales_StrDescSerie"></div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Serie 1</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtParametrosGenerales_StrDescSerie1"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Serie 2</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtParametrosGenerales_StrDescSerie2"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Serie 3</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtParametrosGenerales_StrDescSerie3"></div>
+                                                </div>
+                                            </div>
                                         </div>
 
-                                        <div class="col-6 col-md-4">
-
-                                            <div class="dx-field-label">Iva General</div>
-                                            <div class="dx-field-value">
-                                                <div id="TxtParametrosGenerales_StrIvaGeneral"></div>
+                                        <div class="col-6 col-md-3">
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Iva General</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtParametrosGenerales_StrIvaGeneral"></div>
+                                                </div>
                                             </div>
                                         </div>
 
@@ -1286,7 +1322,7 @@
                                             <div id="TxtParametrosGenerales_Pos_Formato"></div>
                                         </div>
                                     </div>
-                                   
+
                                     <div class="dx-field">
                                         <div id="TxtParametrosGenerales_Pos_IntMostrarBanco"></div>
                                     </div>

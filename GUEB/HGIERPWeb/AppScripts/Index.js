@@ -1508,7 +1508,12 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				ptro_gen_StrNombreLote = d.StrNombreLote;
                 ptro_gen_StrInvDesTalla = d.StrInvDesTalla;
                 ptro_gen_StrInvDesColor = d.StrInvDesColor;
-				ptro_gen_IntDecimalesNom = d.IntDecimalesNom;
+                ptro_gen_IntDecimalesNom = d.IntDecimalesNom;
+                ptro_gen_StrDescSerie = d.StrDescSerie;
+                ptro_gen_StrDescSerie1 = d.StrDescSerie1;
+                ptro_gen_StrDescSerie2 = d.StrDescSerie2;
+                ptro_gen_StrDescSerie3 = d.StrDescSerie3;
+
 
 				data.Datos.Logo = '';
 				data.Datos.Logo1 = '';

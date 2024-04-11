@@ -75,6 +75,10 @@ Datos_Det_Talla = 0,
 Datos_Det_Color = 0,
 //Datos_Det_Bodega = 0,
 Datos_Det_AutoincSerie = 0,
+Datos_Det_IntManSerie = 0,
+Datos_Det_IntManSerie1 = 0,
+Datos_Det_IntManSerie2 = 0,
+Datos_Det_IntManSerie3 = 0,
 //Datos_Det_Maneja_Doc_Ref = 0,
 Datos_Doc_ProductoGratis = 0,
 Datos_IntCampoProdDet = 0,
@@ -147,6 +151,7 @@ Datos_IntManFactor = 0;
 Datos_IntCalculoFactor = 0;
 Datos_StrFactorTexto = '';
 Datos_IntNoCantidadFactor = 0;
+Datos_IntCantidadxFactor = 0,
 Datos_IntAsignaFactor = 0;
 
 //Pedidos
@@ -2427,15 +2432,64 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
         }
     });
 
+    $("#TxtTransaccion_Detalle_IntManSerie").dxCheckBox({
+        //tabIndex: 1007,
+        text: 'Maneja Serie',
+        onValueChanged: function (data) {
+            if (data.value == true)
+                data.value = 1;
+            else
+                data.value = 0;
+            Datos_Det_IntManSerie = data.value;
+        }
+    });
+
     $("#TxtTransaccion_Detalle_AutoincSerie").dxCheckBox({
         //tabIndex: 1007,
-        text: 'AutoincSerie',
+        text: 'Autoincrementa Serie',
         onValueChanged: function (data) {
             if (data.value == true)
                 data.value = 1;
             else
                 data.value = 0;
             Datos_Det_AutoincSerie = data.value;
+        }
+    });
+
+    $("#TxtTransaccion_Detalle_IntManSerie1").dxCheckBox({
+        //tabIndex: 1007,
+        text: ptro_gen_StrDescSerie1,
+        onValueChanged: function (data) {
+            if (data.value == true)
+                data.value = 1;
+            else
+                data.value = 0;
+            Datos_Det_IntManSerie1 = data.value;
+        }
+    });
+
+    $("#TxtTransaccion_Detalle_IntManSerie2").dxCheckBox({
+        //tabIndex: 1007,
+        text: ptro_gen_StrDescSerie2,
+        onValueChanged: function (data) {
+            if (data.value == true)
+                data.value = 1;
+            else
+                data.value = 0;
+            Datos_Det_IntManSerie2 = data.value;
+        }
+    });
+
+
+    $("#TxtTransaccion_Detalle_IntManSerie3").dxCheckBox({
+        //tabIndex: 1007,
+        text: ptro_gen_StrDescSerie3,
+        onValueChanged: function (data) {
+            if (data.value == true)
+                data.value = 1;
+            else
+                data.value = 0;
+            Datos_Det_IntManSerie3 = data.value;
         }
     });
 
@@ -3348,6 +3402,20 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             Datos_IntNoCantidadFactor = data.value;
         }
     });
+
+    $("#txtTransaccion_IntCantidadxFactor").dxCheckBox({
+        tabIndex: 1015,
+        text: 'Cantidad x Factor',
+        onValueChanged: function (data) {
+            if (data.value == true)
+                data.value = 1;
+            else
+                data.value = 0;
+
+            Datos_IntCantidadxFactor = data.value;
+        }
+    });
+
 
     $("#txtTransaccion_StrFactorTexto").dxTextBox({
         tabIndex: 1015,
@@ -4633,6 +4701,11 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntColor: Datos_Det_Color,
                 //IntBodegaDet: Datos_Det_Bodega,
                 IntIncrementaSerie: Datos_Det_AutoincSerie,
+                IntManSerie: Datos_Det_IntManSerie,
+                IntManSerie1: Datos_Det_IntManSerie1,
+                IntManSerie2: Datos_Det_IntManSerie2,
+                IntManSerie3: Datos_Det_IntManSerie3,
+
                 //IntManDocRefD: Datos_Det_Maneja_Doc_Ref,
                 IntForPagoDIAN: Datos_Doc_FormaPago,
                 IntGratis: Datos_Doc_ProductoGratis,
@@ -4705,6 +4778,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 StrFactorTexto: Datos_StrFactorTexto,
                 IntNoCantidadFactor: Datos_IntNoCantidadFactor,
                 IntAsignaFactor: Datos_IntAsignaFactor,
+                IntCantidadxFactor: Datos_IntCantidadxFactor,
 
                 //Pedidos
                 IntPedido: Datos_ManejaPedido,
@@ -4897,6 +4971,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 IntColor: Datos_Det_Color,
                 //IntBodegaDet: Datos_Det_Bodega,
                 IntIncrementaSerie: Datos_Det_AutoincSerie,
+                IntManSerie: Datos_Det_IntManSerie,
+                IntManSerie1: Datos_Det_IntManSerie1,
+                IntManSerie2: Datos_Det_IntManSerie2,
+                IntManSerie3: Datos_Det_IntManSerie3,
                 //IntManDocRefD: Datos_Det_Maneja_Doc_Ref,
                 IntForPagoDIAN: Datos_Doc_FormaPago,
                 IntGratis: Datos_Doc_ProductoGratis,
@@ -4966,6 +5044,7 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 StrFactorTexto: Datos_StrFactorTexto,
                 IntNoCantidadFactor: Datos_IntNoCantidadFactor,
                 IntAsignaFactor: Datos_IntAsignaFactor,
+                IntCantidadxFactor: Datos_IntCantidadxFactor,
 
                 //Pedidos
                 IntPedido: Datos_ManejaPedido,
@@ -5307,6 +5386,9 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#txtTransaccion_IntNoCantidadFactor").dxCheckBox({ value: data.IntNoCantidadFactor });
             $("#txtTransaccion_StrFactorTexto").dxTextBox({ value: data.StrFactorTexto });
             $("#txtTransaccion_IntAsignaFactor").dxSelectBox({ value: data.IntAsignaFactor });
+            $("#txtTransaccion_IntCantidadxFactor").dxCheckBox({ value: data.IntCantidadxFactor });
+
+            
 
 
             //  Pedidos
@@ -5419,6 +5501,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_Detalle_LoteVence").dxCheckBox({ value: data.IntLotexVencimiento });
             $("#TxtTransaccion_Detalle_Talla").dxCheckBox({ value: data.IntTalla });
             $("#TxtTransaccion_Detalle_Color").dxCheckBox({ value: data.IntColor });
+            $("#TxtTransaccion_Detalle_IntManSerie").dxCheckBox({ value: data.IntManSerie });
+            $("#TxtTransaccion_Detalle_IntManSerie1").dxCheckBox({ value: data.IntManSerie1 });
+            $("#TxtTransaccion_Detalle_IntManSerie2").dxCheckBox({ value: data.IntManSerie2 });
+            $("#TxtTransaccion_Detalle_IntManSerie3").dxCheckBox({ value: data.IntManSerie3 });
         }
 
         $("#TxtTransaccion_Doc_Formato_Factura").dxNumberBox({
@@ -5607,6 +5693,10 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_Detalle_Color").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_Detalle_Bodega").dxCheckBox({ value: "" });
             $("#TxtTransaccion_Detalle_AutoincSerie").dxCheckBox({ value: 1 });
+            $("#TxtTransaccion_Detalle_IntManSerie").dxCheckBox({ value: 0 });
+            $("#TxtTransaccion_Detalle_IntManSerie1").dxCheckBox({ value: 0 });
+            $("#TxtTransaccion_Detalle_IntManSerie2").dxCheckBox({ value: 0 });
+            $("#TxtTransaccion_Detalle_IntManSerie3").dxCheckBox({ value: 0 });
             //$("#TxtTransaccion_Detalle_Maneja_Doc_Ref").dxCheckBox({ value: "" });
             $("#TxtTransaccion_Tribu_Actualiza_Iva_Incluido").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_Tribu_BasesTrip").dxCheckBox({ value: "" });
@@ -5653,11 +5743,12 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
             $("#TxtTransaccion_CapturaCosto").dxCheckBox({ value: "" });
             //$("#TxtTransaccion_ImpuestosCosto").dxCheckBox({ value: "" });
             $("#TxtTransaccion_Valida_Costo").dxRadioGroup({ value: datos_valida_costo[0].Codigo });
-            $("#txtTransaccion_IntCalculoFactor").dxCheckBox({ value: "" });
-            $("#txtTransaccion_IntManFactor").dxCheckBox({ value: "" });
-            $("#txtTransaccion_IntNoCantidadFactor").dxCheckBox({ value: "" });
+            $("#txtTransaccion_IntCalculoFactor").dxCheckBox({ value: 0 });
+            $("#txtTransaccion_IntManFactor").dxCheckBox({ value: 0 });
+            $("#txtTransaccion_IntNoCantidadFactor").dxCheckBox({ value: 0 });
             $("#txtTransaccion_StrFactorTexto").dxTextBox({ value: "Factor" });
             $("#txtTransaccion_IntAsignaFactor").dxSelectBox({ value: 0 });
+            $("#txtTransaccion_IntCantidadxFactor").dxCheckBox({ value: 0 });
 
             //  Pedidos
             $("#TxtTransaccion_ManejaPedido").dxCheckBox({ value: "" });

@@ -2274,44 +2274,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			        },
 			    },
 
-                ////Producto
-                //{
-                //    dataField: "StrProducto",
-                //    caption: "Producto",
-                //    placeholder: "Seleccione un producto",
-                //    validationRules: [{ type: "required", message: 'Producto requerido.', }],
-                //    //lookup: {
-                //    //    //$rootScope.ConsultarProductos(); 
-
-                //    //    dataSource: DevExpress.data.AspNet.createStore({
-                //    //        key: 'StrIdProducto',
-                //    //        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarPorListaP?identificacion_tercero=' + txt_hgi_Documento_Tercero + '&bodega=' + txt_hgi_Documento_Bodega + '&transaccion=' + txt_hgi_Documento_Transaccion + '&codigo_producto=*' + '&vinculado=0',
-                //    //        onBeforeSend: function (method, ajaxOptions) {
-                //    //            ajaxOptions.data.sort = '[{"selector":' + "'Codigo'" + ',"desc":false}]'
-                //    //            ajaxOptions.headers = {
-                //    //                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                //    //            };
-                //    //        }
-                //    //    }),
-                //    //    valueExpr: "Codigo",
-                //    //    //displayExpr: "Descripcion",
-                //    //},
-                //    lookup: {
-                //        dataSource: lista_productos_documento,
-                //        searchExpr: ['Codigo', 'Descripcion'],
-    	        //        valueExpr: "Codigo",
-                //        //displayExpr: ['Codigo', 'Descripcion'],
-    	        //        displayExpr: getDisplayExpr,
-    	        //        //dataSource(options) {
-    	        //        //    return {
-    	        //        //        store: cities,
-    	        //        //        filter: options.data ? ['StateID', '=', options.data.StateID] : null,
-    	        //        //    };
-    	        //        //},
-    	        //    },
-    	        //    cssClass: "centrarTextoVerticalmente"
-                //},
-
 			    //Código Producto
 			    {
 			        caption: "Producto",
@@ -2567,7 +2529,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                                 }
 
                                 if (data.event.key == "Enter") {
-                                    if ((!configuracion_transaccion_documento.compra_electronica || configuracion_transaccion_documento.det_asume_cantidad == 1) && (!configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) && (!configuracion_transaccion_documento.det_mostrar_sucursal) && (!configuracion_transaccion_documento.det_mostrar_ccosto) && (!configuracion_transaccion_documento.det_mostrar_subccosto) && (!configuracion_transaccion_documento.det_capturar_costo) && (!configuracion_transaccion_documento.det_capturar_valordesc) && !configuracion_transaccion_documento.det_capturar_pordesc && !configuracion_transaccion_documento.det_capturar_valor_unitario) {
+                                    if ((!configuracion_transaccion_documento.compra_electronica || configuracion_transaccion_documento.det_asume_cantidad == 1 || (configuracion_transaccion_documento.transaccion_maneja_IntCalculoFactor == 1 && configuracion_transaccion_documento.transaccion_maneja_IntCantidadxFactor == 1)) && (!configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) && (!configuracion_transaccion_documento.det_mostrar_sucursal) && (!configuracion_transaccion_documento.det_mostrar_ccosto) && (!configuracion_transaccion_documento.det_mostrar_subccosto) && (!configuracion_transaccion_documento.det_capturar_costo) && (!configuracion_transaccion_documento.det_capturar_valordesc) && !configuracion_transaccion_documento.det_capturar_pordesc && !configuracion_transaccion_documento.det_capturar_valor_unitario) {
                                         if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
                                             detalle = options.data;
                                             //detalle.IntCantidad = data.component._parsedValue;
@@ -2665,7 +2627,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                                 }
 
                                 if (data.event.key == "Enter") {
-                                    if ((!configuracion_transaccion_documento.compra_electronica || configuracion_transaccion_documento.det_asume_cantidad == 1) && (!configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) && (!configuracion_transaccion_documento.det_mostrar_sucursal) && (!configuracion_transaccion_documento.det_mostrar_ccosto) && (!configuracion_transaccion_documento.det_mostrar_subccosto) && (!configuracion_transaccion_documento.det_capturar_costo) && (!configuracion_transaccion_documento.det_capturar_valordesc) && !configuracion_transaccion_documento.det_capturar_pordesc && !configuracion_transaccion_documento.det_capturar_valor_unitario) {
+                                    if ((!configuracion_transaccion_documento.compra_electronica || configuracion_transaccion_documento.det_asume_cantidad == 1 || (configuracion_transaccion_documento.transaccion_maneja_IntCalculoFactor == 1 && configuracion_transaccion_documento.transaccion_maneja_IntCantidadxFactor == 1)) && (!configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) && (!configuracion_transaccion_documento.det_mostrar_sucursal) && (!configuracion_transaccion_documento.det_mostrar_ccosto) && (!configuracion_transaccion_documento.det_mostrar_subccosto) && (!configuracion_transaccion_documento.det_capturar_costo) && (!configuracion_transaccion_documento.det_capturar_valordesc) && !configuracion_transaccion_documento.det_capturar_pordesc && !configuracion_transaccion_documento.det_capturar_valor_unitario) {
                                         if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
                                             detalle = options.data;
                                             GuardarDocumentoDetalle(detalle, options.row.rowIndex + 1);
@@ -2768,7 +2730,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                                 }
 
                                 if (data.event.key == "Enter") {
-                                    if ((!configuracion_transaccion_documento.compra_electronica || configuracion_transaccion_documento.det_asume_cantidad == 1) && (!configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) && (!configuracion_transaccion_documento.det_mostrar_sucursal) && (!configuracion_transaccion_documento.det_mostrar_ccosto) && (!configuracion_transaccion_documento.det_mostrar_subccosto) && (!configuracion_transaccion_documento.det_capturar_costo) && (!configuracion_transaccion_documento.det_capturar_valordesc) && !configuracion_transaccion_documento.det_capturar_pordesc && !configuracion_transaccion_documento.det_capturar_valor_unitario) {
+                                    if ((!configuracion_transaccion_documento.compra_electronica || configuracion_transaccion_documento.det_asume_cantidad == 1 || (configuracion_transaccion_documento.transaccion_maneja_IntCalculoFactor == 1 && configuracion_transaccion_documento.transaccion_maneja_IntCantidadxFactor == 1)) && (!configuracion_transaccion_documento.det_capturar_valor_unitario || configuracion_transaccion_documento.compra_electronica) && (!configuracion_transaccion_documento.det_mostrar_sucursal) && (!configuracion_transaccion_documento.det_mostrar_ccosto) && (!configuracion_transaccion_documento.det_mostrar_subccosto) && (!configuracion_transaccion_documento.det_capturar_costo) && (!configuracion_transaccion_documento.det_capturar_valordesc) && !configuracion_transaccion_documento.det_capturar_pordesc && !configuracion_transaccion_documento.det_capturar_valor_unitario) {
                                         if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
                                             detalle = options.data;
                                             GuardarDocumentoDetalle(detalle, options.row.rowIndex + 1);
@@ -2825,20 +2787,20 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			        width: "9%",
 			        allowFiltering: true,
 			        allowSorting: false,
-			        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica || configuracion_transaccion_documento.det_asume_cantidad == 1) ? true : false,
+			        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica || configuracion_transaccion_documento.det_asume_cantidad == 1 || (configuracion_transaccion_documento.transaccion_maneja_IntCalculoFactor == 1 && configuracion_transaccion_documento.transaccion_maneja_IntCantidadxFactor == 1)) ? true : false,
 			        cssClass: "remover_padding centrarTextoVerticalmente",
 			        //format: {
 			        //	type: "fixedPoint",
 			        //	precision: ptro_gen_cantidad_decimales
 			        //},
 			        cellTemplate: function (container, options) {
-			            if (configuracion_transaccion_documento.det_asume_cantidad != 1) {
+			            if (configuracion_transaccion_documento.det_asume_cantidad != 1 && !(configuracion_transaccion_documento.transaccion_maneja_IntCalculoFactor && configuracion_transaccion_documento.transaccion_maneja_IntCantidadxFactor)) {
 			                Documento_Indice++;
 			            }
 			            $('<div id="txtDocumento_Detalle_Cantidad_' + consecutivoProducto + '"></div>').dxNumberBox({
 			                value: options.data.IntCantidad,
 			                name: "txtDocumento_Detalle_Cantidad_" + consecutivoProducto,
-			                disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica || configuracion_transaccion_documento.det_asume_cantidad == 1) ? true : false,
+			                disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica || configuracion_transaccion_documento.det_asume_cantidad == 1 || (configuracion_transaccion_documento.transaccion_maneja_IntCalculoFactor == 1 && configuracion_transaccion_documento.transaccion_maneja_IntCantidadxFactor == 1)) ? true : false,
 			                inputAttr: {
 			                    id: "txtDocumento_Detalle_Cantidad_cursor_" + consecutivoProducto,
 			                    style: "text-align: right;",
@@ -2876,7 +2838,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			                },
 			                onKeyDown: function (data) {
 			                    if (data.event.key == "Enter") {
-			                        if ((!configuracion_transaccion_documento.det_mostrar_sucursal) && (!configuracion_transaccion_documento.det_mostrar_ccosto) && (!configuracion_transaccion_documento.det_mostrar_subccosto) && (!configuracion_transaccion_documento.det_capturar_costo) && (!configuracion_transaccion_documento.det_capturar_valordesc) && !configuracion_transaccion_documento.det_capturar_pordesc && !configuracion_transaccion_documento.det_capturar_valor_unitario) {
+			                        if ((!configuracion_transaccion_documento.det_mostrar_factor) && (!configuracion_transaccion_documento.det_mostrar_sucursal) && (!configuracion_transaccion_documento.det_mostrar_ccosto) && (!configuracion_transaccion_documento.det_mostrar_subccosto) && (!configuracion_transaccion_documento.det_capturar_costo) && (!configuracion_transaccion_documento.det_capturar_valordesc) && !configuracion_transaccion_documento.det_capturar_pordesc && !configuracion_transaccion_documento.det_capturar_valor_unitario) {
 			                            if (options.data.IdSeguridad == "" || options.data.IdSeguridad == undefined) {
 			                                detalle = options.data;
 			                                detalle.IntCantidad = data.component._parsedValue;
@@ -3085,7 +3047,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			        },
 			    },
 
-
 			    //Vlr. Unitario sin IVA
 			    {
 			        caption: "",
@@ -3289,6 +3250,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			            $('<span type="number" ' + titulo + 'class="ng-pristine ng-untouched ng-valid ng-empty" id="txtDocumento_Detalle_VrImpuesto_' + consecutivoProducto + '">' + FormatoHgi.monto(options.data.IntVrImpuesto1, ptro_gen_valor_decimales_d) + '</span>').appendTo(container);
 			        },
 			    },
+
                  //Vr Impuesto2
 			    {
 			        caption: "Impuesto2",
@@ -3722,7 +3684,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         var muestra_talla = (configuracion_transaccion_documento.det_mostrar_talla && Valores_Defecto.IntInvTalla) ? false : true;
         var muestra_color = (configuracion_transaccion_documento.det_mostrar_color && Valores_Defecto.IntInvColor) ? false : true;
         var cantidad = (configuracion_transaccion_documento.compra_electronica || configuracion_transaccion_documento.det_asume_cantidad == 1) ? true : false;
-        var muestra_factor = (configuracion_transaccion_documento.det_mostrar_factor) ? true : false;
+        var muestra_factor = (configuracion_transaccion_documento.det_mostrar_factor) ? false : true;
         var valor_unitario = (configuracion_transaccion_documento.det_capturar_valor_unitario) ? false : true;
         var descuento = (configuracion_transaccion_documento.det_capturar_pordesc) ? false : true;
         var valor_descuento = (configuracion_transaccion_documento.det_capturar_valordesc) ? false : true;
@@ -6390,6 +6352,8 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
     //Actualizar Grid
     function ActualizarGridDocumento(index) {
+
+        console.log("entra")
 
         var fLen = documento_detalle_pendiente.length;
         for (i = 0; i < fLen; i++) {
@@ -9453,10 +9417,33 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                     setTimeout(function () { $('#txtDocumento_Detalle_Talla_cursor_' + documento_idControlProducto).focus(); }, 200);
                 } else if (configuracion_transaccion_documento.det_mostrar_color && Valores_Defecto.IntInvColor) {
                     setTimeout(function () { $('#txtDocumento_Detalle_Color_cursor_' + documento_idControlProducto).focus(); }, 200);
+                //} else if (configuracion_transaccion_documento.det_mostrar_serie) {
+                //    setTimeout(function () { $('#txtDocumento_Detalle_Serie_cursor_' + documento_idControlProducto).focus(); }, 200);
+                //} else if (configuracion_transaccion_documento.det_mostrar_serie1) {
+                //    setTimeout(function () { $('#txtDocumento_Detalle_Serie1_cursor_' + documento_idControlProducto).focus(); }, 200);
+                //} else if (configuracion_transaccion_documento.det_mostrar_serie2) {
+                //    setTimeout(function () { $('#txtDocumento_Detalle_Serie2_cursor_' + documento_idControlProducto).focus(); }, 200);
+                //} else if (configuracion_transaccion_documento.det_mostrar_serie3) {
+                //    setTimeout(function () { $('#txtDocumento_Detalle_Serie3_cursor_' + documento_idControlProducto).focus(); }, 200);
+                //} else if (configuracion_transaccion_documento) {
+                //    setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
+                } else if (configuracion_transaccion_documento.det_mostrar_factor) {
+                    setTimeout(function () { $('#txtDocumento_Detalle_Factor_cursor_' + documento_idControlProducto).focus(); }, 200);
+                } else if (configuracion_transaccion_documento.det_capturar_valor_unitario) {
+                    setTimeout(function () { $('#txtDocumento_Detalle_ValorUnitario_cursor_' + documento_idControlProducto).focus(); }, 200);
+                } else if (configuracion_transaccion_documento.det_capturar_pordesc ) {
+                    setTimeout(function () { $('#txtDocumento_Detalle_Porcentaje_Des_cursor_' + documento_idControlProducto).focus(); }, 200);
+                } else if (configuracion_transaccion_documento.det_capturar_valordesc) {
+                    setTimeout(function () { $('#txtDocumento_Detalle_VrDes_cursor_' + documento_idControlProducto).focus(); }, 200);
+                } else if (configuracion_transaccion_documento.det_mostrar_sucursal) {
+                    setTimeout(function () { $('#txt_filtro_Documento_Detalle_Sucursal_' + documento_idControlProducto).focus(); }, 200);
+                } else if (configuracion_transaccion_documento.det_mostrar_ccosto) {
+                    setTimeout(function () { $('#txt_filtro_Documento_Detalle_Ccosto_' + documento_idControlProducto).focus(); }, 200);
+                } else if (configuracion_transaccion_documento.det_mostrar_subccosto) {
+                    setTimeout(function () { $('#txt_filtro_Documento_Detalle_SubCcosto_' + documento_idControlProducto).focus(); }, 200);
                 } else {
-                    setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + documento_idControlProducto).focus(); }, 200);
+                    setTimeout(function () { $('#txtDocumento_Detalle_Boton_' + documento_idControlProducto).focus(); }, 200);
                 }
-
 
                 if (Datos_F4_Producto[i].ManejaLote == 1) {
                     prod_maneja_lote = true;
@@ -9471,8 +9458,9 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                 if (Codigo.Precio != undefined && configuracion_transaccion_documento.det_origen_valor_unitario == 3) {
                     $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: Codigo.Precio });
                 } else {
-                    $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].Precio });                        
+                    $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].Precio });
                 }
+
                 $("#txtDocumento_Detalle_ValorUnitario_Sin_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].PreciosinIva });
                 documento_detalle_activo.StrProducto = Codigo.codigo_producto;
 
@@ -9559,7 +9547,7 @@ app.controller('F4LotesController', function F4LotesController($scope, $rootScop
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
 
     $rootScope.ConsultarLotes = function (producto) {
-        SrvLotes.ObtenerPorProductoDoc(producto).then(function (data) {           
+        SrvLotes.ObtenerPorProductoDoc(producto).then(function (data) {
 
             Datos_F4_Lotes = data;
 
@@ -9744,7 +9732,7 @@ app.controller('F4TallasController', function F4TallasController($scope, $rootSc
                 paging: {
                     pageSize: 12
                 },
-                onContentReady: function (e) {                
+                onContentReady: function (e) {
                     $('#gridF4Tallas :input:first').attr('id', 'txtFiltroCodigoTalla_');
                     $('#gridF4Tallas :input:first').attr('tabindex', '1000000');
                     $('#gridF4Tallas :input:eq(1)').attr('tabindex', '1000001');
@@ -10373,7 +10361,7 @@ function AbrirModalDocumentoLotes(control, tipo) {
 function AbrirModalDocumentoTallas(control, tipo) {
     //Asignamos el nombre del control que esta solicitando la busqueda del producto
     documento_idControlProducto = control;
- 
+
     if (event.keyCode == "115" || tipo == "Boton") {
 
         abrirModal("modal_F4_Tallas");
@@ -10522,6 +10510,7 @@ function Detalle_Pendiente_Por_Actualizar(index) {
 }
 
 function Detalle_Documento_actualizado(index) {
+    console.log("oculta")
     $("#txtDocumento_Detalle_Boton_" + index).hide();
     $("#txtDocumento_Detalle_Boton_" + index).dxButton({ accessKey: "no" });
     //$("#txtDocumento_Detalle_Boton_" + index).dxButton({ visible: false });

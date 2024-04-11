@@ -170,6 +170,10 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntMuestraExistencias,
                             transaccion.IntBodegaDet,
                             transaccion.IntIncrementaSerie,
+                            transaccion.IntManSerie,
+                            transaccion.IntManSerie1,
+                            transaccion.IntManSerie2,
+                            transaccion.IntManSerie3,
                             transaccion.IntManDocRefD,
                             transaccion.IntActualizaIvaIncluido,
                             transaccion.IntBasesTerceroReferencia,
@@ -259,6 +263,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.StrFactorTexto,
                             transaccion.IntNoCantidadFactor,
                             transaccion.IntAsignaFactor,
+                            transaccion.IntCantidadxFactor,
 
                             //PEDIDOS
                             transaccion.IntPedido,
@@ -866,6 +871,10 @@ namespace HGIWebApi.ApiControllers
                         transaccion.IntMuestraExistencias,
                         transaccion.IntBodegaDet,
                         transaccion.IntIncrementaSerie,
+                        transaccion.IntManSerie,
+                        transaccion.IntManSerie1,
+                        transaccion.IntManSerie2,
+                        transaccion.IntManSerie3,
                         transaccion.IntManDocRefD,
                         transaccion.IntActualizaIvaIncluido,
                         transaccion.IntBasesTerceroReferencia,
@@ -954,6 +963,7 @@ namespace HGIWebApi.ApiControllers
                         transaccion.StrFactorTexto,
                         transaccion.IntNoCantidadFactor,
                         transaccion.IntAsignaFactor,
+                        transaccion.IntCantidadxFactor,
 
                         //PEDIDOS
                         transaccion.IntPedido,
@@ -1310,10 +1320,14 @@ namespace HGIWebApi.ApiControllers
                     det_mostrar_ccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntCCostoDet == 1) ? true : false,
                     det_mostrar_subccosto = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntSubCCostoDet == 1) ? true : false,
                     det_mostrar_impPlastico = (transaccion.IntImpPlastico == 1) ? true : false,
-                    det_mostrar_talla = transaccion.IntTalla == 1 ? true : false,
-                    det_mostrar_color = transaccion.IntColor == 1 ? true : false,
-                    det_mostrar_lote = transaccion.IntLote == 1 ? true : false,
-                    manea_lote_vencimiento = transaccion.IntLotexVencimiento == 1 ? true : false,
+                    det_mostrar_talla = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntTalla == 1) ? true : false,
+                    det_mostrar_color = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntColor == 1) ? true : false,
+                    det_mostrar_lote = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntLote == 1) ? true : false,
+                    maneja_lote_vencimiento = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntLotexVencimiento == 1) ? true : false,
+                    det_mostrar_serie = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSerie == 1) ? true : false,
+                    det_mostrar_serie1 = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSerie1 == 1) ? true : false,
+                    det_mostrar_serie2 = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSerie2 == 1) ? true : false,
+                    det_mostrar_serie3 = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManSerie3 == 1) ? true : false,
 
                     fecha_inicial_periodo = calendario.DatFechaInicial,
                     fecha_final_periodo = calendario.DatFechaFinal,
@@ -1337,6 +1351,10 @@ namespace HGIWebApi.ApiControllers
                     encabezado_carga_documento_F8 = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntCargarF8 == 1) ? true : false,
                     det_mostrar_factor = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntManFactor == 1) ? true : false,
                     det_str_factor = string.IsNullOrEmpty(transaccion.StrFactorTexto) ? "Factor" : transaccion.StrFactorTexto,
+                    transaccion_maneja_IntCalculoFactor = (auth.App_Edicion_Codigo < 1) ? false : ( transaccion.IntCalculoFactor == 1) ? true : false,
+                    transaccion_maneja_IntCantidadxFactor = (auth.App_Edicion_Codigo < 1) ? false : (transaccion.IntCantidadxFactor == 1) ? true : false,
+
+
                     //Defecto
                     defecto_doc_adicional = transaccion.StrConceptoDocAdicionalDef,
                     defecto_tercero = transaccion.StrTerceroDef,
@@ -1546,6 +1564,10 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntMuestraExistencias,
                             transaccion.IntBodegaDet,
                             transaccion.IntIncrementaSerie,
+                            transaccion.IntManSerie,
+                            transaccion.IntManSerie1,
+                            transaccion.IntManSerie2,
+                            transaccion.IntManSerie3,
                             transaccion.IntManDocRefD,
                             transaccion.IntActualizaIvaIncluido,
                             transaccion.IntBasesTerceroReferencia,
@@ -1634,6 +1656,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.StrFactorTexto,
                             transaccion.IntNoCantidadFactor,
                             transaccion.IntAsignaFactor,
+                            transaccion.IntCantidadxFactor,
 
                             //PEDIDOS
                             transaccion.IntPedido,
@@ -1874,6 +1897,10 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntMuestraExistencias,
                             transaccion.IntBodegaDet,
                             transaccion.IntIncrementaSerie,
+                            transaccion.IntManSerie,
+                            transaccion.IntManSerie1,
+                            transaccion.IntManSerie2,
+                            transaccion.IntManSerie3,
                             transaccion.IntManDocRefD,
                             transaccion.IntActualizaIvaIncluido,
                             transaccion.IntBasesTerceroReferencia,
@@ -1962,6 +1989,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.StrFactorTexto,
                             transaccion.IntNoCantidadFactor,
                             transaccion.IntAsignaFactor,
+                            transaccion.IntCantidadxFactor,
 
                             //PEDIDOS
                             transaccion.IntPedido,
@@ -2197,6 +2225,10 @@ namespace HGIWebApi.ApiControllers
                             transaccion.IntMuestraExistencias,
                             transaccion.IntBodegaDet,
                             transaccion.IntIncrementaSerie,
+                            transaccion.IntManSerie,
+                            transaccion.IntManSerie1,
+                            transaccion.IntManSerie2,
+                            transaccion.IntManSerie3,
                             transaccion.IntManDocRefD,
                             transaccion.IntActualizaIvaIncluido,
                             transaccion.IntBasesTerceroReferencia,
@@ -2285,6 +2317,7 @@ namespace HGIWebApi.ApiControllers
                             transaccion.StrFactorTexto,
                             transaccion.IntNoCantidadFactor,
                             transaccion.IntAsignaFactor,
+                            transaccion.IntCantidadxFactor,
 
                             //PEDIDOS
                             transaccion.IntPedido,

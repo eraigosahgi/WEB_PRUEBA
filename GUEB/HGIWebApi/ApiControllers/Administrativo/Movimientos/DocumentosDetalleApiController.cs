@@ -63,10 +63,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				//Guardamos registro
 				TblDocumentosDetalle.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
-				TblDetalleDocumentos detalle = _detalle.Insertar(TblDocumentosDetalle);
+                //TblDetalleDocumentos detalle = _detalle.Insertar(TblDocumentosDetalle);
+                _detalle.Insertar(TblDocumentosDetalle);
 
-				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion, detalle.IntDocumento);
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+				TblDocumentos documento = _documento.ConsultarPorCodigo(TblDocumentosDetalle.IntTransaccion, TblDocumentosDetalle.IntDocumento);
 
 				//Proceso que hace ERP
 				_documento.TotalesDocumento(ref documento);
@@ -116,10 +117,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 				//Guardamos registro
 				TblDocumentosDetalle.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
-				TblDetalleDocumentos detalle = _detalle.Insertar(TblDocumentosDetalle);
+				_detalle.Insertar(TblDocumentosDetalle);
+
+                //_detalle.ConsultarPorCodigo();
 
 				HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
-				TblDocumentos documento = _documento.ConsultarPorCodigo(detalle.IntTransaccion, detalle.IntDocumento);
+				TblDocumentos documento = _documento.ConsultarPorCodigo(TblDocumentosDetalle.IntTransaccion, TblDocumentosDetalle.IntDocumento);
 
 				//Proceso que hace ERP
 				_documento.TotalesDocumento(ref documento);

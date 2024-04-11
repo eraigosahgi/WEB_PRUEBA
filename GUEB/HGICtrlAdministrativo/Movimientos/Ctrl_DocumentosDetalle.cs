@@ -13,6 +13,7 @@ using HGIData.Modelo;
 using HGICtrlUtilidades;
 using HGICtrlGeneral.ImpuestosUnidades;
 using HGICtrlGeneral;
+using HGIErp;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -39,10 +40,13 @@ namespace HGICtrlAdministrativo.Movimientos
                 if (_documento.Validaciones_documento(documento, objeto.IntTransaccion, 0, 2) == true)
                 {
                     objeto = Convertir(objeto);
-                    objeto = CalcularValores(objeto);
+                    //objeto = CalcularValores(objeto);
                     objeto.IdSeguridad = Guid.NewGuid();
 
-                    objeto_retorno = this.Add(objeto);
+                    //objeto_retorno = this.Add(objeto);
+                    string mensaje = "";
+
+                    Ctrl_Administrativo.CreaDetalleDocumentos(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrProducto, objeto.StrUnidad, objeto.StrLote, objeto.StrTalla, objeto.StrColor, objeto.IntDocRefD.ToString(), objeto.StrTercero, Convert.ToDouble(objeto.IntCantidadDoc), Convert.ToDouble(objeto.IntCantidad), Convert.ToDouble(objeto.IntValorUnitario), objeto.StrSerie, objeto.StrSerie1, objeto.StrSerie2, objeto.StrSerie3, Convert.ToDouble(objeto.IntFactor), objeto.DatFecha1.Value, objeto.DatFecha2.Value, objeto.IntBodega, false, Convert.ToDouble(objeto.IntValorDescuento), Convert.ToDouble(objeto.IntPorDescuento), objeto.StrVinculado, objeto.StrVendedor, objeto.StrSucursal, objeto.StrCCosto, objeto.StrSubCCosto, Convert.ToByte(objeto.IntTipo), Convert.ToDouble(objeto.IntValorCosto), objeto.StrDescripcion1, true, Convert.ToByte(0), ref mensaje, false, objeto.IntGratis, Convert.ToDouble(objeto.IntVlrBaseImpto), Convert.ToDouble(objeto.IntReteFte));
 
                     byte PMensaje = 1;
                     string PmensajeRet = string.Empty;
@@ -97,10 +101,24 @@ namespace HGICtrlAdministrativo.Movimientos
                 if (_documento.Validaciones_documento(documento, objeto.IntTransaccion, 0, 2) == true)
                 {
                     objeto = Convertir(objeto);
-                    objeto = CalcularValores(objeto);
-                    objeto.IdSeguridad = Guid.NewGuid();
 
-                    objeto_retorno = this.Add(objeto);
+                    //TblProductos producto = new TblProductos();
+
+                    //Ctrl_Productos _producto = new Ctrl_Productos(autenticacion);
+                    //producto = _producto.Consultar(objeto.StrProducto);
+
+                    //objeto.StrUnidad = producto.StrUnidad;
+                    //objeto.DatFecha1 = (objeto.DatFecha1.HasValue) ? objeto.DatFecha1.Value : DateTime.Now;
+                    //objeto.DatFecha2 = (objeto.DatFecha2.HasValue) ? objeto.DatFecha2.Value : DateTime.Now;
+
+
+                    //objeto = CalcularValores(objeto);
+                    //objeto.IdSeguridad = Guid.NewGuid();
+                    //objeto_retorno = this.Add(objeto);
+
+                    string mensaje = "";
+
+                    Ctrl_Administrativo.CreaDetalleDocumentos(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrProducto, objeto.StrUnidad, objeto.StrLote, objeto.StrTalla, objeto.StrColor, objeto.IntDocRefD.ToString(), objeto.StrTercero, Convert.ToDouble(objeto.IntCantidadDoc), Convert.ToDouble(objeto.IntCantidad), Convert.ToDouble(objeto.IntValorUnitario), objeto.StrSerie, objeto.StrSerie1, objeto.StrSerie2, objeto.StrSerie3, Convert.ToDouble(objeto.IntFactor), objeto.DatFecha1.Value, objeto.DatFecha2.Value, objeto.IntBodega, false, Convert.ToDouble(objeto.IntValorDescuento), Convert.ToDouble(objeto.IntPorDescuento), objeto.StrVinculado, objeto.StrVendedor, objeto.StrSucursal, objeto.StrCCosto, objeto.StrSubCCosto, Convert.ToByte(objeto.IntTipo), Convert.ToDouble(objeto.IntValorCosto), objeto.StrDescripcion1, true, Convert.ToByte(0), ref mensaje, false, objeto.IntGratis, Convert.ToDouble(objeto.IntVlrBaseImpto), Convert.ToDouble(objeto.IntReteFte));
 
                     //Proceso Inventario
                     Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
@@ -150,6 +168,15 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 Ctrl_Documentos _doc = new Ctrl_Documentos(autenticacion);
                 TblDocumentos documento = _doc.ConsultarPorCodigo(detalle.IntTransaccion, detalle.IntDocumento);
+
+                TblProductos producto = new TblProductos();
+
+                Ctrl_Productos _producto = new Ctrl_Productos(autenticacion);
+                producto = _producto.Consultar(objeto.StrProducto);
+
+                objeto.StrUnidad = producto.StrUnidad;
+                objeto.DatFecha1 = (objeto.DatFecha1.HasValue) ? objeto.DatFecha1.Value : DateTime.Now;
+                objeto.DatFecha2 = (objeto.DatFecha2.HasValue) ? objeto.DatFecha2.Value : DateTime.Now;
 
                 objeto.StrTalla = !string.IsNullOrWhiteSpace(detalle.StrTalla) ? detalle.StrTalla : "0";
                 objeto.StrLote = !string.IsNullOrWhiteSpace(detalle.StrLote) ? detalle.StrLote : "0";
@@ -256,6 +283,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 Eliminar(objeto_bd);
 
+
                 objeto_bd.StrProducto = objeto.StrProducto;
                 objeto_bd.StrLote = objeto.StrLote;
                 objeto_bd.StrTalla = objeto.StrTalla;
@@ -331,9 +359,13 @@ namespace HGICtrlAdministrativo.Movimientos
 
                 objeto_bd = Convertir(objeto_bd);
 
-                objeto_bd = CalcularValores(objeto_bd);
+                string mensaje = "";
 
-                objeto_bd = this.Add(objeto_bd);
+                Ctrl_Administrativo.CreaDetalleDocumentos(objeto_bd.IntTransaccion, objeto_bd.IntDocumento, objeto_bd.StrProducto, objeto_bd.StrUnidad, objeto_bd.StrLote, objeto_bd.StrTalla, objeto_bd.StrColor, objeto_bd.IntDocRefD.ToString(), objeto_bd.StrTercero, Convert.ToDouble(objeto_bd.IntCantidadDoc), Convert.ToDouble(objeto_bd.IntCantidad), Convert.ToDouble(objeto_bd.IntValorUnitario), objeto_bd.StrSerie, objeto_bd.StrSerie1, objeto_bd.StrSerie2, objeto_bd.StrSerie3, Convert.ToDouble(objeto_bd.IntFactor), objeto_bd.DatFecha1.Value, objeto_bd.DatFecha2.Value, objeto_bd.IntBodega, false, Convert.ToDouble(objeto_bd.IntValorDescuento), Convert.ToDouble(objeto_bd.IntPorDescuento), objeto_bd.StrVinculado, objeto_bd.StrVendedor, objeto_bd.StrSucursal, objeto_bd.StrCCosto, objeto_bd.StrSubCCosto, Convert.ToByte(objeto_bd.IntTipo), Convert.ToDouble(objeto_bd.IntValorCosto), objeto_bd.StrDescripcion1, true, Convert.ToByte(0), ref mensaje, false, objeto_bd.IntGratis, Convert.ToDouble(objeto_bd.IntVlrBaseImpto), Convert.ToDouble(objeto_bd.IntReteFte));
+
+                //objeto_bd = CalcularValores(objeto_bd);
+
+                //objeto_bd = this.Add(objeto_bd);
 
 
             }

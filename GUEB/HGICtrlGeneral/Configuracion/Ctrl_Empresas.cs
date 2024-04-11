@@ -266,16 +266,34 @@ namespace HGICtrlGeneral
                 objeto.IntInfColumna5 = 120;
                 objeto.IntInfColumna5_1 = 180;
                 objeto.IntInfColumna6 = 180;
-                objeto.StrDescSerie = "Serie";
-                objeto.StrDescSerie1 = "Serie1";
-                objeto.StrDescSerie2 = "Serie2";
-                objeto.StrDescSerie3 = "Serie2";
+                if (objeto.StrDescSerie == string.Empty)
+                {
+                    objeto.StrDescSerie = "Serie";
+                }
+
+                if (objeto.StrDescSerie1 == string.Empty)
+                {
+                    objeto.StrDescSerie1 = "Serie1";
+                }
+
+                if (objeto.StrDescSerie2 == string.Empty)
+                {
+                    objeto.StrDescSerie2 = "Serie2";
+                }
+
+                if (objeto.StrDescSerie3 == string.Empty)
+                {
+                    objeto.StrDescSerie3 = "Serie3";
+                }
                 objeto.StrDesAutoRetencion = "Aut. Rete Fte";
                 //objeto.StrNombreLote = "Lote";
                 //objeto.StrInvDesTalla = "Talla";
                 //objeto.StrInvDesColor = "Color";
                 objeto.IntCasoAuto = 1;
-                objeto.StrIvaGeneral = "1";
+                if (objeto.StrIvaGeneral == string.Empty)
+                {
+                    objeto.StrIvaGeneral = "1";
+                }
                 objeto.IntPCajon = 1;
                 objeto.IntPCajonBS = 9600;
                 objeto.IntPCajonBDatos = 8;
