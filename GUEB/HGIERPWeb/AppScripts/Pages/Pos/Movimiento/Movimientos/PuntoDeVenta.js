@@ -11816,6 +11816,16 @@ app.controller('PuntoDeVenta_F4ProductosController', function PuntoDeVenta_F4Pro
 
                 }
 
+                //if (configuracion_transaccion_documento.det_mostrar_serie) {
+                //    if (configuracion_transaccion_documento.maneja_incremento_serie) {
+                //        $("#txtPuntoDeVenta_Detalle_Serie_" + documento_idControlProducto_PuntoVenta).dxTextBox({ value: documento_idControlProducto_PuntoVenta });
+                //    }
+                //} else {
+                if (configuracion_transaccion_puntoventa.maneja_incremento_serie) {
+                        detalle.StrSerie = documento_idControlProducto_PuntoVenta;
+                    }
+                //}
+
                 $("#txt_filtro_Documento_Detalle_Sucursal_" + documento_idControlProducto_PuntoVenta).val(txt_hgi_PuntoDeVenta_Sucursal);
                 detalle.StrSucursal = txt_hgi_PuntoDeVenta_Sucursal;
 
