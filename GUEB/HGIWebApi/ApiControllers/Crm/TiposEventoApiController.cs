@@ -23,18 +23,18 @@ using HGICtrlCrm;
 
 namespace HGIWebApi.ApiControllers
 {
-	[Route("api/TiposEvento/{action}")]
+    [Route("api/TiposEvento/{action}")]
     public class TiposEventoApiController : ApiController
     {
 
-		//VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
-		//En caso de no existir crearlo con el nombre del controlador
-        private string CodigoOpcion = CodigosPermisos.Crm;
+        //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
+        //En caso de no existir crearlo con el nombre del controlador
+        private string CodigoOpcion = CodigosPermisos.TiposCasos;
 
 
         #region Insertar
         [JwtAuthentication]
-        [HttpPost]        
+        [HttpPost]
         public HttpResponseMessage Insertar(TblTiposEvento Objeto)
         {
 
@@ -43,11 +43,11 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_TiposEvento _ctrl = new Ctrl_TiposEvento(auth);
-                
+
 
                 //Guardamos registro
                 TblTiposEvento tabla = _ctrl.Insertar(Objeto);
-               
+
                 //Generamos respuesta de la petición
                 var resultado = new
                 {
@@ -75,7 +75,7 @@ namespace HGIWebApi.ApiControllers
 
         #region Actualizar
         [JwtAuthentication]
-        [HttpPut]        
+        [HttpPut]
         public HttpResponseMessage Actualizar(TblTiposEvento Objeto)
         {
             try
@@ -113,8 +113,8 @@ namespace HGIWebApi.ApiControllers
 
         #region Eliminar
         [JwtAuthentication]
-        [HttpDelete]        
-		//VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
         public HttpResponseMessage Eliminar(string codigo_ctrl)
         {
             try
@@ -123,10 +123,24 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_TiposEvento _ctrl = new Ctrl_TiposEvento(auth);
+                Ctrl_EventosAlerta _ctrlea = new Ctrl_EventosAlerta(auth);
+                Ctrl_ActividadTipoEvento _ctrlate = new Ctrl_ActividadTipoEvento(auth);
+                Ctrl_EstadosXTipoEvento _ctrlete = new Ctrl_EstadosXTipoEvento(auth);
+
+                var existe_eventoAlerta = _ctrlea.Consultar(codigo_ctrl);
+                var existe_actividadTipoEvento = _ctrlate.Consultar(codigo_ctrl);
+                var existe_estadosTipoEvento = _ctrlete.Consultar(codigo_ctrl);
 
                 TblTiposEvento tabla = _ctrl.Consultar(codigo_ctrl);
 
-                tabla = _ctrl.Eliminar(tabla);
+                if (existe_eventoAlerta != null || existe_actividadTipoEvento != null || existe_estadosTipoEvento != null)
+                {
+                    return Request.CreateResponse(HttpStatusCode.InternalServerError, "Asegúrese de que el registro no tenga eventos de alerta, actividades o estados asociados.");
+                }
+                else
+                {
+                    tabla = _ctrl.Eliminar(tabla);
+                }
 
                 var resultado = new
                 {
@@ -154,7 +168,7 @@ namespace HGIWebApi.ApiControllers
 
         #region Consultar
         [JwtAuthentication]
-        [HttpGet]        
+        [HttpGet]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
         {
             try
@@ -165,15 +179,15 @@ namespace HGIWebApi.ApiControllers
 
                 List<TblTiposEvento> datos = _ctrl.Consultar();
 
-				object resultado;
+                object resultado;
 
-				resultado = new
-				{
-					auth.App_Opcion_Usuario.Ingresar,
-					auth.App_Opcion_Usuario.Editar,
-					auth.App_Opcion_Usuario.Eliminar,
-					Datos = Convertir(datos)
-				};
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
 
 
                 //Respuesta exitosa
@@ -192,8 +206,8 @@ namespace HGIWebApi.ApiControllers
 
 
         }
-       
-		[JwtAuthentication]
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
         {
@@ -209,9 +223,9 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-     
-	 
-		[JwtAuthentication]
+
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
         {
@@ -307,13 +321,13 @@ namespace HGIWebApi.ApiControllers
             object resultado = result.Select(res => new
             {
                 res.StrIdTipo,
-res.StrDescripcion,
-res.IntTipo,
-res.IntControl,
-res.IntValor,
-res.IntEstado,
-res.IntVisibilidad,
-res.IdSeguridad,                
+                res.StrDescripcion,
+                res.IntTipo,
+                res.IntControl,
+                res.IntValor,
+                res.IntEstado,
+                res.IntVisibilidad,
+                res.IdSeguridad,
             });
 
             return resultado;
@@ -330,21 +344,21 @@ res.IdSeguridad,
             object resultado = new
             {
                 res.StrIdTipo,
-res.StrDescripcion,
-res.IntTipo,
-res.IntControl,
-res.IntValor,
-res.IntEstado,
-res.IntVisibilidad,
-res.IdSeguridad,               
+                res.StrDescripcion,
+                res.IntTipo,
+                res.IntControl,
+                res.IntValor,
+                res.IntEstado,
+                res.IntVisibilidad,
+                res.IdSeguridad,
             };
 
             return resultado;
         }
 
         #endregion
-		
-		
+
+
 
     }
 

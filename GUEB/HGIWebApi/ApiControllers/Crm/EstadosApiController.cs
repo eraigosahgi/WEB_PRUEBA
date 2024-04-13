@@ -19,7 +19,7 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm;
-
+using System.Drawing;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -35,7 +35,7 @@ namespace HGIWebApi.ApiControllers
         #region Insertar
         [JwtAuthentication]
         [HttpPost]
-        public HttpResponseMessage Insertar(TblEstado Objeto)
+        public HttpResponseMessage Insertar(TblEstadoJS Objeto)
         {
 
             try
@@ -44,9 +44,24 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_Estados _ctrl = new Ctrl_Estados(auth);
 
+                TblEstado tabla_real = new TblEstado();
+
+                tabla_real.IdSeguridad = Objeto.IdSeguridad;
+                tabla_real.IntFecha = (short)Objeto.IntFecha;
+                tabla_real.IntEditar = (short)Objeto.IntEditar;
+                tabla_real.IntVisibilidad = (short)Objeto.IntVisibilidad;
+                tabla_real.IntEstado = (short)Objeto.IntEstado;
+                tabla_real.StrDescripcion = Objeto.StrDescripcion;
+                tabla_real.IntIdEstado = Objeto.IntIdEstado;
+
+                var color = validarColor(Objeto.IntColor);
+                var rr = Color.FromArgb(color.R, color.G, color.B);
+                var d = rr.ToArgb();
+
+                tabla_real.IntColor = d;
 
                 //Guardamos registro
-                TblEstado tabla = _ctrl.Insertar(Objeto);
+                TblEstado tabla = _ctrl.Insertar(tabla_real);
 
                 //Generamos respuesta de la petición
                 var resultado = new
@@ -76,7 +91,7 @@ namespace HGIWebApi.ApiControllers
         #region Actualizar
         [JwtAuthentication]
         [HttpPut]
-        public HttpResponseMessage Actualizar(TblEstado Objeto)
+        public HttpResponseMessage Actualizar(TblEstadoJS Objeto)
         {
             try
             {
@@ -85,7 +100,23 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_Estados _ctrl = new Ctrl_Estados(auth);
 
-                TblEstado tabla = _ctrl.Actualizar(Objeto);
+                TblEstado tabla_real = new TblEstado();
+
+                tabla_real.IdSeguridad = Objeto.IdSeguridad;
+                tabla_real.IntFecha = (short)Objeto.IntFecha;
+                tabla_real.IntEditar = (short)Objeto.IntEditar;
+                tabla_real.IntVisibilidad = (short)Objeto.IntVisibilidad;
+                tabla_real.IntEstado = (short)Objeto.IntEstado;
+                tabla_real.StrDescripcion = Objeto.StrDescripcion;
+                tabla_real.IntIdEstado = Objeto.IntIdEstado;
+
+                var color = validarColor(Objeto.IntColor);
+                var rr = Color.FromArgb(color.R, color.G, color.B);
+                var d = rr.ToArgb();
+
+                tabla_real.IntColor = d;
+
+                TblEstado tabla = _ctrl.Actualizar(tabla_real);
 
                 var resultado = new
                 {
@@ -312,7 +343,7 @@ namespace HGIWebApi.ApiControllers
                 res.IntVisibilidad,
                 res.IntEditar,
                 res.IntFecha,
-                res.IntColor,
+                IntColor = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(res.IntColor).R, System.Drawing.Color.FromArgb(res.IntColor).G, System.Drawing.Color.FromArgb(res.IntColor).B, System.Drawing.Color.FromArgb(res.IntColor).A) + ")",
                 res.IdSeguridad,
             });
 
@@ -335,7 +366,7 @@ namespace HGIWebApi.ApiControllers
                 res.IntVisibilidad,
                 res.IntEditar,
                 res.IntFecha,
-                res.IntColor,
+                IntColor = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(res.IntColor).R, System.Drawing.Color.FromArgb(res.IntColor).G, System.Drawing.Color.FromArgb(res.IntColor).B, System.Drawing.Color.FromArgb(res.IntColor).A) + ")",
                 res.IdSeguridad,
             };
 
@@ -344,8 +375,62 @@ namespace HGIWebApi.ApiControllers
 
         #endregion
 
+        #region ConvertirColor
+        public partial class TblEstadoJS
+        {
+            public string IntIdEstado { get; set; }
+            public string StrDescripcion { get; set; }
+            public int IntEstado { get; set; }
+            public int IntVisibilidad { get; set; }
+            public int IntEditar { get; set; }
+            public int IntFecha { get; set; }
+            public string IntColor { get; set; }
+            public System.Guid IdSeguridad { get; set; }
+        }
 
+        private retorno_objeto validarColor(string color)
+        {
+            retorno_objeto resultado = new retorno_objeto();
 
+            if (color.Contains("rgba"))
+            {
+                int IndexIni = color.IndexOf("(") + 1;
+                int IndexFin = color.IndexOf(")") - IndexIni;
+
+                string valoresStr = color.Substring(IndexIni, IndexFin);
+                string[] valores = valoresStr.Split(',');
+
+                resultado.R = int.Parse(valores[0]);
+                resultado.G = int.Parse(valores[1]);
+                resultado.B = int.Parse(valores[2]);
+
+            }
+            else
+            {
+                int IndexIni = color.IndexOf("R=") + 2;
+                int IndexFin = color.IndexOf(",", IndexIni) - IndexIni;
+                resultado.R = int.Parse(color.Substring(IndexIni, IndexFin));
+
+                IndexIni = color.IndexOf("G=") + 2;
+                IndexFin = color.IndexOf(",", IndexIni) - IndexIni;
+                resultado.G = int.Parse(color.Substring(IndexIni, IndexFin));
+
+                IndexIni = color.IndexOf("B=") + 2;
+                IndexFin = color.IndexOf("]", IndexIni) - IndexIni;
+                resultado.B = int.Parse(color.Substring(IndexIni, IndexFin));
+
+            }
+
+            return resultado;
+
+        }
+        private class retorno_objeto
+        {
+            public int R { get; set; }
+            public int G { get; set; }
+            public int B { get; set; }
+        }
+        #endregion
     }
 
 }

@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoEstadoGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_Estado = "1";
+var codpermiso_Estado = "2710705";
 
 Estado_Storage = [];
 AlmacenEstado = new DevExpress.data.ArrayStore({
@@ -154,32 +154,45 @@ app.controller('ConsultaEstadosController', function ConsultaEstadosController($
 			        }
 			    },
 				{
-				    caption: 'IntIdEstado',
+				    caption: 'Código',
+                    dataType: 'string',
 				    dataField: 'IntIdEstado'
 				},
                 {
-                    caption: 'StrDescripcion',
+                    caption: 'Descripción',
+                    dataType: 'string',
                     dataField: 'StrDescripcion'
                 },
                 {
-                    caption: 'IntEstado',
-                    dataField: 'IntEstado'
+                    caption: 'Color',
+                    dataField: 'IntColor',
+                    alignment: 'center',
+                    cellTemplate: colorcelda
                 },
                 {
-                    caption: 'IntVisibilidad',
-                    dataField: 'IntVisibilidad'
-                },
-                {
-                    caption: 'IntEditar',
+                    caption: 'Editar',
+                    dataType: 'boolean',
                     dataField: 'IntEditar'
                 },
                 {
-                    caption: 'IntFecha',
-                    dataField: 'IntFecha'
+                    caption: 'Activo',
+                    dataType: 'boolean',
+                    dataField: 'IntEstado'
                 },
                 {
-                    caption: 'IntColor',
-                    dataField: 'IntColor'
+                    caption: 'Visible',
+                    dataType: 'boolean',
+                    dataField: 'IntVisibilidad'
+                },
+                {
+                    caption: 'Actualiza Fecha',
+                    dataType: 'number',
+                    dataField: 'IntFecha',
+                    lookup: {
+                        dataSource: listaFechas,
+                        valueExpr: 'ID',
+                        displayExpr: 'ID'
+                    }
                 },
 
             ]
@@ -215,6 +228,17 @@ app.controller('ConsultaEstadosController', function ConsultaEstadosController($
             });
         }
         //$("#gridEstados").dxDataGrid("instance").refresh();
+    }
+
+    var colorcelda = function (container, options) {
+
+        var color = options.data.IntColor;
+
+        $("<div class='d-inline-flex justify-content-center align-items-center'>")
+            .append(
+                $("<div title='" + color + "' style='height: 20px; width: 20px; border-radius: 50%; background-color:" + color + ";'>")
+            )
+            .appendTo(container);
     }
 });
 
@@ -254,8 +278,14 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'IntIdEstado requerido(a)'
+                        message: 'Código requerido.'
                     },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
                     ]
                 });
             }
@@ -271,8 +301,14 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
         validationRules: [
         {
             type: 'required',
-            message: 'IntIdEstado requerido(a)'
+            message: 'Código requerido.'
         },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código permite máximo 50 caracteres."
+        }
         ]
     });
 
@@ -291,16 +327,16 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrDescripcion requerido(a)'
+                        message: 'Descripción requerida.'
                     },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
                     ]
                 });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenEstado, 'StrDescripcion', data.component._changedValue, 'Estado');
             }
         }
     }).dxValidator({
@@ -308,13 +344,19 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
         validationRules: [
         {
             type: 'required',
-            message: 'StrDescripcion requerido(a)'
+            message: 'Descripción requerida.'
         },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Descripción permite máximo 50 caracteres."
+        }
         ]
     });
 
-    $('#txtEstado_IntEstado').dxTextBox({
-        tabIndex: codpermiso_Estado + '2',
+    $('#txtEstado_IntEstado').dxCheckBox({
+        tabIndex: codpermiso_Estado + '4',
         accessKey: 'Estado_IntEstado',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -322,36 +364,17 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
 
             // Validar campo vacío
             if (Datos_Estado_IntEstado == '' || Datos_Estado_IntEstado == null) {
-                $('#txtEstado_IntEstado').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionEstado,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntEstado requerido(a)'
-                    },
-                    ]
+                $('#txtEstado_IntEstado').dxCheckBox({}).dxValidator({
+                    validationGroup: ValidarGestionEstado
                 });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenEstado, 'IntEstado', data.component._changedValue, 'Estado');
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionEstado,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntEstado requerido(a)'
-        },
-        ]
+        validationGroup: ValidarGestionEstado
     });
 
-    $('#txtEstado_IntVisibilidad').dxTextBox({
-        tabIndex: codpermiso_Estado + '3',
+    $('#txtEstado_IntVisibilidad').dxCheckBox({
+        tabIndex: codpermiso_Estado + '5',
         accessKey: 'Estado_IntVisibilidad',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -359,36 +382,17 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
 
             // Validar campo vacío
             if (Datos_Estado_IntVisibilidad == '' || Datos_Estado_IntVisibilidad == null) {
-                $('#txtEstado_IntVisibilidad').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionEstado,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntVisibilidad requerido(a)'
-                    },
-                    ]
+                $('#txtEstado_IntVisibilidad').dxCheckBox({}).dxValidator({
+                    validationGroup: ValidarGestionEstado
                 });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenEstado, 'IntVisibilidad', data.component._changedValue, 'Estado');
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionEstado,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntVisibilidad requerido(a)'
-        },
-        ]
+        validationGroup: ValidarGestionEstado
     });
 
-    $('#txtEstado_IntEditar').dxTextBox({
-        tabIndex: codpermiso_Estado + '4',
+    $('#txtEstado_IntEditar').dxCheckBox({
+        tabIndex: codpermiso_Estado + '3',
         accessKey: 'Estado_IntEditar',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -396,36 +400,24 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
 
             // Validar campo vacío
             if (Datos_Estado_IntEditar == '' || Datos_Estado_IntEditar == null) {
-                $('#txtEstado_IntEditar').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionEstado,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntEditar requerido(a)'
-                    },
-                    ]
+                $('#txtEstado_IntEditar').dxCheckBox({}).dxValidator({
+                    validationGroup: ValidarGestionEstado
                 });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenEstado, 'IntEditar', data.component._changedValue, 'Estado');
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionEstado,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntEditar requerido(a)'
-        },
-        ]
+        validationGroup: ValidarGestionEstado
     });
 
-    $('#txtEstado_IntFecha').dxTextBox({
-        tabIndex: codpermiso_Estado + '5',
+    $('#txtEstado_IntFecha').dxLookup({
+        dropDownOptions: {
+            showTitle: false,
+        },
+        items: listaFechas,
+        placeholder: '[Vacio]',
+        valueExpr: 'ID',
+        displayExpr: 'Descripcion',
+        tabIndex: codpermiso_Estado + '6',
         accessKey: 'Estado_IntFecha',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -433,59 +425,55 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
 
             // Validar campo vacío
             if (Datos_Estado_IntFecha == '' || Datos_Estado_IntFecha == null) {
-                $('#txtEstado_IntFecha').dxTextBox({}).dxValidator({
+                $('#txtEstado_IntFecha').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionEstado,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'IntFecha requerido(a)'
+                        message: 'Actualiza Fecha requerida.'
                     },
                     ]
                 });
             }
         },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenEstado, 'IntFecha', data.component._changedValue, 'Estado');
-            }
-        }
+        onClosed: function (data) {
+            setTimeout(function () { $('#BtnGuardarEstado').focus(); }, 100);
+        },
     }).dxValidator({
         validationGroup: ValidarGestionEstado,
         validationRules: [
         {
             type: 'required',
-            message: 'IntFecha requerido(a)'
+            message: 'Actualiza Fecha requerida.'
         },
         ]
     });
 
-    $('#txtEstado_IntColor').dxTextBox({
-        tabIndex: codpermiso_Estado + '6',
+    $('#txtEstado_IntColor').dxColorBox({
+        tabIndex: codpermiso_Estado + '2',
         accessKey: 'Estado_IntColor',
+        value: '#f5f5f5',
+        editAlphaChannel: true,
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_Estado_IntColor = data.value;
 
             // Validar campo vacío
             if (Datos_Estado_IntColor == '' || Datos_Estado_IntColor == null) {
-                $('#txtEstado_IntColor').dxTextBox({}).dxValidator({
+                $('#txtEstado_IntColor').dxColorBox({}).dxValidator({
                     validationGroup: ValidarGestionEstado,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'IntColor requerido(a)'
+                        message: 'Color requerido.'
                     },
+                    {
+                        type: 'numeric'
+                    }
                     ]
                 });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenEstado, 'IntColor', data.component._changedValue, 'Estado');
             }
         }
     }).dxValidator({
@@ -493,7 +481,7 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
         validationRules: [
         {
             type: 'required',
-            message: 'IntColor requerido(a)'
+            message: 'Color requerido.'
         },
         ]
     });
@@ -508,6 +496,7 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
         type: "default",
         validationGroup: ValidarGestionEstado,
         onClick: function (e) {
+            
             // Validar campo vacío
             if (Datos_Estado_IntIdEstado == '' || Datos_Estado_IntIdEstado == null) {
                 $('#txtEstado_IntIdEstado').dxTextBox({}).dxValidator({
@@ -516,8 +505,14 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'IntIdEstado requerido(a)'
+                        message: 'Código requerido.'
                     },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
                     ]
                 });
             }
@@ -530,83 +525,48 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'StrDescripcion requerido(a)'
+                        message: 'Descripción requerida.'
                     },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Estado_IntEstado == '' || Datos_Estado_IntEstado == null) {
-                $('#txtEstado_IntEstado').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionEstado,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
                     {
-                        type: 'required',
-                        message: 'IntEstado requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Estado_IntVisibilidad == '' || Datos_Estado_IntVisibilidad == null) {
-                $('#txtEstado_IntVisibilidad').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionEstado,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntVisibilidad requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Estado_IntEditar == '' || Datos_Estado_IntEditar == null) {
-                $('#txtEstado_IntEditar').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionEstado,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntEditar requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Estado_IntFecha == '' || Datos_Estado_IntFecha == null) {
-                $('#txtEstado_IntFecha').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionEstado,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntFecha requerido(a)'
-                    },
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
                     ]
                 });
             }
 
             // Validar campo vacío
             if (Datos_Estado_IntColor == '' || Datos_Estado_IntColor == null) {
-                $('#txtEstado_IntColor').dxTextBox({}).dxValidator({
+                $('#txtEstado_IntColor').dxColorBox({}).dxValidator({
                     validationGroup: ValidarGestionEstado,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'IntColor requerido(a)'
+                        message: 'Color requerido.'
                     },
+                    {
+                        type: 'numeric'
+                    }
                     ]
                 });
             }
 
-
+            // Validar campo vacío
+            if (Datos_Estado_IntFecha == '' || Datos_Estado_IntFecha == null) {
+                $('#txtEstado_IntFecha').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionEstado,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Actualiza Fecha requerida.'
+                    },
+                    ]
+                });
+            }
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
@@ -619,6 +579,24 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
     function GuardarEstado() {
         //Nuevo
         if (Proceso == "Nuevo") {
+
+            if (Datos_Estado_IntEstado == false) {
+                Datos_Estado_IntEstado = 0;
+            } else {
+                Datos_Estado_IntEstado = 1;
+            }
+
+            if (Datos_Estado_IntVisibilidad == false) {
+                Datos_Estado_IntVisibilidad = 0;
+            } else {
+                Datos_Estado_IntVisibilidad = 1;
+            }
+
+            if (Datos_Estado_IntEditar == false) {
+                Datos_Estado_IntEditar = 0;
+            } else {
+                Datos_Estado_IntEditar = 1;
+            }
 
             var ObjEstado = ({
                 IntIdEstado: Datos_Estado_IntIdEstado,
@@ -661,6 +639,24 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
 
         //Editar
         if (Proceso == "Editar") {
+
+            if (Datos_Estado_IntEstado == false) {
+                Datos_Estado_IntEstado = 0;
+            } else {
+                Datos_Estado_IntEstado = 1;
+            }
+
+            if (Datos_Estado_IntVisibilidad == false) {
+                Datos_Estado_IntVisibilidad = 0;
+            } else {
+                Datos_Estado_IntVisibilidad = 1;
+            }
+
+            if (Datos_Estado_IntEditar == false) {
+                Datos_Estado_IntEditar = 0;
+            } else {
+                Datos_Estado_IntEditar = 1;
+            }
 
             var ObjEstado = ({
                 IntIdEstado: Datos_Estado_IntIdEstado,
@@ -731,19 +727,19 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
         CodigoEstadoGlobal = data.IntIdEstado;
         //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_Estado_IntIdEstado(data.IntIdEstado, true);
-        Set_Estado_StrDescripcion(data.StrDescripcion, true);
-        Set_Estado_IntEstado(data.IntEstado, true);
-        Set_Estado_IntVisibilidad(data.IntVisibilidad, true);
-        Set_Estado_IntEditar(data.IntEditar, true);
-        Set_Estado_IntFecha(data.IntFecha, true);
-        Set_Estado_IntColor(data.IntColor, true);
+        Set_Estado_StrDescripcion(data.StrDescripcion, false);
+        Set_Estado_IntEstado(data.IntEstado, false);
+        Set_Estado_IntVisibilidad(data.IntVisibilidad, false);
+        Set_Estado_IntEditar(data.IntEditar, false);
+        Set_Estado_IntFecha(data.IntFecha, false);
+        Set_Estado_IntColor(data.IntColor, false);
 
 
         Proceso = "Editar";
 
         //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-        $('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-        $('#CONTROLADOR_CAMPO').focus();
+        $('input[accesskey="Estado_StrDescripcion"]').attr('id', 'Estado_StrDescripcion');
+        $('#Estado_StrDescripcion').focus();
 
     }
 
@@ -799,26 +795,41 @@ function Set_Estado_StrDescripcion(StrDescripcion_Estado, deshabilitado) {
 }
 
 function Set_Estado_IntEstado(IntEstado_Estado, deshabilitado) {
-    $('#txtEstado_IntEstado').dxTextBox({ value: IntEstado_Estado, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtEstado_IntEstado').dxCheckBox({ value: IntEstado_Estado, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_Estado_IntVisibilidad(IntVisibilidad_Estado, deshabilitado) {
-    $('#txtEstado_IntVisibilidad').dxTextBox({ value: IntVisibilidad_Estado, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtEstado_IntVisibilidad').dxCheckBox({ value: IntVisibilidad_Estado, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_Estado_IntEditar(IntEditar_Estado, deshabilitado) {
-    $('#txtEstado_IntEditar').dxTextBox({ value: IntEditar_Estado, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtEstado_IntEditar').dxCheckBox({ value: IntEditar_Estado, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_Estado_IntFecha(IntFecha_Estado, deshabilitado) {
-    $('#txtEstado_IntFecha').dxTextBox({ value: IntFecha_Estado, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtEstado_IntFecha').dxLookup({ value: IntFecha_Estado, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_Estado_IntColor(IntColor_Estado, deshabilitado) {
-    $('#txtEstado_IntColor').dxTextBox({ value: IntColor_Estado, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtEstado_IntColor').dxColorBox({ value: IntColor_Estado, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-
+const listaFechas = [{
+    ID: 0,
+    Descripcion: 'Ninguna',
+}, {
+    ID: 1,
+    Descripcion: 'Fecha1',
+}, {
+    ID: 2,
+    Descripcion: 'Fecha2',
+}, {
+    ID: 3,
+    Descripcion: 'Fecha3',
+}, {
+    ID: 4,
+    Descripcion: 'Fecha4',
+}];
 
 // Mostrar lista de Estado
 function EstadoIrAConsulta() {

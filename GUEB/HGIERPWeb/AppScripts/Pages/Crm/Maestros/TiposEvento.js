@@ -23,7 +23,7 @@ app.controller('ConsultaTiposEventoController', function ConsultaTiposEventoCont
 
         $("#gridTiposEvento").dxDataGrid({});
         TiposEvento_Storage = [];
-        AlmacenTiposEvento= new DevExpress.data.ArrayStore({
+        AlmacenTiposEvento = new DevExpress.data.ArrayStore({
             key: "StrIdTipo",
             data: TiposEvento_Storage,
             onPush: function (changes) {
@@ -123,7 +123,7 @@ app.controller('ConsultaTiposEventoController', function ConsultaTiposEventoCont
 			        caption: "Gestión",
 			        width: 51,
 			        showInColumnChooser: false,
-					allowExporting: false,
+			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
@@ -154,33 +154,25 @@ app.controller('ConsultaTiposEventoController', function ConsultaTiposEventoCont
 			        }
 			    },
 				{
-caption:'StrIdTipo',
-dataField:'StrIdTipo'
-},
-{
-caption:'StrDescripcion',
-dataField:'StrDescripcion'
-},
-{
-caption:'IntTipo',
-dataField:'IntTipo'
-},
-{
-caption:'IntControl',
-dataField:'IntControl'
-},
-{
-caption:'IntValor',
-dataField:'IntValor'
-},
-{
-caption:'IntEstado',
-dataField:'IntEstado'
-},
-{
-caption:'IntVisibilidad',
-dataField:'IntVisibilidad'
-},
+				    caption: 'Código',
+                    dataType: 'string',
+				    dataField: 'StrIdTipo'
+				},
+                {
+                    caption: 'Descripción',
+                    dataType: 'string',
+                    dataField: 'StrDescripcion'
+                },
+                {
+                    caption: 'Activo',
+                    dataType: 'boolean',
+                    dataField: 'IntEstado'
+                },
+                {
+                    caption: 'Visible',
+                    dataType: 'boolean',
+                    dataField: 'IntVisibilidad'
+                },
 
             ]
         });
@@ -222,12 +214,12 @@ dataField:'IntVisibilidad'
 app.controller('GestionTiposEventoController', function GestionTiposEventoController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvTiposEvento) {
 
     var Datos_TiposEvento_StrIdTipo,
-Datos_TiposEvento_StrDescripcion,
-Datos_TiposEvento_IntTipo,
-Datos_TiposEvento_IntControl,
-Datos_TiposEvento_IntValor,
-Datos_TiposEvento_IntEstado,
-Datos_TiposEvento_IntVisibilidad,
+        Datos_TiposEvento_StrDescripcion,
+        Datos_TiposEvento_IntTipo,
+        Datos_TiposEvento_IntControl,
+        Datos_TiposEvento_IntValor,
+        Datos_TiposEvento_IntEstado,
+        Datos_TiposEvento_IntVisibilidad,
 
 
 		Proceso = "Nuevo";
@@ -238,369 +230,630 @@ Datos_TiposEvento_IntVisibilidad,
 	    validationGroup: ValidarGestionTiposEvento
 	});
 
+    function ConsultarEventosAlerta(parametro_filtro) {
+
+    //Grid eventos alerta
+    $("#gridEventosAlerta").dxDataGrid({
+        dataSource: DevExpress.data.AspNet.createStore({
+            key: 'IdSeguridad',
+            loadUrl: sessionStorage.getItem("RutaServicios") + 'api/EventosAlerta/ConsultarNew',
+            insertUrl: sessionStorage.getItem("RutaServicios") + 'api/EventosAlerta/Insertar?param_filtro=' + parametro_filtro,
+            updateUrl: sessionStorage.getItem("RutaServicios") + 'api/EventosAlerta/ActualizarNew',
+            deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/EventosAlerta/Eliminar',
+            onBeforeSend: function (method, ajaxOptions) {
+
+                ajaxOptions.data.filter = "['StrTipoEvento','" + parametro_filtro + "']"
+
+                ajaxOptions.headers = {
+                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                };
+            }
+        }),
+        sorting: {
+            mode: 'multiple',
+        },
+        keyboardNavigation: {
+            enterKeyAction: 'startEdit',
+            enterKeyDirection: 'row',
+            editOnKeyPress: true,
+        },
+        editing: {
+            mode: "row",
+            startEditAction: 'dblClick',
+            allowUpdating: true,
+            allowAdding: true,
+            allowDeleting: true,
+            useIcons: true,
+            newRowPosition: 'last',
+            "texts": {
+                addRow: "Agregar una fila",
+                cancelAllChanges: "Descartar cambios",
+                cancelRowChanges: "Cancelar",
+                confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                deleteRow: "Eliminar",
+                editRow: "Editar",
+                saveAllChanges: "Salvar cambios",
+                saveRowChanges: "Salvar",
+                undeleteRow: "Recuperar",
+                validationCancelChanges: "Cancelar cambios"
+            },
+        },
+        rowAlternationEnabled: true,
+        showRowLines: true,
+        showColumnLines: true,
+        showBorders: true,
+        focusedRowEnabled: true,
+        key: ["IdSeguridad"],
+        filterRow: {
+            visible: true,
+            //applyFilter: "auto"
+        },
+        headerFilter: {
+            visible: true
+        },
+
+        // Insertar
+        onRowInserting: function (e) {
+            $("#gridEventosAlerta").dxDataGrid({ focusedRowKey: "" });
+            DevExpress.ui.notify("Registro guardado", 'success', 3000);
+        },
+
+        //Actualizar
+        onRowUpdating: function (e) {
+            DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+        },
+
+        //Eliminar
+        onRowRemoved: function (e) {
+            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+        },
+
+        onToolbarPreparing: function (e) {
+            var dataGrid = e.component;
+
+            e.toolbarOptions.items.unshift({
+                location: "after",
+                widget: "dxButton",
+                options: {
+                    icon: "refresh", elementAttr: { title: "Actualizar" },
+                    onClick: function () {
+                        $("#gridEventosAlerta").dxDataGrid("instance").refresh();
+                    }
+                }
+            })
+        },
+        columns: [
+                {
+                    caption: 'Nivel',
+                    dataField: 'IntNivel',
+                    setCellValue(rowData, value) {
+                        rowData.IntNivel = value;
+                    },
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IntIdNivel',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/NivelEvento/ConsultarNew`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IntIdNivel',
+                        displayExpr: 'StrDescripcion',
+                        searchExpr: ['IntIdNivel', 'StrDescripcion']
+                    },
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }],
+                },
+                {
+                    caption: 'Estado',
+                    dataField: 'IntEstado',
+                    setCellValue(rowData, value) {
+                        rowData.IntEstado = value;
+                    },
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IntIdEstado',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Estados/ConsultarNew`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IntIdEstado',
+                        displayExpr: 'StrDescripcion',
+                        searchExpr: ['IntIdEstado', 'StrDescripcion']
+                    },
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }],
+                },
+                {
+                    caption: 'Usuario',
+                    dataField: 'StrUsuario',
+                    setCellValue(rowData, value) {
+                        rowData.StrUsuario = value;
+                    },
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdUsuario',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Usuarios/ConsultarNew`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdUsuario',
+                        displayExpr: 'StrNombre',
+                        searchExpr: ['StrIdUsuario', 'StrNombre']
+                    },
+                    validationRules: [{
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                    }],
+                },
+                {
+                    caption: 'Mail',
+                    dataType: 'boolean',
+                    dataField: 'BolMail',
+                    value: false
+                },
+                {
+                    caption: 'Alerta',
+                    dataType: 'boolean',
+                    dataField: 'BolAlerta',
+                    value: false
+                },
+                {
+                    caption: 'Mail Tercero',
+                    dataType: 'boolean',
+                    dataField: 'BolTercero',
+                    value: false
+                },
+            ]
+        });
+    }
+
+    function ConsultarActividadesTiposEvento(parametro_filtro) {
+
+        //Grid eventos alerta
+        $("#gridActividadesTiposEvento").dxDataGrid({
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/ActividadTipoEvento/ConsultarNew',
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/ActividadTipoEvento/Insertar?param_filtro=' + parametro_filtro,
+                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/ActividadTipoEvento/ActualizarNew',
+                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/ActividadTipoEvento/Eliminar',
+                onBeforeSend: function (method, ajaxOptions) {
+
+                    ajaxOptions.data.filter = "['StrTipoEvento','" + parametro_filtro + "']"
+
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            sorting: {
+                mode: 'multiple',
+            },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
+            editing: {
+                mode: "row",
+                startEditAction: 'dblClick',
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                useIcons: true,
+                newRowPosition: 'last',
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IdSeguridad"],
+            filterRow: {
+                visible: true,
+                //applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+
+            // Insertar
+            onRowInserting: function (e) {
+                $("#gridActividadesTiposEvento").dxDataGrid({ focusedRowKey: "" });
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
+            },
+
+            //Actualizar
+            onRowUpdating: function (e) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            },
+
+            //Eliminar
+            onRowRemoved: function (e) {
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            },
+
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            $("#gridActividadesTiposEvento").dxDataGrid("instance").refresh();
+                        }
+                    }
+                })
+            },
+            columns: [
+                    {
+                        caption: 'Actividad',
+                        dataField: 'StrActividad',
+                        setCellValue(rowData, value) {
+                            rowData.StrActividad = value;
+                        },
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'StrIdActividad',
+                                loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Actividades/ConsultarNew`,
+                                onBeforeSend(method, ajaxOptions) {
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
+                                },
+                            }),
+                            valueExpr: 'StrIdActividad',
+                            displayExpr: 'StrDescripcion',
+                            searchExpr: ['StrIdActividad', 'StrDescripcion']
+                        },
+                        validationRules: [{
+                            type: 'required',
+                            message: 'Este campo es requerido',
+                        }],
+                    },
+                    {
+                        caption: 'Orden',
+                        dataType: 'number',
+                        dataField: 'IntOrden'
+                    },
+            ]
+        });
+    }
+
+    function ConsultarEstadosTiposEvento(parametro_filtro) {
+
+        //Grid eventos alerta
+        $("#gridEstadosTiposEvento").dxDataGrid({
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/EstadosXTipoEvento/ConsultarNew',
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/EstadosXTipoEvento/Insertar?param_filtro=' + parametro_filtro,
+                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/EstadosXTipoEvento/ActualizarNew',
+                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/EstadosXTipoEvento/Eliminar',
+                onBeforeSend: function (method, ajaxOptions) {
+
+                    ajaxOptions.data.filter = "['StrTipoEvento','" + parametro_filtro + "']"
+
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            sorting: {
+                mode: 'multiple',
+            },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
+            editing: {
+                mode: "row",
+                startEditAction: 'dblClick',
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                useIcons: true,
+                newRowPosition: 'last',
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IdSeguridad"],
+            filterRow: {
+                visible: true,
+                //applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+
+            // Insertar
+            onRowInserting: function (e) {
+                $("#gridEstadosTiposEvento").dxDataGrid({ focusedRowKey: "" });
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
+            },
+
+            //Actualizar
+            onRowUpdating: function (e) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            },
+
+            //Eliminar
+            onRowRemoved: function (e) {
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            },
+
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            $("#gridEstadosTiposEvento").dxDataGrid("instance").refresh();
+                        }
+                    }
+                })
+            },
+            columns: [
+                    {
+                        caption: 'Estados',
+                        dataField: 'StrEstado',
+                        setCellValue(rowData, value) {
+                            rowData.StrEstado = value;
+                        },
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'IntIdEstado',
+                                loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Estados/ConsultarNew`,
+                                onBeforeSend(method, ajaxOptions) {
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
+                                },
+                            }),
+                            valueExpr: 'IntIdEstado',
+                            displayExpr: 'StrDescripcion',
+                            searchExpr: ['IntIdEstado', 'StrDescripcion']
+                        },
+                        validationRules: [{
+                            type: 'required',
+                            message: 'Este campo es requerido',
+                        }],
+                    },
+                    {
+                        caption: 'Orden',
+                        dataType: 'number',
+                        dataField: 'IntOrden'
+                    },
+            ]
+        });
+    }
+
     // Código
-	$('#txtTiposEvento_StrIdTipo').dxTextBox({
-tabIndex: codpermiso_TiposEvento + '0',
-accessKey:'TiposEvento_StrIdTipo',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_TiposEvento_StrIdTipo = data.value;
+    $('#txtTiposEvento_StrIdTipo').dxTextBox({
+        tabIndex: codpermiso_TiposEvento + '0',
+        accessKey: 'TiposEvento_StrIdTipo',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_TiposEvento_StrIdTipo = data.value;
 
-// Validar campo vacío
-if (Datos_TiposEvento_StrIdTipo == '' || Datos_TiposEvento_StrIdTipo == null){
-$('#txtTiposEvento_StrIdTipo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTiposEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdTipo requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenTiposEvento, 'StrIdTipo', data.component._changedValue, 'TiposEvento');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionTiposEvento,
-validationRules: [
-{
-type: 'required',
-message: 'StrIdTipo requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_TiposEvento_StrIdTipo == '' || Datos_TiposEvento_StrIdTipo == null) {
+                $('#txtTiposEvento_StrIdTipo').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionTiposEvento,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        },
+        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+        onFocusOut: function (data) {
+            if (Proceso == 'Nuevo') {
+                MaestroExiste_v2(AlmacenTiposEvento, 'StrIdTipo', data.component._changedValue, 'TiposEvento');
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionTiposEvento,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Código requerido.'
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Código permite máximo 50 caracteres."
+        }
+        ]
+    });
 
-$('#txtTiposEvento_StrDescripcion').dxTextBox({
-tabIndex: codpermiso_TiposEvento + '1',
-accessKey:'TiposEvento_StrDescripcion',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_TiposEvento_StrDescripcion = data.value;
+    $('#txtTiposEvento_StrDescripcion').dxTextBox({
+        tabIndex: codpermiso_TiposEvento + '1',
+        accessKey: 'TiposEvento_StrDescripcion',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_TiposEvento_StrDescripcion = data.value;
 
-// Validar campo vacío
-if (Datos_TiposEvento_StrDescripcion == '' || Datos_TiposEvento_StrDescripcion == null){
-$('#txtTiposEvento_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTiposEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenTiposEvento, 'StrDescripcion', data.component._changedValue, 'TiposEvento');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionTiposEvento,
-validationRules: [
-{
-type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_TiposEvento_StrDescripcion == '' || Datos_TiposEvento_StrDescripcion == null) {
+                $('#txtTiposEvento_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionTiposEvento,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripción requerida.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionTiposEvento,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Descripción requerida.'
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 1,
+            message: "Descripción permite máximo 50 caracteres."
+        }
+        ]
+    });
 
-$('#txtTiposEvento_IntTipo').dxTextBox({
-tabIndex: codpermiso_TiposEvento + '2',
-accessKey:'TiposEvento_IntTipo',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_TiposEvento_IntTipo = data.value;
+    $('#txtTiposEvento_IntEstado').dxCheckBox({
+        tabIndex: codpermiso_TiposEvento + '2',
+        accessKey: 'TiposEvento_IntEstado',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_TiposEvento_IntEstado = data.value;
 
-// Validar campo vacío
-if (Datos_TiposEvento_IntTipo == '' || Datos_TiposEvento_IntTipo == null){
-$('#txtTiposEvento_IntTipo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTiposEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntTipo requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenTiposEvento, 'IntTipo', data.component._changedValue, 'TiposEvento');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionTiposEvento,
-validationRules: [
-{
-type: 'required',
-message: 'IntTipo requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_TiposEvento_IntEstado == '' || Datos_TiposEvento_IntEstado == null) {
+                $('#txtTiposEvento_IntEstado').dxCheckBox({}).dxValidator({
+                    validationGroup: ValidarGestionTiposEvento
+                });
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionTiposEvento
+    });
 
-$('#txtTiposEvento_IntControl').dxTextBox({
-tabIndex: codpermiso_TiposEvento + '3',
-accessKey:'TiposEvento_IntControl',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_TiposEvento_IntControl = data.value;
+    $('#txtTiposEvento_IntVisibilidad').dxCheckBox({
+        tabIndex: codpermiso_TiposEvento + '3',
+        accessKey: 'TiposEvento_IntVisibilidad',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_TiposEvento_IntVisibilidad = data.value;
 
-// Validar campo vacío
-if (Datos_TiposEvento_IntControl == '' || Datos_TiposEvento_IntControl == null){
-$('#txtTiposEvento_IntControl').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTiposEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntControl requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenTiposEvento, 'IntControl', data.component._changedValue, 'TiposEvento');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionTiposEvento,
-validationRules: [
-{
-type: 'required',
-message: 'IntControl requerido(a)'
-},
-]
-});
-
-$('#txtTiposEvento_IntValor').dxTextBox({
-tabIndex: codpermiso_TiposEvento + '4',
-accessKey:'TiposEvento_IntValor',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_TiposEvento_IntValor = data.value;
-
-// Validar campo vacío
-if (Datos_TiposEvento_IntValor == '' || Datos_TiposEvento_IntValor == null){
-$('#txtTiposEvento_IntValor').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTiposEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntValor requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenTiposEvento, 'IntValor', data.component._changedValue, 'TiposEvento');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionTiposEvento,
-validationRules: [
-{
-type: 'required',
-message: 'IntValor requerido(a)'
-},
-]
-});
-
-$('#txtTiposEvento_IntEstado').dxTextBox({
-tabIndex: codpermiso_TiposEvento + '5',
-accessKey:'TiposEvento_IntEstado',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_TiposEvento_IntEstado = data.value;
-
-// Validar campo vacío
-if (Datos_TiposEvento_IntEstado == '' || Datos_TiposEvento_IntEstado == null){
-$('#txtTiposEvento_IntEstado').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTiposEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntEstado requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenTiposEvento, 'IntEstado', data.component._changedValue, 'TiposEvento');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionTiposEvento,
-validationRules: [
-{
-type: 'required',
-message: 'IntEstado requerido(a)'
-},
-]
-});
-
-$('#txtTiposEvento_IntVisibilidad').dxTextBox({
-tabIndex: codpermiso_TiposEvento + '6',
-accessKey:'TiposEvento_IntVisibilidad',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_TiposEvento_IntVisibilidad = data.value;
-
-// Validar campo vacío
-if (Datos_TiposEvento_IntVisibilidad == '' || Datos_TiposEvento_IntVisibilidad == null){
-$('#txtTiposEvento_IntVisibilidad').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTiposEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntVisibilidad requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenTiposEvento, 'IntVisibilidad', data.component._changedValue, 'TiposEvento');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionTiposEvento,
-validationRules: [
-{
-type: 'required',
-message: 'IntVisibilidad requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_TiposEvento_IntVisibilidad == '' || Datos_TiposEvento_IntVisibilidad == null) {
+                $('#txtTiposEvento_IntVisibilidad').dxCheckBox({}).dxValidator({
+                    validationGroup: ValidarGestionTiposEvento
+                });
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionTiposEvento
+    });
 
 
 
     // Botón Guardar
     $("#BtnGuardarTiposEvento").dxButton({
-        tabIndex: codpermiso_TiposEvento+'7',
+        tabIndex: codpermiso_TiposEvento + '4',
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionTiposEvento,
         onClick: function (e) {
-			// Validar campo vacío
-if (Datos_TiposEvento_StrIdTipo == '' || Datos_TiposEvento_StrIdTipo == null){
-$('#txtTiposEvento_StrIdTipo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTiposEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrIdTipo requerido(a)'
-},
-]
-});
-}
+            
+            // Validar campo vacío
+            if (Datos_TiposEvento_StrIdTipo == '' || Datos_TiposEvento_StrIdTipo == null) {
+                $('#txtTiposEvento_StrIdTipo').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionTiposEvento,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Código requerido.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Código permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_TiposEvento_StrDescripcion == '' || Datos_TiposEvento_StrDescripcion == null){
-$('#txtTiposEvento_StrDescripcion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTiposEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrDescripcion requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_TiposEvento_StrDescripcion == '' || Datos_TiposEvento_StrDescripcion == null) {
+                $('#txtTiposEvento_StrDescripcion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionTiposEvento,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Descripción requerida.'
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 1,
+                        message: "Descripción permite máximo 50 caracteres."
+                    }
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_TiposEvento_IntTipo == '' || Datos_TiposEvento_IntTipo == null){
-$('#txtTiposEvento_IntTipo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTiposEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntTipo requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_TiposEvento_IntControl == '' || Datos_TiposEvento_IntControl == null){
-$('#txtTiposEvento_IntControl').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTiposEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntControl requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_TiposEvento_IntValor == '' || Datos_TiposEvento_IntValor == null){
-$('#txtTiposEvento_IntValor').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTiposEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntValor requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_TiposEvento_IntEstado == '' || Datos_TiposEvento_IntEstado == null){
-$('#txtTiposEvento_IntEstado').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTiposEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntEstado requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_TiposEvento_IntVisibilidad == '' || Datos_TiposEvento_IntVisibilidad == null){
-$('#txtTiposEvento_IntVisibilidad').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionTiposEvento,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IntVisibilidad requerido(a)'
-},
-]
-});
-}
-
-
-			
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarTiposEvento();
@@ -613,14 +866,34 @@ message: 'IntVisibilidad requerido(a)'
         //Nuevo
         if (Proceso == "Nuevo") {
 
+            if (Datos_TiposEvento_IntTipo == null
+                && Datos_TiposEvento_IntControl == null
+                && Datos_TiposEvento_IntValor == null) {
+                Datos_TiposEvento_IntTipo = 0;
+                Datos_TiposEvento_IntControl = 0;
+                Datos_TiposEvento_IntValor = 0;
+            }
+
+            if (Datos_TiposEvento_IntEstado == true) {
+                Datos_TiposEvento_IntEstado = 1;
+            } else {
+                Datos_TiposEvento_IntEstado = 0;
+            }
+
+            if (Datos_TiposEvento_IntVisibilidad == true) {
+                Datos_TiposEvento_IntVisibilidad = 1;
+            } else {
+                Datos_TiposEvento_IntVisibilidad = 0;
+            }
+
             var ObjTiposEvento = ({
                 StrIdTipo: Datos_TiposEvento_StrIdTipo,
-StrDescripcion: Datos_TiposEvento_StrDescripcion,
-IntTipo: Datos_TiposEvento_IntTipo,
-IntControl: Datos_TiposEvento_IntControl,
-IntValor: Datos_TiposEvento_IntValor,
-IntEstado: Datos_TiposEvento_IntEstado,
-IntVisibilidad: Datos_TiposEvento_IntVisibilidad,
+                StrDescripcion: Datos_TiposEvento_StrDescripcion,
+                IntTipo: Datos_TiposEvento_IntTipo,
+                IntControl: Datos_TiposEvento_IntControl,
+                IntValor: Datos_TiposEvento_IntValor,
+                IntEstado: Datos_TiposEvento_IntEstado,
+                IntVisibilidad: Datos_TiposEvento_IntVisibilidad,
 
             });
 
@@ -628,12 +901,12 @@ IntVisibilidad: Datos_TiposEvento_IntVisibilidad,
                 data = data.Datos;
                 var NuevaTiposEvento = [{
                     StrIdTipo: data.StrIdTipo,
-StrDescripcion: data.StrDescripcion,
-IntTipo: data.IntTipo,
-IntControl: data.IntControl,
-IntValor: data.IntValor,
-IntEstado: data.IntEstado,
-IntVisibilidad: data.IntVisibilidad,
+                    StrDescripcion: data.StrDescripcion,
+                    IntTipo: data.IntTipo,
+                    IntControl: data.IntControl,
+                    IntValor: data.IntValor,
+                    IntEstado: data.IntEstado,
+                    IntVisibilidad: data.IntVisibilidad,
 
                 }];
 
@@ -643,26 +916,46 @@ IntVisibilidad: data.IntVisibilidad,
                 //$("#gridTiposEvento").dxDataGrid("instance").refresh();
                 //$("#gridTiposEvento").dxDataGrid("instance").focus();
 
-                TiposEventoIrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
+                $rootScope.editarTiposEvento(data);
             }
 			, function (response) {
-                $('#TiposEvento_StrIdTipo').focus();
-            }
+			    $('#TiposEvento_StrIdTipo').focus();
+			}
 			);
         }
 
         //Editar
         if (Proceso == "Editar") {
 
+            if (Datos_TiposEvento_IntTipo == null
+                && Datos_TiposEvento_IntControl == null
+                && Datos_TiposEvento_IntValor == null) {
+                Datos_TiposEvento_IntTipo = 0;
+                Datos_TiposEvento_IntControl = 0;
+                Datos_TiposEvento_IntValor = 0;
+            }
+
+            if (Datos_TiposEvento_IntEstado == true) {
+                Datos_TiposEvento_IntEstado = 1;
+            } else {
+                Datos_TiposEvento_IntEstado = 0;
+            }
+
+            if (Datos_TiposEvento_IntVisibilidad == true) {
+                Datos_TiposEvento_IntVisibilidad = 1;
+            } else {
+                Datos_TiposEvento_IntVisibilidad = 0;
+            }
+
             var ObjTiposEvento = ({
                 StrIdTipo: Datos_TiposEvento_StrIdTipo,
-StrDescripcion: Datos_TiposEvento_StrDescripcion,
-IntTipo: Datos_TiposEvento_IntTipo,
-IntControl: Datos_TiposEvento_IntControl,
-IntValor: Datos_TiposEvento_IntValor,
-IntEstado: Datos_TiposEvento_IntEstado,
-IntVisibilidad: Datos_TiposEvento_IntVisibilidad,
+                StrDescripcion: Datos_TiposEvento_StrDescripcion,
+                IntTipo: Datos_TiposEvento_IntTipo,
+                IntControl: Datos_TiposEvento_IntControl,
+                IntValor: Datos_TiposEvento_IntValor,
+                IntEstado: Datos_TiposEvento_IntEstado,
+                IntVisibilidad: Datos_TiposEvento_IntVisibilidad,
 
             });
 
@@ -670,12 +963,12 @@ IntVisibilidad: Datos_TiposEvento_IntVisibilidad,
                 data = data.Datos;
                 var TiposEventoActualizada = {
                     StrIdTipo: data.StrIdTipo,
-StrDescripcion: data.StrDescripcion,
-IntTipo: data.IntTipo,
-IntControl: data.IntControl,
-IntValor: data.IntValor,
-IntEstado: data.IntEstado,
-IntVisibilidad: data.IntVisibilidad,
+                    StrDescripcion: data.StrDescripcion,
+                    IntTipo: data.IntTipo,
+                    IntControl: data.IntControl,
+                    IntValor: data.IntValor,
+                    IntEstado: data.IntEstado,
+                    IntVisibilidad: data.IntVisibilidad,
 
                 };
 
@@ -713,43 +1006,62 @@ IntVisibilidad: data.IntVisibilidad,
         limpiarTiposEvento();
 
         Proceso = "Nuevo";
-		
+
         $('input[accesskey="TiposEvento_StrIdTipo"]').attr('id', 'TiposEvento_StrIdTipo');
-		$('#TiposEvento_StrIdTipo').focus();
+        $('#TiposEvento_StrIdTipo').focus();
+
+        $("#tabs_TiposEvento_General").hide();
+        $("#tabs_TiposEvento_General").removeClass("active");
+
+        $("#tabs_TiposEvento_Actividades").hide();
+        $("#tabs_TiposEvento_Actividades").removeClass("active");
+
+        $("#tabs_TiposEvento_Estados").hide();
+        $("#tabs_TiposEvento_Estados").removeClass("active");
 
     }
 
     //Editar
     $rootScope.editarTiposEvento = function (data) {
         CodigoTiposEventoGlobal = data.StrIdTipo;
-		//MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
+        //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_TiposEvento_StrIdTipo(data.StrIdTipo, true);
-Set_TiposEvento_StrDescripcion(data.StrDescripcion, true);
-Set_TiposEvento_IntTipo(data.IntTipo, true);
-Set_TiposEvento_IntControl(data.IntControl, true);
-Set_TiposEvento_IntValor(data.IntValor, true);
-Set_TiposEvento_IntEstado(data.IntEstado, true);
-Set_TiposEvento_IntVisibilidad(data.IntVisibilidad, true);
+        Set_TiposEvento_StrDescripcion(data.StrDescripcion, false);
+        Set_TiposEvento_IntEstado(data.IntEstado, false);
+        Set_TiposEvento_IntVisibilidad(data.IntVisibilidad, false);
 
 
         Proceso = "Editar";
-      
-		//MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-		$('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-		$('#CONTROLADOR_CAMPO').focus();
+
+        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
+        $('input[accesskey="TiposEvento_StrDescripcion"]').attr('id', 'TiposEvento_StrDescripcion');
+        $('#TiposEvento_StrDescripcion').focus();
+
+        ConsultarEventosAlerta(data.StrIdTipo);
+        ConsultarActividadesTiposEvento(data.StrIdTipo);
+        ConsultarEstadosTiposEvento(data.StrIdTipo);
+
+        $("#contenedor_tabs_TiposEvento").show();
+        
+        $("#tabs_TiposEvento_General").click();
+        $("#tabs_TiposEvento_General").show();
+        $("#tabs_TiposEvento_General").addClass("active");
+
+        $("#tabs_TiposEvento_Actividades").show();
+        $("#tabs_TiposEvento_Actividades").removeClass("active");
+
+        $("#tabs_TiposEvento_Estados").show();
+        $("#tabs_TiposEvento_Estados").removeClass("active");
 
     }
 
     // Función para limpiar el formulario de TiposEvento
     limpiarTiposEvento = function () {
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
-		Set_TiposEvento_StrIdTipo('', false);
-Set_TiposEvento_StrDescripcion('', false);
-Set_TiposEvento_IntTipo('', false);
-Set_TiposEvento_IntControl('', false);
-Set_TiposEvento_IntValor('', false);
-Set_TiposEvento_IntEstado('', false);
-Set_TiposEvento_IntVisibilidad('', false);
+        Set_TiposEvento_StrIdTipo('', false);
+        Set_TiposEvento_StrDescripcion('', false);
+        Set_TiposEvento_IntEstado('', false);
+        Set_TiposEvento_IntVisibilidad('', false);
 
 
         Proceso = "Nuevo";
@@ -757,13 +1069,13 @@ Set_TiposEvento_IntVisibilidad('', false);
     }
 
     $("#BtnCancelarTiposEvento").dxButton({
-        tabIndex: codpermiso_TiposEvento+'8',
+        tabIndex: codpermiso_TiposEvento + '5',
         icon: "close",
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-			TiposEventoIrAConsulta();
-		}
+            TiposEventoIrAConsulta();
+        }
     });
 
     document.addEventListener('keyup', function (evt) {
@@ -783,32 +1095,20 @@ Set_TiposEvento_IntVisibilidad('', false);
 });
 
 // Funciones para asignar valores a los campos
-function Set_TiposEvento_StrIdTipo(StrIdTipo_TiposEvento, deshabilitado){
-$('#txtTiposEvento_StrIdTipo').dxTextBox({value: StrIdTipo_TiposEvento, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_TiposEvento_StrIdTipo(StrIdTipo_TiposEvento, deshabilitado) {
+    $('#txtTiposEvento_StrIdTipo').dxTextBox({ value: StrIdTipo_TiposEvento, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_TiposEvento_StrDescripcion(StrDescripcion_TiposEvento, deshabilitado){
-$('#txtTiposEvento_StrDescripcion').dxTextBox({value: StrDescripcion_TiposEvento, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_TiposEvento_StrDescripcion(StrDescripcion_TiposEvento, deshabilitado) {
+    $('#txtTiposEvento_StrDescripcion').dxTextBox({ value: StrDescripcion_TiposEvento, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_TiposEvento_IntTipo(IntTipo_TiposEvento, deshabilitado){
-$('#txtTiposEvento_IntTipo').dxTextBox({value: IntTipo_TiposEvento, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_TiposEvento_IntEstado(IntEstado_TiposEvento, deshabilitado) {
+    $('#txtTiposEvento_IntEstado').dxCheckBox({ value: IntEstado_TiposEvento, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_TiposEvento_IntControl(IntControl_TiposEvento, deshabilitado){
-$('#txtTiposEvento_IntControl').dxTextBox({value: IntControl_TiposEvento, disabled: deshabilitado}).dxValidator({ validationRules: [] });
-}
-
-function Set_TiposEvento_IntValor(IntValor_TiposEvento, deshabilitado){
-$('#txtTiposEvento_IntValor').dxTextBox({value: IntValor_TiposEvento, disabled: deshabilitado}).dxValidator({ validationRules: [] });
-}
-
-function Set_TiposEvento_IntEstado(IntEstado_TiposEvento, deshabilitado){
-$('#txtTiposEvento_IntEstado').dxTextBox({value: IntEstado_TiposEvento, disabled: deshabilitado}).dxValidator({ validationRules: [] });
-}
-
-function Set_TiposEvento_IntVisibilidad(IntVisibilidad_TiposEvento, deshabilitado){
-$('#txtTiposEvento_IntVisibilidad').dxTextBox({value: IntVisibilidad_TiposEvento, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_TiposEvento_IntVisibilidad(IntVisibilidad_TiposEvento, deshabilitado) {
+    $('#txtTiposEvento_IntVisibilidad').dxCheckBox({ value: IntVisibilidad_TiposEvento, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 

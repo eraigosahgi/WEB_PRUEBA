@@ -23,6 +23,128 @@ namespace HGICtrlGeneral.Terceros
 
         #endregion
 
+        #region Insertar
+        /// <summary>
+        /// Agrega un nuevo registro en TblActividades
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+		public TblReferencias Insertar(TblReferencias objeto)
+        {
+            TblReferencias objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                if(objeto.DatFechaControl == null)
+                    objeto.DatFechaControl = DateTime.Now;
+
+                if (objeto.DatFecha == null)
+                    objeto.DatFecha = DateTime.Now;
+
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Actualizar
+        /// <summary>
+        /// Actualiza un registro existente en TblActividades
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+		public TblReferencias Actualizar(TblReferencias objeto)
+        {
+            TblReferencias objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                if (objeto.DatFecha == null)
+                    objeto.DatFecha = DateTime.Now;
+
+                objeto_retorno = Consultar(objeto.StrIdReferencia);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
+
+                //QUITAR CAMPOS NO DESEADOS
+                objeto_retorno.StrIdReferencia = objeto.StrIdReferencia;
+                objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+                objeto_retorno.StrMarca = objeto.StrMarca;
+                objeto_retorno.StrModelo = objeto.StrModelo;
+                objeto_retorno.StrSerie = objeto.StrSerie;
+                objeto_retorno.StrSerie = objeto.StrSerie;
+                objeto_retorno.StrMotor = objeto.StrMotor;
+                objeto_retorno.StrChasis = objeto.StrChasis;
+                objeto_retorno.StrCapacidad = objeto.StrCapacidad;
+                objeto_retorno.StrMastil = objeto.StrMastil;
+                objeto_retorno.DatFecha = objeto.DatFecha;
+                objeto_retorno.StrProveedor = objeto.StrProveedor;
+                objeto_retorno.IntValidacion = objeto.IntValidacion;
+                objeto_retorno.StrTipoCombustible = objeto.StrTipoCombustible;
+                objeto_retorno.IntControl = objeto.IntControl;
+                objeto_retorno.IntControlActual = objeto.IntControlActual;
+                objeto_retorno.IntControlMes = objeto.IntControlMes;
+                objeto_retorno.DatFechaControl = objeto.DatFechaControl;
+                objeto_retorno.StrLinea = objeto.StrLinea;
+                objeto_retorno.StrAnoFab = objeto.StrAnoFab;
+                objeto_retorno.DatFecha1 = objeto.DatFecha1;
+                objeto_retorno.DatFecha2 = objeto.DatFecha2;
+                objeto_retorno.DatFecha3 = objeto.DatFecha3;
+                objeto_retorno.DatFecha4 = objeto.DatFecha4;
+                objeto_retorno.IntMarcado = objeto.IntMarcado;
+                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
+
+                objeto_retorno = this.Edit(objeto_retorno);
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Eliminar
+        /// <summary>
+		/// Elimina un registro en TblActividades
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto_retorno</returns>
+		public TblReferencias Eliminar(TblReferencias objeto)
+        {
+            TblReferencias objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
         #region Consultar
         /// <summary>
         /// Obtiene todos los datos

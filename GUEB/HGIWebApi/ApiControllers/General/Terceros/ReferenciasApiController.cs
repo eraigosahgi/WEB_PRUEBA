@@ -1,4 +1,5 @@
 ﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
 using HGIWebApi.Controllers.Autenticacion;
@@ -14,6 +15,7 @@ using WebApi.Jwt.Filters;
 
 namespace HGIWebApi.ApiControllers
 {
+    [Route("api/Referencias/{action}")]
     public class ReferenciasApiController : ApiController
     {
 
@@ -34,6 +36,130 @@ namespace HGIWebApi.ApiControllers
                     break;
             }
         }
+
+        #region Insertar
+        [JwtAuthentication]
+        [HttpPost]
+        public HttpResponseMessage Insertar(TblReferencias Objeto)
+        {
+
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_Referencias _ctrl = new Ctrl_Referencias(auth);
+
+
+                //Guardamos registro
+                TblReferencias tabla = _ctrl.Insertar(Objeto);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage Actualizar(TblReferencias Objeto)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_Referencias _ctrl = new Ctrl_Referencias(auth);
+
+                TblReferencias tabla = _ctrl.Actualizar(Objeto);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        public HttpResponseMessage Eliminar(string codigo_ctrl)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_Referencias _ctrl = new Ctrl_Referencias(auth);
+
+                TblReferencias tabla = _ctrl.Consultar(codigo_ctrl);
+
+                tabla = _ctrl.Eliminar(tabla);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
 
         #region Consultar
         // GET: api/ReferenciasApi
@@ -163,6 +289,88 @@ namespace HGIWebApi.ApiControllers
             {
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
+        }
+        #endregion
+
+        #region Convertir
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">Lista de TblActividades</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(List<TblReferencias> result)
+        {
+
+            object resultado = result.Select(res => new
+            {
+                res.StrIdReferencia,
+                res.StrDescripcion,
+                res.StrMarca,
+                res.StrModelo,
+                res.StrSerie,
+                res.StrMotor,
+                res.StrChasis,
+                res.StrCapacidad,
+                res.StrMastil,
+                res.DatFecha,
+                res.StrProveedor,
+                res.IntValidacion,
+                res.StrTipoCombustible,
+                res.IntControl,
+                res.IntControlActual,
+                res.IntControlMes,
+                res.DatFechaControl,
+                res.StrLinea,
+                res.StrAnoFab,
+                res.DatFecha1,
+                res.DatFecha2,
+                res.DatFecha3,
+                res.DatFecha4,
+                res.IntMarcado,
+                res.IdSeguridad,
+            });
+
+            return resultado;
+        }
+
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">TblActividades</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(TblReferencias res)
+        {
+
+            object resultado = new
+            {
+                res.StrIdReferencia,
+                res.StrDescripcion,
+                res.StrMarca,
+                res.StrModelo,
+                res.StrSerie,
+                res.StrMotor,
+                res.StrChasis,
+                res.StrCapacidad,
+                res.StrMastil,
+                res.DatFecha,
+                res.StrProveedor,
+                res.IntValidacion,
+                res.StrTipoCombustible,
+                res.IntControl,
+                res.IntControlActual,
+                res.IntControlMes,
+                res.DatFechaControl,
+                res.StrLinea,
+                res.StrAnoFab,
+                res.DatFecha1,
+                res.DatFecha2,
+                res.DatFecha3,
+                res.DatFecha4,
+                res.IntMarcado,
+                res.IdSeguridad,
+            };
+
+            return resultado;
         }
         #endregion
     }

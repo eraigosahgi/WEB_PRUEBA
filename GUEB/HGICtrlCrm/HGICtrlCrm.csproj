@@ -62,11 +62,16 @@
       <Link>Properties\GlobalAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="Maestros\Ctrl_Actividades.cs" />
+    <Compile Include="Maestros\Ctrl_ActividadTipoEvento.cs" />
     <Compile Include="Maestros\Ctrl_Areas.cs" />
     <Compile Include="Maestros\Ctrl_Diagnosticos.cs" />
     <Compile Include="Maestros\Ctrl_Estados.cs" />
+    <Compile Include="Maestros\Ctrl_EstadosXTipoEvento.cs" />
+    <Compile Include="Maestros\Ctrl_EventosAlerta.cs" />
     <Compile Include="Maestros\Ctrl_Fuentes.cs" />
     <Compile Include="Maestros\Ctrl_NivelEvento.cs" />
+    <Compile Include="Maestros\Ctrl_ReferenciaLinea.cs" />
+    <Compile Include="Maestros\Ctrl_ReferenciaMarca.cs" />
     <Compile Include="Maestros\Ctrl_Resultados.cs" />
     <Compile Include="Maestros\Ctrl_TiposEvento.cs" />
     <Compile Include="Maestros\Ctrl_Versiones.cs" />

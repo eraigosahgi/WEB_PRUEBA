@@ -35,6 +35,12 @@ namespace HGICtrlCrm
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
+                if (objeto.DatHoraInicio == null)
+                    objeto.DatHoraInicio = DateTime.Now;
+
+                if (objeto.DatHoraFinal == null)
+                    objeto.DatHoraFinal = DateTime.Now;
+
                 objeto_retorno = this.Add(objeto);
             }
             catch (Exception e)
@@ -119,6 +125,25 @@ namespace HGICtrlCrm
         #endregion
 
         #region Consultar
+
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>datos</returns>
+        /// <summary>
+        /// Obtiene los datos de la categoría por código.
+        /// </summary>
+        /// <param name="StrIdArea"></param>
+        /// <returns></returns>
+        public TblAreas Consultar(string StrIdArea)
+        {
+            var datos = (from item in context.TblAreas
+                         where item.StrIdArea.Equals(StrIdArea)
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
         /// <summary>
         /// Obtiene todos los datos
         /// </summary>
@@ -159,23 +184,23 @@ namespace HGICtrlCrm
             }
         }
 
-        /// <summary>
-        /// Obtiene datos por cÃ³digo
-        /// </summary>
-        /// <param name="codigo">cÃ³digo</param>
-        /// <returns>datos</returns>
-        public TblAreas Consultar(string codigo)
-        {
-            if (codigo == null)
-                throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
+        ///// <summary>
+        ///// Obtiene datos por cÃ³digo
+        ///// </summary>
+        ///// <param name="codigo">cÃ³digo</param>
+        ///// <returns>datos</returns>
+        //public TblAreas Consultar(string codigo)
+        //{
+        //    if (codigo == null)
+        //        throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
 
-            var datos = (from item in context.TblAreas
-                             //MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
-                         where item.StrIdArea == codigo
-                         select item).FirstOrDefault();
+        //    var datos = (from item in context.TblAreas
+        //                     //MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
+        //                 where item.StrIdArea == codigo
+        //                 select item).FirstOrDefault();
 
-            return datos;
-        }
+        //    return datos;
+        //}
 
         #endregion
 

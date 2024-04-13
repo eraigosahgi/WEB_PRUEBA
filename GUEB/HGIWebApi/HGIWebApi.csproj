@@ -419,11 +419,16 @@
     <Compile Include="ApiControllers\Contable\Procesos\CierreAnualApiController.cs" />
     <Compile Include="ApiControllers\Contable\Procesos\GruposContablesApiController.cs" />
     <Compile Include="ApiControllers\Crm\ActividadesApiController.cs" />
+    <Compile Include="ApiControllers\Crm\ActividadTipoEventoApiController.cs" />
     <Compile Include="ApiControllers\Crm\AreasApiController.cs" />
     <Compile Include="ApiControllers\Crm\DiagnosticosApiController.cs" />
     <Compile Include="ApiControllers\Crm\EstadosApiController.cs" />
+    <Compile Include="ApiControllers\Crm\EstadosXTipoEventoApiController.cs" />
+    <Compile Include="ApiControllers\Crm\EventosAlertaApiController.cs" />
     <Compile Include="ApiControllers\Crm\FuentesApiController.cs" />
     <Compile Include="ApiControllers\Crm\NivelEventoApiController.cs" />
+    <Compile Include="ApiControllers\Crm\ReferenciaLineaApiController.cs" />
+    <Compile Include="ApiControllers\Crm\ReferenciaMarcaApiController.cs" />
     <Compile Include="ApiControllers\Crm\ResultadosApiController.cs" />
     <Compile Include="ApiControllers\Crm\Servicio\CasosApiController.cs" />
     <Compile Include="ApiControllers\Crm\TiposEventoApiController.cs" />
