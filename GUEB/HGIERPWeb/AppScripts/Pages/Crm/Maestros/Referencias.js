@@ -403,7 +403,7 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
 
     // Código
     $('#txtReferencias_StrIdReferencia').dxTextBox({
-        tabIndex: codpermiso_Referencias + '0',
+        tabIndex: codpermiso_Referencias + '00',
         accessKey: 'Referencias_StrIdReferencia',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -452,7 +452,7 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
     });
 
     $('#txtReferencias_Concatena').dxCheckBox({
-        tabIndex: codpermiso_Referencias + '1',
+        tabIndex: codpermiso_Referencias + '01',
         accessKey: 'Referencias_Concatena',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -471,7 +471,7 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
     })
 
     $('#txtReferencias_StrDescripcion').dxTextBox({
-        tabIndex: codpermiso_Referencias + '2',
+        tabIndex: codpermiso_Referencias + '02',
         accessKey: 'Referencias_StrDescripcion',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -488,7 +488,7 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
         validationGroup: ValidarGestionReferencias
     });
 
-    CargarListaLookup("/api/ReferenciaMarca/ConsultarNew?valida_permiso=false", "txtReferencias_StrMarca", "", "StrIdReferenciaMarca", "StrDescripcion", 27107063);
+    CargarListaLookup("/api/ReferenciaMarca/ConsultarNew?valida_permiso=false", "txtReferencias_StrMarca", "", "StrIdReferenciaMarca", "StrDescripcion", 271070603);
     $('#txtReferencias_StrMarca').dxLookup({
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -511,7 +511,7 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
     });
 
     $('#txtReferencias_StrModelo').dxTextBox({
-        tabIndex: codpermiso_Referencias + '6',
+        tabIndex: codpermiso_Referencias + '06',
         accessKey: 'Referencias_StrModelo',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -554,7 +554,7 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
     });
 
     $('#txtReferencias_StrSerie').dxTextBox({
-        tabIndex: codpermiso_Referencias + '7',
+        tabIndex: codpermiso_Referencias + '07',
         accessKey: 'Referencias_StrSerie',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -597,7 +597,7 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
     });
 
     $('#txtReferencias_StrMotor').dxTextBox({
-        tabIndex: codpermiso_Referencias + '8',
+        tabIndex: codpermiso_Referencias + '08',
         accessKey: 'Referencias_StrMotor',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -640,7 +640,7 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
     });
 
     $('#txtReferencias_StrChasis').dxTextBox({
-        tabIndex: codpermiso_Referencias + '9',
+        tabIndex: codpermiso_Referencias + '09',
         accessKey: 'Referencias_StrChasis',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -805,7 +805,7 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
     //    ]
     //});
 
-    CargarListaLookup("/api/Terceros/Obtener?valida_permiso=false", "txtReferencias_StrProveedor", "", "StrIdTercero", "StrNombre", 27107065);
+    CargarListaLookup("/api/Terceros/Obtener?valida_permiso=false", "txtReferencias_StrProveedor", "", "StrIdTercero", "StrNombre", 271070605);
     $('#txtReferencias_StrProveedor').dxLookup({
         accessKey: 'Referencias_StrProveedor',
         onValueChanged: function (data) {
@@ -856,7 +856,7 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
         //placeholder: '[Vacio]',
         valueExpr: 'ID',
         displayExpr: 'Descripcion',
-        tabIndex: codpermiso_Referencias + '12',
+        tabIndex: codpermiso_Referencias + '11',
         accessKey: 'Referencias_IntValidacion',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -1036,7 +1036,7 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
         validationGroup: ValidarGestionReferencias
     });
 
-    CargarListaLookup("/api/ReferenciaLinea/ConsultarNew?valida_permiso=false", "txtReferencias_StrLinea", "", "StrIdReferenciaLinea", "StrDescripcion", 27107064);
+    CargarListaLookup("/api/ReferenciaLinea/ConsultarNew?valida_permiso=false", "txtReferencias_StrLinea", "", "StrIdReferenciaLinea", "StrDescripcion", 271070604);
     $('#txtReferencias_StrLinea').dxLookup({
         dropDownOptions: {
             hideOnOutsideClick: true,

@@ -407,11 +407,16 @@
     <Content Include="AppScripts\Services\Contable\Procesos\SrvCierreAnual.js" />
     <Content Include="AppScripts\Services\Contable\Procesos\SrvGruposContables.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvActividades.js" />
+    <Content Include="AppScripts\Services\Crm\Maestros\SrvActividadTipoEvento.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvAreas.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvDiagnosticos.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvEstados.js" />
+    <Content Include="AppScripts\Services\Crm\Maestros\SrvEstadosXTipoEvento.js" />
+    <Content Include="AppScripts\Services\Crm\Maestros\SrvEventosAlerta.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvFuentes.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvNivelEvento.js" />
+    <Content Include="AppScripts\Services\Crm\Maestros\SrvReferenciaLinea.js" />
+    <Content Include="AppScripts\Services\Crm\Maestros\SrvReferenciaMarca.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvReferencias.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvResultados.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvTiposEvento.js" />
@@ -3808,7 +3813,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53638/</IISUrl>
+          <IISUrl>http://localhost:53526/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
