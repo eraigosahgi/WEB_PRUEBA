@@ -1589,7 +1589,12 @@ app.controller('TransaccionesGestionController', function TransaccionesGestionCo
                 if (Datos_Tipo_Causacion == 2) {
                     Desbloquear_TxtTransaccion_Pagos_Concepto();
                 } else {
-                    Bloquear_TxtTransaccion_Pagos_Concepto();
+
+                    try {
+                        Bloquear_TxtTransaccion_Pagos_Concepto();
+                    } catch (e) {
+
+                    }
 
                     if (Datos_Pagos_ReversaCartera == 1) {
                         Desbloquear_TxtTransaccion_Pagos_Concepto();

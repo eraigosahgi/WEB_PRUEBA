@@ -459,7 +459,17 @@ namespace HGICtrlAdministrativo.Productos
 				if (lote != null)
 				{
 					if (lote.IntPrecio > 0)
+                    {
 						precio = lote.IntPrecio;
+                    }
+                    else
+                    {
+                        Ctrl_Productos ctrl_producto = new Ctrl_Productos(autenticacion);
+                        TblProductos producto = ctrl_producto.Consultar(codigo_producto);
+
+                        if (producto != null)
+                            precio = ctrl_producto.PrecioPorLista(producto);
+                    }
 				}
 				else
 				{
