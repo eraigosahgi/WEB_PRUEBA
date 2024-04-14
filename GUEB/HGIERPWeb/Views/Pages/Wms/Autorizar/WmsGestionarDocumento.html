@@ -1,13 +1,19 @@
-﻿
+﻿<style>
+    .dx-datagrid .dx-datagrid-rowsview table tr.dx-row > td {
+        line-height: 1;
+        height: 25px;
+    }
+</style>
+
 <div class="demo-container" ng-app="app" ng-controller="ConsultaWmsGestionarDocumentoController">
 
     <form id="frmGestionarDocumento">
         <div class="">
 
             <div class="body">
-                <div class="row">
+                <div class="row col-md-8 offset-2">
                     <div class="col-md-6">
-                        <div class="dx-fieldset">
+                        <div class="">
                             <div class="dx-field">
                                 <div class="dx-field-label">Transacción</div>
                                 <div class="dx-field-value">
@@ -16,15 +22,48 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="dx-fieldset">
+                    <div class="col-md-6">
+                        <div class="">
                             <div class="dx-field">
-                                <div id="WmsGestionarDocumento_Marcar_Todos"></div>
+                                <div class="dx-field-label">Bodega</div>
+                                <div class="dx-field-value">
+                                    <div id="WmsGestionarDocumento_Bodega"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="">
+                            <div class="dx-field">
+                                <div class="dx-field-label">ParametroDoc1</div>
+                                <div class="dx-field-value">
+                                    <div id="WmsGestionarDocumento_ParametroDoc1"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="">
+                            <div class="dx-field">
+                                <div class="dx-field-label">Tercero</div>
+                                <div class="dx-field-value">
+                                    <div id="WmsGestionarDocumento_Tercero"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="">
+                            <div class="dx-field">
+                                <div class="dx-field-label">Sector</div>
+                                <div class="dx-field-value">
+                                    <div id="WmsGestionarDocumento_Sector"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-3">
-                        <div class="dx-fieldset">
+                        <div class="">
                             <div class="dx-field">
                                 <div id="WmsGestionarDocumento_Aprobar"></div>
                             </div>
@@ -32,8 +71,8 @@
                     </div>
                 </div>
                 <hr />
-                <div class="col-md-6">
-                    <div class="dx-fieldset">
+                <div class="col-md-10 offset-1">
+                    <div class="">
                         <div class="dx-field">
                             <div id="gridWmsGestionarDocumento"></div>
                         </div>

@@ -2,7 +2,7 @@
 app.controller('ConsultaWmsGestionarDocumentoController', function ConsultaWmsGestionarDocumentoController($scope, $rootScope, $location) {
 
     let index = 100;
-    let url = "/api/Transacciones/ConsultarPagosNew?valida_permiso=false";
+    let url = "/api/Transacciones/ObtenerLista?valida_pv=false";
     let codigo = "IntIdTransaccion";
     let descripcion = "StrDescripcion";
     let titulo = "Transacción";
@@ -26,89 +26,238 @@ app.controller('ConsultaWmsGestionarDocumentoController', function ConsultaWmsGe
         displayExpr: descripcion,
         showPopupTitle: false,
         placeholder: "Seleccionar " + titulo,
-        //value: "Seleccionar",
         useNativeScrolling: true,
         cancelButtonText: "Cancelar",
         showClearButton: true,
-        //clearButtonText: (opcionTodos != undefined) ? opcionTodos : 'Limpiar',
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
         },
-        //onOpened: function (e) {
-        //    var abriendo = true;
-
-        //    if (e.component._customClass == undefined) {
-        //        //console.log("Va a crear evento");
-        //        $("#" + e.component._popupContentId + " > div.dx-lookup-search-wrapper > div > div > div.dx-texteditor-input-container > input").keyup(function (event) {
-        //            //console.log("e.component._customClass: ", e.component._customClass);
-        //            if (event.char == undefined) {
-        //                event.char = false;
-        //            } else {
-        //                event.char = abriendo;
-        //            }
-
-        //            if (e.component._customClass != undefined) {
-
-        //                if (!event.char) {
-
-        //                    if (event.key == "Enter") {
-        //                        var indexTransaccion = $('#txt_lista_' + Nombre).dxLookup("instance").option().tabIndex;
-        //                        //envia_foco_al_siguiente_campo(indexTransaccion);
-        //                        $('#txt_lista_' + Nombre).dxLookup("instance").close();
-        //                        event.char = false;
-        //                    }
-        //                }
-        //            } else {
-        //                e.component._customClass = "";
-
-        //            }
-        //        });
-
-        //    } else {
-        //        e.component._customClass = undefined;
-        //    }
-
-        //},
-        //onClosed: function (e) {
-        //    //e.component._customClass = undefined;
-        //    if (Nombre_Function != "" && Nombre_Function != undefined) {
-        //        Nombre_Function();
-        //    }
-
-        //    envia_foco_al_siguiente_campo(e.component._options._optionManager._options.tabIndex);
-        //},
         onValueChanged: function (e) {
-            //window["txt_hgi_" + Nombre] = e.value;
-
-            //if (Nombre_Function != "" && Nombre_Function != undefined) {
-            //    Nombre_Function();
-            //}
-
-            //// Validar si se debe color texto TODOS a la lista
-            //if (opcionTodos == 'TODOS' && e.value == null) {
-            //    $('#txt_lista_' + Nombre + ' > div.dx-lookup-field-wrapper > div.dx-lookup-field').text('TODOS');
-            //    window["txt_hgi_" + Nombre] = '*';
-            //}
+            ObtenerPedidosPendientes();
         },
         fieldTemplate: function (datos) {
-
             try {
                 return datos[descripcion];
             } catch (e) {
 
             }
-
         },
         itemTemplate: function (datos) {
 
             return datos[codigo] + ' - ' + datos[descripcion];
-
         },
 
     });
 
 
+    //Bodega
+    function llenarBodaegas() {
+        let url = "/api/Bodegas/ObtenerLista?valida_permiso=false";
+        let codigo = "IntIdBodega";
+        let descripcion = "StrBodega";
+        let titulo = "Bodega";
+        $('#WmsGestionarDocumento_Bodega').dxLookup({
+            tabIndex: index,
+            //*****************************************************************
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: codigo,
+                loadUrl: sessionStorage.getItem("RutaServicios") + url,
+                loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+                onBeforeSend: function (method, ajaxOptions) {
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            //*****************************************************************		
+            searchExpr: [codigo, descripcion],
+            valueExpr: codigo,
+            displayExpr: descripcion,
+            showPopupTitle: false,
+            placeholder: "Seleccionar " + titulo,
+            useNativeScrolling: true,
+            cancelButtonText: "Cancelar",
+            showClearButton: true,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onValueChanged: function (e) {
+                ObtenerPedidosPendientes();
+            },
+            fieldTemplate: function (datos) {
+                try {
+                    return datos[descripcion];
+                } catch (e) {
+
+                }
+            },
+            itemTemplate: function (datos) {
+
+                return datos[codigo] + ' - ' + datos[descripcion];
+            },
+
+        });
+
+    }
+    llenarBodaegas();
+
+    //ParametroDoc1
+    function llenarParametroDoc1() {
+        let url = "/api/DocParametro1/ConsultarNew?valida_permiso=false";
+        let codigo = "StrIdCodigo";
+        let descripcion = "StrDescripcion";
+        let titulo = "DocParametro1";
+        $('#WmsGestionarDocumento_ParametroDoc1').dxLookup({
+            tabIndex: index,
+            //*****************************************************************
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: codigo,
+                loadUrl: sessionStorage.getItem("RutaServicios") + url,
+                loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+                onBeforeSend: function (method, ajaxOptions) {
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            //*****************************************************************		
+            searchExpr: [codigo, descripcion],
+            valueExpr: codigo,
+            displayExpr: descripcion,
+            showPopupTitle: false,
+            placeholder: "Seleccionar " + titulo,
+            useNativeScrolling: true,
+            cancelButtonText: "Cancelar",
+            showClearButton: true,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onValueChanged: function (e) {
+                ObtenerPedidosPendientes();
+            },
+            fieldTemplate: function (datos) {
+                try {
+                    return datos[descripcion];
+                } catch (e) {
+
+                }
+            },
+            itemTemplate: function (datos) {
+
+                return datos[codigo] + ' - ' + datos[descripcion];
+            },
+
+        });
+
+    }
+    llenarParametroDoc1();
+
+    //Tercero
+    function llenarTercero() {
+        let url = "/api/Terceros/Obtener?valida_permiso=false";
+        let codigo = "StrIdTercero";
+        let descripcion = "StrNombre";
+        let titulo = "Tercero";
+        $('#WmsGestionarDocumento_Tercero').dxLookup({
+            tabIndex: index,
+            //*****************************************************************
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: codigo,
+                loadUrl: sessionStorage.getItem("RutaServicios") + url,
+                loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+                onBeforeSend: function (method, ajaxOptions) {
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            //*****************************************************************		
+            searchExpr: [codigo, descripcion],
+            valueExpr: codigo,
+            displayExpr: descripcion,
+            showPopupTitle: false,
+            placeholder: "Seleccionar " + titulo,
+            useNativeScrolling: true,
+            cancelButtonText: "Cancelar",
+            showClearButton: true,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onValueChanged: function (e) {
+                ObtenerPedidosPendientes();
+            },
+            fieldTemplate: function (datos) {
+                try {
+                    return datos[descripcion];
+                } catch (e) {
+
+                }
+            },
+            itemTemplate: function (datos) {
+
+                return datos[codigo] + ' - ' + datos[descripcion];
+            },
+
+        });
+
+    }
+    llenarTercero();
+
+    //Sector
+    function llenarSector() {
+        let url = "/api/Sectores/ConsultarNew?valida_permiso=false";
+        let codigo = "StrIdSector";
+        let descripcion = "StrDescripcion";
+        let titulo = "Sector";
+        $('#WmsGestionarDocumento_Sector').dxLookup({
+            tabIndex: index,
+            //*****************************************************************
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: codigo,
+                loadUrl: sessionStorage.getItem("RutaServicios") + url,
+                loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+                onBeforeSend: function (method, ajaxOptions) {
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            //*****************************************************************		
+            searchExpr: [codigo, descripcion],
+            valueExpr: codigo,
+            displayExpr: descripcion,
+            showPopupTitle: false,
+            placeholder: "Seleccionar " + titulo,
+            useNativeScrolling: true,
+            cancelButtonText: "Cancelar",
+            showClearButton: true,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onValueChanged: function (e) {
+                ObtenerPedidosPendientes();
+            },
+            fieldTemplate: function (datos) {
+                try {
+                    return datos[descripcion];
+                } catch (e) {
+
+                }
+            },
+            itemTemplate: function (datos) {
+
+                return datos[codigo] + ' - ' + datos[descripcion];
+            },
+
+        });
+
+    }
+    llenarSector();
 
     $("#WmsGestionarDocumento_Marcar_Todos").dxCheckBox({
         value: false,
@@ -129,24 +278,180 @@ app.controller('ConsultaWmsGestionarDocumentoController', function ConsultaWmsGe
 
     $("#WmsGestionarDocumento_Aprobar").dxButton({
         //icon: "save",
+        visible: false,
         text: "Aprobar",
         type: "success",
         onClick: function (e) {
-            ObtenerPedidosPendientes();
+
         }
     });
 
     function ObtenerPedidosPendientes() {
         $.ajax({
-            url: sessionStorage.getItem("RutaServicios") + '/api/WMS/ObtenerPedidosPendientes?codigo_transaccion=' + $('#WmsGestionarDocumento_Transaccion').dxLookup("instance").option().value, type: 'GET',
+            url: sessionStorage.getItem("RutaServicios") + '/api/WMS/ObtenerPedidosPendientes?codigo_transaccion=' + $('#WmsGestionarDocumento_Transaccion').dxLookup("instance").option().value + '&proceso=0', type: 'GET',
             headers:
             {
                 'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
             },
             success: function (datos) {
 
-                $('#gridWmsGestionarDocumento').dxDataGrid({                    
-                    dataSource: datos
+                $('#gridWmsGestionarDocumento').dxDataGrid({
+                    dataSource: datos,
+                    keyExpr: 'Documento',
+                    selection: {
+                        mode: 'multiple',
+                    },
+                    filterRow: {
+                        visible: true,
+                        applyFilter: 'auto',
+                    },
+                    headerFilter: {
+                        visible: true,
+                    },
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    showColumnLines: true,
+                    showBorders: true,
+                    allowColumnResizing: true,
+                    onSelectionChanged(selectedItems) {
+                        const data = selectedItems.selectedRowsData;
+                        if (data.length > 0) {
+                            $("#WmsGestionarDocumento_Aprobar").dxButton({ visible: true });
+                        } else {
+                            $("#WmsGestionarDocumento_Aprobar").dxButton({ visible: false });
+                        }
+                    },
+                    onCellPrepared: function (options) {
+                        var fieldData = options.value,
+                            fieldHtml = "";
+                        try {
+
+                            if (options.column.dataField == "VrDocumento") {
+                                if (fieldData != undefined) {
+                                    var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+                                    options.cellElement.html(resultado);
+                                }
+                            }
+                        } catch (err) {
+                        }
+
+                    },
+                    columns: [
+                    {
+                        dataField: "Transaccion",
+                        caption: "Transacción",
+                    },
+                    {
+                        dataField: "Documento",
+                        caption: "Documento",
+                    },
+                    {
+                        dataField: "Vendedor",
+                        caption: "TransacciónVendedor",
+                    },
+                    {
+                        dataField: "Cliente",
+                        caption: "TransacciónCliente",
+                    },
+                    {
+                        dataField: "Nombre",
+                        caption: "Nombre",
+                    },
+                    {
+                        dataField: "Fecha",
+                        caption: "Fecha2",
+                        dataType: "date",
+                        format: "yyyy-MM-dd",
+                    },
+                    {
+                        dataField: "Vence",
+                        caption: "Vence2",
+                        dataType: "date",
+                        format: "yyyy-MM-dd",
+                    },
+                    {
+                        dataField: "VrDocumento",
+                        caption: "Valor",
+                    },
+                    ],
+                    masterDetail: {
+                        enabled: true,
+                        template(container, options) {
+                            $.ajax({
+                                url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/ConsultarDetalleDocumento?codigo_transaccion=' + options.data.Transaccion + '&codigo_documento=' + options.data.Documento, type: 'GET',
+                                headers:
+                                {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                },
+                                success: function (datos) {
+
+                                    $('<div class="col-md-12">').dxDataGrid({
+                                        columnAutoWidth: true,
+                                        dataSource: datos,
+                                        rowAlternationEnabled: true,
+                                        showRowLines: true,
+                                        showColumnLines: true,
+                                        showBorders: true,
+                                        allowColumnResizing: true,
+                                        onCellPrepared: function (options) {
+                                            var fieldData = options.value,
+                                                fieldHtml = "";
+                                            try {
+
+                                                if (options.column.dataField == "IntTotal" || options.column.dataField == "IntValorUnitario") {
+                                                    if (fieldData != undefined) {
+                                                        var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+                                                        options.cellElement.html(resultado);
+                                                    }
+                                                }
+                                            } catch (err) {
+                                            }
+
+                                        },
+                                        columns: [
+                                        {
+                                            dataField: "StrProducto",
+                                            caption: "Codigo Producto",
+                                        },
+                                        {
+                                            dataField: "StrDescripcion",
+                                            caption: "Producto",
+                                        },
+                                        {
+                                            dataField: "IntCantidad",
+                                            caption: "Cantidad",
+                                        },
+                                        {
+                                            dataField: "IntValorUnitario",
+                                            caption: "Valor Unitario",
+                                        },
+                                         {
+                                             dataField: "IntTotal",
+                                             caption: "Total",
+                                         },
+                                        ],
+                                        summary: {
+                                            totalItems: [{
+                                                column: 'IntCantidad',
+                                                summaryType: 'sum',
+                                                displayFormat: " {0}  ",
+                                                //valueFormat: "currency"
+                                            }, {
+                                                column: 'IntTotal',
+                                                summaryType: 'sum',
+                                                //displayFormat: " {0}  ",
+                                                customizeText(itemInfo) {
+                                                    return FormatoHgi.monto(itemInfo.value, ptro_gen_valor_decimales);
+                                                },
+                                            }],
+                                        },
+                                    }).appendTo(container);
+                                }
+                            });
+
+
+                        },
+                    },
                 });
             }
         });
