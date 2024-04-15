@@ -421,6 +421,7 @@
     <Compile Include="ApiControllers\Crm\ActividadesApiController.cs" />
     <Compile Include="ApiControllers\Crm\ActividadTipoEventoApiController.cs" />
     <Compile Include="ApiControllers\Crm\AreasApiController.cs" />
+    <Compile Include="ApiControllers\Crm\ContactosReferenciaApiController.cs" />
     <Compile Include="ApiControllers\Crm\DiagnosticosApiController.cs" />
     <Compile Include="ApiControllers\Crm\EstadosApiController.cs" />
     <Compile Include="ApiControllers\Crm\EstadosXTipoEventoApiController.cs" />
@@ -725,7 +726,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:61000/</IISUrl>
+          <IISUrl>http://localhost:51131/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
