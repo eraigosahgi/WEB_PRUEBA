@@ -29,10 +29,10 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
 
     Proceso = "Nuevo";
 
-    var ValidarGestionEventos = "ValidarGestionEventos";
-    $("#validacion_Eventos").dxValidationSummary(
+    var ValidarAgregarCasos = "ValidarAgregarCasos";
+    $("#AgregarCasos_ResumenValidacion").dxValidationSummary(
 	{
-	    validationGroup: ValidarGestionEventos
+	    validationGroup: ValidarAgregarCasos
 	});
 
     // Obtener datos del usuario actual
@@ -53,13 +53,11 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
             // Validar si el campo está vacío
             if (txt_hgi_Casos_Tercero == undefined || txt_hgi_Casos_Tercero == '') {
                 // Agregar validación
-                $("#Casos_Tercero").dxLookup({
-                    validationMessagePosition: 'right'
-                }).dxValidator({
-                    validationGroup: ValidarGestionEventos,
+                $("#Casos_Tercero").dxLookup({}).dxValidator({
+                    validationGroup: ValidarAgregarCasos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo requerido."
+                        message: "El tercero es requerido."
                     }]
                 });
 
@@ -112,7 +110,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                         Casos_Solicito.option('items', response);
                     });
                 }
-
+                
                 //// Consultar lista de casos del tercero
                 //SrvCasos.ObtenerPorTercero(txt_hgi_Casos_Tercero).then(function (resp) {
                 //    // Cargar grid con casos obtenidos del tercero
@@ -142,13 +140,11 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
             // Validar si el campo está vacío
             if (txt_hgi_Casos_Referencia == undefined || txt_hgi_Casos_Referencia == '') {
                 // Agregar validación
-                $("#Casos_Referencia").dxLookup({
-                    validationMessagePosition: 'right'
-                }).dxValidator({
-                    validationGroup: ValidarGestionEventos,
+                $("#Casos_Referencia").dxLookup({}).dxValidator({
+                    validationGroup: ValidarAgregarCasos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo requerido."
+                        message: 'La referencia es requerida.'
                     }]
                 });
 
@@ -181,6 +177,14 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 Casos_Tipo.focus();
             }
         },
+    }).dxValidator({
+        validationGroup: ValidarAgregarCasos,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'La referencia es requerida.'
+            },
+        ]
     }).dxLookup('instance');
 
     // Tipo
@@ -198,13 +202,11 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
             // Validar si el campo está vacío
             if (txt_hgi_Casos_Tipo == undefined || txt_hgi_Casos_Tipo == '') {
                 // Agregar validación
-                $("#Casos_Referencia").dxLookup({
-                    validationMessagePosition: 'right'
-                }).dxValidator({
-                    validationGroup: ValidarGestionEventos,
+                $("#Casos_Tipo").dxLookup({}).dxValidator({
+                    validationGroup: ValidarAgregarCasos,
                     validationRules: [{
                         type: "required",
-                        message: "Campo requerido."
+                        message: 'El tipo es requerido.'
                     }]
                 });
 
@@ -218,6 +220,14 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 Casos_Solicito.focus();
             }
         },
+    }).dxValidator({
+        validationGroup: ValidarAgregarCasos,
+        validationRules: [
+            {
+                type: 'required',
+                message: 'El tipo es requerido.'
+            },
+        ]
     }).dxLookup('instance');
 
     // Solicitó
@@ -336,21 +346,44 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
         icon: 'save',
         text: "Guardar",
         type: "default",
-        validationGroup: ValidarGestionEventos,
+        validationGroup: ValidarAgregarCasos,
         onClick: function (e) {
-            //// Validar campo vacío
-            //if (Datos_Eventos_IntIdEvento == '' || Datos_Eventos_IntIdEvento == null) {
-            //    $('#txtEventos_IntIdEvento').dxTextBox({}).dxValidator({
-            //        validationGroup: ValidarGestionEventos,
-            //        validationRules: [
-            //            {
-            //                type: 'required',
-            //                message: 'Tercero requerido(a)'
-            //            },
-            //        ]
-            //    });
-            //}
-
+            /*
+             * Validar campos vacío
+             */
+            // Tercero
+            if (txt_hgi_Casos_Tercero === '' || txt_hgi_Casos_Tercero == null) {
+                // Agregar validación
+                $("#Casos_Tercero").dxLookup({}).dxValidator({
+                    validationGroup: ValidarAgregarCasos,
+                    validationRules: [{
+                        type: "required",
+                        message: "El tercero es requerido."
+                    }]
+                });
+            }
+            // Referencia
+            if (txt_hgi_Casos_Referencia === '' || txt_hgi_Casos_Referencia == null) {
+                // Agregar validación
+                $("#Casos_Referencia").dxLookup({}).dxValidator({
+                    validationGroup: ValidarAgregarCasos,
+                    validationRules: [{
+                        type: "required",
+                        message: 'La referencia es requerida.'
+                    }]
+                });
+            }
+            // Tipo
+            if (txt_hgi_Casos_Tipo === '' || txt_hgi_Casos_Tipo == null) {
+                // Agregar validación
+                $("#Casos_Tipo").dxLookup({}).dxValidator({
+                    validationGroup: ValidarAgregarCasos,
+                    validationRules: [{
+                        type: "required",
+                        message: "El tipo es requerido."
+                    }]
+                });
+            }
 
             var result = e.validationGroup.validate();
             if (result.isValid) {
