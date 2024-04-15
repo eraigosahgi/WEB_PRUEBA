@@ -1,9 +1,9 @@
 ﻿<div class="demo-container" ng-app="app" ng-controller="GestionCasosController">
 
-    <form id="frmEventos">
+    <form id="Casos_frmGestion">
         <div class="card">
+            <!-- Encabezado -->
             <div class="dx-fieldset">
-
                 <div class="row">
                     <div class="col-3">
                         <div class="dx-field">
@@ -32,294 +32,456 @@
                         </div>
                     </div>
                 </div>
+            </div>
+            <!--// Encabezado -->
 
+            <!--<div class="dx-fieldset" style="margin: 10px;"><hr style="margin: 0;"></div>-->
 
-                <br />
-                <br />
-                <br />
-
-
-                <!-- 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntEmpresa</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_IntEmpresa'></div>
+            <!-- Pestañas -->
+            <div class="dx-fieldset">
+                <div class="tab-content">
+                    <!-- Menú tabs -->
+                    <div class="menu dropdown-content wmin-xl- show">
+                        <ul class="nav nav-tabs ">
+                            <li class="nav-item"><a href="!#Casos_Tabs_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
+                            <li class="nav-item"><a href="!#Casos_Tabs_Archivos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-hammer-wrench mr-2"></i> Archivos</a></li>
+                            <li class="nav-item"><a href="!#Casos_Tabs_Casos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-hammer-wrench mr-2"></i> Casos</a></li>
+                        </ul>
                     </div>
-                </div>
+                    <!--// Menú tabs -->
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntTransaccion</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_IntTransaccion'></div>
-                    </div>
-                </div>
+                    <!-- Pestaña General -->
+                    <div class="tab-pane p-0 active" id="Casos_Tabs_General">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label" style="width: 20%;">Síntoma</div>
+                                            <div class="dx-field-value" style="width: 80%;">
+                                                <div id="CasosGestion_Sintoma"></div>
+                                            </div>
+                                        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntDocumento</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_IntDocumento'></div>
-                    </div>
-                </div>
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Diágnostico</div>
+                                            <div class="dx-field-value">
+                                                <div id="CasosGestion_Diagnostico"></div>
+                                            </div>
+                                        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>DatFecha</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_DatFecha'></div>
-                    </div>
-                </div>
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Causa</div>
+                                            <div class="dx-field-value">
+                                                <div id="CasosGestion_Causa"></div>
+                                            </div>
+                                        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>Oportunidad</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_Oportunidad'></div>
-                    </div>
-                </div>
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Tipo</div>
+                                            <div class="dx-field-value">
+                                                <div id="CasosGestion_Tipo"></div>
+                                            </div>
+                                        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrRecibio</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_StrRecibio'></div>
-                    </div>
-                </div>
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Estado</div>
+                                            <div class="dx-field-value">
+                                                <div id="CasosGestion_Estado"></div>
+                                            </div>
+                                        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrAtendio</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_StrAtendio'></div>
-                    </div>
-                </div>
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Nivel</div>
+                                            <div class="dx-field-value">
+                                                <div id="CasosGestion_Nivel"></div>
+                                            </div>
+                                        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrUsuarioAsignado</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_StrUsuarioAsignado'></div>
-                    </div>
-                </div>
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Referencia</div>
+                                            <div class="dx-field-value">
+                                                <div id="CasosGestion_Referencia"></div>
+                                            </div>
+                                        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrUsuarioCerro</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_StrUsuarioCerro'></div>
-                    </div>
-                </div>
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Asignado a</div>
+                                            <div class="dx-field-value">
+                                                <div id="CasosGestion_UsuarioAsignado"></div>
+                                            </div>
+                                        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>DatFechaSol</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_DatFechaSol'></div>
-                    </div>
-                </div>
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Área</div>
+                                            <div class="dx-field-value">
+                                                <div id="CasosGestion_Area"></div>
+                                            </div>
+                                        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrReferencia</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_StrReferencia'></div>
-                    </div>
-                </div>
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Versión</div>
+                                            <div class="dx-field-value">
+                                                <div id="CasosGestion_Version"></div>
+                                            </div>
+                                        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrTipoEventoI</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_StrTipoEventoI'></div>
-                    </div>
-                </div>
+                                    </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrDescripcion</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_StrDescripcion'></div>
-                    </div>
-                </div>
+                                    <div class="col-md-6">
+                                        <div class="dx-field">
+                                            <div class="dx-field-label" style="width: 20%;">Solución</div>
+                                            <div class="dx-field-value" style="width: 80%;">
+                                                <div id="CasosGestion_Solucion"></div>
+                                            </div>
+                                        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrDiagnostico</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_StrDiagnostico'></div>
-                    </div>
-                </div>
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Fecha de inicio</div>
+                                            <div class="dx-field-value">
+                                                <div id="CasosGestion_FechaInicio"></div>
+                                            </div>
+                                        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>DatFechaDiagnostico</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_DatFechaDiagnostico'></div>
-                    </div>
-                </div>
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Fecha proyectada</div>
+                                            <div class="dx-field-value">
+                                                <div id="CasosGestion_FechaProyectada"></div>
+                                            </div>
+                                        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>DatFechaCerro</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_DatFechaCerro'></div>
-                    </div>
-                </div>
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">2d° fecha proyectada</div>
+                                            <div class="dx-field-value">
+                                                <div id="CasosGestion_SdaFechaProyectada"></div>
+                                            </div>
+                                        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>DatFechaUltAct</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_DatFechaUltAct'></div>
-                    </div>
-                </div>
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Fecha 3</div>
+                                            <div class="dx-field-value">
+                                                <div id="CasosGestion_Fecha3"></div>
+                                            </div>
+                                        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>DatFechaProy</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_DatFechaProy'></div>
-                    </div>
-                </div>
+                                        <div class="dx-field">
+                                            <div class="dx-field-label">Fecha 4</div>
+                                            <div class="dx-field-value">
+                                                <div id="CasosGestion_Fecha4"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>DatFecha2</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_DatFecha2'></div>
-                    </div>
-                </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>DatFecha3</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_DatFecha3'></div>
+                            <div class="col-md-6">
+                                
+                            </div>
+                        </div>
                     </div>
-                </div>
+                    <!--// Pestaña General -->
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>DatFecha4</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_DatFecha4'></div>
+                    <!-- Pestaña Archivos -->
+                    <div class="tab-pane p-0 active " id="Casos_Tabs_Archivos">
+                        <div id="card-body">
+                            <div id="gridEmpresas_Terceros"></div>
+                        </div>
                     </div>
-                </div>
+                    <!--// Pestaña Archivos -->
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrSolucion</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_StrSolucion'></div>
+                    <!-- Pestaña Casos -->
+                    <div class="tab-pane p-0 active " id="Casos_Tabs_Casos">
+                        <div id="card-body">
+                            <div id="gridEmpresas_Terceros"></div>
+                        </div>
                     </div>
+                    <!--// Pestaña Casos -->
                 </div>
+                
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrCausa</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_StrCausa'></div>
-                    </div>
-                </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrArea</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_StrArea'></div>
-                    </div>
-                </div>
+                <!--
+        <div class='dx-field'>
+            <div class='dx-field-label'>IntEmpresa</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_IntEmpresa'></div>
+            </div>
+        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrTiempo</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_StrTiempo'></div>
-                    </div>
-                </div>
+        <div class='dx-field'>
+            <div class='dx-field-label'>IntTransaccion</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_IntTransaccion'></div>
+            </div>
+        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntValor</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_IntValor'></div>
-                    </div>
-                </div>
+        <div class='dx-field'>
+            <div class='dx-field-label'>IntDocumento</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_IntDocumento'></div>
+            </div>
+        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntActualizado</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_IntActualizado'></div>
-                    </div>
-                </div>
+        <div class='dx-field'>
+            <div class='dx-field-label'>DatFecha</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_DatFecha'></div>
+            </div>
+        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntPrioridad</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_IntPrioridad'></div>
-                    </div>
-                </div>
+        <div class='dx-field'>
+            <div class='dx-field-label'>Oportunidad</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_Oportunidad'></div>
+            </div>
+        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrTipoEvento</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_StrTipoEvento'></div>
-                    </div>
-                </div>
+        <div class='dx-field'>
+            <div class='dx-field-label'>StrRecibio</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_StrRecibio'></div>
+            </div>
+        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntNivel</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_IntNivel'></div>
-                    </div>
-                </div>
+        <div class='dx-field'>
+            <div class='dx-field-label'>StrAtendio</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_StrAtendio'></div>
+            </div>
+        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntEstado</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_IntEstado'></div>
-                    </div>
-                </div>
+        <div class='dx-field'>
+            <div class='dx-field-label'>StrUsuarioAsignado</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_StrUsuarioAsignado'></div>
+            </div>
+        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrVersion</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_StrVersion'></div>
-                    </div>
-                </div>
+        <div class='dx-field'>
+            <div class='dx-field-label'>StrUsuarioCerro</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_StrUsuarioCerro'></div>
+            </div>
+        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntReqAccion</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_IntReqAccion'></div>
-                    </div>
-                </div>
+        <div class='dx-field'>
+            <div class='dx-field-label'>DatFechaSol</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_DatFechaSol'></div>
+            </div>
+        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntAccion</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_IntAccion'></div>
-                    </div>
-                </div>
+        <div class='dx-field'>
+            <div class='dx-field-label'>StrReferencia</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_StrReferencia'></div>
+            </div>
+        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntSatisfaccion</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_IntSatisfaccion'></div>
-                    </div>
-                </div>
+        <div class='dx-field'>
+            <div class='dx-field-label'>StrTipoEventoI</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_StrTipoEventoI'></div>
+            </div>
+        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntEnvioEmail</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_IntEnvioEmail'></div>
-                    </div>
-                </div>
+        <div class='dx-field'>
+            <div class='dx-field-label'>StrDescripcion</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_StrDescripcion'></div>
+            </div>
+        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntEventoOrigen</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_IntEventoOrigen'></div>
-                    </div>
-                </div>
+        <div class='dx-field'>
+            <div class='dx-field-label'>StrDiagnostico</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_StrDiagnostico'></div>
+            </div>
+        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>DatFechaInicio</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_DatFechaInicio'></div>
-                    </div>
-                </div>
+        <div class='dx-field'>
+            <div class='dx-field-label'>DatFechaDiagnostico</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_DatFechaDiagnostico'></div>
+            </div>
+        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>StrParametro4</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_StrParametro4'></div>
-                    </div>
-                </div>
+        <div class='dx-field'>
+            <div class='dx-field-label'>DatFechaCerro</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_DatFechaCerro'></div>
+            </div>
+        </div>
 
-                <div class='dx-field'>
-                    <div class='dx-field-label'>IntPorAvance</div>
-                    <div class='dx-field-value'>
-                        <div id='txtEventos_IntPorAvance'></div>
-                    </div>
-                </div>
-                -->
+        <div class='dx-field'>
+            <div class='dx-field-label'>DatFechaUltAct</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_DatFechaUltAct'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>DatFechaProy</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_DatFechaProy'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>DatFecha2</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_DatFecha2'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>DatFecha3</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_DatFecha3'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>DatFecha4</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_DatFecha4'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>StrSolucion</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_StrSolucion'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>StrCausa</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_StrCausa'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>StrArea</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_StrArea'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>StrTiempo</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_StrTiempo'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>IntValor</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_IntValor'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>IntActualizado</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_IntActualizado'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>IntPrioridad</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_IntPrioridad'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>StrTipoEvento</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_StrTipoEvento'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>IntNivel</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_IntNivel'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>IntEstado</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_IntEstado'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>StrVersion</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_StrVersion'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>IntReqAccion</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_IntReqAccion'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>IntAccion</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_IntAccion'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>IntSatisfaccion</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_IntSatisfaccion'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>IntEnvioEmail</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_IntEnvioEmail'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>IntEventoOrigen</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_IntEventoOrigen'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>DatFechaInicio</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_DatFechaInicio'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>StrParametro4</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_StrParametro4'></div>
+            </div>
+        </div>
+
+        <div class='dx-field'>
+            <div class='dx-field-label'>IntPorAvance</div>
+            <div class='dx-field-value'>
+                <div id='txtEventos_IntPorAvance'></div>
+            </div>
+        </div>
+        -->
 
                 <div id="GestionCasos_ResumenValidacion"></div>
 
@@ -330,6 +492,7 @@
                     </div>
                 </div>
             </div>
+            <!--// Pestañas -->
         </div>
     </form>
 </div>
