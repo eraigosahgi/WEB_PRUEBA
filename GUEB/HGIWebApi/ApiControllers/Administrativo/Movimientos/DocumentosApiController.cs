@@ -2128,10 +2128,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 obj_variables_globales = proceso_admin.EstablecerConexion(23, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
-                DataTable datos = proceso_admin.ObtenerPedidos(codigo_transaccion,proceso, obj_variables_globales);
+                //DataTable datos = proceso_admin.ObtenerPedidos(codigo_transaccion,proceso, obj_variables_globales);
 
-                //Respuesta exitosa
-                return Request.CreateResponse(HttpStatusCode.OK, datos);
+                ////Respuesta exitosa
+                //return Request.CreateResponse(HttpStatusCode.OK, datos);
+                return Request.CreateResponse(HttpStatusCode.OK, "");
             }
             catch (Exception e)
             {
