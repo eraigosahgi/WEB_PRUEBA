@@ -829,9 +829,9 @@ namespace HGICtrlGeneral
                             objeto_retorno.IntIncluyeDescuentoEnCosto = objeto.IntIncluyeDescuentoEnCosto;
                             objeto_retorno.IntFormaCosteo = objeto.IntFormaCosteo;
                             objeto_retorno.IntPorUtilidadSobreVenta = objeto.IntPorUtilidadSobreVenta;
-                            objeto_retorno.IntActualizaPrecio1 = objeto.IntActualizaPrecio1;
-                            objeto_retorno.IntActualizaPrecioAuto = objeto.IntActualizaPrecioAuto;
-                            objeto_retorno.IntReordenar = objeto.IntReordenar;
+                            //objeto_retorno.IntActualizaPrecio1 = objeto.IntActualizaPrecio1;
+                            //objeto_retorno.IntActualizaPrecioAuto = objeto.IntActualizaPrecioAuto;
+                            //objeto_retorno.IntReordenar = objeto.IntReordenar;
                             objeto_retorno.IntMostrarBanco = objeto.IntMostrarBanco;
                             objeto_retorno.TblFormasDePAgoDef = objeto.TblFormasDePAgoDef;
                         }

@@ -6108,7 +6108,6 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                         setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_KardexPorDefecto"]').focus(); }, intervalo_cambio);
                         break;
                     } else if ($rootScope.Edicion == -1) {
-                        //$("#TxtParametrosGenerales_StrIvaGeneral").dxLookup({ tabIndex: 10532211 });
                         $("#TxtPrm_AdminGeneral_IntDecimalesPorcentaje").dxNumberBox({ tabIndex: 10532232 });
                         CambiarTabAdmin("Documentos", $rootScope.Edicion);
                         setTimeout(function () { $('#TxtParametrosGenerales_StrIvaGeneral').focus(); }, intervalo_cambio);
@@ -6184,6 +6183,15 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "TxtParametrosGenerales_UtilidadVenta":
+                    if ($rootScope.Edicion > 1) {
+                        setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_PrecioCosto"]').focus(); }, intervalo_cambio);
+                        break;
+                    } else if ($rootScope.Edicion == 1) {
+                        $("#TxtParametrosGenerales_UtilidadVenta").dxCheckBox({ tabIndex: 10532228 });
+                        CambiarTabAdmin("Documentos", $rootScope.Edicion);
+                        setTimeout(function () { $('#TxtParametrosGenerales_StrIvaGeneral').focus(); }, intervalo_cambio);
+                        break;
+                    }
                     setTimeout(function () { $('input[accesskey="TxtParametrosGenerales_PrecioCosto"]').focus(); }, intervalo_cambio);
                     break;
 
