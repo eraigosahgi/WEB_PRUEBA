@@ -290,6 +290,75 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
+
+
+        /// <summary>
+        /// Consulta lista de referencias paginados según NIT
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="skip"></param>
+        /// <param name="take"></param>
+        /// <param name="valida_permiso"></param>
+        /// <returns>Lista de referencias</returns>
+        /// <author>Walter Rodríguez C.</author>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Referencias/ObtenerListaCasoNuevo")]
+        public HttpResponseMessage ObtenerListaCasoNuevo(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                // Actualizar permiso
+                ActualizarPermisoAplicacion();
+
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.Terceros.Ctrl_Referencias _objeto = new HGICtrlGeneral.Terceros.Ctrl_Referencias(auth);
+
+                // Consultar referencias
+                var resultado = _objeto.Obtener(loadOptions, auth.Empresa_Identificacion);
+
+                // Devolver resultado
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Consulta lista de referencias según NIT sin paginar.
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <param name="valida_permiso"></param>
+        /// <returns>Lista de referencias</returns>
+        /// <author>Walter Rodríguez C.</author>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Referencias/ObtenerListaCasoNuevo")]
+        public HttpResponseMessage ObtenerListaCasoNuevo(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                // Actualizar permiso
+                ActualizarPermisoAplicacion();
+
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                HGICtrlGeneral.Terceros.Ctrl_Referencias _objeto = new HGICtrlGeneral.Terceros.Ctrl_Referencias(auth);
+
+                // Consultar referencias
+                var resultado = _objeto.Obtener(loadOptions, auth.Empresa_Identificacion);
+
+                // Devolver resultado
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
         #endregion
 
         #region Convertir

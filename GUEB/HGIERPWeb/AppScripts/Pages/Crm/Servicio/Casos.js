@@ -143,7 +143,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
     }).dxLookup('instance');
 
     // Referencia
-    CargarListaLookup("api/Referencias/ObtenerLista?valida_permiso=false", "Casos_Referencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
+    CargarListaLookup("api/Referencias/ObtenerListaCasoNuevo?valida_permiso=false", "Casos_Referencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
     const Casos_Referencia = $("#Casos_Referencia").dxLookup({
         tabIndex: codpermiso_Casos + 2,
         dropDownOptions: {
