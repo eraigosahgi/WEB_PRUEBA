@@ -202,20 +202,32 @@ namespace HGIWebApi.ApiControllers
                 // Instanciar objeto del controlador
                 Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
 
-                // Validar si el código del tercero está vacío
-                if (!string.IsNullOrEmpty(codigo_tercero)) {
-                    // Agregar filtro tercero a las opciones de carga para que solo carguen los casos del tercero
-                    var internalFilter = new JArray(loadOptions.Filter);
-                    JArray customFilter = new JArray(new object[] { "StrTercero", "=", codigo_tercero });
-                    JArray combinedFilter = new JArray();
-                    if (loadOptions.Filter != null)
-                    {
-                        combinedFilter.Add(internalFilter);
-                        combinedFilter.Add("and");
-                    }
-                    combinedFilter.Add(customFilter);
-                    loadOptions.Filter = combinedFilter;
+                //// Validar si el código del tercero está vacío
+                //if (!string.IsNullOrEmpty(codigo_tercero)) {
+                //    // Agregar filtro tercero a las opciones de carga para que solo carguen los casos del tercero
+                //    var internalFilter = new JArray(loadOptions.Filter);
+                //    JArray customFilter = new JArray(new object[] { "StrTercero", "=", codigo_tercero });
+                //    JArray combinedFilter = new JArray();
+                //    if (loadOptions.Filter != null)
+                //    {
+                //        combinedFilter.Add(internalFilter);
+                //        combinedFilter.Add("and");
+                //    }
+                //    combinedFilter.Add(customFilter);
+                //    loadOptions.Filter = combinedFilter;
+                //}
+
+                // Agregar filtro tercero a las opciones de carga para que solo carguen los casos del tercero
+                var internalFilter = new JArray(loadOptions.Filter);
+                JArray customFilter = new JArray(new object[] { "StrTercero", "=", codigo_tercero });
+                JArray combinedFilter = new JArray();
+                if (loadOptions.Filter != null)
+                {
+                    combinedFilter.Add(internalFilter);
+                    combinedFilter.Add("and");
                 }
+                combinedFilter.Add(customFilter);
+                loadOptions.Filter = combinedFilter;
 
                 // Consultar registros
                 var resultado = _ctrl.Obtener(loadOptions);

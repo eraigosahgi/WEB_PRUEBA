@@ -138,9 +138,13 @@
         });
     }
 
-
-
-
-
-
+    // Validar estado cartera
+    this.ValidarEstadoCartera = function (tercero) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Terceros/ValidarEstadoCartera?codigo_tercero=' + tercero).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 });

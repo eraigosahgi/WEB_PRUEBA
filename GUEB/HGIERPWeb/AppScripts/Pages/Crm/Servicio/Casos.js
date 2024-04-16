@@ -70,11 +70,25 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 // Enfocar Tercero
                 Casos_Tercero.focus();
             } else {
+                // Consultar estado cartera tercero
+                SrvTerceros.ValidarEstadoCartera(txt_hgi_Casos_Tercero).then(function (resp) {
+                    // Obtener estado cartera
+                    let terceroConCarteraVencida = resp;
+
+                    // Si el tercero tiene la cartera vencidad mostrar mensaje
+                    if (terceroConCarteraVencida) {
+                        LoadSwalBasic('info', 'Notificación', "Tercero con cartera vencida.", 'btn btn-info', 'Aceptar');            
+
+                        return;
+                    }
+                }, function (resp) {
+                    console.log(resp);
+                });
+
                 // Obtener tercero
                 SrvTerceros.ObtenerIdentificacion(txt_hgi_Casos_Tercero).then(function (resp) {
                     // Obtener teléfono del tercero
                     let telTercero = resp[0].StrTelefono;
-                    console.log("Teléfono del tercero: " + telTercero);
 
                     // Validar si el tercero tiene número de tel
                     if(!telTercero){
@@ -111,18 +125,21 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                     });
                 }
                 
-                //// Consultar lista de casos del tercero
-                //SrvCasos.ObtenerPorTercero(txt_hgi_Casos_Tercero).then(function (resp) {
-                //    // Cargar grid con casos obtenidos del tercero
-                //    $rootScope.cargarGridCasosTercero(resp);
-                //});
                 // Cargar lista de casos del tercero
-                Casos_CargarGridCasosTercero(txt_hgi_Casos_Tercero);
+                Casos_CargarGridCasosTercero(txt_hgi_Casos_Tercero, false);
 
                 // Enfocar Referencia
                 Casos_Referencia.focus();
             }
         },
+    }).dxValidator({
+        validationGroup: ValidarAgregarCasos,
+        validationRules: [
+            {
+                type: "required",
+                message: "El tercero es requerido."
+            },
+        ]
     }).dxLookup('instance');
 
     // Referencia
@@ -504,8 +521,8 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 //CasosIrAConsulta();
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }, function (response) {
-			    //$('#Eventos_IdSeguridad').focus();
-			});
+                //$('#Eventos_IdSeguridad').focus();
+            });
         }
     }
 
@@ -556,11 +573,11 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
         Casos_Tercero.focus();
 
         // Cargar lista de casos
-        Casos_CargarGridCasosTercero("");
+        Casos_CargarGridCasosTercero(null, true);
     }
 
     // Carga grid con lista de casos del tercero
-    function Casos_CargarGridCasosTercero(codigo_tercero) {
+    function Casos_CargarGridCasosTercero(codigo_tercero, gridInactiva) {      
         // Limpiar grid
         $("#gridCasosTercero").dxDataGrid({});
 
@@ -575,6 +592,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
 
         // Grid casos de tercero
         $("#gridCasosTercero").dxDataGrid({
+            disabled: gridInactiva,
             dataSource: DevExpress.data.AspNet.createStore({
                 key: 'IdSeguridad',
                 loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Casos/ConsultarPorTercero?codigo_tercero=' + codigo_tercero,
@@ -608,7 +626,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 visible: true
             },
             paging: {
-                pageSize: 20
+                pageSize: 10
             },
             pager: {
                 showPageSizeSelector: true,
@@ -642,7 +660,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                         options: {
                             icon: "refresh", elementAttr: { title: "Actualizar" },
                             onClick: function () {
-                                Casos_CargarGridCasosTercero(txt_hgi_Casos_Tercero);
+                                Casos_CargarGridCasosTercero(txt_hgi_Casos_Tercero, false);
                             }
                         }
                     }
@@ -1312,10 +1330,10 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Casos/Obtener',
                     onBeforeSend: function (method, ajaxOptions) {
                         ajaxOptions.data.sort = "[{ 'selector': 'IntIdEvento', 'desc': false }]";
-					    ajaxOptions.headers = {
-						    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-					    };
-				    }
+                        ajaxOptions.headers = {
+                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        };
+                    }
                 }),
                 //"export": {
                 //    enabled: true,
@@ -1401,12 +1419,12 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 				            visible: Casos_PermisosUsuario_Agregar,
 				            options: {
 				                icon: "add",
-                                elementAttr: { title: "Nuevo" },
-                                onClick: function () {
-                                    // Mostrar formulario para agregar casos
+				                elementAttr: { title: "Nuevo" },
+				                onClick: function () {
+				                    // Mostrar formulario para agregar casos
 				                    CasosIrAgregar();
                                 
-                                    // 
+				                    // 
 				                    $rootScope.nuevoCaso();
 				                }
 				            }
@@ -1890,7 +1908,7 @@ Datos_Eventos_StrParametro4,
 Datos_Eventos_IntPorAvance;
     
     // Tipo proceso
-	Proceso = "Nuevo";
+    Proceso = "Nuevo";
 
     var ValidarGestionCasos = "ValidarGestionCasos";
     $("#GestionCasos_ResumenValidacion").dxValidationSummary(
@@ -2548,871 +2566,871 @@ Datos_Eventos_IntPorAvance;
 
 
 
-/*
-    $('#txtEventos_StrTipoEventoI').dxTextBox({
-        tabIndex: codpermiso_Casos + '14',
-        accessKey:'Eventos_StrTipoEventoI',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_StrTipoEventoI = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_StrTipoEventoI == '' || Datos_Eventos_StrTipoEventoI == null){
-                $('#txtEventos_StrTipoEventoI').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrTipoEventoI requerido(a)'
-                    },
-                    ]
-                });
+    /*
+        $('#txtEventos_StrTipoEventoI').dxTextBox({
+            tabIndex: codpermiso_Casos + '14',
+            accessKey:'Eventos_StrTipoEventoI',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_StrTipoEventoI = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_StrTipoEventoI == '' || Datos_Eventos_StrTipoEventoI == null){
+                    $('#txtEventos_StrTipoEventoI').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'StrTipoEventoI requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'StrTipoEventoI', data.component._changedValue, 'Eventos');
+                }
             }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'StrTipoEventoI', data.component._changedValue, 'Eventos');
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'StrTipoEventoI requerido(a)'
+            },
+            ]
+        });  
+    
+        $('#txtEventos_IntEmpresa').dxTextBox({
+            tabIndex: codpermiso_Casos + '1',
+            accessKey:'Eventos_IntEmpresa',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_IntEmpresa = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_IntEmpresa == '' || Datos_Eventos_IntEmpresa == null){
+                    $('#txtEventos_IntEmpresa').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'IntEmpresa requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'IntEmpresa', data.component._changedValue, 'Eventos');
+                }
             }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'StrTipoEventoI requerido(a)'
-        },
-        ]
-    });  
-
-    $('#txtEventos_IntEmpresa').dxTextBox({
-        tabIndex: codpermiso_Casos + '1',
-        accessKey:'Eventos_IntEmpresa',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_IntEmpresa = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntEmpresa == '' || Datos_Eventos_IntEmpresa == null){
-                $('#txtEventos_IntEmpresa').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntEmpresa requerido(a)'
-                    },
-                    ]
-                });
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'IntEmpresa requerido(a)'
+            },
+            ]
+        });
+    
+        $('#txtEventos_IntTransaccion').dxTextBox({
+            tabIndex: codpermiso_Casos + '2',
+            accessKey:'Eventos_IntTransaccion',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_IntTransaccion = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_IntTransaccion == '' || Datos_Eventos_IntTransaccion == null){
+                    $('#txtEventos_IntTransaccion').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'IntTransaccion requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'IntTransaccion', data.component._changedValue, 'Eventos');
+                }
             }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'IntEmpresa', data.component._changedValue, 'Eventos');
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'IntTransaccion requerido(a)'
+            },
+            ]
+        });
+    
+        $('#txtEventos_IntDocumento').dxTextBox({
+            tabIndex: codpermiso_Casos + '3',
+            accessKey:'Eventos_IntDocumento',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_IntDocumento = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_IntDocumento == '' || Datos_Eventos_IntDocumento == null){
+                    $('#txtEventos_IntDocumento').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'IntDocumento requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'IntDocumento', data.component._changedValue, 'Eventos');
+                }
             }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntEmpresa requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtEventos_IntTransaccion').dxTextBox({
-        tabIndex: codpermiso_Casos + '2',
-        accessKey:'Eventos_IntTransaccion',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_IntTransaccion = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntTransaccion == '' || Datos_Eventos_IntTransaccion == null){
-                $('#txtEventos_IntTransaccion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntTransaccion requerido(a)'
-                    },
-                    ]
-                });
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'IntDocumento requerido(a)'
+            },
+            ]
+        });
+    
+        $('#txtEventos_DatFecha').dxTextBox({
+            tabIndex: codpermiso_Casos + '4',
+            accessKey:'Eventos_DatFecha',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_DatFecha = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_DatFecha == '' || Datos_Eventos_DatFecha == null){
+                    $('#txtEventos_DatFecha').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'DatFecha requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'DatFecha', data.component._changedValue, 'Eventos');
+                }
             }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'IntTransaccion', data.component._changedValue, 'Eventos');
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'DatFecha requerido(a)'
+            },
+            ]
+        });    
+    
+        $('#txtEventos_Oportunidad').dxTextBox({
+            tabIndex: codpermiso_Casos + '6',
+            accessKey:'Eventos_Oportunidad',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_Oportunidad = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_Oportunidad == '' || Datos_Eventos_Oportunidad == null){
+                    $('#txtEventos_Oportunidad').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Oportunidad requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'Oportunidad', data.component._changedValue, 'Eventos');
+                }
             }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntTransaccion requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtEventos_IntDocumento').dxTextBox({
-        tabIndex: codpermiso_Casos + '3',
-        accessKey:'Eventos_IntDocumento',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_IntDocumento = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntDocumento == '' || Datos_Eventos_IntDocumento == null){
-                $('#txtEventos_IntDocumento').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntDocumento requerido(a)'
-                    },
-                    ]
-                });
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'Oportunidad requerido(a)'
+            },
+            ]
+        });    
+    
+        $('#txtEventos_StrRecibio').dxTextBox({
+            tabIndex: codpermiso_Casos + '8',
+            accessKey:'Eventos_StrRecibio',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_StrRecibio = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_StrRecibio == '' || Datos_Eventos_StrRecibio == null){
+                    $('#txtEventos_StrRecibio').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'StrRecibio requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'StrRecibio', data.component._changedValue, 'Eventos');
+                }
             }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'IntDocumento', data.component._changedValue, 'Eventos');
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'StrRecibio requerido(a)'
+            },
+            ]
+        });
+    
+        $('#txtEventos_StrAtendio').dxTextBox({
+            tabIndex: codpermiso_Casos + '9',
+            accessKey:'Eventos_StrAtendio',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_StrAtendio = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_StrAtendio == '' || Datos_Eventos_StrAtendio == null){
+                    $('#txtEventos_StrAtendio').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'StrAtendio requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'StrAtendio', data.component._changedValue, 'Eventos');
+                }
             }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntDocumento requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtEventos_DatFecha').dxTextBox({
-        tabIndex: codpermiso_Casos + '4',
-        accessKey:'Eventos_DatFecha',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_DatFecha = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_DatFecha == '' || Datos_Eventos_DatFecha == null){
-                $('#txtEventos_DatFecha').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFecha requerido(a)'
-                    },
-                    ]
-                });
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'StrAtendio requerido(a)'
+            },
+            ]
+        });    
+    
+        $('#txtEventos_StrUsuarioCerro').dxTextBox({
+            tabIndex: codpermiso_Casos + '11',
+            accessKey:'Eventos_StrUsuarioCerro',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_StrUsuarioCerro = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_StrUsuarioCerro == '' || Datos_Eventos_StrUsuarioCerro == null){
+                    $('#txtEventos_StrUsuarioCerro').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'StrUsuarioCerro requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'StrUsuarioCerro', data.component._changedValue, 'Eventos');
+                }
             }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'DatFecha', data.component._changedValue, 'Eventos');
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'StrUsuarioCerro requerido(a)'
+            },
+            ]
+        });
+    
+        $('#txtEventos_DatFechaSol').dxTextBox({
+            tabIndex: codpermiso_Casos + '12',
+            accessKey:'Eventos_DatFechaSol',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_DatFechaSol = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_DatFechaSol == '' || Datos_Eventos_DatFechaSol == null){
+                    $('#txtEventos_DatFechaSol').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'DatFechaSol requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'DatFechaSol', data.component._changedValue, 'Eventos');
+                }
             }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'DatFecha requerido(a)'
-        },
-        ]
-    });    
-
-    $('#txtEventos_Oportunidad').dxTextBox({
-        tabIndex: codpermiso_Casos + '6',
-        accessKey:'Eventos_Oportunidad',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_Oportunidad = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_Oportunidad == '' || Datos_Eventos_Oportunidad == null){
-                $('#txtEventos_Oportunidad').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Oportunidad requerido(a)'
-                    },
-                    ]
-                });
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'DatFechaSol requerido(a)'
+            },
+            ]
+        });           
+    
+        $('#txtEventos_DatFechaDiagnostico').dxTextBox({
+            tabIndex: codpermiso_Casos + '17',
+            accessKey:'Eventos_DatFechaDiagnostico',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_DatFechaDiagnostico = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_DatFechaDiagnostico == '' || Datos_Eventos_DatFechaDiagnostico == null){
+                    $('#txtEventos_DatFechaDiagnostico').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'DatFechaDiagnostico requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'DatFechaDiagnostico', data.component._changedValue, 'Eventos');
+                }
             }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'Oportunidad', data.component._changedValue, 'Eventos');
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'DatFechaDiagnostico requerido(a)'
+            },
+            ]
+        });
+    
+        $('#txtEventos_DatFechaCerro').dxTextBox({
+            tabIndex: codpermiso_Casos + '18',
+            accessKey:'Eventos_DatFechaCerro',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_DatFechaCerro = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_DatFechaCerro == '' || Datos_Eventos_DatFechaCerro == null){
+                    $('#txtEventos_DatFechaCerro').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'DatFechaCerro requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'DatFechaCerro', data.component._changedValue, 'Eventos');
+                }
             }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Oportunidad requerido(a)'
-        },
-        ]
-    });    
-
-    $('#txtEventos_StrRecibio').dxTextBox({
-        tabIndex: codpermiso_Casos + '8',
-        accessKey:'Eventos_StrRecibio',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_StrRecibio = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_StrRecibio == '' || Datos_Eventos_StrRecibio == null){
-                $('#txtEventos_StrRecibio').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrRecibio requerido(a)'
-                    },
-                    ]
-                });
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'DatFechaCerro requerido(a)'
+            },
+            ]
+        });
+    
+        $('#txtEventos_DatFechaUltAct').dxTextBox({
+            tabIndex: codpermiso_Casos + '19',
+            accessKey:'Eventos_DatFechaUltAct',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_DatFechaUltAct = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_DatFechaUltAct == '' || Datos_Eventos_DatFechaUltAct == null){
+                    $('#txtEventos_DatFechaUltAct').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'DatFechaUltAct requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'DatFechaUltAct', data.component._changedValue, 'Eventos');
+                }
             }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'StrRecibio', data.component._changedValue, 'Eventos');
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'DatFechaUltAct requerido(a)'
+            },
+            ]
+        });          
+    
+        $('#txtEventos_StrTiempo').dxTextBox({
+            tabIndex: codpermiso_Casos + '27',
+            accessKey:'Eventos_StrTiempo',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_StrTiempo = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_StrTiempo == '' || Datos_Eventos_StrTiempo == null){
+                    $('#txtEventos_StrTiempo').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'StrTiempo requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'StrTiempo', data.component._changedValue, 'Eventos');
+                }
             }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'StrRecibio requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtEventos_StrAtendio').dxTextBox({
-        tabIndex: codpermiso_Casos + '9',
-        accessKey:'Eventos_StrAtendio',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_StrAtendio = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_StrAtendio == '' || Datos_Eventos_StrAtendio == null){
-                $('#txtEventos_StrAtendio').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrAtendio requerido(a)'
-                    },
-                    ]
-                });
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'StrTiempo requerido(a)'
+            },
+            ]
+        });
+    
+        $('#txtEventos_IntValor').dxTextBox({
+            tabIndex: codpermiso_Casos + '28',
+            accessKey:'Eventos_IntValor',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_IntValor = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_IntValor == '' || Datos_Eventos_IntValor == null){
+                    $('#txtEventos_IntValor').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'IntValor requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'IntValor', data.component._changedValue, 'Eventos');
+                }
             }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'StrAtendio', data.component._changedValue, 'Eventos');
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'IntValor requerido(a)'
+            },
+            ]
+        });
+    
+        $('#txtEventos_IntActualizado').dxTextBox({
+            tabIndex: codpermiso_Casos + '29',
+            accessKey:'Eventos_IntActualizado',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_IntActualizado = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_IntActualizado == '' || Datos_Eventos_IntActualizado == null){
+                    $('#txtEventos_IntActualizado').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'IntActualizado requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'IntActualizado', data.component._changedValue, 'Eventos');
+                }
             }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'StrAtendio requerido(a)'
-        },
-        ]
-    });    
-
-    $('#txtEventos_StrUsuarioCerro').dxTextBox({
-        tabIndex: codpermiso_Casos + '11',
-        accessKey:'Eventos_StrUsuarioCerro',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_StrUsuarioCerro = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_StrUsuarioCerro == '' || Datos_Eventos_StrUsuarioCerro == null){
-                $('#txtEventos_StrUsuarioCerro').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrUsuarioCerro requerido(a)'
-                    },
-                    ]
-                });
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'IntActualizado requerido(a)'
+            },
+            ]
+        });
+    
+        $('#txtEventos_IntPrioridad').dxTextBox({
+            tabIndex: codpermiso_Casos + '30',
+            accessKey:'Eventos_IntPrioridad',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_IntPrioridad = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_IntPrioridad == '' || Datos_Eventos_IntPrioridad == null){
+                    $('#txtEventos_IntPrioridad').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'IntPrioridad requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'IntPrioridad', data.component._changedValue, 'Eventos');
+                }
             }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'StrUsuarioCerro', data.component._changedValue, 'Eventos');
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'IntPrioridad requerido(a)'
+            },
+            ]
+        });             
+    
+        $('#txtEventos_IntReqAccion').dxTextBox({
+            tabIndex: codpermiso_Casos + '35',
+            accessKey:'Eventos_IntReqAccion',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_IntReqAccion = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_IntReqAccion == '' || Datos_Eventos_IntReqAccion == null){
+                    $('#txtEventos_IntReqAccion').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'IntReqAccion requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'IntReqAccion', data.component._changedValue, 'Eventos');
+                }
             }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'StrUsuarioCerro requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtEventos_DatFechaSol').dxTextBox({
-        tabIndex: codpermiso_Casos + '12',
-        accessKey:'Eventos_DatFechaSol',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_DatFechaSol = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_DatFechaSol == '' || Datos_Eventos_DatFechaSol == null){
-                $('#txtEventos_DatFechaSol').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaSol requerido(a)'
-                    },
-                    ]
-                });
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'IntReqAccion requerido(a)'
+            },
+            ]
+        });
+    
+        $('#txtEventos_IntAccion').dxTextBox({
+            tabIndex: codpermiso_Casos + '36',
+            accessKey:'Eventos_IntAccion',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_IntAccion = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_IntAccion == '' || Datos_Eventos_IntAccion == null){
+                    $('#txtEventos_IntAccion').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'IntAccion requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'IntAccion', data.component._changedValue, 'Eventos');
+                }
             }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'DatFechaSol', data.component._changedValue, 'Eventos');
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'IntAccion requerido(a)'
+            },
+            ]
+        });
+    
+        $('#txtEventos_IntSatisfaccion').dxTextBox({
+            tabIndex: codpermiso_Casos + '37',
+            accessKey:'Eventos_IntSatisfaccion',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_IntSatisfaccion = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_IntSatisfaccion == '' || Datos_Eventos_IntSatisfaccion == null){
+                    $('#txtEventos_IntSatisfaccion').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'IntSatisfaccion requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'IntSatisfaccion', data.component._changedValue, 'Eventos');
+                }
             }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'DatFechaSol requerido(a)'
-        },
-        ]
-    });           
-
-    $('#txtEventos_DatFechaDiagnostico').dxTextBox({
-        tabIndex: codpermiso_Casos + '17',
-        accessKey:'Eventos_DatFechaDiagnostico',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_DatFechaDiagnostico = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_DatFechaDiagnostico == '' || Datos_Eventos_DatFechaDiagnostico == null){
-                $('#txtEventos_DatFechaDiagnostico').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaDiagnostico requerido(a)'
-                    },
-                    ]
-                });
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'IntSatisfaccion requerido(a)'
+            },
+            ]
+        });
+    
+        $('#txtEventos_IntEnvioEmail').dxTextBox({
+            tabIndex: codpermiso_Casos + '38',
+            accessKey:'Eventos_IntEnvioEmail',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_IntEnvioEmail = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_IntEnvioEmail == '' || Datos_Eventos_IntEnvioEmail == null){
+                    $('#txtEventos_IntEnvioEmail').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'IntEnvioEmail requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'IntEnvioEmail', data.component._changedValue, 'Eventos');
+                }
             }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'DatFechaDiagnostico', data.component._changedValue, 'Eventos');
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'IntEnvioEmail requerido(a)'
+            },
+            ]
+        });
+    
+        $('#txtEventos_IntEventoOrigen').dxTextBox({
+            tabIndex: codpermiso_Casos + '39',
+            accessKey:'Eventos_IntEventoOrigen',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_IntEventoOrigen = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_IntEventoOrigen == '' || Datos_Eventos_IntEventoOrigen == null){
+                    $('#txtEventos_IntEventoOrigen').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'IntEventoOrigen requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'IntEventoOrigen', data.component._changedValue, 'Eventos');
+                }
             }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'DatFechaDiagnostico requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtEventos_DatFechaCerro').dxTextBox({
-        tabIndex: codpermiso_Casos + '18',
-        accessKey:'Eventos_DatFechaCerro',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_DatFechaCerro = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_DatFechaCerro == '' || Datos_Eventos_DatFechaCerro == null){
-                $('#txtEventos_DatFechaCerro').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaCerro requerido(a)'
-                    },
-                    ]
-                });
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'IntEventoOrigen requerido(a)'
+            },
+            ]
+        });    
+    
+        $('#txtEventos_StrParametro4').dxTextBox({
+            tabIndex: codpermiso_Casos + '42',
+            accessKey:'Eventos_StrParametro4',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_StrParametro4 = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_StrParametro4 == '' || Datos_Eventos_StrParametro4 == null){
+                    $('#txtEventos_StrParametro4').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'StrParametro4 requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'StrParametro4', data.component._changedValue, 'Eventos');
+                }
             }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'DatFechaCerro', data.component._changedValue, 'Eventos');
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'StrParametro4 requerido(a)'
+            },
+            ]
+        });
+    
+        $('#txtEventos_IntPorAvance').dxTextBox({
+            tabIndex: codpermiso_Casos + '43',
+            accessKey:'Eventos_IntPorAvance',
+            onValueChanged: function (data){
+                // Obtener valor campo
+                Datos_Eventos_IntPorAvance = data.value;
+    
+                // Validar campo vacío
+                if (Datos_Eventos_IntPorAvance == '' || Datos_Eventos_IntPorAvance == null){
+                    $('#txtEventos_IntPorAvance').dxTextBox({}).dxValidator({
+                        validationGroup: ValidarGestionCasos,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'IntPorAvance requerido(a)'
+                        },
+                        ]
+                    });
+                }
+            },
+            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
+            onFocusOut: function (data){
+                if (Proceso == 'Nuevo'){
+                    MaestroExiste_v2(AlmacenEventos, 'IntPorAvance', data.component._changedValue, 'Eventos');
+                }
             }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'DatFechaCerro requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtEventos_DatFechaUltAct').dxTextBox({
-        tabIndex: codpermiso_Casos + '19',
-        accessKey:'Eventos_DatFechaUltAct',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_DatFechaUltAct = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_DatFechaUltAct == '' || Datos_Eventos_DatFechaUltAct == null){
-                $('#txtEventos_DatFechaUltAct').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaUltAct requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'DatFechaUltAct', data.component._changedValue, 'Eventos');
-            }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'DatFechaUltAct requerido(a)'
-        },
-        ]
-    });          
-
-    $('#txtEventos_StrTiempo').dxTextBox({
-        tabIndex: codpermiso_Casos + '27',
-        accessKey:'Eventos_StrTiempo',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_StrTiempo = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_StrTiempo == '' || Datos_Eventos_StrTiempo == null){
-                $('#txtEventos_StrTiempo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrTiempo requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'StrTiempo', data.component._changedValue, 'Eventos');
-            }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'StrTiempo requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtEventos_IntValor').dxTextBox({
-        tabIndex: codpermiso_Casos + '28',
-        accessKey:'Eventos_IntValor',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_IntValor = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntValor == '' || Datos_Eventos_IntValor == null){
-                $('#txtEventos_IntValor').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntValor requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'IntValor', data.component._changedValue, 'Eventos');
-            }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntValor requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtEventos_IntActualizado').dxTextBox({
-        tabIndex: codpermiso_Casos + '29',
-        accessKey:'Eventos_IntActualizado',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_IntActualizado = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntActualizado == '' || Datos_Eventos_IntActualizado == null){
-                $('#txtEventos_IntActualizado').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntActualizado requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'IntActualizado', data.component._changedValue, 'Eventos');
-            }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntActualizado requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtEventos_IntPrioridad').dxTextBox({
-        tabIndex: codpermiso_Casos + '30',
-        accessKey:'Eventos_IntPrioridad',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_IntPrioridad = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntPrioridad == '' || Datos_Eventos_IntPrioridad == null){
-                $('#txtEventos_IntPrioridad').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntPrioridad requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'IntPrioridad', data.component._changedValue, 'Eventos');
-            }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntPrioridad requerido(a)'
-        },
-        ]
-    });             
-
-    $('#txtEventos_IntReqAccion').dxTextBox({
-        tabIndex: codpermiso_Casos + '35',
-        accessKey:'Eventos_IntReqAccion',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_IntReqAccion = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntReqAccion == '' || Datos_Eventos_IntReqAccion == null){
-                $('#txtEventos_IntReqAccion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntReqAccion requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'IntReqAccion', data.component._changedValue, 'Eventos');
-            }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntReqAccion requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtEventos_IntAccion').dxTextBox({
-        tabIndex: codpermiso_Casos + '36',
-        accessKey:'Eventos_IntAccion',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_IntAccion = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntAccion == '' || Datos_Eventos_IntAccion == null){
-                $('#txtEventos_IntAccion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntAccion requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'IntAccion', data.component._changedValue, 'Eventos');
-            }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntAccion requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtEventos_IntSatisfaccion').dxTextBox({
-        tabIndex: codpermiso_Casos + '37',
-        accessKey:'Eventos_IntSatisfaccion',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_IntSatisfaccion = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntSatisfaccion == '' || Datos_Eventos_IntSatisfaccion == null){
-                $('#txtEventos_IntSatisfaccion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntSatisfaccion requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'IntSatisfaccion', data.component._changedValue, 'Eventos');
-            }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntSatisfaccion requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtEventos_IntEnvioEmail').dxTextBox({
-        tabIndex: codpermiso_Casos + '38',
-        accessKey:'Eventos_IntEnvioEmail',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_IntEnvioEmail = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntEnvioEmail == '' || Datos_Eventos_IntEnvioEmail == null){
-                $('#txtEventos_IntEnvioEmail').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntEnvioEmail requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'IntEnvioEmail', data.component._changedValue, 'Eventos');
-            }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntEnvioEmail requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtEventos_IntEventoOrigen').dxTextBox({
-        tabIndex: codpermiso_Casos + '39',
-        accessKey:'Eventos_IntEventoOrigen',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_IntEventoOrigen = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntEventoOrigen == '' || Datos_Eventos_IntEventoOrigen == null){
-                $('#txtEventos_IntEventoOrigen').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntEventoOrigen requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'IntEventoOrigen', data.component._changedValue, 'Eventos');
-            }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntEventoOrigen requerido(a)'
-        },
-        ]
-    });    
-
-    $('#txtEventos_StrParametro4').dxTextBox({
-        tabIndex: codpermiso_Casos + '42',
-        accessKey:'Eventos_StrParametro4',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_StrParametro4 = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_StrParametro4 == '' || Datos_Eventos_StrParametro4 == null){
-                $('#txtEventos_StrParametro4').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrParametro4 requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'StrParametro4', data.component._changedValue, 'Eventos');
-            }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'StrParametro4 requerido(a)'
-        },
-        ]
-    });
-
-    $('#txtEventos_IntPorAvance').dxTextBox({
-        tabIndex: codpermiso_Casos + '43',
-        accessKey:'Eventos_IntPorAvance',
-        onValueChanged: function (data){
-            // Obtener valor campo
-            Datos_Eventos_IntPorAvance = data.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntPorAvance == '' || Datos_Eventos_IntPorAvance == null){
-                $('#txtEventos_IntPorAvance').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntPorAvance requerido(a)'
-                    },
-                    ]
-                });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data){
-            if (Proceso == 'Nuevo'){
-                MaestroExiste_v2(AlmacenEventos, 'IntPorAvance', data.component._changedValue, 'Eventos');
-            }
-        }
-    }).dxValidator({validationGroup: ValidarGestionCasos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'IntPorAvance requerido(a)'
-        },
-        ]
-    });
-*/
+        }).dxValidator({validationGroup: ValidarGestionCasos,
+            validationRules: [
+            {
+                type: 'required',
+                message: 'IntPorAvance requerido(a)'
+            },
+            ]
+        });
+    */
     
 
 
@@ -3571,343 +3589,343 @@ Datos_Eventos_IntPorAvance;
             }
 
 
-/*
-            // Validar campo vacío
-            if (Datos_Eventos_IntEmpresa == '' || Datos_Eventos_IntEmpresa == null){
-                $('#txtEventos_IntEmpresa').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntEmpresa requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntTransaccion == '' || Datos_Eventos_IntTransaccion == null){
-                $('#txtEventos_IntTransaccion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntTransaccion requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntDocumento == '' || Datos_Eventos_IntDocumento == null){
-                $('#txtEventos_IntDocumento').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntDocumento requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_DatFecha == '' || Datos_Eventos_DatFecha == null){
-                $('#txtEventos_DatFecha').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFecha requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_Oportunidad == '' || Datos_Eventos_Oportunidad == null){
-                $('#txtEventos_Oportunidad').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Oportunidad requerido(a)'
-                    },
-                    ]
-                });
-            }            
-
-            // Validar campo vacío
-            if (Datos_Eventos_StrRecibio == '' || Datos_Eventos_StrRecibio == null){
-                $('#txtEventos_StrRecibio').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrRecibio requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_StrAtendio == '' || Datos_Eventos_StrAtendio == null){
-                $('#txtEventos_StrAtendio').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrAtendio requerido(a)'
-                    },
-                    ]
-                });
-            }            
-
-            // Validar campo vacío
-            if (Datos_Eventos_StrUsuarioCerro == '' || Datos_Eventos_StrUsuarioCerro == null){
-                $('#txtEventos_StrUsuarioCerro').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrUsuarioCerro requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_DatFechaSol == '' || Datos_Eventos_DatFechaSol == null){
-                $('#txtEventos_DatFechaSol').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaSol requerido(a)'
-                    },
-                    ]
-                });
-            }            
-
-            // Validar campo vacío
-            if (Datos_Eventos_StrTipoEventoI == '' || Datos_Eventos_StrTipoEventoI == null){
-                $('#txtEventos_StrTipoEventoI').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrTipoEventoI requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_DatFechaDiagnostico == '' || Datos_Eventos_DatFechaDiagnostico == null){
-                $('#txtEventos_DatFechaDiagnostico').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaDiagnostico requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_DatFechaCerro == '' || Datos_Eventos_DatFechaCerro == null){
-                $('#txtEventos_DatFechaCerro').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaCerro requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_DatFechaUltAct == '' || Datos_Eventos_DatFechaUltAct == null){
-                $('#txtEventos_DatFechaUltAct').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'DatFechaUltAct requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_StrTiempo == '' || Datos_Eventos_StrTiempo == null){
-                $('#txtEventos_StrTiempo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrTiempo requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntValor == '' || Datos_Eventos_IntValor == null){
-                $('#txtEventos_IntValor').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntValor requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntActualizado == '' || Datos_Eventos_IntActualizado == null){
-                $('#txtEventos_IntActualizado').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntActualizado requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntPrioridad == '' || Datos_Eventos_IntPrioridad == null){
-                $('#txtEventos_IntPrioridad').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntPrioridad requerido(a)'
-                    },
-                    ]
-                });
-            }            
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntReqAccion == '' || Datos_Eventos_IntReqAccion == null){
-                $('#txtEventos_IntReqAccion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntReqAccion requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntAccion == '' || Datos_Eventos_IntAccion == null){
-                $('#txtEventos_IntAccion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntAccion requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntSatisfaccion == '' || Datos_Eventos_IntSatisfaccion == null){
-                $('#txtEventos_IntSatisfaccion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntSatisfaccion requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntEnvioEmail == '' || Datos_Eventos_IntEnvioEmail == null){
-                $('#txtEventos_IntEnvioEmail').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntEnvioEmail requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntEventoOrigen == '' || Datos_Eventos_IntEventoOrigen == null){
-                $('#txtEventos_IntEventoOrigen').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntEventoOrigen requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_StrParametro4 == '' || Datos_Eventos_StrParametro4 == null){
-                $('#txtEventos_StrParametro4').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'StrParametro4 requerido(a)'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Eventos_IntPorAvance == '' || Datos_Eventos_IntPorAvance == null){
-                $('#txtEventos_IntPorAvance').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'IntPorAvance requerido(a)'
-                    },
-                    ]
-                });
-            }
-*/
+            /*
+                        // Validar campo vacío
+                        if (Datos_Eventos_IntEmpresa == '' || Datos_Eventos_IntEmpresa == null){
+                            $('#txtEventos_IntEmpresa').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'IntEmpresa requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_IntTransaccion == '' || Datos_Eventos_IntTransaccion == null){
+                            $('#txtEventos_IntTransaccion').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'IntTransaccion requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_IntDocumento == '' || Datos_Eventos_IntDocumento == null){
+                            $('#txtEventos_IntDocumento').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'IntDocumento requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_DatFecha == '' || Datos_Eventos_DatFecha == null){
+                            $('#txtEventos_DatFecha').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'DatFecha requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_Oportunidad == '' || Datos_Eventos_Oportunidad == null){
+                            $('#txtEventos_Oportunidad').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'Oportunidad requerido(a)'
+                                },
+                                ]
+                            });
+                        }            
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_StrRecibio == '' || Datos_Eventos_StrRecibio == null){
+                            $('#txtEventos_StrRecibio').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'StrRecibio requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_StrAtendio == '' || Datos_Eventos_StrAtendio == null){
+                            $('#txtEventos_StrAtendio').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'StrAtendio requerido(a)'
+                                },
+                                ]
+                            });
+                        }            
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_StrUsuarioCerro == '' || Datos_Eventos_StrUsuarioCerro == null){
+                            $('#txtEventos_StrUsuarioCerro').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'StrUsuarioCerro requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_DatFechaSol == '' || Datos_Eventos_DatFechaSol == null){
+                            $('#txtEventos_DatFechaSol').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'DatFechaSol requerido(a)'
+                                },
+                                ]
+                            });
+                        }            
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_StrTipoEventoI == '' || Datos_Eventos_StrTipoEventoI == null){
+                            $('#txtEventos_StrTipoEventoI').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'StrTipoEventoI requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_DatFechaDiagnostico == '' || Datos_Eventos_DatFechaDiagnostico == null){
+                            $('#txtEventos_DatFechaDiagnostico').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'DatFechaDiagnostico requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_DatFechaCerro == '' || Datos_Eventos_DatFechaCerro == null){
+                            $('#txtEventos_DatFechaCerro').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'DatFechaCerro requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_DatFechaUltAct == '' || Datos_Eventos_DatFechaUltAct == null){
+                            $('#txtEventos_DatFechaUltAct').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'DatFechaUltAct requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_StrTiempo == '' || Datos_Eventos_StrTiempo == null){
+                            $('#txtEventos_StrTiempo').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'StrTiempo requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_IntValor == '' || Datos_Eventos_IntValor == null){
+                            $('#txtEventos_IntValor').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'IntValor requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_IntActualizado == '' || Datos_Eventos_IntActualizado == null){
+                            $('#txtEventos_IntActualizado').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'IntActualizado requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_IntPrioridad == '' || Datos_Eventos_IntPrioridad == null){
+                            $('#txtEventos_IntPrioridad').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'IntPrioridad requerido(a)'
+                                },
+                                ]
+                            });
+                        }            
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_IntReqAccion == '' || Datos_Eventos_IntReqAccion == null){
+                            $('#txtEventos_IntReqAccion').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'IntReqAccion requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_IntAccion == '' || Datos_Eventos_IntAccion == null){
+                            $('#txtEventos_IntAccion').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'IntAccion requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_IntSatisfaccion == '' || Datos_Eventos_IntSatisfaccion == null){
+                            $('#txtEventos_IntSatisfaccion').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'IntSatisfaccion requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_IntEnvioEmail == '' || Datos_Eventos_IntEnvioEmail == null){
+                            $('#txtEventos_IntEnvioEmail').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'IntEnvioEmail requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_IntEventoOrigen == '' || Datos_Eventos_IntEventoOrigen == null){
+                            $('#txtEventos_IntEventoOrigen').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'IntEventoOrigen requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_StrParametro4 == '' || Datos_Eventos_StrParametro4 == null){
+                            $('#txtEventos_StrParametro4').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'StrParametro4 requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            
+                        // Validar campo vacío
+                        if (Datos_Eventos_IntPorAvance == '' || Datos_Eventos_IntPorAvance == null){
+                            $('#txtEventos_IntPorAvance').dxTextBox({}).dxValidator({
+                                validationGroup: ValidarGestionCasos,
+                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                                validationRules: [
+                                {
+                                    type: 'required',
+                                    message: 'IntPorAvance requerido(a)'
+                                },
+                                ]
+                            });
+                        }
+            */
 			
             var result = e.validationGroup.validate();
             if (result.isValid) {
@@ -4251,14 +4269,14 @@ Datos_Eventos_IntPorAvance;
             
             //if (!isItemInDataSource) {
             //if (!ObjSolicitoCaso.IdSeguridad) {
-                // Agregar registro a la lista de objeto
-                currentItems.unshift(ObjSolicitoCaso);
+            // Agregar registro a la lista de objeto
+            currentItems.unshift(ObjSolicitoCaso);
 
-                // Actualizar lista
-                CasosGestion_Solicito.option('items', currentItems);
+            // Actualizar lista
+            CasosGestion_Solicito.option('items', currentItems);
             
-                //// Seleccionar registro en la lista
-                //CasosGestion_Solicito.customItem = ObjSolicitoCaso;
+            //// Seleccionar registro en la lista
+            //CasosGestion_Solicito.customItem = ObjSolicitoCaso;
             //}            
 
             // Agrupar contactos
