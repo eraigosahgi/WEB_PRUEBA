@@ -3116,10 +3116,6 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			        allowSorting: false,
 			        disabled: (!data.habilitar_documento) ? !data.habilitar_documento : (configuracion_transaccion_documento.compra_electronica || configuracion_transaccion_documento.det_asume_cantidad == 1 || (configuracion_transaccion_documento.transaccion_maneja_IntCalculoFactor == 1 && configuracion_transaccion_documento.transaccion_maneja_IntCantidadxFactor == 1)) ? true : false,
 			        cssClass: "remover_padding centrarTextoVerticalmente",
-			        //format: {
-			        //	type: "fixedPoint",
-			        //	precision: ptro_gen_cantidad_decimales
-			        //},
 			        cellTemplate: function (container, options) {
 			            if (configuracion_transaccion_documento.det_asume_cantidad != 1 && !(configuracion_transaccion_documento.transaccion_maneja_IntCalculoFactor && configuracion_transaccion_documento.transaccion_maneja_IntCantidadxFactor)) {
 			                Documento_Indice++;

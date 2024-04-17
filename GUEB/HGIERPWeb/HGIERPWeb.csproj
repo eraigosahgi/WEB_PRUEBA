@@ -3612,7 +3612,10 @@
     <Content Include="Views\Pages\General\ProcesosCartera.html" />
     <Content Include="Views\Pages\General\ProcesosGenerales.html" />
     <Content Include="Views\Pages\General\ProcesosPedidos.html" />
+    <Content Include="Views\Pages\General\PuntoDeVenta_F4Colores.html" />
+    <Content Include="Views\Pages\General\PuntoDeVenta_F4Lotes.html" />
     <Content Include="Views\Pages\General\PuntoDeVenta_F4Productos.html" />
+    <Content Include="Views\Pages\General\PuntoDeVenta_F4Tallas.html" />
     <Content Include="Views\Pages\General\Reportes\Administrativo\ADRCostos.html" />
     <Content Include="Views\Pages\General\Reportes\Administrativo\ADRDocumentos.html" />
     <Content Include="Views\Pages\General\Reportes\Administrativo\ADRInventarios.html" />
@@ -3813,7 +3816,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53638/</IISUrl>
+          <IISUrl>http://localhost:53630/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

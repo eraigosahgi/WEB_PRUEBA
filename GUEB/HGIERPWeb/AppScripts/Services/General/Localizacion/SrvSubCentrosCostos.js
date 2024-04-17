@@ -26,7 +26,7 @@ app.service('SrvSubCentrosCostos', function ($http, $location, $q) {
 
     //Consultar por código
     this.ObtenerPorCodigo = function (codigo_objeto) {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/SubCentrosCostos/ConsultarPorCodigo?codigo_objeto=' + codigo_objeto).then(function (response) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/SubCentrosCostos/ConsultarPorCodigo?codigo_objeto=' + codigo_objeto + '&valida_permiso=false').then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

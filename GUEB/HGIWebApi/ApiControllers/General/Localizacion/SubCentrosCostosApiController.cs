@@ -105,11 +105,11 @@ namespace HGIWebApi.ApiControllers.General.Localizacion
         [JwtAuthentication]
         [HttpGet]
         [Route("api/SubCentrosCostos/ConsultarPorCodigo")]
-        public HttpResponseMessage ConsultarPorCodigo(string codigo_objeto)
+        public HttpResponseMessage ConsultarPorCodigo(string codigo_objeto, bool valida_permiso = true)
         {
             try
             {
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_SubcentrosCostos _consulta = new Ctrl_SubcentrosCostos(auth);
 
