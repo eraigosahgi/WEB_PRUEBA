@@ -1,4 +1,5 @@
-﻿using HGICtrlAdministrativo.Movimientos;
+﻿using HGICtrlAdministrativo.Informes;
+using HGICtrlAdministrativo.Movimientos;
 using HGICtrlAdministrativo.Productos;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
@@ -683,6 +684,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     det.TblProductos.StrDescripcion,
                     det.IntGratis,
                     det.IntBienCubierto,
+                    det.IntBodega,
                     det.IntCantidad,
                     det.IntValorUnitario,
                     det.IntValorIva,
@@ -749,15 +751,19 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 lista_detalle = _detalle.Consultar(codigo_transaccion, codigo_documento);
                 Ctrl_Productos _producto = new Ctrl_Productos(auth);
 
+                Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(auth);
+
                 var result = lista_detalle.Select(det => new
                 {
                     det.IntTransaccion,
                     det.IntDocumento,
-                    det.StrProducto,                    
+                    det.StrProducto,
                     StrDescripcion = _producto.Consultar(det.StrProducto).StrDescripcion,
                     det.IntGratis,
                     det.IntBienCubierto,
+                    det.IntBodega,
                     det.IntCantidad,
+                    existencia = ctrl_inventarios.ConsultarXProducto(det.StrProducto, det.IntBodega, det.StrLote, det.StrTalla, det.StrColor),
                     det.IntValorUnitario,
                     det.IntValorIva,
                     det.IntValorTotal,

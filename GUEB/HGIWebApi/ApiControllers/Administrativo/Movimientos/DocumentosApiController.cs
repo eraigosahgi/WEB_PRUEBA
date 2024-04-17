@@ -2111,9 +2111,9 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         #region WMS
 
         [JwtAuthentication]
-        [HttpGet]
+        [HttpPost]
         [Route("api/WMS/ObtenerPedidosPendientes")]
-        public HttpResponseMessage ObtenerPedidosPendientes(string codigo_transaccion, int proceso)
+        public HttpResponseMessage ObtenerPedidosPendientes(ObjFiltrosPedidos filtros)
         {
             try
             {
@@ -2128,11 +2128,29 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 obj_variables_globales = proceso_admin.EstablecerConexion(23, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
-                //DataTable datos = proceso_admin.ObtenerPedidos(codigo_transaccion,proceso, obj_variables_globales);
+                DataTable datos = proceso_admin.ObtenerPedidos(filtros.transaccion, filtros.proceso, obj_variables_globales);
+
+                List<string> documentos = new List<string>();
+
+                foreach (DataRow registro in datos.Rows)
+                {
+                    try
+                    {
+
+                        documentos.Add(registro["Enviar"].ToString());
+
+                    }
+                    catch (Exception ex)
+                    {
+
+
+                    }
+                }
+
 
                 ////Respuesta exitosa
-                //return Request.CreateResponse(HttpStatusCode.OK, datos);
-                return Request.CreateResponse(HttpStatusCode.OK, "");
+                return Request.CreateResponse(HttpStatusCode.OK, datos);
+                //return Request.CreateResponse(HttpStatusCode.OK, "");
             }
             catch (Exception e)
             {
@@ -2147,6 +2165,17 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
         #endregion
 
+
+        public class ObjFiltrosPedidos
+        {
+            public string transaccion { get; set; }
+            public string bodega { get; set; }
+            public string parametrodoc1 { get; set; }
+            public string tercero { get; set; }
+            public string dependencia { get; set; }
+            public string sector { get; set; }
+            public int proceso { get; set; }
+        }
 
     }
 }

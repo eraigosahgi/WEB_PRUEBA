@@ -40,6 +40,26 @@ namespace HGICtrlAdministrativo.Informes
 			}
 		}
 
+        public decimal ConsultarXProducto(string codigo_producto, string codigo_bodega, string codigo_lote, string codigo_talla, string codigo_color)
+        {
+            try
+            {
+
+                DateTime fecha_actual = Cl_Fecha.GetFecha();
+
+                var saldos = (from saldo in context.Sp_Inventario(autenticacion.App_Parametros.UsuarioCodigoEmpresa.ToString(), fecha_actual.Year, fecha_actual.Month, codigo_producto, codigo_bodega, codigo_lote, codigo_talla, codigo_color, "*", "*")
+                              select saldo).FirstOrDefault().IntCantidadFinal.Value;
+
+
+                return saldos;
+            }
+            catch (Exception ex)
+            {
+                string e = ex.Message;
+                return 0;
+            }
+        }
+
 
 
 		public double ConsultarInventario(string codigo_producto, string codigo_bodega, string codigo_lote, string codigo_talla, string codigo_color)

@@ -517,8 +517,59 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
 
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Productos/ConsultarExistenciaPorBodegas")]
+        public HttpResponseMessage ConsultarExistenciaPorBodegas(string codigo_producto, string bodega)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_Productos _productos = new Ctrl_Productos(auth);
+                //TblProductos productos = new TblProductos();
+
+                //productos = _productos.Consultar(codigo_producto);
+
+                //if (productos.IntKardex == 1)
+                //{
+
+                Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(auth);
+                List<Sp_Inventario_Result> inventario = new List<Sp_Inventario_Result>();
+                try
+                {
+                    inventario = ctrl_inventarios.Consultar(codigo_producto, bodega, "*", "*", "*");
+                }
+                catch (Exception)
+                {
+                }
+                //}
+                //else
+                //{
+                //    throw new ApplicationException("Producto no maneja kardex");
+                //}
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, inventario);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
 
         }
+
 
 
         // GET: api/ProductosApi
@@ -1192,7 +1243,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Productos
 
                             Lotes = _productos_lote.Consultar(codigo_producto, item, item);
 
-                            Respuesta = new ObjLoteProducto {
+                            Respuesta = new ObjLoteProducto
+                            {
                                 codigo_producto = Lotes.StrProducto,
                                 Lote = Lotes.StrLote,
                                 Talla = Lotes.StrTalla,

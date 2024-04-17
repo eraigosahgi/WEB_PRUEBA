@@ -1,1 +1,766 @@
 ﻿
+app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosController($scope, $rootScope, $location) {
+
+    let index = 100;
+    let url = "/api/Transacciones/ObtenerLista?valida_pv=false";
+    let codigo = "IntIdTransaccion";
+    let descripcion = "StrDescripcion";
+    let titulo = "Transacción";
+    $('#WmsPedidos_Transaccion').dxLookup({
+        tabIndex: index,
+        //*****************************************************************
+        dataSource: DevExpress.data.AspNet.createStore({
+            key: codigo,
+            loadUrl: sessionStorage.getItem("RutaServicios") + url,
+            loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+            onBeforeSend: function (method, ajaxOptions) {
+                //ajaxOptions.data.sort = '[{"selector":' + "'" + descripcion + "'" + ',"desc":false}]'
+                ajaxOptions.headers = {
+                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                };
+            }
+        }),
+        //*****************************************************************		
+        searchExpr: [codigo, descripcion],
+        valueExpr: codigo,
+        displayExpr: descripcion,
+        showPopupTitle: false,
+        placeholder: "Seleccionar " + titulo,
+        useNativeScrolling: true,
+        cancelButtonText: "Cancelar",
+        showClearButton: true,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            ObtenerPedidosPendientes();
+        },
+        fieldTemplate: function (datos) {
+            try {
+                return datos[descripcion];
+            } catch (e) {
+
+            }
+        },
+        itemTemplate: function (datos) {
+
+            return datos[codigo] + ' - ' + datos[descripcion];
+        },
+
+    });
+
+
+    //Bodega
+    function llenarBodaegas() {
+        let url = "/api/Bodegas/ObtenerLista?valida_permiso=false";
+        let codigo = "IntIdBodega";
+        let descripcion = "StrBodega";
+        let titulo = "Bodega";
+        $('#WmsPedidos_Bodega').dxLookup({
+            tabIndex: index,
+            //*****************************************************************
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: codigo,
+                loadUrl: sessionStorage.getItem("RutaServicios") + url,
+                loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+                onBeforeSend: function (method, ajaxOptions) {
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            //*****************************************************************		
+            searchExpr: [codigo, descripcion],
+            valueExpr: codigo,
+            displayExpr: descripcion,
+            showPopupTitle: false,
+            placeholder: "Seleccionar " + titulo,
+            useNativeScrolling: true,
+            cancelButtonText: "Cancelar",
+            showClearButton: true,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onValueChanged: function (e) {
+                ObtenerPedidosPendientes();
+            },
+            fieldTemplate: function (datos) {
+                try {
+                    return datos[descripcion];
+                } catch (e) {
+
+                }
+            },
+            itemTemplate: function (datos) {
+
+                return datos[codigo] + ' - ' + datos[descripcion];
+            },
+
+        });
+
+    }
+    llenarBodaegas();
+
+    //ParametroDoc1
+    function llenarParametroDoc1() {
+        let url = "/api/DocParametro1/ConsultarNew?valida_permiso=false";
+        let codigo = "StrIdCodigo";
+        let descripcion = "StrDescripcion";
+        let titulo = "DocParametro1";
+        $('#WmsPedidos_ParametroDoc1').dxLookup({
+            tabIndex: index,
+            //*****************************************************************
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: codigo,
+                loadUrl: sessionStorage.getItem("RutaServicios") + url,
+                loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+                onBeforeSend: function (method, ajaxOptions) {
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            //*****************************************************************		
+            searchExpr: [codigo, descripcion],
+            valueExpr: codigo,
+            displayExpr: descripcion,
+            showPopupTitle: false,
+            placeholder: "Seleccionar " + titulo,
+            useNativeScrolling: true,
+            cancelButtonText: "Cancelar",
+            showClearButton: true,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onValueChanged: function (e) {
+                ObtenerPedidosPendientes();
+            },
+            fieldTemplate: function (datos) {
+                try {
+                    return datos[descripcion];
+                } catch (e) {
+
+                }
+            },
+            itemTemplate: function (datos) {
+
+                return datos[codigo] + ' - ' + datos[descripcion];
+            },
+
+        });
+
+    }
+    llenarParametroDoc1();
+
+
+
+    //ParametroDoc1 Asignacion
+    function llenarAsignarParametroDoc1() {
+        let url = "/api/DocParametro1/ConsultarNew?valida_permiso=false";
+        let codigo = "StrIdCodigo";
+        let descripcion = "StrDescripcion";
+        let titulo = "DocParametro1";
+        $('#WmsPedidos_Asignar_ParametroDoc1').dxLookup({
+            tabIndex: index,
+            //*****************************************************************
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: codigo,
+                loadUrl: sessionStorage.getItem("RutaServicios") + url,
+                loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+                onBeforeSend: function (method, ajaxOptions) {
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            //*****************************************************************		
+            searchExpr: [codigo, descripcion],
+            valueExpr: codigo,
+            displayExpr: descripcion,
+            showPopupTitle: false,
+            placeholder: "Seleccionar " + titulo,
+            useNativeScrolling: true,
+            cancelButtonText: "Cancelar",
+            showClearButton: true,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onValueChanged: function (e) {
+                if ($('#gridWmsPedidos').dxDataGrid("instance").getSelectedRowsData().length > 0) {
+                    if (e.value != null) {
+                        $("#WmsPedidos_Actualizar").dxButton({ visible: true });
+                    } else {
+                        $("#WmsPedidos_Actualizar").dxButton({ visible: false });
+                    }
+                } else {
+                    $("#WmsPedidos_Actualizar").dxButton({ visible: false });
+                }
+            },
+            fieldTemplate: function (datos) {
+                try {
+                    return datos[descripcion];
+                } catch (e) {
+
+                }
+            },
+            itemTemplate: function (datos) {
+
+                return datos[codigo] + ' - ' + datos[descripcion];
+            },
+
+        });
+
+    }
+    llenarAsignarParametroDoc1();
+
+    //Tercero
+    function llenarTercero() {
+        let url = "/api/Terceros/Obtener?valida_permiso=false";
+        let codigo = "StrIdTercero";
+        let descripcion = "StrNombre";
+        let titulo = "Tercero";
+        $('#WmsPedidos_Tercero').dxLookup({
+            tabIndex: index,
+            //*****************************************************************
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: codigo,
+                loadUrl: sessionStorage.getItem("RutaServicios") + url,
+                loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+                onBeforeSend: function (method, ajaxOptions) {
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            //*****************************************************************		
+            searchExpr: [codigo, descripcion],
+            valueExpr: codigo,
+            displayExpr: descripcion,
+            showPopupTitle: false,
+            placeholder: "Seleccionar " + titulo,
+            useNativeScrolling: true,
+            cancelButtonText: "Cancelar",
+            showClearButton: true,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onValueChanged: function (e) {
+                ObtenerPedidosPendientes();
+            },
+            fieldTemplate: function (datos) {
+                try {
+                    return datos[descripcion];
+                } catch (e) {
+
+                }
+            },
+            itemTemplate: function (datos) {
+
+                return datos[codigo] + ' - ' + datos[descripcion];
+            },
+
+        });
+
+    }
+    llenarTercero();
+
+    //Dependencia
+    function llenarDependencia() {
+        let url = "/api/Terceros/Obtener?valida_permiso=false";
+        let codigo = "StrIdTercero";
+        let descripcion = "StrNombre";
+        let titulo = "Tercero";
+        $('#WmsPedidos_Dependencia').dxLookup({
+            tabIndex: index,
+            //*****************************************************************
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: codigo,
+                loadUrl: sessionStorage.getItem("RutaServicios") + url,
+                loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+                onBeforeSend: function (method, ajaxOptions) {
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            //*****************************************************************		
+            searchExpr: [codigo, descripcion],
+            valueExpr: codigo,
+            displayExpr: descripcion,
+            showPopupTitle: false,
+            placeholder: "Seleccionar " + titulo,
+            useNativeScrolling: true,
+            cancelButtonText: "Cancelar",
+            showClearButton: true,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onValueChanged: function (e) {
+                ObtenerPedidosPendientes();
+            },
+            fieldTemplate: function (datos) {
+                try {
+                    return datos[descripcion];
+                } catch (e) {
+
+                }
+            },
+            itemTemplate: function (datos) {
+
+                return datos[codigo] + ' - ' + datos[descripcion];
+            },
+
+        });
+
+    }
+    llenarDependencia();
+
+
+    //Sector
+    function llenarSector() {
+        let url = "/api/Sectores/ConsultarNew?valida_permiso=false";
+        let codigo = "StrIdSector";
+        let descripcion = "StrDescripcion";
+        let titulo = "Sector";
+        $('#WmsPedidos_Sector').dxLookup({
+            tabIndex: index,
+            //*****************************************************************
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: codigo,
+                loadUrl: sessionStorage.getItem("RutaServicios") + url,
+                loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+                onBeforeSend: function (method, ajaxOptions) {
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            //*****************************************************************		
+            searchExpr: [codigo, descripcion],
+            valueExpr: codigo,
+            displayExpr: descripcion,
+            showPopupTitle: false,
+            placeholder: "Seleccionar " + titulo,
+            useNativeScrolling: true,
+            cancelButtonText: "Cancelar",
+            showClearButton: true,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onValueChanged: function (e) {
+                ObtenerPedidosPendientes();
+            },
+            fieldTemplate: function (datos) {
+                try {
+                    return datos[descripcion];
+                } catch (e) {
+
+                }
+            },
+            itemTemplate: function (datos) {
+
+                return datos[codigo] + ' - ' + datos[descripcion];
+            },
+
+        });
+
+    }
+    llenarSector();
+
+    $("#WmsPedidos_Marcar_Todos").dxCheckBox({
+        value: false,
+        tabIndex: 101,
+        //accessKey: "txtDocumento_Cartera",
+        text: 'Marcar Todos',
+        iconSize: 20,
+        //onKeyDown: function (data) {
+        //    if (data.key == "Enter") {
+        //        TeclaEnterDocumento("txtDocumento_Cartera");
+        //    }
+        //},
+        //onValueChanged: function (e) {
+        //    ConfigurarIndexDocumento();
+        //    $("#txtDocumento_Fecha_Vence").dxDateBox({ visible: e.value })
+        //}
+    });
+
+    $("#WmsPedidos_Aprobar").dxButton({
+        icon: 'check',
+        visible: false,
+        text: "Aprobar",
+        type: "success",
+        onClick: function (e) {
+
+        }
+    });
+
+
+    $("#WmsPedidos_Actualizar").dxButton({
+        icon: 'save',
+        visible: false,
+        text: "Actualizar",
+        type: "success",
+        onClick: function (e) {
+
+        }
+    });
+
+    function ObtenerPedidosPendientes() {
+
+        let filtros = {
+            transaccion: $('#WmsPedidos_Transaccion').dxLookup("instance").option().value,
+            bodega: $('#WmsPedidos_Bodega').dxLookup("instance").option().value,
+            parametrodoc1: $('#WmsPedidos_ParametroDoc1').dxLookup("instance").option().value,
+            tercero: $('#WmsPedidos_Tercero').dxLookup("instance").option().value,
+            dependencia: $('#WmsPedidos_Dependencia').dxLookup("instance").option().value,
+            sector: $('#WmsPedidos_Sector').dxLookup("instance").option().value,
+            proceso: 2
+        }
+
+        $.ajax({
+            url: sessionStorage.getItem("RutaServicios") + '/api/WMS/ObtenerPedidosPendientes',
+            type: 'POST',
+            data: filtros,
+            headers:
+            {
+                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+            },
+            success: function (datos) {
+
+                $('#WMS_pnl_ruta').show();
+
+                $('#gridWmsPedidos').dxDataGrid({
+                    dataSource: datos,
+                    keyExpr: 'Documento',
+                    selection: {
+                        mode: 'multiple',
+                    },
+                    filterRow: {
+                        visible: true,
+                        applyFilter: 'auto',
+                    },
+                    headerFilter: {
+                        visible: true,
+                    },
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    showColumnLines: true,
+                    showBorders: true,
+                    allowColumnResizing: true,
+                    onSelectionChanged(selectedItems) {
+                        const data = selectedItems.selectedRowsData;
+                        if (data.length > 0) {
+                            $("#WmsPedidos_Aprobar").dxButton({ visible: true });
+
+                            if (data.length > 1) {
+                                let valor = $('#WmsPedidos_Asignar_ParametroDoc1').dxLookup("instance").option().value;
+                                if (valor != '' && valor != null) {
+                                    $("#WmsPedidos_Actualizar").dxButton({ visible: true });
+                                } else {
+                                    $("#WmsPedidos_Actualizar").dxButton({ visible: false });
+                                }
+                            } else {
+                                $("#WmsPedidos_Actualizar").dxButton({ visible: false });
+                            }
+                        } else {
+                            $("#WmsPedidos_Aprobar").dxButton({ visible: false });
+                            $("#WmsPedidos_Actualizar").dxButton({ visible: false });
+                        }
+                    },
+                    onToolbarPreparing: function (e) {
+                        var dataGrid = e.component;
+                        e.toolbarOptions.items.unshift({
+                            location: "after",
+                            widget: "dxButton",
+                            options: {
+                                icon: "find",
+                                text: 'Agrupar Productos',
+                                elementAttr: {
+                                    title: "Consultar"
+                                },
+                                onClick: function () {
+                                    alert("Buscar ");
+                                }
+                            }
+                        })
+                    },
+                    onCellPrepared: function (options) {
+                        var fieldData = options.value,
+                            fieldHtml = "";
+                        try {
+
+                            if (options.column.dataField == "VrDocumento") {
+                                if (fieldData != undefined) {
+                                    var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+                                    options.cellElement.html(resultado);
+                                }
+                            }
+                        } catch (err) {
+                        }
+
+                    },
+                    columns: [
+                    {
+                        dataField: "Transaccion",
+                        caption: "Transacción",
+                    },
+                    {
+                        dataField: "Documento",
+                        caption: "Documento",
+                    },
+                    {
+                        dataField: "Vendedor",
+                        caption: "TransacciónVendedor",
+                    },
+                    {
+                        dataField: "Cliente",
+                        caption: "TransacciónCliente",
+                    },
+                    {
+                        dataField: "Nombre",
+                        caption: "Nombre",
+                    },
+                    {
+                        dataField: "Fecha",
+                        caption: "Fecha2",
+                        dataType: "date",
+                        format: "yyyy-MM-dd",
+                    },
+                    {
+                        dataField: "Vence",
+                        caption: "Vence2",
+                        dataType: "date",
+                        format: "yyyy-MM-dd",
+                    },
+                    {
+                        dataField: "VrDocumento",
+                        caption: "Valor",
+                    },
+                    {
+                        dataField: "StrParametroDoc",
+                        caption: "Ruta",
+                        cellTemplate: function (container, options) {
+                            $('<div id="WmsPedidos_Ruta_' + options.data.Documento + '"></div>').dxLookup({
+                                dataSource: DevExpress.data.AspNet.createStore({
+                                    key: 'StrIdCodigo',
+                                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/DocParametro1/ConsultarNew?valida_permiso=false',
+                                    onBeforeSend: function (method, ajaxOptions) {
+                                        ajaxOptions.headers = {
+                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                        };
+                                    }
+                                }),
+                                value: options.data.StrParametroDoc,
+                                inputAttr: {
+                                    id: "WmsPedidos_Ruta_cursor_" + options.data.Documento,
+                                },
+                                valueExpr: 'StrIdCodigo',
+                                displayExpr: 'StrDescripcion',
+                                onValueChanged: function (e) {
+                                    $("#WmsPedidos_Ruta_Boton_" + options.data.Documento).dxButton({ visible: true });
+                                },
+                            }).appendTo(container);
+                        }
+                    },
+                    {
+                        caption: "",
+                        cellTemplate: function (container, options) {
+                            $("<div id='WmsPedidos_Ruta_Boton_" + options.data.Documento + "'></div>").dxButton({
+                                visible: false,
+                                text: "Actualizar Ruta",
+                                icon: 'save',
+                                type: "success",
+                                name: "WmsPedidos_Ruta_Boton_" + options.data.Documento,
+                                id: "WmsPedidos_Ruta_Boton_" + options.data.Documento,
+                                inputAttr: {
+                                    id: "WmsPedidos_Ruta_Boton_" + options.data.Documento,
+                                    style: "width: 100%; text-align:center;",
+                                },
+                                onClick: function (e) {
+
+                                }
+                            }).appendTo(container);
+                        }
+                    }
+                    ],
+                    masterDetail: {
+                        enabled: true,
+                        template(container, options) {
+                            $.ajax({
+                                url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/ConsultarDetalleDocumento?codigo_transaccion=' + options.data.Transaccion + '&codigo_documento=' + options.data.Documento, type: 'GET',
+                                headers:
+                                {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                },
+                                success: function (datos) {
+
+                                    $('<div class="col-md-12">').dxDataGrid({                                       
+                                        columnAutoWidth: true,
+                                        dataSource: datos,
+                                        rowAlternationEnabled: true,
+                                        showRowLines: true,
+                                        showColumnLines: true,
+                                        showBorders: true,
+                                        allowColumnResizing: true,
+                                        onCellPrepared: function (options) {
+                                            var fieldData = options.value,
+                                                fieldHtml = "";
+                                            try {
+
+                                                if (options.column.dataField == "IntTotal" || options.column.dataField == "IntValorUnitario") {
+                                                    if (fieldData != undefined) {
+                                                        var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+                                                        options.cellElement.html(resultado);
+                                                    }
+                                                }
+                                            } catch (err) {
+                                            }
+
+                                        },
+                                        columns: [
+                                        {
+                                            dataField: "StrProducto",
+                                            caption: "Codigo Producto",
+                                        },
+                                        {
+                                            dataField: "StrDescripcion",
+                                            caption: "Producto",
+                                        },
+                                        {
+                                            dataField: "IntBodega",
+                                            caption: "Bodega",
+                                            width: '150px',
+                                            cellTemplate: function (container, options) {
+                                                $('<div id="WmsPedidos_Ruta_' + options.data.IdSeguridad + '"></div>').dxLookup({
+                                                    dataSource: DevExpress.data.AspNet.createStore({
+                                                        key: 'IntIdBodega',
+                                                        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Bodegas/ObtenerLista',
+                                                        onBeforeSend: function (method, ajaxOptions) {
+                                                            ajaxOptions.headers = {
+                                                                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                                            };
+                                                        }
+                                                    }),
+                                                    value: options.data.IntBodega,
+                                                    inputAttr: {
+                                                        id: "WmsPedidos_Detalle_Bodega_cursor_" + options.data.IdSeguridad,
+                                                    },
+                                                    valueExpr: 'IntIdBodega',
+                                                    displayExpr: 'StrBodega',
+                                                    onValueChanged: function (e) {
+                                                        $("#WmsPedidos_Detalle_Boton_" + options.data.IdSeguridad).dxButton({ visible: true });
+                                                    },
+
+                                                }).appendTo(container);
+                                            }
+                                        },
+                                        {
+                                            dataField: "IntCantidad",
+                                            caption: "Cantidad",
+                                            width: '100px',
+                                            cellTemplate: function (container, options) {
+                                                $("<div id='WmsPedidos_Detalle_Cantidad_" + options.data.IdSeguridad + "'></div>").dxNumberBox({
+                                                    value: options.data.IntCantidad,
+                                                    format: {
+                                                        type: "fixedPoint",
+                                                        precision: ptro_gen_valor_decimales
+                                                    },
+                                                    onValueChanged: function (e) {
+                                                        $("#WmsPedidos_Detalle_Boton_" + options.data.IdSeguridad).dxButton({ visible: true });
+                                                    },
+                                                }).appendTo(container);
+                                            }
+                                        },
+                                         {
+                                             dataField: "existencia",
+                                             caption: "Existencia",
+                                             width: '100px',
+                                             cellTemplate: function (container, options) {
+                                                 $("<div id='WmsPedidos_Detalle_Existencia_" + options.data.IdSeguridad + "'></div>").dxNumberBox({
+                                                     value: options.data.existencia,
+                                                     readOnly: true,
+                                                     format: {
+                                                         type: "fixedPoint",
+                                                         precision: ptro_gen_valor_decimales
+                                                     },
+                                                     buttons: [{                                                        
+                                                         name: id = "WmsPedidos_Detalle_Existencia_Cursor" + options.data.IdSeguridad,
+                                                         location: 'after',
+                                                         options: {
+                                                             readOnly: false,
+                                                             disabled: false,
+                                                             icon: 'find',
+                                                             //type: 'default',
+                                                             onClick() {                                                                 
+                                                                 abrirModal('modal_ExistenciaBodega');
+                                                             },
+                                                         },
+                                                     }],
+                                                 }).appendTo(container);
+                                             }
+                                         },
+                                        {
+                                            dataField: "IntValorUnitario",
+                                            caption: "Valor Unitario",
+                                        },
+                                         {
+                                             dataField: "IntTotal",
+                                             caption: "Total",
+                                         },
+                                          {
+                                              caption: "",
+                                              width: '120px',
+                                              cellTemplate: function (container, options) {
+                                                  $("<div id='WmsPedidos_Detalle_Boton_" + options.data.IdSeguridad + "'></div>").dxButton({
+                                                      visible: false,
+                                                      text: "Actualizar",
+                                                      icon: 'save',
+                                                      type: "success",
+                                                      name: "WmsPedidos_Ruta_Boton_" + options.data.IdSeguridad,
+                                                      id: "WmsPedidos_Ruta_Boton_" + options.data.IdSeguridad,
+                                                      inputAttr: {
+                                                          id: "WmsPedidos_Ruta_Boton_" + options.data.IdSeguridad,
+                                                          style: "width: 100%; text-align:center;",
+                                                      },
+                                                      onClick: function (e) {
+
+                                                      }
+                                                  }).appendTo(container);
+                                              }
+                                          }
+                                        ],
+                                        summary: {
+                                            totalItems: [{
+                                                column: 'IntCantidad',
+                                                summaryType: 'sum',
+                                                displayFormat: " {0}  ",
+                                                //valueFormat: "currency"
+                                            }, {
+                                                column: 'IntTotal',
+                                                summaryType: 'sum',
+                                                //displayFormat: " {0}  ",
+                                                customizeText(itemInfo) {
+                                                    return FormatoHgi.monto(itemInfo.value, ptro_gen_valor_decimales);
+                                                },
+                                            }],
+                                        },
+                                    }).appendTo(container);
+                                }
+                            });
+
+
+                        },
+                    },
+                });
+            }
+        });
+    }
+
+});

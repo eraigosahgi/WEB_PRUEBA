@@ -549,7 +549,8 @@ app.controller('DocumentosConsultaController', function DocumentosConsultaContro
 								                //window.open(options.data.facturae.StrRutaPDF);
 
 								                $.ajax({
-								                    url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo', type: 'POST',
+								                    url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosElectronicos/ObtenerURLArchivo',
+								                    type: 'POST',
 								                    data: {
 								                        id_transaccion: options.data.StrTransaccion,
 								                        doc_idSeguridad: options.data.facturae.IdSeguridad,

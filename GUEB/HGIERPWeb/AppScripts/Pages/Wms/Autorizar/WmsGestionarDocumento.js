@@ -207,6 +207,59 @@ app.controller('ConsultaWmsGestionarDocumentoController', function ConsultaWmsGe
     }
     llenarTercero();
 
+    //Dependencia
+    function llenarDependencia() {
+        let url = "/api/Terceros/Obtener?valida_permiso=false";
+        let codigo = "StrIdTercero";
+        let descripcion = "StrNombre";
+        let titulo = "Tercero";
+        $('#WmsGestionarDocumento_Dependencia').dxLookup({
+            tabIndex: index,
+            //*****************************************************************
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: codigo,
+                loadUrl: sessionStorage.getItem("RutaServicios") + url,
+                loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+                onBeforeSend: function (method, ajaxOptions) {
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            //*****************************************************************		
+            searchExpr: [codigo, descripcion],
+            valueExpr: codigo,
+            displayExpr: descripcion,
+            showPopupTitle: false,
+            placeholder: "Seleccionar " + titulo,
+            useNativeScrolling: true,
+            cancelButtonText: "Cancelar",
+            showClearButton: true,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onValueChanged: function (e) {
+                ObtenerPedidosPendientes();
+            },
+            fieldTemplate: function (datos) {
+                try {
+                    return datos[descripcion];
+                } catch (e) {
+
+                }
+            },
+            itemTemplate: function (datos) {
+
+                return datos[codigo] + ' - ' + datos[descripcion];
+            },
+
+        });
+
+    }
+    llenarDependencia();
+
+
     //Sector
     function llenarSector() {
         let url = "/api/Sectores/ConsultarNew?valida_permiso=false";
@@ -287,8 +340,20 @@ app.controller('ConsultaWmsGestionarDocumentoController', function ConsultaWmsGe
     });
 
     function ObtenerPedidosPendientes() {
+        let filtros = {
+            transaccion: $('#WmsGestionarDocumento_Transaccion').dxLookup("instance").option().value,
+            bodega: $('#WmsGestionarDocumento_Bodega').dxLookup("instance").option().value,
+            parametrodoc1: $('#WmsGestionarDocumento_ParametroDoc1').dxLookup("instance").option().value,
+            tercero: $('#WmsGestionarDocumento_Tercero').dxLookup("instance").option().value,
+            dependencia: $('#WmsGestionarDocumento_Dependencia').dxLookup("instance").option().value,
+            sector: $('#WmsGestionarDocumento_Sector').dxLookup("instance").option().value,
+            proceso: 0
+        }
+
         $.ajax({
-            url: sessionStorage.getItem("RutaServicios") + '/api/WMS/ObtenerPedidosPendientes?codigo_transaccion=' + $('#WmsGestionarDocumento_Transaccion').dxLookup("instance").option().value + '&proceso=0', type: 'GET',
+            url: sessionStorage.getItem("RutaServicios") + '/api/WMS/ObtenerPedidosPendientes',
+            type: 'POST',
+            data: filtros,
             headers:
             {
                 'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
