@@ -894,7 +894,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 try
                 {
                     HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-                    proceso_admin.ConexionBD(1, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+                    proceso_admin.EstablecerConexion(1, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
                     documento.IntRetIca = Convert.ToDecimal(FworkHgi.Cl_FuncionesBD.GetRetenciondeIca(documento.IntTransaccion, documento.IntDocumento, Convert.ToDouble(documento.IntSubtotal), 0, documento.StrSucursal, documento.StrTercero));
                 }
                 catch (Exception)
@@ -1992,7 +1992,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     double valor1 = 0;
                     double valor2 = 0;
                     HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-                    proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+                    proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
                     FworkHgi.Cl_FuncionesBD.TotalizaDocumentoGastos(documento.IntTransaccion, documento.IntDocumento, documento.StrTercero, documento.StrClase, documento.IntDocRef, documento.DatFecha, documento.DatVencimiento, documento.StrObservaciones, "0", documento.IntTotalesManual, documento.StrSucursal, documento.StrCCosto, documento.StrSubCCosto, ref valor1, ref valor2);
 
@@ -2088,7 +2088,7 @@ namespace HGICtrlAdministrativo.Movimientos
                 try
                 {
                     HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-                    proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+                    proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
                     double valor1 = 0;
                     double valor2 = 0;

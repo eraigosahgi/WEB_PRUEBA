@@ -635,7 +635,7 @@ namespace HGICtrlAdministrativo.Movimientos
             try
             {
                 HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-                proceso_admin.ConexionBD(1, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+                proceso_admin.EstablecerConexion(1, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
                 FworkHgi.Cl_VariablesGlobales.StrUrlProvFacturaE = url_fe;
                 FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
 
@@ -658,7 +658,7 @@ namespace HGICtrlAdministrativo.Movimientos
             try
             {
                 HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-                proceso_admin.ConexionBD(this.autenticacion.App_Codigo, this.autenticacion.Empresa_Identificacion, this.autenticacion.App_Parametros.UsuarioCodigoEmpresa, this.autenticacion.App_Parametros.UsuarioAnyo, this.autenticacion.App_Parametros.UsuarioPeriodo, this.autenticacion.App_Usuario, this.autenticacion.BD_Servidor, this.autenticacion.BD_Nombre, this.autenticacion.BD_Usuario, this.autenticacion.BD_Clave, "1");
+                proceso_admin.EstablecerConexion(this.autenticacion.App_Codigo, this.autenticacion.Empresa_Identificacion, this.autenticacion.App_Parametros.UsuarioCodigoEmpresa, this.autenticacion.App_Parametros.UsuarioAnyo, this.autenticacion.App_Parametros.UsuarioPeriodo, this.autenticacion.App_Usuario, this.autenticacion.BD_Servidor, this.autenticacion.BD_Nombre, this.autenticacion.BD_Usuario, this.autenticacion.BD_Clave, "1");
                 FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
 
                 string sql_select = HGIFe.Ctrl_FacturaE.SqlConsultaDocAdquiriente(tipo_documento, fecha_inicio, fecha_fin.AddDays(1), estado);
@@ -700,7 +700,7 @@ namespace HGICtrlAdministrativo.Movimientos
                     throw new ApplicationException("La empresa no tiene configurada facturación electrónica");
 
                 HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-                proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+                proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
                 FworkHgi.Cl_VariablesGlobales.StrUrlProvFacturaE = url_fe;
                 FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
 
@@ -719,7 +719,7 @@ namespace HGICtrlAdministrativo.Movimientos
             try
             {
                 HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-                proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+                proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
                 if (datos.Rows.Count > 0)
                 {
