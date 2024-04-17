@@ -20,13 +20,13 @@ namespace HGIDataMigraciones
 			try
 			{
 				string campo_empresa = "IntEmpresaAd";
-				if (auth.app_codigo == CodigosAplicativo.HGInetAdministrativ.GetHashCode())
+				if (auth.app_codigo == CodigosAplicativo.HGInetAdministrativ.GetHashCode() || auth.app_codigo == CodigosAplicativo.Happgi.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiCRM.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiWMS.GetHashCode())
 					campo_empresa = "IntEmpresaAd";
-				else if (auth.app_codigo == CodigosAplicativo.HGInetContable.GetHashCode())
+				else if (auth.app_codigo == CodigosAplicativo.HGInetContable.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiContable.GetHashCode())
 					campo_empresa = "IntEmpresaCo";
-				else if (auth.app_codigo == CodigosAplicativo.HGInetNomina.GetHashCode())
+				else if (auth.app_codigo == CodigosAplicativo.HGInetNomina.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiNomina.GetHashCode())
 					campo_empresa = "IntEmpresaNo";
-				else if (auth.app_codigo == CodigosAplicativo.HGInetPOS.GetHashCode())
+				else if (auth.app_codigo == CodigosAplicativo.HGInetPOS.GetHashCode() || auth.app_codigo == CodigosAplicativo.HappgiPos.GetHashCode())
 					campo_empresa = "IntEmpresaPo";
 
 				string conexion_sql = Cl_EjecutarSQL.StringConeccionSQL(auth.bd_servidor, auth.bd_nombre, 1, auth.bd_usuario, auth.bd_clave, 1, auth.app_usuario);
@@ -2731,6 +2731,9 @@ namespace HGIDataMigraciones
 					script += GestionPermisoBD(1, "1011504", "Margen", "Margen", "Margen", 1, "Margen", "10115", 2, 0)
 						+ ProcesosGenerales.PermisosXPerfil(1, "1011504") + ProcesosGenerales.PermisosXUsuario(1, "1011504");
 
+					script += GestionPermisoBD(1, "1011505", "Ultima Entrada", "Ultima Entrada", "Ultima Entrada", 1, "Ultima Entrada", "10115", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(1, "1011505") + ProcesosGenerales.PermisosXUsuario(1, "1011505");
+
 					//GRUPO DE TERCEROS
 					script += GestionPermisoBD(1, "1012201", "CupoCredito", "CupoCredito", "CupoCredito", 1, "CupoCredito", "10122", 2, 0)
 						+ ProcesosGenerales.PermisosXPerfil(1, "1012201") + ProcesosGenerales.PermisosXUsuario(1, "1012201");
@@ -2754,6 +2757,7 @@ namespace HGIDataMigraciones
 					script += EliminarPermisoBD(1, "1011502");
 					script += EliminarPermisoBD(1, "1011503");
 					script += EliminarPermisoBD(1, "1011504");
+					script += EliminarPermisoBD(1, "1011505");
 
 					//GRUPO DE TERCEROS
 					script += EliminarPermisoBD(1, "1012201");
@@ -2863,6 +2867,9 @@ namespace HGIDataMigraciones
 					script += GestionPermisoBD(4, "4011505", "Tipo Tercero", "Tipo Tercero", "Tipo Tercero", 3, "Tipo Tercero", "40115", 2, 0)
 						+ ProcesosGenerales.PermisosXPerfil(4, "4011505") + ProcesosGenerales.PermisosXUsuario(4, "4011505");
 
+					script += GestionPermisoBD(4, "4011506", "Ultima Entrada", "Ultima Entrada", "Ultima Entrada", 1, "UltimaEntrada", "40115", 2, 0)
+						+ ProcesosGenerales.PermisosXPerfil(4, "4011506") + ProcesosGenerales.PermisosXUsuario(4, "4011506");
+
 					//GRUPO DE TERCEROS
 					script += GestionPermisoBD(4, "4012201", "CupoCredito", "CupoCredito", "Ppal", 1, "CupoCredito", "40122", 2, 0)
 						+ ProcesosGenerales.PermisosXPerfil(4, "4012201") + ProcesosGenerales.PermisosXUsuario(4, "4012201");
@@ -2884,6 +2891,7 @@ namespace HGIDataMigraciones
 					script += EliminarPermisoBD(4, "4011503");
 					script += EliminarPermisoBD(4, "4011504");
 					script += EliminarPermisoBD(4, "4011505");
+					script += EliminarPermisoBD(4, "4011506");
 
 					//GRUPO DE TERCEROS
 					script += EliminarPermisoBD(4, "4012201");

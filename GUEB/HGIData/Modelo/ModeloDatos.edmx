@@ -3012,6 +3012,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="bitEliminaAuditoria" Type="bit" Nullable="false" />
           <Property Name="IntMesesEliminacionAu" Type="smallint" Nullable="false" />
           <Property Name="IntCostoSaldoNegativo" Type="bit" Nullable="false" />
+          <Property Name="TblCptoCambioMonedaCred" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="TblEmpresasCamposFormato">
           <Key>
@@ -5370,6 +5371,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="StrMesaUnida" Type="varchar" MaxLength="50" />
           <Property Name="IdSeguridad" Type="uniqueidentifier" Nullable="false" />
           <Property Name="StrEstablecimiento" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="StrNombreMesa" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="TblParametrosSms">
           <Key>
@@ -8005,6 +8007,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QryFactor' no tiene definida ning
           <Property Name="IntImpuesto2Costo" Type="bit" Nullable="false" />
           <Property Name="IntOpcionEnvioDianPos" Type="int" Nullable="false" />
           <Property Name="IntOpcionImpresion" Type="int" Nullable="false" />
+          <Property Name="IntValidaPrecioMaximo" Type="smallint" Nullable="false" />
+          <Property Name="IntListaPreciosMaximo" Type="smallint" Nullable="false" />
         </EntityType>
         <EntityType Name="TblTransaccionesCaja">
           <Key>
@@ -20078,6 +20082,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblRetRegimen" Relationship="Modelo.FK_TblRetRegimen_TblEmpresas" FromRole="TblEmpresas" ToRole="TblRetRegimen" />
           <NavigationProperty Name="TblSaldosBancos" Relationship="Modelo.FK_TblSaldosBancos_TblEmpresas" FromRole="TblEmpresas" ToRole="TblSaldosBancos" />
           <NavigationProperty Name="TblVariablesDetalle" Relationship="Modelo.FK_TblVariablesDetalle_TblEmpresas" FromRole="TblEmpresas" ToRole="TblVariablesDetalle" />
+          <Property Name="TblCptoCambioMonedaCred" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblEmpresasCamposFormato">
           <Key>
@@ -22581,6 +22586,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <Property Name="StrMesaUnida" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IdSeguridad" Type="Guid" Nullable="false" />
           <Property Name="StrEstablecimiento" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StrNombreMesa" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="TblParametrosSms">
           <Key>
@@ -30561,6 +30567,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <NavigationProperty Name="TblTransaccionUsuario" Relationship="Modelo.FK_TblTransaccionUsuario_TblTransacciones" FromRole="TblTransacciones" ToRole="TblTransaccionUsuario" />
           <Property Name="IntOpcionEnvioDianPos" Type="Int32" Nullable="false" />
           <Property Name="IntOpcionImpresion" Type="Int32" Nullable="false" />
+          <Property Name="IntValidaPrecioMaximo" Type="Int16" Nullable="false" />
+          <Property Name="IntListaPreciosMaximo" Type="Int16" Nullable="false" />
         </EntityType>
         <Association Name="FK_TblMovimientosCaja_TblCajas">
           <End Type="Modelo.TblCajas" Role="TblCajas" Multiplicity="0..1" />
@@ -33101,6 +33109,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblEmpresas">
             <EntityTypeMapping TypeName="Modelo.TblEmpresas">
               <MappingFragment StoreEntitySet="TblEmpresas">
+                <ScalarProperty Name="TblCptoCambioMonedaCred" ColumnName="TblCptoCambioMonedaCred" />
                 <ScalarProperty Name="IntCostoSaldoNegativo" ColumnName="IntCostoSaldoNegativo" />
                 <ScalarProperty Name="IntMesesEliminacionAu" ColumnName="IntMesesEliminacionAu" />
                 <ScalarProperty Name="bitEliminaAuditoria" ColumnName="bitEliminaAuditoria" />
@@ -36020,6 +36029,7 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblParametrosMesas">
             <EntityTypeMapping TypeName="Modelo.TblParametrosMesas">
               <MappingFragment StoreEntitySet="TblParametrosMesas">
+                <ScalarProperty Name="StrNombreMesa" ColumnName="StrNombreMesa" />
                 <ScalarProperty Name="StrEstablecimiento" ColumnName="StrEstablecimiento" />
                 <ScalarProperty Name="IdSeguridad" ColumnName="IdSeguridad" />
                 <ScalarProperty Name="StrMesaUnida" ColumnName="StrMesaUnida" />
@@ -39340,6 +39350,8 @@ advertencia 6002: La tabla o vista 'QA_Hgi.dbo.QrySaldoPedidos' no tiene definid
           <EntitySetMapping Name="TblTransacciones">
             <EntityTypeMapping TypeName="Modelo.TblTransacciones">
               <MappingFragment StoreEntitySet="TblTransacciones">
+                <ScalarProperty Name="IntListaPreciosMaximo" ColumnName="IntListaPreciosMaximo" />
+                <ScalarProperty Name="IntValidaPrecioMaximo" ColumnName="IntValidaPrecioMaximo" />
                 <ScalarProperty Name="IntOpcionImpresion" ColumnName="IntOpcionImpresion" />
                 <ScalarProperty Name="IntOpcionEnvioDianPos" ColumnName="IntOpcionEnvioDianPos" />
                 <ScalarProperty Name="IntImpuesto2Costo" ColumnName="IntImpuesto2Costo" />
