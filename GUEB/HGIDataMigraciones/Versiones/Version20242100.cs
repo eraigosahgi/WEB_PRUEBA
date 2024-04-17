@@ -55,16 +55,6 @@ namespace HGIDataMigraciones
 					ADD StrNombreMesa Varchar(50) NULL;
 				END
 
-				/*Se Inahiblitan todos los trigger de la tabla*/
-				ALTER TABLE TblParametrosMesas DISABLE TRIGGER ALL;
-
-				UPDATE TblParametrosMesas
-				SET StrNombreMesa = StrMesa
-				WHERE StrNombreMesa IS NULL;
-
-				/*Se habilitan todos los trigger de la tabla*/
-				ALTER TABLE TblParametrosMesas ENABLE TRIGGER ALL;
-
 
 				/********** CASO 743298 - Nuevo Campo **********/
 				IF not exists
@@ -99,28 +89,114 @@ namespace HGIDataMigraciones
 				UPDATE TblMMConceptos SET StrDescripcion = '4017 - Ingresos por recuperaciones de costos y deducciones que constituyen renta líquida. Arts.195 a 198 E.T. Las transacciones donde no se identifique un tercero informado se deben reportar con el NIT del informante' WHERE  StrIdConcepto = '4017';
 
 				/* INSERCIÓN CONCEPTOS MEDIOS MAGNETICOS */
-				INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('5088', '5088 - Costo o gasto por diferencia en cambio. Se debe de informar el Nit del informante');
-				INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('4018', '4018 - Ingreso por diferencia en cambio con el NIT del informante');
-				INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8406', '8406 - Deduccion por deterriro de cartera o dificil cobro');
-				INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8416', '8416 - Deduccion por concepto de regalias pagadas a la nacion u otros entes territoriales por la explotacion de hidrocarburos');
-				INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8417', '8417 - Deduccion por concepto de regalias pagadas a la nacion u otros entes territoriales por la explotacion de gas');
-				INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8418', '8418 - Deduccion por concepto de regalias pagadas a la nacion u otros entes territoriales por la explotacion de carbon');
-				INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8419', '8419 - Deduccion por concepto de regalias pagadas a la nacion u otros entes territoriales por la explotacion de otros minerales y piedras preciosas');
-				INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8419', '8419 - Deduccion por concepto de regalias pagadas a la nacion u otros entes territoriales por la explotacion de sal y materiales');
-				INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8420', '8420 - Deduccion por perdida de enajenacion de activos');
-				INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8421', '8421 - Deduccion por perdida de enajenacion de plusvalia');
+				IF  not exists 
+				(SELECT * FROM TblMMConceptos where StrIdConcepto = '5088')
+				BEGIN
+					INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('5088', '5088 - Costo o gasto por diferencia en cambio. Se debe de informar el Nit del informante');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptos where StrIdConcepto = '4018')
+				BEGIN
+					INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('4018', '4018 - Ingreso por diferencia en cambio con el NIT del informante');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptos where StrIdConcepto = '8406')
+				BEGIN
+					INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8406', '8406 - Deduccion por deterriro de cartera o dificil cobro');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptos where StrIdConcepto = '8416')
+				BEGIN
+					INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8416', '8416 - Deduccion por concepto de regalias pagadas a la nacion u otros entes territoriales por la explotacion de hidrocarburos');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptos where StrIdConcepto = '8417')
+				BEGIN
+					INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8417', '8417 - Deduccion por concepto de regalias pagadas a la nacion u otros entes territoriales por la explotacion de gas');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptos where StrIdConcepto = '8418')
+				BEGIN
+					INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8418', '8418 - Deduccion por concepto de regalias pagadas a la nacion u otros entes territoriales por la explotacion de carbon');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptos where StrIdConcepto = '8419')
+				BEGIN
+					INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8419', '8419 - Deduccion por concepto de regalias pagadas a la nacion u otros entes territoriales por la explotacion de otros minerales y piedras preciosas');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptos where StrIdConcepto = '8420')
+				BEGIN
+					INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8420', '8420 - Deduccion por perdida de enajenacion de activos');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptos where StrIdConcepto = '8421')
+				BEGIN
+					INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8421', '8421 - Deduccion por perdida de enajenacion de plusvalia');
+				END
 
 				/* INSERCIÓN CONCEPTOS FORMATOS MEDIOS MAGNETICOS */
-				INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('5088', '101');
-				INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('4018', '107');
-				INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('8406', '1011');
-				INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('8416', '1011');
-				INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('8417', '1011');
-				INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('8418', '1011');
-				INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('8419', '1011');
-				INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('8419', '1011');
-				INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('8420', '1011');
-				INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('8421', '1011');
+				IF  not exists 
+				(SELECT * FROM TblMMConceptosFormato where StrConcepto = '5088' AND StrFormato = '1001')
+				BEGIN
+					INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('5088', '1001');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptosFormato where StrConcepto = '4018' AND StrFormato = '1007')
+				BEGIN
+					INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('4018', '1007');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptosFormato where StrConcepto = '8406' AND StrFormato = '1011')
+				BEGIN
+					INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('8406', '1011');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptosFormato where StrConcepto = '8416' AND StrFormato = '1011')
+				BEGIN
+					INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('8416', '1011');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptosFormato where StrConcepto = '8417' AND StrFormato = '1011')
+				BEGIN
+					INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('8417', '1011');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptosFormato where StrConcepto = '8418' AND StrFormato = '1011')
+				BEGIN
+					INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('8418', '1011');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptosFormato where StrConcepto = '8419' AND StrFormato = '1011')
+				BEGIN
+					INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('8419', '1011');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptosFormato where StrConcepto = '8420' AND StrFormato = '1011')
+				BEGIN
+					INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('8420', '1011');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptosFormato where StrConcepto = '8420' AND StrFormato = '1011')
+				BEGIN
+					INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('8421', '1011');
+				END
 
 				/*Se habilitan todos los trigger de la tabla*/
 				ALTER TABLE TblMMConceptos ENABLE TRIGGER ALL;
@@ -144,6 +220,17 @@ namespace HGIDataMigraciones
 						+ @"/*Se habilitan todos los trigger de la tabla*/
 							ALTER TABLE TblOpciones ENABLE TRIGGER ALL";
 			}
+
+			sql += @"/********** CASO 749956 - Nuevos Campos **********/
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblParametrosMesas DISABLE TRIGGER ALL;
+
+				UPDATE TblParametrosMesas
+				SET StrNombreMesa = StrMesa
+				WHERE StrNombreMesa IS NULL;
+
+				/*Se habilitan todos los trigger de la tabla*/
+				ALTER TABLE TblParametrosMesas ENABLE TRIGGER ALL;";
 
 			return sql;
 		}

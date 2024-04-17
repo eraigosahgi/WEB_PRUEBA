@@ -382,6 +382,7 @@ namespace HGIDataMigraciones
 			{
 				string sql = Version20242100.GetScript_20242100(auth);
 				EjcutarMigracion(empresa_identificacion, sql, "20242100", conexion_sql, Version);
+				GestionProcedimientosA.Sp_Inventario(auth);
 			}
 		}
 
