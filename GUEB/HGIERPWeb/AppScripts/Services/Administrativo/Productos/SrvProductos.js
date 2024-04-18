@@ -50,7 +50,7 @@
 
 	//Obtener Saldos
 	this.ObtenerSaldos = function (id_producto) {
-		return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarSaldos?id_producto=' + id_producto).then(function (response) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Productos/ConsultarSaldos?id_producto=' + id_producto + '&valida_permiso=false').then(function (response) {
 			return response.data;
 		}, function (response) {
 			ErrorGeneral(response.data);

@@ -1,5 +1,5 @@
-﻿
-app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosController($scope, $rootScope, $location) {
+﻿let data_grid;
+app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosController($scope, $rootScope, $location, SrvProductos) {
 
     let index = 100;
     let url = "/api/Transacciones/ObtenerLista?valida_pv=false";
@@ -434,6 +434,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
             },
             success: function (datos) {
 
+                data_grid = datos;
                 $('#WMS_pnl_ruta').show();
 
                 $('#gridWmsPedidos').dxDataGrid({
@@ -486,7 +487,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                     title: "Consultar"
                                 },
                                 onClick: function () {
-                                    alert("Buscar ");
+                                    ObtenerProductosAgrupados();
                                 }
                             }
                         })
@@ -601,7 +602,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                 },
                                 success: function (datos) {
 
-                                    $('<div class="col-md-12">').dxDataGrid({                                       
+                                    $('<div class="col-md-12">').dxDataGrid({
                                         columnAutoWidth: true,
                                         dataSource: datos,
                                         rowAlternationEnabled: true,
@@ -668,6 +669,9 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                             cellTemplate: function (container, options) {
                                                 $("<div id='WmsPedidos_Detalle_Cantidad_" + options.data.IdSeguridad + "'></div>").dxNumberBox({
                                                     value: options.data.IntCantidad,
+                                                    inputAttr: {
+                                                        style: "text-align: right;",
+                                                    },
                                                     format: {
                                                         type: "fixedPoint",
                                                         precision: ptro_gen_valor_decimales
@@ -681,16 +685,19 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                          {
                                              dataField: "existencia",
                                              caption: "Existencia",
-                                             width: '100px',
+                                             width: '150px',
                                              cellTemplate: function (container, options) {
                                                  $("<div id='WmsPedidos_Detalle_Existencia_" + options.data.IdSeguridad + "'></div>").dxNumberBox({
                                                      value: options.data.existencia,
                                                      readOnly: true,
+                                                     inputAttr: {
+                                                         style: "text-align: right;",
+                                                     },
                                                      format: {
                                                          type: "fixedPoint",
                                                          precision: ptro_gen_valor_decimales
                                                      },
-                                                     buttons: [{                                                        
+                                                     buttons: [{
                                                          name: id = "WmsPedidos_Detalle_Existencia_Cursor" + options.data.IdSeguridad,
                                                          location: 'after',
                                                          options: {
@@ -698,8 +705,8 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                                              disabled: false,
                                                              icon: 'find',
                                                              //type: 'default',
-                                                             onClick() {                                                                 
-                                                                 abrirModal('modal_ExistenciaBodega');
+                                                             onClick() {
+                                                                 ObtenerBodegasXProducto(options.data.StrProducto, options.data.IdSeguridad);
                                                              },
                                                          },
                                                      }],
@@ -762,5 +769,341 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
             }
         });
     }
+
+
+
+    function ObtenerBodegasXProducto(idProducto, IdSeguridad) {
+        Saldos_Storage = [];
+
+        SrvProductos.ObtenerSaldos(idProducto).then(function (response) {
+
+            abrirModal('modal_ExistenciaBodega');
+
+            //Cargar Grid gridProductos
+            $("#gridWmsPedidosBodegas").dxDataGrid({
+                dataSource: response,
+                allowColumnReordering: true,
+                allowColumnResizing: true,
+                columnAutoWidth: true,
+                rowAlternationEnabled: true,
+                showRowLines: true,
+                showColumnLines: true,
+                showBorders: true,
+                filterRow: {
+                    visible: true,
+                    applyFilter: "auto"
+                },
+                headerFilter: {
+                    visible: true
+                },
+                paging: {
+                    pageSize: 5
+                },
+                pager: {
+                    showPageSizeSelector: true,
+                    allowedPageSizes: [5, 10, 20],
+                    showInfo: true
+                },
+
+                onCellPrepared: function (options) {
+                    var fieldData = options.value,
+                    fieldHtml = "";
+                    try {
+
+                        if (options.column.dataField == "Saldo" || options.column.dataField == "Costo") {
+                            if (fieldData != undefined) {
+                                var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+                                options.cellElement.html(resultado);
+                            }
+                        }
+                    } catch (error) {
+                    }
+
+                },
+                onToolbarPreparing: function (e) {
+                    var dataGrid = e.component;
+
+                    e.toolbarOptions.items.unshift({
+
+                        location: "after",
+                        widget: "dxButton",
+                        options: {
+                            icon: "refresh", elementAttr: { title: "Actualizar" },
+                            onClick: function () {
+                                ObtenerSaldos(idProducto);
+                            }
+                        }
+                    })
+                },
+                columns: [
+                {
+                    caption: "Empresa",
+                    dataField: "Empresa",
+                    visible: false
+                },
+                {
+                    caption: "Bodega",
+                    dataField: "Bodega",
+                    cellTemplate: function (container, options) {
+                        $('<div id="WmsPedidos_Ruta_' + options.data.IdSeguridad + '"></div>').dxLookup({
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'IntIdBodega',
+                                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Bodegas/ObtenerLista',
+                                onBeforeSend: function (method, ajaxOptions) {
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
+                                }
+                            }),
+                            readOnly: true,
+                            value: options.data.Bodega,
+                            valueExpr: 'IntIdBodega',
+                            displayExpr: 'StrBodega',
+                            fieldTemplate: function (datos) {
+                                try {
+                                    return datos.IntIdBodega + ' - ' + datos.StrBodega;
+                                } catch (e) {
+
+                                }
+                            },
+                            itemTemplate: function (datos) {
+
+                                return datos.IntIdBodega + ' - ' + datos.StrBodega;
+                            },
+                        }).appendTo(container);
+                    }
+                }
+                    //{
+                    //    caption: ptro_gen_StrNombreLote,
+                    //    dataField: "Lote",
+                    //    visible: (ptro_gen_IntInventarioLote == 1) ? true : false
+                    //},
+                    //{
+                    //    caption: ptro_gen_StrInvDesTalla,
+                    //    dataField: "Talla",
+                    //    visible: (ptro_gen_IntInvTalla == 1) ? true : false
+                    //},
+                    //{
+                    //    caption: ptro_gen_StrInvDesColor,
+                    //    dataField: "Color",
+                    //    visible: (ptro_gen_IntInvColor == 1) ? true : false
+                    //},
+                ,
+                {
+                    caption: "Saldo",
+                    dataField: "Saldo",
+                },
+                //{
+                //    caption: "Costo",
+                //    dataField: "Costo",
+                //    //visible: costo
+                //},
+                //{
+                //	caption: "Ubicacion",
+                //	dataField: "Ubicacion",
+                //}
+                 {
+                     caption: "",
+                     width: 'auto',
+                     cellTemplate: function (container, options) {
+                         $("<div id='WmsPedidos_Bodega_Boton_" + options.data.Bodega + "'></div>").dxButton({
+                             visible: true,
+                             icon: 'check',
+                             type: "default",
+                             name: "WmsPedidos_Bodega_Boton_" + options.data.Bodega,
+                             id: "WmsPedidos_Bodega_Boton_" + options.data.Bodega,
+                             inputAttr: {
+                                 id: "WmsPedidos_Bodega_Boton_" + options.data.Bodega,
+                                 style: "width: 100%; text-align:center;",
+                             },
+                             onClick: function (e) {
+                                 $('#WmsPedidos_Ruta_' + IdSeguridad).dxLookup({ value: options.data.Bodega });
+                                 $("#WmsPedidos_Detalle_Existencia_" + IdSeguridad).dxNumberBox({ value: options.data.Saldo });
+                                 cerrarModal('modal_ExistenciaBodega');
+                             }
+                         }).appendTo(container);
+                     }
+                 }
+                ]
+
+            });
+
+
+        });
+
+    }
+
+
+    function ObtenerProductosAgrupados() {
+        let data_consulta = [];
+        data_grid.forEach(function (d) {
+
+            documentos = {
+                Transaccion: d.Transaccion,
+                Documento: d.Documento
+            }
+
+            data_consulta.push(documentos);
+        });
+
+        var jsonData = JSON.stringify(data_consulta);
+        
+
+
+        $.ajax({
+            url: sessionStorage.getItem("RutaServicios") + '/api/WMS/ConsultarProductosAgrupados',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(data_consulta),
+            headers:
+            {
+                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+            },
+            success: function (datos) {
+
+                $('#gridWmsPedidosProductosAgrupados').dxDataGrid({
+                    columnAutoWidth: true,
+                    dataSource: datos,
+                    rowAlternationEnabled: true,
+                    showRowLines: true,
+                    showColumnLines: true,
+                    showBorders: true,
+                    allowColumnResizing: true,
+                    onCellPrepared: function (options) {
+                        var fieldData = options.value,
+                            fieldHtml = "";
+                        try {
+
+                            if (options.column.dataField == "Cantidad" || options.column.dataField == "Saldo") {
+                                if (fieldData != undefined) {
+                                    var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
+                                    options.cellElement.html(resultado);
+                                }
+                            }
+                        } catch (err) {
+                        }
+
+                    },
+                    columns: [                   
+                    {                        
+                        dataField: "Producto",
+                        caption: "Producto",
+                        lookup: {
+                            dataSource: DevExpress.data.AspNet.createStore({
+                                key: 'StrIdProducto',
+                                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Productos/Obtener?valida_permiso=false',
+                                onBeforeSend(method, ajaxOptions) {
+                                    ajaxOptions.headers = {
+                                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                    };
+                                },
+                            }),                            
+                            valueExpr: 'StrIdProducto',
+                            displayExpr: 'StrDescripcion'                            
+                        },
+                    },
+                    {
+                        dataField: "Bodega",
+                        caption: "Bodega",
+                        //width: '150px',
+                        //cellTemplate: function (container, options) {
+                        //    $('<div id="WmsPedidos_Ruta_' + options.data.IdSeguridad + '"></div>').dxLookup({
+                        //        dataSource: DevExpress.data.AspNet.createStore({
+                        //            key: 'IntIdBodega',
+                        //            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Bodegas/ObtenerLista',
+                        //            onBeforeSend: function (method, ajaxOptions) {
+                        //                ajaxOptions.headers = {
+                        //                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                        //                };
+                        //            }
+                        //        }),
+                        //        value: options.data.IntBodega,
+                        //        inputAttr: {
+                        //            id: "WmsPedidos_Detalle_Bodega_cursor_" + options.data.IdSeguridad,
+                        //        },
+                        //        valueExpr: 'IntIdBodega',
+                        //        displayExpr: 'StrBodega',
+                        //        onValueChanged: function (e) {
+                        //            $("#WmsPedidos_Detalle_Boton_" + options.data.IdSeguridad).dxButton({ visible: true });
+                        //        },
+
+                        //    }).appendTo(container);
+                        //}
+                    },
+                    {
+                        dataField: "Cantidad",
+                        caption: "Cantidad",
+                        //width: '100px',
+                        //cellTemplate: function (container, options) {
+                        //    $("<div id='WmsPedidos_Detalle_Cantidad_" + options.data.IdSeguridad + "'></div>").dxNumberBox({
+                        //        value: options.data.IntCantidad,
+                        //        inputAttr: {
+                        //            style: "text-align: right;",
+                        //        },
+                        //        format: {
+                        //            type: "fixedPoint",
+                        //            precision: ptro_gen_valor_decimales
+                        //        },
+                        //        onValueChanged: function (e) {
+                        //            $("#WmsPedidos_Detalle_Boton_" + options.data.IdSeguridad).dxButton({ visible: true });
+                        //        },
+                        //    }).appendTo(container);
+                        //}
+                    },
+                     {
+                         dataField: "Saldo",
+                         caption: "Existencia",
+                         //width: '150px',
+                         //cellTemplate: function (container, options) {
+                         //    $("<div id='WmsPedidos_Detalle_Existencia_" + options.data.IdSeguridad + "'></div>").dxNumberBox({
+                         //        value: options.data.existencia,
+                         //        readOnly: true,
+                         //        inputAttr: {
+                         //            style: "text-align: right;",
+                         //        },
+                         //        format: {
+                         //            type: "fixedPoint",
+                         //            precision: ptro_gen_valor_decimales
+                         //        },
+                         //        buttons: [{
+                         //            name: id = "WmsPedidos_Detalle_Existencia_Cursor" + options.data.IdSeguridad,
+                         //            location: 'after',
+                         //            options: {
+                         //                readOnly: false,
+                         //                disabled: false,
+                         //                icon: 'find',
+                         //                //type: 'default',
+                         //                onClick() {
+                         //                    ObtenerBodegasXProducto(options.data.StrProducto, options.data.IdSeguridad);
+                         //                },
+                         //            },
+                         //        }],
+                         //    }).appendTo(container);
+                         //}
+                     },                   
+                    ],
+                    summary: {
+                        totalItems: [{
+                            column: 'Cantidad',
+                            summaryType: 'sum',
+                            displayFormat: " {0}  ",
+                            //valueFormat: "currency"
+                            customizeText(itemInfo) {
+                                return FormatoHgi.monto(itemInfo.value, ptro_gen_valor_decimales);
+                            },
+                        }, {
+                            column: 'Saldo',
+                            summaryType: 'sum',
+                            //displayFormat: " {0}  ",
+                            customizeText(itemInfo) {
+                                return FormatoHgi.monto(itemInfo.value, ptro_gen_valor_decimales);
+                            },
+                        }],
+                    },
+                });
+            }
+        });
+    }
+
 
 });

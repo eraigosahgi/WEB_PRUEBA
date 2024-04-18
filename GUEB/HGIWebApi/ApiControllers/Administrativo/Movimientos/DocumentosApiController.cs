@@ -1,5 +1,6 @@
 ﻿using DevExtreme.AspNet.Mvc;
 using FworkHgi;
+using HGICtrlAdministrativo.Informes;
 using HGICtrlAdministrativo.Movimientos;
 using HGICtrlAdministrativo.Productos;
 using HGICtrlGeneral.Configuracion;
@@ -2161,10 +2162,88 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
         }
 
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/WMS/ConsultarProductosAgrupados")]
+        public HttpResponseMessage ConsultarProductosAgrupados([FromBody] List<Lista_Documentos> documentos)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                string where = string.Empty;
+
+                foreach (var item in documentos)
+                {
+                    if (string.IsNullOrEmpty(where))
+                    {
+                        where = string.Format(" (IntTransaccion='{0}' and IntDocumento='{1}') ", item.Transaccion, item.Documento);
+                    }
+                    else
+                    {
+                        where += string.Format(" or (IntTransaccion='{0}' and IntDocumento='{1}') ", item.Transaccion, item.Documento);
+                    }
+                }
+
+                string sql = string.Format("select StrProducto,IntBodega,sum(IntCantidad) cantidad  from TblDetalleDocumentos where {0} group by StrProducto,IntBodega", where);
 
 
-        #endregion
+                string connectionString = string.Format("Data Source={0};Initial Catalog={1};Integrated Security=False;User ID={2};Password={3};MultipleActiveResultSets=True;Connect Timeout=30;App='HgiAdmin-{4}';", auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, auth.App_Usuario); // Ajusta esto según tu configuración
 
+                Ctrl_Inventarios ctrl_inventarios = new Ctrl_Inventarios(auth);
+
+                List<ProductoAgrupado> resultado = new List<ProductoAgrupado>();
+                ProductoAgrupado result = new ProductoAgrupado();
+                using (SqlConnection connection = new SqlConnection(connectionString))
+                {
+
+                    connection.Open();
+
+                    using (SqlCommand command = new SqlCommand(sql, connection))
+                    {
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                result = new ProductoAgrupado();
+                                result.Producto = reader["StrProducto"].ToString();
+                                result.Bodega = reader["IntBodega"].ToString();
+                                result.Cantidad = Convert.ToDecimal(reader["cantidad"].ToString());
+                                result.Saldo = ctrl_inventarios.ConsultarXProducto(result.Producto, result.Bodega, "*", "*", "*");
+                                resultado.Add(result);
+                            }
+                        }
+                    }
+                }
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        public class ProductoAgrupado
+        {
+            public string Producto { get; set; }
+            public string Bodega { get; set; }
+            public decimal Cantidad { get; set; }
+            public decimal Saldo { get; set; }
+        }
+
+        public class Lista_Documentos
+        {
+            public string Transaccion { get; set; }
+            public string Documento { get; set; }
+        }
 
         public class ObjFiltrosPedidos
         {
@@ -2176,6 +2255,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             public string sector { get; set; }
             public int proceso { get; set; }
         }
+
+
+        #endregion
+
+
 
     }
 }
