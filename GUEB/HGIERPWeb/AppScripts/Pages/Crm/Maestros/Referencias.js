@@ -452,14 +452,20 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
     });
 
     $('#txtReferencias_Concatena').dxCheckBox({
+        text: 'Concatena',
         tabIndex: codpermiso_Referencias + '01',
         accessKey: 'Referencias_Concatena',
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_Referencias_Concatena = data.value;
+            var marca = $('#txtReferencias_StrMarca').dxLookup("instance").option().displayValue
+            var linea = $('#txtReferencias_StrLinea').dxLookup("instance").option().displayValue
+
+
             if (data.value == true) {
-                $('#txtReferencias_StrDescripcion').dxTextBox({ value: $('#txtReferencias_StrMarca').dxLookup("instance").option().displayValue + " " + $('#txtReferencias_StrLinea').dxLookup("instance").option().displayValue
-                + " " + Datos_Referencias_StrModelo });
+                $('#txtReferencias_StrDescripcion').dxTextBox({
+                    value: ((marca != undefined) ? marca : "") + " " + ((linea != undefined) ? linea : "") + " " + ((Datos_Referencias_StrModelo != undefined) ? Datos_Referencias_StrModelo : "")
+                });
             }
             // Validar campo vacío
             if (Datos_Referencias_Concatena == '' || Datos_Referencias_Concatena == null) {
@@ -498,11 +504,20 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_Referencias_StrMarca = data.value;
-            console.log(data);
             // Validar campo vacío
             if (Datos_Referencias_StrMarca == '' || Datos_Referencias_StrMarca == null) {
                 $('#txtReferencias_StrMarca').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionReferencias
+                });
+            }
+
+            var marca = $('#txtReferencias_StrMarca').dxLookup("instance").option().displayValue
+            var linea = $('#txtReferencias_StrLinea').dxLookup("instance").option().displayValue
+
+
+            if (Datos_Referencias_Concatena == true) {
+                $('#txtReferencias_StrDescripcion').dxTextBox({
+                    value: ((marca != undefined) ? marca : "") + " " + ((linea != undefined) ? linea : "") + " " + ((Datos_Referencias_StrModelo != undefined) ? Datos_Referencias_StrModelo : "")
                 });
             }
         }
@@ -534,6 +549,16 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
                         message: "Modelo permite máximo 50 caracteres."
                     }
                     ]
+                });
+            }
+
+            var marca = $('#txtReferencias_StrMarca').dxLookup("instance").option().displayValue
+            var linea = $('#txtReferencias_StrLinea').dxLookup("instance").option().displayValue
+
+
+            if (Datos_Referencias_Concatena == true) {
+                $('#txtReferencias_StrDescripcion').dxTextBox({
+                    value: ((marca != undefined) ? marca : "") + " " + ((linea != undefined) ? linea : "") + " " + ((Datos_Referencias_StrModelo != undefined) ? Datos_Referencias_StrModelo : "")
                 });
             }
         }
@@ -1053,6 +1078,16 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
                     validationGroup: ValidarGestionReferencias
                 });
             }
+
+            var marca = $('#txtReferencias_StrMarca').dxLookup("instance").option().displayValue
+            var linea = $('#txtReferencias_StrLinea').dxLookup("instance").option().displayValue
+
+
+            if (Datos_Referencias_Concatena == true) {
+                $('#txtReferencias_StrDescripcion').dxTextBox({
+                    value: ((marca != undefined) ? marca : "") + " " + ((linea != undefined) ? linea : "") + " " + ((Datos_Referencias_StrModelo != undefined) ? Datos_Referencias_StrModelo : "")
+                });
+            }
         }
     }).dxValidator({
         validationGroup: ValidarGestionReferencias
@@ -1220,6 +1255,7 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
     });
 
     $('#txtReferencias_IntMarcado').dxCheckBox({
+        text: 'Marcado',
         tabIndex: codpermiso_Referencias + '18',
         accessKey: 'Referencias_IntMarcado',
         onValueChanged: function (data) {
@@ -1693,7 +1729,6 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
                 IntMarcado: Datos_Referencias_IntMarcado,
 
             });
-            console.log(ObjReferencias);
             SrvReferencias.Editar(ObjReferencias, CodigoReferenciasGlobal).then(function (data) {
                 data = data.Datos;
                 var ReferenciasActualizada = {
@@ -1766,7 +1801,6 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
 
     //Editar
     $rootScope.editarReferencias = function (data) {
-        console.log(data);
         CodigoReferenciasGlobal = data.StrIdReferencia;
         //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_Referencias_StrIdReferencia(data.StrIdReferencia, true);
