@@ -710,7 +710,7 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
         limpiarAreas();
 
         Proceso = "Nuevo";
-
+        $('#panel_foto_area').hide();
         $('input[accesskey="Areas_StrIdArea"]').attr('id', 'Areas_StrIdArea');
         $('#Areas_StrIdArea').focus();
 
@@ -738,8 +738,9 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
         $('input[accesskey="Areas_StrDescripcion"]').attr('id', 'Areas_StrDescripcion');
         $('#Areas_StrDescripcion').focus();
 
+        $('#panel_foto_area').show();
         if (data.FotoArea != undefined && data.FotoArea != "") {
-            $('#foto_area').attr("src", "data:image/png;base64, " + data.FotoArea);
+            $('#foto_area').attr("src", "data:image/png;base64, " + data.FotoArea.$value);
             $('#foto_area').show();
             $('#foto_area_blanco').hide();
         } else {
@@ -749,7 +750,7 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
 
         $("#txtAreas_FotoArea").dxFileUploader({
             multiple: false,
-            allowedFileExtensions: ['.png'],
+            allowedFileExtensions: ['.png', '.jpg', '.gif', '.bmp'],
             uploadMode: "instantly",
             selectButtonText: "Seleccione la foto del Area",
             uploadedMessage: "Foto actualizada de manera correcta",
@@ -759,6 +760,7 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
 
                 SrvAreas.ConsultarImagen(CodigoAreasGlobal).then(function (data) {
 
+                    $('#panel_foto_area').show();
                     $('#foto_area').removeAttr("src");
                     $('#foto_area').attr("src", "data:image/png;base64, " + data.FotoArea);
                     if (data.FotoArea != undefined && data.FotoArea != "") {
