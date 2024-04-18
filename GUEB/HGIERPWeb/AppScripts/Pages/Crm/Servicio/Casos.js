@@ -1881,6 +1881,8 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         Datos_Eventos_DatFecha3,
         Datos_Eventos_DatFecha4,
 
+        Datos_Eventos_IntPorAvance,
+
 Datos_Eventos_IntEmpresa,
 Datos_Eventos_IntTransaccion,
 Datos_Eventos_IntDocumento,
@@ -1904,8 +1906,7 @@ Datos_Eventos_IntAccion,
 Datos_Eventos_IntSatisfaccion,
 Datos_Eventos_IntEnvioEmail,
 Datos_Eventos_IntEventoOrigen,
-Datos_Eventos_StrParametro4,
-Datos_Eventos_IntPorAvance;
+Datos_Eventos_StrParametro4;
     
     // Tipo proceso
     Proceso = "Nuevo";
@@ -2588,8 +2589,33 @@ Datos_Eventos_IntPorAvance;
         },
     }).dxDateBox('instance');
  
+    // Avance
+    const CasosGestion_PorcentajeAvance = $('#CasosGestion_PorcentajeAvance').dxSlider({
+        min: 0,
+        max: 100,
+        value: 0,
+        tooltip: {
+            enabled: true,
+            format(value) {
+                return `${value}%`;
+            },
+            showMode: 'always',
+            position: 'bottom',
+        },
+        onValueChanged: function (e) {
+            // Obtener valor campo
+            Datos_Eventos_IntPorAvance = e.value;
 
-
+            // Cambiar color barra de progreso
+            if(Datos_Eventos_IntPorAvance == 100) {
+                $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible").css({"background": "green", "border-color": "green"});
+                $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible .dx-widget.dx-slider-handle").css("background-color", "green");
+            } else {
+                $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible").css({"background": "", "border-color": ""});
+                $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible .dx-widget.dx-slider-handle").css("background-color", "");
+            }
+        },
+    }).dxSlider('instance');
 
 
 
@@ -3422,43 +3448,7 @@ Datos_Eventos_IntPorAvance;
                 message: 'StrParametro4 requerido(a)'
             },
             ]
-        });
-    
-        $('#txtEventos_IntPorAvance').dxTextBox({
-            tabIndex: codpermiso_Casos + '43',
-            accessKey:'Eventos_IntPorAvance',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_IntPorAvance = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_IntPorAvance == '' || Datos_Eventos_IntPorAvance == null){
-                    $('#txtEventos_IntPorAvance').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'IntPorAvance requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'IntPorAvance', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'IntPorAvance requerido(a)'
-            },
-            ]
-        });
+        });           
     */
     
 
@@ -3616,6 +3606,8 @@ Datos_Eventos_IntPorAvance;
                     ]
                 });
             }
+
+
 
 
             /*
@@ -3939,21 +3931,7 @@ Datos_Eventos_IntPorAvance;
                                 },
                                 ]
                             });
-                        }
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_IntPorAvance == '' || Datos_Eventos_IntPorAvance == null){
-                            $('#txtEventos_IntPorAvance').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'IntPorAvance requerido(a)'
-                                },
-                                ]
-                            });
-                        }
+                        }            
             */
 			
             var result = e.validationGroup.validate();
@@ -3969,8 +3947,7 @@ Datos_Eventos_IntPorAvance;
         if (Proceso == "Nuevo") {
 
             var ObjEventos = ({
-                IntIdEvento: Datos_Casos_IntIdEvento,
-                
+                IntIdEvento: Datos_Casos_IntIdEvento,                
                 StrTercero: Datos_Eventos_StrTercero,
                 StrSolicito: Datos_Eventos_StrSolicito,
                 StrDescripcion: Datos_Eventos_StrDescripcion,
@@ -3988,6 +3965,8 @@ Datos_Eventos_IntPorAvance;
                 DatFecha2: Datos_Eventos_DatFecha2,
                 DatFecha3: Datos_Eventos_DatFecha3,
                 DatFecha4: Datos_Eventos_DatFecha4,                
+
+                IntPorAvance: Datos_Eventos_IntPorAvance,
 
 
                 IntEmpresa: Datos_Eventos_IntEmpresa,
@@ -4014,8 +3993,6 @@ Datos_Eventos_IntPorAvance;
                 IntEnvioEmail: Datos_Eventos_IntEnvioEmail,
                 IntEventoOrigen: Datos_Eventos_IntEventoOrigen,                
                 StrParametro4: Datos_Eventos_StrParametro4,
-                IntPorAvance: Datos_Eventos_IntPorAvance,
-
             });
 
             SrvEventos.Guardar(ObjEventos).then(function (data) {
@@ -4106,6 +4083,7 @@ Datos_Eventos_IntPorAvance;
                 DatFecha3: Datos_Eventos_DatFecha3,
                 DatFecha4: Datos_Eventos_DatFecha4,
 
+                IntPorAvance: Datos_Eventos_IntPorAvance,
 
                 IntEmpresa: Datos_Eventos_IntEmpresa,
                 IntTransaccion: Datos_Eventos_IntTransaccion,
@@ -4131,7 +4109,6 @@ Datos_Eventos_IntPorAvance;
                 IntEnvioEmail: Datos_Eventos_IntEnvioEmail,
                 IntEventoOrigen: Datos_Eventos_IntEventoOrigen,                
                 StrParametro4: Datos_Eventos_StrParametro4,
-                IntPorAvance: Datos_Eventos_IntPorAvance,
             });
 
             SrvEventos.Editar(ObjEventos, CodigoCasosGlobal).then(function (data) {
@@ -4347,6 +4324,8 @@ Datos_Eventos_IntPorAvance;
         Set_Eventos_DatFecha3(data.DatFecha3, false);
         Set_Eventos_DatFecha4(data.DatFecha4, false);
 
+        Set_Eventos_IntPorAvance(data.IntPorAvance, false);
+
 
         //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         /*
@@ -4372,8 +4351,7 @@ Datos_Eventos_IntPorAvance;
         Set_Eventos_IntSatisfaccion(data.IntSatisfaccion, true);
         Set_Eventos_IntEnvioEmail(data.IntEnvioEmail, true);
         Set_Eventos_IntEventoOrigen(data.IntEventoOrigen, true);        
-        Set_Eventos_StrParametro4(data.StrParametro4, true);
-        Set_Eventos_IntPorAvance(data.IntPorAvance, true);
+        Set_Eventos_StrParametro4(data.StrParametro4, true);        
         */
 
         Proceso = "Editar";
@@ -4421,6 +4399,7 @@ Datos_Eventos_IntPorAvance;
         Set_Eventos_DatFecha3(null, false);
         Set_Eventos_DatFecha4(null, false);   
 
+        Set_Eventos_IntPorAvance(null, false);
 
 
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
@@ -4447,8 +4426,7 @@ Datos_Eventos_IntPorAvance;
         Set_Eventos_IntSatisfaccion('', false);
         Set_Eventos_IntEnvioEmail('', false);
         Set_Eventos_IntEventoOrigen('', false);        
-        Set_Eventos_StrParametro4('', false);
-        Set_Eventos_IntPorAvance('', false);
+        Set_Eventos_StrParametro4('', false);        
         */
 
         Proceso = "Nuevo";
@@ -4546,11 +4524,11 @@ function Set_Eventos_StrSolucion(StrSolucion_Eventos, deshabilitado){
 function Set_Eventos_DatFechaInicio(DatFechaInicio_Eventos, deshabilitado){
     $('#CasosGestion_FechaInicio').dxDateBox({value: DatFechaInicio_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
 }
-// Fecha proyectada
+// Fecha 1
 function Set_Eventos_DatFechaProy(DatFechaProy_Eventos, deshabilitado){
     $('#CasosGestion_Fecha1').dxDateBox({value: DatFechaProy_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
 }
-// Segunda fecha proyectada
+// Fecha 2
 function Set_Eventos_DatFecha2(DatFecha2_Eventos, deshabilitado){
     $('#CasosGestion_Fecha2').dxDateBox({value: DatFecha2_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
 }
@@ -4561,6 +4539,11 @@ function Set_Eventos_DatFecha3(DatFecha3_Eventos, deshabilitado){
 // Fecha 4
 function Set_Eventos_DatFecha4(DatFecha4_Eventos, deshabilitado){
     $('#CasosGestion_Fecha4').dxDateBox({value: DatFecha4_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+}
+
+// Avance
+function Set_Eventos_IntPorAvance(IntPorAvance_Eventos, deshabilitado){
+    $('#CasosGestion_PorcentajeAvance').dxSlider({value: IntPorAvance_Eventos, disabled: deshabilitado});
 }
 
 
@@ -4656,10 +4639,6 @@ function Set_Eventos_IntEventoOrigen(IntEventoOrigen_Eventos, deshabilitado){
 
 function Set_Eventos_StrParametro4(StrParametro4_Eventos, deshabilitado){
     $('#txtEventos_StrParametro4').dxTextBox({value: StrParametro4_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
-}
-
-function Set_Eventos_IntPorAvance(IntPorAvance_Eventos, deshabilitado){
-    $('#txtEventos_IntPorAvance').dxTextBox({value: IntPorAvance_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
 }
 */
 
