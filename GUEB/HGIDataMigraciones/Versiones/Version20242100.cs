@@ -221,17 +221,6 @@ namespace HGIDataMigraciones
 							ALTER TABLE TblOpciones ENABLE TRIGGER ALL";
 			}
 
-			sql += @"/********** CASO 749956 - Nuevos Campos **********/
-				/*Se Inahiblitan todos los trigger de la tabla*/
-				ALTER TABLE TblParametrosMesas DISABLE TRIGGER ALL;
-
-				UPDATE TblParametrosMesas
-				SET StrNombreMesa = StrMesa
-				WHERE StrNombreMesa IS NULL;
-
-				/*Se habilitan todos los trigger de la tabla*/
-				ALTER TABLE TblParametrosMesas ENABLE TRIGGER ALL;";
-
 			return sql;
 		}
 	}

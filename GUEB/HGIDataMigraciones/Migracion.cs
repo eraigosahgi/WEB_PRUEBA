@@ -383,6 +383,19 @@ namespace HGIDataMigraciones
 				string sql = Version20242100.GetScript_20242100(auth);
 				EjcutarMigracion(empresa_identificacion, sql, "20242100", conexion_sql, Version);
 				GestionProcedimientosA.Sp_Inventario(auth);
+
+
+				sql = @"/********** CASO 749956 - Nuevos Campos **********/
+				/*Se Inahiblitan todos los trigger de la tabla*/
+				ALTER TABLE TblParametrosMesas DISABLE TRIGGER ALL;
+
+				UPDATE TblParametrosMesas
+				SET StrNombreMesa = StrMesa
+				WHERE StrNombreMesa IS NULL;
+
+				/*Se habilitan todos los trigger de la tabla*/
+				ALTER TABLE TblParametrosMesas ENABLE TRIGGER ALL;";
+				EjcutarMigracion(empresa_identificacion, sql, "20242100", conexion_sql, Version);
 			}
 		}
 
