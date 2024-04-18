@@ -369,30 +369,8 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
         ]
     });
 
-    $('#txtAreas_DatHoraInicio').dxDateBox({
-        displayFormat: "hh:mm:ss a",
-        tabIndex: codpermiso_Areas + '2',
-        type: 'time',
-        accessKey: 'Areas_DatHoraInicio',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Areas_DatHoraInicio = data.value;
-        }
-    });
-
-    $('#txtAreas_DatHoraFinal').dxDateBox({
-        displayFormat: "hh:mm:ss a",
-        tabIndex: codpermiso_Areas + '3',
-        type: 'time',
-        accessKey: 'Areas_DatHoraFinal',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Areas_DatHoraFinal = data.value;
-        }
-    });
-
     $('#txtAreas_IntDiasLaborales').dxNumberBox({
-        tabIndex: codpermiso_Areas + '4',
+        tabIndex: codpermiso_Areas + '2',
         accessKey: 'Areas_IntDiasLaborales',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -409,7 +387,32 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
         validationGroup: ValidarGestionAreas
     });
 
+    $('#txtAreas_DatHoraInicio').dxDateBox({
+        displayFormat: "hh:mm:ss a",
+        tabIndex: codpermiso_Areas + '3',
+        type: 'time',
+        accessKey: 'Areas_DatHoraInicio',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Areas_DatHoraInicio = data.value;
+        }
+    });
+
+    $('#txtAreas_DatHoraFinal').dxDateBox({
+        displayFormat: "hh:mm:ss a",
+        tabIndex: codpermiso_Areas + '4',
+        type: 'time',
+        accessKey: 'Areas_DatHoraFinal',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Areas_DatHoraFinal = data.value;
+        }
+    });
+
+
+
     $('#txtAreas_BitRecordarCitas').dxCheckBox({
+        text: "Recordar Citas",
         tabIndex: codpermiso_Areas + '5',
         accessKey: 'Areas_BitRecordarCitas',
         onValueChanged: function (data) {
@@ -445,26 +448,10 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
         validationGroup: ValidarGestionAreas
     });
 
-    $('#txtAreas_BitMostrarFotosAgenda').dxCheckBox({
-        tabIndex: codpermiso_Areas + '7',
-        accessKey: 'Areas_BitMostrarFotosAgenda',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Areas_BitMostrarFotosAgenda = data.value;
-
-            // Validar campo vacío
-            if (Datos_Areas_BitMostrarFotosAgenda == '' || Datos_Areas_BitMostrarFotosAgenda == null) {
-                $('#txtAreas_BitMostrarFotosAgenda').dxCheckBox({}).dxValidator({
-                    validationGroup: ValidarGestionAreas
-                });
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionAreas
-    });
 
     $('#txtAreas_BitCargarFestivos').dxCheckBox({
-        tabIndex: codpermiso_Areas + '8',
+        text: "Cargar dias Festivos del Calendario",
+        tabIndex: codpermiso_Areas + '7',
         accessKey: 'Areas_BitCargarFestivos',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -481,9 +468,28 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
         validationGroup: ValidarGestionAreas
     });
 
+    $('#txtAreas_BitMostrarFotosAgenda').dxCheckBox({
+        text: "Mostrar fotos de Usuarios en Agenda",
+        tabIndex: codpermiso_Areas + '8',
+        accessKey: 'Areas_BitMostrarFotosAgenda',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Areas_BitMostrarFotosAgenda = data.value;
+
+            // Validar campo vacío
+            if (Datos_Areas_BitMostrarFotosAgenda == '' || Datos_Areas_BitMostrarFotosAgenda == null) {
+                $('#txtAreas_BitMostrarFotosAgenda').dxCheckBox({}).dxValidator({
+                    validationGroup: ValidarGestionAreas
+                });
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionAreas
+    });
+
     // Botón Guardar
     $("#BtnGuardarAreas").dxButton({
-        tabIndex: codpermiso_Areas + '10',
+        tabIndex: codpermiso_Areas + '9',
         icon: 'save',
         text: "Guardar",
         type: "default",
