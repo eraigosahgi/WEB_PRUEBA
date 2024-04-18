@@ -520,6 +520,9 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
 
                 //CasosIrAConsulta();
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+
+                // Resetear formulario
+                Casos_LimpiarFormularioNuevo();
             }, function (response) {
                 //$('#Eventos_IdSeguridad').focus();
             });
@@ -554,7 +557,12 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
         $('#Casos_Tercero').dxLookup({ value: null }).dxValidator({ validationRules: [] });
         $('#Casos_Referencia').dxLookup({ value: null }).dxValidator({ validationRules: [] });
         $('#Casos_Tipo').dxLookup({ value: null }).dxValidator({ validationRules: [] });
-        $("#Casos_Solicito").dxSelectBox({ items: null, noDataText: 'Para cargar la lista de contactos, seleccione un tercero y la referencia.' });
+        $("#Casos_Solicito").dxSelectBox({ value: null, items: null, noDataText: 'Para cargar la lista de contactos, seleccione un tercero y la referencia.' });        
+
+        // Limpiar lista de contactos
+        $("#Casos_Solicito").dxSelectBox({ dataSource: null });
+        $("#Casos_Solicito").dxSelectBox('instance').option('items', null);
+
         $('#Casos_Observacion').dxTextArea({ value: null });
 
         Proceso = "Nuevo";
