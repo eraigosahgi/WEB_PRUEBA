@@ -76,7 +76,7 @@ namespace HGICtrlCrm
                 objeto_retorno.IntRecordarCitasAntes = objeto.IntRecordarCitasAntes;
                 objeto_retorno.BitMostrarFotosAgenda = objeto.BitMostrarFotosAgenda;
                 objeto_retorno.BitCargarFestivos = objeto.BitCargarFestivos;
-                objeto_retorno.FotoArea = objeto.FotoArea;
+                objeto_retorno.FotoArea = objeto_retorno.FotoArea;
                 objeto_retorno.IdSeguridad = objeto.IdSeguridad;
 
                 objeto_retorno = this.Edit(objeto_retorno);

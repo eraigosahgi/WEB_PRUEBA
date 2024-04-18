@@ -24,7 +24,7 @@ var Datos_Areas_StrIdArea,
         Datos_Areas_IntRecordarCitasAntes,
         Datos_Areas_BitMostrarFotosAgenda,
         Datos_Areas_BitCargarFestivos,
-        Datos_Areas_FotoArea
+        //Datos_Areas_FotoArea
 
 
 		Proceso = "Nuevo";
@@ -655,7 +655,7 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
                 IntRecordarCitasAntes: Datos_Areas_IntRecordarCitasAntes,
                 BitMostrarFotosAgenda: Datos_Areas_BitMostrarFotosAgenda,
                 BitCargarFestivos: Datos_Areas_BitCargarFestivos,
-                FotoArea: Datos_Areas_FotoArea
+                //FotoArea: Datos_Areas_FotoArea
 
             });
 
@@ -671,7 +671,7 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
                     IntRecordarCitasAntes: data.IntRecordarCitasAntes,
                     BitMostrarFotosAgenda: data.BitMostrarFotosAgenda,
                     BitCargarFestivos: data.BitCargarFestivos,
-                    FotoArea: data.FotoArea
+                    //FotoArea: data.FotoArea
 
                 };
 
@@ -761,7 +761,6 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
 
                     $('#foto_area').removeAttr("src");
                     $('#foto_area').attr("src", "data:image/png;base64, " + data.FotoArea);
-
                     if (data.FotoArea != undefined && data.FotoArea != "") {
                         $('#foto_area').attr("src", "data:image/png;base64, " + data.FotoArea);
                         $('#foto_area').show();
