@@ -888,7 +888,6 @@ app.controller('GestionEmpresasController', function GestionEmpresasController($
 					$('#panel_imagen_empresa').show();
 					$('#imagen_empresa').removeAttr("src");
 					$('#imagen_empresa').attr("src", "data:image/png;base64, " + data.Logo);
-
 					if (data.Logo != undefined && data.Logo != "") {
 						$('#imagen_empresa').attr("src", "data:image/png;base64, " + data.Logo);
 						$('#imagen_empresa').show();

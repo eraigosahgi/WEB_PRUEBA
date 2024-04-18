@@ -15,6 +15,20 @@ AlmacenAreas = new DevExpress.data.ArrayStore({
     data: Areas_Storage
 });
 
+var Datos_Areas_StrIdArea,
+        Datos_Areas_StrDescripcion,
+        Datos_Areas_DatHoraInicio = new Date(),
+        Datos_Areas_DatHoraFinal = new Date(),
+        Datos_Areas_IntDiasLaborales,
+        Datos_Areas_BitRecordarCitas,
+        Datos_Areas_IntRecordarCitasAntes,
+        Datos_Areas_BitMostrarFotosAgenda,
+        Datos_Areas_BitCargarFestivos,
+        Datos_Areas_FotoArea
+
+
+		Proceso = "Nuevo";
+
 app.controller('ConsultaAreasController', function ConsultaAreasController($scope, $rootScope, $location, SrvAreas) {
 
     Maestro_Areas_Obtener();
@@ -166,11 +180,13 @@ app.controller('ConsultaAreasController', function ConsultaAreasController($scop
                 {
                     caption: 'Hora Inicio',
                     dataType: 'datetime',
+                    format: 'hh:mm:ss a',
                     dataField: 'DatHoraInicio'
                 },
                 {
                     caption: 'Hora Final',
                     dataType: 'datetime',
+                    format: 'hh:mm:ss a',
                     dataField: 'DatHoraFinal'
                 },
                 {
@@ -237,19 +253,22 @@ app.controller('ConsultaAreasController', function ConsultaAreasController($scop
 //Controlador de gestión de la Areas
 app.controller('GestionAreasController', function GestionAreasController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvAreas) {
 
-    var Datos_Areas_StrIdArea,
-        Datos_Areas_StrDescripcion,
-        Datos_Areas_DatHoraInicio,
-        Datos_Areas_DatHoraFinal,
-        Datos_Areas_IntDiasLaborales,
-        Datos_Areas_BitRecordarCitas,
-        Datos_Areas_IntRecordarCitasAntes,
-        Datos_Areas_BitMostrarFotosAgenda,
-        Datos_Areas_BitCargarFestivos,
-        Datos_Areas_FotoArea,
 
+    function Maestro_Areas_ObtenerGestion() {
 
-		Proceso = "Nuevo";
+        $("#gridAreas").dxDataGrid({});
+        Areas_Storage = [];
+        AlmacenAreas = new DevExpress.data.ArrayStore({
+            key: "StrIdArea",
+            data: Areas_Storage,
+            onPush: function (changes) {
+                $("#gridAreas").dxDataGrid("instance").refresh();
+            },
+        });
+        SrvAreas.Obtener().then(function (response) {
+            $rootScope.consultarAreas(response);
+        });
+    }
 
     var ValidarGestionAreas = "ValidarGestionAreas";
     $("#validacion_Areas").dxValidationSummary(
@@ -351,41 +370,25 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
     });
 
     $('#txtAreas_DatHoraInicio').dxDateBox({
+        displayFormat: "hh:mm:ss a",
         tabIndex: codpermiso_Areas + '2',
-        type: "datetime",
+        type: 'time',
         accessKey: 'Areas_DatHoraInicio',
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_Areas_DatHoraInicio = data.value;
-
-            // Validar campo vacío
-            if (Datos_Areas_DatHoraInicio == '' || Datos_Areas_DatHoraInicio == null) {
-                $('#txtAreas_DatHoraInicio').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionAreas
-                });
-            }
         }
-    }).dxValidator({
-        validationGroup: ValidarGestionAreas
     });
 
     $('#txtAreas_DatHoraFinal').dxDateBox({
+        displayFormat: "hh:mm:ss a",
         tabIndex: codpermiso_Areas + '3',
-        type: "datetime",
+        type: 'time',
         accessKey: 'Areas_DatHoraFinal',
         onValueChanged: function (data) {
             // Obtener valor campo
             Datos_Areas_DatHoraFinal = data.value;
-
-            // Validar campo vacío
-            if (Datos_Areas_DatHoraFinal == '' || Datos_Areas_DatHoraFinal == null) {
-                $('#txtAreas_DatHoraFinal').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionAreas
-                });
-            }
         }
-    }).dxValidator({
-        validationGroup: ValidarGestionAreas
     });
 
     $('#txtAreas_IntDiasLaborales').dxNumberBox({
@@ -478,30 +481,6 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
         validationGroup: ValidarGestionAreas
     });
 
-    $('#txtAreas_FotoArea').dxFileUploader({
-        tabIndex: codpermiso_Areas + '9',
-        accessKey: 'Areas_FotoArea',
-        selectButtonText: "Seleccione la imagen",
-        readyToUploadMessage: 'Imagen lista para cargarse.',
-        accept: 'image/*',
-        uploadMode: 'useForm',
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_Areas_FotoArea = data.value;
-
-            // Validar campo vacío
-            if (Datos_Areas_FotoArea == '' || Datos_Areas_FotoArea == null) {
-                $('#txtAreas_FotoArea').dxFileUploader({}).dxValidator({
-                    validationGroup: ValidarGestionAreas
-                });
-            }
-        }
-    }).dxValidator({
-        validationGroup: ValidarGestionAreas
-    });
-
-
-
     // Botón Guardar
     $("#BtnGuardarAreas").dxButton({
         tabIndex: codpermiso_Areas + '10',
@@ -589,9 +568,9 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
                 Datos_Areas_BitMostrarFotosAgenda = 1;
             }
 
-            if (Datos_Areas_FotoArea == null) {
-                Datos_Areas_FotoArea == "Sin imagen";
-            }
+            Datos_Areas_DatHoraInicio.setHours(Datos_Areas_DatHoraInicio.getHours() - 5);
+
+            Datos_Areas_DatHoraFinal.setHours(Datos_Areas_DatHoraFinal.getHours() - 5);
 
             var ObjAreas = ({
                 StrIdArea: Datos_Areas_StrIdArea,
@@ -603,7 +582,6 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
                 IntRecordarCitasAntes: Datos_Areas_IntRecordarCitasAntes,
                 BitMostrarFotosAgenda: Datos_Areas_BitMostrarFotosAgenda,
                 BitCargarFestivos: Datos_Areas_BitCargarFestivos,
-                FotoArea: Datos_Areas_FotoArea,
 
             });
 
@@ -619,7 +597,6 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
                     IntRecordarCitasAntes: data.IntRecordarCitasAntes,
                     BitMostrarFotosAgenda: data.BitMostrarFotosAgenda,
                     BitCargarFestivos: data.BitCargarFestivos,
-                    FotoArea: data.FotoArea,
 
                 }];
 
@@ -630,6 +607,7 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
                 //$("#gridAreas").dxDataGrid("instance").focus();
 
                 AreasIrAConsulta();
+                Maestro_Areas_ObtenerGestion();
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }
 			, function (response) {
@@ -667,10 +645,6 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
                 Datos_Areas_BitMostrarFotosAgenda = 1;
             }
 
-            if (Datos_Areas_FotoArea == null) {
-                Datos_Areas_FotoArea == "Sin imagen";
-            }
-
             var ObjAreas = ({
                 StrIdArea: Datos_Areas_StrIdArea,
                 StrDescripcion: Datos_Areas_StrDescripcion,
@@ -681,7 +655,7 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
                 IntRecordarCitasAntes: Datos_Areas_IntRecordarCitasAntes,
                 BitMostrarFotosAgenda: Datos_Areas_BitMostrarFotosAgenda,
                 BitCargarFestivos: Datos_Areas_BitCargarFestivos,
-                FotoArea: Datos_Areas_FotoArea,
+                FotoArea: Datos_Areas_FotoArea
 
             });
 
@@ -697,7 +671,7 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
                     IntRecordarCitasAntes: data.IntRecordarCitasAntes,
                     BitMostrarFotosAgenda: data.BitMostrarFotosAgenda,
                     BitCargarFestivos: data.BitCargarFestivos,
-                    FotoArea: data.FotoArea,
+                    FotoArea: data.FotoArea
 
                 };
 
@@ -731,6 +705,7 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
 
     //Nuevo
     $rootScope.nuevaAreas = function () {
+
         // Limpiar formulario
         limpiarAreas();
 
@@ -754,7 +729,7 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
         Set_Areas_IntRecordarCitasAntes(data.IntRecordarCitasAntes, false);
         Set_Areas_BitMostrarFotosAgenda(data.BitMostrarFotosAgenda, false);
         Set_Areas_BitCargarFestivos(data.BitCargarFestivos, false);
-        Set_Areas_FotoArea(data.FotoArea, false);
+        //Set_Areas_FotoArea(data.FotoArea, false);
 
 
         Proceso = "Editar";
@@ -763,6 +738,56 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
         $('input[accesskey="Areas_StrDescripcion"]').attr('id', 'Areas_StrDescripcion');
         $('#Areas_StrDescripcion').focus();
 
+        if (data.FotoArea != undefined && data.FotoArea != "") {
+            $('#foto_area').attr("src", "data:image/png;base64, " + data.FotoArea);
+            $('#foto_area').show();
+            $('#foto_area_blanco').hide();
+        } else {
+            $('#foto_area').hide();
+            $('#foto_area_blanco').show();
+        }
+
+        $("#txtAreas_FotoArea").dxFileUploader({
+            multiple: false,
+            allowedFileExtensions: ['.png'],
+            uploadMode: "instantly",
+            selectButtonText: "Seleccione la foto del Area",
+            uploadedMessage: "Foto actualizada de manera correcta",
+            uploadUrl: sessionStorage.getItem("RutaServicios") + "/api/Areas/SubirLogo?StrIdArea=" + CodigoAreasGlobal,
+            uploadHeaders: { 'Authorization': 'Bearer ' + sessionStorage.getItem("Token") },
+            onUploaded: function (e) {
+
+                SrvAreas.ConsultarImagen(CodigoAreasGlobal).then(function (data) {
+
+                    $('#foto_area').removeAttr("src");
+                    $('#foto_area').attr("src", "data:image/png;base64, " + data.FotoArea);
+
+                    if (data.FotoArea != undefined && data.FotoArea != "") {
+                        $('#foto_area').attr("src", "data:image/png;base64, " + data.FotoArea);
+                        $('#foto_area').show();
+                        $('#foto_area_blanco').hide();
+                    } else {
+                        $('#foto_area').hide();
+                        $('#foto_area_blanco').show();
+                    }
+
+                    SrvAreas.Obtener().then(function (data) {
+                        AlmacenAreas = new DevExpress.data.ArrayStore({
+                            key: "StrIdArea",
+                            data: data.Datos
+                        });
+                        $rootScope.consultarAreas(data);
+                    });
+
+                });
+            },
+            onUploadError: function (e) {
+                DevExpress.ui.notify("Error al guardar la foto, verifique la clave", 'error', 6000);
+            }
+        });
+
+        $("#txtAreas_FotoArea").dxFileUploader("instance").reset();
+
     }
 
     // Función para limpiar el formulario de Areas
@@ -770,14 +795,14 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
         Set_Areas_StrIdArea('', false);
         Set_Areas_StrDescripcion('', false);
-        Set_Areas_DatHoraInicio('', false);
-        Set_Areas_DatHoraFinal('', false);
+        Set_Areas_DatHoraInicio(new Date("2010-01-01T00:00:00"), false);
+        Set_Areas_DatHoraFinal(new Date("2010-01-01T00:00:00"), false);
         Set_Areas_IntDiasLaborales('', false);
         Set_Areas_BitRecordarCitas('', false);
         Set_Areas_IntRecordarCitasAntes('', false);
         Set_Areas_BitMostrarFotosAgenda('', false);
         Set_Areas_BitCargarFestivos('', false);
-        Set_Areas_FotoArea('', false);
+       // Set_Areas_FotoArea('', false);
 
 
         Proceso = "Nuevo";
@@ -847,10 +872,9 @@ function Set_Areas_BitCargarFestivos(BitCargarFestivos_Areas, deshabilitado) {
     $('#txtAreas_BitCargarFestivos').dxCheckBox({ value: BitCargarFestivos_Areas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Areas_FotoArea(FotoArea_Areas, deshabilitado) {
-    $('#txtAreas_FotoArea').dxFileUploader({ value: FotoArea_Areas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
-}
-
+//function Set_Areas_FotoArea(FotoArea_Areas, deshabilitado) {
+//    $('#txtAreas_FotoArea').dxFileUploader({ value: FotoArea_Areas, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+//}
 
 
 // Mostrar lista de Areas

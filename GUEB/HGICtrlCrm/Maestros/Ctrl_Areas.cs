@@ -35,12 +35,6 @@ namespace HGICtrlCrm
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                if (objeto.DatHoraInicio == null)
-                    objeto.DatHoraInicio = DateTime.Now;
-
-                if (objeto.DatHoraFinal == null)
-                    objeto.DatHoraFinal = DateTime.Now;
-
                 objeto_retorno = this.Add(objeto);
             }
             catch (Exception e)
@@ -96,6 +90,23 @@ namespace HGICtrlCrm
             return objeto_retorno;
         }
         #endregion
+
+        /// <summary>
+        /// Actualizar
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <param name="codigo">código actual</param>
+        /// <returns>objeto</returns>
+        public TblAreas ActualizarLogo(string StrIdArea, byte[] imagen)
+        {
+
+            var objeto_retorno = Consultar(StrIdArea);
+
+            objeto_retorno.FotoArea = imagen;
+            this.Edit(objeto_retorno);
+
+            return objeto_retorno;
+        }
 
         #region Eliminar
         /// <summary>

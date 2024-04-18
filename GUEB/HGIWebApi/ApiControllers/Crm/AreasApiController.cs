@@ -19,6 +19,7 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm;
+using System.IO;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -110,6 +111,56 @@ namespace HGIWebApi.ApiControllers
         }
         #endregion
 
+        #region Subir Foto
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/Areas/SubirLogo")]
+        public HttpResponseMessage SubirLogo(string StrIdArea)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                if (StrIdArea == "")
+                {
+                    throw new ApplicationException("Debe seleccionar el logo");
+                }
+
+                byte[] bytes = null;
+
+                var file = HttpContext.Current.Request.Files.Count > 0 ? HttpContext.Current.Request.Files[0] : null;
+
+                if (file != null && file.ContentLength > 0)
+                {
+                    HGICtrlCrm.Ctrl_Areas _area = new HGICtrlCrm.Ctrl_Areas(auth);
+
+                    using (var stream = new MemoryStream())
+                    {
+                        file.InputStream.CopyTo(stream);
+                        bytes = stream.ToArray();
+                    }
+
+                    TblAreas Area = _area.ActualizarLogo(StrIdArea, bytes);
+
+                }
+                else
+                {
+                    throw new ApplicationException("Debe seleccionar el logo");
+                }
+
+                string Resultado = Convert.ToBase64String(bytes);
+
+
+                return Request.CreateResponse(HttpStatusCode.OK, Resultado);
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+        #endregion
+
         #region Eliminar
         [JwtAuthentication]
         [HttpDelete]        
@@ -191,8 +242,42 @@ namespace HGIWebApi.ApiControllers
 
 
         }
-       
-		[JwtAuthentication]
+
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Areas/ConsultarImagen")]
+        public HttpResponseMessage ConsultarImagen(string StrIdArea)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                HGICtrlCrm.Ctrl_Areas _area = new HGICtrlCrm.Ctrl_Areas(auth);
+
+                TblAreas Area = _area.Consultar(StrIdArea);
+
+                var resultado = new
+                {
+                    FotoArea = (Area.FotoArea != null) ? Convert.ToBase64String(Area.FotoArea) : ""
+                };
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
         {

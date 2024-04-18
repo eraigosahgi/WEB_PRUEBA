@@ -23,6 +23,15 @@ app.service('SrvAreas', function ($http, $location, $q) {
         });
     }
 
+    this.ConsultarImagen = function (StrIdArea) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Areas/ConsultarImagen?StrIdArea=' + StrIdArea).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     //Insertar
     this.Guardar = function (datos) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Areas/Insertar/', data: datos, method: 'Post' }).then(function (response) {
