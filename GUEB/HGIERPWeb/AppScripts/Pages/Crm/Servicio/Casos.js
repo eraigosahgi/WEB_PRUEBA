@@ -33,7 +33,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
     $("#AgregarCasos_ResumenValidacion").dxValidationSummary(
 	{
 	    validationGroup: ValidarAgregarCasos
-	});
+	});    
 
     // Obtener datos del usuario actual
     let usuarioActual = JSON.parse(sessionStorage.getItem("DatosUsuario"));
@@ -174,7 +174,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                     Casos_Tercero.focus();
 
                     return;
-                }
+                }                
 
                 // Consultar lista de contactos del tercero
                 SrvCasos.ContactosReferencia(txt_hgi_Casos_Tercero, txt_hgi_Casos_Referencia).then(function (response) {
@@ -1859,7 +1859,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 });
 
 // Controlador de gestión de casos
-app.controller('GestionCasosController', function GestionCasosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos) {
+app.controller('GestionCasosController', function GestionCasosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvEmpresas) {
 
     // Declarar variables
     var Datos_Casos_IntIdEvento,
@@ -1915,6 +1915,35 @@ Datos_Eventos_IntPorAvance;
 	{
 	    validationGroup: ValidarGestionCasos
 	});
+
+    // Obtener datos de la empresa actual
+    SrvEmpresas.ConsultarAutenticadaSinPermiso().then(function (resp) {
+        // Obtener datos empresa
+        let empresaActual = resp;
+
+        // Validar si está vacía
+        if(empresaActual == null){
+            return;
+        }
+
+        // Actualizar etiquetas campos fechas
+        // Fecha 1
+        if(empresaActual.StrDesFecha1){
+            $("#CasosGestion_lbFecha1").text( empresaActual.StrDesFecha1 );
+        }
+        // Fecha 2
+        if(empresaActual.StrDesFecha2){
+            $("#CasosGestion_lbFecha2").text( empresaActual.StrDesFecha2 );
+        }
+        // Fecha 3
+        if(empresaActual.StrDesFecha3){
+            $("#CasosGestion_lbFecha3").text( empresaActual.StrDesFecha3 );
+        }
+        // Fecha 4
+        if(empresaActual.StrDesFecha4){
+            $("#CasosGestion_lbFecha4").text( empresaActual.StrDesFecha4 );
+        }               
+    });
 
     // Número de caso
     const CasosGestion_NumCaso = $("#Casos_IntIdEvento").dxNumberBox({
@@ -2519,8 +2548,8 @@ Datos_Eventos_IntPorAvance;
         //}
     }).dxDateBox('instance');
 
-    // Fecha proyectada
-    const CasosGestion_FechaProyectada = $("#CasosGestion_FechaProyectada").dxDateBox({
+    // Fecha 1
+    const CasosGestion_Fecha1 = $("#CasosGestion_Fecha1").dxDateBox({
         dataType: "date",
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (e) {
@@ -2529,8 +2558,8 @@ Datos_Eventos_IntPorAvance;
         },
     }).dxDateBox('instance');
 
-    // Segunda fecha proyectada
-    const CasosGestion_SdaFechaProyectada = $("#CasosGestion_SdaFechaProyectada").dxDateBox({
+    // Fecha 2
+    const CasosGestion_Fecha2 = $("#CasosGestion_Fecha2").dxDateBox({
         dataType: "date",
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (e) {
@@ -4519,11 +4548,11 @@ function Set_Eventos_DatFechaInicio(DatFechaInicio_Eventos, deshabilitado){
 }
 // Fecha proyectada
 function Set_Eventos_DatFechaProy(DatFechaProy_Eventos, deshabilitado){
-    $('#CasosGestion_FechaProyectada').dxDateBox({value: DatFechaProy_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+    $('#CasosGestion_Fecha1').dxDateBox({value: DatFechaProy_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
 }
 // Segunda fecha proyectada
 function Set_Eventos_DatFecha2(DatFecha2_Eventos, deshabilitado){
-    $('#CasosGestion_SdaFechaProyectada').dxDateBox({value: DatFecha2_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+    $('#CasosGestion_Fecha2').dxDateBox({value: DatFecha2_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
 }
 // Fecha 3
 function Set_Eventos_DatFecha3(DatFecha3_Eventos, deshabilitado){

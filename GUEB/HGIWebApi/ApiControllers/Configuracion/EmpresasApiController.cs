@@ -1092,7 +1092,13 @@ namespace HGIWebApi.ApiControllers.Configuracion
 					empresa.StrTerceroDocEcommerce,
 					empresa.StrBodegaDocEcommerce,
 					empresa.StrVendedorDocEcommerce,
-				};
+
+                    // Etiqueta fechas caso
+                    empresa.StrDesFecha1,
+                    empresa.StrDesFecha2,
+                    empresa.StrDesFecha3,
+                    empresa.StrDesFecha4,
+                };
 
 				//Respuesta exitosa
 				return Request.CreateResponse(HttpStatusCode.OK, resultado);
@@ -1189,8 +1195,8 @@ namespace HGIWebApi.ApiControllers.Configuracion
 				return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
 			}
 		}
+        
+        #endregion
 
-		#endregion
-
-	}
+    }
 }
