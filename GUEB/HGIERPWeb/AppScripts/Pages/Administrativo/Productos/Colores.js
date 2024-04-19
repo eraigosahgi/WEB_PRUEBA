@@ -336,11 +336,11 @@ app.controller('GestionColoresController', function GestionColoresController($sc
     $('#txtColores_Color').dxColorBox({
         tabIndex: codpermiso_Colores + '2',
         accessKey: 'Colores_Color',
-        value: '#f5f5f5',
+        value: 'rgba(255, 255, 255, 1)',
         editAlphaChannel: true,
         onValueChanged: function (data) {
             // Obtener valor campo
-            Datos_Colores_Color = data.value;
+            Datos_Colores_Color = (data.value == "") ? "rgba(255, 255, 255, 1)" : data.value;
             // Validar campo vacío
             if (Datos_Colores_Color == '' || Datos_Colores_Color == null) {
                 $('#txtColores_Color').dxColorBox({}).dxValidator({
@@ -351,9 +351,6 @@ app.controller('GestionColoresController', function GestionColoresController($sc
                         type: 'required',
                         message: 'Color requerido(a)'
                     },
-                    {
-                        type: 'numeric'
-                    }
                     ]
                 });
             }
@@ -365,9 +362,6 @@ app.controller('GestionColoresController', function GestionColoresController($sc
             type: 'required',
             message: 'Color requerido(a)'
         },
-        {
-            type: 'numeric'
-        }
         ]
     });
 
@@ -468,9 +462,6 @@ app.controller('GestionColoresController', function GestionColoresController($sc
                         type: 'required',
                         message: 'Color requerido(a)'
                     },
-                    {
-                        type: 'numeric'
-                    }
                     ]
                 });
             }
@@ -506,7 +497,6 @@ app.controller('GestionColoresController', function GestionColoresController($sc
         //Nuevo
         if (Proceso == "Nuevo") {
 
-            console.log(Datos_Colores_Color)
             var ObjColores = ({
                 StrIdColor: Datos_Colores_StrIdColor,
                 StrDescripcion: Datos_Colores_StrDescripcion,
@@ -624,7 +614,7 @@ app.controller('GestionColoresController', function GestionColoresController($sc
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
         Set_Colores_StrIdColor('', false);
         Set_Colores_StrDescripcion('', false);
-        Set_Colores_Color('', false);
+        Set_Colores_Color('rgba(255, 255, 255, 1)', false);
         Set_Colores_IntOrden('', false);
 
 

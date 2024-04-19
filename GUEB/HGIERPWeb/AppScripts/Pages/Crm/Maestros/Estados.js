@@ -450,14 +450,16 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
         ]
     });
 
+
     $('#txtEstado_IntColor').dxColorBox({
         tabIndex: codpermiso_Estado + '2',
         accessKey: 'Estado_IntColor',
-        value: '#f5f5f5',
+        value: 'rgba(255, 255, 255, 1)',
         editAlphaChannel: true,
         onValueChanged: function (data) {
             // Obtener valor campo
-            Datos_Estado_IntColor = data.value;
+            Datos_Estado_IntColor = (data.value == "") ? "rgba(255, 255, 255, 1)" : data.value;
+            //Datos_Estado_IntColor = data.value;
 
             // Validar campo vacío
             if (Datos_Estado_IntColor == '' || Datos_Estado_IntColor == null) {
@@ -469,9 +471,6 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
                         type: 'required',
                         message: 'Color requerido.'
                     },
-                    {
-                        type: 'numeric'
-                    }
                     ]
                 });
             }
@@ -547,9 +546,6 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
                         type: 'required',
                         message: 'Color requerido.'
                     },
-                    {
-                        type: 'numeric'
-                    }
                     ]
                 });
             }
@@ -752,7 +748,7 @@ app.controller('GestionEstadosController', function GestionEstadosController($sc
         Set_Estado_IntVisibilidad('', false);
         Set_Estado_IntEditar('', false);
         Set_Estado_IntFecha('', false);
-        Set_Estado_IntColor('', false);
+        Set_Estado_IntColor('rgba(255, 255, 255, 1)', false);
 
 
         Proceso = "Nuevo";

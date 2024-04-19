@@ -2896,15 +2896,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			            }).dxValidator({
 			                validationGroup: "ValidarGestionDocumentoDetalle_" + consecutivoProducto,
 			                validationRules: [
-                                {
-                                    type: "numeric",
-                                    message: "El campo debe ser numerico"
-                                },
-                                {
-                                    type: "range",
-                                    min: 0,
-                                    message: "El campo no puede ser negativo"
-                                }
+                                //{
+                                //    type: "numeric",
+                                //    message: "El campo debe ser numerico"
+                                //},
+                                //{
+                                //    type: "range",
+                                //    min: 0,
+                                //    message: "El campo no puede ser negativo"
+                                //}
 			                ]
 			            }).appendTo(container);
 			        }
@@ -2962,15 +2962,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			            }).dxValidator({
 			                validationGroup: "ValidarGestionDocumentoDetalle_" + consecutivoProducto,
 			                validationRules: [
-                                {
-                                    type: "numeric",
-                                    message: "El campo debe ser numerico"
-                                },
-                                {
-                                    type: "range",
-                                    min: 0,
-                                    message: "El campo no puede ser negativo"
-                                }
+                                //{
+                                //    type: "numeric",
+                                //    message: "El campo debe ser numerico"
+                                //},
+                                //{
+                                //    type: "range",
+                                //    min: 0,
+                                //    message: "El campo no puede ser negativo"
+                                //}
 			                ]
 			            }).appendTo(container);
 			        }
@@ -3028,15 +3028,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			            }).dxValidator({
 			                validationGroup: "ValidarGestionDocumentoDetalle_" + consecutivoProducto,
 			                validationRules: [
-                                {
-                                    type: "numeric",
-                                    message: "El campo debe ser numerico"
-                                },
-                                {
-                                    type: "range",
-                                    min: 0,
-                                    message: "El campo no puede ser negativo"
-                                }
+                                //{
+                                //    type: "numeric",
+                                //    message: "El campo debe ser numerico"
+                                //},
+                                //{
+                                //    type: "range",
+                                //    min: 0,
+                                //    message: "El campo no puede ser negativo"
+                                //}
 			                ]
 			            }).appendTo(container);
 			        }
@@ -3094,15 +3094,15 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			            }).dxValidator({
 			                validationGroup: "ValidarGestionDocumentoDetalle_" + consecutivoProducto,
 			                validationRules: [
-                                {
-                                    type: "numeric",
-                                    message: "El campo debe ser numerico"
-                                },
-                                {
-                                    type: "range",
-                                    min: 0,
-                                    message: "El campo no puede ser negativo"
-                                }
+                                //{
+                                //    type: "numeric",
+                                //    message: "El campo debe ser numerico"
+                                //},
+                                //{
+                                //    type: "range",
+                                //    min: 0,
+                                //    message: "El campo no puede ser negativo"
+                                //}
 			                ]
 			            }).appendTo(container);
 			        }

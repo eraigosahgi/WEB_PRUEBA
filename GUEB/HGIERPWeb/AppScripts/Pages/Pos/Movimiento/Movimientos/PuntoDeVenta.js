@@ -2660,15 +2660,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			            }).dxValidator({
 			                validationGroup: "ValidarGestionDocumentoDetalle_" + consecutivoProducto_PuntoVenta,
 			                validationRules: [
-                                {
-                                    type: "numeric",
-                                    message: "El campo debe ser numerico"
-                                },
-                                {
-                                    type: "range",
-                                    min: 0,
-                                    message: "El campo no puede ser negativo"
-                                }
+                                //{
+                                //    type: "numeric",
+                                //    message: "El campo debe ser numerico"
+                                //},
+                                //{
+                                //    type: "range",
+                                //    min: 0,
+                                //    message: "El campo no puede ser negativo"
+                                //}
 			                ]
 			            }).appendTo(container);
 			        }
@@ -2726,15 +2726,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			            }).dxValidator({
 			                validationGroup: "ValidarGestionDocumentoDetalle_" + consecutivoProducto_PuntoVenta,
 			                validationRules: [
-                                {
-                                    type: "numeric",
-                                    message: "El campo debe ser numerico"
-                                },
-                                {
-                                    type: "range",
-                                    min: 0,
-                                    message: "El campo no puede ser negativo"
-                                }
+                                //{
+                                //    type: "numeric",
+                                //    message: "El campo debe ser numerico"
+                                //},
+                                //{
+                                //    type: "range",
+                                //    min: 0,
+                                //    message: "El campo no puede ser negativo"
+                                //}
 			                ]
 			            }).appendTo(container);
 			        }
@@ -2792,15 +2792,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			            }).dxValidator({
 			                validationGroup: "ValidarGestionDocumentoDetalle_" + consecutivoProducto_PuntoVenta,
 			                validationRules: [
-                                {
-                                    type: "numeric",
-                                    message: "El campo debe ser numerico"
-                                },
-                                {
-                                    type: "range",
-                                    min: 0,
-                                    message: "El campo no puede ser negativo"
-                                }
+                                //{
+                                //    type: "numeric",
+                                //    message: "El campo debe ser numerico"
+                                //},
+                                //{
+                                //    type: "range",
+                                //    min: 0,
+                                //    message: "El campo no puede ser negativo"
+                                //}
 			                ]
 			            }).appendTo(container);
 			        }
@@ -2858,15 +2858,15 @@ app.controller('PuntoDeVentaController', function PuntoDeVentaController($scope,
 			            }).dxValidator({
 			                validationGroup: "ValidarGestionDocumentoDetalle_" + consecutivoProducto_PuntoVenta,
 			                validationRules: [
-                                {
-                                    type: "numeric",
-                                    message: "El campo debe ser numerico"
-                                },
-                                {
-                                    type: "range",
-                                    min: 0,
-                                    message: "El campo no puede ser negativo"
-                                }
+                                //{
+                                //    type: "numeric",
+                                //    message: "El campo debe ser numerico"
+                                //},
+                                //{
+                                //    type: "range",
+                                //    min: 0,
+                                //    message: "El campo no puede ser negativo"
+                                //}
 			                ]
 			            }).appendTo(container);
 			        }
