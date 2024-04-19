@@ -667,10 +667,16 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                             caption: "Cantidad",
                                             width: '100px',
                                             cellTemplate: function (container, options) {
+                                                let color = "";
+                                                if (options.data.existencia >= 0) {
+                                                    color = "background-color: white; color:black; text-align:right;";
+                                                } else {
+                                                    color = "background-color: red; color:white; text-align:right;";
+                                                }
                                                 $("<div id='WmsPedidos_Detalle_Cantidad_" + options.data.IdSeguridad + "'></div>").dxNumberBox({
                                                     value: options.data.IntCantidad,
                                                     inputAttr: {
-                                                        style: "text-align: right;",
+                                                        style: color
                                                     },
                                                     format: {
                                                         type: "fixedPoint",
@@ -684,15 +690,14 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                         },
                                          {
                                              dataField: "existencia",
-                                             caption: "Existencia",
+                                             caption: "Saldo",
                                              width: '150px',
                                              cellTemplate: function (container, options) {
+
+
                                                  $("<div id='WmsPedidos_Detalle_Existencia_" + options.data.IdSeguridad + "'></div>").dxNumberBox({
                                                      value: options.data.existencia,
                                                      readOnly: true,
-                                                     inputAttr: {
-                                                         style: "text-align: right;",
-                                                     },
                                                      format: {
                                                          type: "fixedPoint",
                                                          precision: ptro_gen_valor_decimales
@@ -946,10 +951,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
             data_consulta.push(documentos);
         });
 
-        var jsonData = JSON.stringify(data_consulta);
-        
-
-
+        $('#wait').show();
         $.ajax({
             url: sessionStorage.getItem("RutaServicios") + '/api/WMS/ConsultarProductosAgrupados',
             type: 'POST',
@@ -960,7 +962,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                 'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
             },
             success: function (datos) {
-
+                $('#wait').hide();
                 $('#gridWmsPedidosProductosAgrupados').dxDataGrid({
                     columnAutoWidth: true,
                     dataSource: datos,
@@ -974,7 +976,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                             fieldHtml = "";
                         try {
 
-                            if (options.column.dataField == "Cantidad" || options.column.dataField == "Saldo") {
+                            if ( options.column.dataField == "Saldo") {
                                 if (fieldData != undefined) {
                                     var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
                                     options.cellElement.html(resultado);
@@ -984,8 +986,8 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                         }
 
                     },
-                    columns: [                   
-                    {                        
+                    columns: [
+                    {
                         dataField: "Producto",
                         caption: "Producto",
                         lookup: {
@@ -997,62 +999,63 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                         'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                                     };
                                 },
-                            }),                            
+                            }),
                             valueExpr: 'StrIdProducto',
-                            displayExpr: 'StrDescripcion'                            
+                            displayExpr: 'StrDescripcion'
                         },
                     },
                     {
                         dataField: "Bodega",
                         caption: "Bodega",
-                        //width: '150px',
-                        //cellTemplate: function (container, options) {
-                        //    $('<div id="WmsPedidos_Ruta_' + options.data.IdSeguridad + '"></div>').dxLookup({
-                        //        dataSource: DevExpress.data.AspNet.createStore({
-                        //            key: 'IntIdBodega',
-                        //            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Bodegas/ObtenerLista',
-                        //            onBeforeSend: function (method, ajaxOptions) {
-                        //                ajaxOptions.headers = {
-                        //                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                        //                };
-                        //            }
-                        //        }),
-                        //        value: options.data.IntBodega,
-                        //        inputAttr: {
-                        //            id: "WmsPedidos_Detalle_Bodega_cursor_" + options.data.IdSeguridad,
-                        //        },
-                        //        valueExpr: 'IntIdBodega',
-                        //        displayExpr: 'StrBodega',
-                        //        onValueChanged: function (e) {
-                        //            $("#WmsPedidos_Detalle_Boton_" + options.data.IdSeguridad).dxButton({ visible: true });
-                        //        },
-
-                        //    }).appendTo(container);
-                        //}
+                        width: '150px',
+                        cellTemplate: function (container, options) {
+                            $('<div id="WmsPedidos_Agrupados_' + options.data.IdSeguridad + '"></div>').dxLookup({
+                                dataSource: DevExpress.data.AspNet.createStore({
+                                    key: 'IntIdBodega',
+                                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Bodegas/ObtenerLista',
+                                    onBeforeSend: function (method, ajaxOptions) {
+                                        ajaxOptions.headers = {
+                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                        };
+                                    }
+                                }),
+                                readOnly: true,
+                                value: options.data.Bodega,
+                                inputAttr: {
+                                    id: "WmsPedidos_Agrupados_cursor_" + options.data.IdSeguridad,
+                                },
+                                valueExpr: 'IntIdBodega',
+                                displayExpr: 'StrBodega',
+                            }).appendTo(container);
+                        }
                     },
                     {
                         dataField: "Cantidad",
                         caption: "Cantidad",
-                        //width: '100px',
-                        //cellTemplate: function (container, options) {
-                        //    $("<div id='WmsPedidos_Detalle_Cantidad_" + options.data.IdSeguridad + "'></div>").dxNumberBox({
-                        //        value: options.data.IntCantidad,
-                        //        inputAttr: {
-                        //            style: "text-align: right;",
-                        //        },
-                        //        format: {
-                        //            type: "fixedPoint",
-                        //            precision: ptro_gen_valor_decimales
-                        //        },
-                        //        onValueChanged: function (e) {
-                        //            $("#WmsPedidos_Detalle_Boton_" + options.data.IdSeguridad).dxButton({ visible: true });
-                        //        },
-                        //    }).appendTo(container);
-                        //}
+                        width: '120px',
+                        cellTemplate: function (container, options) {
+                            let color2 = "";
+                            if (options.data.Saldo >= 0) {
+                                color2 = "background-color: white; color:black; text-align:right;";
+                            } else {
+                                color2 = "background-color: red; color:white; text-align:right;";
+                            }
+                            $("<div id='WmsPedidos_Agrupados_Cantidad_" + options.data.IdSeguridad + "'></div>").dxNumberBox({
+                                value: options.data.Cantidad,
+                                readOnly: true,
+                                inputAttr: {
+                                    style: color2
+                                },
+                                format: {
+                                    type: "fixedPoint",
+                                    precision: ptro_gen_valor_decimales
+                                },
+                            }).appendTo(container);
+                        }
                     },
                      {
                          dataField: "Saldo",
-                         caption: "Existencia",
+                         caption: "Saldo",
                          //width: '150px',
                          //cellTemplate: function (container, options) {
                          //    $("<div id='WmsPedidos_Detalle_Existencia_" + options.data.IdSeguridad + "'></div>").dxNumberBox({
@@ -1080,7 +1083,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                          //        }],
                          //    }).appendTo(container);
                          //}
-                     },                   
+                     },
                     ],
                     summary: {
                         totalItems: [{

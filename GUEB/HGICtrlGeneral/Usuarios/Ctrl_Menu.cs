@@ -213,7 +213,7 @@ namespace HGICtrlGeneral.Usuarios
                 foreach (var item in ListaGlobal)
                 {
 
-                    if (item.Id > 27)
+                    if (item.Id > 29)
                     {
                         //Validamos si el padre tiene Hijos
                         var Hijo = from LMenu in ListaGlobal
