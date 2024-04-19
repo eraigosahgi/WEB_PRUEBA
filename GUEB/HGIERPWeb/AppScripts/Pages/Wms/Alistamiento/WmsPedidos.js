@@ -668,7 +668,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                             width: '100px',
                                             cellTemplate: function (container, options) {
                                                 let color = "";
-                                                if (options.data.existencia >= 0) {
+                                                if (options.data.existencia >= options.data.IntCantidad) {
                                                     color = "background-color: white; color:black; text-align:right;";
                                                 } else {
                                                     color = "background-color: red; color:white; text-align:right;";
@@ -976,7 +976,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                             fieldHtml = "";
                         try {
 
-                            if ( options.column.dataField == "Saldo") {
+                            if (options.column.dataField == "Saldo") {
                                 if (fieldData != undefined) {
                                     var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
                                     options.cellElement.html(resultado);
@@ -1035,7 +1035,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                         width: '120px',
                         cellTemplate: function (container, options) {
                             let color2 = "";
-                            if (options.data.Saldo >= 0) {
+                            if (options.data.Saldo >= options.data.Cantidad) {
                                 color2 = "background-color: white; color:black; text-align:right;";
                             } else {
                                 color2 = "background-color: red; color:white; text-align:right;";

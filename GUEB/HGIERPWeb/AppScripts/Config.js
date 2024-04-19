@@ -177,6 +177,10 @@ var ptro_gen_IntDecimalesNom = 2;
 var ptro_gen_StrNombreLote = "Lote";
 var ptro_gen_StrInvDesTalla = "Talla";
 var ptro_gen_StrInvDesColor = "Color";
+var ptro_gen_StrDescSerie = 'Serie';
+var ptro_gen_StrDescSerie1 = 'Serie1';
+var ptro_gen_StrDescSerie2 = 'Serie2';
+var ptro_gen_StrDescSerie3 = 'Serie3';
 
 //Elimina la información contenida en la sessión stogare
 function LimpiarSessionStorage() {
