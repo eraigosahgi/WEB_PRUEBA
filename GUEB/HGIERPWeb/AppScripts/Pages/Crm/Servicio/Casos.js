@@ -1026,7 +1026,16 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
 // Controlador de consulta de casos
 app.controller('ConsultaCasosController', function ConsultaCasosController($scope, $rootScope, $location, SrvCasos) {
 
-    var Casos_PermisosUsuario;
+    let Casos_PermisosUsuario,
+        txt_hgi_Casos_FiltroTipo = null,
+        txt_hgi_Casos_FiltroEstado = null,
+        txt_hgi_Casos_FiltroNivel = null,
+        txt_hgi_Casos_FiltroTercero = null,
+        txt_hgi_Casos_FiltroReferencia = null,
+        txt_hgi_Casos_FiltroUsuario = null,
+        txt_hgi_Casos_FiltroCaso = null;
+
+    var gridCasos = [];
 
     // Consultar permisos
     SrvCasos.ObtenerPermisos().then(function (permisos) {
@@ -1051,16 +1060,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             placeholder: "Todos",
             onValueChanged: function (e) {
                 // Obtener valor campo
-                let txt_hgi_Casos_FiltroTipo = e.value;
-
-                // Validar si el campo está vacío
-                if (txt_hgi_Casos_FiltroTipo == undefined || txt_hgi_Casos_FiltroTipo == '') {
-                    // Limpiar filtro
-                    $("#gridCasos").dxDataGrid("instance").columnOption("StrTipoEvento", "filterValues", null);
-                } else {
-                    // Filtrar datos grid por Tipo de caso
-                    $("#gridCasos").dxDataGrid("instance").columnOption("StrTipoEvento", "filterValues", [txt_hgi_Casos_FiltroTipo]);
-                }
+                txt_hgi_Casos_FiltroTipo = e.value;
             
                 // Enfocar filtro Estado
                 //CasosConsulta_FiltroEstado.focus();
@@ -1090,17 +1090,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             placeholder: "Todos",
             onValueChanged: function (e) {
                 // Obtener valor campo
-                let txt_hgi_Casos_FiltroEstado = e.value;
+                txt_hgi_Casos_FiltroEstado = e.value;
 
-                // Validar si el campo está vacío
-                if (txt_hgi_Casos_FiltroEstado == undefined || txt_hgi_Casos_FiltroEstado == '') {
-                    // Limpiar filtro
-                    $("#gridCasos").dxDataGrid("instance").columnOption("IntEstado", "filterValues", null);
-                } else {
-                    // Filtrar datos grid por Estado
-                    $("#gridCasos").dxDataGrid("instance").columnOption("IntEstado", "filterValues", [txt_hgi_Casos_FiltroEstado]);
-                }
-            
                 // Enfocar filtro Nivel
                 //CasosConsulta_FiltroNivel.focus();
                 envia_foco_al_siguiente_campo(codpermiso_Casos + 1);
@@ -1129,17 +1120,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             placeholder: "Todos",
             onValueChanged: function (e) {
                 // Obtener valor campo
-                let txt_hgi_Casos_FiltroNivel = e.value;
+                txt_hgi_Casos_FiltroNivel = e.value;
 
-                // Validar si el campo está vacío
-                if (txt_hgi_Casos_FiltroNivel == undefined || txt_hgi_Casos_FiltroNivel == '') {
-                    // Limpiar filtro
-                    $("#gridCasos").dxDataGrid("instance").columnOption("IntNivel", "filterValues", null);
-                } else {
-                    // Filtrar datos grid por Nivel
-                    $("#gridCasos").dxDataGrid("instance").columnOption("IntNivel", "filterValues", [txt_hgi_Casos_FiltroNivel]);
-                }
-            
                 // Enfocar filtro Tercero
                 //CasosConsulta_FiltroNivel.focus();
                 envia_foco_al_siguiente_campo(codpermiso_Casos + 1);
@@ -1168,17 +1150,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             placeholder: "Todos",
             onValueChanged: function (e) {
                 // Obtener valor campo
-                let txt_hgi_Casos_FiltroTercero = e.value;
+                txt_hgi_Casos_FiltroTercero = e.value;
 
-                // Validar si el campo está vacío
-                if (txt_hgi_Casos_FiltroTercero == undefined || txt_hgi_Casos_FiltroTercero == '') {
-                    // Limpiar filtro
-                    $("#gridCasos").dxDataGrid("instance").columnOption("StrTercero", "filterValues", null);
-                } else {
-                    // Filtrar datos grid por tercero
-                    $("#gridCasos").dxDataGrid("instance").columnOption("StrTercero", "filterValues", [txt_hgi_Casos_FiltroTercero]);
-                }
-            
                 // Enfocar filtro Referencia
                 //CasosConsulta_FiltroTercero.focus();
                 envia_foco_al_siguiente_campo(codpermiso_Casos + 1);
@@ -1207,17 +1180,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             placeholder: "Todos",
             onValueChanged: function (e) {
                 // Obtener valor campo
-                let txt_hgi_Casos_FiltroReferencia = e.value;
+                txt_hgi_Casos_FiltroReferencia = e.value;
 
-                // Validar si el campo está vacío
-                if (txt_hgi_Casos_FiltroReferencia == undefined || txt_hgi_Casos_FiltroReferencia == '') {
-                    // Limpiar filtro
-                    $("#gridCasos").dxDataGrid("instance").columnOption("StrReferencia", "filterValues", null);
-                } else {
-                    // Filtrar datos grid por Tercero
-                    $("#gridCasos").dxDataGrid("instance").columnOption("StrReferencia", "filterValues", [txt_hgi_Casos_FiltroReferencia]);
-                }
-            
                 // Enfocar filtro Asignado
                 //CasosConsulta_FiltroTercero.focus();
                 envia_foco_al_siguiente_campo(codpermiso_Casos + 1);
@@ -1246,20 +1210,11 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             placeholder: "Todos",
             onValueChanged: function (e) {
                 // Obtener valor campo
-                let txt_hgi_Casos_FiltroUsuario = e.value;
+                txt_hgi_Casos_FiltroUsuario = e.value;
 
-                // Validar si el campo está vacío
-                if (txt_hgi_Casos_FiltroUsuario == undefined || txt_hgi_Casos_FiltroUsuario == '') {
-                    // Limpiar filtro
-                    $("#gridCasos").dxDataGrid("instance").columnOption("StrUsuarioAsignado", "filterValues", null);
-                } else {
-                    // Filtrar datos grid por Usuario Asignado
-                    $("#gridCasos").dxDataGrid("instance").columnOption("StrUsuarioAsignado", "filterValues", [txt_hgi_Casos_FiltroUsuario]);
-                }
-            
-                // Enfocar filtro Caso
-                envia_foco_al_siguiente_campo(codpermiso_Casos + 1);
-                //CasosConsulta_FiltroCaso.focus();
+                // Enfocar botón Filtrar
+                //envia_foco_al_siguiente_campo(codpermiso_Casos + 7);
+                CasosConsulta_BtnFiltrar.focus();
             },
             fieldTemplate: function (datos) {
                 try {
@@ -1302,12 +1257,15 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             txt_hgi_Casos_FiltroCaso = $("#CasosConsulta_FiltroCaso").dxNumberBox("instance").option().value;
 
                             // Validar si el campo está vacío
-                            if (txt_hgi_Casos_FiltroCaso == undefined || txt_hgi_Casos_FiltroCaso == '') {
+                            if (txt_hgi_Casos_FiltroCaso == undefined || txt_hgi_Casos_FiltroCaso === '') {
                                 // Limpiar filtro
-                                $("#gridCasos").dxDataGrid("instance").columnOption("IntIdEvento", "filterValues", null);
+                                gridCasos.filter([]);
                             } else {
                                 // Filtrar datos grid por Caso
-                                $("#gridCasos").dxDataGrid("instance").columnOption("IntIdEvento", "filterValues", [txt_hgi_Casos_FiltroCaso]);
+                                gridCasos.filter(['IntIdEvento', '=', txt_hgi_Casos_FiltroCaso]);
+    
+                                // Limpiar campos filtros
+                                CasosConsulta_LimpiarFiltros();
                             }
                         },
                     },
@@ -1325,13 +1283,103 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     // Validar si el campo está vacío
                     if (txt_hgi_Casos_FiltroCaso == undefined || txt_hgi_Casos_FiltroCaso === '') {
                         // Limpiar filtro
-                        $("#gridCasos").dxDataGrid("instance").columnOption("IntIdEvento", "filterValues", null);
+                        gridCasos.filter([]);
                     } else {
                         // Filtrar datos grid por Caso
-                        $("#gridCasos").dxDataGrid("instance").columnOption("IntIdEvento", "filterValues", [txt_hgi_Casos_FiltroCaso]);
+                        gridCasos.filter(['IntIdEvento', '=', txt_hgi_Casos_FiltroCaso]);
+    
+                        // Limpiar campos filtros
+                        CasosConsulta_LimpiarFiltros();
                     }
                 }
             },
+            onValueChanged: function (e) {
+                // Obtener valor campo
+                txt_hgi_Casos_FiltroCaso = e.value;           
+            },
+        });
+
+        // Botón Filtrar
+        const CasosConsulta_BtnFiltrar = $("#CasosConsulta_BtnFiltrar").dxButton({
+            tabIndex: codpermiso_Casos + 8,
+            icon: "filter",
+            width: '100%',
+            stylingMode: 'contained',
+            text: "Filtrar casos",
+            type: 'success',
+            onClick: function (e) {
+                /**
+                 * Filtrar casos
+                 */ 
+                // Declarar objeto vacío para los filtros
+                const filters = [];
+
+                // Agregar filtro por Tipo
+                if (txt_hgi_Casos_FiltroTipo) {
+                    filters.push([ "StrTipoEvento", "=", txt_hgi_Casos_FiltroTipo ]);
+                }
+
+                // Agregar filtro por Estado
+                if (txt_hgi_Casos_FiltroEstado) {
+                    // Agregar condicional
+                    if (filters.length > 0) {
+                        filters.push("and");
+                    }
+                    
+                    // Condiciones del campo
+                    filters.push([ "IntEstado", "=", txt_hgi_Casos_FiltroEstado ]);
+                }
+
+                // Agregar filtro por Nivel
+                if (txt_hgi_Casos_FiltroNivel) {
+                    // Agregar condicional
+                    if (filters.length > 0) {
+                        filters.push("and");
+                    }
+                    
+                    // Condiciones del campo
+                    filters.push([ "IntNivel", "=", txt_hgi_Casos_FiltroNivel ]);
+                }
+
+                // Agregar filtro por Tercero
+                if (txt_hgi_Casos_FiltroTercero) {
+                    // Agregar condicional
+                    if (filters.length > 0) {
+                        filters.push("and");
+                    }
+                    
+                    // Condiciones del campo
+                    filters.push([ "StrTercero", "=", txt_hgi_Casos_FiltroTercero ]);
+                }
+
+                // Agregar filtro por Referencia
+                if (txt_hgi_Casos_FiltroReferencia) {
+                    // Agregar condicional
+                    if (filters.length > 0) {
+                        filters.push("and");
+                    }
+                    
+                    // Condiciones del campo
+                    filters.push([ "StrReferencia", "=", txt_hgi_Casos_FiltroReferencia ]);
+                }
+
+                // Agregar filtro por Asignado a
+                if (txt_hgi_Casos_FiltroUsuario) {
+                    // Agregar condicional
+                    if (filters.length > 0) {
+                        filters.push("and");
+                    }
+                    
+                    // Condiciones del campo
+                    filters.push([ "StrUsuarioAsignado", "=", txt_hgi_Casos_FiltroUsuario ]);
+                }
+
+                // Limpiar campo Caso
+                $("#CasosConsulta_FiltroCaso").dxNumberBox({ value: null, });
+
+                // Aplicar filtros
+                gridCasos.filter(filters);
+            }
         });
 
         // Resetea los filtros tanto de los campos como de la grid
@@ -1341,8 +1389,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             $("#CasosConsulta_FiltroNivel").dxLookup({ value: null });
             $("#CasosConsulta_FiltroTercero").dxLookup({ value: null });
             $("#CasosConsulta_FiltroReferencia").dxLookup({ value: null });
-            $("#CasosConsulta_FiltroUsuarioAsignado").dxLookup({ value: null });
-            $("#CasosConsulta_FiltroCaso").dxNumberBox({ value: null });
+            $("#CasosConsulta_FiltroUsuarioAsignado").dxLookup({ value: null });            
         }
 
         // Consultar casos
@@ -1360,6 +1407,9 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             // Limpiar filtros
             CasosConsulta_LimpiarFiltros();
 
+            // Limpiar campo Caso
+            $("#CasosConsulta_FiltroCaso").dxNumberBox({ value: null });
+
             Casos_Storage = [];
             AlmacenCasos = new DevExpress.data.ArrayStore({
                 key: "IntIdEvento",
@@ -1370,7 +1420,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             });
         
             // Grid de casos
-            const gridCasos = $("#gridCasos").dxDataGrid({
+            gridCasos = $("#gridCasos").dxDataGrid({
                 dataSource: DevExpress.data.AspNet.createStore({
                     key: 'IdSeguridad',
                     loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Casos/Obtener',
@@ -1397,7 +1447,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 key: "IdSeguridad",
                 filterRow: {
                     visible: true,
-                    applyFilter: "auto"
+                    applyFilter: "auto",
+                    //applyFilter: "onClick",
                 },
                 headerFilter: {
                     visible: true
@@ -1442,6 +1493,12 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 onClick: function () {
                                     // Limpiar filtros
                                     CasosConsulta_LimpiarFiltros();
+
+                                    // Limpiar campo Caso
+                                    $("#CasosConsulta_FiltroCaso").dxNumberBox({ value: null });
+                                    
+                                    // Limpiar filtros grid
+                                    gridCasos.clearFilter();
 
                                     // Enfocar filtro Tipo
                                     envia_foco_al_siguiente_campo(codpermiso_Casos);
