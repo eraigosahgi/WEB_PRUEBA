@@ -1271,27 +1271,65 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     }
                 } catch (e) { }
             },
-        }).dxLookup('instance');
+        }).dxLookup('instance');              
 
         // Filtro Caso
         const CasosConsulta_FiltroCaso = $("#CasosConsulta_FiltroCaso").dxNumberBox({
             tabIndex: codpermiso_Casos + 7,
             value: null,
+            step: 1,
             min: 1,
-            showSpinButtons: true,
-            showClearButton: true,
-            inputAttr: { 'aria-label': 'Filtrar por caso' },
-            onValueChanged: function (e) {
-                // Obtener valor campo
-                let txt_hgi_Casos_FiltroCaso = e.value;
+            format: '#',
+            inputAttr: {
+                'aria-label': 'Filtrar por número de caso',
+                style: "font-weight: bold; font-size: 14Px;",
+            },
+            buttons: [
+                {
+                    name: 'CasosConsulta_FiltroCaso',
+                    location: 'after',
+                    options: {
+                        //text: 'Enter',
+                        icon: 'search',
+                        //stylingMode: 'text',
+                        width: 32,
+                        elementAttr: {
+                            class: 'CasosConsulta_FiltroCaso_Class',
+                            style: "background-color: #ededed; border-color: #ededed; margin-right: 3px;",
+                        },
+                        onClick() {
+                            // Obtener valor del campo
+                            txt_hgi_Casos_FiltroCaso = $("#CasosConsulta_FiltroCaso").dxNumberBox("instance").option().value;
 
-                // Validar si el campo está vacío
-                if (txt_hgi_Casos_FiltroCaso == undefined || txt_hgi_Casos_FiltroCaso == '') {
-                    // Limpiar filtro
-                    $("#gridCasos").dxDataGrid("instance").columnOption("IntIdEvento", "filterValues", null);
-                } else {
-                    // Filtrar datos grid por Caso
-                    $("#gridCasos").dxDataGrid("instance").columnOption("IntIdEvento", "filterValues", [txt_hgi_Casos_FiltroCaso]);
+                            // Validar si el campo está vacío
+                            if (txt_hgi_Casos_FiltroCaso == undefined || txt_hgi_Casos_FiltroCaso == '') {
+                                // Limpiar filtro
+                                $("#gridCasos").dxDataGrid("instance").columnOption("IntIdEvento", "filterValues", null);
+                            } else {
+                                // Filtrar datos grid por Caso
+                                $("#gridCasos").dxDataGrid("instance").columnOption("IntIdEvento", "filterValues", [txt_hgi_Casos_FiltroCaso]);
+                            }
+                        },
+                    },
+                }
+            ],
+            onKeyDown: function (e) {
+                // Obtener evento
+                let teclaPresionada = e.event.key;
+
+                // Validar si presionaron la tecla Enter
+                if (teclaPresionada == "Enter") {
+                    // Obtener valor del campo
+                    txt_hgi_Casos_FiltroCaso = e.component._formattedValue;
+
+                    // Validar si el campo está vacío
+                    if (txt_hgi_Casos_FiltroCaso == undefined || txt_hgi_Casos_FiltroCaso === '') {
+                        // Limpiar filtro
+                        $("#gridCasos").dxDataGrid("instance").columnOption("IntIdEvento", "filterValues", null);
+                    } else {
+                        // Filtrar datos grid por Caso
+                        $("#gridCasos").dxDataGrid("instance").columnOption("IntIdEvento", "filterValues", [txt_hgi_Casos_FiltroCaso]);
+                    }
                 }
             },
         });
@@ -1955,11 +1993,9 @@ Datos_Eventos_StrParametro4;
     });
 
     // Número de caso
-    const CasosGestion_NumCaso = $("#Casos_IntIdEvento").dxNumberBox({
+    const CasosGestion_NumCaso = $("#CasosGestion_Caso").dxNumberBox({
         tabIndex: codpermiso_Casos + 0,
-        showSpinButtons: true,
-        showClearButton: true,
-        value: null,
+        value: 0,
         min: 0,
         step: 1,
         inputAttr: {
@@ -1968,7 +2004,7 @@ Datos_Eventos_StrParametro4;
         },
         buttons: [
             {
-                name: 'Casos_IntIdEvento',
+                name: 'CasosGestion_Caso',
                 location: 'after',
                 options: {
                     //text: 'Enter',
@@ -1976,16 +2012,16 @@ Datos_Eventos_StrParametro4;
                     //stylingMode: 'text',
                     width: 32,
                     elementAttr: {
-                        class: 'Casos_IntIdEvento_Class',
+                        class: 'CasosGestion_Caso_Class',
                         style: "background-color: #ededed; border-color: #ededed; margin-right: 3px;",
                     },
                     onClick() {
-                        // Obtener ID del documento
-                        Datos_Casos_IntIdEvento = $("#Casos_IntIdEvento").dxNumberBox("instance").option().value;
+                        // Obtener valor del campo
+                        Datos_Casos_IntIdEvento = $("#CasosGestion_Caso").dxNumberBox("instance").option().value;
 
                         // Validar si el campo está vacío
                         if (Datos_Casos_IntIdEvento === '' || Datos_Casos_IntIdEvento == null){
-                            $('#Casos_IntIdEvento').dxNumberBox({}).dxValidator({
+                            $('#CasosGestion_Caso').dxNumberBox({}).dxValidator({
                                 validationGroup: ValidarGestionCasos,
                                 validationRules: [
                                     {
@@ -2014,7 +2050,7 @@ Datos_Eventos_StrParametro4;
 
             // Validar campo vacío
             if (Datos_Casos_IntIdEvento === '' || Datos_Casos_IntIdEvento == null){
-                $('#Casos_IntIdEvento').dxNumberBox({}).dxValidator({
+                $('#CasosGestion_Caso').dxNumberBox({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
                         {
@@ -2031,12 +2067,12 @@ Datos_Eventos_StrParametro4;
 
             // Validar si presionaron la tecla Enter
             if (teclaPresionada == "Enter") {
-                // Obtener ID del documento
-                Datos_Casos_IntIdEvento = $("#Casos_IntIdEvento").dxNumberBox("instance").option().value;
+                // Obtener valor del campo
+                Datos_Casos_IntIdEvento = e.component._formattedValue;
 
                 // Validar si el campo está vacío
                 if (Datos_Casos_IntIdEvento === '' || Datos_Casos_IntIdEvento == null){
-                    $('#Casos_IntIdEvento').dxNumberBox({}).dxValidator({
+                    $('#CasosGestion_Caso').dxNumberBox({}).dxValidator({
                         validationGroup: ValidarGestionCasos,
                         validationRules: [
                             {
@@ -3474,7 +3510,7 @@ Datos_Eventos_StrParametro4;
              */
             // Número de caso
             if (Datos_Casos_IntIdEvento === '' || Datos_Casos_IntIdEvento == null){
-                $('#Casos_IntIdEvento').dxNumberBox({}).dxValidator({
+                $('#CasosGestion_Caso').dxNumberBox({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
                         {
@@ -4072,7 +4108,6 @@ Datos_Eventos_StrParametro4;
 
             var ObjEventos = ({
                 IntIdEvento: Datos_Casos_IntIdEvento,
-
                 StrTercero: Datos_Eventos_StrTercero,
                 StrSolicito: Datos_Eventos_StrSolicito,
                 StrDescripcion: Datos_Eventos_StrDescripcion,
@@ -4474,7 +4509,7 @@ Datos_Eventos_StrParametro4;
 */
 // Número del caso
 function Set_Eventos_IntIdEvento(IntIdEvento_Eventos, deshabilitado){
-    $('#Casos_IntIdEvento').dxNumberBox({value: IntIdEvento_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+    $('#CasosGestion_Caso').dxNumberBox({value: IntIdEvento_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
 }
 // Tercero
 function Set_Eventos_StrTercero(StrTercero_Eventos, deshabilitado){
