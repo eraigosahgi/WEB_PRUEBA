@@ -21,6 +21,15 @@ app.service('SrvLotes', function ($http, $location, $q) {
 		});
 	}
 
+	this.ObtenerLoteVencimiento = function (codigo_producto, codigo_bodega, tipo_consulta) {
+	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Lotes/ConsultarLoteVencimiento?codigo_producto=' + codigo_producto + '&codigo_bodega=' + codigo_bodega + '&tipo_consulta=' + tipo_consulta).then(function (response) {
+	        return response.data;
+	    }, function (response) {
+	        ErrorGeneral(response.data);
+	        return $q.reject(response.data);
+	    });
+	}
+
 	this.ObtenerPorProductoDoc = function (codigo_producto) {
 	    return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Lotes/ConsultarPorProductoDoc?codigo_producto=' + codigo_producto).then(function (response) {
 	        return response.data;

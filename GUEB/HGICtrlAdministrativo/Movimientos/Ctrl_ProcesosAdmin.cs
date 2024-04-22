@@ -409,5 +409,17 @@ namespace HGICtrlAdministrativo.Movimientos
 			return true;
 		}
 
-	}
+        public object LoteProximoVencer(string Producto, string Bodega, int TipoConsulta)
+        {
+
+            HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+            ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+            obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+            object lote = FworkHgi.Cl_FuncionesBD.LoteProximoVencer(Producto, Bodega, TipoConsulta, obj_variables_globales);
+
+            return lote;
+        }
+
+    }
 }

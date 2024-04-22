@@ -9618,7 +9618,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
 //Controlador de Productos
 var foco_campo_actual_ = 1;
-app.controller('F4ProductosController', function F4ProductosController($scope, $rootScope, $location, SrvUnidades, SrvProductos, SrvConceptosNotasDIAN, SrvDocumentos) {
+app.controller('F4ProductosController', function F4ProductosController($scope, $rootScope, $location, SrvUnidades, SrvProductos, SrvConceptosNotasDIAN, SrvDocumentos, SrvLotes) {
 
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
 
@@ -9823,29 +9823,51 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                 $("#txt_filtro_Documento_Detalle_SubCcosto_" + documento_idControlProducto).val(txt_hgi_Documento_SubCcosto);
                 detalle.StrSubCCosto = txt_hgi_Documento_SubCcosto;
 
-                if (Codigo.Lote != undefined) {
-                    $("#txtDocumento_Detalle_Lote_" + documento_idControlProducto).dxTextBox({ value: Codigo.Lote });
+
+                if (configuracion_transaccion_documento.maneja_lote_vencimiento && configuracion_transaccion_documento.det_mostrar_lote && Valores_Defecto.IntInventarioLote) {
+                    SrvLotes.ObtenerLoteVencimiento(Codigo.codigo_producto, txt_hgi_Documento_Bodega, 0).then(function (item) {
+                        $("#txtDocumento_Detalle_Lote_" + documento_idControlProducto).dxTextBox({ value: item });
+
+                        if (Codigo.Talla != undefined) {
+                            $("#txtDocumento_Detalle_Talla_" + documento_idControlProducto).dxTextBox({ value: Codigo.Talla });
+                        }
+
+                        if (Codigo.Color != undefined) {
+                            $("#txtDocumento_Detalle_Color_" + documento_idControlProducto).dxTextBox({ value: Codigo.Color });
+                        }
+
+                        if (Codigo.Factor != undefined && configuracion_transaccion_documento.asigna_factor == 2) {
+                            $("#txtDocumento_Detalle_Factor_" + documento_idControlProducto).dxNumberBox({ value: Codigo.Factor });
+                        }
+
+                    });
                 } else {
-                    $("#txtDocumento_Detalle_Lote_" + documento_idControlProducto).dxTextBox({ value: "0" });
+                    if (Codigo.Lote != undefined) {
+                        $("#txtDocumento_Detalle_Lote_" + documento_idControlProducto).dxTextBox({ value: Codigo.Lote });
+                    } else {
+                        $("#txtDocumento_Detalle_Lote_" + documento_idControlProducto).dxTextBox({ value: "0" });
+                    }
+
+                    if (Codigo.Talla != undefined) {
+                        $("#txtDocumento_Detalle_Talla_" + documento_idControlProducto).dxTextBox({ value: Codigo.Talla });
+                    } else {
+                        $("#txtDocumento_Detalle_Talla_" + documento_idControlProducto).dxTextBox({ value: "0" });
+                    }
+
+                    if (Codigo.Color != undefined) {
+                        $("#txtDocumento_Detalle_Color_" + documento_idControlProducto).dxTextBox({ value: Codigo.Color });
+                    } else {
+                        $("#txtDocumento_Detalle_Color_" + documento_idControlProducto).dxTextBox({ value: "0" });
+                    }
+
+                    if (Codigo.Factor != undefined && configuracion_transaccion_documento.asigna_factor == 2) {
+                        $("#txtDocumento_Detalle_Factor_" + documento_idControlProducto).dxNumberBox({ value: Codigo.Factor });
+                    } else {
+                        $("#txtDocumento_Detalle_Factor_" + documento_idControlProducto).dxNumberBox({ value: 1 });
+                    }
                 }
 
-                if (Codigo.Talla != undefined) {
-                    $("#txtDocumento_Detalle_Talla_" + documento_idControlProducto).dxTextBox({ value: Codigo.Talla });
-                } else {
-                    $("#txtDocumento_Detalle_Talla_" + documento_idControlProducto).dxTextBox({ value: "0" });
-                }
 
-                if (Codigo.Color != undefined) {
-                    $("#txtDocumento_Detalle_Color_" + documento_idControlProducto).dxTextBox({ value: Codigo.Color });
-                } else {
-                    $("#txtDocumento_Detalle_Color_" + documento_idControlProducto).dxTextBox({ value: "0" });
-                }
-
-                if (Codigo.Factor != undefined && configuracion_transaccion_documento.asigna_factor == 2) {
-                    $("#txtDocumento_Detalle_Factor_" + documento_idControlProducto).dxNumberBox({ value: Codigo.Factor });
-                } else {
-                    $("#txtDocumento_Detalle_Factor_" + documento_idControlProducto).dxNumberBox({ value: 1 });
-                }
 
                 ProductoExiste = true;
                 $rootScope.validaExistencia(Codigo.codigo_producto, documento_idControlProducto);
