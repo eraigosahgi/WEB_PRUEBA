@@ -519,7 +519,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 ////$("#gridEventos").dxDataGrid("instance").focus();
 
                 //CasosIrAConsulta();
-                LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+                LoadSwalBasic('success', 'Notificación', "Caso #" + data.IntIdEvento + " creado exitosamente.", 'btn btn-success', 'Aceptar');
 
                 // Resetear formulario
                 Casos_LimpiarFormularioNuevo();
