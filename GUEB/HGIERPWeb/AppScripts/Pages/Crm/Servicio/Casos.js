@@ -28,6 +28,7 @@ AlmacenCasosTercero = new DevExpress.data.ArrayStore({
 app.controller('AgregarCasosController', function AgregarCasosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvTerceros) {
 
     Proceso = "Nuevo";
+    nuevoCaso = false;
 
     var ValidarAgregarCasos = "ValidarAgregarCasos";
     $("#AgregarCasos_ResumenValidacion").dxValidationSummary(
@@ -64,8 +65,10 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 // Limpiar Referencia
                 $('#Casos_Referencia').dxLookup({ value: null }).dxValidator({ validationRules: [] });
 
-                // Limpiar grid casos tercero
-                $("#gridCasosTercero").dxDataGrid("instance").option("dataSource", null);
+                if(!nuevoCaso){
+                    // Limpiar grid casos tercero
+                    $("#gridCasosTercero").dxDataGrid("instance").option("dataSource", null);
+                }                
 
                 // Enfocar Tercero
                 Casos_Tercero.focus();
@@ -126,7 +129,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 }
                 
                 // Cargar lista de casos del tercero
-                Casos_CargarGridCasosTercero(txt_hgi_Casos_Tercero, false);
+                Casos_CargarGridCasosTercero(txt_hgi_Casos_Tercero, false);                    
 
                 // Enfocar Referencia
                 Casos_Referencia.focus();
@@ -506,23 +509,28 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                     DatFechaInicio: data.DatFechaInicio,
                     StrParametro4: data.StrParametro4,
                     IntPorAvance: data.IntPorAvance,
+                    IdSeguridad: data.IdSeguridad,
                 }];
 
-                // CodigoCasosGlobal = data.IdSeguridad;
-                
-                // Agregar registro a la grid
-                $rootScope.cargarGridCasosTercero(NuevaEventos);
-
-                // Enfocar registro nuevo
-                Casos_EnfocarRegistro(data.IdSeguridad);
-                ////$("#gridEventos").dxDataGrid("instance").refresh();
-                ////$("#gridEventos").dxDataGrid("instance").focus();
+                CodigoCasosGlobal = data.IdSeguridad;
 
                 //CasosIrAConsulta();
                 LoadSwalBasic('success', 'Notificación', "Caso #" + data.IntIdEvento + " creado exitosamente.", 'btn btn-success', 'Aceptar');
 
+                nuevoCaso = true;
+
                 // Resetear formulario
                 Casos_LimpiarFormularioNuevo();
+                
+                // Limpiar filtros grid casos terceros
+                $("#gridCasosTercero").dxDataGrid("instance").columnOption("StrReferencia", "filterValues", null);
+                $("#gridCasosTercero").dxDataGrid("instance").columnOption("StrTipoEvento", "filterValues", null);
+
+                // Agregar registro a la grid
+                $rootScope.cargarGridCasosTercero(NuevaEventos);
+
+                // Enfocar registro nuevo
+                AgregarCasos_EnfocarRegistro(CodigoCasosGlobal);                
             }, function (response) {
                 //$('#Eventos_IdSeguridad').focus();
             });
@@ -530,7 +538,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
     }
 
     // Enfoca registro en la grid casos de tercero
-    function Casos_EnfocarRegistro(registro) {
+    function AgregarCasos_EnfocarRegistro(registro) {
         setTimeout(function () {
             $("#gridCasosTercero").dxDataGrid({ focusedRowKey: registro });
         }, 500);
@@ -589,14 +597,14 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
         // Limpiar grid
         $("#gridCasosTercero").dxDataGrid({});
 
-        CasosTercero_Storage = [];
-        AlmacenCasosTercero = new DevExpress.data.ArrayStore({
-            key: "IntIdEvento",
-            data: CasosTercero_Storage,
-            onPush: function (changes) {
-                $("#gridCasosTercero").dxDataGrid("instance").refresh();
-            },
-        });
+        //CasosTercero_Storage = [];
+        //AlmacenCasosTercero = new DevExpress.data.ArrayStore({
+        //    key: "IdSeguridad",
+        //    data: CasosTercero_Storage,
+        //    onPush: function (changes) {
+        //        $("#gridCasosTercero").dxDataGrid("instance").refresh();
+        //    },
+        //});
 
         // Grid casos de tercero
         $("#gridCasosTercero").dxDataGrid({
@@ -606,7 +614,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Casos/ConsultarPorTercero?codigo_tercero=' + codigo_tercero,
                 //filter("value", ">", 3),
                 onBeforeSend: function (method, ajaxOptions) {
-                    ajaxOptions.data.sort = "[{ 'selector': 'IntIdEvento', 'desc': false }]";
+                    ajaxOptions.data.sort = "[{ 'selector': 'IntIdEvento', 'desc': true }]";
                     ajaxOptions.headers = {
                         'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                     };
@@ -624,7 +632,11 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
             showBorders: true,
             focusedRowEnabled: true,
             //key: ["IntIdEvento"],
-            remoteOperations: true,
+            remoteOperations: {
+                paging: true,
+                filtering: true,
+                sorting: true,
+            },
             key: "IdSeguridad",
             filterRow: {
                 visible: true,
@@ -1003,13 +1015,16 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
         // 
         $rootScope.cargarRegistrosGridCasosTercero(CasosTercero);
         
-        $("#gridCasosTercero").dxDataGrid({
-            dataSource: {
-                store: AlmacenCasosTercero,
-                reshapeOnPush: true,
-                pushAggregationTimeout: 100,
-            }
-        });
+        //CasosTercero_Storage = [];
+        //AlmacenCasosTercero = new DevExpress.data.ArrayStore({
+        //    key: "IdSeguridad",
+        //    data: CasosTercero_Storage,
+        //    onPush: function (changes) {
+        //        $("#gridCasosTercero").dxDataGrid("instance").refresh();
+        //    },
+        //});
+
+        //$("#gridCasosTercero").dxDataGrid("instance").refresh();
     }
 
     // Cargar registrar en la grid de casos del tercero
