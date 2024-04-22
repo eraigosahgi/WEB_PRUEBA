@@ -2386,7 +2386,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			        alignment: 'center',
 			        cellTemplate: function (container, options) {
 			            if (configuracion_transaccion_documento.det_mostrar_producto_gratis) {
-			                Documento_Indice++;
+			            Documento_Indice++;
 			            }
 			            $('<div id="txtDocumento_Detalle_Producto_Gratis_' + consecutivoProducto + '"></div>').dxCheckBox({
 			                value: options.data.IntGratis,
@@ -2450,7 +2450,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			                                    setTimeout(function () { $('#txtDocumento_Detalle_VrCosto_cursor_' + documento_idControlProducto).focus(); }, 200);
 			                                } else {
 			                                    setTimeout(function () { $('#txtDocumento_Detalle_Boton_' + documento_idControlProducto).focus(); }, 200);
-			                                }
+			                            }
 
 			                            }
 			                        });
@@ -2473,7 +2473,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			        disabled: !data.habilitar_documento,
 			        cellTemplate: function (container, options) {
 			            if (configuracion_transaccion_documento.det_producto_cubierto) {
-			                Documento_Indice++;
+			            Documento_Indice++;
 			            }
 			            $('<div id="txtDocumento_Detalle_Producto_Cubierto_' + consecutivoProducto + '"></div>').dxCheckBox({
 			                value: (options.data.IntBienCubierto == 1) ? true : false,
@@ -3119,7 +3119,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 			        cssClass: "remover_padding centrarTextoVerticalmente",
 			        cellTemplate: function (container, options) {
 			            if (configuracion_transaccion_documento.det_asume_cantidad != 1 && !(configuracion_transaccion_documento.transaccion_maneja_IntCalculoFactor && configuracion_transaccion_documento.transaccion_maneja_IntCantidadxFactor)) {
-			                Documento_Indice++;
+			            Documento_Indice++;
 			            }
 			            $('<div id="txtDocumento_Detalle_Cantidad_' + consecutivoProducto + '"></div>').dxNumberBox({
 			                value: options.data.IntCantidad,
@@ -4832,7 +4832,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         visible: false,
         onClick: function (e) {
             abrirModal('modal_Documento_Pagos');
-            if (txt_hgi_Documento != "") {
+            if (txt_hgi_Documento != "") {                
                 SrvDocumentos.ObtenerPorDocumentoPagoPos(txt_hgi_Documento_Transaccion, txt_hgi_Documento).then(function (data) {
 
                     ConsultarDocumentosPagoPos(data);
@@ -5562,7 +5562,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                         Desbloquear_Documento_Bodega();
                     }
                 } else {
-                    Desbloquear_Documento_Bodega();
+                    Desbloquear_Documento_Bodega();                       
                 }
             }
 
@@ -6982,7 +6982,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
         }
 
         if (datos.punto_venta == true) {
-            $("#BtnPago").dxButton({ disabled: false, visible: true });
+            $("#BtnPago").dxButton({  visible: true });
         }
 
         if (datos.permite_ajuste == true) {
@@ -7832,7 +7832,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
                     configuracion_transaccion_documento = datos;
 
                     LimpiarDocumento();
-
+                    
                     //Envia los datos de configuración al metodo que configura el documento según la trnasacción
                     ConfiguraDocumentoTransaccion(datos);
 
@@ -8322,6 +8322,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
         //$("#txt_filtro_Documento_Pedido").off("keydown");
         $("#Documento_Pedido").keydown(function (data) {
+            console.log("F8 Pedido ..");
             if (data.key == 'F8') {
                 LoadSwalConfirm('warning', 'Cargar Pedido', '¿Desea cargar el pedido ' + txt_hgi_Documento_Pedido + '?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', $rootScope.CargarPedido);
             }
@@ -9592,7 +9593,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
     function ValidaTopeUVT(total_doc) {
         $("#BtnImprimirDocumento").dxButton({ disabled: false });
-        $("#BtnPago").dxButton({ disabled: false });
+        //$("#BtnPago").dxButton({ disabled: false });
 
         if (configuracion_transaccion_documento.punto_venta == 1 && configuracion_transaccion_documento.transaccion_control_uvt > 0) {
 
@@ -9671,7 +9672,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                         //} else {
                         //    setTimeout(function () { $('#txtDocumento_Detalle_Cantidad_cursor_' + indice).focus(); }, 200);
                         //}
-                    }
+                        }
                 },
                 onFocusedRowChanged: function (e) {
                     try {
@@ -9785,7 +9786,7 @@ app.controller('F4ProductosController', function F4ProductosController($scope, $
                 if (Codigo.Precio != undefined && configuracion_transaccion_documento.det_origen_valor_unitario == 3) {
                     $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: Codigo.Precio });
                 } else {
-                    $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].Precio });
+                $("#txtDocumento_Detalle_ValorUnitario_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].Precio });
                 }
 
                 $("#txtDocumento_Detalle_ValorUnitario_Sin_" + documento_idControlProducto).dxNumberBox({ value: Datos_F4_Producto[i].PreciosinIva });
