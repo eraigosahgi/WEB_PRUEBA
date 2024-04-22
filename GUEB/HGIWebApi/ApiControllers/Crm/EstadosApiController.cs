@@ -220,8 +220,6 @@ namespace HGIWebApi.ApiControllers
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
-
-
         }
 
         [JwtAuthentication]
@@ -240,7 +238,6 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-
 
         [JwtAuthentication]
         [HttpGet]
@@ -320,6 +317,45 @@ namespace HGIWebApi.ApiControllers
             catch (Exception ex)
             {
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Consulta estado cerrado que no permite edición de casos.
+        /// </summary>
+        /// <returns>Datos del estado cerrado.</returns>
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarCerrado()
+        {
+            try
+            {
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                // Instanciar objeto de Ctrl_Estados
+                Ctrl_Estados _ctrl = new Ctrl_Estados(auth);
+
+                // Obtener estado cerrado
+                TblEstado estado = _ctrl.ConsultarEstadoCerrado();
+
+                // Armar objeto de respuesta
+                object resultado;
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(estado)
+                };
+
+                // Devolver resultado
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
             }
         }
         #endregion

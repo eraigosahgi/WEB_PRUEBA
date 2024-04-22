@@ -196,8 +196,20 @@ namespace HGICtrlCrm
             return datos;
         }
 
-        #endregion
+        /// <summary>
+        /// Obtiene estado cerrado que no permite edición de casos.
+        /// </summary>
+        /// <returns>Datos del estado cerrado.</returns>
+        public TblEstado ConsultarEstadoCerrado()
+        {
+            var datos = (from item in context.TblEstado
+                         where item.IntEditar == 0
+                         select item).FirstOrDefault();
 
+            return datos;
+        }
+
+        #endregion
     }
 }
 

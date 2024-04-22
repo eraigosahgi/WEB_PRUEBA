@@ -1977,7 +1977,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 });
 
 // Controlador de gestión de casos
-app.controller('GestionCasosController', function GestionCasosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvEmpresas) {
+app.controller('GestionCasosController', function GestionCasosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvEstados, SrvEmpresas) {
 
     // Declarar variables
     var Datos_Casos_IntIdEvento,
@@ -1992,6 +1992,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         Datos_Eventos_StrUsuarioAsignado,
         Datos_Eventos_StrArea,
         Datos_Eventos_StrVersion,
+        Datos_Eventos_IntPorAvance,
         Datos_Eventos_StrSolucion,
         Datos_Eventos_DatFechaInicio,
         Datos_Eventos_DatFechaProy,
@@ -1999,7 +2000,9 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         Datos_Eventos_DatFecha3,
         Datos_Eventos_DatFecha4,
 
-        Datos_Eventos_IntPorAvance,
+        Datos_Eventos_IntReqAccion,
+        Datos_Eventos_IntAccion,
+        Datos_Eventos_IntSatisfaccion,        
 
 Datos_Eventos_IntEmpresa,
 Datos_Eventos_IntTransaccion,
@@ -2019,9 +2022,6 @@ Datos_Eventos_StrTiempo,
 Datos_Eventos_IntValor,
 Datos_Eventos_IntActualizado,
 Datos_Eventos_IntPrioridad,
-Datos_Eventos_IntReqAccion,
-Datos_Eventos_IntAccion,
-Datos_Eventos_IntSatisfaccion,
 Datos_Eventos_IntEnvioEmail,
 Datos_Eventos_IntEventoOrigen,
 Datos_Eventos_StrParametro4;
@@ -2632,6 +2632,34 @@ Datos_Eventos_StrParametro4;
         ]
     }).dxLookup('instance');
 
+    // Avance
+    const CasosGestion_PorcentajeAvance = $('#CasosGestion_PorcentajeAvance').dxSlider({
+        min: 0,
+        max: 100,
+        value: 0,
+        tooltip: {
+            enabled: true,
+            format(value) {
+                return `${value}%`;
+            },
+            showMode: 'always',
+            position: 'bottom',
+        },
+        onValueChanged: function (e) {
+            // Obtener valor campo
+            Datos_Eventos_IntPorAvance = e.value;
+
+            // Cambiar color barra de progreso
+            if(Datos_Eventos_IntPorAvance == 100) {
+                $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible").css({"background": "green", "border-color": "green"});
+                $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible .dx-widget.dx-slider-handle").css("background-color", "green");
+            } else {
+                $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible").css({"background": "", "border-color": ""});
+                $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible .dx-widget.dx-slider-handle").css("background-color", "");
+            }
+        },
+    }).dxSlider('instance');
+
     // Solución
     const CasosGestion_Solucion = $("#CasosGestion_Solucion").dxTextArea({
         tabIndex: codpermiso_Casos + 5,
@@ -2705,34 +2733,31 @@ Datos_Eventos_StrParametro4;
         },
     }).dxDateBox('instance');
  
-    // Avance
-    const CasosGestion_PorcentajeAvance = $('#CasosGestion_PorcentajeAvance').dxSlider({
-        min: 0,
-        max: 100,
-        value: 0,
-        tooltip: {
-            enabled: true,
-            format(value) {
-                return `${value}%`;
-            },
-            showMode: 'always',
-            position: 'bottom',
+    // ¿Requiere acción correctiva?
+    $('#CasosGestion_ReqAccionCorrectiva').dxCheckBox({
+        hit: 'Indica si el caso requiere una acción correctiva.',
+        value: false,
+        elementAttr: {
+            'aria-label': '¿Requiere acción correctiva?',
         },
-        onValueChanged: function (e) {
+        onValueChanged: function (data){
             // Obtener valor campo
-            Datos_Eventos_IntPorAvance = e.value;
+            Datos_Eventos_IntReqAccion = data.value;
+        }
+    });
 
-            // Cambiar color barra de progreso
-            if(Datos_Eventos_IntPorAvance == 100) {
-                $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible").css({"background": "green", "border-color": "green"});
-                $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible .dx-widget.dx-slider-handle").css("background-color", "green");
-            } else {
-                $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible").css({"background": "", "border-color": ""});
-                $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible .dx-widget.dx-slider-handle").css("background-color", "");
-            }
+    // Satisfacción
+    $('#CasosGestion_Satisfaccion').dxCheckBox({
+        hit: 'Indica si el cliente está satisfecha con la solución dada.',
+        value: false,
+        elementAttr: {
+            'aria-label': 'Satisfacción',
         },
-    }).dxSlider('instance');
-
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Eventos_IntSatisfaccion = data.value;
+        }
+    });
 
 
 
@@ -3348,43 +3373,7 @@ Datos_Eventos_StrParametro4;
                 message: 'IntPrioridad requerido(a)'
             },
             ]
-        });             
-    
-        $('#txtEventos_IntReqAccion').dxTextBox({
-            tabIndex: codpermiso_Casos + '35',
-            accessKey:'Eventos_IntReqAccion',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_IntReqAccion = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_IntReqAccion == '' || Datos_Eventos_IntReqAccion == null){
-                    $('#txtEventos_IntReqAccion').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'IntReqAccion requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'IntReqAccion', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'IntReqAccion requerido(a)'
-            },
-            ]
-        });
+        });                        
     
         $('#txtEventos_IntAccion').dxTextBox({
             tabIndex: codpermiso_Casos + '36',
@@ -3420,43 +3409,7 @@ Datos_Eventos_StrParametro4;
                 message: 'IntAccion requerido(a)'
             },
             ]
-        });
-    
-        $('#txtEventos_IntSatisfaccion').dxTextBox({
-            tabIndex: codpermiso_Casos + '37',
-            accessKey:'Eventos_IntSatisfaccion',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_IntSatisfaccion = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_IntSatisfaccion == '' || Datos_Eventos_IntSatisfaccion == null){
-                    $('#txtEventos_IntSatisfaccion').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'IntSatisfaccion requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'IntSatisfaccion', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'IntSatisfaccion requerido(a)'
-            },
-            ]
-        });
+        });           
     
         $('#txtEventos_IntEnvioEmail').dxTextBox({
             tabIndex: codpermiso_Casos + '38',
@@ -3567,8 +3520,6 @@ Datos_Eventos_StrParametro4;
         });           
     */
     
-
-
     // Botón Guardar
     $("#BtnGuardarEventos").dxButton({
         tabIndex: codpermiso_Casos+'43',
@@ -3963,21 +3914,7 @@ Datos_Eventos_StrParametro4;
                                 },
                                 ]
                             });
-                        }            
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_IntReqAccion == '' || Datos_Eventos_IntReqAccion == null){
-                            $('#txtEventos_IntReqAccion').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'IntReqAccion requerido(a)'
-                                },
-                                ]
-                            });
-                        }
+                        }                       
             
                         // Validar campo vacío
                         if (Datos_Eventos_IntAccion == '' || Datos_Eventos_IntAccion == null){
@@ -3991,21 +3928,7 @@ Datos_Eventos_StrParametro4;
                                 },
                                 ]
                             });
-                        }
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_IntSatisfaccion == '' || Datos_Eventos_IntSatisfaccion == null){
-                            $('#txtEventos_IntSatisfaccion').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'IntSatisfaccion requerido(a)'
-                                },
-                                ]
-                            });
-                        }
+                        }            
             
                         // Validar campo vacío
                         if (Datos_Eventos_IntEnvioEmail == '' || Datos_Eventos_IntEnvioEmail == null){
@@ -4075,15 +3998,18 @@ Datos_Eventos_StrParametro4;
                 StrUsuarioAsignado: Datos_Eventos_StrUsuarioAsignado,
                 StrArea: Datos_Eventos_StrArea,
                 StrVersion: Datos_Eventos_StrVersion,
+                IntPorAvance: Datos_Eventos_IntPorAvance,
                 StrSolucion: Datos_Eventos_StrSolucion,
                 DatFechaInicio: Datos_Eventos_DatFechaInicio,
                 DatFechaProy: Datos_Eventos_DatFechaProy,
                 DatFecha2: Datos_Eventos_DatFecha2,
                 DatFecha3: Datos_Eventos_DatFecha3,
-                DatFecha4: Datos_Eventos_DatFecha4,                
-
-                IntPorAvance: Datos_Eventos_IntPorAvance,
-
+                DatFecha4: Datos_Eventos_DatFecha4,               
+ 
+                IntReqAccion: Datos_Eventos_IntReqAccion,
+                IntAccion: Datos_Eventos_IntAccion,
+                IntSatisfaccion: Datos_Eventos_IntSatisfaccion,
+                
 
                 IntEmpresa: Datos_Eventos_IntEmpresa,
                 IntTransaccion: Datos_Eventos_IntTransaccion,
@@ -4102,10 +4028,7 @@ Datos_Eventos_StrParametro4;
                 StrTiempo: Datos_Eventos_StrTiempo,
                 IntValor: Datos_Eventos_IntValor,
                 IntActualizado: Datos_Eventos_IntActualizado,
-                IntPrioridad: Datos_Eventos_IntPrioridad,                
-                IntReqAccion: Datos_Eventos_IntReqAccion,
-                IntAccion: Datos_Eventos_IntAccion,
-                IntSatisfaccion: Datos_Eventos_IntSatisfaccion,
+                IntPrioridad: Datos_Eventos_IntPrioridad,                                
                 IntEnvioEmail: Datos_Eventos_IntEnvioEmail,
                 IntEventoOrigen: Datos_Eventos_IntEventoOrigen,                
                 StrParametro4: Datos_Eventos_StrParametro4,
@@ -4191,6 +4114,7 @@ Datos_Eventos_StrParametro4;
                 StrUsuarioAsignado: Datos_Eventos_StrUsuarioAsignado,
                 StrArea: Datos_Eventos_StrArea,
                 StrVersion: Datos_Eventos_StrVersion,
+                IntPorAvance: Datos_Eventos_IntPorAvance,
                 StrSolucion: Datos_Eventos_StrSolucion,
                 DatFechaInicio: Datos_Eventos_DatFechaInicio,
                 DatFechaProy: Datos_Eventos_DatFechaProy,
@@ -4198,7 +4122,10 @@ Datos_Eventos_StrParametro4;
                 DatFecha3: Datos_Eventos_DatFecha3,
                 DatFecha4: Datos_Eventos_DatFecha4,
 
-                IntPorAvance: Datos_Eventos_IntPorAvance,
+                IntReqAccion: Datos_Eventos_IntReqAccion,
+                IntAccion: Datos_Eventos_IntAccion,
+                IntSatisfaccion: Datos_Eventos_IntSatisfaccion,
+
 
                 IntEmpresa: Datos_Eventos_IntEmpresa,
                 IntTransaccion: Datos_Eventos_IntTransaccion,
@@ -4217,10 +4144,7 @@ Datos_Eventos_StrParametro4;
                 StrTiempo: Datos_Eventos_StrTiempo,
                 IntValor: Datos_Eventos_IntValor,
                 IntActualizado: Datos_Eventos_IntActualizado,
-                IntPrioridad: Datos_Eventos_IntPrioridad,
-                IntReqAccion: Datos_Eventos_IntReqAccion,
-                IntAccion: Datos_Eventos_IntAccion,
-                IntSatisfaccion: Datos_Eventos_IntSatisfaccion,
+                IntPrioridad: Datos_Eventos_IntPrioridad,                
                 IntEnvioEmail: Datos_Eventos_IntEnvioEmail,
                 IntEventoOrigen: Datos_Eventos_IntEventoOrigen,                
                 StrParametro4: Datos_Eventos_StrParametro4,
@@ -4316,164 +4240,180 @@ Datos_Eventos_StrParametro4;
 
     // Editar
     $rootScope.editarCaso = function (data) {
-        // Consultar lista de contactos del tercero
-        SrvCasos.ContactosReferencia(data.StrTercero, data.StrReferencia).then(function (response) {
-            let listaContactos = response.data;
+        // Obtener estado sin permiso de edición = cerrado
+        SrvEstados.ConsultarEstadoCerrado().then(function (resp) {               
+            // Obtener datos caso
+            let casoCerrado = resp.Datos;
 
-            // Limpiar campo Solicita
-            //Set_Eventos_StrSolicito(null, false);
-            $("#CasosGestion_Solicito").dxSelectBox({ value: null });
-
-            // Limpiar lista de contactos
-            //CasosGestion_Solicito.option('items', null);
-            $("#CasosGestion_Solicito").dxSelectBox({ dataSource: null });
-            $("#CasosGestion_Solicito").dxSelectBox('instance').option('items', null);
+            // Declarar variable por defecto
+            let casoEstaCerrado = false;
             
-            // Actualizar lista Solicita
-            CasosGestion_Solicito.option('items', listaContactos);            
-
-            //// Si no se obtuvieron contactos, cambiar texto de la lista
-            //if(response.data.length == 0){
-            //    $("#Casos_Solicito").dxSelectBox({ noDataText: 'No se encontrarón contactos para el tercero y la referencia seleccionada.' });
-            //}
-
-            // Obtener nombre completo de quien solicitó el caso
-            const StrSolicito = data.StrSolicito;
-
-            // Validar si texto ingresado está vacío
-            if(StrSolicito == null || StrSolicito == ""){
-                if(listaContactos){
-                    // Agrupar contactos
-                    const sCasosGestion_Solicito = new DevExpress.data.DataSource({
-                        store: {
-                            type: 'array',
-                            data: listaContactos,
-                            key: 'IdSeguridad',
-                        },
-                        group: 'tipo',
-                    });
-
-                    $("#CasosGestion_Solicito").dxSelectBox({
-                        dataSource: sCasosGestion_Solicito,
-                        grouped: true,
-                    });
+            // Validar si el caso está vacío
+            if(casoCerrado != null){
+                // Desahbilitar campos si el caso está cerrado
+                if (casoCerrado.IntIdEstado == data.IntEstado) {    
+                    casoEstaCerrado = true;
                 }
-
-                return;
             }
 
-            // Crear objeto del nuevo Contacto
-            var ObjSolicitoCaso = ({
-                StrNombres: '',
-                StrApellidos: '',
-                tipo: 'Actual',
-                //IdSeguridad: '',
+            // Consultar lista de contactos del tercero
+            SrvCasos.ContactosReferencia(data.StrTercero, data.StrReferencia).then(function (response) {
+                let listaContactos = response.data;
+
+                // Limpiar campo Solicita
+                //Set_Eventos_StrSolicito(null, false);
+                $("#CasosGestion_Solicito").dxSelectBox({ value: null });
+
+                // Limpiar lista de contactos
+                //CasosGestion_Solicito.option('items', null);
+                $("#CasosGestion_Solicito").dxSelectBox({ dataSource: null });
+                $("#CasosGestion_Solicito").dxSelectBox('instance').option('items', null);
+            
+                // Actualizar lista Solicita
+                CasosGestion_Solicito.option('items', listaContactos);            
+
+                //// Si no se obtuvieron contactos, cambiar texto de la lista
+                //if(response.data.length == 0){
+                //    $("#Casos_Solicito").dxSelectBox({ noDataText: 'No se encontrarón contactos para el tercero y la referencia seleccionada.' });
+                //}
+
+                // Obtener nombre completo de quien solicitó el caso
+                const StrSolicito = data.StrSolicito;
+
+                // Validar si texto ingresado está vacío
+                if(StrSolicito == null || StrSolicito == ""){
+                    if(listaContactos){
+                        // Agrupar contactos
+                        const sCasosGestion_Solicito = new DevExpress.data.DataSource({
+                            store: {
+                                type: 'array',
+                                data: listaContactos,
+                                key: 'IdSeguridad',
+                            },
+                            group: 'tipo',
+                        });
+
+                        $("#CasosGestion_Solicito").dxSelectBox({
+                            dataSource: sCasosGestion_Solicito,
+                            grouped: true,
+                        });
+                    }
+
+                    return;
+                }
+
+                // Crear objeto del nuevo Contacto
+                var ObjSolicitoCaso = ({
+                    StrNombres: '',
+                    StrApellidos: '',
+                    tipo: 'Actual',
+                    //IdSeguridad: '',
+                });
+
+                // Crear objeto separado por espacio
+                let nuevoContacto = StrSolicito.split(' ');
+
+                // Obtener nombre
+                let nombreNuevoContacto = nuevoContacto[0];
+            
+                // Obtener apellidos
+                let apellidosNuevoContacto = nuevoContacto[1] ? nuevoContacto[1] + (nuevoContacto[2] ? ' ' + nuevoContacto[2] : '') : '';
+
+                // Actualizar datos contacto
+                ObjSolicitoCaso.StrNombres = nombreNuevoContacto;
+                ObjSolicitoCaso.StrApellidos = apellidosNuevoContacto;
+                ObjSolicitoCaso.StrTercero = Datos_Eventos_StrTercero;
+                //ObjSolicitoCaso.IdSeguridad = response.data[0].IdSeguridad;
+
+                const currentItems = CasosGestion_Solicito.option('items');
+                //const isItemInDataSource = currentItems.some((item) => item.IdSeguridad === ObjSolicitoCaso.IdSeguridad);
+            
+                //if (!isItemInDataSource) {
+                //if (!ObjSolicitoCaso.IdSeguridad) {
+                // Agregar registro a la lista de objeto
+                currentItems.unshift(ObjSolicitoCaso);
+
+                // Actualizar lista
+                CasosGestion_Solicito.option('items', currentItems);
+            
+                //// Seleccionar registro en la lista
+                //CasosGestion_Solicito.customItem = ObjSolicitoCaso;
+                //}            
+
+                // Agrupar contactos
+                const storeCasosGestion_Solicito = new DevExpress.data.DataSource({
+                    store: {
+                        type: 'array',
+                        data: currentItems,
+                        key: 'IdSeguridad',
+                    },
+                    group: 'tipo',
+                });
+
+                $("#CasosGestion_Solicito").dxSelectBox({
+                    dataSource: storeCasosGestion_Solicito,
+                    grouped: true,
+                });
+
+                //$("#CasosGestion_Solicito").dxSelectBox({ value: ({StrNombres: 'Walter', StrApellidos: 'Rodrigues'}) });
+                Set_Eventos_StrSolicito(ObjSolicitoCaso, casoEstaCerrado);
             });
 
-            // Crear objeto separado por espacio
-            let nuevoContacto = StrSolicito.split(' ');
+            CodigoCasosGlobal = data.IdSeguridad;
+            Set_Eventos_IntIdEvento(data.IntIdEvento, false);        
+            Set_Eventos_StrTercero(data.StrTercero, true);                      // Se carga deshabilitado porque no se debe cambiar el Tercero del caso después de creado.
+            Set_Eventos_StrDescripcion(data.StrDescripcion, casoEstaCerrado);
+            Set_Eventos_StrDiagnostico(data.StrDiagnostico, casoEstaCerrado);
+            Set_Eventos_StrCausa(data.StrCausa, casoEstaCerrado);
+            Set_Eventos_StrTipoEvento(data.StrTipoEvento, casoEstaCerrado);
+            Set_Eventos_IntEstado(data.IntEstado, casoEstaCerrado);
+            Set_Eventos_IntNivel(data.IntNivel, casoEstaCerrado);
+            Set_Eventos_StrReferencia(data.StrReferencia, casoEstaCerrado);
+            Set_Eventos_StrUsuarioAsignado(data.StrUsuarioAsignado, casoEstaCerrado);
+            Set_Eventos_StrArea(data.StrArea, casoEstaCerrado);
+            Set_Eventos_StrVersion(data.StrVersion, casoEstaCerrado);
+            Set_Eventos_IntPorAvance(data.IntPorAvance, casoEstaCerrado);
+            Set_Eventos_StrSolucion(data.StrSolucion, casoEstaCerrado);
+            Set_Eventos_DatFechaInicio(data.DatFechaInicio, casoEstaCerrado);
+            Set_Eventos_DatFechaProy(data.DatFechaProy, casoEstaCerrado);
+            Set_Eventos_DatFecha2(data.DatFecha2, casoEstaCerrado);
+            Set_Eventos_DatFecha3(data.DatFecha3, casoEstaCerrado);
+            Set_Eventos_DatFecha4(data.DatFecha4, casoEstaCerrado);
 
-            // Obtener nombre
-            let nombreNuevoContacto = nuevoContacto[0];
-            
-            // Obtener apellidos
-            let apellidosNuevoContacto = nuevoContacto[1] ? nuevoContacto[1] + (nuevoContacto[2] ? ' ' + nuevoContacto[2] : '') : '';
+            Set_Eventos_IntReqAccion(data.IntReqAccion, casoEstaCerrado);
+            Set_Eventos_IntAccion(data.IntAccion, casoEstaCerrado);
+            Set_Eventos_IntSatisfaccion(data.IntSatisfaccion, casoEstaCerrado);
 
-            // Actualizar datos contacto
-            ObjSolicitoCaso.StrNombres = nombreNuevoContacto;
-            ObjSolicitoCaso.StrApellidos = apellidosNuevoContacto;
-            ObjSolicitoCaso.StrTercero = Datos_Eventos_StrTercero;
-            //ObjSolicitoCaso.IdSeguridad = response.data[0].IdSeguridad;
+            //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
+            /*
+            Set_Eventos_IntEmpresa(data.IntEmpresa, true);
+            Set_Eventos_IntTransaccion(data.IntTransaccion, true);
+            Set_Eventos_IntDocumento(data.IntDocumento, true);
+            Set_Eventos_DatFecha(data.DatFecha, true);
+            Set_Eventos_Oportunidad(data.Oportunidad, true);
+            Set_Eventos_StrRecibio(data.StrRecibio, true);
+            Set_Eventos_StrAtendio(data.StrAtendio, true);
+            Set_Eventos_StrUsuarioCerro(data.StrUsuarioCerro, true);
+            Set_Eventos_DatFechaSol(data.DatFechaSol, true);
+            Set_Eventos_StrTipoEventoI(data.StrTipoEventoI, true);
+            Set_Eventos_DatFechaDiagnostico(data.DatFechaDiagnostico, true);
+            Set_Eventos_DatFechaCerro(data.DatFechaCerro, true);
+            Set_Eventos_DatFechaUltAct(data.DatFechaUltAct, true);
+            Set_Eventos_StrTiempo(data.StrTiempo, true);
+            Set_Eventos_IntValor(data.IntValor, true);
+            Set_Eventos_IntActualizado(data.IntActualizado, true);
+            Set_Eventos_IntPrioridad(data.IntPrioridad, true);                
+            Set_Eventos_IntEnvioEmail(data.IntEnvioEmail, true);
+            Set_Eventos_IntEventoOrigen(data.IntEventoOrigen, true);        
+            Set_Eventos_StrParametro4(data.StrParametro4, true);        
+            */
 
-            const currentItems = CasosGestion_Solicito.option('items');
-            //const isItemInDataSource = currentItems.some((item) => item.IdSeguridad === ObjSolicitoCaso.IdSeguridad);
-            
-            //if (!isItemInDataSource) {
-            //if (!ObjSolicitoCaso.IdSeguridad) {
-            // Agregar registro a la lista de objeto
-            currentItems.unshift(ObjSolicitoCaso);
-
-            // Actualizar lista
-            CasosGestion_Solicito.option('items', currentItems);
-            
-            //// Seleccionar registro en la lista
-            //CasosGestion_Solicito.customItem = ObjSolicitoCaso;
-            //}            
-
-            // Agrupar contactos
-            const storeCasosGestion_Solicito = new DevExpress.data.DataSource({
-                store: {
-                    type: 'array',
-                    data: currentItems,
-                    key: 'IdSeguridad',
-                },
-                group: 'tipo',
-            });
-
-            $("#CasosGestion_Solicito").dxSelectBox({
-                dataSource: storeCasosGestion_Solicito,
-                grouped: true,
-            });
-
-            //$("#CasosGestion_Solicito").dxSelectBox({ value: ({StrNombres: 'Walter', StrApellidos: 'Rodrigues'}) });
-            Set_Eventos_StrSolicito(ObjSolicitoCaso, false);
-        });
-
-        CodigoCasosGlobal = data.IdSeguridad;
-        Set_Eventos_IntIdEvento(data.IntIdEvento, false);        
-        Set_Eventos_StrTercero(data.StrTercero, true);                      // Se carga deshabilitado porque no se debe cambiar el Tercero del caso después de creado.
-        Set_Eventos_StrDescripcion(data.StrDescripcion, false);
-        Set_Eventos_StrDiagnostico(data.StrDiagnostico, false);
-        Set_Eventos_StrCausa(data.StrCausa, false);
-        Set_Eventos_StrTipoEvento(data.StrTipoEvento, false);
-        Set_Eventos_IntEstado(data.IntEstado, false);
-        Set_Eventos_IntNivel(data.IntNivel, false);
-        Set_Eventos_StrReferencia(data.StrReferencia, false);
-        Set_Eventos_StrUsuarioAsignado(data.StrUsuarioAsignado, false);
-        Set_Eventos_StrArea(data.StrArea, false);
-        Set_Eventos_StrVersion(data.StrVersion, false);
-        Set_Eventos_StrSolucion(data.StrSolucion, false);
-        Set_Eventos_DatFechaInicio(data.DatFechaInicio, false);
-        Set_Eventos_DatFechaProy(data.DatFechaProy, false);
-        Set_Eventos_DatFecha2(data.DatFecha2, false);
-        Set_Eventos_DatFecha3(data.DatFecha3, false);
-        Set_Eventos_DatFecha4(data.DatFecha4, false);
-
-        Set_Eventos_IntPorAvance(data.IntPorAvance, false);
-
-
-        //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
-        /*
-        Set_Eventos_IntEmpresa(data.IntEmpresa, true);
-        Set_Eventos_IntTransaccion(data.IntTransaccion, true);
-        Set_Eventos_IntDocumento(data.IntDocumento, true);
-        Set_Eventos_DatFecha(data.DatFecha, true);
-        Set_Eventos_Oportunidad(data.Oportunidad, true);
-        Set_Eventos_StrRecibio(data.StrRecibio, true);
-        Set_Eventos_StrAtendio(data.StrAtendio, true);
-        Set_Eventos_StrUsuarioCerro(data.StrUsuarioCerro, true);
-        Set_Eventos_DatFechaSol(data.DatFechaSol, true);
-        Set_Eventos_StrTipoEventoI(data.StrTipoEventoI, true);
-        Set_Eventos_DatFechaDiagnostico(data.DatFechaDiagnostico, true);
-        Set_Eventos_DatFechaCerro(data.DatFechaCerro, true);
-        Set_Eventos_DatFechaUltAct(data.DatFechaUltAct, true);
-        Set_Eventos_StrTiempo(data.StrTiempo, true);
-        Set_Eventos_IntValor(data.IntValor, true);
-        Set_Eventos_IntActualizado(data.IntActualizado, true);
-        Set_Eventos_IntPrioridad(data.IntPrioridad, true);        
-        Set_Eventos_IntReqAccion(data.IntReqAccion, true);
-        Set_Eventos_IntAccion(data.IntAccion, true);
-        Set_Eventos_IntSatisfaccion(data.IntSatisfaccion, true);
-        Set_Eventos_IntEnvioEmail(data.IntEnvioEmail, true);
-        Set_Eventos_IntEventoOrigen(data.IntEventoOrigen, true);        
-        Set_Eventos_StrParametro4(data.StrParametro4, true);        
-        */
-
-        Proceso = "Editar";
+            Proceso = "Editar";        
       
-        //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-        $('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-        $('#CONTROLADOR_CAMPO').focus();
+            //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
+            $('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
+            $('#CONTROLADOR_CAMPO').focus();
+        });         
     }
 
     // Consultar caso por medio del código
@@ -4507,6 +4447,7 @@ Datos_Eventos_StrParametro4;
         Set_Eventos_StrUsuarioAsignado(null, false);
         Set_Eventos_StrArea(null, false);
         Set_Eventos_StrVersion(null, false);
+        Set_Eventos_IntPorAvance(null, false);
         Set_Eventos_StrSolucion(null, false);
         Set_Eventos_DatFechaInicio(null, false);
         Set_Eventos_DatFechaProy(null, false);
@@ -4514,7 +4455,9 @@ Datos_Eventos_StrParametro4;
         Set_Eventos_DatFecha3(null, false);
         Set_Eventos_DatFecha4(null, false);   
 
-        Set_Eventos_IntPorAvance(null, false);
+        Set_Eventos_IntReqAccion(null, false);
+        Set_Eventos_IntAccion(null, false);
+        Set_Eventos_IntSatisfaccion(null, false);
 
 
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
@@ -4535,10 +4478,7 @@ Datos_Eventos_StrParametro4;
         Set_Eventos_StrTiempo('', false);
         Set_Eventos_IntValor('', false);
         Set_Eventos_IntActualizado('', false);
-        Set_Eventos_IntPrioridad('', false);        
-        Set_Eventos_IntReqAccion('', false);
-        Set_Eventos_IntAccion('', false);
-        Set_Eventos_IntSatisfaccion('', false);
+        Set_Eventos_IntPrioridad('', false);                
         Set_Eventos_IntEnvioEmail('', false);
         Set_Eventos_IntEventoOrigen('', false);        
         Set_Eventos_StrParametro4('', false);        
@@ -4631,6 +4571,10 @@ function Set_Eventos_StrArea(StrArea_Eventos, deshabilitado){
 function Set_Eventos_StrVersion(StrVersion_Eventos, deshabilitado){
     $('#CasosGestion_Version').dxLookup({value: StrVersion_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
 }
+// Avance
+function Set_Eventos_IntPorAvance(IntPorAvance_Eventos, deshabilitado){
+    $('#CasosGestion_PorcentajeAvance').dxSlider({value: IntPorAvance_Eventos, disabled: deshabilitado});
+}
 // Solución
 function Set_Eventos_StrSolucion(StrSolucion_Eventos, deshabilitado){
     $('#CasosGestion_Solucion').dxTextArea({value: StrSolucion_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
@@ -4655,12 +4599,19 @@ function Set_Eventos_DatFecha3(DatFecha3_Eventos, deshabilitado){
 function Set_Eventos_DatFecha4(DatFecha4_Eventos, deshabilitado){
     $('#CasosGestion_Fecha4').dxDateBox({value: DatFecha4_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
 }
-
-// Avance
-function Set_Eventos_IntPorAvance(IntPorAvance_Eventos, deshabilitado){
-    $('#CasosGestion_PorcentajeAvance').dxSlider({value: IntPorAvance_Eventos, disabled: deshabilitado});
+// ¿Requiere acción correctiva?
+function Set_Eventos_IntReqAccion(IntReqAccion_Eventos, deshabilitado){
+    $('#CasosGestion_ReqAccionCorrectiva').dxCheckBox({value: IntReqAccion_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
 }
 
+
+function Set_Eventos_IntAccion(IntAccion_Eventos, deshabilitado){
+    $('#txtEventos_IntAccion').dxTextBox({value: IntAccion_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+}
+
+function Set_Eventos_IntSatisfaccion(IntSatisfaccion_Eventos, deshabilitado){
+    $('#CasosGestion_Satisfaccion').dxCheckBox({value: IntSatisfaccion_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+}
 
 
 /*
@@ -4730,18 +4681,6 @@ function Set_Eventos_IntActualizado(IntActualizado_Eventos, deshabilitado){
 
 function Set_Eventos_IntPrioridad(IntPrioridad_Eventos, deshabilitado){
     $('#txtEventos_IntPrioridad').dxTextBox({value: IntPrioridad_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
-}
-
-function Set_Eventos_IntReqAccion(IntReqAccion_Eventos, deshabilitado){
-    $('#txtEventos_IntReqAccion').dxTextBox({value: IntReqAccion_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
-}
-
-function Set_Eventos_IntAccion(IntAccion_Eventos, deshabilitado){
-    $('#txtEventos_IntAccion').dxTextBox({value: IntAccion_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
-}
-
-function Set_Eventos_IntSatisfaccion(IntSatisfaccion_Eventos, deshabilitado){
-    $('#txtEventos_IntSatisfaccion').dxTextBox({value: IntSatisfaccion_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
 }
 
 function Set_Eventos_IntEnvioEmail(IntEnvioEmail_Eventos, deshabilitado){
