@@ -89,7 +89,6 @@ namespace HGICtrlCrm
 
             return objeto_retorno;
         }
-        #endregion
 
         /// <summary>
         /// Actualizar
@@ -107,6 +106,7 @@ namespace HGICtrlCrm
 
             return objeto_retorno;
         }
+        #endregion
 
         #region Eliminar
         /// <summary>

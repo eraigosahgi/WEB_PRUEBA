@@ -63,6 +63,7 @@
     </Compile>
     <Compile Include="Maestros\Ctrl_Actividades.cs" />
     <Compile Include="Maestros\Ctrl_ActividadTipoEvento.cs" />
+    <Compile Include="Maestros\Ctrl_AgendaEstados.cs" />
     <Compile Include="Maestros\Ctrl_Areas.cs" />
     <Compile Include="Maestros\Ctrl_Diagnosticos.cs" />
     <Compile Include="Maestros\Ctrl_Estados.cs" />

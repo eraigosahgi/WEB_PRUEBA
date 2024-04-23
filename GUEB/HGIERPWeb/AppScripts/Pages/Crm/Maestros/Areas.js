@@ -276,6 +276,242 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
 	    validationGroup: ValidarGestionAreas
 	});
 
+    function ConsultarAgendaEstados(parametro_filtro) {
+
+        //Grid agenda estados clasificaciones
+        $("#gridAgendaEstadosClasificaciones").dxDataGrid({
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/ConsultarNew',
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/Insertar?param_filtro=' + parametro_filtro,
+                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/ActualizarNew',
+                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/Eliminar',
+                onBeforeSend: function (method, ajaxOptions) {
+
+                    ajaxOptions.data.filter = "['StrIdArea','" + parametro_filtro + "']"
+
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            sorting: {
+                mode: 'multiple',
+            },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
+            editing: {
+                mode: "row",
+                startEditAction: 'dblClick',
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                useIcons: true,
+                newRowPosition: 'last',
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IdSeguridad"],
+            filterRow: {
+                visible: true,
+                //applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            filterValue: ["IntTipo", "=", [1]],
+            // Insertar
+            onRowInserting: function (e) {
+                $("#gridAgendaEstadosClasificaciones").dxDataGrid({ focusedRowKey: "" });
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
+            },
+
+            //Actualizar
+            onRowUpdating: function (e) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            },
+
+            //Eliminar
+            onRowRemoved: function (e) {
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            },
+
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            $("#gridAgendaEstadosClasificaciones").dxDataGrid("instance").refresh();
+                        }
+                    }
+                })
+            },
+            columns: [
+                    {
+                        caption: 'Tipo',
+                        dataType: 'number',
+                        dataField: 'IntTipo',
+                        value: 1,
+                        visible: false
+                    },
+                    {
+                        caption: 'Código',
+                        dataType: 'string',
+                        dataField: 'IntCodigo',
+                    },
+                    {
+                        caption: 'Descripcion',
+                        dataType: 'string',
+                        dataField: 'StrNombre',
+                    },
+                    {
+                        caption: 'Color',
+                        dataType: 'number',
+                        dataField: 'StrValor',
+                    },
+            ]
+        });
+
+        //Grid agenda estados estado
+        $("#gridAgendaEstadosEstado").dxDataGrid({
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/ConsultarNew',
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/Insertar?param_filtro=' + parametro_filtro,
+                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/ActualizarNew',
+                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/AgendaEstados/Eliminar',
+                onBeforeSend: function (method, ajaxOptions) {
+
+                    ajaxOptions.data.filter = "['StrIdArea','" + parametro_filtro + "']"
+
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            sorting: {
+                mode: 'multiple',
+            },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
+            editing: {
+                mode: "row",
+                startEditAction: 'dblClick',
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                useIcons: true,
+                newRowPosition: 'last',
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IdSeguridad"],
+            filterRow: {
+                visible: true,
+                //applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            filterValue: ["IntTipo", "=", [2]],
+            // Insertar
+            onRowInserting: function (e) {
+                $("#gridAgendaEstadosEstado").dxDataGrid({ focusedRowKey: "" });
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
+            },
+
+            //Actualizar
+            onRowUpdating: function (e) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            },
+
+            //Eliminar
+            onRowRemoved: function (e) {
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            },
+
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            $("#gridAgendaEstadosEstado").dxDataGrid("instance").refresh();
+                        }
+                    }
+                })
+            },
+            columns: [
+                    {
+                        caption: 'Tipo',
+                        dataType: 'number',
+                        dataField: 'IntTipo',
+                        value: 2,
+                        visible: false
+                    },
+                    {
+                        caption: 'Código',
+                        dataType: 'string',
+                        dataField: 'IntCodigo',
+                    },
+                    {
+                        caption: 'Descripcion',
+                        dataType: 'string',
+                        dataField: 'StrNombre',
+                    },
+                    {
+                        caption: 'Color',
+                        dataType: 'number',
+                        dataField: 'StrValor',
+                    },
+            ]
+        });
+
+    }
+
     // Código
     $('#txtAreas_StrIdArea').dxTextBox({
         tabIndex: codpermiso_Areas + '0',
@@ -743,6 +979,8 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
         //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
         $('input[accesskey="Areas_StrDescripcion"]').attr('id', 'Areas_StrDescripcion');
         $('#Areas_StrDescripcion').focus();
+
+        ConsultarAgendaEstados(data.StrIdArea);
 
         $('#panel_foto_area').show();
         if (data.FotoArea != undefined && data.FotoArea != "") {

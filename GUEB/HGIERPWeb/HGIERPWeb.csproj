@@ -408,6 +408,7 @@
     <Content Include="AppScripts\Services\Contable\Procesos\SrvGruposContables.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvActividades.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvActividadTipoEvento.js" />
+    <Content Include="AppScripts\Services\Crm\Maestros\SrvAgendaEstados.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvAreas.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvDiagnosticos.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvEstados.js" />
@@ -3816,7 +3817,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53630/</IISUrl>
+          <IISUrl>http://localhost:53526/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

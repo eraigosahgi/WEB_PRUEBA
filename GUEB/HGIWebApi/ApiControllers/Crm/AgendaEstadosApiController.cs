@@ -1,0 +1,366 @@
+using DevExtreme.AspNet.Mvc;
+using HGICtrlAdministrativo.Informes;
+using HGICtrlAdministrativo.Movimientos;
+using HGICtrlAdministrativo.Movimientos.Herramientas;
+using HGICtrlAdministrativo;
+using HGICtrlGeneral;
+using HGICtrlGeneral.Usuarios;
+using HGICtrlUtilidades;
+using HGIData.Modelo;
+using HGIWebApi.Controllers.Autenticacion;
+using HGIWebApi.Properties;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web;
+using System.Web.Http;
+using WebApi.Jwt.Filters;
+using HGICtrlCrm;
+using System.Net.Http.Formatting;
+
+namespace HGIWebApi.ApiControllers
+{
+    [Route("api/AgendaEstados/{action}")]
+    public class AgendaEstadosApiController : ApiController
+    {
+
+        //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
+        //En caso de no existir crearlo con el nombre del controlador
+        private string CodigoOpcion = CodigosPermisos.Areas;
+
+
+        #region Insertar
+        [JwtAuthentication]
+        [HttpPost]
+        public HttpResponseMessage Insertar(FormDataCollection form, string param_filtro)
+        {
+
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_AgendaEstados _ctrl = new Ctrl_AgendaEstados(auth);
+
+                var values = form.Get("values");
+
+                var newRegistro = new TblAgendaEstados();
+
+                newRegistro.StrIdArea = param_filtro;
+
+                JsonConvert.PopulateObject(values, newRegistro);
+
+                //Guardamos registro
+                _ctrl.Insertar(newRegistro);
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage Actualizar(TblAgendaEstados Objeto)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_AgendaEstados _ctrl = new Ctrl_AgendaEstados(auth);
+
+                TblAgendaEstados tabla = _ctrl.Actualizar(Objeto);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage ActualizarNew(FormDataCollection form)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Guid key = Guid.Parse(form.Get("key"));
+                var values = form.Get("values");
+
+                Ctrl_AgendaEstados _ctrl = new Ctrl_AgendaEstados(auth);
+
+                var registro = _ctrl.Consultar(key);
+
+                if (registro == null)
+                {
+                    throw new ApplicationException("No se encontro registro: " + key);
+                }
+
+                JsonConvert.PopulateObject(values, registro);
+
+                _ctrl.Actualizar(registro);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        public HttpResponseMessage Eliminar(FormDataCollection form)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_AgendaEstados _ctrl = new Ctrl_AgendaEstados(auth);
+
+                var key = Guid.Parse(form.Get("key"));
+
+                _ctrl.Eliminar(key);
+
+                return Request.CreateResponse(HttpStatusCode.OK);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Consultar
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage Consultar(bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_AgendaEstados _ctrl = new Ctrl_AgendaEstados(auth);
+
+                List<TblAgendaEstados> datos = _ctrl.Consultar();
+
+                object resultado;
+
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_AgendaEstados _objeto = new Ctrl_AgendaEstados(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_AgendaEstados _objeto = new Ctrl_AgendaEstados(auth);
+                var resultado = _objeto.Obtener(loadOptions);
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+        #endregion
+
+        //Convertir
+        #region Convertir
+
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">Lista de TblAgendaEstados</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(List<TblAgendaEstados> result)
+        {
+
+            object resultado = result.Select(res => new
+            {
+                res.StrIdArea,
+                res.IntTipo,
+                res.IntCodigo,
+                res.StrNombre,
+                res.StrValor,
+                res.IdSeguridad,
+            });
+
+            return resultado;
+        }
+
+        /// <summary>
+        /// Crea el objeto de retorno para la API
+        /// </summary>
+        /// <param name="result">TblAgendaEstados</param>
+        /// <returns>Objeto de retorno de API</returns>
+        private static object Convertir(TblAgendaEstados res)
+        {
+
+            object resultado = new
+            {
+                res.StrIdArea,
+                res.IntTipo,
+                res.IntCodigo,
+                res.StrNombre,
+                res.StrValor,
+                res.IdSeguridad,
+            };
+
+            return resultado;
+        }
+
+        #endregion
+
+        #region ConvertirColor
+        public partial class TblAgendaEstadosJS
+        {
+            public string StrIdArea { get; set; }
+            public int IntTipo { get; set; }
+            public int IntCodigo { get; set; }
+            public string StrNombre { get; set; }
+            public int StrValor { get; set; }
+            public System.Guid IdSeguridad { get; set; }
+        }
+        private retorno_objeto validarColor(string color)
+        {
+            retorno_objeto resultado = new retorno_objeto();
+
+            if (color.Contains("rgba"))
+            {
+                int IndexIni = color.IndexOf("(") + 1;
+                int IndexFin = color.IndexOf(")") - IndexIni;
+
+                string valoresStr = color.Substring(IndexIni, IndexFin);
+                string[] valores = valoresStr.Split(',');
+
+                resultado.R = int.Parse(valores[0]);
+                resultado.G = int.Parse(valores[1]);
+                resultado.B = int.Parse(valores[2]);
+
+            }
+            else
+            {
+                int IndexIni = color.IndexOf("R=") + 2;
+                int IndexFin = color.IndexOf(",", IndexIni) - IndexIni;
+                resultado.R = int.Parse(color.Substring(IndexIni, IndexFin));
+
+                IndexIni = color.IndexOf("G=") + 2;
+                IndexFin = color.IndexOf(",", IndexIni) - IndexIni;
+                resultado.G = int.Parse(color.Substring(IndexIni, IndexFin));
+
+                IndexIni = color.IndexOf("B=") + 2;
+                IndexFin = color.IndexOf("]", IndexIni) - IndexIni;
+                resultado.B = int.Parse(color.Substring(IndexIni, IndexFin));
+
+            }
+
+            return resultado;
+
+        }
+        private class retorno_objeto
+        {
+            public int R { get; set; }
+            public int G { get; set; }
+            public int B { get; set; }
+        }
+        #endregion
+
+    }
+
+}
