@@ -1274,8 +1274,10 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             // Validar si el campo está vacío
                             if (txt_hgi_Casos_FiltroCaso == undefined || txt_hgi_Casos_FiltroCaso === '') {
                                 // Limpiar filtro
-                                gridCasos.filter([]);
+                                //gridCasos.filter([]);
+                                $("#gridCasos").hide();
                             } else {
+                                Maestro_Casos_Obtener();
                                 // Filtrar datos grid por Caso
                                 gridCasos.filter(['IntIdEvento', '=', txt_hgi_Casos_FiltroCaso]);
     
@@ -1298,8 +1300,10 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     // Validar si el campo está vacío
                     if (txt_hgi_Casos_FiltroCaso == undefined || txt_hgi_Casos_FiltroCaso === '') {
                         // Limpiar filtro
-                        gridCasos.filter([]);
+                        //gridCasos.filter([]);
+                        $("#gridCasos").hide();
                     } else {
+                        Maestro_Casos_Obtener();
                         // Filtrar datos grid por Caso
                         gridCasos.filter(['IntIdEvento', '=', txt_hgi_Casos_FiltroCaso]);
     
@@ -1317,15 +1321,14 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
         // Botón Filtrar
         const CasosConsulta_BtnFiltrar = $("#CasosConsulta_BtnFiltrar").dxButton({
             tabIndex: codpermiso_Casos + 8,
-            icon: "filter",
+            //icon: "filter",
             width: '100%',
             stylingMode: 'contained',
-            text: "Filtrar casos",
+            text: "Consultar",
             type: 'success',
             onClick: function (e) {
-                /**
-                 * Filtrar casos
-                 */ 
+                //Filtrar casos
+                Maestro_Casos_Obtener();
                 // Declarar objeto vacío para los filtros
                 const filters = [];
 
@@ -1408,9 +1411,11 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
         }
 
         // Consultar casos
-        Maestro_Casos_Obtener();
+        //Maestro_Casos_Obtener();
 
         function Maestro_Casos_Obtener() {
+
+            $("#gridCasos").show();
             // Permisos
             Casos_PermisosUsuario_Agregar = Casos_PermisosUsuario.Ingresar;
             Casos_PermisosUsuario_Editar = Casos_PermisosUsuario.Editar;
@@ -1420,10 +1425,10 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             $("#gridCasos").dxDataGrid({});
 
             // Limpiar filtros
-            CasosConsulta_LimpiarFiltros();
+            //CasosConsulta_LimpiarFiltros();
 
             // Limpiar campo Caso
-            $("#CasosConsulta_FiltroCaso").dxNumberBox({ value: null });
+            //$("#CasosConsulta_FiltroCaso").dxNumberBox({ value: null });
 
             Casos_Storage = [];
             AlmacenCasos = new DevExpress.data.ArrayStore({
@@ -1552,9 +1557,22 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 selection: {
                     mode: 'single',
                 },
+                onRowClick(e) {
+                    const clickedRowKey = e.key;
+                    const abierta = e.component.isRowExpanded(clickedRowKey);
+
+                    if (abierta) {
+                        e.component.collapseAll(-1);
+                    } else {
+                        e.component.expandRow(clickedRowKey);
+                    }
+                },
                 onSelectionChanged(e) {
                     e.component.collapseAll(-1);
-                    e.component.expandRow(e.currentSelectedRowKeys[0]);
+                    setTimeout(function () {
+                        e.component.expandRow(e.currentSelectedRowKeys[0]);
+                    }, 10);
+                    
                 },
                 columns: [
 			        {
