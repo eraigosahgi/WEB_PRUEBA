@@ -140,7 +140,13 @@ namespace HGIDataMigraciones
 				IF  not exists 
 				(SELECT * FROM TblMMConceptos where StrIdConcepto = '8421')
 				BEGIN
-					INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8421', '8421 - Deduccion por perdida de enajenacion de plusvalia');
+					INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8421', '8421 - Deducción por pérdida en la enajenación de activos. E.T., art. 148');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptos where StrIdConcepto = '8422')
+				BEGIN
+					INSERT INTO TblMMConceptos (StrIdConcepto,StrDescripcion) VALUES('8422', '8422 - Deducción por pérdida en la enajenación de plusvalía. E.T., art. 154');
 				END
 
 				/* INSERCIÓN CONCEPTOS FORMATOS MEDIOS MAGNETICOS */
@@ -193,9 +199,15 @@ namespace HGIDataMigraciones
 				END
 
 				IF  not exists 
-				(SELECT * FROM TblMMConceptosFormato where StrConcepto = '8420' AND StrFormato = '1011')
+				(SELECT * FROM TblMMConceptosFormato where StrConcepto = '8421' AND StrFormato = '1011')
 				BEGIN
 					INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('8421', '1011');
+				END
+
+				IF  not exists 
+				(SELECT * FROM TblMMConceptosFormato where StrConcepto = '8422' AND StrFormato = '1011')
+				BEGIN
+					INSERT INTO TblMMConceptosFormato(StrConcepto,StrFormato) VALUES('8422', '1011');
 				END
 
 				/*Se habilitan todos los trigger de la tabla*/
