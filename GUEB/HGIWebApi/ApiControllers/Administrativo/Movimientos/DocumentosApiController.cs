@@ -21,6 +21,7 @@ using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
+using static HGInetFormularios.Ctrl_OrdenCompra;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 {
@@ -2114,7 +2115,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         [JwtAuthentication]
         [HttpPost]
         [Route("api/WMS/ObtenerPedidosPendientes")]
-        public HttpResponseMessage ObtenerPedidosPendientes(ObjFiltrosPedidos filtros)
+        public HttpResponseMessage ObtenerPedidosPendientes(ObjFiltrosPedidosHappgi filtros)
         {
             try
             {
@@ -2122,14 +2123,21 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
 
-
                 HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
 
                 ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
 
                 obj_variables_globales = proceso_admin.EstablecerConexion(23, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
-                DataTable datos = proceso_admin.ObtenerPedidos(filtros.transaccion, filtros.proceso, obj_variables_globales);
+                ObjFiltrosPedidos obj = new ObjFiltrosPedidos();
+
+                obj.transaccion = filtros.transaccion;
+                obj.bodega = filtros.bodega;
+                obj.parametrodoc1 = filtros.parametrodoc1;
+                obj.tercero = filtros.tercero;
+                obj.proceso = filtros.proceso;
+
+                DataTable datos = proceso_admin.ObtenerPedidos(obj, obj_variables_globales);
 
                 List<string> documentos = new List<string>();
 
@@ -2137,17 +2145,11 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 {
                     try
                     {
-
                         documentos.Add(registro["Enviar"].ToString());
-
                     }
                     catch (Exception ex)
-                    {
-
-
-                    }
+                    { }
                 }
-
 
                 ////Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, datos);
@@ -2231,6 +2233,50 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
         }
 
+
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/WMS/ActualizarRutaDocumento")]
+        public HttpResponseMessage ActualizarRutaDocumento(List<TblDocumentos> TblDocumentos)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
+
+                foreach (var item in TblDocumentos)
+                {
+                    TblDocumentos doc = _documento.ConsultarPorCodigo(item.IntTransaccion, item.IntDocumento);
+
+                    doc.StrParametroDoc = item.StrParametroDoc;
+
+                    //Guardamos registro
+                    TblDocumentos documento = _documento.Edit(doc); 
+                }
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, true);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+
+
+
+
         public class ProductoAgrupado
         {
             public string Producto { get; set; }
@@ -2245,14 +2291,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             public string Documento { get; set; }
         }
 
-        public class ObjFiltrosPedidos
+        public class ObjFiltrosPedidosHappgi
         {
             public string transaccion { get; set; }
             public string bodega { get; set; }
             public string parametrodoc1 { get; set; }
             public string tercero { get; set; }
-            public string dependencia { get; set; }
-            public string sector { get; set; }
             public int proceso { get; set; }
         }
 
