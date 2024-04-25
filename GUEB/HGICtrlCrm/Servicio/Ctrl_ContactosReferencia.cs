@@ -53,6 +53,8 @@ namespace HGICtrlCrm.Servicio
                                 //StrCiudad = contactos.StrCiudad,
                                 tipo = "Lista de contactos",
                                 IdSeguridad = c.IdSeguridad,
+
+
                             }).Distinct().ToList();
                 
                 // Realizar consulta

@@ -9,6 +9,9 @@ using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm.Servicio;
 using DevExtreme.AspNet.Mvc;
+using FworkHgi;
+using HGICtrlAdministrativo.Movimientos;
+using System.Collections.Generic;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -83,6 +86,42 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
+
+
+        /// <summary>
+        /// Consulta lista de referencias del tercero por medio del número de identificación sin paginar.
+        /// </summary>
+        /// <param name="codigo_tercero">Número de identificación del tercero.</param>
+        /// <param name="valida_permiso"></param>
+        /// <returns>Lista de referencias del tercero.</returns>
+        /// <author>Walter Rodríguez C.</author>
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarContactos(string codigo_tercero, string codigo_referencia, bool valida_permiso = true)
+        {
+            try
+            {
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_ProcesosAdmin ctrl_admin = new Ctrl_ProcesosAdmin(auth);
+
+                var resultado = ctrl_admin.GetDirectoresProyecto(codigo_tercero, codigo_referencia, 0).ToString();
+
+                var lista = Cl_Coleccion.ConvertirLista(resultado, '-' );
+
+                // Devolver resultados
+                return Request.CreateResponse(HttpStatusCode.OK, lista);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+
+
+
         #endregion
     }
 }

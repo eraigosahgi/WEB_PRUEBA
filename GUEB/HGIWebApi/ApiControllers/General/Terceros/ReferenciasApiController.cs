@@ -1,4 +1,5 @@
 ﻿using DevExtreme.AspNet.Mvc;
+using HGICtrlAdministrativo.Movimientos;
 using HGICtrlGeneral.Terceros;
 using HGICtrlUtilidades;
 using HGIData.Modelo;
@@ -32,7 +33,7 @@ namespace HGIWebApi.ApiControllers
                     CodigoOpcion = CodigosPermisos.ReferenciasCasos;//Permiso CRM
                     break;
                 default:
-                    CodigoOpcion = CodigosPermisos.Productos; //Permiso administrativo
+                    CodigoOpcion = CodigosPermisos.Referencias; //Permiso administrativo
                     break;
             }
         }
@@ -291,34 +292,21 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
-
-        /// <summary>
-        /// Consulta lista de referencias paginados según NIT
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <param name="skip"></param>
-        /// <param name="take"></param>
-        /// <param name="valida_permiso"></param>
-        /// <returns>Lista de referencias</returns>
-        /// <author>Walter Rodríguez C.</author>
         [JwtAuthentication]
         [HttpGet]
-        [Route("api/Referencias/ObtenerListaCasoNuevo")]
-        public HttpResponseMessage ObtenerListaCasoNuevo(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        [Route("api/Referencias/ValidaContrato")]
+        public HttpResponseMessage ValidaContrato(string codigo_tercero, string codigo_referencia, bool valida_permiso = false)
         {
             try
             {
-                // Actualizar permiso
-                ActualizarPermisoAplicacion();
-
                 // Obtener datos de autenticación
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-                HGICtrlGeneral.Terceros.Ctrl_Referencias _objeto = new HGICtrlGeneral.Terceros.Ctrl_Referencias(auth);
 
-                // Consultar referencias
-                var resultado = _objeto.Obtener(loadOptions, auth.Empresa_Identificacion);
+                Ctrl_ProcesosAdmin ctrl_admin = new Ctrl_ProcesosAdmin(auth);
 
-                // Devolver resultado
+                var resultado = ctrl_admin.TerceroReferenciaValida(codigo_tercero, codigo_referencia, DateTime.Now);
+
+                // Devolver resultados
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception ex)
@@ -327,38 +315,7 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
-        /// <summary>
-        /// Consulta lista de referencias según NIT sin paginar.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <param name="valida_permiso"></param>
-        /// <returns>Lista de referencias</returns>
-        /// <author>Walter Rodríguez C.</author>
-        [JwtAuthentication]
-        [HttpGet]
-        [Route("api/Referencias/ObtenerListaCasoNuevo")]
-        public HttpResponseMessage ObtenerListaCasoNuevo(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
-        {
-            try
-            {
-                // Actualizar permiso
-                ActualizarPermisoAplicacion();
 
-                // Obtener datos de autenticación
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
-                HGICtrlGeneral.Terceros.Ctrl_Referencias _objeto = new HGICtrlGeneral.Terceros.Ctrl_Referencias(auth);
-
-                // Consultar referencias
-                var resultado = _objeto.Obtener(loadOptions, auth.Empresa_Identificacion);
-
-                // Devolver resultado
-                return Request.CreateResponse(HttpStatusCode.OK, resultado);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-            }
-        }
         #endregion
 
         #region Convertir

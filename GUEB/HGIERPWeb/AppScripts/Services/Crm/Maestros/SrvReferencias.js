@@ -53,4 +53,14 @@ app.service('SrvReferencias', function ($http, $location, $q) {
         });
     }
 
+    // Validar Contrato
+    this.ValidaContrato = function (codigo_tercero, codigo_referencia) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Referencias/ValidaContrato?codigo_tercero=' + codigo_tercero + '&codigo_referencia=' + codigo_referencia).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
 });

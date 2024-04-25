@@ -433,6 +433,7 @@
     <Compile Include="ApiControllers\Crm\ReferenciaMarcaApiController.cs" />
     <Compile Include="ApiControllers\Crm\ResultadosApiController.cs" />
     <Compile Include="ApiControllers\Crm\Servicio\CasosApiController.cs" />
+    <Compile Include="ApiControllers\Crm\Servicio\DetalleEventosApiController.cs" />
     <Compile Include="ApiControllers\Crm\TiposEventoApiController.cs" />
     <Compile Include="ApiControllers\Crm\VersionesApiController.cs" />
     <Compile Include="ApiControllers\DemoController.cs" />
@@ -478,6 +479,7 @@
     <Compile Include="ApiControllers\General\Localizacion\SectoresApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\ZonasApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\ReferenciasApiController.cs" />
+    <Compile Include="ApiControllers\General\Terceros\ReferenciasTerceroApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\VendedoresApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\VinculadosApiController.cs" />
     <Compile Include="ApiControllers\General\Usuarios\OpcionesExtrasPorUsuarioApiController.cs" />
@@ -727,7 +729,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60526/</IISUrl>
+          <IISUrl>http://localhost:60630/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

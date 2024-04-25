@@ -186,35 +186,6 @@ namespace HGICtrlGeneral.Terceros
         }
 
         /// <summary>
-        /// Obtiene lista de referencias.
-        /// </summary>
-        /// <param name="loadOptions"></param>
-        /// <param name="nit_empresa">Número de identificación de la empresa</param>
-        /// <returns>Lista de referencias</returns>
-		public LoadResult Obtener(DataSourceLoadOptions loadOptions, string nit_empresa)
-        {
-            LoadResult resultado = new LoadResult();
-            context.Configuration.LazyLoadingEnabled = false;
-
-            try
-            {
-                resultado = DataSourceLoader.Load(context.TblReferencias, loadOptions);
-
-                // Si el NIT de la Empresa es 811021438, carga referencias desde la tabla TblReferenciasTercero
-                if (nit_empresa == "811021438")
-                {
-                    resultado = DataSourceLoader.Load(context.TblReferenciasTercero, loadOptions);
-                }
-
-                return resultado;
-            }
-            catch (Exception ex)
-            {
-                throw new ApplicationException(ex.Message);
-            }
-        }
-
-        /// <summary>
         /// Obtiene datos por código
         /// </summary>
         /// <param name="codigo">código</param>

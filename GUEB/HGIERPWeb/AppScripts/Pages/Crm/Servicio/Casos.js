@@ -25,7 +25,7 @@ AlmacenCasosTercero = new DevExpress.data.ArrayStore({
 });
 
 // Controlador para agregar nuevos casos
-app.controller('AgregarCasosController', function AgregarCasosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvTerceros) {
+app.controller('AgregarCasosController', function AgregarCasosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvTerceros, SrvReferencias) {
 
     Proceso = "Nuevo";
     nuevoCaso = false;
@@ -34,10 +34,14 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
     $("#AgregarCasos_ResumenValidacion").dxValidationSummary(
 	{
 	    validationGroup: ValidarAgregarCasos
-	});    
+	});
 
     // Obtener datos del usuario actual
-    let usuarioActual = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+    var usuarioActual = JSON.parse(sessionStorage.getItem("DatosUsuario"));
+    var NitEmpresa = JSON.parse(sessionStorage.getItem("NitEmpresa"));
+    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+
+
 
     // Tercero
     CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "Casos_Tercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Casos);
@@ -65,14 +69,23 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 // Limpiar Referencia
                 $('#Casos_Referencia').dxLookup({ value: null }).dxValidator({ validationRules: [] });
 
-                if(!nuevoCaso){
+                // Limpiar Campo Solicitó
+                $('#Casos_Solicito').dxSelectBox({ value: null }).dxValidator({ validationRules: [] });
+
+                if (!nuevoCaso) {
                     // Limpiar grid casos tercero
                     $("#gridCasosTercero").dxDataGrid("instance").option("dataSource", null);
-                }                
+                }
 
                 // Enfocar Tercero
                 Casos_Tercero.focus();
             } else {
+                // Limpiar Referencia
+                $('#Casos_Referencia').dxLookup({ value: null }).dxValidator({ validationRules: [] });
+
+                // Limpiar Campo Solicitó
+                $('#Casos_Solicito').dxSelectBox({ value: null }).dxValidator({ validationRules: [] });
+
                 // Consultar estado cartera tercero
                 SrvTerceros.ValidarEstadoCartera(txt_hgi_Casos_Tercero).then(function (resp) {
                     // Obtener estado cartera
@@ -80,7 +93,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
 
                     // Si el tercero tiene la cartera vencidad mostrar mensaje
                     if (terceroConCarteraVencida) {
-                        LoadSwalBasic('info', 'Notificación', "Tercero con cartera vencida.", 'btn btn-info', 'Aceptar');            
+                        LoadSwalBasic('info', 'Notificación', "Tercero con cartera vencida.", 'btn btn-info', 'Aceptar');
 
                         return;
                     }
@@ -94,9 +107,9 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                     let telTercero = resp[0].StrTelefono;
 
                     // Validar si el tercero tiene número de tel
-                    if(!telTercero){
+                    if (!telTercero) {
                         // Actualizar etiqueta
-                        $('#Casos_Tercero').dxLookup({ 
+                        $('#Casos_Tercero').dxLookup({
                             fieldTemplate: function (data) {
                                 try {
                                     return data['StrNombre'];
@@ -108,7 +121,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                     }
 
                     // Actualizar etiqueta
-                    $('#Casos_Tercero').dxLookup({ 
+                    $('#Casos_Tercero').dxLookup({
                         fieldTemplate: function (data) {
                             try {
                                 return data['StrNombre'] + " - " + "Tel: " + telTercero;
@@ -127,9 +140,9 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                         Casos_Solicito.option('items', response);
                     });
                 }
-                
+
                 // Cargar lista de casos del tercero
-                Casos_CargarGridCasosTercero(txt_hgi_Casos_Tercero, false);                    
+                Casos_CargarGridCasosTercero(txt_hgi_Casos_Tercero, false);
 
                 // Enfocar Referencia
                 Casos_Referencia.focus();
@@ -146,7 +159,12 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
     }).dxLookup('instance');
 
     // Referencia
-    CargarListaLookup("api/Referencias/ObtenerListaCasoNuevo?valida_permiso=false", "Casos_Referencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
+    //if (NitEmpresa == "811021438") {
+    //    CargarListaLookup("api/ReferenciasTercero/ObtenerListaHGI?valida_permiso=false", "Casos_Referencia", "Referencias", "StrReferencia", "StrReferencia", codpermiso_Casos);
+    //} else {
+        CargarListaLookup("api/Referencias/ObtenerLista?valida_permiso=false", "Casos_Referencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
+    //}
+
     const Casos_Referencia = $("#Casos_Referencia").dxLookup({
         tabIndex: codpermiso_Casos + 2,
         dropDownOptions: {
@@ -168,6 +186,9 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                     }]
                 });
 
+                // Actualizar lista Solicitó
+                Casos_Solicito.option('items', null);
+
                 // Enfocar Referencia
                 Casos_Referencia.focus();
             } else {
@@ -177,21 +198,35 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                     Casos_Tercero.focus();
 
                     return;
-                }                
+                }
+
+                if (Valores_Defecto.IntCasoValidaContrato) {
+                    SrvReferencias.ValidaContrato(txt_hgi_Casos_Tercero, txt_hgi_Casos_Referencia).then(function (response) {
+                        if (!response) {
+                            LoadSwalBasic('error', 'Notificación', "Tercero Referencia Invalido.", 'btn btn-danger', 'Aceptar');
+
+                            // Limpiar Referencia
+                            $('#Casos_Referencia').dxLookup({ value: null }).dxValidator({ validationRules: [] });
+                        }
+                    });
+                }
 
                 // Consultar lista de contactos del tercero
                 SrvCasos.ContactosReferencia(txt_hgi_Casos_Tercero, txt_hgi_Casos_Referencia).then(function (response) {
                     // Actualizar lista Solicitó
-                    Casos_Solicito.option('items', response.data);
+                    Casos_Solicito.option('items', response);
 
                     // Si no se obtuvieron contactos, cambiar texto de la lista
-                    if(response.data.length == 0){
+                    if (response.length == 0) {
                         $("#Casos_Solicito").dxSelectBox({ noDataText: 'No se encontrarón contactos para el tercero y la referencia seleccionada.' });
                     }
                 });
 
                 // Filtrar datos grid por referencia
                 $("#gridCasosTercero").dxDataGrid("instance").columnOption("StrReferencia", "filterValues", [txt_hgi_Casos_Referencia]);
+
+                // Limpiar Campo Solicitó
+                $('#Casos_Solicito').dxSelectBox({ value: null }).dxValidator({ validationRules: [] });
 
                 // Enfocar Tipo
                 Casos_Tipo.focus();
@@ -259,7 +294,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 return '';
             }
 
-            return `${item.StrNombres} ${item.StrApellidos}`;
+            return `${item}`;
         },
         inputAttr: { 'aria-label': 'Contactos' },
         //valueExpr: 'StrTercero',
@@ -279,17 +314,17 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
             const txtSolicito = args.text;
 
             // Validar si texto ingresado está vacío
-            if(txtSolicito == null || txtSolicito == ""){ return; }
+            if (txtSolicito == null || txtSolicito == "") { return; }
 
             // Crear objeto del nuevo Contacto
             var ObjNuevoContacto = ({
                 StrNombres: '',
                 StrApellidos: '',
                 StrTercero: '',
-            });  
+            });
 
-            const { component } = args;
-            const currentItems = component.option('items');
+            //const { component } = args;
+            const currentItems = args.component.option('items');
             const isItemInDataSource = currentItems.some((item) => item === txtSolicito);
             if (!isItemInDataSource) {
                 // Obtener texto ingresado
@@ -297,7 +332,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
 
                 // Obtener nombre
                 let nombreNuevoContacto = nuevoContacto[0];
-                
+
                 // Obtener apellidos
                 let apellidosNuevoContacto = nuevoContacto[1] ? nuevoContacto[1] : '';
 
@@ -353,7 +388,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
         type: "normal",
         onClick: function (e) {
             // Refrescar cambios grid casos
-            $("#gridCasos").dxDataGrid("instance").refresh();            
+            $("#gridCasos").dxDataGrid("instance").refresh();
 
             // Mostrar lista de casos
             CasosIrAConsulta();
@@ -521,7 +556,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
 
                 // Resetear formulario
                 Casos_LimpiarFormularioNuevo();
-                
+
                 // Limpiar filtros grid casos terceros
                 $("#gridCasosTercero").dxDataGrid("instance").columnOption("StrReferencia", "filterValues", null);
                 $("#gridCasosTercero").dxDataGrid("instance").columnOption("StrTipoEvento", "filterValues", null);
@@ -530,7 +565,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 $rootScope.cargarGridCasosTercero(NuevaEventos);
 
                 // Enfocar registro nuevo
-                AgregarCasos_EnfocarRegistro(CodigoCasosGlobal);                
+                AgregarCasos_EnfocarRegistro(CodigoCasosGlobal);
             }, function (response) {
                 //$('#Eventos_IdSeguridad').focus();
             });
@@ -565,7 +600,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
         $('#Casos_Tercero').dxLookup({ value: null }).dxValidator({ validationRules: [] });
         $('#Casos_Referencia').dxLookup({ value: null }).dxValidator({ validationRules: [] });
         $('#Casos_Tipo').dxLookup({ value: null }).dxValidator({ validationRules: [] });
-        $("#Casos_Solicito").dxSelectBox({ value: null, items: null, noDataText: 'Para cargar la lista de contactos, seleccione un tercero y la referencia.' });        
+        $("#Casos_Solicito").dxSelectBox({ value: null, items: null, noDataText: 'Para cargar la lista de contactos, seleccione un tercero y la referencia.' });
 
         // Limpiar lista de contactos
         $("#Casos_Solicito").dxSelectBox({ dataSource: null });
@@ -589,11 +624,11 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
         Casos_Tercero.focus();
 
         // Cargar lista de casos
-        Casos_CargarGridCasosTercero(null, true);
+        Casos_CargarGridCasosTercero(null, false);
     }
 
     // Carga grid con lista de casos del tercero
-    function Casos_CargarGridCasosTercero(codigo_tercero, gridInactiva) {      
+    function Casos_CargarGridCasosTercero(codigo_tercero, gridInactiva) {
         // Limpiar grid
         $("#gridCasosTercero").dxDataGrid({});
 
@@ -813,7 +848,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                     dataField: 'StrRecibio',
                     dataType: 'string',
                     visible: false,
-                },                
+                },
                 {
                     caption: 'Tiempo transcurrido',
                     dataField: 'StrTiempo',
@@ -1014,7 +1049,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
 
         // 
         $rootScope.cargarRegistrosGridCasosTercero(CasosTercero);
-        
+
         //CasosTercero_Storage = [];
         //AlmacenCasosTercero = new DevExpress.data.ArrayStore({
         //    key: "IdSeguridad",
@@ -1058,7 +1093,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 
         // Validar si usuario tiene permisos para consultar casos
         if (!Casos_PermisosUsuario.Activado) {
-            LoadSwalBasic('error', 'Notificación', "Acceso denegado. No tienes permiso para acceder a esta sección del aplicativo.", 'btn btn-danger', 'Aceptar');            
+            LoadSwalBasic('error', 'Notificación', "Acceso denegado. No tienes permiso para acceder a esta sección del aplicativo.", 'btn btn-danger', 'Aceptar');
 
             return;
         }
@@ -1076,7 +1111,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             onValueChanged: function (e) {
                 // Obtener valor campo
                 txt_hgi_Casos_FiltroTipo = e.value;
-            
+
                 // Enfocar filtro Estado
                 //CasosConsulta_FiltroEstado.focus();
                 envia_foco_al_siguiente_campo(codpermiso_Casos);
@@ -1182,7 +1217,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 } catch (e) { }
             },
         }).dxLookup('instance');
-    
+
         // Filtro Referencia
         CargarListaLookup("api/Referencias/ObtenerLista?valida_permiso=false", "CasosConsulta_FiltroReferencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
         const CasosConsulta_FiltroReferencia = $("#CasosConsulta_FiltroReferencia").dxLookup({
@@ -1241,7 +1276,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     }
                 } catch (e) { }
             },
-        }).dxLookup('instance');              
+        }).dxLookup('instance');
 
         // Filtro Caso
         const CasosConsulta_FiltroCaso = $("#CasosConsulta_FiltroCaso").dxNumberBox({
@@ -1273,14 +1308,13 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 
                             // Validar si el campo está vacío
                             if (txt_hgi_Casos_FiltroCaso == undefined || txt_hgi_Casos_FiltroCaso === '') {
-                                // Limpiar filtro
-                                //gridCasos.filter([]);
-                                $("#gridCasos").hide();
+                                // Limpiar grid
+                                Maestro_Casos_Obtener(true);
                             } else {
-                                Maestro_Casos_Obtener();
+                                Maestro_Casos_Obtener(false);
                                 // Filtrar datos grid por Caso
                                 gridCasos.filter(['IntIdEvento', '=', txt_hgi_Casos_FiltroCaso]);
-    
+
                                 // Limpiar campos filtros
                                 CasosConsulta_LimpiarFiltros();
                             }
@@ -1299,14 +1333,13 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 
                     // Validar si el campo está vacío
                     if (txt_hgi_Casos_FiltroCaso == undefined || txt_hgi_Casos_FiltroCaso === '') {
-                        // Limpiar filtro
-                        //gridCasos.filter([]);
-                        $("#gridCasos").hide();
+                        // Limpiar grid
+                        Maestro_Casos_Obtener(true);
                     } else {
-                        Maestro_Casos_Obtener();
+                        Maestro_Casos_Obtener(false);
                         // Filtrar datos grid por Caso
                         gridCasos.filter(['IntIdEvento', '=', txt_hgi_Casos_FiltroCaso]);
-    
+
                         // Limpiar campos filtros
                         CasosConsulta_LimpiarFiltros();
                     }
@@ -1314,7 +1347,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             },
             onValueChanged: function (e) {
                 // Obtener valor campo
-                txt_hgi_Casos_FiltroCaso = e.value;           
+                txt_hgi_Casos_FiltroCaso = e.value;
             },
         });
 
@@ -1328,13 +1361,13 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             type: 'success',
             onClick: function (e) {
                 //Filtrar casos
-                Maestro_Casos_Obtener();
+                Maestro_Casos_Obtener(false);
                 // Declarar objeto vacío para los filtros
                 const filters = [];
 
                 // Agregar filtro por Tipo
                 if (txt_hgi_Casos_FiltroTipo) {
-                    filters.push([ "StrTipoEvento", "=", txt_hgi_Casos_FiltroTipo ]);
+                    filters.push(["StrTipoEvento", "=", txt_hgi_Casos_FiltroTipo]);
                 }
 
                 // Agregar filtro por Estado
@@ -1343,9 +1376,9 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     if (filters.length > 0) {
                         filters.push("and");
                     }
-                    
+
                     // Condiciones del campo
-                    filters.push([ "IntEstado", "=", txt_hgi_Casos_FiltroEstado ]);
+                    filters.push(["IntEstado", "=", txt_hgi_Casos_FiltroEstado]);
                 }
 
                 // Agregar filtro por Nivel
@@ -1354,9 +1387,9 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     if (filters.length > 0) {
                         filters.push("and");
                     }
-                    
+
                     // Condiciones del campo
-                    filters.push([ "IntNivel", "=", txt_hgi_Casos_FiltroNivel ]);
+                    filters.push(["IntNivel", "=", txt_hgi_Casos_FiltroNivel]);
                 }
 
                 // Agregar filtro por Tercero
@@ -1365,9 +1398,9 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     if (filters.length > 0) {
                         filters.push("and");
                     }
-                    
+
                     // Condiciones del campo
-                    filters.push([ "StrTercero", "=", txt_hgi_Casos_FiltroTercero ]);
+                    filters.push(["StrTercero", "=", txt_hgi_Casos_FiltroTercero]);
                 }
 
                 // Agregar filtro por Referencia
@@ -1376,9 +1409,9 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     if (filters.length > 0) {
                         filters.push("and");
                     }
-                    
+
                     // Condiciones del campo
-                    filters.push([ "StrReferencia", "=", txt_hgi_Casos_FiltroReferencia ]);
+                    filters.push(["StrReferencia", "=", txt_hgi_Casos_FiltroReferencia]);
                 }
 
                 // Agregar filtro por Asignado a
@@ -1387,9 +1420,9 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     if (filters.length > 0) {
                         filters.push("and");
                     }
-                    
+
                     // Condiciones del campo
-                    filters.push([ "StrUsuarioAsignado", "=", txt_hgi_Casos_FiltroUsuario ]);
+                    filters.push(["StrUsuarioAsignado", "=", txt_hgi_Casos_FiltroUsuario]);
                 }
 
                 // Limpiar campo Caso
@@ -1401,21 +1434,20 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
         });
 
         // Resetea los filtros tanto de los campos como de la grid
-        function CasosConsulta_LimpiarFiltros(){
+        function CasosConsulta_LimpiarFiltros() {
             $("#CasosConsulta_FiltroTipo").dxLookup({ value: null });
             $("#CasosConsulta_FiltroEstado").dxLookup({ value: null });
             $("#CasosConsulta_FiltroNivel").dxLookup({ value: null });
             $("#CasosConsulta_FiltroTercero").dxLookup({ value: null });
             $("#CasosConsulta_FiltroReferencia").dxLookup({ value: null });
-            $("#CasosConsulta_FiltroUsuarioAsignado").dxLookup({ value: null });            
+            $("#CasosConsulta_FiltroUsuarioAsignado").dxLookup({ value: null });
         }
 
         // Consultar casos
-        //Maestro_Casos_Obtener();
+        Maestro_Casos_Obtener(true);
 
-        function Maestro_Casos_Obtener() {
+        function Maestro_Casos_Obtener(limpia) {
 
-            $("#gridCasos").show();
             // Permisos
             Casos_PermisosUsuario_Agregar = Casos_PermisosUsuario.Ingresar;
             Casos_PermisosUsuario_Editar = Casos_PermisosUsuario.Editar;
@@ -1438,10 +1470,10 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     $("#gridCasos").dxDataGrid("instance").refresh();
                 },
             });
-        
+
             // Grid de casos
             gridCasos = $("#gridCasos").dxDataGrid({
-                dataSource: DevExpress.data.AspNet.createStore({
+                dataSource: (limpia) ? [] : DevExpress.data.AspNet.createStore({
                     key: 'IdSeguridad',
                     loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Casos/Obtener',
                     onBeforeSend: function (method, ajaxOptions) {
@@ -1461,7 +1493,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 showRowLines: true,
                 showColumnLines: true,
                 showBorders: true,
-                focusedRowEnabled: true,
+                focusedRowEnabled: (limpia) ? false : true,
                 //key: ["IntIdEvento"],
                 remoteOperations: true,
                 key: "IdSeguridad",
@@ -1516,7 +1548,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 
                                     // Limpiar campo Caso
                                     $("#CasosConsulta_FiltroCaso").dxNumberBox({ value: null });
-                                    
+
                                     // Limpiar filtros grid
                                     gridCasos.clearFilter();
 
@@ -1532,7 +1564,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 icon: "refresh",
                                 elementAttr: { title: "Actualizar" },
                                 onClick: function () {
-                                    Maestro_Casos_Obtener();
+                                    Maestro_Casos_Obtener(false);
                                 }
                             }
                         },
@@ -1546,7 +1578,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 				                onClick: function () {
 				                    // Mostrar formulario para agregar casos
 				                    CasosIrAgregar();
-                                
+
 				                    // 
 				                    $rootScope.nuevoCaso();
 				                }
@@ -1572,7 +1604,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     setTimeout(function () {
                         e.component.expandRow(e.currentSelectedRowKeys[0]);
                     }, 10);
-                    
+
                 },
                 columns: [
 			        {
@@ -1592,7 +1624,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 				    			    onClick: function () {
 				    			        // Mostrar formulario de gestión de casos
 				    			        CasosIrAGestion();
-    
+
 				    			        // Cargar datos del caso
 				    			        $rootScope.editarCaso(options.data);
 				    			    }
@@ -1656,8 +1688,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             container.context.title = txtPrioridad;
 
                             $("<div class='d-inline-flex justify-content-center align-items-center'>")
-                                .append($("<div title='"+ txtPrioridad + "' style='height: 25px; width: 25px; line-height: 25px; border-radius: 50%; color:" + txtColor + "; background-color:" + colorBgPrioridad + ";'>" + prioridadCaso + "</div>"))
-                                .appendTo(container);   
+                                .append($("<div title='" + txtPrioridad + "' style='height: 25px; width: 25px; line-height: 25px; border-radius: 50%; color:" + txtColor + "; background-color:" + colorBgPrioridad + ";'>" + prioridadCaso + "</div>"))
+                                .appendTo(container);
                         },
                     },
                     {
@@ -1740,7 +1772,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             searchMode: "contains",
                             searchExpr: ['StrIdTercero', 'StrNombre'],
                             valueExpr: 'StrIdTercero',
-                            displayExpr: function(item) {
+                            displayExpr: function (item) {
                                 if (!item) {
                                     return '';
                                 }
@@ -1753,7 +1785,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         caption: 'Referencia',
                         dataField: 'StrReferencia',
                         width: 0,
-                    },  
+                    },
                     {
                         caption: 'Recibió',
                         dataField: 'StrRecibio',
@@ -1764,7 +1796,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         dataField: 'DatFecha',
                         dataType: 'datetime',
                         format: "yyyy-MM-dd hh:mm a",
-                    },                
+                    },
                     {
                         caption: 'Tiempo transcurrido',
                         dataField: 'StrTiempo',
@@ -1774,7 +1806,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 
                             // Calcular tiempo transcurrido
                             let diffTime = Math.abs(new Date(rowData.DatFecha).valueOf() - new Date(fechaFinCaso).valueOf());
-                            let days = diffTime / (24*60*60*1000);
+                            let days = diffTime / (24 * 60 * 60 * 1000);
                             let hours = (days % 1) * 24;
                             let minutes = (hours % 1) * 60;
                             let secs = (minutes % 1) * 60;
@@ -1795,7 +1827,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         dataField: 'DatFechaSol',
                         dataType: 'date',
                         visible: false
-                    },  
+                    },
                     {
                         caption: 'Última actualización',
                         dataField: 'DatFechaUltAct',
@@ -1934,7 +1966,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     template(container, options) {
                         // Obtener info caso
                         const currentCasoData = options.data;
-                    
+
                         container.append($(`<div class="infoCaso"><p class="solicitaCaso" style="line-height: 15px;"><b>Solicita:</b> ${currentCasoData.StrSolicito}</p><p class="sintomaCaso" style="line-height: 15px;"><b>Síntoma:</b> ${currentCasoData.StrDescripcion}</p><p class="solucionCaso" style="line-height: 15px;"><b>Solución:</b> ${currentCasoData.StrSolucion}</p></div>`));
                     },
                 },
@@ -1955,7 +1987,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             Casos = data;
 
             // Agregar casos a la grid
-            $rootScope.Casos_AgregarRegistrosGrid(Casos);        
+            $rootScope.Casos_AgregarRegistrosGrid(Casos);
 
             $("#gridCasos").dxDataGrid({
                 dataSource: {
@@ -2020,30 +2052,36 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
         Datos_Eventos_IntReqAccion,
         Datos_Eventos_IntAccion,
-        Datos_Eventos_IntSatisfaccion,        
+        Datos_Eventos_IntSatisfaccion,
 
-Datos_Eventos_IntEmpresa,
-Datos_Eventos_IntTransaccion,
-Datos_Eventos_IntDocumento,
-Datos_Eventos_DatFecha,
-Datos_Eventos_Oportunidad,
-Datos_Eventos_StrRecibio,
-Datos_Eventos_StrAtendio,
-Datos_Eventos_StrUsuarioCerro,
-Datos_Eventos_DatFechaSol,
-Datos_Eventos_StrReferencia,
-Datos_Eventos_StrTipoEventoI,
-Datos_Eventos_DatFechaDiagnostico,
-Datos_Eventos_DatFechaCerro,
-Datos_Eventos_DatFechaUltAct,
-Datos_Eventos_StrTiempo,
-Datos_Eventos_IntValor,
-Datos_Eventos_IntActualizado,
-Datos_Eventos_IntPrioridad,
-Datos_Eventos_IntEnvioEmail,
-Datos_Eventos_IntEventoOrigen,
-Datos_Eventos_StrParametro4;
-    
+        Datos_Eventos_IntEmpresa,
+        Datos_Eventos_IntTransaccion,
+        Datos_Eventos_IntDocumento,
+        Datos_Eventos_DatFecha,
+        Datos_Eventos_Oportunidad,
+        Datos_Eventos_StrRecibio,
+        Datos_Eventos_StrAtendio,
+        Datos_Eventos_StrUsuarioCerro,
+        Datos_Eventos_DatFechaSol,
+        Datos_Eventos_StrReferencia,
+        Datos_Eventos_StrTipoEventoI,
+        Datos_Eventos_DatFechaDiagnostico,
+        Datos_Eventos_DatFechaCerro,
+        Datos_Eventos_DatFechaUltAct,
+        Datos_Eventos_StrTiempo,
+        Datos_Eventos_IntValor,
+        Datos_Eventos_IntActualizado,
+        Datos_Eventos_IntPrioridad,
+        Datos_Eventos_IntEnvioEmail,
+        Datos_Eventos_IntEventoOrigen,
+        Datos_Eventos_StrParametro4,
+
+        Datos_Eventos_StrActividad,
+        Datos_Eventos_StrDetalle,
+        Datos_Eventos_StrUsuarioEmail;
+
+
+
     // Tipo proceso
     Proceso = "Nuevo";
 
@@ -2059,27 +2097,27 @@ Datos_Eventos_StrParametro4;
         let empresaActual = resp;
 
         // Validar si está vacía
-        if(empresaActual == null){
+        if (empresaActual == null) {
             return;
         }
 
         // Actualizar etiquetas campos fechas
         // Fecha 1
-        if(empresaActual.StrDesFecha1){
-            $("#CasosGestion_lbFecha1").text( empresaActual.StrDesFecha1 );
+        if (empresaActual.StrDesFecha1) {
+            $("#CasosGestion_lbFecha1").text(empresaActual.StrDesFecha1);
         }
         // Fecha 2
-        if(empresaActual.StrDesFecha2){
-            $("#CasosGestion_lbFecha2").text( empresaActual.StrDesFecha2 );
+        if (empresaActual.StrDesFecha2) {
+            $("#CasosGestion_lbFecha2").text(empresaActual.StrDesFecha2);
         }
         // Fecha 3
-        if(empresaActual.StrDesFecha3){
-            $("#CasosGestion_lbFecha3").text( empresaActual.StrDesFecha3 );
+        if (empresaActual.StrDesFecha3) {
+            $("#CasosGestion_lbFecha3").text(empresaActual.StrDesFecha3);
         }
         // Fecha 4
-        if(empresaActual.StrDesFecha4){
-            $("#CasosGestion_lbFecha4").text( empresaActual.StrDesFecha4 );
-        }               
+        if (empresaActual.StrDesFecha4) {
+            $("#CasosGestion_lbFecha4").text(empresaActual.StrDesFecha4);
+        }
     });
 
     // Número de caso
@@ -2110,7 +2148,7 @@ Datos_Eventos_StrParametro4;
                         Datos_Casos_IntIdEvento = $("#CasosGestion_Caso").dxNumberBox("instance").option().value;
 
                         // Validar si el campo está vacío
-                        if (Datos_Casos_IntIdEvento === '' || Datos_Casos_IntIdEvento == null){
+                        if (Datos_Casos_IntIdEvento === '' || Datos_Casos_IntIdEvento == null) {
                             $('#CasosGestion_Caso').dxNumberBox({}).dxValidator({
                                 validationGroup: ValidarGestionCasos,
                                 validationRules: [
@@ -2139,7 +2177,7 @@ Datos_Eventos_StrParametro4;
             Datos_Casos_IntIdEvento = e.value;
 
             // Validar campo vacío
-            if (Datos_Casos_IntIdEvento === '' || Datos_Casos_IntIdEvento == null){
+            if (Datos_Casos_IntIdEvento === '' || Datos_Casos_IntIdEvento == null) {
                 $('#CasosGestion_Caso').dxNumberBox({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -2161,7 +2199,7 @@ Datos_Eventos_StrParametro4;
                 Datos_Casos_IntIdEvento = e.component._formattedValue;
 
                 // Validar si el campo está vacío
-                if (Datos_Casos_IntIdEvento === '' || Datos_Casos_IntIdEvento == null){
+                if (Datos_Casos_IntIdEvento === '' || Datos_Casos_IntIdEvento == null) {
                     $('#CasosGestion_Caso').dxNumberBox({}).dxValidator({
                         validationGroup: ValidarGestionCasos,
                         validationRules: [
@@ -2214,7 +2252,7 @@ Datos_Eventos_StrParametro4;
             Datos_Eventos_StrTercero = data.value;
 
             // Validar campo vacío
-            if (Datos_Eventos_StrTercero == '' || Datos_Eventos_StrTercero == null){
+            if (Datos_Eventos_StrTercero == '' || Datos_Eventos_StrTercero == null) {
                 $('#CasosGestion_Tercero').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -2257,7 +2295,7 @@ Datos_Eventos_StrParametro4;
             const txtSolicito = args.text;
 
             // Validar si texto ingresado está vacío
-            if(txtSolicito == null || txtSolicito == ""){ return; }
+            if (txtSolicito == null || txtSolicito == "") { return; }
 
             // Crear objeto del nuevo Contacto
             var ObjNuevoContacto = ({
@@ -2266,9 +2304,9 @@ Datos_Eventos_StrParametro4;
                 //tipo: 'Nuevo',
             });
 
-            const { component } = args;
-            const currentItems = component.option('items');
-            if(currentItems == null) {
+            //const { component } = args;
+            const currentItems = args.component.option('items');
+            if (currentItems == null) {
                 args.customItem = ObjNuevoContacto;
 
                 return;
@@ -2280,7 +2318,7 @@ Datos_Eventos_StrParametro4;
 
                 // Obtener nombre
                 let nombreNuevoContacto = nuevoContacto[0];
-                
+
                 // Obtener apellidos
                 let apellidosNuevoContacto = nuevoContacto[1] ? nuevoContacto[1] : '';
 
@@ -2303,7 +2341,7 @@ Datos_Eventos_StrParametro4;
             // Obtener valor campo
             let solicita = e.value;
 
-            if(solicita == null) {
+            if (solicita == null) {
                 Datos_Eventos_StrSolicito = null;
 
                 return;
@@ -2348,7 +2386,7 @@ Datos_Eventos_StrParametro4;
             Datos_Eventos_StrDiagnostico = data.value;
 
             // Validar campo vacío
-            if (Datos_Eventos_StrDiagnostico === '' || Datos_Eventos_StrDiagnostico == null){
+            if (Datos_Eventos_StrDiagnostico === '' || Datos_Eventos_StrDiagnostico == null) {
                 $('#CasosGestion_Diagnostico').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -2383,7 +2421,7 @@ Datos_Eventos_StrParametro4;
             Datos_Eventos_StrCausa = data.value;
 
             // Validar campo vacío
-            if (Datos_Eventos_StrCausa === '' || Datos_Eventos_StrCausa == null){
+            if (Datos_Eventos_StrCausa === '' || Datos_Eventos_StrCausa == null) {
                 $('#CasosGestion_Causa').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -2418,7 +2456,7 @@ Datos_Eventos_StrParametro4;
             Datos_Eventos_StrTipoEvento = e.value;
 
             // Validar campo vacío
-            if (Datos_Eventos_StrTipoEvento === '' || Datos_Eventos_StrTipoEvento == null){
+            if (Datos_Eventos_StrTipoEvento === '' || Datos_Eventos_StrTipoEvento == null) {
                 $('#CasosGestion_Tipo').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -2453,7 +2491,7 @@ Datos_Eventos_StrParametro4;
             Datos_Eventos_IntEstado = e.value;
 
             // Validar campo vacío
-            if (Datos_Eventos_IntEstado === '' || Datos_Eventos_IntEstado == null){
+            if (Datos_Eventos_IntEstado === '' || Datos_Eventos_IntEstado == null) {
                 $('#CasosGestion_Estado').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -2488,7 +2526,7 @@ Datos_Eventos_StrParametro4;
             Datos_Eventos_IntNivel = e.value;
 
             // Validar campo vacío
-            if (Datos_Eventos_IntNivel === '' || Datos_Eventos_IntNivel == null){
+            if (Datos_Eventos_IntNivel === '' || Datos_Eventos_IntNivel == null) {
                 $('#CasosGestion_Nivel').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -2523,7 +2561,7 @@ Datos_Eventos_StrParametro4;
             Datos_Eventos_StrReferencia = e.value;
 
             // Validar campo vacío
-            if (Datos_Eventos_StrReferencia === '' || Datos_Eventos_StrReferencia == null){
+            if (Datos_Eventos_StrReferencia === '' || Datos_Eventos_StrReferencia == null) {
                 $('#CasosGestion_Referencia').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -2544,7 +2582,7 @@ Datos_Eventos_StrParametro4;
             },
         ]
     }).dxLookup('instance');
-    
+
     // Usuario asignado
     CargarListaLookup("api/Usuarios/ConsultarNew?valida_permiso=false", "CasosGestion_UsuarioAsignado", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Casos);
     const CasosGestion_UsuarioAsignado = $("#CasosGestion_UsuarioAsignado").dxLookup({
@@ -2558,7 +2596,7 @@ Datos_Eventos_StrParametro4;
             Datos_Eventos_StrUsuarioAsignado = e.value;
 
             // Validar campo vacío
-            if (Datos_Eventos_StrUsuarioAsignado === '' || Datos_Eventos_StrUsuarioAsignado == null){
+            if (Datos_Eventos_StrUsuarioAsignado === '' || Datos_Eventos_StrUsuarioAsignado == null) {
                 $('#CasosGestion_UsuarioAsignado').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -2593,7 +2631,7 @@ Datos_Eventos_StrParametro4;
             Datos_Eventos_StrArea = e.value;
 
             // Validar campo vacío
-            if (Datos_Eventos_StrArea === '' || Datos_Eventos_StrArea == null){
+            if (Datos_Eventos_StrArea === '' || Datos_Eventos_StrArea == null) {
                 $('#CasosGestion_Area').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -2628,7 +2666,7 @@ Datos_Eventos_StrParametro4;
             Datos_Eventos_StrVersion = e.value;
 
             // Validar campo vacío
-            if (Datos_Eventos_StrVersion === '' || Datos_Eventos_StrVersion == null){
+            if (Datos_Eventos_StrVersion === '' || Datos_Eventos_StrVersion == null) {
                 $('#CasosGestion_Version').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -2668,11 +2706,11 @@ Datos_Eventos_StrParametro4;
             Datos_Eventos_IntPorAvance = e.value;
 
             // Cambiar color barra de progreso
-            if(Datos_Eventos_IntPorAvance == 100) {
-                $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible").css({"background": "green", "border-color": "green"});
+            if (Datos_Eventos_IntPorAvance == 100) {
+                $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible").css({ "background": "green", "border-color": "green" });
                 $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible .dx-widget.dx-slider-handle").css("background-color", "green");
             } else {
-                $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible").css({"background": "", "border-color": ""});
+                $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible").css({ "background": "", "border-color": "" });
                 $("#CasosGestion_PorcentajeAvance .dx-slider-range.dx-slider-range-visible .dx-widget.dx-slider-handle").css("background-color", "");
             }
         },
@@ -2750,7 +2788,7 @@ Datos_Eventos_StrParametro4;
             Datos_Eventos_DatFecha4 = e.value;
         },
     }).dxDateBox('instance');
- 
+
     // ¿Requiere acción correctiva?
     $('#CasosGestion_ReqAccionCorrectiva').dxCheckBox({
         hit: 'Indica si el caso requiere una acción correctiva.',
@@ -2758,7 +2796,7 @@ Datos_Eventos_StrParametro4;
         elementAttr: {
             'aria-label': '¿Requiere acción correctiva?',
         },
-        onValueChanged: function (data){
+        onValueChanged: function (data) {
             // Obtener valor campo
             Datos_Eventos_IntReqAccion = data.value;
         }
@@ -2777,770 +2815,121 @@ Datos_Eventos_StrParametro4;
         }
     });
 
+    //Cargar Detalle Evento
+    function CargarDetalleEvento() {
 
+        gridDetalleEventos = $("#gridDetalleEventos").dxDataGrid({
+            height: '180px',
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Casos/Obtener',
+                onBeforeSend: function (method, ajaxOptions) {
+                    ajaxOptions.data.sort = "[{ 'selector': 'DatFecha', 'desc': false }]";
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            remoteOperations: true,
+            key: "IdSeguridad",
+            filterRow: {
+                visible: false,
+                applyFilter: "auto",
+            },
+            headerFilter: {
+                visible: true
+            },
+            onToolbarPreparing: function (e) {
 
+            },
+            paging: {
+                pageSize: 100
+            },
+            pager: {
+                showPageSizeSelector: false,
+                showInfo: false
+            },
+            selection: {
+                mode: 'single',
+            },
+            columns: [
+                {
+                    caption: 'Caso',
+                    dataField: 'IntIdEvento',
+                    dataType: 'number',
+                },
+            ],
+        }).dxDataGrid('instance');
+    };
 
-    /*
-        $('#txtEventos_StrTipoEventoI').dxTextBox({
-            tabIndex: codpermiso_Casos + '14',
-            accessKey:'Eventos_StrTipoEventoI',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_StrTipoEventoI = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_StrTipoEventoI == '' || Datos_Eventos_StrTipoEventoI == null){
-                    $('#txtEventos_StrTipoEventoI').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
+    //Actividad
+    CargarListaLookup("api/Versiones/ConsultarNew?valida_permiso=false", "CasosGestion_Actividad", "Versiones", "StrIdVersion", "StrDescripcion", codpermiso_Casos);
+    const CasosGestion_Actividad = $("#CasosGestion_Actividad").dxLookup({
+        tabIndex: codpermiso_Casos + 1,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            // Obtener valor campo
+            Datos_Eventos_StrActividad = e.value;
+
+            // Validar campo vacío
+            if (Datos_Eventos_StrActividad === '' || Datos_Eventos_StrActividad == null) {
+                $('#CasosGestion_Actividad').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionCasos,
+                    validationRules: [
                         {
                             type: 'required',
-                            message: 'StrTipoEventoI requerido(a)'
+                            message: 'Actividad requerido(a)'
                         },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'StrTipoEventoI', data.component._changedValue, 'Eventos');
-                }
+                    ]
+                });
             }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionCasos,
+        validationRules: [
             {
                 type: 'required',
-                message: 'StrTipoEventoI requerido(a)'
+                message: 'Actividad requerido(a)'
             },
-            ]
-        });  
-    
-        $('#txtEventos_IntEmpresa').dxTextBox({
-            tabIndex: codpermiso_Casos + '1',
-            accessKey:'Eventos_IntEmpresa',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_IntEmpresa = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_IntEmpresa == '' || Datos_Eventos_IntEmpresa == null){
-                    $('#txtEventos_IntEmpresa').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'IntEmpresa requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'IntEmpresa', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'IntEmpresa requerido(a)'
-            },
-            ]
-        });
-    
-        $('#txtEventos_IntTransaccion').dxTextBox({
-            tabIndex: codpermiso_Casos + '2',
-            accessKey:'Eventos_IntTransaccion',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_IntTransaccion = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_IntTransaccion == '' || Datos_Eventos_IntTransaccion == null){
-                    $('#txtEventos_IntTransaccion').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'IntTransaccion requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'IntTransaccion', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'IntTransaccion requerido(a)'
-            },
-            ]
-        });
-    
-        $('#txtEventos_IntDocumento').dxTextBox({
-            tabIndex: codpermiso_Casos + '3',
-            accessKey:'Eventos_IntDocumento',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_IntDocumento = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_IntDocumento == '' || Datos_Eventos_IntDocumento == null){
-                    $('#txtEventos_IntDocumento').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'IntDocumento requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'IntDocumento', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'IntDocumento requerido(a)'
-            },
-            ]
-        });
-    
-        $('#txtEventos_DatFecha').dxTextBox({
-            tabIndex: codpermiso_Casos + '4',
-            accessKey:'Eventos_DatFecha',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_DatFecha = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_DatFecha == '' || Datos_Eventos_DatFecha == null){
-                    $('#txtEventos_DatFecha').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'DatFecha requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'DatFecha', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'DatFecha requerido(a)'
-            },
-            ]
-        });    
-    
-        $('#txtEventos_Oportunidad').dxTextBox({
-            tabIndex: codpermiso_Casos + '6',
-            accessKey:'Eventos_Oportunidad',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_Oportunidad = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_Oportunidad == '' || Datos_Eventos_Oportunidad == null){
-                    $('#txtEventos_Oportunidad').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Oportunidad requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'Oportunidad', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'Oportunidad requerido(a)'
-            },
-            ]
-        });    
-    
-        $('#txtEventos_StrRecibio').dxTextBox({
-            tabIndex: codpermiso_Casos + '8',
-            accessKey:'Eventos_StrRecibio',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_StrRecibio = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_StrRecibio == '' || Datos_Eventos_StrRecibio == null){
-                    $('#txtEventos_StrRecibio').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'StrRecibio requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'StrRecibio', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'StrRecibio requerido(a)'
-            },
-            ]
-        });
-    
-        $('#txtEventos_StrAtendio').dxTextBox({
-            tabIndex: codpermiso_Casos + '9',
-            accessKey:'Eventos_StrAtendio',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_StrAtendio = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_StrAtendio == '' || Datos_Eventos_StrAtendio == null){
-                    $('#txtEventos_StrAtendio').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'StrAtendio requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'StrAtendio', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'StrAtendio requerido(a)'
-            },
-            ]
-        });    
-    
-        $('#txtEventos_StrUsuarioCerro').dxTextBox({
-            tabIndex: codpermiso_Casos + '11',
-            accessKey:'Eventos_StrUsuarioCerro',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_StrUsuarioCerro = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_StrUsuarioCerro == '' || Datos_Eventos_StrUsuarioCerro == null){
-                    $('#txtEventos_StrUsuarioCerro').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'StrUsuarioCerro requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'StrUsuarioCerro', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'StrUsuarioCerro requerido(a)'
-            },
-            ]
-        });
-    
-        $('#txtEventos_DatFechaSol').dxTextBox({
-            tabIndex: codpermiso_Casos + '12',
-            accessKey:'Eventos_DatFechaSol',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_DatFechaSol = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_DatFechaSol == '' || Datos_Eventos_DatFechaSol == null){
-                    $('#txtEventos_DatFechaSol').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'DatFechaSol requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'DatFechaSol', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'DatFechaSol requerido(a)'
-            },
-            ]
-        });           
-    
-        $('#txtEventos_DatFechaDiagnostico').dxTextBox({
-            tabIndex: codpermiso_Casos + '17',
-            accessKey:'Eventos_DatFechaDiagnostico',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_DatFechaDiagnostico = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_DatFechaDiagnostico == '' || Datos_Eventos_DatFechaDiagnostico == null){
-                    $('#txtEventos_DatFechaDiagnostico').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'DatFechaDiagnostico requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'DatFechaDiagnostico', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'DatFechaDiagnostico requerido(a)'
-            },
-            ]
-        });
-    
-        $('#txtEventos_DatFechaCerro').dxTextBox({
-            tabIndex: codpermiso_Casos + '18',
-            accessKey:'Eventos_DatFechaCerro',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_DatFechaCerro = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_DatFechaCerro == '' || Datos_Eventos_DatFechaCerro == null){
-                    $('#txtEventos_DatFechaCerro').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'DatFechaCerro requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'DatFechaCerro', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'DatFechaCerro requerido(a)'
-            },
-            ]
-        });
-    
-        $('#txtEventos_DatFechaUltAct').dxTextBox({
-            tabIndex: codpermiso_Casos + '19',
-            accessKey:'Eventos_DatFechaUltAct',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_DatFechaUltAct = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_DatFechaUltAct == '' || Datos_Eventos_DatFechaUltAct == null){
-                    $('#txtEventos_DatFechaUltAct').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'DatFechaUltAct requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'DatFechaUltAct', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'DatFechaUltAct requerido(a)'
-            },
-            ]
-        });          
-    
-        $('#txtEventos_StrTiempo').dxTextBox({
-            tabIndex: codpermiso_Casos + '27',
-            accessKey:'Eventos_StrTiempo',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_StrTiempo = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_StrTiempo == '' || Datos_Eventos_StrTiempo == null){
-                    $('#txtEventos_StrTiempo').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'StrTiempo requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'StrTiempo', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'StrTiempo requerido(a)'
-            },
-            ]
-        });
-    
-        $('#txtEventos_IntValor').dxTextBox({
-            tabIndex: codpermiso_Casos + '28',
-            accessKey:'Eventos_IntValor',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_IntValor = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_IntValor == '' || Datos_Eventos_IntValor == null){
-                    $('#txtEventos_IntValor').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'IntValor requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'IntValor', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'IntValor requerido(a)'
-            },
-            ]
-        });
-    
-        $('#txtEventos_IntActualizado').dxTextBox({
-            tabIndex: codpermiso_Casos + '29',
-            accessKey:'Eventos_IntActualizado',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_IntActualizado = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_IntActualizado == '' || Datos_Eventos_IntActualizado == null){
-                    $('#txtEventos_IntActualizado').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'IntActualizado requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'IntActualizado', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'IntActualizado requerido(a)'
-            },
-            ]
-        });
-    
-        $('#txtEventos_IntPrioridad').dxTextBox({
-            tabIndex: codpermiso_Casos + '30',
-            accessKey:'Eventos_IntPrioridad',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_IntPrioridad = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_IntPrioridad == '' || Datos_Eventos_IntPrioridad == null){
-                    $('#txtEventos_IntPrioridad').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'IntPrioridad requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'IntPrioridad', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'IntPrioridad requerido(a)'
-            },
-            ]
-        });                        
-    
-        $('#txtEventos_IntAccion').dxTextBox({
-            tabIndex: codpermiso_Casos + '36',
-            accessKey:'Eventos_IntAccion',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_IntAccion = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_IntAccion == '' || Datos_Eventos_IntAccion == null){
-                    $('#txtEventos_IntAccion').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'IntAccion requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'IntAccion', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'IntAccion requerido(a)'
-            },
-            ]
-        });           
-    
-        $('#txtEventos_IntEnvioEmail').dxTextBox({
-            tabIndex: codpermiso_Casos + '38',
-            accessKey:'Eventos_IntEnvioEmail',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_IntEnvioEmail = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_IntEnvioEmail == '' || Datos_Eventos_IntEnvioEmail == null){
-                    $('#txtEventos_IntEnvioEmail').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'IntEnvioEmail requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'IntEnvioEmail', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'IntEnvioEmail requerido(a)'
-            },
-            ]
-        });
-    
-        $('#txtEventos_IntEventoOrigen').dxTextBox({
-            tabIndex: codpermiso_Casos + '39',
-            accessKey:'Eventos_IntEventoOrigen',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_IntEventoOrigen = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_IntEventoOrigen == '' || Datos_Eventos_IntEventoOrigen == null){
-                    $('#txtEventos_IntEventoOrigen').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'IntEventoOrigen requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'IntEventoOrigen', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'IntEventoOrigen requerido(a)'
-            },
-            ]
-        });    
-    
-        $('#txtEventos_StrParametro4').dxTextBox({
-            tabIndex: codpermiso_Casos + '42',
-            accessKey:'Eventos_StrParametro4',
-            onValueChanged: function (data){
-                // Obtener valor campo
-                Datos_Eventos_StrParametro4 = data.value;
-    
-                // Validar campo vacío
-                if (Datos_Eventos_StrParametro4 == '' || Datos_Eventos_StrParametro4 == null){
-                    $('#txtEventos_StrParametro4').dxTextBox({}).dxValidator({
-                        validationGroup: ValidarGestionCasos,
-                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                        validationRules: [
-                        {
-                            type: 'required',
-                            message: 'StrParametro4 requerido(a)'
-                        },
-                        ]
-                    });
-                }
-            },
-            //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-            onFocusOut: function (data){
-                if (Proceso == 'Nuevo'){
-                    MaestroExiste_v2(AlmacenEventos, 'StrParametro4', data.component._changedValue, 'Eventos');
-                }
-            }
-        }).dxValidator({validationGroup: ValidarGestionCasos,
-            validationRules: [
-            {
-                type: 'required',
-                message: 'StrParametro4 requerido(a)'
-            },
-            ]
-        });           
-    */
-    
+        ]
+    })
+
+    //Detalle
+    const CasosGestion_Detalle = $("#CasosGestion_Detalle").dxTextArea({
+        tabIndex: codpermiso_Casos + 5,
+        height: 80,
+        maxLength: 1000,
+        onValueChanged(e) {
+            // Obtener valor campo
+            Datos_Eventos_StrDetalle = e.value;
+        },
+    }).dxTextArea('instance');
+
+    //Enviar/Mail
+    CargarListaLookup("api/Usuarios/ConsultarNew", "CasosGestion_EnviarMail", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Casos);
+    const CasosGestion_EnviarMail = $("#CasosGestion_EnviarMail").dxLookup({
+        tabIndex: codpermiso_Casos + 1,
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (e) {
+            // Obtener valor campo
+            Datos_Eventos_StrUsuarioEmail = e.value;
+        },
+    })
+
     // Botón Guardar
     $("#BtnGuardarEventos").dxButton({
-        tabIndex: codpermiso_Casos+'43',
+        tabIndex: codpermiso_Casos + '43',
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -3550,7 +2939,7 @@ Datos_Eventos_StrParametro4;
              * Validar campos vacíos antes de guardar caso
              */
             // Número de caso
-            if (Datos_Casos_IntIdEvento === '' || Datos_Casos_IntIdEvento == null){
+            if (Datos_Casos_IntIdEvento === '' || Datos_Casos_IntIdEvento == null) {
                 $('#CasosGestion_Caso').dxNumberBox({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -3563,7 +2952,7 @@ Datos_Eventos_StrParametro4;
             }
 
             // Tercero
-            if (Datos_Eventos_StrTercero === '' || Datos_Eventos_StrTercero == null){
+            if (Datos_Eventos_StrTercero === '' || Datos_Eventos_StrTercero == null) {
                 $('#CasosGestion_Tercero').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -3576,7 +2965,7 @@ Datos_Eventos_StrParametro4;
             }
 
             // Diágnostico
-            if (Datos_Eventos_StrDiagnostico === '' || Datos_Eventos_StrDiagnostico == null){
+            if (Datos_Eventos_StrDiagnostico === '' || Datos_Eventos_StrDiagnostico == null) {
                 $('#CasosGestion_Diagnostico').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -3589,7 +2978,7 @@ Datos_Eventos_StrParametro4;
             }
 
             // Causa
-            if (Datos_Eventos_StrCausa === '' || Datos_Eventos_StrCausa == null){
+            if (Datos_Eventos_StrCausa === '' || Datos_Eventos_StrCausa == null) {
                 $('#CasosGestion_Causa').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -3602,7 +2991,7 @@ Datos_Eventos_StrParametro4;
             }
 
             // Tipo
-            if (Datos_Eventos_StrTipoEvento === '' || Datos_Eventos_StrTipoEvento == null){
+            if (Datos_Eventos_StrTipoEvento === '' || Datos_Eventos_StrTipoEvento == null) {
                 $('#CasosGestion_Tipo').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -3615,7 +3004,7 @@ Datos_Eventos_StrParametro4;
             }
 
             // Estado
-            if (Datos_Eventos_IntEstado === '' || Datos_Eventos_IntEstado == null){
+            if (Datos_Eventos_IntEstado === '' || Datos_Eventos_IntEstado == null) {
                 $('#CasosGestion_Estado').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -3628,7 +3017,7 @@ Datos_Eventos_StrParametro4;
             }
 
             // Nivel
-            if (Datos_Eventos_IntNivel === '' || Datos_Eventos_IntNivel == null){
+            if (Datos_Eventos_IntNivel === '' || Datos_Eventos_IntNivel == null) {
                 $('#CasosGestion_Nivel').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -3641,7 +3030,7 @@ Datos_Eventos_StrParametro4;
             }
 
             // Referencia
-            if (Datos_Eventos_StrReferencia === '' || Datos_Eventos_StrReferencia == null){
+            if (Datos_Eventos_StrReferencia === '' || Datos_Eventos_StrReferencia == null) {
                 $('#CasosGestion_Referencia').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -3654,7 +3043,7 @@ Datos_Eventos_StrParametro4;
             }
 
             // Asignado
-            if (Datos_Eventos_StrUsuarioAsignado === '' || Datos_Eventos_StrUsuarioAsignado == null){
+            if (Datos_Eventos_StrUsuarioAsignado === '' || Datos_Eventos_StrUsuarioAsignado == null) {
                 $('#CasosGestion_UsuarioAsignado').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -3667,7 +3056,7 @@ Datos_Eventos_StrParametro4;
             }
 
             // Área
-            if (Datos_Eventos_StrArea === '' || Datos_Eventos_StrArea == null){
+            if (Datos_Eventos_StrArea === '' || Datos_Eventos_StrArea == null) {
                 $('#CasosGestion_Area').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -3680,7 +3069,7 @@ Datos_Eventos_StrParametro4;
             }
 
             // Versión
-            if (Datos_Eventos_StrVersion === '' || Datos_Eventos_StrVersion == null){
+            if (Datos_Eventos_StrVersion === '' || Datos_Eventos_StrVersion == null) {
                 $('#CasosGestion_Version').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCasos,
                     validationRules: [
@@ -3990,7 +3379,7 @@ Datos_Eventos_StrParametro4;
                             });
                         }            
             */
-			
+
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarEventos();
@@ -4004,7 +3393,7 @@ Datos_Eventos_StrParametro4;
         if (Proceso == "Nuevo") {
 
             var ObjEventos = ({
-                IntIdEvento: Datos_Casos_IntIdEvento,                
+                IntIdEvento: Datos_Casos_IntIdEvento,
                 StrTercero: Datos_Eventos_StrTercero,
                 StrSolicito: Datos_Eventos_StrSolicito,
                 StrDescripcion: Datos_Eventos_StrDescripcion,
@@ -4022,12 +3411,12 @@ Datos_Eventos_StrParametro4;
                 DatFechaProy: Datos_Eventos_DatFechaProy,
                 DatFecha2: Datos_Eventos_DatFecha2,
                 DatFecha3: Datos_Eventos_DatFecha3,
-                DatFecha4: Datos_Eventos_DatFecha4,               
- 
+                DatFecha4: Datos_Eventos_DatFecha4,
+
                 IntReqAccion: Datos_Eventos_IntReqAccion,
                 IntAccion: Datos_Eventos_IntAccion,
                 IntSatisfaccion: Datos_Eventos_IntSatisfaccion,
-                
+
 
                 IntEmpresa: Datos_Eventos_IntEmpresa,
                 IntTransaccion: Datos_Eventos_IntTransaccion,
@@ -4046,9 +3435,9 @@ Datos_Eventos_StrParametro4;
                 StrTiempo: Datos_Eventos_StrTiempo,
                 IntValor: Datos_Eventos_IntValor,
                 IntActualizado: Datos_Eventos_IntActualizado,
-                IntPrioridad: Datos_Eventos_IntPrioridad,                                
+                IntPrioridad: Datos_Eventos_IntPrioridad,
                 IntEnvioEmail: Datos_Eventos_IntEnvioEmail,
-                IntEventoOrigen: Datos_Eventos_IntEventoOrigen,                
+                IntEventoOrigen: Datos_Eventos_IntEventoOrigen,
                 StrParametro4: Datos_Eventos_StrParametro4,
             });
 
@@ -4162,9 +3551,9 @@ Datos_Eventos_StrParametro4;
                 StrTiempo: Datos_Eventos_StrTiempo,
                 IntValor: Datos_Eventos_IntValor,
                 IntActualizado: Datos_Eventos_IntActualizado,
-                IntPrioridad: Datos_Eventos_IntPrioridad,                
+                IntPrioridad: Datos_Eventos_IntPrioridad,
                 IntEnvioEmail: Datos_Eventos_IntEnvioEmail,
-                IntEventoOrigen: Datos_Eventos_IntEventoOrigen,                
+                IntEventoOrigen: Datos_Eventos_IntEventoOrigen,
                 StrParametro4: Datos_Eventos_StrParametro4,
             });
 
@@ -4251,7 +3640,7 @@ Datos_Eventos_StrParametro4;
         Casos_LimpiarFormularioGestion();
 
         Proceso = "Nuevo";
-		
+
         $('input[accesskey="Eventos_IdSeguridad"]').attr('id', 'Eventos_IdSeguridad');
         $('#Eventos_IdSeguridad').focus();
     }
@@ -4259,18 +3648,20 @@ Datos_Eventos_StrParametro4;
     // Editar
     $rootScope.editarCaso = function (data) {
         // Obtener estado sin permiso de edición = cerrado
-        SrvEstados.ConsultarEstadoCerrado().then(function (resp) {               
+        SrvEstados.ConsultarEstadoCerrado().then(function (resp) {
             // Obtener datos caso
             let casoCerrado = resp.Datos;
 
             // Declarar variable por defecto
             let casoEstaCerrado = false;
-            
+
             // Validar si el caso está vacío
-            if(casoCerrado != null){
+            if (casoCerrado != null) {
                 // Desahbilitar campos si el caso está cerrado
-                if (casoCerrado.IntIdEstado == data.IntEstado) {    
-                    casoEstaCerrado = true;
+                if (casoCerrado.IntIdEstado == data.IntEstado) {
+                    if (casoCerrado.IntEditar == 0) {
+                        casoEstaCerrado = true;
+                    }
                 }
             }
 
@@ -4286,9 +3677,9 @@ Datos_Eventos_StrParametro4;
                 //CasosGestion_Solicito.option('items', null);
                 $("#CasosGestion_Solicito").dxSelectBox({ dataSource: null });
                 $("#CasosGestion_Solicito").dxSelectBox('instance').option('items', null);
-            
+
                 // Actualizar lista Solicita
-                CasosGestion_Solicito.option('items', listaContactos);            
+                CasosGestion_Solicito.option('items', listaContactos);
 
                 //// Si no se obtuvieron contactos, cambiar texto de la lista
                 //if(response.data.length == 0){
@@ -4299,8 +3690,8 @@ Datos_Eventos_StrParametro4;
                 const StrSolicito = data.StrSolicito;
 
                 // Validar si texto ingresado está vacío
-                if(StrSolicito == null || StrSolicito == ""){
-                    if(listaContactos){
+                if (StrSolicito == null || StrSolicito == "") {
+                    if (listaContactos) {
                         // Agrupar contactos
                         const sCasosGestion_Solicito = new DevExpress.data.DataSource({
                             store: {
@@ -4333,7 +3724,7 @@ Datos_Eventos_StrParametro4;
 
                 // Obtener nombre
                 let nombreNuevoContacto = nuevoContacto[0];
-            
+
                 // Obtener apellidos
                 let apellidosNuevoContacto = nuevoContacto[1] ? nuevoContacto[1] + (nuevoContacto[2] ? ' ' + nuevoContacto[2] : '') : '';
 
@@ -4345,7 +3736,7 @@ Datos_Eventos_StrParametro4;
 
                 const currentItems = CasosGestion_Solicito.option('items');
                 //const isItemInDataSource = currentItems.some((item) => item.IdSeguridad === ObjSolicitoCaso.IdSeguridad);
-            
+
                 //if (!isItemInDataSource) {
                 //if (!ObjSolicitoCaso.IdSeguridad) {
                 // Agregar registro a la lista de objeto
@@ -4353,7 +3744,7 @@ Datos_Eventos_StrParametro4;
 
                 // Actualizar lista
                 CasosGestion_Solicito.option('items', currentItems);
-            
+
                 //// Seleccionar registro en la lista
                 //CasosGestion_Solicito.customItem = ObjSolicitoCaso;
                 //}            
@@ -4378,7 +3769,7 @@ Datos_Eventos_StrParametro4;
             });
 
             CodigoCasosGlobal = data.IdSeguridad;
-            Set_Eventos_IntIdEvento(data.IntIdEvento, false);        
+            Set_Eventos_IntIdEvento(data.IntIdEvento, false);
             Set_Eventos_StrTercero(data.StrTercero, true);                      // Se carga deshabilitado porque no se debe cambiar el Tercero del caso después de creado.
             Set_Eventos_StrDescripcion(data.StrDescripcion, casoEstaCerrado);
             Set_Eventos_StrDiagnostico(data.StrDiagnostico, casoEstaCerrado);
@@ -4426,12 +3817,14 @@ Datos_Eventos_StrParametro4;
             Set_Eventos_StrParametro4(data.StrParametro4, true);        
             */
 
-            Proceso = "Editar";        
-      
+            CargarDetalleEvento();
+
+            Proceso = "Editar";
+
             //MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
             $('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
             $('#CONTROLADOR_CAMPO').focus();
-        });         
+        });
     }
 
     // Consultar caso por medio del código
@@ -4439,11 +3832,13 @@ Datos_Eventos_StrParametro4;
         // Obtener casos
         SrvCasos.ObtenerPorCodigo(codigo_caso).then(function (caso) {
             // Mostrar mensaje si no se obtuvieron datos
-            if(caso == null){
+            if (caso == null) {
                 LoadSwalBasic('error', 'Notificación', "Lo sentimos, no encontramos el caso #" + codigo_caso + ".", 'btn btn-danger', 'Aceptar');
-                
+
                 return;
             }
+
+            CargarDetalleEvento();
 
             // Actualizar formulario de gestión con los datos del caso
             $rootScope.editarCaso(caso.Datos);
@@ -4471,7 +3866,7 @@ Datos_Eventos_StrParametro4;
         Set_Eventos_DatFechaProy(null, false);
         Set_Eventos_DatFecha2(null, false);
         Set_Eventos_DatFecha3(null, false);
-        Set_Eventos_DatFecha4(null, false);   
+        Set_Eventos_DatFecha4(null, false);
 
         Set_Eventos_IntReqAccion(null, false);
         Set_Eventos_IntAccion(null, false);
@@ -4506,11 +3901,11 @@ Datos_Eventos_StrParametro4;
         $('.validation-summary-errors').remove();
     }
 
-    // Botón Cerrar
+    // Botón Cancelar
     $("#CasosGestion_BtnCerrar").dxButton({
-        tabIndex: codpermiso_Casos+'44',
+        tabIndex: codpermiso_Casos + '44',
         icon: "close",
-        text: "Cerrar",
+        text: "Cancelar",
         type: "normal",
         onClick: function (e) {
             // Mostrar grid con lista de casos
@@ -4538,97 +3933,97 @@ Datos_Eventos_StrParametro4;
 * Funciones para actualizar los valores de los campos del formulario
 */
 // Número del caso
-function Set_Eventos_IntIdEvento(IntIdEvento_Eventos, deshabilitado){
-    $('#CasosGestion_Caso').dxNumberBox({value: IntIdEvento_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_IntIdEvento(IntIdEvento_Eventos, deshabilitado) {
+    $('#CasosGestion_Caso').dxNumberBox({ value: IntIdEvento_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Tercero
-function Set_Eventos_StrTercero(StrTercero_Eventos, deshabilitado){
-    $('#CasosGestion_Tercero').dxLookup({value: StrTercero_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_StrTercero(StrTercero_Eventos, deshabilitado) {
+    $('#CasosGestion_Tercero').dxLookup({ value: StrTercero_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Solicita
-function Set_Eventos_StrSolicito(StrSolicito_Eventos, deshabilitado){
-    $('#CasosGestion_Solicito').dxSelectBox({value: StrSolicito_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_StrSolicito(StrSolicito_Eventos, deshabilitado) {
+    $('#CasosGestion_Solicito').dxSelectBox({ value: StrSolicito_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Síntoma
-function Set_Eventos_StrDescripcion(StrDescripcion_Eventos, deshabilitado){
-    $('#CasosGestion_Sintoma').dxTextArea({value: StrDescripcion_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_StrDescripcion(StrDescripcion_Eventos, deshabilitado) {
+    $('#CasosGestion_Sintoma').dxTextArea({ value: StrDescripcion_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Diágnostico
-function Set_Eventos_StrDiagnostico(StrDiagnostico_Eventos, deshabilitado){
-    $('#CasosGestion_Diagnostico').dxLookup({value: StrDiagnostico_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_StrDiagnostico(StrDiagnostico_Eventos, deshabilitado) {
+    $('#CasosGestion_Diagnostico').dxLookup({ value: StrDiagnostico_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Causa
-function Set_Eventos_StrCausa(StrCausa_Eventos, deshabilitado){
-    $('#CasosGestion_Causa').dxLookup({value: StrCausa_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_StrCausa(StrCausa_Eventos, deshabilitado) {
+    $('#CasosGestion_Causa').dxLookup({ value: StrCausa_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Tipo
-function Set_Eventos_StrTipoEvento(StrTipoEvento_Eventos, deshabilitado){
-    $('#CasosGestion_Tipo').dxLookup({value: StrTipoEvento_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_StrTipoEvento(StrTipoEvento_Eventos, deshabilitado) {
+    $('#CasosGestion_Tipo').dxLookup({ value: StrTipoEvento_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Estado
-function Set_Eventos_IntEstado(IntEstado_Eventos, deshabilitado){
-    $('#CasosGestion_Estado').dxLookup({value: IntEstado_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_IntEstado(IntEstado_Eventos, deshabilitado) {
+    $('#CasosGestion_Estado').dxLookup({ value: IntEstado_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Nivel
-function Set_Eventos_IntNivel(IntNivel_Eventos, deshabilitado){
-    $('#CasosGestion_Nivel').dxLookup({value: IntNivel_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_IntNivel(IntNivel_Eventos, deshabilitado) {
+    $('#CasosGestion_Nivel').dxLookup({ value: IntNivel_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Referencia
-function Set_Eventos_StrReferencia(StrReferencia_Eventos, deshabilitado){
-    $('#CasosGestion_Referencia').dxLookup({value: StrReferencia_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_StrReferencia(StrReferencia_Eventos, deshabilitado) {
+    $('#CasosGestion_Referencia').dxLookup({ value: StrReferencia_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Asignado
-function Set_Eventos_StrUsuarioAsignado(StrUsuarioAsignado_Eventos, deshabilitado){
-    $('#CasosGestion_UsuarioAsignado').dxLookup({value: StrUsuarioAsignado_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_StrUsuarioAsignado(StrUsuarioAsignado_Eventos, deshabilitado) {
+    $('#CasosGestion_UsuarioAsignado').dxLookup({ value: StrUsuarioAsignado_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Área
-function Set_Eventos_StrArea(StrArea_Eventos, deshabilitado){
-    $('#CasosGestion_Area').dxLookup({value: StrArea_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_StrArea(StrArea_Eventos, deshabilitado) {
+    $('#CasosGestion_Area').dxLookup({ value: StrArea_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Versión
-function Set_Eventos_StrVersion(StrVersion_Eventos, deshabilitado){
-    $('#CasosGestion_Version').dxLookup({value: StrVersion_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_StrVersion(StrVersion_Eventos, deshabilitado) {
+    $('#CasosGestion_Version').dxLookup({ value: StrVersion_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Avance
-function Set_Eventos_IntPorAvance(IntPorAvance_Eventos, deshabilitado){
-    $('#CasosGestion_PorcentajeAvance').dxSlider({value: IntPorAvance_Eventos, disabled: deshabilitado});
+function Set_Eventos_IntPorAvance(IntPorAvance_Eventos, deshabilitado) {
+    $('#CasosGestion_PorcentajeAvance').dxSlider({ value: IntPorAvance_Eventos, disabled: deshabilitado });
 }
 // Solución
-function Set_Eventos_StrSolucion(StrSolucion_Eventos, deshabilitado){
-    $('#CasosGestion_Solucion').dxTextArea({value: StrSolucion_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_StrSolucion(StrSolucion_Eventos, deshabilitado) {
+    $('#CasosGestion_Solucion').dxTextArea({ value: StrSolucion_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Fecha de inicio
-function Set_Eventos_DatFechaInicio(DatFechaInicio_Eventos, deshabilitado){
-    $('#CasosGestion_FechaInicio').dxDateBox({value: DatFechaInicio_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_DatFechaInicio(DatFechaInicio_Eventos, deshabilitado) {
+    $('#CasosGestion_FechaInicio').dxDateBox({ value: DatFechaInicio_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Fecha 1
-function Set_Eventos_DatFechaProy(DatFechaProy_Eventos, deshabilitado){
-    $('#CasosGestion_Fecha1').dxDateBox({value: DatFechaProy_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_DatFechaProy(DatFechaProy_Eventos, deshabilitado) {
+    $('#CasosGestion_Fecha1').dxDateBox({ value: DatFechaProy_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Fecha 2
-function Set_Eventos_DatFecha2(DatFecha2_Eventos, deshabilitado){
-    $('#CasosGestion_Fecha2').dxDateBox({value: DatFecha2_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_DatFecha2(DatFecha2_Eventos, deshabilitado) {
+    $('#CasosGestion_Fecha2').dxDateBox({ value: DatFecha2_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Fecha 3
-function Set_Eventos_DatFecha3(DatFecha3_Eventos, deshabilitado){
-    $('#CasosGestion_Fecha3').dxDateBox({value: DatFecha3_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_DatFecha3(DatFecha3_Eventos, deshabilitado) {
+    $('#CasosGestion_Fecha3').dxDateBox({ value: DatFecha3_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Fecha 4
-function Set_Eventos_DatFecha4(DatFecha4_Eventos, deshabilitado){
-    $('#CasosGestion_Fecha4').dxDateBox({value: DatFecha4_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_DatFecha4(DatFecha4_Eventos, deshabilitado) {
+    $('#CasosGestion_Fecha4').dxDateBox({ value: DatFecha4_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // ¿Requiere acción correctiva?
-function Set_Eventos_IntReqAccion(IntReqAccion_Eventos, deshabilitado){
-    $('#CasosGestion_ReqAccionCorrectiva').dxCheckBox({value: IntReqAccion_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_IntReqAccion(IntReqAccion_Eventos, deshabilitado) {
+    $('#CasosGestion_ReqAccionCorrectiva').dxCheckBox({ value: IntReqAccion_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 
-function Set_Eventos_IntAccion(IntAccion_Eventos, deshabilitado){
-    $('#txtEventos_IntAccion').dxTextBox({value: IntAccion_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_IntAccion(IntAccion_Eventos, deshabilitado) {
+    $('#txtEventos_IntAccion').dxTextBox({ value: IntAccion_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Eventos_IntSatisfaccion(IntSatisfaccion_Eventos, deshabilitado){
-    $('#CasosGestion_Satisfaccion').dxCheckBox({value: IntSatisfaccion_Eventos, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Eventos_IntSatisfaccion(IntSatisfaccion_Eventos, deshabilitado) {
+    $('#CasosGestion_Satisfaccion').dxCheckBox({ value: IntSatisfaccion_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 

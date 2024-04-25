@@ -421,5 +421,29 @@ namespace HGICtrlAdministrativo.Movimientos
             return lote;
         }
 
+
+        public string GetDirectoresProyecto(string PTercero, string PReferencia, int PCantidad)
+        {
+
+            HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+            ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+            obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+            string resultado = FworkHgi.Cl_FuncionesBD.GetDirectoresProyecto(PTercero, PReferencia, PCantidad, obj_variables_globales);
+
+            return resultado;
+        }
+
+
+        public bool TerceroReferenciaValida(string PStrCodTercero, string PstrReferencia, DateTime PdatFecha)
+        {
+            HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+            ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+            obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+            bool resultado = FworkHgi.Cl_FuncionesBD.TerceroReferenciaValida(PStrCodTercero, PstrReferencia, PdatFecha, obj_variables_globales);
+
+            return resultado;
+        }
     }
 }

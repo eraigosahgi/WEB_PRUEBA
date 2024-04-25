@@ -157,6 +157,7 @@
     <Compile Include="Terceros\Ctrl_Parametro4Terceros.cs" />
     <Compile Include="Terceros\Ctrl_Parametro5Terceros.cs" />
     <Compile Include="Terceros\Ctrl_Referencias.cs" />
+    <Compile Include="Terceros\Ctrl_ReferenciasTercero.cs" />
     <Compile Include="Terceros\Ctrl_RegimenVentas.cs" />
     <Compile Include="Terceros\Ctrl_Terceros.cs" />
     <Compile Include="Terceros\Ctrl_TiposTerceros.cs" />

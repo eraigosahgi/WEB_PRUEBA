@@ -203,7 +203,7 @@ namespace HGICtrlCrm
         public TblEstado ConsultarEstadoCerrado()
         {
             var datos = (from item in context.TblEstado
-                         where item.IntEditar == 0
+                         where item.IntEditar == 1
                          select item).FirstOrDefault();
 
             return datos;
