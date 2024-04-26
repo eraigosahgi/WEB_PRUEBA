@@ -286,37 +286,12 @@ app.controller('GestionResultadosController', function GestionResultadosControll
             // Validar campo vacío
             if (Datos_Resultados_StrDescripcion == '' || Datos_Resultados_StrDescripcion == null) {
                 $('#txtResultados_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionResultados,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
+                    validationGroup: ValidarGestionResultados
                 });
             }
         },
     }).dxValidator({
-        validationGroup: ValidarGestionResultados,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Descripción requerida.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Descripción permite máximo 50 caracteres."
-        }
-        ]
+        validationGroup: ValidarGestionResultados
     });
 
     $('#txtResultados_IntTipo').dxLookup({
@@ -336,14 +311,7 @@ app.controller('GestionResultadosController', function GestionResultadosControll
             // Validar campo vacío
             if (Datos_Resultados_IntTipo == '' || Datos_Resultados_IntTipo == null) {
                 $('#txtResultados_IntTipo').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionResultados,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Tipo requerido.'
-                    },
-                    ]
+                    validationGroup: ValidarGestionResultados
                 });
             }
         },
@@ -351,13 +319,7 @@ app.controller('GestionResultadosController', function GestionResultadosControll
             setTimeout(function () { $('#BtnGuardarResultados').focus(); }, 100);
         },
     }).dxValidator({
-        validationGroup: ValidarGestionResultados,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Tipo requerido.'
-        },
-        ]
+        validationGroup: ValidarGestionResultados
     });
 
 
@@ -391,42 +353,6 @@ app.controller('GestionResultadosController', function GestionResultadosControll
                 });
             }
 
-            // Validar campo vacío
-            if (Datos_Resultados_StrDescripcion == '' || Datos_Resultados_StrDescripcion == null) {
-                $('#txtResultados_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionResultados,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Resultados_IntTipo == '' || Datos_Resultados_IntTipo == null) {
-                $('#txtResultados_IntTipo').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionResultados,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Tipo requerido.'
-                    },
-                    ]
-                });
-            }
-
-
-
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarResultados();
@@ -439,6 +365,10 @@ app.controller('GestionResultadosController', function GestionResultadosControll
         //Nuevo
         if (Proceso == "Nuevo") {
 
+            if (Datos_Resultados_IntTipo == "") {
+                Datos_Resultados_IntTipo = 0;
+            }
+                
             var ObjResultados = ({
                 IdResultado: Datos_Resultados_IdResultado,
                 StrDescripcion: Datos_Resultados_StrDescripcion,
@@ -472,6 +402,10 @@ app.controller('GestionResultadosController', function GestionResultadosControll
 
         //Editar
         if (Proceso == "Editar") {
+
+            if (Datos_Resultados_IntTipo == "") {
+                Datos_Resultados_IntTipo = 0;
+            }
 
             var ObjResultados = ({
                 IdResultado: Datos_Resultados_IdResultado,

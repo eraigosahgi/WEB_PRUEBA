@@ -49,45 +49,19 @@ namespace HGIWebApi.ApiControllers
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-                HGICtrlGeneral.Terceros.Ctrl_Causas _objeto = new HGICtrlGeneral.Terceros.Ctrl_Causas(auth);
+                Ctrl_Causas _ctrl = new Ctrl_Causas(auth);
 
-                List<int> tipos = new List<int>() { 0, 3 };
-                List<TblCausas> datos = _objeto.Consultar(tipos);
+                List<TblCausas> datos = _ctrl.Consultar();
 
                 object resultado;
-                //Resultado de validación con permisos
-                if (valida_permiso)
+
+                resultado = new
                 {
-                    resultado = new
-                    {
-                        auth.App_Opcion_Usuario.Ingresar,
-                        auth.App_Opcion_Usuario.Editar,
-                        auth.App_Opcion_Usuario.Eliminar,
-                        Edicion = auth.App_Edicion_Codigo,
-
-                        Datos = datos.Select(d => new
-                        {
-                            d.StrIdCausa,
-                            d.StrDescripcion,
-                            d.IntTipo,
-                            d.IntEstado,
-                            d.IntVisibilidad,
-                            d.IdSeguridad
-
-                        })
-                    };
-                }
-                else
-                {
-                    //Resultado de validación sin permisos
-                    resultado = datos.Select(d => new
-                    {
-                        Codigo = d.StrIdCausa,
-                        Descripcion = d.StrDescripcion,
-                        Tipo = d.IntTipo
-                    });
-
-                }
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
 
                 //Respuesta exitosa
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);

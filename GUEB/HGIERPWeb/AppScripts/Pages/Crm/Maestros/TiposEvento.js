@@ -734,37 +734,12 @@ app.controller('GestionTiposEventoController', function GestionTiposEventoContro
             // Validar campo vacío
             if (Datos_TiposEvento_StrDescripcion == '' || Datos_TiposEvento_StrDescripcion == null) {
                 $('#txtTiposEvento_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionTiposEvento,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
+                    validationGroup: ValidarGestionTiposEvento
                 });
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionTiposEvento,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Descripción requerida.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Descripción permite máximo 50 caracteres."
-        }
-        ]
+        validationGroup: ValidarGestionTiposEvento
     });
 
     $('#txtTiposEvento_IntEstado').dxCheckBox({
@@ -829,26 +804,6 @@ app.controller('GestionTiposEventoController', function GestionTiposEventoContro
                         max: 50,
                         min: 1,
                         message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_TiposEvento_StrDescripcion == '' || Datos_TiposEvento_StrDescripcion == null) {
-                $('#txtTiposEvento_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionTiposEvento,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
                     }
                     ]
                 });
@@ -1060,7 +1015,7 @@ app.controller('GestionTiposEventoController', function GestionTiposEventoContro
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
         Set_TiposEvento_StrIdTipo('', false);
         Set_TiposEvento_StrDescripcion('', false);
-        Set_TiposEvento_IntEstado('', false);
+        Set_TiposEvento_IntEstado(1, false);
         Set_TiposEvento_IntVisibilidad('', false);
 
 

@@ -275,37 +275,12 @@ Datos_Fuentes_Descripcion,
             // Validar campo vacío
             if (Datos_Fuentes_Descripcion == '' || Datos_Fuentes_Descripcion == null) {
                 $('#txtFuentes_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionFuentes,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
+                    validationGroup: ValidarGestionFuentes
                 });
             }
         },
     }).dxValidator({
-        validationGroup: ValidarGestionFuentes,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Descripción requerida.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Descripción permite máximo 50 caracteres."
-        }
-        ]
+        validationGroup: ValidarGestionFuentes
     });
 
 
@@ -334,26 +309,6 @@ Datos_Fuentes_Descripcion,
                         max: 50,
                         min: 1,
                         message: "Código permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Fuentes_Descripcion == '' || Datos_Fuentes_Descripcion == null) {
-                $('#txtFuentes_Descripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionFuentes,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
                     }
                     ]
                 });

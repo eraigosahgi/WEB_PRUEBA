@@ -292,37 +292,12 @@ app.controller('GestionVersionesController', function GestionVersionesController
             // Validar campo vacío
             if (Datos_Versiones_StrDescripcion == '' || Datos_Versiones_StrDescripcion == null) {
                 $('#txtVersiones_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionVersiones,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
+                    validationGroup: ValidarGestionVersiones
                 });
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionVersiones,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Descripción requerida.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Descripción permite máximo 50 caracteres."
-        }
-        ]
+        validationGroup: ValidarGestionVersiones
     });
 
     $('#txtVersiones_DatFecha').dxDateBox({
@@ -335,25 +310,12 @@ app.controller('GestionVersionesController', function GestionVersionesController
             // Validar campo vacío
             if (Datos_Versiones_DatFecha == '' || Datos_Versiones_DatFecha == null) {
                 $('#txtVersiones_DatFecha').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionVersiones,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Fecha requerida.'
-                    },
-                    ]
+                    validationGroup: ValidarGestionVersiones
                 });
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionVersiones,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Fecha requerida.'
-        },
-        ]
+        validationGroup: ValidarGestionVersiones
     });
 
     $('#txtVersiones_IntEstado').dxCheckBox({
@@ -402,55 +364,21 @@ app.controller('GestionVersionesController', function GestionVersionesController
         onClick: function (e) {
             
             // Validar campo vacío
-            if (Datos_Versiones_StrDescripcion == '' || Datos_Versiones_StrDescripcion == null) {
-                $('#txtVersiones_StrDescripcion').dxTextBox({}).dxValidator({
+            if (Datos_Versiones_StrIdVersion == '' || Datos_Versiones_StrIdVersion == null) {
+                $('#txtVersiones_StrIdVersion').dxTextBox({}).dxValidator({
                     validationGroup: ValidarGestionVersiones,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
                     {
                         type: 'required',
-                        message: 'Descripción requerida.'
+                        message: 'Código requerido.'
                     },
                     {
                         type: "stringLength",
                         max: 50,
                         min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
+                        message: "Código permite máximo 50 caracteres."
                     }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Versiones_StrDescripcion == '' || Datos_Versiones_StrDescripcion == null) {
-                $('#txtVersiones_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionVersiones,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Versiones_DatFecha == '' || Datos_Versiones_DatFecha == null) {
-                $('#txtVersiones_DatFecha').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionVersiones,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Fecha requerida.'
-                    },
                     ]
                 });
             }
@@ -613,7 +541,7 @@ app.controller('GestionVersionesController', function GestionVersionesController
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
         Set_Versiones_StrIdVersion('', false);
         Set_Versiones_StrDescripcion('', false);
-        Set_Versiones_IntEstado('', false);
+        Set_Versiones_IntEstado(1, false);
         Set_Versiones_IntVisibilidad('', false);
         Set_Versiones_DatFecha('', false);
 

@@ -494,6 +494,7 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
         validationGroup: ValidarGestionReferencias
     });
 
+
     CargarListaLookup("/api/ReferenciaMarca/ConsultarNew?valida_permiso=false", "txtReferencias_StrMarca", "", "StrIdReferenciaMarca", "StrDescripcion", 271070603);
     $('#txtReferencias_StrMarca').dxLookup({
         dropDownOptions: {
@@ -535,20 +536,7 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
             // Validar campo vacío
             if (Datos_Referencias_StrModelo == '' || Datos_Referencias_StrModelo == null) {
                 $('#txtReferencias_StrModelo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Modelo requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Modelo permite máximo 50 caracteres."
-                    }
-                    ]
+                    validationGroup: ValidarGestionReferencias
                 });
             }
 
@@ -563,19 +551,7 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionReferencias,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Modelo requerido.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Modelo permite máximo 50 caracteres."
-        }
-        ]
+        validationGroup: ValidarGestionReferencias
     });
 
     $('#txtReferencias_StrSerie').dxTextBox({
@@ -588,37 +564,12 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
             // Validar campo vacío
             if (Datos_Referencias_StrSerie == '' || Datos_Referencias_StrSerie == null) {
                 $('#txtReferencias_StrSerie').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Serie requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Serie permite máximo 50 caracteres."
-                    }
-                    ]
+                    validationGroup: ValidarGestionReferencias
                 });
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionReferencias,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Serie requerida.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Serie permite máximo 50 caracteres."
-        }
-        ]
+        validationGroup: ValidarGestionReferencias
     });
 
     $('#txtReferencias_StrMotor').dxTextBox({
@@ -631,37 +582,12 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
             // Validar campo vacío
             if (Datos_Referencias_StrMotor == '' || Datos_Referencias_StrMotor == null) {
                 $('#txtReferencias_StrMotor').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Motor requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Motor permite máximo 50 caracteres."
-                    }
-                    ]
+                    validationGroup: ValidarGestionReferencias
                 });
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionReferencias,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Motor requerido.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Motor permite máximo 50 caracteres."
-        }
-        ]
+        validationGroup: ValidarGestionReferencias
     });
 
     $('#txtReferencias_StrChasis').dxTextBox({
@@ -674,37 +600,12 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
             // Validar campo vacío
             if (Datos_Referencias_StrChasis == '' || Datos_Referencias_StrChasis == null) {
                 $('#txtReferencias_StrChasis').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Chasis requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Chasis permite máximo 50 caracteres."
-                    }
-                    ]
+                    validationGroup: ValidarGestionReferencias
                 });
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionReferencias,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Chasis requerido.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Chasis permite máximo 50 caracteres."
-        }
-        ]
+        validationGroup: ValidarGestionReferencias
     });
 
     $('#txtReferencias_StrCapacidad').dxTextBox({
@@ -717,37 +618,12 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
             // Validar campo vacío
             if (Datos_Referencias_StrCapacidad == '' || Datos_Referencias_StrCapacidad == null) {
                 $('#txtReferencias_StrCapacidad').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Capacidad requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Capacidad permite máximo 50 caracteres."
-                    }
-                    ]
+                    validationGroup: ValidarGestionReferencias
                 });
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionReferencias,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Capacidad requerida.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Capacidad permite máximo 50 caracteres."
-        }
-        ]
+        validationGroup: ValidarGestionReferencias
     });
 
     $('#txtReferencias_StrMastil').dxTextBox({
@@ -760,37 +636,12 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
             // Validar campo vacío
             if (Datos_Referencias_StrMastil == '' || Datos_Referencias_StrMastil == null) {
                 $('#txtReferencias_StrMastil').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Mastil requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Mastil permite máximo 50 caracteres."
-                    }
-                    ]
+                    validationGroup: ValidarGestionReferencias
                 });
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionReferencias,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Mastil requerido.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Mastil permite máximo 50 caracteres."
-        }
-        ]
+        validationGroup: ValidarGestionReferencias
     });
 
     //$('#txtReferencias_DatFecha').dxTextBox({
@@ -840,37 +691,12 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
             // Validar campo vacío
             if (Datos_Referencias_StrProveedor == '' || Datos_Referencias_StrProveedor == null) {
                 $('#txtReferencias_StrProveedor').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Proveedor requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Proveedor permite máximo 50 caracteres."
-                    }
-                    ]
+                    validationGroup: ValidarGestionReferencias
                 });
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionReferencias,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Proveedor requerido.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Proveedor permite máximo 50 caracteres."
-        }
-        ]
+        validationGroup: ValidarGestionReferencias
     });
 
     $('#txtReferencias_IntValidacion').dxLookup({
@@ -911,37 +737,12 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
             // Validar campo vacío
             if (Datos_Referencias_StrTipoCombustible == '' || Datos_Referencias_StrTipoCombustible == null) {
                 $('#txtReferencias_StrTipoCombustible').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'T. Combustible requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "T. Combustible permite máximo 50 caracteres."
-                    }
-                    ]
+                    validationGroup: ValidarGestionReferencias
                 });
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionReferencias,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'T. Combustible requerido.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "T. Combustible permite máximo 50 caracteres."
-        }
-        ]
+        validationGroup: ValidarGestionReferencias
     });
 
     $('#txtReferencias_IntControl').dxNumberBox({
@@ -954,25 +755,12 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
             // Validar campo vacío
             if (Datos_Referencias_IntControl == '' || Datos_Referencias_IntControl == null) {
                 $('#txtReferencias_IntControl').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Control requerido.'
-                    },
-                    ]
+                    validationGroup: ValidarGestionReferencias
                 });
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionReferencias,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Control requerido.'
-        },
-        ]
+        validationGroup: ValidarGestionReferencias
     });
 
     $('#txtReferencias_IntControlActual').dxNumberBox({
@@ -985,25 +773,12 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
             // Validar campo vacío
             if (Datos_Referencias_IntControlActual == '' || Datos_Referencias_IntControlActual == null) {
                 $('#txtReferencias_IntControlActual').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'C. Actual requerido.'
-                    },
-                    ]
+                    validationGroup: ValidarGestionReferencias
                 });
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionReferencias,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'C. Actual requerido.'
-        },
-        ]
+        validationGroup: ValidarGestionReferencias
     });
 
     //$('#txtReferencias_IntControlMes').dxTextBox({
@@ -1140,25 +915,12 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
             // Validar campo vacío
             if (Datos_Referencias_DatFecha1 == '' || Datos_Referencias_DatFecha1 == null) {
                 $('#txtReferencias_DatFecha1').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Fecha 1 requerida.'
-                    },
-                    ]
+                    validationGroup: ValidarGestionReferencias
                 });
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionReferencias,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Fecha 1 requerida.'
-        },
-        ]
+        validationGroup: ValidarGestionReferencias
     });
 
     $('#txtReferencias_DatFecha2').dxDateBox({
@@ -1171,25 +933,12 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
             // Validar campo vacío
             if (Datos_Referencias_DatFecha2 == '' || Datos_Referencias_DatFecha2 == null) {
                 $('#txtReferencias_DatFecha2').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Fecha 2 requerida.'
-                    },
-                    ]
+                    validationGroup: ValidarGestionReferencias
                 });
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionReferencias,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Fecha 2 requerida.'
-        },
-        ]
+        validationGroup: ValidarGestionReferencias
     });
 
     $('#txtReferencias_DatFecha3').dxDateBox({
@@ -1202,25 +951,12 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
             // Validar campo vacío
             if (Datos_Referencias_DatFecha3 == '' || Datos_Referencias_DatFecha3 == null) {
                 $('#txtReferencias_DatFecha3').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Fecha 3 requerida.'
-                    },
-                    ]
+                    validationGroup: ValidarGestionReferencias
                 });
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionReferencias,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Fecha 3 requerida.'
-        },
-        ]
+        validationGroup: ValidarGestionReferencias
     });
 
     $('#txtReferencias_DatFecha4').dxDateBox({
@@ -1233,25 +969,12 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
             // Validar campo vacío
             if (Datos_Referencias_DatFecha4 == '' || Datos_Referencias_DatFecha4 == null) {
                 $('#txtReferencias_DatFecha4').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Fecha 4 requerida.'
-                    },
-                    ]
+                    validationGroup: ValidarGestionReferencias
                 });
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionReferencias,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Fecha 4 requerida.'
-        },
-        ]
+        validationGroup: ValidarGestionReferencias
     });
 
     $('#txtReferencias_IntMarcado').dxCheckBox({
@@ -1304,264 +1027,6 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
                 });
             }
 
-            // Validar campo vacío
-            if (Datos_Referencias_StrModelo == '' || Datos_Referencias_StrModelo == null) {
-                $('#txtReferencias_StrModelo').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Modelo requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Modelo permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Referencias_StrSerie == '' || Datos_Referencias_StrSerie == null) {
-                $('#txtReferencias_StrSerie').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Serie requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Serie permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Referencias_StrMotor == '' || Datos_Referencias_StrMotor == null) {
-                $('#txtReferencias_StrMotor').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Motor requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Motor permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Referencias_StrChasis == '' || Datos_Referencias_StrChasis == null) {
-                $('#txtReferencias_StrChasis').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Chasis requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Chasis permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Referencias_StrCapacidad == '' || Datos_Referencias_StrCapacidad == null) {
-                $('#txtReferencias_StrCapacidad').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Capacidad requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Capacidad permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Referencias_StrMastil == '' || Datos_Referencias_StrMastil == null) {
-                $('#txtReferencias_StrMastil').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Mastil requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Mastil permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Referencias_StrProveedor == '' || Datos_Referencias_StrProveedor == null) {
-                $('#txtReferencias_StrProveedor').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Proveedor requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Proveedor permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Referencias_StrTipoCombustible == '' || Datos_Referencias_StrTipoCombustible == null) {
-                $('#txtReferencias_StrTipoCombustible').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'T. Combustible requerido.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "T. Combustible permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Referencias_IntControl == '' || Datos_Referencias_IntControl == null) {
-                $('#txtReferencias_IntControl').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Control requerido.'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Referencias_IntControlActual == '' || Datos_Referencias_IntControlActual == null) {
-                $('#txtReferencias_IntControlActual').dxNumberBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'C. Actual requerido.'
-                    },
-                    ]
-                });
-            }
-
-            //// Validar campo vacío
-            //if (Datos_Referencias_DatFechaControl == '' || Datos_Referencias_DatFechaControl == null) {
-            //    $('#txtReferencias_DatFechaControl').dxDateBox({}).dxValidator({
-            //        validationGroup: ValidarGestionReferencias,
-            //        //VERIFICAR LAS VALIDACIONES DEL CAMPO
-            //        validationRules: [
-            //        {
-            //            type: 'required',
-            //            message: 'Fecha requerida.'
-            //        },
-            //        ]
-            //    });
-            //}
-
-            // Validar campo vacío
-            if (Datos_Referencias_DatFecha1 == '' || Datos_Referencias_DatFecha1 == null) {
-                $('#txtReferencias_DatFecha1').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Fecha 1 requerida.'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Referencias_DatFecha2 == '' || Datos_Referencias_DatFecha2 == null) {
-                $('#txtReferencias_DatFecha2').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Fecha 2 requeridq.'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Referencias_DatFecha3 == '' || Datos_Referencias_DatFecha3 == null) {
-                $('#txtReferencias_DatFecha3').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Fecha 3 requerida.'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Referencias_DatFecha4 == '' || Datos_Referencias_DatFecha4 == null) {
-                $('#txtReferencias_DatFecha4').dxDateBox({}).dxValidator({
-                    validationGroup: ValidarGestionReferencias,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Fecha 4 requerida.'
-                    },
-                    ]
-                });
-            }
-
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarReferencias();
@@ -1588,12 +1053,18 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
                 Datos_Referencias_StrAnoFab = "0000";
             }
 
+            if (Datos_Referencias_IntValidacion == "") {
+                Datos_Referencias_IntValidacion = 0;
+            }
+
             //Concatenar descripcion del registro
-            if (Datos_Referencias_Concatena == true) {
+            if (Datos_Referencias_Concatena == true && (Datos_Referencias_StrModelo != undefined)) {
                 Datos_Referencias_StrDescripcion = $('#txtReferencias_StrMarca').dxLookup("instance").option().displayValue + " " + $('#txtReferencias_StrLinea').dxLookup("instance").option().displayValue
                 + " " + Datos_Referencias_StrModelo;
+            } else if (Datos_Referencias_Concatena == true && (Datos_Referencias_StrModelo == undefined || Datos_Referencias_StrModelo == "")) {
+                Datos_Referencias_StrDescripcion = $('#txtReferencias_StrMarca').dxLookup("instance").option().displayValue + " " + $('#txtReferencias_StrLinea').dxLookup("instance").option().displayValue;
             } else {
-                if (Datos_Referencias_StrDescripcion == null) {
+                if (Datos_Referencias_StrDescripcion == null || Datos_Referencias_StrDescripcion == "") {
                     Datos_Referencias_StrDescripcion = "Agregue una descripción";
                 } else {
                     Datos_Referencias_StrDescripcion = Datos_Referencias_StrDescripcion;
@@ -1690,12 +1161,18 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
                 Datos_Referencias_StrAnoFab = "0000";
             }
 
+            if (Datos_Referencias_IntValidacion == "") {
+                Datos_Referencias_IntValidacion = 0;
+            }
+
             //Concatenar descripcion del registro
-            if (Datos_Referencias_Concatena == true) {
+            if (Datos_Referencias_Concatena == true && (Datos_Referencias_StrModelo != undefined)) {
                 Datos_Referencias_StrDescripcion = $('#txtReferencias_StrMarca').dxLookup("instance").option().displayValue + " " + $('#txtReferencias_StrLinea').dxLookup("instance").option().displayValue
                 + " " + Datos_Referencias_StrModelo;
+            } else if (Datos_Referencias_Concatena == true && (Datos_Referencias_StrModelo == undefined || Datos_Referencias_StrModelo == "")) {
+                Datos_Referencias_StrDescripcion = $('#txtReferencias_StrMarca').dxLookup("instance").option().displayValue + " " + $('#txtReferencias_StrLinea').dxLookup("instance").option().displayValue;
             } else {
-                if (Datos_Referencias_StrDescripcion == null) {
+                if (Datos_Referencias_StrDescripcion == null || Datos_Referencias_StrDescripcion == "") {
                     Datos_Referencias_StrDescripcion = "Agregue una descripción";
                 } else {
                     Datos_Referencias_StrDescripcion = Datos_Referencias_StrDescripcion;
@@ -1843,7 +1320,7 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
         Set_Referencias_StrIdReferencia('', false);
         Set_Referencias_Concatena('', false);
         Set_Referencias_StrDescripcion('', false);
-        Set_Referencias_StrMarca('', false);
+        Set_Referencias_StrMarca('0', false);
         Set_Referencias_StrModelo('', false);
         Set_Referencias_StrSerie('', false);
         Set_Referencias_StrMotor('', false);
@@ -1852,19 +1329,19 @@ app.controller('GestionReferenciasController', function GestionReferenciasContro
         Set_Referencias_StrMastil('', false);
         Set_Referencias_DatFecha('', false);
         Set_Referencias_StrProveedor('', false);
-        Set_Referencias_IntValidacion('', false);
+        Set_Referencias_IntValidacion(1, false);
         Set_Referencias_StrTipoCombustible('', false);
         Set_Referencias_IntControl('', false);
         Set_Referencias_IntControlActual('', false);
         Set_Referencias_IntControlMes('', false);
         Set_Referencias_DatFechaControl('', false);
-        Set_Referencias_StrLinea('', false);
+        Set_Referencias_StrLinea('0', false);
         Set_Referencias_StrAnoFab('', false);
         Set_Referencias_DatFecha1('', false);
         Set_Referencias_DatFecha2('', false);
         Set_Referencias_DatFecha3('', false);
         Set_Referencias_DatFecha4('', false);
-        Set_Referencias_IntMarcado('', false);
+        Set_Referencias_IntMarcado(1, false);
 
 
         Proceso = "Nuevo";

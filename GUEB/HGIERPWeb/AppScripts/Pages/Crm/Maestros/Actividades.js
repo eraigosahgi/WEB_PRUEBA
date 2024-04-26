@@ -298,37 +298,12 @@ app.controller('GestionActividadesController', function GestionActividadesContro
             // Validar campo vacío
             if (Datos_Actividades_StrDescripcion == '' || Datos_Actividades_StrDescripcion == null) {
                 $('#txtActividades_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionActividades,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
+                    validationGroup: ValidarGestionActividades
                 });
             }
         },
     }).dxValidator({
-        validationGroup: ValidarGestionActividades,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Descripción requerida.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Descripción permite máximo 50 caracteres."
-        }
-        ]
+        validationGroup: ValidarGestionActividades
     });
 
     $('#txtActividades_IntTipo').dxLookup({
@@ -348,14 +323,7 @@ app.controller('GestionActividadesController', function GestionActividadesContro
             // Validar campo vacío
             if (Datos_Actividades_IntTipo == '' || Datos_Actividades_IntTipo == null) {
                 $('#txtActividades_IntTipo').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionActividades,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Tipo requerido.'
-                    },
-                    ]
+                    validationGroup: ValidarGestionActividades
                 });
             }
         },
@@ -363,13 +331,7 @@ app.controller('GestionActividadesController', function GestionActividadesContro
             setTimeout(function () { $('#txtActividades_IntEstado').focus(); }, 100);
         },
     }).dxValidator({
-        validationGroup: ValidarGestionActividades,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Tipo requerido.'
-        },
-        ]
+        validationGroup: ValidarGestionActividades
     });
 
     $('#txtActividades_IntEstado').dxCheckBox({
@@ -434,40 +396,6 @@ app.controller('GestionActividadesController', function GestionActividadesContro
                         min: 1,
                         message: "Código permite máximo 50 caracteres."
                     }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Actividades_StrDescripcion == '' || Datos_Actividades_StrDescripcion == null) {
-                $('#txtActividades_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionActividades,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripcion requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Actividades_IntTipo == '' || Datos_Actividades_IntTipo == null) {
-                $('#txtActividades_IntTipo').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionActividades,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Tipo requerido.'
-                    },
                     ]
                 });
             }
@@ -631,7 +559,7 @@ app.controller('GestionActividadesController', function GestionActividadesContro
         Set_Actividades_StrIdActividad('', false);
         Set_Actividades_StrDescripcion('', false);
         Set_Actividades_IntTipo('', false);
-        Set_Actividades_IntEstado('', false);
+        Set_Actividades_IntEstado(1, false);
         Set_Actividades_IntVisibilidad('', false);
 
 
@@ -687,16 +615,16 @@ function Set_Actividades_IntVisibilidad(IntVisibilidad_Actividades, deshabilitad
 }
 
 const listaActividades = [{
-    ID: 1,
+    ID: 0,
     Descripcion: 'Comunes',
 }, {
-    ID: 2,
+    ID: 1,
     Descripcion: 'Oportunidades',
 }, {
-    ID: 3,
+    ID: 2,
     Descripcion: 'Casos',
 }, {
-    ID: 4,
+    ID: 3,
     Descripcion: 'Gestion Terceros',
 }];
 

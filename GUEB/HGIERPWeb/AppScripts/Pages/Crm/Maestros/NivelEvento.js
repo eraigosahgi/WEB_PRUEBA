@@ -275,43 +275,12 @@ app.controller('GestionNivelEventoController', function GestionNivelEventoContro
             // Validar campo vacío
             if (Datos_NivelEvento_StrDescripcion == '' || Datos_NivelEvento_StrDescripcion == null) {
                 $('#txtNivelEvento_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionNivelEvento,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
+                    validationGroup: ValidarGestionNivelEvento
                 });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenNivelEvento, 'StrDescripcion', data.component._changedValue, 'NivelEvento');
             }
         }
     }).dxValidator({
-        validationGroup: ValidarGestionNivelEvento,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Descripción requerida.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Descripción permite máximo 50 caracteres."
-        }
-        ]
+        validationGroup: ValidarGestionNivelEvento
     });
 
     $('#txtNivelEvento_IntEstado').dxCheckBox({
@@ -326,12 +295,6 @@ app.controller('GestionNivelEventoController', function GestionNivelEventoContro
                 $('#txtNivelEvento_IntEstado').dxCheckBox({}).dxValidator({
                     validationGroup: ValidarGestionNivelEvento
                 });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenNivelEvento, 'IntEstado', data.component._changedValue, 'NivelEvento');
             }
         }
     }).dxValidator({
@@ -350,12 +313,6 @@ app.controller('GestionNivelEventoController', function GestionNivelEventoContro
                 $('#txtNivelEvento_IntVisibilidad').dxCheckBox({}).dxValidator({
                     validationGroup: ValidarGestionNivelEvento
                 });
-            }
-        },
-        //ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-        onFocusOut: function (data) {
-            if (Proceso == 'Nuevo') {
-                MaestroExiste_v2(AlmacenNivelEvento, 'IntVisibilidad', data.component._changedValue, 'NivelEvento');
             }
         }
     }).dxValidator({
@@ -382,26 +339,6 @@ app.controller('GestionNivelEventoController', function GestionNivelEventoContro
                         type: 'required',
                         message: 'Código requerido.'
                     },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_NivelEvento_StrDescripcion == '' || Datos_NivelEvento_StrDescripcion == null) {
-                $('#txtNivelEvento_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionNivelEvento,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
                     ]
                 });
             }
@@ -559,7 +496,7 @@ app.controller('GestionNivelEventoController', function GestionNivelEventoContro
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
         Set_NivelEvento_IntIdNivel('', false);
         Set_NivelEvento_StrDescripcion('', false);
-        Set_NivelEvento_IntEstado('', false);
+        Set_NivelEvento_IntEstado(1, false);
         Set_NivelEvento_IntVisibilidad('', false);
 
 

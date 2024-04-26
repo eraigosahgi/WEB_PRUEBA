@@ -161,31 +161,31 @@ namespace HGICtrlGeneral.Terceros
         /// </summary>
         /// <param name="tipo">IntTipo</param>
         /// <returns>TblCausas</returns>
-        public List<TblCausas> Consultar(List<int> tipo)
+        public TblCausas Consultar(string StrIdCausa)
         {
             var datos = (from item in context.TblCausas
-                         where tipo.Contains(item.IntTipo.Value)
-                         select item).ToList();
-
-            return datos;
-        }
-
-        /// <summary>
-        /// Obtiene datos por código
-        /// </summary>
-        /// <param name="codigo">código</param>
-        /// <returns>objeto</returns>
-        public TblCausas Consultar(string codigo)
-        {
-            if (string.IsNullOrEmpty(codigo))
-                throw new ApplicationException("No se encontró el código.");
-
-            var datos = (from item in context.TblCausas
-                         where item.StrIdCausa.Equals(codigo)
+                         where item.StrIdCausa.Equals(StrIdCausa)
                          select item).FirstOrDefault();
 
             return datos;
         }
+
+        ///// <summary>
+        ///// Obtiene datos por código
+        ///// </summary>
+        ///// <param name="codigo">código</param>
+        ///// <returns>objeto</returns>
+        //public TblCausas Consultar(string codigo)
+        //{
+        //    if (string.IsNullOrEmpty(codigo))
+        //        throw new ApplicationException("No se encontró el código.");
+
+        //    var datos = (from item in context.TblCausas
+        //                 where item.StrIdCausa.Equals(codigo)
+        //                 select item).FirstOrDefault();
+
+        //    return datos;
+        //}
     }
     #endregion
 }

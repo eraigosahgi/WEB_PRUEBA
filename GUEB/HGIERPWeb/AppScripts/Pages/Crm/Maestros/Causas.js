@@ -298,37 +298,12 @@ app.controller('GestionCausasController', function GestionCausasController($scop
             // Validar campo vacío
             if (Datos_Causas_StrDescripcion == '' || Datos_Causas_StrDescripcion == null) {
                 $('#txtCausas_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCausas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
+                    validationGroup: ValidarGestionCausas
                 });
             }
         },
     }).dxValidator({
-        validationGroup: ValidarGestionCausas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Descripción requerida.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Descripción permite máximo 50 caracteres."
-        }
-        ]
+        validationGroup: ValidarGestionCausas
     });
 
     $('#txtCausas_IntTipo').dxLookup({
@@ -348,14 +323,7 @@ app.controller('GestionCausasController', function GestionCausasController($scop
             // Validar campo vacío
             if (Datos_Causas_IntTipo == '' || Datos_Causas_IntTipo == null) {
                 $('#txtCausas_IntTipo').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionCausas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Tipo requerido.'
-                    },
-                    ]
+                    validationGroup: ValidarGestionCausas
                 });
             }
         },
@@ -363,13 +331,7 @@ app.controller('GestionCausasController', function GestionCausasController($scop
             setTimeout(function () { $('#txtCausas_IntEstado').focus(); }, 100);
         },
     }).dxValidator({
-        validationGroup: ValidarGestionCausas,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Tipo requerido.'
-        },
-        ]
+        validationGroup: ValidarGestionCausas
     });
 
     $('#txtCausas_IntEstado').dxCheckBox({
@@ -433,40 +395,6 @@ app.controller('GestionCausasController', function GestionCausasController($scop
                         min: 1,
                         message: "Código permite máximo 50 caracteres."
                     }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Causas_StrDescripcion == '' || Datos_Causas_StrDescripcion == null) {
-                $('#txtCausas_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionCausas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Causas_IntTipo == '' || Datos_Causas_IntTipo == null) {
-                $('#txtCausas_IntTipo').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionCausas,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Tipo requerido.'
-                    },
                     ]
                 });
             }
@@ -630,7 +558,7 @@ app.controller('GestionCausasController', function GestionCausasController($scop
         Set_Causas_StrIdCausa('', false);
         Set_Causas_StrDescripcion('', false);
         Set_Causas_IntTipo('', false);
-        Set_Causas_IntEstado('', false);
+        Set_Causas_IntEstado(1, false);
         Set_Causas_IntVisibilidad('', false);
 
 
@@ -686,16 +614,16 @@ function Set_Causas_IntVisibilidad(IntVisibilidad_Causas, deshabilitado) {
 }
 
 const listaCausas = [{
-    ID: 1,
+    ID: 0,
     Descripcion: 'Comunes',
 }, {
-    ID: 2,
+    ID: 1,
     Descripcion: 'Oportunidades',
 }, {
-    ID: 3,
+    ID: 2,
     Descripcion: 'Casos',
 }, {
-    ID: 4,
+    ID: 3,
     Descripcion: 'Retiros',
 }];
 

@@ -292,37 +292,12 @@ Datos_Diagnosticos_StrObservacion,
             // Validar campo vacío
             if (Datos_Diagnosticos_StrDescripcion == '' || Datos_Diagnosticos_StrDescripcion == null) {
                 $('#txtDiagnosticos_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionDiagnosticos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
+                    validationGroup: ValidarGestionDiagnosticos
                 });
             }
         },
     }).dxValidator({
-        validationGroup: ValidarGestionDiagnosticos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Descripción requerida.'
-        },
-        {
-            type: "stringLength",
-            max: 50,
-            min: 1,
-            message: "Descripción permite máximo 50 caracteres."
-        }
-        ]
+        validationGroup: ValidarGestionDiagnosticos
     });
 
     $('#txtDiagnosticos_IntTipo').dxLookup({
@@ -342,14 +317,7 @@ Datos_Diagnosticos_StrObservacion,
             // Validar campo vacío
             if (Datos_Diagnosticos_IntTipo == '' || Datos_Diagnosticos_IntTipo == null) {
                 $('#txtDiagnosticos_IntTipo').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionDiagnosticos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Tipo requerido.'
-                    },
-                    ]
+                    validationGroup: ValidarGestionDiagnosticos
                 });
             }
         },
@@ -357,13 +325,7 @@ Datos_Diagnosticos_StrObservacion,
             setTimeout(function () { $('#txtDiagnosticos_StrObservacion').focus(); }, 100);
         },
     }).dxValidator({
-        validationGroup: ValidarGestionDiagnosticos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Tipo requerido.'
-        },
-        ]
+        validationGroup: ValidarGestionDiagnosticos
     });
 
     $('#txtDiagnosticos_StrObservacion').dxTextArea({
@@ -376,37 +338,12 @@ Datos_Diagnosticos_StrObservacion,
             // Validar campo vacío
             if (Datos_Diagnosticos_StrObservacion == '' || Datos_Diagnosticos_StrObservacion == null) {
                 $('#txtDiagnosticos_StrObservacion').dxTextArea({}).dxValidator({
-                    validationGroup: ValidarGestionDiagnosticos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Observación requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 1000,
-                        min: 1,
-                        message: "Observación permite máximo 1000 caracteres."
-                    }
-                    ]
+                    validationGroup: ValidarGestionDiagnosticos
                 });
             }
         },
     }).dxValidator({
-        validationGroup: ValidarGestionDiagnosticos,
-        validationRules: [
-        {
-            type: 'required',
-            message: 'Observación requerida.'
-        },
-        {
-            type: "stringLength",
-            max: 1000,
-            min: 1,
-            message: "Observación permite máximo 1000 caracteres."
-        }
-        ]
+        validationGroup: ValidarGestionDiagnosticos
     });
 
 
@@ -440,62 +377,6 @@ Datos_Diagnosticos_StrObservacion,
                 });
             }
 
-            // Validar campo vacío
-            if (Datos_Diagnosticos_StrDescripcion == '' || Datos_Diagnosticos_StrDescripcion == null) {
-                $('#txtDiagnosticos_StrDescripcion').dxTextBox({}).dxValidator({
-                    validationGroup: ValidarGestionDiagnosticos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Descripción requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 50,
-                        min: 1,
-                        message: "Descripción permite máximo 50 caracteres."
-                    }
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Diagnosticos_IntTipo == '' || Datos_Diagnosticos_IntTipo == null) {
-                $('#txtDiagnosticos_IntTipo').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionDiagnosticos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Tipo requerido.'
-                    },
-                    ]
-                });
-            }
-
-            // Validar campo vacío
-            if (Datos_Diagnosticos_StrObservacion == '' || Datos_Diagnosticos_StrObservacion == null) {
-                $('#txtDiagnosticos_StrObservacion').dxTextArea({}).dxValidator({
-                    validationGroup: ValidarGestionDiagnosticos,
-                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                    validationRules: [
-                    {
-                        type: 'required',
-                        message: 'Observación requerida.'
-                    },
-                    {
-                        type: "stringLength",
-                        max: 1000,
-                        min: 1,
-                        message: "Observación permite máximo 1000 caracteres."
-                    }
-                    ]
-                });
-            }
-
-
-
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarDiagnosticos();
@@ -507,6 +388,10 @@ Datos_Diagnosticos_StrObservacion,
     function GuardarDiagnosticos() {
         //Nuevo
         if (Proceso == "Nuevo") {
+
+            if (Datos_Diagnosticos_IntTipo == "") {
+                Datos_Diagnosticos_IntTipo = 0;
+            }
 
             var ObjDiagnosticos = ({
                 StrIdDiagnostico: Datos_Diagnosticos_StrIdDiagnostico,
@@ -543,6 +428,10 @@ Datos_Diagnosticos_StrObservacion,
 
         //Editar
         if (Proceso == "Editar") {
+
+            if (Datos_Diagnosticos_IntTipo == "") {
+                Datos_Diagnosticos_IntTipo = 0;
+            }
 
             var ObjDiagnosticos = ({
                 StrIdDiagnostico: Datos_Diagnosticos_StrIdDiagnostico,
@@ -677,13 +566,13 @@ function Set_Diagnosticos_StrObservacion(StrObservacion_Diagnosticos, deshabilit
 }
 
 const listaDiagnosticos = [{
-    ID: 1,
+    ID: 0,
     Descripcion: 'Comunes',
 }, {
-    ID: 2,
+    ID: 1,
     Descripcion: 'Casos',
 }, {
-    ID: 3,
+    ID: 2,
     Descripcion: 'Incapacidad',
 }];
 
