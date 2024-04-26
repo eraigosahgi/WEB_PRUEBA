@@ -70,7 +70,8 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 $('#Casos_Referencia').dxLookup({ value: null }).dxValidator({ validationRules: [] });
 
                 // Limpiar Campo Solicitó
-                $('#Casos_Solicito').dxSelectBox({ value: null }).dxValidator({ validationRules: [] });
+                $("#Casos_Solicito").dxTextBox({ value: "" });
+                $('#Casos_Contacto').dxSelectBox({ value: null }).dxValidator({ validationRules: [] });
 
                 if (!nuevoCaso) {
                     // Limpiar grid casos tercero
@@ -84,7 +85,8 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 $('#Casos_Referencia').dxLookup({ value: null }).dxValidator({ validationRules: [] });
 
                 // Limpiar Campo Solicitó
-                $('#Casos_Solicito').dxSelectBox({ value: null }).dxValidator({ validationRules: [] });
+                $("#Casos_Solicito").dxTextBox({ value: "" });
+                $('#Casos_Contacto').dxSelectBox({ value: null }).dxValidator({ validationRules: [] });
 
                 // Consultar estado cartera tercero
                 SrvTerceros.ValidarEstadoCartera(txt_hgi_Casos_Tercero).then(function (resp) {
@@ -137,7 +139,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                     // Consultar lista de contactos del tercero
                     SrvCasos.ContactosReferencia(txt_hgi_Casos_Tercero, txt_hgi_Casos_Referencia).then(function (response) {
                         // Actualizar lista Solicitó
-                        Casos_Solicito.option('items', response);
+                        Casos_Contacto.option('items', response);
                     });
                 }
 
@@ -187,7 +189,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 });
 
                 // Actualizar lista Solicitó
-                Casos_Solicito.option('items', null);
+                Casos_Contacto.option('items', null);
 
                 // Enfocar Referencia
                 Casos_Referencia.focus();
@@ -214,11 +216,11 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 // Consultar lista de contactos del tercero
                 SrvCasos.ContactosReferencia(txt_hgi_Casos_Tercero, txt_hgi_Casos_Referencia).then(function (response) {
                     // Actualizar lista Solicitó
-                    Casos_Solicito.option('items', response);
+                    Casos_Contacto.option('items', response);
 
                     // Si no se obtuvieron contactos, cambiar texto de la lista
                     if (response.length == 0) {
-                        $("#Casos_Solicito").dxSelectBox({ noDataText: 'No se encontrarón contactos para el tercero y la referencia seleccionada.' });
+                        $("#Casos_Contacto").dxSelectBox({ noDataText: 'No se encontrarón contactos para el tercero y la referencia seleccionada.' });
                     }
                 });
 
@@ -226,7 +228,8 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 $("#gridCasosTercero").dxDataGrid("instance").columnOption("StrReferencia", "filterValues", [txt_hgi_Casos_Referencia]);
 
                 // Limpiar Campo Solicitó
-                $('#Casos_Solicito').dxSelectBox({ value: null }).dxValidator({ validationRules: [] });
+                $("#Casos_Solicito").dxTextBox({ value: "" });
+                $('#Casos_Contacto').dxSelectBox({ value: null }).dxValidator({ validationRules: [] });
 
                 // Enfocar Tipo
                 Casos_Tipo.focus();
@@ -272,7 +275,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 $("#gridCasosTercero").dxDataGrid("instance").columnOption("StrTipoEvento", "filterValues", [txt_hgi_Casos_Tipo]);
 
                 // Enfocar Solicitó
-                Casos_Solicito.focus();
+                Casos_Contacto.focus();
             }
         },
     }).dxValidator({
@@ -286,7 +289,16 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
     }).dxLookup('instance');
 
     // Solicitó
-    const Casos_Solicito = $("#Casos_Solicito").dxSelectBox({
+    const Casos_Solicito = $("#Casos_Solicito").dxTextBox({
+        tabIndex: codpermiso_Casos + 4,
+        onValueChanged: function (e) {
+            txt_hgi_Casos_Solicito = e.value;
+            Casos_Observacion.focus(); 
+            console.log(txt_hgi_Casos_Solicito)          
+        },
+    }).dxTextBox('instance');
+
+    const Casos_Contacto = $("#Casos_Contacto").dxSelectBox({
         tabIndex: codpermiso_Casos + 4,
         //displayExpr: 'StrNombres',
         displayExpr: function (item) {
@@ -303,69 +315,15 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 return '';
             }
 
-            return `${item.StrNombres} ${item.StrApellidos}`;
+            return `${item}`;
         },
         noDataText: 'Para cargar la lista de contactos, seleccione un tercero y la referencia.',
         placeholder: 'Seleccionar contacto',
         searchEnabled: true,
         acceptCustomValue: true,
-        onCustomItemCreating(args) {
-            // Obtener texto ingresado
-            const txtSolicito = args.text;
-
-            // Validar si texto ingresado está vacío
-            if (txtSolicito == null || txtSolicito == "") { return; }
-
-            // Crear objeto del nuevo Contacto
-            var ObjNuevoContacto = ({
-                StrNombres: '',
-                StrApellidos: '',
-                StrTercero: '',
-            });
-
-            //const { component } = args;
-            const currentItems = args.component.option('items');
-            const isItemInDataSource = currentItems.some((item) => item === txtSolicito);
-            if (!isItemInDataSource) {
-                // Obtener texto ingresado
-                let nuevoContacto = txtSolicito.split(' ');
-
-                // Obtener nombre
-                let nombreNuevoContacto = nuevoContacto[0];
-
-                // Obtener apellidos
-                let apellidosNuevoContacto = nuevoContacto[1] ? nuevoContacto[1] : '';
-
-                // Actualizar datos contacto
-                ObjNuevoContacto.StrNombres = nombreNuevoContacto;
-                ObjNuevoContacto.StrApellidos = apellidosNuevoContacto;
-                ObjNuevoContacto.StrTercero = txt_hgi_Casos_Tercero;
-
-                // Agregar contacto a la lista
-                currentItems.unshift(ObjNuevoContacto);
-
-                // 
-                component.option('items', currentItems);
-            }
-
-            // Seleccionar contacto ingresado
-            args.customItem = ObjNuevoContacto;
-        },
         onValueChanged: function (e) {
-            // Obtener valor campo
-            txt_hgi_Casos_Solicito = e.value;
-
-            // Validar si el campo está vacío
-            if (txt_hgi_Casos_Solicito == undefined || txt_hgi_Casos_Solicito == '') {
-                // Enfocar Solicitó
-                Casos_Solicito.focus();
-            } else {
-                //// Filtrar datos grid por tipo de caso
-                //$("#gridCasosTercero").dxDataGrid("instance").columnOption("StrTipoEvento", "filterValues", [txt_hgi_Casos_Solicito]);
-
-                // Enfocar Observación
-                Casos_Observacion.focus();
-            }
+            Casos_Observacion.focus();
+            $("#Casos_Solicito").dxTextBox({ value: e.value });
         },
     }).dxSelectBox('instance');
 
@@ -600,11 +558,12 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
         $('#Casos_Tercero').dxLookup({ value: null }).dxValidator({ validationRules: [] });
         $('#Casos_Referencia').dxLookup({ value: null }).dxValidator({ validationRules: [] });
         $('#Casos_Tipo').dxLookup({ value: null }).dxValidator({ validationRules: [] });
-        $("#Casos_Solicito").dxSelectBox({ value: null, items: null, noDataText: 'Para cargar la lista de contactos, seleccione un tercero y la referencia.' });
+        $("#Casos_Contacto").dxSelectBox({ value: null, items: null, noDataText: 'Para cargar la lista de contactos, seleccione un tercero y la referencia.' });
 
         // Limpiar lista de contactos
-        $("#Casos_Solicito").dxSelectBox({ dataSource: null });
-        $("#Casos_Solicito").dxSelectBox('instance').option('items', null);
+        $("#Casos_Solicito").dxTextBox({ value: "" });
+        $("#Casos_Contacto").dxSelectBox({ dataSource: null });
+        $("#Casos_Contacto").dxSelectBox('instance').option('items', null);
 
         $('#Casos_Observacion').dxTextArea({ value: null });
 
@@ -2027,7 +1986,9 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 });
 
 // Controlador de gestión de casos
-app.controller('GestionCasosController', function GestionCasosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvEstados, SrvEmpresas) {
+app.controller('GestionCasosController', function GestionCasosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvEstados, SrvEmpresas, SrvReferencias) {
+
+    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
 
     // Declarar variables
     var Datos_Casos_IntIdEvento,
@@ -2274,81 +2235,30 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         ]
     }).dxLookup('instance');
 
-    // Solicita    
-    let CasosGestion_Solicito = $("#CasosGestion_Solicito").dxSelectBox({
+    // Solicita
+    let CasosGestion_Solicito = $("#CasosGestion_Solicito").dxTextBox({
+        tabIndex: codpermiso_Casos + 4,
+        onValueChanged: function (e) {
+            // Actualizar variable
+            Datos_Eventos_StrSolicito = e.value;
+        },
+    }).dxTextBox('instance');
+
+    let CasosGestion_Perfiles = $("#CasosGestion_Perfiles").dxSelectBox({
         tabIndex: codpermiso_Casos + 4,
         displayExpr: function (item) {
             if (!item) {
                 return '';
             }
-
-            return `${item.StrNombres} ${item.StrApellidos}`;
+            return `${item}`;
         },
         inputAttr: { 'aria-label': 'Contactos' },
         noDataText: 'No se encontraron contactos para el tercero y la referencia actual.',
-        placeholder: 'Ingresar nombre de quién solicita el caso.',
         searchEnabled: true,
         acceptCustomValue: true,
-        group: 'tipo',
-        onCustomItemCreating(args) {
-            // Obtener texto ingresado
-            const txtSolicito = args.text;
-
-            // Validar si texto ingresado está vacío
-            if (txtSolicito == null || txtSolicito == "") { return; }
-
-            // Crear objeto del nuevo Contacto
-            var ObjNuevoContacto = ({
-                StrNombres: '',
-                StrApellidos: '',
-                //tipo: 'Nuevo',
-            });
-
-            //const { component } = args;
-            const currentItems = args.component.option('items');
-            if (currentItems == null) {
-                args.customItem = ObjNuevoContacto;
-
-                return;
-            };
-            const isItemInDataSource = currentItems.some((item) => item === txtSolicito);
-            if (!isItemInDataSource) {
-                // Obtener texto ingresado
-                let nuevoContacto = txtSolicito.split(' ');
-
-                // Obtener nombre
-                let nombreNuevoContacto = nuevoContacto[0];
-
-                // Obtener apellidos
-                let apellidosNuevoContacto = nuevoContacto[1] ? nuevoContacto[1] : '';
-
-                // Actualizar datos contacto
-                ObjNuevoContacto.StrNombres = nombreNuevoContacto;
-                ObjNuevoContacto.StrApellidos = apellidosNuevoContacto;
-                //ObjNuevoContacto.StrTercero = Datos_Eventos_StrTercero;
-
-                // Agregar contacto a la lista
-                currentItems.unshift(ObjNuevoContacto);
-
-                // 
-                component.option('items', currentItems);
-            }
-
-            // Seleccionar contacto ingresado
-            args.customItem = ObjNuevoContacto;
-        },
         onValueChanged: function (e) {
-            // Obtener valor campo
-            let solicita = e.value;
-
-            if (solicita == null) {
-                Datos_Eventos_StrSolicito = null;
-
-                return;
-            }
-
-            // Actualizar variable
-            Datos_Eventos_StrSolicito = solicita.StrNombres + " " + solicita.StrApellidos;
+            CasosGestion_Sintoma.focus();
+            $("#CasosGestion_Solicito").dxTextBox({ value: e.value });
         },
     }).dxSelectBox('instance');
 
@@ -2360,7 +2270,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         inputAttr: { 'aria-label': 'Síntoma' },
         onValueChanged(e) {
             // Obtener valor campo
-            Datos_Eventos_StrSolucion = e.value;
+            //Datos_Eventos_StrSolucion = e.value;
         },
     }).dxTextArea('instance');
 
@@ -2572,6 +2482,19 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                     ]
                 });
             }
+
+            if (Valores_Defecto.IntCasoValidaContrato) {
+                SrvReferencias.ValidaContrato(Datos_Eventos_StrTercero, Datos_Eventos_StrReferencia).then(function (response) {
+                    if (!response) {
+                        LoadSwalBasic('error', 'Notificación', "Tercero Referencia Invalido.", 'btn btn-danger', 'Aceptar');
+
+                        // Limpiar Referencia
+                        $('#CasosGestion_Referencia').dxLookup({ value: null }).dxValidator({ validationRules: [] });
+                    }
+                });
+            }
+
+
         },
     }).dxValidator({
         validationGroup: ValidarGestionCasos,
@@ -2816,15 +2739,17 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     });
 
     //Cargar Detalle Evento
-    function CargarDetalleEvento() {
+    function CargarDetalleEvento(Codigo_Evento) {
 
         gridDetalleEventos = $("#gridDetalleEventos").dxDataGrid({
             height: '180px',
             dataSource: DevExpress.data.AspNet.createStore({
                 key: 'IdSeguridad',
-                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Casos/Obtener',
+                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/DetalleEventos/ConsultarNew',
                 onBeforeSend: function (method, ajaxOptions) {
-                    ajaxOptions.data.sort = "[{ 'selector': 'DatFecha', 'desc': false }]";
+
+                    ajaxOptions.data.filter = "['IntEvento','" + Codigo_Evento + "']"
+
                     ajaxOptions.headers = {
                         'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                     };
@@ -2859,9 +2784,40 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             },
             columns: [
                 {
-                    caption: 'Caso',
-                    dataField: 'IntIdEvento',
-                    dataType: 'number',
+                    caption: 'Tipo',
+                    dataField: 'StrTipoEvento',
+                },
+                {
+                    caption: 'Nivel',
+                    dataField: 'IntNivel',
+                },
+                {
+                    caption: 'Estado',
+                    dataField: 'IntEstadoEvento',
+                },
+                {
+                    caption: 'Actividad',
+                    dataField: 'StrActividad',
+                },
+                {
+                    caption: 'Fecha',
+                    dataField: 'DatFecha',
+                    dataType: 'datetime',
+                    format: "yyyy-MM-dd hh:mm a",
+                },
+                {
+                    caption: 'Fecha F',
+                    dataField: 'DatFechaF',
+                    dataType: 'datetime',
+                    format: "yyyy-MM-dd hh:mm a",
+                },
+                {
+                    caption: 'Usuario',
+                    dataField: 'StrAtendio',
+                },
+                {
+                    caption: 'Usuario Email',
+                    dataField: 'StrUsuarioEmail',
                 },
             ],
         }).dxDataGrid('instance');
@@ -3667,110 +3623,23 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
             // Consultar lista de contactos del tercero
             SrvCasos.ContactosReferencia(data.StrTercero, data.StrReferencia).then(function (response) {
-                let listaContactos = response.data;
-
-                // Limpiar campo Solicita
-                //Set_Eventos_StrSolicito(null, false);
-                $("#CasosGestion_Solicito").dxSelectBox({ value: null });
+                let listaContactos = response;
+                
+                // Limpiar campo Solicita                
+                $("#CasosGestion_Perfiles").dxSelectBox({ value: null });
 
                 // Limpiar lista de contactos
-                //CasosGestion_Solicito.option('items', null);
-                $("#CasosGestion_Solicito").dxSelectBox({ dataSource: null });
-                $("#CasosGestion_Solicito").dxSelectBox('instance').option('items', null);
+                $("#CasosGestion_Perfiles").dxSelectBox({ dataSource: null });
+                $("#CasosGestion_Perfiles").dxSelectBox('instance').option('items', null);
 
                 // Actualizar lista Solicita
-                CasosGestion_Solicito.option('items', listaContactos);
-
-                //// Si no se obtuvieron contactos, cambiar texto de la lista
-                //if(response.data.length == 0){
-                //    $("#Casos_Solicito").dxSelectBox({ noDataText: 'No se encontrarón contactos para el tercero y la referencia seleccionada.' });
-                //}
-
-                // Obtener nombre completo de quien solicitó el caso
-                const StrSolicito = data.StrSolicito;
-
-                // Validar si texto ingresado está vacío
-                if (StrSolicito == null || StrSolicito == "") {
-                    if (listaContactos) {
-                        // Agrupar contactos
-                        const sCasosGestion_Solicito = new DevExpress.data.DataSource({
-                            store: {
-                                type: 'array',
-                                data: listaContactos,
-                                key: 'IdSeguridad',
-                            },
-                            group: 'tipo',
-                        });
-
-                        $("#CasosGestion_Solicito").dxSelectBox({
-                            dataSource: sCasosGestion_Solicito,
-                            grouped: true,
-                        });
-                    }
-
-                    return;
-                }
-
-                // Crear objeto del nuevo Contacto
-                var ObjSolicitoCaso = ({
-                    StrNombres: '',
-                    StrApellidos: '',
-                    tipo: 'Actual',
-                    //IdSeguridad: '',
-                });
-
-                // Crear objeto separado por espacio
-                let nuevoContacto = StrSolicito.split(' ');
-
-                // Obtener nombre
-                let nombreNuevoContacto = nuevoContacto[0];
-
-                // Obtener apellidos
-                let apellidosNuevoContacto = nuevoContacto[1] ? nuevoContacto[1] + (nuevoContacto[2] ? ' ' + nuevoContacto[2] : '') : '';
-
-                // Actualizar datos contacto
-                ObjSolicitoCaso.StrNombres = nombreNuevoContacto;
-                ObjSolicitoCaso.StrApellidos = apellidosNuevoContacto;
-                ObjSolicitoCaso.StrTercero = Datos_Eventos_StrTercero;
-                //ObjSolicitoCaso.IdSeguridad = response.data[0].IdSeguridad;
-
-                const currentItems = CasosGestion_Solicito.option('items');
-                //const isItemInDataSource = currentItems.some((item) => item.IdSeguridad === ObjSolicitoCaso.IdSeguridad);
-
-                //if (!isItemInDataSource) {
-                //if (!ObjSolicitoCaso.IdSeguridad) {
-                // Agregar registro a la lista de objeto
-                currentItems.unshift(ObjSolicitoCaso);
-
-                // Actualizar lista
-                CasosGestion_Solicito.option('items', currentItems);
-
-                //// Seleccionar registro en la lista
-                //CasosGestion_Solicito.customItem = ObjSolicitoCaso;
-                //}            
-
-                // Agrupar contactos
-                const storeCasosGestion_Solicito = new DevExpress.data.DataSource({
-                    store: {
-                        type: 'array',
-                        data: currentItems,
-                        key: 'IdSeguridad',
-                    },
-                    group: 'tipo',
-                });
-
-                $("#CasosGestion_Solicito").dxSelectBox({
-                    dataSource: storeCasosGestion_Solicito,
-                    grouped: true,
-                });
-
-                //$("#CasosGestion_Solicito").dxSelectBox({ value: ({StrNombres: 'Walter', StrApellidos: 'Rodrigues'}) });
-                Set_Eventos_StrSolicito(ObjSolicitoCaso, casoEstaCerrado);
+                CasosGestion_Perfiles.option('items', listaContactos);
             });
 
             CodigoCasosGlobal = data.IdSeguridad;
             Set_Eventos_IntIdEvento(data.IntIdEvento, false);
             Set_Eventos_StrTercero(data.StrTercero, true);                      // Se carga deshabilitado porque no se debe cambiar el Tercero del caso después de creado.
+            Set_Eventos_StrSolicito(data.StrSolicito, casoEstaCerrado);
             Set_Eventos_StrDescripcion(data.StrDescripcion, casoEstaCerrado);
             Set_Eventos_StrDiagnostico(data.StrDiagnostico, casoEstaCerrado);
             Set_Eventos_StrCausa(data.StrCausa, casoEstaCerrado);
@@ -3793,31 +3662,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             Set_Eventos_IntAccion(data.IntAccion, casoEstaCerrado);
             Set_Eventos_IntSatisfaccion(data.IntSatisfaccion, casoEstaCerrado);
 
-            //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
-            /*
-            Set_Eventos_IntEmpresa(data.IntEmpresa, true);
-            Set_Eventos_IntTransaccion(data.IntTransaccion, true);
-            Set_Eventos_IntDocumento(data.IntDocumento, true);
-            Set_Eventos_DatFecha(data.DatFecha, true);
-            Set_Eventos_Oportunidad(data.Oportunidad, true);
-            Set_Eventos_StrRecibio(data.StrRecibio, true);
-            Set_Eventos_StrAtendio(data.StrAtendio, true);
-            Set_Eventos_StrUsuarioCerro(data.StrUsuarioCerro, true);
-            Set_Eventos_DatFechaSol(data.DatFechaSol, true);
-            Set_Eventos_StrTipoEventoI(data.StrTipoEventoI, true);
-            Set_Eventos_DatFechaDiagnostico(data.DatFechaDiagnostico, true);
-            Set_Eventos_DatFechaCerro(data.DatFechaCerro, true);
-            Set_Eventos_DatFechaUltAct(data.DatFechaUltAct, true);
-            Set_Eventos_StrTiempo(data.StrTiempo, true);
-            Set_Eventos_IntValor(data.IntValor, true);
-            Set_Eventos_IntActualizado(data.IntActualizado, true);
-            Set_Eventos_IntPrioridad(data.IntPrioridad, true);                
-            Set_Eventos_IntEnvioEmail(data.IntEnvioEmail, true);
-            Set_Eventos_IntEventoOrigen(data.IntEventoOrigen, true);        
-            Set_Eventos_StrParametro4(data.StrParametro4, true);        
-            */
-
-            CargarDetalleEvento();
+            CargarDetalleEvento(Datos_Casos_IntIdEvento);
 
             Proceso = "Editar";
 
@@ -3838,7 +3683,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                 return;
             }
 
-            CargarDetalleEvento();
+            CargarDetalleEvento(codigo_caso);
 
             // Actualizar formulario de gestión con los datos del caso
             $rootScope.editarCaso(caso.Datos);
@@ -3849,7 +3694,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     Casos_LimpiarFormularioGestion = function () {
         Set_Eventos_IntIdEvento(null, false);
         Set_Eventos_StrTercero(null, false);
-        Set_Eventos_StrSolicito(null, false);
+        Set_Eventos_StrSolicito("", false);
         Set_Eventos_StrDescripcion(null, false);
         Set_Eventos_StrDiagnostico(null, false);
         Set_Eventos_StrCausa(null, false);
@@ -3941,9 +3786,14 @@ function Set_Eventos_StrTercero(StrTercero_Eventos, deshabilitado) {
     $('#CasosGestion_Tercero').dxLookup({ value: StrTercero_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 // Solicita
+//function Set_Eventos_StrSolicito(StrSolicito_Eventos, deshabilitado) {
+//    $('#CasosGestion_Perfiles').dxSelectBox({ value: StrSolicito_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+//}
+
 function Set_Eventos_StrSolicito(StrSolicito_Eventos, deshabilitado) {
-    $('#CasosGestion_Solicito').dxSelectBox({ value: StrSolicito_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#CasosGestion_Solicito').dxTextBox({ value: StrSolicito_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
+
 // Síntoma
 function Set_Eventos_StrDescripcion(StrDescripcion_Eventos, deshabilitado) {
     $('#CasosGestion_Sintoma').dxTextArea({ value: StrDescripcion_Eventos, disabled: deshabilitado }).dxValidator({ validationRules: [] });
