@@ -353,6 +353,8 @@ namespace HGIWebApi.ApiControllers
                 // Obtener y actualizar usuario actual que recibió el caso
                 Objeto.StrAtendio = auth.App_Usuario;
 
+                Objeto.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
+
                 // Guardar registro
                 TblEventos datos = _ctrl.Insertar(Objeto);
 
@@ -372,6 +374,64 @@ namespace HGIWebApi.ApiControllers
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+
+        /// <summary>
+        /// Crear caso desde detalle
+        /// </summary>
+        /// <param name="Objeto"></param>
+        /// <returns>Datos del nuevo caso</returns>
+        /// <author>Walter Rodríguez C.</author>
+        [JwtAuthentication]
+        [HttpPost]
+        public HttpResponseMessage CrearCaso(TblEventos Objeto)
+        {
+            try
+            {
+                // Obtener datos de autenticación
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
+
+                // Instanciar objeto del controlador
+                Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
+
+                int consecutivoUltimoCaso = 0;
+
+                // Obtener consecutivo del último caso
+                consecutivoUltimoCaso = _ctrl.ConsultarUltimoCaso();
+
+                // Actualizar consecutivo para el nuevo caso
+                Objeto.IntIdEvento = consecutivoUltimoCaso + 1;
+
+                // Obtener y actualizar fecha actual del caso
+                Objeto.DatFecha = DateTime.Now;
+
+                // Obtener y actualizar usuario actual que atentió el caso
+                Objeto.StrRecibio = auth.App_Usuario;
+
+                // Obtener y actualizar usuario actual que recibió el caso
+                Objeto.StrAtendio = auth.App_Usuario;
+
+                // Guardar registro
+                TblEventos datos = _ctrl.Insertar(Objeto);
+
+                // Generar respuesta
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(datos)
+                };
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception e)
             {

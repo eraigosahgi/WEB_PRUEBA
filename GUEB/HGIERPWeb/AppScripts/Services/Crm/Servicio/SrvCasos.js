@@ -53,6 +53,16 @@ app.service('SrvCasos', function ($http, $location, $q) {
         });
     }
 
+    // Crear caso desde gestion
+    this.CrearCaso = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Casos/CrearCaso/', data: datos, method: 'Post' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     // Eliminar
     this.Eliminar = function (caso) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Casos/Eliminar?codigo_caso=' + caso, method: 'DELETE' }).then(function (response) {

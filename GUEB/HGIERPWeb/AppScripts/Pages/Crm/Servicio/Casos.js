@@ -412,7 +412,6 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
 
             var ObjCasos = ({
                 IntIdEvento: 0,
-                IntEmpresa: usuarioActual[0].IntEmpresaAd,
                 IntTransaccion: "0",
                 IntDocumento: 0,
                 DatFecha: null,
@@ -2884,10 +2883,121 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     })
 
     // Botón Guardar
+    $("#BtnGestionCrearCaso").dxButton({
+        tabIndex: codpermiso_Casos + '43',
+        icon: 'plus',
+        text: "Crear Caso",
+        type: "default",
+        onClick: function (e) {
+            LoadSwalConfirm('warning', 'Notificación', '¿Desea crear un caso relacionado?', 'btn btn-success', 'Aceptar', 'btn btn-danger', 'Cancelar', GestionCrearCaso);
+        }
+    });
+
+    function GestionCrearCaso() {
+
+        //var ObjCasos = ({
+        //    IntIdEvento: 0,
+        //    IntEmpresa: usuarioActual[0].IntEmpresaAd,
+        //    IntTransaccion: "0",
+        //    IntDocumento: 0,
+        //    DatFecha: null,
+        //    StrTercero: txt_hgi_Casos_Tercero,
+        //    Oportunidad: "0",
+        //    StrSolicito: txt_hgi_Casos_Solicito,
+        //    StrRecibio: usuarioActual[0].StrIdUsuario, // Enviar desde aquí u Ootener usuario actual desde la API
+        //    StrAtendio: usuarioActual[0].StrIdUsuario, // Enviar desde aquí u Ootener usuario actual desde la API
+        //    StrUsuarioAsignado: "",
+        //    StrUsuarioCerro: null,
+        //    DatFechaSol: null,
+        //    StrReferencia: txt_hgi_Casos_Referencia,
+        //    StrTipoEventoI: null, // Para que sirve? Se debe enviar?
+        //    StrDescripcion: txt_hgi_Casos_Observacion,
+        //    StrDiagnostico: "0",
+        //    DatFechaDiagnostico: null,
+        //    DatFechaCerro: null,
+        //    DatFechaUltAct: null,
+        //    DatFechaProy: null,
+        //    DatFecha2: null,
+        //    DatFecha3: null,
+        //    DatFecha4: null,
+        //    StrSolucion: "",
+        //    StrCausa: "0",
+        //    StrArea: "0",
+        //    StrTiempo: null,
+        //    IntValor: 0,
+        //    IntActualizado: 0,
+        //    IntPrioridad: 0,
+        //    StrTipoEvento: txt_hgi_Casos_Tipo,
+        //    IntNivel: 1,
+        //    IntEstado: "0",
+        //    StrVersion: 0,
+        //    IntReqAccion: 0,
+        //    IntAccion: null,
+        //    IntSatisfaccion: 0,
+        //    IntEnvioEmail: 0,
+        //    IntEventoOrigen: 0, // Origen desde donde se generó el caso. Por el momento se enviará quedamo hasta que se valide de donde obtener el valor.
+        //    DatFechaInicio: null,
+        //    StrParametro4: 0,
+        //    IntPorAvance: null,
+        //});
+
+        var ObjEventos = ({
+            IntIdEvento: Datos_Casos_IntIdEvento,
+            StrTercero: Datos_Eventos_StrTercero,
+            StrSolicito: Datos_Eventos_StrSolicito,
+            StrDescripcion: Datos_Eventos_StrDescripcion,
+            StrDiagnostico: Datos_Eventos_StrDiagnostico,
+            StrCausa: Datos_Eventos_StrCausa,
+            StrTipoEvento: Datos_Eventos_StrTipoEvento,
+            IntEstado: Datos_Eventos_IntEstado,
+            IntNivel: Datos_Eventos_IntNivel,
+            StrUsuarioAsignado: Datos_Eventos_StrUsuarioAsignado,
+            StrArea: Datos_Eventos_StrArea,
+            StrVersion: Datos_Eventos_StrVersion,
+            IntPorAvance: Datos_Eventos_IntPorAvance,
+            StrSolucion: Datos_Eventos_StrSolucion,
+            DatFechaInicio: Datos_Eventos_DatFechaInicio,
+            DatFechaProy: Datos_Eventos_DatFechaProy,
+            DatFecha2: Datos_Eventos_DatFecha2,
+            DatFecha3: Datos_Eventos_DatFecha3,
+            DatFecha4: Datos_Eventos_DatFecha4,
+
+            IntReqAccion: Datos_Eventos_IntReqAccion,
+            IntAccion: Datos_Eventos_IntAccion,
+            IntSatisfaccion: Datos_Eventos_IntSatisfaccion,
+
+            IntTransaccion: Datos_Eventos_IntTransaccion ? Datos_Eventos_IntTransaccion : "0",
+            IntDocumento: Datos_Eventos_IntDocumento ? Datos_Eventos_IntDocumento : 0,
+            DatFecha: Datos_Eventos_DatFecha,
+            Oportunidad: Datos_Eventos_Oportunidad,
+            StrRecibio: Datos_Eventos_StrRecibio,
+            StrAtendio: Datos_Eventos_StrAtendio,
+            StrUsuarioCerro: Datos_Eventos_StrUsuarioCerro,
+            DatFechaSol: Datos_Eventos_DatFechaSol,
+            StrReferencia: Datos_Eventos_StrReferencia,
+            StrTipoEventoI: Datos_Eventos_StrTipoEventoI,
+            DatFechaDiagnostico: Datos_Eventos_DatFechaDiagnostico,
+            DatFechaCerro: Datos_Eventos_DatFechaCerro,
+            DatFechaUltAct: Datos_Eventos_DatFechaUltAct,
+            StrTiempo: Datos_Eventos_StrTiempo,
+            IntValor: Datos_Eventos_IntValor,
+            IntActualizado: Datos_Eventos_IntActualizado,
+            IntPrioridad: Datos_Eventos_IntPrioridad,
+            IntEnvioEmail: Datos_Eventos_IntEnvioEmail,
+            IntEventoOrigen: Datos_Eventos_IntEventoOrigen,
+            StrParametro4: Datos_Eventos_StrParametro4,
+        });
+
+        SrvCasos.Guardar(ObjEventos).then(function (data) {
+            console.log(data)
+        });
+    }
+
+    // Botón Guardar
     $("#BtnGuardarEventos").dxButton({
         tabIndex: codpermiso_Casos + '43',
         icon: 'save',
-        text: "Guardar",
+        text: "Finalizar/Actualizar",
         type: "default",
         validationGroup: ValidarGestionCasos,
         onClick: function (e) {
@@ -3036,9 +3146,6 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                     ]
                 });
             }
-
-
-
 
             /*
                         // Validar campo vacío
@@ -3397,7 +3504,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                 StrParametro4: Datos_Eventos_StrParametro4,
             });
 
-            SrvEventos.Guardar(ObjEventos).then(function (data) {
+            SrvCasos.Guardar(ObjEventos).then(function (data) {
                 data = data.Datos;
                 var NuevaEventos = [{
                     IntIdEvento: data.IntIdEvento,
@@ -3513,7 +3620,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                 StrParametro4: Datos_Eventos_StrParametro4,
             });
 
-            SrvEventos.Editar(ObjEventos, CodigoCasosGlobal).then(function (data) {
+            SrvCasos.Editar(ObjEventos, CodigoCasosGlobal).then(function (data) {
                 data = data.Datos;
                 var EventosActualizada = {
                     IntIdEvento: data.IntIdEvento,
