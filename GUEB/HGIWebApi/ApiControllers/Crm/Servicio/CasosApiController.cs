@@ -13,6 +13,7 @@ using HGICtrlCrm.Servicio;
 using DevExtreme.AspNet.Mvc;
 using HGICtrlGeneral.Usuarios;
 using Newtonsoft.Json.Linq;
+using HGICtrlGeneral;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -336,6 +337,15 @@ namespace HGIWebApi.ApiControllers
                 // Instanciar objeto del controlador
                 Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
 
+                Ctrl_Empresas _empresa = new Ctrl_Empresas(auth);
+
+                var empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+
+                Objeto.StrDiagnostico = empresa.TblDiagnosticosDef;
+                Objeto.StrCausa = empresa.TblCausasDef;
+                Objeto.IntNivel = short.Parse(empresa.TblNivelEventoDef);
+                Objeto.IntEstado = empresa.TblEstadosDef;
+
                 int consecutivoUltimoCaso = 0;
 
                 // Obtener consecutivo del último caso
@@ -346,6 +356,9 @@ namespace HGIWebApi.ApiControllers
 
                 // Obtener y actualizar fecha actual del caso
                 Objeto.DatFecha = DateTime.Now;
+
+                // Obtener y actualizar fecha ultima act
+                Objeto.DatFechaUltAct = DateTime.Now;
 
                 // Obtener y actualizar usuario actual que atentió el caso
                 Objeto.StrRecibio = auth.App_Usuario;
