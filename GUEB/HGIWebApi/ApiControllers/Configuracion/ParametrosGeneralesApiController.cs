@@ -841,7 +841,14 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 d.IntF4TodasListas,
                 d.IntF6ProdutosSinSaldo,
                 d.TblFormasDePAgoDef,
-
+                d.TblActividadDef,
+                d.TblCausasDef,
+                d.TblDiagnosticosDef,
+                d.TblTiposEventoDef,
+                d.TblNivelEventoDef,
+                d.TblEstadosDef,
+                d.TblReferenciasDef,
+                d.TblEstadosCierre
             };
             return resultado;
         }

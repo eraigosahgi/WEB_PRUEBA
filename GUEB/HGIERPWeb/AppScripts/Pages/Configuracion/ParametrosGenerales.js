@@ -204,6 +204,14 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
     //Campos Pestaña Defecto
     var Datos_TblIvasDef;
     var Datos_TblFormasDePAgoDef = '';
+    var Datos_TblActividadDef,
+        Datos_TblCausasDef,
+        Datos_TblDiagnosticosDef,
+        Datos_TblTiposEventoDef,
+        Datos_TblNivelEventoDef,
+        Datos_TblEstadosDef,
+        Datos_TblReferenciasDef,
+        Datos_TblEstadosCierre;
 
     function SeleccionarItem(miArray, ID) {
         for (var i = 0; i < miArray.length; i += 1) {
@@ -3459,11 +3467,162 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 value: Number(datos.TblFormasDePAgoDef),
                 onContentReady: function (data) {
                     Datos_TblFormasDePAgoDef = datos.TblFormasDePAgoDef;
-
                 },
                 onValueChanged: function (e) {
                     Datos_TblFormasDePAgoDef = e.value;
                     TeclaEnterParametrosGenerales("txtPG_FormasDePagoDef");
+                },
+            });
+
+            Datos_TblActividadDef = datos.TblActividadDef;
+            CargarListaLookup("/api/Actividades/ConsultarNew?valida_permiso=false", "txtCRM_TblActividadDef", "", "StrIdActividad", "StrDescripcion");
+            $("#txtCRM_TblActividadDef").dxLookup({
+                tabIndex: 10532825,
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                disabled: true,
+                value: datos.TblActividadDef,
+                onContentReady: function (data) {
+                    Datos_TblActividadDef = datos.TblActividadDef;
+                },
+                onValueChanged: function (e) {
+                    Datos_TblActividadDef = e.value;
+                    TeclaEnterParametrosGenerales("txtCRM_TblActividadDef");
+                },
+            });
+
+            Datos_TblCausasDef = datos.TblCausasDef;
+            CargarListaLookup("/api/Causas/ConsultarNew?valida_permiso=false", "txtCRM_TblCausasDef", "", "StrIdCausa", "StrDescripcion");
+            $("#txtCRM_TblCausasDef").dxLookup({
+                tabIndex: 10532826,
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                disabled: true,
+                value: datos.TblCausasDef,
+                onContentReady: function (data) {
+                    Datos_TblCausasDef = datos.TblCausasDef;
+                },
+                onValueChanged: function (e) {
+                    Datos_TblCausasDef = e.value;
+                    TeclaEnterParametrosGenerales("txtCRM_TblCausasDef");
+                },
+            });
+
+            Datos_TblDiagnosticosDef = datos.TblDiagnosticosDef;
+            CargarListaLookup("/api/Diagnosticos/ConsultarNew?valida_permiso=false", "txtCRM_TblDiagnosticosDef", "", "StrIdDiagnostico", "StrDescripcion");
+            $("#txtCRM_TblDiagnosticosDef").dxLookup({
+                tabIndex: 10532827,
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                disabled: true,
+                value: datos.TblDiagnosticosDef,
+                onContentReady: function (data) {
+                    Datos_TblDiagnosticosDef = datos.TblDiagnosticosDef;
+                },
+                onValueChanged: function (e) {
+                    Datos_TblDiagnosticosDef = e.value;
+                    TeclaEnterParametrosGenerales("txtCRM_TblDiagnosticosDef");
+                },
+            });
+
+            Datos_TblTiposEventoDef = datos.TblTiposEventoDef;
+            CargarListaLookup("/api/TiposEvento/ConsultarNew?valida_permiso=false", "txtCRM_TblTiposEventoDef", "", "StrIdTipo", "StrDescripcion");
+            $("#txtCRM_TblTiposEventoDef").dxLookup({
+                tabIndex: 10532828,
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                disabled: true,
+                value: datos.TblTiposEventoDef,
+                onContentReady: function (data) {
+                    Datos_TblTiposEventoDef = datos.TblTiposEventoDef;
+                },
+                onValueChanged: function (e) {
+                    Datos_TblTiposEventoDef = e.value;
+                    TeclaEnterParametrosGenerales("txtCRM_TblTiposEventoDef");
+                },
+            });
+
+            Datos_TblNivelEventoDef = datos.TblNivelEventoDef;
+            CargarListaLookup("/api/NivelEvento/ConsultarNew?valida_permiso=false", "txtCRM_TblNivelEventoDef", "", "IntIdNivel", "StrDescripcion");
+            $("#txtCRM_TblNivelEventoDef").dxLookup({
+                tabIndex: 10532829,
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                disabled: true,
+                value: Number(datos.TblNivelEventoDef),
+                onContentReady: function (data) {
+                    Datos_TblNivelEventoDef = datos.TblNivelEventoDef;
+                },
+                onValueChanged: function (e) {
+                    Datos_TblNivelEventoDef = e.value;
+                    TeclaEnterParametrosGenerales("txtCRM_TblNivelEventoDef");
+                },
+            });
+
+            Datos_TblEstadosDef = datos.TblEstadosDef;
+            CargarListaLookup("/api/Estados/ConsultarNew?valida_permiso=false", "txtCRM_TblEstadosDef", "", "IntIdEstado", "StrDescripcion");
+            $("#txtCRM_TblEstadosDef").dxLookup({
+                tabIndex: 10532830,
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                disabled: true,
+                value: datos.TblEstadosDef,
+                onContentReady: function (data) {
+                    Datos_TblEstadosDef = datos.TblEstadosDef;
+                },
+                onValueChanged: function (e) {
+                    Datos_TblEstadosDef = e.value;
+                    TeclaEnterParametrosGenerales("txtCRM_TblEstadosDef");
+                },
+            });
+
+            Datos_TblReferenciasDef = datos.TblReferenciasDef;
+            CargarListaLookup("/api/Referencias/ObtenerLista", "txtCRM_TblReferenciasDef", "", "StrIdReferencia", "StrDescripcion");
+            $("#txtCRM_TblReferenciasDef").dxLookup({
+                tabIndex: 10532831,
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                disabled: true,
+                value: datos.TblReferenciasDef,
+                onContentReady: function (data) {
+                    Datos_TblReferenciasDef = datos.TblReferenciasDef;
+                },
+                onValueChanged: function (e) {
+                    Datos_TblReferenciasDef = e.value;
+                    TeclaEnterParametrosGenerales("txtCRM_TblReferenciasDef");
+                },
+            });
+
+            Datos_TblEstadosCierre = datos.TblEstadosCierre;
+            CargarListaLookup("/api/Estados/ConsultarNew?valida_permiso=false", "txtCRM_TblEstadosCierre", "", "IntIdEstado", "StrDescripcion");
+            $("#txtCRM_TblEstadosCierre").dxLookup({
+                tabIndex: 10532832,
+                dropDownOptions: {
+                    hideOnOutsideClick: true,
+                    showTitle: true,
+                },
+                disabled: true,
+                value: datos.TblEstadosCierre,
+                onContentReady: function (data) {
+                    Datos_TblEstadosCierre = datos.TblEstadosCierre;
+                },
+                onValueChanged: function (e) {
+                    Datos_TblEstadosCierre = e.value;
+                    TeclaEnterParametrosGenerales("txtCRM_TblEstadosCierre");
                 },
             });
 
@@ -4732,6 +4891,14 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             //    Desbloquear_PG_Tarifa();
             //}, 1400);
             $("#txtPG_TarifaIva").dxLookup({ disabled: false });
+            $("#txtCRM_TblActividadDef").dxLookup({ disabled: false });
+            $("#txtCRM_TblCausasDef").dxLookup({ disabled: false });
+            $("#txtCRM_TblDiagnosticosDef").dxLookup({ disabled: false });
+            $("#txtCRM_TblTiposEventoDef").dxLookup({ disabled: false });
+            $("#txtCRM_TblNivelEventoDef").dxLookup({ disabled: false });
+            $("#txtCRM_TblEstadosDef").dxLookup({ disabled: false });
+            $("#txtCRM_TblReferenciasDef").dxLookup({ disabled: false });
+            $("#txtCRM_TblEstadosCierre").dxLookup({ disabled: false });
             $("#txtPG_FormasDePagoDef").dxLookup({ disabled: false });
 
 
@@ -5175,6 +5342,14 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             Bloquear_PG_Unidad();
             //Bloquear_PG_Tarifa();
             $("#txtPG_TarifaIva").dxLookup({ disabled: true });
+            $("#txtCRM_TblActividadDef").dxLookup({ disabled: true });
+            $("#txtCRM_TblCausasDef").dxLookup({ disabled: true });
+            $("#txtCRM_TblDiagnosticosDef").dxLookup({ disabled: true });
+            $("#txtCRM_TblTiposEventoDef").dxLookup({ disabled: true });
+            $("#txtCRM_TblNivelEventoDef").dxLookup({ disabled: true });
+            $("#txtCRM_TblEstadosDef").dxLookup({ disabled: true });
+            $("#txtCRM_TblReferenciasDef").dxLookup({ disabled: true });
+            $("#txtCRM_TblEstadosCierre").dxLookup({ disabled: true });
             $("#txtPG_FormasDePagoDef").dxLookup({ disabled: true });
             $("#PG_DireccionDef").dxTextBox({ disabled: true });
             Bloquear_PG_CodPostalDIANDef();
@@ -5425,6 +5600,14 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                 TblGruposDef: txt_hgi_PG_Grupo,
                 TblUnidadesDef: txt_hgi_PG_Unidad,
                 TblFormasDePAgoDef: Datos_TblFormasDePAgoDef,
+                TblActividadDef: Datos_TblActividadDef,
+                TblCausasDef: Datos_TblCausasDef,
+                TblDiagnosticosDef: Datos_TblDiagnosticosDef,
+                TblTiposEventoDef: Datos_TblTiposEventoDef,
+                TblNivelEventoDef: Datos_TblNivelEventoDef,
+                TblEstadosDef: Datos_TblEstadosDef,
+                TblReferenciasDef: Datos_TblReferenciasDef,
+                TblEstadosCierre: Datos_TblEstadosCierre,
                 //TblIvasDef: txt_hgi_PG_Tarifa,
                 TblIvasDef: Datos_TblIvasDef,
                 StrTerDireccionDef: Datos_PG_DireccionDef,
@@ -6369,11 +6552,45 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
                     break;
 
                 case "txtPG_TarifaIva":
-                    setTimeout(function () { $('#txtPG_FormasDePagoDef').focus(); }, intervalo_cambio);
-                    break;
+                    if ($rootScope.Edicion == -1) {
+                        CambiarTab("Mensajes");
+                        break;
+                    } else {
+                        setTimeout(function () { $('#txtPG_FormasDePagoDef').focus(); }, intervalo_cambio);
+                        break;
+                    }
 
                 case "txtPG_FormasDePagoDef":
-                    if ($rootScope.Edicion >= 1) {
+                    if ($rootScope.Edicion > 1) {
+                        setTimeout(function () { $('#txtCRM_TblActividadDef').focus(); }, intervalo_cambio);
+                        break;
+                    } else {
+                        CambiarTab("Mensajes");
+                        break;
+                    }
+                case "txtCRM_TblActividadDef":
+                    setTimeout(function () { $('#txtCRM_TblCausasDef').focus(); }, intervalo_cambio);
+                    break;
+                case "txtCRM_TblCausasDef":
+                    setTimeout(function () { $('#txtCRM_TblDiagnosticosDef').focus(); }, intervalo_cambio);
+                    break;
+                case "txtCRM_TblDiagnosticosDef":
+                    setTimeout(function () { $('#txtCRM_TblTiposEventoDef').focus(); }, intervalo_cambio);
+                    break;
+                case "txtCRM_TblTiposEventoDef":
+                    setTimeout(function () { $('#txtCRM_TblNivelEventoDef').focus(); }, intervalo_cambio);
+                    break;
+                case "txtCRM_TblNivelEventoDef":
+                    setTimeout(function () { $('#txtCRM_TblEstadosDef').focus(); }, intervalo_cambio);
+                    break;
+                case "txtCRM_TblEstadosDef":
+                    setTimeout(function () { $('#txtCRM_TblReferenciasDef').focus(); }, intervalo_cambio);
+                    break;
+                case "txtCRM_TblReferenciasDef":
+                    setTimeout(function () { $('#txtCRM_TblEstadosCierre').focus(); }, intervalo_cambio);
+                    break;
+                case "txtCRM_TblEstadosCierre":
+                    if ($rootScope.Edicion > 1) {
                         CambiarTab("Mensajes");
                     }
                 default:
