@@ -82,4 +82,14 @@ app.service('SrvCasos', function ($http, $location, $q) {
             return $q.reject(response.data);
         });
     }
+
+    //Atender caso
+    this.AtenderCaso = function (codigo_caso) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Casos/AtenderCaso?codigo_caso=' + codigo_caso, method: 'Put' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
 });

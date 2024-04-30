@@ -459,6 +459,45 @@ namespace HGIWebApi.ApiControllers
         }
         #endregion
 
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage AtenderCaso(int codigo_caso)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
+
+                TblEventos tabla = _ctrl.AtenderCaso(codigo_caso);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        #endregion
+
         #region Convertir        
         /// <summary>
         /// Crea el objeto de retorno para la API

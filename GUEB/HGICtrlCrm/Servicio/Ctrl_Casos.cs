@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlGeneral;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -42,6 +43,7 @@ namespace HGICtrlCrm.Servicio
 
             var datos = (from item in context.TblEventos
                          where item.IdSeguridad == codigo
+                         && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
                          select item).FirstOrDefault();
 
             return datos;
@@ -60,6 +62,7 @@ namespace HGICtrlCrm.Servicio
 
             var datos = (from item in context.TblEventos
                          where item.IntIdEvento == codigo
+                         && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
                          select item).FirstOrDefault();
 
             return datos;
@@ -106,6 +109,50 @@ namespace HGICtrlCrm.Servicio
             }
         }
         #endregion Consultar
+
+        #region Actualizar
+        /// <summary>
+        /// Actualiza un registro existente en TblPrioridadesEventos
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblEventos AtenderCaso(int codigo_caso)
+        {
+            TblEventos objeto_retorno = null;
+
+            try
+            {
+                objeto_retorno = Consultar(codigo_caso);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
+
+                if (objeto_retorno.DatFechaSol == null)
+                {
+                    objeto_retorno.DatFechaSol = DateTime.Now;
+                }
+
+                if (objeto_retorno.DatFechaUltAct == null)
+                {
+                    objeto_retorno.DatFechaUltAct = DateTime.Now;
+                }
+
+                if (objeto_retorno.StrAtendio != autenticacion.App_Usuario)
+                {
+                    objeto_retorno.StrAtendio = autenticacion.App_Usuario;
+                }
+
+                objeto_retorno = this.Edit(objeto_retorno);
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
 
         #region Insertar
         /// <summary>
