@@ -434,6 +434,7 @@
     <Compile Include="ApiControllers\Crm\ResultadosApiController.cs" />
     <Compile Include="ApiControllers\Crm\Servicio\CasosApiController.cs" />
     <Compile Include="ApiControllers\Crm\Servicio\DetalleEventosApiController.cs" />
+    <Compile Include="ApiControllers\Crm\Servicio\PrioridadesEventosApiController.cs" />
     <Compile Include="ApiControllers\Crm\TiposEventoApiController.cs" />
     <Compile Include="ApiControllers\Crm\VersionesApiController.cs" />
     <Compile Include="ApiControllers\DemoController.cs" />
@@ -729,7 +730,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:61000/</IISUrl>
+          <IISUrl>http://localhost:60630/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

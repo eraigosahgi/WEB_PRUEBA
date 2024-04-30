@@ -423,6 +423,7 @@
     <Content Include="AppScripts\Services\Crm\Maestros\SrvTiposEvento.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvVersiones.js" />
     <Content Include="AppScripts\Services\Crm\Servicio\SrvCasos.js" />
+    <Content Include="AppScripts\Services\Crm\Servicio\SrvPrioridadesEventos.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvDireccionesComprador.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvEcommerceComprador.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvEcommerceDoc.js" />
@@ -3817,7 +3818,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53638/</IISUrl>
+          <IISUrl>http://localhost:53630/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
