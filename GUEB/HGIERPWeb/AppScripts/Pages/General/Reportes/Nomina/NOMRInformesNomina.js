@@ -794,8 +794,12 @@ app.controller('NOMRInformesNominaController', function NOMRInformesNominaContro
         if (txt_hgi_NOMRInformesNomina_Reporte != undefined && txt_hgi_NOMRInformesNomina_Reporte != "") {
             const parametros = $('#NOMRInformesNomina_filterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Costos;
-            if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
-                tipo_fecha = 'AñoPeriodo';
+            try {
+                if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
+                    tipo_fecha = 'AñoPeriodo';
+                }
+            } catch (e) {
+
             }
             generar_analytics('reporte', 'generar NOMRInformesNomina');
             $('#wait').show();
@@ -810,6 +814,7 @@ app.controller('NOMRInformesNominaController', function NOMRInformesNominaContro
                     LimpiarConsultaNOMRInformesNomina();
 
                     if (txt_hgi_NOMRInformesNomina_Plantilla != "" && txt_hgi_NOMRInformesNomina_Plantilla != undefined) {
+                        NOMRInformesNomina_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_NOMRInformesNomina_Reporte, txt_hgi_NOMRInformesNomina_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             NOMRInformesNomina_ConsultaDatos(datos, filtros_columnas);

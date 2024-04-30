@@ -794,8 +794,12 @@ app.controller('ADRTesoreriaController', function ADRTesoreriaController($scope,
         if (txt_hgi_ADRTesoreria_Reporte != undefined && txt_hgi_ADRTesoreria_Reporte != "") {
             const parametros = $('#ADRTesoreria_filterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Costos;
-            if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
-                tipo_fecha = 'AñoPeriodo';
+            try {
+                if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
+                    tipo_fecha = 'AñoPeriodo';
+                }
+            } catch (e) {
+
             }
             generar_analytics('reporte', 'generar ADRTesoreria');
             $('#wait').show();
@@ -810,6 +814,7 @@ app.controller('ADRTesoreriaController', function ADRTesoreriaController($scope,
                     LimpiarConsultaADRTesoreria();
 
                     if (txt_hgi_ADRTesoreria_Plantilla != "" && txt_hgi_ADRTesoreria_Plantilla != undefined) {
+                        ADRTesoreria_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_ADRTesoreria_Reporte, txt_hgi_ADRTesoreria_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             ADRTesoreria_ConsultaDatos(datos, filtros_columnas);

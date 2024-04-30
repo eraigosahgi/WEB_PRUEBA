@@ -794,8 +794,12 @@ app.controller('ADRPedidosController', function ADRPedidosController($scope, $ro
         if (txt_hgi_ADRPedidos_Reporte != undefined && txt_hgi_ADRPedidos_Reporte != "") {
             const parametros = $('#ADRPedidos_filterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Costos;
-            if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
-                tipo_fecha = 'AñoPeriodo';
+            try {
+                if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
+                    tipo_fecha = 'AñoPeriodo';
+                }
+            } catch (e) {
+
             }
             generar_analytics('reporte', 'generar ADRPedidos');
             $('#wait').show();
@@ -810,6 +814,7 @@ app.controller('ADRPedidosController', function ADRPedidosController($scope, $ro
                     LimpiarConsultaADRPedidos();
 
                     if (txt_hgi_ADRPedidos_Plantilla != "" && txt_hgi_ADRPedidos_Plantilla != undefined) {
+                        ADRPedidos_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_ADRPedidos_Reporte, txt_hgi_ADRPedidos_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             ADRPedidos_ConsultaDatos(datos, filtros_columnas);

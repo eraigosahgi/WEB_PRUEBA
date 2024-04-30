@@ -794,8 +794,12 @@ app.controller('NOMRPlanillaPagoController', function NOMRPlanillaPagoController
         if (txt_hgi_NOMRPlanillaPago_Reporte != undefined && txt_hgi_NOMRPlanillaPago_Reporte != "") {
             const parametros = $('#NOMRPlanillaPago_filterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Costos;
-            if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
-                tipo_fecha = 'AñoPeriodo';
+            try {
+                if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
+                    tipo_fecha = 'AñoPeriodo';
+                }
+            } catch (e) {
+
             }
             generar_analytics('reporte', 'generar NOMRPlanillaPago');
             $('#wait').show();
@@ -810,6 +814,7 @@ app.controller('NOMRPlanillaPagoController', function NOMRPlanillaPagoController
                     LimpiarConsultaNOMRPlanillaPago();
 
                     if (txt_hgi_NOMRPlanillaPago_Plantilla != "" && txt_hgi_NOMRPlanillaPago_Plantilla != undefined) {
+                        NOMRPlanillaPago_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_NOMRPlanillaPago_Reporte, txt_hgi_NOMRPlanillaPago_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             NOMRPlanillaPago_ConsultaDatos(datos, filtros_columnas);

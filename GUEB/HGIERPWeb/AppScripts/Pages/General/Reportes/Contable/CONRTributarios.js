@@ -794,8 +794,12 @@ app.controller('CONRTributariosController', function CONRTributariosController($
         if (txt_hgi_CONRTributarios_Reporte != undefined && txt_hgi_CONRTributarios_Reporte != "") {
             const parametros = $('#CONRTributarios_filterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Costos;
-            if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
-                tipo_fecha = 'AñoPeriodo';
+            try {
+                if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
+                    tipo_fecha = 'AñoPeriodo';
+                }
+            } catch (e) {
+
             }
             generar_analytics('reporte', 'generar CONRTributarios');
             $('#wait').show();
@@ -810,6 +814,7 @@ app.controller('CONRTributariosController', function CONRTributariosController($
                     LimpiarConsultaCONRTributarios();
 
                     if (txt_hgi_CONRTributarios_Plantilla != "" && txt_hgi_CONRTributarios_Plantilla != undefined) {
+                        CONRTributarios_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_CONRTributarios_Reporte, txt_hgi_CONRTributarios_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             CONRTributarios_ConsultaDatos(datos, filtros_columnas);

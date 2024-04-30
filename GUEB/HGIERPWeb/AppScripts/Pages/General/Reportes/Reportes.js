@@ -770,8 +770,12 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
         if (txt_hgi_Reporte_Documentos != undefined && txt_hgi_Reporte_Documentos != "") {
             const parametros = $('#filterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Documentos;
-            if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
-                tipo_fecha = 'AñoPeriodo';
+            try {
+                if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
+                    tipo_fecha = 'AñoPeriodo';
+                }
+            } catch (e) {
+
             }
             //window.jsPDF = window.jspdf.jsPDF;
             //applyPlugin(window.jsPDF);
@@ -788,6 +792,7 @@ app.controller('ReportesController', function ReportesController($scope, $rootSc
                     LimpiarConsultaReportes();
 
                     if (txt_hgi_Plantilla_Filtros != "" && txt_hgi_Plantilla_Filtros != undefined) {
+                        CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Documentos, txt_hgi_Plantilla_Filtros).then(function (filtros_columnas) {
                             $('#wait').hide();
                             consultadatos(datos, filtros_columnas);

@@ -796,8 +796,12 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
         if (txt_hgi_POSRSeguridad_Reporte != undefined && txt_hgi_POSRSeguridad_Reporte != "") {
             const parametros = $('#POSRSeguridad_filterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Seguridad;
-            if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
-                tipo_fecha = 'AñoPeriodo';
+            try {
+                if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
+                    tipo_fecha = 'AñoPeriodo';
+                }
+            } catch (e) {
+
             }
             generar_analytics('reporte', 'generar POSRSeguridad');
             $('#wait').show();
@@ -812,6 +816,7 @@ app.controller('POSRSeguridadController', function POSRSeguridadController($scop
                     LimpiarConsultaPOSRSeguridad();
 
                     if (txt_hgi_POSRSeguridad_Plantilla != "" && txt_hgi_POSRSeguridad_Plantilla != undefined) {
+                        POSRSeguridad_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_POSRSeguridad_Reporte, txt_hgi_POSRSeguridad_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             POSRSeguridad_ConsultaDatos(datos, filtros_columnas);

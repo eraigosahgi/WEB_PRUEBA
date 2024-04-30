@@ -787,8 +787,12 @@ app.controller('POSRInventariosController', function POSRInventariosController($
         if (txt_hgi_Reporte_Inventarios != undefined && txt_hgi_Reporte_Inventarios != "") {
             const parametros = $('#POSRInventarios_filterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Inventarios;
-            if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
-                tipo_fecha = 'AñoPeriodo';
+            try {
+                if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
+                    tipo_fecha = 'AñoPeriodo';
+                }
+            } catch (e) {
+
             }
             generar_analytics('reporte', 'generar POSRInventarios');
             $('#wait').show();
@@ -803,6 +807,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                     LimpiarConsultaPOSRInventarios();
 
                     if (txt_hgi_POSRInventarios_Plantilla != "" && txt_hgi_POSRInventarios_Plantilla != undefined) {
+                        POSRInventarios_CargarPlantillaReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Inventarios, txt_hgi_POSRInventarios_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             POSRInventarios_ConsultaDatos(datos, filtros_columnas);

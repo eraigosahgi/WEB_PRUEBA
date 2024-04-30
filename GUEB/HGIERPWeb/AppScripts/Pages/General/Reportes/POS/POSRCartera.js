@@ -806,8 +806,12 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
         if (txt_hgi_POSRCartera_Reporte != undefined && txt_hgi_POSRCartera_Reporte != "") {
             const parametros = $('#POSRCartera_filterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Cartera;
-            if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
-                tipo_fecha = 'AñoPeriodo';
+            try {
+                if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
+                    tipo_fecha = 'AñoPeriodo';
+                }
+            } catch (e) {
+
             }
             generar_analytics('reporte', 'generar POSRCartera');
             $('#wait').show();
@@ -822,6 +826,7 @@ app.controller('POSRCarteraController', function POSRCarteraController($scope, $
                     LimpiarConsultaPOSRCartera();
 
                     if (txt_hgi_POSRCartera_Plantilla != "" && txt_hgi_POSRCartera_Plantilla != undefined) {
+                        POSRCartera_CargarPlantillaReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_POSRCartera_Reporte, txt_hgi_POSRCartera_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             POSRCartera_ConsultaDatos(datos, filtros_columnas);

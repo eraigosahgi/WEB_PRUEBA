@@ -794,8 +794,12 @@ app.controller('CONRContablesController', function CONRContablesController($scop
         if (txt_hgi_CONRContables_Reporte != undefined && txt_hgi_CONRContables_Reporte != "") {
             const parametros = $('#CONRContables_filterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Costos;
-            if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
-                tipo_fecha = 'AñoPeriodo';
+            try {
+                if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
+                    tipo_fecha = 'AñoPeriodo';
+                }
+            } catch (e) {
+
             }
             generar_analytics('reporte', 'generar CONRContables');
             $('#wait').show();
@@ -810,6 +814,7 @@ app.controller('CONRContablesController', function CONRContablesController($scop
                     LimpiarConsultaCONRContables();
 
                     if (txt_hgi_CONRContables_Plantilla != "" && txt_hgi_CONRContables_Plantilla != undefined) {
+                        CONRContables_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_CONRContables_Reporte, txt_hgi_CONRContables_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             CONRContables_ConsultaDatos(datos, filtros_columnas);

@@ -807,8 +807,12 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
         if (txt_hgi_Reporte_Maestros != undefined && txt_hgi_Reporte_Maestros != "") {
             const parametros = $('#POSRMaestros_filterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Maestros;
-            if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
-                tipo_fecha = 'AñoPeriodo';
+            try {
+                if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
+                    tipo_fecha = 'AñoPeriodo';
+                }
+            } catch (e) {
+
             }
             generar_analytics('reporte', 'generar POSRMaestros');
             $('#wait').show();
@@ -823,6 +827,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                     LimpiarConsultaPOSRMaestros();
 
                     if (txt_hgi_POSRMaestros_Plantilla != "" && txt_hgi_POSRMaestros_Plantilla != undefined) {
+                        POSRMaestros_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Maestros, txt_hgi_POSRMaestros_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             POSRMaestros_ConsultaDatos(datos, filtros_columnas);

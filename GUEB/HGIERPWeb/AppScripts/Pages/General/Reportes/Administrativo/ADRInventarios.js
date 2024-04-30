@@ -787,8 +787,12 @@ app.controller('ADRInventariosController', function ADRInventariosController($sc
         if (txt_hgi_Reporte_Inventarios != undefined && txt_hgi_Reporte_Inventarios != "") {
             const parametros = $('#ADRInventarios_filterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Inventarios;
-            if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
-                tipo_fecha = 'AñoPeriodo';
+            try {
+                if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
+                    tipo_fecha = 'AñoPeriodo';
+                }
+            } catch (e) {
+
             }
             generar_analytics('reporte', 'generar ADRInventarios');
             $('#wait').show();
@@ -803,6 +807,7 @@ app.controller('ADRInventariosController', function ADRInventariosController($sc
                     LimpiarConsultaADRInventarios();
 
                     if (txt_hgi_ADRInventarios_Plantilla != "" && txt_hgi_ADRInventarios_Plantilla != undefined) {
+                        ADRInventarios_CargarPlantillaReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Inventarios, txt_hgi_ADRInventarios_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             ADRInventarios_ConsultaDatos(datos, filtros_columnas);

@@ -794,8 +794,12 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
         if (txt_hgi_POSRCostos_Reporte != undefined && txt_hgi_POSRCostos_Reporte != "") {
             const parametros = $('#POSRCostos_filterBuilder').dxFilterBuilder('instance').option('value');
             var tipo_fecha = txt_hgi_Tipo_Fecha_Reporte_Costos;
-            if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
-                tipo_fecha = 'AñoPeriodo';
+            try {
+                if (datos_item.IntTipoFiltro == 1 && tipo_fecha == "Periodo") {
+                    tipo_fecha = 'AñoPeriodo';
+                }
+            } catch (e) {
+
             }
             generar_analytics('reporte', 'generar POSRCostos');
             $('#wait').show();
@@ -810,6 +814,7 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
                     LimpiarConsultaPOSRCostos();
 
                     if (txt_hgi_POSRCostos_Plantilla != "" && txt_hgi_POSRCostos_Plantilla != undefined) {
+                        POSRCostos_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_POSRCostos_Reporte, txt_hgi_POSRCostos_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             POSRCostos_ConsultaDatos(datos, filtros_columnas);

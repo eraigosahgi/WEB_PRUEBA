@@ -817,6 +817,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                     LimpiarConsultaADRDocumentos();
 
                     if (txt_hgi_ADRDocumentos_Plantilla != "" && txt_hgi_ADRDocumentos_Plantilla != undefined) {
+                        ADRDocumentos_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_ADRDocumentos_Reporte, txt_hgi_ADRDocumentos_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             ADRDocumentos_ConsultaDatos(datos, filtros_columnas);
