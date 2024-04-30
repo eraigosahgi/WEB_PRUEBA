@@ -29,7 +29,6 @@ namespace HGIWebApi.ApiControllers
         /// </summary>
         /// <param name="valida_permiso">Opción para validar o no permisos.</param>
         /// <returns>Lista de casos</returns>
-        /// <author>Walter Rodríguez C.</author>
         [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage Consultar(bool valida_permiso = true)
@@ -73,7 +72,6 @@ namespace HGIWebApi.ApiControllers
         /// <param name="codigo_caso">Número del caso.</param>
         /// <param name="valida_permiso"></param>
         /// <returns>Datos del caso.</returns>
-        /// <author>Walter Rodríguez C.</author>
         [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarPorCodigo(int codigo_caso, bool valida_permiso = true)
@@ -125,7 +123,6 @@ namespace HGIWebApi.ApiControllers
         /// <param name="take"></param>
         /// <param name="valida_permiso"></param>
         /// <returns>Lista de casos</returns>
-        /// <author>Walter Rodríguez C.</author>
         [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
@@ -156,7 +153,6 @@ namespace HGIWebApi.ApiControllers
         /// <param name="loadOptions"></param>
         /// <param name="valida_permiso"></param>
         /// <returns>Lista de casos</returns>
-        /// <author>Walter Rodríguez C.</author>
         [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage Obtener(DataSourceLoadOptions loadOptions, bool valida_permiso = true)
@@ -190,7 +186,6 @@ namespace HGIWebApi.ApiControllers
         /// <param name="codigo_tercero">Número de identificación del tercero.</param>
         /// <param name="valida_permiso"></param>
         /// <returns>Lista de casos del tercero.</returns>
-        /// <author>Walter Rodríguez C.</author>
         [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarPorTercero(DataSourceLoadOptions loadOptions, int skip, int take, string codigo_tercero, bool valida_permiso = true)
@@ -202,21 +197,6 @@ namespace HGIWebApi.ApiControllers
 
                 // Instanciar objeto del controlador
                 Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
-
-                //// Validar si el código del tercero está vacío
-                //if (!string.IsNullOrEmpty(codigo_tercero)) {
-                //    // Agregar filtro tercero a las opciones de carga para que solo carguen los casos del tercero
-                //    var internalFilter = new JArray(loadOptions.Filter);
-                //    JArray customFilter = new JArray(new object[] { "StrTercero", "=", codigo_tercero });
-                //    JArray combinedFilter = new JArray();
-                //    if (loadOptions.Filter != null)
-                //    {
-                //        combinedFilter.Add(internalFilter);
-                //        combinedFilter.Add("and");
-                //    }
-                //    combinedFilter.Add(customFilter);
-                //    loadOptions.Filter = combinedFilter;
-                //}
 
                 // Agregar filtro tercero a las opciones de carga para que solo carguen los casos del tercero
                 var internalFilter = new JArray(loadOptions.Filter);
@@ -248,7 +228,6 @@ namespace HGIWebApi.ApiControllers
         /// <param name="codigo_tercero">Número de identificación del tercero.</param>
         /// <param name="valida_permiso"></param>
         /// <returns>Lista de casos del tercero.</returns>
-        /// <author>Walter Rodríguez C.</author>
         [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarPorTercero(DataSourceLoadOptions loadOptions, string codigo_tercero, bool valida_permiso = true)
@@ -324,7 +303,6 @@ namespace HGIWebApi.ApiControllers
         /// </summary>
         /// <param name="Objeto"></param>
         /// <returns>Datos del nuevo caso</returns>
-        /// <author>Walter Rodríguez C.</author>
         [JwtAuthentication]
         [HttpPost]
         public HttpResponseMessage Insertar(TblEventos Objeto)
@@ -368,6 +346,16 @@ namespace HGIWebApi.ApiControllers
 
                 Objeto.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
 
+                if (Objeto.StrTipoEventoI == null)
+                {
+                    Objeto.StrTipoEventoI = "0";
+                }
+
+                if (Objeto.Oportunidad == null)
+                {
+                    Objeto.Oportunidad = "0";
+                }
+
                 // Guardar registro
                 TblEventos datos = _ctrl.Insertar(Objeto);
 
@@ -383,11 +371,6 @@ namespace HGIWebApi.ApiControllers
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
-            catch (ExcepcionHgi e)
-            {
-                //Aqui debemos colocar el objeto con el que se va a responder
-                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
-            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
@@ -399,9 +382,7 @@ namespace HGIWebApi.ApiControllers
         /// <summary>
         /// Crear caso desde detalle
         /// </summary>
-        /// <param name="Objeto"></param>
-        /// <returns>Datos del nuevo caso</returns>
-        /// <author>Walter Rodríguez C.</author>
+        /// <returns></returns>
         [JwtAuthentication]
         [HttpPost]
         public HttpResponseMessage CrearCaso(TblEventos Objeto)
@@ -412,36 +393,9 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Insertar, User);
 
                 // Instanciar objeto del controlador
-                Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
+                Ctrl_ProcesosCrm _ctrl_crm  = new Ctrl_ProcesosCrm(auth);
 
-                int consecutivoUltimoCaso = 0;
-
-                // Obtener consecutivo del último caso
-                consecutivoUltimoCaso = _ctrl.ConsultarUltimoCaso();
-
-                // Actualizar consecutivo para el nuevo caso
-                Objeto.IntIdEvento = consecutivoUltimoCaso + 1;
-
-                // Obtener y actualizar fecha actual del caso
-                Objeto.DatFecha = DateTime.Now;
-
-                // Obtener y actualizar usuario actual que atentió el caso
-                Objeto.StrRecibio = auth.App_Usuario;
-
-                // Obtener y actualizar usuario actual que recibió el caso
-                Objeto.StrAtendio = auth.App_Usuario;
-
-                // Guardar registro
-                TblEventos datos = _ctrl.Insertar(Objeto);
-
-                // Generar respuesta
-                var resultado = new
-                {
-                    auth.App_Opcion_Usuario.Ingresar,
-                    auth.App_Opcion_Usuario.Editar,
-                    auth.App_Opcion_Usuario.Eliminar,
-                    Datos = Convertir(datos)
-                };
+                var resultado = _ctrl_crm.CreaCaso(Objeto.StrDescripcion, Objeto.StrTercero, Objeto.StrTipoEvento, Objeto.StrReferencia, Objeto.StrSolicito, "0", 0, 0, "", DateTime.MinValue, Objeto.IntIdEvento, true);
 
                 //Respuesta correcta
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);

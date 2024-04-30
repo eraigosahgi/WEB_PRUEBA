@@ -164,7 +164,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
     //if (NitEmpresa == "811021438") {
     //    CargarListaLookup("api/ReferenciasTercero/ObtenerListaHGI?valida_permiso=false", "Casos_Referencia", "Referencias", "StrReferencia", "StrReferencia", codpermiso_Casos);
     //} else {
-        CargarListaLookup("api/Referencias/ObtenerLista?valida_permiso=false", "Casos_Referencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
+    CargarListaLookup("api/Referencias/ObtenerLista?valida_permiso=false", "Casos_Referencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
     //}
 
     const Casos_Referencia = $("#Casos_Referencia").dxLookup({
@@ -293,8 +293,8 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
         tabIndex: codpermiso_Casos + 4,
         onValueChanged: function (e) {
             txt_hgi_Casos_Solicito = e.value;
-            Casos_Observacion.focus(); 
-            console.log(txt_hgi_Casos_Solicito)          
+            Casos_Observacion.focus();
+            console.log(txt_hgi_Casos_Solicito)
         },
     }).dxTextBox('instance');
 
@@ -1003,16 +1003,6 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
         // 
         $rootScope.cargarRegistrosGridCasosTercero(CasosTercero);
 
-        //CasosTercero_Storage = [];
-        //AlmacenCasosTercero = new DevExpress.data.ArrayStore({
-        //    key: "IdSeguridad",
-        //    data: CasosTercero_Storage,
-        //    onPush: function (changes) {
-        //        $("#gridCasosTercero").dxDataGrid("instance").refresh();
-        //    },
-        //});
-
-        //$("#gridCasosTercero").dxDataGrid("instance").refresh();
     }
 
     // Cargar registrar en la grid de casos del tercero
@@ -1029,10 +1019,13 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
 // Controlador de consulta de casos
 app.controller('ConsultaCasosController', function ConsultaCasosController($scope, $rootScope, $location, SrvCasos) {
 
-    let Casos_PermisosUsuario,
-        txt_hgi_Casos_FiltroTipo = null,
-        txt_hgi_Casos_FiltroEstado = null,
-        txt_hgi_Casos_FiltroNivel = null,
+    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+    console.log(Valores_Defecto)
+
+    var Casos_PermisosUsuario,
+        txt_hgi_Casos_FiltroTipo = Valores_Defecto.TblTiposEventoDef,
+        txt_hgi_Casos_FiltroEstado = Valores_Defecto.TblEstadosDef,
+        txt_hgi_Casos_FiltroNivel = Number(Valores_Defecto.TblNivelEventoDef),
         txt_hgi_Casos_FiltroTercero = null,
         txt_hgi_Casos_FiltroReferencia = null,
         txt_hgi_Casos_FiltroUsuario = null,
@@ -1054,6 +1047,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
         // Filtro Tipo
         CargarListaLookup("api/TiposEvento/ObtenerLista?valida_permiso=false", "CasosConsulta_FiltroTipo", "Tipos", "StrIdTipo", "StrDescripcion", codpermiso_Casos);
         const CasosConsulta_FiltroTipo = $("#CasosConsulta_FiltroTipo").dxLookup({
+            value: txt_hgi_Casos_FiltroTipo,
             tabIndex: codpermiso_Casos + 1,
             dropDownOptions: {
                 hideOnOutsideClick: true,
@@ -1084,6 +1078,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
         // Filtro Estado
         CargarListaLookup("api/Estados/ObtenerLista?valida_permiso=false", "CasosConsulta_FiltroEstado", "Estados", "IntIdEstado", "StrDescripcion", codpermiso_Casos);
         const CasosConsulta_FiltroEstado = $("#CasosConsulta_FiltroEstado").dxLookup({
+            value: txt_hgi_Casos_FiltroEstado,
             tabIndex: codpermiso_Casos + 2,
             dropDownOptions: {
                 hideOnOutsideClick: true,
@@ -1114,6 +1109,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
         // Filtro Nivel
         CargarListaLookup("api/NivelEvento/ObtenerLista?valida_permiso=false", "CasosConsulta_FiltroNivel", "Niveles", "IntIdNivel", "StrDescripcion", codpermiso_Casos);
         const CasosConsulta_FiltroNivel = $("#CasosConsulta_FiltroNivel").dxLookup({
+            value: txt_hgi_Casos_FiltroNivel,
             tabIndex: codpermiso_Casos + 3,
             dropDownOptions: {
                 hideOnOutsideClick: true,
@@ -1315,74 +1311,9 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             onClick: function (e) {
                 //Filtrar casos
                 Maestro_Casos_Obtener(false);
-                // Declarar objeto vacío para los filtros
-                const filters = [];
-
-                // Agregar filtro por Tipo
-                if (txt_hgi_Casos_FiltroTipo) {
-                    filters.push(["StrTipoEvento", "=", txt_hgi_Casos_FiltroTipo]);
-                }
-
-                // Agregar filtro por Estado
-                if (txt_hgi_Casos_FiltroEstado) {
-                    // Agregar condicional
-                    if (filters.length > 0) {
-                        filters.push("and");
-                    }
-
-                    // Condiciones del campo
-                    filters.push(["IntEstado", "=", txt_hgi_Casos_FiltroEstado]);
-                }
-
-                // Agregar filtro por Nivel
-                if (txt_hgi_Casos_FiltroNivel) {
-                    // Agregar condicional
-                    if (filters.length > 0) {
-                        filters.push("and");
-                    }
-
-                    // Condiciones del campo
-                    filters.push(["IntNivel", "=", txt_hgi_Casos_FiltroNivel]);
-                }
-
-                // Agregar filtro por Tercero
-                if (txt_hgi_Casos_FiltroTercero) {
-                    // Agregar condicional
-                    if (filters.length > 0) {
-                        filters.push("and");
-                    }
-
-                    // Condiciones del campo
-                    filters.push(["StrTercero", "=", txt_hgi_Casos_FiltroTercero]);
-                }
-
-                // Agregar filtro por Referencia
-                if (txt_hgi_Casos_FiltroReferencia) {
-                    // Agregar condicional
-                    if (filters.length > 0) {
-                        filters.push("and");
-                    }
-
-                    // Condiciones del campo
-                    filters.push(["StrReferencia", "=", txt_hgi_Casos_FiltroReferencia]);
-                }
-
-                // Agregar filtro por Asignado a
-                if (txt_hgi_Casos_FiltroUsuario) {
-                    // Agregar condicional
-                    if (filters.length > 0) {
-                        filters.push("and");
-                    }
-
-                    // Condiciones del campo
-                    filters.push(["StrUsuarioAsignado", "=", txt_hgi_Casos_FiltroUsuario]);
-                }
-
+                
                 // Limpiar campo Caso
                 $("#CasosConsulta_FiltroCaso").dxNumberBox({ value: null, });
-
-                // Aplicar filtros
-                gridCasos.filter(filters);
             }
         });
 
@@ -1397,7 +1328,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
         }
 
         // Consultar casos
-        Maestro_Casos_Obtener(true);
+        Maestro_Casos_Obtener(false);
 
         function Maestro_Casos_Obtener(limpia) {
 
@@ -1405,6 +1336,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
             Casos_PermisosUsuario_Agregar = Casos_PermisosUsuario.Ingresar;
             Casos_PermisosUsuario_Editar = Casos_PermisosUsuario.Editar;
             Casos_PermisosUsuario_Eliminar = Casos_PermisosUsuario.Eliminar;
+
 
             // Limpiar grid
             $("#gridCasos").dxDataGrid({});
@@ -1434,26 +1366,84 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         ajaxOptions.headers = {
                             'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
                         };
+
+                        // Array para almacenar los filtros
+                        var filtros = [];
+
+                        // Agregar filtro por Tipo
+                        if (txt_hgi_Casos_FiltroTipo) {
+                            filtros.push(["StrTipoEvento", "=", txt_hgi_Casos_FiltroTipo]);                            
+                        }
+
+                        //// Agregar filtro por Estado
+                        if (txt_hgi_Casos_FiltroEstado) {
+                            if (filtros.length > 0) {
+                                filtros.push("and");
+                            }
+
+                            filtros.push(["IntEstado", "=", txt_hgi_Casos_FiltroEstado]);
+                        }
+                      
+                        // Agregar filtro por Nivel
+                        if (txt_hgi_Casos_FiltroNivel) {
+                            // Agregar condicional
+                            if (filtros.length > 0) {
+                                filtros.push("and");
+                            }
+
+                            // Condiciones del campo
+                            filtros.push(["IntNivel", "=", txt_hgi_Casos_FiltroNivel]);
+                        }
+
+                        // Agregar filtro por Tercero
+                        if (txt_hgi_Casos_FiltroTercero) {
+                            // Agregar condicional
+                            if (filtros.length > 0) {
+                                filtros.push("and");
+                            }
+
+                            // Condiciones del campo
+                            filtros.push(["StrTercero", "=", txt_hgi_Casos_FiltroTercero]);
+                        }
+
+                        // Agregar filtro por Referencia
+                        if (txt_hgi_Casos_FiltroReferencia) {
+                            // Agregar condicional
+                            if (filtros.length > 0) {
+                                filtros.push("and");
+                            }
+
+                            // Condiciones del campo
+                            filtros.push(["StrReferencia", "=", txt_hgi_Casos_FiltroReferencia]);
+                        }
+
+                        // Agregar filtro por Asignado a
+                        if (txt_hgi_Casos_FiltroUsuario) {
+                            // Agregar condicional
+                            if (filtros.length > 0) {
+                                filtros.push("and");
+                            }
+
+                            // Condiciones del campo
+                            filtros.push(["StrUsuarioAsignado", "=", txt_hgi_Casos_FiltroUsuario]);
+                        }
+
+                        if (filtros.length > 0) {
+                            ajaxOptions.data.filter = JSON.stringify(filtros);
+                        }
+
                     }
                 }),
-                //"export": {
-                //    enabled: true,
-                //    fileName: "Casos",
-                //    id: "BtnExportar",
-                //    allowExportSelectedData: false, texts: { exportAll: "Exportar a Excel" }
-                //},
                 rowAlternationEnabled: true,
                 showRowLines: true,
                 showColumnLines: true,
                 showBorders: true,
                 focusedRowEnabled: (limpia) ? false : true,
-                //key: ["IntIdEvento"],
                 remoteOperations: true,
                 key: "IdSeguridad",
                 filterRow: {
                     visible: true,
                     applyFilter: "auto",
-                    //applyFilter: "onClick",
                 },
                 headerFilter: {
                     visible: true
@@ -1473,18 +1463,6 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     mode: "select",
                     title: "Selector de columnas"
                 },
-                //onCellPrepared: function (options) {
-                //    var fieldData = options.value,
-                //        fieldHtml = "";
-                //    try {
-                //        if (options.column.dataField == "IntValorTope" || options.column.dataField == "IntTopeRetiro") {
-                //            if (fieldData != undefined) {
-                //                var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
-                //                options.cellElement.html(resultado);
-                //            }
-                //        }
-                //    } catch (err) {}
-                //},
                 onToolbarPreparing: function (e) {
                     var dataGrid = e.component;
 
@@ -1600,7 +1578,6 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                     //    dataType: 'boolean',
                     //    showInColumnChooser: false,
                     //},
-
                     {
                         caption: 'Prioridad',
                         dataField: 'IntPrioridad',
@@ -2890,101 +2867,34 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     function GestionCrearCaso() {
 
-        //var ObjCasos = ({
-        //    IntIdEvento: 0,
-        //    IntEmpresa: usuarioActual[0].IntEmpresaAd,
-        //    IntTransaccion: "0",
-        //    IntDocumento: 0,
-        //    DatFecha: null,
-        //    StrTercero: txt_hgi_Casos_Tercero,
-        //    Oportunidad: "0",
-        //    StrSolicito: txt_hgi_Casos_Solicito,
-        //    StrRecibio: usuarioActual[0].StrIdUsuario, // Enviar desde aquí u Ootener usuario actual desde la API
-        //    StrAtendio: usuarioActual[0].StrIdUsuario, // Enviar desde aquí u Ootener usuario actual desde la API
-        //    StrUsuarioAsignado: "",
-        //    StrUsuarioCerro: null,
-        //    DatFechaSol: null,
-        //    StrReferencia: txt_hgi_Casos_Referencia,
-        //    StrTipoEventoI: null, // Para que sirve? Se debe enviar?
-        //    StrDescripcion: txt_hgi_Casos_Observacion,
-        //    StrDiagnostico: "0",
-        //    DatFechaDiagnostico: null,
-        //    DatFechaCerro: null,
-        //    DatFechaUltAct: null,
-        //    DatFechaProy: null,
-        //    DatFecha2: null,
-        //    DatFecha3: null,
-        //    DatFecha4: null,
-        //    StrSolucion: "",
-        //    StrCausa: "0",
-        //    StrArea: "0",
-        //    StrTiempo: null,
-        //    IntValor: 0,
-        //    IntActualizado: 0,
-        //    IntPrioridad: 0,
-        //    StrTipoEvento: txt_hgi_Casos_Tipo,
-        //    IntNivel: 1,
-        //    IntEstado: "0",
-        //    StrVersion: 0,
-        //    IntReqAccion: 0,
-        //    IntAccion: null,
-        //    IntSatisfaccion: 0,
-        //    IntEnvioEmail: 0,
-        //    IntEventoOrigen: 0, // Origen desde donde se generó el caso. Por el momento se enviará quedamo hasta que se valide de donde obtener el valor.
-        //    DatFechaInicio: null,
-        //    StrParametro4: 0,
-        //    IntPorAvance: null,
-        //});
+        var datos_caso = ({
 
-        var ObjEventos = ({
-            IntIdEvento: Datos_Casos_IntIdEvento,
+            StrDescripcion: Datos_Eventos_StrDetalle,
             StrTercero: Datos_Eventos_StrTercero,
-            StrSolicito: Datos_Eventos_StrSolicito,
-            StrDescripcion: Datos_Eventos_StrDescripcion,
-            StrDiagnostico: Datos_Eventos_StrDiagnostico,
-            StrCausa: Datos_Eventos_StrCausa,
             StrTipoEvento: Datos_Eventos_StrTipoEvento,
-            IntEstado: Datos_Eventos_IntEstado,
-            IntNivel: Datos_Eventos_IntNivel,
-            StrUsuarioAsignado: Datos_Eventos_StrUsuarioAsignado,
-            StrArea: Datos_Eventos_StrArea,
-            StrVersion: Datos_Eventos_StrVersion,
-            IntPorAvance: Datos_Eventos_IntPorAvance,
-            StrSolucion: Datos_Eventos_StrSolucion,
-            DatFechaInicio: Datos_Eventos_DatFechaInicio,
-            DatFechaProy: Datos_Eventos_DatFechaProy,
-            DatFecha2: Datos_Eventos_DatFecha2,
-            DatFecha3: Datos_Eventos_DatFecha3,
-            DatFecha4: Datos_Eventos_DatFecha4,
-
-            IntReqAccion: Datos_Eventos_IntReqAccion,
-            IntAccion: Datos_Eventos_IntAccion,
-            IntSatisfaccion: Datos_Eventos_IntSatisfaccion,
-
-            IntTransaccion: Datos_Eventos_IntTransaccion ? Datos_Eventos_IntTransaccion : "0",
-            IntDocumento: Datos_Eventos_IntDocumento ? Datos_Eventos_IntDocumento : 0,
-            DatFecha: Datos_Eventos_DatFecha,
-            Oportunidad: Datos_Eventos_Oportunidad,
-            StrRecibio: Datos_Eventos_StrRecibio,
-            StrAtendio: Datos_Eventos_StrAtendio,
-            StrUsuarioCerro: Datos_Eventos_StrUsuarioCerro,
-            DatFechaSol: Datos_Eventos_DatFechaSol,
             StrReferencia: Datos_Eventos_StrReferencia,
-            StrTipoEventoI: Datos_Eventos_StrTipoEventoI,
-            DatFechaDiagnostico: Datos_Eventos_DatFechaDiagnostico,
-            DatFechaCerro: Datos_Eventos_DatFechaCerro,
-            DatFechaUltAct: Datos_Eventos_DatFechaUltAct,
-            StrTiempo: Datos_Eventos_StrTiempo,
-            IntValor: Datos_Eventos_IntValor,
-            IntActualizado: Datos_Eventos_IntActualizado,
-            IntPrioridad: Datos_Eventos_IntPrioridad,
-            IntEnvioEmail: Datos_Eventos_IntEnvioEmail,
-            IntEventoOrigen: Datos_Eventos_IntEventoOrigen,
-            StrParametro4: Datos_Eventos_StrParametro4,
+            StrSolicito: Datos_Eventos_StrSolicito,
+            IntTransaccion: "0",
+            IntDocumento: 0,
+            IntEnvioEmail: 0,
+            StrSolucion: "",
+            DatFechaProy: null,
+            //IntIdEvento: Datos_Casos_IntIdEvento,
+
+            StrArea: "0",
+            IntValor: 0,
+            IntActualizado: 0,
+            IntPrioridad: 0,
+            StrVersion: "0",
+            IntReqAccion: 0,
+            IntSatisfaccion: 0,
+            IntEventoOrigen: Datos_Casos_IntIdEvento,
+            StrParametro4: "0",
         });
 
-        SrvCasos.Guardar(ObjEventos).then(function (data) {
-            console.log(data)
+        SrvCasos.Guardar(datos_caso).then(function (data) {
+            LoadSwalBasic('success', 'Notificación', "Caso #" + data.Datos.IntIdEvento + " creado exitosamente.", 'btn btn-success', 'Aceptar');
+            $("#gridCasos").dxDataGrid("instance").refresh();
         });
     }
 
@@ -3726,7 +3636,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             // Consultar lista de contactos del tercero
             SrvCasos.ContactosReferencia(data.StrTercero, data.StrReferencia).then(function (response) {
                 let listaContactos = response;
-                
+
                 // Limpiar campo Solicita                
                 $("#CasosGestion_Perfiles").dxSelectBox({ value: null });
 
