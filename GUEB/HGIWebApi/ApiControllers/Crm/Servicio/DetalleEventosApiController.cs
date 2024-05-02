@@ -18,7 +18,7 @@ using System.Net.Http;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
-
+using HGICtrlCrm.Servicio;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -26,10 +26,7 @@ namespace HGIWebApi.ApiControllers
     public class DetalleEventosApiController : ApiController
     {
 
-		//VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
-		//En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.Casos;
-
 
         #region Insertar
         [JwtAuthentication]
@@ -42,7 +39,40 @@ namespace HGIWebApi.ApiControllers
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_DetalleEventos _ctrl = new Ctrl_DetalleEventos(auth);
-                
+
+                Ctrl_Casos _ctrl_caso = new Ctrl_Casos(auth);
+
+                var sin_atender = _ctrl_caso.ConsultarSinAtender(Objeto.IntEvento);
+
+                if (sin_atender)
+                {
+                    throw new ApplicationException("Evento sin atender");
+                }
+
+                var sin_finalizar = _ctrl.ConsultarSinFinalizar(Objeto.IntEvento);
+
+                if (sin_finalizar)
+                {
+                    throw new ApplicationException("Evento con actividades pendientes");
+                }
+
+
+                Ctrl_Empresas _empresa = new Ctrl_Empresas(auth);
+
+                var empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+
+                int consecutivoId = 0;
+
+                // Obtener consecutivo
+                consecutivoId = _ctrl.ConsultarUltimo();
+
+                // Actualizar consecutivo
+                Objeto.IntId = consecutivoId + 1;
+
+                Objeto.IntEmpresa = auth.App_Parametros.UsuarioCodigoEmpresa;
+                Objeto.StrActividad = empresa.TblActividadDef;
+                Objeto.DatFecha = DateTime.Now;
+                Objeto.StrAtendio = auth.App_Usuario;
 
                 //Guardamos registro
                 TblDetalleEventos tabla = _ctrl.Insertar(Objeto);
@@ -206,8 +236,9 @@ namespace HGIWebApi.ApiControllers
                 return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
             }
         }
-		#endregion
-		
+
+        #endregion
+
         //Convertir
         #region Convertir
 

@@ -24,6 +24,8 @@ AlmacenCasosTercero = new DevExpress.data.ArrayStore({
     data: CasosTercero_Storage
 });
 
+var apertura_select = false;
+
 // Controlador para agregar nuevos casos
 app.controller('AgregarCasosController', function AgregarCasosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvTerceros, SrvReferencias) {
 
@@ -46,7 +48,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
     // Tercero
     CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "Casos_Tercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Casos);
     const Casos_Tercero = $("#Casos_Tercero").dxLookup({
-        tabIndex: codpermiso_Casos + 1,
+        tabIndex: codpermiso_Casos + 10,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -168,7 +170,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
     //}
 
     const Casos_Referencia = $("#Casos_Referencia").dxLookup({
-        tabIndex: codpermiso_Casos + 2,
+        tabIndex: codpermiso_Casos + 11,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -248,7 +250,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
     // Tipo
     CargarListaLookup("api/TiposEvento/ObtenerLista?valida_permiso=false", "Casos_Tipo", "Tipos", "StrIdTipo", "StrDescripcion", codpermiso_Casos);
     const Casos_Tipo = $("#Casos_Tipo").dxLookup({
-        tabIndex: codpermiso_Casos + 3,
+        tabIndex: codpermiso_Casos + 12,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -290,7 +292,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
 
     // Solicitó
     const Casos_Solicito = $("#Casos_Solicito").dxTextBox({
-        tabIndex: codpermiso_Casos + 4,
+        tabIndex: codpermiso_Casos + 13,
         onValueChanged: function (e) {
             txt_hgi_Casos_Solicito = e.value;
             Casos_Observacion.focus();
@@ -298,7 +300,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
     }).dxTextBox('instance');
 
     const Casos_Contacto = $("#Casos_Contacto").dxSelectBox({
-        tabIndex: codpermiso_Casos + 4,
+        tabIndex: codpermiso_Casos + 14,
         //displayExpr: 'StrNombres',
         displayExpr: function (item) {
             if (!item) {
@@ -321,14 +323,33 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
         searchEnabled: true,
         acceptCustomValue: true,
         onValueChanged: function (e) {
-            Casos_Observacion.focus();
             $("#Casos_Solicito").dxTextBox({ value: e.value });
+            Casos_Observacion.focus();
+            apertura_select = true;
         },
+        onKeyDown: function(e) {
+            if (e.event.which == 13) {
+
+                    var selectBox = e.component;
+
+                    if (selectBox.option("opened")) {
+                        selectBox.close();
+                        Casos_Observacion.focus();
+                    } else if (!apertura_select) {
+                        selectBox.open();
+                        
+                    }
+                    apertura_select = false;
+
+                e.event.preventDefault();
+            }
+        },
+
     }).dxSelectBox('instance');
 
     // Observación
     const Casos_Observacion = $("#Casos_Observacion").dxTextArea({
-        tabIndex: codpermiso_Casos + 5,
+        tabIndex: codpermiso_Casos + 15,
         height: 110,
         inputAttr: { 'aria-label': 'Observaciones' },
         onValueChanged(data) {
@@ -339,7 +360,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
 
     // Botón Cerrar
     $("#Casos_BtnCerrar").dxButton({
-        tabIndex: '-1',
+        tabIndex: -1,
         icon: "close",
         text: "Cerrar",
         type: "normal",
@@ -354,7 +375,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
 
     // Botón Guardar
     $("#Casos_BtnGuardar").dxButton({
-        tabIndex: codpermiso_Casos + 6,
+        tabIndex: codpermiso_Casos + 16,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -1944,9 +1965,11 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 });
 
 // Controlador de gestión de casos
-app.controller('GestionCasosController', function GestionCasosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvEstados, SrvEmpresas, SrvReferencias) {
+app.controller('GestionCasosController', function GestionCasosController($scope, $rootScope, $location, SrvListaGenerica, SrvCasos, SrvEstados, SrvEmpresas, SrvReferencias, SrvDetalleEventos) {
 
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+
+    var estado_gestion = 0;
 
     // Declarar variables
     var Datos_Casos_IntIdEvento,
@@ -1996,10 +2019,24 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         Datos_Eventos_StrParametro4 = "",
 
         Datos_Eventos_StrActividad = "",
-        Datos_Eventos_StrDetalle = "",
+        Datos_Eventos_StrDetalle = "Escalamiento",
         Datos_Eventos_StrUsuarioEmail = "";
 
+        var generalTabLink = document.getElementById('Casos_Tabs_General_link');
+        var archivosTabLink = document.getElementById('Casos_Tabs_Archivos_link');
+        var casosTabLink = document.getElementById('Casos_Tabs_Casos_link');
 
+        generalTabLink.addEventListener('click', function () {
+            $("#BtnGestionCrearCaso").removeClass("d-none");
+        });
+
+        archivosTabLink.addEventListener('click', function () {
+            $("#BtnGestionCrearCaso").addClass("d-none");
+        });
+
+        casosTabLink.addEventListener('click', function () {
+            $("#BtnGestionCrearCaso").addClass("d-none");
+        });
 
     // Tipo proceso
     Proceso = "Nuevo";
@@ -2041,7 +2078,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Número de caso
     const CasosGestion_NumCaso = $("#CasosGestion_Caso").dxNumberBox({
-        tabIndex: codpermiso_Casos + 0,
+        tabIndex: codpermiso_Casos + 30,
         value: 0,
         min: 0,
         step: 1,
@@ -2152,7 +2189,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Tercero
     CargarListaLookup("api/Terceros/Obtener?valida_permiso=false", "CasosGestion_Tercero", "Terceros", "StrIdTercero", "StrNombre", codpermiso_Casos);
     const CasosGestion_Tercero = $("#CasosGestion_Tercero").dxLookup({
-        tabIndex: codpermiso_Casos + 1,
+        tabIndex: codpermiso_Casos + 31,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2195,7 +2232,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Solicita
     let CasosGestion_Solicito = $("#CasosGestion_Solicito").dxTextBox({
-        tabIndex: codpermiso_Casos + 4,
+        tabIndex: codpermiso_Casos + 32,
         onValueChanged: function (e) {
             // Actualizar variable
             Datos_Eventos_StrSolicito = e.value;
@@ -2203,7 +2240,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     }).dxTextBox('instance');
 
     let CasosGestion_Perfiles = $("#CasosGestion_Perfiles").dxSelectBox({
-        tabIndex: codpermiso_Casos + 4,
+        tabIndex: codpermiso_Casos + 33,
         displayExpr: function (item) {
             if (!item) {
                 return '';
@@ -2217,12 +2254,30 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         onValueChanged: function (e) {
             CasosGestion_Sintoma.focus();
             $("#CasosGestion_Solicito").dxTextBox({ value: e.value });
+            apertura_select = true;
+        },
+        onKeyDown: function (e) {
+            if (e.event.which == 13) {
+
+                var selectBox = e.component;
+
+                if (selectBox.option("opened")) {
+                    selectBox.close();
+                    CasosGestion_Sintoma.focus();
+                } else if (!apertura_select) {
+                    selectBox.open();
+
+                }
+                apertura_select = false;
+
+                e.event.preventDefault();
+            }
         },
     }).dxSelectBox('instance');
 
     // Síntoma
     const CasosGestion_Sintoma = $("#CasosGestion_Sintoma").dxTextArea({
-        tabIndex: codpermiso_Casos + 5,
+        tabIndex: codpermiso_Casos + 34,
         height: 80,
         maxLength: 1000,
         inputAttr: { 'aria-label': 'Síntoma' },
@@ -2235,7 +2290,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Diágnostico
     CargarListaLookup("api/Diagnosticos/ConsultarNew?valida_permiso=false", "CasosGestion_Diagnostico", "Diágnosticos", "StrIdDiagnostico", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Diagnostico = $("#CasosGestion_Diagnostico").dxLookup({
-        tabIndex: codpermiso_Casos + 1,
+        tabIndex: codpermiso_Casos + 35,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2279,7 +2334,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Causa
     CargarListaLookup("api/Causas/ConsultarNew?valida_permiso=false", "CasosGestion_Causa", "Causas", "StrIdCausa", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Causa = $("#CasosGestion_Causa").dxLookup({
-        tabIndex: codpermiso_Casos + 1,
+        tabIndex: codpermiso_Casos + 36,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2314,7 +2369,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Tipo
     CargarListaLookup("api/TiposEvento/ConsultarNew?valida_permiso=false", "CasosGestion_Tipo", "Tipos", "StrIdTipo", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Tipo = $("#CasosGestion_Tipo").dxLookup({
-        tabIndex: codpermiso_Casos + 1,
+        tabIndex: codpermiso_Casos + 37,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2349,7 +2404,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Estado
     CargarListaLookup("api/Estados/ConsultarNew?valida_permiso=false", "CasosGestion_Estado", "Estados", "IntIdEstado", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Estado = $("#CasosGestion_Estado").dxLookup({
-        tabIndex: codpermiso_Casos + 1,
+        tabIndex: codpermiso_Casos + 38,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2384,7 +2439,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Nivel
     CargarListaLookup("api/NivelEvento/ConsultarNew?valida_permiso=false", "CasosGestion_Nivel", "Niveles", "IntIdNivel", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Nivel = $("#CasosGestion_Nivel").dxLookup({
-        tabIndex: codpermiso_Casos + 1,
+        tabIndex: codpermiso_Casos + 39,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2419,7 +2474,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Referencia
     CargarListaLookup("api/Referencias/ObtenerLista?valida_permiso=false", "CasosGestion_Referencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Referencia = $("#CasosGestion_Referencia").dxLookup({
-        tabIndex: codpermiso_Casos + 1,
+        tabIndex: codpermiso_Casos + 40,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2467,7 +2522,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Usuario asignado
     CargarListaLookup("api/Usuarios/ConsultarNew?valida_permiso=false", "CasosGestion_UsuarioAsignado", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Casos);
     const CasosGestion_UsuarioAsignado = $("#CasosGestion_UsuarioAsignado").dxLookup({
-        tabIndex: codpermiso_Casos + 1,
+        tabIndex: codpermiso_Casos + 41,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2502,7 +2557,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Área
     CargarListaLookup("api/Areas/ConsultarNew?valida_permiso=false", "CasosGestion_Area", "Áreas", "StrIdArea", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Area = $("#CasosGestion_Area").dxLookup({
-        tabIndex: codpermiso_Casos + 1,
+        tabIndex: codpermiso_Casos + 42,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2537,7 +2592,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Versión
     CargarListaLookup("api/Versiones/ConsultarNew?valida_permiso=false", "CasosGestion_Version", "Versiones", "StrIdVersion", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Version = $("#CasosGestion_Version").dxLookup({
-        tabIndex: codpermiso_Casos + 1,
+        tabIndex: codpermiso_Casos + 43,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2599,7 +2654,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Solución
     const CasosGestion_Solucion = $("#CasosGestion_Solucion").dxTextArea({
-        tabIndex: codpermiso_Casos + 5,
+        tabIndex: codpermiso_Casos + 44,
         height: 80,
         maxLength: 1000,
         inputAttr: { 'aria-label': 'Solución' },
@@ -2611,6 +2666,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Fecha de inicio
     const CasosGestion_FechaInicio = $("#CasosGestion_FechaInicio").dxDateBox({
+        tabIndex: codpermiso_Casos + 45,
         dataType: "date",
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (e) {
@@ -2632,6 +2688,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Fecha 1
     const CasosGestion_Fecha1 = $("#CasosGestion_Fecha1").dxDateBox({
+        tabIndex: codpermiso_Casos + 46,
         dataType: "date",
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (e) {
@@ -2642,6 +2699,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Fecha 2
     const CasosGestion_Fecha2 = $("#CasosGestion_Fecha2").dxDateBox({
+        tabIndex: codpermiso_Casos + 47,
         dataType: "date",
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (e) {
@@ -2652,6 +2710,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Fecha 3
     const CasosGestion_Fecha3 = $("#CasosGestion_Fecha3").dxDateBox({
+        tabIndex: codpermiso_Casos + 48,
         dataType: "date",
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (e) {
@@ -2662,6 +2721,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Fecha 4
     const CasosGestion_Fecha4 = $("#CasosGestion_Fecha4").dxDateBox({
+        tabIndex: codpermiso_Casos + 49,
         dataType: "date",
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (e) {
@@ -2672,6 +2732,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // ¿Requiere acción correctiva?
     $('#CasosGestion_ReqAccionCorrectiva').dxCheckBox({
+        tabIndex: codpermiso_Casos + 50,
         hit: 'Indica si el caso requiere una acción correctiva.',
         value: false,
         elementAttr: {
@@ -2685,6 +2746,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Satisfacción
     $('#CasosGestion_Satisfaccion').dxCheckBox({
+        tabIndex: codpermiso_Casos + 51,
         hit: 'Indica si el cliente está satisfecha con la solución dada.',
         value: false,
         elementAttr: {
@@ -2697,7 +2759,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     });
 
     //Cargar Detalle Evento
-    function CargarDetalleEvento(Codigo_Evento) {
+    function CargarDetalleEvento(Codigo_Evento, limpia) {
 
         gridDetalleEventos = $("#gridDetalleEventos").dxDataGrid({
             height: '180px',
@@ -2707,6 +2769,8 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                 onBeforeSend: function (method, ajaxOptions) {
 
                     ajaxOptions.data.filter = "['IntEvento','" + Codigo_Evento + "']"
+
+                    ajaxOptions.data.sort = "[{ 'selector': 'IntId', 'desc': false }]";
 
                     ajaxOptions.headers = {
                         'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
@@ -2739,6 +2803,33 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             },
             selection: {
                 mode: 'single',
+            },
+            onContentReady: function (e) {
+                if (!limpia) {
+                    var data = $("#gridDetalleEventos").dxDataGrid("instance").getDataSource()._items;
+                    if (data.length > 0) {
+                        $("#CasosGestion_Actividad").dxLookup({
+                            value: data[0].StrActividad
+                        });
+
+                        $("#CasosGestion_Detalle").dxTextArea({
+                            value: data[0].StrDetalle
+                        });
+                    }
+                }
+            },
+            onSelectionChanged: function (e) {
+                var data = e.selectedRowsData[0];
+
+                if (data) {
+                    $("#CasosGestion_Actividad").dxLookup({
+                        value: data.StrActividad
+                    });
+
+                    $("#CasosGestion_Detalle").dxTextArea({
+                        value: data.StrDetalle
+                    });
+                }
             },
             columns: [
                 {
@@ -2782,9 +2873,9 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     };
 
     //Actividad
-    CargarListaLookup("api/Versiones/ConsultarNew?valida_permiso=false", "CasosGestion_Actividad", "Versiones", "StrIdVersion", "StrDescripcion", codpermiso_Casos);
+    CargarListaLookup("api/Actividades/ConsultarNew?valida_permiso=false", "CasosGestion_Actividad", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Actividad = $("#CasosGestion_Actividad").dxLookup({
-        tabIndex: codpermiso_Casos + 1,
+        tabIndex: codpermiso_Casos + 53,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2792,33 +2883,12 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         onValueChanged: function (e) {
             // Obtener valor campo
             Datos_Eventos_StrActividad = e.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_StrActividad === '' || Datos_Eventos_StrActividad == null) {
-                $('#CasosGestion_Actividad').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Actividad requerido(a)'
-                        },
-                    ]
-                });
-            }
         },
-    }).dxValidator({
-        validationGroup: ValidarGestionCasos,
-        validationRules: [
-            {
-                type: 'required',
-                message: 'Actividad requerido(a)'
-            },
-        ]
     })
 
     //Detalle
     const CasosGestion_Detalle = $("#CasosGestion_Detalle").dxTextArea({
-        tabIndex: codpermiso_Casos + 5,
+        tabIndex: codpermiso_Casos + 54,
         height: 80,
         maxLength: 1000,
         onValueChanged(e) {
@@ -2830,7 +2900,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     //Enviar/Mail
     CargarListaLookup("api/Usuarios/ConsultarNew", "CasosGestion_EnviarMail", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Casos);
     const CasosGestion_EnviarMail = $("#CasosGestion_EnviarMail").dxLookup({
-        tabIndex: codpermiso_Casos + 1,
+        tabIndex: codpermiso_Casos + 55,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2843,7 +2913,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Botón Guardar
     $("#BtnGestionCrearCaso").dxButton({
-        tabIndex: codpermiso_Casos + '43',
+        tabIndex: -1,
         icon: 'plus',
         text: "Crear Caso",
         type: "default",
@@ -2886,10 +2956,195 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     }
 
     // Botón Guardar
-    $("#BtnGuardarEventos").dxButton({
-        tabIndex: codpermiso_Casos + '43',
+    $("#CasosGestion_BtnIniciar").dxButton({
+        tabIndex: codpermiso_Casos + 52,
+        icon: 'plus',
+        text: "Iniciar",
+        type: "success",
+        validationGroup: ValidarGestionCasos,
+        onClick: function (e) {
+            /**
+            * Validar campos vacíos antes de guardar caso
+            */
+            // Número de caso
+            if (Datos_Casos_IntIdEvento === '' || Datos_Casos_IntIdEvento == null) {
+                $('#CasosGestion_Caso').dxNumberBox({}).dxValidator({
+                    validationGroup: ValidarGestionCasos,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Caso requerido(a)'
+                        },
+                    ]
+                });
+            }
+
+            // Tercero
+            if (Datos_Eventos_StrTercero === '' || Datos_Eventos_StrTercero == null) {
+                $('#CasosGestion_Tercero').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionCasos,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Tercero requerido(a)'
+                        },
+                    ]
+                });
+            }
+
+            // Diágnostico
+            if (Datos_Eventos_StrDiagnostico === '' || Datos_Eventos_StrDiagnostico == null) {
+                $('#CasosGestion_Diagnostico').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionCasos,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Diágnostico requerido(a)'
+                        },
+                    ]
+                });
+            }
+
+            // Causa
+            if (Datos_Eventos_StrCausa === '' || Datos_Eventos_StrCausa == null) {
+                $('#CasosGestion_Causa').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionCasos,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Causa requerido(a)'
+                        },
+                    ]
+                });
+            }
+
+            // Tipo
+            if (Datos_Eventos_StrTipoEvento === '' || Datos_Eventos_StrTipoEvento == null) {
+                $('#CasosGestion_Tipo').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionCasos,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Tipo requerido(a)'
+                        },
+                    ]
+                });
+            }
+
+            // Estado
+            if (Datos_Eventos_IntEstado === '' || Datos_Eventos_IntEstado == null) {
+                $('#CasosGestion_Estado').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionCasos,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Estado requerido(a)'
+                        },
+                    ]
+                });
+            }
+
+            // Nivel
+            if (Datos_Eventos_IntNivel === '' || Datos_Eventos_IntNivel == null) {
+                $('#CasosGestion_Nivel').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionCasos,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Nivel requerido(a)'
+                        },
+                    ]
+                });
+            }
+
+            // Referencia
+            if (Datos_Eventos_StrReferencia === '' || Datos_Eventos_StrReferencia == null) {
+                $('#CasosGestion_Referencia').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionCasos,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Referencia requerido(a)'
+                        },
+                    ]
+                });
+            }
+
+            // Asignado
+            if (Datos_Eventos_StrUsuarioAsignado === '' || Datos_Eventos_StrUsuarioAsignado == null) {
+                $('#CasosGestion_UsuarioAsignado').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionCasos,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Usuario requerido(a)'
+                        },
+                    ]
+                });
+            }
+
+            // Área
+            if (Datos_Eventos_StrArea === '' || Datos_Eventos_StrArea == null) {
+                $('#CasosGestion_Area').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionCasos,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Área requerido(a)'
+                        },
+                    ]
+                });
+            }
+
+            // Versión
+            if (Datos_Eventos_StrVersion === '' || Datos_Eventos_StrVersion == null) {
+                $('#CasosGestion_Version').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionCasos,
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Versión requerido(a)'
+                        },
+                    ]
+                });
+            }
+
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
+                var ObjDetalleActividad = ({
+                    IntEvento: Datos_Casos_IntIdEvento,
+                    IntTransaccion: 0,
+                    IntDocumento: 0,
+                    IntEstadoEvento: Datos_Eventos_IntEstado,
+                    IntNivel: Datos_Eventos_IntNivel,
+                    StrTipoEvento: Datos_Eventos_StrTipoEvento,
+                });
+
+                SrvDetalleEventos.Guardar(ObjDetalleActividad).then(function (data) {
+
+                    CargarDetalleEvento(Datos_Casos_IntIdEvento, true)
+                    //$("#gridDetalleEventos").dxDataGrid("instance").refresh();
+
+                    $("#CasosGestion_Actividad").dxLookup({
+                        value: Valores_Defecto.TblActividadDef
+                    });
+
+                    $("#CasosGestion_Detalle").dxTextArea({
+                        value: ""
+                    });
+
+                    CasosGestion_Actividad.focus();
+                });
+            }
+        }
+    });
+
+
+    // Botón Guardar
+    $("#CasosGestion_BtnFinalizar").dxButton({
+        tabIndex: codpermiso_Casos + 56,
         icon: 'save',
-        text: "Finalizar/Actualizar",
+        text: "Finalizar / Actualizar",
         type: "default",
         validationGroup: ValidarGestionCasos,
         onClick: function (e) {
@@ -3039,307 +3294,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                 });
             }
 
-            /*
-                        // Validar campo vacío
-                        if (Datos_Eventos_IntEmpresa == '' || Datos_Eventos_IntEmpresa == null){
-                            $('#txtEventos_IntEmpresa').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'IntEmpresa requerido(a)'
-                                },
-                                ]
-                            });
-                        }
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_IntTransaccion == '' || Datos_Eventos_IntTransaccion == null){
-                            $('#txtEventos_IntTransaccion').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'IntTransaccion requerido(a)'
-                                },
-                                ]
-                            });
-                        }
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_IntDocumento == '' || Datos_Eventos_IntDocumento == null){
-                            $('#txtEventos_IntDocumento').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'IntDocumento requerido(a)'
-                                },
-                                ]
-                            });
-                        }
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_DatFecha == '' || Datos_Eventos_DatFecha == null){
-                            $('#txtEventos_DatFecha').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'DatFecha requerido(a)'
-                                },
-                                ]
-                            });
-                        }
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_Oportunidad == '' || Datos_Eventos_Oportunidad == null){
-                            $('#txtEventos_Oportunidad').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'Oportunidad requerido(a)'
-                                },
-                                ]
-                            });
-                        }            
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_StrRecibio == '' || Datos_Eventos_StrRecibio == null){
-                            $('#txtEventos_StrRecibio').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'StrRecibio requerido(a)'
-                                },
-                                ]
-                            });
-                        }
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_StrAtendio == '' || Datos_Eventos_StrAtendio == null){
-                            $('#txtEventos_StrAtendio').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'StrAtendio requerido(a)'
-                                },
-                                ]
-                            });
-                        }            
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_StrUsuarioCerro == '' || Datos_Eventos_StrUsuarioCerro == null){
-                            $('#txtEventos_StrUsuarioCerro').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'StrUsuarioCerro requerido(a)'
-                                },
-                                ]
-                            });
-                        }
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_DatFechaSol == '' || Datos_Eventos_DatFechaSol == null){
-                            $('#txtEventos_DatFechaSol').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'DatFechaSol requerido(a)'
-                                },
-                                ]
-                            });
-                        }            
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_StrTipoEventoI == '' || Datos_Eventos_StrTipoEventoI == null){
-                            $('#txtEventos_StrTipoEventoI').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'StrTipoEventoI requerido(a)'
-                                },
-                                ]
-                            });
-                        }
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_DatFechaDiagnostico == '' || Datos_Eventos_DatFechaDiagnostico == null){
-                            $('#txtEventos_DatFechaDiagnostico').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'DatFechaDiagnostico requerido(a)'
-                                },
-                                ]
-                            });
-                        }
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_DatFechaCerro == '' || Datos_Eventos_DatFechaCerro == null){
-                            $('#txtEventos_DatFechaCerro').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'DatFechaCerro requerido(a)'
-                                },
-                                ]
-                            });
-                        }
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_DatFechaUltAct == '' || Datos_Eventos_DatFechaUltAct == null){
-                            $('#txtEventos_DatFechaUltAct').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'DatFechaUltAct requerido(a)'
-                                },
-                                ]
-                            });
-                        }
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_StrTiempo == '' || Datos_Eventos_StrTiempo == null){
-                            $('#txtEventos_StrTiempo').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'StrTiempo requerido(a)'
-                                },
-                                ]
-                            });
-                        }
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_IntValor == '' || Datos_Eventos_IntValor == null){
-                            $('#txtEventos_IntValor').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'IntValor requerido(a)'
-                                },
-                                ]
-                            });
-                        }
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_IntActualizado == '' || Datos_Eventos_IntActualizado == null){
-                            $('#txtEventos_IntActualizado').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'IntActualizado requerido(a)'
-                                },
-                                ]
-                            });
-                        }
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_IntPrioridad == '' || Datos_Eventos_IntPrioridad == null){
-                            $('#txtEventos_IntPrioridad').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'IntPrioridad requerido(a)'
-                                },
-                                ]
-                            });
-                        }                       
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_IntAccion == '' || Datos_Eventos_IntAccion == null){
-                            $('#txtEventos_IntAccion').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'IntAccion requerido(a)'
-                                },
-                                ]
-                            });
-                        }            
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_IntEnvioEmail == '' || Datos_Eventos_IntEnvioEmail == null){
-                            $('#txtEventos_IntEnvioEmail').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'IntEnvioEmail requerido(a)'
-                                },
-                                ]
-                            });
-                        }
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_IntEventoOrigen == '' || Datos_Eventos_IntEventoOrigen == null){
-                            $('#txtEventos_IntEventoOrigen').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'IntEventoOrigen requerido(a)'
-                                },
-                                ]
-                            });
-                        }
-            
-                        // Validar campo vacío
-                        if (Datos_Eventos_StrParametro4 == '' || Datos_Eventos_StrParametro4 == null){
-                            $('#txtEventos_StrParametro4').dxTextBox({}).dxValidator({
-                                validationGroup: ValidarGestionCasos,
-                                //VERIFICAR LAS VALIDACIONES DEL CAMPO
-                                validationRules: [
-                                {
-                                    type: 'required',
-                                    message: 'StrParametro4 requerido(a)'
-                                },
-                                ]
-                            });
-                        }            
 
-
-            var result = e.validationGroup.validate();
-            if (result.isValid) {
-                GuardarEventos();
-            }
-            */
         }
     });
 
@@ -3666,7 +3621,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             Set_Eventos_IntAccion(data.IntAccion, casoEstaCerrado);
             Set_Eventos_IntSatisfaccion(data.IntSatisfaccion, casoEstaCerrado);
 
-            CargarDetalleEvento(Datos_Casos_IntIdEvento);
+            CargarDetalleEvento(Datos_Casos_IntIdEvento, false);
 
             Proceso = "Editar";
 
@@ -3684,7 +3639,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                 return;
             }
 
-            CargarDetalleEvento(codigo_caso);
+            CargarDetalleEvento(codigo_caso, false);
 
             // Actualizar formulario de gestión con los datos del caso
             $rootScope.editarCaso(caso.Datos);
@@ -3751,7 +3706,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     $("#CasosGestion_BtnCerrar").dxButton({
         tabIndex: codpermiso_Casos + '44',
         icon: "close",
-        text: "Cancelar",
+        text: "Cerrar",
         type: "normal",
         onClick: function (e) {
             // Mostrar grid con lista de casos
@@ -3965,5 +3920,16 @@ function CasosIrAGestion() {
     $("#PnlAgregarCasos").hide();
     $("#PnlListaCasos").hide();
     $("#PnlGestionCasos").show();
+
+    $("#Casos_Tabs_General_link").addClass("active");
+    $("#Casos_Tabs_General_link").click();
+
+    //$("#Casos_Tabs_Archivos_link").hide();
+    $("#Casos_Tabs_Archivos_link").removeClass("active");
+
+    //$("#Casos_Tabs_Casos_link").hide();
+    $("#Casos_Tabs_Casos_link").removeClass("active");
+
+    $("#BtnGestionCrearCaso").removeClass("d-none");
 }
 

@@ -141,6 +141,37 @@ namespace HGICtrlAdministrativo
             return datos;
         }
 
+        /// <summary>
+        /// Obtiene si hay detalle sin finalizar
+        /// </summary>
+        /// <returns>datos</returns>
+        public bool ConsultarSinFinalizar(int evento)
+        {
+            var datos = context.TblDetalleEventos.Any(p => p.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                        && p.IntEvento == evento && p.DatFechaF == null);
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Obtiene el consecutivo
+        /// </summary>
+        /// <returns>Consecutivo</returns>
+        public int ConsultarUltimo()
+        {
+            var id = (from item in context.TblDetalleEventos
+                        select item).OrderByDescending(x => x.IntId).Take(1).FirstOrDefault();
+
+            if (id != null)
+            {
+                return id.IntId;
+            }
+            else
+            {
+                return 0;
+            }
+        }
+
 
         /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion

@@ -21,7 +21,6 @@ namespace HGICtrlCrm.Servicio
         /// Obtiene todos los datos.
         /// </summary>
         /// <returns>Lista de todos los casos.</returns>
-        /// <author>Walter Rodríguez C.</author>
         public List<TblEventos> Consultar()
         {
             var datos = (from item in context.TblEventos
@@ -35,7 +34,6 @@ namespace HGICtrlCrm.Servicio
         /// </summary>
         /// <param name="codigo">ID de seguridad del caso</param>
         /// <returns>Datos del caso.</returns>
-        /// <author>Walter Rodríguez C.</author>
         public TblEventos Consultar(Guid codigo)
         {
             if (codigo == null)
@@ -54,7 +52,6 @@ namespace HGICtrlCrm.Servicio
         /// </summary>
         /// <param name="codigo">Código del caso</param>
         /// <returns>Datos del caso.</returns>
-        /// <author>Walter Rodríguez C.</author>
         public TblEventos Consultar(int codigo)
         {
             if (string.IsNullOrEmpty(codigo.ToString()))
@@ -64,6 +61,18 @@ namespace HGICtrlCrm.Servicio
                          where item.IntIdEvento == codigo
                          && item.IntEmpresa == autenticacion.App_Parametros.UsuarioCodigoEmpresa
                          select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Obtiene si hay detalle sin finalizar
+        /// </summary>
+        /// <returns>datos</returns>
+        public bool ConsultarSinAtender(int evento)
+        {
+            var datos = context.TblEventos.Any(p => p.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                        && p.IntIdEvento == evento && p.DatFechaSol == null);
 
             return datos;
         }
@@ -93,7 +102,6 @@ namespace HGICtrlCrm.Servicio
         /// Obtiene el consecutivo del último caso
         /// </summary>
         /// <returns>Consecutivo del último caso</returns>
-        /// <author>Walter Rodríguez C.</author>
         public int ConsultarUltimoCaso()
         {
             var caso = (from item in context.TblEventos
@@ -159,7 +167,6 @@ namespace HGICtrlCrm.Servicio
         /// Agrega registros en TblEventos
         /// </summary>
         /// <returns>Lista de caso guardado.</returns>
-        /// <author>Walter Rodríguez C.</author>
 		public TblEventos Insertar(TblEventos objeto)
         {
             TblEventos objeto_retorno = null;
@@ -186,7 +193,6 @@ namespace HGICtrlCrm.Servicio
 		/// </summary>
 		/// <param name="objeto">Datos del registro a eliminar.</param>
 		/// <returns>Datos del caso eliminado.</returns>
-        /// <author>Walter Rodríguez C.</author>
 		public TblEventos Eliminar(TblEventos objeto)
         {
             TblEventos objeto_retorno = null;

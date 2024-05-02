@@ -423,6 +423,7 @@
     <Content Include="AppScripts\Services\Crm\Maestros\SrvTiposEvento.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvVersiones.js" />
     <Content Include="AppScripts\Services\Crm\Servicio\SrvCasos.js" />
+    <Content Include="AppScripts\Services\Crm\Servicio\SrvDetalleEventos.js" />
     <Content Include="AppScripts\Services\Crm\Servicio\SrvPrioridadesEventos.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvDireccionesComprador.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvEcommerceComprador.js" />
