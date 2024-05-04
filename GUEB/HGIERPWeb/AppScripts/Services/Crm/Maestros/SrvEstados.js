@@ -24,8 +24,8 @@ app.service('SrvEstados', function ($http, $location, $q) {
     }
 
     // Obtener Estado cerrado = no permite edición
-    this.ConsultarEstadoCerrado = function () {
-        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Estados/ConsultarCerrado?valida_permiso=false').then(function (response) {
+    this.ConsultarEstadoCerrado = function (estado_evento) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/Estados/ConsultarCerrado?estado_evento=' + estado_evento + '&valida_permiso=false').then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

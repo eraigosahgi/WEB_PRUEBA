@@ -63,6 +63,16 @@ app.service('SrvCasos', function ($http, $location, $q) {
         });
     }
 
+    // Editar DetalleEventos
+    this.Editar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Casos/Actualizar', data: datos, method: 'Put' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     // Eliminar
     this.Eliminar = function (caso) {
         return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Casos/Eliminar?codigo_caso=' + caso, method: 'DELETE' }).then(function (response) {

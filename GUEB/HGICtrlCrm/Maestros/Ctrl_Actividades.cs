@@ -172,27 +172,37 @@ namespace HGICtrlCrm
                 throw new ApplicationException(e.Message, e.InnerException);
             }
         }
-		
-		///// <summary>
-  //      /// Obtiene datos por cÃ³digo
-  //      /// </summary>
-  //      /// <param name="codigo">cÃ³digo</param>
-  //      /// <returns>datos</returns>
-  //      public TblActividades Consultar(string codigo)
-  //      {
-  //          if (codigo == null)
-  //              throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
 
-  //          var datos = (from item in context.TblActividades
-		//				//MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
-  //                       where item.StrIdActividad == codigo
-  //                       select item).FirstOrDefault();
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult ObtenerFiltrado(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblActividades.Where(x => x.IntTipo == 0 || x.IntTipo == 2), loadOptions);
+                    return resultado;
+                }
+                catch (Exception e)
+                {
+                    throw new ApplicationException(e.Message, e.InnerException);
+                }
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+        }
 
-  //          return datos;
-  //      }
 
-		#endregion		
-	
-	}
+        #endregion
+
+    }
 }
 

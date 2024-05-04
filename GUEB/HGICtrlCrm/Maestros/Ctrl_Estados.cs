@@ -200,10 +200,10 @@ namespace HGICtrlCrm
         /// Obtiene estado cerrado que no permite edición de casos.
         /// </summary>
         /// <returns>Datos del estado cerrado.</returns>
-        public TblEstado ConsultarEstadoCerrado()
+        public TblEstado ConsultarEstadoCerrado(string estado_evento)
         {
             var datos = (from item in context.TblEstado
-                         where item.IntEditar == 1
+                         where item.IntIdEstado == estado_evento
                          select item).FirstOrDefault();
 
             return datos;

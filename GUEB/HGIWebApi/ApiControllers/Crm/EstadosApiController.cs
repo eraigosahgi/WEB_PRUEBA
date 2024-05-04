@@ -326,21 +326,22 @@ namespace HGIWebApi.ApiControllers
         /// <returns>Datos del estado cerrado.</returns>
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage ConsultarCerrado()
+        public HttpResponseMessage ConsultarCerrado(string estado_evento, bool valida_permiso = false)
         {
             try
             {
                 // Obtener datos de autenticación
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 // Instanciar objeto de Ctrl_Estados
                 Ctrl_Estados _ctrl = new Ctrl_Estados(auth);
 
                 // Obtener estado cerrado
-                TblEstado estado = _ctrl.ConsultarEstadoCerrado();
+                TblEstado estado = _ctrl.ConsultarEstadoCerrado(estado_evento);
 
                 // Armar objeto de respuesta
                 object resultado;
+
                 resultado = new
                 {
                     auth.App_Opcion_Usuario.Ingresar,

@@ -327,19 +327,19 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
             Casos_Observacion.focus();
             apertura_select = true;
         },
-        onKeyDown: function(e) {
+        onKeyDown: function (e) {
             if (e.event.which == 13) {
 
-                    var selectBox = e.component;
+                var selectBox = e.component;
 
-                    if (selectBox.option("opened")) {
-                        selectBox.close();
-                        Casos_Observacion.focus();
-                    } else if (!apertura_select) {
-                        selectBox.open();
-                        
-                    }
-                    apertura_select = false;
+                if (selectBox.option("opened")) {
+                    selectBox.close();
+                    Casos_Observacion.focus();
+                } else if (!apertura_select) {
+                    selectBox.open();
+
+                }
+                apertura_select = false;
 
                 e.event.preventDefault();
             }
@@ -1969,7 +1969,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
 
-    var estado_gestion = 0;
+    var estado_gestion = false;
 
     // Declarar variables
     var Datos_Casos_IntIdEvento,
@@ -2022,21 +2022,27 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         Datos_Eventos_StrDetalle = "Escalamiento",
         Datos_Eventos_StrUsuarioEmail = "";
 
-        var generalTabLink = document.getElementById('Casos_Tabs_General_link');
-        var archivosTabLink = document.getElementById('Casos_Tabs_Archivos_link');
-        var casosTabLink = document.getElementById('Casos_Tabs_Casos_link');
+    var generalTabLink = document.getElementById('Casos_Tabs_General_link');
+    var archivosTabLink = document.getElementById('Casos_Tabs_Archivos_link');
+    var casosTabLink = document.getElementById('Casos_Tabs_Casos_link');
 
-        generalTabLink.addEventListener('click', function () {
-            $("#BtnGestionCrearCaso").removeClass("d-none");
-        });
+    generalTabLink.addEventListener('click', function () {
+        $("#BtnGestionCrearCaso").removeClass("d-none");
+        $("#CasosGestion_BtnIniciar").removeClass("d-none");
+        $("#CasosGestion_BtnFinalizar").removeClass("d-none");
+    });
 
-        archivosTabLink.addEventListener('click', function () {
-            $("#BtnGestionCrearCaso").addClass("d-none");
-        });
+    archivosTabLink.addEventListener('click', function () {
+        $("#BtnGestionCrearCaso").addClass("d-none");
+        $("#CasosGestion_BtnIniciar").addClass("d-none");
+        $("#CasosGestion_BtnFinalizar").addClass("d-none");
+    });
 
-        casosTabLink.addEventListener('click', function () {
-            $("#BtnGestionCrearCaso").addClass("d-none");
-        });
+    casosTabLink.addEventListener('click', function () {
+        $("#BtnGestionCrearCaso").addClass("d-none");
+        $("#CasosGestion_BtnIniciar").addClass("d-none");
+        $("#CasosGestion_BtnFinalizar").addClass("d-none");
+    });
 
     // Tipo proceso
     Proceso = "Nuevo";
@@ -2873,8 +2879,9 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     };
 
     //Actividad
-    CargarListaLookup("api/Actividades/ConsultarNew?valida_permiso=false", "CasosGestion_Actividad", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Casos);
+    CargarListaLookup("api/Actividades/ConsultarActCasos?valida_permiso=false", "CasosGestion_Actividad", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Actividad = $("#CasosGestion_Actividad").dxLookup({
+        loadParams: { select: "[ 'StrIdActividad', 'StrDescripcion', 'IntTipo']" },
         tabIndex: codpermiso_Casos + 53,
         dropDownOptions: {
             hideOnOutsideClick: true,
@@ -2884,7 +2891,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             // Obtener valor campo
             Datos_Eventos_StrActividad = e.value;
         },
-    })
+    });
 
     //Detalle
     const CasosGestion_Detalle = $("#CasosGestion_Detalle").dxTextArea({
@@ -3120,10 +3127,9 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                     StrTipoEvento: Datos_Eventos_StrTipoEvento,
                 });
 
-                SrvDetalleEventos.Guardar(ObjDetalleActividad).then(function (data) {
-
+                SrvDetalleEventos.Guardar(ObjDetalleActividad, false).then(function (data) {
+                    estado_gestion = false;
                     CargarDetalleEvento(Datos_Casos_IntIdEvento, true)
-                    //$("#gridDetalleEventos").dxDataGrid("instance").refresh();
 
                     $("#CasosGestion_Actividad").dxLookup({
                         value: Valores_Defecto.TblActividadDef
@@ -3133,14 +3139,15 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                         value: ""
                     });
 
-                    CasosGestion_Actividad.focus();
+                    envia_foco_al_siguiente_campo(27107172);
+
                 });
             }
         }
     });
 
 
-    // Botón Guardar
+    // Botón Finalizar
     $("#CasosGestion_BtnFinalizar").dxButton({
         tabIndex: codpermiso_Casos + 56,
         icon: 'save',
@@ -3294,254 +3301,101 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                 });
             }
 
+            var result = e.validationGroup.validate();
+            if (result.isValid) {
 
+                var ObjEventos = ({
+                    IntIdEvento: Datos_Casos_IntIdEvento,
+                    StrTercero: Datos_Eventos_StrTercero,
+                    StrSolicito: Datos_Eventos_StrSolicito,
+                    StrDescripcion: Datos_Eventos_StrDescripcion,
+                    StrDiagnostico: Datos_Eventos_StrDiagnostico,
+                    StrCausa: Datos_Eventos_StrCausa,
+                    StrTipoEvento: Datos_Eventos_StrTipoEvento,
+                    IntEstado: Datos_Eventos_IntEstado,
+                    IntNivel: Datos_Eventos_IntNivel,
+                    StrReferencia: Datos_Eventos_StrReferencia,
+                    StrUsuarioAsignado: Datos_Eventos_StrUsuarioAsignado,
+                    StrArea: Datos_Eventos_StrArea,
+                    StrVersion: Datos_Eventos_StrVersion,
+                    IntPorAvance: Datos_Eventos_IntPorAvance,
+                    StrSolucion: Datos_Eventos_StrSolucion,
+                    DatFechaInicio: Datos_Eventos_DatFechaInicio,
+                    DatFechaProy: Datos_Eventos_DatFechaProy,
+                    DatFecha2: Datos_Eventos_DatFecha2,
+                    DatFecha3: Datos_Eventos_DatFecha3,
+                    DatFecha4: Datos_Eventos_DatFecha4,
+                    IntReqAccion: Datos_Eventos_IntReqAccion,
+                    IntAccion: Datos_Eventos_IntAccion,
+                    IntSatisfaccion: Datos_Eventos_IntSatisfaccion,
+
+
+                    //IntEmpresa: Datos_Eventos_IntEmpresa,
+                    //IntTransaccion: Datos_Eventos_IntTransaccion,
+                    //IntDocumento: Datos_Eventos_IntDocumento,
+                    //DatFecha: Datos_Eventos_DatFecha,
+                    //Oportunidad: Datos_Eventos_Oportunidad,
+                    //StrRecibio: Datos_Eventos_StrRecibio,
+                    //StrAtendio: Datos_Eventos_StrAtendio,
+                    //StrUsuarioCerro: Datos_Eventos_StrUsuarioCerro,
+                    //DatFechaSol: Datos_Eventos_DatFechaSol,
+                    //StrTipoEventoI: Datos_Eventos_StrTipoEventoI,
+                    //DatFechaDiagnostico: Datos_Eventos_DatFechaDiagnostico,
+                    //DatFechaCerro: Datos_Eventos_DatFechaCerro,
+                    //DatFechaUltAct: Datos_Eventos_DatFechaUltAct, //Esta debe actualizarse con la fecha actual
+                    //StrTiempo: Datos_Eventos_StrTiempo,
+                    //IntValor: Datos_Eventos_IntValor,
+                    //IntActualizado: Datos_Eventos_IntActualizado,
+                    IntPrioridad: Datos_Eventos_IntPrioridad,
+                    //IntEnvioEmail: Datos_Eventos_IntEnvioEmail,
+                    //IntEventoOrigen: Datos_Eventos_IntEventoOrigen,
+                    //StrParametro4: Datos_Eventos_StrParametro4,
+                });
+
+                SrvCasos.Editar(ObjEventos, CodigoCasosGlobal).then(function (data) {
+                    data = data.Datos;
+                    SrvDetalleEventos.ObtenerActividadPendiente(Datos_Casos_IntIdEvento).then(function (activo) {                  
+                        if (activo) {
+                            console.log("debe cerrar y actualizar")
+
+                            var ObjDetalleActividad_Actualizar = ({
+                                IntEvento: data.IntIdEvento,
+                                IntTransaccion: data.IntTransaccion,
+                                IntDocumento: data.IntDocumento,
+                                IntEstadoEvento: data.IntEstado,
+                                IntNivel: data.IntNivel,
+                                StrTipoEvento: data.StrTipoEvento,
+                                StrDetalle: Datos_Eventos_StrDetalle,
+                                StrActividad: Datos_Eventos_StrActividad                   
+                            });
+
+                            SrvDetalleEventos.Editar(ObjDetalleActividad_Actualizar).then(function (data) {
+                                CargarDetalleEvento(Datos_Casos_IntIdEvento, true)
+                            });
+
+                        } else {
+                            console.log("debe insertar actividad defecto")
+
+                            var ObjDetalleActividad = ({
+                                IntEvento: data.IntIdEvento,
+                                IntTransaccion: data.IntTransaccion,
+                                IntDocumento: data.IntDocumento,
+                                IntEstadoEvento: data.IntEstado,
+                                IntNivel: data.IntNivel,
+                                StrTipoEvento: data.StrTipoEvento,
+                                StrDetalle: "Escalamiento"
+                            });
+
+                            SrvDetalleEventos.Guardar(ObjDetalleActividad, true).then(function (data) {
+                                CargarDetalleEvento(Datos_Casos_IntIdEvento, true)
+                            });
+                        }
+                    });                
+                });
+            }
         }
     });
 
-    /*
-        // Guardar Eventos
-        function GuardarEventos() {
-            //Nuevo
-            if (Proceso == "Nuevo") {
-    
-                var ObjEventos = ({
-                    IntIdEvento: Datos_Casos_IntIdEvento,
-                    StrTercero: Datos_Eventos_StrTercero,
-                    StrSolicito: Datos_Eventos_StrSolicito,
-                    StrDescripcion: Datos_Eventos_StrDescripcion,
-                    StrDiagnostico: Datos_Eventos_StrDiagnostico,
-                    StrCausa: Datos_Eventos_StrCausa,
-                    StrTipoEvento: Datos_Eventos_StrTipoEvento,
-                    IntEstado: Datos_Eventos_IntEstado,
-                    IntNivel: Datos_Eventos_IntNivel,
-                    StrUsuarioAsignado: Datos_Eventos_StrUsuarioAsignado,
-                    StrArea: Datos_Eventos_StrArea,
-                    StrVersion: Datos_Eventos_StrVersion,
-                    IntPorAvance: Datos_Eventos_IntPorAvance,
-                    StrSolucion: Datos_Eventos_StrSolucion,
-                    DatFechaInicio: Datos_Eventos_DatFechaInicio,
-                    DatFechaProy: Datos_Eventos_DatFechaProy,
-                    DatFecha2: Datos_Eventos_DatFecha2,
-                    DatFecha3: Datos_Eventos_DatFecha3,
-                    DatFecha4: Datos_Eventos_DatFecha4,
-    
-                    IntReqAccion: Datos_Eventos_IntReqAccion,
-                    IntAccion: Datos_Eventos_IntAccion,
-                    IntSatisfaccion: Datos_Eventos_IntSatisfaccion,
-    
-    
-                    IntEmpresa: Datos_Eventos_IntEmpresa,
-                    IntTransaccion: Datos_Eventos_IntTransaccion,
-                    IntDocumento: Datos_Eventos_IntDocumento,
-                    DatFecha: Datos_Eventos_DatFecha,
-                    Oportunidad: Datos_Eventos_Oportunidad,
-                    StrRecibio: Datos_Eventos_StrRecibio,
-                    StrAtendio: Datos_Eventos_StrAtendio,
-                    StrUsuarioCerro: Datos_Eventos_StrUsuarioCerro,
-                    DatFechaSol: Datos_Eventos_DatFechaSol,
-                    StrReferencia: Datos_Eventos_StrReferencia,
-                    StrTipoEventoI: Datos_Eventos_StrTipoEventoI,
-                    DatFechaDiagnostico: Datos_Eventos_DatFechaDiagnostico,
-                    DatFechaCerro: Datos_Eventos_DatFechaCerro,
-                    DatFechaUltAct: Datos_Eventos_DatFechaUltAct,
-                    StrTiempo: Datos_Eventos_StrTiempo,
-                    IntValor: Datos_Eventos_IntValor,
-                    IntActualizado: Datos_Eventos_IntActualizado,
-                    IntPrioridad: Datos_Eventos_IntPrioridad,
-                    IntEnvioEmail: Datos_Eventos_IntEnvioEmail,
-                    IntEventoOrigen: Datos_Eventos_IntEventoOrigen,
-                    StrParametro4: Datos_Eventos_StrParametro4,
-                });
-    
-                console.log(ObjEventos)
-    
-                SrvCasos.Guardar(ObjEventos).then(function (data) {
-                    data = data.Datos;
-                    var NuevaEventos = [{
-                        IntIdEvento: data.IntIdEvento,
-                        IntEmpresa: data.IntEmpresa,
-                        IntTransaccion: data.IntTransaccion,
-                        IntDocumento: data.IntDocumento,
-                        DatFecha: data.DatFecha,
-                        StrTercero: data.StrTercero,
-                        Oportunidad: data.Oportunidad,
-                        StrSolicito: data.StrSolicito,
-                        StrRecibio: data.StrRecibio,
-                        StrAtendio: data.StrAtendio,
-                        StrUsuarioAsignado: data.StrUsuarioAsignado,
-                        StrUsuarioCerro: data.StrUsuarioCerro,
-                        DatFechaSol: data.DatFechaSol,
-                        StrReferencia: data.StrReferencia,
-                        StrTipoEventoI: data.StrTipoEventoI,
-                        StrDescripcion: data.StrDescripcion,
-                        StrDiagnostico: data.StrDiagnostico,
-                        DatFechaDiagnostico: data.DatFechaDiagnostico,
-                        DatFechaCerro: data.DatFechaCerro,
-                        DatFechaUltAct: data.DatFechaUltAct,
-                        DatFechaProy: data.DatFechaProy,
-                        DatFecha2: data.DatFecha2,
-                        DatFecha3: data.DatFecha3,
-                        DatFecha4: data.DatFecha4,
-                        StrSolucion: data.StrSolucion,
-                        StrCausa: data.StrCausa,
-                        StrArea: data.StrArea,
-                        StrTiempo: data.StrTiempo,
-                        IntValor: data.IntValor,
-                        IntActualizado: data.IntActualizado,
-                        IntPrioridad: data.IntPrioridad,
-                        StrTipoEvento: data.StrTipoEvento,
-                        IntNivel: data.IntNivel,
-                        IntEstado: data.IntEstado,
-                        StrVersion: data.StrVersion,
-                        IntReqAccion: data.IntReqAccion,
-                        IntAccion: data.IntAccion,
-                        IntSatisfaccion: data.IntSatisfaccion,
-                        IntEnvioEmail: data.IntEnvioEmail,
-                        IntEventoOrigen: data.IntEventoOrigen,
-                        DatFechaInicio: data.DatFechaInicio,
-                        StrParametro4: data.StrParametro4,
-                        IntPorAvance: data.IntPorAvance,
-    
-                    }];
-    
-                    CodigoCasosGlobal = data.IdSeguridad;
-                    $rootScope.cargarEventos(NuevaEventos);
-                    FocoRegistro(data.IdSeguridad);
-                    //$("#gridEventos").dxDataGrid("instance").refresh();
-                    //$("#gridEventos").dxDataGrid("instance").focus();
-    
-                    EventosIrAConsulta();
-                    LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
-                }
-                , function (response) {
-                    $('#Eventos_IdSeguridad').focus();
-                }
-                );
-            }
-    
-            //Editar
-            if (Proceso == "Editar") {
-    
-                var ObjEventos = ({
-                    IntIdEvento: Datos_Casos_IntIdEvento,
-                    StrTercero: Datos_Eventos_StrTercero,
-                    StrSolicito: Datos_Eventos_StrSolicito,
-                    StrDescripcion: Datos_Eventos_StrDescripcion,
-                    StrDiagnostico: Datos_Eventos_StrDiagnostico,
-                    StrCausa: Datos_Eventos_StrCausa,
-                    StrTipoEvento: Datos_Eventos_StrTipoEvento,
-                    IntEstado: Datos_Eventos_IntEstado,
-                    IntNivel: Datos_Eventos_IntNivel,
-                    StrUsuarioAsignado: Datos_Eventos_StrUsuarioAsignado,
-                    StrArea: Datos_Eventos_StrArea,
-                    StrVersion: Datos_Eventos_StrVersion,
-                    IntPorAvance: Datos_Eventos_IntPorAvance,
-                    StrSolucion: Datos_Eventos_StrSolucion,
-                    DatFechaInicio: Datos_Eventos_DatFechaInicio,
-                    DatFechaProy: Datos_Eventos_DatFechaProy,
-                    DatFecha2: Datos_Eventos_DatFecha2,
-                    DatFecha3: Datos_Eventos_DatFecha3,
-                    DatFecha4: Datos_Eventos_DatFecha4,
-    
-                    IntReqAccion: Datos_Eventos_IntReqAccion,
-                    IntAccion: Datos_Eventos_IntAccion,
-                    IntSatisfaccion: Datos_Eventos_IntSatisfaccion,
-    
-    
-                    IntEmpresa: Datos_Eventos_IntEmpresa,
-                    IntTransaccion: Datos_Eventos_IntTransaccion,
-                    IntDocumento: Datos_Eventos_IntDocumento,
-                    DatFecha: Datos_Eventos_DatFecha,
-                    Oportunidad: Datos_Eventos_Oportunidad,
-                    StrRecibio: Datos_Eventos_StrRecibio,
-                    StrAtendio: Datos_Eventos_StrAtendio,
-                    StrUsuarioCerro: Datos_Eventos_StrUsuarioCerro,
-                    DatFechaSol: Datos_Eventos_DatFechaSol,
-                    StrReferencia: Datos_Eventos_StrReferencia,
-                    StrTipoEventoI: Datos_Eventos_StrTipoEventoI,
-                    DatFechaDiagnostico: Datos_Eventos_DatFechaDiagnostico,
-                    DatFechaCerro: Datos_Eventos_DatFechaCerro,
-                    DatFechaUltAct: Datos_Eventos_DatFechaUltAct,
-                    StrTiempo: Datos_Eventos_StrTiempo,
-                    IntValor: Datos_Eventos_IntValor,
-                    IntActualizado: Datos_Eventos_IntActualizado,
-                    IntPrioridad: Datos_Eventos_IntPrioridad,
-                    IntEnvioEmail: Datos_Eventos_IntEnvioEmail,
-                    IntEventoOrigen: Datos_Eventos_IntEventoOrigen,
-                    StrParametro4: Datos_Eventos_StrParametro4,
-                });
-    
-                SrvCasos.Editar(ObjEventos, CodigoCasosGlobal).then(function (data) {
-                    data = data.Datos;
-                    var EventosActualizada = {
-                        IntIdEvento: data.IntIdEvento,
-                        IntEmpresa: data.IntEmpresa,
-                        IntTransaccion: data.IntTransaccion,
-                        IntDocumento: data.IntDocumento,
-                        DatFecha: data.DatFecha,
-                        StrTercero: data.StrTercero,
-                        Oportunidad: data.Oportunidad,
-                        StrSolicito: data.StrSolicito,
-                        StrRecibio: data.StrRecibio,
-                        StrAtendio: data.StrAtendio,
-                        StrUsuarioAsignado: data.StrUsuarioAsignado,
-                        StrUsuarioCerro: data.StrUsuarioCerro,
-                        DatFechaSol: data.DatFechaSol,
-                        StrReferencia: data.StrReferencia,
-                        StrTipoEventoI: data.StrTipoEventoI,
-                        StrDescripcion: data.StrDescripcion,
-                        StrDiagnostico: data.StrDiagnostico,
-                        DatFechaDiagnostico: data.DatFechaDiagnostico,
-                        DatFechaCerro: data.DatFechaCerro,
-                        DatFechaUltAct: data.DatFechaUltAct,
-                        DatFechaProy: data.DatFechaProy,
-                        DatFecha2: data.DatFecha2,
-                        DatFecha3: data.DatFecha3,
-                        DatFecha4: data.DatFecha4,
-                        StrSolucion: data.StrSolucion,
-                        StrCausa: data.StrCausa,
-                        StrArea: data.StrArea,
-                        StrTiempo: data.StrTiempo,
-                        IntValor: data.IntValor,
-                        IntActualizado: data.IntActualizado,
-                        IntPrioridad: data.IntPrioridad,
-                        StrTipoEvento: data.StrTipoEvento,
-                        IntNivel: data.IntNivel,
-                        IntEstado: data.IntEstado,
-                        StrVersion: data.StrVersion,
-                        IntReqAccion: data.IntReqAccion,
-                        IntAccion: data.IntAccion,
-                        IntSatisfaccion: data.IntSatisfaccion,
-                        IntEnvioEmail: data.IntEnvioEmail,
-                        IntEventoOrigen: data.IntEventoOrigen,
-                        DatFechaInicio: data.DatFechaInicio,
-                        StrParametro4: data.StrParametro4,
-                        IntPorAvance: data.IntPorAvance,
-    
-                    };
-    
-                    //Si solo cambio datos de la Eventos, entonces solo hacemos update
-                    AlmacenEventos.push([{
-                        type: "update",
-                        key: CodigoCasosGlobal,
-                        data: EventosActualizada
-                    }]);
-    
-                    CodigoCasosGlobal = data.IdSeguridad;
-                    Casos_LimpiarFormularioGestion();
-                    FocoRegistro(data.IdSeguridad);
-                    //$("#gridEventos").dxDataGrid("instance").refresh();
-                    //$("#gridEventos").dxDataGrid("instance").focus();
-                    LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
-    
-                    EventosIrAConsulta();
-                }, function (response) {
-                    $('#Eventos_IdSeguridad').focus();
-                });
-            }
-    
-        }
-    */
 
     function FocoRegistro(registro) {
         setTimeout(function () {
@@ -3563,20 +3417,18 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Editar
     $rootScope.editarCaso = function (data) {
         // Obtener estado sin permiso de edición = cerrado
-        SrvEstados.ConsultarEstadoCerrado().then(function (resp) {
+        SrvEstados.ConsultarEstadoCerrado(data.IntEstado).then(function (resp) {
             // Obtener datos caso
-            let casoCerrado = resp.Datos;
+            let estado = resp.Datos;
 
             // Declarar variable por defecto
             let casoEstaCerrado = false;
 
             // Validar si el caso está vacío
-            if (casoCerrado != null) {
+            if (estado != null) {
                 // Desahbilitar campos si el caso está cerrado
-                if (casoCerrado.IntIdEstado == data.IntEstado) {
-                    if (casoCerrado.IntEditar == 0) {
-                        casoEstaCerrado = true;
-                    }
+                if (estado.IntEditar == 0) {
+                    casoEstaCerrado = true;
                 }
             }
 
@@ -3622,6 +3474,18 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             Set_Eventos_IntSatisfaccion(data.IntSatisfaccion, casoEstaCerrado);
 
             CargarDetalleEvento(Datos_Casos_IntIdEvento, false);
+
+            $("#CasosGestion_Perfiles").dxSelectBox({ disabled: casoEstaCerrado });
+
+            $("#CasosGestion_Actividad").dxLookup({ disabled: casoEstaCerrado });
+
+            $("#CasosGestion_Detalle").dxTextArea({ disabled: casoEstaCerrado });
+
+            $("#CasosGestion_EnviarMail").dxLookup({ disabled: casoEstaCerrado });
+
+            $("#CasosGestion_BtnIniciar").dxButton({ disabled: casoEstaCerrado });
+
+            $("#CasosGestion_BtnFinalizar").dxButton({ disabled: casoEstaCerrado });
 
             Proceso = "Editar";
 
@@ -3931,5 +3795,7 @@ function CasosIrAGestion() {
     $("#Casos_Tabs_Casos_link").removeClass("active");
 
     $("#BtnGestionCrearCaso").removeClass("d-none");
+    $("#CasosGestion_BtnIniciar").removeClass("d-none");
+    $("#CasosGestion_BtnFinalizar").removeClass("d-none");
 }
 

@@ -23,9 +23,19 @@ app.service('SrvDetalleEventos', function ($http, $location, $q) {
         });
     }
 
+    // Consulta si hay actividad pendiente
+    this.ObtenerActividadPendiente = function (codigo_evento) {
+        return $http.get(sessionStorage.getItem("RutaServicios") + '/api/DetalleEventos/ConsultarActividadPendiente?codigo_evento=' + codigo_evento).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
     //Insertar
-    this.Guardar = function (datos) {
-        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DetalleEventos/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+    this.Guardar = function (datos, completo) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/DetalleEventos/Insertar?completo=' + completo, data: datos, method: 'Post' }).then(function (response) {
             return response.data;
         }, function (response) {
             ErrorGeneral(response.data);

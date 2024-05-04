@@ -66,22 +66,16 @@ namespace HGICtrlAdministrativo
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                objeto_retorno = Consultar(objeto.IdSeguridad);
+                objeto_retorno = Consultar(objeto.IntEvento);
 
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
 
-                //QUITAR CAMPOS NO DESEADOS
-                objeto_retorno.IntEmpresa = objeto.IntEmpresa;
-                objeto_retorno.IntEvento = objeto.IntEvento;
-                objeto_retorno.IntId = objeto.IntId;
                 objeto_retorno.IntTransaccion = objeto.IntTransaccion;
                 objeto_retorno.IntDocumento = objeto.IntDocumento;
                 objeto_retorno.StrActividad = objeto.StrActividad;
                 objeto_retorno.IdCita = objeto.IdCita;
-                objeto_retorno.DatFecha = objeto.DatFecha;
-                objeto_retorno.DatFechaF = objeto.DatFechaF;
-                objeto_retorno.StrAtendio = objeto.StrAtendio;
+                objeto_retorno.DatFechaF = DateTime.Now;
                 objeto_retorno.StrDetalle = objeto.StrDetalle;
                 objeto_retorno.IntEstadoEvento = objeto.IntEstadoEvento;
                 objeto_retorno.IntNivel = objeto.IntNivel;
@@ -211,8 +205,24 @@ namespace HGICtrlAdministrativo
                 throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
 
             var datos = (from item in context.TblDetalleEventos
-                             //MODIFICAR LA PRIMARY KEY SEGUN LA TABLA
                          where item.IdSeguridad == codigo
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+
+        /// <summary>
+        /// Obtiene datos por codigo
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>datos</returns>
+        public TblDetalleEventos Consultar(int codigo)
+        {
+            var datos = (from item in context.TblDetalleEventos
+                         where item.IntEmpresa == this.autenticacion.App_Parametros.UsuarioCodigoEmpresa
+                         && item.IntEvento == codigo
+                         && item.DatFechaF == null
                          select item).FirstOrDefault();
 
             return datos;

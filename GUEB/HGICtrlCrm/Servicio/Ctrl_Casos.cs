@@ -120,7 +120,7 @@ namespace HGICtrlCrm.Servicio
 
         #region Actualizar
         /// <summary>
-        /// Actualiza un registro existente en TblPrioridadesEventos
+        /// Actualiza un registro existente en TblEventos
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>
@@ -149,6 +149,83 @@ namespace HGICtrlCrm.Servicio
                 {
                     objeto_retorno.StrAtendio = autenticacion.App_Usuario;
                 }
+
+                objeto_retorno = this.Edit(objeto_retorno);
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+
+
+
+        /// <summary>
+        /// Actualiza un registro existente en TblEventos
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblEventos Actualizar(TblEventos objeto)
+        {
+            TblEventos objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = Consultar(objeto.IntIdEvento);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
+
+                //objeto_retorno.IntEmpresa = objeto.IntEmpresa;
+                //objeto_retorno.IntIdEvento = objeto.IntIdEvento;
+                //objeto_retorno.IntTransaccion = objeto.IntTransaccion;
+                //objeto_retorno.IntDocumento = objeto.IntDocumento;
+                //objeto_retorno.DatFecha = objeto.DatFecha;
+                //objeto_retorno.StrTercero = objeto.StrTercero;
+                //objeto_retorno.Oportunidad = objeto.Oportunidad;
+                //objeto_retorno.StrSolicito = objeto.StrSolicito;
+                //objeto_retorno.StrRecibio = objeto.StrRecibio;
+                //objeto_retorno.StrAtendio = objeto.StrAtendio;
+                objeto_retorno.StrUsuarioAsignado = objeto.StrUsuarioAsignado;
+                //objeto_retorno.StrUsuarioCerro = objeto.StrUsuarioCerro;
+                //objeto_retorno.DatFechaSol = objeto.DatFechaSol;
+                objeto_retorno.StrReferencia = objeto.StrReferencia;
+                //objeto_retorno.StrTipoEventoI = objeto.StrTipoEventoI;
+                objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+                objeto_retorno.StrDiagnostico = objeto.StrDiagnostico;
+                //objeto_retorno.DatFechaDiagnostico = objeto.DatFechaDiagnostico;
+                //objeto_retorno.DatFechaCerro = objeto.DatFechaCerro;
+                objeto_retorno.DatFechaUltAct = DateTime.Now;
+                objeto_retorno.DatFechaProy = objeto.DatFechaProy;
+                objeto_retorno.DatFecha2 = objeto.DatFecha2;
+                objeto_retorno.DatFecha3 = objeto.DatFecha3;
+                objeto_retorno.DatFecha4 = objeto.DatFecha4;
+                objeto_retorno.StrSolucion = objeto.StrSolucion;
+                objeto_retorno.StrCausa = objeto.StrCausa;
+                objeto_retorno.StrArea = objeto.StrArea;
+                //objeto_retorno.StrTiempo = objeto.StrTiempo;
+                //objeto_retorno.IntValor = objeto.IntValor;
+                //objeto_retorno.IntActualizado = objeto.IntActualizado;
+                objeto_retorno.IntPrioridad = objeto.IntPrioridad;
+                objeto_retorno.StrTipoEvento = objeto.StrTipoEvento;
+                objeto_retorno.IntNivel = objeto.IntNivel;
+                objeto_retorno.IntEstado = objeto.IntEstado;
+                objeto_retorno.StrVersion = objeto.StrVersion;
+                objeto_retorno.IntReqAccion = objeto.IntReqAccion;
+                objeto_retorno.IntAccion = objeto.IntAccion;
+                objeto_retorno.IntSatisfaccion = objeto.IntSatisfaccion;
+                objeto_retorno.IntEnvioEmail = objeto.IntEnvioEmail;
+                //objeto_retorno.IntEventoOrigen = objeto.IntEventoOrigen;
+                //objeto_retorno.DatFechaInicio = objeto.DatFechaInicio;
+                //objeto_retorno.StrParametro4 = objeto.StrParametro4;
+                //objeto_retorno.IntPorAvance = objeto.IntPorAvance;
+                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
 
                 objeto_retorno = this.Edit(objeto_retorno);
 

@@ -31,7 +31,7 @@ namespace HGIWebApi.ApiControllers
         #region Insertar
         [JwtAuthentication]
         [HttpPost]        
-        public HttpResponseMessage Insertar(TblDetalleEventos Objeto)
+        public HttpResponseMessage Insertar(TblDetalleEventos Objeto, bool completo)
         {
 
             try
@@ -73,6 +73,11 @@ namespace HGIWebApi.ApiControllers
                 Objeto.StrActividad = empresa.TblActividadDef;
                 Objeto.DatFecha = DateTime.Now;
                 Objeto.StrAtendio = auth.App_Usuario;
+
+                if (completo)
+                {
+                    Objeto.DatFechaF = DateTime.Now;
+                }
 
                 //Guardamos registro
                 TblDetalleEventos tabla = _ctrl.Insertar(Objeto);
@@ -201,8 +206,32 @@ namespace HGIWebApi.ApiControllers
 
 
         }
-       
-		[JwtAuthentication]
+
+
+        [JwtAuthentication]
+        [HttpGet]
+        public HttpResponseMessage ConsultarActividadPendiente(int codigo_evento , bool valida_permiso = false)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_DetalleEventos _ctrl = new Ctrl_DetalleEventos(auth);
+
+                var sin_finalizar = _ctrl.ConsultarSinFinalizar(codigo_evento);
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, sin_finalizar);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+        }
+
+
+        [JwtAuthentication]
         [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
         {
