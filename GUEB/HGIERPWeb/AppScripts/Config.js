@@ -604,7 +604,7 @@ function LoadSwalConfirmLista(tipo_alerta, titulo_alerta, mensaje_alerta, clase_
                 LoadSwalConfirmLista('warning', 'Notificación', lista_validaciones_inventario[index_validaciones_inventario]["Mensaje"], 'btn btn-warning', 'Aceptar');
             } catch (e) {
                 cerrarModal('modal_CambioPeriodo');
-                LoadSwalRedirect('success', 'Notificación', 'Proceso realizado con éxitoso.', 'btn btn-success', 'Aceptar', 'Master.html');
+                LoadSwalRedirect('success', 'Notificación', 'Proceso realizado con éxito.', 'btn btn-success', 'Aceptar', 'Master.html');
             }
 
 

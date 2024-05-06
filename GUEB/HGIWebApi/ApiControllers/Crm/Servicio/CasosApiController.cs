@@ -497,8 +497,6 @@ namespace HGIWebApi.ApiControllers
 
         }
 
-
-        #region Actualizar
         [JwtAuthentication]
         [HttpPut]
         public HttpResponseMessage Actualizar(TblEventos Objeto)
@@ -539,7 +537,51 @@ namespace HGIWebApi.ApiControllers
             }
 
         }
-        #endregion
+
+
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage CerrarCaso(TblEventos Objeto)
+        {
+            try
+            {
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_Casos _ctrl = new Ctrl_Casos(auth);
+
+                Ctrl_ProcesosAdmin _ctrl_admin = new Ctrl_ProcesosAdmin(auth);
+
+                var referencia_valida = _ctrl_admin.TerceroReferenciaValida(Objeto.StrTercero, Objeto.StrReferencia, DateTime.Now);
+
+                if (!referencia_valida)
+                {
+                    throw new ApplicationException("Tercero Referencia Invalido.");
+                }
+
+                Objeto.DatFechaCerro = DateTime.Now;
+                Objeto.StrUsuarioCerro = auth.App_Usuario;
+
+                TblEventos tabla = _ctrl.Actualizar(Objeto);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
         #endregion
 
         #region Convertir        

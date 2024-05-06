@@ -42,12 +42,16 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_Casos _ctrl_caso = new Ctrl_Casos(auth);
 
-                var sin_atender = _ctrl_caso.ConsultarSinAtender(Objeto.IntEvento);
-
-                if (sin_atender)
+                if (!completo)
                 {
-                    throw new ApplicationException("Evento sin atender");
+                    var sin_atender = _ctrl_caso.ConsultarSinAtender(Objeto.IntEvento);
+
+                    if (sin_atender)
+                    {
+                        throw new ApplicationException("Evento sin atender");
+                    }
                 }
+
 
                 var sin_finalizar = _ctrl.ConsultarSinFinalizar(Objeto.IntEvento);
 

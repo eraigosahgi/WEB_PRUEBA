@@ -189,18 +189,18 @@ namespace HGICtrlCrm.Servicio
                 //objeto_retorno.DatFecha = objeto.DatFecha;
                 //objeto_retorno.StrTercero = objeto.StrTercero;
                 //objeto_retorno.Oportunidad = objeto.Oportunidad;
-                //objeto_retorno.StrSolicito = objeto.StrSolicito;
+                objeto_retorno.StrSolicito = objeto.StrSolicito;
                 //objeto_retorno.StrRecibio = objeto.StrRecibio;
                 //objeto_retorno.StrAtendio = objeto.StrAtendio;
                 objeto_retorno.StrUsuarioAsignado = objeto.StrUsuarioAsignado;
-                //objeto_retorno.StrUsuarioCerro = objeto.StrUsuarioCerro;
+                objeto_retorno.StrUsuarioCerro = objeto.StrUsuarioCerro;
                 //objeto_retorno.DatFechaSol = objeto.DatFechaSol;
                 objeto_retorno.StrReferencia = objeto.StrReferencia;
                 //objeto_retorno.StrTipoEventoI = objeto.StrTipoEventoI;
                 objeto_retorno.StrDescripcion = objeto.StrDescripcion;
                 objeto_retorno.StrDiagnostico = objeto.StrDiagnostico;
                 //objeto_retorno.DatFechaDiagnostico = objeto.DatFechaDiagnostico;
-                //objeto_retorno.DatFechaCerro = objeto.DatFechaCerro;
+                objeto_retorno.DatFechaCerro = objeto.DatFechaCerro;
                 objeto_retorno.DatFechaUltAct = DateTime.Now;
                 objeto_retorno.DatFechaProy = objeto.DatFechaProy;
                 objeto_retorno.DatFecha2 = objeto.DatFecha2;
@@ -224,7 +224,7 @@ namespace HGICtrlCrm.Servicio
                 //objeto_retorno.IntEventoOrigen = objeto.IntEventoOrigen;
                 //objeto_retorno.DatFechaInicio = objeto.DatFechaInicio;
                 //objeto_retorno.StrParametro4 = objeto.StrParametro4;
-                //objeto_retorno.IntPorAvance = objeto.IntPorAvance;
+                objeto_retorno.IntPorAvance = objeto.IntPorAvance;
                 objeto_retorno.IdSeguridad = objeto.IdSeguridad;
 
                 objeto_retorno = this.Edit(objeto_retorno);
