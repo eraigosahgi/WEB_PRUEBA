@@ -397,6 +397,12 @@ namespace HGIDataMigraciones
 				ALTER TABLE TblParametrosMesas ENABLE TRIGGER ALL;";
 				EjcutarMigracion(empresa_identificacion, sql, "20242100", conexion_sql, Version);
 			}
+
+			//Version 2024.2 Rev1 (20242101)
+			if (Version < 20242101)
+			{
+				EjcutarMigracion(empresa_identificacion, string.Empty, "20242101", conexion_sql, Version);
+			}
 		}
 
 		/// <summary>
