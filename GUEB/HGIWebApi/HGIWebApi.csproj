@@ -434,6 +434,7 @@
     <Compile Include="ApiControllers\Crm\ResultadosApiController.cs" />
     <Compile Include="ApiControllers\Crm\Servicio\CasosApiController.cs" />
     <Compile Include="ApiControllers\Crm\Servicio\DetalleEventosApiController.cs" />
+    <Compile Include="ApiControllers\Crm\Servicio\EventosRelacionadosApiController.cs" />
     <Compile Include="ApiControllers\Crm\Servicio\PrioridadesEventosApiController.cs" />
     <Compile Include="ApiControllers\Crm\TiposEventoApiController.cs" />
     <Compile Include="ApiControllers\Crm\VersionesApiController.cs" />

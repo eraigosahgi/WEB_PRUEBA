@@ -97,7 +97,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
 
                     // Si el tercero tiene la cartera vencidad mostrar mensaje
                     if (terceroConCarteraVencida) {
-                        LoadSwalBasic('info', 'Notificación', "Tercero con cartera vencida.", 'btn btn-info', 'Aceptar');
+                        LoadSwalBasic('warning', 'Notificación', "Tercero con cartera vencida.", 'btn btn-warning', 'Aceptar');
 
                         return;
                     }
@@ -163,12 +163,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
     }).dxLookup('instance');
 
     // Referencia
-    //if (NitEmpresa == "811021438") {
-    //    CargarListaLookup("api/ReferenciasTercero/ObtenerListaHGI?valida_permiso=false", "Casos_Referencia", "Referencias", "StrReferencia", "StrReferencia", codpermiso_Casos);
-    //} else {
     CargarListaLookup("api/Referencias/ObtenerLista?valida_permiso=false", "Casos_Referencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
-    //}
-
     const Casos_Referencia = $("#Casos_Referencia").dxLookup({
         tabIndex: codpermiso_Casos + 11,
         dropDownOptions: {
@@ -522,6 +517,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                 CodigoCasosGlobal = data.IdSeguridad;
 
                 //CasosIrAConsulta();
+                //DevExpress.ui.notify("Caso #" + data.IntIdEvento + " creado exitosamente.", 'success', 3000);
                 LoadSwalBasic('success', 'Notificación', "Caso #" + data.IntIdEvento + " creado exitosamente.", 'btn btn-success', 'Aceptar');
 
                 nuevoCaso = true;
@@ -781,7 +777,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
                     }
                 },
                 {
-                    caption: 'Usuario',
+                    caption: 'Solicitó',
                     dataField: 'StrSolicito',
                     dataType: 'sttring',
                 },
@@ -1041,6 +1037,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
 app.controller('ConsultaCasosController', function ConsultaCasosController($scope, $rootScope, $location, SrvCasos, SrvPrioridadesEventos) {
 
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+    var NitEmpresa = JSON.parse(sessionStorage.getItem("NitEmpresa"));
 
     var Casos_PermisosUsuario,
         txt_hgi_Casos_FiltroTipo = Valores_Defecto.TblTiposEventoDef,
@@ -1493,6 +1490,22 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 
                         e.toolbarOptions.items.unshift(
                             {
+                                location: "before",
+                                widget: "dxButton",
+                                options: {
+                                    //element: CasosConsulta_BtnFiltrar,
+                                    width: '100%',
+                                    stylingMode: 'contained',
+                                    text: "Consultar",
+                                    type: 'success',
+                                    onClick: function () {
+                                        // Lógica de tu botón personalizado
+                                        Maestro_Casos_Obtener(false, false);
+                                        $("#CasosConsulta_FiltroCaso").dxNumberBox({ value: null });
+                                    }
+                                }
+                            },
+                            {
                                 location: "after",
                                 widget: "dxButton",
                                 options: {
@@ -1591,6 +1604,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                         onClick: function () {
                                             if (options.data.DatFechaSol == null) {
                                                 SrvCasos.AtenderCaso(options.data.IntIdEvento).then(function (response) {
+                                                    DevExpress.ui.notify("Caso #" + options.data.IntIdEvento + " atendido exitosamente.", 'success', 3000);
+                                                    //LoadSwalBasic('success', 'Notificación', "Caso #" + options.data.IntIdEvento + " atendido exitosamente.", 'btn btn-success', 'Aceptar');
                                                     $("#gridCasos").dxDataGrid("instance").refresh();
                                                 })
                                             }
@@ -1612,6 +1627,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             width: 100,
                             minWidth: 20,
                             alignment: 'center',
+                            visible: (NitEmpresa == "811021438") ? true : false,
+                            showInColumnChooser: (NitEmpresa == "811021438") ? true : false,
                             cellTemplate: function (container, options) {
 
                                 // Obtener prioridad
@@ -2682,28 +2699,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         onValueChanged: function (e) {
             // Obtener valor campo
             Datos_Eventos_StrUsuarioAsignado = e.value;
-
-            // Validar campo vacío
-            if (Datos_Eventos_StrUsuarioAsignado === '' || Datos_Eventos_StrUsuarioAsignado == null) {
-                $('#CasosGestion_UsuarioAsignado').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Usuario requerido(a)'
-                        },
-                    ]
-                });
-            }
         },
-    }).dxValidator({
-        validationGroup: ValidarGestionCasos,
-        validationRules: [
-            {
-                type: 'required',
-                message: 'Usuario requerido(a)'
-            },
-        ]
     }).dxLookup('instance');
 
     // Área
@@ -3103,6 +3099,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         });
 
         SrvCasos.Guardar(datos_caso).then(function (data) {
+            //DevExpress.ui.notify("Caso #" + data.Datos.IntIdEvento + " creado exitosamente.", 'success', 3000);
             LoadSwalBasic('success', 'Notificación', "Caso #" + data.Datos.IntIdEvento + " creado exitosamente.", 'btn btn-success', 'Aceptar');
             $("#gridCasos").dxDataGrid("instance").refresh();
         });
@@ -3236,19 +3233,6 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                 });
             }
 
-            // Asignado
-            if (Datos_Eventos_StrUsuarioAsignado === '' || Datos_Eventos_StrUsuarioAsignado == null) {
-                $('#CasosGestion_UsuarioAsignado').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Usuario requerido(a)'
-                        },
-                    ]
-                });
-            }
-
             // Área
             if (Datos_Eventos_StrArea === '' || Datos_Eventos_StrArea == null) {
                 $('#CasosGestion_Area').dxLookup({}).dxValidator({
@@ -3310,7 +3294,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     $("#CasosGestion_BtnFinalizar").dxButton({
         tabIndex: (NitEmpresa == "811021438") ? (codpermiso_Casos + 57) : (codpermiso_Casos + 56),
         icon: 'save',
-        text: "Finalizar / Actualizar",
+        text: "Actualizar / Finalizar",
         type: "default",
         validationGroup: ValidarGestionCasos,
         onClick: function (e) {
@@ -3429,19 +3413,6 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                         {
                             type: 'required',
                             message: 'Referencia requerido(a)'
-                        },
-                    ]
-                });
-            }
-
-            // Asignado
-            if (Datos_Eventos_StrUsuarioAsignado === '' || Datos_Eventos_StrUsuarioAsignado == null) {
-                $('#CasosGestion_UsuarioAsignado').dxLookup({}).dxValidator({
-                    validationGroup: ValidarGestionCasos,
-                    validationRules: [
-                        {
-                            type: 'required',
-                            message: 'Usuario requerido(a)'
                         },
                     ]
                 });
@@ -3626,6 +3597,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             Set_Eventos_IntSatisfaccion(data.IntSatisfaccion, casoEstaCerrado);
 
             CargarDetalleEvento(Datos_Casos_IntIdEvento, false);
+            CargarEventosRelacionados(Datos_Casos_IntIdEvento);
 
             $("#CasosGestion_Perfiles").dxSelectBox({ disabled: casoEstaCerrado });
 
@@ -3719,6 +3691,128 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         $('.validation-summary-errors').remove();
     }
 
+    
+    //Cargar Eventos Relacionados
+    function CargarEventosRelacionados(Codigo_Evento) {
+
+        gridEventosRelacionados = $("#gridEventos_Relacionados").dxDataGrid({
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/EventosRelacionados/ConsultarNew',
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/EventosRelacionados/InsertarNew?evento_ppal=' + Codigo_Evento,
+                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/EventosRelacionados/ActualizarNew',
+                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/EventosRelacionados/Eliminar',
+                onBeforeSend: function (method, ajaxOptions) {
+
+                    ajaxOptions.data.filter = "['IntEventoPPal','" + Codigo_Evento + "']"
+
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            editing: {
+                mode: "row",
+                startEditAction: 'dblClick',
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                useIcons: true,
+                newRowPosition: 'last',
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            remoteOperations: true,
+            key: "IdSeguridad",
+            filterRow: {
+                visible: false,
+                applyFilter: "auto",
+            },
+            headerFilter: {
+                visible: true
+            },
+            // Insertar
+            onRowInserted: function (e) {
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
+            },
+
+            //Actualizar
+            onRowUpdated: function (e) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            },
+
+            //Eliminar
+            onRowRemoved: function (e) {
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            },
+
+            onEditorPreparing(e) {
+                if (e.parentType === 'dataRow' && e.dataField === "IntEventoRalacionado") {
+                    $('#gridEventos_Relacionados').dxDataGrid('instance').columnOption('IntEventoRalacionado', 'validationRules', [{ type: 'required', message: 'Este campo es requerido' }]);
+                }
+            },
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            $("#gridEventos_Relacionados").dxDataGrid("instance").refresh();
+                        }
+                    }
+                })
+            },
+            paging: {
+                pageSize: 20
+            },
+            pager: {
+                showPageSizeSelector: false,
+                showInfo: false
+            },
+            selection: {
+                mode: 'single',
+            },
+            columns: [
+                {
+                    caption: 'Caso',
+                    width: '10%',
+                    dataField: 'IntEventoRalacionado',
+                },
+                {
+                    caption: 'Sintoma',
+                    width: '90%',
+                    readOnly: true,
+                    cellTemplate: function (container, options) {
+                        if (!options.row.isNewRow) {
+                            SrvCasos.ObtenerPorCodigo(options.data.IntEventoRalacionado).then(function (resp) {
+                                var sintoma = resp.Datos.StrDescripcion
+                                // Mostrar sintoma
+                                $('<span>' + (sintoma) + '</span>').appendTo(container);
+                            });                           
+                        }
+                    },
+                },              
+            ],
+        }).dxDataGrid('instance');
+    };
     // Botón Cancelar
     $("#CasosGestion_BtnCerrar").dxButton({
         tabIndex: codpermiso_Casos + '44',

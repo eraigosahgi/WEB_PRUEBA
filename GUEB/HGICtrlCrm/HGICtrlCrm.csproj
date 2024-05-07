@@ -87,6 +87,7 @@
     <Compile Include="Servicio\Ctrl_Casos.cs" />
     <Compile Include="Servicio\Ctrl_ContactosReferencia.cs" />
     <Compile Include="Servicio\Ctrl_DetalleEventos.cs" />
+    <Compile Include="Servicio\Ctrl_EventosRelacionados.cs" />
     <Compile Include="Servicio\Ctrl_PrioridadesEventos.cs" />
     <Compile Include="Servicio\Ctrl_ProcesosCrm.cs" />
   </ItemGroup>
