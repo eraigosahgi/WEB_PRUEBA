@@ -118,9 +118,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Documentacion\Librerias\HGInetFormularios.dll</HintPath>
     </Reference>
-    <Reference Include="HgiNetNomina, Version=2023.4.1.7, Culture=neutral, processorArchitecture=x86">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\ERP\Tronco\CodigoERPNuevo\HGInetNomina\bin\Debug\HgiNetNomina.exe</HintPath>
+    <Reference Include="HgiNetNomina">
+      <HintPath>..\Documentacion\Librerias\HgiNetNomina.exe</HintPath>
     </Reference>
     <Reference Include="Microsoft.AI.Agent.Intercept, Version=1.2.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.1.2.1\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>
@@ -731,7 +730,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60630/</IISUrl>
+          <IISUrl>http://localhost:55557/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

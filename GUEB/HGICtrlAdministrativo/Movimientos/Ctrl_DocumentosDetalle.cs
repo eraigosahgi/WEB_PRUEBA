@@ -47,16 +47,14 @@ namespace HGICtrlAdministrativo.Movimientos
 					//objeto_retorno = this.Add(objeto);
 					string mensaje = "";
 
-					HGIErp.Ctrl_Administrativo procesos_admin = new HGIErp.Ctrl_Administrativo();
-					ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-					obj_variables_globales = procesos_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+					Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
 
-					Ctrl_Administrativo.CreaDetalleDocumentos(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrProducto, objeto.StrUnidad, objeto.StrLote, objeto.StrTalla, objeto.StrColor, objeto.IntDocRefD.ToString(), objeto.StrTercero, Convert.ToDouble(objeto.IntCantidadDoc), Convert.ToDouble(objeto.IntCantidad), Convert.ToDouble(objeto.IntValorUnitario), objeto.StrSerie, objeto.StrSerie1, objeto.StrSerie2, objeto.StrSerie3, Convert.ToDouble(objeto.IntFactor), objeto.DatFecha1.Value, objeto.DatFecha2.Value, objeto.IntBodega, false, Convert.ToDouble(objeto.IntValorDescuento), Convert.ToDouble(objeto.IntPorDescuento), objeto.StrVinculado, objeto.StrVendedor, objeto.StrSucursal, objeto.StrCCosto, objeto.StrSubCCosto, Convert.ToByte(objeto.IntTipo), Convert.ToDouble(objeto.IntValorCosto), objeto.StrDescripcion1, true, Convert.ToByte(0), ref mensaje, false, objeto.IntGratis, Convert.ToDouble(objeto.IntVlrBaseImpto), Convert.ToDouble(objeto.IntReteFte), 0, obj_variables_globales);
+					proceso_admin.CreaDetalleDocumentos(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrProducto, objeto.StrUnidad, objeto.StrLote, objeto.StrTalla, objeto.StrColor, objeto.IntDocRefD.ToString(), objeto.StrTercero, Convert.ToDouble(objeto.IntCantidadDoc), Convert.ToDouble(objeto.IntCantidad), Convert.ToDouble(objeto.IntValorUnitario), objeto.StrSerie, objeto.StrSerie1, objeto.StrSerie2, objeto.StrSerie3, Convert.ToDouble(objeto.IntFactor), objeto.DatFecha1.Value, objeto.DatFecha2.Value, objeto.IntBodega, false, Convert.ToDouble(objeto.IntValorDescuento), Convert.ToDouble(objeto.IntPorDescuento), objeto.StrVinculado, objeto.StrVendedor, objeto.StrSucursal, objeto.StrCCosto, objeto.StrSubCCosto, Convert.ToByte(objeto.IntTipo), Convert.ToDouble(objeto.IntValorCosto), objeto.StrDescripcion1, true, Convert.ToByte(0), ref mensaje, false, objeto.IntGratis, Convert.ToDouble(objeto.IntVlrBaseImpto), Convert.ToDouble(objeto.IntReteFte), 0);
 
 					byte PMensaje = 1;
 					string PmensajeRet = string.Empty;
 					//Proceso Inventario
-					Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+
 					bool PDescuentoTercero = false;
 					proceso_admin.InsertarPedidoDetalle(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrProducto, objeto.StrUnidad, objeto.StrLote, objeto.StrTalla, objeto.StrColor, objeto.IntDocRefD.ToString(), objeto.StrTercero, Convert.ToDouble(objeto.IntCantidad), Convert.ToDouble(objeto.IntCantidad), Convert.ToDouble(objeto.IntValorUnitario), objeto.StrSerie, objeto.StrSerie1, objeto.StrSerie2, objeto.StrSerie3, Convert.ToDouble(objeto.IntFactor), objeto.DatFecha1.Value, objeto.DatFecha2.Value, objeto.IntBodega, PDescuentoTercero, Convert.ToDouble(objeto.IntPorDescuento), Convert.ToDouble(objeto.IntPorDescuento), "", objeto.StrVendedor, objeto.StrSucursal, objeto.StrCCosto, objeto.StrSubCCosto, Convert.ToByte(objeto.IntTipo), Convert.ToDouble(objeto.IntValorCosto), objeto.StrDescripcion1, false, PMensaje, ref PmensajeRet);
 
@@ -123,14 +121,10 @@ namespace HGICtrlAdministrativo.Movimientos
 
 					string mensaje = "";
 
-					HGIErp.Ctrl_Administrativo procesos_admin = new HGIErp.Ctrl_Administrativo();
-					ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-					obj_variables_globales = procesos_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
-
-					Ctrl_Administrativo.CreaDetalleDocumentos(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrProducto, objeto.StrUnidad, objeto.StrLote, objeto.StrTalla, objeto.StrColor, objeto.IntDocRefD.ToString(), objeto.StrTercero, Convert.ToDouble(objeto.IntCantidadDoc), Convert.ToDouble(objeto.IntCantidad), Convert.ToDouble(objeto.IntValorUnitario), objeto.StrSerie, objeto.StrSerie1, objeto.StrSerie2, objeto.StrSerie3, Convert.ToDouble(objeto.IntFactor), objeto.DatFecha1.Value, objeto.DatFecha2.Value, objeto.IntBodega, false, Convert.ToDouble(objeto.IntValorDescuento), Convert.ToDouble(objeto.IntPorDescuento), objeto.StrVinculado, objeto.StrVendedor, objeto.StrSucursal, objeto.StrCCosto, objeto.StrSubCCosto, Convert.ToByte(objeto.IntTipo), Convert.ToDouble(objeto.IntValorCosto), objeto.StrDescripcion1, true, Convert.ToByte(0), ref mensaje, false, objeto.IntGratis, Convert.ToDouble(objeto.IntVlrBaseImpto), Convert.ToDouble(objeto.IntReteFte), 0, obj_variables_globales);
-
-					//Proceso Inventario
 					Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
+
+					proceso_admin.CreaDetalleDocumentos(objeto.IntTransaccion, objeto.IntDocumento, objeto.StrProducto, objeto.StrUnidad, objeto.StrLote, objeto.StrTalla, objeto.StrColor, objeto.IntDocRefD.ToString(), objeto.StrTercero, Convert.ToDouble(objeto.IntCantidadDoc), Convert.ToDouble(objeto.IntCantidad), Convert.ToDouble(objeto.IntValorUnitario), objeto.StrSerie, objeto.StrSerie1, objeto.StrSerie2, objeto.StrSerie3, Convert.ToDouble(objeto.IntFactor), objeto.DatFecha1.Value, objeto.DatFecha2.Value, objeto.IntBodega, false, Convert.ToDouble(objeto.IntValorDescuento), Convert.ToDouble(objeto.IntPorDescuento), objeto.StrVinculado, objeto.StrVendedor, objeto.StrSucursal, objeto.StrCCosto, objeto.StrSubCCosto, Convert.ToByte(objeto.IntTipo), Convert.ToDouble(objeto.IntValorCosto), objeto.StrDescripcion1, true, Convert.ToByte(0), ref mensaje, false, objeto.IntGratis, Convert.ToDouble(objeto.IntVlrBaseImpto), Convert.ToDouble(objeto.IntReteFte), 0);
+
 					Task envio = proceso_admin.ProcesosInventario(objeto.StrProducto, documento);
 
 				}
@@ -429,11 +423,9 @@ namespace HGICtrlAdministrativo.Movimientos
 
 				string mensaje = "";
 
-				HGIErp.Ctrl_Administrativo procesos_admin = new HGIErp.Ctrl_Administrativo();
-				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-				obj_variables_globales = procesos_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+				Ctrl_ProcesosAdmin proceso_admin = new Ctrl_ProcesosAdmin(autenticacion);
 
-				Ctrl_Administrativo.CreaDetalleDocumentos(objeto_bd.IntTransaccion, objeto_bd.IntDocumento, objeto_bd.StrProducto, objeto_bd.StrUnidad, objeto_bd.StrLote, objeto_bd.StrTalla, objeto_bd.StrColor, objeto_bd.IntDocRefD.ToString(), objeto_bd.StrTercero, Convert.ToDouble(objeto_bd.IntCantidadDoc), Convert.ToDouble(objeto_bd.IntCantidad), Convert.ToDouble(objeto_bd.IntValorUnitario), objeto_bd.StrSerie, objeto_bd.StrSerie1, objeto_bd.StrSerie2, objeto_bd.StrSerie3, Convert.ToDouble(objeto_bd.IntFactor), objeto_bd.DatFecha1.Value, objeto_bd.DatFecha2.Value, objeto_bd.IntBodega, false, Convert.ToDouble(objeto_bd.IntValorDescuento), Convert.ToDouble(objeto_bd.IntPorDescuento), objeto_bd.StrVinculado, objeto_bd.StrVendedor, objeto_bd.StrSucursal, objeto_bd.StrCCosto, objeto_bd.StrSubCCosto, Convert.ToByte(objeto_bd.IntTipo), Convert.ToDouble(objeto_bd.IntValorCosto), objeto_bd.StrDescripcion1, true, Convert.ToByte(0), ref mensaje, false, objeto_bd.IntGratis, Convert.ToDouble(objeto_bd.IntVlrBaseImpto), Convert.ToDouble(objeto_bd.IntReteFte), 0, obj_variables_globales, objeto_bd.IdSeguridad.ToString());
+				proceso_admin.CreaDetalleDocumentos(objeto_bd.IntTransaccion, objeto_bd.IntDocumento, objeto_bd.StrProducto, objeto_bd.StrUnidad, objeto_bd.StrLote, objeto_bd.StrTalla, objeto_bd.StrColor, objeto_bd.IntDocRefD.ToString(), objeto_bd.StrTercero, Convert.ToDouble(objeto_bd.IntCantidadDoc), Convert.ToDouble(objeto_bd.IntCantidad), Convert.ToDouble(objeto_bd.IntValorUnitario), objeto_bd.StrSerie, objeto_bd.StrSerie1, objeto_bd.StrSerie2, objeto_bd.StrSerie3, Convert.ToDouble(objeto_bd.IntFactor), objeto_bd.DatFecha1.Value, objeto_bd.DatFecha2.Value, objeto_bd.IntBodega, false, Convert.ToDouble(objeto_bd.IntValorDescuento), Convert.ToDouble(objeto_bd.IntPorDescuento), objeto_bd.StrVinculado, objeto_bd.StrVendedor, objeto_bd.StrSucursal, objeto_bd.StrCCosto, objeto_bd.StrSubCCosto, Convert.ToByte(objeto_bd.IntTipo), Convert.ToDouble(objeto_bd.IntValorCosto), objeto_bd.StrDescripcion1, true, Convert.ToByte(0), ref mensaje, false, objeto_bd.IntGratis, Convert.ToDouble(objeto_bd.IntVlrBaseImpto), Convert.ToDouble(objeto_bd.IntReteFte), 0, objeto_bd.IdSeguridad.ToString());
 
 				//objeto_bd = CalcularValores(objeto_bd);
 

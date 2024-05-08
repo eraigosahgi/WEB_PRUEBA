@@ -152,12 +152,21 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
-
-			HGIErp.Ctrl_Nomina nomina_erp = new HGIErp.Ctrl_Nomina();
 			ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-			obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+			obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
+			HGIFe.Cl_FuncionesDoc.CreaDetalleDocumentos(PTransaccion, PDocumento, PProducto, PStrUnidad, PLote, PTalla, PColor, PstrDocRefD, PstrTercero1, PintCantidad, PintCantidadInv, PintPrecio1, PstrSerie, PstrSerie1, PstrSerie2, PstrSerie3, PintFactor, PDatFecha1, PDatFecha2, PstrBodega, PDescuentoTercero, PDescuentoU, PPorDescuento, PStrDependencia, PVendedor, PSucursal, PCCosto, PSubCCosto, PTipo, PintValorCosto, PDescripcion1, PActualizaPrecio0, PMensaje, ref PmensajeRet, PPedido, PGratis, PValorBaseImpuesto, IntValRteFuente, StrUbicacion.ToString(), false, 1, null, false, obj_variables_globales, IdSeguridadDet);
+
+			return true;
+		}
+
+
+		public bool CreaDetalleDocumentos(string PTransaccion, long PDocumento, string PProducto, string PStrUnidad, string PLote, string PTalla, string PColor, string PstrDocRefD, string PstrTercero1, double PintCantidad, double PintCantidadInv, double PintPrecio1, string PstrSerie, string PstrSerie1, string PstrSerie2, string PstrSerie3, double PintFactor, DateTime PDatFecha1, DateTime PDatFecha2, string PstrBodega, bool PDescuentoTercero, double PDescuentoU, double PPorDescuento, string PStrDependencia, string PVendedor, string PSucursal, string PCCosto, string PSubCCosto, byte PTipo, double PintValorCosto, string PDescripcion1, bool PActualizaPrecio0, byte PMensaje, ref string PmensajeRet, bool PPedido = false, bool PGratis = false, double PValorBaseImpuesto = 0, double IntValRteFuente = 0, double StrUbicacion = 0, string IdSeguridadDet = "")
+		{
+
+			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+			ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+			obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 			HGIFe.Cl_FuncionesDoc.CreaDetalleDocumentos(PTransaccion, PDocumento, PProducto, PStrUnidad, PLote, PTalla, PColor, PstrDocRefD, PstrTercero1, PintCantidad, PintCantidadInv, PintPrecio1, PstrSerie, PstrSerie1, PstrSerie2, PstrSerie3, PintFactor, PDatFecha1, PDatFecha2, PstrBodega, PDescuentoTercero, PDescuentoU, PPorDescuento, PStrDependencia, PVendedor, PSucursal, PCCosto, PSubCCosto, PTipo, PintValorCosto, PDescripcion1, PActualizaPrecio0, PMensaje, ref PmensajeRet, PPedido, PGratis, PValorBaseImpuesto, IntValRteFuente, StrUbicacion.ToString(), false, 1, null, false, obj_variables_globales, IdSeguridadDet);
 
@@ -180,7 +189,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		public bool CargarPedido_Compartido(string TransaccionPedido, int Pedido, string KeyCode, short Transaccion_TipoPedido, string Transaccion, string Documento, string Tercero, bool TransaccionFacturaE, string Bodega)
 		{
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 			HGIErp.Ctrl_Administrativo.Pedido_Compartido_KeyDown(false, TransaccionPedido, Pedido.ToString(), KeyCode, Transaccion_TipoPedido, Transaccion, Documento, Tercero, TransaccionFacturaE, Bodega);
 
@@ -204,10 +213,10 @@ namespace HGICtrlAdministrativo.Movimientos
 		public string CargarPedido_Encabezado(string TransaccionPedido, int Pedido, string KeyCode, short Transaccion_TipoPedido, string Transaccion, ref string Documento, string Tercero, bool TransaccionFacturaE, string Bodega, ref string Mensaje)
 		{
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+			ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+			obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-
-			string documento_nuevo = HGIErp.Ctrl_Administrativo.Pedido_Compartido(false, TransaccionPedido, Pedido.ToString(), KeyCode, Transaccion_TipoPedido, Transaccion, ref Documento, Tercero, TransaccionFacturaE, Bodega, ref Mensaje);
+			string documento_nuevo = HGIErp.Ctrl_Administrativo.Pedido_Compartido(false, TransaccionPedido, Pedido.ToString(), KeyCode, Transaccion_TipoPedido, Transaccion, ref Documento, Tercero, TransaccionFacturaE, Bodega, ref Mensaje, obj_variables_globales);
 
 			return documento_nuevo;
 		}
@@ -216,7 +225,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		public bool CargarDocumentoF8(string Transaccion, string Documento_nuevo, string transaccion_cargar, long Documento_cargar, ref string Mensaje)
 		{
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 
 			Mensaje = HGIErp.Ctrl_Administrativo.Cargar_DocumentoF8(Transaccion, Documento_nuevo, transaccion_cargar, Documento_cargar);
@@ -243,7 +252,8 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+			ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+			obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 			//Proceso de Convertir
 			doc_pago.StrVendedor = (string.IsNullOrEmpty(doc_pago.StrVendedor)) ? "0" : doc_pago.StrVendedor;
@@ -251,7 +261,7 @@ namespace HGICtrlAdministrativo.Movimientos
 
 			var json_doc = JsonConvert.SerializeObject(doc_pago);
 
-			HGIErp.Ctrl_Administrativo.CrearDocPagos(json_doc);
+			HGIErp.Ctrl_Administrativo.CrearDocPagos(json_doc, obj_variables_globales);
 
 			return true;
 		}
@@ -267,7 +277,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			string datos_json = string.Empty;
 
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 			datos_json = HGIErp.Ctrl_Administrativo.ObtenerCartera(Tercero, "0", transaccion_pago.IntIdTransaccion, (byte)transaccion_pago.IntTipoPago);
 
@@ -293,7 +303,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			await Task.Factory.StartNew(() =>
 			{
 				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-				proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+				proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 				TblTransacciones Transaccion = new TblTransacciones();
 				Ctrl_Transacciones _transaccion = new Ctrl_Transacciones(autenticacion);
@@ -329,7 +339,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			await Task.Factory.StartNew(() =>
 			{
 				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-				proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+				proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 				proceso_admin.GeneraSaldoPedidos(anyo, mes);
 			});
@@ -347,7 +357,7 @@ namespace HGICtrlAdministrativo.Movimientos
 			await Task.Factory.StartNew(() =>
 			{
 				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-				proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+				proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 				proceso_admin.GeneraCartera(anyo, mes);
 			});
@@ -356,7 +366,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		public double ObtenerListaPrecioP(string PProducto, string tercero, string PBodega, string vinculado)
 		{
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 			double Respuesta = proceso_admin.ObtenerListaPrecioProducto(PBodega, tercero, PProducto, vinculado);
 
@@ -368,7 +378,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 			bool respuesta = proceso_admin.CreaDetalleDocumentoAjuste(PTransaccion, PDocumento, PstrBodega, PIntTipoTransaccion);
 
@@ -379,7 +389,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 			bool respuesta = proceso_admin.CrearDocumentoAuxiliar(PTransaccion, PDocumento, PIntAnyoCartera, PIntPeriodoCartera, IntVrUnitarioProduccion);
 
@@ -390,7 +400,7 @@ namespace HGICtrlAdministrativo.Movimientos
 		{
 
 			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-			proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+			proceso_admin.ConexionBD(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 			long respuesta = proceso_admin.ValidaDocumentoReferencia(Transaccion, Tercero, Documento, DocumentoRef);
 
@@ -409,41 +419,43 @@ namespace HGICtrlAdministrativo.Movimientos
 			return true;
 		}
 
-        public object LoteProximoVencer(string Producto, string Bodega, int TipoConsulta)
-        {
+		public object LoteProximoVencer(string Producto, string Bodega, int TipoConsulta)
+		{
 
-            HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-            ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-            obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+			ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+			obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-            object lote = FworkHgi.Cl_FuncionesBD.LoteProximoVencer(Producto, Bodega, TipoConsulta, obj_variables_globales);
+			object lote = FworkHgi.Cl_FuncionesBD.LoteProximoVencer(Producto, Bodega, TipoConsulta, obj_variables_globales);
 
-            return lote;
-        }
-
-
-        public string GetDirectoresProyecto(string PTercero, string PReferencia, int PCantidad)
-        {
-
-            HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-            ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-            obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
-
-            string resultado = FworkHgi.Cl_FuncionesBD.GetDirectoresProyecto(PTercero, PReferencia, PCantidad, obj_variables_globales);
-
-            return resultado;
-        }
+			return lote;
+		}
 
 
-        public bool TerceroReferenciaValida(string PStrCodTercero, string PstrReferencia, DateTime PdatFecha)
-        {
-            HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-            ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-            obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+		public string GetDirectoresProyecto(string PTercero, string PReferencia, int PCantidad)
+		{
 
-            bool resultado = FworkHgi.Cl_FuncionesBD.TerceroReferenciaValida(PStrCodTercero, PstrReferencia, PdatFecha, obj_variables_globales);
+			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+			ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+			obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-            return resultado;
-        }
-    }
+			string resultado = FworkHgi.Cl_FuncionesBD.GetDirectoresProyecto(PTercero, PReferencia, PCantidad, obj_variables_globales);
+
+			return resultado;
+		}
+
+
+		public bool TerceroReferenciaValida(string PStrCodTercero, string PstrReferencia, DateTime PdatFecha)
+		{
+			HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+			ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
+			obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
+
+			FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
+
+			bool resultado = FworkHgi.Cl_FuncionesBD.TerceroReferenciaValida(PStrCodTercero, PstrReferencia, PdatFecha, obj_variables_globales);
+
+			return resultado;
+		}
+	}
 }

@@ -276,7 +276,6 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				HGIErp.Ctrl_Nomina nomina_erp = new HGIErp.Ctrl_Nomina();
 
 				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-
 				obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 				Cl_Version.EstablecerConfiguracionRegional();
@@ -600,9 +599,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				HGIErp.Ctrl_Nomina nomina_erp = new HGIErp.Ctrl_Nomina();
-
 				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-
 				obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 				///Ruta del archivo debe ser en el servidor
@@ -738,9 +735,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				ModeloAutenticacion autenticacion = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
 				HGIErp.Ctrl_Nomina nomina_erp = new HGIErp.Ctrl_Nomina();
-
 				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
-
 				obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 				/*string RutaPlataformaServicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPlataformaServicios");
