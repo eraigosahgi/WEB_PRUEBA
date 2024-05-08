@@ -3328,25 +3328,25 @@ app.controller('GestionProductosController', function GestionProductosController
 
     SrvParametrosGenerales.Obtener().then(function (data) {
 
-        valorIdlabelP = data.Datos.StrParam1Producto;
+        valorIdlabelP = (data.Datos.StrParam1Producto == "" || data.Datos.StrParam1Producto == null) ? "Dato 1" : data.Datos.StrParam1Producto;
         document.querySelector('#dato1IdP').innerText = valorIdlabelP;
 
-        valorIdLabelP1 = data.Datos.StrProductoParametro1;
+        valorIdLabelP1 = (data.Datos.StrProductoParametro1 == "" || data.Datos.StrProductoParametro1 == null) ? "Parámetro 1" : data.Datos.StrProductoParametro1;
         document.querySelector('#parametro1Id').innerText = valorIdLabelP1;
 
-        valorIdLabelP2 = data.Datos.StrProductoParametro2;
+        valorIdLabelP2 = (data.Datos.StrProductoParametro2 == "" || data.Datos.StrProductoParametro2 == null) ? "Parámetro 2" : data.Datos.StrProductoParametro2;
         document.querySelector('#parametro2Id').innerText = valorIdLabelP2;
 
-        valorIdLabelP3 = data.Datos.StrProductoParametro3;
+        valorIdLabelP3 = (data.Datos.StrProductoParametro3 == "" || data.Datos.StrProductoParametro3 == null) ? "Parámetro 3" : data.Datos.StrProductoParametro3;
         document.querySelector('#parametro3Id').innerText = valorIdLabelP3;
 
-        valorIdLabelP4 = data.Datos.StrProductoParametro4;
+        valorIdLabelP4 = (data.Datos.StrProductoParametro4 == "" || data.Datos.StrProductoParametro4 == null) ? "Parámetro 4" : data.Datos.StrProductoParametro4;
         document.querySelector('#parametro4Id').innerText = valorIdLabelP4;
 
-        valorIdLabelP5 = data.Datos.StrProductoParametro5;
+        valorIdLabelP5 = (data.Datos.StrProductoParametro5 == "" || data.Datos.StrProductoParametro5 == null) ? "Parámetro 5" : data.Datos.StrProductoParametro5;
         document.querySelector('#parametro5Id').innerText = valorIdLabelP5;
 
-        valorIdLabelP6 = data.Datos.StrProductoParametro6;
+        valorIdLabelP6 = (data.Datos.StrProductoParametro6 == "" || data.Datos.StrProductoParametro6 == null) ? "Parámetro 6" : data.Datos.StrProductoParametro6;
         document.querySelector('#parametro6Id').innerText = valorIdLabelP6;
 
     });
