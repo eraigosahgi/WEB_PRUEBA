@@ -318,13 +318,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         [JwtAuthentication]
         [HttpGet]
         [Route("api/Documentos/ConsultarPorDocumento")]
-        public HttpResponseMessage ConsultarPorDocumento(string codigo_transaccion, int codigo_documento)
+        public HttpResponseMessage ConsultarPorDocumento(string codigo_transaccion, int codigo_documento, bool valida_permiso = true)
         {
             try
             {
                 ActualizarPermisoAplicacion();
 
-                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 HGICtrlAdministrativo.Movimientos.Ctrl_Documentos _documento = new HGICtrlAdministrativo.Movimientos.Ctrl_Documentos(auth);
 

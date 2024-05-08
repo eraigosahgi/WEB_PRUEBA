@@ -1034,7 +1034,7 @@ app.controller('AgregarCasosController', function AgregarCasosController($scope,
 });
 
 // Controlador de consulta de casos
-app.controller('ConsultaCasosController', function ConsultaCasosController($scope, $rootScope, $location, SrvCasos, SrvPrioridadesEventos) {
+app.controller('ConsultaCasosController', function ConsultaCasosController($scope, $rootScope, $location, SrvCasos, SrvPrioridadesEventos, SrvDocumentos) {
 
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
     var NitEmpresa = JSON.parse(sessionStorage.getItem("NitEmpresa"));
@@ -1369,8 +1369,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 },
             });
 
-            SrvPrioridadesEventos.Obtener().then(function (prioridades) {
-
+            SrvPrioridadesEventos.Obtener().then(function (prioridades) {    
                 var prioridadesData = prioridades.Datos;
 
                 // Grid de casos
@@ -1565,16 +1564,18 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         if (abierta) {
                             e.component.collapseAll(-1);
                         } else {
+                            e.component.collapseAll(-1);
                             e.component.expandRow(clickedRowKey);
                         }
                     },
-                    onSelectionChanged(e) {
-                        e.component.collapseAll(-1);
-                        setTimeout(function () {
-                            e.component.expandRow(e.currentSelectedRowKeys[0]);
-                        }, 10);
+                    //onSelectionChanged(e) {
+                    //    e.component.collapseAll(-1);
+                    //    e.component.expandRow(e.key);
+                    //    //setTimeout(function () {
+                    //    //    e.component.expandRow(e.currentSelectedRowKeys[0]);
+                    //    //}, 10);
 
-                    },
+                    //},
                     columns: [
                         {
                             caption: "Gestión",
@@ -1710,6 +1711,32 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             }
                         },
                         {
+                            caption: 'Transacción',
+                            dataField: 'IntTransaccion',
+                            visible: Valores_Defecto.IntMostrarTransDoc,
+                            showInColumnChooser: false,
+                        },
+                        {
+                            caption: 'Documento',
+                            dataField: 'IntDocumento',
+                            visible: Valores_Defecto.IntMostrarTransDoc,
+                            showInColumnChooser: false,
+                        },
+                        //{
+                        //    caption: 'Fecha Vence',
+                        //    visible: Valores_Defecto.IntMostrarFecVen,
+                        //    cellTemplate: function (container, options) {
+                        //        console.log(options)
+                        //        if (Valores_Defecto.IntMostrarFecVen) {
+                        //            SrvDocumentos.ObtenerDocTrxSinPermiso(options.data.IntTransaccion, options.data.IntDocumento).then(function (data) {
+                        //                var fecha = moment(data.DatVencimiento);
+                        //                var fechaFormateada = fecha.format("YYYY-MM-DD hh:mm a")
+                        //                $('<span>' + (fechaFormateada) + '</span>').appendTo(container);
+                        //            });
+                        //        }
+                        //    },
+                        //},
+                        {
                             caption: 'Tercero',
                             dataField: 'StrTercero',
                             dataType: 'string',
@@ -1739,7 +1766,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         {
                             caption: 'Referencia',
                             dataField: 'StrReferencia',
-                            width: 0,
+                            visible: false
                         },
                         {
                             caption: 'Recibió',
@@ -1790,25 +1817,42 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             format: "yyyy-MM-dd hh:mm a",
                         },
                         {
-                            caption: 'Fecha proyectada',
+                            caption: Valores_Defecto.StrDesFecha1,
                             dataField: 'DatFechaProy',
                             dataType: 'datetime',
                             format: "yyyy-MM-dd hh:mm a",
-                            visible: false
+                            visible: Valores_Defecto.IntFecha1,
+                            showInColumnChooser: false,
                         },
                         {
-                            caption: 'Segunda fecha proyectada',
+                            caption: Valores_Defecto.StrDesFecha2,
                             dataField: 'DatFecha2',
                             dataType: 'datetime',
                             format: "yyyy-MM-dd hh:mm a",
-                            visible: false
+                            visible: Valores_Defecto.IntFecha2,
+                            showInColumnChooser: false,
+                        },
+                        {
+                            caption: Valores_Defecto.StrDesFecha3,
+                            dataField: 'DatFecha3',
+                            dataType: 'datetime',
+                            format: "yyyy-MM-dd hh:mm a",
+                            visible: Valores_Defecto.IntFecha3,
+                            showInColumnChooser: false,
+                        },
+                        {
+                            caption: Valores_Defecto.StrDesFecha4,
+                            dataField: 'DatFecha4',
+                            dataType: 'datetime',
+                            format: "yyyy-MM-dd hh:mm a",
+                            visible: Valores_Defecto.IntFecha4,
+                            showInColumnChooser: false,
                         },
                         {
                             caption: 'Fecha de cierre',
                             dataField: 'DatFechaCerro',
                             dataType: 'datetime',
                             format: "yyyy-MM-dd hh:mm a",
-                            visible: false
                         },
                         {
                             caption: 'Usuario asignado',
@@ -1823,14 +1867,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         //    caption: 'IntEmpresa',
                         //    dataField: 'IntEmpresa'
                         //},
-                        //{
-                        //    caption: 'IntTransaccion',
-                        //    dataField: 'IntTransaccion'
-                        //},
-                        //{
-                        //    caption: 'IntDocumento',
-                        //    dataField: 'IntDocumento'
-                        //},
+
                         //{
                         //    caption: 'Oportunidad',
                         //    dataField: 'Oportunidad'
@@ -1851,14 +1888,6 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         //    caption: 'DatFechaDiagnostico',
                         //    dataField: 'DatFechaDiagnostico'
                         //},                
-                        //{
-                        //    caption: 'DatFecha3',
-                        //    dataField: 'DatFecha3'
-                        //},
-                        //{
-                        //    caption: 'DatFecha4',
-                        //    dataField: 'DatFecha4'
-                        //},
                         //{
                         //    caption: 'StrSolucion',
                         //    dataField: 'StrSolucion'
@@ -1992,6 +2021,34 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
         $("#casos_prioridad").removeClass("d-none");
     } else {
         $("#casos_prioridad").addClass("d-none");
+    }
+
+    if (Valores_Defecto.IntFecha1) {
+        $("#casosgestion_fecha1").removeClass("d-none");
+        //document.querySelector('#dato1IdT').innerText = valorIdlabelT;
+    } else {
+        $("#casosgestion_fecha1").addClass("d-none");
+    }
+
+
+    if (Valores_Defecto.IntFecha2) {
+        $("#casosgestion_fecha2").removeClass("d-none");
+    } else {
+        $("#casosgestion_fecha2").addClass("d-none");
+    }
+
+
+    if (Valores_Defecto.IntFecha3) {
+        $("#casosgestion_fecha3").removeClass("d-none");
+    } else {
+        $("#casosgestion_fecha3").addClass("d-none");
+    }
+
+
+    if (Valores_Defecto.IntFecha4) {
+        $("#casosgestion_fecha4").removeClass("d-none");
+    } else {
+        $("#casosgestion_fecha4").addClass("d-none");
     }
 
     var estado_gestion = false;
@@ -2983,18 +3040,70 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                 {
                     caption: 'Tipo',
                     dataField: 'StrTipoEvento',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdTipo',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/TiposEvento/ObtenerLista?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdTipo',
+                        displayExpr: 'StrDescripcion',
+                    }
                 },
                 {
                     caption: 'Nivel',
                     dataField: 'IntNivel',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IntIdNivel',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/NivelEvento/ObtenerLista?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IntIdNivel',
+                        displayExpr: 'StrDescripcion',
+                    }
                 },
                 {
                     caption: 'Estado',
                     dataField: 'IntEstadoEvento',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IntIdEstado',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Estados/ObtenerLista?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IntIdEstado',
+                        displayExpr: 'StrDescripcion',
+                    }
                 },
                 {
                     caption: 'Actividad',
                     dataField: 'StrActividad',
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdActividad',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Actividades/ConsultarNew?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdActividad',
+                        displayExpr: 'StrDescripcion',
+                    }
                 },
                 {
                     caption: 'Fecha',

@@ -1393,11 +1393,12 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	});
 
 	SrvParametrosGenerales.Obtener().then(function (data) {
+        console.log(data.Datos)
 
-	    valorIdlabelT = data.Datos.StrTerceroDato1;
+        valorIdlabelT = (data.Datos.StrTerceroDato1 == "" || data.Datos.StrTerceroDato1 == null) ? "Dato 1" : data.Datos.StrTerceroDato1;
 	    document.querySelector('#dato1IdT').innerText = valorIdlabelT;
 
-	    valorIdLabelP1T = data.Datos.StrTerceroParametro1;
+	    valorIdLabelP1T = (data.Datos.StrTerceroParametro1 == "" || data.Datos.StrTerceroParametro1 == null) ? "Parametro 1" : data.Datos.StrTerceroParametro1;
 	    document.querySelector('#parametro1IdT').innerText = valorIdLabelP1T;
 
 	});
