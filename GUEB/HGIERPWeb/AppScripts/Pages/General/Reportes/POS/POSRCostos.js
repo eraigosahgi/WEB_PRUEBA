@@ -786,6 +786,7 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
         type: "success",
         width: 120,
         onClick: function (e) {
+            sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
             POSRCostos_GenerarReporte();
         }
     });
@@ -814,7 +815,7 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
                     LimpiarConsultaPOSRCostos();
 
                     if (txt_hgi_POSRCostos_Plantilla != "" && txt_hgi_POSRCostos_Plantilla != undefined) {
-                        POSRCostos_CargarPlantillasReporte();
+                        //POSRCostos_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_POSRCostos_Reporte, txt_hgi_POSRCostos_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             POSRCostos_ConsultaDatos(datos, filtros_columnas);
@@ -835,6 +836,8 @@ app.controller('POSRCostosController', function POSRCostosController($scope, $ro
     }
 
     function POSRCostos_ConsultaDatos(datos, filtros_columnas) {
+
+        sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
         gridDatos = $('#dataGridReportePOSRCostos').dxDataGrid({
 

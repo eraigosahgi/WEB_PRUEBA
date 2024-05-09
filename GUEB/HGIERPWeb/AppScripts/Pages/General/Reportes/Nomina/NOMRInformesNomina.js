@@ -786,6 +786,7 @@ app.controller('NOMRInformesNominaController', function NOMRInformesNominaContro
         type: "success",
         width: 120,
         onClick: function (e) {
+            sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
             NOMRInformesNomina_GenerarReporte();
         }
     });
@@ -814,7 +815,7 @@ app.controller('NOMRInformesNominaController', function NOMRInformesNominaContro
                     LimpiarConsultaNOMRInformesNomina();
 
                     if (txt_hgi_NOMRInformesNomina_Plantilla != "" && txt_hgi_NOMRInformesNomina_Plantilla != undefined) {
-                        NOMRInformesNomina_CargarPlantillasReporte();
+                        //NOMRInformesNomina_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_NOMRInformesNomina_Reporte, txt_hgi_NOMRInformesNomina_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             NOMRInformesNomina_ConsultaDatos(datos, filtros_columnas);
@@ -835,6 +836,8 @@ app.controller('NOMRInformesNominaController', function NOMRInformesNominaContro
     }
 
     function NOMRInformesNomina_ConsultaDatos(datos, filtros_columnas) {
+
+        sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
         gridDatos = $('#dataGridReporteNOMRInformesNomina').dxDataGrid({
 

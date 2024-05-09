@@ -786,6 +786,7 @@ app.controller('ADRTesoreriaController', function ADRTesoreriaController($scope,
         type: "success",
         width: 120,
         onClick: function (e) {
+            sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
             ADRTesoreria_GenerarReporte();
         }
     });
@@ -814,7 +815,7 @@ app.controller('ADRTesoreriaController', function ADRTesoreriaController($scope,
                     LimpiarConsultaADRTesoreria();
 
                     if (txt_hgi_ADRTesoreria_Plantilla != "" && txt_hgi_ADRTesoreria_Plantilla != undefined) {
-                        ADRTesoreria_CargarPlantillasReporte();
+                        //ADRTesoreria_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_ADRTesoreria_Reporte, txt_hgi_ADRTesoreria_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             ADRTesoreria_ConsultaDatos(datos, filtros_columnas);
@@ -835,6 +836,8 @@ app.controller('ADRTesoreriaController', function ADRTesoreriaController($scope,
     }
 
     function ADRTesoreria_ConsultaDatos(datos, filtros_columnas) {
+
+        sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
         gridDatos = $('#dataGridReporteADRTesoreria').dxDataGrid({
 

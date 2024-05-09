@@ -799,6 +799,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
         type: "success",
         width: 120,
         onClick: function (e) {
+            sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
             POSRMaestros_GenerarReporte();
         }
     });
@@ -827,7 +828,7 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
                     LimpiarConsultaPOSRMaestros();
 
                     if (txt_hgi_POSRMaestros_Plantilla != "" && txt_hgi_POSRMaestros_Plantilla != undefined) {
-                        POSRMaestros_CargarPlantillasReporte();
+                        //POSRMaestros_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Maestros, txt_hgi_POSRMaestros_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             POSRMaestros_ConsultaDatos(datos, filtros_columnas);
@@ -847,6 +848,8 @@ app.controller('POSRMaestrosController', function POSRMaestrosController($scope,
     }
 
     function POSRMaestros_ConsultaDatos(datos, filtros_columnas) {
+
+        sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
         gridDatos = $('#ReportesMaestros_GridReportes').dxDataGrid({
 

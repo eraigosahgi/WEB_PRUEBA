@@ -786,6 +786,7 @@ app.controller('ADRPedidosController', function ADRPedidosController($scope, $ro
         type: "success",
         width: 120,
         onClick: function (e) {
+            sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
             ADRPedidos_GenerarReporte();
         }
     });
@@ -814,7 +815,7 @@ app.controller('ADRPedidosController', function ADRPedidosController($scope, $ro
                     LimpiarConsultaADRPedidos();
 
                     if (txt_hgi_ADRPedidos_Plantilla != "" && txt_hgi_ADRPedidos_Plantilla != undefined) {
-                        ADRPedidos_CargarPlantillasReporte();
+                        //ADRPedidos_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_ADRPedidos_Reporte, txt_hgi_ADRPedidos_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             ADRPedidos_ConsultaDatos(datos, filtros_columnas);
@@ -835,6 +836,8 @@ app.controller('ADRPedidosController', function ADRPedidosController($scope, $ro
     }
 
     function ADRPedidos_ConsultaDatos(datos, filtros_columnas) {
+
+        sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
         gridDatos = $('#dataGridReporteADRPedidos').dxDataGrid({
 

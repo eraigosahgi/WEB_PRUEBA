@@ -585,7 +585,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                             columns: datos.Lista_Columna,
                             summary: datos.summary
                         });
-                        console.log("Malo: ", datos.Lista_Columna);
+                        //console.log("Malo: ", datos.Lista_Columna);
                     } catch (e) { }
                 }, error: function (error) {
                     LoadSwalBasic("error", "Error en el proceso de consulta", error.responseText, 'btn-danger', 'Aceptar');
@@ -789,6 +789,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
         type: "success",
         width: 120,
         onClick: function (e) {
+            sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
             ADRDocumentos_GenerarReporte();
         }
     });
@@ -817,7 +818,7 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
                     LimpiarConsultaADRDocumentos();
 
                     if (txt_hgi_ADRDocumentos_Plantilla != "" && txt_hgi_ADRDocumentos_Plantilla != undefined) {
-                        ADRDocumentos_CargarPlantillasReporte();
+                        //ADRDocumentos_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_ADRDocumentos_Reporte, txt_hgi_ADRDocumentos_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             ADRDocumentos_ConsultaDatos(datos, filtros_columnas);
@@ -840,12 +841,14 @@ app.controller('ADRDocumentosController', function ADRDocumentosController($scop
 
     function ADRDocumentos_ConsultaDatos(datos, filtros_columnas) {
 
-        if (filtros_columnas != null && filtros_columnas != "" && filtros_columnas != undefined) {
-            var cargar_columnas = JSON.parse(filtros_columnas).columns;
-            var cargar_pageSize = JSON.parse(filtros_columnas).pageSize;
-        }
+        sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
-        console.log("Bueno: ", cargar_columnas);
+        //if (filtros_columnas != null && filtros_columnas != "" && filtros_columnas != undefined) {
+        //    var cargar_columnas = JSON.parse(filtros_columnas).columns;
+        //    var cargar_pageSize = JSON.parse(filtros_columnas).pageSize;
+        //}
+
+        //console.log("Bueno: ", cargar_columnas);
 
         gridDatos = $('#ADRDocumentos_GridReportes').dxDataGrid({
 

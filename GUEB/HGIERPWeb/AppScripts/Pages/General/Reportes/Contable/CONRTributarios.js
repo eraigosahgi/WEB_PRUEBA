@@ -786,6 +786,7 @@ app.controller('CONRTributariosController', function CONRTributariosController($
         type: "success",
         width: 120,
         onClick: function (e) {
+            sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
             CONRTributarios_GenerarReporte();
         }
     });
@@ -814,7 +815,7 @@ app.controller('CONRTributariosController', function CONRTributariosController($
                     LimpiarConsultaCONRTributarios();
 
                     if (txt_hgi_CONRTributarios_Plantilla != "" && txt_hgi_CONRTributarios_Plantilla != undefined) {
-                        CONRTributarios_CargarPlantillasReporte();
+                        //CONRTributarios_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_CONRTributarios_Reporte, txt_hgi_CONRTributarios_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             CONRTributarios_ConsultaDatos(datos, filtros_columnas);
@@ -835,6 +836,8 @@ app.controller('CONRTributariosController', function CONRTributariosController($
     }
 
     function CONRTributarios_ConsultaDatos(datos, filtros_columnas) {
+
+        sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
         gridDatos = $('#dataGridReporteCONRTributarios').dxDataGrid({
 

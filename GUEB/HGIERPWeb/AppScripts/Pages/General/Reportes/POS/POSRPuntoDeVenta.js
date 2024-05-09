@@ -788,6 +788,7 @@ app.controller('POSRPuntoDeVentaController', function POSRPuntoDeVentaController
         type: "success",
         width: 120,
         onClick: function (e) {
+            sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
             POSRPuntoDeVenta_GenerarReporte();
         }
     });
@@ -816,7 +817,7 @@ app.controller('POSRPuntoDeVentaController', function POSRPuntoDeVentaController
                     POSRPuntoDeVenta_LimpiarConsulta();
 
                     if (txt_hgi_POSRPuntoDeVenta_Plantilla != "" && txt_hgi_POSRPuntoDeVenta_Plantilla != undefined) {
-                        POSRPuntoDeVenta_CargarPlantilla();
+                        //POSRPuntoDeVenta_CargarPlantilla();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_POSRPuntoDeVenta_Reporte, txt_hgi_POSRPuntoDeVenta_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             POSRPuntoDeVenta_ConsultaDatos(datos, filtros_columnas);
@@ -836,6 +837,8 @@ app.controller('POSRPuntoDeVentaController', function POSRPuntoDeVentaController
     }
 
     function POSRPuntoDeVenta_ConsultaDatos(datos, filtros_columnas) {
+
+        sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
         gridDatos = $('#POSRPuntoDeVenta_GridReportes').dxDataGrid({
 

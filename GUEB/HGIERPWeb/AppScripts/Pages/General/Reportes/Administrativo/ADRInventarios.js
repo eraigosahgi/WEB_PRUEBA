@@ -779,6 +779,7 @@ app.controller('ADRInventariosController', function ADRInventariosController($sc
         type: "success",
         width: 120,
         onClick: function (e) {
+            sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
             ADRInventarios_GenerarReporte();
         }
     });
@@ -807,7 +808,7 @@ app.controller('ADRInventariosController', function ADRInventariosController($sc
                     LimpiarConsultaADRInventarios();
 
                     if (txt_hgi_ADRInventarios_Plantilla != "" && txt_hgi_ADRInventarios_Plantilla != undefined) {
-                        ADRInventarios_CargarPlantillaReporte();
+                        //ADRInventarios_CargarPlantillaReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Inventarios, txt_hgi_ADRInventarios_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             ADRInventarios_ConsultaDatos(datos, filtros_columnas);
@@ -828,6 +829,8 @@ app.controller('ADRInventariosController', function ADRInventariosController($sc
     }
 
     function ADRInventarios_ConsultaDatos(datos, filtros_columnas) {
+
+        sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
         gridDatos = $('#dataGridReporteADRInventarios').dxDataGrid({
 

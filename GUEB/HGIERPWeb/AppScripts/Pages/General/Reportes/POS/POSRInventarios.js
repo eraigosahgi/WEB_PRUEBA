@@ -779,6 +779,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
         type: "success",
         width: 120,
         onClick: function (e) {
+            sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
             POSRInventarios_GenerarReporte();
         }
     });
@@ -807,7 +808,7 @@ app.controller('POSRInventariosController', function POSRInventariosController($
                     LimpiarConsultaPOSRInventarios();
 
                     if (txt_hgi_POSRInventarios_Plantilla != "" && txt_hgi_POSRInventarios_Plantilla != undefined) {
-                        POSRInventarios_CargarPlantillaReporte();
+                        //POSRInventarios_CargarPlantillaReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_Reporte_Inventarios, txt_hgi_POSRInventarios_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             POSRInventarios_ConsultaDatos(datos, filtros_columnas);
@@ -828,6 +829,8 @@ app.controller('POSRInventariosController', function POSRInventariosController($
     }
 
     function POSRInventarios_ConsultaDatos(datos, filtros_columnas) {
+
+        sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
         gridDatos = $('#dataGridReportePOSRInventarios').dxDataGrid({
 

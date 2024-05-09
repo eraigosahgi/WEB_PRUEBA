@@ -786,6 +786,7 @@ app.controller('CONRContablesController', function CONRContablesController($scop
         type: "success",
         width: 120,
         onClick: function (e) {
+            sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
             CONRContables_GenerarReporte();
         }
     });
@@ -814,7 +815,7 @@ app.controller('CONRContablesController', function CONRContablesController($scop
                     LimpiarConsultaCONRContables();
 
                     if (txt_hgi_CONRContables_Plantilla != "" && txt_hgi_CONRContables_Plantilla != undefined) {
-                        CONRContables_CargarPlantillasReporte();
+                        //CONRContables_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_CONRContables_Reporte, txt_hgi_CONRContables_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             CONRContables_ConsultaDatos(datos, filtros_columnas);
@@ -835,6 +836,8 @@ app.controller('CONRContablesController', function CONRContablesController($scop
     }
 
     function CONRContables_ConsultaDatos(datos, filtros_columnas) {
+
+        sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
         gridDatos = $('#dataGridReporteCONRContables').dxDataGrid({
 

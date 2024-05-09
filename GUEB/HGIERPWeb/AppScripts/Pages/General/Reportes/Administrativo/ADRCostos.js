@@ -786,6 +786,7 @@ app.controller('ADRCostosController', function ADRCostosController($scope, $root
         type: "success",
         width: 120,
         onClick: function (e) {
+            sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
             ADRCostos_GenerarReporte();
         }
     });
@@ -814,7 +815,7 @@ app.controller('ADRCostosController', function ADRCostosController($scope, $root
                     LimpiarConsultaADRCostos();
 
                     if (txt_hgi_ADRCostos_Plantilla != "" && txt_hgi_ADRCostos_Plantilla != undefined) {
-                        ADRCostos_CargarPlantillasReporte();
+                        //ADRCostos_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_ADRCostos_Reporte, txt_hgi_ADRCostos_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             ADRCostos_ConsultaDatos(datos, filtros_columnas);
@@ -835,6 +836,8 @@ app.controller('ADRCostosController', function ADRCostosController($scope, $root
     }
 
     function ADRCostos_ConsultaDatos(datos, filtros_columnas) {
+
+        sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
         gridDatos = $('#dataGridReporteADRCostos').dxDataGrid({
 

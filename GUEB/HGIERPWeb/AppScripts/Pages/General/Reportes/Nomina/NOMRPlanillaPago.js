@@ -786,6 +786,7 @@ app.controller('NOMRPlanillaPagoController', function NOMRPlanillaPagoController
         type: "success",
         width: 120,
         onClick: function (e) {
+            sessionStorage.setItem('dx-widget-gallery-data-grid-storing', '{}');
             NOMRPlanillaPago_GenerarReporte();
         }
     });
@@ -814,7 +815,7 @@ app.controller('NOMRPlanillaPagoController', function NOMRPlanillaPagoController
                     LimpiarConsultaNOMRPlanillaPago();
 
                     if (txt_hgi_NOMRPlanillaPago_Plantilla != "" && txt_hgi_NOMRPlanillaPago_Plantilla != undefined) {
-                        NOMRPlanillaPago_CargarPlantillasReporte();
+                        //NOMRPlanillaPago_CargarPlantillasReporte();
                         SrvPlantillasReportes.ConsultarCamposPlantilla(txt_hgi_NOMRPlanillaPago_Reporte, txt_hgi_NOMRPlanillaPago_Plantilla).then(function (filtros_columnas) {
                             $('#wait').hide();
                             NOMRPlanillaPago_ConsultaDatos(datos, filtros_columnas);
@@ -835,6 +836,8 @@ app.controller('NOMRPlanillaPagoController', function NOMRPlanillaPagoController
     }
 
     function NOMRPlanillaPago_ConsultaDatos(datos, filtros_columnas) {
+
+        sessionStorage.setItem('dx-widget-gallery-data-grid-storing', filtros_columnas);
 
         gridDatos = $('#dataGridReporteNOMRPlanillaPago').dxDataGrid({
 
