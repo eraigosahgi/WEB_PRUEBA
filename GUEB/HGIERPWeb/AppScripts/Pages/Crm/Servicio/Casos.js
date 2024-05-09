@@ -1645,7 +1645,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                     container.context.title = txtPrioridad;
 
                                     if (Valores_Defecto.IntColorEstado == 2) {
-                                        $("<div class='d-inline-flex justify-content-center align-items-center' style='padding-left: 17px;'>")
+                                        $("<div class='d-inline-flex justify-content-center align-items-center' style='padding-left: 12%;'>")
                                             .append($("<div title='" + txtPrioridad + "' style='height: 25px; width: 25px; text-align: center; line-height: 25px; border-radius: 50%; font-weight: bold; color:" + txtColor + "; background-color:" + colorBgPrioridad + ";'>" + prioridadCaso + "</div>"))
                                             .append($("<div class='ml-1'>-</div>"))
                                             .append($("<div class='ml-1'>" + datos.StrDescripcion + "</div>"))
@@ -1704,7 +1704,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 
                                     container.context.title = txtEstado;
                                     if (Valores_Defecto.IntColorEstado == 1) {
-                                        $("<div class='d-inline-flex justify-content-center align-items-center' style='padding-left: 17px;'>")
+                                        $("<div class='d-inline-flex justify-content-center align-items-center' style='padding-left: 12%;'>")
                                             .append($("<div title='" + txtEstado + "' style='height: 25px; width: 25px; text-align: center; line-height: 25px; border-radius: 50%; font-weight: bold; color:" + txtColor + "; background-color:" + colorBgEstado + ";'>" + estadoCaso + "</div>"))
                                             .append($("<div class='ml-1'>-</div>"))
                                             .append($("<div class='ml-1'>" + datos.StrDescripcion + "</div>"))
@@ -3434,7 +3434,11 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                         value: ""
                     });
 
-                    envia_foco_al_siguiente_campo(27107172);
+                    if (NitEmpresa == "811021438") {
+                        envia_foco_al_siguiente_campo(27107173);
+                    } else {
+                        envia_foco_al_siguiente_campo(27107172);
+                    }
 
                 });
             }
