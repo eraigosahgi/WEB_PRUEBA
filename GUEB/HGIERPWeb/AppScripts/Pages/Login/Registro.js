@@ -231,7 +231,12 @@ app.controller('GestionRegistroController', function GestionRegistroController($
                     validationRules: [{
                         type: "required",
                         message: "La dirección es requerida."
-                    }]
+                    },
+					 {
+					     type: 'stringLength',
+					     max: 50,
+					     message: 'La dirección no puede contener mas de 50 caracteres',
+					 }]
                 });
 
                 $("#txtRegistro_Email").dxTextBox({
