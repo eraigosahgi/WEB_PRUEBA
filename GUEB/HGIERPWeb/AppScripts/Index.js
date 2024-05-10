@@ -967,7 +967,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 		        break;
                 // Gestion Comercial
 		    case "Oportunidades":
-		        PageInfo = { templateUrl: "../Pages/Crm/Servicio/OportunidadesConsulta.html", tituloPagina: "Oportunidades", rutaPagina: "Oportunidades" };
+		        PageInfo = { templateUrl: "../Pages/Crm/Gestion_Comercial/OportunidadesConsulta.html", tituloPagina: "Oportunidades", rutaPagina: "Oportunidades" };
 		        break;
 			    // Visor Gerencial
 			case "VisorGerencial":
