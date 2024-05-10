@@ -30,7 +30,7 @@ namespace HGIWebApi.ApiControllers
             {
 
                 case 27:
-                    CodigoOpcion = CodigosPermisos.ReferenciasCasos;//Permiso CRM
+                    CodigoOpcion = CodigosPermisos.CrmReferenciasCasos;//Permiso CRM
                     break;
                 default:
                     CodigoOpcion = CodigosPermisos.Referencias; //Permiso administrativo

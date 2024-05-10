@@ -29,7 +29,7 @@ namespace HGIWebApi.ApiControllers
     public class EventosRelacionadosApiController : ApiController
     {
 
-        private string CodigoOpcion = CodigosPermisos.Casos;
+        private string CodigoOpcion = CodigosPermisos.CrmCasos;
 
 
         #region Insertar

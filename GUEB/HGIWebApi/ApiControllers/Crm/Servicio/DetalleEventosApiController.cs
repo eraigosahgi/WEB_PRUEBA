@@ -26,7 +26,7 @@ namespace HGIWebApi.ApiControllers
     public class DetalleEventosApiController : ApiController
     {
 
-        private string CodigoOpcion = CodigosPermisos.Casos;
+        private string CodigoOpcion = CodigosPermisos.CrmCasos;
 
         #region Insertar
         [JwtAuthentication]

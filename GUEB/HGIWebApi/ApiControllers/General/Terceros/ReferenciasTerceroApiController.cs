@@ -28,7 +28,7 @@ namespace HGIWebApi.ApiControllers
 
         //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
         //En caso de no existir crearlo con el nombre del controlador
-        private string CodigoOpcion = CodigosPermisos.ReferenciasCasos;
+        private string CodigoOpcion = CodigosPermisos.CrmReferenciasCasos;
 
         private void ActualizarPermisoAplicacion()
         {
@@ -38,7 +38,7 @@ namespace HGIWebApi.ApiControllers
             {
 
                 case 27:
-                    CodigoOpcion = CodigosPermisos.ReferenciasCasos;//Permiso CRM
+                    CodigoOpcion = CodigosPermisos.CrmReferenciasCasos;//Permiso CRM
                     break;
                 default:
                     CodigoOpcion = CodigosPermisos.Referencias; //Permiso administrativo

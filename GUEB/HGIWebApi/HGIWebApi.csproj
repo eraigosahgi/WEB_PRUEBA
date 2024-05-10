@@ -427,6 +427,7 @@
     <Compile Include="ApiControllers\Crm\EstadosXTipoEventoApiController.cs" />
     <Compile Include="ApiControllers\Crm\EventosAlertaApiController.cs" />
     <Compile Include="ApiControllers\Crm\FuentesApiController.cs" />
+    <Compile Include="ApiControllers\Crm\Gestion_Comercial\OportunidadesApiController.cs" />
     <Compile Include="ApiControllers\Crm\NivelEventoApiController.cs" />
     <Compile Include="ApiControllers\Crm\ReferenciaLineaApiController.cs" />
     <Compile Include="ApiControllers\Crm\ReferenciaMarcaApiController.cs" />
@@ -730,7 +731,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:55557/</IISUrl>
+          <IISUrl>http://localhost:60630/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

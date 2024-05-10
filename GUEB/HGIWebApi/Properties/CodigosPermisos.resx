@@ -819,46 +819,49 @@
   <data name="Categorias" xml:space="preserve">
     <value>2310118</value>
   </data>
-  <data name="Areas" xml:space="preserve">
+  <data name="CrmAreas" xml:space="preserve">
     <value>2710701</value>
   </data>
-  <data name="Estados" xml:space="preserve">
+  <data name="CrmEstados" xml:space="preserve">
     <value>2710705</value>
   </data>
-  <data name="ReferenciasCasos" xml:space="preserve">
+  <data name="CrmReferenciasCasos" xml:space="preserve">
     <value>2710706</value>
   </data>
-  <data name="CausasCrm" xml:space="preserve">
+  <data name="CrmCausas" xml:space="preserve">
     <value>2710707</value>
   </data>
-  <data name="Fuentes" xml:space="preserve">
+  <data name="CrmFuentes" xml:space="preserve">
     <value>27107010</value>
   </data>
-  <data name="Niveles" xml:space="preserve">
+  <data name="CrmNiveles" xml:space="preserve">
     <value>27107014</value>
   </data>
-  <data name="Resultados" xml:space="preserve">
+  <data name="CrmResultados" xml:space="preserve">
     <value>27107011</value>
   </data>
-  <data name="TiposCasos" xml:space="preserve">
+  <data name="CrmTiposCasos" xml:space="preserve">
     <value>2710702</value>
   </data>
-  <data name="Actividades" xml:space="preserve">
+  <data name="CrmActividades" xml:space="preserve">
     <value>2710703</value>
   </data>
-  <data name="Diagnosticos" xml:space="preserve">
+  <data name="CrmDiagnosticos" xml:space="preserve">
     <value>2710704</value>
   </data>
-  <data name="Versiones" xml:space="preserve">
+  <data name="CrmVersiones" xml:space="preserve">
     <value>2710708</value>
   </data>
-  <data name="ReferenciaMarca" xml:space="preserve">
+  <data name="CrmReferenciaMarca" xml:space="preserve">
     <value>27107012</value>
   </data>
-  <data name="ReferenciaLinea" xml:space="preserve">
+  <data name="CrmReferenciaLinea" xml:space="preserve">
     <value>27107013</value>
   </data>
-  <data name="Casos" xml:space="preserve">
+  <data name="CrmCasos" xml:space="preserve">
     <value>2710712</value>
+  </data>
+  <data name="CrmOportunidades" xml:space="preserve">
+    <value>2710721</value>
   </data>
 </root>

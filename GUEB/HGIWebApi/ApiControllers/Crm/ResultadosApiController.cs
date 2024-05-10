@@ -29,7 +29,7 @@ namespace HGIWebApi.ApiControllers.Crm
 
 		//VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
 		//En caso de no existir crearlo con el nombre del controlador
-        private string CodigoOpcion = CodigosPermisos.Resultados;
+        private string CodigoOpcion = CodigosPermisos.CrmResultados;
 
 
         #region Insertar

@@ -22,7 +22,7 @@ namespace HGIWebApi.ApiControllers
     public class CasosApiController : ApiController
     {
         // Código permiso
-        private string CodigoOpcion = CodigosPermisos.Casos;
+        private string CodigoOpcion = CodigosPermisos.CrmCasos;
 
         #region Consultar
         /// <summary>

@@ -68,6 +68,7 @@
     <Compile Include="..\Documentacion\GlobalAssemblyInfo.cs">
       <Link>Properties\GlobalAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="Gestion_Comercial\Ctrl_Oportunidades.cs" />
     <Compile Include="Maestros\Ctrl_Actividades.cs" />
     <Compile Include="Maestros\Ctrl_ActividadTipoEvento.cs" />
     <Compile Include="Maestros\Ctrl_AgendaEstados.cs" />
