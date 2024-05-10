@@ -682,6 +682,7 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 d.StrCrmParametro1,
                 d.StrCrmParametro2,
                 d.StrCrmParametro3,
+                d.StrCrmParametro4,
                 d.StrCuentaInventario,
                 d.StrDesAutoRetencion,
                 d.StrDescripcionOtros,

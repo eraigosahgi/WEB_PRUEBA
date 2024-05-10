@@ -470,15 +470,15 @@ namespace HGICtrlGeneral
                     objeto.StrTerceroParametro5 = "Parametro 5";
                 }
 
-                objeto.StrCrmParametro1 = "Parametro1";
-                objeto.StrCrmParametro2 = "Parametro2";
+                //objeto.StrCrmParametro1 = "Parametro1";
+                //objeto.StrCrmParametro2 = "Parametro2";
                 objeto.StrCrmParametro3 = "Parametro3";
-                objeto.IntFecha1 = 1;
-                objeto.IntFecha2 = 1;
-                objeto.StrDesFecha1 = "FechaPr";
-                objeto.StrDesFecha2 = "Fecha2";
-                objeto.StrDesFecha3 = "Fecha3";
-                objeto.StrDesFecha4 = "Fecha4";
+                //objeto.IntFecha1 = 1;
+                //objeto.IntFecha2 = 1;
+                //objeto.StrDesFecha1 = "FechaPr";
+                //objeto.StrDesFecha2 = "Fecha2";
+                //objeto.StrDesFecha3 = "Fecha3";
+                //objeto.StrDesFecha4 = "Fecha4";
 
                 if (objeto.StrNombreContactoTecnico1 == string.Empty)
                 {
@@ -710,6 +710,28 @@ namespace HGICtrlGeneral
                     objeto_retorno.StrDescSerie1 = objeto.StrDescSerie1;
                     objeto_retorno.StrDescSerie2 = objeto.StrDescSerie2;
                     objeto_retorno.StrDescSerie3 = objeto.StrDescSerie3;
+                    objeto_retorno.IntCasoValidaContrato = objeto.IntCasoValidaContrato;
+
+                    //Campos pestaña Admin/Cartera
+                    objeto_retorno.IntControlDiasCartera = objeto.IntControlDiasCartera;
+                    objeto_retorno.IntDiasBloqueoCartera = objeto.IntDiasBloqueoCartera;
+
+                    //Campos pestaña Admin/CRM
+                    objeto_retorno.StrCrmParametro1 = objeto.StrCrmParametro1;
+                    objeto_retorno.StrCrmParametro2 = objeto.StrCrmParametro2;
+                    objeto_retorno.IntMostrarTransDoc = objeto.IntMostrarTransDoc;
+                    objeto_retorno.IntMostrarFecVen = objeto.IntMostrarFecVen;
+                    objeto_retorno.IntModFechas = objeto.IntModFechas;
+                    objeto_retorno.IntFecha1 = objeto.IntFecha1;
+                    objeto_retorno.IntFecha2 = objeto.IntFecha2;
+                    objeto_retorno.IntFecha3 = objeto.IntFecha3;
+                    objeto_retorno.IntFecha4 = objeto.IntFecha4;
+                    objeto_retorno.StrDesFecha1 = objeto.StrDesFecha1;
+                    objeto_retorno.StrDesFecha2 = objeto.StrDesFecha2;
+                    objeto_retorno.StrDesFecha3 = objeto.StrDesFecha3;
+                    objeto_retorno.StrDesFecha4 = objeto.StrDesFecha4;
+                    objeto_retorno.StrCrmParametro4 = objeto.StrCrmParametro4;
+                    objeto_retorno.IntColorEstado = objeto.IntColorEstado;
 
                     //Campos pestaña Contable
                     objeto_retorno.IntInterfazLinea = objeto.IntInterfazLinea;

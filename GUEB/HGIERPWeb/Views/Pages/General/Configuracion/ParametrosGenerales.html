@@ -671,9 +671,11 @@
                                     <ul class="nav nav-tabs ">
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_General" id="tabs_parametrosAdmin_General" class="nav-link border-left-0 active" data-toggle="tab"><i class="icon-compose mr-2"></i> General</a></li>
                                         <li class="nav-item" ng-show="Edicion>=1"><a href="!#tabs_parametrosAdmin_content_Inventarios" id="tabs_parametrosAdmin_Inventarios" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-file-text mr-2"></i> Inventarios</a></li>
+                                        <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_parametrosAdmin_content_Cartera" id="tabs_parametrosAdmin_Cartera" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-wallet mr-2"></i> Cartera</a></li>
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Documentos" id="tabs_parametrosAdmin_Documentos" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-files-empty2 mr-2"></i> Documentos</a></li>
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Formato" id="tabs_parametrosAdmin_Formato" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Formato</a></li>
                                         <li class="nav-item" ng-show="Edicion==1"><a href="!#tabs_parametrosAdmin_content_Pos" id="tabs_parametrosAdmin_Pos" class="nav-link border-right-0" data-toggle="tab"><i class="mi-store-mall-directory mr-2"></i> POS</a></li>
+                                        <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_parametrosAdmin_content_CRM" id="tabs_parametrosAdmin_CRM" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-collaboration mr-2"></i>CRM</a></li>
                                     </ul>
                                 </div>
                             </div>
@@ -791,6 +793,11 @@
                                                 <div class="dx-field-value">
                                                     <div id="TxtPrm_AdminGeneral_IntDecimalesPorcentaje"></div>
                                                 </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="dx-field-value" ng-show="Edicion>1">
+                                                <div id="TxtParametrosGenerales_ValidaCaso"></div>
                                             </div>
                                         </div>
                                     </div>
@@ -922,6 +929,27 @@
                                     </div>
                                 </div>
 
+                                <!--Administrativo/Cartera-->
+                                <div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Cartera" ng-show="Edicion>1">
+                                    <div class="row">
+                                        <div class="col-md-2">
+                                            <label class="font-weight-semibold">Control Dias</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 6px;"></div>
+
+                                            <div class="dx-field">
+                                                <div id="TxtParametrosGenerales_ControlDias"></div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Dias</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtParametrosGenerales_DiasBloqueo"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <!--Administrativo/Documentos-->
                                 <div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Documentos">
                                     <div class="row">
@@ -973,36 +1001,36 @@
                                         </div>
 
                                     </div>
-                                </div>
+                               </div>
 
-                                <!--Administrativo/Formato-->
-                                <!-- <div class="tab-pane p-0" ng-show="Edicion>=-1" id="tabs_parametrosAdmin_content_Formatos">
-                                    <div class="row">
-                                        <div class="col-md-5">
-                                            <!--<div class="dx-field">
-                                                <div class="dx-field-label">
-                                                    Tipo Tercero.
-                                                </div>
-                                                <div class="dx-field-value">
-                                                    <div data-hgi-combo="txtTercero_TipoTercero"></div>
-                                                </div>
-                                            </div>-
+                                    <!--Administrativo/Formato-->
+                                    <!-- <div class="tab-pane p-0" ng-show="Edicion>=-1" id="tabs_parametrosAdmin_content_Formatos">
+            <div class="row">
+                <div class="col-md-5">
+                    <!--<div class="dx-field">
+                        <div class="dx-field-label">
+                            Tipo Tercero.
+                        </div>
+                        <div class="dx-field-value">
+                            <div data-hgi-combo="txtTercero_TipoTercero"></div>
+                        </div>
+                    </div>-
 
-                                            <div>
-                                                <label style="color:#8899a8; margin-bottom:-1%">Campo 1</label>
-                                                <div id="TxtPrm_AdminFormato_StrCampo1"></div>
-                                            </div>
-                                            <br />
+                    <div>
+                        <label style="color:#8899a8; margin-bottom:-1%">Campo 1</label>
+                        <div id="TxtPrm_AdminFormato_StrCampo1"></div>
+                    </div>
+                    <br />
 
-                                            <div>
-                                                <label style="color:#8899a8; margin-bottom:-1%">Campo 2</label>
-                                                <div id="TxtPrm_AdminFormato_StrCampo2"></div>
-                                            </div>
-                                        </div>
+                    <div>
+                        <label style="color:#8899a8; margin-bottom:-1%">Campo 2</label>
+                        <div id="TxtPrm_AdminFormato_StrCampo2"></div>
+                    </div>
+                </div>
 
-                                    </div>
+            </div>
 
-                                </div>-->
+        </div>-->
 
                                 <div class="tab-pane p-0" id="tabs_parametrosAdmin_content_Formato">
                                     <div class="row">
@@ -1018,6 +1046,89 @@
                                                 <div class="dx-field-label">Campo 2</div>
                                                 <div class="dx-field-value">
                                                     <div id="TxtPrm_AdminFormato_StrCampo2"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane p-0" id="tabs_parametrosAdmin_content_CRM" ng-show="Edicion>1">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <label class="font-weight-semibold">Oportunidades</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Parámetro 1</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtPrm_AdminCRM_Parametro1"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Parámetro 2</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtPrm_AdminCRM_Parametro2"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <label class="font-weight-semibold">Casos</label>
+                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                            <div class="dx-field">
+                                                <div id="TxtPrm_AdminCrm_MostrarTransDoc"></div>
+                                            </div>
+                                            <div class="dx-field">
+                                                <div id="TxtPrm_AdminCrm_MostrarFecVen"></div>
+                                            </div>
+                                            <div class="dx-field">
+                                                <div id="TxtPrm_AdminCrm_ModFechas"></div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-5">
+                                                    <div class="dx-field">
+                                                        <div id="TxtPrm_AdminCrm_Fecha1"></div>
+                                                    </div>
+                                                    <div class="dx-field">
+                                                        <div id="TxtPrm_AdminCrm_Fecha2"></div>
+                                                    </div>
+                                                    <div class="dx-field">
+                                                        <div id="TxtPrm_AdminCrm_Fecha3"></div>
+                                                    </div>
+                                                    <div class="dx-field">
+                                                        <div id="TxtPrm_AdminCrm_Fecha4"></div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <div class="dx-field">
+                                                        <div id="TxtPrm_AdminCRM_DesFecha1"></div>
+                                                    </div>
+                                                    <div class="dx-field">
+                                                        <div id="TxtPrm_AdminCRM_DesFecha2"></div>
+                                                    </div>
+                                                    <div class="dx-field">
+                                                        <div id="TxtPrm_AdminCRM_DesFecha3"></div>
+                                                    </div>
+                                                    <div class="dx-field">
+                                                        <div id="TxtPrm_AdminCRM_DesFecha4"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Parámetro 4</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtPrm_AdminCRM_Parametro4"></div>
+                                                </div>
+                                            </div>
+                                            <div class="dx-field">
+                                                <div class="dx-field-label">Color Grid</div>
+                                                <div class="dx-field-value">
+                                                    <div id="TxtPrm_AdminCrm_ColorEstado"></div>
                                                 </div>
                                             </div>
                                         </div>
