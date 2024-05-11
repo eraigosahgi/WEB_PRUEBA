@@ -820,48 +820,72 @@
     <value>2310118</value>
   </data>
   <data name="CrmAreas" xml:space="preserve">
-    <value>2710701</value>
+    <value>2710111</value>
   </data>
   <data name="CrmEstados" xml:space="preserve">
-    <value>2710705</value>
+    <value>2710112</value>
   </data>
   <data name="CrmReferenciasCasos" xml:space="preserve">
-    <value>2710706</value>
+    <value>2710113</value>
   </data>
   <data name="CrmCausas" xml:space="preserve">
-    <value>2710707</value>
+    <value>2710114</value>
   </data>
   <data name="CrmFuentes" xml:space="preserve">
-    <value>27107010</value>
+    <value>2710116</value>
   </data>
   <data name="CrmNiveles" xml:space="preserve">
-    <value>27107014</value>
+    <value>2710118</value>
   </data>
   <data name="CrmResultados" xml:space="preserve">
-    <value>27107011</value>
+    <value>2710117</value>
   </data>
   <data name="CrmTiposCasos" xml:space="preserve">
-    <value>2710702</value>
+    <value>2710124</value>
   </data>
   <data name="CrmActividades" xml:space="preserve">
-    <value>2710703</value>
+    <value>2710123</value>
   </data>
   <data name="CrmDiagnosticos" xml:space="preserve">
-    <value>2710704</value>
+    <value>2710122</value>
   </data>
   <data name="CrmVersiones" xml:space="preserve">
-    <value>2710708</value>
+    <value>2710121</value>
   </data>
   <data name="CrmReferenciaMarca" xml:space="preserve">
-    <value>27107012</value>
+    <value>2710125</value>
   </data>
   <data name="CrmReferenciaLinea" xml:space="preserve">
-    <value>27107013</value>
+    <value>2710126</value>
   </data>
   <data name="CrmCasos" xml:space="preserve">
-    <value>2710712</value>
+    <value>2710212</value>
   </data>
   <data name="CrmOportunidades" xml:space="preserve">
-    <value>2710721</value>
+    <value>2710221</value>
+  </data>
+  <data name="CrmEmpresas" xml:space="preserve">
+    <value>2710141</value>
+  </data>
+  <data name="CrmParametros" xml:space="preserve">
+    <value>2710632</value>
+  </data>
+  <data name="CrmPerfiles" xml:space="preserve">
+    <value>2710621</value>
+  </data>
+  <data name="CrmPermisosxPerfil" xml:space="preserve">
+    <value>2710622</value>
+  </data>
+  <data name="CrmPermisosxUsuario" xml:space="preserve">
+    <value>2710612</value>
+  </data>
+  <data name="CrmTerceros" xml:space="preserve">
+    <value>2710101</value>
+  </data>
+  <data name="CrmUsuarios" xml:space="preserve">
+    <value>271061</value>
+  </data>
+  <data name="CrmUsuariosxPerfil" xml:space="preserve">
+    <value>2710623</value>
   </data>
 </root>

@@ -39,7 +39,10 @@ namespace HGIWebApi.ApiControllers.Configuracion
                 case 26:
                     CodigoOpcion = CodigosPermisos.PosParametros;//Permiso POS
                     break;
-                default:
+				case 27:
+					CodigoOpcion = CodigosPermisos.CrmParametros;//Permiso CRM
+					break;
+				default:
                     CodigoOpcion = CodigosPermisos.Parametros; //Permiso administrativo
                     break;
             }

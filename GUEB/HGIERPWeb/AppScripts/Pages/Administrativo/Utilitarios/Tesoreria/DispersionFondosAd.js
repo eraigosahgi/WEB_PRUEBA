@@ -324,7 +324,7 @@ app.controller('DispersionFondosAdController', function DispersionFondosAdContro
 
 	//Botón cerrar modal envios
 	$("#btnCerrarDispersionFondoAd_EnvioMails").dxButton({
-		text: "Cancelar",
+		text: "Aceptar",
 		type: "normal",
 		onClick: function (e) {
 			cerrarModal('ModalDispersionFondoAd_ResumenEnvioMails');
