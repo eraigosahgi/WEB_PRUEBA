@@ -2609,23 +2609,15 @@ namespace HGIDataMigraciones
 		{
 			try
 			{
-				byte seguridad_campos = 0;
-				try
-				{
-					DataTable dt_empresa = ObtenerEmpresaUsuario(auth);
-					seguridad_campos = System.Convert.ToByte(dt_empresa.Rows[0]["IntSeguridadEnCampos"]);
-				}
-				catch (Exception) { seguridad_campos = 0; }
-
 				string script = "";
 
-				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", 1, "", "0", 0, 1);
-				script += GestionPermisoBD(27, "27", "HGI CRM", "HgiNetCrm", "Ppal", 1, "", "0", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", 3, "", "0", 0, 1);
+				script += GestionPermisoBD(27, "27", "HGI CRM", "HgiNetCrm", "Ppal", 3, "", "0", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(27, "27101", "Archivos", "Crm", "Ppal", 3, "", "27", 0, 1, "icon-primitive-dot");
 
 				// GRUPO DE TERCEROS
-				script += GestionPermisoBD(27, "271010", "Terceros", "AGTerceros", "Ppal", -1, "", "27101", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(27, "2710101", "Terceros", "ATerceros", "Ppal", -1, "Maestro de Terceros", "271010", 1, 1, "fas fa-people-carry", "Terceros");
+				script += GestionPermisoBD(27, "271010", "Terceros", "AGTerceros", "Ppal", 3, "", "27101", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "2710101", "Terceros", "ATerceros", "Ppal", 3, "Maestro de Terceros", "271010", 1, 1, "fas fa-people-carry", "Terceros");
 
 				//Maestros CRM
 				script += GestionPermisoBD(27, "271011", "Maestros CRM", "CGMaestrosCrm", "Ppal", 3, "Maestros CRM", "27101", 0, 1, "icon-primitive-dot");
@@ -2661,8 +2653,8 @@ namespace HGIDataMigraciones
 
 
 				// Configuración
-				script += GestionPermisoBD(27, "271014", "Configuración", "AGConfiguracion", "Ppal", -1, "", "27101", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(27, "2710141", "Empresas", "AEmpresas", "Ppal", -1, "Maestro de Empresas", "271014", 1, 1, "icon-office", "Empresas");
+				script += GestionPermisoBD(27, "271014", "Configuración", "AGConfiguracion", "Ppal", 3, "", "27101", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "2710141", "Empresas", "AEmpresas", "Ppal", 3, "Maestro de Empresas", "271014", 1, 1, "icon-office", "Empresas");
 
 				//Servicio
 				script += GestionPermisoBD(27, "27102", "Gestión", "GestionCrm", "Ppal", 3, "", "27", 0, 1, "icon-primitive-dot");
@@ -2681,23 +2673,23 @@ namespace HGIDataMigraciones
 				//script += GestionPermisoBD(27, "2710225", "Ofertas", "CGOfertas", "Ppal", 3, "Ofertas", "271022", 1, 1);
 
 				//Visor Gerencial
-				script += GestionPermisoBD(27, "271023", "Visor Gerencial", "CGVisorGerencial", "Ppal", 2, "Visor Gerencial", "27102", 0, 0, "icon-primitive-dot");
-				script += GestionPermisoBD(27, "2710231", "Visor Gerencial", "UFVisorGerencial", "Ppal", 2, "Consulta y Graficación de Movimientos", "271023", 1, 0, "icon-primitive-dot", "VisorGerencial");
+				script += GestionPermisoBD(27, "271023", "Visor Gerencial", "CGVisorGerencial", "Ppal", 3, "Visor Gerencial", "27102", 0, 0, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "2710231", "Visor Gerencial", "UFVisorGerencial", "Ppal", 3, "Consulta y Graficación de Movimientos", "271023", 1, 0, "icon-primitive-dot", "VisorGerencial");
 				//script += GestionPermisoBD(27, "2710232", "HgiNet Excel", "UFExcel", "Ppal", 3, "Archivos Excel Con Funciones HgiNet", "271023", 1, 0);
 
 
 				// Herramientas
-				script += GestionPermisoBD(27, "27106", "Herramientas", "Herramientas", "Ppal", -1, "", "27", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(27, "271061", "Usuarios", "HGUsuarios", "Ppal", -1, "", "27106", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(27, "2710611", "Usuarios", "HUsuarios", "Ppal", -1, "Maestro de Usuarios", "271061", 1, 1, "icon-users4", "Usuarios");
-				script += GestionPermisoBD(27, "2710612", "Permisos x Usuario", "HPermisosUsuario", "Ppal", -1, "Permisos X Usuario", "271061", 1, 1, "icon-user-check", "UsuariosPermisos");
-				script += GestionPermisoBD(27, "2710613", "Cambio Clave", "HCambioClave", "Ppal", -1, "Cambio de Clave del Usuario Actual", "271061", 1, 0);
-				script += GestionPermisoBD(27, "271062", "Perfiles", "HGPerfiles", "Ppal", 1, "Perfiles", "27106", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(27, "2710621", "Perfiles", "HPerfiles", "Ppal", 1, "Perfiles de Seguridad del Sistema", "271062", 1, 1, "icon-users2", "Perfiles");
-				script += GestionPermisoBD(27, "2710622", "Permisos x Perfil", "HPermisosPerfil", "Ppal", 1, "Permisos x Perfil", "271062", 1, 1, "icon-user-check", "PermisosPerfil");
-				script += GestionPermisoBD(27, "2710623", "Usuarios x Perfil", "HUsuariosPerfil", "Ppal", 1, "Usuarios x Perfil", "271062", 1, 1, "icon-users", "UsuariosPerfil");			
-				script += GestionPermisoBD(27, "271063", "Administración", "HGAdministracion", "Ppal", -1, "Administracion", "27106", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(27, "2710632", "Parámetros", "HuParametros", "Ppal", -1, "Parámetros Generales del Sistema", "271063", 1, 0, "icon-hammer-wrench", "ParametrosGenerales");
+				script += GestionPermisoBD(27, "27106", "Herramientas", "Herramientas", "Ppal", 3, "", "27", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "271061", "Usuarios", "HGUsuarios", "Ppal", 3, "", "27106", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "2710611", "Usuarios", "HUsuarios", "Ppal", 3, "Maestro de Usuarios", "271061", 1, 1, "icon-users4", "Usuarios");
+				script += GestionPermisoBD(27, "2710612", "Permisos x Usuario", "HPermisosUsuario", "Ppal", 3, "Permisos X Usuario", "271061", 1, 1, "icon-user-check", "UsuariosPermisos");
+				script += GestionPermisoBD(27, "2710613", "Cambio Clave", "HCambioClave", "Ppal", 3, "Cambio de Clave del Usuario Actual", "271061", 1, 0);
+				script += GestionPermisoBD(27, "271062", "Perfiles", "HGPerfiles", "Ppal", 3, "Perfiles", "27106", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "2710621", "Perfiles", "HPerfiles", "Ppal", 3, "Perfiles de Seguridad del Sistema", "271062", 1, 1, "icon-users2", "Perfiles");
+				script += GestionPermisoBD(27, "2710622", "Permisos x Perfil", "HPermisosPerfil", "Ppal", 3, "Permisos x Perfil", "271062", 1, 1, "icon-user-check", "PermisosPerfil");
+				script += GestionPermisoBD(27, "2710623", "Usuarios x Perfil", "HUsuariosPerfil", "Ppal", 3, "Usuarios x Perfil", "271062", 1, 1, "icon-users", "UsuariosPerfil");			
+				script += GestionPermisoBD(27, "271063", "Administración", "HGAdministracion", "Ppal", 3, "Administracion", "27106", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "2710632", "Parámetros", "HuParametros", "Ppal", 3, "Parámetros Generales del Sistema", "271063", 1, 0, "icon-hammer-wrench", "ParametrosGenerales");
 
 				//Gestión Documental
 				//script += GestionPermisoBD(27, "271014", "Gestión Documental", "CGGestionDocumental", "Ppal", 3, "Gestión Documental", "27101", 0, 1);
