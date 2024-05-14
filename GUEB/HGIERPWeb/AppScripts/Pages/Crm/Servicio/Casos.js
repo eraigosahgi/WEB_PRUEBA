@@ -4,7 +4,7 @@ var Casos_PermisosUsuario_Agregar = false;
 var Casos_PermisosUsuario_Editar = false;
 var Casos_PermisosUsuario_Eliminar = false;
 var CodigoCasosGlobal;
-var codpermiso_Casos = 27107120;
+var codpermiso_Casos = 2710212;
 
 var txt_hgi_Casos_Tercero = "",
     txt_hgi_Casos_Referencia = "",

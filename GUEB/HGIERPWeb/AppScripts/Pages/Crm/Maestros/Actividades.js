@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoActividadesGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_Actividades = "2710703";
+var codpermiso_Actividades = "2710123";
 
 Actividades_Storage = [];
 AlmacenActividades = new DevExpress.data.ArrayStore({

@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoCausasGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_Causas = "2710707";
+var codpermiso_Causas = "2710114";
 
 Causas_Storage = [];
 AlmacenCausas = new DevExpress.data.ArrayStore({

@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoReferenciasGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_Referencias = "2710706";
+var codpermiso_Referencias = "2710113";
 
 Referencias_Storage = [];
 AlmacenReferencias = new DevExpress.data.ArrayStore({
@@ -277,7 +277,7 @@ app.controller('ConsultaReferenciasController', function ConsultaReferenciasCont
                 },
                 {
                     caption: 'Validación',
-                    dataType: 'boolean',
+                    dataType: 'number',
                     dataField: 'IntValidacion',
                     lookup: {
                         dataSource: listaValidaciones,

@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoVersionesGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_Versiones = "2710708";
+var codpermiso_Versiones = "2710121";
 
 Versiones_Storage = [];
 AlmacenVersiones = new DevExpress.data.ArrayStore({

@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoNivelEventoGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_NivelEvento = "27107014";
+var codpermiso_NivelEvento = "2710118";
 
 NivelEvento_Storage = [];
 AlmacenNivelEvento = new DevExpress.data.ArrayStore({

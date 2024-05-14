@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoResultadosGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_Resultados = "27107011";
+var codpermiso_Resultados = "2710117";
 
 Resultados_Storage = [];
 AlmacenResultados = new DevExpress.data.ArrayStore({

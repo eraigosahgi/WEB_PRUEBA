@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoAreasGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_Areas = "2710701";
+var codpermiso_Areas = "2710111";
 
 Areas_Storage = [];
 AlmacenAreas = new DevExpress.data.ArrayStore({

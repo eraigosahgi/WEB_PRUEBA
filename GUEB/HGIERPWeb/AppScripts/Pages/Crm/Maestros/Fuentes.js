@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoFuentesGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_Fuentes = "27107010";
+var codpermiso_Fuentes = "2710116";
 
 Fuentes_Storage = [];
 AlmacenFuentes = new DevExpress.data.ArrayStore({

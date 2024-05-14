@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoEstadoGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_Estado = "2710705";
+var codpermiso_Estado = "2710112";
 
 Estado_Storage = [];
 AlmacenEstado = new DevExpress.data.ArrayStore({

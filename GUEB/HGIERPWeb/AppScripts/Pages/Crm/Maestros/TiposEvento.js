@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoTiposEventoGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_TiposEvento = "2710702";
+var codpermiso_TiposEvento = "2710124";
 
 TiposEvento_Storage = [];
 AlmacenTiposEvento = new DevExpress.data.ArrayStore({

@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoOportunidadesGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_Oportunidades = "1";
+var codpermiso_Oportunidades = "2710221";
 
 Oportunidades_Storage = [];
 AlmacenOportunidades = new DevExpress.data.ArrayStore({

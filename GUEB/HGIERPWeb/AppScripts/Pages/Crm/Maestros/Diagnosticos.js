@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoDiagnosticosGlobal;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_Diagnosticos = "2710704";
+var codpermiso_Diagnosticos = "2710122";
 
 Diagnosticos_Storage = [];
 AlmacenDiagnosticos = new DevExpress.data.ArrayStore({
