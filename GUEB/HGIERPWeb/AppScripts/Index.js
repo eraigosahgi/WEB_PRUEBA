@@ -961,6 +961,22 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			case "ActividadesCasos":
 				PageInfo = { templateUrl: "../Pages/Crm/Maestros/ActividadesConsulta.html", tituloPagina: "Actividades", rutaPagina: "ActividadesCasos" };
 				break;
+		    case "Proveedores":
+		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/CompetidoresConsulta.html", tituloPagina: "Proveedores", rutaPagina: "Proveedores" };
+		        break;
+                // Parametros CRM
+		    case "CrmParametro1":
+		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/CrmParametro1Consulta.html", tituloPagina: "Parametro 1 CRM", rutaPagina: "CrmParametro1" };
+				break;
+		    case "CrmParametro2":
+		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/CrmParametro2Consulta.html", tituloPagina: "Parametro 2 CRM", rutaPagina: "CrmParametro2" };
+				break;
+		    case "CrmParametro3":
+		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/CrmParametro3Consulta.html", tituloPagina: "Parametro 3 CRM", rutaPagina: "CrmParametro3" };
+				break;
+		    case "CrmParametro4":
+		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/CrmParametro4Consulta.html", tituloPagina: "Parametro 4 CRM", rutaPagina: "CrmParametro4" };
+		        break;
 			    // Servicio
 		    case "Casos":
 		        PageInfo = { templateUrl: "../Pages/Crm/Servicio/CasosConsulta.html", tituloPagina: "Casos", rutaPagina: "Casos" };

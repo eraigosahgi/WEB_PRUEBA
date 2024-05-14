@@ -256,7 +256,35 @@ namespace HGICtrlGeneral.Terceros
 				throw new ApplicationException(excepcion.Message, excepcion.InnerException);
 			}
 		}
-	}
+
+        /// <summary>
+        /// Obtener Vendedores Activos
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        public LoadResult ObtenerActivos(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblVendedores.Where(x => x.IntEstado != 0), loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+    }
 	#endregion
 }
 

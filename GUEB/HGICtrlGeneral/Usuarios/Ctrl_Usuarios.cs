@@ -77,6 +77,35 @@ namespace HGICtrlGeneral.Usuarios
         }
 
         /// <summary>
+        /// Obtiene los usuarios activos
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns></returns>
+        public LoadResult ObtenerActivos(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+
+                    resultado = DataSourceLoader.Load(context.TblUsuarios.Where(x => x.IntEstadoUsuario != 0), loadOptions);
+
+                    return resultado;
+                }
+                catch (Exception ex)
+                {
+                    throw new ApplicationException(ex.Message);
+                }
+            }
+            catch (Exception excepcion)
+            {
+                throw new ApplicationException(excepcion.Message, excepcion.InnerException);
+            }
+        }
+
+        /// <summary>
         /// Obtiene la información del usuario por código
         /// </summary>
         /// <param name="StrIdUsuario"></param>

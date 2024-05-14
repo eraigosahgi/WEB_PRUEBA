@@ -223,7 +223,7 @@ namespace HGICtrlCrm.Servicio
                 objeto_retorno.IntEnvioEmail = objeto.IntEnvioEmail;
                 //objeto_retorno.IntEventoOrigen = objeto.IntEventoOrigen;
                 //objeto_retorno.DatFechaInicio = objeto.DatFechaInicio;
-                //objeto_retorno.StrParametro4 = objeto.StrParametro4;
+                objeto_retorno.StrParametro4 = objeto.StrParametro4;
                 objeto_retorno.IntPorAvance = objeto.IntPorAvance;
                 objeto_retorno.IdSeguridad = objeto.IdSeguridad;
 

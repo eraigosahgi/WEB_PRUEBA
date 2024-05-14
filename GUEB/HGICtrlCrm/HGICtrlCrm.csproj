@@ -73,6 +73,11 @@
     <Compile Include="Maestros\Ctrl_ActividadTipoEvento.cs" />
     <Compile Include="Maestros\Ctrl_AgendaEstados.cs" />
     <Compile Include="Maestros\Ctrl_Areas.cs" />
+    <Compile Include="Maestros\Ctrl_Competidores.cs" />
+    <Compile Include="Maestros\Ctrl_CrmParametro1.cs" />
+    <Compile Include="Maestros\Ctrl_CrmParametro2.cs" />
+    <Compile Include="Maestros\Ctrl_CrmParametro3.cs" />
+    <Compile Include="Maestros\Ctrl_CrmParametro4.cs" />
     <Compile Include="Maestros\Ctrl_Diagnosticos.cs" />
     <Compile Include="Maestros\Ctrl_Estados.cs" />
     <Compile Include="Maestros\Ctrl_EstadosXTipoEvento.cs" />

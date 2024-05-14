@@ -888,4 +888,19 @@
   <data name="CrmUsuariosxPerfil" xml:space="preserve">
     <value>2710623</value>
   </data>
+  <data name="CrmCompetidores" xml:space="preserve">
+    <value>2710115</value>
+  </data>
+  <data name="CrmParametro1" xml:space="preserve">
+    <value>2710131</value>
+  </data>
+  <data name="CrmParametro2" xml:space="preserve">
+    <value>2710132</value>
+  </data>
+  <data name="CrmParametro3" xml:space="preserve">
+    <value>2710133</value>
+  </data>
+  <data name="CrmParametro4" xml:space="preserve">
+    <value>2710134</value>
+  </data>
 </root>

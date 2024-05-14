@@ -421,7 +421,12 @@
     <Compile Include="ApiControllers\Crm\ActividadTipoEventoApiController.cs" />
     <Compile Include="ApiControllers\Crm\AgendaEstadosApiController.cs" />
     <Compile Include="ApiControllers\Crm\AreasApiController.cs" />
+    <Compile Include="ApiControllers\Crm\CompetidoresApiController.cs" />
     <Compile Include="ApiControllers\Crm\ContactosReferenciaApiController.cs" />
+    <Compile Include="ApiControllers\Crm\CrmParametro1ApiController.cs" />
+    <Compile Include="ApiControllers\Crm\CrmParametro2ApiController.cs" />
+    <Compile Include="ApiControllers\Crm\CrmParametro3ApiController.cs" />
+    <Compile Include="ApiControllers\Crm\CrmParametro4ApiController.cs" />
     <Compile Include="ApiControllers\Crm\DiagnosticosApiController.cs" />
     <Compile Include="ApiControllers\Crm\EstadosApiController.cs" />
     <Compile Include="ApiControllers\Crm\EstadosXTipoEventoApiController.cs" />

@@ -6,7 +6,6 @@ var Agregar = false;
 var Editar = false;
 var Eliminar = false;
 var CodigoOportunidadesGlobal;
-//MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
 var codpermiso_Oportunidades = "2710221";
 
 Oportunidades_Storage = [];
@@ -23,7 +22,7 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
 
         $("#gridOportunidades").dxDataGrid({});
         Oportunidades_Storage = [];
-        AlmacenOportunidades= new DevExpress.data.ArrayStore({
+        AlmacenOportunidades = new DevExpress.data.ArrayStore({
             key: "IdOportunidad",
             data: Oportunidades_Storage,
             onPush: function (changes) {
@@ -62,12 +61,24 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
             showRowLines: true,
             showColumnLines: true,
             showBorders: true,
+            allowColumnResizing: true,
             focusedRowEnabled: true,
             key: ["IdOportunidad"],
             filterRow: {
                 visible: true,
                 applyFilter: "auto"
             },
+            sorting: {
+                mode: 'multiple',
+            },
+            grouping: {
+                autoExpandAll: false
+            },
+            groupPanel: {
+                allowColumnDragging: true,
+                visible: true
+            },
+            columnWidth: 100,
             headerFilter: {
                 visible: true
             },
@@ -123,7 +134,7 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
 			        caption: "Gestión",
 			        width: "auto",
 			        showInColumnChooser: false,
-					allowExporting: false,
+			        allowExporting: false,
 			        cellTemplate: function (container, options) {
 
 			            Editar = (Editar == true || Editar == "visibility") ? "visibility" : "hidden";
@@ -154,133 +165,146 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
 			        }
 			    },
 				{
-caption:'IdOportunidad',
-dataField:'IdOportunidad'
-},
-{
-caption:'Empresa',
-dataField:'Empresa'
-},
-{
-caption:'Nombre',
-dataField:'Nombre'
-},
-{
-caption:'Direccion',
-dataField:'Direccion'
-},
-{
-caption:'Telefono',
-dataField:'Telefono'
-},
-{
-caption:'StrCelular',
-dataField:'StrCelular'
-},
-{
-caption:'Email',
-dataField:'Email'
-},
-{
-caption:'Contacto',
-dataField:'Contacto'
-},
-{
-caption:'Cargo',
-dataField:'Cargo'
-},
-{
-caption:'Emailcontacto',
-dataField:'Emailcontacto'
-},
-{
-caption:'StrTercero',
-dataField:'StrTercero'
-},
-{
-caption:'Usuario',
-dataField:'Usuario'
-},
-{
-caption:'Interes',
-dataField:'Interes'
-},
-{
-caption:'Fecha',
-dataField:'Fecha'
-},
-{
-caption:'CierreEst',
-dataField:'CierreEst'
-},
-{
-caption:'PrActual',
-dataField:'PrActual'
-},
-{
-caption:'Satisfaccion',
-dataField:'Satisfaccion'
-},
-{
-caption:'Fuente',
-dataField:'Fuente'
-},
-{
-caption:'Vendedor',
-dataField:'Vendedor'
-},
-{
-caption:'Parametro1',
-dataField:'Parametro1'
-},
-{
-caption:'Parametro2',
-dataField:'Parametro2'
-},
-{
-caption:'PrCompetidor',
-dataField:'PrCompetidor'
-},
-{
-caption:'Presupuesto',
-dataField:'Presupuesto'
-},
-{
-caption:'Estado',
-dataField:'Estado'
-},
-{
-caption:'FechaCierre',
-dataField:'FechaCierre'
-},
-{
-caption:'Resultado',
-dataField:'Resultado'
-},
-{
-caption:'Causa',
-dataField:'Causa'
-},
-{
-caption:'Observaciones',
-dataField:'Observaciones'
-},
-{
-caption:'Contacto2',
-dataField:'Contacto2'
-},
-{
-caption:'TelContacto2',
-dataField:'TelContacto2'
-},
-{
-caption:'StrCrmParametro1',
-dataField:'StrCrmParametro1'
-},
-{
-caption:'StrCrmParametro2',
-dataField:'StrCrmParametro2'
-},
+				    caption: 'Código',
+				    dataField: 'IdOportunidad'
+				},
+                {
+                    caption: 'Nombre',
+                    dataField: 'Nombre',
+                    width: 150
+                },
+                {
+                    caption: 'Dirección',
+                    dataField: 'Direccion',
+			        width: 150
+                },
+                {
+                    caption: 'Teléfono',
+                    dataField: 'Telefono'
+                },
+                {
+                    caption: 'Celular',
+                    dataField: 'StrCelular'
+                },
+                {
+                    caption: 'Email',
+                    dataField: 'Email',
+                    width: 150
+                },
+                {
+                    caption: 'Contacto',
+                    dataField: 'Contacto'
+                },
+                {
+                    caption: 'Cargo',
+                    dataField: 'Cargo'
+                },
+                //{
+                //    caption: 'Emailcontacto',
+                //    dataField: 'Emailcontacto'
+                //},
+                //{
+                //    caption: 'StrTercero',
+                //    dataField: 'StrTercero'
+                //},
+                {
+                    caption: 'Usuario',
+                    dataField: 'Usuario'
+                },
+                {
+                    caption: 'Interes',
+                    dataField: 'Interes'
+                },
+                {
+                    caption: 'Fecha',
+                    dataField: 'Fecha',
+                    dataType: 'date',
+                    format: "yyyy-MM-dd",
+                },
+                {
+                    caption: 'Fecha Control',
+                    dataField: 'CierreEst',
+                    dataType: 'date',
+                    format: "yyyy-MM-dd",
+                },
+                {
+                    caption: 'Pr Actual',
+                    dataField: 'PrActual'
+                },
+                {
+                    caption: 'Satisfacción',
+                    dataField: 'Satisfaccion'
+                },
+                {
+                    caption: 'Fuente',
+                    dataField: 'Fuente'
+                },
+                {
+                    caption: 'Parametro 1',
+                    dataField: 'Parametro1'
+                },
+                {
+                    caption: 'Parametro 2',
+                    dataField: 'Parametro2'
+                },
+                {
+                    caption: 'Vendedor',
+                    dataField: 'Vendedor',
+                },
+                {
+                    caption: 'Presupuesto',
+                    dataField: 'Presupuesto'
+                },
+                {
+                    caption: 'Pr Competidor',
+                    dataField: 'PrCompetidor'
+                },
+                {
+                    caption: 'Estado',
+                    dataField: 'Estado'
+                },
+                {
+                    caption: 'Fecha Cierre',
+                    dataField: 'FechaCierre',
+                    dataType: 'date',
+                    format: "yyyy-MM-dd",
+                },
+                {
+                    caption: 'Resultado',
+                    dataField: 'Resultado'
+                },
+                {
+                    caption: 'Causa',
+                    dataField: 'Causa'
+                },
+                {
+                    caption: 'Observaciones',
+                    dataField: 'Observaciones',
+                    //visible: false
+                },
+                {
+                    caption: 'Empresa',
+                    dataField: 'Empresa',
+                    //visible: false
+                },
+                {
+                    caption: 'Contacto 2',
+                    dataField: 'Contacto2',
+                    //visible: false
+                },
+                {
+                    caption: 'Tel Contacto 2',
+                    dataField: 'TelContacto2',
+                    //visible: false
+                },
+                {
+                    caption: 'Crm Parametro1',
+                    dataField: 'StrCrmParametro1'
+                },
+                {
+                    caption: 'Crm Parametro2',
+                    dataField: 'StrCrmParametro2'
+                },
 
             ]
         });
@@ -321,39 +345,40 @@ dataField:'StrCrmParametro2'
 //Controlador de gestión de la Oportunidades
 app.controller('GestionOportunidadesController', function GestionOportunidadesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvOportunidades) {
 
-    var Datos_Oportunidades_IdOportunidad,
-Datos_Oportunidades_Empresa,
-Datos_Oportunidades_Nombre,
-Datos_Oportunidades_Direccion,
-Datos_Oportunidades_Telefono,
-Datos_Oportunidades_StrCelular,
-Datos_Oportunidades_Email,
-Datos_Oportunidades_Contacto,
-Datos_Oportunidades_Cargo,
-Datos_Oportunidades_Emailcontacto,
-Datos_Oportunidades_StrTercero,
-Datos_Oportunidades_Usuario,
-Datos_Oportunidades_Interes,
-Datos_Oportunidades_Fecha,
-Datos_Oportunidades_CierreEst,
-Datos_Oportunidades_PrActual,
-Datos_Oportunidades_Satisfaccion,
-Datos_Oportunidades_Fuente,
-Datos_Oportunidades_Vendedor,
-Datos_Oportunidades_Parametro1,
-Datos_Oportunidades_Parametro2,
-Datos_Oportunidades_PrCompetidor,
-Datos_Oportunidades_Presupuesto,
-Datos_Oportunidades_Estado,
-Datos_Oportunidades_FechaCierre,
-Datos_Oportunidades_Resultado,
-Datos_Oportunidades_Causa,
-Datos_Oportunidades_Observaciones,
-Datos_Oportunidades_Contacto2,
-Datos_Oportunidades_TelContacto2,
-Datos_Oportunidades_StrCrmParametro1,
-Datos_Oportunidades_StrCrmParametro2,
+    var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
+    var Usuario_Actual = JSON.parse(sessionStorage.getItem("DatosUsuario"))[0].StrIdUsuario;
 
+    var Datos_Oportunidades_IdOportunidad,
+        Datos_Oportunidades_Nombre,
+        Datos_Oportunidades_Direccion,
+        Datos_Oportunidades_Telefono,
+        Datos_Oportunidades_StrCelular,
+        Datos_Oportunidades_Email,
+        Datos_Oportunidades_Contacto,
+        Datos_Oportunidades_Cargo,
+        Datos_Oportunidades_Emailcontacto,
+        Datos_Oportunidades_StrTercero = '0',
+        Datos_Oportunidades_Usuario,
+        Datos_Oportunidades_Interes,
+        Datos_Oportunidades_Fecha,
+        Datos_Oportunidades_CierreEst,
+        Datos_Oportunidades_PrActual,
+        Datos_Oportunidades_Satisfaccion,
+        Datos_Oportunidades_Fuente,
+        Datos_Oportunidades_Vendedor,
+        Datos_Oportunidades_Parametro1,
+        Datos_Oportunidades_Parametro2,
+        Datos_Oportunidades_PrCompetidor,
+        Datos_Oportunidades_Presupuesto,
+        Datos_Oportunidades_Estado,
+        Datos_Oportunidades_FechaCierre,
+        Datos_Oportunidades_Resultado,
+        Datos_Oportunidades_Causa,
+        Datos_Oportunidades_Observaciones,
+        Datos_Oportunidades_Contacto2,
+        Datos_Oportunidades_TelContacto2,
+        Datos_Oportunidades_StrCrmParametro1,
+        Datos_Oportunidades_StrCrmParametro2,
 
 		Proceso = "Nuevo";
 
@@ -364,1618 +389,1140 @@ Datos_Oportunidades_StrCrmParametro2,
 	});
 
     // Código
-	$('#txtOportunidades_IdOportunidad').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '0',
-accessKey:'Oportunidades_IdOportunidad',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_IdOportunidad = data.value;
+    $('#txtOportunidades_IdOportunidad').dxTextBox({
+        tabIndex: codpermiso_Oportunidades + '0',
+        accessKey: 'Oportunidades_IdOportunidad',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_IdOportunidad = data.value;
 
-// Validar campo vacío
-if (Datos_Oportunidades_IdOportunidad == '' || Datos_Oportunidades_IdOportunidad == null){
-$('#txtOportunidades_IdOportunidad').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IdOportunidad requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'IdOportunidad', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'IdOportunidad requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Oportunidades_IdOportunidad == '' || Datos_Oportunidades_IdOportunidad == null) {
+                $('#txtOportunidades_IdOportunidad').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'IdOportunidad requerido(a)'
+                    },
+                    ]
+                });
+            }
+        },
+        onFocusOut: function (data) {
+            if (Proceso == 'Nuevo') {
+                MaestroExiste_v2(AlmacenOportunidades, 'IdOportunidad', data.component._changedValue, 'Oportunidades');
+            }
+        }
+    }).dxValidator({
+        validationGroup: ValidarGestionOportunidades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'IdOportunidad requerido(a)'
+        },
+        ]
+    });
 
-$('#txtOportunidades_Empresa').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '1',
-accessKey:'Oportunidades_Empresa',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Empresa = data.value;
 
-// Validar campo vacío
-if (Datos_Oportunidades_Empresa == '' || Datos_Oportunidades_Empresa == null){
-$('#txtOportunidades_Empresa').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Empresa requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Empresa', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Empresa requerido(a)'
-},
-]
-});
+    $('#txtOportunidades_Nombre').dxTextBox({
+        tabIndex: codpermiso_Oportunidades + '2',
+        accessKey: 'Oportunidades_Nombre',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Nombre = data.value;
 
-$('#txtOportunidades_Nombre').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '2',
-accessKey:'Oportunidades_Nombre',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Nombre = data.value;
+            // Validar campo vacío
+            if (Datos_Oportunidades_Nombre == '' || Datos_Oportunidades_Nombre == null) {
+                $('#txtOportunidades_Nombre').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Nombre requerido(a)'
+                    },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionOportunidades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Nombre requerido(a)'
+        },
+        ]
+    });
 
-// Validar campo vacío
-if (Datos_Oportunidades_Nombre == '' || Datos_Oportunidades_Nombre == null){
-$('#txtOportunidades_Nombre').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Nombre requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Nombre', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Nombre requerido(a)'
-},
-]
-});
+    $('#txtOportunidades_Direccion').dxTextBox({
+        tabIndex: codpermiso_Oportunidades + '3',
+        accessKey: 'Oportunidades_Direccion',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Direccion = data.value;
+        },
+    });
 
-$('#txtOportunidades_Direccion').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '3',
-accessKey:'Oportunidades_Direccion',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Direccion = data.value;
+    $('#txtOportunidades_Telefono').dxTextBox({
+        tabIndex: codpermiso_Oportunidades + '4',
+        accessKey: 'Oportunidades_Telefono',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Telefono = data.value;
+        },
+    });
 
-// Validar campo vacío
-if (Datos_Oportunidades_Direccion == '' || Datos_Oportunidades_Direccion == null){
-$('#txtOportunidades_Direccion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Direccion requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Direccion', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Direccion requerido(a)'
-},
-]
-});
+    $('#txtOportunidades_StrCelular').dxTextBox({
+        tabIndex: codpermiso_Oportunidades + '5',
+        accessKey: 'Oportunidades_StrCelular',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_StrCelular = data.value;
+        },
+    });
 
-$('#txtOportunidades_Telefono').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '4',
-accessKey:'Oportunidades_Telefono',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Telefono = data.value;
+    $('#txtOportunidades_Email').dxTextBox({
+        tabIndex: codpermiso_Oportunidades + '6',
+        accessKey: 'Oportunidades_Email',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Email = data.value;
 
-// Validar campo vacío
-if (Datos_Oportunidades_Telefono == '' || Datos_Oportunidades_Telefono == null){
-$('#txtOportunidades_Telefono').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Telefono requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Telefono', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Telefono requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Oportunidades_Email == '' || Datos_Oportunidades_Email == null) {
+                $('#txtOportunidades_Email').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Email requerido(a)'
+                    },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionOportunidades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Email requerido(a)'
+        },
+        {
+            type: "email",
+            message: "Dirección de correo inválida"
+        },
+        {
+            type: "stringLength",
+            max: 50,
+            min: 0,
+            message: "El correo no puede ser mayor a 50 caracteres"
+        }
+        ]
+    });
 
-$('#txtOportunidades_StrCelular').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '5',
-accessKey:'Oportunidades_StrCelular',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_StrCelular = data.value;
+    $('#txtOportunidades_Contacto').dxTextBox({
+        tabIndex: codpermiso_Oportunidades + '7',
+        accessKey: 'Oportunidades_Contacto',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Contacto = data.value;
+        },
+    });
 
-// Validar campo vacío
-if (Datos_Oportunidades_StrCelular == '' || Datos_Oportunidades_StrCelular == null){
-$('#txtOportunidades_StrCelular').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrCelular requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'StrCelular', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'StrCelular requerido(a)'
-},
-]
-});
+    $('#txtOportunidades_Cargo').dxTextBox({ // SE DEBE CAMBIAR LOOKUP
+        tabIndex: codpermiso_Oportunidades + '8',
+        accessKey: 'Oportunidades_Cargo',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Cargo = data.value;
 
-$('#txtOportunidades_Email').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '6',
-accessKey:'Oportunidades_Email',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Email = data.value;
+            // Validar campo vacío
+            if (Datos_Oportunidades_Cargo == '' || Datos_Oportunidades_Cargo == null) {
+                $('#txtOportunidades_Cargo').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Cargo requerido(a)'
+                    },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionOportunidades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Cargo requerido(a)'
+        },
+        ]
+    });
 
-// Validar campo vacío
-if (Datos_Oportunidades_Email == '' || Datos_Oportunidades_Email == null){
-$('#txtOportunidades_Email').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Email requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Email', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Email requerido(a)'
-},
-]
-});
+    //$('#txtOportunidades_Emailcontacto').dxTextBox({
+    //    tabIndex: codpermiso_Oportunidades + '9',
+    //    accessKey: 'Oportunidades_Emailcontacto',
+    //    onValueChanged: function (data) {
+    //        // Obtener valor campo
+    //        Datos_Oportunidades_Emailcontacto = data.value;
 
-$('#txtOportunidades_Contacto').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '7',
-accessKey:'Oportunidades_Contacto',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Contacto = data.value;
+    //        // Validar campo vacío
+    //        if (Datos_Oportunidades_Emailcontacto == '' || Datos_Oportunidades_Emailcontacto == null) {
+    //            $('#txtOportunidades_Emailcontacto').dxTextBox({}).dxValidator({
+    //                validationGroup: ValidarGestionOportunidades,
+    //                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+    //                validationRules: [
+    //                {
+    //                    type: 'required',
+    //                    message: 'Emailcontacto requerido(a)'
+    //                },
+    //                ]
+    //            });
+    //        }
+    //    },
+    //}).dxValidator({
+    //    validationGroup: ValidarGestionOportunidades,
+    //    validationRules: [
+    //    {
+    //        type: 'required',
+    //        message: 'Emailcontacto requerido(a)'
+    //    },
+    //    ]
+    //});
 
-// Validar campo vacío
-if (Datos_Oportunidades_Contacto == '' || Datos_Oportunidades_Contacto == null){
-$('#txtOportunidades_Contacto').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Contacto requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Contacto', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Contacto requerido(a)'
-},
-]
-});
+    //$('#txtOportunidades_StrTercero').dxTextBox({
+    //    tabIndex: codpermiso_Oportunidades + '10',
+    //    accessKey: 'Oportunidades_StrTercero',
+    //    onValueChanged: function (data) {
+    //        // Obtener valor campo
+    //        Datos_Oportunidades_StrTercero = data.value;
 
-$('#txtOportunidades_Cargo').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '8',
-accessKey:'Oportunidades_Cargo',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Cargo = data.value;
+    //        // Validar campo vacío
+    //        if (Datos_Oportunidades_StrTercero == '' || Datos_Oportunidades_StrTercero == null) {
+    //            $('#txtOportunidades_StrTercero').dxTextBox({}).dxValidator({
+    //                validationGroup: ValidarGestionOportunidades,
+    //                //VERIFICAR LAS VALIDACIONES DEL CAMPO
+    //                validationRules: [
+    //                {
+    //                    type: 'required',
+    //                    message: 'StrTercero requerido(a)'
+    //                },
+    //                ]
+    //            });
+    //        }
+    //    },
+    //}).dxValidator({
+    //    validationGroup: ValidarGestionOportunidades,
+    //    validationRules: [
+    //    {
+    //        type: 'required',
+    //        message: 'StrTercero requerido(a)'
+    //    },
+    //    ]
+    //});
 
-// Validar campo vacío
-if (Datos_Oportunidades_Cargo == '' || Datos_Oportunidades_Cargo == null){
-$('#txtOportunidades_Cargo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Cargo requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Cargo', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Cargo requerido(a)'
-},
-]
-});
+    CargarListaLookup("api/Usuarios/ConsultarActivos?valida_permiso=false", "txtOportunidades_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Oportunidades);
+    $('#txtOportunidades_Usuario').dxLookup({
+        tabIndex: codpermiso_Oportunidades + '11',
+        accessKey: 'Oportunidades_Usuario',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Usuario = data.value;
 
-$('#txtOportunidades_Emailcontacto').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '9',
-accessKey:'Oportunidades_Emailcontacto',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Emailcontacto = data.value;
+            // Validar campo vacío
+            if (Datos_Oportunidades_Usuario == '' || Datos_Oportunidades_Usuario == null) {
+                $('#txtOportunidades_Usuario').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Usuario requerido(a)'
+                    },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionOportunidades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Usuario requerido(a)'
+        },
+        ]
+    });
 
-// Validar campo vacío
-if (Datos_Oportunidades_Emailcontacto == '' || Datos_Oportunidades_Emailcontacto == null){
-$('#txtOportunidades_Emailcontacto').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Emailcontacto requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Emailcontacto', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Emailcontacto requerido(a)'
-},
-]
-});
+    $('#txtOportunidades_Interes').dxTextBox({
+        tabIndex: codpermiso_Oportunidades + '12',
+        accessKey: 'Oportunidades_Interes',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Interes = data.value;
+        },
+    });
 
-$('#txtOportunidades_StrTercero').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '10',
-accessKey:'Oportunidades_StrTercero',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_StrTercero = data.value;
+    $('#txtOportunidades_Fecha').dxDateBox({ 
+        tabIndex: codpermiso_Oportunidades + '13',
+        dataType: "date",
+        displayFormat: "yyyy-MM-dd",
+        accessKey: 'Oportunidades_Fecha',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Fecha = data.value;
+        },
+    });
 
-// Validar campo vacío
-if (Datos_Oportunidades_StrTercero == '' || Datos_Oportunidades_StrTercero == null){
-$('#txtOportunidades_StrTercero').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrTercero requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'StrTercero', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'StrTercero requerido(a)'
-},
-]
-});
+    $('#txtOportunidades_CierreEst').dxDateBox({
+        tabIndex: codpermiso_Oportunidades + '14',
+        dataType: "date",
+        displayFormat: "yyyy-MM-dd",
+        accessKey: 'Oportunidades_CierreEst',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_CierreEst = data.value;
+        },
+    });
 
-$('#txtOportunidades_Usuario').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '11',
-accessKey:'Oportunidades_Usuario',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Usuario = data.value;
+    CargarListaLookup("api/Competidores/ConsultarNew?valida_permiso=false", "txtOportunidades_PrActual", "Proveedores", "IdCompetidor", "StrDescripcion", codpermiso_Oportunidades);
+    $('#txtOportunidades_PrActual').dxLookup({ 
+        tabIndex: codpermiso_Oportunidades + '15',
+        accessKey: 'Oportunidades_PrActual',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_PrActual = data.value;
 
-// Validar campo vacío
-if (Datos_Oportunidades_Usuario == '' || Datos_Oportunidades_Usuario == null){
-$('#txtOportunidades_Usuario').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Usuario requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Usuario', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Usuario requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Oportunidades_PrActual == '' || Datos_Oportunidades_PrActual == null) {
+                $('#txtOportunidades_PrActual').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Prov. Actual requerido(a)'
+                    },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionOportunidades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Prov. Actual requerido(a)'
+        },
+        ]
+    });
 
-$('#txtOportunidades_Interes').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '12',
-accessKey:'Oportunidades_Interes',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Interes = data.value;
+    $('#txtOportunidades_Satisfaccion').dxNumberBox({ 
+        tabIndex: codpermiso_Oportunidades + '16',
+        accessKey: 'Oportunidades_Satisfaccion',
+        min: 0,
+        max: 5,
+        showSpinButtons: true,
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Satisfaccion = data.value;
+        },
+    });
 
-// Validar campo vacío
-if (Datos_Oportunidades_Interes == '' || Datos_Oportunidades_Interes == null){
-$('#txtOportunidades_Interes').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Interes requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Interes', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Interes requerido(a)'
-},
-]
-});
+    CargarListaLookup("api/Fuentes/ConsultarNew?valida_permiso=false", "txtOportunidades_Fuente", "Fuentes", "IdFuente", "Descripcion", codpermiso_Oportunidades);
+    $('#txtOportunidades_Fuente').dxLookup({
+        tabIndex: codpermiso_Oportunidades + '17',
+        accessKey: 'Oportunidades_Fuente',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Fuente = data.value;
 
-$('#txtOportunidades_Fecha').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '13',
-accessKey:'Oportunidades_Fecha',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Fecha = data.value;
+            // Validar campo vacío
+            if (Datos_Oportunidades_Fuente == '' || Datos_Oportunidades_Fuente == null) {
+                $('#txtOportunidades_Fuente').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Fuente requerido(a)'
+                    },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionOportunidades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Fuente requerido(a)'
+        },
+        ]
+    });
 
-// Validar campo vacío
-if (Datos_Oportunidades_Fecha == '' || Datos_Oportunidades_Fecha == null){
-$('#txtOportunidades_Fecha').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Fecha requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Fecha', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Fecha requerido(a)'
-},
-]
-});
+    CargarListaLookup("api/Vendedores/ObtenerListaActivos?valida_permiso=false", "txtOportunidades_Vendedor", "Vendedores", "StrIdVendedor", "StrNombre", codpermiso_Oportunidades);
+    $('#txtOportunidades_Vendedor').dxLookup({
+        tabIndex: codpermiso_Oportunidades + '18',
+        accessKey: 'Oportunidades_Vendedor',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Vendedor = data.value;
 
-$('#txtOportunidades_CierreEst').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '14',
-accessKey:'Oportunidades_CierreEst',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_CierreEst = data.value;
+            // Validar campo vacío
+            if (Datos_Oportunidades_Vendedor == '' || Datos_Oportunidades_Vendedor == null) {
+                $('#txtOportunidades_Vendedor').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Vendedor requerido(a)'
+                    },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionOportunidades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Vendedor requerido(a)'
+        },
+        ]
+    });
 
-// Validar campo vacío
-if (Datos_Oportunidades_CierreEst == '' || Datos_Oportunidades_CierreEst == null){
-$('#txtOportunidades_CierreEst').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'CierreEst requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'CierreEst', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'CierreEst requerido(a)'
-},
-]
-});
+    $('#txtOportunidades_Parametro1').dxTextBox({ //SE DEBE CAMBIAR A LOOKUP
+        tabIndex: codpermiso_Oportunidades + '19',
+        accessKey: 'Oportunidades_Parametro1',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Parametro1 = data.value;
 
-$('#txtOportunidades_PrActual').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '15',
-accessKey:'Oportunidades_PrActual',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_PrActual = data.value;
+            // Validar campo vacío
+            if (Datos_Oportunidades_Parametro1 == '' || Datos_Oportunidades_Parametro1 == null) {
+                $('#txtOportunidades_Parametro1').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Parametro1 requerido(a)'
+                    },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionOportunidades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Parametro1 requerido(a)'
+        },
+        ]
+    });
 
-// Validar campo vacío
-if (Datos_Oportunidades_PrActual == '' || Datos_Oportunidades_PrActual == null){
-$('#txtOportunidades_PrActual').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'PrActual requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'PrActual', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'PrActual requerido(a)'
-},
-]
-});
+    $('#txtOportunidades_Parametro2').dxTextBox({ //SE DEBE CAMBIAR A LOOKUP
+        tabIndex: codpermiso_Oportunidades + '20',
+        accessKey: 'Oportunidades_Parametro2',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Parametro2 = data.value;
 
-$('#txtOportunidades_Satisfaccion').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '16',
-accessKey:'Oportunidades_Satisfaccion',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Satisfaccion = data.value;
+            // Validar campo vacío
+            if (Datos_Oportunidades_Parametro2 == '' || Datos_Oportunidades_Parametro2 == null) {
+                $('#txtOportunidades_Parametro2').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Parametro2 requerido(a)'
+                    },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionOportunidades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Parametro2 requerido(a)'
+        },
+        ]
+    });
 
-// Validar campo vacío
-if (Datos_Oportunidades_Satisfaccion == '' || Datos_Oportunidades_Satisfaccion == null){
-$('#txtOportunidades_Satisfaccion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Satisfaccion requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Satisfaccion', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Satisfaccion requerido(a)'
-},
-]
-});
+    CargarListaLookup("api/Competidores/ConsultarNew?valida_permiso=false", "txtOportunidades_PrCompetidor", "Proveedores", "IdCompetidor", "StrDescripcion", codpermiso_Oportunidades);
+    $('#txtOportunidades_PrCompetidor').dxLookup({
+        tabIndex: codpermiso_Oportunidades + '21',
+        accessKey: 'Oportunidades_PrCompetidor',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_PrCompetidor = data.value;
 
-$('#txtOportunidades_Fuente').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '17',
-accessKey:'Oportunidades_Fuente',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Fuente = data.value;
+            // Validar campo vacío
+            if (Datos_Oportunidades_PrCompetidor == '' || Datos_Oportunidades_PrCompetidor == null) {
+                $('#txtOportunidades_PrCompetidor').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Prov. Competidor requerido(a)'
+                    },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionOportunidades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Prov. Competidor requerido(a)'
+        },
+        ]
+    });
 
-// Validar campo vacío
-if (Datos_Oportunidades_Fuente == '' || Datos_Oportunidades_Fuente == null){
-$('#txtOportunidades_Fuente').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Fuente requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Fuente', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Fuente requerido(a)'
-},
-]
-});
+    $('#txtOportunidades_Presupuesto').dxNumberBox({
+        tabIndex: codpermiso_Oportunidades + '22',
+        accessKey: 'Oportunidades_Presupuesto',
+        format: {
+            type: "fixedPoint",
+            precision: ptro_gen_valor_decimales
+        },
+        inputAttr: {
+            style: "width: 100%; text-align:right;",
+        },
+        min: 0,
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Presupuesto = data.value;
+        },
+    });
 
-$('#txtOportunidades_Vendedor').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '18',
-accessKey:'Oportunidades_Vendedor',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Vendedor = data.value;
+    CargarListaLookup("api/Estados/ObtenerLista?valida_permiso=false", "txtOportunidades_Estado", "Estados", "IntIdEstado", "StrDescripcion", codpermiso_Oportunidades);
+    $('#txtOportunidades_Estado').dxLookup({
+        tabIndex: codpermiso_Oportunidades + '23',
+        accessKey: 'Oportunidades_Estado',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Estado = data.value;
 
-// Validar campo vacío
-if (Datos_Oportunidades_Vendedor == '' || Datos_Oportunidades_Vendedor == null){
-$('#txtOportunidades_Vendedor').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Vendedor requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Vendedor', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Vendedor requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Oportunidades_Estado == '' || Datos_Oportunidades_Estado == null) {
+                $('#txtOportunidades_Estado').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Estado requerido(a)'
+                    },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionOportunidades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Estado requerido(a)'
+        },
+        ]
+    });
 
-$('#txtOportunidades_Parametro1').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '19',
-accessKey:'Oportunidades_Parametro1',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Parametro1 = data.value;
+    $('#txtOportunidades_FechaCierre').dxDateBox({
+        tabIndex: codpermiso_Oportunidades + '24',
+        dataType: "date",
+        displayFormat: "yyyy-MM-dd",
+        accessKey: 'Oportunidades_FechaCierre',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_FechaCierre = data.value;
+        },
+    });
 
-// Validar campo vacío
-if (Datos_Oportunidades_Parametro1 == '' || Datos_Oportunidades_Parametro1 == null){
-$('#txtOportunidades_Parametro1').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Parametro1 requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Parametro1', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Parametro1 requerido(a)'
-},
-]
-});
+    CargarListaLookup("api/Resultados/ConsultarNew?valida_permiso=false", "txtOportunidades_Resultado", "Resultados", "IdResultado", "StrDescripcion", codpermiso_Oportunidades);
+    $('#txtOportunidades_Resultado').dxLookup({
+        tabIndex: codpermiso_Oportunidades + '25',
+        accessKey: 'Oportunidades_Resultado',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Resultado = data.value;
 
-$('#txtOportunidades_Parametro2').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '20',
-accessKey:'Oportunidades_Parametro2',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Parametro2 = data.value;
+            // Validar campo vacío
+            if (Datos_Oportunidades_Resultado == '' || Datos_Oportunidades_Resultado == null) {
+                $('#txtOportunidades_Resultado').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Resultado requerido(a)'
+                    },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionOportunidades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Resultado requerido(a)'
+        },
+        ]
+    });
 
-// Validar campo vacío
-if (Datos_Oportunidades_Parametro2 == '' || Datos_Oportunidades_Parametro2 == null){
-$('#txtOportunidades_Parametro2').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Parametro2 requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Parametro2', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Parametro2 requerido(a)'
-},
-]
-});
+    CargarListaLookup("api/Causas/ConsultarNew?valida_permiso=false", "txtOportunidades_Causa", "Causas", "StrIdCausa", "StrDescripcion", codpermiso_Oportunidades);
+    $('#txtOportunidades_Causa').dxLookup({
+        tabIndex: codpermiso_Oportunidades + '26',
+        accessKey: 'Oportunidades_Causa',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Causa = data.value;
 
-$('#txtOportunidades_PrCompetidor').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '21',
-accessKey:'Oportunidades_PrCompetidor',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_PrCompetidor = data.value;
+            // Validar campo vacío
+            if (Datos_Oportunidades_Causa == '' || Datos_Oportunidades_Causa == null) {
+                $('#txtOportunidades_Causa').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Causa requerido(a)'
+                    },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionOportunidades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'Causa requerido(a)'
+        },
+        ]
+    });
 
-// Validar campo vacío
-if (Datos_Oportunidades_PrCompetidor == '' || Datos_Oportunidades_PrCompetidor == null){
-$('#txtOportunidades_PrCompetidor').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'PrCompetidor requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'PrCompetidor', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'PrCompetidor requerido(a)'
-},
-]
-});
+    $('#txtOportunidades_Observaciones').dxTextArea({
+        tabIndex: codpermiso_Oportunidades + '27',
+        height: 100,
+        accessKey: 'Oportunidades_Observaciones',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Observaciones = data.value;
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionOportunidades,
+        validationRules: [
+        {
+            type: "stringLength",
+            max: 2000,
+            message: "Las observaciones no pueden tener mas de 2000 caracteres"
+        }
+        ]
+    });
 
-$('#txtOportunidades_Presupuesto').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '22',
-accessKey:'Oportunidades_Presupuesto',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Presupuesto = data.value;
+    $('#txtOportunidades_Contacto2').dxTextBox({
+        tabIndex: codpermiso_Oportunidades + '28',
+        accessKey: 'Oportunidades_Contacto2',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_Contacto2 = data.value;
+        },
+    });
 
-// Validar campo vacío
-if (Datos_Oportunidades_Presupuesto == '' || Datos_Oportunidades_Presupuesto == null){
-$('#txtOportunidades_Presupuesto').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Presupuesto requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Presupuesto', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Presupuesto requerido(a)'
-},
-]
-});
+    $('#txtOportunidades_TelContacto2').dxTextBox({
+        tabIndex: codpermiso_Oportunidades + '29',
+        accessKey: 'Oportunidades_TelContacto2',
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_TelContacto2 = data.value;
+        },
+    });
 
-$('#txtOportunidades_Estado').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '23',
-accessKey:'Oportunidades_Estado',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Estado = data.value;
+    CargarListaLookup("api/CrmParametro1/ConsultarNew?valida_permiso=false", "txtOportunidades_StrCrmParametro1", "Parametro 1 CRM", "StrIdParametro", "StrDescripcion", codpermiso_Oportunidades);
+    $('#txtOportunidades_StrCrmParametro1').dxLookup({
+        tabIndex: codpermiso_Oportunidades + '30',
+        accessKey: 'Oportunidades_StrCrmParametro1',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_StrCrmParametro1 = data.value;
 
-// Validar campo vacío
-if (Datos_Oportunidades_Estado == '' || Datos_Oportunidades_Estado == null){
-$('#txtOportunidades_Estado').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Estado requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Estado', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Estado requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Oportunidades_StrCrmParametro1 == '' || Datos_Oportunidades_StrCrmParametro1 == null) {
+                $('#txtOportunidades_StrCrmParametro1').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'StrCrmParametro1 requerido(a)'
+                    },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionOportunidades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'StrCrmParametro1 requerido(a)'
+        },
+        ]
+    });
 
-$('#txtOportunidades_FechaCierre').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '24',
-accessKey:'Oportunidades_FechaCierre',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_FechaCierre = data.value;
+    CargarListaLookup("api/CrmParametro2/ConsultarNew?valida_permiso=false", "txtOportunidades_StrCrmParametro2", "Parametro 2 CRM", "StrIdParametro", "StrDescripcion", codpermiso_Oportunidades);
+    $('#txtOportunidades_StrCrmParametro2').dxLookup({ 
+        tabIndex: codpermiso_Oportunidades + '31',
+        accessKey: 'Oportunidades_StrCrmParametro2',
+        dropDownOptions: {
+            hideOnOutsideClick: true,
+            showTitle: true,
+        },
+        onValueChanged: function (data) {
+            // Obtener valor campo
+            Datos_Oportunidades_StrCrmParametro2 = data.value;
 
-// Validar campo vacío
-if (Datos_Oportunidades_FechaCierre == '' || Datos_Oportunidades_FechaCierre == null){
-$('#txtOportunidades_FechaCierre').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'FechaCierre requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'FechaCierre', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'FechaCierre requerido(a)'
-},
-]
-});
-
-$('#txtOportunidades_Resultado').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '25',
-accessKey:'Oportunidades_Resultado',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Resultado = data.value;
-
-// Validar campo vacío
-if (Datos_Oportunidades_Resultado == '' || Datos_Oportunidades_Resultado == null){
-$('#txtOportunidades_Resultado').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Resultado requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Resultado', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Resultado requerido(a)'
-},
-]
-});
-
-$('#txtOportunidades_Causa').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '26',
-accessKey:'Oportunidades_Causa',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Causa = data.value;
-
-// Validar campo vacío
-if (Datos_Oportunidades_Causa == '' || Datos_Oportunidades_Causa == null){
-$('#txtOportunidades_Causa').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Causa requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Causa', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Causa requerido(a)'
-},
-]
-});
-
-$('#txtOportunidades_Observaciones').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '27',
-accessKey:'Oportunidades_Observaciones',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Observaciones = data.value;
-
-// Validar campo vacío
-if (Datos_Oportunidades_Observaciones == '' || Datos_Oportunidades_Observaciones == null){
-$('#txtOportunidades_Observaciones').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Observaciones requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Observaciones', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Observaciones requerido(a)'
-},
-]
-});
-
-$('#txtOportunidades_Contacto2').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '28',
-accessKey:'Oportunidades_Contacto2',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_Contacto2 = data.value;
-
-// Validar campo vacío
-if (Datos_Oportunidades_Contacto2 == '' || Datos_Oportunidades_Contacto2 == null){
-$('#txtOportunidades_Contacto2').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Contacto2 requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'Contacto2', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'Contacto2 requerido(a)'
-},
-]
-});
-
-$('#txtOportunidades_TelContacto2').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '29',
-accessKey:'Oportunidades_TelContacto2',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_TelContacto2 = data.value;
-
-// Validar campo vacío
-if (Datos_Oportunidades_TelContacto2 == '' || Datos_Oportunidades_TelContacto2 == null){
-$('#txtOportunidades_TelContacto2').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'TelContacto2 requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'TelContacto2', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'TelContacto2 requerido(a)'
-},
-]
-});
-
-$('#txtOportunidades_StrCrmParametro1').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '30',
-accessKey:'Oportunidades_StrCrmParametro1',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_StrCrmParametro1 = data.value;
-
-// Validar campo vacío
-if (Datos_Oportunidades_StrCrmParametro1 == '' || Datos_Oportunidades_StrCrmParametro1 == null){
-$('#txtOportunidades_StrCrmParametro1').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrCrmParametro1 requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'StrCrmParametro1', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'StrCrmParametro1 requerido(a)'
-},
-]
-});
-
-$('#txtOportunidades_StrCrmParametro2').dxTextBox({
-tabIndex: codpermiso_Oportunidades + '31',
-accessKey:'Oportunidades_StrCrmParametro2',
-onValueChanged: function (data){
-// Obtener valor campo
-Datos_Oportunidades_StrCrmParametro2 = data.value;
-
-// Validar campo vacío
-if (Datos_Oportunidades_StrCrmParametro2 == '' || Datos_Oportunidades_StrCrmParametro2 == null){
-$('#txtOportunidades_StrCrmParametro2').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrCrmParametro2 requerido(a)'
-},
-]
-});
-}
-},
-//ELIMINAR ESTE EVENDO DE LOS CAMPOS QUE NO LO REQUIERAN
-onFocusOut: function (data){
-if (Proceso == 'Nuevo'){
-MaestroExiste_v2(AlmacenOportunidades, 'StrCrmParametro2', data.component._changedValue, 'Oportunidades');
-}
-}
-}).dxValidator({validationGroup: ValidarGestionOportunidades,
-validationRules: [
-{
-type: 'required',
-message: 'StrCrmParametro2 requerido(a)'
-},
-]
-});
+            // Validar campo vacío
+            if (Datos_Oportunidades_StrCrmParametro2 == '' || Datos_Oportunidades_StrCrmParametro2 == null) {
+                $('#txtOportunidades_StrCrmParametro2').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'StrCrmParametro2 requerido(a)'
+                    },
+                    ]
+                });
+            }
+        },
+    }).dxValidator({
+        validationGroup: ValidarGestionOportunidades,
+        validationRules: [
+        {
+            type: 'required',
+            message: 'StrCrmParametro2 requerido(a)'
+        },
+        ]
+    });
 
 
 
     // Botón Guardar
     $("#BtnGuardarOportunidades").dxButton({
-        tabIndex: codpermiso_Oportunidades+'32',
+        tabIndex: codpermiso_Oportunidades + '32',
         icon: 'save',
         text: "Guardar",
         type: "default",
         validationGroup: ValidarGestionOportunidades,
         onClick: function (e) {
-			// Validar campo vacío
-if (Datos_Oportunidades_IdOportunidad == '' || Datos_Oportunidades_IdOportunidad == null){
-$('#txtOportunidades_IdOportunidad').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'IdOportunidad requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Oportunidades_IdOportunidad == '' || Datos_Oportunidades_IdOportunidad == null) {
+                $('#txtOportunidades_IdOportunidad').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'IdOportunidad requerido(a)'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Oportunidades_Empresa == '' || Datos_Oportunidades_Empresa == null){
-$('#txtOportunidades_Empresa').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Empresa requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Oportunidades_Nombre == '' || Datos_Oportunidades_Nombre == null) {
+                $('#txtOportunidades_Nombre').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Nombre requerido(a)'
+                    },
+                    ]
+                });
+            }
+            /*
+            // Validar campo vacío
+            if (Datos_Oportunidades_Direccion == '' || Datos_Oportunidades_Direccion == null) {
+                $('#txtOportunidades_Direccion').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Direccion requerido(a)'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Oportunidades_Nombre == '' || Datos_Oportunidades_Nombre == null){
-$('#txtOportunidades_Nombre').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Nombre requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Oportunidades_Telefono == '' || Datos_Oportunidades_Telefono == null) {
+                $('#txtOportunidades_Telefono').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Telefono requerido(a)'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Oportunidades_Direccion == '' || Datos_Oportunidades_Direccion == null){
-$('#txtOportunidades_Direccion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Direccion requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Oportunidades_StrCelular == '' || Datos_Oportunidades_StrCelular == null) {
+                $('#txtOportunidades_StrCelular').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'StrCelular requerido(a)'
+                    },
+                    ]
+                });
+            }
+            */
 
-// Validar campo vacío
-if (Datos_Oportunidades_Telefono == '' || Datos_Oportunidades_Telefono == null){
-$('#txtOportunidades_Telefono').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Telefono requerido(a)'
-},
-]
-});
-}
+            // Validar campo vacío
+            if (Datos_Oportunidades_Email == '' || Datos_Oportunidades_Email == null) {
+                $('#txtOportunidades_Email').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Email requerido(a)'
+                    },
+                    ]
+                });
+            }
 
-// Validar campo vacío
-if (Datos_Oportunidades_StrCelular == '' || Datos_Oportunidades_StrCelular == null){
-$('#txtOportunidades_StrCelular').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrCelular requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Email == '' || Datos_Oportunidades_Email == null){
-$('#txtOportunidades_Email').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Email requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Contacto == '' || Datos_Oportunidades_Contacto == null){
-$('#txtOportunidades_Contacto').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Contacto requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Cargo == '' || Datos_Oportunidades_Cargo == null){
-$('#txtOportunidades_Cargo').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Cargo requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Emailcontacto == '' || Datos_Oportunidades_Emailcontacto == null){
-$('#txtOportunidades_Emailcontacto').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Emailcontacto requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_StrTercero == '' || Datos_Oportunidades_StrTercero == null){
-$('#txtOportunidades_StrTercero').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrTercero requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Usuario == '' || Datos_Oportunidades_Usuario == null){
-$('#txtOportunidades_Usuario').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Usuario requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Interes == '' || Datos_Oportunidades_Interes == null){
-$('#txtOportunidades_Interes').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Interes requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Fecha == '' || Datos_Oportunidades_Fecha == null){
-$('#txtOportunidades_Fecha').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Fecha requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_CierreEst == '' || Datos_Oportunidades_CierreEst == null){
-$('#txtOportunidades_CierreEst').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'CierreEst requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_PrActual == '' || Datos_Oportunidades_PrActual == null){
-$('#txtOportunidades_PrActual').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'PrActual requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Satisfaccion == '' || Datos_Oportunidades_Satisfaccion == null){
-$('#txtOportunidades_Satisfaccion').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Satisfaccion requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Fuente == '' || Datos_Oportunidades_Fuente == null){
-$('#txtOportunidades_Fuente').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Fuente requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Vendedor == '' || Datos_Oportunidades_Vendedor == null){
-$('#txtOportunidades_Vendedor').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Vendedor requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Parametro1 == '' || Datos_Oportunidades_Parametro1 == null){
-$('#txtOportunidades_Parametro1').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Parametro1 requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Parametro2 == '' || Datos_Oportunidades_Parametro2 == null){
-$('#txtOportunidades_Parametro2').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Parametro2 requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_PrCompetidor == '' || Datos_Oportunidades_PrCompetidor == null){
-$('#txtOportunidades_PrCompetidor').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'PrCompetidor requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Presupuesto == '' || Datos_Oportunidades_Presupuesto == null){
-$('#txtOportunidades_Presupuesto').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Presupuesto requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Estado == '' || Datos_Oportunidades_Estado == null){
-$('#txtOportunidades_Estado').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Estado requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_FechaCierre == '' || Datos_Oportunidades_FechaCierre == null){
-$('#txtOportunidades_FechaCierre').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'FechaCierre requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Resultado == '' || Datos_Oportunidades_Resultado == null){
-$('#txtOportunidades_Resultado').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Resultado requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Causa == '' || Datos_Oportunidades_Causa == null){
-$('#txtOportunidades_Causa').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Causa requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Observaciones == '' || Datos_Oportunidades_Observaciones == null){
-$('#txtOportunidades_Observaciones').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Observaciones requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_Contacto2 == '' || Datos_Oportunidades_Contacto2 == null){
-$('#txtOportunidades_Contacto2').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'Contacto2 requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_TelContacto2 == '' || Datos_Oportunidades_TelContacto2 == null){
-$('#txtOportunidades_TelContacto2').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'TelContacto2 requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_StrCrmParametro1 == '' || Datos_Oportunidades_StrCrmParametro1 == null){
-$('#txtOportunidades_StrCrmParametro1').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrCrmParametro1 requerido(a)'
-},
-]
-});
-}
-
-// Validar campo vacío
-if (Datos_Oportunidades_StrCrmParametro2 == '' || Datos_Oportunidades_StrCrmParametro2 == null){
-$('#txtOportunidades_StrCrmParametro2').dxTextBox({}).dxValidator({
-validationGroup: ValidarGestionOportunidades,
-//VERIFICAR LAS VALIDACIONES DEL CAMPO
-validationRules: [
-{
- type: 'required',
-message: 'StrCrmParametro2 requerido(a)'
-},
-]
-});
-}
+            //// Validar campo vacío
+            //if (Datos_Oportunidades_Contacto == '' || Datos_Oportunidades_Contacto == null) {
+            //    $('#txtOportunidades_Contacto').dxTextBox({}).dxValidator({
+            //        validationGroup: ValidarGestionOportunidades,
+            //        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+            //        validationRules: [
+            //        {
+            //            type: 'required',
+            //            message: 'Contacto requerido(a)'
+            //        },
+            //        ]
+            //    });
+            //}
 
 
-			
+            // Validar campo vacío
+            if (Datos_Oportunidades_Cargo == '' || Datos_Oportunidades_Cargo == null) {
+                $('#txtOportunidades_Cargo').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Cargo requerido(a)'
+                    },
+                    ]
+                });
+            }
+
+            //// Validar campo vacío
+            //if (Datos_Oportunidades_Emailcontacto == '' || Datos_Oportunidades_Emailcontacto == null) {
+            //    $('#txtOportunidades_Emailcontacto').dxTextBox({}).dxValidator({
+            //        validationGroup: ValidarGestionOportunidades,
+            //        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+            //        validationRules: [
+            //        {
+            //            type: 'required',
+            //            message: 'Emailcontacto requerido(a)'
+            //        },
+            //        ]
+            //    });
+            //}
+
+            // Validar campo vacío
+            if (Datos_Oportunidades_Usuario == '' || Datos_Oportunidades_Usuario == null) {
+                $('#txtOportunidades_Usuario').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Usuario requerido(a)'
+                    },
+                    ]
+                });
+            }
+
+            //// Validar campo vacío
+            //if (Datos_Oportunidades_Interes == '' || Datos_Oportunidades_Interes == null) {
+            //    $('#txtOportunidades_Interes').dxTextBox({}).dxValidator({
+            //        validationGroup: ValidarGestionOportunidades,
+            //        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+            //        validationRules: [
+            //        {
+            //            type: 'required',
+            //            message: 'Interes requerido(a)'
+            //        },
+            //        ]
+            //    });
+            //}
+
+            // Validar campo vacío
+            if (Datos_Oportunidades_PrActual == '' || Datos_Oportunidades_PrActual == null) {
+                $('#txtOportunidades_PrActual').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'PrActual requerido(a)'
+                    },
+                    ]
+                });
+            }
+
+            // Validar campo vacío
+            if (Datos_Oportunidades_Fuente == '' || Datos_Oportunidades_Fuente == null) {
+                $('#txtOportunidades_Fuente').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Fuente requerido(a)'
+                    },
+                    ]
+                });
+            }
+
+            // Validar campo vacío
+            if (Datos_Oportunidades_Vendedor == '' || Datos_Oportunidades_Vendedor == null) {
+                $('#txtOportunidades_Vendedor').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Vendedor requerido(a)'
+                    },
+                    ]
+                });
+            }
+
+            // Validar campo vacío
+            if (Datos_Oportunidades_Parametro1 == '' || Datos_Oportunidades_Parametro1 == null) {
+                $('#txtOportunidades_Parametro1').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Parametro1 requerido(a)'
+                    },
+                    ]
+                });
+            }
+
+            // Validar campo vacío
+            if (Datos_Oportunidades_Parametro2 == '' || Datos_Oportunidades_Parametro2 == null) {
+                $('#txtOportunidades_Parametro2').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Parametro2 requerido(a)'
+                    },
+                    ]
+                });
+            }
+
+            // Validar campo vacío
+            if (Datos_Oportunidades_PrCompetidor == '' || Datos_Oportunidades_PrCompetidor == null) {
+                $('#txtOportunidades_PrCompetidor').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'PrCompetidor requerido(a)'
+                    },
+                    ]
+                });
+            }
+
+            //// Validar campo vacío
+            //if (Datos_Oportunidades_Presupuesto == '' || Datos_Oportunidades_Presupuesto == null) {
+            //    $('#txtOportunidades_Presupuesto').dxNumberBox({}).dxValidator({
+            //        validationGroup: ValidarGestionOportunidades,
+            //        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+            //        validationRules: [
+            //        {
+            //            type: 'required',
+            //            message: 'Presupuesto requerido(a)'
+            //        },
+            //        ]
+            //    });
+            //}
+
+            // Validar campo vacío
+            if (Datos_Oportunidades_Estado == '' || Datos_Oportunidades_Estado == null) {
+                $('#txtOportunidades_Estado').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Estado requerido(a)'
+                    },
+                    ]
+                });
+            }
+
+            // Validar campo vacío
+            if (Datos_Oportunidades_Resultado == '' || Datos_Oportunidades_Resultado == null) {
+                $('#txtOportunidades_Resultado').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Resultado requerido(a)'
+                    },
+                    ]
+                });
+            }
+
+            // Validar campo vacío
+            if (Datos_Oportunidades_Causa == '' || Datos_Oportunidades_Causa == null) {
+                $('#txtOportunidades_Causa').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Causa requerido(a)'
+                    },
+                    ]
+                });
+            }
+
+            /*
+            // Validar campo vacío
+            if (Datos_Oportunidades_Contacto2 == '' || Datos_Oportunidades_Contacto2 == null) {
+                $('#txtOportunidades_Contacto2').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'Contacto2 requerido(a)'
+                    },
+                    ]
+                });
+            }
+
+            // Validar campo vacío
+            if (Datos_Oportunidades_TelContacto2 == '' || Datos_Oportunidades_TelContacto2 == null) {
+                $('#txtOportunidades_TelContacto2').dxTextBox({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'TelContacto2 requerido(a)'
+                    },
+                    ]
+                });
+            }
+            */
+
+            // Validar campo vacío
+            if (Datos_Oportunidades_StrCrmParametro1 == '' || Datos_Oportunidades_StrCrmParametro1 == null) {
+                $('#txtOportunidades_StrCrmParametro1').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'StrCrmParametro1 requerido(a)'
+                    },
+                    ]
+                });
+            }
+
+            // Validar campo vacío
+            if (Datos_Oportunidades_StrCrmParametro2 == '' || Datos_Oportunidades_StrCrmParametro2 == null) {
+                $('#txtOportunidades_StrCrmParametro2').dxLookup({}).dxValidator({
+                    validationGroup: ValidarGestionOportunidades,
+                    //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                    validationRules: [
+                    {
+                        type: 'required',
+                        message: 'StrCrmParametro2 requerido(a)'
+                    },
+                    ]
+                });
+            }
+
+
+
             var result = e.validationGroup.validate();
             if (result.isValid) {
                 GuardarOportunidades();
@@ -1990,37 +1537,36 @@ message: 'StrCrmParametro2 requerido(a)'
 
             var ObjOportunidades = ({
                 IdOportunidad: Datos_Oportunidades_IdOportunidad,
-Empresa: Datos_Oportunidades_Empresa,
-Nombre: Datos_Oportunidades_Nombre,
-Direccion: Datos_Oportunidades_Direccion,
-Telefono: Datos_Oportunidades_Telefono,
-StrCelular: Datos_Oportunidades_StrCelular,
-Email: Datos_Oportunidades_Email,
-Contacto: Datos_Oportunidades_Contacto,
-Cargo: Datos_Oportunidades_Cargo,
-Emailcontacto: Datos_Oportunidades_Emailcontacto,
-StrTercero: Datos_Oportunidades_StrTercero,
-Usuario: Datos_Oportunidades_Usuario,
-Interes: Datos_Oportunidades_Interes,
-Fecha: Datos_Oportunidades_Fecha,
-CierreEst: Datos_Oportunidades_CierreEst,
-PrActual: Datos_Oportunidades_PrActual,
-Satisfaccion: Datos_Oportunidades_Satisfaccion,
-Fuente: Datos_Oportunidades_Fuente,
-Vendedor: Datos_Oportunidades_Vendedor,
-Parametro1: Datos_Oportunidades_Parametro1,
-Parametro2: Datos_Oportunidades_Parametro2,
-PrCompetidor: Datos_Oportunidades_PrCompetidor,
-Presupuesto: Datos_Oportunidades_Presupuesto,
-Estado: Datos_Oportunidades_Estado,
-FechaCierre: Datos_Oportunidades_FechaCierre,
-Resultado: Datos_Oportunidades_Resultado,
-Causa: Datos_Oportunidades_Causa,
-Observaciones: Datos_Oportunidades_Observaciones,
-Contacto2: Datos_Oportunidades_Contacto2,
-TelContacto2: Datos_Oportunidades_TelContacto2,
-StrCrmParametro1: Datos_Oportunidades_StrCrmParametro1,
-StrCrmParametro2: Datos_Oportunidades_StrCrmParametro2,
+                Nombre: Datos_Oportunidades_Nombre,
+                Direccion: Datos_Oportunidades_Direccion,
+                Telefono: Datos_Oportunidades_Telefono,
+                StrCelular: Datos_Oportunidades_StrCelular,
+                Email: Datos_Oportunidades_Email,
+                Contacto: Datos_Oportunidades_Contacto,
+                Cargo: Datos_Oportunidades_Cargo,
+                Emailcontacto: Datos_Oportunidades_Emailcontacto,
+                StrTercero: Datos_Oportunidades_StrTercero,
+                Usuario: Datos_Oportunidades_Usuario,
+                Interes: Datos_Oportunidades_Interes,
+                Fecha: Datos_Oportunidades_Fecha,
+                CierreEst: Datos_Oportunidades_CierreEst,
+                PrActual: Datos_Oportunidades_PrActual,
+                Satisfaccion: Datos_Oportunidades_Satisfaccion,
+                Fuente: Datos_Oportunidades_Fuente,
+                Vendedor: Datos_Oportunidades_Vendedor,
+                Parametro1: Datos_Oportunidades_Parametro1,
+                Parametro2: Datos_Oportunidades_Parametro2,
+                PrCompetidor: Datos_Oportunidades_PrCompetidor,
+                Presupuesto: Datos_Oportunidades_Presupuesto,
+                Estado: Datos_Oportunidades_Estado,
+                FechaCierre: Datos_Oportunidades_FechaCierre,
+                Resultado: Datos_Oportunidades_Resultado,
+                Causa: Datos_Oportunidades_Causa,
+                Observaciones: Datos_Oportunidades_Observaciones,
+                Contacto2: Datos_Oportunidades_Contacto2,
+                TelContacto2: Datos_Oportunidades_TelContacto2,
+                StrCrmParametro1: Datos_Oportunidades_StrCrmParametro1,
+                StrCrmParametro2: Datos_Oportunidades_StrCrmParametro2,
 
             });
 
@@ -2028,37 +1574,37 @@ StrCrmParametro2: Datos_Oportunidades_StrCrmParametro2,
                 data = data.Datos;
                 var NuevaOportunidades = [{
                     IdOportunidad: data.IdOportunidad,
-Empresa: data.Empresa,
-Nombre: data.Nombre,
-Direccion: data.Direccion,
-Telefono: data.Telefono,
-StrCelular: data.StrCelular,
-Email: data.Email,
-Contacto: data.Contacto,
-Cargo: data.Cargo,
-Emailcontacto: data.Emailcontacto,
-StrTercero: data.StrTercero,
-Usuario: data.Usuario,
-Interes: data.Interes,
-Fecha: data.Fecha,
-CierreEst: data.CierreEst,
-PrActual: data.PrActual,
-Satisfaccion: data.Satisfaccion,
-Fuente: data.Fuente,
-Vendedor: data.Vendedor,
-Parametro1: data.Parametro1,
-Parametro2: data.Parametro2,
-PrCompetidor: data.PrCompetidor,
-Presupuesto: data.Presupuesto,
-Estado: data.Estado,
-FechaCierre: data.FechaCierre,
-Resultado: data.Resultado,
-Causa: data.Causa,
-Observaciones: data.Observaciones,
-Contacto2: data.Contacto2,
-TelContacto2: data.TelContacto2,
-StrCrmParametro1: data.StrCrmParametro1,
-StrCrmParametro2: data.StrCrmParametro2,
+                    Empresa: data.Empresa,
+                    Nombre: data.Nombre,
+                    Direccion: data.Direccion,
+                    Telefono: data.Telefono,
+                    StrCelular: data.StrCelular,
+                    Email: data.Email,
+                    Contacto: data.Contacto,
+                    Cargo: data.Cargo,
+                    Emailcontacto: data.Emailcontacto,
+                    StrTercero: data.StrTercero,
+                    Usuario: data.Usuario,
+                    Interes: data.Interes,
+                    Fecha: data.Fecha,
+                    CierreEst: data.CierreEst,
+                    PrActual: data.PrActual,
+                    Satisfaccion: data.Satisfaccion,
+                    Fuente: data.Fuente,
+                    Vendedor: data.Vendedor,
+                    Parametro1: data.Parametro1,
+                    Parametro2: data.Parametro2,
+                    PrCompetidor: data.PrCompetidor,
+                    Presupuesto: data.Presupuesto,
+                    Estado: data.Estado,
+                    FechaCierre: data.FechaCierre,
+                    Resultado: data.Resultado,
+                    Causa: data.Causa,
+                    Observaciones: data.Observaciones,
+                    Contacto2: data.Contacto2,
+                    TelContacto2: data.TelContacto2,
+                    StrCrmParametro1: data.StrCrmParametro1,
+                    StrCrmParametro2: data.StrCrmParametro2,
 
                 }];
 
@@ -2072,8 +1618,8 @@ StrCrmParametro2: data.StrCrmParametro2,
                 LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
             }
 			, function (response) {
-                $('#Oportunidades_IdOportunidad').focus();
-            }
+			    $('#Oportunidades_IdOportunidad').focus();
+			}
 			);
         }
 
@@ -2082,37 +1628,36 @@ StrCrmParametro2: data.StrCrmParametro2,
 
             var ObjOportunidades = ({
                 IdOportunidad: Datos_Oportunidades_IdOportunidad,
-Empresa: Datos_Oportunidades_Empresa,
-Nombre: Datos_Oportunidades_Nombre,
-Direccion: Datos_Oportunidades_Direccion,
-Telefono: Datos_Oportunidades_Telefono,
-StrCelular: Datos_Oportunidades_StrCelular,
-Email: Datos_Oportunidades_Email,
-Contacto: Datos_Oportunidades_Contacto,
-Cargo: Datos_Oportunidades_Cargo,
-Emailcontacto: Datos_Oportunidades_Emailcontacto,
-StrTercero: Datos_Oportunidades_StrTercero,
-Usuario: Datos_Oportunidades_Usuario,
-Interes: Datos_Oportunidades_Interes,
-Fecha: Datos_Oportunidades_Fecha,
-CierreEst: Datos_Oportunidades_CierreEst,
-PrActual: Datos_Oportunidades_PrActual,
-Satisfaccion: Datos_Oportunidades_Satisfaccion,
-Fuente: Datos_Oportunidades_Fuente,
-Vendedor: Datos_Oportunidades_Vendedor,
-Parametro1: Datos_Oportunidades_Parametro1,
-Parametro2: Datos_Oportunidades_Parametro2,
-PrCompetidor: Datos_Oportunidades_PrCompetidor,
-Presupuesto: Datos_Oportunidades_Presupuesto,
-Estado: Datos_Oportunidades_Estado,
-FechaCierre: Datos_Oportunidades_FechaCierre,
-Resultado: Datos_Oportunidades_Resultado,
-Causa: Datos_Oportunidades_Causa,
-Observaciones: Datos_Oportunidades_Observaciones,
-Contacto2: Datos_Oportunidades_Contacto2,
-TelContacto2: Datos_Oportunidades_TelContacto2,
-StrCrmParametro1: Datos_Oportunidades_StrCrmParametro1,
-StrCrmParametro2: Datos_Oportunidades_StrCrmParametro2,
+                Nombre: Datos_Oportunidades_Nombre,
+                Direccion: Datos_Oportunidades_Direccion,
+                Telefono: Datos_Oportunidades_Telefono,
+                StrCelular: Datos_Oportunidades_StrCelular,
+                Email: Datos_Oportunidades_Email,
+                Contacto: Datos_Oportunidades_Contacto,
+                Cargo: Datos_Oportunidades_Cargo,
+                Emailcontacto: Datos_Oportunidades_Emailcontacto,
+                StrTercero: Datos_Oportunidades_StrTercero,
+                Usuario: Datos_Oportunidades_Usuario,
+                Interes: Datos_Oportunidades_Interes,
+                Fecha: Datos_Oportunidades_Fecha,
+                CierreEst: Datos_Oportunidades_CierreEst,
+                PrActual: Datos_Oportunidades_PrActual,
+                Satisfaccion: Datos_Oportunidades_Satisfaccion,
+                Fuente: Datos_Oportunidades_Fuente,
+                Vendedor: Datos_Oportunidades_Vendedor,
+                Parametro1: Datos_Oportunidades_Parametro1,
+                Parametro2: Datos_Oportunidades_Parametro2,
+                PrCompetidor: Datos_Oportunidades_PrCompetidor,
+                Presupuesto: Datos_Oportunidades_Presupuesto,
+                Estado: Datos_Oportunidades_Estado,
+                FechaCierre: Datos_Oportunidades_FechaCierre,
+                Resultado: Datos_Oportunidades_Resultado,
+                Causa: Datos_Oportunidades_Causa,
+                Observaciones: Datos_Oportunidades_Observaciones,
+                Contacto2: Datos_Oportunidades_Contacto2,
+                TelContacto2: Datos_Oportunidades_TelContacto2,
+                StrCrmParametro1: Datos_Oportunidades_StrCrmParametro1,
+                StrCrmParametro2: Datos_Oportunidades_StrCrmParametro2,
 
             });
 
@@ -2120,37 +1665,37 @@ StrCrmParametro2: Datos_Oportunidades_StrCrmParametro2,
                 data = data.Datos;
                 var OportunidadesActualizada = {
                     IdOportunidad: data.IdOportunidad,
-Empresa: data.Empresa,
-Nombre: data.Nombre,
-Direccion: data.Direccion,
-Telefono: data.Telefono,
-StrCelular: data.StrCelular,
-Email: data.Email,
-Contacto: data.Contacto,
-Cargo: data.Cargo,
-Emailcontacto: data.Emailcontacto,
-StrTercero: data.StrTercero,
-Usuario: data.Usuario,
-Interes: data.Interes,
-Fecha: data.Fecha,
-CierreEst: data.CierreEst,
-PrActual: data.PrActual,
-Satisfaccion: data.Satisfaccion,
-Fuente: data.Fuente,
-Vendedor: data.Vendedor,
-Parametro1: data.Parametro1,
-Parametro2: data.Parametro2,
-PrCompetidor: data.PrCompetidor,
-Presupuesto: data.Presupuesto,
-Estado: data.Estado,
-FechaCierre: data.FechaCierre,
-Resultado: data.Resultado,
-Causa: data.Causa,
-Observaciones: data.Observaciones,
-Contacto2: data.Contacto2,
-TelContacto2: data.TelContacto2,
-StrCrmParametro1: data.StrCrmParametro1,
-StrCrmParametro2: data.StrCrmParametro2,
+                    Empresa: data.Empresa,
+                    Nombre: data.Nombre,
+                    Direccion: data.Direccion,
+                    Telefono: data.Telefono,
+                    StrCelular: data.StrCelular,
+                    Email: data.Email,
+                    Contacto: data.Contacto,
+                    Cargo: data.Cargo,
+                    Emailcontacto: data.Emailcontacto,
+                    StrTercero: data.StrTercero,
+                    Usuario: data.Usuario,
+                    Interes: data.Interes,
+                    Fecha: data.Fecha,
+                    CierreEst: data.CierreEst,
+                    PrActual: data.PrActual,
+                    Satisfaccion: data.Satisfaccion,
+                    Fuente: data.Fuente,
+                    Vendedor: data.Vendedor,
+                    Parametro1: data.Parametro1,
+                    Parametro2: data.Parametro2,
+                    PrCompetidor: data.PrCompetidor,
+                    Presupuesto: data.Presupuesto,
+                    Estado: data.Estado,
+                    FechaCierre: data.FechaCierre,
+                    Resultado: data.Resultado,
+                    Causa: data.Causa,
+                    Observaciones: data.Observaciones,
+                    Contacto2: data.Contacto2,
+                    TelContacto2: data.TelContacto2,
+                    StrCrmParametro1: data.StrCrmParametro1,
+                    StrCrmParametro2: data.StrCrmParametro2,
 
                 };
 
@@ -2188,93 +1733,91 @@ StrCrmParametro2: data.StrCrmParametro2,
         limpiarOportunidades();
 
         Proceso = "Nuevo";
-		
+
         $('input[accesskey="Oportunidades_IdOportunidad"]').attr('id', 'Oportunidades_IdOportunidad');
-		$('#Oportunidades_IdOportunidad').focus();
+        $('#Oportunidades_IdOportunidad').focus();
 
     }
 
     //Editar
     $rootScope.editarOportunidades = function (data) {
         CodigoOportunidadesGlobal = data.IdOportunidad;
-		//MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_Oportunidades_IdOportunidad(data.IdOportunidad, true);
-Set_Oportunidades_Empresa(data.Empresa, true);
-Set_Oportunidades_Nombre(data.Nombre, true);
-Set_Oportunidades_Direccion(data.Direccion, true);
-Set_Oportunidades_Telefono(data.Telefono, true);
-Set_Oportunidades_StrCelular(data.StrCelular, true);
-Set_Oportunidades_Email(data.Email, true);
-Set_Oportunidades_Contacto(data.Contacto, true);
-Set_Oportunidades_Cargo(data.Cargo, true);
-Set_Oportunidades_Emailcontacto(data.Emailcontacto, true);
-Set_Oportunidades_StrTercero(data.StrTercero, true);
-Set_Oportunidades_Usuario(data.Usuario, true);
-Set_Oportunidades_Interes(data.Interes, true);
-Set_Oportunidades_Fecha(data.Fecha, true);
-Set_Oportunidades_CierreEst(data.CierreEst, true);
-Set_Oportunidades_PrActual(data.PrActual, true);
-Set_Oportunidades_Satisfaccion(data.Satisfaccion, true);
-Set_Oportunidades_Fuente(data.Fuente, true);
-Set_Oportunidades_Vendedor(data.Vendedor, true);
-Set_Oportunidades_Parametro1(data.Parametro1, true);
-Set_Oportunidades_Parametro2(data.Parametro2, true);
-Set_Oportunidades_PrCompetidor(data.PrCompetidor, true);
-Set_Oportunidades_Presupuesto(data.Presupuesto, true);
-Set_Oportunidades_Estado(data.Estado, true);
-Set_Oportunidades_FechaCierre(data.FechaCierre, true);
-Set_Oportunidades_Resultado(data.Resultado, true);
-Set_Oportunidades_Causa(data.Causa, true);
-Set_Oportunidades_Observaciones(data.Observaciones, true);
-Set_Oportunidades_Contacto2(data.Contacto2, true);
-Set_Oportunidades_TelContacto2(data.TelContacto2, true);
-Set_Oportunidades_StrCrmParametro1(data.StrCrmParametro1, true);
-Set_Oportunidades_StrCrmParametro2(data.StrCrmParametro2, true);
+        Set_Oportunidades_Empresa(data.Empresa, true);
+        Set_Oportunidades_Nombre(data.Nombre, false);
+        Set_Oportunidades_Direccion(data.Direccion, false);
+        Set_Oportunidades_Telefono(data.Telefono, false);
+        Set_Oportunidades_StrCelular(data.StrCelular, false);
+        Set_Oportunidades_Email(data.Email, false);
+        Set_Oportunidades_Contacto(data.Contacto, false);
+        Set_Oportunidades_Cargo(data.Cargo, false);
+        Set_Oportunidades_Emailcontacto(data.Emailcontacto, false);
+        Set_Oportunidades_StrTercero(data.StrTercero, false);
+        Set_Oportunidades_Usuario(data.Usuario, false);
+        Set_Oportunidades_Interes(data.Interes, false);
+        Set_Oportunidades_Fecha(data.Fecha, false);
+        Set_Oportunidades_CierreEst(data.CierreEst, false);
+        Set_Oportunidades_PrActual(data.PrActual, false);
+        Set_Oportunidades_Satisfaccion(data.Satisfaccion, false);
+        Set_Oportunidades_Fuente(data.Fuente, false);
+        Set_Oportunidades_Vendedor(data.Vendedor, false);
+        Set_Oportunidades_Parametro1(data.Parametro1, false);
+        Set_Oportunidades_Parametro2(data.Parametro2, false);
+        Set_Oportunidades_PrCompetidor(data.PrCompetidor, false);
+        Set_Oportunidades_Presupuesto(data.Presupuesto, false);
+        Set_Oportunidades_Estado(data.Estado, false);
+        Set_Oportunidades_FechaCierre(data.FechaCierre, false);
+        Set_Oportunidades_Resultado(data.Resultado, false);
+        Set_Oportunidades_Causa(data.Causa, false);
+        Set_Oportunidades_Observaciones(data.Observaciones, false);
+        Set_Oportunidades_Contacto2(data.Contacto2, false);
+        Set_Oportunidades_TelContacto2(data.TelContacto2, false);
+        Set_Oportunidades_StrCrmParametro1(data.StrCrmParametro1, false);
+        Set_Oportunidades_StrCrmParametro2(data.StrCrmParametro2, false);
 
 
         Proceso = "Editar";
-      
-		//MODIFICAR "CONTROLADOR_CAMPO" por el campo siguiente que debe tener el focus al editar
-		$('input[accesskey="CONTROLADOR_CAMPO"]').attr('id', 'CONTROLADOR_CAMPO');
-		$('#CONTROLADOR_CAMPO').focus();
+
+        $('input[accesskey="Oportunidades_Nombre"]').attr('id', 'Oportunidades_Nombre');
+        $('#Oportunidades_Nombre').focus();
 
     }
 
     // Función para limpiar el formulario de Oportunidades
     limpiarOportunidades = function () {
         //AGREGAR EL PARAMETRO FALSE SI SE DESEA DESBLOQUEAR
-		Set_Oportunidades_IdOportunidad('', false);
-Set_Oportunidades_Empresa('', false);
-Set_Oportunidades_Nombre('', false);
-Set_Oportunidades_Direccion('', false);
-Set_Oportunidades_Telefono('', false);
-Set_Oportunidades_StrCelular('', false);
-Set_Oportunidades_Email('', false);
-Set_Oportunidades_Contacto('', false);
-Set_Oportunidades_Cargo('', false);
-Set_Oportunidades_Emailcontacto('', false);
-Set_Oportunidades_StrTercero('', false);
-Set_Oportunidades_Usuario('', false);
-Set_Oportunidades_Interes('', false);
-Set_Oportunidades_Fecha('', false);
-Set_Oportunidades_CierreEst('', false);
-Set_Oportunidades_PrActual('', false);
-Set_Oportunidades_Satisfaccion('', false);
-Set_Oportunidades_Fuente('', false);
-Set_Oportunidades_Vendedor('', false);
-Set_Oportunidades_Parametro1('', false);
-Set_Oportunidades_Parametro2('', false);
-Set_Oportunidades_PrCompetidor('', false);
-Set_Oportunidades_Presupuesto('', false);
-Set_Oportunidades_Estado('', false);
-Set_Oportunidades_FechaCierre('', false);
-Set_Oportunidades_Resultado('', false);
-Set_Oportunidades_Causa('', false);
-Set_Oportunidades_Observaciones('', false);
-Set_Oportunidades_Contacto2('', false);
-Set_Oportunidades_TelContacto2('', false);
-Set_Oportunidades_StrCrmParametro1('', false);
-Set_Oportunidades_StrCrmParametro2('', false);
+        Set_Oportunidades_IdOportunidad('', false);
+        Set_Oportunidades_Empresa('', false);
+        Set_Oportunidades_Nombre('', false);
+        Set_Oportunidades_Direccion('', false);
+        Set_Oportunidades_Telefono('', false);
+        Set_Oportunidades_StrCelular('', false);
+        Set_Oportunidades_Email('', false);
+        Set_Oportunidades_Contacto('', false);
+        Set_Oportunidades_Cargo('0', false);
+        Set_Oportunidades_Emailcontacto('', false);
+        Set_Oportunidades_StrTercero('', false);
+        Set_Oportunidades_Usuario(Usuario_Actual, false);
+        Set_Oportunidades_Interes('', false);
+        Set_Oportunidades_Fecha('', false);
+        Set_Oportunidades_CierreEst('', false);
+        Set_Oportunidades_PrActual('0', false);
+        Set_Oportunidades_Satisfaccion('', false);
+        Set_Oportunidades_Fuente('0', false);
+        Set_Oportunidades_Vendedor('0', false);
+        Set_Oportunidades_Parametro1('0', false);
+        Set_Oportunidades_Parametro2('0', false);
+        Set_Oportunidades_PrCompetidor('0', false);
+        Set_Oportunidades_Presupuesto(0, false);
+        Set_Oportunidades_Estado('0', false);
+        Set_Oportunidades_FechaCierre('', false);
+        Set_Oportunidades_Resultado('0', false);
+        Set_Oportunidades_Causa('0', false);
+        Set_Oportunidades_Observaciones('', false);
+        Set_Oportunidades_Contacto2('', false);
+        Set_Oportunidades_TelContacto2('', false);
+        Set_Oportunidades_StrCrmParametro1('0', false);
+        Set_Oportunidades_StrCrmParametro2('0', false);
 
 
         Proceso = "Nuevo";
@@ -2282,13 +1825,13 @@ Set_Oportunidades_StrCrmParametro2('', false);
     }
 
     $("#BtnCancelarOportunidades").dxButton({
-        tabIndex: codpermiso_Oportunidades+'33',
+        tabIndex: codpermiso_Oportunidades + '33',
         icon: "close",
         text: "Cerrar",
         type: "normal",
         onClick: function (e) {
-			OportunidadesIrAConsulta();
-		}
+            OportunidadesIrAConsulta();
+        }
     });
 
     document.addEventListener('keyup', function (evt) {
@@ -2308,132 +1851,132 @@ Set_Oportunidades_StrCrmParametro2('', false);
 });
 
 // Funciones para asignar valores a los campos
-function Set_Oportunidades_IdOportunidad(IdOportunidad_Oportunidades, deshabilitado){
-$('#txtOportunidades_IdOportunidad').dxTextBox({value: IdOportunidad_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_IdOportunidad(IdOportunidad_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_IdOportunidad').dxTextBox({ value: IdOportunidad_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Empresa(Empresa_Oportunidades, deshabilitado){
-$('#txtOportunidades_Empresa').dxTextBox({value: Empresa_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Empresa(Empresa_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Empresa').dxTextBox({ value: Empresa_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Nombre(Nombre_Oportunidades, deshabilitado){
-$('#txtOportunidades_Nombre').dxTextBox({value: Nombre_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Nombre(Nombre_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Nombre').dxTextBox({ value: Nombre_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Direccion(Direccion_Oportunidades, deshabilitado){
-$('#txtOportunidades_Direccion').dxTextBox({value: Direccion_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Direccion(Direccion_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Direccion').dxTextBox({ value: Direccion_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Telefono(Telefono_Oportunidades, deshabilitado){
-$('#txtOportunidades_Telefono').dxTextBox({value: Telefono_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Telefono(Telefono_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Telefono').dxTextBox({ value: Telefono_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_StrCelular(StrCelular_Oportunidades, deshabilitado){
-$('#txtOportunidades_StrCelular').dxTextBox({value: StrCelular_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_StrCelular(StrCelular_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_StrCelular').dxTextBox({ value: StrCelular_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Email(Email_Oportunidades, deshabilitado){
-$('#txtOportunidades_Email').dxTextBox({value: Email_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Email(Email_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Email').dxTextBox({ value: Email_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Contacto(Contacto_Oportunidades, deshabilitado){
-$('#txtOportunidades_Contacto').dxTextBox({value: Contacto_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Contacto(Contacto_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Contacto').dxTextBox({ value: Contacto_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Cargo(Cargo_Oportunidades, deshabilitado){
-$('#txtOportunidades_Cargo').dxTextBox({value: Cargo_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Cargo(Cargo_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Cargo').dxTextBox({ value: Cargo_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Emailcontacto(Emailcontacto_Oportunidades, deshabilitado){
-$('#txtOportunidades_Emailcontacto').dxTextBox({value: Emailcontacto_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Emailcontacto(Emailcontacto_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Emailcontacto').dxTextBox({ value: Emailcontacto_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_StrTercero(StrTercero_Oportunidades, deshabilitado){
-$('#txtOportunidades_StrTercero').dxTextBox({value: StrTercero_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_StrTercero(StrTercero_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_StrTercero').dxTextBox({ value: StrTercero_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Usuario(Usuario_Oportunidades, deshabilitado){
-$('#txtOportunidades_Usuario').dxTextBox({value: Usuario_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Usuario(Usuario_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Usuario').dxLookup({ value: Usuario_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Interes(Interes_Oportunidades, deshabilitado){
-$('#txtOportunidades_Interes').dxTextBox({value: Interes_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Interes(Interes_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Interes').dxTextBox({ value: Interes_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Fecha(Fecha_Oportunidades, deshabilitado){
-$('#txtOportunidades_Fecha').dxTextBox({value: Fecha_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Fecha(Fecha_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Fecha').dxDateBox({ value: Fecha_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_CierreEst(CierreEst_Oportunidades, deshabilitado){
-$('#txtOportunidades_CierreEst').dxTextBox({value: CierreEst_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_CierreEst(CierreEst_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_CierreEst').dxDateBox({ value: CierreEst_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_PrActual(PrActual_Oportunidades, deshabilitado){
-$('#txtOportunidades_PrActual').dxTextBox({value: PrActual_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_PrActual(PrActual_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_PrActual').dxLookup({ value: PrActual_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Satisfaccion(Satisfaccion_Oportunidades, deshabilitado){
-$('#txtOportunidades_Satisfaccion').dxTextBox({value: Satisfaccion_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Satisfaccion(Satisfaccion_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Satisfaccion').dxNumberBox({ value: Satisfaccion_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Fuente(Fuente_Oportunidades, deshabilitado){
-$('#txtOportunidades_Fuente').dxTextBox({value: Fuente_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Fuente(Fuente_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Fuente').dxLookup({ value: Fuente_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Vendedor(Vendedor_Oportunidades, deshabilitado){
-$('#txtOportunidades_Vendedor').dxTextBox({value: Vendedor_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Vendedor(Vendedor_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Vendedor').dxLookup({ value: Vendedor_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Parametro1(Parametro1_Oportunidades, deshabilitado){
-$('#txtOportunidades_Parametro1').dxTextBox({value: Parametro1_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Parametro1(Parametro1_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Parametro1').dxTextBox({ value: Parametro1_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Parametro2(Parametro2_Oportunidades, deshabilitado){
-$('#txtOportunidades_Parametro2').dxTextBox({value: Parametro2_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Parametro2(Parametro2_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Parametro2').dxTextBox({ value: Parametro2_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_PrCompetidor(PrCompetidor_Oportunidades, deshabilitado){
-$('#txtOportunidades_PrCompetidor').dxTextBox({value: PrCompetidor_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_PrCompetidor(PrCompetidor_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_PrCompetidor').dxLookup({ value: PrCompetidor_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Presupuesto(Presupuesto_Oportunidades, deshabilitado){
-$('#txtOportunidades_Presupuesto').dxTextBox({value: Presupuesto_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Presupuesto(Presupuesto_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Presupuesto').dxNumberBox({ value: Presupuesto_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Estado(Estado_Oportunidades, deshabilitado){
-$('#txtOportunidades_Estado').dxTextBox({value: Estado_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Estado(Estado_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Estado').dxLookup({ value: Estado_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_FechaCierre(FechaCierre_Oportunidades, deshabilitado){
-$('#txtOportunidades_FechaCierre').dxTextBox({value: FechaCierre_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_FechaCierre(FechaCierre_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_FechaCierre').dxDateBox({ value: FechaCierre_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Resultado(Resultado_Oportunidades, deshabilitado){
-$('#txtOportunidades_Resultado').dxTextBox({value: Resultado_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Resultado(Resultado_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Resultado').dxLookup({ value: Resultado_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Causa(Causa_Oportunidades, deshabilitado){
-$('#txtOportunidades_Causa').dxTextBox({value: Causa_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Causa(Causa_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Causa').dxLookup({ value: Causa_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Observaciones(Observaciones_Oportunidades, deshabilitado){
-$('#txtOportunidades_Observaciones').dxTextBox({value: Observaciones_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Observaciones(Observaciones_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Observaciones').dxTextArea({ value: Observaciones_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_Contacto2(Contacto2_Oportunidades, deshabilitado){
-$('#txtOportunidades_Contacto2').dxTextBox({value: Contacto2_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_Contacto2(Contacto2_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_Contacto2').dxTextBox({ value: Contacto2_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_TelContacto2(TelContacto2_Oportunidades, deshabilitado){
-$('#txtOportunidades_TelContacto2').dxTextBox({value: TelContacto2_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_TelContacto2(TelContacto2_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_TelContacto2').dxTextBox({ value: TelContacto2_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_StrCrmParametro1(StrCrmParametro1_Oportunidades, deshabilitado){
-$('#txtOportunidades_StrCrmParametro1').dxTextBox({value: StrCrmParametro1_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_StrCrmParametro1(StrCrmParametro1_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_StrCrmParametro1').dxLookup({ value: StrCrmParametro1_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
-function Set_Oportunidades_StrCrmParametro2(StrCrmParametro2_Oportunidades, deshabilitado){
-$('#txtOportunidades_StrCrmParametro2').dxTextBox({value: StrCrmParametro2_Oportunidades, disabled: deshabilitado}).dxValidator({ validationRules: [] });
+function Set_Oportunidades_StrCrmParametro2(StrCrmParametro2_Oportunidades, deshabilitado) {
+    $('#txtOportunidades_StrCrmParametro2').dxLookup({ value: StrCrmParametro2_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 

@@ -424,6 +424,57 @@ namespace HGIWebApi.ApiControllers
             }
         }
 
+
+        /// <summary>
+        /// Método para obtener lista de Usuarios Activos con paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Usuarios/ConsultarActivos")]
+        public HttpResponseMessage ConsultarActivos(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = false)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+                Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
+                var resultado = _usuario.ObtenerActivos(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Método para obtener lista de Usuarios Activos sin paginación.
+        /// </summary>
+        /// <returns></returns>
+        [JwtAuthentication]
+        [HttpGet]
+        [Route("api/Usuarios/ConsultarActivos")]
+        public HttpResponseMessage ConsultarActivos(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+                Ctrl_Usuarios _usuario = new Ctrl_Usuarios(auth);
+                var resultado = _usuario.ObtenerActivos(loadOptions);
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
+
         // GET: api/UsuariosApi
         [JwtAuthentication]
         [HttpGet]

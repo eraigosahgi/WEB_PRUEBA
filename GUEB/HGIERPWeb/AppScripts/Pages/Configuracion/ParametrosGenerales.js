@@ -3516,7 +3516,7 @@ app.controller('ParametrosGeneralesController', function ParametrosGeneralesCont
             });
 
             $("#TxtPrm_AdminCrm_ModFechas").dxCheckBox({
-                text: 'Modificar Fecha 1 y 2',
+                text: 'Modificar Fechas',
                 value: datos.IntModFechas,
                 //tabIndex: 11,
                 tabIndex: 0000,
