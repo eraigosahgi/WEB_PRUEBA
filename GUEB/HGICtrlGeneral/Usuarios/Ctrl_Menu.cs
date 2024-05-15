@@ -76,9 +76,26 @@ namespace HGICtrlGeneral.Usuarios
                     }
                 }
 
-                // Objeto_ayuda
-                #region Ayuda
-                try
+                if (authentication.App_Edicion_Codigo == 3)
+                {
+                    if ((authentication.Empresa_Identificacion.Equals("8897") || authentication.Empresa_Identificacion.Equals("811021438")) && authentication.App_Codigo == 27)
+                    {
+                        HGICtrlUtilidades.Objetos.PermisoUsuario item_registro = new HGICtrlUtilidades.Objetos.PermisoUsuario();
+
+                        item_registro = new HGICtrlUtilidades.Objetos.PermisoUsuario();
+                        item_registro.Aplicacion = "27";
+                        item_registro.Opcion = "279999";
+                        item_registro.OpcionPadre = "271021";
+                        item_registro.Descripcion = "Prioridades";
+                        item_registro.StrClaseCss = "icon-list-ordered";
+                        item_registro.StrUrl = "PrioridadesEventos";
+                        DatosMenu.Add(item_registro);
+                    }
+                }
+
+                    // Objeto_ayuda
+                    #region Ayuda
+                    try
                 {
                     StreamReader reader2;
 

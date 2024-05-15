@@ -534,7 +534,8 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         },
     });
 
-    $('#txtOportunidades_Cargo').dxTextBox({ // SE DEBE CAMBIAR LOOKUP
+    CargarListaLookup("api/Cargos/ConsultarNew?valida_permiso=false", "txtOportunidades_Cargo", "Cargos", "StrIdCargo", "StrNombre", codpermiso_Oportunidades);
+    $('#txtOportunidades_Cargo').dxLookup({
         tabIndex: codpermiso_Oportunidades + '8',
         accessKey: 'Oportunidades_Cargo',
         onValueChanged: function (data) {
@@ -543,7 +544,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
             // Validar campo vacío
             if (Datos_Oportunidades_Cargo == '' || Datos_Oportunidades_Cargo == null) {
-                $('#txtOportunidades_Cargo').dxTextBox({}).dxValidator({
+                $('#txtOportunidades_Cargo').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
@@ -1248,6 +1249,16 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                         type: 'required',
                         message: 'Email requerido(a)'
                     },
+                    {
+                        type: "email",
+                        message: "Dirección de correo inválida"
+                    },
+                    {
+                        type: "stringLength",
+                        max: 50,
+                        min: 0,
+                        message: "El correo no puede ser mayor a 50 caracteres"
+                    }
                     ]
                 });
             }
@@ -1269,7 +1280,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
             // Validar campo vacío
             if (Datos_Oportunidades_Cargo == '' || Datos_Oportunidades_Cargo == null) {
-                $('#txtOportunidades_Cargo').dxTextBox({}).dxValidator({
+                $('#txtOportunidades_Cargo').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
@@ -1884,7 +1895,7 @@ function Set_Oportunidades_Contacto(Contacto_Oportunidades, deshabilitado) {
 }
 
 function Set_Oportunidades_Cargo(Cargo_Oportunidades, deshabilitado) {
-    $('#txtOportunidades_Cargo').dxTextBox({ value: Cargo_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtOportunidades_Cargo').dxLookup({ value: Cargo_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_Oportunidades_Emailcontacto(Emailcontacto_Oportunidades, deshabilitado) {

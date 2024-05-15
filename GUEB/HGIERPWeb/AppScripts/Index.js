@@ -375,7 +375,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				break;
 			case "27":
 				//Crm
-				lista_tabs = sessionStorage.getItem("TabsCrm");
+			    lista_tabs = sessionStorage.getItem("TabsCrm");
 				break;
             case "28":
                 //Wms
@@ -980,6 +980,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			    // Servicio
 		    case "Casos":
 		        PageInfo = { templateUrl: "../Pages/Crm/Servicio/CasosConsulta.html", tituloPagina: "Casos", rutaPagina: "Casos" };
+		        break;
+            case "PrioridadesEventos":
+		        PageInfo = { templateUrl: "../Pages/Crm/Servicio/PrioridadesEventosConsulta.html", tituloPagina: "Prioridades", rutaPagina: "PrioridadesEventos" };
 		        break;
                 // Gestion Comercial
 		    case "Oportunidades":
