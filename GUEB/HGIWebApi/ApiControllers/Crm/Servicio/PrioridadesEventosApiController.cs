@@ -18,7 +18,7 @@ using System.Net.Http;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
-
+using System.Drawing;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -34,18 +34,31 @@ namespace HGIWebApi.ApiControllers
         #region Insertar
         [JwtAuthentication]
         [HttpPost]
-        public HttpResponseMessage Insertar(TblPrioridadesEventos Objeto)
+        public HttpResponseMessage Insertar(TblPrioridadesEventosJS Objeto)
         {
 
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
                 Ctrl_PrioridadesEventos _ctrl = new Ctrl_PrioridadesEventos(auth);
 
+                TblPrioridadesEventos tabla_real = new TblPrioridadesEventos();
+
+                tabla_real.IdSeguridad = Objeto.IdSeguridad;
+                tabla_real.StrDescripcion = Objeto.StrDescripcion;
+                tabla_real.IntIdCodigo = (short)Objeto.IntIdCodigo;
+
+                var color = validarColor(Objeto.IntColor);
+                var rr = Color.FromArgb(color.R, color.G, color.B);
+                var d = rr.ToArgb();
+
+                tabla_real.IntColor = d;
 
                 //Guardamos registro
-                TblPrioridadesEventos tabla = _ctrl.Insertar(Objeto);
+                TblPrioridadesEventos tabla = _ctrl.Insertar(tabla_real);
 
                 //Generamos respuesta de la petición
                 var resultado = new
@@ -75,7 +88,7 @@ namespace HGIWebApi.ApiControllers
         #region Actualizar
         [JwtAuthentication]
         [HttpPut]
-        public HttpResponseMessage Actualizar(TblPrioridadesEventos Objeto)
+        public HttpResponseMessage Actualizar(TblPrioridadesEventosJS Objeto)
         {
             try
             {
@@ -84,7 +97,19 @@ namespace HGIWebApi.ApiControllers
 
                 Ctrl_PrioridadesEventos _ctrl = new Ctrl_PrioridadesEventos(auth);
 
-                TblPrioridadesEventos tabla = _ctrl.Actualizar(Objeto);
+                TblPrioridadesEventos tabla_real = new TblPrioridadesEventos();
+
+                tabla_real.IdSeguridad = Objeto.IdSeguridad;
+                tabla_real.StrDescripcion = Objeto.StrDescripcion;
+                tabla_real.IntIdCodigo = (short)Objeto.IntIdCodigo;
+
+                var color = validarColor(Objeto.IntColor);
+                var rr = Color.FromArgb(color.R, color.G, color.B);
+                var d = rr.ToArgb();
+
+                tabla_real.IntColor = d;
+
+                TblPrioridadesEventos tabla = _ctrl.Actualizar(tabla_real);
 
                 var resultado = new
                 {
@@ -283,7 +308,7 @@ namespace HGIWebApi.ApiControllers
             {
                 res.IntIdCodigo,
                 res.StrDescripcion,
-                Color = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(res.IntColor).R, System.Drawing.Color.FromArgb(res.IntColor).G, System.Drawing.Color.FromArgb(res.IntColor).B, System.Drawing.Color.FromArgb(res.IntColor).A) + ")",
+                IntColor = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(res.IntColor).R, System.Drawing.Color.FromArgb(res.IntColor).G, System.Drawing.Color.FromArgb(res.IntColor).B, System.Drawing.Color.FromArgb(res.IntColor).A) + ")",
                 res.IdSeguridad,
             });
 
@@ -302,7 +327,7 @@ namespace HGIWebApi.ApiControllers
             {
                 res.IntIdCodigo,
                 res.StrDescripcion,
-                Color = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(res.IntColor).R, System.Drawing.Color.FromArgb(res.IntColor).G, System.Drawing.Color.FromArgb(res.IntColor).B, System.Drawing.Color.FromArgb(res.IntColor).A) + ")",
+                IntColor = "rgba(" + string.Format("{0}, {1}, {2}, {3}", System.Drawing.Color.FromArgb(res.IntColor).R, System.Drawing.Color.FromArgb(res.IntColor).G, System.Drawing.Color.FromArgb(res.IntColor).B, System.Drawing.Color.FromArgb(res.IntColor).A) + ")",
                 res.IdSeguridad,
             };
 
@@ -311,8 +336,61 @@ namespace HGIWebApi.ApiControllers
 
         #endregion
 
+        #region ConvertirColor
+        //Se crea un objeto igual al original, pero se cambia el tipo de datos del color, para que pueda recibir el codigo del color del control de PrioridadesEventos de devextreme
+        public partial class TblPrioridadesEventosJS
+        {
+            public int IntIdCodigo { get; set; }
+            public string StrDescripcion { get; set; }
+            public string IntColor { get; set; }
+            public System.Guid IdSeguridad { get; set; }
+        }
 
+        private retorno_objeto validarColor(string color)
+        {
+            retorno_objeto resultado = new retorno_objeto();
 
+            if (color.Contains("rgba"))
+            {
+                int IndexIni = color.IndexOf("(") + 1;
+                int IndexFin = color.IndexOf(")") - IndexIni;
+
+                string valoresStr = color.Substring(IndexIni, IndexFin);
+                string[] valores = valoresStr.Split(',');
+
+                resultado.R = int.Parse(valores[0]);
+                resultado.G = int.Parse(valores[1]);
+                resultado.B = int.Parse(valores[2]);
+
+            }
+            else
+            {
+                int IndexIni = color.IndexOf("R=") + 2;
+                int IndexFin = color.IndexOf(",", IndexIni) - IndexIni;
+                resultado.R = int.Parse(color.Substring(IndexIni, IndexFin));
+
+                IndexIni = color.IndexOf("G=") + 2;
+                IndexFin = color.IndexOf(",", IndexIni) - IndexIni;
+                resultado.G = int.Parse(color.Substring(IndexIni, IndexFin));
+
+                IndexIni = color.IndexOf("B=") + 2;
+                IndexFin = color.IndexOf("]", IndexIni) - IndexIni;
+                resultado.B = int.Parse(color.Substring(IndexIni, IndexFin));
+
+            }
+
+            return resultado;
+
+        }
+
+        private class retorno_objeto
+        {
+            public int R { get; set; }
+            public int G { get; set; }
+            public int B { get; set; }
+        }
+
+        #endregion
     }
 
 }

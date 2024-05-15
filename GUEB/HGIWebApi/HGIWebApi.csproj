@@ -481,10 +481,14 @@
     <Compile Include="ApiControllers\General\Perfiles\UsuariosPerfilApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\CargosApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\CausasApiController.cs" />
+    <Compile Include="ApiControllers\General\Terceros\ContactosApiController.cs" />
+    <Compile Include="ApiControllers\General\Terceros\ContactosCargoApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\EstadoTercerosApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\BarriosApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\SectoresApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\ZonasApiController.cs" />
+    <Compile Include="ApiControllers\General\Terceros\ParentescoApiController.cs" />
+    <Compile Include="ApiControllers\General\Terceros\ProfesionesApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\ReferenciasApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\ReferenciasTerceroApiController.cs" />
     <Compile Include="ApiControllers\General\Terceros\VendedoresApiController.cs" />
@@ -736,7 +740,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60630/</IISUrl>
+          <IISUrl>http://localhost:60526/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

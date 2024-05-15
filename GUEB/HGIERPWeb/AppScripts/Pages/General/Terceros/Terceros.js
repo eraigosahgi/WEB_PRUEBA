@@ -319,7 +319,7 @@ app.controller('ConsultaTercerosController', function ConsultaTercerosController
 
 var txt_hgi_Tercero_FechaIng = new Date().toDateString();
 
-app.controller('GestionTercerosController', function GestionTercerosController($scope, $rootScope, $location, SrvTerceros, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvSectores, SrvTiposTerceros, SrvSucursales, SrvBarrios, SrvVendedores, SrvEntidadesFinancieras, SrvCiudades, SrvCausas, SrvTerParametro1, SrvParametrosGenerales) {
+app.controller('GestionTercerosController', function GestionTercerosController($scope, $rootScope, $location, SrvTerceros, SrvContactos, SrvComboTabla, SrvListaGenerica, SrvDatosFijos, SrvSectores, SrvTiposTerceros, SrvSucursales, SrvBarrios, SrvVendedores, SrvEntidadesFinancieras, SrvCiudades, SrvCausas, SrvTerParametro1, SrvParametrosGenerales) {
 
 	$("#summary_Terceros").dxValidationSummary({
 		validationGroup: GrupoValidarTerceroGestion
@@ -1495,6 +1495,579 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	    }]
 	});
 
+
+    //Consutlar Contactos
+    function ConsultarContactos(parametro_filtro) {
+
+        //Grid Contactos
+        $("#gridContactos").dxDataGrid({
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/Contactos/ConsultarNew',
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Contactos/Insertar?param_filtro=' + parametro_filtro,
+                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Contactos/ActualizarNew',
+                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Contactos/Eliminar',
+                onBeforeSend: function (method, ajaxOptions) {
+
+                    ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
+
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            sorting: {
+                mode: 'multiple',
+            },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
+            editing: {
+                mode: "row",
+                startEditAction: 'dblClick',
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                useIcons: true,
+                newRowPosition: 'last',
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IdSeguridad"],
+            filterRow: {
+                visible: true,
+                //applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+
+            // Insertar
+            onRowInserting: function (e) {
+                $("#gridContactos").dxDataGrid({ focusedRowKey: "" });
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
+            },
+
+            //Actualizar
+            onRowUpdating: function (e) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            },
+
+            //Eliminar
+            onRowRemoved: function (e) {
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            },
+
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            $("#gridContactos").dxDataGrid("instance").refresh();
+                        }
+                    }
+                })
+            },
+            columns: [
+                {
+                    caption: 'Contacto',
+                    dataField: 'StrIdContacto',
+                    dataType: 'string',
+                    validationRules: [
+                        {
+                        type: 'required',
+                        message: 'Este campo es requerido',
+                        },
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            message: "Contacto no puede ser mayor a 50 caracteres."
+                        }
+                    ],
+                },
+                {
+                    caption: 'Apellidos',
+                    dataField: 'StrApellidos',
+                    dataType: 'string',
+                    validationRules: [
+                        {
+                            type: "stringLength",
+                            max: 100,
+                            message: "Apellidos no puede ser mayor a 100 caracteres."
+                        }
+                    ],
+                },
+                {
+                    caption: 'Nombres',
+                    dataField: 'StrNombres',
+                    dataType: 'string',
+                    validationRules: [
+                        {
+                            type: "stringLength",
+                            max: 100,
+                            message: "Nombres no puede ser mayor a 100 caracteres."
+                        }
+                    ],
+                },
+                {
+                    caption: 'Fecha Nac',
+                    dataField: 'DatFechaNac',
+                    dataType: 'datetime'
+                },
+                {
+                    caption: 'Cargo',
+                    dataField: 'StrCargo',
+                    dataType: 'string',
+                    validationRules: [
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            message: "Cargo no puede ser mayor a 50 caracteres."
+                        }
+                    ],
+                    visible: false
+                },
+                {
+                    caption: 'Profesion',
+                    dataField: 'StrProfesion',
+                    dataType: 'string',
+                    setCellValue(rowData, value) {
+                        rowData.StrProfesion = value;
+                    },
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'IntIdProfesion',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Profesiones/ConsultarNew`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'IntIdProfesion',
+                        displayExpr: 'Strnombre',
+                        searchExpr: ['IntIdProfesion', 'Strnombre']
+                    },
+                    validationRules: [
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            message: "Profesion no puede ser mayor a 50 caracteres."
+                        }
+                    ],
+
+                },
+                {
+                    caption: 'Parentesco',
+                    dataField: 'StrParentesco',
+                    dataType: 'string',
+                    setCellValue(rowData, value) {
+                        rowData.StrParentesco = value;
+                    },
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdParentesco',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Parentesco/ConsultarNew`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdParentesco',
+                        displayExpr: 'StrDescripcion',
+                        searchExpr: ['StrIdParentesco', 'StrDescripcion']
+                    },
+                    validationRules: [
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            message: "Parentesco no puede ser mayor a 50 caracteres."
+                        }
+                    ],
+
+                },
+                {
+                    caption: 'Direccion',
+                    dataField: 'StrDireccion',
+                    dataType: 'string',
+                    validationRules: [
+                        {
+                            type: "stringLength",
+                            max: 80,
+                            message: "Dirección no puede ser mayor a 80 caracteres."
+                        }
+                    ],
+                },
+                {
+                    caption: 'Ciudad',
+                    dataField: 'StrCiudad',
+                    dataType: 'string',
+                    validationRules: [
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            message: "Ciudad no puede ser mayor a 50 caracteres."
+                        }
+                    ],
+                },
+                {
+                    caption: 'Teléfono',
+                    dataField: 'StrTelefono',
+                    dataType: 'string',
+                    validationRules: [
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            message: "Teléfono no puede ser mayor a 50 caracteres."
+                        }
+                    ],
+                },
+                {
+                    caption: 'Celular',
+                    dataField: 'StrCelular',
+                    dataType: 'string',
+                    validationRules: [
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            message: "Celular no puede ser mayor a 50 caracteres."
+                        }
+                    ],
+                },
+                {
+                    caption: 'Mail',
+                    dataField: 'StrMail',
+                    dataType: 'string',
+                    validationRules: [
+                        {
+                            type: "stringLength",
+                            max: 200,
+                            message: "Emial no puede ser mayor a 200 caracteres."
+                        }
+                    ],
+                },
+                {
+                    caption: 'Perfil',
+                    dataField: 'IntPerfil',
+                    dataType: 'number'
+                }
+            ]
+        });
+
+    }
+
+    //Consutlar Cargos de contactos
+    function ConsultarContactosCargo(parametro_filtro, parametro_filtro2) {
+
+        //Grid Contactos
+        $("#gridContactosCargo").dxDataGrid({
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosCargo/ConsultarNew',
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosCargo/Insertar?param_filtro=' + parametro_filtro + '&param_filtro2=' + parametro_filtro2,
+                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosCargo/ActualizarNew',
+                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosCargo/Eliminar',
+                onBeforeSend: function (method, ajaxOptions) {
+
+                    ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
+
+                    ajaxOptions.data.filter = "['StrContacto','" + parametro_filtro2 + "']"
+
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            sorting: {
+                mode: 'multiple',
+            },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
+            editing: {
+                mode: "row",
+                startEditAction: 'dblClick',
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                useIcons: true,
+                newRowPosition: 'last',
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IdSeguridad"],
+            filterRow: {
+                visible: true,
+                //applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+
+            // Insertar
+            onRowInserting: function (e) {
+                $("#gridContactosCargo").dxDataGrid({ focusedRowKey: "" });
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
+            },
+
+            //Actualizar
+            onRowUpdating: function (e) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            },
+
+            //Eliminar
+            onRowRemoved: function (e) {
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            },
+
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            $("#gridContactosCargo").dxDataGrid("instance").refresh();
+                        }
+                    }
+                })
+            },
+            columns: [
+                {
+                    caption: 'Cargo',
+                    dataField: 'StrCargo',
+                    dataType: 'string',
+                    setCellValue(rowData, value) {
+                        rowData.StrCargo = value;
+                    },
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdCargo',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Cargos/ConsultarNew?valida_permiso=false`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdCargo',
+                        displayExpr: 'StrNombre',
+                        searchExpr: ['StrIdCargo', 'StrNombre']
+                    },
+                    validationRules: [
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            message: "Cargo no puede ser mayor a 50 caracteres."
+                        }
+                    ],
+
+                }
+            ]
+        });
+
+    }
+
+    //Consutlar referencias de contactos
+    function ConsultarContactosReferencia(parametro_filtro, parametro_filtro2) {
+
+        //Grid Contactos
+        $("#gridContactosReferencia").dxDataGrid({
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosReferencia/ConsultarNew',
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosReferencia/Insertar?param_filtro1=' + parametro_filtro + '&param_filtro2=' + parametro_filtro2,
+                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosReferencia/ActualizarNew',
+                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/ContactosReferencia/Eliminar',
+                onBeforeSend: function (method, ajaxOptions) {
+
+                    ajaxOptions.data.filter = "['StrTercero','" + parametro_filtro + "']"
+
+                    ajaxOptions.data.filter = "['StrContacto','" + parametro_filtro2 + "']"
+
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            sorting: {
+                mode: 'multiple',
+            },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
+            editing: {
+                mode: "row",
+                startEditAction: 'dblClick',
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                useIcons: true,
+                newRowPosition: 'last',
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IdSeguridad"],
+            filterRow: {
+                visible: true,
+                //applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+
+            // Insertar
+            onRowInserting: function (e) {
+                $("#gridContactosReferencia").dxDataGrid({ focusedRowKey: "" });
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
+            },
+
+            //Actualizar
+            onRowUpdating: function (e) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            },
+
+            //Eliminar
+            onRowRemoved: function (e) {
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            },
+
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            $("#gridContactosReferencia").dxDataGrid("instance").refresh();
+                        }
+                    }
+                })
+            },
+            columns: [
+                {
+                    caption: 'Referencias',
+                    dataField: 'StrReferencia',
+                    dataType: 'string',
+                    setCellValue(rowData, value) {
+                        rowData.StrReferencia = value;
+                    },
+                    lookup: {
+                        dataSource: DevExpress.data.AspNet.createStore({
+                            key: 'StrIdReferencia',
+                            loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Referencias/ObtenerLista`,
+                            onBeforeSend(method, ajaxOptions) {
+                                ajaxOptions.headers = {
+                                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                };
+                            },
+                        }),
+                        valueExpr: 'StrIdReferencia',
+                        displayExpr: 'StrDescripcion',
+                        searchExpr: ['StrIdReferencia', 'StrDescripcion']
+                    },
+                    validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Referencia requerida.'
+                        },
+                        {
+                            type: "stringLength",
+                            max: 50,
+                            message: "Referencia no puede ser mayor a 50 caracteres."
+                        }
+                    ]
+                },
+                {
+                    caption: 'Cap',
+                    dataField: 'IntChequeo1',
+                    dataType: 'number'
+                },
+                {
+                    caption: 'Fecha C',
+                    dataField: 'DatFecha1',
+                    dataType: 'datetime'
+                },
+                {
+                    caption: 'Perfil',
+                    dataField: 'IntChequeo2',
+                    dataType: 'number',
+                    lookup: {
+                        dataSource: listaPerfiles,
+                        valueExpr: 'ID',
+                        displayExpr: 'Descripcion'
+                    }
+                },
+                {
+                    caption: 'Fecha',
+                    dataField: 'DatFecha2',
+                    dataType: 'datetime'
+                }
+            ]
+        });
+
+    }
+
 	//Botón guardar
 	$("#BtnGuardarTercero").dxButton({
 		tabIndex: 28,
@@ -1850,6 +2423,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		$("#tabs_tercero_Tributaria").show();
 		$("#tabs_tercero_Tributaria").removeClass("active");
 
+		$("#tabs_tercero_Contactos").hide();
+		$("#tabs_tercero_Contactos").removeClass("active");
+
 		$("#tabs_tercero_Parametros").show();
 		$("#tabs_tercero_Parametros").removeClass("active");
 
@@ -1888,6 +2464,15 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		LimpiarProductos(data.StrIdTercero);
 		LimpiarPagos(data.StrIdTercero);
 
+        //Consultar Contactos
+		ConsultarContactos(data.StrIdTercero);
+
+        //Consultar cargos de contactos
+		ConsultarContactosCargo(data.StrIdTercero, data.StrIdContacto);
+
+	    //Consultar referencias de contactos
+		ConsultarContactosReferencia(data.StrTercero, data.StrContacto);
+
         //Consultar vinculados
 		consultarVinculados(data.StrIdTercero);
 		//Aqui debe mostrar el tab de movimiento
@@ -1897,6 +2482,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 		$("#tabs_tercero_Tributaria").show();
 		$("#tabs_tercero_Tributaria").removeClass("active");
+
+		$("#tabs_tercero_Contactos").show();
+		$("#tabs_tercero_Contactos").removeClass("active");
 
 		$("#tabs_tercero_Parametros").show();
 		$("#tabs_tercero_Parametros").removeClass("active");
@@ -3329,6 +3917,23 @@ function FocoRegistro(registro) {
 function TeclaEnterTerceroTipoPersona() {
 	angular.element('#GestionTercerosController').scope().TeclaEnterTerceroTipoPersonaCtrl(txt_hgi_TipoPersonaTercero);
 }
+
+const listaPerfiles = [{
+    ID: 0,
+    Descripcion: 'Ninguno',
+}, {
+    ID: 1,
+    Descripcion: 'DPP',
+}, {
+    ID: 2,
+    Descripcion: 'DPS',
+}, {
+    ID: 3,
+    Descripcion: 'Tecnico',
+}, {
+    ID: 4,
+    Descripcion: 'Contacto Soporte',
+}];
 
 //Gestionar consulta y edición
 function TercerosIrAConsulta() {

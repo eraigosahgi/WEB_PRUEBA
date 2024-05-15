@@ -149,6 +149,8 @@
     <Compile Include="Terceros\Ctrl_ActividadesEconomicas.cs" />
     <Compile Include="Terceros\Ctrl_Cargos.cs" />
     <Compile Include="Terceros\Ctrl_Causas.cs" />
+    <Compile Include="Terceros\Ctrl_Contactos.cs" />
+    <Compile Include="Terceros\Ctrl_ContactosCargo.cs" />
     <Compile Include="Terceros\Ctrl_EmpresasTerceros.cs" />
     <Compile Include="Terceros\Ctrl_EstadoTerceros.cs" />
     <Compile Include="Terceros\Ctrl_Parametro1Terceros.cs" />
@@ -156,6 +158,8 @@
     <Compile Include="Terceros\Ctrl_Parametro3Terceros.cs" />
     <Compile Include="Terceros\Ctrl_Parametro4Terceros.cs" />
     <Compile Include="Terceros\Ctrl_Parametro5Terceros.cs" />
+    <Compile Include="Terceros\Ctrl_Parentesco.cs" />
+    <Compile Include="Terceros\Ctrl_Profesiones.cs" />
     <Compile Include="Terceros\Ctrl_Referencias.cs" />
     <Compile Include="Terceros\Ctrl_ReferenciasTercero.cs" />
     <Compile Include="Terceros\Ctrl_RegimenVentas.cs" />

@@ -249,6 +249,7 @@
     <Content Include="AppScripts\Pages\Crm\Maestros\TiposEvento.js" />
     <Content Include="AppScripts\Pages\Crm\Maestros\Versiones.js" />
     <Content Include="AppScripts\Pages\Crm\Servicio\Casos.js" />
+    <Content Include="AppScripts\Pages\Crm\Servicio\PrioridadesEventos.js" />
     <Content Include="AppScripts\Pages\Crm\VisorGerencial\VisorGerencial.js" />
     <Content Include="AppScripts\Pages\Demo\Demo.js" />
     <Content Include="AppScripts\Pages\Documentacion\DocAyuda.js" />
@@ -485,9 +486,14 @@
     <Content Include="AppScripts\Services\General\SrvComboTabla.js" />
     <Content Include="AppScripts\Services\General\SrvListaGenerica.js" />
     <Content Include="AppScripts\Services\General\SrvMenu.js" />
+    <Content Include="AppScripts\Services\General\Terceros\SrvContactosReferencia.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvActividadesEconomicas.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvCargos.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvCausas.js" />
+    <Content Include="AppScripts\Services\General\Terceros\SrvContactos.js" />
+    <Content Include="AppScripts\Services\General\Terceros\SrvContactosCargo.js" />
+    <Content Include="AppScripts\Services\General\Terceros\SrvParentesco.js" />
+    <Content Include="AppScripts\Services\General\Terceros\SrvProfesiones.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvTerceros.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvTerParametro1.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvTiposTerceros.js" />
@@ -3548,6 +3554,8 @@
     <Content Include="Views\Pages\Crm\Servicio\CasosConsulta.html" />
     <Content Include="Views\Pages\Crm\Servicio\CasosGestion.html" />
     <Content Include="Views\Pages\Crm\Servicio\NuevoCaso.html" />
+    <Content Include="Views\Pages\Crm\Servicio\PrioridadesEventosConsulta.html" />
+    <Content Include="Views\Pages\Crm\Servicio\PrioridadesEventosGestion.html" />
     <Content Include="Views\Pages\Crm\VisorGerencial\VisorGerencial.html" />
     <Content Include="Views\Pages\Documentacion\DocAyuda.html" />
     <Content Include="Views\Pages\Documentacion\Documentacion.html" />
@@ -3843,7 +3851,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53630/</IISUrl>
+          <IISUrl>http://localhost:53526/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
