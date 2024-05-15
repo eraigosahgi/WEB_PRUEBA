@@ -15,6 +15,8 @@ using HGICtrlGeneral.ImpuestosUnidades;
 using HGICtrlGeneral;
 using HGIErp;
 using FworkHgi;
+using System.Data.Entity;
+using System.Data.SqlClient;
 
 namespace HGICtrlAdministrativo.Movimientos
 {
@@ -961,6 +963,38 @@ namespace HGICtrlAdministrativo.Movimientos
 
 		}*/
 
+        public bool ActualizarBodegaDetalle(TblDetalleDocumentos detalle, string bodega)
+        {
 
+
+            try
+            {
+
+                //Se crea lista de parametros	
+                List<SqlParameter> sql_parametros = new List<SqlParameter>()
+                {
+                    new SqlParameter("@Bodega", bodega),
+                    new SqlParameter("@IdSeguridad", detalle.IdSeguridad)
+                };
+
+                string cambio_bodega= " IntBodega = @Bodega ";
+
+                string sql_script = string.Format("UPDATE TblDetalleDocumentos set {0} ", cambio_bodega)
+
+                + "WHERE IdSeguridad = @IdSeguridad";
+
+                var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
+
+                return true;
 	}
+            catch (Exception e)
+            {
+                throw;
+            }
+        }
+
+    }
+
+
+
 }

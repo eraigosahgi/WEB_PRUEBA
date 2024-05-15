@@ -1528,7 +1528,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				ptro_gen_StrNombreLote = d.StrNombreLote;
                 ptro_gen_StrInvDesTalla = d.StrInvDesTalla;
                 ptro_gen_StrInvDesColor = d.StrInvDesColor;
-                ptro_gen_IntDecimalesNom = d.IntDecimalesNom;
+				ptro_gen_IntDecimalesNom = d.IntDecimalesNom;
                 ptro_gen_StrDescSerie = d.StrDescSerie;
                 ptro_gen_StrDescSerie1 = d.StrDescSerie1;
                 ptro_gen_StrDescSerie2 = d.StrDescSerie2;
@@ -1907,6 +1907,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 						}
 
 						sessionStorage.setItem("PlanActual", JSON.stringify(datos_plan_actual));
+
+
+
 						FormularioCambioPlan(2);
 					}
 				}
@@ -2829,7 +2832,12 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			SeleccionarModulos(datos_plan.ModulosContratados);
 
 			// ((datos_plan_actual.UsuariosContratados < datosPlanActual.usuariosPlan.numUsuarios) ? datosPlanActual.usuariosPlan.numUsuarios : datos_plan_actual.UsuariosContratados)
-			$('#cantUsuariosPlan').dxNumberBox({ value: datos_plan.UsuariosContratados, min: datos_plan.UsuariosContratados });
+
+            if (datos_plan.UsuariosContratados < datos_plan_actual.PlanActual.usuariosPlan.numUsuarios) {
+                $('#cantUsuariosPlan').dxNumberBox({ value: datos_plan_actual.PlanActual.usuariosPlan.numUsuarios, min: datos_plan_actual.PlanActual.usuariosPlan.numUsuarios });
+            } else {
+                $('#cantUsuariosPlan').dxNumberBox({ value: datos_plan.UsuariosContratados, min: datos_plan_actual.PlanActual.usuariosPlan.numUsuarios });
+            }
 
 			document.getElementById('LblCantUsuariosPlan').innerHTML = "";
 		}
@@ -2855,7 +2863,11 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 			//Usuarios								
 			$('#pnlUsuariosLabel').show();
 			$('#cantUsuariosPlan').hide();
+            if (datos_plan.UsuariosContratados < datos_plan_actual.PlanActual.usuariosPlan.numUsuarios) {
+                document.getElementById('LblCantUsuariosPlan').innerHTML = "<span>" + datos_plan_actual.PlanActual.usuariosPlan.numUsuarios + "</span>";
+            } else {
 			document.getElementById('LblCantUsuariosPlan').innerHTML = "<span>" + datos_plan.UsuariosContratados + "</span>";
+            }
 
 			//Documentos
 			$("#lblcantidadDocumentos").text(datos_plan.PlanActual.numDocumentos);
@@ -2903,7 +2915,13 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 			$('#listaPlanes').dxLookup({ value: datos_plan.PlanActual.idPlan });
 			SeleccionarModulos(datos_plan.ModulosContratados);
+
+            if (datos_plan.UsuariosContratados < datos_plan_actual.PlanActual.usuariosPlan.numUsuarios) {
+                $('#cantUsuariosPlan').dxNumberBox({ value: datos_plan_actual.PlanActual.usuariosPlan.numUsuarios, min: datos_plan.PlanActual.usuariosPlan.numUsuarios });
+            } else {
 			$('#cantUsuariosPlan').dxNumberBox({ value: datos_plan.UsuariosContratados, min: datos_plan.PlanActual.usuariosPlan.numUsuarios });
+            }
+
 
 			document.getElementById('LblCantUsuariosPlan').innerHTML = "";
 		}
@@ -2931,7 +2949,15 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 
 		$('#LblUsuariosPrecio').text("$ " + FormatoHgi.monto(precio_usuarios));
 
+        if (datos_plan.UsuariosContratados < datos_plan.PlanActual.usuariosPlan.numUsuarios) {
+            datos_plan.UsuariosContratados = datos_plan.PlanActual.usuariosPlan.numUsuarios;
+        }
 		var total_usuarios = (tipo_proceso == 2) ? (precio_usuarios * (datos_plan.UsuariosContratados - datos_plan.PlanActual.usuariosPlan.numUsuarios)) : 0;
+
+        if (total_usuarios < 0) {
+            total_usuarios = 0;
+        }
+
 		$('#LblUsuariosTotal').text("$ " + FormatoHgi.monto(total_usuarios));
 
 		var precios_modulos = [];

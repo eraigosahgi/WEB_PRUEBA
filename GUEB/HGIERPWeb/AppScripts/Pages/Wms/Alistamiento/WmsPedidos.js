@@ -397,7 +397,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
         text: "Aprobar",
         type: "success",
         onClick: function (e) {
-
+            AprobarPedidos();
         }
     });
 
@@ -609,6 +609,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                     masterDetail: {
                         enabled: true,
                         template(container, options) {
+                            var data_maestra = options;
                             $.ajax({
                                 url: sessionStorage.getItem("RutaServicios") + '/api/DocumentosDetalle/ConsultarDetalleDocumento?codigo_transaccion=' + options.data.Transaccion + '&codigo_documento=' + options.data.Documento, type: 'GET',
                                 headers:
@@ -654,7 +655,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                             caption: "Bodega",
                                             width: '150px',
                                             cellTemplate: function (container, options) {
-                                                $('<div id="WmsPedidos_Ruta_' + options.data.IdSeguridad + '"></div>').dxLookup({
+                                                $('<div id="WmsPedidos_Detalle_Bodega_' + options.data.IdSeguridad + '"></div>').dxLookup({
                                                     dataSource: DevExpress.data.AspNet.createStore({
                                                         key: 'IntIdBodega',
                                                         loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Bodegas/ObtenerLista',
@@ -762,7 +763,8 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                                           style: "width: 100%; text-align:center;",
                                                       },
                                                       onClick: function (e) {
-
+                                                          options.data.IntBodega = $('#WmsPedidos_Detalle_Bodega_' + options.data.IdSeguridad).dxLookup("instance").option().value;
+                                                          ActualizarBodegaProducto(options.data);
                                                       }
                                                   }).appendTo(container);
                                               }
@@ -1175,22 +1177,65 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
 
 
 
-    function ActualizarBodegaProducto(Documentos, Ruta, Actualiza_Grid) {
-        let data_consulta = [];
+    function ActualizarBodegaProducto(Detalle) {
+        //let data_consulta = [];
 
-        documentos = {
-            IntTransaccion: Documentos.Transaccion,
-            IntDocumento: Documentos.Documento,
-            StrParametroDoc: Ruta
+        DocumentosDetalle = {
+            IntTransaccion: Detalle.IntTransaccion,
+            IntDocumento: Detalle.IntDocumento,
+            StrProducto: Detalle.StrProducto,
+            IntBodega: Detalle.IntBodega
         }
-
-        data_consulta.push(documentos);
 
 
         $('#wait').show();
         $.ajax({
-            url: sessionStorage.getItem("RutaServicios") + '/api/WMS/ActualizarRutaDocumento',
+            url: sessionStorage.getItem("RutaServicios") + '/api/WMS/ActualizarBodegaDetalle',
             type: 'PUT',
+            contentType: 'application/json',
+            data: JSON.stringify(DocumentosDetalle),
+            //data: Detalle,
+            headers:
+            {
+                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+            },
+            success: function (datos) {
+                $('#wait').hide();
+
+            }
+        });
+    }
+
+
+
+
+    function AprobarPedidos() {
+
+        Documentos = $('#gridWmsPedidos').dxDataGrid("instance").getSelectedRowsData();
+        let data_consulta = [];
+        try {
+            Documentos.forEach(function (d) {
+
+                documentos = {
+                    IntTransaccion: d.Transaccion,
+                    IntDocumento: d.Documento,
+                }
+
+                data_consulta.push(documentos);
+            });
+        } catch (e) {
+            documentos = {
+                IntTransaccion: Documentos.Transaccion,
+                IntDocumento: Documentos.Documento,
+            }
+
+            data_consulta.push(documentos);
+        }
+
+        $('#wait').show();
+        $.ajax({
+            url: sessionStorage.getItem("RutaServicios") + '/api/WMS/AprobarPedidos',
+            type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify(data_consulta),
             headers:
@@ -1199,12 +1244,19 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
             },
             success: function (datos) {
                 $('#wait').hide();
+                $('#WMS_pnl_ruta').show();
 
-                if (Actualiza_Grid) {
-                    ObtenerPedidosPendientes();
+                if (Documentos.length > 1) {
+                    LoadSwalBasic('success', 'Notificación', 'Pedidos Aprodos con éxito', 'btn btn-success', 'Aceptar');
+                } else {
+                    LoadSwalBasic('success', 'Notificación', 'Pedido Aprodo con éxito', 'btn btn-success', 'Aceptar');
                 }
+
+                ObtenerPedidosPendientes();
 
             }
         });
     }
+
+
 });

@@ -801,6 +801,41 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
         }
 
 
+        [JwtAuthentication]
+        [HttpPut]
+        [Route("api/WMS/ActualizarBodegaDetalle")]
+        public HttpResponseMessage ActualizarBodegaDetalle(TblDetalleDocumentos DocumentosDetalle)
+        {
+            try
+            {
+                // Actualizar permiso
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = null;
+
+                auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Insertar, User);
+
+
+                HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle _detalle = new HGICtrlAdministrativo.Movimientos.Ctrl_DocumentosDetalle(auth);
+
+                var datos = _detalle.ConsultarporProducto(DocumentosDetalle.IntTransaccion, DocumentosDetalle.IntDocumento, DocumentosDetalle.StrProducto);
+
+                foreach (var item in datos)
+                {
+                    
+                    _detalle.ActualizarBodegaDetalle(item, DocumentosDetalle.IntBodega);
+                }
+
+                return Request.CreateResponse(HttpStatusCode.OK, "");
+            }           
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
 
     }
 }

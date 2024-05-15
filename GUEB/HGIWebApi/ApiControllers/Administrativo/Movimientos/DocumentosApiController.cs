@@ -1,4 +1,5 @@
-﻿using DevExtreme.AspNet.Mvc;
+﻿using DevExpress.DataAccess.ConnectionParameters;
+using DevExtreme.AspNet.Mvc;
 using FworkHgi;
 using HGICtrlAdministrativo.Informes;
 using HGICtrlAdministrativo.Movimientos;
@@ -21,6 +22,7 @@ using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
+using static HGICtrlAdministrativo.Movimientos.Ctrl_Documentos;
 using static HGInetFormularios.Ctrl_OrdenCompra;
 
 namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
@@ -457,13 +459,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 //guarda el mensaje de excepcion si genera la contabilidad
                 string msg_excep = string.Empty;
 
-				//Proceso de Contabilizacion en Linea
-				if (empresa.IntInterfazLinea == 1)
-				{
-					try
-					{
-						HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-						proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+                //Proceso de Contabilizacion en Linea
+                if (empresa.IntInterfazLinea == 1)
+                {
+                    try
+                    {
+                        HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                        proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
                         FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(documento.IntDocumento, documento.IntTransaccion, auth, ref msg_excep);
                     }
@@ -838,13 +840,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 //guarda el mensaje de excepcion si genera la contabilidad
                 string msg_excep = string.Empty;
 
-				//Proceso de Contabilizacion en Linea
-				if (empresa.IntInterfazLinea == 1)
-				{
-					try
-					{
-						HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-						proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+                //Proceso de Contabilizacion en Linea
+                if (empresa.IntInterfazLinea == 1)
+                {
+                    try
+                    {
+                        HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                        proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
                         FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(tdocumento.IntDocumento, tdocumento.IntTransaccion, auth, ref msg_excep);
                     }
@@ -913,13 +915,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 //guarda el mensaje de excepcion si genera la contabilidad
                 string msg_excep = string.Empty;
 
-				//Proceso de Contabilizacion en Linea
-				if (empresa.IntInterfazLinea == 1)
-				{
-					try
-					{
-						HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-						proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+                //Proceso de Contabilizacion en Linea
+                if (empresa.IntInterfazLinea == 1)
+                {
+                    try
+                    {
+                        HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                        proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
                         FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(tdocumento.IntDocumento, tdocumento.IntTransaccion, auth, ref msg_excep);
                     }
@@ -1865,13 +1867,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 //guarda el mensaje de excepcion si genera la contabilidad
                 string msg_excep = string.Empty;
 
-				//Proceso de Contabilizacion en Linea
-				if (empresa.IntInterfazLinea == 1)
-				{
-					try
-					{
-						HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-						proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+                //Proceso de Contabilizacion en Linea
+                if (empresa.IntInterfazLinea == 1)
+                {
+                    try
+                    {
+                        HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                        proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
                         FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(documento.IntDocumento, documento.IntTransaccion, auth, ref msg_excep);
                     }
@@ -1926,13 +1928,13 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 //guarda el mensaje de excepcion si genera la contabilidad
                 string msg_excep = string.Empty;
 
-				//Proceso de Contabilizacion en Linea
-				if (empresa.IntInterfazLinea == 1)
-				{
-					try
-					{
-						HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
-						proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+                //Proceso de Contabilizacion en Linea
+                if (empresa.IntInterfazLinea == 1)
+                {
+                    try
+                    {
+                        HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                        proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
 
                         FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(documento.IntDocumento, documento.IntTransaccion, auth, ref msg_excep);
                     }
@@ -2111,7 +2113,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
 
         #region WMS
-
+        //WMS Alistamiento Pedidos
         [JwtAuthentication]
         [HttpPost]
         [Route("api/WMS/ObtenerPedidosPendientes")]
@@ -2163,6 +2165,45 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
         }
 
+
+        //WMS Alistamiento Picking
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/WMS/ObtenerPedidosPendientesParaDescargar")]
+        public HttpResponseMessage ObtenerPedidosPendientesParaDescargar(ObjFiltrosPedidosHappgi filtros)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Consultar, User);
+
+                Ctrl_Documentos _ctrl = new Ctrl_Documentos(auth);
+
+                ObjFiltrosPedidos obj = new ObjFiltrosPedidos();
+
+                obj.transaccion = filtros.transaccion;
+                obj.bodega = filtros.bodega;
+                obj.parametrodoc1 = filtros.parametrodoc1;
+                obj.tercero = filtros.tercero;
+                obj.proceso = filtros.proceso;
+
+
+                DataTable dt = _ctrl.ObtenerPedidosPendientesParaDescargar(filtros);
+
+                ////Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, dt);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        //Consulta de productos agrupados de todos los pedidos consultados
         [JwtAuthentication]
         [HttpPost]
         [Route("api/WMS/ConsultarProductosAgrupados")]
@@ -2232,7 +2273,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
         }
 
-
+        //Actualizar las rutas de las listas de documentos seleccionados
         [JwtAuthentication]
         [HttpPut]
         [Route("api/WMS/ActualizarRutaDocumento")]
@@ -2253,7 +2294,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     doc.StrParametroDoc = item.StrParametroDoc;
 
                     //Guardamos registro
-                    TblDocumentos documento = _documento.Edit(doc); 
+                    TblDocumentos documento = _documento.Edit(doc);
                 }
 
                 //Respuesta correcta
@@ -2272,10 +2313,6 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
         }
 
-
-
-
-
         public class ProductoAgrupado
         {
             public string Producto { get; set; }
@@ -2290,16 +2327,164 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
             public string Documento { get; set; }
         }
 
-        public class ObjFiltrosPedidosHappgi
+
+
+
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/WMS/AprobarPedidos")]
+        public HttpResponseMessage AprobarPedidos([FromBody] List<Documentos_Aprobar> Documentos)
         {
-            public string transaccion { get; set; }
-            public string bodega { get; set; }
-            public string parametrodoc1 { get; set; }
-            public string tercero { get; set; }
-            public int proceso { get; set; }
+            try
+            {
+                //string transaccion_pedido, string pedido, string key_code, string transaccion, int documento, string tercero, string bodega
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);
+
+                Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
+
+                foreach (var item in Documentos)
+                {
+                    TblDocumentos doc = _documento.ConsultarPorCodigo(item.IntTransaccion, item.IntDocumento);
+                    doc.IntGestion = 2;
+                    _documento.Edit(doc);
+                }
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, true);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
         }
 
+        [JwtAuthentication]
+        [HttpPost]
+        [Route("api/WMS/DescargarPedidos")]
+        public HttpResponseMessage DescargarPedidos([FromBody] List<Documentos_Descargar_Pedido> Documentos)
+        {
+            try
+            {
+                //string transaccion_pedido, string pedido, string key_code, string transaccion, int documento, string tercero, string bodega
+                ActualizarPermisoAplicacion();
 
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, false, Crud.Actualizar, User);
+
+                Ctrl_Documentos _documento = new Ctrl_Documentos(auth);
+                HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin _controlador = new HGICtrlAdministrativo.Movimientos.Ctrl_ProcesosAdmin(auth);
+
+                HGICtrlGeneral.Ctrl_Empresas _empresa = new HGICtrlGeneral.Ctrl_Empresas(auth);
+                TblEmpresas empresa = _empresa.Consultar(auth.App_Parametros.UsuarioCodigoEmpresa);
+
+                List<Respuesta_Descarga_Pedidos> respuesta = new List<Respuesta_Descarga_Pedidos>();
+
+                Ctrl_Transacciones _transc = new Ctrl_Transacciones(auth);
+                TblTransacciones transaccion = _transc.Consultar(Documentos.First().IntTransaccion_Descargar);
+                TblDocumentos tdocumento = new TblDocumentos();
+                foreach (var item in Documentos)
+                {
+                    //************************************************************************************************************************
+                    //Se deben validar estas variables
+                    short transaccion_tipo_pedido = 1;
+                    string mensaje = string.Empty;
+                    string doc = "0";
+                    //Cargamos el pedido usando las librerias del ERP
+
+                    bool doc_electtronico = (transaccion.IntTipoDocumentoElectronico > 0) ? true : false;
+                    try
+                    {
+                        item.IntBodega_Descargar = (string.IsNullOrEmpty(item.IntBodega_Descargar)) ? "0" : item.IntBodega_Descargar;
+
+                        doc = _controlador.CargarPedido_Encabezado(item.IntTransaccion_Pedido, item.IntDocumento_Pedido, "13", transaccion_tipo_pedido, item.IntTransaccion_Descargar, ref doc, item.Tercero_Descargar, doc_electtronico, item.IntBodega_Descargar, ref mensaje);
+                        //Consultamos el documento                    
+                        tdocumento = _documento.ConsultarPorCodigo(item.IntTransaccion_Descargar, Convert.ToInt32(doc));
+
+                        //Proceso que hace ERP
+                        _documento.RecalcularValores(tdocumento);
+
+                        //Se consultar luego de hacer proceso de recalculo del ERP
+                        tdocumento = _documento.ConsultarPorCodigo(item.IntTransaccion_Descargar, Convert.ToInt32(doc));
+
+                        //guarda el mensaje de excepcion si genera la contabilidad
+                        string msg_excep = string.Empty;
+
+                        //Proceso de Contabilizacion en Linea
+                        if (empresa.IntInterfazLinea == 1)
+                        {
+                            try
+                            {
+                                HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
+                                proceso_admin.ConexionBD(auth.App_Codigo, auth.Empresa_Identificacion, auth.App_Parametros.UsuarioCodigoEmpresa, auth.App_Parametros.UsuarioAnyo, auth.App_Parametros.UsuarioPeriodo, auth.App_Usuario, auth.BD_Servidor, auth.BD_Nombre, auth.BD_Usuario, auth.BD_Clave, "1");
+
+                                FworkHgi.Cl_Contabilizacion.ProcesoHappgi_web(tdocumento.IntDocumento, tdocumento.IntTransaccion, auth, ref msg_excep);
+                            }
+                            catch (Exception e)
+                            {
+                                mensaje = mensaje + " | " + e.Message;
+                            }
+                        }
+
+
+                    }
+                    catch (Exception e)
+                    {
+                        mensaje = mensaje + " | " + e.Message;
+                    }
+                    Respuesta_Descarga_Pedidos resp = new Respuesta_Descarga_Pedidos();
+                    resp.doc = tdocumento;
+                    resp.mensaje = mensaje;
+                    respuesta.Add(resp);
+
+                    //************************************************************************************************************************
+                }
+
+                var result = respuesta.Select(d => new
+                {                    
+                    d.mensaje,
+                    d.doc.IntDocumento
+                });
+
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, result);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+
+        public class Respuesta_Descarga_Pedidos
+        {
+            public TblDocumentos doc { get; set; }
+            public string mensaje { get; set; }
+        }
+
+        public class Documentos_Aprobar
+        {
+            public string IntTransaccion { get; set; }
+            public int IntDocumento { get; set; }
+
+        }
+
+        public class Documentos_Descargar_Pedido
+        {
+            public string IntTransaccion_Pedido { get; set; }
+            public int IntDocumento_Pedido { get; set; }
+            public string IntTransaccion_Descargar { get; set; }
+            public string IntBodega_Descargar { get; set; }
+            public string Tercero_Descargar { get; set; }
+        }
         #endregion
 
 
