@@ -65,7 +65,7 @@ namespace HGICtrlCrm
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
-                objeto_retorno = Consultar(objeto.IdSeguridad);
+                objeto_retorno = Consultar(objeto.StrIdParametro);
 
                 if (objeto_retorno == null)
                     throw new ApplicationException("Registro No encontrado.");
@@ -77,7 +77,7 @@ namespace HGICtrlCrm
                 objeto_retorno.IntOrden = objeto.IntOrden;
                 objeto_retorno.DatFechaInicial = objeto.DatFechaInicial;
                 objeto_retorno.DatFechaFinal = objeto.DatFechaFinal;
-                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
+                //objeto_retorno.IdSeguridad = objeto.IdSeguridad;
 
                 objeto_retorno = this.Edit(objeto_retorno);
 
@@ -171,6 +171,23 @@ namespace HGICtrlCrm
 
             var datos = (from item in context.TblCrmParametro4
                          where item.IdSeguridad == codigo
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Obtiene datos por codigo
+        /// </summary>
+        /// <param name="codigo">codigo</param>
+        /// <returns>datos</returns>
+        public TblCrmParametro4 Consultar(string codigo)
+        {
+            if (codigo == null)
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblCrmParametro4
+                         where item.StrIdParametro == codigo
                          select item).FirstOrDefault();
 
             return datos;

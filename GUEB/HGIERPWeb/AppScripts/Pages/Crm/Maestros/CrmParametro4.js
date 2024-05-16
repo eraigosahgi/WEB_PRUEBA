@@ -144,7 +144,7 @@ app.controller('ConsultaCrmParametro4Controller', function ConsultaCrmParametro4
 							        elementAttr: { title: "Eliminar" },
 							        onClick: function () {
 							            //Eliminar
-							            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.IdSeguridad + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarCrmParametro4, options.data.IdSeguridad);
+							            LoadSwalConfirm('error', 'Proceso', '¿Desea eliminar el registro ' + options.data.StrIdParametro + '?', 'btn btn-danger', 'Aceptar', 'btn btn-light', 'Cancelar', $rootScope.EliminarCrmParametro4, options.data.IdSeguridad);
 							        }
 							    }).removeClass("dx-button dx-button-normal dx-widget")
 					    )
@@ -173,12 +173,16 @@ app.controller('ConsultaCrmParametro4Controller', function ConsultaCrmParametro4
                     dataField: 'DatFechaInicial',
                     dataType: 'date',
                     format: "yyyy-MM-dd",
+                    showInColumnChooser: false,
+                    visible: false
                 },
                 {
                     caption: 'Fecha Final',
                     dataField: 'DatFechaFinal',
                     dataType: 'date',
                     format: "yyyy-MM-dd",
+                    showInColumnChooser: false,
+                    visible: false
                 },
 
             ]
@@ -272,8 +276,9 @@ app.controller('GestionCrmParametro4Controller', function GestionCrmParametro4Co
         ]
     });
 
-    $('#txtCrmParametro4_StrParametro').dxTextBox({
-        tabIndex: codpermiso_CrmParametro4 + '1',
+    CargarListaLookup("api/CrmParametro4/ConsultarNew?valida_permiso=false", "txtCrmParametro4_StrParametro", "Parametro 4", "StrIdParametro", "StrDescripcion", codpermiso_Oportunidades);
+    $('#txtCrmParametro4_StrParametro').dxLookup({
+        tabIndex: codpermiso_CrmParametro4 + '2',
         accessKey: 'CrmParametro4_StrParametro',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -281,7 +286,7 @@ app.controller('GestionCrmParametro4Controller', function GestionCrmParametro4Co
 
             // Validar campo vacío
             if (Datos_CrmParametro4_StrParametro == '' || Datos_CrmParametro4_StrParametro == null) {
-                $('#txtCrmParametro4_StrParametro').dxTextBox({}).dxValidator({
+                $('#txtCrmParametro4_StrParametro').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCrmParametro4,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
@@ -304,7 +309,7 @@ app.controller('GestionCrmParametro4Controller', function GestionCrmParametro4Co
     });
 
     $('#txtCrmParametro4_StrDescripcion').dxTextBox({
-        tabIndex: codpermiso_CrmParametro4 + '2',
+        tabIndex: codpermiso_CrmParametro4 + '1',
         accessKey: 'CrmParametro4_StrDescripcion',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -343,31 +348,31 @@ app.controller('GestionCrmParametro4Controller', function GestionCrmParametro4Co
         },
     });
 
-    $('#txtCrmParametro4_DatFechaInicial').dxDateBox({
-        tabIndex: codpermiso_CrmParametro4 + '4',
-        accessKey: 'CrmParametro4_DatFechaInicial',
-        dataType: "date",
-        displayFormat: "yyyy-MM-dd",
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_CrmParametro4_DatFechaInicial = data.value;
-        },
-    });
+    //$('#txtCrmParametro4_DatFechaInicial').dxDateBox({
+    //    tabIndex: codpermiso_CrmParametro4 + '4',
+    //    accessKey: 'CrmParametro4_DatFechaInicial',
+    //    dataType: "date",
+    //    displayFormat: "yyyy-MM-dd",
+    //    onValueChanged: function (data) {
+    //        // Obtener valor campo
+    //        Datos_CrmParametro4_DatFechaInicial = data.value;
+    //    },
+    //});
 
-    $('#txtCrmParametro4_DatFechaFinal').dxDateBox({
-        tabIndex: codpermiso_CrmParametro4 + '5',
-        accessKey: 'CrmParametro4_DatFechaFinal',
-        dataType: "date",
-        displayFormat: "yyyy-MM-dd",
-        onValueChanged: function (data) {
-            // Obtener valor campo
-            Datos_CrmParametro4_DatFechaFinal = data.value;
-        },
-    });
+    //$('#txtCrmParametro4_DatFechaFinal').dxDateBox({
+    //    tabIndex: codpermiso_CrmParametro4 + '5',
+    //    accessKey: 'CrmParametro4_DatFechaFinal',
+    //    dataType: "date",
+    //    displayFormat: "yyyy-MM-dd",
+    //    onValueChanged: function (data) {
+    //        // Obtener valor campo
+    //        Datos_CrmParametro4_DatFechaFinal = data.value;
+    //    },
+    //});
 
     // Botón Guardar
     $("#BtnGuardarCrmParametro4").dxButton({
-        tabIndex: codpermiso_CrmParametro4 + '6',
+        tabIndex: codpermiso_CrmParametro4 + '4',
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -389,7 +394,7 @@ app.controller('GestionCrmParametro4Controller', function GestionCrmParametro4Co
 
             // Validar campo vacío
             if (Datos_CrmParametro4_StrParametro == '' || Datos_CrmParametro4_StrParametro == null) {
-                $('#txtCrmParametro4_StrParametro').dxTextBox({}).dxValidator({
+                $('#txtCrmParametro4_StrParametro').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionCrmParametro4,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
@@ -534,7 +539,7 @@ app.controller('GestionCrmParametro4Controller', function GestionCrmParametro4Co
         CodigoCrmParametro4Global = data.IdSeguridad;
         //MODIFICAR EL SEGUNDO PARAMETRO SEGUN SEA EL CASO (BLOQUEO)
         Set_CrmParametro4_StrIdParametro(data.StrIdParametro, true);
-        Set_CrmParametro4_StrParametro(data.StrParametro, true);
+        Set_CrmParametro4_StrParametro(data.StrParametro, false);
         Set_CrmParametro4_StrDescripcion(data.StrDescripcion, false);
         Set_CrmParametro4_IntOrden(data.IntOrden, false);
         Set_CrmParametro4_DatFechaInicial(data.DatFechaInicial, false);
@@ -596,7 +601,7 @@ function Set_CrmParametro4_StrIdParametro(StrIdParametro_CrmParametro4, deshabil
 }
 
 function Set_CrmParametro4_StrParametro(StrParametro_CrmParametro4, deshabilitado) {
-    $('#txtCrmParametro4_StrParametro').dxTextBox({ value: StrParametro_CrmParametro4, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtCrmParametro4_StrParametro').dxLookup({ value: StrParametro_CrmParametro4, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_CrmParametro4_StrDescripcion(StrDescripcion_CrmParametro4, deshabilitado) {
