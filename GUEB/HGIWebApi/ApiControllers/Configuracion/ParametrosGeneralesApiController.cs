@@ -238,7 +238,31 @@ namespace HGIWebApi.ApiControllers.Configuracion
                         _opciones.ActualizarOpcion(opcion);
                     }
 
-
+                    // CRM Parámetros
+                    opcion = _opciones.ObtenerOpcion(27, CodigosPermisos.CrmParametro1);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrCrmParametro1;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+                    opcion = _opciones.ObtenerOpcion(27, CodigosPermisos.CrmParametro2);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrCrmParametro2;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+                    opcion = _opciones.ObtenerOpcion(27, CodigosPermisos.CrmParametro3);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrCrmParametro3;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+                    opcion = _opciones.ObtenerOpcion(27, CodigosPermisos.CrmParametro4);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrCrmParametro4;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
                 }
                 catch (Exception)
                 {

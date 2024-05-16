@@ -348,6 +348,18 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
     var Usuario_Actual = JSON.parse(sessionStorage.getItem("DatosUsuario"))[0].StrIdUsuario;
 
+    var Label_CrmParametro1 = (Valores_Defecto.StrCrmParametro1 == "" || Valores_Defecto.StrCrmParametro1 == null) ? "Parámetro 1 CRM" : Valores_Defecto.StrCrmParametro1;
+    document.querySelector('#Label_CrmParametro1').innerText = Label_CrmParametro1;
+
+    var Label_CrmParametro2 = (Valores_Defecto.StrCrmParametro2 == "" || Valores_Defecto.StrCrmParametro2 == null) ? "Parámetro 2 CRM" : Valores_Defecto.StrCrmParametro2;
+    document.querySelector('#Label_CrmParametro2').innerText = Label_CrmParametro2;
+
+    var Label_StrTerceroParametro1 = (Valores_Defecto.StrTerceroParametro1 == "" || Valores_Defecto.StrTerceroParametro1 == null) ? "Parámetro 1" : Valores_Defecto.StrTerceroParametro1;
+    document.querySelector('#Label_StrTerceroParametro1').innerText = Label_StrTerceroParametro1;
+
+    var Label_StrTerceroParametro2 = (Valores_Defecto.StrTerceroParametro2 == "" || Valores_Defecto.StrTerceroParametro2 == null) ? "Parámetro 2" : Valores_Defecto.StrTerceroParametro2;
+    document.querySelector('#Label_StrTerceroParametro2').innerText = Label_StrTerceroParametro2;
+
     var Datos_Oportunidades_IdOportunidad,
         Datos_Oportunidades_Nombre,
         Datos_Oportunidades_Direccion,

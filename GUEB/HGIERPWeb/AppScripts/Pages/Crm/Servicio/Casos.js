@@ -1383,7 +1383,6 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 
                 SrvEstados.Obtener().then(function (estados) {
                     var estadosData = estados.Datos;
-                    console.log(estados)
                     // Grid de casos
                     gridCasos = $("#gridCasos").dxDataGrid({
                         dataSource: (limpia) ? [] : DevExpress.data.AspNet.createStore({
@@ -2069,6 +2068,9 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
     var NitEmpresa = JSON.parse(sessionStorage.getItem("NitEmpresa"));
+
+    var Label_CrmParametro4 = (Valores_Defecto.StrCrmParametro4 == "" || Valores_Defecto.StrCrmParametro4 == null) ? "Parámetro 4" : Valores_Defecto.StrCrmParametro4;
+    document.querySelector('#Label_CrmParametro4').innerText = Label_CrmParametro4;
 
     if (NitEmpresa == "811021438" || NitEmpresa == "8897") {
         $("#casos_prioridad").removeClass("d-none");
