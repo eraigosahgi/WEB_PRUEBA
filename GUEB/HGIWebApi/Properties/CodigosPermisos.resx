@@ -903,4 +903,28 @@
   <data name="CrmParametro4" xml:space="preserve">
     <value>2710134</value>
   </data>
+  <data name="CrmActividadesEco" xml:space="preserve">
+    <value>2710109</value>
+  </data>
+  <data name="CrmCargos" xml:space="preserve">
+    <value>2710103</value>
+  </data>
+  <data name="CrmCategoriaPuntos" xml:space="preserve">
+    <value>27101010</value>
+  </data>
+  <data name="CrmParametro1Tercero" xml:space="preserve">
+    <value>2710104</value>
+  </data>
+  <data name="CrmParametro2Tercero" xml:space="preserve">
+    <value>2710105</value>
+  </data>
+  <data name="CrmParentesco" xml:space="preserve">
+    <value>27101011</value>
+  </data>
+  <data name="CrmTiposTerceros" xml:space="preserve">
+    <value>2710100</value>
+  </data>
+  <data name="CrmVendedores" xml:space="preserve">
+    <value>2710102</value>
+  </data>
 </root>

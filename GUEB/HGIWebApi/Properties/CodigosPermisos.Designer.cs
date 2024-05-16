@@ -583,6 +583,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 2710109.
+        /// </summary>
+        internal static string CrmActividadesEco {
+            get {
+                return ResourceManager.GetString("CrmActividadesEco", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 2710111.
         /// </summary>
         internal static string CrmAreas {
@@ -592,11 +601,29 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 2710103.
+        /// </summary>
+        internal static string CrmCargos {
+            get {
+                return ResourceManager.GetString("CrmCargos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 2710212.
         /// </summary>
         internal static string CrmCasos {
             get {
                 return ResourceManager.GetString("CrmCasos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 27101010.
+        /// </summary>
+        internal static string CrmCategoriaPuntos {
+            get {
+                return ResourceManager.GetString("CrmCategoriaPuntos", resourceCulture);
             }
         }
         
@@ -682,11 +709,29 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 2710104.
+        /// </summary>
+        internal static string CrmParametro1Tercero {
+            get {
+                return ResourceManager.GetString("CrmParametro1Tercero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 2710132.
         /// </summary>
         internal static string CrmParametro2 {
             get {
                 return ResourceManager.GetString("CrmParametro2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 2710105.
+        /// </summary>
+        internal static string CrmParametro2Tercero {
+            get {
+                return ResourceManager.GetString("CrmParametro2Tercero", resourceCulture);
             }
         }
         
@@ -714,6 +759,15 @@ namespace HGIWebApi.Properties {
         internal static string CrmParametros {
             get {
                 return ResourceManager.GetString("CrmParametros", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 27101011.
+        /// </summary>
+        internal static string CrmParentesco {
+            get {
+                return ResourceManager.GetString("CrmParentesco", resourceCulture);
             }
         }
         
@@ -799,6 +853,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 2710100.
+        /// </summary>
+        internal static string CrmTiposTerceros {
+            get {
+                return ResourceManager.GetString("CrmTiposTerceros", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 271061.
         /// </summary>
         internal static string CrmUsuarios {
@@ -813,6 +876,15 @@ namespace HGIWebApi.Properties {
         internal static string CrmUsuariosxPerfil {
             get {
                 return ResourceManager.GetString("CrmUsuariosxPerfil", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 2710102.
+        /// </summary>
+        internal static string CrmVendedores {
+            get {
+                return ResourceManager.GetString("CrmVendedores", resourceCulture);
             }
         }
         

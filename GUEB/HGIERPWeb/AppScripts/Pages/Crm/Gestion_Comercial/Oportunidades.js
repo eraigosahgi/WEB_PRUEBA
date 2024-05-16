@@ -815,7 +815,8 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         ]
     });
 
-    $('#txtOportunidades_Parametro1').dxTextBox({ //SE DEBE CAMBIAR A LOOKUP
+    CargarListaLookup("api/TerParametro1/ConsultarNew?valida_permiso=false", "txtOportunidades_Parametro1", "Parametro 1 Tercero", "StrIdParametro", "StrDescripcion", codpermiso_Oportunidades);
+    $('#txtOportunidades_Parametro1').dxLookup({
         tabIndex: codpermiso_Oportunidades + '19',
         accessKey: 'Oportunidades_Parametro1',
         onValueChanged: function (data) {
@@ -824,7 +825,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
             // Validar campo vacío
             if (Datos_Oportunidades_Parametro1 == '' || Datos_Oportunidades_Parametro1 == null) {
-                $('#txtOportunidades_Parametro1').dxTextBox({}).dxValidator({
+                $('#txtOportunidades_Parametro1').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
@@ -1378,7 +1379,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
             // Validar campo vacío
             if (Datos_Oportunidades_Parametro1 == '' || Datos_Oportunidades_Parametro1 == null) {
-                $('#txtOportunidades_Parametro1').dxTextBox({}).dxValidator({
+                $('#txtOportunidades_Parametro1').dxLookup({}).dxValidator({
                     validationGroup: ValidarGestionOportunidades,
                     //VERIFICAR LAS VALIDACIONES DEL CAMPO
                     validationRules: [
@@ -1939,7 +1940,7 @@ function Set_Oportunidades_Vendedor(Vendedor_Oportunidades, deshabilitado) {
 }
 
 function Set_Oportunidades_Parametro1(Parametro1_Oportunidades, deshabilitado) {
-    $('#txtOportunidades_Parametro1').dxTextBox({ value: Parametro1_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtOportunidades_Parametro1').dxLookup({ value: Parametro1_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_Oportunidades_Parametro2(Parametro2_Oportunidades, deshabilitado) {

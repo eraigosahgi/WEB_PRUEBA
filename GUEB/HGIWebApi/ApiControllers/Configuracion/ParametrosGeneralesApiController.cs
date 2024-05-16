@@ -158,6 +158,21 @@ namespace HGIWebApi.ApiControllers.Configuracion
                         _opciones.ActualizarOpcion(opcion);
                     }
 
+                    //Administrativo Tercero
+                    opcion = _opciones.ObtenerOpcion(auth.App_Codigo, CodigosPermisos.Parametro1Tercero);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrTerceroParametro1;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+                    opcion = _opciones.ObtenerOpcion(auth.App_Codigo, CodigosPermisos.Parametro2Tercero);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrTerceroParametro2;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+
+
                     //POS Producto
                     opcion = _opciones.ObtenerOpcion(26, CodigosPermisos.PosProdParametro1);
                     if (opcion != null)
@@ -205,6 +220,21 @@ namespace HGIWebApi.ApiControllers.Configuracion
                     if (opcion != null)
                     {
                         opcion.Descripcion = empresa.StrDocParametro1;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+
+
+                    // CRM Tercero
+                    opcion = _opciones.ObtenerOpcion(27, CodigosPermisos.CrmParametro1Tercero);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrTerceroParametro1;
+                        _opciones.ActualizarOpcion(opcion);
+                    }
+                    opcion = _opciones.ObtenerOpcion(27, CodigosPermisos.CrmParametro2Tercero);
+                    if (opcion != null)
+                    {
+                        opcion.Descripcion = empresa.StrTerceroParametro2;
                         _opciones.ActualizarOpcion(opcion);
                     }
 

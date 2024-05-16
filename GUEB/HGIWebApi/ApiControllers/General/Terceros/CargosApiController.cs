@@ -26,10 +26,25 @@ namespace HGIWebApi.ApiControllers
     public class CargosApiController : ApiController
     {
 
-		//VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
-		//En caso de no existir crearlo con el nombre del controlador
         private string CodigoOpcion = CodigosPermisos.Cargos;
 
+        /// <summary>
+        /// actualiza el permiso según la aplicación actual del Token
+        /// </summary>
+        private void ActualizarPermisoAplicacion()
+        {
+            int aplicacion = ValidacionesToken.ObtenerAplicacion(User);
+
+            switch (aplicacion)
+            {
+                case 27:
+                    CodigoOpcion = CodigosPermisos.CrmCargos;//Permiso CRM
+                    break;
+                default:
+                    CodigoOpcion = CodigosPermisos.Cargos; //Permiso administrativo
+                    break;
+            }
+        }
 
         #region Insertar
         [JwtAuthentication]
@@ -39,10 +54,12 @@ namespace HGIWebApi.ApiControllers
 
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
-                Ctrl_Cargos _ctrl = new Ctrl_Cargos(auth);
-                
+                Ctrl_Cargos _ctrl = new Ctrl_Cargos(auth);                
 
                 //Guardamos registro
                 TblCargos tabla = _ctrl.Insertar(Objeto);
@@ -79,6 +96,8 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
@@ -118,6 +137,8 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
@@ -158,6 +179,9 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Cargos _ctrl = new Ctrl_Cargos(auth);
@@ -198,6 +222,9 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Cargos _objeto = new Ctrl_Cargos(auth);
                 var resultado = _objeto.Obtener(loadOptions);
@@ -216,6 +243,9 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                //Metodo para actualizar el permiso según la aplicación
+                ActualizarPermisoAplicacion();
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Cargos _objeto = new Ctrl_Cargos(auth);
                 var resultado = _objeto.Obtener(loadOptions);
