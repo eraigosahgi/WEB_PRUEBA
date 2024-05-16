@@ -1496,8 +1496,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	});
 
 
-    //Consutlar Contactos
-    function ConsultarContactos(parametro_filtro) {
+    //Consultar Contactos
+    function ConsultarContactos(parametro_filtro, limpia) {
 
         //Grid Contactos
         $("#gridContactos").dxDataGrid({
@@ -1588,6 +1588,25 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         }
                     }
                 })
+            },
+            selection: {
+                mode: 'single',
+            },
+            onContentReady: function (e) {
+                if(!limpia) {
+                    var data = $("#gridContactos").dxDataGrid("instance").getDataSource()._items;
+                    if (data.length > 0) { 
+                        ConsultarContactosCargo(data[0].StrTercero, data[0].StrIdContacto)
+                        ConsultarContactosReferencia(data[0].StrTercero, data[0].StrIdContacto)
+                    }
+                }  
+            },
+            onSelectionChanged: function (e) {
+                var data = e.selectedRowsData[0];
+                if (data) {
+                    ConsultarContactosCargo(data.StrTercero, data.StrIdContacto)
+                    ConsultarContactosReferencia(data.StrTercero, data.StrIdContacto)
+                }
             },
             columns: [
                 {
@@ -2465,13 +2484,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 		LimpiarPagos(data.StrIdTercero);
 
         //Consultar Contactos
-		ConsultarContactos(data.StrIdTercero);
+		ConsultarContactos(data.StrIdTercero, false);
 
         //Consultar cargos de contactos
-		ConsultarContactosCargo(data.StrIdTercero, data.StrIdContacto);
+		ConsultarContactosCargo();
 
 	    //Consultar referencias de contactos
-		ConsultarContactosReferencia(data.StrTercero, data.StrContacto);
+		ConsultarContactosReferencia();
 
         //Consultar vinculados
 		consultarVinculados(data.StrIdTercero);

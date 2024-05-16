@@ -107,6 +107,7 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
@@ -150,6 +151,8 @@ namespace HGIWebApi.ApiControllers
         {
             try
             {
+
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 

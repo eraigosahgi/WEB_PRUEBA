@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -56,6 +57,27 @@ namespace HGICtrlCrm.Servicio
             {
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
+
+                if (objeto.DatFecha1 == null)
+                    objeto.DatFecha1 = Cl_Fecha.GetFecha();
+
+                if (objeto.DatFecha2 == null)
+                    objeto.DatFecha2 = Cl_Fecha.GetFecha();
+
+                if (objeto.IntChequeo1 == null)
+                    objeto.IntChequeo1 = 0;
+
+                if (objeto.IntChequeo2 == null)
+                    objeto.IntChequeo2 = 0;
+
+                if (objeto.IntValor1 == null)
+                    objeto.IntValor1 = 0;
+
+                if (objeto.IntValor2 == null)
+                    objeto.IntValor2 = 0;
+
+                if (objeto.StrObservaciones == null)
+                    objeto.StrObservaciones = "";
 
                 //Se crea lista de parametros
                 List<SqlParameter> sql_parametros = new List<SqlParameter>()
