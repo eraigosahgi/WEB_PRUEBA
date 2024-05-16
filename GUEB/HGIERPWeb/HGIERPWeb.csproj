@@ -328,6 +328,7 @@
     <Content Include="AppScripts\Pages\General\Terceros\Cargos.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Terceros.js" />
     <Content Include="AppScripts\Pages\General\Terceros\TerParametro1.js" />
+    <Content Include="AppScripts\Pages\General\Terceros\TerParametro2.js" />
     <Content Include="AppScripts\Pages\General\Terceros\TiposTerceros.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Vendedores.js" />
     <Content Include="AppScripts\Pages\General\Transacciones\Transacciones.js" />
@@ -436,6 +437,7 @@
     <Content Include="AppScripts\Services\Crm\Maestros\SrvTiposEvento.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvVersiones.js" />
     <Content Include="AppScripts\Services\Crm\Servicio\SrvCasos.js" />
+    <Content Include="AppScripts\Services\Crm\Servicio\SrvCitas.js" />
     <Content Include="AppScripts\Services\Crm\Servicio\SrvDetalleEventos.js" />
     <Content Include="AppScripts\Services\Crm\Servicio\SrvPrioridadesEventos.js" />
     <Content Include="AppScripts\Services\Ecommerce\SrvDireccionesComprador.js" />
@@ -496,6 +498,7 @@
     <Content Include="AppScripts\Services\General\Terceros\SrvProfesiones.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvTerceros.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvTerParametro1.js" />
+    <Content Include="AppScripts\Services\General\Terceros\SrvTerParametro2.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvTiposTerceros.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvVendedores.js" />
     <Content Include="AppScripts\Services\General\Terceros\SrvVinculados.js" />
@@ -3679,6 +3682,8 @@
     <Content Include="Views\Pages\General\Terceros\TercerosGestion.html" />
     <Content Include="Views\Pages\General\Terceros\TerParametro1Consulta.html" />
     <Content Include="Views\Pages\General\Terceros\TerParametro1Gestion.html" />
+    <Content Include="Views\Pages\General\Terceros\TerParametro2Consulta.html" />
+    <Content Include="Views\Pages\General\Terceros\TerParametro2Gestion.html" />
     <Content Include="Views\Pages\General\Terceros\TiposTercerosConsulta.html" />
     <Content Include="Views\Pages\General\Terceros\TiposTercerosGestion.html" />
     <Content Include="Views\Pages\General\Terceros\VendedoresConsulta.html" />
@@ -3851,7 +3856,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53526/</IISUrl>
+          <IISUrl>http://localhost:53630/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

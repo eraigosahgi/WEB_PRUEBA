@@ -92,7 +92,7 @@ namespace HGICtrlAdministrativo.Productos
 
         #region Actualizar
         /// <summary>
-        /// Actualiza un registro existente en TblEnsamble
+        /// Actualiza un registro existente en TblLotes
         /// </summary>
         /// <param name="objeto">datos del objeto</param>
         /// <returns>objeto_retorno</returns>

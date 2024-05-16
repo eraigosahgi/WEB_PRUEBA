@@ -23,7 +23,7 @@ namespace HGICtrlGeneral.Terceros
 
         #endregion
 
-        #region Intersar
+        #region Insertar
         /// <summary>
         /// Crear
         /// </summary>
@@ -42,13 +42,7 @@ namespace HGICtrlGeneral.Terceros
 			}
 			catch (Exception e)
 			{
-				//string mensaje_adicional = string.Empty;
-
                 throw new ApplicationException(e.Message, e.InnerException);
-                //if (objeto != null)
-                //	mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdParametro);
-
-                //ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
             }
 
 			return objeto_retorno;
@@ -82,40 +76,11 @@ namespace HGICtrlGeneral.Terceros
 
                 objeto_retorno = this.Edit(objeto_retorno);
 
-                ////if (string.IsNullOrEmpty(codigo))
-                ////	codigo = objeto.StrIdParametro;
-
-                ////Se crea lista de parametros	
-                //List<SqlParameter> sql_parametros = new List<SqlParameter>()
-                //{
-                //	//new SqlParameter("@codigo", codigo),
-                //                new SqlParameter("@IdSeguridad", objeto.IdSeguridad),
-                //                new SqlParameter("@StrIdParametro", objeto.StrIdParametro),
-                //	new SqlParameter("@StrDescripcion", objeto.StrDescripcion),
-
-                //};
-
-                ////string cambio_codigo = (codigo != objeto.StrIdParametro) ? "StrIdParametro = @StrIdParametro," : string.Empty;
-
-                //string sql_script = string.Format("UPDATE TblTerParametro1 set ")
-                //+ "StrIdParametro = @StrIdParametro, "
-                //            + "StrDescripcion = @StrDescripcion "			
-                //+ "WHERE IdSeguridad = @IdSeguridad";
-
-                //var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
-
-                ////objeto_retorno = Consultar(objeto.StrIdParametro);
 
             }
 			catch (Exception e)
 			{
-				//string mensaje_adicional = string.Empty;
-
                 throw new ApplicationException(e.Message, e.InnerException);
-                //if (objeto != null)
-                //	mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdParametro);
-
-                //ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
             }
 
 			return objeto_retorno;
@@ -142,14 +107,7 @@ namespace HGICtrlGeneral.Terceros
 			}
 			catch (Exception e)
 			{
-
                 throw new ApplicationException(e.Message, e.InnerException);
-                //string mensaje_adicional = string.Empty;
-
-                //if (objeto != null)
-                //	mensaje_adicional = string.Format("Código '{0}'", objeto.StrIdParametro);
-
-                //ExcepcionHgi excepcion = new ExcepcionHgi(e, NotificacionCodigo.ERROR_EDITAR, mensaje_adicional);
             }
 
 			return objeto_retorno;
@@ -170,7 +128,7 @@ namespace HGICtrlGeneral.Terceros
 		}
 
         /// <summary>
-        /// Obtiene la lista de los tipos de terceros.
+        /// Obtiene la lista de parametro 1 del tercero.
         /// </summary>
         /// <returns></returns>
         public LoadResult Obtener(DataSourceLoadOptions loadOptions)
@@ -214,14 +172,14 @@ namespace HGICtrlGeneral.Terceros
 		}
 
         /// <summary>
-        /// Obtiene datos por cÃ³digo
+        /// Obtiene datos por codigo
         /// </summary>
-        /// <param name="codigo">cÃ³digo</param>
+        /// <param name="codigo">codigo</param>
         /// <returns>datos</returns>
         public TblTerParametro1 Consultar(Guid codigo)
         {
             if (codigo == null)
-                throw new ApplicationException("No se encontrÃ³ el cÃ³digo.");
+                throw new ApplicationException("No se encontró el código.");
 
             var datos = (from item in context.TblTerParametro1
                          where item.IdSeguridad == codigo

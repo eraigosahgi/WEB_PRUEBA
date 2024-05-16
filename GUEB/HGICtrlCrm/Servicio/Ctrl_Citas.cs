@@ -1,0 +1,356 @@
+using DevExtreme.AspNet.Data;
+using DevExtreme.AspNet.Data.ResponseModel;
+using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
+using HGICtrlUtilidades.Funciones;
+using HGIData.ControllerSql;
+using HGIData.Modelo;
+using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+
+//MODIFICAR EL NAMESPACE DEPENDIENTO DEL PROYECTO
+namespace HGICtrlAdministrativo
+{
+    public class Ctrl_Citas : BaseObject<TblCitas>
+    {
+
+        #region Constructores 
+
+        public Ctrl_Citas(ModeloAutenticacion autenticacion) : base(autenticacion) { }
+
+        #endregion
+
+        #region Insertar
+        /// <summary>
+        /// Agrega un nuevo registro en TblCitas
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblCitas Insertar(TblCitas objeto)
+        {
+            TblCitas objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                if (objeto.StrVinculado == null)
+                    objeto.StrVinculado = "0";
+
+                if (objeto.StrUsuarioCreo == null)
+                    objeto.StrUsuarioCreo = "admin";
+
+                objeto.DatFechaCreo = Cl_Fecha.GetFecha();
+
+                if (objeto.StrProducto == null)
+                    objeto.StrProducto = "0";
+
+                if (objeto.StrTercero == null)
+                    objeto.StrTercero = "0";
+
+                if (objeto.StrParametro1 == null)
+                    objeto.StrParametro1 = "0";
+
+                if (objeto.IntEvento == null)
+                    objeto.IntEvento = 0;
+
+                if (objeto.IntClasificacion == null)
+                    objeto.IntClasificacion = 0;
+
+                if (objeto.BitTodoDia == null)
+                    objeto.BitTodoDia = false;
+
+                if (objeto.BitVolverRecordar == null)
+                    objeto.BitVolverRecordar = false;
+
+                if (objeto.BitAgendar == null)
+                    objeto.BitAgendar = false;
+
+                if (objeto.BitRecordar == null)
+                    objeto.BitRecordar = false;
+
+
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Actualizar
+        /// <summary>
+        /// Actualiza un registro existente en TblCitas
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblCitas Actualizar(TblCitas objeto)
+        {
+            TblCitas objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = Consultar(objeto.IdCita);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
+
+                //QUITAR CAMPOS NO DESEADOS
+                objeto_retorno.IdCita = objeto.IdCita;
+                objeto_retorno.StrUsuario = objeto.StrUsuario;
+                objeto_retorno.StrTercero = objeto.StrTercero;
+                objeto_retorno.StrVinculado = objeto.StrVinculado;
+                objeto_retorno.Oportunidad = objeto.Oportunidad;
+                objeto_retorno.StrActividad = objeto.StrActividad;
+                objeto_retorno.StrParametro1 = objeto.StrParametro1;
+                objeto_retorno.IntEvento = objeto.IntEvento;
+                objeto_retorno.DatInicio = objeto.DatInicio;
+                objeto_retorno.DatFinal = objeto.DatFinal;
+                objeto_retorno.IntEstado = objeto.IntEstado;
+                objeto_retorno.IntClasificacion = objeto.IntClasificacion;
+                objeto_retorno.BitAgendar = objeto.BitAgendar;
+                objeto_retorno.BitTodoDia = objeto.BitTodoDia;
+                objeto_retorno.BitRecordar = objeto.BitRecordar;
+                objeto_retorno.BitVolverRecordar = objeto.BitVolverRecordar;
+                objeto_retorno.StrObservaciones = objeto.StrObservaciones;
+                objeto_retorno.StrUsuarioCreo = objeto.StrUsuarioCreo;
+                objeto_retorno.DatFechaCreo = objeto.DatFechaCreo;
+                objeto_retorno.StrProducto = objeto.StrProducto;
+                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
+
+                objeto_retorno = this.Edit(objeto_retorno);
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+
+
+        /// <summary>
+        /// Actualiza un registro existente en TblCitas
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        /// 
+        public TblCitas ActualizarNew(TblCitas objeto)
+        {
+            TblCitas objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                if (objeto.StrVinculado == null)
+                    objeto.StrVinculado = "0";
+
+                if (objeto.StrUsuarioCreo == null)
+                    objeto.StrUsuarioCreo = "admin";
+
+                if (objeto.StrProducto == null)
+                    objeto.StrProducto = "0";
+
+                if (objeto.StrTercero == null)
+                    objeto.StrTercero = "0";
+
+                if (objeto.StrParametro1 == null)
+                    objeto.StrParametro1 = "0";
+
+                if (objeto.IntEvento == null)
+                    objeto.IntEvento = 0;
+
+                if (objeto.IntClasificacion == null)
+                    objeto.IntClasificacion = 0;
+
+                if (objeto.BitTodoDia == null)
+                    objeto.BitTodoDia = false;
+
+                if (objeto.BitVolverRecordar == null)
+                    objeto.BitVolverRecordar = false;
+
+                if (objeto.BitAgendar == null)
+                    objeto.BitAgendar = false;
+
+                if (objeto.BitRecordar == null)
+                    objeto.BitRecordar = false;
+
+
+                //Se crea lista de parametros	
+                List<SqlParameter> sql_parametros = new List<SqlParameter>()
+                {
+                    new SqlParameter("@IdSeguridad", objeto.IdSeguridad),
+                    new SqlParameter("@StrUsuario", objeto.StrUsuario),
+                    new SqlParameter("@StrTercero", objeto.StrTercero),
+                    new SqlParameter("@StrVinculado", objeto.StrVinculado),
+                    new SqlParameter("@Oportunidad", objeto.Oportunidad),
+                    new SqlParameter("@StrActividad", objeto.StrActividad),
+                    new SqlParameter("@StrParametro1", objeto.StrParametro1),
+                    new SqlParameter("@IntEvento", objeto.IntEvento),
+                    new SqlParameter("@DatInicio", objeto.DatInicio),
+                    new SqlParameter("@DatFinal", objeto.DatFinal),
+                    new SqlParameter("@IntEstado", objeto.IntEstado),
+                    new SqlParameter("@IntClasificacion", objeto.IntClasificacion),
+                    new SqlParameter("@BitAgendar", objeto.BitAgendar),
+                    new SqlParameter("@BitTodoDia", objeto.BitTodoDia),
+                    new SqlParameter("@BitRecordar", objeto.BitRecordar),
+                    new SqlParameter("@BitVolverRecordar", objeto.BitVolverRecordar),
+                    new SqlParameter("@StrObservaciones", objeto.StrObservaciones),
+                    new SqlParameter("@StrUsuarioCreo", objeto.StrUsuarioCreo),
+                    new SqlParameter("@DatFechaCreo", objeto.DatFechaCreo),
+                    new SqlParameter("@StrProducto", objeto.StrProducto)
+                };
+
+                string sql_script = string.Format("UPDATE TblCitas set ")
+                + "StrUsuario = @StrUsuario, "
+                + "StrTercero = @StrTercero, "
+                + "StrVinculado = @StrVinculado, "
+                + "Oportunidad = @Oportunidad, "
+                + "StrActividad = @StrActividad, "
+                + "StrParametro1 = @StrParametro1, "
+                + "IntEvento = @IntEvento, "
+                + "DatInicio = @DatInicio, "
+                + "DatFinal = @DatFinal, "
+                + "IntEstado = @IntEstado, "
+                + "IntClasificacion = @IntClasificacion, "
+                + "BitAgendar = @BitAgendar, "
+                + "BitTodoDia = @BitTodoDia, "
+                + "BitVolverRecordar = @BitVolverRecordar, "
+                + "StrObservaciones = @StrObservaciones, "
+                + "StrUsuarioCreo = @StrUsuarioCreo, "
+                + "DatFechaCreo = @DatFechaCreo, "
+                + "StrProducto = @StrProducto "
+                + "WHERE IdSeguridad = @IdSeguridad";
+
+                var datos = context.Database.ExecuteSqlCommand(sql_script, sql_parametros.ToArray());
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Eliminar
+        /// <summary>
+        /// Elimina un registro en TblCitas
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+        public TblCitas Eliminar(Guid IdSeguridad)
+        {
+            TblCitas objeto_retorno = null;
+
+            try
+            {
+
+                objeto_retorno = Consultar(IdSeguridad);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto_retorno);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Consultar
+        /// <summary>
+        /// Obtiene todos los datos
+        /// </summary>
+        /// <returns>datos</returns>
+        public List<TblCitas> Consultar()
+        {
+            var datos = (from item in context.TblCitas
+                         select item).ToList();
+
+            return datos;
+        }
+
+
+        /// <summary>
+        /// Consulta Generica por devexpress de filtros y paginacion
+        /// </summary>
+        /// <param name="loadOptions"></param>
+        /// <returns>resultado</returns>
+        public LoadResult Obtener(DataSourceLoadOptions loadOptions)
+        {
+            try
+            {
+                LoadResult resultado = new LoadResult();
+                context.Configuration.LazyLoadingEnabled = false;
+                try
+                {
+                    resultado = DataSourceLoader.Load(context.TblCitas, loadOptions);
+                    return resultado;
+                }
+                catch (Exception e)
+                {
+                    throw new ApplicationException(e.Message, e.InnerException);
+                }
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+        }
+
+        /// <summary>
+        /// Obtiene datos por cÃ³digo
+        /// </summary>
+        /// <param name="codigo">cÃ³digo</param>
+        /// <returns>datos</returns>
+        public TblCitas Consultar(int codigo)
+        {
+            var datos = (from item in context.TblCitas
+                         where item.IdCita == codigo
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+
+        /// <summary>
+        /// Obtiene datos por código
+        /// </summary>
+        /// <param name="codigo">código</param>
+        /// <returns>datos</returns>
+        public TblCitas Consultar(Guid codigo)
+        {
+            if (codigo == null)
+                throw new ApplicationException("No se encontró el código.");
+
+            var datos = (from item in context.TblCitas
+                         where item.IdSeguridad == codigo
+                         select item).FirstOrDefault();
+
+            return datos;
+        }
+        #endregion
+
+    }
+}
+

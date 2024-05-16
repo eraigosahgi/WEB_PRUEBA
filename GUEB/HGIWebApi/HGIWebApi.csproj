@@ -441,6 +441,7 @@
     <Compile Include="ApiControllers\Crm\ReferenciaMarcaApiController.cs" />
     <Compile Include="ApiControllers\Crm\ResultadosApiController.cs" />
     <Compile Include="ApiControllers\Crm\Servicio\CasosApiController.cs" />
+    <Compile Include="ApiControllers\Crm\Servicio\CitasApiController.cs" />
     <Compile Include="ApiControllers\Crm\Servicio\DetalleEventosApiController.cs" />
     <Compile Include="ApiControllers\Crm\Servicio\EventosRelacionadosApiController.cs" />
     <Compile Include="ApiControllers\Crm\Servicio\PrioridadesEventosApiController.cs" />
@@ -743,7 +744,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:61000/</IISUrl>
+          <IISUrl>http://localhost:60630/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

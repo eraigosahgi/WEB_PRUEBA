@@ -7,7 +7,7 @@ var Editar = false;
 var Eliminar = false;
 var CodigoTerParametro1Global;
 //MODIFICAR CODIGO DE PERMISO SEGUN EL CASO
-var codpermiso_TerParametro1 = "2640124";
+var codpermiso_TerParametro1 = "10125";
 
 TerParametro1_Storage = [];
 AlmacenTerParametro1 = new DevExpress.data.ArrayStore({

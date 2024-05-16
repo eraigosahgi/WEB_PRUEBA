@@ -637,6 +637,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 2710213.
+        /// </summary>
+        internal static string CrmCitas {
+            get {
+                return ResourceManager.GetString("CrmCitas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 2710115.
         /// </summary>
         internal static string CrmCompetidores {
