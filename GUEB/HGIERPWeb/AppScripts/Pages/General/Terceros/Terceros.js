@@ -1574,7 +1574,21 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             onRowRemoved: function (e) {
                 DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
             },
+            onEditorPreparing(e) {
 
+                if (e.parentType === 'dataRow' && e.dataField === "StrIdContacto") {
+                    $('#gridContactos').dxDataGrid('instance').columnOption('StrIdContacto', 'validationRules', [{ type: 'required', message: 'Contacto es requerido.' }]);
+                }
+
+                if (e.parentType === 'dataRow' && e.dataField === "StrMail") {
+                    $('#gridContactos').dxDataGrid('instance').columnOption('StrMail', 'validationRules', [{ type: 'required', message: 'Email es requerido.' }]);
+                }
+
+                //if (e.parentType === 'dataRow' && e.dataField === "IntPerfil") {
+                //    $('#gridContactos').dxDataGrid('instance').columnOption('IntPerfil', 'validationRules', [{ type: 'required', message: 'Perfil es requerido.' }]);
+                //}
+
+            },
             onToolbarPreparing: function (e) {
                 var dataGrid = e.component;
 
@@ -1879,8 +1893,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             //Eliminar
             onRowRemoved: function (e) {
                 DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
-                $("#gridContactosCargo").dxDataGrid("instance").refresh();
-                $("#gridContactosReferencia").dxDataGrid("instance").refresh();
             },
 
             onToolbarPreparing: function (e) {
@@ -2013,6 +2025,13 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             onRowRemoved: function (e) {
                 DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
             },
+            onEditorPreparing(e) {
+
+                if (e.parentType === 'dataRow' && e.dataField === "IntChequeo2") {
+                    $('#gridContactosReferencia').dxDataGrid('instance').columnOption('IntChequeo2', 'validationRules', [{ type: 'required', message: 'Perfil es requerido.' }]);
+                }
+
+            },
 
             onToolbarPreparing: function (e) {
                 var dataGrid = e.component;
@@ -2073,6 +2092,11 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     dataType: 'datetime'
                 },
                 {
+                    caption: 'Fecha',
+                    dataField: 'DatFecha2',
+                    dataType: 'datetime'
+                },
+                {
                     caption: 'Perfil',
                     dataField: 'IntChequeo2',
                     dataType: 'number',
@@ -2082,11 +2106,6 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                         displayExpr: 'Descripcion'
                     }
                 },
-                {
-                    caption: 'Fecha',
-                    dataField: 'DatFecha2',
-                    dataType: 'datetime'
-                }
             ]
         });
 

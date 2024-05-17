@@ -36,6 +36,9 @@ namespace HGICtrlGeneral
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
 
+                if (objeto.IntPerfil == null)
+                    objeto.IntPerfil = 0;
+
                 objeto_retorno = this.Add(objeto);
             }
             catch (Exception e)
