@@ -1589,15 +1589,15 @@ namespace HGIDataMigraciones
 				}
 
 				script += GestionPermisoBD(23, "2310116", "Ensamble", "AEnsamble", "Ppal", 2, "Opción para generar productos ensamblados de otros productos", "231011", 1, 1);
-				script += GestionPermisoBD(23, "2310117", "Parametro 1 Productos", "AProdParametro1", "Ppal", 2, "Maestro Parametro1 de Productos", "231011", 1, 1);
-				script += GestionPermisoBD(23, "23101171", "Parametro 2 Productos", "AProdParametro2", "Ppal", 3, "Maestro Parametro2 de Productos", "231011", 1, 1);
-				script += GestionPermisoBD(23, "23101172", "Parametro 3 Productos", "AProdParametro3", "Ppal", 3, "Maestro Parametro3 de Productos", "231011", 1, 1);
-				script += GestionPermisoBD(23, "23101173", "Parametro 4 Productos", "AProdParametro4", "Ppal", 3, "Maestro Parametro4 de Productos", "231011", 1, 1);
-				script += GestionPermisoBD(23, "23101174", "Parametro 5 Productos", "AProdParametro5", "Ppal", 3, "Maestro Parametro5 de Productos", "231011", 1, 1);
-				script += GestionPermisoBD(23, "23101175", "Parametro 6 Productos", "AProdParametro6", "Ppal", 3, "Maestro Parametro6 de Productos", "231011", 1, 1);
+				script += GestionPermisoBD(23, "2310117", "Parámetro 1 Productos", "AProdParametro1", "Ppal", 3, "Maestro Parametro1 de Productos", "231011", 1, 1, "icon-equalizer", "ProdParametro1");
+				script += GestionPermisoBD(23, "23101171", "Parámetro 2 Productos", "AProdParametro2", "Ppal", 3, "Maestro Parametro2 de Productos", "231011", 1, 1, "icon-equalizer", "ProdParametro2");
+				script += GestionPermisoBD(23, "23101172", "Parámetro 3 Productos", "AProdParametro3", "Ppal", 3, "Maestro Parametro3 de Productos", "231011", 1, 1, "icon-equalizer", "ProdParametro3");
+				script += GestionPermisoBD(23, "23101173", "Parámetro 4 Productos", "AProdParametro4", "Ppal", 3, "Maestro Parametro4 de Productos", "231011", 1, 1, "icon-equalizer", "ProdParametro4");
+				script += GestionPermisoBD(23, "23101174", "Parámetro 5 Productos", "AProdParametro5", "Ppal", 3, "Maestro Parametro5 de Productos", "231011", 1, 1, "icon-equalizer", "ProdParametro5");
+				script += GestionPermisoBD(23, "23101175", "Parámetro 6 Productos", "AProdParametro6", "Ppal", 3, "Maestro Parametro6 de Productos", "231011", 1, 1, "icon-equalizer", "ProdParametro6");
 				script += GestionPermisoBD(23, "2310118", "Categorias", "ACategorias", "Ppal", 3, "Maestro de Categorias", "231011", 1, 1, "icon-bookmark", "CategoriasProd");
-				script += GestionPermisoBD(23, "2310119", "Tallas", "ATallas", "Ppal", 3, "Maestro de Tallas", "231011", 1, 1);
-				script += GestionPermisoBD(23, "23101110", "Colores", "AColores", "Ppal", 3, "Maestro de Colores", "231011", 1, 1);
+				script += GestionPermisoBD(23, "2310119", "Tallas", "ATallas", "Ppal", 3, "Maestro de Tallas", "231011", 1, 1, "icon-design", "Tallas");
+				script += GestionPermisoBD(23, "23101110", "Colores", "AColores", "Ppal", 3, "Maestro de Colores", "231011", 1, 1, "icon-color-sampler", "Colores");
 				script += GestionPermisoBD(23, "23101111", "Característica", "ACaracteristica", "Ppal", 3, "Maestro de Caracteristica", "231011", 1, 1, "icon-stack4", "Caracteristicas");
 				script += GestionPermisoBD(23, "23101112", "Lista Chequeo", "ACaracteristicasLinea", "Ppal", 3, "Maestro de Lista de Chequeo", "231011", 1, 1);
 				script += GestionPermisoBD(23, "23101113", "Estaciones", "AEstaciones", "Ppal", 1, "Maestro de Estaciones", "231011", 1, 1);
@@ -1618,16 +1618,16 @@ namespace HGIDataMigraciones
 					script += GestionPermisoBD(23, "231012204", "Precios", "Precios", "Precios", 1, "Precios", "2310122", 2, 0);
 				}
 
-				script += GestionPermisoBD(23, "2310123", "Vendedores", "AVendedores", "Ppal", 1, "Maestro de Vendedores", "231012", 1, 1, "icon-user-tie", "Vendedores");
-				// script += ConstruirInsert(23, "10124", "Cargos", "ACargos", "Ppal", 2, "Maestro de Cargos", "1012", 1, 1)
-				// script += ConstruirInsert(23, "10125", "Parametro 1 Tercero", "ATerParametro1", "Ppal", 1, "Maestro Parametro1 de Terceros", "1012", 1, 1)
-				// script += ConstruirInsert(23, "10126", "Parametro 2 Tercero", "ATerParametro2", "Ppal", 1, "Maestro Parametro2 de Terceros", "1012", 1, 1)
+				script += GestionPermisoBD(23, "2310123", "Vendedores", "AVendedores", "Ppal", 3, "Maestro de Vendedores", "231012", 1, 1, "icon-user-tie", "Vendedores");
+				script += GestionPermisoBD(23, "2310124", "Cargos", "ACargos", "Ppal", 3, "Maestro de Cargos", "1012", 1, 1, "icon-briefcase", "Cargos");
+				script += GestionPermisoBD(23, "2310125", "Parametro 1 Tercero", "ATerParametro1", "Ppal", 3, "Maestro Parametro1 de Terceros", "1012", 1, 1, "icon-equalizer", "TerParametro1");
+				script += GestionPermisoBD(23, "2310126", "Parametro 2 Tercero", "ATerParametro2", "Ppal", 3, "Maestro Parametro2 de Terceros", "1012", 1, 1, "icon-equalizer", "TerParametro2");
 				// script += ConstruirInsert(23, "101261", "Parametro 3 Tercero", "ATerParametro3", "Ppal", 1, "Maestro Parametro3 de Terceros", "1012", 1, 1)
 				// script += ConstruirInsert(23, "101262", "Parametro 4 Tercero", "ATerParametro4", "Ppal", 1, "Maestro Parametro4 de Terceros", "1012", 1, 1)
 				// script += ConstruirInsert(23, "101263", "Parametro 5 Tercero", "ATerParametro5", "Ppal", 1, "Maestro Parametro5 de Terceros", "1012", 1, 1)
 				script += GestionPermisoBD(23, "2310127", "Actividades Eco", "AActividadEco", "Ppal", -1, "Maestro de Actividades Económicas", "231012", 1, 1, "icon-store", "ActividadesEconomicas");
 				script += GestionPermisoBD(23, "2310128", "Categoria Puntos", "ACategoriasPuntos", "Ppal", 3, "Maestro de Categoria Puntos", "231012", 1, 1);
-				script += GestionPermisoBD(23, "2310129", "Parentesco", "AParentesco", "Ppal", 3, "Maestro de Parentesco", "231012", 1, 1);
+				script += GestionPermisoBD(23, "2310129", "Parentesco", "AParentesco", "Ppal", 3, "Maestro de Parentesco", "231012", 1, 1, "icon-tree7", "Parentesco");
 
 				// GRUPO DE LOCALIZACION
 				script += GestionPermisoBD(23, "231013", "Localización", "ALocalizacion", "Ppal", -1, "", "23101", 0, 1, "icon-primitive-dot");
@@ -2178,7 +2178,7 @@ namespace HGIDataMigraciones
 				// script += ConstruirInsert(25, "2530111", "Sucursales", "ASucursales", "Ppal", 1, "Maestro de Sucursales", "253011", 1, 1, "icon-location4", "Sucursales")
 				// script += ConstruirInsert(25, "2530112", "Centros de Costo", "ACCostos", "Ppal", 1, "Maestro de Centros de Costo", "253011", 1, 1, "icon-cash", "CentrosCostos")
 				// script += ConstruirInsert(25, "2530113", "SubCentros de Costo", "ASubCCostos", "Ppal", 1, "Maestro de SubCentros de Costo", "253011", 1, 1, "icon-coin-dollar", "SubCentrosCostos")
-				// script += ConstruirInsert(25, "2530114", "Cargos", "ACargos", "Ppal", 1, "Maestro de Cargos", "253011", 1, 1)
+				// script += GestionPermisoBD(25, "2530114", "Cargos", "ACargos", "Ppal", 1, "Maestro de Cargos", "253011", 1, 1, "icon-briefcase", "Cargos");
 				// script += ConstruirInsert(25, "2530115", "Instituciones", "AInstituciones", "Ppal", 1, "Maestro de Instituciones", "253011", 1, 1)
 				// script += ConstruirInsert(25, "2530116", "Títulos", "ATitulos", "Ppal", 1, "Maestro de Títulos", "253011", 1, 1)
 				script += GestionPermisoBD(25, "2530117", "Turnos", "ATurnos", "Ppal", 1, "Maestro de Turnos de Labor", "253011", 1, 1, "icon-alarm", "Turnos");
@@ -2439,9 +2439,9 @@ namespace HGIDataMigraciones
 				//script += GestionPermisoBD(26, "2640116", "Ensamble", "AEnsamble", "Ppal", 1, "Kits de Productos", "264011", 1, 1, "icon-puzzle3", "Ensamble");
 				script += GestionPermisoBD(26, "2640117", "Cajas", "ACajas", "Ppal", 1, "Maestro General Cajas", "264011", 1, 1, "icon-typewriter", "Cajas");
 				script += GestionPermisoBD(26, "2640118", "Estaciones", "AEstaciones", "Ppal", 1, "Maestro General Estaciones", "264011", 1, 1, "icon-laptop", "Estaciones");
-				script += GestionPermisoBD(26, "26401190", "Parametro 1 Productos", "AProdParametro1", "Ppal", 3, "Maestro Parametro1 de Productos", "264011", 1, 0, "icon-equalizer", "ProdParametro1");
-				script += GestionPermisoBD(26, "26401191", "Parametro 2 Productos", "AProdParametro2", "Ppal", 3, "Maestro Parametro2 de Productos", "264011", 1, 0, "icon-equalizer", "ProdParametro2");
-				script += GestionPermisoBD(26, "26401192", "Parametro 3 Productos", "AProdParametro3", "Ppal", 3, "Maestro Parametrode Productos", "264011", 1, 0, "icon-equalizer", "ProdParametro3");
+				script += GestionPermisoBD(26, "26401190", "Parámetro 1 Productos", "AProdParametro1", "Ppal", 3, "Maestro Parametro1 de Productos", "264011", 1, 0, "icon-equalizer", "ProdParametro1");
+				script += GestionPermisoBD(26, "26401191", "Parámetro 2 Productos", "AProdParametro2", "Ppal", 3, "Maestro Parametro2 de Productos", "264011", 1, 0, "icon-equalizer", "ProdParametro2");
+				script += GestionPermisoBD(26, "26401192", "Parámetro 3 Productos", "AProdParametro3", "Ppal", 3, "Maestro Parametrode Productos", "264011", 1, 0, "icon-equalizer", "ProdParametro3");
 				script += GestionPermisoBD(26, "26401193", "Establecimientos", "AEstablecimientos", "Ppal", 1, "Maestro de Establecimientos", "264011", 1, 1, "icon-store", "Establecimientos");
 				script += GestionPermisoBD(26, "26401194", "Tallas", "ATallas", "Ppal", 3, "Maestro de Tallas", "264011", 1, 1, "icon-design", "Tallas");
 				script += GestionPermisoBD(26, "26401195", "Colores", "AColores", "Ppal", 3, "Maestro de Colores", "264011", 1, 1, "icon-color-sampler", "Colores");
@@ -2609,6 +2609,14 @@ namespace HGIDataMigraciones
 		{
 			try
 			{
+				byte seguridad_campos = 0;
+				try
+				{
+					DataTable dt_empresa = ObtenerEmpresaUsuario(auth);
+					seguridad_campos = System.Convert.ToByte(dt_empresa.Rows[0]["IntSeguridadEnCampos"]);
+				}
+				catch (Exception) { seguridad_campos = 0; }
+
 				string script = "";
 
 				script += GestionPermisoBD(0, "0", "Opciones", "Opciones", "Ppal", 3, "", "0", 0, 1);
@@ -2617,17 +2625,37 @@ namespace HGIDataMigraciones
 
 				// GRUPO DE TERCEROS
 				script += GestionPermisoBD(27, "271010", "Terceros", "AGTerceros", "Ppal", 3, "", "27101", 0, 1, "icon-primitive-dot");
+				script += GestionPermisoBD(27, "2710100", "Tipos Tercero", "ATiposTercero", "Ppal", 1, "Maestro de Clasificación de terceros", "271010", 1, 1, "icon-gallery", "TiposTercero");
 				script += GestionPermisoBD(27, "2710101", "Terceros", "ATerceros", "Ppal", 3, "Maestro de Terceros", "271010", 1, 1, "fas fa-people-carry", "Terceros");
+
+				if (seguridad_campos == 1)
+				{
+					script += GestionPermisoBD(23, "27101012", "CupoCredito", "CupoCredito", "CupoCredito", 1, "CupoCredito", "271010", 2, 0);
+					script += GestionPermisoBD(23, "27101013", "Descuento", "Descuento", "Descuento", 1, "Descuento", "271010", 2, 0);
+					script += GestionPermisoBD(23, "27101014", "Plazo", "Plazo", "Plazo", 1, "Plazo", "271010", 2, 0);
+					script += GestionPermisoBD(23, "27101015", "Precios", "Precios", "Precios", 1, "Precios", "271010", 2, 0);
+				}
+
+				script += GestionPermisoBD(27, "2710102", "Vendedores", "AVendedores", "Ppal", 3, "Maestro de Vendedores", "271010", 1, 1, "icon-user-tie", "Vendedores");
+				script += GestionPermisoBD(27, "2710103", "Cargos", "ACargos", "Ppal", 3, "Maestro de Cargos", "271010", 1, 1, "icon-briefcase", "Cargos");
+				script += GestionPermisoBD(27, "2710104", "Parametro 1 Tercero", "ATerParametro1", "Ppal", 3, "Maestro Parametro1 de Terceros", "271010", 1, 1, "icon-equalizer", "TerParametro1");
+				script += GestionPermisoBD(27, "2710105", "Parametro 2 Tercero", "ATerParametro2", "Ppal", 3, "Maestro Parametro2 de Terceros", "271010", 1, 1, "icon-equalizer", "TerParametro2");
+				// script += ConstruirInsert(27, "2710106", "Parametro 3 Tercero", "ATerParametro3", "Ppal", 1, "Maestro Parametro3 de Terceros", "271010", 1, 1)
+				// script += ConstruirInsert(27, "2710107", "Parametro 4 Tercero", "ATerParametro4", "Ppal", 1, "Maestro Parametro4 de Terceros", "271010", 1, 1)
+				// script += ConstruirInsert(27, "2710108", "Parametro 5 Tercero", "ATerParametro5", "Ppal", 1, "Maestro Parametro5 de Terceros", "271010", 1, 1)
+				script += GestionPermisoBD(27, "2710109", "Actividades Eco", "AActividadEco", "Ppal", -1, "Maestro de Actividades Económicas", "271010", 1, 1, "icon-store", "ActividadesEconomicas");
+				script += GestionPermisoBD(27, "27101010", "Categoria Puntos", "ACategoriasPuntos", "Ppal", 3, "Maestro de Categoria Puntos", "271010", 1, 1);
+				script += GestionPermisoBD(27, "27101011", "Parentesco", "AParentesco", "Ppal", 3, "Maestro de Parentesco", "271010", 1, 1, "icon-tree7", "Parentesco");
 
 				//Maestros CRM
 				script += GestionPermisoBD(27, "271011", "Maestros CRM", "CGMaestrosCrm", "Ppal", 3, "Maestros CRM", "27101", 0, 1, "icon-primitive-dot");
-				script += GestionPermisoBD(27, "2710111", "Areas", "CrmAreas", "Ppal", 3, "Areas de agrupamiento de los usuarios", "271011", 1, 1, "icon-vector2", "Areas");		
+				script += GestionPermisoBD(27, "2710111", "Areas", "CrmAreas", "Ppal", 3, "Areas de agrupamiento de los usuarios", "271011", 1, 1, "icon-vector2", "Areas");
 				script += GestionPermisoBD(27, "2710112", "Estados", "CrmEstados", "Ppal", 3, "Estados de Casos", "271011", 1, 1, "icon-menu6", "EstadosCrm");
 				script += GestionPermisoBD(27, "2710113", "Referencias de Casos", "CrmReferencia", "Ppal", 3, "Referencias de Casos", "271011", 1, 1, "icon-cube3", "ReferenciasCasos");
-				script += GestionPermisoBD(27, "2710114", "Causas", "CrmCausas", "Ppal", 3, "Causas de Casos", "271011", 1, 1, "icon-pyramid2", "Causas");				
+				script += GestionPermisoBD(27, "2710114", "Causas", "CrmCausas", "Ppal", 3, "Causas de Casos", "271011", 1, 1, "icon-pyramid2", "Causas");
 				script += GestionPermisoBD(27, "2710115", "Proveedores", "ACompetidores", "Ppal", 3, "Proveedores", "271011", 1, 1, "icon-alignment-unalign", "Proveedores");
 				script += GestionPermisoBD(27, "2710116", "Fuentes", "AFuentes", "Ppal", 3, "Fuentes", "271011", 1, 1, "icon-diff-modified", "Fuentes");
-				script += GestionPermisoBD(27, "2710117", "Resultados", "AResultados", "Ppal", 3, "Maestro de Resultados", "271011", 1, 1, "icon-clippy", "Resultados");				
+				script += GestionPermisoBD(27, "2710117", "Resultados", "AResultados", "Ppal", 3, "Maestro de Resultados", "271011", 1, 1, "icon-clippy", "Resultados");
 				script += GestionPermisoBD(27, "2710118", "Niveles", "ANiveles", "Ppal", 3, "Maestro de Niveles", "271011", 1, 1, "icon-move-up2", "Niveles");
 
 				//Otros Maestros
@@ -2687,7 +2715,7 @@ namespace HGIDataMigraciones
 				script += GestionPermisoBD(27, "271062", "Perfiles", "HGPerfiles", "Ppal", 3, "Perfiles", "27106", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(27, "2710621", "Perfiles", "HPerfiles", "Ppal", 3, "Perfiles de Seguridad del Sistema", "271062", 1, 1, "icon-users2", "Perfiles");
 				script += GestionPermisoBD(27, "2710622", "Permisos x Perfil", "HPermisosPerfil", "Ppal", 3, "Permisos x Perfil", "271062", 1, 1, "icon-user-check", "PermisosPerfil");
-				script += GestionPermisoBD(27, "2710623", "Usuarios x Perfil", "HUsuariosPerfil", "Ppal", 3, "Usuarios x Perfil", "271062", 1, 1, "icon-users", "UsuariosPerfil");			
+				script += GestionPermisoBD(27, "2710623", "Usuarios x Perfil", "HUsuariosPerfil", "Ppal", 3, "Usuarios x Perfil", "271062", 1, 1, "icon-users", "UsuariosPerfil");
 				script += GestionPermisoBD(27, "271063", "Administración", "HGAdministracion", "Ppal", 3, "Administracion", "27106", 0, 1, "icon-primitive-dot");
 				script += GestionPermisoBD(27, "2710632", "Parámetros", "HuParametros", "Ppal", 3, "Parámetros Generales del Sistema", "271063", 1, 0, "icon-hammer-wrench", "ParametrosGenerales");
 
