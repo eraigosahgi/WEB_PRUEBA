@@ -39,7 +39,7 @@ namespace HGIWebApi.ApiControllers.General.Terceros
             switch (aplicacion)
             {
                 case 27:
-                    CodigoOpcion = CodigosPermisos.CrmParentesco;//Permiso CRM
+                    CodigoOpcion = CodigosPermisos.CrmTerceros;//Permiso CRM
                     break;
                 case 26:
                     CodigoOpcion = CodigosPermisos.PosTerceros;//Permiso POS
