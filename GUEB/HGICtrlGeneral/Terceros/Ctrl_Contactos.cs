@@ -1,6 +1,7 @@
 ﻿using DevExtreme.AspNet.Data;
 using DevExtreme.AspNet.Data.ResponseModel;
 using DevExtreme.AspNet.Mvc;
+using HGICtrlUtilidades;
 using HGIData.ControllerSql;
 using HGIData.Modelo;
 using System;
@@ -60,6 +61,48 @@ namespace HGICtrlGeneral
             {
                 if (objeto == null)
                     throw new ApplicationException("No se encontraron datos.");
+
+                if (objeto.StrApellidos == null)
+                    objeto.StrApellidos = "";
+
+                if (objeto.StrNombres == null)
+                    objeto.StrNombres = "";
+
+                if(objeto.DatFechaNac == null)
+                    objeto.DatFechaNac = Cl_Fecha.GetFecha();
+
+                if (objeto.StrCargo == null)
+                    objeto.StrCargo = "";
+
+                if (objeto.StrProfesion == null)
+                    objeto.StrProfesion = "0";
+
+                if (objeto.StrParentesco == null)
+                    objeto.StrParentesco = "0";
+
+                if (objeto.StrMail == null)
+                    objeto.StrMail = "";
+
+                if (objeto.StrTelefono == null)
+                    objeto.StrTelefono = "";
+
+                if (objeto.StrExtension == null)
+                    objeto.StrExtension = "";
+
+                if (objeto.StrCelular == null)
+                    objeto.StrCelular = "";
+                
+                if (objeto.DatFechaAct == null)
+                    objeto.DatFechaAct = Cl_Fecha.GetFecha();
+
+                if (objeto.IntPerfil == null)
+                    objeto.IntPerfil = 0;
+
+                if (objeto.StrDireccion == null)
+                    objeto.StrDireccion = "";
+
+                if (objeto.StrCiudad == null)
+                    objeto.StrCiudad = "";
 
                 //Se crea lista de parametros
                 List<SqlParameter> sql_parametros = new List<SqlParameter>()

@@ -154,12 +154,12 @@ app.controller('ConsultaFuentesController', function ConsultaFuentesController($
 			        }
 			    },
 				{
-				    caption: 'IdFuente',
+				    caption: 'Código',
                     dataType: 'string',
 				    dataField: 'IdFuente'
 				},
                 {
-                    caption: 'Descripcion',
+                    caption: 'Descripción',
                     dataType: 'string',
                     dataField: 'Descripcion'
                 },

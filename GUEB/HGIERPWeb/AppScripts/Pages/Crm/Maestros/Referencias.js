@@ -211,7 +211,7 @@ app.controller('ConsultaReferenciasController', function ConsultaReferenciasCont
                             }
                         }),
                         valueExpr: 'StrIdReferenciaMarca',
-                        displayExpr: 'StrIdReferenciaMarca'
+                        displayExpr: 'StrDescripcion'
                     }
                 },
                 {
@@ -229,7 +229,7 @@ app.controller('ConsultaReferenciasController', function ConsultaReferenciasCont
                             }
                         }),
                         valueExpr: 'StrIdReferenciaLinea',
-                        displayExpr: 'StrIdReferenciaLinea'
+                        displayExpr: 'StrDescripcion'
                     }
                 },
                 {
@@ -247,7 +247,7 @@ app.controller('ConsultaReferenciasController', function ConsultaReferenciasCont
                             }
                         }),
                         valueExpr: 'StrIdTercero',
-                        displayExpr: 'StrIdTercero'
+                        displayExpr: 'StrNombre'
                     }
                 },
                 {

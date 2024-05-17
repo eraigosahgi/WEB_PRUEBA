@@ -426,7 +426,7 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/ProductosConsulta.html", tituloPagina: "Maestro de Productos", rutaPagina: "", rutaPagina: "Productos" };
 				break;
 			case "Tipos":
-				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/Generales/TiposConsulta.html", tituloPagina: "Maestro de Tipos", rutaPagina: "Tipos" };
+				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/TiposConsulta.html", tituloPagina: "Maestro de Tipos", rutaPagina: "Tipos" };
 				break;
 			case "Lineas":
 				PageInfo = { templateUrl: "../Pages/Administrativo/Productos/LineasConsulta.html", tituloPagina: "Maestro de Líneas", rutaPagina: "Líneas" };

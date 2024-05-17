@@ -170,7 +170,7 @@ app.controller('ConsultaResultadosController', function ConsultaResultadosContro
                     lookup: {
                         dataSource: listaResultados,
                         valueExpr: 'ID',
-                        displayExpr: 'ID'
+                        displayExpr: 'Descripcion'
                     }
                 },
 

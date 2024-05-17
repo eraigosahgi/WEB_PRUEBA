@@ -1598,6 +1598,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
                     if (data.length > 0) { 
                         ConsultarContactosCargo(data[0].StrTercero, data[0].StrIdContacto)
                         ConsultarContactosReferencia(data[0].StrTercero, data[0].StrIdContacto)
+                    } else {
+                        $("#gridContactosCargo").dxDataGrid("instance").refresh();
+                        $("#gridContactosReferencia").dxDataGrid("instance").refresh();
                     }
                 }  
             },
@@ -1876,6 +1879,8 @@ app.controller('GestionTercerosController', function GestionTercerosController($
             //Eliminar
             onRowRemoved: function (e) {
                 DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+                $("#gridContactosCargo").dxDataGrid("instance").refresh();
+                $("#gridContactosReferencia").dxDataGrid("instance").refresh();
             },
 
             onToolbarPreparing: function (e) {

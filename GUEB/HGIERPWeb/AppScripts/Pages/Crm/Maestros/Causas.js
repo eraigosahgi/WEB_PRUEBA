@@ -170,7 +170,7 @@ app.controller('ConsultaCausasController', function ConsultaCausasController($sc
                     lookup: {
                         dataSource: listaCausas,
                         valueExpr: 'ID',
-                        displayExpr: 'ID'
+                        displayExpr: 'Descripcion'
                     }
                 },
                 {

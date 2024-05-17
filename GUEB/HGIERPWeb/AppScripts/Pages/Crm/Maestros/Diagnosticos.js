@@ -164,7 +164,7 @@ app.controller('ConsultaDiagnosticosController', function ConsultaDiagnosticosCo
                     dataField: 'StrDescripcion'
                 },
                 {
-                    caption: 'IntTipo',
+                    caption: 'Tipo',
                     dataType: 'number',
                     dataField: 'IntTipo',
                     lookup: {
@@ -174,7 +174,7 @@ app.controller('ConsultaDiagnosticosController', function ConsultaDiagnosticosCo
                     }
                 },
                 {
-                    caption: 'StrObservacion',
+                    caption: 'Observación',
                     dataType: 'string',
                     dataField: 'StrObservacion'
                 },

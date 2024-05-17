@@ -191,7 +191,7 @@ app.controller('ConsultaEstadosController', function ConsultaEstadosController($
                     lookup: {
                         dataSource: listaFechas,
                         valueExpr: 'ID',
-                        displayExpr: 'ID'
+                        displayExpr: 'Descripcion'
                     }
                 },
 

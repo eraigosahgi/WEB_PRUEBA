@@ -170,7 +170,7 @@ app.controller('ConsultaActividadesController', function ConsultaActividadesCont
                     lookup: {
                         dataSource: listaActividades,
                         valueExpr: 'ID',
-                        displayExpr: 'ID'
+                        displayExpr: 'Descripcion'
                     }
                 },
                 {

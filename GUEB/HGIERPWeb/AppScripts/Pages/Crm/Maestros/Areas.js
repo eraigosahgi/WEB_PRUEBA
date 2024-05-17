@@ -686,7 +686,7 @@ app.controller('GestionAreasController', function GestionAreasController($scope,
 
 
     $('#txtAreas_BitCargarFestivos').dxCheckBox({
-        text: "Cargar dias Festivos del Calendario",
+        text: "Cargar días Festivos del Calendario",
         tabIndex: codpermiso_Areas + '7',
         accessKey: 'Areas_BitCargarFestivos',
         onValueChanged: function (data) {

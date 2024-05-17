@@ -105,6 +105,7 @@ namespace HGIWebApi.ApiControllers.General.Terceros
         {
             try
             {
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
 
@@ -148,6 +149,7 @@ namespace HGIWebApi.ApiControllers.General.Terceros
         {
             try
             {
+                ActualizarPermisoAplicacion();
 
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
 
@@ -180,6 +182,7 @@ namespace HGIWebApi.ApiControllers.General.Terceros
         {
             try
             {
+                ActualizarPermisoAplicacion();
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
                 Ctrl_Contactos _ctrl = new Ctrl_Contactos(auth);
@@ -220,6 +223,7 @@ namespace HGIWebApi.ApiControllers.General.Terceros
         {
             try
             {
+                ActualizarPermisoAplicacion();
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Contactos _objeto = new Ctrl_Contactos(auth);
                 var resultado = _objeto.Obtener(loadOptions);
@@ -238,6 +242,7 @@ namespace HGIWebApi.ApiControllers.General.Terceros
         {
             try
             {
+                ActualizarPermisoAplicacion();
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Contactos _objeto = new Ctrl_Contactos(auth);
                 var resultado = _objeto.Obtener(loadOptions);
