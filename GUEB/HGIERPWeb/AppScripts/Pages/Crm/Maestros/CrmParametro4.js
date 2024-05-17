@@ -158,7 +158,21 @@ app.controller('ConsultaCrmParametro4Controller', function ConsultaCrmParametro4
 				},
                 {
                     caption: 'Parámetro',
-                    dataField: 'StrParametro'
+                    dataField: 'StrParametro',
+                    lookup: {
+                	    dataSource: DevExpress.data.AspNet.createStore({
+                	        key: 'StrIdParametro',
+                	        loadUrl: sessionStorage.getItem("RutaServicios") + '/api/CrmParametro4/ConsultarNew?valida_permiso=false',
+                	        loadParams: { select: "['StrIdParametro','StrDescripcion']" },
+                	        onBeforeSend: function (method, ajaxOptions) {
+                	            ajaxOptions.headers = {
+                	                'Authorization': 'Bearer ' + sessionStorage.getItem("Token")
+                	            };
+                	        }
+                	    }),
+                	    valueExpr: 'StrIdParametro',
+                	    displayExpr: 'StrDescripcion'
+                	}
                 },
                 {
                     caption: 'Descripción',
