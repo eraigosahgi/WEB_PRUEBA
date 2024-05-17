@@ -714,18 +714,18 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                              }
                                          },
                                          {
-                                             //dataField: "IntCantidad",
+                                             dataField: "IntCantidadDoc",
                                              caption: "Cantidad a Despachar",
                                              width: '100px',
                                              cellTemplate: function (container, options) {
                                                  let color = "";
-                                                 if (options.data.existencia >= options.data.IntCantidad) {
+                                                 if (options.data.existencia >= options.data.IntCantidadDoc) {
                                                      color = "background-color: white; color:black; text-align:right;";
                                                  } else {
                                                      color = "background-color: red; color:white; text-align:right;";
                                                  }
                                                  $("<div id='WmsPedidos_Detalle_Cantidad_" + options.data.IdSeguridad + "'></div>").dxNumberBox({
-                                                     value: options.data.IntCantidad,
+                                                     value: options.data.IntCantidadDoc,
                                                      inputAttr: {
                                                          style: color
                                                      },
@@ -733,9 +733,14 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                                          type: "fixedPoint",
                                                          precision: ptro_gen_valor_decimales
                                                      },
-                                                     //onValueChanged: function (e) {
-                                                     //    $("#WmsPedidos_Detalle_Boton_" + options.data.IdSeguridad).dxButton({ visible: true });
-                                                     //},
+                                                     onValueChanged: function (e) {
+                                                         $("#WmsPedidos_Detalle_Boton_" + options.data.IdSeguridad).dxButton({ visible: true });
+                                                     },
+                                                     onKeyDown: function (data) {
+                                                         if (data.event.key == "Enter") {
+                                                             $('#WmsPedidos_Detalle_Boton_' + options.data.IdSeguridad).focus();
+                                                         }
+                                                     }
                                                  }).appendTo(container);
                                              }
                                          },
@@ -764,7 +769,9 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                                       },
                                                       onClick: function (e) {
                                                           options.data.IntBodega = $('#WmsPedidos_Detalle_Bodega_' + options.data.IdSeguridad).dxLookup("instance").option().value;
+                                                          options.data.IntCantidadDoc = $('#WmsPedidos_Detalle_Cantidad_' + options.data.IdSeguridad).dxNumberBox("instance").option().value;
                                                           ActualizarBodegaProducto(options.data);
+
                                                       }
                                                   }).appendTo(container);
                                               }
@@ -1184,7 +1191,8 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
             IntTransaccion: Detalle.IntTransaccion,
             IntDocumento: Detalle.IntDocumento,
             StrProducto: Detalle.StrProducto,
-            IntBodega: Detalle.IntBodega
+            IntBodega: Detalle.IntBodega,
+            IntCantidadDoc: Detalle.IntCantidadDoc
         }
 
 
@@ -1201,6 +1209,24 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
             },
             success: function (datos) {
                 $('#wait').hide();
+                $("#WmsPedidos_Detalle_Boton_" + Detalle.IdSeguridad).dxButton({ visible: false });
+                LoadSwalBasic('success', 'Notificación', 'Registro actualizado con éxito', 'btn btn-success', 'Aceptar');
+
+
+                let existencia = $("#WmsPedidos_Detalle_Existencia_" + Detalle.IdSeguridad).dxNumberBox("instance").option().value;
+                let cantidad = $("#WmsPedidos_Detalle_Cantidad_" + Detalle.IdSeguridad).dxNumberBox("instance").option().value;
+
+                if (existencia > cantidad) {
+                    color = "background-color: white; color:black; text-align:right;";
+                } else {
+                    color = "background-color: red; color:white; text-align:right;";
+                }
+
+                $("#WmsPedidos_Detalle_Cantidad_" + Detalle.IdSeguridad).dxNumberBox({
+                    inputAttr: {
+                        style: color
+                    }
+                });
 
             }
         });

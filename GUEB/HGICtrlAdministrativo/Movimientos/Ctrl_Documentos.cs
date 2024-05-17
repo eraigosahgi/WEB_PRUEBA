@@ -2320,8 +2320,9 @@ namespace HGICtrlAdministrativo.Movimientos
 					                                            ,TblTerceros.StrNombre as Nombre
                                                                 ,TblPedidos.DatFecha Fecha
                                                                 ,TblPedidos.DatVence Vence
-                                                                ,max(doc.IntTotal) as VrDocumento,
-					                                            Tr.IntTransaccionPedido
+                                                                ,max(doc.IntTotal) as VrDocumento
+					                                            ,Tr.IntTransaccionPedido
+                                                                ,doc.StrParametroDoc
                                                                 FROM QrySaldoPedidos TblPedidos
                                                                 INNER JOIN tblterceros On  TblPedidos.StrTercero = TblTerceros.StrIdTercero
                                                                 INNER JOIN TblDocumentos doc ON TblPedidos.intEmpresa = doc.IntEmpresa and TblPedidos.IntTransaccion = doc.IntTransaccion
@@ -2341,7 +2342,8 @@ namespace HGICtrlAdministrativo.Movimientos
 			                                            ,TblPedidos.DatFecha
 			                                            ,TblPedidos.DatVence
                                                         , TblVendedores.StrNombre
-			                                            ,Tr.IntTransaccionPedido", autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, obj.transaccion, obj.proceso);
+			                                            ,Tr.IntTransaccionPedido
+                                                        ,doc.StrParametroDoc", autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, obj.transaccion, obj.proceso);
 
             DataTable dt = new DataTable();
 

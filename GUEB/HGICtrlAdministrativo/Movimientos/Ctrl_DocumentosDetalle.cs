@@ -974,10 +974,11 @@ namespace HGICtrlAdministrativo.Movimientos
                 List<SqlParameter> sql_parametros = new List<SqlParameter>()
                 {
                     new SqlParameter("@Bodega", bodega),
-                    new SqlParameter("@IdSeguridad", detalle.IdSeguridad)
+                    new SqlParameter("@IdSeguridad", detalle.IdSeguridad),
+                    new SqlParameter("@IntCantidadDoc", detalle.IntCantidadDoc),
                 };
 
-                string cambio_bodega= " IntBodega = @Bodega ";
+                string cambio_bodega= " IntBodega = @Bodega , IntCantidadDoc=@IntCantidadDoc ";
 
                 string sql_script = string.Format("UPDATE TblDetalleDocumentos set {0} ", cambio_bodega)
 

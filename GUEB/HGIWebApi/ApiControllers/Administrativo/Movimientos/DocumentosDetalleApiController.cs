@@ -787,6 +787,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     det.StrSerie1,
                     det.StrSerie2,
                     det.StrSerie3,
+                    det.IntCantidadDoc,
                     IntTotal = (det.IntValorTotal) + (det.IntValorIva + det.IntVrImpuesto1 + det.IntVrImpuesto2) - det.IntValorDescuento
                 });
 
@@ -822,7 +823,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
 
                 foreach (var item in datos)
                 {
-                    
+                    item.IntCantidadDoc = DocumentosDetalle.IntCantidadDoc;
                     _detalle.ActualizarBodegaDetalle(item, DocumentosDetalle.IntBodega);
                 }
 

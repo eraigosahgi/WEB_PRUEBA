@@ -431,7 +431,7 @@ app.controller('ConsultaWmsPickingController', function ConsultaWmsPickingContro
         let filtros = {
             transaccion: $('#WmsPicking_Transaccion').dxLookup("instance").option().value,
             bodega: $('#WmsPicking_Bodega').dxLookup("instance").option().value,
-            parametrodoc1:"",
+            parametrodoc1: "",
             tercero: "",
             //dependencia: $('#WmsPicking_Dependencia').dxLookup("instance").option().value,
             //sector: $('#WmsPicking_Sector').dxLookup("instance").option().value,
@@ -449,7 +449,6 @@ app.controller('ConsultaWmsPickingController', function ConsultaWmsPickingContro
             success: function (datos) {
                 $('#wait').hide();
                 data_grid_Picking = datos;
-                $('#WMS_pnl_ruta').show();
 
                 $('#gridWmsPicking').dxDataGrid({
                     dataSource: datos,
@@ -631,7 +630,7 @@ app.controller('ConsultaWmsPickingController', function ConsultaWmsPickingContro
                                                 fieldHtml = "";
                                             try {
 
-                                                if (options.column.dataField == "IntTotal" || options.column.dataField == "IntValorUnitario" || options.column.dataField == "IntCantidad") {
+                                                if (options.column.dataField == "IntTotal" || options.column.dataField == "IntValorUnitario" || options.column.dataField == "IntCantidad" || options.column.dataField == "existencia") {
                                                     if (fieldData != undefined) {
                                                         var resultado = FormatoHgi.monto(fieldData, ptro_gen_valor_decimales);
                                                         options.cellElement.html(resultado);
@@ -665,6 +664,7 @@ app.controller('ConsultaWmsPickingController', function ConsultaWmsPickingContro
                                                             };
                                                         }
                                                     }),
+                                                    disabled: true,
                                                     value: options.data.IntBodega,
                                                     inputAttr: {
                                                         id: "WmsPicking_Detalle_Bodega_cursor_" + options.data.IdSeguridad,
@@ -687,34 +687,35 @@ app.controller('ConsultaWmsPickingController', function ConsultaWmsPickingContro
                                              dataField: "existencia",
                                              caption: "Saldo",
                                              width: '150px',
-                                             cellTemplate: function (container, options) {
+                                             //cellTemplate: function (container, options) {
 
 
-                                                 $("<div id='WmsPicking_Detalle_Existencia_" + options.data.IdSeguridad + "'></div>").dxNumberBox({
-                                                     value: options.data.existencia,
-                                                     readOnly: true,
-                                                     format: {
-                                                         type: "fixedPoint",
-                                                         precision: ptro_gen_valor_decimales
-                                                     },
-                                                     buttons: [{
-                                                         name: id = "WmsPicking_Detalle_Existencia_Cursor" + options.data.IdSeguridad,
-                                                         location: 'after',
-                                                         options: {
-                                                             readOnly: false,
-                                                             disabled: false,
-                                                             icon: 'find',
-                                                             //type: 'default',
-                                                             onClick() {
-                                                                 ObtenerBodegasXProducto(options.data.StrProducto, options.data.IdSeguridad);
-                                                             },
-                                                         },
-                                                     }],
-                                                 }).appendTo(container);
-                                             }
+                                             //    $("<div id='WmsPicking_Detalle_Existencia_" + options.data.IdSeguridad + "'></div>").dxNumberBox({
+                                             //        value: options.data.existencia,
+                                             //        readOnly: true,
+                                             //        format: {
+                                             //            type: "fixedPoint",
+                                             //            precision: ptro_gen_valor_decimales
+                                             //        },
+                                             //        disabled: false,
+                                             //        //buttons: [{
+                                             //        //    name: id = "WmsPicking_Detalle_Existencia_Cursor" + options.data.IdSeguridad,
+                                             //        //    location: 'after',
+                                             //        //    options: {
+                                             //        //        readOnly: false,
+                                             //        //        disabled: false,
+                                             //        //        icon: 'find',
+                                             //        //        //type: 'default',
+                                             //        //        onClick() {
+                                             //        //            ObtenerBodegasXProducto(options.data.StrProducto, options.data.IdSeguridad);
+                                             //        //        },
+                                             //        //    },
+                                             //        //}],
+                                             //    }).appendTo(container);
+                                             //}
                                          },
                                          {
-                                             //dataField: "IntCantidad",
+                                             dataField: "IntCantidadDoc",
                                              caption: "Cantidad a Despachar",
                                              width: '100px',
                                              cellTemplate: function (container, options) {
@@ -725,10 +726,11 @@ app.controller('ConsultaWmsPickingController', function ConsultaWmsPickingContro
                                                      color = "background-color: red; color:white; text-align:right;";
                                                  }
                                                  $("<div id='WmsPicking_Detalle_Cantidad_" + options.data.IdSeguridad + "'></div>").dxNumberBox({
-                                                     value: options.data.IntCantidad,
+                                                     value: options.data.IntCantidadDoc,
                                                      inputAttr: {
                                                          style: color
                                                      },
+                                                     disabled: true,
                                                      format: {
                                                          type: "fixedPoint",
                                                          precision: ptro_gen_valor_decimales
@@ -1262,6 +1264,11 @@ app.controller('ConsultaWmsPickingController', function ConsultaWmsPickingContro
                 }
 
                 ObtenerPedidosPendientesParaDescargar();
+
+                if (datos.mensaje != "") {
+                    LoadSwalBasic('error', 'Notificación', datos.mensaje, 'btn btn-danger', 'Aceptar');
+                }
+
             }
         });
     }
