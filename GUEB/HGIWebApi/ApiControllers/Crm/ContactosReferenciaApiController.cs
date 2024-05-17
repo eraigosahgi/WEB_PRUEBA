@@ -45,7 +45,9 @@ namespace HGIWebApi.ApiControllers
                 case 24:
                     CodigoOpcion = CodigosPermisos.ConTerceros;//Permiso Contable
                     break;
-
+                case 27:
+                    CodigoOpcion = CodigosPermisos.CrmTerceros;//Permiso CRM
+                    break;
                 case 23:
                     CodigoOpcion = CodigosPermisos.Terceros; //Permiso administrativo
                     break;
