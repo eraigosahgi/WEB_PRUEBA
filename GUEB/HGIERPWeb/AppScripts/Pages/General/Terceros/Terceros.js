@@ -1481,7 +1481,7 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 	        var index = $("#txtTercero_Actividad_Economica").dxLookup("instance").option().tabIndex;
 
 	        if ($scope.Edicion >= 1) {
-	            CambiarTabTerceros("Parametros");
+	            CambiarTabTerceros("Contactos");
 	            envia_foco_al_siguiente_campo(Number(index));
 	        } else {
 	            envia_foco_al_siguiente_campo(Number(index));
@@ -2856,6 +2856,9 @@ app.controller('GestionTercerosController', function GestionTercerosController($
 
 		$("#tabs_tercero_Tributaria").removeClass("active");
 		$("#tabs_tercero_content_Tributaria").removeClass("active");
+
+		$("#tabs_tercero_Contactos").removeClass("active");
+		$("#tabs_tercero_content_Contactos").removeClass("active");
 
 		$("#tabs_tercero_Parametros").removeClass("active");
 		$("#tabs_tercero_content_Parametros").removeClass("active");
