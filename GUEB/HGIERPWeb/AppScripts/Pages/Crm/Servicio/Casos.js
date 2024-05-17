@@ -1636,6 +1636,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             {
                                 caption: 'Prioridad',
                                 dataField: 'IntPrioridad',
+                                width: 150,
                                 alignment: (Valores_Defecto.IntColorEstado == 2) ? 'left' : 'center',
                                 visible: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? true : false,
                                 showInColumnChooser: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? true : false,
@@ -1654,8 +1655,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                     container.context.title = txtPrioridad;
 
                                     if (Valores_Defecto.IntColorEstado == 2) {
-                                        $("<div class='d-inline-flex justify-content-center align-items-center' style='padding-left: 12%;'>")
-                                            .append($("<div title='" + txtPrioridad + "' style='height: 25px; width: 25px; text-align: center; line-height: 25px; border-radius: 50%; font-weight: bold; color:" + txtColor + "; background-color:" + colorBgPrioridad + ";'>" + prioridadCaso + "</div>"))
+                                        $("<div class='d-inline-flex justify-content-center align-items-center' style='padding-left: 5px;'>")
+                                            .append($("<div title='" + txtPrioridad + "' style='height: 20px; width: 20px; text-align: center; line-height: 20px; border-radius: 50%; font-weight: bold; color:" + txtColor + "; background-color:" + colorBgPrioridad + ";'>" + prioridadCaso + "</div>"))
                                             .append($("<div class='ml-1'>-</div>"))
                                             .append($("<div class='ml-1'>" + datos.StrDescripcion + "</div>"))
                                             .appendTo(container);
@@ -1699,6 +1700,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             {
                                 caption: 'Estado',
                                 dataField: 'IntEstado',
+                                width: 150,
                                 alignment: (Valores_Defecto.IntColorEstado == 1) ? 'left' : 'center',
                                 cellTemplate: function (container, options) {
 
@@ -1713,8 +1715,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
 
                                     container.context.title = txtEstado;
                                     if (Valores_Defecto.IntColorEstado == 1) {
-                                        $("<div class='d-inline-flex justify-content-center align-items-center' style='padding-left: 12%;'>")
-                                            .append($("<div title='" + txtEstado + "' style='height: 25px; width: 25px; text-align: center; line-height: 25px; border-radius: 50%; font-weight: bold; color:" + txtColor + "; background-color:" + colorBgEstado + ";'>" + estadoCaso + "</div>"))
+                                        $("<div class='d-inline-flex justify-content-center align-items-center' style='padding-left: 5px;'>")
+                                            .append($("<div title='" + txtEstado + "' style='height: 20px; width: 20px; text-align: center; line-height: 20px; border-radius: 50%; font-weight: bold; color:" + txtColor + "; background-color:" + colorBgEstado + ";'>" + estadoCaso + "</div>"))
                                             .append($("<div class='ml-1'>-</div>"))
                                             .append($("<div class='ml-1'>" + datos.StrDescripcion + "</div>"))
                                             .appendTo(container);
