@@ -1086,7 +1086,6 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 txt_hgi_Casos_FiltroTipo = e.value;
 
                 // Enfocar filtro Estado
-                //CasosConsulta_FiltroEstado.focus();
                 envia_foco_al_siguiente_campo(codpermiso_Casos);
             },
             fieldTemplate: function (datos) {
@@ -1638,8 +1637,8 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                                 dataField: 'IntPrioridad',
                                 width: 150,
                                 alignment: (Valores_Defecto.IntColorEstado == 2) ? 'left' : 'center',
-                                visible: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? true : false,
-                                showInColumnChooser: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? true : false,
+                                //visible: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? true : false,
+                                //showInColumnChooser: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? true : false,
                                 cellTemplate: function (container, options) {
 
                                     // Obtener prioridad
@@ -2074,11 +2073,11 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     var Label_CrmParametro4 = (Valores_Defecto.StrCrmParametro4 == "" || Valores_Defecto.StrCrmParametro4 == null) ? "Parámetro 4" : Valores_Defecto.StrCrmParametro4;
     document.querySelector('#Label_CrmParametro4').innerText = Label_CrmParametro4;
 
-    if (NitEmpresa == "811021438" || NitEmpresa == "8897") {
-        $("#casos_prioridad").removeClass("d-none");
-    } else {
-        $("#casos_prioridad").addClass("d-none");
-    }
+    //if (NitEmpresa == "811021438" || NitEmpresa == "8897") {
+    //    $("#casos_prioridad").removeClass("d-none");
+    //} else {
+    //    $("#casos_prioridad").addClass("d-none");
+    //}
 
     if (Valores_Defecto.IntFecha1) {
         $("#casosgestion_fecha1").removeClass("d-none");
@@ -2445,7 +2444,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     SrvPrioridadesEventos.Obtener().then(function (prioridades) {
         CargarListaLookup("api/PrioridadesEventos/ConsultarNew?valida_permiso=false", "CasosGestion_Prioridad", "Prioridades", "IntIdCodigo", "StrDescripcion", codpermiso_Casos);
         const CasosGestion_Prioridad = $("#CasosGestion_Prioridad").dxLookup({
-            tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 35) : (-1),
+            tabIndex: codpermiso_Casos + 35,
             dropDownOptions: {
                 hideOnOutsideClick: true,
                 showTitle: true,
@@ -2498,7 +2497,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Diágnostico
     CargarListaLookup("api/Diagnosticos/ConsultarNew?valida_permiso=false", "CasosGestion_Diagnostico", "Diágnosticos", "StrIdDiagnostico", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Diagnostico = $("#CasosGestion_Diagnostico").dxLookup({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 36) : (codpermiso_Casos + 35),
+        tabIndex: codpermiso_Casos + 36,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2533,7 +2532,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Causa
     CargarListaLookup("api/Causas/ConsultarNew?valida_permiso=false", "CasosGestion_Causa", "Causas", "StrIdCausa", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Causa = $("#CasosGestion_Causa").dxLookup({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 37) : (codpermiso_Casos + 36),
+        tabIndex: codpermiso_Casos + 37,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2568,7 +2567,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Tipo
     CargarListaLookup("api/TiposEvento/ConsultarNew?valida_permiso=false", "CasosGestion_Tipo", "Tipos", "StrIdTipo", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Tipo = $("#CasosGestion_Tipo").dxLookup({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 38) : (codpermiso_Casos + 37),
+        tabIndex: codpermiso_Casos + 38,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2603,7 +2602,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Estado
     CargarListaLookup("api/Estados/ConsultarNew?valida_permiso=false", "CasosGestion_Estado", "Estados", "IntIdEstado", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Estado = $("#CasosGestion_Estado").dxLookup({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 39) : (codpermiso_Casos + 38),
+        tabIndex: codpermiso_Casos + 39,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2715,7 +2714,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
             $("#CasosGestion_Perfiles").dxSelectBox({ disabled: cierra_caso });
             $("#CasosGestion_Actividad").dxLookup({ disabled: cierra_caso });
             $("#CasosGestion_Detalle").dxTextArea({ disabled: cierra_caso });
-            $("#CasosGestion_EnviarMail").dxLookup({ disabled: cierra_caso });
+            //$("#CasosGestion_EnviarMail").dxLookup({ disabled: cierra_caso });
             $("#CasosGestion_BtnIniciar").dxButton({ disabled: cierra_caso });
             $("#CasosGestion_BtnFinalizar").dxButton({ disabled: cierra_caso });
 
@@ -2732,7 +2731,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Nivel
     CargarListaLookup("api/NivelEvento/ConsultarNew?valida_permiso=false", "CasosGestion_Nivel", "Niveles", "IntIdNivel", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Nivel = $("#CasosGestion_Nivel").dxLookup({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 40) : (codpermiso_Casos + 39),
+        tabIndex: codpermiso_Casos + 40,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2767,7 +2766,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Referencia
     CargarListaLookup("api/Referencias/ObtenerLista?valida_permiso=false", "CasosGestion_Referencia", "Referencias", "StrIdReferencia", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Referencia = $("#CasosGestion_Referencia").dxLookup({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 41) : (codpermiso_Casos + 40),
+        tabIndex: codpermiso_Casos + 41,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2815,7 +2814,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Usuario asignado
     CargarListaLookup("api/Usuarios/ConsultarActivos?valida_permiso=false", "CasosGestion_UsuarioAsignado", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Casos);
     const CasosGestion_UsuarioAsignado = $("#CasosGestion_UsuarioAsignado").dxLookup({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 42) : (codpermiso_Casos + 41),
+        tabIndex: codpermiso_Casos + 42,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2829,7 +2828,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Área
     CargarListaLookup("api/Areas/ConsultarNew?valida_permiso=false", "CasosGestion_Area", "Áreas", "StrIdArea", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Area = $("#CasosGestion_Area").dxLookup({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 43) : (codpermiso_Casos + 42),
+        tabIndex: codpermiso_Casos + 43,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2864,7 +2863,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Versión
     CargarListaLookup("api/Versiones/ConsultarNew?valida_permiso=false", "CasosGestion_Version", "Versiones", "StrIdVersion", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Version = $("#CasosGestion_Version").dxLookup({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 44) : (codpermiso_Casos + 43),
+        tabIndex: codpermiso_Casos + 44,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2899,7 +2898,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     // Parametro 4 CRM
     CargarListaLookup("api/CrmParametro4/ConsultarNew?valida_permiso=false", "CasosGestion_StrParametro4", "Parametro 4", "StrIdParametro", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_StrParametro4 = $("#CasosGestion_StrParametro4").dxLookup({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 45) : (codpermiso_Casos + 44),
+        tabIndex: codpermiso_Casos + 45,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -2961,7 +2960,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Solución
     const CasosGestion_Solucion = $("#CasosGestion_Solucion").dxTextArea({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 46) : (codpermiso_Casos + 45),
+        tabIndex: codpermiso_Casos + 46,
         height: 80,
         maxLength: 1000,
         inputAttr: { 'aria-label': 'Solución' },
@@ -2982,7 +2981,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Fecha de inicio
     const CasosGestion_FechaInicio = $("#CasosGestion_FechaInicio").dxDateBox({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 47) : (codpermiso_Casos + 46),
+        tabIndex: codpermiso_Casos + 47,
         dataType: "date",
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (e) {
@@ -3004,7 +3003,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Fecha 1
     const CasosGestion_Fecha1 = $("#CasosGestion_Fecha1").dxDateBox({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 48) : (codpermiso_Casos + 47),
+        tabIndex: codpermiso_Casos + 48,
         dataType: "date",
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (e) {
@@ -3015,7 +3014,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Fecha 2
     const CasosGestion_Fecha2 = $("#CasosGestion_Fecha2").dxDateBox({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 49) : (codpermiso_Casos + 48),
+        tabIndex: codpermiso_Casos + 49,
         dataType: "date",
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (e) {
@@ -3026,7 +3025,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Fecha 3
     const CasosGestion_Fecha3 = $("#CasosGestion_Fecha3").dxDateBox({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 50) : (codpermiso_Casos + 49),
+        tabIndex: codpermiso_Casos + 50,
         dataType: "date",
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (e) {
@@ -3037,7 +3036,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Fecha 4
     const CasosGestion_Fecha4 = $("#CasosGestion_Fecha4").dxDateBox({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 51) : (codpermiso_Casos + 50),
+        tabIndex: codpermiso_Casos + 51,
         dataType: "date",
         displayFormat: "yyyy-MM-dd",
         onValueChanged: function (e) {
@@ -3048,7 +3047,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // ¿Requiere acción correctiva?
     $('#CasosGestion_ReqAccionCorrectiva').dxCheckBox({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 52) : (codpermiso_Casos + 51),
+        tabIndex: codpermiso_Casos + 52,
         hit: 'Indica si el caso requiere una acción correctiva.',
         value: false,
         elementAttr: {
@@ -3062,7 +3061,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Satisfacción
     $('#CasosGestion_Satisfaccion').dxCheckBox({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 53) : (codpermiso_Casos + 52),
+        tabIndex: codpermiso_Casos + 53,
         hit: 'Indica si el cliente está satisfecha con la solución dada.',
         value: false,
         elementAttr: {
@@ -3244,7 +3243,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     CargarListaLookup("api/Actividades/ConsultarActCasos?valida_permiso=false", "CasosGestion_Actividad", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Casos);
     const CasosGestion_Actividad = $("#CasosGestion_Actividad").dxLookup({
         loadParams: { select: "[ 'StrIdActividad', 'StrDescripcion', 'IntTipo']" },
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 55) : (codpermiso_Casos + 54),
+        tabIndex: codpermiso_Casos + 55,
         dropDownOptions: {
             hideOnOutsideClick: true,
             showTitle: true,
@@ -3257,7 +3256,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     //Detalle
     const CasosGestion_Detalle = $("#CasosGestion_Detalle").dxTextArea({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 56) : (codpermiso_Casos + 55),
+        tabIndex: codpermiso_Casos + 56,
         height: 80,
         maxLength: 1000,
         onValueChanged(e) {
@@ -3276,18 +3275,18 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     }).dxTextArea('instance');
 
     //Enviar/Mail
-    CargarListaLookup("api/Usuarios/ConsultarActivos", "CasosGestion_EnviarMail", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Casos);
-    const CasosGestion_EnviarMail = $("#CasosGestion_EnviarMail").dxLookup({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 57) : (codpermiso_Casos + 56),
-        dropDownOptions: {
-            hideOnOutsideClick: true,
-            showTitle: true,
-        },
-        onValueChanged: function (e) {
-            // Obtener valor campo
-            Datos_Eventos_StrUsuarioEmail = e.value;
-        },
-    })
+    //CargarListaLookup("api/Usuarios/ConsultarActivos", "CasosGestion_EnviarMail", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Casos);
+    //const CasosGestion_EnviarMail = $("#CasosGestion_EnviarMail").dxLookup({
+    //    tabIndex: codpermiso_Casos + 57,
+    //    dropDownOptions: {
+    //        hideOnOutsideClick: true,
+    //        showTitle: true,
+    //    },
+    //    onValueChanged: function (e) {
+    //        // Obtener valor campo
+    //        Datos_Eventos_StrUsuarioEmail = e.value;
+    //    },
+    //})
 
     // Botón Guardar
     $("#BtnGestionCrearCaso").dxButton({
@@ -3336,7 +3335,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Botón Guardar
     $("#CasosGestion_BtnIniciar").dxButton({
-        tabIndex: (NitEmpresa == "811021438" || NitEmpresa == "8897") ? (codpermiso_Casos + 54) : (codpermiso_Casos + 53),
+        tabIndex: codpermiso_Casos + 54,
         icon: 'plus',
         text: "Iniciar",
         type: "success",
@@ -3524,11 +3523,9 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                         value: ""
                     });
 
-                    if (NitEmpresa == "811021438" || NitEmpresa == "8897") {
-                        envia_foco_al_siguiente_campo(27107173);
-                    } else {
-                        envia_foco_al_siguiente_campo(27107172);
-                    }
+
+                    envia_foco_al_siguiente_campo(2710266);
+
 
                 });
             }
@@ -3538,7 +3535,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
     // Botón Finalizar
     $("#CasosGestion_BtnFinalizar").dxButton({
-        tabIndex: (NitEmpresa == "811021438") ? (codpermiso_Casos + 57) : (codpermiso_Casos + 56),
+        tabIndex: codpermiso_Casos + 57,
         icon: 'save',
         text: "Actualizar / Finalizar",
         type: "default",
@@ -3811,6 +3808,9 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                 // Desahbilitar campos si el caso está cerrado
                 if (estado.IntEditar == 0) {
                     casoEstaCerrado = true;
+                } else {
+                    // Enfocar filtro Estado
+                    envia_foco_al_siguiente_campo(2710245);
                 }
             }
 
@@ -3866,7 +3866,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
 
             $("#CasosGestion_Detalle").dxTextArea({ disabled: casoEstaCerrado });
 
-            $("#CasosGestion_EnviarMail").dxLookup({ disabled: casoEstaCerrado });
+            //$("#CasosGestion_EnviarMail").dxLookup({ disabled: casoEstaCerrado });
 
             $("#CasosGestion_BtnIniciar").dxButton({ disabled: casoEstaCerrado });
 

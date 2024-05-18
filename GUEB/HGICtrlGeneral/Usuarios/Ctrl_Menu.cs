@@ -76,26 +76,9 @@ namespace HGICtrlGeneral.Usuarios
                     }
                 }
 
-                if (authentication.App_Edicion_Codigo == 3)
-                {
-                    if ((authentication.Empresa_Identificacion.Equals("8897") || authentication.Empresa_Identificacion.Equals("811021438")) && authentication.App_Codigo == 27)
-                    {
-                        HGICtrlUtilidades.Objetos.PermisoUsuario item_registro = new HGICtrlUtilidades.Objetos.PermisoUsuario();
-
-                        item_registro = new HGICtrlUtilidades.Objetos.PermisoUsuario();
-                        item_registro.Aplicacion = "27";
-                        item_registro.Opcion = "279999";
-                        item_registro.OpcionPadre = "271021";
-                        item_registro.Descripcion = "Prioridades";
-                        item_registro.StrClaseCss = "icon-list-ordered";
-                        item_registro.StrUrl = "PrioridadesEventos";
-                        DatosMenu.Add(item_registro);
-                    }
-                }
-
-                    // Objeto_ayuda
-                    #region Ayuda
-                    try
+                // Objeto_ayuda
+                #region Ayuda
+                try
                 {
                     StreamReader reader2;
 
@@ -111,7 +94,8 @@ namespace HGICtrlGeneral.Usuarios
 
                     // Si la edición del aplicativo no es Happgi,
                     // Obtener ruta donde está el archivo JSON de la documentación para el ERP Web
-                    if (authentication.App_Edicion_Codigo > 1) {
+                    if (authentication.App_Edicion_Codigo > 1)
+                    {
                         // Ruta servicio ERP Web
                         ruta_archivo_documentacion = string.Format(@"{0}\DocumentacionMenuERPWeb", Cl_InfoConfiguracionServer.ObtenerAppSettings("ruta_archivo_documentacion_erp_web"));
                     }
@@ -136,7 +120,8 @@ namespace HGICtrlGeneral.Usuarios
                                 // Consultar enlaces de ayuda Happgi que no estén vacíos
                                 lista_objeto_ayuda = datos.Where(x => !string.IsNullOrEmpty(x.StrAyuda)).ToList();
                             }
-                            else {
+                            else
+                            {
                                 // Consultar enlaces de ayuda ERP Web que no estén vacíos
                                 lista_objeto_ayuda = datos.Where(x => !string.IsNullOrEmpty(x.StrAyudaHGI)).ToList();
                             }
@@ -145,7 +130,7 @@ namespace HGICtrlGeneral.Usuarios
                         {
                             reader2.Close();
                         }
-                        catch (Exception) {}
+                        catch (Exception) { }
                     }
                     catch (Exception)
                     {
@@ -418,7 +403,7 @@ namespace HGICtrlGeneral.Usuarios
 
             return @"<li class='row'  id='menu_" + IdMenu + "'>" +
                 "<div class='col-md-10'>" +
-                    "<a id='link_" + IdMenu + "' style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' data-ng-click=\"ListaTabsMenu('" + IdMenu + "','" + DescripcionMenu + "','" + url + "', false, '"+Icono+"')\"><i class='font-size-icon " + Icono + "'></i><span style = 'margin: -10px; font-size: 12px !important'>" + DescripcionMenu + "</span></a>" +
+                    "<a id='link_" + IdMenu + "' style='padding: 0.4rem 0.4rem !important' class='dropdown-item rounded' data-ng-click=\"ListaTabsMenu('" + IdMenu + "','" + DescripcionMenu + "','" + url + "', false, '" + Icono + "')\"><i class='font-size-icon " + Icono + "'></i><span style = 'margin: -10px; font-size: 12px !important'>" + DescripcionMenu + "</span></a>" +
                 "</div>" +
                     ayuda +
             "</li>";

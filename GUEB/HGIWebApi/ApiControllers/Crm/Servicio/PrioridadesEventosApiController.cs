@@ -26,9 +26,7 @@ namespace HGIWebApi.ApiControllers
     public class PrioridadesEventosApiController : ApiController
     {
 
-        //VERIFICAR QUE EXISTA EL CODIGO DE PERMISO
-        //En caso de no existir crearlo con el nombre del controlador
-        private string CodigoOpcion = CodigosPermisos.CrmCasos;
+        private string CodigoOpcion = CodigosPermisos.CrmPrioridades;
 
 
         #region Insertar

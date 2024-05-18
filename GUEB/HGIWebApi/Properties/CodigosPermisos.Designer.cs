@@ -808,6 +808,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 2710119.
+        /// </summary>
+        internal static string CrmPrioridades {
+            get {
+                return ResourceManager.GetString("CrmPrioridades", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 2710126.
         /// </summary>
         internal static string CrmReferenciaLinea {
