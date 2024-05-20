@@ -1265,8 +1265,8 @@ app.controller('ConsultaWmsPickingController', function ConsultaWmsPickingContro
 
                 ObtenerPedidosPendientesParaDescargar();
 
-                if (datos.mensaje != "") {
-                    LoadSwalBasic('error', 'Notificación', datos.mensaje, 'btn btn-danger', 'Aceptar');
+                if (datos[0].mensaje != "" && datos[0].mensaje != undefined) {
+                    LoadSwalBasic('error', 'Notificación', datos[0].mensaje, 'btn btn-danger', 'Aceptar');
                 }
 
             }
