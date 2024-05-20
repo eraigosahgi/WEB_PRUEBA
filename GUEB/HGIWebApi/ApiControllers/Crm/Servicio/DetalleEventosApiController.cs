@@ -19,6 +19,7 @@ using System.Web;
 using System.Web.Http;
 using WebApi.Jwt.Filters;
 using HGICtrlCrm.Servicio;
+using HGICtrlCrm;
 
 namespace HGIWebApi.ApiControllers
 {

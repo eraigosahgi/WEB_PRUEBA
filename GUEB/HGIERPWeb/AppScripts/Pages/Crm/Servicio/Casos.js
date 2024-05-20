@@ -1263,37 +1263,34 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 'aria-label': 'Filtrar por número de caso',
                 style: "font-weight: bold; font-size: 14Px;",
             },
-            buttons: [
-                {
-                    name: 'CasosConsulta_FiltroCaso',
-                    location: 'after',
-                    options: {
-                        //text: 'Enter',
-                        icon: 'search',
-                        //stylingMode: 'text',
-                        width: 32,
-                        elementAttr: {
-                            class: 'CasosConsulta_FiltroCaso_Class',
-                            style: "background-color: #ededed; border-color: #ededed; margin-right: 3px;",
-                        },
-                        onClick() {
-                            // Obtener valor del campo
-                            txt_hgi_Casos_FiltroCaso = $("#CasosConsulta_FiltroCaso").dxNumberBox("instance").option().value;
+            //buttons: [
+            //    {
+            //        name: 'CasosConsulta_FiltroCaso',
+            //        location: 'after',
+            //        options: {
+            //            //text: 'Enter',
+            //            icon: 'search',
+            //            //stylingMode: 'text',
+            //            width: 32,
+            //            elementAttr: {
+            //                class: 'CasosConsulta_FiltroCaso_Class',
+            //                style: "background-color: #ededed; border-color: #ededed; margin-right: 3px;",
+            //            },
+            //            onClick() {
+            //                // Obtener valor del campo
+            //                txt_hgi_Casos_FiltroCaso = $("#CasosConsulta_FiltroCaso").dxNumberBox("instance").option().value;
 
-                            // Validar si el campo está vacío
-                            if (txt_hgi_Casos_FiltroCaso == undefined || txt_hgi_Casos_FiltroCaso === '') {
-                                // Limpiar grid
-                                Maestro_Casos_Obtener(true, false);
-                            } else {
-                                Maestro_Casos_Obtener(false, true);
-
-                                // Limpiar campos filtros
-                                CasosConsulta_LimpiarFiltros();
-                            }
-                        },
-                    },
-                }
-            ],
+            //                // Validar si el campo está vacío
+            //                if (txt_hgi_Casos_FiltroCaso == undefined || txt_hgi_Casos_FiltroCaso === '') {
+            //                    // Limpiar grid
+            //                    Maestro_Casos_Obtener(true, false);
+            //                } else {
+            //                    Maestro_Casos_Obtener(false, true);
+            //                }
+            //            },
+            //        },
+            //    }
+            //],
             onKeyDown: function (e) {
                 // Obtener evento
                 let teclaPresionada = e.event.key;
@@ -1309,9 +1306,6 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                         Maestro_Casos_Obtener(true, false);
                     } else {
                         Maestro_Casos_Obtener(false, true);
-
-                        // Limpiar campos filtros
-                        CasosConsulta_LimpiarFiltros();
                     }
                 }
             },
@@ -1325,16 +1319,18 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
         const CasosConsulta_BtnFiltrar = $("#CasosConsulta_BtnFiltrar").dxButton({
             tabIndex: codpermiso_Casos + 8,
             //icon: "filter",
-            width: '100%',
+            width: '128px',
             stylingMode: 'contained',
             text: "Consultar",
             type: 'success',
             onClick: function (e) {
-                //Filtrar casos
-                Maestro_Casos_Obtener(false, false);
-
-                // Limpiar campo Caso
-                $("#CasosConsulta_FiltroCaso").dxNumberBox({ value: null, });
+                if (txt_hgi_Casos_FiltroCaso == null || txt_hgi_Casos_FiltroCaso == '' || txt_hgi_Casos_FiltroCaso == undefined) {
+                    //Filtrar casos
+                    Maestro_Casos_Obtener(false, false);
+                } else {
+                    //Filtrar casos
+                    Maestro_Casos_Obtener(false, true);
+                }
             }
         });
 
@@ -1377,7 +1373,7 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                 },
             });
 
-            SrvPrioridadesEventos.Obtener().then(function (prioridades) {
+            SrvPrioridadesEventos.ObtenerSinPermiso().then(function (prioridades) {
                 var prioridadesData = prioridades.Datos;
 
                 SrvEstados.Obtener().then(function (estados) {
@@ -1498,22 +1494,22 @@ app.controller('ConsultaCasosController', function ConsultaCasosController($scop
                             var dataGrid = e.component;
 
                             e.toolbarOptions.items.unshift(
-                                {
-                                    location: "before",
-                                    widget: "dxButton",
-                                    options: {
-                                        //element: CasosConsulta_BtnFiltrar,
-                                        width: '100%',
-                                        stylingMode: 'contained',
-                                        text: "Consultar",
-                                        type: 'success',
-                                        onClick: function () {
-                                            // Lógica de tu botón personalizado
-                                            Maestro_Casos_Obtener(false, false);
-                                            $("#CasosConsulta_FiltroCaso").dxNumberBox({ value: null });
-                                        }
-                                    }
-                                },
+                                //{
+                                //    location: "before",
+                                //    widget: "dxButton",
+                                //    options: {
+                                //        //element: CasosConsulta_BtnFiltrar,
+                                //        width: '100%',
+                                //        stylingMode: 'contained',
+                                //        text: "Consultar",
+                                //        type: 'success',
+                                //        onClick: function () {
+                                //            // Lógica de tu botón personalizado
+                                //            Maestro_Casos_Obtener(false, false);
+                                //            $("#CasosConsulta_FiltroCaso").dxNumberBox({ value: null });
+                                //        }
+                                //    }
+                                //},
                                 {
                                     location: "after",
                                     widget: "dxButton",
@@ -2441,7 +2437,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
     }).dxTextArea('instance');
 
     // Prioridad
-    SrvPrioridadesEventos.Obtener().then(function (prioridades) {
+    SrvPrioridadesEventos.ObtenerSinPermiso().then(function (prioridades) {
         CargarListaLookup("api/PrioridadesEventos/ConsultarNew?valida_permiso=false", "CasosGestion_Prioridad", "Prioridades", "IntIdCodigo", "StrDescripcion", codpermiso_Casos);
         const CasosGestion_Prioridad = $("#CasosGestion_Prioridad").dxLookup({
             tabIndex: codpermiso_Casos + 35,
@@ -3234,6 +3230,7 @@ app.controller('GestionCasosController', function GestionCasosController($scope,
                 {
                     caption: 'Usuario Email',
                     dataField: 'StrUsuarioEmail',
+                    visible: false
                 },
             ],
         }).dxDataGrid('instance');

@@ -13,8 +13,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 
-//MODIFICAR EL NAMESPACE DEPENDIENTO DEL PROYECTO
-namespace HGICtrlAdministrativo
+namespace HGICtrlCrm
 {
     public class Ctrl_Citas : BaseObject<TblCitas>
     {

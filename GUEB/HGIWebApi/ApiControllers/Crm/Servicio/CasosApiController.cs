@@ -15,6 +15,8 @@ using HGICtrlGeneral.Usuarios;
 using Newtonsoft.Json.Linq;
 using HGICtrlGeneral;
 using HGICtrlAdministrativo.Movimientos;
+using HGICtrlAdministrativo;
+using HGICtrlCrm;
 
 namespace HGIWebApi.ApiControllers
 {
@@ -359,6 +361,21 @@ namespace HGIWebApi.ApiControllers
 
                 // Guardar registro
                 TblEventos datos = _ctrl.Insertar(Objeto);
+
+                // Se inserta evento relacionado para cuando cree caso desde otro
+                if (Objeto.IntEventoOrigen != 0)
+                {
+                    Ctrl_EventosRelacionados _evrela = new Ctrl_EventosRelacionados(auth);
+
+                    TblEventosRelacionados datos_rela = new TblEventosRelacionados
+                    {
+                        IntEmpresa = Objeto.IntEmpresa,
+                        IntEventoPPal = Objeto.IntIdEvento,
+                        IntEventoRalacionado = Objeto.IntEventoOrigen
+                    };
+
+                    _evrela.Insertar(datos_rela);
+                }           
 
                 // Generar respuesta
                 var resultado = new

@@ -22,6 +22,7 @@ using System.Net.Http.Formatting;
 using Newtonsoft.Json.Linq;
 using HGICtrlCrm.Servicio;
 using System.Text;
+using HGICtrlCrm;
 
 namespace HGIWebApi.ApiControllers
 {
