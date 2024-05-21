@@ -5584,8 +5584,9 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
             if (configuracion_transaccion_documento.encabezado_maneja_pedido) {
                 console.log("data.IntPedido: ", data.IntPedido);
                 if (data.IntPedido != "") {
-                    Set_Documento_Pedido(data.IntPedido);
+
                     txt_hgi_Documento_Pedido = data.IntPedido.toString();
+                    Set_Documento_Pedido(data.IntPedido);
 
                     setTimeout(function () {
                         //$('#Documento_Pedido > div.dx-lookup-field-wrapper > div.dx-lookup-field').text(data.IntPedido.toString());
@@ -5669,6 +5670,7 @@ app.controller('DocumentosGestionController', function DocumentosGestionControll
 
     //Cargar Encabezado del Pedido
     $rootScope.CargarEncabezadoPedido = function () {
+        console.log("pasa aca pedido")
         var transaccion_pedido = txt_hgi_Documento_Transaccion_Pedido;
         var documento_pedido = $('#Documento_Inicial_Pedido').dxNumberBox("instance").option().value;
         var txt_hgi_Documento = $('#txtDocumento').val();
@@ -11331,7 +11333,8 @@ function Actualiza_TabIndex_Documento_Pedido(index) {
     $("#Documento_Pedido").dxLookup({ tabIndex: index });
 }
 function Set_Documento_Pedido(Pedido) {
-    $("#Documento_Pedido").dxLookup({ value: Pedido });
+    $("#Documento_Pedido > div.dx-lookup-field-wrapper > div.dx-lookup-field").text(Pedido);
+    //$("#Documento_Pedido").dxLookup({ value: Pedido });
 }
 function Actualiza_Maestro_Documento_Pedido(listaPedidos) {
     $("#Documento_Pedido").dxLookup({ dataSource: listaPedidos });
