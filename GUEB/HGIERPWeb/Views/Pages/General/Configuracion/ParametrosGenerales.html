@@ -24,6 +24,7 @@
                         <li class="nav-item"><a href="!#tabs_parametros_content_Contable" id="tabs_parametros_Contable" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Contable</a></li>
                         <li class="nav-item"><a href="!#tabs_parametros_content_Nomina" id="tabs_parametros_Nomina" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Nómina</a></li>
                         <li class="nav-item"><a href="!#tabs_parametros_content_Pos" id="tabs_parametros_Pos" class="nav-link border-right-0" data-toggle="tab"><i class="icon-typewriter mr-2"></i> Pos</a></li>
+                        <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_parametros_content_CRM" id="tabs_parametros_CRM" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-collaboration mr-2"></i>CRM</a></li>
                         <li class="nav-item"><a href="!#tabs_parametros_content_Defecto" id="tabs_parametros_Defecto" class="nav-link border-right-0" data-toggle="tab"><i class="icon-coins mr-2"></i> Defecto</a></li>
                         <li class="nav-item"><a href="!#tabs_parametros_content_Mensajes" id="tabs_parametros_Mensajes" class="nav-link border-right-0" data-toggle="tab"><i class="icon-bubble-dots3 mr-2"></i> Mensajes</a></li>
                         <li class="nav-item"><a href="!#tabs_parametros_content_Plantilla" id="tabs_parametros_Plantilla" class="nav-link border-right-0" data-toggle="tab"><i class="icon-files-empty mr-2"></i> Plantillas</a></li>
@@ -675,7 +676,6 @@
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Documentos" id="tabs_parametrosAdmin_Documentos" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-files-empty2 mr-2"></i> Documentos</a></li>
                                         <li class="nav-item"><a href="!#tabs_parametrosAdmin_content_Formato" id="tabs_parametrosAdmin_Formato" class="nav-link border-right-0" data-toggle="tab"><i class="icon-users4 mr-2"></i> Formato</a></li>
                                         <li class="nav-item" ng-show="Edicion==1"><a href="!#tabs_parametrosAdmin_content_Pos" id="tabs_parametrosAdmin_Pos" class="nav-link border-right-0" data-toggle="tab"><i class="mi-store-mall-directory mr-2"></i> POS</a></li>
-                                        <li class="nav-item" ng-show="Edicion>1"><a href="!#tabs_parametrosAdmin_content_CRM" id="tabs_parametrosAdmin_CRM" class="nav-link  border-right-0" data-toggle="tab"><i class="icon-collaboration mr-2"></i>CRM</a></li>
                                     </ul>
                                 </div>
                             </div>
@@ -793,11 +793,6 @@
                                                 <div class="dx-field-value">
                                                     <div id="TxtPrm_AdminGeneral_IntDecimalesPorcentaje"></div>
                                                 </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-2">
-                                            <div class="dx-field-value" ng-show="Edicion>1">
-                                                <div id="TxtParametrosGenerales_ValidaCaso"></div>
                                             </div>
                                         </div>
                                     </div>
@@ -1046,89 +1041,6 @@
                                                 <div class="dx-field-label">Campo 2</div>
                                                 <div class="dx-field-value">
                                                     <div id="TxtPrm_AdminFormato_StrCampo2"></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="tab-pane p-0" id="tabs_parametrosAdmin_content_CRM" ng-show="Edicion>1">
-                                    <div class="row">
-                                        <div class="col-md-3">
-                                            <label class="font-weight-semibold">Oportunidades</label>
-                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-
-                                            <div class="dx-field">
-                                                <div class="dx-field-label">Parámetro 1</div>
-                                                <div class="dx-field-value">
-                                                    <div id="TxtPrm_AdminCRM_Parametro1"></div>
-                                                </div>
-                                            </div>
-
-                                            <div class="dx-field">
-                                                <div class="dx-field-label">Parámetro 2</div>
-                                                <div class="dx-field-value">
-                                                    <div id="TxtPrm_AdminCRM_Parametro2"></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <br />
-                                    <div class="row">
-                                        <div class="col-md-3">
-                                            <label class="font-weight-semibold">Casos</label>
-                                            <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
-
-                                            <div class="dx-field">
-                                                <div id="TxtPrm_AdminCrm_MostrarTransDoc"></div>
-                                            </div>
-                                            <div class="dx-field">
-                                                <div id="TxtPrm_AdminCrm_MostrarFecVen"></div>
-                                            </div>
-                                            <div class="dx-field">
-                                                <div id="TxtPrm_AdminCrm_ModFechas"></div>
-                                            </div>
-
-                                            <div class="row">
-                                                <div class="col-md-5">
-                                                    <div class="dx-field">
-                                                        <div id="TxtPrm_AdminCrm_Fecha1"></div>
-                                                    </div>
-                                                    <div class="dx-field">
-                                                        <div id="TxtPrm_AdminCrm_Fecha2"></div>
-                                                    </div>
-                                                    <div class="dx-field">
-                                                        <div id="TxtPrm_AdminCrm_Fecha3"></div>
-                                                    </div>
-                                                    <div class="dx-field">
-                                                        <div id="TxtPrm_AdminCrm_Fecha4"></div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-7">
-                                                    <div class="dx-field">
-                                                        <div id="TxtPrm_AdminCRM_DesFecha1"></div>
-                                                    </div>
-                                                    <div class="dx-field">
-                                                        <div id="TxtPrm_AdminCRM_DesFecha2"></div>
-                                                    </div>
-                                                    <div class="dx-field">
-                                                        <div id="TxtPrm_AdminCRM_DesFecha3"></div>
-                                                    </div>
-                                                    <div class="dx-field">
-                                                        <div id="TxtPrm_AdminCRM_DesFecha4"></div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="dx-field">
-                                                <div class="dx-field-label">Parámetro 4</div>
-                                                <div class="dx-field-value">
-                                                    <div id="TxtPrm_AdminCRM_Parametro4"></div>
-                                                </div>
-                                            </div>
-                                            <div class="dx-field">
-                                                <div class="dx-field-label">Color Grid</div>
-                                                <div class="dx-field-value">
-                                                    <div id="TxtPrm_AdminCrm_ColorEstado"></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -1457,6 +1369,157 @@
                             </div>
                         </div>
 
+                        <!--CRM-->
+
+                        <div class="tab-pane p-0" id="tabs_parametros_content_CRM" ng-show="Edicion>1">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label class="font-weight-semibold">Oportunidades</label>
+                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Parámetro 1</div>
+                                        <div class="dx-field-value">
+                                            <div id="TxtPrm_AdminCRM_Parametro1"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Parámetro 2</div>
+                                        <div class="dx-field-value">
+                                            <div id="TxtPrm_AdminCRM_Parametro2"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-5">
+
+                                    <label class="font-weight-semibold">Parámetros por defecto</label>
+                                    <div class="dropdown-divider"  style="margin: 0 0 12px;"></div>
+                                    <div class="dx-field" >
+                                        <div class="dx-field-label">Actividad</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtCRM_TblActividadDef" style="padding: 0px 10px 0px 10px !important"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Causa</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtCRM_TblCausasDef" style="padding: 0px 10px 0px 10px !important"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Diagnostico</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtCRM_TblDiagnosticosDef" style="padding: 0px 10px 0px 10px !important"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Tipo Evento</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtCRM_TblTiposEventoDef" style="padding: 0px 10px 0px 10px !important"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Nivel</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtCRM_TblNivelEventoDef" style="padding: 0px 10px 0px 10px !important"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Estado</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtCRM_TblEstadosDef" style="padding: 0px 10px 0px 10px !important"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Referencia</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtCRM_TblReferenciasDef" style="padding: 0px 10px 0px 10px !important"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Estado Caso</div>
+                                        <div class="dx-field-value">
+                                            <div id="txtCRM_TblEstadosCierre" style="padding: 0px 10px 0px 10px !important"></div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <br />
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label class="font-weight-semibold">Casos</label>
+                                    <div class="dropdown-divider" style="margin: 0 0 12px;"></div>
+
+                                    <div class="dx-field">
+                                        <div id="TxtPrm_AdminCrm_MostrarTransDoc"></div>
+                                    </div>
+                                    <div class="dx-field">
+                                        <div id="TxtPrm_AdminCrm_MostrarFecVen"></div>
+                                    </div>
+                                    <div class="dx-field">
+                                        <div id="TxtPrm_AdminCrm_ModFechas"></div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <div class="dx-field">
+                                                <div id="TxtPrm_AdminCrm_Fecha1"></div>
+                                            </div>
+                                            <div class="dx-field">
+                                                <div id="TxtPrm_AdminCrm_Fecha2"></div>
+                                            </div>
+                                            <div class="dx-field">
+                                                <div id="TxtPrm_AdminCrm_Fecha3"></div>
+                                            </div>
+                                            <div class="dx-field">
+                                                <div id="TxtPrm_AdminCrm_Fecha4"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <div class="dx-field">
+                                                <div id="TxtPrm_AdminCRM_DesFecha1"></div>
+                                            </div>
+                                            <div class="dx-field">
+                                                <div id="TxtPrm_AdminCRM_DesFecha2"></div>
+                                            </div>
+                                            <div class="dx-field">
+                                                <div id="TxtPrm_AdminCRM_DesFecha3"></div>
+                                            </div>
+                                            <div class="dx-field">
+                                                <div id="TxtPrm_AdminCRM_DesFecha4"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Parámetro 4</div>
+                                        <div class="dx-field-value">
+                                            <div id="TxtPrm_AdminCRM_Parametro4"></div>
+                                        </div>
+                                    </div>
+                                    <div class="dx-field">
+                                        <div class="dx-field-label">Color Grid</div>
+                                        <div class="dx-field-value">
+                                            <div id="TxtPrm_AdminCrm_ColorEstado"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="dx-field-value">
+                                        <div id="TxtParametrosGenerales_ValidaCaso"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <!--Mensajes-->
                         <div class="tab-pane p-0" id="tabs_parametros_content_Mensajes">
                             <div class="row">
@@ -1674,73 +1737,6 @@
 
                                 </div>
                             </div>
-
-                            <div class="row">
-
-                                <div class="col-md-5">
-
-                                    <label class="font-weight-semibold" ng-show="Edicion>1" style="margin-top: 8px;">CRM</label>
-                                    <div class="dropdown-divider" ng-show="Edicion>1" style="margin: 0 0 12px;"></div>
-                                    <div class="dx-field" ng-show="Edicion>1">
-                                        <div class="dx-field-label">Actividad</div>
-                                        <div class="dx-field-value">
-                                            <div id="txtCRM_TblActividadDef" style="padding: 0px 10px 0px 10px !important"></div>
-                                        </div>
-                                    </div>
-
-                                    <div class="dx-field" ng-show="Edicion>1">
-                                        <div class="dx-field-label">Causa</div>
-                                        <div class="dx-field-value">
-                                            <div id="txtCRM_TblCausasDef" style="padding: 0px 10px 0px 10px !important"></div>
-                                        </div>
-                                    </div>
-
-                                    <div class="dx-field" ng-show="Edicion>1">
-                                        <div class="dx-field-label">Diagnostico</div>
-                                        <div class="dx-field-value">
-                                            <div id="txtCRM_TblDiagnosticosDef" style="padding: 0px 10px 0px 10px !important"></div>
-                                        </div>
-                                    </div>
-
-                                    <div class="dx-field" ng-show="Edicion>1">
-                                        <div class="dx-field-label">Tipo Evento</div>
-                                        <div class="dx-field-value">
-                                            <div id="txtCRM_TblTiposEventoDef" style="padding: 0px 10px 0px 10px !important"></div>
-                                        </div>
-                                    </div>
-
-                                    <div class="dx-field" ng-show="Edicion>1">
-                                        <div class="dx-field-label">Nivel</div>
-                                        <div class="dx-field-value">
-                                            <div id="txtCRM_TblNivelEventoDef" style="padding: 0px 10px 0px 10px !important"></div>
-                                        </div>
-                                    </div>
-
-                                    <div class="dx-field" ng-show="Edicion>1">
-                                        <div class="dx-field-label">Estado</div>
-                                        <div class="dx-field-value">
-                                            <div id="txtCRM_TblEstadosDef" style="padding: 0px 10px 0px 10px !important"></div>
-                                        </div>
-                                    </div>
-
-                                    <div class="dx-field" ng-show="Edicion>1">
-                                        <div class="dx-field-label">Referencia</div>
-                                        <div class="dx-field-value">
-                                            <div id="txtCRM_TblReferenciasDef" style="padding: 0px 10px 0px 10px !important"></div>
-                                        </div>
-                                    </div>
-
-                                    <div class="dx-field" ng-show="Edicion>1">
-                                        <div class="dx-field-label">Estado Caso</div>
-                                        <div class="dx-field-value">
-                                            <div id="txtCRM_TblEstadosCierre" style="padding: 0px 10px 0px 10px !important"></div>
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                            </div>
-
                         </div>
                     </div>
                 </div>
