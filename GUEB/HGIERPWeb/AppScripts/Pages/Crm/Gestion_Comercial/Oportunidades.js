@@ -732,15 +732,54 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         },
     });
 
-    $('#txtOportunidades_Satisfaccion').dxNumberBox({ 
-        tabIndex: codpermiso_Oportunidades + '17',
-        accessKey: 'Oportunidades_Satisfaccion',
+    //$('#txtOportunidades_Satisfaccion').dxNumberBox({ 
+    //    tabIndex: codpermiso_Oportunidades + '17',
+    //    accessKey: 'Oportunidades_Satisfaccion',
+    //    min: 0,
+    //    max: 5,
+    //    showSpinButtons: true,
+    //    onValueChanged: function (data) {
+    //        // Obtener valor campo
+    //        Datos_Oportunidades_Satisfaccion = data.value;
+    //    },
+    //});
+
+    $('#txtOportunidades_Satisfaccion').dxSlider({
         min: 0,
         max: 5,
-        showSpinButtons: true,
-        onValueChanged: function (data) {
+        value: 0,
+        tooltip: {
+            enabled: true,
+            format(value) {
+                return `${value}`;
+            },
+            showMode: 'always',
+            position: 'bottom',
+        },
+        onValueChanged: function (e) {
             // Obtener valor campo
-            Datos_Oportunidades_Satisfaccion = data.value;
+            Datos_Oportunidades_Satisfaccion = e.value;
+
+             //Cambiar color barra de progreso
+            if (Datos_Oportunidades_Satisfaccion == 0) {
+                $("#txtOportunidades_Satisfaccion .dx-slider-range.dx-slider-range-visible").css({ "background": "red", "border-color": "red" });
+                $("#txtOportunidades_Satisfaccion .dx-slider-range.dx-slider-range-visible .dx-widget.dx-slider-handle").css("background-color", "red");
+            } else if (Datos_Oportunidades_Satisfaccion == 1) {
+                $("#txtOportunidades_Satisfaccion .dx-slider-range.dx-slider-range-visible").css({ "background": "red", "border-color": "red" });
+                $("#txtOportunidades_Satisfaccion .dx-slider-range.dx-slider-range-visible .dx-widget.dx-slider-handle").css("background-color", "red");
+            } else if (Datos_Oportunidades_Satisfaccion == 2) {
+                $("#txtOportunidades_Satisfaccion .dx-slider-range.dx-slider-range-visible").css({ "background": "orange", "border-color": "orange" });
+                $("#txtOportunidades_Satisfaccion .dx-slider-range.dx-slider-range-visible .dx-widget.dx-slider-handle").css("background-color", "orange");
+            } else if (Datos_Oportunidades_Satisfaccion == 3) {
+                $("#txtOportunidades_Satisfaccion .dx-slider-range.dx-slider-range-visible").css({ "background": "yellow", "border-color": "yellow" });
+                $("#txtOportunidades_Satisfaccion .dx-slider-range.dx-slider-range-visible .dx-widget.dx-slider-handle").css("background-color", "yellow");
+            } else if (Datos_Oportunidades_Satisfaccion == 4) {
+                $("#txtOportunidades_Satisfaccion .dx-slider-range.dx-slider-range-visible").css({ "background": "#60db65", "border-color": "#60db65" });
+                $("#txtOportunidades_Satisfaccion .dx-slider-range.dx-slider-range-visible .dx-widget.dx-slider-handle").css("background-color", "#60db65");
+            } else {
+                $("#txtOportunidades_Satisfaccion .dx-slider-range.dx-slider-range-visible").css({ "background": "green", "border-color": "green" });
+                $("#txtOportunidades_Satisfaccion .dx-slider-range.dx-slider-range-visible .dx-widget.dx-slider-handle").css("background-color", "green");
+            }
         },
     });
 
@@ -1165,7 +1204,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     $('#txtOportunidades_Observaciones').dxTextArea({
         tabIndex: codpermiso_Oportunidades + '29',
-        height: 100,
+        height: 117,
         accessKey: 'Oportunidades_Observaciones',
         onValueChanged: function (data) {
             // Obtener valor campo
@@ -1591,7 +1630,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 enterKeyDirection: 'row',
                 editOnKeyPress: true,
             },
-            height: "187px",
+            //height: "187px",
             editing: {
                 mode: "row",
                 startEditAction: 'dblClick',
@@ -1933,6 +1972,14 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         $('input[accesskey="Oportunidades_IdOportunidad"]').attr('id', 'Oportunidades_IdOportunidad');
         $('#Oportunidades_IdOportunidad').focus();
 
+        $("#Oportunidades_Tabs_General_link").addClass("active");
+        $("#Oportunidades_Tabs_General_link").click();
+
+        $("#Oportunidades_Tabs_Interes_link").removeClass("active");
+
+        $("#Oportunidades_Tabs_Citas_link").hide();
+        $("#Oportunidades_Tabs_Citas_link").removeClass("active");
+
     }
 
     //Editar
@@ -1977,6 +2024,14 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         $('input[accesskey="Oportunidades_Nombre"]').attr('id', 'Oportunidades_Nombre');
         $('#Oportunidades_Nombre').focus();
 
+        $("#Oportunidades_Tabs_General_link").addClass("active");
+        $("#Oportunidades_Tabs_General_link").click();
+
+        $("#Oportunidades_Tabs_Interes_link").removeClass("active");
+
+        $("#Oportunidades_Tabs_Citas_link").show();
+        $("#Oportunidades_Tabs_Citas_link").removeClass("active");
+
         CargarGridCitas(data.IdOportunidad)
 
     }
@@ -2000,7 +2055,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         Set_Oportunidades_Fecha('', false);
         Set_Oportunidades_CierreEst('', false);
         Set_Oportunidades_PrActual('0', false);
-        Set_Oportunidades_Satisfaccion('', false);
+        Set_Oportunidades_Satisfaccion(0, false);
         Set_Oportunidades_Fuente('0', false);
         Set_Oportunidades_Vendedor('0', false);
         Set_Oportunidades_Parametro1('0', false);
@@ -2114,7 +2169,7 @@ function Set_Oportunidades_PrActual(PrActual_Oportunidades, deshabilitado) {
 }
 
 function Set_Oportunidades_Satisfaccion(Satisfaccion_Oportunidades, deshabilitado) {
-    $('#txtOportunidades_Satisfaccion').dxNumberBox({ value: Satisfaccion_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
+    $('#txtOportunidades_Satisfaccion').dxSlider({ value: Satisfaccion_Oportunidades, disabled: deshabilitado }).dxValidator({ validationRules: [] });
 }
 
 function Set_Oportunidades_Fuente(Fuente_Oportunidades, deshabilitado) {
