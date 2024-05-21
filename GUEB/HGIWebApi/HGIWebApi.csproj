@@ -430,6 +430,7 @@
     <Compile Include="ApiControllers\Crm\CrmParametro2ApiController.cs" />
     <Compile Include="ApiControllers\Crm\CrmParametro3ApiController.cs" />
     <Compile Include="ApiControllers\Crm\CrmParametro4ApiController.cs" />
+    <Compile Include="ApiControllers\Crm\DescuentosApiController.cs" />
     <Compile Include="ApiControllers\Crm\DiagnosticosApiController.cs" />
     <Compile Include="ApiControllers\Crm\EstadosApiController.cs" />
     <Compile Include="ApiControllers\Crm\EstadosXTipoEventoApiController.cs" />
@@ -744,7 +745,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54065</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:60630/</IISUrl>
+          <IISUrl>http://localhost:60526/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

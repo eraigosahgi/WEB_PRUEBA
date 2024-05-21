@@ -240,10 +240,13 @@
     <Content Include="AppScripts\Pages\Crm\Maestros\CrmParametro2.js" />
     <Content Include="AppScripts\Pages\Crm\Maestros\CrmParametro3.js" />
     <Content Include="AppScripts\Pages\Crm\Maestros\CrmParametro4.js" />
+    <Content Include="AppScripts\Pages\Crm\Maestros\Descuentos.js" />
     <Content Include="AppScripts\Pages\Crm\Maestros\Diagnosticos.js" />
     <Content Include="AppScripts\Pages\Crm\Maestros\Estados.js" />
     <Content Include="AppScripts\Pages\Crm\Maestros\Fuentes.js" />
     <Content Include="AppScripts\Pages\Crm\Maestros\NivelEvento.js" />
+    <Content Include="AppScripts\Pages\Crm\Maestros\ReferenciaLinea.js" />
+    <Content Include="AppScripts\Pages\Crm\Maestros\ReferenciaMarca.js" />
     <Content Include="AppScripts\Pages\Crm\Maestros\Referencias.js" />
     <Content Include="AppScripts\Pages\Crm\Maestros\Resultados.js" />
     <Content Include="AppScripts\Pages\Crm\Maestros\TiposEvento.js" />
@@ -326,6 +329,7 @@
     <Content Include="AppScripts\Pages\General\Reportes\ReportesGestion.js" />
     <Content Include="AppScripts\Pages\General\Terceros\ActividadesEconomicas.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Cargos.js" />
+    <Content Include="AppScripts\Pages\General\Terceros\Parentesco.js" />
     <Content Include="AppScripts\Pages\General\Terceros\Terceros.js" />
     <Content Include="AppScripts\Pages\General\Terceros\TerParametro1.js" />
     <Content Include="AppScripts\Pages\General\Terceros\TerParametro2.js" />
@@ -424,6 +428,7 @@
     <Content Include="AppScripts\Services\Crm\Maestros\SrvCrmParametro2.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvCrmParametro3.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvCrmParametro4.js" />
+    <Content Include="AppScripts\Services\Crm\Maestros\SrvDescuentos.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvDiagnosticos.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvEstados.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvEstadosXTipoEvento.js" />
@@ -3538,6 +3543,8 @@
     <Content Include="Views\Pages\Crm\Maestros\CrmParametro3Gestion.html" />
     <Content Include="Views\Pages\Crm\Maestros\CrmParametro4Consulta.html" />
     <Content Include="Views\Pages\Crm\Maestros\CrmParametro4Gestion.html" />
+    <Content Include="Views\Pages\Crm\Maestros\DescuentosConsulta.html" />
+    <Content Include="Views\Pages\Crm\Maestros\DescuentosGestion.html" />
     <Content Include="Views\Pages\Crm\Maestros\DiagnosticosConsulta.html" />
     <Content Include="Views\Pages\Crm\Maestros\DiagnosticosGestion.html" />
     <Content Include="Views\Pages\Crm\Maestros\EstadosConsulta.html" />
@@ -3546,6 +3553,10 @@
     <Content Include="Views\Pages\Crm\Maestros\FuentesGestion.html" />
     <Content Include="Views\Pages\Crm\Maestros\NivelEventoConsulta.html" />
     <Content Include="Views\Pages\Crm\Maestros\NivelEventoGestion.html" />
+    <Content Include="Views\Pages\Crm\Maestros\ReferenciaLineaConsulta.html" />
+    <Content Include="Views\Pages\Crm\Maestros\ReferenciaLineaGestion.html" />
+    <Content Include="Views\Pages\Crm\Maestros\ReferenciaMarcaConsulta.html" />
+    <Content Include="Views\Pages\Crm\Maestros\ReferenciaMarcaGestion.html" />
     <Content Include="Views\Pages\Crm\Maestros\ReferenciasConsulta.html" />
     <Content Include="Views\Pages\Crm\Maestros\ReferenciasGestion.html" />
     <Content Include="Views\Pages\Crm\Maestros\ResultadosConsulta.html" />
@@ -3678,6 +3689,8 @@
     <Content Include="Views\Pages\General\Terceros\ActividadesEconomicasGestion.html" />
     <Content Include="Views\Pages\General\Terceros\CargosConsulta.html" />
     <Content Include="Views\Pages\General\Terceros\CargosGestion.html" />
+    <Content Include="Views\Pages\General\Terceros\ParentescoConsulta.html" />
+    <Content Include="Views\Pages\General\Terceros\ParentescoGestion.html" />
     <Content Include="Views\Pages\General\Terceros\TercerosConsulta.html" />
     <Content Include="Views\Pages\General\Terceros\TercerosGestion.html" />
     <Content Include="Views\Pages\General\Terceros\TerParametro1Consulta.html" />
@@ -3856,7 +3869,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>54620</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:53630/</IISUrl>
+          <IISUrl>http://localhost:53526/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

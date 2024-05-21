@@ -78,6 +78,7 @@
     <Compile Include="Maestros\Ctrl_CrmParametro2.cs" />
     <Compile Include="Maestros\Ctrl_CrmParametro3.cs" />
     <Compile Include="Maestros\Ctrl_CrmParametro4.cs" />
+    <Compile Include="Maestros\Ctrl_Descuentos.cs" />
     <Compile Include="Maestros\Ctrl_Diagnosticos.cs" />
     <Compile Include="Maestros\Ctrl_Estados.cs" />
     <Compile Include="Maestros\Ctrl_EstadosXTipoEvento.cs" />

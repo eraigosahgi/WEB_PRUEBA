@@ -933,4 +933,13 @@
   <data name="CrmPrioridades" xml:space="preserve">
     <value>2710119</value>
   </data>
+  <data name="CrmDescuentos" xml:space="preserve">
+    <value>2710135</value>
+  </data>
+  <data name="Descuentos" xml:space="preserve">
+    <value>23107020</value>
+  </data>
+  <data name="Parentesco" xml:space="preserve">
+    <value>2310129</value>
+  </data>
 </root>

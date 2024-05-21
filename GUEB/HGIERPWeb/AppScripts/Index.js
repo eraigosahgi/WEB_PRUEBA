@@ -676,6 +676,9 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 		    case "TerParametro2":
 		        PageInfo = { templateUrl: "../Pages/General/Terceros/TerParametro2Consulta.html", tituloPagina: "Maestro de Parametro 2", rutaPagina: "Parametro 2" };
 		        break;
+		    case "Parentesco":
+		        PageInfo = { templateUrl: "../Pages/General/Terceros/ParentescoConsulta.html", tituloPagina: "Parentesco", rutaPagina: "Parentesco" };
+		        break;
 				/*INFORMES ADMINISTRATIVO*/
 			case "InformesCartera":
 				PageInfo = { templateUrl: "../Pages/General/Informes/InformesCartera.html", tituloPagina: "Informes de Cartera", rutaPagina: "Informes" };
@@ -967,6 +970,16 @@ app.controller("indexController", function ($http, $scope, $compile, $location, 
 		    case "Proveedores":
 		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/CompetidoresConsulta.html", tituloPagina: "Proveedores", rutaPagina: "Proveedores" };
 		        break;
+            case "MarcasRef":
+                PageInfo = { templateUrl: "../Pages/Crm/Maestros/ReferenciaMarcaConsulta.html", tituloPagina: "Marcas Referencia", rutaPagina: "MarcasRef" };
+                break;
+		    case "LineasRef":
+		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/ReferenciaLineaConsulta.html", tituloPagina: "Lineas Referencia", rutaPagina: "LineasRef" };
+		        break;
+		    case "Descuentos":
+		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/DescuentosConsulta.html", tituloPagina: "Descuentos", rutaPagina: "Descuentos" };
+		        break;
+
                 // Parametros CRM
 		    case "CrmParametro1":
 		        PageInfo = { templateUrl: "../Pages/Crm/Maestros/CrmParametro1Consulta.html", tituloPagina: "Parametro 1 CRM", rutaPagina: "CrmParametro1" };

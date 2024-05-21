@@ -655,6 +655,15 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 2710135.
+        /// </summary>
+        internal static string CrmDescuentos {
+            get {
+                return ResourceManager.GetString("CrmDescuentos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 2710122.
         /// </summary>
         internal static string CrmDiagnosticos {
@@ -912,6 +921,15 @@ namespace HGIWebApi.Properties {
         internal static string CrmVersiones {
             get {
                 return ResourceManager.GetString("CrmVersiones", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 23107020.
+        /// </summary>
+        internal static string Descuentos {
+            get {
+                return ResourceManager.GetString("Descuentos", resourceCulture);
             }
         }
         
@@ -1632,6 +1650,15 @@ namespace HGIWebApi.Properties {
         internal static string ParametrosGeneralesNom {
             get {
                 return ResourceManager.GetString("ParametrosGeneralesNom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 2310129.
+        /// </summary>
+        internal static string Parentesco {
+            get {
+                return ResourceManager.GetString("Parentesco", resourceCulture);
             }
         }
         
