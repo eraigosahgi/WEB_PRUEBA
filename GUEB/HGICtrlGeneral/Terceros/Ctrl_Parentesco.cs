@@ -19,6 +19,96 @@ namespace HGICtrlGeneral.Terceros
 
         #endregion
 
+        #region Insertar
+        /// <summary>
+        /// Agrega un nuevo registro en TblReferenciaMarca
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+		public TblParentesco Insertar(TblParentesco objeto)
+        {
+            TblParentesco objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = this.Add(objeto);
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Actualizar
+        /// <summary>
+        /// Actualiza un registro existente en TblReferenciaMarca
+        /// </summary>
+        /// <param name="objeto">datos del objeto</param>
+        /// <returns>objeto_retorno</returns>
+		public TblParentesco Actualizar(TblParentesco objeto)
+        {
+            TblParentesco objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                objeto_retorno = Consultar(objeto.StrIdParentesco);
+
+                if (objeto_retorno == null)
+                    throw new ApplicationException("Registro No encontrado.");
+
+                //QUITAR CAMPOS NO DESEADOS
+                objeto_retorno.StrIdParentesco = objeto.StrIdParentesco;
+                objeto_retorno.StrDescripcion = objeto.StrDescripcion;
+                objeto_retorno.IdSeguridad = objeto.IdSeguridad;
+
+                objeto_retorno = this.Edit(objeto_retorno);
+
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
+        #region Eliminar
+        /// <summary>
+		/// Elimina un registro en TblReferenciaMarca
+		/// </summary>
+		/// <param name="objeto">datos del objeto</param>
+		/// <returns>objeto_retorno</returns>
+		public TblParentesco Eliminar(TblParentesco objeto)
+        {
+            TblParentesco objeto_retorno = null;
+
+            try
+            {
+                if (objeto == null)
+                    throw new ApplicationException("No se encontraron datos.");
+
+                this.Delete(objeto);
+                objeto_retorno = objeto;
+            }
+            catch (Exception e)
+            {
+                throw new ApplicationException(e.Message, e.InnerException);
+            }
+
+            return objeto_retorno;
+        }
+        #endregion
+
         #region Consultar
 
         public List<TblParentesco> Consultar()

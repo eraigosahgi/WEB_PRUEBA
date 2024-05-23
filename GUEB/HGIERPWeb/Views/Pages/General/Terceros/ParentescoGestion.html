@@ -1,10 +1,33 @@
-﻿<!DOCTYPE html>
-<html>
-<head>
-    <title></title>
-	<meta charset="utf-8" />
-</head>
-<body>
+﻿<div class="demo-container" ng-app="app" ng-controller="GestionParentescoController">
 
-</body>
-</html>
+    <form id="frmParentesco">
+        <div class="card">
+            <div class="dx-fieldset">
+
+                <div class='dx-field'>
+                    <div class='dx-field-label'>C&oacutedigo</div>
+                    <div class='dx-field-value'>
+                        <div id='txtParentesco_StrIdParentesco'></div>
+                    </div>
+                </div>
+
+                <div class='dx-field'>
+                    <div class='dx-field-label'>Descripci&oacuten</div>
+                    <div class='dx-field-value'>
+                        <div id='txtParentesco_StrDescripcion'></div>
+                    </div>
+                </div>
+
+
+                <div id="validacion_Parentesco"></div>
+
+                <div class="dx-field">
+                    <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                        <div id="BtnCancelarParentesco"></div>
+                        <div id="BtnGuardarParentesco"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

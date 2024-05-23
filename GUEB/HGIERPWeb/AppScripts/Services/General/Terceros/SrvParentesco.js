@@ -33,4 +33,34 @@ app.service('SrvParentesco', function ($http, $location, $q) {
         });
     }
 
+    //Insertar
+    this.Guardar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Parentesco/Insertar/', data: datos, method: 'Post' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+    // Editar Parentesco
+    this.Editar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Parentesco/Actualizar', data: datos, method: 'Put' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
+    // Eliminar Parentesco
+    this.Eliminar = function (datos) {
+        return $http({ url: sessionStorage.getItem("RutaServicios") + '/api/Parentesco/Eliminar?codigo_ctrl=' + datos, method: 'DELETE' }).then(function (response) {
+            return response.data;
+        }, function (response) {
+            ErrorGeneral(response.data);
+            return $q.reject(response.data);
+        });
+    }
+
 });

@@ -26,7 +26,7 @@ namespace HGIWebApi.ApiControllers.General.Terceros
     [Route("api/Parentesco/{action}")]
     public class ParentescoApiController : ApiController
     {
-        private string CodigoOpcion = CodigosPermisos.Terceros;
+        private string CodigoOpcion = CodigosPermisos.CrmParentesco;
 
         #region Actualizar Permisos
         /// <summary>
@@ -38,8 +38,8 @@ namespace HGIWebApi.ApiControllers.General.Terceros
 
             switch (aplicacion)
             {
-                case 27:
-                    CodigoOpcion = CodigosPermisos.CrmParentesco;//Permiso CRM
+                case 23:
+                    CodigoOpcion = CodigosPermisos.Terceros;//Permiso Administrativo
                     break;
                 case 26:
                     CodigoOpcion = CodigosPermisos.PosTerceros;//Permiso POS
@@ -51,9 +51,133 @@ namespace HGIWebApi.ApiControllers.General.Terceros
                     CodigoOpcion = CodigosPermisos.ConTerceros;//Permiso Contable
                     break;
                 default:
-                    CodigoOpcion = CodigosPermisos.Terceros; //Permiso administrativo
+                    CodigoOpcion = CodigosPermisos.CrmParentesco; //Permiso CRM
                     break;
             }
+        }
+        #endregion
+
+        #region Insertar
+        [JwtAuthentication]
+        [HttpPost]
+        public HttpResponseMessage Insertar(TblParentesco Objeto)
+        {
+
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_Parentesco _ctrl = new Ctrl_Parentesco(auth);
+
+
+                //Guardamos registro
+                TblParentesco tabla = _ctrl.Insertar(Objeto);
+
+                //Generamos respuesta de la petición
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+                //Respuesta correcta
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Actualizar
+        [JwtAuthentication]
+        [HttpPut]
+        public HttpResponseMessage Actualizar(TblParentesco Objeto)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Actualizar, User);
+
+                Ctrl_Parentesco _ctrl = new Ctrl_Parentesco(auth);
+
+                TblParentesco tabla = _ctrl.Actualizar(Objeto);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+        }
+        #endregion
+
+        #region Eliminar
+        [JwtAuthentication]
+        [HttpDelete]
+        //VERIFICAR EL TIPO DE VARIABLE DEL PARAMETRO
+        public HttpResponseMessage Eliminar(string codigo_ctrl)
+        {
+            try
+            {
+                ActualizarPermisoAplicacion();
+
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, true, Crud.Consultar, User);
+
+                Ctrl_Parentesco _ctrl = new Ctrl_Parentesco(auth);
+
+                TblParentesco tabla = _ctrl.Consultar(codigo_ctrl);
+
+                tabla = _ctrl.Eliminar(tabla);
+
+                var resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+                    Datos = Convertir(tabla)
+                };
+
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (ExcepcionHgi e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.MensajeResultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
         }
         #endregion
 

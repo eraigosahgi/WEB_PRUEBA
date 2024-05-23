@@ -1,10 +1,40 @@
-﻿<!DOCTYPE html>
-<html>
-<head>
-    <title></title>
-	<meta charset="utf-8" />
-</head>
-<body>
+﻿<div class="demo-container" ng-app="app" ng-controller="GestionDescuentosController">
 
-</body>
-</html>
+    <form id="frmDescuentos">
+        <div class="card">
+            <div class="dx-fieldset">
+
+                <div class='dx-field'>
+                    <div class='dx-field-label'>C&oacutedigo</div>
+                    <div class='dx-field-value'>
+                        <div id='txtDescuentos_StrIdDescuento'></div>
+                    </div>
+                </div>
+
+                <div class='dx-field'>
+                    <div class='dx-field-label'>Descripci&oacuten</div>
+                    <div class='dx-field-value'>
+                        <div id='txtDescuentos_StrDescripcion'></div>
+                    </div>
+                </div>
+
+                <div class='dx-field'>
+                    <div class='dx-field-label'>Descuento</div>
+                    <div class='dx-field-value'>
+                        <div id='txtDescuentos_IntPorDescuento'></div>
+                    </div>
+                </div>
+
+
+                <div id="validacion_Descuentos"></div>
+
+                <div class="dx-field">
+                    <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                        <div id="BtnCancelarDescuentos"></div>
+                        <div id="BtnGuardarDescuentos"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
