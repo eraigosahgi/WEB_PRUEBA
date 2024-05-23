@@ -231,13 +231,13 @@ namespace HGIWebApi.ApiControllers.Crm
 
         [JwtAuthentication]
         [HttpGet]
-        public HttpResponseMessage ConsultarActCasos(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
+        public HttpResponseMessage ConsultarActCasos(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true, bool oportunidad = false)
         {
             try
             {
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
                 Ctrl_Actividades _objeto = new Ctrl_Actividades(auth);
-                var resultado = _objeto.ObtenerFiltrado(loadOptions);
+                var resultado = _objeto.ObtenerFiltrado(loadOptions, oportunidad);
                 return Request.CreateResponse(HttpStatusCode.OK, resultado);
             }
             catch (Exception ex)

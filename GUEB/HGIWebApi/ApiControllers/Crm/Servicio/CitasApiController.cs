@@ -205,6 +205,51 @@ namespace HGIWebApi.ApiControllers
 
         [JwtAuthentication]
         [HttpGet]
+        public HttpResponseMessage ConsultarOportunidad(string oportunidad, bool valida_permiso = true)
+        {
+            try
+            {
+                ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
+
+                Ctrl_Citas _ctrl = new Ctrl_Citas(auth);
+
+                List<TblCitas> datos = _ctrl.Consultar(oportunidad);
+
+                object resultado;
+
+                resultado = new
+                {
+                    auth.App_Opcion_Usuario.Ingresar,
+                    auth.App_Opcion_Usuario.Editar,
+                    auth.App_Opcion_Usuario.Eliminar,
+
+                    Datos = datos.Select(d => new
+                    {
+                        id = d.IdCita,
+                        startDate = d.DatInicio,
+                        endDate = d.DatFinal,
+                        text = d.StrUsuario,
+                        observaciones = d.StrObservaciones,
+                        hora_inicio = (d.DatInicio.HasValue) ? d.DatInicio.Value.ToString("HH:mm:ss") : "",
+                        hora_fin = (d.DatFinal.HasValue) ? d.DatFinal.Value.ToString("HH:mm:ss") : ""
+                    })
+                };
+
+
+                //Respuesta exitosa
+                return Request.CreateResponse(HttpStatusCode.OK, resultado);
+            }
+            catch (Exception e)
+            {
+                //Aqui debemos colocar el objeto con el que se va a responder
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, e.Message);
+            }
+
+
+        }
+
+        [JwtAuthentication]
+        [HttpGet]
         public HttpResponseMessage ConsultarNew(DataSourceLoadOptions loadOptions, int skip, int take, bool valida_permiso = true)
         {
             try

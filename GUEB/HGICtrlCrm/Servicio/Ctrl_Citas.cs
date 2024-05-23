@@ -290,6 +290,18 @@ namespace HGICtrlCrm
             return datos;
         }
 
+        /// <summary>
+        /// Obtiene todos los datos por oportunidad
+        /// </summary>
+        /// <returns>datos</returns>
+        public List<TblCitas> Consultar(string oportunidad)
+        {
+            var datos = (from item in context.TblCitas
+                         where item.Oportunidad.Equals(oportunidad)
+                         select item).ToList();
+
+            return datos;
+        }
 
         /// <summary>
         /// Consulta Generica por devexpress de filtros y paginacion

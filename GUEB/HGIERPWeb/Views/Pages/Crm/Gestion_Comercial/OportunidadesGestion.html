@@ -5,18 +5,55 @@
         /* border-radius: 50%; */
     }
 
-    #txtOportunidades_Satisfaccion .dx-trackbar-wrapper.dx-slider-wrapper .dx-widget.dx-slider-handle .dx-overlay-content.dx-popup-normal {
-        line-height: 0;
-        background-color: #616161;
-        color: #fff;
-        box-shadow: none;
-        border-radius: 4px;
-        min-height: auto;
-        display: block !important;
-        opacity: .6;
-        transform: translate(-19px, 16px) !important;
-        left: 7px;
+        #txtOportunidades_Satisfaccion .dx-trackbar-wrapper.dx-slider-wrapper .dx-widget.dx-slider-handle .dx-overlay-content.dx-popup-normal {
+            line-height: 0;
+            background-color: #616161;
+            color: #fff;
+            box-shadow: none;
+            border-radius: 4px;
+            display: block !important;
+            opacity: .6;
+            transform: translate(-19px, 16px) !important;
+            left: 7px;
+        }
+
+    .dx-overlay-wrapper.dx-scheduler-appointment-popup {
+        display: none !important;
     }
+
+    .dx-scheduler-header.dx-widget .dx-toolbar.dx-widget.dx-visibility-change-handler.dx-collection .dx-toolbar-after .dx-item.dx-toolbar-item.dx-toolbar-button.dx-scheduler-view-switcher {
+        display: none !important;
+        z-index: -1 !important;
+    }
+
+    .dx-overlay-wrapper.dx-scheduler-overlay-panel.dx-overlay-shader {
+        display: none !important;
+        z-index: -1 !important;
+    }
+
+    .dx-overlay-wrapper.dx-overlay-content {
+        z-index: -1 !important;
+        display: none !important;
+    }
+
+    .dx-overlay-wrapper.dx-scheduler-overlay-panel {
+        z-index: -1 !important;
+        display: none !important;
+    }
+
+    #agendaOportunidades .dx-scheduler-container .dx-scheduler-header.dx-widget .dx-toolbar.dx-widget.dx-visibility-change-handler.dx-collection .dx-toolbar-after .dx-item.dx-toolbar-item.dx-toolbar-button.dx-scheduler-view-switcher.dx-toolbar-item-auto-hide {
+        display: none !important;
+    } 
+
+
+    #AgregarCita {
+        margin-top: 6px;
+        margin-right: 5px;
+    }
+
+        #AgregarCita:hover {
+            background-color: #2b9d2b !important;
+        }
 </style>
 
 <div class="demo-container" ng-app="app" ng-controller="GestionOportunidadesController">
@@ -278,7 +315,8 @@
                     <!-- Pestaña Agenda -->
                     <div class="tab-pane p-0" id="Oportunidades_Tabs_Citas">
                         <div id="card-body">
-                            <div id="gridOportunidadesCitas"></div>
+                            <!--<div id="gridOportunidadesCitas"></div>-->
+                            <div id="agendaOportunidades"></div>
                         </div>
                     </div>
                     <!--// Pestaña Agenda -->
@@ -302,3 +340,188 @@
 
 </div>
 
+<div id="popup_oportunidades_agregar">
+    <div class="popup-content">
+        <br />
+        <div class="row">
+            <div class="col-12">
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Usuario</div>
+                            <div class='dx-field-value'>
+                                <div class='txtOportunidades_Citas_Usuario'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Actividad</div>
+                            <div class='dx-field-value'>
+                                <div class='txtOportunidades_Citas_Actividad'></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Estado</div>
+                            <div class='dx-field-value'>
+                                <div class='txtOportunidades_Citas_Estado'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Fecha Inicial</div>
+                            <div class='dx-field-value'>
+                                <div class='txtOportunidades_Citas_FechaI'></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Fecha Final</div>
+                            <div class='dx-field-value'>
+                                <div class='txtOportunidades_Citas_FechaF'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class='dx-field'>
+                                <div class='txtOportunidades_Citas_Recordar'></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class='dx-field'>
+                                <div class='txtOportunidades_Citas_Agendar'></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class='dx-field'>
+                    <div class='dx-field-label'>Observaciones</div>
+                    <div class='dx-field-value'>
+                        <div class='txtOportunidades_Citas_Observaciones'></div>
+                    </div>
+                </div>
+
+                <div class="dx-field">
+                    <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                        <div id="BtnGuardarCitasOportunidades"></div>
+                        <div class="BtnCancelarCitasOportunidades"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="validacion_Citas_Oportunidades"></div>
+
+    </div>
+</div>
+
+<div id="popup_oportunidades_actualizar">
+    <div class="popup-content">
+        <br />
+        <div class="row">
+            <div class="col-12">
+                <div class="row">
+                    <div class="col-12">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Usuario</div>
+                            <div class='dx-field-value'>
+                                <div class='txtOportunidades_Citas_Usuario'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Actividad</div>
+                            <div class='dx-field-value'>
+                                <div class='txtOportunidades_Citas_Actividad'></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Estado</div>
+                            <div class='dx-field-value'>
+                                <div class='txtOportunidades_Citas_Estado'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Fecha Inicial</div>
+                            <div class='dx-field-value'>
+                                <div class='txtOportunidades_Citas_FechaI'></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class='dx-field'>
+                            <div class='dx-field-label'>Fecha Final</div>
+                            <div class='dx-field-value'>
+                                <div class='txtOportunidades_Citas_FechaF'></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class='dx-field'>
+                            <div class='txtOportunidades_Citas_Recordar'></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class='dx-field'>
+                            <div class='txtOportunidades_Citas_Agendar'></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class='dx-field'>
+                    <div class='dx-field-label'>Observaciones</div>
+                    <div class='dx-field-value'>
+                        <div class='txtOportunidades_Citas_Observaciones'></div>
+                    </div>
+                </div>
+
+                <div class="dx-field">
+                    <div class="col-md-12 text-right" style="z-index: 9; margin-top:20px;">
+                        <div id="BtnActualizarCitasOportunidades"></div>
+                        <div class="BtnCancelarCitasOportunidades"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="validacion_Citas_Oportunidades"></div>
+
+    </div>
+</div>

@@ -178,7 +178,7 @@ namespace HGICtrlCrm
         /// </summary>
         /// <param name="loadOptions"></param>
         /// <returns>resultado</returns>
-        public LoadResult ObtenerFiltrado(DataSourceLoadOptions loadOptions)
+        public LoadResult ObtenerFiltrado(DataSourceLoadOptions loadOptions, bool oportunidad = false)
         {
             try
             {
@@ -186,7 +186,14 @@ namespace HGICtrlCrm
                 context.Configuration.LazyLoadingEnabled = false;
                 try
                 {
-                    resultado = DataSourceLoader.Load(context.TblActividades.Where(x => x.IntTipo == 0 || x.IntTipo == 2), loadOptions);
+                    if (oportunidad)
+                    {
+                        resultado = DataSourceLoader.Load(context.TblActividades.Where(x => x.IntTipo == 0 || x.IntTipo == 1), loadOptions);
+                    }
+                    else
+                    {
+                        resultado = DataSourceLoader.Load(context.TblActividades.Where(x => x.IntTipo == 0 || x.IntTipo == 2), loadOptions);
+                    }
                     return resultado;
                 }
                 catch (Exception e)
