@@ -741,6 +741,7 @@ namespace HGICtrlGeneral.Usuarios
                 objeto_retorno.StrVendedor = objeto.StrVendedor;
                 objeto_retorno.StrNombre = objeto.StrNombre;
                 objeto_retorno.IntEstadoUsuario = objeto.IntEstadoUsuario;
+                objeto_retorno.OtrosUsuarios = objeto.OtrosUsuarios;
 
                 //Si la clave cifrada es distinta a la clave actual, entonces tomamos la clave actual y la ciframos.
                 if (objeto_retorno.StrClave != objeto.StrClave)

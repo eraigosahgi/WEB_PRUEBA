@@ -19,6 +19,7 @@ var txt_hgi_usuario_id,
 	txt_hgi_usuario_mail,
 	txt_hgi_usuario_clave,
 	txt_hgi_usuario_activo,
+    txt_hgi_usuario_MuestraUsuarios,
 	txt_hgi_usuario_Proceso = "Nuevo",
 	txt_hgi_usuario_IdSeguridad
 
@@ -171,6 +172,19 @@ app.controller('ConsultaUsuariosController', function ConsultaUsuariosController
                             Documento_Indice++;
                             $('<div ></div>').dxCheckBox({
                                 value: options.data.IntEstadoUsuario,
+                                readOnly: true,
+                            }).appendTo(container);
+                        }
+                    },
+                    {
+                        caption: "Otros Usuarios",
+                        dataField: "OtrosUsuarios",
+                        width: "10%",
+                        alignment: "center",
+                        cellTemplate: function (container, options) {
+                            Documento_Indice++;
+                            $('<div ></div>').dxCheckBox({
+                                value: options.data.OtrosUsuarios,
                                 readOnly: true,
                             }).appendTo(container);
                         }
@@ -387,9 +401,18 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         }
     });
 
+    // Muestra Usuarios
+    $("#txtUsuario_MuestraUsuarios").dxCheckBox({
+        tabIndex: 10511006,
+        text: "Muestra Usuarios",
+        onValueChanged: function (data) {
+            txt_hgi_usuario_MuestraUsuarios = data.value;
+        }
+    });
+
     //Botón guardar
     $("#BtnGuardarUsuario").dxButton({
-        tabIndex: 10511006,
+        tabIndex: 10511007,
         icon: 'save',
         text: "Guardar",
         type: "default",
@@ -455,6 +478,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                 StrMail: txt_hgi_usuario_mail,
                 StrClave: txt_hgi_usuario_clave,
                 IntEstadoUsuario: (txt_hgi_usuario_activo) ? 1 : 0,
+                OtrosUsuarios: (txt_hgi_usuario_MuestraUsuarios) ? 1 : 0
             });
 
             SrvUsuarios.Guardar(ObjUsuarios).then(function (data) {
@@ -467,6 +491,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                     StrClave: data.StrClave,
                     StrMail: data.StrMail,
                     IntEstadoUsuario: data.IntEstadoUsuario,
+                    OtrosUsuarios: data.OtrosUsuarios,
                     Permiso: {
                         Agregar: Agregar,
                         Editar: Editar,
@@ -510,6 +535,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                 StrMail: txt_hgi_usuario_mail,
                 StrClave: txt_hgi_usuario_clave,
                 IntEstadoUsuario: (txt_hgi_usuario_activo) ? 1 : 0,
+                OtrosUsuarios: (txt_hgi_usuario_MuestraUsuarios) ? 1 : 0,
             });
 
             SrvUsuarios.Editar(ObjUsuarios, CodigoUsuarioGlobal).then(function (data) {
@@ -522,6 +548,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
                     StrMail: data.StrMail,
                     StrClave: data.StrClave,
                     IntEstadoUsuario: data.IntEstadoUsuario,
+                    OtrosUsuarios: data.OtrosUsuarios,
                     Permiso: {
                         Agregar: Agregar,
                         Editar: Editar,
@@ -605,6 +632,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         $("#txtUsuarios_StrMail").dxTextBox({ value: data.StrMail }).dxValidator({ validationRules: [] });
         $("#txtUsuarios_StrClave").dxTextBox({ value: data.StrClave });
         $("#txtUsuario_Activo").dxCheckBox({ value: data.IntEstadoUsuario });
+        $("#txtUsuario_MuestraUsuarios").dxCheckBox({ value: data.OtrosUsuarios });
 
         txt_hgi_usuario_Proceso = "Editar";
 
@@ -640,6 +668,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
         $("#txtUsuarios_StrMail").dxTextBox({ value: "" }).dxValidator({ validationRules: [] });
         $("#txtUsuarios_StrClave").dxTextBox({ value: "" });
         $("#txtUsuario_Activo").dxCheckBox({ value: "" });
+        $("#txtUsuario_MuestraUsuarios").dxCheckBox({ value: "" });
 
         Set_Vendedor("");
         txt_hgi_usuario_Proceso = "Nuevo";
@@ -656,7 +685,7 @@ app.controller('GestionUsuariosController', function GestionUsuariosController($
 
     // Botón Cerrar
     $("#BtnCancelarUsuario").dxButton({
-        tabIndex: 10511007,
+        tabIndex: 10511008,
         icon: "close",
         text: "Cerrar",
         type: "normal",

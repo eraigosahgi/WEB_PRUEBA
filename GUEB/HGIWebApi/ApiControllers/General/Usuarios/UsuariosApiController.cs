@@ -342,6 +342,7 @@ namespace HGIWebApi.ApiControllers
                             Usuario.StrMail,
                             Usuario.StrVendedor,
                             Usuario.IntEstadoUsuario,
+                            Usuario.OtrosUsuarios,
                         })
                     };
                 }
@@ -508,6 +509,7 @@ namespace HGIWebApi.ApiControllers
                         Usuario.StrMail,
                         Usuario.StrVendedor,
                         Usuario.IntEstadoUsuario,
+                        Usuario.OtrosUsuarios,
                     }
                 });
 
@@ -563,6 +565,7 @@ namespace HGIWebApi.ApiControllers
                         Usuario.StrMail,
                         Usuario.StrVendedor,
                         Usuario.IntEstadoUsuario,
+                        Usuario.OtrosUsuarios,
                     }
                 };
                 //Respuesta correcta
@@ -617,6 +620,7 @@ namespace HGIWebApi.ApiControllers
                         Usuario.StrMail,
                         Usuario.StrVendedor,
                         Usuario.IntEstadoUsuario,
+                        Usuario.OtrosUsuarios,
                     }
                 };
 
@@ -670,6 +674,7 @@ namespace HGIWebApi.ApiControllers
                         Usuario.StrMail,
                         Usuario.StrVendedor,
                         Usuario.IntEstadoUsuario,
+                        Usuario.OtrosUsuarios,
                     }
                 };
 
