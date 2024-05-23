@@ -4,6 +4,9 @@
         height: 25px;
     }
 </style>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 <div class="demo-container" ng-app="app" ng-controller="ConsultaWmsPedidosController">
 
     <form id="frmPedidos">
@@ -115,6 +118,15 @@
                                 <div class="dx-field-label" style="color:white !important">Nueva Ruta</div>
                                 <div class="dx-field-value">
                                     <div id="WmsPedidos_Asignar_ParametroDoc1"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="">
+                            <div class="dx-field">
+                                <div class="dx-field-label" style="color:white !important">Nuevo Transportador</div>
+                                <div class="dx-field-value">
+                                    <div id="WmsPedidos_Asignar_Transportador"></div>
                                 </div>
                             </div>
                         </div>

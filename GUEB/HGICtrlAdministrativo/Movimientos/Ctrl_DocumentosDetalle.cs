@@ -976,9 +976,10 @@ namespace HGICtrlAdministrativo.Movimientos
                     new SqlParameter("@Bodega", bodega),
                     new SqlParameter("@IdSeguridad", detalle.IdSeguridad),
                     new SqlParameter("@IntCantidadDoc", detalle.IntCantidadDoc),
+                    new SqlParameter("@StrUbicacion", detalle.StrUbicacion),
                 };
 
-                string cambio_bodega= " IntBodega = @Bodega , IntCantidadDoc=@IntCantidadDoc ";
+                string cambio_bodega= " IntBodega = @Bodega , IntCantidadDoc=@IntCantidadDoc, StrUbicacion = @StrUbicacion ";
 
                 string sql_script = string.Format("UPDATE TblDetalleDocumentos set {0} ", cambio_bodega)
 

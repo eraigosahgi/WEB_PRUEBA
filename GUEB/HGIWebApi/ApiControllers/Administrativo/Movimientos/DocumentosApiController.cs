@@ -2290,8 +2290,14 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 foreach (var item in TblDocumentos)
                 {
                     TblDocumentos doc = _documento.ConsultarPorCodigo(item.IntTransaccion, item.IntDocumento);
-
-                    doc.StrParametroDoc = item.StrParametroDoc;
+                    if (!string.IsNullOrEmpty(item.StrParametroDoc))
+                    {
+                        doc.StrParametroDoc = item.StrParametroDoc;
+                    }
+                    if (!string.IsNullOrEmpty(item.StrTransportador))
+                    {
+                        doc.StrTransportador = item.StrTransportador;
+                    }
 
                     //Guardamos registro
                     TblDocumentos documento = _documento.Edit(doc);
@@ -2448,7 +2454,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 }
 
                 var result = respuesta.Select(d => new
-                {                    
+                {
                     d.mensaje,
                     d.doc.IntDocumento
                 });

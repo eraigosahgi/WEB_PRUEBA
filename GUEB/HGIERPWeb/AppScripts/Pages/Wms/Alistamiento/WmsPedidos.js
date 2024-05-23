@@ -217,6 +217,69 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
     }
     llenarAsignarParametroDoc1();
 
+
+
+    //ParametroDoc1 Asignacion
+    function llenarAsignarTransportador() {
+        let url = "/api/Transportadores/ConsultarNew?valida_permiso=false";
+        let codigo = "StrIdTransportador";
+        let descripcion = "StrDescripcion";
+        let titulo = "Transportador";
+        $('#WmsPedidos_Asignar_Transportador').dxLookup({
+            tabIndex: index,
+            //*****************************************************************
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: codigo,
+                loadUrl: sessionStorage.getItem("RutaServicios") + url,
+                loadParams: { select: "[ '" + codigo + "','" + descripcion + "']" },
+                onBeforeSend: function (method, ajaxOptions) {
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            //*****************************************************************		
+            searchExpr: [codigo, descripcion],
+            valueExpr: codigo,
+            displayExpr: descripcion,
+            showPopupTitle: false,
+            placeholder: "Seleccionar " + titulo,
+            useNativeScrolling: true,
+            cancelButtonText: "Cancelar",
+            showClearButton: true,
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            onValueChanged: function (e) {
+                if ($('#gridWmsPedidos').dxDataGrid("instance").getSelectedRowsData().length > 0) {
+                    if (e.value != null) {
+                        $("#WmsPedidos_Actualizar").dxButton({ visible: true });
+                    } else {
+                        $("#WmsPedidos_Actualizar").dxButton({ visible: false });
+                    }
+                } else {
+                    $("#WmsPedidos_Actualizar").dxButton({ visible: false });
+                }
+            },
+            fieldTemplate: function (datos) {
+                try {
+                    return datos[descripcion];
+                } catch (e) {
+
+                }
+            },
+            itemTemplate: function (datos) {
+
+                return datos[codigo] + ' - ' + datos[descripcion];
+            },
+
+        });
+
+    }
+    llenarAsignarTransportador();
+
+
     //Tercero
     function llenarTercero() {
         let url = "/api/Terceros/Obtener?valida_permiso=false";
@@ -419,7 +482,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
         text: "Actualizar",
         type: "success",
         onClick: function (e) {
-            ActualizarRuta($('#gridWmsPedidos').dxDataGrid("instance").getSelectedRowsData(), $('#WmsPedidos_Asignar_ParametroDoc1').dxLookup("instance").option().value, true);
+            ActualizarRuta($('#gridWmsPedidos').dxDataGrid("instance").getSelectedRowsData(), $('#WmsPedidos_Asignar_ParametroDoc1').dxLookup("instance").option().value, true, $('#WmsPedidos_Asignar_Transportador').dxLookup("instance").option().value);
 
         }
     });
@@ -544,13 +607,13 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                     },
                     {
                         dataField: "Fecha",
-                        caption: "Fecha2",
+                        caption: "Fecha",
                         dataType: "date",
                         format: "yyyy-MM-dd",
                     },
                     {
                         dataField: "Vence",
-                        caption: "Vence2",
+                        caption: "Vence",
                         dataType: "date",
                         format: "yyyy-MM-dd",
                     },
@@ -585,6 +648,32 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                         }
                     },
                     {
+                        dataField: "StrTransportador",
+                        caption: "Transportador",
+                        cellTemplate: function (container, options) {
+                            $('<div id="WmsPedidos_Transportador_' + options.data.Documento + '"></div>').dxLookup({
+                                dataSource: DevExpress.data.AspNet.createStore({
+                                    key: 'StrIdTransportador',
+                                    loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Transportadores/ConsultarNew?valida_permiso=false',
+                                    onBeforeSend: function (method, ajaxOptions) {
+                                        ajaxOptions.headers = {
+                                            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                        };
+                                    }
+                                }),
+                                value: options.data.StrTransportador,
+                                inputAttr: {
+                                    id: "WmsPedidos_Transportador_cursor_" + options.data.Documento,
+                                },
+                                valueExpr: 'StrIdTransportador',
+                                displayExpr: 'StrDescripcion',
+                                onValueChanged: function (e) {
+                                    $("#WmsPedidos_Ruta_Boton_" + options.data.Documento).dxButton({ visible: true });
+                                },
+                            }).appendTo(container);
+                        }
+                    },
+                    {
                         caption: "",
                         cellTemplate: function (container, options) {
                             $("<div id='WmsPedidos_Ruta_Boton_" + options.data.Documento + "'></div>").dxButton({
@@ -599,7 +688,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                     style: "width: 100%; text-align:center;",
                                 },
                                 onClick: function (e) {
-                                    ActualizarRuta(options.data, $('#WmsPedidos_Ruta_' + options.data.Documento).dxLookup("instance").option().value, false);
+                                    ActualizarRuta(options.data, $('#WmsPedidos_Ruta_' + options.data.Documento).dxLookup("instance").option().value, false, $('#WmsPedidos_Transportador_' + options.data.Documento).dxLookup("instance").option().value);
                                     $("#WmsPedidos_Ruta_Boton_" + options.data.Documento).dxButton({ visible: false });
                                 }
                             }).appendTo(container);
@@ -752,8 +841,36 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                              dataField: "IntTotal",
                                              caption: "Total",
                                          },
+                                         {
+                                             dataField: "StrUbicacion",
+                                             caption: "Ubicación",
+                                             width: '150px',
+                                             cellTemplate: function (container, options) {
+                                                 $('<div id="WmsPedidos_Detalle_Ubicacion_' + options.data.IdSeguridad + '"></div>').dxLookup({
+                                                     dataSource: DevExpress.data.AspNet.createStore({
+                                                         key: 'StrIdUbicacion',
+                                                         loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Ubicaciones/ConsultarNew?valida_permiso=false',
+                                                         onBeforeSend: function (method, ajaxOptions) {
+                                                             ajaxOptions.headers = {
+                                                                 'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                                                             };
+                                                         }
+                                                     }),
+                                                     value: options.data.StrUbicacion,
+                                                     inputAttr: {
+                                                         id: "WmsPedidos_Detalle_Ubicacion_cursor_" + options.data.IdSeguridad,
+                                                     },
+                                                     valueExpr: 'StrIdUbicacion',
+                                                     displayExpr: 'StrDescripcion',
+                                                     onValueChanged: function (e) {
+                                                         $("#WmsPedidos_Detalle_Boton_" + options.data.IdSeguridad).dxButton({ visible: true });
+                                                     },
+
+                                                 }).appendTo(container);
+                                             }
+                                         },
                                           {
-                                              caption: "",
+                                              caption: "Gestión",
                                               width: '120px',
                                               cellTemplate: function (container, options) {
                                                   $("<div id='WmsPedidos_Detalle_Boton_" + options.data.IdSeguridad + "'></div>").dxButton({
@@ -770,12 +887,13 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                                                       onClick: function (e) {
                                                           options.data.IntBodega = $('#WmsPedidos_Detalle_Bodega_' + options.data.IdSeguridad).dxLookup("instance").option().value;
                                                           options.data.IntCantidadDoc = $('#WmsPedidos_Detalle_Cantidad_' + options.data.IdSeguridad).dxNumberBox("instance").option().value;
+                                                          options.data.StrUbicacion = $('#WmsPedidos_Detalle_Ubicacion_' + options.data.IdSeguridad).dxLookup("instance").option().value;
                                                           ActualizarBodegaProducto(options.data);
-
                                                       }
                                                   }).appendTo(container);
                                               }
-                                          }
+                                          },
+
                                         ],
                                         summary: {
                                             totalItems: [{
@@ -969,6 +1087,9 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
 
 
     function ObtenerProductosAgrupados() {
+
+        window.jsPDF = window.jspdf.jsPDF;
+
         let data_consulta = [];
         data_grid.forEach(function (d) {
 
@@ -1000,6 +1121,61 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                     showColumnLines: true,
                     showBorders: true,
                     allowColumnResizing: true,
+                    onToolbarPreparing: function (e) {
+                        var dataGrid = e.component;
+
+                        e.toolbarOptions.items.unshift({
+
+                            location: "after",
+                            widget: "dxButton",
+                            title: 'Exportar a Excel',
+                            options: {
+                                icon: "xlsxfile",
+                                title: 'Exportar a Excel',
+                                elementAttr: {
+                                    title: "Exportar a Excel"
+                                },
+                                onClick: function () {
+                                    const dataGrid1 = $('#gridWmsPedidosProductosAgrupados').dxDataGrid('instance');
+                                    const workbook = new ExcelJS.Workbook();
+                                    const worksheet = workbook.addWorksheet('Informe');
+
+                                    DevExpress.excelExporter.exportDataGrid({
+                                        component: dataGrid1,
+                                        worksheet,
+                                        autoFilterEnabled: true,
+                                    }).then(() => {
+                                        workbook.xlsx.writeBuffer().then((buffer) => {
+                                            saveAs(new Blob([buffer], { type: 'application/octet-stream' }), 'Informe.xlsx');
+                                        });
+                                    });
+                                }
+                            }
+                        },
+                        {
+                            location: "after",
+                            widget: "dxButton",
+                            options: {
+                                icon: "pdffile",
+                                title: 'Exportar a PDF',
+                                elementAttr: {
+                                    title: "Exportar a PDF"
+                                },
+                                onClick: function () {
+                                    const dataGrid1 = $('#gridWmsPedidosProductosAgrupados').dxDataGrid('instance');
+                                    const doc = new jsPDF();
+
+                                    DevExpress.pdfExporter.exportDataGrid({
+                                        jsPDFDocument: doc,
+                                        component: dataGrid1,
+                                        indent: 5,
+                                    }).then(() => {
+                                        doc.save('Informe.pdf');
+                                    });
+                                }
+                            }
+                        })
+                    },
                     onCellPrepared: function (options) {
                         var fieldData = options.value,
                             fieldHtml = "";
@@ -1138,7 +1314,7 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
     }
 
 
-    function ActualizarRuta(Documentos, Ruta, Actualiza_Grid) {
+    function ActualizarRuta(Documentos, Ruta, Actualiza_Grid, Transportador) {
         let data_consulta = [];
         try {
             Documentos.forEach(function (d) {
@@ -1146,7 +1322,8 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
                 documentos = {
                     IntTransaccion: d.Transaccion,
                     IntDocumento: d.Documento,
-                    StrParametroDoc: Ruta
+                    StrParametroDoc: Ruta,
+                    StrTransportador: Transportador
                 }
 
                 data_consulta.push(documentos);
@@ -1155,7 +1332,9 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
             documentos = {
                 IntTransaccion: Documentos.Transaccion,
                 IntDocumento: Documentos.Documento,
-                StrParametroDoc: Ruta
+                StrParametroDoc: Ruta,
+                StrTransportador: Transportador
+
             }
 
             data_consulta.push(documentos);
@@ -1192,7 +1371,8 @@ app.controller('ConsultaWmsPedidosController', function ConsultaWmsPedidosContro
             IntDocumento: Detalle.IntDocumento,
             StrProducto: Detalle.StrProducto,
             IntBodega: Detalle.IntBodega,
-            IntCantidadDoc: Detalle.IntCantidadDoc
+            IntCantidadDoc: Detalle.IntCantidadDoc,
+            StrUbicacion: Detalle.StrUbicacion
         }
 
 

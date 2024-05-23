@@ -788,7 +788,8 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                     det.StrSerie2,
                     det.StrSerie3,
                     det.IntCantidadDoc,
-                    IntTotal = (det.IntValorTotal) + (det.IntValorIva + det.IntVrImpuesto1 + det.IntVrImpuesto2) - det.IntValorDescuento
+                    det.StrUbicacion,
+                    IntTotal = (det.IntValorTotal) + (det.IntValorIva + det.IntVrImpuesto1 + det.IntVrImpuesto2) - det.IntValorDescuento                    
                 });
 
                 //Respuesta exitosa
@@ -824,11 +825,12 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 foreach (var item in datos)
                 {
                     item.IntCantidadDoc = DocumentosDetalle.IntCantidadDoc;
+                    item.StrUbicacion = DocumentosDetalle.StrUbicacion;
                     _detalle.ActualizarBodegaDetalle(item, DocumentosDetalle.IntBodega);
                 }
 
                 return Request.CreateResponse(HttpStatusCode.OK, "");
-            }           
+            }
             catch (Exception e)
             {
                 //Aqui debemos colocar el objeto con el que se va a responder
