@@ -942,4 +942,10 @@
   <data name="Parentesco" xml:space="preserve">
     <value>2310129</value>
   </data>
+  <data name="Ubicaciones" xml:space="preserve">
+    <value>23101311</value>
+  </data>
+  <data name="Transportadores" xml:space="preserve">
+    <value>23101492</value>
+  </data>
 </root>

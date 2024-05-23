@@ -461,6 +461,7 @@
     <Compile Include="ApiControllers\General\Contable\PlanContableApiController.cs" />
     <Compile Include="ApiControllers\General\Formatos\PlantillasApiController.cs" />
     <Compile Include="ApiControllers\General\ImpuestosUnidades\BancosApiController.cs" />
+    <Compile Include="ApiControllers\General\ImpuestosUnidades\TransportadoresApiController.cs" />
     <Compile Include="ApiControllers\General\Informes\InformeCostoApiController.cs" />
     <Compile Include="ApiControllers\General\Interfaz\ArchivosApiController.cs" />
     <Compile Include="ApiControllers\General\Interfaz\ContabilidadApiController.cs" />
@@ -479,6 +480,7 @@
     <Compile Include="ApiControllers\General\ImpuestosUnidades\UnidadesApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\DepartamentosApiController.cs" />
     <Compile Include="ApiControllers\General\Localizacion\DocParametro1ApiController.cs" />
+    <Compile Include="ApiControllers\General\Localizacion\UbicacionesApiController.cs" />
     <Compile Include="ApiControllers\General\Opciones\OpcionesController.cs" />
     <Compile Include="ApiControllers\General\Perfiles\OpcionesExtrasPorPerfilApiController.cs" />
     <Compile Include="ApiControllers\General\Perfiles\PerfilesApiController.cs" />

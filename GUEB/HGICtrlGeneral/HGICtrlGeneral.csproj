@@ -112,6 +112,7 @@
     <Compile Include="Correos\Ctrl_Mail.cs" />
     <Compile Include="Ctrl_Imagenes.cs" />
     <Compile Include="ImpuestosUnidades\Ctrl_Bancos.cs" />
+    <Compile Include="ImpuestosUnidades\Ctrl_Transportadores.cs" />
     <Compile Include="Interfaz\Ctrl_Archivos.cs" />
     <Compile Include="Interfaz\Ctrl_Contabilidad.cs" />
     <Compile Include="Interfaz\Ctrl_Movimiento.cs" />
@@ -121,6 +122,7 @@
     <Compile Include="Localizacion\Ctrl_Barrios.cs" />
     <Compile Include="Localizacion\Ctrl_DocParametro1.cs" />
     <Compile Include="Localizacion\Ctrl_Sectores.cs" />
+    <Compile Include="Localizacion\Ctrl_Ubicaciones.cs" />
     <Compile Include="Localizacion\Ctrl_Zonas.cs" />
     <Compile Include="PagosElectronicos\Ctrl_Pagos.cs" />
     <Compile Include="Perfiles\Ctrl_OpcionesExtrasPorPerfil.cs" />

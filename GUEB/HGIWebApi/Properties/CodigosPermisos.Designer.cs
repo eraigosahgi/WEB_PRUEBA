@@ -2464,11 +2464,29 @@ namespace HGIWebApi.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 23101492.
+        /// </summary>
+        internal static string Transportadores {
+            get {
+                return ResourceManager.GetString("Transportadores", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 2530117.
         /// </summary>
         internal static string Turnos {
             get {
                 return ResourceManager.GetString("Turnos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 23101311.
+        /// </summary>
+        internal static string Ubicaciones {
+            get {
+                return ResourceManager.GetString("Ubicaciones", resourceCulture);
             }
         }
         
