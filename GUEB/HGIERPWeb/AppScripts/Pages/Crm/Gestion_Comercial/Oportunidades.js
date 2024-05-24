@@ -343,7 +343,7 @@ app.controller('ConsultaOportunidadesController', function ConsultaOportunidades
 });
 
 //Controlador de gestión de la Oportunidades
-app.controller('GestionOportunidadesController', function GestionOportunidadesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvOportunidades) {
+app.controller('GestionOportunidadesController', function GestionOportunidadesController($scope, $rootScope, $location, SrvComboTabla, SrvListaGenerica, SrvOportunidades, SrvCitas) {
 
     var Valores_Defecto = JSON.parse(sessionStorage.getItem("Valores_Defecto"));
     var Usuario_Actual = JSON.parse(sessionStorage.getItem("DatosUsuario"))[0].StrIdUsuario;
@@ -394,14 +394,14 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
 		Proceso = "Nuevo";
 
-    var Datos_Oportunidades_Citas_Usuario,
-        Datos_Oportunidades_Citas_Actividad,
-        Datos_Oportunidades_Citas_Estado,
+    var Datos_Oportunidades_Citas_Usuario = "",
+        Datos_Oportunidades_Citas_Actividad = "",
+        Datos_Oportunidades_Citas_Estado = "",
         Datos_Oportunidades_Citas_FechaI,
         Datos_Oportunidades_Citas_FechaF,
-        Datos_Oportunidades_Citas_Recordar,
-        Datos_Oportunidades_Citas_Agendar,
-        Datos_Oportunidades_Citas_Observaciones;
+        Datos_Oportunidades_Citas_Recordar = false,
+        Datos_Oportunidades_Citas_Agendar = false,
+        Datos_Oportunidades_Citas_Observaciones = "";
 
     var ValidarGestionOportunidades = "ValidarGestionOportunidades";
 
@@ -415,6 +415,13 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
     $("#validacion_Citas_Oportunidades").dxValidationSummary(
 	{
 	    validationGroup: ValidarCitasOportunidades
+	});
+
+    var ValidarCitasOportunidadesAct = "ValidarCitasOportunidadesAct";
+
+    $("#validacion_Citas_Oportunidades_Act").dxValidationSummary(
+	{
+	    validationGroup: ValidarCitasOportunidadesAct
 	});
 
     // Código
@@ -658,7 +665,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     $('#txtOportunidades_Fecha').dxDateBox({
         tabIndex: codpermiso_Oportunidades + '10',
-        dataType: "date",
+        type: "date",
         displayFormat: "yyyy-MM-dd",
         accessKey: 'Oportunidades_Fecha',
         onValueChanged: function (data) {
@@ -669,7 +676,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     $('#txtOportunidades_CierreEst').dxDateBox({
         tabIndex: codpermiso_Oportunidades + '11',
-        dataType: "date",
+        type: "date",
         displayFormat: "yyyy-MM-dd",
         accessKey: 'Oportunidades_CierreEst',
         onValueChanged: function (data) {
@@ -680,7 +687,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
     $('#txtOportunidades_FechaCierre').dxDateBox({
         tabIndex: codpermiso_Oportunidades + '12',
-        dataType: "date",
+        type: "date",
         displayFormat: "yyyy-MM-dd",
         accessKey: 'Oportunidades_FechaCierre',
         onValueChanged: function (data) {
@@ -1699,29 +1706,19 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         { Codigo: 11, Descripcion: "No Eficaz", }
     ];
 
-    function abrirModalCitasActualizar() {
+    function abrirModalCitasActualizar(Datos_Cita) {
+
         popup_oportunidades_actualizar.show();
 
         // Usuario
-        $(".txtOportunidades_Citas_Usuario").dxLookup({
+        CargarListaLookup("api/Usuarios/ConsultarActivos?valida_permiso=false", "txtOportunidades_Citas_Usuario_Act", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Oportunidades);
+        $("#txtOportunidades_Citas_Usuario_Act").dxLookup({
             tabIndex: codpermiso_Oportunidades + '90',
             dropDownOptions: {
                 hideOnOutsideClick: true,
                 showTitle: true,
             },
-            placeholder: "",
-            dataSource: DevExpress.data.AspNet.createStore({
-                key: 'StrIdUsuario',
-                loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Usuarios/ConsultarActivos?valida_permiso=false`,
-
-                onBeforeSend(method, ajaxOptions) {
-                    ajaxOptions.headers = {
-                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                    };
-                },
-            }),
-            valueExpr: 'StrIdUsuario',
-            displayExpr: 'StrNombre',
+            value: Datos_Cita.text,
             onValueChanged: function (e) {
                 // Obtener valor campo
                 Datos_Oportunidades_Citas_Usuario = e.value;
@@ -1729,46 +1726,27 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 // Validar si el campo está vacío
                 if (Datos_Oportunidades_Citas_Usuario == undefined || Datos_Oportunidades_Citas_Usuario == '') {
                     // Agregar validación
-                    $(".txtOportunidades_Citas_Usuario").dxLookup({}).dxValidator({
-                        validationGroup: ValidarCitasOportunidades,
+                    $("#txtOportunidades_Citas_Usuario_Act").dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasOportunidadesAct,
                         validationRules: [{
                             type: "required",
-                            message: 'El Usuario es requerido.'
+                            message: 'Usuario es requerido(a).'
                         }]
                     });
                 }
             },
-        }).dxValidator({
-            validationGroup: ValidarCitasOportunidades,
-            validationRules: [
-                {
-                    type: 'required',
-                    message: 'El Usuario es requerido.'
-                },
-            ]
-        }).dxLookup('instance');
+        });
 
         //Actividad
-        $(".txtOportunidades_Citas_Actividad").dxLookup({
+        CargarListaLookup("api/Actividades/ConsultarActCasos?valida_permiso=false&oportunidad=true", "txtOportunidades_Citas_Actividad_Act", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Oportunidades);
+        $("#txtOportunidades_Citas_Actividad_Act").dxLookup({
             loadParams: { select: "[ 'StrIdActividad', 'StrDescripcion', 'IntTipo']" },
             tabIndex: codpermiso_Oportunidades + 91,
             dropDownOptions: {
                 hideOnOutsideClick: true,
                 showTitle: true,
             },
-            placeholder: "",
-            dataSource: DevExpress.data.AspNet.createStore({
-                key: 'StrIdActividad',
-                loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Actividades/ConsultarActCasos?valida_permiso=false&oportunidad=true`,
-
-                onBeforeSend(method, ajaxOptions) {
-                    ajaxOptions.headers = {
-                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                    };
-                },
-            }),
-            valueExpr: 'StrIdActividad',
-            displayExpr: 'StrDescripcion',
+            value: Datos_Cita.actividad,
             onValueChanged: function (e) {
                 // Obtener valor campo
                 Datos_Oportunidades_Citas_Actividad = e.value;
@@ -1776,27 +1754,19 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 // Validar si el campo está vacío
                 if (Datos_Oportunidades_Citas_Actividad == undefined || Datos_Oportunidades_Citas_Actividad == '') {
                     // Agregar validación
-                    $(".txtOportunidades_Citas_Actividad").dxLookup({}).dxValidator({
-                        validationGroup: ValidarCitasOportunidades,
+                    $("#txtOportunidades_Citas_Actividad_Act").dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasOportunidadesAct,
                         validationRules: [{
                             type: "required",
-                            message: 'Actividad es requerida.'
+                            message: 'Actividad es requerido(a).'
                         }]
                     });
                 }
             },
-        }).dxValidator({
-            validationGroup: ValidarCitasOportunidades,
-            validationRules: [
-                {
-                    type: 'required',
-                    message: 'Actividad es requerida.'
-                },
-            ]
-        }).dxLookup('instance');
+        });
 
         //Estado
-        $(".txtOportunidades_Citas_Estado").dxLookup({
+        $("#txtOportunidades_Citas_Estado_Act").dxLookup({
             items: estados_citas,
             displayExpr: "Descripcion",
             valueExpr: "Codigo",
@@ -1806,6 +1776,8 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 hideOnOutsideClick: true,
                 showTitle: true,
             },
+            showClearButton: true,
+            value: Datos_Cita.estado,
             onValueChanged: function (e) {
                 // Obtener valor campo
                 Datos_Oportunidades_Citas_Estado = e.value;
@@ -1813,39 +1785,33 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 // Validar si el campo está vacío
                 if (Datos_Oportunidades_Citas_Estado == undefined || Datos_Oportunidades_Citas_Estado == '') {
                     // Agregar validación
-                    $(".txtOportunidades_Citas_Estado").dxLookup({}).dxValidator({
-                        validationGroup: ValidarCitasOportunidades,
+                    $("#txtOportunidades_Citas_Estado_Act").dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasOportunidadesAct,
                         validationRules: [{
                             type: "required",
-                            message: 'Estado es requerido.'
+                            message: 'Estado es requerido(a).'
                         }]
                     });
                 }
             },
-        }).dxValidator({
-            validationGroup: ValidarCitasOportunidades,
-            validationRules: [
-                {
-                    type: 'required',
-                    message: 'Estado es requerido.'
-                },
-            ]
-        }).dxLookup('instance');
+        });
 
-        $('.txtOportunidades_Citas_FechaI').dxDateBox({
+        $('#txtOportunidades_Citas_FechaI_Act').dxDateBox({
             tabIndex: codpermiso_Oportunidades + '92',
-            dataType: "datetime",
-            displayFormat: "yyyy-MM-dd hh:mm:ss a",
+            value: Datos_Cita.startDate,
+            type: "datetime",
+            displayFormat: "yyyy-MM-dd hh:mm a",
             onValueChanged: function (data) {
                 // Obtener valor campo
                 Datos_Oportunidades_Citas_FechaI = data.value;
             },
         });
 
-        $('.txtOportunidades_Citas_FechaF').dxDateBox({
+        $('#txtOportunidades_Citas_FechaF_Act').dxDateBox({
             tabIndex: codpermiso_Oportunidades + '93',
-            dataType: "datetime",
-            displayFormat: "yyyy-MM-dd hh:mm:ss a",
+            value: Datos_Cita.endDate,
+            type: "datetime",
+            displayFormat: "yyyy-MM-dd hh:mm a",
             onValueChanged: function (data) {
                 // Obtener valor campo
                 Datos_Oportunidades_Citas_FechaF = data.value;
@@ -1855,7 +1821,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         $('.txtOportunidades_Citas_Recordar').dxCheckBox({
             text: "Recordar",
             tabIndex: codpermiso_Oportunidades + '94',
-            value: false,
+            value: Datos_Cita.recordar,
             onValueChanged: function (data) {
                 // Obtener valor campo
                 Datos_Oportunidades_Citas_Recordar = data.value;
@@ -1866,7 +1832,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         $('.txtOportunidades_Citas_Agendar').dxCheckBox({
             text: "Agendar",
             tabIndex: codpermiso_Oportunidades + '95',
-            value: false,
+            value: Datos_Cita.agendar,
             onValueChanged: function (data) {
                 // Obtener valor campo
                 Datos_Oportunidades_Citas_Agendar = data.value;
@@ -1875,6 +1841,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
         //Citas Observaciones
         $('.txtOportunidades_Citas_Observaciones').dxTextArea({
+            value: Datos_Cita.observaciones,
             tabIndex: codpermiso_Oportunidades + '96',
             height: 100,
             accessKey: 'Oportunidades_Citas_Observaciones',
@@ -1883,12 +1850,12 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 Datos_Oportunidades_Citas_Observaciones = data.value;
             },
         }).dxValidator({
-            validationGroup: ValidarCitasOportunidades,
+            validationGroup: ValidarCitasOportunidadesAct,
             validationRules: [
             {
                 type: "stringLength",
-                max: 2000,
-                message: "Las observaciones no pueden tener mas de 2000 caracteres"
+                max: 1000,
+                message: "Las observaciones no pueden tener mas de 1000 caracteres"
             }
             ]
         });
@@ -1899,7 +1866,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             text: "Actualizar",
             type: "success",
             onClick: function (e) {
-                popup_oportunidades_agregar.hide();
+                popup_oportunidades_actualizar.hide();
             }
         });
 
@@ -1914,29 +1881,44 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         });
     };
 
+    function limpiarModalCitas() {
+
+        var fecha_actual = new Date();
+
+        $("#txtOportunidades_Citas_Usuario").dxLookup({ value: Usuario_Actual }).dxValidator({ validationRules: [] });
+        $("#txtOportunidades_Citas_Actividad").dxLookup({ value: Valores_Defecto.TblActividadDef }).dxValidator({ validationRules: [] });
+        $("#txtOportunidades_Citas_Estado").dxLookup({ value: 3 }).dxValidator({ validationRules: [] });
+        $("#txtOportunidades_Citas_FechaI").dxDateBox({ value: fecha_actual }).dxValidator({ validationRules: [] });
+        $("#txtOportunidades_Citas_FechaF").dxDateBox({ value: fecha_actual }).dxValidator({ validationRules: [] });
+        $(".txtOportunidades_Citas_Recordar").dxCheckBox({ value: false }).dxValidator({ validationRules: [] });
+        $(".txtOportunidades_Citas_Agendar").dxCheckBox({ value: true }).dxValidator({ validationRules: [] });
+        $(".txtOportunidades_Citas_Observaciones").dxTextArea({ value: "" }).dxValidator({ validationRules: [] });
+
+        Datos_Oportunidades_Citas_Usuario = Usuario_Actual,
+        Datos_Oportunidades_Citas_Actividad = Valores_Defecto.TblActividadDef,
+        Datos_Oportunidades_Citas_Estado = 3,
+        Datos_Oportunidades_Citas_FechaI = fecha_actual,
+        Datos_Oportunidades_Citas_FechaF = fecha_actual,
+        Datos_Oportunidades_Citas_Recordar = false,
+        Datos_Oportunidades_Citas_Agendar = true,
+        Datos_Oportunidades_Citas_Observaciones = "";
+
+        $('.validation-summary-errors').remove();
+    };
+
     function abrirModalCitas() {
         popup_oportunidades_agregar.show();
 
+        limpiarModalCitas();
+
         // Usuario
-        $(".txtOportunidades_Citas_Usuario").dxLookup({
+        CargarListaLookup("api/Usuarios/ConsultarActivos?valida_permiso=false", "txtOportunidades_Citas_Usuario", "Usuarios", "StrIdUsuario", "StrNombre", codpermiso_Oportunidades);
+        $("#txtOportunidades_Citas_Usuario").dxLookup({
             tabIndex: codpermiso_Oportunidades + '90',
             dropDownOptions: {
                 hideOnOutsideClick: true,
                 showTitle: true,
             },
-            placeholder: "",
-            dataSource: DevExpress.data.AspNet.createStore({
-                key: 'StrIdUsuario',
-                loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Usuarios/ConsultarActivos?valida_permiso=false`,
-
-                onBeforeSend(method, ajaxOptions) {
-                    ajaxOptions.headers = {
-                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                    };
-                },
-            }),
-            valueExpr: 'StrIdUsuario',
-            displayExpr: 'StrNombre',
             onValueChanged: function (e) {
                 // Obtener valor campo
                 Datos_Oportunidades_Citas_Usuario = e.value;
@@ -1944,78 +1926,21 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 // Validar si el campo está vacío
                 if (Datos_Oportunidades_Citas_Usuario == undefined || Datos_Oportunidades_Citas_Usuario == '') {
                     // Agregar validación
-                    $(".txtOportunidades_Citas_Usuario").dxLookup({}).dxValidator({
+                    $("#txtOportunidades_Citas_Usuario").dxLookup({}).dxValidator({
                         validationGroup: ValidarCitasOportunidades,
                         validationRules: [{
                             type: "required",
-                            message: 'El Usuario es requerido.'
+                            message: 'Usuario es requerido(a).'
                         }]
                     });
                 }
             },
-        }).dxValidator({
-            validationGroup: ValidarCitasOportunidades,
-            validationRules: [
-                {
-                    type: 'required',
-                    message: 'El Usuario es requerido.'
-                },
-            ]
-        }).dxLookup('instance');
+        });
 
         //Actividad
-        $(".txtOportunidades_Citas_Actividad").dxLookup({
+        CargarListaLookup("api/Actividades/ConsultarActCasos?valida_permiso=false&oportunidad=true", "txtOportunidades_Citas_Actividad", "Actividades", "StrIdActividad", "StrDescripcion", codpermiso_Oportunidades);
+        $("#txtOportunidades_Citas_Actividad").dxLookup({
             loadParams: { select: "[ 'StrIdActividad', 'StrDescripcion', 'IntTipo']" },
-            tabIndex: codpermiso_Oportunidades + 91,
-            dropDownOptions: {
-                hideOnOutsideClick: true,
-                showTitle: true,
-            },
-            placeholder: "",
-            dataSource: DevExpress.data.AspNet.createStore({
-                key: 'StrIdActividad',
-                loadUrl: `${sessionStorage.getItem("RutaServicios")}api/Actividades/ConsultarActCasos?valida_permiso=false&oportunidad=true`,
-
-                onBeforeSend(method, ajaxOptions) {
-                    ajaxOptions.headers = {
-                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                    };
-                },
-            }),
-            valueExpr: 'StrIdActividad',
-            displayExpr: 'StrDescripcion',
-            onValueChanged: function (e) {
-                // Obtener valor campo
-                Datos_Oportunidades_Citas_Actividad = e.value;
-
-                // Validar si el campo está vacío
-                if (Datos_Oportunidades_Citas_Actividad == undefined || Datos_Oportunidades_Citas_Actividad == '') {
-                    // Agregar validación
-                    $(".txtOportunidades_Citas_Actividad").dxLookup({}).dxValidator({
-                        validationGroup: ValidarCitasOportunidades,
-                        validationRules: [{
-                            type: "required",
-                            message: 'Actividad es requerida.'
-                        }]
-                    });
-                }
-            },
-        }).dxValidator({
-            validationGroup: ValidarCitasOportunidades,
-            validationRules: [
-                {
-                    type: 'required',
-                    message: 'Actividad es requerida.'
-                },
-            ]
-        }).dxLookup('instance');
-
-        //Estado
-        $(".txtOportunidades_Citas_Estado").dxLookup({
-            items: estados_citas,
-            displayExpr: "Descripcion",
-            valueExpr: "Codigo",
-            placeholder: "",
             tabIndex: codpermiso_Oportunidades + '91',
             dropDownOptions: {
                 hideOnOutsideClick: true,
@@ -2023,53 +1948,78 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             },
             onValueChanged: function (e) {
                 // Obtener valor campo
+                Datos_Oportunidades_Citas_Actividad = e.value;
+
+                // Validar si el campo está vacío
+                if (Datos_Oportunidades_Citas_Actividad == undefined || Datos_Oportunidades_Citas_Actividad == '') {
+                    // Agregar validación
+                    $("#txtOportunidades_Citas_Actividad").dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasOportunidades,
+                        validationRules: [{
+                            type: "required",
+                            message: 'Actividad es requerido(a).'
+                        }]
+                    });
+                }
+            },
+        });
+
+        //Estado
+        $("#txtOportunidades_Citas_Estado").dxLookup({
+            items: estados_citas,
+            displayExpr: "Descripcion",
+            valueExpr: "Codigo",
+            placeholder: "",
+            tabIndex: codpermiso_Oportunidades + '92',
+            dropDownOptions: {
+                hideOnOutsideClick: true,
+                showTitle: true,
+            },
+            showClearButton: true,
+            onValueChanged: function (e) {
+                // Obtener valor campo
                 Datos_Oportunidades_Citas_Estado = e.value;
 
                 // Validar si el campo está vacío
                 if (Datos_Oportunidades_Citas_Estado == undefined || Datos_Oportunidades_Citas_Estado == '') {
                     // Agregar validación
-                    $(".txtOportunidades_Citas_Estado").dxLookup({}).dxValidator({
+                    $("#txtOportunidades_Citas_Estado").dxLookup({}).dxValidator({
                         validationGroup: ValidarCitasOportunidades,
                         validationRules: [{
                             type: "required",
-                            message: 'Estado es requerido.'
+                            message: 'Estado es requerido(a).'
                         }]
                     });
                 }
             },
-        }).dxValidator({
-            validationGroup: ValidarCitasOportunidades,
-            validationRules: [
-                {
-                    type: 'required',
-                    message: 'Estado es requerido.'
-                },
-            ]
-        }).dxLookup('instance');
+        });
 
-        $('.txtOportunidades_Citas_FechaI').dxDateBox({
-            tabIndex: codpermiso_Oportunidades + '92',
-            dataType: "datetime",
-            displayFormat: "yyyy-MM-dd hh:mm:ss a",
+        //Fecha Inicial
+        $('#txtOportunidades_Citas_FechaI').dxDateBox({
+            tabIndex: codpermiso_Oportunidades + '93',
+            type: "datetime",
+            displayFormat: "yyyy-MM-dd hh:mm a",
             onValueChanged: function (data) {
                 // Obtener valor campo
                 Datos_Oportunidades_Citas_FechaI = data.value;
             },
         });
 
-        $('.txtOportunidades_Citas_FechaF').dxDateBox({
-            tabIndex: codpermiso_Oportunidades + '93',
-            dataType: "datetime",
-            displayFormat: "yyyy-MM-dd hh:mm:ss a",
+        //Fecha Final
+        $('#txtOportunidades_Citas_FechaF').dxDateBox({
+            tabIndex: codpermiso_Oportunidades + '94',
+            type: "datetime",
+            displayFormat: "yyyy-MM-dd hh:mm a",
             onValueChanged: function (data) {
                 // Obtener valor campo
                 Datos_Oportunidades_Citas_FechaF = data.value;
             },
         });
 
+        //Recordar
         $('.txtOportunidades_Citas_Recordar').dxCheckBox({
             text: "Recordar",
-            tabIndex: codpermiso_Oportunidades + '94',
+            tabIndex: codpermiso_Oportunidades + '95',
             value: false,
             onValueChanged: function (data) {
                 // Obtener valor campo
@@ -2077,11 +2027,11 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             }
         });
 
-
+        //Agendar
         $('.txtOportunidades_Citas_Agendar').dxCheckBox({
             text: "Agendar",
-            tabIndex: codpermiso_Oportunidades + '95',
-            value: false,
+            tabIndex: codpermiso_Oportunidades + '96',
+            value: true,
             onValueChanged: function (data) {
                 // Obtener valor campo
                 Datos_Oportunidades_Citas_Agendar = data.value;
@@ -2090,7 +2040,7 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
 
         //Citas Observaciones
         $('.txtOportunidades_Citas_Observaciones').dxTextArea({
-            tabIndex: codpermiso_Oportunidades + '96',
+            tabIndex: codpermiso_Oportunidades + '97',
             height: 100,
             accessKey: 'Oportunidades_Citas_Observaciones',
             onValueChanged: function (data) {
@@ -2102,24 +2052,101 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             validationRules: [
             {
                 type: "stringLength",
-                max: 2000,
-                message: "Las observaciones no pueden tener mas de 2000 caracteres"
+                max: 1000,
+                message: "Las observaciones no pueden tener mas de 1000 caracteres"
             }
             ]
         });
 
         $("#BtnGuardarCitasOportunidades").dxButton({
-            tabIndex: codpermiso_Oportunidades + '97',
+            tabIndex: codpermiso_Oportunidades + '98',
             icon: "save",
             text: "Guardar",
             type: "success",
+            validationGroup: ValidarCitasOportunidades,
             onClick: function (e) {
-                popup_oportunidades_agregar.hide();
+                // Validar campo vacío
+                if (Datos_Oportunidades_Citas_Usuario == '' || Datos_Oportunidades_Citas_Usuario == null) {
+                    $('#txtOportunidades_Citas_Usuario').dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasOportunidades,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Usuario es requerido(a)'
+                        },
+                        ]
+                    });
+                }
+
+                // Validar campo vacío
+                if (Datos_Oportunidades_Citas_Actividad == '' || Datos_Oportunidades_Citas_Actividad == null) {
+                    $('#txtOportunidades_Citas_Actividad').dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasOportunidades,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Actividad es requerido(a)'
+                        },
+                        ]
+                    });
+                }
+
+                // Validar campo vacío
+                if (Datos_Oportunidades_Citas_Estado == '' || Datos_Oportunidades_Citas_Estado == null) {
+                    $('#txtOportunidades_Citas_Estado').dxLookup({}).dxValidator({
+                        validationGroup: ValidarCitasOportunidades,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Estado es requerido(a)'
+                        },
+                        ]
+                    });
+                }
+
+                // Validar campo vacío
+                if (Datos_Oportunidades_Citas_FechaI == '' || Datos_Oportunidades_Citas_FechaI == null) {
+                    $('#txtOportunidades_Citas_FechaI').dxDateBox({}).dxValidator({
+                        validationGroup: ValidarCitasOportunidades,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Fecha Inicial es requerido(a)'
+                        },
+                        ]
+                    });
+                }
+
+                // Validar campo vacío
+                if (Datos_Oportunidades_Citas_FechaF == '' || Datos_Oportunidades_Citas_FechaF == null) {
+                    $('#txtOportunidades_Citas_FechaF').dxDateBox({}).dxValidator({
+                        validationGroup: ValidarCitasOportunidades,
+                        //VERIFICAR LAS VALIDACIONES DEL CAMPO
+                        validationRules: [
+                        {
+                            type: 'required',
+                            message: 'Fecha Final es requerido(a)'
+                        },
+                        ]
+                    });
+                }
+
+                
+                var result = e.validationGroup.validate();
+                console.log(result)
+                if (result.isValid) {                 
+                    GuardarCitaOportunidades(true);
+                }
+
             }
         });
 
         $(".BtnCancelarCitasOportunidades").dxButton({
-            tabIndex: codpermiso_Oportunidades + '98',
+            tabIndex: codpermiso_Oportunidades + '99',
             icon: "close",
             text: "Cerrar",
             type: "normal",
@@ -2128,6 +2155,85 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             }
         });
     };
+
+    // Guardar Cita Oportunidades
+    function GuardarCitaOportunidades(Guardar_Cita) {
+        //Nuevo
+        if (Guardar_Cita) {
+
+            var ObjCitaOportunidades = ({
+                Oportunidad: Datos_Oportunidades_IdOportunidad,
+                StrUsuario: Datos_Oportunidades_Citas_Usuario,
+                StrActividad: Datos_Oportunidades_Citas_Actividad,
+                IntEstado: Datos_Oportunidades_Citas_Estado,
+                DatInicio: Datos_Oportunidades_Citas_FechaI,
+                DatFinal: Datos_Oportunidades_Citas_FechaF,
+                BitRecordar: Datos_Oportunidades_Citas_Recordar,
+                BitAgendar: Datos_Oportunidades_Citas_Agendar,
+                StrObservaciones: Datos_Oportunidades_Citas_Observaciones
+            });
+
+            console.log(ObjCitaOportunidades)
+
+            SrvCitas.Guardar(ObjCitaOportunidades).then(function (data) {
+                popup_oportunidades_agregar.hide();
+                DevExpress.ui.notify("Registro almacenado correctamente.", 'success', 3000);
+                CargarGridCitas(data.Datos.Oportunidad)
+                //LoadSwalBasic('success', 'Notificación', 'Registro almacenado correctamente.', 'btn btn-success', 'Aceptar');
+            });
+        } else {
+
+            var ObjOportunidades = ({
+                IdOportunidad: Datos_Oportunidades_IdOportunidad,
+                Nombre: Datos_Oportunidades_Nombre,
+                Direccion: Datos_Oportunidades_Direccion,
+                Telefono: Datos_Oportunidades_Telefono,
+                StrCelular: Datos_Oportunidades_StrCelular,
+                Email: Datos_Oportunidades_Email,
+                Contacto: Datos_Oportunidades_Contacto,
+                Cargo: Datos_Oportunidades_Cargo,
+                Emailcontacto: Datos_Oportunidades_Emailcontacto,
+                StrTercero: Datos_Oportunidades_StrTercero,
+                Usuario: Datos_Oportunidades_Usuario,
+                Interes: Datos_Oportunidades_Interes,
+                Fecha: Datos_Oportunidades_Fecha,
+                CierreEst: Datos_Oportunidades_CierreEst,
+                PrActual: Datos_Oportunidades_PrActual,
+                Satisfaccion: Datos_Oportunidades_Satisfaccion,
+                Fuente: Datos_Oportunidades_Fuente,
+                Vendedor: Datos_Oportunidades_Vendedor,
+                Parametro1: Datos_Oportunidades_Parametro1,
+                Parametro2: Datos_Oportunidades_Parametro2,
+                PrCompetidor: Datos_Oportunidades_PrCompetidor,
+                Presupuesto: Datos_Oportunidades_Presupuesto,
+                Estado: Datos_Oportunidades_Estado,
+                FechaCierre: Datos_Oportunidades_FechaCierre,
+                Resultado: Datos_Oportunidades_Resultado,
+                Causa: Datos_Oportunidades_Causa,
+                Observaciones: Datos_Oportunidades_Observaciones,
+                Contacto2: Datos_Oportunidades_Contacto2,
+                TelContacto2: Datos_Oportunidades_TelContacto2,
+                StrCrmParametro1: Datos_Oportunidades_StrCrmParametro1,
+                StrCrmParametro2: Datos_Oportunidades_StrCrmParametro2,
+
+            });
+
+            SrvOportunidades.Editar(ObjOportunidades, CodigoOportunidadesGlobal).then(function (data) {
+                //data = data.Datos;
+              
+                //AlmacenOportunidades.push([{
+                //    type: "update",
+                //    key: CodigoOportunidadesGlobal,
+                //    data: OportunidadesActualizada
+                //}]);
+
+                LoadSwalBasic('success', 'Notificación', 'Registro actualizado correctamente.', 'btn btn-success', 'Aceptar');
+
+                OportunidadesIrAConsulta();
+            });
+        }
+
+    }
 
     function pintarAgenda(Datos) {
 
@@ -2144,8 +2250,6 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
             views: ['agenda'],
             currentView: 'agenda',
             currentDate: new Date(),
-            startDayHour: 8,
-            endDayHour: 18,
             height: 290,
             appointmentTemplate: function (itemData, index, container) {
 
@@ -2172,11 +2276,10 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
                 $container.html(html);
             },
             onAppointmentDblClick: function (e) {
-                abrirModalCitasActualizar()
             },
             onAppointmentClick: function (e) {
                 $(e.appointmentElement).focus();
-                abrirModalCitasActualizar()
+                abrirModalCitasActualizar(e.appointmentData)
             },
         });
 

@@ -32,25 +32,21 @@ namespace HGIWebApi.ApiControllers
         #region Insertar
         [JwtAuthentication]
         [HttpPost]
-        public HttpResponseMessage Insertar(FormDataCollection form, string param_filtro, bool valida_permiso = true)
+        public HttpResponseMessage Insertar(TblCitas Objeto, bool valida_permiso = true)
         {
 
             try
             {
+
+                Objeto.DatFinal = Objeto.DatFinal.Value.AddHours(-5);
+                Objeto.DatInicio = Objeto.DatInicio.Value.AddHours(-5);
+
                 ModeloAutenticacion auth = ValidacionesToken.ValidarPermisos(CodigoOpcion, valida_permiso, Crud.Consultar, User);
 
-                Ctrl_Citas _ctrl = new Ctrl_Citas(auth);
-
-                var values = form.Get("values");
-
-                var newRegistro = new TblCitas();
-
-                newRegistro.Oportunidad = param_filtro;
-
-                JsonConvert.PopulateObject(values, newRegistro);
+                Ctrl_Citas _ctrl = new Ctrl_Citas(auth);              
 
                 //Guardamos registro
-                TblCitas tabla = _ctrl.Insertar(newRegistro);
+                TblCitas tabla = _ctrl.Insertar(Objeto);
 
                 //Generamos respuesta de la petición
                 var resultado = new
@@ -230,8 +226,12 @@ namespace HGIWebApi.ApiControllers
                         endDate = d.DatFinal,
                         text = d.StrUsuario,
                         observaciones = d.StrObservaciones,
-                        hora_inicio = (d.DatInicio.HasValue) ? d.DatInicio.Value.ToString("HH:mm:ss") : "",
-                        hora_fin = (d.DatFinal.HasValue) ? d.DatFinal.Value.ToString("HH:mm:ss") : ""
+                        hora_inicio = (d.DatInicio.HasValue) ? d.DatInicio.Value.ToString("HH:mm") : "",
+                        hora_fin = (d.DatFinal.HasValue) ? d.DatFinal.Value.ToString("HH:mm") : "",
+                        agendar = d.BitAgendar,
+                        recordar = d.BitRecordar,
+                        estado = d.IntEstado,
+                        actividad = d.StrActividad,
                     })
                 };
 
