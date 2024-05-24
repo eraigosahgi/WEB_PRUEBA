@@ -232,6 +232,8 @@
     <Content Include="AppScripts\Pages\Contable\Procesos\CierreAnual.js" />
     <Content Include="AppScripts\Pages\Contable\Procesos\GruposContables.js" />
     <Content Include="AppScripts\Pages\Crm\Gestion_Comercial\Oportunidades.js" />
+    <Content Include="AppScripts\Pages\Crm\Gestion_Documental\ClasesDoc.js" />
+    <Content Include="AppScripts\Pages\Crm\Gestion_Documental\TiposDoc.js" />
     <Content Include="AppScripts\Pages\Crm\Maestros\Actividades.js" />
     <Content Include="AppScripts\Pages\Crm\Maestros\Areas.js" />
     <Content Include="AppScripts\Pages\Crm\Maestros\Causas.js" />
@@ -419,6 +421,8 @@
     <Content Include="AppScripts\Services\Contable\Procesos\SrvCierreAnual.js" />
     <Content Include="AppScripts\Services\Contable\Procesos\SrvGruposContables.js" />
     <Content Include="AppScripts\Services\Crm\Gestion_Comercial\SrvOportunidades.js" />
+    <Content Include="AppScripts\Services\Crm\Gestion_Documental\SrvClasesDoc.js" />
+    <Content Include="AppScripts\Services\Crm\Gestion_Documental\SrvTiposDoc.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvActividades.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvActividadTipoEvento.js" />
     <Content Include="AppScripts\Services\Crm\Maestros\SrvAgendaEstados.js" />
@@ -3527,6 +3531,10 @@
     <Content Include="Views\Pages\Contable\Procesos\GruposContablesGestion.html" />
     <Content Include="Views\Pages\Crm\Gestion_Comercial\OportunidadesConsulta.html" />
     <Content Include="Views\Pages\Crm\Gestion_Comercial\OportunidadesGestion.html" />
+    <Content Include="Views\Pages\Crm\Gestion_Documental\ClasesDocConsulta.html" />
+    <Content Include="Views\Pages\Crm\Gestion_Documental\ClasesDocGestion.html" />
+    <Content Include="Views\Pages\Crm\Gestion_Documental\TiposDocConsulta.html" />
+    <Content Include="Views\Pages\Crm\Gestion_Documental\TiposDocGestion.html" />
     <Content Include="Views\Pages\Crm\Maestros\ActividadesConsulta.html" />
     <Content Include="Views\Pages\Crm\Maestros\ActividadesGestion.html" />
     <Content Include="Views\Pages\Crm\Maestros\AreasConsulta.html" />

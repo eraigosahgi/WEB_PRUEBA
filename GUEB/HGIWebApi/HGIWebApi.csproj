@@ -437,6 +437,8 @@
     <Compile Include="ApiControllers\Crm\EventosAlertaApiController.cs" />
     <Compile Include="ApiControllers\Crm\FuentesApiController.cs" />
     <Compile Include="ApiControllers\Crm\Gestion_Comercial\OportunidadesApiController.cs" />
+    <Compile Include="ApiControllers\Crm\Gestion_Documental\ClasesDocApiController.cs" />
+    <Compile Include="ApiControllers\Crm\Gestion_Documental\TiposDocApiController.cs" />
     <Compile Include="ApiControllers\Crm\NivelEventoApiController.cs" />
     <Compile Include="ApiControllers\Crm\ReferenciaLineaApiController.cs" />
     <Compile Include="ApiControllers\Crm\ReferenciaMarcaApiController.cs" />

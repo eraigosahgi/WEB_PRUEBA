@@ -948,4 +948,10 @@
   <data name="Transportadores" xml:space="preserve">
     <value>23101492</value>
   </data>
+  <data name="CrmClasesDocumentos" xml:space="preserve">
+    <value>2710242</value>
+  </data>
+  <data name="CrmTiposDocumentos" xml:space="preserve">
+    <value>2710243</value>
+  </data>
 </root>
