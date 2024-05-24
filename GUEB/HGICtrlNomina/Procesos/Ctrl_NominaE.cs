@@ -88,7 +88,7 @@ namespace HGICtrlNomina.Procesos
 
 				obj_variables_globales = nominaE.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
-				Query_Sql = nominaE.ConsultaDataTablePendientes(obj_variables_globales);
+				Query_Sql = nominaE.ConsultaDataTablePendientes(ref obj_variables_globales);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -130,7 +130,7 @@ namespace HGICtrlNomina.Procesos
 				obj_variables_globales = nominaE.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 
-				Query_Sql = nominaE.QueryDataTablePendientes(obj_variables_globales);
+				Query_Sql = nominaE.QueryDataTablePendientes(ref obj_variables_globales);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -174,7 +174,7 @@ namespace HGICtrlNomina.Procesos
 				obj_variables_globales = nominaE.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 
-				Query_Sql = nominaE.ConsultaDataTableEnviados(obj_variables_globales);
+				Query_Sql = nominaE.ConsultaDataTableEnviados(ref obj_variables_globales);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -223,7 +223,7 @@ namespace HGICtrlNomina.Procesos
 				obj_variables_globales = nominaE.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 
-				nominaE.Enviar(datos_deleccionados, tipo_doc, IdsetDian, ambiente, obj_variables_globales);
+				nominaE.Enviar(datos_deleccionados, tipo_doc, IdsetDian, ambiente, ref obj_variables_globales);
 			}
 			catch (ExcepcionHgi e)
 			{
@@ -262,7 +262,7 @@ namespace HGICtrlNomina.Procesos
 				obj_variables_globales = nominaE.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 
-				Query_Sql = nominaE.ActualizarAjuste(datos_deleccionados, obj_variables_globales);
+				Query_Sql = nominaE.ActualizarAjuste(datos_deleccionados, ref obj_variables_globales);
 			}
 			catch (ExcepcionHgi e)
 			{

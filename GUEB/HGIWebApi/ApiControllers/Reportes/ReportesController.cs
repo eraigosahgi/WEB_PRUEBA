@@ -1,6 +1,7 @@
 ﻿using DevExpress.DataAccess.ConnectionParameters;
 using DevExpress.DataAccess.Native.Sql;
 using DevExpress.DataAccess.Sql;
+using FworkHgi;
 using HGICtrlGeneral.Configuracion;
 using HGICtrlGeneral.Reportes;
 using HGICtrlUtilidades;
@@ -633,7 +634,9 @@ namespace HGIWebApi.ApiControllers.Reportes
                     FworkHgi.Cl_EjecutarSQL ctrl_datos = new FworkHgi.Cl_EjecutarSQL();
 
                     DataTable result = new DataTable();
-                    result = ctrl_datos.SelectSql(sql);
+					ObjVariablesGlobales obj_variables_globales = null;
+
+					result = ctrl_datos.SelectSql(sql, ref obj_variables_globales);
 
                     if (visor_gerencial)
                     {

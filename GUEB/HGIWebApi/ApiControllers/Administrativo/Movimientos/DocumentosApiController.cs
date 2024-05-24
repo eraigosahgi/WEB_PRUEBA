@@ -2138,7 +2138,7 @@ namespace HGIWebApi.ApiControllers.Administrativo.Movimientos
                 obj.tercero = filtros.tercero;
                 obj.proceso = filtros.proceso;
 
-                DataTable datos = proceso_admin.ObtenerPedidos(obj, obj_variables_globales);
+                DataTable datos = proceso_admin.ObtenerPedidos(obj, ref obj_variables_globales);
 
                 List<string> documentos = new List<string>();
 

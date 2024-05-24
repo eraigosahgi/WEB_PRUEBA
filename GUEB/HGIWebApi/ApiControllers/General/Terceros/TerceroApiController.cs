@@ -913,7 +913,7 @@ namespace HGIWebApi.ApiControllers
                 bool carteraVencida = false;
 
                 // Consultar estado de la cartera del tercero
-                int estadoCartera = Cl_FuncionesBD.ValidaTerceroCarteraVencida(codigo_tercero, obj_variables_globales);
+                int estadoCartera = Cl_FuncionesBD.ValidaTerceroCarteraVencida(codigo_tercero, ref obj_variables_globales);
 
                 // Validar estado cartera
                 if (estadoCartera == 1) {

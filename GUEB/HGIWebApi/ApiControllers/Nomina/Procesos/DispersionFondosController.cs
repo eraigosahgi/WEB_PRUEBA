@@ -65,7 +65,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				obj_variables_globales = nomina_erp.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
 
 				//Ejecutamos el proceso de generar Consignacion del ERP
-				nomina_erp.GenerarConsignacion(obj_consultar_dispersion_fondos.Origen, obj_consultar_dispersion_fondos.Banco, obj_consultar_dispersion_fondos.Entidad, obj_consultar_dispersion_fondos.Tercero, obj_consultar_dispersion_fondos.Sucursal, obj_consultar_dispersion_fondos.CCosto, obj_consultar_dispersion_fondos.SubCCosto, obj_consultar_dispersion_fondos.Transaccion, obj_consultar_dispersion_fondos.PintForPago, obj_consultar_dispersion_fondos.DatFechaI.Date, obj_consultar_dispersion_fondos.FechaF.Date, obj_consultar_dispersion_fondos.PintDoci, obj_consultar_dispersion_fondos.PintDocf, obj_consultar_dispersion_fondos.PGeneral, obj_consultar_dispersion_fondos.PVacaciones, obj_consultar_dispersion_fondos.PRetirados, obj_consultar_dispersion_fondos.PStrNomina, obj_consultar_dispersion_fondos.PParametro1, obj_variables_globales);
+				nomina_erp.GenerarConsignacion(obj_consultar_dispersion_fondos.Origen, obj_consultar_dispersion_fondos.Banco, obj_consultar_dispersion_fondos.Entidad, obj_consultar_dispersion_fondos.Tercero, obj_consultar_dispersion_fondos.Sucursal, obj_consultar_dispersion_fondos.CCosto, obj_consultar_dispersion_fondos.SubCCosto, obj_consultar_dispersion_fondos.Transaccion, obj_consultar_dispersion_fondos.PintForPago, obj_consultar_dispersion_fondos.DatFechaI.Date, obj_consultar_dispersion_fondos.FechaF.Date, obj_consultar_dispersion_fondos.PintDoci, obj_consultar_dispersion_fondos.PintDocf, obj_consultar_dispersion_fondos.PGeneral, obj_consultar_dispersion_fondos.PVacaciones, obj_consultar_dispersion_fondos.PRetirados, obj_consultar_dispersion_fondos.PStrNomina, obj_consultar_dispersion_fondos.PParametro1, ref obj_variables_globales);
 
 				Ctrl_Consignacion ctrl = new Ctrl_Consignacion(autenticacion);
 
@@ -249,7 +249,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 
 				DateTime fecha_actual = Convert.ToDateTime(PFecha.ToString(Cl_Fecha.formato_fecha_hginet));
 
-				long numero_doc = Cl_FuncionesBD.GetPagoDocI(PTransaccion, fecha_actual, obj_variables_globales);
+				long numero_doc = Cl_FuncionesBD.GetPagoDocI(PTransaccion, fecha_actual, ref obj_variables_globales);
 
 				return Request.CreateResponse(HttpStatusCode.OK, numero_doc);
 			}
@@ -282,7 +282,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 
 				DateTime fecha_actual = Convert.ToDateTime(PFecha.ToString(Cl_Fecha.formato_fecha_hginet));
 
-				long numero_doc = Cl_FuncionesBD.GetPagoDocF(PTransaccion, fecha_actual, obj_variables_globales);
+				long numero_doc = Cl_FuncionesBD.GetPagoDocF(PTransaccion, fecha_actual, ref obj_variables_globales);
 
 				return Request.CreateResponse(HttpStatusCode.OK, numero_doc);
 			}
@@ -609,17 +609,19 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				//Crea el directorio para guardar el archivo de dispersion de fondos, en la carpeta del cliente.
 				Cl_Directorio.CrearDirectorio(RutaFisicaServicios);
 
-				RutaFisicaServicios = string.Format(@"{0}\{1}_{2}_{3}.txt", RutaFisicaServicios, obj_generar_plano.Banco, autenticacion.Empresa_Identificacion, autenticacion.App_Usuario);
-
+				string fecha_txt = DateTime.Now.ToString(Cl_Fecha.formato_fecha_hora_archivo);
+				RutaFisicaServicios = string.Format(@"{0}\{1}_{2}_{3}_{4}.txt", RutaFisicaServicios, obj_generar_plano.Banco, autenticacion.Empresa_Identificacion, autenticacion.App_Usuario, fecha_txt);
 				obj_generar_plano.PArchivo = RutaFisicaServicios;
 
+				FworkHgi.Cl_Versiones.EstablecerConfiguracionRegional();
+
 				//Ejecutamos el proceso de generar Consignacion del ERP               
-				nomina_erp.GeneraPlano(obj_generar_plano.Banco, obj_generar_plano.POrigen, obj_generar_plano.Banco, obj_generar_plano.PbolMatricula, obj_generar_plano.PEditar, obj_generar_plano.PArchivo, obj_generar_plano.PFechaElab, obj_generar_plano.PFechaApl, obj_variables_globales);
+				nomina_erp.GeneraPlano(obj_generar_plano.Banco, obj_generar_plano.POrigen, obj_generar_plano.Banco, obj_generar_plano.PbolMatricula, obj_generar_plano.PEditar, obj_generar_plano.PArchivo, obj_generar_plano.PFechaElab, obj_generar_plano.PFechaApl, ref obj_variables_globales);
 
 				//Retornamos la ruta del archivo, obteniendo la ruta publica de los servicios
 				//El archivo se va a crear con el nit de la empresa, 
 				string RutaPublicaServicios = Cl_InfoConfiguracionServer.ObtenerAppSettings("RutaPublicaServicios");
-				RutaPublicaServicios = string.Format(@"{0}/files/nomina/{2}/{1}_{2}_{3}.txt", RutaPublicaServicios, obj_generar_plano.Banco, autenticacion.Empresa_Identificacion, autenticacion.App_Usuario);
+				RutaPublicaServicios = string.Format(@"{0}/files/nomina/{2}/{1}_{2}_{3}_{4}.txt", RutaPublicaServicios, obj_generar_plano.Banco, autenticacion.Empresa_Identificacion, autenticacion.App_Usuario, fecha_txt);
 
 				//Proceso de liquidar periodo
 				return Request.CreateResponse(HttpStatusCode.OK, RutaPublicaServicios);
@@ -747,7 +749,7 @@ namespace HGIWebApi.ApiControllers.Nomina.Procesos
 				int Cod_envio = 0;
 
 				//Ejecutamos el proceso de generar Consignacion del ERP
-				nomina_erp.EnvioMails(obj_envio_mails.POrigen, obj_envio_mails.PBanco, obj_envio_mails.PbolMatricula, obj_envio_mails.PEditar, obj_envio_mails.PArchivo, obj_envio_mails.PFechaElab, obj_envio_mails.PFechaApl, obj_variables_globales, ref Cod_envio);
+				nomina_erp.EnvioMails(obj_envio_mails.POrigen, obj_envio_mails.PBanco, obj_envio_mails.PbolMatricula, obj_envio_mails.PEditar, obj_envio_mails.PArchivo, obj_envio_mails.PFechaElab, obj_envio_mails.PFechaApl, ref obj_variables_globales, ref Cod_envio);
 
 				Ctrl_CorreosEnviados ctrl_correos = new Ctrl_CorreosEnviados(autenticacion);
 				List<TblCorreosEnviados> datos = ctrl_correos.Consultar(Cod_envio);

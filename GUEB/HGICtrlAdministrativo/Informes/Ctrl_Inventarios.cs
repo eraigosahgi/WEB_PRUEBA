@@ -40,25 +40,25 @@ namespace HGICtrlAdministrativo.Informes
 			}
 		}
 
-        public decimal ConsultarXProducto(string codigo_producto, string codigo_bodega, string codigo_lote, string codigo_talla, string codigo_color)
-        {
-            try
-            {
+		public decimal ConsultarXProducto(string codigo_producto, string codigo_bodega, string codigo_lote, string codigo_talla, string codigo_color)
+		{
+			try
+			{
 
-                DateTime fecha_actual = Cl_Fecha.GetFecha();
+				DateTime fecha_actual = Cl_Fecha.GetFecha();
 
-                var saldos = (from saldo in context.Sp_Inventario(autenticacion.App_Parametros.UsuarioCodigoEmpresa.ToString(), fecha_actual.Year, fecha_actual.Month, codigo_producto, codigo_bodega, codigo_lote, codigo_talla, codigo_color, "*", "*")
-                              select saldo).FirstOrDefault().IntCantidadFinal.Value;
+				var saldos = (from saldo in context.Sp_Inventario(autenticacion.App_Parametros.UsuarioCodigoEmpresa.ToString(), fecha_actual.Year, fecha_actual.Month, codigo_producto, codigo_bodega, codigo_lote, codigo_talla, codigo_color, "*", "*")
+							  select saldo).FirstOrDefault().IntCantidadFinal.Value;
 
 
-                return saldos;
-            }
-            catch (Exception ex)
-            {
-                string e = ex.Message;
-                return 0;
-            }
-        }
+				return saldos;
+			}
+			catch (Exception ex)
+			{
+				string e = ex.Message;
+				return 0;
+			}
+		}
 
 
 
@@ -70,8 +70,8 @@ namespace HGICtrlAdministrativo.Informes
 				HGIErp.Ctrl_Administrativo proceso_admin = new HGIErp.Ctrl_Administrativo();
 				ObjVariablesGlobales obj_variables_globales = new ObjVariablesGlobales();
 				obj_variables_globales = proceso_admin.EstablecerConexion(autenticacion.App_Codigo, autenticacion.Empresa_Identificacion, autenticacion.App_Parametros.UsuarioCodigoEmpresa, autenticacion.App_Parametros.UsuarioAnyo, autenticacion.App_Parametros.UsuarioPeriodo, autenticacion.App_Usuario, autenticacion.BD_Servidor, autenticacion.BD_Nombre, autenticacion.BD_Usuario, autenticacion.BD_Clave, "1");
-			
-				return Cl_FuncionesBD.GetInventarioSaldo(codigo_producto, codigo_lote, codigo_talla, codigo_color, codigo_bodega, "0", false, false, false, true,obj_variables_globales);
+
+				return Cl_FuncionesBD.GetInventarioSaldo(codigo_producto, codigo_lote, codigo_talla, codigo_color, codigo_bodega, "0", false, false, false, true, ref obj_variables_globales);
 			}
 			catch (Exception exception)
 			{
