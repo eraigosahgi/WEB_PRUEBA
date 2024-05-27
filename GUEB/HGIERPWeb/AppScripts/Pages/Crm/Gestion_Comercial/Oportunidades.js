@@ -1889,6 +1889,268 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         { Codigo: 11, Descripcion: "No Eficaz", }
     ];
 
+    // Cargar Citas
+    function CargarGridCitas(Oportunidad) {
+
+        $.ajax({
+            type: "GET",
+            url: sessionStorage.getItem("RutaServicios") + '/api/Citas/ConsultarOportunidad?oportunidad=' + Oportunidad + '&valida_permiso=false',
+            headers:
+            {
+                'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+            },
+            success: function (data) {
+                pintarAgenda(data.Datos);
+            },
+        }).fail(function (response) {
+            DevExpress.ui.notify(response, 'error', 3000);
+        });
+
+
+        /*
+        $("#gridOportunidadesCitas").dxDataGrid({
+            dataSource: DevExpress.data.AspNet.createStore({
+                key: 'IdSeguridad',
+                loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Citas/ConsultarNew',
+                insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/Insertar?param_filtro=' + Oportunidad,
+                updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/ActualizarNew',
+                deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/Eliminar',
+                onBeforeSend: function (method, ajaxOptions) {
+    
+                    ajaxOptions.data.filter = "['Oportunidad','" + Oportunidad + "']"
+    
+                    ajaxOptions.headers = {
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
+                    };
+                }
+            }),
+            sorting: {
+                mode: 'multiple',
+            },
+            keyboardNavigation: {
+                enterKeyAction: 'startEdit',
+                enterKeyDirection: 'row',
+                editOnKeyPress: true,
+            },
+            //height: "187px",
+            editing: {
+                mode: "row",
+                startEditAction: 'dblClick',
+                allowUpdating: true,
+                allowAdding: true,
+                allowDeleting: true,
+                useIcons: true,
+                newRowPosition: 'last',
+                "texts": {
+                    addRow: "Agregar una fila",
+                    cancelAllChanges: "Descartar cambios",
+                    cancelRowChanges: "Cancelar",
+                    confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
+                    deleteRow: "Eliminar",
+                    editRow: "Editar",
+                    saveAllChanges: "Salvar cambios",
+                    saveRowChanges: "Salvar",
+                    undeleteRow: "Recuperar",
+                    validationCancelChanges: "Cancelar cambios"
+                },
+            },
+            rowAlternationEnabled: true,
+            showRowLines: true,
+            showColumnLines: true,
+            showBorders: true,
+            focusedRowEnabled: true,
+            key: ["IdCita"],
+            filterRow: {
+                visible: true,
+                //applyFilter: "auto"
+            },
+            headerFilter: {
+                visible: true
+            },
+            // Insertar
+            onRowInserting: function (e) {
+                $("#gridOportunidadesCitas").dxDataGrid({ focusedRowKey: "" });
+            },
+            onRowInserted: function (e) {
+                DevExpress.ui.notify("Registro guardado", 'success', 3000);
+            },
+            //Actualizar
+            onRowUpdated: function (e) {
+                DevExpress.ui.notify("Registro actualizado", 'success', 3000);
+            },
+            //Eliminar
+            onRowRemoved: function (e) {
+                DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
+            },
+            onEditorPreparing(e) {
+    
+                if (e.parentType === 'dataRow' && e.dataField === "StrActividad") {
+                    $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('StrActividad', 'validationRules', [{ type: 'required', message: 'Actividad es requerida' }]);
+                }
+    
+                if (e.parentType === 'dataRow' && e.dataField === "StrUsuario") {
+                    $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('StrUsuario', 'validationRules', [{ type: 'required', message: 'Usuario es requerido' }]);
+                }
+    
+                if (e.parentType === 'dataRow' && e.dataField === "IntEstado") {
+                    $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('IntEstado', 'validationRules', [{ type: 'required', message: 'Estado es requerido' }]);
+                }
+    
+                if (e.parentType === 'dataRow' && e.dataField === "DatInicio") {
+                    $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('DatInicio', 'validationRules', [{ type: 'required', message: 'Fecha Inicial es requerido' }]);
+                }
+    
+                if (e.parentType === 'dataRow' && e.dataField === "DatFinal") {
+                    $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('DatFinal', 'validationRules', [{ type: 'required', message: 'Fecha Final es requerido' }]);
+                }
+            },
+    
+            onToolbarPreparing: function (e) {
+                var dataGrid = e.component;
+    
+                e.toolbarOptions.items.unshift({
+                    location: "after",
+                    widget: "dxButton",
+                    options: {
+                        icon: "refresh", elementAttr: { title: "Actualizar" },
+                        onClick: function () {
+                            $("#gridOportunidadesCitas").dxDataGrid("instance").refresh();
+                        }
+                    }
+                })
+            },
+    
+            columns: [
+                {
+                    caption: 'Actividad',
+                    dataField: 'StrActividad',
+                },
+                {
+                    caption: 'Usuario',
+                    dataField: 'StrUsuario',
+                },
+                {
+                    caption: 'Fecha Inicial',
+                    dataField: 'DatInicio',
+                    dataType: 'datetime',
+                    format: "yyyy-MM-dd hh:mm a",
+                },
+                {
+                    caption: 'Fecha Final',
+                    dataField: 'DatFinal',
+                    dataType: 'datetime',
+                    format: "yyyy-MM-dd hh:mm a",
+                },
+                {
+                    caption: 'Detalle',
+                    dataField: 'StrObservaciones',
+                },
+                {
+                    caption: 'Recordar',
+                    dataField: 'BitRecordar',
+                    dataType: 'boolean',
+                    value: 0,
+                },
+                {
+                    caption: 'Agendar',
+                    dataField: 'BitAgendar',
+                    dataType: 'boolean',
+                    value: 0,
+                },
+                {
+                    caption: 'Estado',
+                    dataField: 'IntEstado',
+                },
+    
+    
+            ]
+        });
+        */
+    }
+
+    function getRandomColor() {
+
+        var r = Math.floor(Math.random() * 156) + 100;
+        var g = Math.floor(Math.random() * 156) + 100;
+        var b = Math.floor(Math.random() * 156) + 100;
+
+        // Convertir los valores a formato hexadecimal y asegurarse de que tengan 2 dígitos
+        var rHex = (r < 0x10 ? '0' : '') + r.toString(16);
+        var gHex = (g < 0x10 ? '0' : '') + g.toString(16);
+        var bHex = (b < 0x10 ? '0' : '') + b.toString(16);
+
+        // Construir el color en formato hexadecimal (#RRGGBB)
+        var color = "#" + rHex + gHex + bHex;
+
+        return color;
+    }
+
+    function pintarAgenda(Datos) {
+
+        $('#agendaOportunidades').dxScheduler({
+            timeZone: 'America/Bogota',
+            adaptivityEnabled: true,
+            dataSource: Datos,
+            resources: [{
+                allowMultiple: true,
+                fieldExpr: "text",
+                dataSource: Datos,
+                label: "Cita"
+            }],
+            views: ['agenda'],
+            currentView: 'agenda',
+            currentDate: new Date(),
+            height: 290,
+            appointmentTemplate: function (itemData, index, container) {
+
+                var $container = $(container);
+
+                var data = itemData.appointmentData;
+
+                var color = getRandomColor();
+
+                var html = "<div class='custom-appointment' style='padding: 5px 5px 5px 5px; display: flex; width:100%; align-items: center;'>" +
+                                "<div style='width: 30px; height: 30px; min-width: 30px; margin-right:10px; border-radius: 100%; background-color:" + color + "'></div>" +
+                                "<div>" +
+                                    "<div class='appointment-title' style='font-weight: bold;'>" + (data.text ? data.text.toUpperCase() : "") + "</div>" +
+                                    "<div class='appointment-time' style='display: flex'>" +
+                                        "<div class='appointment-time' style='display: flex;'> <p style='margin-right: 3px; font-style: italic; font-weight: bold;'>Inicio: </p>" + data.hora_inicio + " </div>" +
+                                        "<div class='appointment-time' style='display: flex;'> <p style='margin-right: 3px; margin-left: 3px; font-style: italic; font-weight: bold;'> - Fin: </p>" + data.hora_fin + "</div>" +
+                                    "</div>" +
+                                "</div>" +
+                                "<div style='margin-left:20px;'>" +
+                                    "<div class='appointment-title' style='font-weight: bold;'> Observaciones: </div>" +
+                                    "<p class='appointment-title' style='white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 900px;'>" + (data.observaciones ? data.observaciones : "") + "</p>" +
+                                "</div>" +
+                                "<a class='delete-appointment-btn dx-link dx-link-delete dx-icon-trash' data-id='" + data.id + "' style='margin-left: auto; scale: 1.5;'></a>" +
+                            "</div>";
+
+
+                $container.html(html);
+
+                $container.find('.delete-appointment-btn').on('click', function (e) {
+                    e.stopPropagation();
+                    LoadSwalConfirm('warning', 'Proceso', '¿Desea eliminar la cita?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarCitaOportunidad, data.id);
+                });
+
+            },
+            onAppointmentDblClick: function (e) {
+            },
+            onAppointmentClick: function (e) {
+                $(e.appointmentElement).focus();
+                abrirModalCitasActualizar(e.appointmentData)
+            },
+        });
+
+        var Boton_AgregarCita = $('<div id="AgregarCita" class="dx-widget dx-button dx-button-mode-contained dx-button-success dx-button-has-text dx-button-has-icon" role="button" aria-label="Agregar" tabindex="-1"><div class="dx-button-content"><i class="dx-icon dx-icon-plus"></i><span class="dx-button-text">Agregar</span></div></div>')
+        .appendTo($("#agendaOportunidades .dx-toolbar-after"));
+
+        Boton_AgregarCita.on("click", function () {
+            abrirModalCitas();
+        });
+
+    };
+
     function abrirModalCitasActualizar(Datos_Cita) {
 
         Datos_Oportunidades_Citas_Usuario = Datos_Cita.text;
@@ -2155,7 +2417,6 @@ app.controller('GestionOportunidadesController', function GestionOportunidadesCo
         }, 500);
 
     };
-
 
     function limpiarModalCitas() {
 
@@ -3026,265 +3287,4 @@ function OportunidadesIrAGestion() {
 
 
 
-// Cargar Citas
-function CargarGridCitas(Oportunidad) {
 
-    $.ajax({
-        type: "GET",
-        url: sessionStorage.getItem("RutaServicios") + '/api/Citas/ConsultarOportunidad?oportunidad=' + Oportunidad + '&valida_permiso=false',
-        headers:
-        {
-            'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-        },
-        success: function (data) {
-            pintarAgenda(data.Datos);           
-        },
-    }).fail(function (response) {
-        DevExpress.ui.notify(response, 'error', 3000);
-    });
-
-
-    /*
-    $("#gridOportunidadesCitas").dxDataGrid({
-        dataSource: DevExpress.data.AspNet.createStore({
-            key: 'IdSeguridad',
-            loadUrl: sessionStorage.getItem("RutaServicios") + '/api/Citas/ConsultarNew',
-            insertUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/Insertar?param_filtro=' + Oportunidad,
-            updateUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/ActualizarNew',
-            deleteUrl: sessionStorage.getItem("RutaServicios") + 'api/Citas/Eliminar',
-            onBeforeSend: function (method, ajaxOptions) {
-
-                ajaxOptions.data.filter = "['Oportunidad','" + Oportunidad + "']"
-
-                ajaxOptions.headers = {
-                    'Authorization': 'Bearer ' + sessionStorage.getItem('Token')
-                };
-            }
-        }),
-        sorting: {
-            mode: 'multiple',
-        },
-        keyboardNavigation: {
-            enterKeyAction: 'startEdit',
-            enterKeyDirection: 'row',
-            editOnKeyPress: true,
-        },
-        //height: "187px",
-        editing: {
-            mode: "row",
-            startEditAction: 'dblClick',
-            allowUpdating: true,
-            allowAdding: true,
-            allowDeleting: true,
-            useIcons: true,
-            newRowPosition: 'last',
-            "texts": {
-                addRow: "Agregar una fila",
-                cancelAllChanges: "Descartar cambios",
-                cancelRowChanges: "Cancelar",
-                confirmDeleteMessage: "¿Está seguro que quiere eliminar este registro?",
-                deleteRow: "Eliminar",
-                editRow: "Editar",
-                saveAllChanges: "Salvar cambios",
-                saveRowChanges: "Salvar",
-                undeleteRow: "Recuperar",
-                validationCancelChanges: "Cancelar cambios"
-            },
-        },
-        rowAlternationEnabled: true,
-        showRowLines: true,
-        showColumnLines: true,
-        showBorders: true,
-        focusedRowEnabled: true,
-        key: ["IdCita"],
-        filterRow: {
-            visible: true,
-            //applyFilter: "auto"
-        },
-        headerFilter: {
-            visible: true
-        },
-        // Insertar
-        onRowInserting: function (e) {
-            $("#gridOportunidadesCitas").dxDataGrid({ focusedRowKey: "" });
-        },
-        onRowInserted: function (e) {
-            DevExpress.ui.notify("Registro guardado", 'success', 3000);
-        },
-        //Actualizar
-        onRowUpdated: function (e) {
-            DevExpress.ui.notify("Registro actualizado", 'success', 3000);
-        },
-        //Eliminar
-        onRowRemoved: function (e) {
-            DevExpress.ui.notify("Registro eliminado con éxito", 'success', 3000);
-        },
-        onEditorPreparing(e) {
-
-            if (e.parentType === 'dataRow' && e.dataField === "StrActividad") {
-                $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('StrActividad', 'validationRules', [{ type: 'required', message: 'Actividad es requerida' }]);
-            }
-
-            if (e.parentType === 'dataRow' && e.dataField === "StrUsuario") {
-                $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('StrUsuario', 'validationRules', [{ type: 'required', message: 'Usuario es requerido' }]);
-            }
-
-            if (e.parentType === 'dataRow' && e.dataField === "IntEstado") {
-                $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('IntEstado', 'validationRules', [{ type: 'required', message: 'Estado es requerido' }]);
-            }
-
-            if (e.parentType === 'dataRow' && e.dataField === "DatInicio") {
-                $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('DatInicio', 'validationRules', [{ type: 'required', message: 'Fecha Inicial es requerido' }]);
-            }
-
-            if (e.parentType === 'dataRow' && e.dataField === "DatFinal") {
-                $('#gridOportunidadesCitas').dxDataGrid('instance').columnOption('DatFinal', 'validationRules', [{ type: 'required', message: 'Fecha Final es requerido' }]);
-            }
-        },
-
-        onToolbarPreparing: function (e) {
-            var dataGrid = e.component;
-
-            e.toolbarOptions.items.unshift({
-                location: "after",
-                widget: "dxButton",
-                options: {
-                    icon: "refresh", elementAttr: { title: "Actualizar" },
-                    onClick: function () {
-                        $("#gridOportunidadesCitas").dxDataGrid("instance").refresh();
-                    }
-                }
-            })
-        },
-
-        columns: [
-            {
-                caption: 'Actividad',
-                dataField: 'StrActividad',
-            },
-            {
-                caption: 'Usuario',
-                dataField: 'StrUsuario',
-            },
-            {
-                caption: 'Fecha Inicial',
-                dataField: 'DatInicio',
-                dataType: 'datetime',
-                format: "yyyy-MM-dd hh:mm a",
-            },
-            {
-                caption: 'Fecha Final',
-                dataField: 'DatFinal',
-                dataType: 'datetime',
-                format: "yyyy-MM-dd hh:mm a",
-            },
-            {
-                caption: 'Detalle',
-                dataField: 'StrObservaciones',
-            },
-            {
-                caption: 'Recordar',
-                dataField: 'BitRecordar',
-                dataType: 'boolean',
-                value: 0,
-            },
-            {
-                caption: 'Agendar',
-                dataField: 'BitAgendar',
-                dataType: 'boolean',
-                value: 0,
-            },
-            {
-                caption: 'Estado',
-                dataField: 'IntEstado',
-            },
-
-
-        ]
-    });
-    */
-}
-
-function getRandomColor() {
-
-    var r = Math.floor(Math.random() * 156) + 100;
-    var g = Math.floor(Math.random() * 156) + 100;
-    var b = Math.floor(Math.random() * 156) + 100;
-
-    // Convertir los valores a formato hexadecimal y asegurarse de que tengan 2 dígitos
-    var rHex = (r < 0x10 ? '0' : '') + r.toString(16);
-    var gHex = (g < 0x10 ? '0' : '') + g.toString(16);
-    var bHex = (b < 0x10 ? '0' : '') + b.toString(16);
-
-    // Construir el color en formato hexadecimal (#RRGGBB)
-    var color = "#" + rHex + gHex + bHex;
-
-    return color;
-}
-
-
-function pintarAgenda(Datos) {
-
-    $('#agendaOportunidades').dxScheduler({
-        timeZone: 'America/Bogota',
-        adaptivityEnabled: true,
-        dataSource: Datos,
-        resources: [{
-            allowMultiple: true,
-            fieldExpr: "text",
-            dataSource: Datos,
-            label: "Cita"
-        }],
-        views: ['agenda'],
-        currentView: 'agenda',
-        currentDate: new Date(),
-        height: 290,
-        appointmentTemplate: function (itemData, index, container) {
-
-            var $container = $(container);
-
-            var data = itemData.appointmentData;
-
-            var color = getRandomColor();
-
-            var html = "<div class='custom-appointment' style='padding: 5px 5px 5px 5px; display: flex; width:100%; align-items: center;'>" +
-                            "<div style='width: 30px; height: 30px; min-width: 30px; margin-right:10px; border-radius: 100%; background-color:" + color + "'></div>" +
-                            "<div>" +
-                                "<div class='appointment-title' style='font-weight: bold;'>" + (data.text ? data.text.toUpperCase() : "") + "</div>" +
-                                "<div class='appointment-time' style='display: flex'>" +
-                                    "<div class='appointment-time' style='display: flex;'> <p style='margin-right: 3px; font-style: italic; font-weight: bold;'>Inicio: </p>" + data.hora_inicio + " </div>" +
-                                    "<div class='appointment-time' style='display: flex;'> <p style='margin-right: 3px; margin-left: 3px; font-style: italic; font-weight: bold;'> - Fin: </p>" + data.hora_fin + "</div>" +
-                                "</div>" +
-                            "</div>" +
-                            "<div style='margin-left:20px;'>" +
-                                "<div class='appointment-title' style='font-weight: bold;'> Observaciones: </div>" +
-                                "<p class='appointment-title' style='white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 900px;'>" + (data.observaciones ? data.observaciones : "") + "</p>" +
-                            "</div>" +
-                            "<a class='delete-appointment-btn dx-link dx-link-delete dx-icon-trash' data-id='" + data.id + "' style='margin-left: auto; scale: 1.5;'></a>" +
-                        "</div>";
-
-
-            $container.html(html);
-
-            $container.find('.delete-appointment-btn').on('click', function (e) {
-                e.stopPropagation();
-                LoadSwalConfirm('warning', 'Proceso', '¿Desea eliminar la cita?', 'btn btn-warning', 'Aceptar', 'btn btn-light', 'Cancelar', EliminarCitaOportunidad, data.id);
-            });
-
-        },
-        onAppointmentDblClick: function (e) {
-        },
-        onAppointmentClick: function (e) {
-            $(e.appointmentElement).focus();
-            abrirModalCitasActualizar(e.appointmentData)
-        },
-    });
-
-    var Boton_AgregarCita = $('<div id="AgregarCita" class="dx-widget dx-button dx-button-mode-contained dx-button-success dx-button-has-text dx-button-has-icon" role="button" aria-label="Agregar" tabindex="-1"><div class="dx-button-content"><i class="dx-icon dx-icon-plus"></i><span class="dx-button-text">Agregar</span></div></div>')
-    .appendTo($("#agendaOportunidades .dx-toolbar-after"));
-
-    Boton_AgregarCita.on("click", function () {
-        abrirModalCitas();
-    });
-
-};
